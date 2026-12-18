@@ -11,144 +11,200 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.actions.script.condition
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::JPanel}
 
-package org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptConditionJPanel;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{timeIntervalActionScriptConditionInterface} = undef;
-    $self->{jLabel1} = undef;
-    $self->{jLabel2} = undef;
-    $self->{okJButton} = undef;
-    $self->{timeIntervalActionJButton} = undef;
-    $self->{timeIntervalActionJDialog} = undef;
-    $self->{timeIntervalJTextField} = undef;
-    $self->{titleJLabel} = undef;
+if {[info object isa class ::TimeIntervalActionScriptConditionJPanel]} {
+    oo::define ::TimeIntervalActionScriptConditionJPanel superclass ::JPanel
+} else {
+oo::class create ::TimeIntervalActionScriptConditionJPanel {
+    superclass ::JPanel
+}
 }
 
+oo::define ::TimeIntervalActionScriptConditionJPanel {
+    method initDefaults_TimeIntervalActionScriptConditionJPanel {} {
+        my variable logUtil commonStrings timeIntervalActionScriptConditionInterface jLabel1 jLabel2 okJButton timeIntervalActionJButton timeIntervalActionJDialog timeIntervalJTextField titleJLabel
+        set logUtil {}
+        set commonStrings {}
+        set timeIntervalActionScriptConditionInterface {}
+        set jLabel1 {}
+        set jLabel2 {}
+        set okJButton {}
+        set timeIntervalActionJButton {}
+        set timeIntervalActionJDialog {}
+        set timeIntervalJTextField {}
+        set titleJLabel {}
+    }
+    method initFields_TimeIntervalActionScriptConditionJPanel {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        
+        
+        
+        
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {timeIntervalActionScriptConditionInterface} {
+        my initDefaults_TimeIntervalActionScriptConditionJPanel
+        next
+        my initFields_TimeIntervalActionScriptConditionJPanel
+        [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget CONSTRUCTOR]
+        my initComponents
+        my jset timeIntervalActionScriptConditionInterface $timeIntervalActionScriptConditionInterface
+        my set
+    }
+    
 
-sub new {
-    my ($class, $timeIntervalActionScriptConditionInterface) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{CONSTRUCTOR});
-        $self->initComponents();
-        $self->{timeIntervalActionScriptConditionInterface} = $timeIntervalActionScriptConditionInterface;
-        $self->set();
-    return $self;
+    method set {} {
+        my variable timeIntervalActionScriptConditionInterface
+        [my getTimeIntervalJTextField] setText [jstr [[$timeIntervalActionScriptConditionInterface getTimeDelayHelper] jget delay]]
+        $timeIntervalActionScriptConditionInterface log
+    }
+    
+
+    method update {} {
+        my variable timeIntervalActionScriptConditionInterface
+        [$timeIntervalActionScriptConditionInterface getTimeDelayHelper] jset delay [jstr [[my getTimeIntervalJTextField] getText]]
+        $timeIntervalActionScriptConditionInterface log
+    }
+    
+
+    method getTimeIntervalJTextField {} {
+        return [my jget timeIntervalJTextField]
+    }
+    
+
+    method setTimeIntervalJTextField {timeIntervalJTextField} {
+        my jset timeIntervalJTextField $timeIntervalJTextField
+    }
+    
+
+    method getTimeIntervalActionJDialog {} {
+        return [my jget timeIntervalActionJDialog]
+    }
+    
+
+    method setTimeIntervalActionJDialog {timeIntervalActionJDialog} {
+        my jset timeIntervalActionJDialog $timeIntervalActionJDialog
+    }
+    
+
+    method initComponents {} {
+        my variable jLabel1 jLabel2 okJButton timeIntervalActionJButton timeIntervalActionJDialog timeIntervalJTextField titleJLabel
+        my jset timeIntervalActionJDialog [::JDialog new]
+        my jset titleJLabel [::JLabel new]
+        my jset okJButton [::JButton new]
+        my jset jLabel2 [::JLabel new]
+        my jset timeIntervalJTextField [::JTextField new]
+        my jset timeIntervalActionJButton [::JButton new]
+        my jset jLabel1 [::JLabel new]
+        $timeIntervalActionJDialog setMinimumSize [::Dimension new 250 150]
+        $titleJLabel setText "Time Interval Condition Options"
+        $okJButton setText "OK"
+        $okJButton addActionListener [::TimeIntervalActionScriptConditionJPanel_TimeIntervalActionScriptConditionJPanel_Anon_initComponents_1 new [self]]
+        $jLabel2 setText "Time (ms):"
+        set timeIntervalActionJDialogLayout [::GroupLayout new [$timeIntervalActionJDialog getContentPane]]
+        [$timeIntervalActionJDialog getContentPane] setLayout $timeIntervalActionJDialogLayout
+        $timeIntervalActionJDialogLayout setHorizontalGroup [[$timeIntervalActionJDialogLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGroup [[[$timeIntervalActionJDialogLayout createSequentialGroup] addGroup [[[$timeIntervalActionJDialogLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget TRAILING]] addGroup [[::GroupLayout::staticGet_Alignment] jget LEADING] [[[$timeIntervalActionJDialogLayout createSequentialGroup] addGap 82 82 82] addComponent $okJButton]] addGroup [[::GroupLayout::staticGet_Alignment] jget LEADING] [[[$timeIntervalActionJDialogLayout createSequentialGroup] addGap 32 32 32] addGroup [[[$timeIntervalActionJDialogLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGroup [[[[$timeIntervalActionJDialogLayout createSequentialGroup] addComponent $jLabel2] addGap 16 16 16] addComponent $timeIntervalJTextField [::GroupLayout::staticGet_DEFAULT_SIZE] 85 [::Short::staticGet_MAX_VALUE]]] addComponent $titleJLabel]]]] addContainerGap 36 [::Short::staticGet_MAX_VALUE]]]
+        $timeIntervalActionJDialogLayout setVerticalGroup [[$timeIntervalActionJDialogLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGroup [[[[[[[[$timeIntervalActionJDialogLayout createSequentialGroup] addContainerGap] addComponent $titleJLabel] addGap 20 20 20] addGroup [[[$timeIntervalActionJDialogLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget BASELINE]] addComponent $jLabel2] addComponent $timeIntervalJTextField [::GroupLayout::staticGet_PREFERRED_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_PREFERRED_SIZE]]] addGap 15 15 15] addComponent $okJButton] addContainerGap]]
+        my setMinimumSize [::Dimension new 100 0]
+        $timeIntervalActionJButton setText "Edit"
+        $timeIntervalActionJButton addActionListener [::TimeIntervalActionScriptConditionJPanel_TimeIntervalActionScriptConditionJPanel_Anon_initComponents_2 new [self]]
+        $jLabel1 setText "Time Interval:"
+        set layout [::GroupLayout new [self]]
+        my setLayout $layout
+        $layout setHorizontalGroup [[$layout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGroup [[[[$layout createSequentialGroup] addComponent $jLabel1] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED] [::GroupLayout::staticGet_DEFAULT_SIZE] [::Short::staticGet_MAX_VALUE]] addComponent $timeIntervalActionJButton]]
+        $layout setVerticalGroup [[$layout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGroup [[[$layout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget BASELINE]] addComponent $jLabel1] addComponent $timeIntervalActionJButton]]
+    }
+    
+
+    method okJButtonActionPerformed {evt} {
+        my update
+        [my getTimeIntervalActionJDialog] setVisible false
+    }
+    
+
+    method timeIntervalActionJButtonActionPerformed {evt} {
+        [my getTimeIntervalActionJDialog] setVisible true
+    }
+}
+jregisterclass {org.allbinary.input.automation.actions.script.condition.TimeIntervalActionScriptConditionJPanel} ::TimeIntervalActionScriptConditionJPanel
+
+namespace eval ::TimeIntervalActionScriptConditionJPanel {
 }
 
-
-sub set {
-    my ($self) = @_;
-        $self->getTimeIntervalJTextField()->setText(("" . ($self->{timeIntervalActionScriptConditionInterface}->getTimeDelayHelper()->{delay})));
-        $self->{timeIntervalActionScriptConditionInterface}->log();
+if {[info object isa class ::TimeIntervalActionScriptConditionJPanel_TimeIntervalActionScriptConditionJPanel_Anon_initComponents_1]} {
+    oo::define ::TimeIntervalActionScriptConditionJPanel_TimeIntervalActionScriptConditionJPanel_Anon_initComponents_1 superclass ::JObject
+} else {
+oo::class create ::TimeIntervalActionScriptConditionJPanel_TimeIntervalActionScriptConditionJPanel_Anon_initComponents_1 {
+    superclass ::JObject
+}
 }
 
-
-sub update {
-    my ($self) = @_;
-        $self->{timeIntervalActionScriptConditionInterface}->getTimeDelayHelper()->{delay} = ("" . ($self->getTimeIntervalJTextField()->getText()));
-        $self->{timeIntervalActionScriptConditionInterface}->log();
-}
-
-
-sub getTimeIntervalJTextField {
-    my ($self) = @_;
-        return $self->{timeIntervalJTextField};
-}
-
-
-sub setTimeIntervalJTextField {
-    my ($self, $timeIntervalJTextField) = @_;
-        $self->{timeIntervalJTextField} = $timeIntervalJTextField;
-}
-
-
-sub getTimeIntervalActionJDialog {
-    my ($self) = @_;
-        return $self->{timeIntervalActionJDialog};
-}
-
-
-sub setTimeIntervalActionJDialog {
-    my ($self, $timeIntervalActionJDialog) = @_;
-        $self->{timeIntervalActionJDialog} = $timeIntervalActionJDialog;
-}
-
-
-sub initComponents {
-    my ($self) = @_;
-        $self->{timeIntervalActionJDialog} = 'javax::swing::JDialog'->new();
-        $self->{titleJLabel} = 'javax::swing::JLabel'->new();
-        $self->{okJButton} = 'javax::swing::JButton'->new();
-        $self->{jLabel2} = 'javax::swing::JLabel'->new();
-        $self->{timeIntervalJTextField} = 'javax::swing::JTextField'->new();
-        $self->{timeIntervalActionJButton} = 'javax::swing::JButton'->new();
-        $self->{jLabel1} = 'javax::swing::JLabel'->new();
-        $self->{timeIntervalActionJDialog}->setMinimumSize('java::awt::Dimension'->new(250, 150));
-        $self->{titleJLabel}->setText("Time Interval Condition Options");
-        $self->{okJButton}->setText("OK");
-        $self->{okJButton}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN67024 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+oo::define ::TimeIntervalActionScriptConditionJPanel_TimeIntervalActionScriptConditionJPanel_Anon_initComponents_1 {
+    method initDefaults_TimeIntervalActionScriptConditionJPanel_TimeIntervalActionScriptConditionJPanel_Anon_initComponents_1 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_TimeIntervalActionScriptConditionJPanel_TimeIntervalActionScriptConditionJPanel_Anon_initComponents_1 {} {
             
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_TimeIntervalActionScriptConditionJPanel_TimeIntervalActionScriptConditionJPanel_Anon_initComponents_1
+        next
+            my jset jouter $jouter
+        }
+        
 
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->okJButtonActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN67024'->can('new') ? 'java::awt::event::ActionListener::AnonymousN67024'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN67024')
-        });
-        $self->{jLabel2}->setText("Time (ms):");
-        my $timeIntervalActionJDialogLayout = 'javax::swing::GroupLayout'->new($self->{timeIntervalActionJDialog}->getContentPane());
-        $self->{timeIntervalActionJDialog}->getContentPane()->setLayout($timeIntervalActionJDialogLayout);
-        $timeIntervalActionJDialogLayout->setHorizontalGroup($timeIntervalActionJDialogLayout->createParallelGroup($org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGroup($timeIntervalActionJDialogLayout->createSequentialGroup()->addGroup($timeIntervalActionJDialogLayout->createParallelGroup($org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{Alignment}->{TRAILING})->addGroup($org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{Alignment}->{LEADING}, $timeIntervalActionJDialogLayout->createSequentialGroup()->addGap(82, 82, 82)->addComponent($self->{okJButton}))->addGroup($org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{Alignment}->{LEADING}, $timeIntervalActionJDialogLayout->createSequentialGroup()->addGap(32, 32, 32)->addGroup($timeIntervalActionJDialogLayout->createParallelGroup($org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGroup($timeIntervalActionJDialogLayout->createSequentialGroup()->addComponent($self->{jLabel2})->addGap(16, 16, 16)->addComponent($self->{timeIntervalJTextField}, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, 85, 32767))->addComponent($self->{titleJLabel}))))->addContainerGap(36, 32767)));
-        $timeIntervalActionJDialogLayout->setVerticalGroup($timeIntervalActionJDialogLayout->createParallelGroup($org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGroup($timeIntervalActionJDialogLayout->createSequentialGroup()->addContainerGap()->addComponent($self->{titleJLabel})->addGap(20, 20, 20)->addGroup($timeIntervalActionJDialogLayout->createParallelGroup($org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{Alignment}->{BASELINE})->addComponent($self->{jLabel2})->addComponent($self->{timeIntervalJTextField}, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{PREFERRED_SIZE}))->addGap(15, 15, 15)->addComponent($self->{okJButton})->addContainerGap()));
-        $self->setMinimumSize('java::awt::Dimension'->new(100, 0));
-        $self->{timeIntervalActionJButton}->setText("Edit");
-        $self->{timeIntervalActionJButton}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN68481 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+        method actionPerformed {evt} {
+            [my jget jouter] okJButtonActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.input.automation.actions.script.condition.TimeIntervalActionScriptConditionJPanel_TimeIntervalActionScriptConditionJPanel_Anon_initComponents_1} ::TimeIntervalActionScriptConditionJPanel_TimeIntervalActionScriptConditionJPanel_Anon_initComponents_1 {::ActionListener}
+
+namespace eval ::TimeIntervalActionScriptConditionJPanel_TimeIntervalActionScriptConditionJPanel_Anon_initComponents_1 {
+}
+
+if {[info object isa class ::TimeIntervalActionScriptConditionJPanel_TimeIntervalActionScriptConditionJPanel_Anon_initComponents_2]} {
+    oo::define ::TimeIntervalActionScriptConditionJPanel_TimeIntervalActionScriptConditionJPanel_Anon_initComponents_2 superclass ::JObject
+} else {
+oo::class create ::TimeIntervalActionScriptConditionJPanel_TimeIntervalActionScriptConditionJPanel_Anon_initComponents_2 {
+    superclass ::JObject
+}
+}
+
+oo::define ::TimeIntervalActionScriptConditionJPanel_TimeIntervalActionScriptConditionJPanel_Anon_initComponents_2 {
+    method initDefaults_TimeIntervalActionScriptConditionJPanel_TimeIntervalActionScriptConditionJPanel_Anon_initComponents_2 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_TimeIntervalActionScriptConditionJPanel_TimeIntervalActionScriptConditionJPanel_Anon_initComponents_2 {} {
             
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_TimeIntervalActionScriptConditionJPanel_TimeIntervalActionScriptConditionJPanel_Anon_initComponents_2
+        next
+            my jset jouter $jouter
+        }
+        
 
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->timeIntervalActionJButtonActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN68481'->can('new') ? 'java::awt::event::ActionListener::AnonymousN68481'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN68481')
-        });
-        $self->{jLabel1}->setText("Time Interval:");
-        my $layout = 'javax::swing::GroupLayout'->new($self);
-        $self->setLayout($layout);
-        $layout->setHorizontalGroup($layout->createParallelGroup($org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGroup($layout->createSequentialGroup()->addComponent($self->{jLabel1})->addPreferredGap($org::allbinary::input::automation::actions::script::condition::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED}, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, 32767)->addComponent($self->{timeIntervalActionJButton})));
-        $layout->setVerticalGroup($layout->createParallelGroup($org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGroup($layout->createParallelGroup($org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{Alignment}->{BASELINE})->addComponent($self->{jLabel1})->addComponent($self->{timeIntervalActionJButton})));
+        method actionPerformed {evt} {
+            [my jget jouter] timeIntervalActionJButtonActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.input.automation.actions.script.condition.TimeIntervalActionScriptConditionJPanel_TimeIntervalActionScriptConditionJPanel_Anon_initComponents_2} ::TimeIntervalActionScriptConditionJPanel_TimeIntervalActionScriptConditionJPanel_Anon_initComponents_2 {::ActionListener}
+
+namespace eval ::TimeIntervalActionScriptConditionJPanel_TimeIntervalActionScriptConditionJPanel_Anon_initComponents_2 {
 }
 
-
-sub okJButtonActionPerformed {
-    my ($self, $evt) = @_;
-        $self->update();
-        $self->getTimeIntervalActionJDialog()->setVisible(0);
-}
-
-
-sub timeIntervalActionJButtonActionPerformed {
-    my ($self, $evt) = @_;
-        $self->getTimeIntervalActionJDialog()->setVisible(1);
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-
-1;
 

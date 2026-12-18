@@ -30,9 +30,7 @@ oo::define ::PreLogUtil {
     }
     
     constructor {} {
-        my initDefaults_PreLogUtil
         next
-        my initFields_PreLogUtil
     }
     
     

@@ -25,7 +25,8 @@ oo::class create ::ImageThreadPool {
 
 oo::define ::ImageThreadPool {
     method initDefaults_ImageThreadPool {} {
-        my jset logUtil {}
+        my variable logUtil
+        set logUtil {}
     }
     method initFields_ImageThreadPool {} {
         my jset logUtil [::LogUtil::getInstance]

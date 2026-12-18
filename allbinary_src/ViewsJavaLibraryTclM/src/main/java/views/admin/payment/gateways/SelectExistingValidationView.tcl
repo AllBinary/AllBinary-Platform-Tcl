@@ -11,81 +11,71 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.admin.payment.gateways
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::HttpStoreComponentView}
 
-package views::admin::payment::gateways::SelectExistingValidationView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'views::business::context::modules::storefront::HttpStoreComponentView','org::allbinary::logic::control::validate::ValidationComponentInterface';
-
-
-
-sub new {
-    my ($class, $transformInfoInterface) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface);
-        # super(...) made $self above
-    return $self;
+if {[info object isa class ::SelectExistingValidationView]} {
+    oo::define ::SelectExistingValidationView superclass ::HttpStoreComponentView
+} else {
+oo::class create ::SelectExistingValidationView {
+    superclass ::HttpStoreComponentView
+}
 }
 
+oo::define ::SelectExistingValidationView {
+    method initDefaults_SelectExistingValidationView {} {
+    }
+    method initFields_SelectExistingValidationView {} {
+        return
+    }
+    
+    constructor {transformInfoInterface} {
+        next $transformInfoInterface
+    }
+    
 
-sub isValid {
-    my ($self) = @_;
-        return 1;
+    method isValid {} {
+        return true
+    }
+    
+
+    method toValidationInfoDoc {} {
+        return {}
+    }
+    
+
+    method toValidationInfoNode {document} {
+        return {}
+    }
+    
+
+    method validationInfo {} {
+        ::error [jexception Exception "validationInfo"]
+    }
+    
+
+    method toXmlDoc {} {
+        return {}
+    }
+    
+
+    method toXmlNode {document} {
+        return {}
+    }
+    
+
+    method view {} {
+        return [[::SelectExistingView new [my getTransformInfoInterface]] view]
+    }
+    
+
+    method getTransformInfoInterface {} {
+        return [my [jsupermethod [self class] getTransformInfoInterface]]
+    }
+}
+jregisterclass {views.admin.payment.gateways.SelectExistingValidationView} ::SelectExistingValidationView {::ValidationComponentInterface}
+
+namespace eval ::SelectExistingValidationView {
 }
 
-
-sub toValidationInfoDoc {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub toValidationInfoNode {
-    my ($self, $document) = @_;
-        return undef;
-}
-
-
-# throws Exception
-sub validationInfo {
-    my ($self) = @_;
-        die ("validationInfo");
-}
-
-
-sub toXmlDoc {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub toXmlNode {
-    my ($self, $document) = @_;
-        return undef;
-}
-
-
-# throws Exception
-sub view {
-    my ($self) = @_;
-        return 'views::admin::payment::gateways::SelectExistingView'->new($self->getTransformInfoInterface())->view();
-}
-
-
-# throws Exception
-sub getTransformInfoInterface {
-    my ($self) = @_;
-        return $self->SUPER::getTransformInfoInterface();
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::control::validate::ValidationComponentInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use views::business::context::modules::storefront::HttpStoreComponentView ();
-use views::admin::payment::gateways::SelectExistingView ();
-
-1;
 

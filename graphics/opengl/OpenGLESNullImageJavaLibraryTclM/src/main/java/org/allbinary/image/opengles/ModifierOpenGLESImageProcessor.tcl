@@ -30,9 +30,7 @@ oo::define ::ModifierOpenGLESImageProcessor {
     }
 
     constructor {} {
-        my initDefaults_ModifierOpenGLESImageProcessor
         next
-        my initFields_ModifierOpenGLESImageProcessor
     }
     
 }

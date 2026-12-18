@@ -11,31 +11,51 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.game.score.remote
 
-package org::allbinary::game::score::remote::TestRemoteHighScoresNotFinished;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $PATH = "G:\\mnt\\bc\\mydev\\work\\allbinary_src\\licensing\\data\\";
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::TestRemoteHighScoresNotFinished]} {
+    oo::define ::TestRemoteHighScoresNotFinished superclass ::JObject
+} else {
+oo::class create ::TestRemoteHighScoresNotFinished {
+    superclass ::JObject
+}
 }
 
+oo::define ::TestRemoteHighScoresNotFinished {
+    method initDefaults_TestRemoteHighScoresNotFinished {} {
+    }
+    method initFields_TestRemoteHighScoresNotFinished {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.game.score.remote.TestRemoteHighScoresNotFinished} ::TestRemoteHighScoresNotFinished
 
-# throws Exception
-sub main {
-    my ($class, $args) = @_;
-        'org::allbinary::game::score::remote::TestRemoteHighScoresNotFinished'->new();
+namespace eval ::TestRemoteHighScoresNotFinished {
+    variable PATHValue {}
+    variable PATHSet 0
+    proc staticGet_PATH {} {
+        variable PATHValue
+        variable PATHSet
+        if {!$PATHSet} {
+            set PATHSet 1
+            set PATHValue "G:\\mnt\\bc\\mydev\\work\\allbinary_src\\licensing\\data\\"
+        }
+        return $PATHValue
+    }
+    proc staticSet_PATH {value} {
+        variable PATHValue
+        variable PATHSet
+        set PATHSet 1
+        set PATHValue $value
+    }
+    proc main {args} {
+        ::TestRemoteHighScoresNotFinished new
+    }
 }
 
-use java::lang::Object ();
-
-1;
 

@@ -11,199 +11,192 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tables.transform.info
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AbSqlBean}
 
-package org::allbinary::data::tables::transform::info::TransformInfoEntity;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::communication::sql::AbSqlBean','org::allbinary::data::tables::transform::info::TransformInfoEntityInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{tableName} = "transforminfo";
-    $self->{abeClientInformation} = 'org::allbinary::logic::system::security::licensing::ServiceClientInformationInterfaceFactory'->getInstance();
-    $self->{transformInfoFactoryInterface} = undef;
-    $self->{transformInfoObjectConfigAndManipulatorFactoryInterface} = undef;
-    $self->{transformInfoObjectConfigGeneratorFactoryInterface} = undef;
+if {[info object isa class ::TransformInfoEntity]} {
+    oo::define ::TransformInfoEntity superclass ::AbSqlBean
+} else {
+oo::class create ::TransformInfoEntity {
+    superclass ::AbSqlBean
+}
 }
 
+oo::define ::TransformInfoEntity {
+    method initDefaults_TransformInfoEntity {} {
+        my variable logUtil tableName abeClientInformation transformInfoFactoryInterface transformInfoObjectConfigAndManipulatorFactoryInterface transformInfoObjectConfigGeneratorFactoryInterface
+        set logUtil {}
+        set tableName {}
+        set abeClientInformation {}
+        set transformInfoFactoryInterface {}
+        set transformInfoObjectConfigAndManipulatorFactoryInterface {}
+        set transformInfoObjectConfigGeneratorFactoryInterface {}
+    }
+    method initFields_TransformInfoEntity {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset tableName "transforminfo"
+        my jset abeClientInformation [::ServiceClientInformationInterfaceFactory::getInstance]
+        
+        
+        
+        return
+    }
+    
+    constructor {transformInfoObjectConfigGeneratorFactoryInterface transformInfoObjectConfigAndManipulatorFactoryInterface transformInfoFactoryInterface} {
+        my initDefaults_TransformInfoEntity
+        next [::UserDbInitInfo new]
+        my initFields_TransformInfoEntity
+        my setTableName [my jget tableName]
+        my jset transformInfoObjectConfigGeneratorFactoryInterface $transformInfoObjectConfigGeneratorFactoryInterface
+        my jset transformInfoObjectConfigAndManipulatorFactoryInterface $transformInfoObjectConfigAndManipulatorFactoryInterface
+        my jset transformInfoFactoryInterface $transformInfoFactoryInterface
+    }
+    
 
-sub new {
-    my ($class, $transformInfoObjectConfigGeneratorFactoryInterface, $transformInfoObjectConfigAndManipulatorFactoryInterface, $transformInfoFactoryInterface) = @_;
-    my $self = $class->SUPER::new('org::allbinary::business::init::db::UserDbInitInfo'->new());
-    _init_fields($self);
-        # super(...) made $self above
-        $self->setTableName($self->{tableName});
-        $self->{transformInfoObjectConfigGeneratorFactoryInterface} = $transformInfoObjectConfigGeneratorFactoryInterface;
-        $self->{transformInfoObjectConfigAndManipulatorFactoryInterface} = $transformInfoObjectConfigAndManipulatorFactoryInterface;
-        $self->{transformInfoFactoryInterface} = $transformInfoFactoryInterface;
-    return $self;
-}
-
-
-sub insert {
-    my ($self, $values) = @_;
+    method insert {values} {
+        my variable logUtil
         try {
-            $self->SUPER::insert($values);
-            if ($org::allbinary::data::tables::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->putF($self->{commonStrings}->{SUCCESS}, $self, $self->{INSERT});
+            my [jsupermethod [self class] insert] $values
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $logUtil putF [[my jget commonStrings] jget SUCCESS] [self] [my jget INSERT]
             }
-        } catch ($e) {
-            if ($org::allbinary::data::tables::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, $self->{INSERT}, $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $logUtil put [[my jget commonStrings] jget FAILURE] [self] [my jget INSERT] $e
             }
         }
-}
-
-
-sub delete {
-    my ($self, $value) = @_;
+    }
+    
+    method delete {args} {
+        if {[llength $args] == 1} {
+            lassign $args value
+        my variable logUtil
         try {
-            $self->SUPER::deleteWhere('org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance()->{NAME}, $value);
-            if ($org::allbinary::data::tables::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->putF($self->{commonStrings}->{SUCCESS}, $self, $self->{commonStrings}->{delete});
+            my [jsupermethod [self class] deleteWhere] [[::TransformInfoData::getInstance] jget NAME] $value
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $logUtil putF [[my jget commonStrings] jget SUCCESS] [self] [[my jget commonStrings] jget delete]
             }
-        } catch ($e) {
-            if ($org::allbinary::data::tables::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, $self->{commonStrings}->{delete}, $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $logUtil put [[my jget commonStrings] jget FAILURE] [self] [[my jget commonStrings] jget delete] $e
             }
         }
-}
-
-
-# throws Exception
-sub get {
-    my ($self, $name, $propertiesHashMap, $pageContext) = @_;
-        my $transformInfoData = 'org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance();
-        my $keysAndValues = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $keysAndValues->put($transformInfoData->{NAME}, $name);
-        my $hashMap = $self->SUPER::getRow($keysAndValues);
-        if (defined($hashMap)) {
-            my $anyType = $hashMap->get($transformInfoData->{OBJECTCONFIG});
-            if (defined($anyType)) {
-                my $string = $anyType;
-                $hashMap->put($transformInfoData->{OBJECTCONFIG}, ("" . 'org::allbinary::logic::control::crypt::Encoder'->decode($string)));
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    method get {args} {
+        if {[llength $args] == 3} {
+            lassign $args name propertiesHashMap pageContext
+        set transformInfoData [::TransformInfoData::getInstance]
+        set keysAndValues [[::StdUtil::getInstance] createHashMap]
+        $keysAndValues put [$transformInfoData jget NAME] $name
+        set hashMap [my [jsupermethod [self class] getRow] $keysAndValues]
+        if {[expr {$hashMap ne {}}]} {
+            set anyType [$hashMap get [$transformInfoData jget OBJECTCONFIG]]
+            if {[expr {$anyType ne {}}]} {
+                set string $anyType
+                $hashMap put [$transformInfoData jget OBJECTCONFIG] [jstringfrom [::Encoder::decode $string]]
             }
-            my $objectData = $hashMap->get($transformInfoData->{DATA});
-            if (defined($objectData)) {
-                my $string = $objectData;
-                $hashMap->put($transformInfoData->{DATA}, ("" . 'org::allbinary::logic::control::crypt::Encoder'->decode($string)));
+            set objectData [$hashMap get [$transformInfoData jget DATA]]
+            if {[expr {$objectData ne {}}]} {
+                set string $objectData
+                $hashMap put [$transformInfoData jget DATA] [jstringfrom [::Encoder::decode $string]]
             }
-            return $self->{transformInfoFactoryInterface}->getInstance($hashMap, $propertiesHashMap, $pageContext);
+            return [[my jget transformInfoFactoryInterface] getInstance $hashMap $propertiesHashMap $pageContext]
         } else {
-            return undef;
+            return {}
         }
-}
-
-
-# throws Exception
-sub getObjectConfigs {
-    my ($self, $storeName) = @_;
-        my $objectConfigVector = 'org::allbinary::util::BasicArrayListD'->new();
-        my $objectConfigColumnVector = $self->getColumnWhere('org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance()->{OBJECTCONFIG}, 'org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}, $storeName);
-        my $size = $objectConfigColumnVector->size();
-        for (my $i = 0; $i < $size; $i++) {
-            my $objectConfigString = $objectConfigColumnVector->get($i);
-            $objectConfigString = ("" . 'org::allbinary::logic::control::crypt::Encoder'->decode($objectConfigString));
-            $objectConfigVector->add($self->{transformInfoObjectConfigAndManipulatorFactoryInterface}->getInstance($self->{abeClientInformation}, $self, 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create($objectConfigString)));
+            return
         }
-        return $objectConfigVector;
-}
+        return [next {*}$args]
+    }
+    
 
-
-# throws Exception
-sub getNames {
-    my ($self, $storeName) = @_;
-        my $viewNameVector = 'org::allbinary::util::BasicArrayListD'->new();
-        my $columnVector = $self->getColumnWhere('org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance()->{NAME}, 'org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}, $storeName);
-        my $size = $columnVector->size();
-        for (my $i = 0; $i < $size; $i++) {
-            my $viewNameString = $columnVector->get($i);
-            $viewNameVector->add($viewNameString);
+    method getObjectConfigs {storeName} {
+        set objectConfigVector [::BasicArrayListD new]
+        set objectConfigColumnVector [my getColumnWhere [[::TransformInfoData::getInstance] jget OBJECTCONFIG] [[::StoreFrontData::getInstance] jget NAME] $storeName]
+        set size [$objectConfigColumnVector size]
+        for {set i 0} {[expr {$i < $size}]} {jpostincr i 1} {
+            set objectConfigString [$objectConfigColumnVector get $i]
+            set objectConfigString [jstringfrom [::Encoder::decode $objectConfigString]]
+            $objectConfigVector add [[my jget transformInfoObjectConfigAndManipulatorFactoryInterface] getInstance [my jget abeClientInformation] [self] [::DomDocumentHelper::create $objectConfigString]]
         }
-        return $viewNameVector;
+        return $objectConfigVector
+    }
+    
+
+    method getNames {storeName} {
+        set viewNameVector [::BasicArrayListD new]
+        set columnVector [my getColumnWhere [[::TransformInfoData::getInstance] jget NAME] [[::StoreFrontData::getInstance] jget NAME] $storeName]
+        set size [$columnVector size]
+        for {set i 0} {[expr {$i < $size}]} {jpostincr i 1} {
+            set viewNameString [$columnVector get $i]
+            $viewNameVector add $viewNameString
+        }
+        return $viewNameVector
+    }
+    
+
+    method createTableStatement {} {
+        set transformInfoData [::TransformInfoData::getInstance]
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [[my jget sqlStrings] jget CREATE_TABLE]
+        $stringBuffer append [my jget tableName]
+        $stringBuffer append [[my jget sqlStrings] jget START]
+        $stringBuffer append [$transformInfoData jget NAME]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]
+        $stringBuffer append [[::StoreFrontData::getInstance] jget NAME]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]
+        $stringBuffer append [$transformInfoData jget OBJECTFILENAME]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]
+        $stringBuffer append [$transformInfoData jget OBJECT]
+        $stringBuffer append [[my jget sqlTypeStrings] jget BLOB_NOT_NULL]
+        $stringBuffer append [$transformInfoData jget OBJECTCONFIGFILENAME]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]
+        $stringBuffer append [$transformInfoData jget OBJECTCONFIG]
+        $stringBuffer append [[my jget sqlTypeStrings] jget BLOB_NOT_NULL]
+        $stringBuffer append [$transformInfoData jget TEMPLATEFILENAME]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]
+        $stringBuffer append [$transformInfoData jget TEMPLATE]
+        $stringBuffer append [[my jget sqlTypeStrings] jget BLOB_NOT_NULL]
+        $stringBuffer append [$transformInfoData jget DATAFILENAME]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]
+        $stringBuffer append [$transformInfoData jget DATA]
+        $stringBuffer append [[my jget sqlTypeStrings] jget BLOB_NOT_NULL]
+        $stringBuffer append [[::EntryData::getInstance] jget LASTMODIFIED]
+        $stringBuffer append [[::EntryData::getInstance] jget TIMECREATED]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_BIG_INT_UNSIGNED_NOT_NULL]
+        $stringBuffer append [[my jget sqlStrings] jget PRIMARY_KEY]
+        $stringBuffer append [$transformInfoData jget NAME]
+        $stringBuffer append [[my jget sqlStrings] jget END]
+        return [jstr $stringBuffer]
+    }
+    
+    method createTable {args} {
+        if {[llength $args] == 0} {
+        return [my [jsupermethod [self class] createTable] [my createTableStatement]]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+
+    method update {updatedValues} {
+        my [jsupermethod [self class] updateWhere] [[::TransformInfoData::getInstance] jget NAME] [$updatedValues get [[::TransformInfoData::getInstance] jget NAME]] $updatedValues
+    }
+    
+
+    method dropTable {} {
+        return [my [jsupermethod [self class] dropTable]]
+    }
+}
+jregisterclass {org.allbinary.data.tables.transform.info.TransformInfoEntity} ::TransformInfoEntity {::TransformInfoEntityInterface}
+
+namespace eval ::TransformInfoEntity {
 }
 
-
-sub createTableStatement {
-    my ($self) = @_;
-        my $transformInfoData = 'org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance();
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($self->{sqlStrings}->{CREATE_TABLE});
-        $stringBuffer->append($self->{tableName});
-        $stringBuffer->append($self->{sqlStrings}->{START});
-        $stringBuffer->append($transformInfoData->{NAME});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
-        $stringBuffer->append('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
-        $stringBuffer->append($transformInfoData->{OBJECTFILENAME});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
-        $stringBuffer->append($transformInfoData->{OBJECT});
-        $stringBuffer->append($self->{sqlTypeStrings}->{BLOB_NOT_NULL});
-        $stringBuffer->append($transformInfoData->{OBJECTCONFIGFILENAME});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
-        $stringBuffer->append($transformInfoData->{OBJECTCONFIG});
-        $stringBuffer->append($self->{sqlTypeStrings}->{BLOB_NOT_NULL});
-        $stringBuffer->append($transformInfoData->{TEMPLATEFILENAME});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
-        $stringBuffer->append($transformInfoData->{TEMPLATE});
-        $stringBuffer->append($self->{sqlTypeStrings}->{BLOB_NOT_NULL});
-        $stringBuffer->append($transformInfoData->{DATAFILENAME});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
-        $stringBuffer->append($transformInfoData->{DATA});
-        $stringBuffer->append($self->{sqlTypeStrings}->{BLOB_NOT_NULL});
-        $stringBuffer->append('org::allbinary::business::entry::EntryData'->getInstance()->{LASTMODIFIED});
-        $stringBuffer->append('org::allbinary::business::entry::EntryData'->getInstance()->{TIMECREATED});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_BIG_INT_UNSIGNED_NOT_NULL});
-        $stringBuffer->append($self->{sqlStrings}->{PRIMARY_KEY});
-        $stringBuffer->append($transformInfoData->{NAME});
-        $stringBuffer->append($self->{sqlStrings}->{END});
-        return $stringBuffer->toString();
-}
-
-
-sub createTable {
-    my ($self) = @_;
-        return $self->SUPER::createTable($self->createTableStatement());
-}
-
-
-sub update {
-    my ($self, $updatedValues) = @_;
-        $self->SUPER::updateWhere('org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance()->{NAME}, $updatedValues->get('org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance()->{NAME}), $updatedValues);
-}
-
-
-sub dropTable {
-    my ($self) = @_;
-        return $self->SUPER::dropTable();
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::business::context::modules::storefront::StoreFrontData ();
-use org::allbinary::business::entry::EntryData ();
-use org::allbinary::business::init::db::UserDbInitInfo ();
-use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::sql::AbSqlBean ();
-use org::allbinary::logic::control::crypt::Encoder ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::system::security::licensing::ServiceClientInformationInterfaceFactory ();
-use org::allbinary::logic::visual::transform::info::TransformInfoData ();
-use org::allbinary::logic::visual::transform::info::TransformInfoFactoryInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigAndManipulatorFactoryBase ();
-use org::allbinary::logic::visual::transform::info::objectConfig::generator::TransformInfoObjectConfigGeneratorFactoryInterface ();
-use org::allbinary::data::tables::transform::info::TransformInfoEntityInterface ();
-
-1;
 

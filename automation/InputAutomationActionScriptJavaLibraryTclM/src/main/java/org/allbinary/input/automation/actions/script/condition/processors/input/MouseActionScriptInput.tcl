@@ -11,186 +11,189 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.actions.script.condition.processors.input
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicProfileActionScriptInput}
 
-package org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInput;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::input::automation::actions::script::condition::processors::input::BasicProfileActionScriptInput','org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputInterface';
-
-our $NAME = "Mouse";
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{point} = undef;
-    $self->{buttons} = 0;
-    $self->{mouseActionScriptInputJPanel} = undef;
+if {[info object isa class ::MouseActionScriptInput]} {
+    oo::define ::MouseActionScriptInput superclass ::BasicProfileActionScriptInput
+} else {
+oo::class create ::MouseActionScriptInput {
+    superclass ::BasicProfileActionScriptInput
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new0(@arguments) if scalar(@arguments) == 0;
-    die "No constructor of MouseActionScriptInput takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new1 {
-    my ($class, $node) = @_;
-    my $self = $class->SUPER::new($NAME, $node);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{CONSTRUCTOR});
-        $self->{point} = 'org::allbinary::input::automation::actions::script::condition::processors::input::Point'->new();
-        my $actionNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData::NAME, $node->getChildNodes());
-        if (defined($actionNode)) {
-            my $nodeList = $actionNode->getChildNodes();
-            for (my $index = 0; $index < $nodeList->getLength(); $index++) {
-                my $childNode = $nodeList->item($index);
-                if ($childNode->getNodeName()->compareTo($org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData::BUTTONS) == 0) {
-                    my $buttons = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($childNode);
-                    $self->setButtonClicks(int(("" . ($buttons))));
-                } elsif ($childNode->getNodeName()->compareTo($org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData::MOVE) == 0) {
-                    my $mouseXNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData::MOVE_X, $childNode->getChildNodes());
-                    my $mouseXString = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($mouseXNode);
-                    my $mouseXInteger = ("" . ($mouseXString));
-                    my $mouseYNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData::MOVE_Y, $childNode->getChildNodes());
-                    my $mouseYString = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($mouseYNode);
-                    my $mouseYInteger = ("" . ($mouseYString));
-                    my $newPoint = 'org::allbinary::input::automation::actions::script::condition::processors::input::Point'->new(int($mouseXInteger), int($mouseYInteger));
-                    $self->setPoint($newPoint);
+oo::define ::MouseActionScriptInput {
+    method initDefaults_MouseActionScriptInput {} {
+        my variable logUtil point buttons mouseActionScriptInputJPanel
+        set logUtil {}
+        set point {}
+        set buttons 0
+        set mouseActionScriptInputJPanel {}
+    }
+    method initFields_MouseActionScriptInput {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_MouseActionScriptInput
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs node
+                lappend jctorCalls [list jctor_MouseActionScriptInput_1 {*}$jctorArgs]
+                next [::MouseActionScriptInput::staticGet_NAME] $node
+                my initFields_MouseActionScriptInput
+                break
+            }
+            if {[llength $jctorArgs] == 0} {
+                lappend jctorCalls [list jctor_MouseActionScriptInput_2 {*}$jctorArgs]
+                next [::MouseActionScriptInput::staticGet_NAME]
+                my initFields_MouseActionScriptInput
+                break
+            }
+            ::error "No matching MouseActionScriptInput constructor for [llength $jctorArgs] arguments"
+        }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_MouseActionScriptInput_1 {node} {
+        
+        [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget CONSTRUCTOR]
+        my jset point [::Point new]
+        set actionNode [::DomSearchHelper::getNode [::MouseActionScriptInputData::staticGet_NAME] [$node getChildNodes]]
+        if {[expr {$actionNode ne {}}]} {
+            set nodeList [$actionNode getChildNodes]
+            for {set index 0} {[expr {$index < [$nodeList getLength]}]} {jpostincr index 1} {
+                set childNode [$nodeList item $index]
+                if {[expr {[[$childNode getNodeName] compareTo [::MouseActionScriptInputData::staticGet_BUTTONS]] == 0}]} {
+                    set buttons [::DomNodeHelper::getTextNodeValue $childNode]
+                    my setButtonClicks [junbox [jstr $buttons] intValue]
+                } elseif {[expr {[[$childNode getNodeName] compareTo [::MouseActionScriptInputData::staticGet_MOVE]] == 0}]} {
+                    set mouseXNode [::DomSearchHelper::getNode [::MouseActionScriptInputData::staticGet_MOVE_X] [$childNode getChildNodes]]
+                    set mouseXString [::DomNodeHelper::getTextNodeValue $mouseXNode]
+                    set mouseXInteger [jstr $mouseXString]
+                    set mouseYNode [::DomSearchHelper::getNode [::MouseActionScriptInputData::staticGet_MOVE_Y] [$childNode getChildNodes]]
+                    set mouseYString [::DomNodeHelper::getTextNodeValue $mouseYNode]
+                    set mouseYInteger [jstr $mouseYString]
+                    set newPoint [::Point new [junbox $mouseXInteger intValue] [junbox $mouseYInteger intValue]]
+                    my setPoint $newPoint
                 } else {
-                    die ("Action Script Input Unknown Node");
+                    ::error [jexception Exception "Action Script Input Unknown Node"]
                 }
             }
         } else {
-            die ("Action Script Input Node Null");
+            ::error [jexception Exception "Action Script Input Node Null"]
         }
-        $self->setAllowsChildren(0);
-        $self->{mouseActionScriptInputJPanel} = 'org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputJPanel'->new($self);
-    return $self;
-}
+        my setAllowsChildren false
+        my jset mouseActionScriptInputJPanel [::MouseActionScriptInputJPanel new [self]]
+    }
+    
+    method jctor_MouseActionScriptInput_2 {} {
+        
+        my jset point [::Point new]
+        my setAllowsChildren false
+        my jset mouseActionScriptInputJPanel [::MouseActionScriptInputJPanel new [self]]
+    }
+    
 
+    method setPoint {point} {
+        my jset point $point
+    }
+    
 
-sub _new0 {
-    my ($class) = @_;
-    my $self = $class->SUPER::new($NAME);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{point} = 'org::allbinary::input::automation::actions::script::condition::processors::input::Point'->new();
-        $self->setAllowsChildren(0);
-        $self->{mouseActionScriptInputJPanel} = 'org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputJPanel'->new($self);
-    return $self;
-}
+    method getPoint {} {
+        return [my jget point]
+    }
+    
 
+    method getButtonClicks {} {
+        return [my jget buttons]
+    }
+    
 
-sub setPoint {
-    my ($self, $point) = @_;
-        $self->{point} = $point;
-}
+    method setButtonClicks {buttons} {
+        my jset buttons $buttons
+    }
+    
 
+    method showDialog {} {
+        [[my jget mouseActionScriptInputJPanel] getMouseActionJDialog] setVisible true
+    }
+    
 
-sub getPoint {
-    my ($self) = @_;
-        return $self->{point};
-}
+    method toHashMap {} {
+        set hashMap [[::StdUtil::getInstance] createHashMap]
+        $hashMap put [::MouseActionScriptInputData::staticGet_BUTTONS] [jstr [my getButtonClicks]]
+        [my jget logUtil] putF [string cat "HashMap: " [jstr $hashMap]] [self] "toHashMap()"
+        return $hashMap
+    }
+    
 
+    method toXmlNode {document} {
+        set node [my [jsupermethod [self class] toXmlNode] $document]
+        set mouseNode [::ModDomHelper::createNodeWithValueNodes $document [::MouseActionScriptInputData::staticGet_NAME] [my toHashMap]]
+        $node appendChild $mouseNode
+        set hashMap [[::StdUtil::getInstance] createHashMap]
+        $hashMap put [::MouseActionScriptInputData::staticGet_MOVE_X] [jstr [[my getPoint] jget x]]
+        $hashMap put [::MouseActionScriptInputData::staticGet_MOVE_Y] [jstr [[my getPoint] jget y]]
+        $mouseNode appendChild [::ModDomHelper::createNodeWithValueNodes $document [::MouseActionScriptInputData::staticGet_MOVE] $hashMap]
+        return $node
+    }
+    
 
-sub getButtonClicks {
-    my ($self) = @_;
-        return $self->{buttons};
-}
+    method process {frame} {
+        ::MouseInputAutomationProcessor::process [self]
+    }
+    
 
-
-sub setButtonClicks {
-    my ($self, $buttons) = @_;
-        $self->{buttons} = $buttons;
-}
-
-
-sub showDialog {
-    my ($self) = @_;
-        $self->{mouseActionScriptInputJPanel}->getMouseActionJDialog()->setVisible(1);
-}
-
-
-sub toHashMap {
-    my ($self) = @_;
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $hashMap->put($org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData::BUTTONS, ("" . ($self->getButtonClicks())));
-        $self->{logUtil}->putF("HashMap: " . $hashMap->toString(), $self, "toHashMap()");
-        return $hashMap;
-}
-
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-        my $node = $self->SUPER::toXmlNode($document);
-        my $mouseNode = 'org::allbinary::data::tree::dom::ModDomHelper'->createNodeWithValueNodes($document, $org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData::NAME, $self->toHashMap());
-        $node->appendChild($mouseNode);
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $hashMap->put($org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData::MOVE_X, ("" . ($self->getPoint()->{x})));
-        $hashMap->put($org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData::MOVE_Y, ("" . ($self->getPoint()->{y})));
-        $mouseNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNodeWithValueNodes($document, $org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData::MOVE, $hashMap));
-        return $node;
-}
-
-
-# throws Exception
-sub process {
-    my ($self, $frame) = @_;
-        'org::allbinary::input::automation::actions::script::condition::processors::input::MouseInputAutomationProcessor'->process($self);
-}
-
-
-sub log {
-    my ($self) = @_;
-        my $buttonStringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $buttonStringBuffer->append("1: ");
-        my $booleanFactory = 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance();
-        if (($self->getButtonClicks() & $java::awt::event::InputEvent::BUTTON1_MASK) != 0) {
-            $buttonStringBuffer->append($booleanFactory->{TRUE_STRING});
+    method log {} {
+        set buttonStringBuffer [::StringMaker new]
+        $buttonStringBuffer append "1: "
+        set booleanFactory [::BooleanFactory::getInstance]
+        if {[expr {[expr {[my getButtonClicks] & [::InputEvent::staticGet_BUTTON1_MASK]}] != 0}]} {
+            $buttonStringBuffer append [$booleanFactory jget TRUE_STRING]
         } else {
-            $buttonStringBuffer->append($booleanFactory->{FALSE_STRING});
+            $buttonStringBuffer append [$booleanFactory jget FALSE_STRING]
         }
-        $buttonStringBuffer->append(" 2: ");
-        if (($self->getButtonClicks() & $java::awt::event::InputEvent::BUTTON2_MASK) != 0) {
-            $buttonStringBuffer->append($booleanFactory->{TRUE_STRING});
+        $buttonStringBuffer append " 2: "
+        if {[expr {[expr {[my getButtonClicks] & [::InputEvent::staticGet_BUTTON2_MASK]}] != 0}]} {
+            $buttonStringBuffer append [$booleanFactory jget TRUE_STRING]
         } else {
-            $buttonStringBuffer->append($booleanFactory->{FALSE_STRING});
+            $buttonStringBuffer append [$booleanFactory jget FALSE_STRING]
         }
-        $buttonStringBuffer->append(" 3: ");
-        if (($self->getButtonClicks() & $java::awt::event::InputEvent::BUTTON3_MASK) != 0) {
-            $buttonStringBuffer->append($booleanFactory->{TRUE_STRING});
+        $buttonStringBuffer append " 3: "
+        if {[expr {[expr {[my getButtonClicks] & [::InputEvent::staticGet_BUTTON3_MASK]}] != 0}]} {
+            $buttonStringBuffer append [$booleanFactory jget TRUE_STRING]
         } else {
-            $buttonStringBuffer->append($booleanFactory->{FALSE_STRING});
+            $buttonStringBuffer append [$booleanFactory jget FALSE_STRING]
         }
-        $self->{logUtil}->putF("Input Type: " . $self->getInputRobotInterface()->getName() . " Point: " . $self->getPoint() . " Buttons Clicked: " . $buttonStringBuffer->toString(), $self, "log");
+        [my jget logUtil] putF [string cat [string cat [string cat [string cat [string cat "Input Type: " [[my getInputRobotInterface] getName]] " Point: "] [jstr [my getPoint]]] " Buttons Clicked: "] [jstr $buttonStringBuffer]] [self] "log"
+    }
+}
+jregisterclass {org.allbinary.input.automation.actions.script.condition.processors.input.MouseActionScriptInput} ::MouseActionScriptInput {::MouseActionScriptInputInterface}
+
+namespace eval ::MouseActionScriptInput {
+    variable NAMEValue {}
+    variable NAMESet 0
+    proc staticGet_NAME {} {
+        variable NAMEValue
+        variable NAMESet
+        if {!$NAMESet} {
+            set NAMESet 1
+            set NAMEValue "Mouse"
+        }
+        return $NAMEValue
+    }
+    proc staticSet_NAME {value} {
+        variable NAMEValue
+        variable NAMESet
+        set NAMESet 1
+        set NAMEValue $value
+    }
 }
 
-use java::lang::Object ();
-# use java::awt ();
-# use java::awt::event::InputEvent ();
-use java::util::HashMap ();
-use org::allbinary::data::tree::dom::DomNodeHelper ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::java::bool::BooleanFactory ();
-use org::allbinary::logic::string::StringMaker ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
-use org::allbinary::input::automation::actions::script::condition::processors::input::BasicProfileActionScriptInput ();
-use org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputInterface ();
-use org::allbinary::input::automation::actions::script::condition::processors::input::Point ();
-use org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData ();
-use org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputJPanel ();
-use org::allbinary::input::automation::actions::script::condition::processors::input::MouseInputAutomationProcessor ();
-
-1;
 

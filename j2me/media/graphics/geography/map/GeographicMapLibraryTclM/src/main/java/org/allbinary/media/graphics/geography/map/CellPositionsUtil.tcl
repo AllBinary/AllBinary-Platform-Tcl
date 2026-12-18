@@ -23,8 +23,9 @@ oo::class create ::CellPositionsUtil {
 
 oo::define ::CellPositionsUtil {
     method initDefaults_CellPositionsUtil {} {
-        my jset reusableSingleThreadedSurroundingList {}
-        my jset surroundArray {}
+        my variable reusableSingleThreadedSurroundingList surroundArray
+        set reusableSingleThreadedSurroundingList {}
+        set surroundArray {}
     }
     method initFields_CellPositionsUtil {} {
         my jset reusableSingleThreadedSurroundingList [::BasicArrayListS new 8]
@@ -75,14 +76,15 @@ oo::define ::CellPositionsUtil {
     
 
     method getAllSurroundingAt {geographicMapInterface layerGeographicMapCellPosition reusableSurroundingList} {
+        my variable surroundArray
         $reusableSurroundingList clear
         set geographicMapCellPositionFactory [$geographicMapInterface getGeographicMapCellPositionFactory]
         set tiledLayer [$geographicMapInterface getAllBinaryTiledLayer]
         set row 0
         set column 0
         for {set index 0} {[expr {$index < 8}]} {jpostincr index 1} {
-            set column [expr {[$layerGeographicMapCellPosition getColumn] + [[[my jget surroundArray] get $index] get 0]}]
-            set row [expr {[$layerGeographicMapCellPosition getRow] + [[[my jget surroundArray] get $index] get 1]}]
+            set column [expr {[$layerGeographicMapCellPosition getColumn] + [{*}[$surroundArray rowCommand $index] get 0]}]
+            set row [expr {[$layerGeographicMapCellPosition getRow] + [{*}[$surroundArray rowCommand $index] get 1]}]
             if {[$tiledLayer isOnTileLayer $column $row]} {
                 set geographicMapCellPosition [$geographicMapCellPositionFactory getAt $column $row]
                 $reusableSurroundingList add $geographicMapCellPosition

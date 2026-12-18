@@ -11,114 +11,109 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image.comparison
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicEventHandler}
 
-package org::allbinary::media::image::comparison::ImageComparisonWorker;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::util::event::handler::BasicEventHandler','org::allbinary::input::media::image::capture::CapturedImageWorkerResultsListener';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{bufferedImageVector} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{imageComparatorConstraintsInterface} = undef;
-    $self->{imageComparator} = undef;
-    $self->{running} = 0;
-    $self->{index2} = 0;
+if {[info object isa class ::ImageComparisonWorker]} {
+    oo::define ::ImageComparisonWorker superclass ::BasicEventHandler
+} else {
+oo::class create ::ImageComparisonWorker {
+    superclass ::BasicEventHandler
+}
 }
 
+oo::define ::ImageComparisonWorker {
+    method initDefaults_ImageComparisonWorker {} {
+        my variable logUtil commonStrings bufferedImageVector imageComparatorConstraintsInterface imageComparator running index2
+        set logUtil {}
+        set commonStrings {}
+        set bufferedImageVector {}
+        set imageComparatorConstraintsInterface {}
+        set imageComparator {}
+        set running false
+        set index2 0
+    }
+    method initFields_ImageComparisonWorker {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset bufferedImageVector [::BasicArrayListD new]
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {imageComparatorConstraintsInterface} {
+        my initDefaults_ImageComparisonWorker
+        next
+        my initFields_ImageComparisonWorker
+        my jset imageComparatorConstraintsInterface $imageComparatorConstraintsInterface
+        my jset imageComparator [::ImageComparator new $imageComparatorConstraintsInterface]
+    }
+    
 
-sub new {
-    my ($class, $imageComparatorConstraintsInterface) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{imageComparatorConstraintsInterface} = $imageComparatorConstraintsInterface;
-        $self->{imageComparator} = 'org::allbinary::media::image::comparison::ImageComparator'->new($imageComparatorConstraintsInterface);
-    return $self;
-}
+    method isRunning {} {
+        return [my jget running]
+    }
+    
 
+    method setRunning {running} {
+        my jset running $running
+    }
+    
 
-sub isRunning {
-    my ($self) = @_;
-        return $self->{running};
-}
-
-
-sub setRunning {
-    my ($self, $running) = @_;
-        $self->{running} = $running;
-}
-
-
-sub onCaptureEvent {
-    my ($self, $capturedImageWorkerResultsEvent) = @_;
-        $self->{bufferedImageVector}->add($capturedImageWorkerResultsEvent);
-        if ($self->{bufferedImageVector}->size() > 1) {
-            $self->run();
+    method onCaptureEvent {capturedImageWorkerResultsEvent} {
+        my variable bufferedImageVector
+        $bufferedImageVector add $capturedImageWorkerResultsEvent
+        if {[expr {[$bufferedImageVector size] > 1}]} {
+            my run
         }
-}
+    }
+    
 
+    method onEvent {allBinaryEventObject} {
+        my onCaptureEvent $allBinaryEventObject
+    }
+    
 
-sub onEvent {
-    my ($self, $allBinaryEventObject) = @_;
-        $self->onCaptureEvent($allBinaryEventObject);
-}
-
-
-sub run {
-    my ($self) = @_;
+    method run {} {
+        my variable logUtil commonStrings bufferedImageVector imageComparatorConstraintsInterface index2
         try {
-            $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{RUN});
-            $self->setRunning(1);
-            my $timeHelper = 'org::allbinary::time::TimeDelayHelper'->new(1000);
-            $timeHelper->setStartTimeTNT();
-            if ($self->{imageComparatorConstraintsInterface}->isFrameAllowed($self->{index2})) {
-                my $capturedImageWorkerResultsEvent = [(undef) x (2)];
-                $capturedImageWorkerResultsEvent->[0] = $self->{bufferedImageVector}->get(0);
-                $capturedImageWorkerResultsEvent->[1] = $self->{bufferedImageVector}->get(1);
-                if ($self->{imageComparatorConstraintsInterface}->isImageValid($capturedImageWorkerResultsEvent->[0]->getBufferedImage()) && $self->{imageComparatorConstraintsInterface}->isImageValid($capturedImageWorkerResultsEvent->[1]->getBufferedImage())) {
-                    my $imageComparisonResult = $self->{imageComparator}->compare($capturedImageWorkerResultsEvent->[0]->getBufferedImage(), $capturedImageWorkerResultsEvent->[1]->getBufferedImage(), $capturedImageWorkerResultsEvent->[0]->getFrame(), $capturedImageWorkerResultsEvent->[1]->getFrame(), 0);
-                    my $frame = $capturedImageWorkerResultsEvent->[1]->getFrame();
-                    my $imageComparisonResultFrameCacheable = 'org::allbinary::media::image::comparison::ImageComparisonResultFrameCacheable'->new($imageComparisonResult, $frame);
-                    'org::allbinary::media::image::comparison::ImageComparisonResultCacheSingleton'->getInstance()->add($imageComparisonResultFrameCacheable);
-                    $self->fireEvent('org::allbinary::media::image::comparison::ImageComparisonResultsEvent'->new($self, $imageComparisonResult));
-                    $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("Image Comparison Result: ")->append($imageComparisonResult->toString())->append(" for frame: ")->appendlong($frame)->toString(), $self, $self->{commonStrings}->{RUN});
+            $logUtil putF [$commonStrings jget START] [self] [$commonStrings jget RUN]
+            my setRunning true
+            set timeHelper [::TimeDelayHelper new 1000]
+            $timeHelper setStartTimeTNT
+            if {[$imageComparatorConstraintsInterface isFrameAllowed $index2]} {
+                set capturedImageWorkerResultsEvent [jarray 2 {} {ClassOrInterfaceType}]
+                $capturedImageWorkerResultsEvent set 0 [$bufferedImageVector get 0]
+                $capturedImageWorkerResultsEvent set 1 [$bufferedImageVector get 1]
+                if {[expr {[$imageComparatorConstraintsInterface isImageValid [[$capturedImageWorkerResultsEvent get 0] getBufferedImage]] && [$imageComparatorConstraintsInterface isImageValid [[$capturedImageWorkerResultsEvent get 1] getBufferedImage]]}]} {
+                    set imageComparisonResult [[my jget imageComparator] compare [[$capturedImageWorkerResultsEvent get 0] getBufferedImage] [[$capturedImageWorkerResultsEvent get 1] getBufferedImage] [[$capturedImageWorkerResultsEvent get 0] getFrame] [[$capturedImageWorkerResultsEvent get 1] getFrame] 0]
+                    set frame [[$capturedImageWorkerResultsEvent get 1] getFrame]
+                    set imageComparisonResultFrameCacheable [::ImageComparisonResultFrameCacheable new $imageComparisonResult $frame]
+                    [::ImageComparisonResultCacheSingleton::getInstance] add $imageComparisonResultFrameCacheable
+                    my fireEvent [::ImageComparisonResultsEvent new [self] $imageComparisonResult]
+                    $logUtil putF [jstr [[[[[::StringMaker new] append "Image Comparison Result: "] append [jstr $imageComparisonResult]] append " for frame: "] appendlong $frame]] [self] [$commonStrings jget RUN]
                 } else {
-                    $self->{logUtil}->putF("An Image Was Not Valid: Image Worker Event Processing terminated", $self, $self->{commonStrings}->{RUN});
+                    $logUtil putF "An Image Was Not Valid: Image Worker Event Processing terminated" [self] [$commonStrings jget RUN]
                 }
             }
-            $self->{bufferedImageVector}->remove(0);
-            $self->{index2}++;
-            my $message = 'org::allbinary::logic::string::StringMaker'->new()->append("Frame: ")->appendint($self->{index2})->append('org::allbinary::string::CommonLabels'->getInstance()->{ELAPSED})->appendlong(int($timeHelper->getElapsedTNT()))->toString();
-            $self->{logUtil}->putF($message, $self, $self->{commonStrings}->{RUN});
-            $self->setRunning(0);
-            $self->{logUtil}->putF($self->{commonStrings}->{END}, $self, $self->{commonStrings}->{RUN});
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{RUN}, $e);
+            $bufferedImageVector remove 0
+            my jpostinc index2 1
+            set message [jstr [[[[[::StringMaker new] append "Frame: "] appendint $index2] append [[::CommonLabels::getInstance] jget ELAPSED]] appendlong [$timeHelper getElapsedTNT]]]
+            $logUtil putF $message [self] [$commonStrings jget RUN]
+            my setRunning false
+            $logUtil putF [$commonStrings jget END] [self] [$commonStrings jget RUN]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget RUN] $e
         }
+    }
+}
+jregisterclass {org.allbinary.media.image.comparison.ImageComparisonWorker} ::ImageComparisonWorker {::CapturedImageWorkerResultsListener}
+
+namespace eval ::ImageComparisonWorker {
 }
 
-use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::input::media::image::capture::CapturedImageWorkerResultsEvent ();
-use org::allbinary::input::media::image::capture::CapturedImageWorkerResultsListener ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
-use org::allbinary::logic::util::event::handler::BasicEventHandler ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::time::TimeDelayHelper ();
-use org::allbinary::media::image::comparison::ImageComparator ();
-use org::allbinary::media::image::comparison::ImageComparisonResultFrameCacheable ();
-use org::allbinary::media::image::comparison::ImageComparisonResultCacheSingleton ();
-use org::allbinary::media::image::comparison::ImageComparisonResultsEvent ();
-
-1;
 

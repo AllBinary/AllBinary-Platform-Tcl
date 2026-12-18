@@ -25,17 +25,18 @@ oo::class create ::AboutPaintable {
 
 oo::define ::AboutPaintable {
     method initDefaults_AboutPaintable {} {
-        my jset displayInfoSingleton {}
-        my jset ABOUT {}
-        my jset info {}
-        my jset developers {}
-        my jset paintableArray {}
-        my jset myFontProcessor {}
-        my jset charHeight 0
-        my jset aboutBeginWidth 0
-        my jset infoBeginWidth {}
-        my jset developersBeginWidth {}
-        my jset anchor 0
+        my variable displayInfoSingleton ABOUT info developers paintableArray myFontProcessor charHeight aboutBeginWidth infoBeginWidth developersBeginWidth anchor
+        set displayInfoSingleton {}
+        set ABOUT {}
+        set info {}
+        set developers {}
+        set paintableArray {}
+        set myFontProcessor {}
+        set charHeight 0
+        set aboutBeginWidth 0
+        set infoBeginWidth {}
+        set developersBeginWidth {}
+        set anchor 0
     }
     method initFields_AboutPaintable {} {
         my jset displayInfoSingleton [::DisplayInfoSingleton::getInstance]
@@ -65,16 +66,17 @@ oo::define ::AboutPaintable {
     
 
     method updateMeasurement {graphics} {
+        my variable info developers
         set font [$graphics getFont]
         my jset charHeight [$font getHeight]
         my jset aboutBeginWidth [expr {[$font stringWidth [my jget ABOUT]] >> 1}]
-        set infoSize [[my jget info] length]
+        set infoSize [$info length]
         for {set index 0} {[expr {$index < $infoSize}]} {jpostincr index 1} {
-            [my jget infoBeginWidth] set $index [expr {[$font stringWidth [[my jget info] get $index]] >> 1}]
+            [my jget infoBeginWidth] set $index [expr {[$font stringWidth [$info get $index]] >> 1}]
         }
-        set size [[my jget developers] length]
+        set size [$developers length]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-            [my jget developersBeginWidth] set $index [expr {[$font stringWidth [[my jget developers] get $index]] >> 1}]
+            [my jget developersBeginWidth] set $index [expr {[$font stringWidth [$developers get $index]] >> 1}]
         }
         my jset myFontProcessor [::MyFontProcessor::getInstance]
     }
@@ -86,16 +88,17 @@ oo::define ::AboutPaintable {
     
 
     method paint {graphics} {
+        my variable info developers charHeight anchor
         [my jget myFontProcessor] process $graphics
         set halfWidth [[my jget displayInfoSingleton] getLastHalfWidth]
-        $graphics drawString [my jget ABOUT] [jint [expr {$halfWidth - [my jget aboutBeginWidth]}]] [jint [expr {2 * [my jget charHeight]}]] [my jget anchor]
-        set infoSize [[my jget info] length]
+        $graphics drawString [my jget ABOUT] [jint [expr {$halfWidth - [my jget aboutBeginWidth]}]] [jint [expr {2 * $charHeight}]] $anchor
+        set infoSize [$info length]
         for {set index 0} {[expr {$index < $infoSize}]} {jpostincr index 1} {
-            $graphics drawString [[my jget info] get $index] [jint [expr {$halfWidth - [[my jget infoBeginWidth] get $index]}]] [jint [expr {[jint [expr {4 + $index}]] * [my jget charHeight]}]] [my jget anchor]
+            $graphics drawString [$info get $index] [jint [expr {$halfWidth - [[my jget infoBeginWidth] get $index]}]] [jint [expr {[jint [expr {4 + $index}]] * $charHeight}]] $anchor
         }
-        set size [[my jget developers] length]
+        set size [$developers length]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-            $graphics drawString [[my jget developers] get $index] [jint [expr {$halfWidth - [[my jget developersBeginWidth] get $index]}]] [jint [expr {[jint [expr {[jint [expr {5 + $infoSize}]] + $index}]] * [my jget charHeight]}]] [my jget anchor]
+            $graphics drawString [$developers get $index] [jint [expr {$halfWidth - [[my jget developersBeginWidth] get $index]}]] [jint [expr {[jint [expr {[jint [expr {5 + $infoSize}]] + $index}]] * $charHeight}]] $anchor
         }
     }
 }

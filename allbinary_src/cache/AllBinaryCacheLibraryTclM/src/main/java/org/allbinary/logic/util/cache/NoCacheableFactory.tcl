@@ -29,9 +29,7 @@ oo::define ::NoCacheableFactory {
     }
     
     constructor {} {
-        my initDefaults_NoCacheableFactory
         next
-        my initFields_NoCacheableFactory
     }
     
 

@@ -24,8 +24,9 @@ oo::class create ::CommandCurrentSelectionForm {
 
 oo::define ::CommandCurrentSelectionForm {
     method initDefaults_CommandCurrentSelectionForm {} {
-        my jset selectedAnimationArray {}
-        my jset unSelectedAnimationArray {}
+        my variable selectedAnimationArray unSelectedAnimationArray
+        set selectedAnimationArray {}
+        set unSelectedAnimationArray {}
     }
     method initFields_CommandCurrentSelectionForm {} {
         my jset selectedAnimationArray [jarray 16 {} {ClassOrInterfaceType}]
@@ -49,12 +50,13 @@ oo::define ::CommandCurrentSelectionForm {
     
 
     method initAnimations {} {
+        my variable selectedAnimationArray unSelectedAnimationArray
         set nullAnimation [[::NullAnimationFactory::getFactoryInstance] getInstance 0]
-        for {set index [[my jget selectedAnimationArray] length]} {[expr {[jpreincr index -1] >= 0}]} {} {
-            [my jget selectedAnimationArray] set $index $nullAnimation
+        for {set index [$selectedAnimationArray length]} {[expr {[jpreincr index -1] >= 0}]} {} {
+            $selectedAnimationArray set $index $nullAnimation
         }
-        for {set index [[my jget unSelectedAnimationArray] length]} {[expr {[jpreincr index -1] >= 0}]} {} {
-            [my jget unSelectedAnimationArray] set $index $nullAnimation
+        for {set index [$unSelectedAnimationArray length]} {[expr {[jpreincr index -1] >= 0}]} {} {
+            $unSelectedAnimationArray set $index $nullAnimation
         }
     }
     
@@ -67,6 +69,7 @@ oo::define ::CommandCurrentSelectionForm {
     
 
     method addAt {index item} {
+        my variable selectedAnimationArray unSelectedAnimationArray
         set basicColorFactory [::BasicColorFactory::getInstance]
         set buttonColor [$basicColorFactory jget TRANSPARENT_GREY]
         set selectedButtonColor [$basicColorFactory jget TRANSPARENT_RED]
@@ -77,15 +80,15 @@ oo::define ::CommandCurrentSelectionForm {
         set rectWidth [expr {[expr {$width + [my jget border]}] - $adjustedBorder}]
         set rectHeight [expr {[expr {$height + [my jget border]}] - $adjustedBorder}]
         if {[expr {[::J2MEUtil::isJ2ME] || [::J2MEUtil::isHTML]}]} {
-            [my jget selectedAnimationArray] set $index [::RectangleAdjustedAnimation new $rectWidth $rectHeight $offset $offset $selectedButtonColor]
+            $selectedAnimationArray set $index [::RectangleAdjustedAnimation new $rectWidth $rectHeight $offset $offset $selectedButtonColor]
         } else {
-            [my jget selectedAnimationArray] set $index [::RectangleFilledAdjustedAnimation new $rectWidth $rectHeight $offset $offset $selectedButtonColor]
+            $selectedAnimationArray set $index [::RectangleFilledAdjustedAnimation new $rectWidth $rectHeight $offset $offset $selectedButtonColor]
         }
         set adjustedBorder 4
         if {[expr {[::J2MEUtil::isJ2ME] || [::J2MEUtil::isHTML]}]} {
-            [my jget unSelectedAnimationArray] set $index [::RectangleAdjustedAnimation new $rectWidth $rectHeight $offset $offset $buttonColor]
+            $unSelectedAnimationArray set $index [::RectangleAdjustedAnimation new $rectWidth $rectHeight $offset $offset $buttonColor]
         } else {
-            [my jget unSelectedAnimationArray] set $index [::RectangleFilledAdjustedAnimation new $rectWidth $rectHeight $offset $offset $buttonColor]
+            $unSelectedAnimationArray set $index [::RectangleFilledAdjustedAnimation new $rectWidth $rectHeight $offset $offset $buttonColor]
         }
     }
     
@@ -99,6 +102,7 @@ oo::define ::CommandCurrentSelectionForm {
     
 
     method updateAt {index item} {
+        my variable selectedAnimationArray unSelectedAnimationArray
         set basicColorFactory [::BasicColorFactory::getInstance]
         set buttonColor [$basicColorFactory jget TRANSPARENT_GREY]
         set selectedButtonColor [$basicColorFactory jget TRANSPARENT_RED]
@@ -109,14 +113,14 @@ oo::define ::CommandCurrentSelectionForm {
         set rectWidth [expr {[expr {$width + [my jget border]}] - $adjustedBorder}]
         set rectHeight [expr {[expr {$height + [my jget border]}] - $adjustedBorder}]
         if {[expr {[::J2MEUtil::isJ2ME] || [::J2MEUtil::isHTML]}]} {
-            set rectangleAdjustedAnimation [[my jget selectedAnimationArray] get $index]
+            set rectangleAdjustedAnimation [$selectedAnimationArray get $index]
             $rectangleAdjustedAnimation setWidth $rectWidth
             $rectangleAdjustedAnimation setHeight $rectHeight
             $rectangleAdjustedAnimation setOffsetX $offset
             $rectangleAdjustedAnimation setOffsetY $offset
             $rectangleAdjustedAnimation setBasicColorP $selectedButtonColor
         } else {
-            set rectangleAdjustedAnimation [[my jget selectedAnimationArray] get $index]
+            set rectangleAdjustedAnimation [$selectedAnimationArray get $index]
             $rectangleAdjustedAnimation setWidth $rectWidth
             $rectangleAdjustedAnimation setHeight $rectHeight
             $rectangleAdjustedAnimation setOffsetX $offset
@@ -125,14 +129,14 @@ oo::define ::CommandCurrentSelectionForm {
         }
         set adjustedBorder 4
         if {[expr {[::J2MEUtil::isJ2ME] || [::J2MEUtil::isHTML]}]} {
-            set rectangleAdjustedAnimation [[my jget unSelectedAnimationArray] get $index]
+            set rectangleAdjustedAnimation [$unSelectedAnimationArray get $index]
             $rectangleAdjustedAnimation setWidth $rectWidth
             $rectangleAdjustedAnimation setHeight $rectHeight
             $rectangleAdjustedAnimation setOffsetX $offset
             $rectangleAdjustedAnimation setOffsetY $offset
             $rectangleAdjustedAnimation setBasicColorP $buttonColor
         } else {
-            set rectangleAdjustedAnimation [[my jget unSelectedAnimationArray] get $index]
+            set rectangleAdjustedAnimation [$unSelectedAnimationArray get $index]
             $rectangleAdjustedAnimation setWidth $rectWidth
             $rectangleAdjustedAnimation setHeight $rectHeight
             $rectangleAdjustedAnimation setOffsetX $offset

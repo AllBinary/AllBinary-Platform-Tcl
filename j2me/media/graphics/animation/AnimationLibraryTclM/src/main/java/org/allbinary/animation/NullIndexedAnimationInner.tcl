@@ -30,9 +30,7 @@ oo::define ::NullIndexedAnimationInner {
     }
     
     constructor {} {
-        my initDefaults_NullIndexedAnimationInner
         next [::IndexedAnimationBehavior new 1 250]
-        my initFields_NullIndexedAnimationInner
     }
     
 

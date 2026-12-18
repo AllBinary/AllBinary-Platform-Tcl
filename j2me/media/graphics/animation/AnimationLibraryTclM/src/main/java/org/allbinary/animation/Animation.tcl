@@ -23,12 +23,13 @@ oo::class create ::Animation {
 
 oo::define ::Animation {
     method initDefaults_Animation {} {
-        my jset basicSetColorUtil {}
-        my jset basicColor {}
-        my jset colorP 0
-        my jset changeBasicColorP {}
-        my jset changeColorP 0
-        my jset alphaP 0
+        my variable basicSetColorUtil basicColor colorP changeBasicColorP changeColorP alphaP
+        set basicSetColorUtil {}
+        set basicColor {}
+        set colorP 0
+        set changeBasicColorP {}
+        set changeColorP 0
+        set alphaP 0
     }
     method initFields_Animation {} {
         my jset basicSetColorUtil [::BasicColorSetUtil::getInstance]
@@ -91,8 +92,9 @@ oo::define ::Animation {
     
 
     method changeBasicColor {basicColor} {
+        my variable changeBasicColorP
         my jset changeBasicColorP $basicColor
-        my jset changeColorP [junbox [my jget changeBasicColorP] intValue]
+        my jset changeColorP [junbox $changeBasicColorP intValue]
     }
     
 

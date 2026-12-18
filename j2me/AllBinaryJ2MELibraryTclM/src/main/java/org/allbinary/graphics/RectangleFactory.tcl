@@ -29,9 +29,7 @@ oo::define ::RectangleFactory {
     }
 
     constructor {} {
-        my initDefaults_RectangleFactory
         next
-        my initFields_RectangleFactory
     }
 }
 jregisterclass {org.allbinary.graphics.RectangleFactory} ::RectangleFactory

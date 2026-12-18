@@ -11,120 +11,113 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.generic.order
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::OrderView}
 
-package views::generic::order::ValidationView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'views::generic::order::OrderView','org::allbinary::logic::control::validate::ValidationComponentInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::ValidationView]} {
+    oo::define ::ValidationView superclass ::OrderView
+} else {
+oo::class create ::ValidationView {
+    superclass ::OrderView
+}
 }
 
+oo::define ::ValidationView {
+    method initDefaults_ValidationView {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_ValidationView {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    constructor {transformInfoInterface} {
+        my initDefaults_ValidationView
+        next $transformInfoInterface
+        my initFields_ValidationView
+    }
+    
 
-sub new {
-    my ($class, $transformInfoInterface) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface);
-    _init_fields($self);
-        # super(...) made $self above
-    return $self;
-}
-
-
-sub isValid {
-    my ($self) = @_;
+    method isValid {} {
         try {
-            my $valid = 1;
-            if ($self->{order}->isIdValid() == 0) {
-                return 0;
+            set valid true
+            if {[expr {[[my jget order] isIdValid] == false}]} {
+                return false
             } else {
-                $self->{orderHistory} = 'org::allbinary::business::user::commerce::inventory::order::OrderHistoryFactory'->getInstance($self->{order}->getId());
-                if (!defined($self->{orderHistory}) || $self->{orderHistory}->isValid() == 0) {
-                    return 0;
+                my jset orderHistory [::OrderHistoryFactory::getInstance [[my jget order] getId]]
+                if {[expr {[expr {[my jget orderHistory] eq {}}] || [expr {[[my jget orderHistory] isValid] == false}]}]} {
+                    return false
                 }
-                my $orderItems = 'org::allbinary::data::tables::user::commerce::inventory::order::OrderItemsEntity'->new();
-                $self->{basketReview} = $orderItems->getBasketReview($self->{order}->getId());
-                if (!defined($self->{basketReview}) || $self->{basketReview}->isValid() == 0) {
-                    return 0;
+                set orderItems [::OrderItemsEntity new]
+                my jset basketReview [$orderItems getBasketReview [[my jget order] getId]]
+                if {[expr {[expr {[my jget basketReview] eq {}}] || [expr {[[my jget basketReview] isValid] == false}]}]} {
+                    return false
                 }
             }
-            return $valid;
-        } catch ($e) {
-            if ($views::generic::order::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::generic::order::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                $self->{logUtil}->put("Failed to validate form", $self, $self->{commonStrings}->{IS_VALID}, $e);
+            return $valid
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                [my jget logUtil] put "Failed to validate form" [self] [[my jget commonStrings] jget IS_VALID] $e
             }
-            return 0;
+            return false
         }
-}
+    }
+    
 
-
-sub validationInfo {
-    my ($self) = @_;
+    method validationInfo {} {
         try {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            if ($self->{order}->isIdValid() == 0) {
-                $stringBuffer->append($self->{order}->getIdValidationInfo());
+            set stringBuffer [::StringMaker new]
+            if {[expr {[[my jget order] isIdValid] == false}]} {
+                $stringBuffer append [[my jget order] getIdValidationInfo]
             } else {
-                $self->{orderHistory} = 'org::allbinary::business::user::commerce::inventory::order::OrderHistoryFactory'->getInstance($self->{order}->getId());
-                if (!defined($self->{orderHistory}) || $self->{orderHistory}->isValid() == 0) {
-                    $stringBuffer->append("Order History data error for: ");
-                    $stringBuffer->append($self->{order}->getId());
-                    $stringBuffer->append("<br />");
+                my jset orderHistory [::OrderHistoryFactory::getInstance [[my jget order] getId]]
+                if {[expr {[expr {[my jget orderHistory] eq {}}] || [expr {[[my jget orderHistory] isValid] == false}]}]} {
+                    $stringBuffer append "Order History data error for: "
+                    $stringBuffer append [[my jget order] getId]
+                    $stringBuffer append "<br />"
                 }
-                my $orderItems = 'org::allbinary::data::tables::user::commerce::inventory::order::OrderItemsEntity'->new();
-                $self->{basketReview} = $orderItems->getBasketReview($self->{order}->getId());
-                if (!defined($self->{basketReview})) {
-                    $stringBuffer->append("Order Items data error - does not exist for: ");
-                    $stringBuffer->append($self->{order}->getId());
-                    $stringBuffer->append("<br />");
-                } elsif ($self->{basketReview}->isValid() == 0) {
-                    $stringBuffer->append("Order Items data error - not valid for: ");
-                    $stringBuffer->append($self->{order}->getId());
-                    $stringBuffer->append("<br />");
+                set orderItems [::OrderItemsEntity new]
+                my jset basketReview [$orderItems getBasketReview [[my jget order] getId]]
+                if {[expr {[my jget basketReview] eq {}}]} {
+                    $stringBuffer append "Order Items data error - does not exist for: "
+                    $stringBuffer append [[my jget order] getId]
+                    $stringBuffer append "<br />"
+                } elseif {[expr {[[my jget basketReview] isValid] == false}]} {
+                    $stringBuffer append "Order Items data error - not valid for: "
+                    $stringBuffer append [[my jget order] getId]
+                    $stringBuffer append "<br />"
                 }
             }
-            return $stringBuffer->toString();
-        } catch ($e) {
-            if ($views::generic::order::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::generic::order::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                $self->{logUtil}->put("Failed to generate validation error info", $self, "validationInfo()", $e);
+            return [jstr $stringBuffer]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                [my jget logUtil] put "Failed to generate validation error info" [self] "validationInfo()" $e
             }
-            return "Error Validating Form";
+            return "Error Validating Form"
         }
+    }
+    
+
+    method toValidationInfoDoc {} {
+        return {}
+    }
+    
+
+    method toValidationInfoNode {document} {
+        return {}
+    }
+    
+
+    method getTransformInfoInterface {} {
+        return [my [jsupermethod [self class] getTransformInfoInterface]]
+    }
+}
+jregisterclass {views.generic.order.ValidationView} ::ValidationView {::ValidationComponentInterface}
+
+namespace eval ::ValidationView {
 }
 
-
-sub toValidationInfoDoc {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub toValidationInfoNode {
-    my ($self, $document) = @_;
-        return undef;
-}
-
-
-# throws Exception
-sub getTransformInfoInterface {
-    my ($self) = @_;
-        return $self->SUPER::getTransformInfoInterface();
-}
-
-use java::lang::Object ();
-use org::allbinary::business::user::commerce::inventory::order::OrderHistoryFactory ();
-use org::allbinary::data::tables::user::commerce::inventory::order::OrderItemsEntity ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::control::validate::ValidationComponentInterface ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use views::generic::order::OrderView ();
-
-1;
 

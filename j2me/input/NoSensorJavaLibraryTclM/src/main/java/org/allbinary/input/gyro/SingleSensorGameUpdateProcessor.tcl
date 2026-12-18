@@ -30,9 +30,7 @@ oo::define ::SingleSensorGameUpdateProcessor {
     }
 
     constructor {} {
-        my initDefaults_SingleSensorGameUpdateProcessor
         next
-        my initFields_SingleSensorGameUpdateProcessor
     }
     
     method process {args} {

@@ -11,40 +11,44 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.info.objectConfig.generator
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TransformInfoObjectConfigGenerator}
 
-package org::allbinary::logic::visual::transform::info::objectConfig::generator::BasicGenerator;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::visual::transform::info::objectConfig::generator::TransformInfoObjectConfigGenerator';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::BasicGenerator]} {
+    oo::define ::BasicGenerator superclass ::TransformInfoObjectConfigGenerator
+} else {
+oo::class create ::BasicGenerator {
+    superclass ::TransformInfoObjectConfigGenerator
+}
 }
 
+oo::define ::BasicGenerator {
+    method initDefaults_BasicGenerator {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_BasicGenerator {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_BasicGenerator
+        next
+        my initFields_BasicGenerator
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
-}
-
-
-sub process {
-    my ($self, $input) = @_;
-        if ($org::allbinary::logic::visual::transform::info::objectConfig::generator::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::info::objectConfig::generator::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("Processing", $self, $self->{commonStrings}->{PROCESS});
+    method process {input} {
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            [my jget logUtil] putF "Processing" [self] [[my jget commonStrings] jget PROCESS]
         }
-        return $input;
+        return $input
+    }
+}
+jregisterclass {org.allbinary.logic.visual.transform.info.objectConfig.generator.BasicGenerator} ::BasicGenerator
+
+namespace eval ::BasicGenerator {
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::visual::transform::info::objectConfig::generator::TransformInfoObjectConfigGenerator ();
-
-1;
 

@@ -30,9 +30,7 @@ oo::define ::ColorLessVectorAnimation {
     }
     
     constructor {currentPoints animationBehavior} {
-        my initDefaults_ColorLessVectorAnimation
         next $currentPoints [[::BasicColorFactory::getInstance] jget WHITE] $animationBehavior
-        my initFields_ColorLessVectorAnimation
     }
     
 

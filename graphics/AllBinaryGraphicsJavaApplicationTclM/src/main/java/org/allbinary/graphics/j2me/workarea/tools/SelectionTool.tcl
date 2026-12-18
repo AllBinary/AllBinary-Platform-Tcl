@@ -11,296 +11,272 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.graphics.j2me.workarea.tools
 
-package org::allbinary::graphics::j2me::workarea::tools::SelectionTool;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use POSIX ();
-use List::Util ();
-use parent -norequire,'java::lang::Object','org::allbinary::graphics::j2me::workarea::tools::GraphicItemInterface';
-
-our $NAME = "Selection Tool";
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{canvasJPanel} = undef;
-    $self->{active} = 1;
-    $self->{controlIdDown} = 0;
-    $self->{rectColor} = 'org::allbinary::graphics::j2me::workarea::tools::Color'->new(int('org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{RED}));
-    $self->{startPoint} = 'org::allbinary::graphics::PointFactory'->getInstance()->{ZERO_ZERO};
-    $self->{endPoint} = $self->{startPoint};
+if {[info object isa class ::SelectionTool]} {
+    oo::define ::SelectionTool superclass ::JObject
+} else {
+oo::class create ::SelectionTool {
+    superclass ::JObject
+}
 }
 
+oo::define ::SelectionTool {
+    method initDefaults_SelectionTool {} {
+        my variable logUtil commonStrings canvasJPanel active controlIdDown rectColor startPoint endPoint
+        set logUtil {}
+        set commonStrings {}
+        set canvasJPanel {}
+        set active false
+        set controlIdDown false
+        set rectColor {}
+        set startPoint {}
+        set endPoint {}
+    }
+    method initFields_SelectionTool {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        
+        my jset active true
+        
+        my jset rectColor [::Color new [junbox [[::BasicColorFactory::getInstance] jget RED] intValue]]
+        my jset startPoint [[::PointFactory::getInstance] jget ZERO_ZERO]
+        my jset endPoint [my jget startPoint]
+        return
+    }
+    
+    constructor {canvasJPanel} {
+        my initDefaults_SelectionTool
+        next
+        my initFields_SelectionTool
+        my jset canvasJPanel $canvasJPanel
+    }
+    
 
-sub new {
-    my ($class, $canvasJPanel) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{canvasJPanel} = $canvasJPanel;
-    return $self;
-}
+    method setColor {color} {
+    }
+    
 
+    method getTreeNode {} {
+        return {}
+    }
+    
 
-sub setColor {
-    my ($self, $color) = @_;
-}
+    method getPointsInterface {} {
+        return {}
+    }
+    
 
+    method setPointsInterface {points} {
+    }
+    
 
-sub getTreeNode {
-    my ($self) = @_;
-        return undef;
-}
+    method isValid {} {
+        return true
+    }
+    
 
+    method isActive {} {
+        return [my jget active]
+    }
+    
 
-sub getPointsInterface {
-    my ($self) = @_;
-        return undef;
-}
+    method deactivate {} {
+    }
+    
 
+    method activate {} {
+    }
+    
 
-sub setPointsInterface {
-    my ($self, $points) = @_;
-}
+    method setFulcrumPoint {point} {
+    }
+    
 
+    method translate {x y} {
+    }
+    
 
-sub isValid {
-    my ($self) = @_;
-        return 1;
-}
+    method setRotate {theta} {
+    }
+    
 
+    method addRotate {theta} {
+    }
+    
 
-sub isActive {
-    my ($self) = @_;
-        return $self->{active};
-}
+    method setAngle {angle} {
+    }
+    
 
+    method addAngle {angle} {
+    }
+    
 
-sub deactivate {
-    my ($self) = @_;
-}
+    method getAngle {} {
+        return 0.0
+    }
+    
 
-
-sub activate {
-    my ($self) = @_;
-}
-
-
-sub setFulcrumPoint {
-    my ($self, $point) = @_;
-}
-
-
-# throws Exception
-sub translate {
-    my ($self, $x, $y) = @_;
-}
-
-
-sub setRotate {
-    my ($self, $theta) = @_;
-}
-
-
-sub addRotate {
-    my ($self, $theta) = @_;
-}
-
-
-sub setAngle {
-    my ($self, $angle) = @_;
-}
-
-
-sub addAngle {
-    my ($self, $angle) = @_;
-}
-
-
-sub getAngle {
-    my ($self) = @_;
-        return 0.0;
-}
-
-
-sub makeSelection {
-    my ($self) = @_;
-        my $xRect = $self->getXRect();
-        my $xRect2 = abs($self->{endPoint}->getX() - $self->{startPoint}->getX()) + $xRect;
-        my $yRect = $self->getYRect();
-        my $yRect2 = abs($self->{endPoint}->getY() - $self->{startPoint}->getY()) + $yRect;
-        my $hashMap = $self->{canvasJPanel}->getGraphicItemHashMap();
-        my $graphicItemArray = $hashMap->keySet()->toArray();
-        my $size = scalar(@{$graphicItemArray});
-        for (my $index = 0; $index < $size; $index++) {
-            my $item = $hashMap->get($graphicItemArray->[$index]);
-            if ($item->getName() eq 'org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem'->getStaticName()) {
-                if ('org::allbinary::math::RectangleCollisionPointUtil'->allPointsInsideCell($xRect, $yRect, $xRect2, $yRect2, $item->getPointsInterface()->getPoints(), $self->{canvasJPanel}->getXPixelsPerWorkAreaPixel(), $self->{canvasJPanel}->getYPixelsPerWorkAreaPixel())) {
-                    $item->setColor($org::allbinary::graphics::j2me::workarea::tools::Color::YELLOW);
-                    $item->activate();
-                } elsif (!$self->{controlIdDown}) {
-                    $item->setColor($org::allbinary::graphics::j2me::workarea::tools::Color::WHITE);
-                    $item->deactivate();
+    method makeSelection {} {
+        my variable canvasJPanel startPoint endPoint
+        set xRect [my getXRect]
+        set xRect2 [expr {[expr {abs([jint [expr {[$endPoint getX] - [$startPoint getX]}]])}] + $xRect}]
+        set yRect [my getYRect]
+        set yRect2 [expr {[expr {abs([jint [expr {[$endPoint getY] - [$startPoint getY]}]])}] + $yRect}]
+        set hashMap [$canvasJPanel getGraphicItemHashMap]
+        set graphicItemArray [[$hashMap keySet] toArray]
+        set size [$graphicItemArray length]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set item [$hashMap get [$graphicItemArray get $index]]
+            if {[expr {[$item getName] eq [::LinesGraphicItem::getStaticName]}]} {
+                if {[::RectangleCollisionPointUtil::allPointsInsideCell $xRect $yRect $xRect2 $yRect2 [[$item getPointsInterface] getPoints] [$canvasJPanel getXPixelsPerWorkAreaPixel] [$canvasJPanel getYPixelsPerWorkAreaPixel]]} {
+                    $item setColor [::Color::staticGet_YELLOW]
+                    $item activate
+                } elseif {[expr {![my jget controlIdDown]}]} {
+                    $item setColor [::Color::staticGet_WHITE]
+                    $item deactivate
                 }
             }
         }
-}
+    }
+    
 
-
-sub getXRect {
-    my ($self) = @_;
-        my $xDiff = $self->{endPoint}->getX() - $self->{startPoint}->getX();
-        my $xRect = $self->{startPoint}->getX();
-        if ($xDiff < 0) {
-            $xRect = $self->{endPoint}->getX();
+    method getXRect {} {
+        my variable startPoint endPoint
+        set xDiff [jint [expr {[$endPoint getX] - [$startPoint getX]}]]
+        set xRect [$startPoint getX]
+        if {[expr {$xDiff < 0}]} {
+            set xRect [$endPoint getX]
         }
-        return $xRect;
-}
+        return $xRect
+    }
+    
 
-
-sub getYRect {
-    my ($self) = @_;
-        my $yDiff = $self->{endPoint}->getY() - $self->{startPoint}->getY();
-        my $yRect = $self->{startPoint}->getY();
-        if ($yDiff < 0) {
-            $yRect = $self->{endPoint}->getY();
+    method getYRect {} {
+        my variable startPoint endPoint
+        set yDiff [jint [expr {[$endPoint getY] - [$startPoint getY]}]]
+        set yRect [$startPoint getY]
+        if {[expr {$yDiff < 0}]} {
+            set yRect [$endPoint getY]
         }
-        return $yRect;
-}
+        return $yRect
+    }
+    
 
+    method paint {g canvasAngle dimension x y} {
+        my variable startPoint endPoint
+        $g setColor [my jget rectColor]
+        set xRect [my getXRect]
+        set width [expr {abs([jint [expr {[$endPoint getX] - [$startPoint getX]}]])}]
+        set yRect [my getYRect]
+        set height [expr {abs([jint [expr {[$endPoint getY] - [$startPoint getY]}]])}]
+        $g drawRect $xRect $yRect $width $height
+    }
+    
 
-sub paint {
-    my ($self, $g, $canvasAngle, $dimension, $x, $y) = @_;
-        $g->setColor($self->{rectColor});
-        my $xRect = $self->getXRect();
-        my $width = abs($self->{endPoint}->getX() - $self->{startPoint}->getX());
-        my $yRect = $self->getYRect();
-        my $height = abs($self->{endPoint}->getY() - $self->{startPoint}->getY());
-        $g->drawRect($xRect, $yRect, $width, $height);
-}
+    method toDom {canvasDom} {
+        return {}
+    }
+    
 
+    method removePoint {} {
+        return {}
+    }
+    
 
-# throws Exception
-sub toDom {
-    my ($self, $canvasDom) = @_;
-        return undef;
-}
+    method addPoint {point} {
+    }
+    
 
+    method getName {} {
+        return [::SelectionTool::staticGet_NAME]
+    }
+    
+    
 
-sub removePoint {
-    my ($self) = @_;
-        return undef;
-}
+    method mouseClicked {mouseEvent xPixelsPerCell yPixelsPerCell} {
+    }
+    
 
+    method mouseMoved {mouseEvent xPixelsPerCell yPixelsPerCell} {
+    }
+    
 
-sub addPoint {
-    my ($self, $point) = @_;
-}
+    method mouseEntered {mouseEvent} {
+    }
+    
 
+    method mouseExited {mouseEvent} {
+    }
+    
 
-sub getName {
-    my ($self) = @_;
-        return $org::allbinary::graphics::j2me::workarea::tools::SelectionTool::NAME;
-}
+    method mousePressed {mouseEvent xPixelsPerCell yPixelsPerCell} {
+        my variable startPoint
+        [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[::MouseStrings::getInstance] jget MOUSE_PRESSED]
+        my jset startPoint [[::PointFactory::getInstance] createXY [$mouseEvent getX] [$mouseEvent getY]]
+        my jset endPoint $startPoint
+    }
+    
 
+    method mouseReleased {mouseEvent xPixelsPerCell yPixelsPerCell} {
+        [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[::MouseStrings::getInstance] jget MOUSE_RELEASED]
+        my jset endPoint [[::PointFactory::getInstance] createXY [$mouseEvent getX] [$mouseEvent getY]]
+        my jset active false
+        my makeSelection
+    }
+    
 
-sub getStaticName {
-    my ($class) = @_;
-        return $org::allbinary::graphics::j2me::workarea::tools::SelectionTool::NAME;
-}
+    method mouseDragged {mouseEvent xPixelsPerCell yPixelsPerCell} {
+        my jset endPoint [[::PointFactory::getInstance] createXY [$mouseEvent getX] [$mouseEvent getY]]
+    }
+    
 
-
-sub mouseClicked {
-    my ($self, $mouseEvent, $xPixelsPerCell, $yPixelsPerCell) = @_;
-}
-
-
-sub mouseMoved {
-    my ($self, $mouseEvent, $xPixelsPerCell, $yPixelsPerCell) = @_;
-}
-
-
-sub mouseEntered {
-    my ($self, $mouseEvent) = @_;
-}
-
-
-sub mouseExited {
-    my ($self, $mouseEvent) = @_;
-}
-
-
-sub mousePressed {
-    my ($self, $mouseEvent, $xPixelsPerCell, $yPixelsPerCell) = @_;
-        $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, 'org::allbinary::graphics::j2me::workarea::tools::MouseStrings'->getInstance()->{MOUSE_PRESSED});
-        $self->{startPoint} = 'org::allbinary::graphics::PointFactory'->getInstance()->createXY($mouseEvent->getX(), $mouseEvent->getY());
-        $self->{endPoint} = $self->{startPoint};
-}
-
-
-sub mouseReleased {
-    my ($self, $mouseEvent, $xPixelsPerCell, $yPixelsPerCell) = @_;
-        $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, 'org::allbinary::graphics::j2me::workarea::tools::MouseStrings'->getInstance()->{MOUSE_RELEASED});
-        $self->{endPoint} = 'org::allbinary::graphics::PointFactory'->getInstance()->createXY($mouseEvent->getX(), $mouseEvent->getY());
-        $self->{active} = 0;
-        $self->makeSelection();
-}
-
-
-sub mouseDragged {
-    my ($self, $mouseEvent, $xPixelsPerCell, $yPixelsPerCell) = @_;
-        $self->{endPoint} = 'org::allbinary::graphics::PointFactory'->getInstance()->createXY($mouseEvent->getX(), $mouseEvent->getY());
-}
-
-
-sub keyPressed {
-    my ($self, $keyEvent) = @_;
-        if ($keyEvent->getKeyCode() == $keyEvent->{VK_CONTROL}) {
-            $self->{controlIdDown} = 1;
+    method keyPressed {keyEvent} {
+        if {[expr {[$keyEvent getKeyCode] == [$keyEvent jget VK_CONTROL]}]} {
+            my jset controlIdDown true
         }
-}
+    }
+    
 
-
-sub keyReleased {
-    my ($self, $keyEvent) = @_;
-        if ($keyEvent->getKeyCode() == $keyEvent->{VK_CONTROL}) {
-            $self->{controlIdDown} = 0;
+    method keyReleased {keyEvent} {
+        if {[expr {[$keyEvent getKeyCode] == [$keyEvent jget VK_CONTROL]}]} {
+            my jset controlIdDown false
         }
+    }
+    
+
+    method keyTyped {keyEvent} {
+    }
+    
+
+    method duplicate {} {
+        return {}
+    }
+}
+jregisterclass {org.allbinary.graphics.j2me.workarea.tools.SelectionTool} ::SelectionTool {::GraphicItemInterface}
+
+namespace eval ::SelectionTool {
+    variable NAMEValue {}
+    variable NAMESet 0
+    proc staticGet_NAME {} {
+        variable NAMEValue
+        variable NAMESet
+        if {!$NAMESet} {
+            set NAMESet 1
+            set NAMEValue "Selection Tool"
+        }
+        return $NAMEValue
+    }
+    proc staticSet_NAME {value} {
+        variable NAMEValue
+        variable NAMESet
+        set NAMESet 1
+        set NAMEValue $value
+    }
+    proc getStaticName {} {
+        return [::SelectionTool::staticGet_NAME]
+    }
 }
 
-
-sub keyTyped {
-    my ($self, $keyEvent) = @_;
-}
-
-
-# throws Exception
-sub duplicate {
-    my ($self) = @_;
-        return undef;
-}
-
-use java::lang::Object ();
-# use java::awt ();
-use java::util::HashMap ();
-# use javax::swing::tree::MutableTreeNode ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::graphics::PointFactory ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::graphics::j2me::workarea::canvas::CanvasDom ();
-use org::allbinary::graphics::j2me::workarea::canvas::CanvasJPanel ();
-use org::allbinary::graphics::j2me::workarea::canvas::IntegerDimension ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::math::RectangleCollisionPointUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::w3c::dom::Node ();
-use org::allbinary::graphics::j2me::workarea::tools::GraphicItemInterface ();
-use org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem ();
-use org::allbinary::graphics::j2me::workarea::tools::Color ();
-use org::allbinary::graphics::j2me::workarea::tools::MouseStrings ();
-
-1;
 

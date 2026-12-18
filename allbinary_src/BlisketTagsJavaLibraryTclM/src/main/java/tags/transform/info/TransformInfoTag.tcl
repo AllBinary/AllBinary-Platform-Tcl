@@ -11,170 +11,183 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package tags.transform.info
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ModifyTag}
 
-package tags::transform::info::TransformInfoTag;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'tags::ModifyTag';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{name} = undef;
-    $self->{storeName} = undef;
-    $self->{objectFile} = undef;
-    $self->{anyType} = undef;
-    $self->{objectConfigFile} = undef;
-    $self->{objectConfig} = undef;
-    $self->{templateFile} = undef;
-    $self->{template} = undef;
-    $self->{dataFile} = undef;
-    $self->{data} = undef;
-    $self->{type} = undef;
+if {[info object isa class ::TransformInfoTag]} {
+    oo::define ::TransformInfoTag superclass ::ModifyTag
+} else {
+oo::class create ::TransformInfoTag {
+    superclass ::ModifyTag
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new0(@arguments) if scalar(@arguments) == 0;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of TransformInfoTag takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new0 {
-    my ($class) = @_;
-    my $self = $class->SUPER::new('taghelpers::transform::info::TransformInfoRequestHelperFactory'->new());
-    _init_fields($self);
-        # super(...) made $self above
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $tagHelperFactoryInterface) = @_;
-    my $self = $class->SUPER::new($tagHelperFactoryInterface);
-    _init_fields($self);
-        # super(...) made $self above
-    return $self;
-}
-
-
-sub setName {
-    my ($self, $value) = @_;
-        $self->{name} = $value;
-        $self->getPropertiesHashMap()->put('org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance()->{NAME}, $self->{name});
-}
-
-
-sub setStoreName {
-    my ($self, $value) = @_;
-        $self->{storeName} = $value;
-        $self->getPropertiesHashMap()->put('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}, $self->{storeName});
-}
-
-
-sub setObjectFile {
-    my ($self, $value) = @_;
-        $self->{objectFile} = $value;
-        $self->getPropertiesHashMap()->put('org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance()->{OBJECTFILENAME}, $self->{objectFile});
-}
-
-
-sub setObject {
-    my ($self, $value) = @_;
-        $self->{anyType} = $value;
-        $self->getPropertiesHashMap()->put('org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance()->{OBJECT}, $self->{anyType});
-}
-
-
-sub setTemplateFile {
-    my ($self, $value) = @_;
-        $self->{templateFile} = $value;
-        $self->getPropertiesHashMap()->put('org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance()->{TEMPLATEFILENAME}, $self->{templateFile});
-}
-
-
-sub setTemplate {
-    my ($self, $value) = @_;
-        $self->{template} = $value;
-        $self->getPropertiesHashMap()->put('org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance()->{TEMPLATE}, $self->{template});
-}
-
-
-sub setDataFile {
-    my ($self, $value) = @_;
-        $self->{dataFile} = $value;
-        $self->getPropertiesHashMap()->put('org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance()->{DATAFILENAME}, $self->{dataFile});
-}
-
-
-sub setData {
-    my ($self, $value) = @_;
-        $self->{data} = $value;
-        $self->getPropertiesHashMap()->put('org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance()->{DATA}, $self->{data});
-}
-
-
-sub setObjectConfigFile {
-    my ($self, $value) = @_;
-        $self->{objectConfigFile} = $value;
-        $self->getPropertiesHashMap()->put('org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance()->{OBJECTCONFIGFILENAME}, $self->{objectConfigFile});
-}
-
-
-sub setObjectConfig {
-    my ($self, $value) = @_;
-        $self->{objectConfig} = $value;
-        $self->getPropertiesHashMap()->put('org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance()->{OBJECTCONFIG}, $self->{objectConfig});
-}
-
-
-sub setType {
-    my ($self, $value) = @_;
-        $self->{type} = $value;
-        $self->getPropertiesHashMap()->put('org::allbinary::logic::io::OutputTypeData'->getInstance()->{NAME}, $self->{type});
-        if ($tags::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($tags::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{JSPTAG})) {
-            $self->{logUtil}->putF("TransformInfoTag type set: " . $self->{type}, $self, "setType");
+oo::define ::TransformInfoTag {
+    method initDefaults_TransformInfoTag {} {
+        my variable logUtil name storeName objectFile anyType objectConfigFile objectConfig templateFile template dataFile data type
+        set logUtil {}
+        set name {}
+        set storeName {}
+        set objectFile {}
+        set anyType {}
+        set objectConfigFile {}
+        set objectConfig {}
+        set templateFile {}
+        set template {}
+        set dataFile {}
+        set data {}
+        set type {}
+    }
+    method initFields_TransformInfoTag {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_TransformInfoTag
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 0} {
+                lappend jctorCalls [list jctor_TransformInfoTag_1 {*}$jctorArgs]
+                next [::TransformInfoRequestHelperFactory new]
+                my initFields_TransformInfoTag
+                break
+            }
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs tagHelperFactoryInterface
+                lappend jctorCalls [list jctor_TransformInfoTag_2 {*}$jctorArgs]
+                next $tagHelperFactoryInterface
+                my initFields_TransformInfoTag
+                break
+            }
+            ::error "No matching TransformInfoTag constructor for [llength $jctorArgs] arguments"
         }
-}
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_TransformInfoTag_1 {} {
+        
+    }
+    
+    method jctor_TransformInfoTag_2 {tagHelperFactoryInterface} {
+        
+    }
+    
 
+    method setName {value} {
+        my variable name
+        my jset name $value
+        [my getPropertiesHashMap] put [[::TransformInfoData::getInstance] jget NAME] $name
+    }
+    
 
-sub getName {
-    my ($self) = @_;
-        return $self->{name};
-}
+    method setStoreName {value} {
+        my variable storeName
+        my jset storeName $value
+        [my getPropertiesHashMap] put [[::StoreFrontData::getInstance] jget NAME] $storeName
+    }
+    
 
+    method setObjectFile {value} {
+        my variable objectFile
+        my jset objectFile $value
+        [my getPropertiesHashMap] put [[::TransformInfoData::getInstance] jget OBJECTFILENAME] $objectFile
+    }
+    
 
-sub getObjectFile {
-    my ($self) = @_;
-        return $self->{objectFile};
-}
+    method setObject {value} {
+        my variable anyType
+        my jset anyType $value
+        [my getPropertiesHashMap] put [[::TransformInfoData::getInstance] jget OBJECT] $anyType
+    }
+    
 
+    method setTemplateFile {value} {
+        my variable templateFile
+        my jset templateFile $value
+        [my getPropertiesHashMap] put [[::TransformInfoData::getInstance] jget TEMPLATEFILENAME] $templateFile
+    }
+    
 
-# throws JspTagException
-sub doStartTag {
-    my ($self) = @_;
+    method setTemplate {value} {
+        my variable template
+        my jset template $value
+        [my getPropertiesHashMap] put [[::TransformInfoData::getInstance] jget TEMPLATE] $template
+    }
+    
+
+    method setDataFile {value} {
+        my variable dataFile
+        my jset dataFile $value
+        [my getPropertiesHashMap] put [[::TransformInfoData::getInstance] jget DATAFILENAME] $dataFile
+    }
+    
+
+    method setData {value} {
+        my variable data
+        my jset data $value
+        [my getPropertiesHashMap] put [[::TransformInfoData::getInstance] jget DATA] $data
+    }
+    
+
+    method setObjectConfigFile {value} {
+        my variable objectConfigFile
+        my jset objectConfigFile $value
+        [my getPropertiesHashMap] put [[::TransformInfoData::getInstance] jget OBJECTCONFIGFILENAME] $objectConfigFile
+    }
+    
+
+    method setObjectConfig {value} {
+        my variable objectConfig
+        my jset objectConfig $value
+        [my getPropertiesHashMap] put [[::TransformInfoData::getInstance] jget OBJECTCONFIG] $objectConfig
+    }
+    
+
+    method setType {value} {
+        my variable type
+        my jset type $value
+        [my getPropertiesHashMap] put [[::OutputTypeData::getInstance] jget NAME] $type
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget JSPTAG]]} {
+            [my jget logUtil] putF [string cat "TransformInfoTag type set: " $type] [self] "setType"
+        }
+    }
+    
+
+    method getName {} {
+        return [my jget name]
+    }
+    
+
+    method getObjectFile {} {
+        return [my jget objectFile]
+    }
+    
+
+    method doStartTag {} {
         try {
-            return $self->SUPER::doStartTag();
-        } catch ($e) {
-            'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagRedirect($self->{pageContext}, $e);
-            return $self->{SKIP_BODY};
+            return [my [jsupermethod [self class] doStartTag]]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::AbResponseHandler::sendJspTagRedirect [my jget pageContext] $e
+            return [::ModifyTag::staticGet_SKIP_BODY]
         }
+    }
+}
+jregisterclass {tags.transform.info.TransformInfoTag} ::TransformInfoTag
+
+namespace eval ::TransformInfoTag {
 }
 
-use java::lang::Object ();
-# use javax::servlet::jsp::JspTagException ();
-use admin::taghelpers::TagHelperFactoryInterface ();
-use org::allbinary::business::context::modules::storefront::StoreFrontData ();
-use org::allbinary::logic::communication::http::request::AbResponseHandler ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::OutputTypeData ();
-use org::allbinary::logic::visual::transform::info::TransformInfoData ();
-use taghelpers::transform::info::TransformInfoRequestHelperFactory ();
-use tags::ModifyTag ();
-
-1;
 

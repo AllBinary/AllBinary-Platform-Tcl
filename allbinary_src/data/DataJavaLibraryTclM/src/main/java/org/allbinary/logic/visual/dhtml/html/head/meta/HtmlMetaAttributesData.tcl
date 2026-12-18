@@ -11,38 +11,58 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.dhtml.html.head.meta
 
-package org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributesData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributesData'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{NAME_VALUE} = "name";
-    $self->{HTTP_EQUIV_VALUE} = "http-equiv";
+if {[info object isa class ::HtmlMetaAttributesData]} {
+    oo::define ::HtmlMetaAttributesData superclass ::JObject
+} else {
+oo::class create ::HtmlMetaAttributesData {
+    superclass ::JObject
+}
 }
 
+oo::define ::HtmlMetaAttributesData {
+    method initDefaults_HtmlMetaAttributesData {} {
+        my variable NAME_VALUE HTTP_EQUIV_VALUE
+        set NAME_VALUE {}
+        set HTTP_EQUIV_VALUE {}
+    }
+    method initFields_HtmlMetaAttributesData {} {
+        my jset NAME_VALUE "name"
+        my jset HTTP_EQUIV_VALUE "http-equiv"
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_HtmlMetaAttributesData
+        next
+        my initFields_HtmlMetaAttributesData
+    }
+}
+jregisterclass {org.allbinary.logic.visual.dhtml.html.head.meta.HtmlMetaAttributesData} ::HtmlMetaAttributesData
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributesData::instance;
+namespace eval ::HtmlMetaAttributesData {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::HtmlMetaAttributesData new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::HtmlMetaAttributesData::staticGet_instance]
+    }
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-
-1;
 

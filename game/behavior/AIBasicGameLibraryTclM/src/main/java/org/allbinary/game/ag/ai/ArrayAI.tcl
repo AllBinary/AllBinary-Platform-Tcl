@@ -24,7 +24,8 @@ oo::class create ::ArrayAI {
 
 oo::define ::ArrayAI {
     method initDefaults_ArrayAI {} {
-        my jset artificialIntelligenceInterfaceArray {}
+        my variable artificialIntelligenceInterfaceArray
+        set artificialIntelligenceInterfaceArray {}
     }
     method initFields_ArrayAI {} {
         
@@ -34,15 +35,15 @@ oo::define ::ArrayAI {
     constructor {artificialIntelligenceInterface ownerLayerInterface gameInput} {
         my initDefaults_ArrayAI
         next $ownerLayerInterface $gameInput
-        my initFields_ArrayAI
         my jset artificialIntelligenceInterfaceArray $artificialIntelligenceInterface
     }
     
 
     method processAI {allBinaryLayerManager} {
-        set size [[my jget artificialIntelligenceInterfaceArray] length]
+        my variable artificialIntelligenceInterfaceArray
+        set size [$artificialIntelligenceInterfaceArray length]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-            [[my jget artificialIntelligenceInterfaceArray] get $index] processAI $allBinaryLayerManager
+            [$artificialIntelligenceInterfaceArray get $index] processAI $allBinaryLayerManager
         }
     }
     

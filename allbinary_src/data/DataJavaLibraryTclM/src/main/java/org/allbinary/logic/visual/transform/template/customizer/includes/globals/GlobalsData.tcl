@@ -11,24 +11,47 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.template.customizer.includes.globals
 
-package org::allbinary::logic::visual::transform::template::customizer::includes::globals::GlobalsData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $NAME = "GLOBALS_NAME";
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::GlobalsData]} {
+    oo::define ::GlobalsData superclass ::JObject
+} else {
+oo::class create ::GlobalsData {
+    superclass ::JObject
+}
 }
 
-use java::lang::Object ();
+oo::define ::GlobalsData {
+    method initDefaults_GlobalsData {} {
+    }
+    method initFields_GlobalsData {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+}
+jregisterclass {org.allbinary.logic.visual.transform.template.customizer.includes.globals.GlobalsData} ::GlobalsData
 
-1;
+namespace eval ::GlobalsData {
+    variable NAMEValue {}
+    variable NAMESet 0
+    proc staticGet_NAME {} {
+        variable NAMEValue
+        variable NAMESet
+        if {!$NAMESet} {
+            set NAMESet 1
+            set NAMEValue "GLOBALS_NAME"
+        }
+        return $NAMEValue
+    }
+    proc staticSet_NAME {value} {
+        variable NAMEValue
+        variable NAMESet
+        set NAMESet 1
+        set NAMEValue $value
+    }
+}
+
 

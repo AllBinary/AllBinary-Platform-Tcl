@@ -23,12 +23,13 @@ oo::class create ::ImageScaleUtil {
 
 oo::define ::ImageScaleUtil {
     method initDefaults_ImageScaleUtil {} {
-        my jset logUtil {}
-        my jset commonStrings {}
-        my jset imageCopyUtil {}
-        my jset gameFeatureFactory {}
-        my jset features {}
-        my jset NO_COPY {}
+        my variable logUtil commonStrings imageCopyUtil gameFeatureFactory features NO_COPY
+        set logUtil {}
+        set commonStrings {}
+        set imageCopyUtil {}
+        set gameFeatureFactory {}
+        set features {}
+        set NO_COPY {}
     }
     method initFields_ImageScaleUtil {} {
         my jset logUtil [::LogUtil::getInstance]

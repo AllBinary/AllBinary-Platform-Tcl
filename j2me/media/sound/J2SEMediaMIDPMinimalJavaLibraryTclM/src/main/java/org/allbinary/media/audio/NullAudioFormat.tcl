@@ -29,9 +29,7 @@ oo::define ::NullAudioFormat {
     }
 
     constructor {} {
-        my initDefaults_NullAudioFormat
         next
-        my initFields_NullAudioFormat
     }
 }
 jregisterclass {org.allbinary.media.audio.NullAudioFormat} ::NullAudioFormat

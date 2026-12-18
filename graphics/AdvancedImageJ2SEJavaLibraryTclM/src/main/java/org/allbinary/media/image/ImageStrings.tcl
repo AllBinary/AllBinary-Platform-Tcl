@@ -11,37 +11,58 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.media.image
 
-package org::allbinary::media::image::ImageStrings;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::image::ImageStrings'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{PNG} = "PNG";
-    $self->{PNG_EXTENSION} = ".png";
+if {[info object isa class ::ImageStrings]} {
+    oo::define ::ImageStrings superclass ::JObject
+} else {
+oo::class create ::ImageStrings {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+oo::define ::ImageStrings {
+    method initDefaults_ImageStrings {} {
+        my variable PNG PNG_EXTENSION
+        set PNG {}
+        set PNG_EXTENSION {}
+    }
+    method initFields_ImageStrings {} {
+        my jset PNG "PNG"
+        my jset PNG_EXTENSION ".png"
+        return
+    }
+
+    constructor {} {
+        my initDefaults_ImageStrings
+        next
+        my initFields_ImageStrings
+    }
+    
+}
+jregisterclass {org.allbinary.media.image.ImageStrings} ::ImageStrings
+
+namespace eval ::ImageStrings {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::ImageStrings new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::ImageStrings::staticGet_instance]
+    }
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::media::image::ImageStrings::instance;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-
-1;
 

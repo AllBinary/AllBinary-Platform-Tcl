@@ -29,9 +29,7 @@ oo::define ::MotionRecognizer {
     }
 
     constructor {} {
-        my initDefaults_MotionRecognizer
         next
-        my initFields_MotionRecognizer
     }
     
 

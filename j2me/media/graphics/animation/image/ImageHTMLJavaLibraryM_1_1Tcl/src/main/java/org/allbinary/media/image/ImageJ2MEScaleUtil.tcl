@@ -11,74 +11,83 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image
 
-package org::allbinary::media::image::ImageJ2MEScaleUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::image::ImageJ2MEScaleUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::ImageJ2MEScaleUtil]} {
+    oo::define ::ImageJ2MEScaleUtil superclass ::JObject
+} else {
+oo::class create ::ImageJ2MEScaleUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::ImageJ2MEScaleUtil {
+    method initDefaults_ImageJ2MEScaleUtil {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_ImageJ2MEScaleUtil {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_ImageJ2MEScaleUtil
+        next
+        my initFields_ImageJ2MEScaleUtil
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::media::image::ImageJ2MEScaleUtil::instance;
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-# throws Exception
-sub scaleArray {
-    my ($self, $images, $width, $height) = @_;
-        my $scaledImages = [(undef) x (scalar(@{$images}))];
-        for (my $index = scalar(@{$images}); --$index >= 0; ) {
-            $scaledImages->[$index] = $self->scale($images->[$index], $width, $height);
+    method scaleArray {images width height} {
+        set scaledImages [jarray [$images length] {} {ClassOrInterfaceType}]
+        for {set index [$images length]} {[expr {[jpreincr index -1] >= 0}]} {} {
+            $scaledImages set $index [my scale [$images get $index] $width $height]
         }
-        return $scaledImages;
-}
+        return $scaledImages
+    }
+    
 
-
-# throws Exception
-sub scale {
-    my ($self, $image, $width, $height) = @_;
-        my $originalPlayNImage = undef;
-        if ($image->isMutable()) {
-            my $originalHTMLImage = $image;
-            $originalPlayNImage = $originalHTMLImage->getImage();
+    method scale {image width height} {
+        set originalPlayNImage {}
+        if {[$image isMutable]} {
+            set originalHTMLImage $image
+            set originalPlayNImage [$originalHTMLImage getImage]
         } else {
-            my $originalHTMLImage = $image;
-            $originalPlayNImage = $originalHTMLImage->getImage();
+            set originalHTMLImage $image
+            set originalPlayNImage [$originalHTMLImage getImage]
         }
-        my $scaledImage = 'javax::microedition::lcdui::Image'->createImage($width, $height);
-        my $htmlImage = $scaledImage;
-        my $canvasImage = $htmlImage->getImage();
-        my $canvasSurface = $htmlImage->getCanvasSurface($canvasImage);
-        $canvasSurface->drawImage($originalPlayNImage, 0, 0, $scaledImage->getWidth(), $scaledImage->getHeight(), 0, 0, $image->getWidth(), $image->getHeight());
-        return $scaledImage;
+        set scaledImage [::Image::createImage $width $height]
+        set htmlImage $scaledImage
+        set canvasImage [$htmlImage getImage]
+        set canvasSurface [$htmlImage getCanvasSurface $canvasImage]
+        $canvasSurface drawImage $originalPlayNImage 0 0 [$scaledImage getWidth] [$scaledImage getHeight] 0 0 [$image getWidth] [$image getHeight]
+        return $scaledImage
+    }
+}
+jregisterclass {org.allbinary.media.image.ImageJ2MEScaleUtil} ::ImageJ2MEScaleUtil
+
+namespace eval ::ImageJ2MEScaleUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::ImageJ2MEScaleUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::ImageJ2MEScaleUtil::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::microemu::device::playn::PlaynImmutableImage ();
-use org::microemu::device::playn::PlaynMutableImage ();
-use playn::core::CanvasImage ();
-use playn::core::CanvasSurface ();
-
-1;
 

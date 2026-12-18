@@ -11,167 +11,189 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.generic.configuration.profile
 
-package org::allbinary::input::automation::module::generic::configuration::profile::GenericProfiles;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::data::tree::dom::DomNodeInterface','org::allbinary::data::tree::dom::document::mapping::DomDocumentMappingInterface';
-
-our $DEFAULT_PROFILES_PATH = "./modules/configs/profiles/";
-tie our $DEFAULT_PROFILE_ACTIONS_PATH, 'java::lang::LazyStatic', sub { $org::allbinary::input::automation::module::generic::configuration::profile::GenericProfiles::DEFAULT_PROFILES_PATH . "actions/" };
-tie our $DEFAULT_FILE, 'java::lang::LazyStatic', sub { $org::allbinary::input::automation::module::generic::configuration::profile::GenericProfiles::DEFAULT_PROFILES_PATH . "profiles.xml" };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{hashMap} = undef;
-    $self->{profilesDefaultListModelHelper} = undef;
-    $self->{fileName} = undef;
+if {[info object isa class ::GenericProfiles]} {
+    oo::define ::GenericProfiles superclass ::JObject
+} else {
+oo::class create ::GenericProfiles {
+    superclass ::JObject
+}
 }
 
-
-sub new {
-    my ($class, $fileName) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{fileName} = $fileName;
-        $self->{profilesDefaultListModelHelper} = 'org::allbinary::input::automation::module::DefaultListModelHelper'->new();
-        $self->{hashMap} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        if ('java::io::File'->new($fileName)->isFile()) {
-            my $bytes = [(0) x (100000)];
-            my $idFile = 'java::io::FileInputStream'->new($fileName);
-            my $length = $idFile->read($bytes);
-            my $data = pack("C*", @{$bytes});
-            my $endIndex = rindex($data, ">");
-            my $document = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create(substr($data, 0, ($endIndex + 1) - (0)));
-            my $nodeList = $document->getElementsByTagName($org::allbinary::input::automation::module::generic::configuration::profile::GenericProfilesData::NAME);
-            $self->{logUtil}->putF("Number Of Profiles Specified: " . $nodeList->getLength(), $self, "Contructor");
-            if (defined($nodeList)) {
-                $self->initProfiles($nodeList->item(0));
+oo::define ::GenericProfiles {
+    method initDefaults_GenericProfiles {} {
+        my variable logUtil hashMap profilesDefaultListModelHelper fileName
+        set logUtil {}
+        set hashMap {}
+        set profilesDefaultListModelHelper {}
+        set fileName {}
+    }
+    method initFields_GenericProfiles {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        
+        return
+    }
+    
+    constructor {fileName} {
+        my initDefaults_GenericProfiles
+        next
+        my initFields_GenericProfiles
+        my jset fileName $fileName
+        my jset profilesDefaultListModelHelper [::DefaultListModelHelper new]
+        my jset hashMap [[::StdUtil::getInstance] createHashMap]
+        if {[[::File new $fileName] isFile]} {
+            set bytes [jarray 100000 0 {BYTE}]
+            set idFile [::FileInputStream new $fileName]
+            set length [$idFile read $bytes]
+            set data [jstringfrom $bytes]
+            set endIndex [jstringfind $data [jchar [scan ">" %c]] last]
+            set document [::DomDocumentHelper::create [jsubstring $data 0 [jint [expr {$endIndex + 1}]]]]
+            set nodeList [$document getElementsByTagName [::GenericProfilesData::staticGet_NAME]]
+            [my jget logUtil] putF [string cat "Number Of Profiles Specified: " [jstr [$nodeList getLength]]] [self] "Contructor"
+            if {[expr {$nodeList ne {}}]} {
+                my initProfiles [$nodeList item 0]
             } else {
-                die ($org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionData::NAME . " Name Node Node Children");
+                ::error [jexception Exception [string cat [::GenericProfileActionData::staticGet_NAME] " Name Node Node Children"]]
             }
-            $self->{logUtil}->putF("Loaded: " . $self->{hashMap}->size() . " Configuration Profile Actions", $self, "Contructor");
+            [my jget logUtil] putF [string cat [string cat "Loaded: " [jstr [[my jget hashMap] size]]] " Configuration Profile Actions"] [self] "Contructor"
         } else {
-            $self->{logUtil}->putF("No Generic Profile: " . $fileName, $self, "Contructor");
+            [my jget logUtil] putF [string cat "No Generic Profile: " $fileName] [self] "Contructor"
         }
-        $self->getDefaultListModelHelper()->initDefaultModelList();
-    return $self;
-}
+        [my getDefaultListModelHelper] initDefaultModelList
+    }
+    
 
-
-# throws Exception
-sub initProfiles {
-    my ($self, $node) = @_;
-        my $nodeList = $node->getChildNodes();
-        for (my $index = 0; $index < $nodeList->getLength(); $index++) {
-            my $profileNameNode = $nodeList->item($index);
-            if ($profileNameNode->getNodeName()->compareTo($org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileData::NAME) == 0) {
-                my $genericProfile = 'org::allbinary::input::automation::module::generic::configuration::profile::GenericProfile'->new($profileNameNode);
-                $self->{hashMap}->put($genericProfile->getName(), $genericProfile);
-                $self->getDefaultListModelHelper()->add($genericProfile->getName());
+    method initProfiles {node} {
+        set nodeList [$node getChildNodes]
+        for {set index 0} {[expr {$index < [$nodeList getLength]}]} {jpostincr index 1} {
+            set profileNameNode [$nodeList item $index]
+            if {[expr {[[$profileNameNode getNodeName] compareTo [::GenericProfileData::staticGet_NAME]] == 0}]} {
+                set genericProfile [::GenericProfile new $profileNameNode]
+                [my jget hashMap] put [$genericProfile getName] $genericProfile
+                [my getDefaultListModelHelper] add [$genericProfile getName]
             }
         }
-}
+    }
+    
 
+    method getDefaultListModelHelper {} {
+        return [my jget profilesDefaultListModelHelper]
+    }
+    
 
-sub getDefaultListModelHelper {
-    my ($self) = @_;
-        return $self->{profilesDefaultListModelHelper};
-}
-
-
-# throws Exception
-sub get {
-    my ($self, $name) = @_;
-        my $genericProfile = $self->{hashMap}->get($name);
-        if (!defined($genericProfile)) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            $self->{logUtil}->putF("No Generic Profile Named: " . $name . " availability was: " . $self->{hashMap}, $self, $commonStrings->{GET});
+    method get {name} {
+        my variable hashMap
+        set genericProfile [$hashMap get $name]
+        if {[expr {$genericProfile eq {}}]} {
+            set commonStrings [::CommonStrings::getInstance]
+            [my jget logUtil] putF [string cat [string cat [string cat "No Generic Profile Named: " $name] " availability was: "] [jstr $hashMap]] [self] [$commonStrings jget GET]
         }
-        return $genericProfile;
-}
+        return $genericProfile
+    }
+    
 
+    method add {name} {
+        [my jget hashMap] put $name [::GenericProfile new $name]
+        [my getDefaultListModelHelper] add $name
+        [my getDefaultListModelHelper] initDefaultModelList
+        my save
+    }
+    
 
-# throws Exception
-sub add {
-    my ($self, $name) = @_;
-        $self->{hashMap}->put($name, 'org::allbinary::input::automation::module::generic::configuration::profile::GenericProfile'->new($name));
-        $self->getDefaultListModelHelper()->add($name);
-        $self->getDefaultListModelHelper()->initDefaultModelList();
-        $self->save();
-}
+    method remove {name} {
+        [my jget hashMap] remove $name
+        [my getDefaultListModelHelper] remove $name
+        [my getDefaultListModelHelper] initDefaultModelList
+        my save
+    }
+    
 
-
-# throws Exception
-sub remove {
-    my ($self, $name) = @_;
-        $self->{hashMap}->remove($name);
-        $self->getDefaultListModelHelper()->remove($name);
-        $self->getDefaultListModelHelper()->initDefaultModelList();
-        $self->save();
-}
-
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-        my $node = $document->createElement($org::allbinary::input::automation::module::generic::configuration::profile::GenericProfilesData::NAME);
-        my $set = $self->{hashMap}->keySet();
-        my $nameArray = $set->toArray();
-        my $size = scalar(@{$nameArray});
-        for (my $index = 0; $index < $size; $index++) {
-            my $genericProfile = $self->{hashMap}->get($nameArray->[$index]);
-            $node->appendChild($genericProfile->toXmlNode($document));
+    method toXmlNode {document} {
+        my variable hashMap
+        set node [$document createElement [::GenericProfilesData::staticGet_NAME]]
+        set set [$hashMap keySet]
+        set nameArray [$set toArray]
+        set size [$nameArray length]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set genericProfile [$hashMap get [$nameArray get $index]]
+            $node appendChild [$genericProfile toXmlNode $document]
         }
-        return $node;
+        return $node
+    }
+    
+
+    method toXmlDoc {} {
+        set document [::DomDocumentHelper::create]
+        set node [my toXmlNode $document]
+        $document appendChild $node
+        return $document
+    }
+    
+
+    method save {} {
+        set idFile [::FileOutputStream new [my jget fileName]]
+        set idOutData [::DataOutputStream new $idFile]
+        set documentString [::XmlDocumentHelper::toString1 [my toXmlDoc]]
+        $idOutData writeBytes $documentString
+    }
+}
+jregisterclass {org.allbinary.input.automation.module.generic.configuration.profile.GenericProfiles} ::GenericProfiles {::DomNodeInterface ::DomDocumentMappingInterface}
+
+namespace eval ::GenericProfiles {
+    variable DEFAULT_PROFILES_PATHValue {}
+    variable DEFAULT_PROFILES_PATHSet 0
+    proc staticGet_DEFAULT_PROFILES_PATH {} {
+        variable DEFAULT_PROFILES_PATHValue
+        variable DEFAULT_PROFILES_PATHSet
+        if {!$DEFAULT_PROFILES_PATHSet} {
+            set DEFAULT_PROFILES_PATHSet 1
+            set DEFAULT_PROFILES_PATHValue "./modules/configs/profiles/"
+        }
+        return $DEFAULT_PROFILES_PATHValue
+    }
+    proc staticSet_DEFAULT_PROFILES_PATH {value} {
+        variable DEFAULT_PROFILES_PATHValue
+        variable DEFAULT_PROFILES_PATHSet
+        set DEFAULT_PROFILES_PATHSet 1
+        set DEFAULT_PROFILES_PATHValue $value
+    }
+    variable DEFAULT_PROFILE_ACTIONS_PATHValue {}
+    variable DEFAULT_PROFILE_ACTIONS_PATHSet 0
+    proc staticGet_DEFAULT_PROFILE_ACTIONS_PATH {} {
+        variable DEFAULT_PROFILE_ACTIONS_PATHValue
+        variable DEFAULT_PROFILE_ACTIONS_PATHSet
+        if {!$DEFAULT_PROFILE_ACTIONS_PATHSet} {
+            set DEFAULT_PROFILE_ACTIONS_PATHSet 1
+            set DEFAULT_PROFILE_ACTIONS_PATHValue [string cat [::GenericProfiles::staticGet_DEFAULT_PROFILES_PATH] "actions/"]
+        }
+        return $DEFAULT_PROFILE_ACTIONS_PATHValue
+    }
+    proc staticSet_DEFAULT_PROFILE_ACTIONS_PATH {value} {
+        variable DEFAULT_PROFILE_ACTIONS_PATHValue
+        variable DEFAULT_PROFILE_ACTIONS_PATHSet
+        set DEFAULT_PROFILE_ACTIONS_PATHSet 1
+        set DEFAULT_PROFILE_ACTIONS_PATHValue $value
+    }
+    variable DEFAULT_FILEValue {}
+    variable DEFAULT_FILESet 0
+    proc staticGet_DEFAULT_FILE {} {
+        variable DEFAULT_FILEValue
+        variable DEFAULT_FILESet
+        if {!$DEFAULT_FILESet} {
+            set DEFAULT_FILESet 1
+            set DEFAULT_FILEValue [string cat [::GenericProfiles::staticGet_DEFAULT_PROFILES_PATH] "profiles.xml"]
+        }
+        return $DEFAULT_FILEValue
+    }
+    proc staticSet_DEFAULT_FILE {value} {
+        variable DEFAULT_FILEValue
+        variable DEFAULT_FILESet
+        set DEFAULT_FILESet 1
+        set DEFAULT_FILEValue $value
+    }
 }
 
-
-# throws Exception
-sub toXmlDoc {
-    my ($self) = @_;
-        my $document = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create();
-        my $node = $self->toXmlNode($document);
-        $document->appendChild($node);
-        return $document;
-}
-
-
-# throws Exception
-sub save {
-    my ($self) = @_;
-        my $idFile = 'java::io::FileOutputStream'->new($self->{fileName});
-        my $idOutData = 'java::io::DataOutputStream'->new($idFile);
-        my $documentString = 'org::allbinary::data::tree::dom::document::XmlDocumentHelper'->toString($self->toXmlDoc());
-        $idOutData->writeBytes($documentString);
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use java::io::DataOutputStream ();
-use java::io::File ();
-# use java::io::FileInputStream ();
-# use java::io::FileOutputStream ();
-use java::util::HashMap ();
-# use java::util::Set ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
-use org::allbinary::data::tree::dom::document::XmlDocumentHelper ();
-use org::allbinary::data::tree::dom::document::mapping::DomDocumentMappingInterface ();
-use org::allbinary::input::automation::module::DefaultListModelHelper ();
-use org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionData ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
-use org::allbinary::input::automation::module::generic::configuration::profile::GenericProfilesData ();
-use org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileData ();
-use org::allbinary::input::automation::module::generic::configuration::profile::GenericProfile ();
-
-1;
 

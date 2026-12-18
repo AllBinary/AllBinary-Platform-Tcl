@@ -31,9 +31,7 @@ oo::define ::Unit3DecalGameResources {
     
     
     constructor {} {
-        my initDefaults_Unit3DecalGameResources
         next
-        my initFields_Unit3DecalGameResources
         set ROOT "/unit_decal"
         set SMALL "_40_by_40.png"
         set MEDIUM $SMALL

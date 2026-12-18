@@ -29,9 +29,7 @@ oo::define ::FallingPickupLayerFactory {
     }
 
     constructor {} {
-        my initDefaults_FallingPickupLayerFactory
         next
-        my initFields_FallingPickupLayerFactory
     }
     
 

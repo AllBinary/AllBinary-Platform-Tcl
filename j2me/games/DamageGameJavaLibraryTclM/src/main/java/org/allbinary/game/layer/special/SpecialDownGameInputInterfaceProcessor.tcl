@@ -30,9 +30,7 @@ oo::define ::SpecialDownGameInputInterfaceProcessor {
     }
     
     constructor {collidableDestroyableDamageableLayer} {
-        my initDefaults_SpecialDownGameInputInterfaceProcessor
         next $collidableDestroyableDamageableLayer
-        my initFields_SpecialDownGameInputInterfaceProcessor
     }
     
 

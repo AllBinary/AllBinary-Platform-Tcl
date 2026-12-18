@@ -1,20 +1,31 @@
 # Generated Code Do Not Modify
+# package org.osgi.framework
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Exception}
 
-package org::osgi::framework::BundleException;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    return $self;
+if {[info object isa class ::BundleException]} {
+    oo::define ::BundleException superclass ::Exception
+} else {
+oo::class create ::BundleException {
+    superclass ::Exception
+}
 }
 
-use java::lang::Object ();
+oo::define ::BundleException {
+    method initDefaults_BundleException {} {
+    }
+    method initFields_BundleException {} {
+        return
+    }
 
-1;
+    constructor {} {
+        my initDefaults_BundleException
+        next
+        my initFields_BundleException
+    }
+}
+jregisterclass {org.osgi.framework.BundleException} ::BundleException
+
+namespace eval ::BundleException {
+}
+
 

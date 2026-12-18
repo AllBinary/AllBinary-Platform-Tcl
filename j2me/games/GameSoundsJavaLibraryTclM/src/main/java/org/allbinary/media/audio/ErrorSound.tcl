@@ -30,9 +30,7 @@ oo::define ::ErrorSound {
     }
     
     constructor {} {
-        my initDefaults_ErrorSound
         next "resource:/wav/error.wav"
-        my initFields_ErrorSound
     }
     
 }

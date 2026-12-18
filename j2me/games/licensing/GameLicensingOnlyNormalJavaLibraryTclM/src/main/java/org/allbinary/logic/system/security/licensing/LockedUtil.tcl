@@ -11,43 +11,61 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.system.security.licensing
 
-package org::allbinary::logic::system::security::licensing::LockedUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::logic::system::security::licensing::LockedUtilInterface';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::system::security::licensing::LockedUtil'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::LockedUtil]} {
+    oo::define ::LockedUtil superclass ::JObject
+} else {
+oo::class create ::LockedUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::LockedUtil {
+    method initDefaults_LockedUtil {} {
+    }
+    method initFields_LockedUtil {} {
+        return
+    }
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::system::security::licensing::LockedUtil::instance;
+    constructor {} {
+        next
+    }
+    
+    
+
+    method isLocked {} {
+        return false
+    }
+    
+
+    method isLockedFeature {lockableFeatrue} {
+        return false
+    }
+}
+jregisterclass {org.allbinary.logic.system.security.licensing.LockedUtil} ::LockedUtil {::LockedUtilInterface}
+
+namespace eval ::LockedUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::LockedUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::LockedUtil::staticGet_instance]
+    }
 }
 
-
-sub isLocked {
-    my ($self) = @_;
-        return 0;
-}
-
-
-sub isLockedFeature {
-    my ($self, $lockableFeatrue) = @_;
-        return 0;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::logic::system::security::licensing::LockedUtilInterface ();
-
-1;
 

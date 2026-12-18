@@ -29,9 +29,7 @@ oo::define ::ScreenEmptyListener {
     }
 
     constructor {} {
-        my initDefaults_ScreenEmptyListener
         next
-        my initFields_ScreenEmptyListener
     }
     
 

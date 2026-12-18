@@ -29,9 +29,7 @@ oo::define ::ImageCacheFactory {
     }
 
     constructor {} {
-        my initDefaults_ImageCacheFactory
         next
-        my initFields_ImageCacheFactory
     }
     
     

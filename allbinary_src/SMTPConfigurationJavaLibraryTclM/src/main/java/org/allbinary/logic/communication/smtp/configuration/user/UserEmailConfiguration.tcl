@@ -11,72 +11,79 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.smtp.configuration.user
 
-package org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfiguration;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfigurationInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{userEmailEventsConfigurationInterface} = undef;
+if {[info object isa class ::UserEmailConfiguration]} {
+    oo::define ::UserEmailConfiguration superclass ::JObject
+} else {
+oo::class create ::UserEmailConfiguration {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new0(@arguments) if scalar(@arguments) == 0;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of UserEmailConfiguration takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new0 {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        if ($org::allbinary::logic::communication::smtp::configuration::user::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::smtp::configuration::user::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{EMAILLOGGING})) {
-            $self->{logUtil}->putF($self->{commonStrings}->{CONSTRUCTOR}, $self, $self->{commonStrings}->{CONSTRUCTOR});
+oo::define ::UserEmailConfiguration {
+    method initDefaults_UserEmailConfiguration {} {
+        my variable logUtil commonStrings userEmailEventsConfigurationInterface
+        set logUtil {}
+        set commonStrings {}
+        set userEmailEventsConfigurationInterface {}
+    }
+    method initFields_UserEmailConfiguration {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_UserEmailConfiguration
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 0} {
+                lappend jctorCalls [list jctor_UserEmailConfiguration_1 {*}$jctorArgs]
+                next 
+                my initFields_UserEmailConfiguration
+                break
+            }
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs hashMap
+                lappend jctorCalls [list jctor_UserEmailConfiguration_2 {*}$jctorArgs]
+                next 
+                my initFields_UserEmailConfiguration
+                break
+            }
+            ::error "No matching UserEmailConfiguration constructor for [llength $jctorArgs] arguments"
         }
-        $self->setUserEmailEventsConfigurationInterface('org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventsConfiguration'->new());
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $hashMap) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        if ($org::allbinary::logic::communication::smtp::configuration::user::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::smtp::configuration::user::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{EMAILLOGGING})) {
-            $self->{logUtil}->putF($self->{commonStrings}->{CONSTRUCTOR}, $self, $self->{commonStrings}->{CONSTRUCTOR});
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_UserEmailConfiguration_1 {} {
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget EMAILLOGGING]]} {
+            [my jget logUtil] putF [[my jget commonStrings] jget CONSTRUCTOR] [self] [[my jget commonStrings] jget CONSTRUCTOR]
         }
-        $self->setUserEmailEventsConfigurationInterface('org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventsConfiguration'->new($hashMap));
-    return $self;
+        my setUserEmailEventsConfigurationInterface [::UserEmailEventsConfiguration new]
+    }
+    
+    method jctor_UserEmailConfiguration_2 {hashMap} {
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget EMAILLOGGING]]} {
+            [my jget logUtil] putF [[my jget commonStrings] jget CONSTRUCTOR] [self] [[my jget commonStrings] jget CONSTRUCTOR]
+        }
+        my setUserEmailEventsConfigurationInterface [::UserEmailEventsConfiguration new $hashMap]
+    }
+    
+
+    method getUserEmailEventsConfigurationInterface {} {
+        return [my jget userEmailEventsConfigurationInterface]
+    }
+    
+
+    method setUserEmailEventsConfigurationInterface {userEmailEventsConfigurationInterface} {
+        my jset userEmailEventsConfigurationInterface $userEmailEventsConfigurationInterface
+    }
+}
+jregisterclass {org.allbinary.logic.communication.smtp.configuration.user.UserEmailConfiguration} ::UserEmailConfiguration {::UserEmailConfigurationInterface}
+
+namespace eval ::UserEmailConfiguration {
 }
 
-
-sub getUserEmailEventsConfigurationInterface {
-    my ($self) = @_;
-        return $self->{userEmailEventsConfigurationInterface};
-}
-
-
-sub setUserEmailEventsConfigurationInterface {
-    my ($self, $userEmailEventsConfigurationInterface) = @_;
-        $self->{userEmailEventsConfigurationInterface} = $userEmailEventsConfigurationInterface;
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventsConfiguration ();
-use org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventsConfigurationInterface ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfigurationInterface ();
-
-1;
 

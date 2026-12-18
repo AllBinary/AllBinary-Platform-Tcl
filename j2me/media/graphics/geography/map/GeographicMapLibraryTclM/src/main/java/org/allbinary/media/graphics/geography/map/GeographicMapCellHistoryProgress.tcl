@@ -24,8 +24,9 @@ oo::class create ::GeographicMapCellHistoryProgress {
 
 oo::define ::GeographicMapCellHistoryProgress {
     method initDefaults_GeographicMapCellHistoryProgress {} {
-        my jset totalVisitedArray {}
-        my jset geographicMapCellHistoryArray {}
+        my variable totalVisitedArray geographicMapCellHistoryArray
+        set totalVisitedArray {}
+        set geographicMapCellHistoryArray {}
     }
     method initFields_GeographicMapCellHistoryProgress {} {
         my jset totalVisitedArray [[::NullUtil::getInstance] jget NULL_INT_ARRAY]
@@ -48,16 +49,17 @@ oo::define ::GeographicMapCellHistoryProgress {
     
 
     method isAnyProgress {} {
+        my variable totalVisitedArray geographicMapCellHistoryArray
         set isProgressing false
-        set size [[my jget geographicMapCellHistoryArray] length]
+        set size [$geographicMapCellHistoryArray length]
         set currentTotalVisited 0
         set totalVisited 0
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-            set totalVisited [[[my jget geographicMapCellHistoryArray] get $index] getTotalVisited]
-            set currentTotalVisited [[my jget totalVisitedArray] get $index]
+            set totalVisited [[$geographicMapCellHistoryArray get $index] getTotalVisited]
+            set currentTotalVisited [$totalVisitedArray get $index]
             if {[expr {$currentTotalVisited < $totalVisited}]} {
                 set isProgressing true
-                [my jget totalVisitedArray] set $index $totalVisited
+                $totalVisitedArray set $index $totalVisited
             }
         }
         return $isProgressing

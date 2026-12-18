@@ -11,52 +11,49 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.smtp.info
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicEmailInfo}
 
-package org::allbinary::logic::communication::smtp::info::AdminEmailInfo;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::communication::smtp::info::BasicEmailInfo';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::AdminEmailInfo]} {
+    oo::define ::AdminEmailInfo superclass ::BasicEmailInfo
+} else {
+oo::class create ::AdminEmailInfo {
+    superclass ::BasicEmailInfo
+}
 }
 
-
-sub new {
-    my ($class, $subject, $textBody) = @_;
-    my $self = $class->SUPER::new($subject, $textBody);
-    _init_fields($self);
-        # super(...) made $self above
-        if ($org::allbinary::logic::communication::smtp::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::smtp::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{EMAILLOGGING})) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            $self->{logUtil}->putF($commonStrings->{START}, $self, $commonStrings->{CONSTRUCTOR});
+oo::define ::AdminEmailInfo {
+    method initDefaults_AdminEmailInfo {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_AdminEmailInfo {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    constructor {subject textBody} {
+        my initDefaults_AdminEmailInfo
+        next $subject $textBody
+        my initFields_AdminEmailInfo
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget EMAILLOGGING]]} {
+            set commonStrings [::CommonStrings::getInstance]
+            [my jget logUtil] putF [$commonStrings jget START] [self] [$commonStrings jget CONSTRUCTOR]
         }
-        $self->init();
-    return $self;
+        my init
+    }
+    
+
+    method init {} {
+        set adminConfigurationInterface [::AdminConfiguration new]
+        set contextConfigurationInterface [$adminConfigurationInterface getContextConfigurationInterface]
+        set emailServerConfigurationInterface [$contextConfigurationInterface getEmailServerConfigurationInterface]
+        my setEmailServerConfigurationInterface $emailServerConfigurationInterface
+    }
+}
+jregisterclass {org.allbinary.logic.communication.smtp.info.AdminEmailInfo} ::AdminEmailInfo
+
+namespace eval ::AdminEmailInfo {
 }
 
-
-# throws Exception
-sub init {
-    my ($self) = @_;
-        my $adminConfigurationInterface = 'org::allbinary::business::user::modules::admin::configuration::AdminConfiguration'->new();
-        my $contextConfigurationInterface = $adminConfigurationInterface->getContextConfigurationInterface();
-        my $emailServerConfigurationInterface = $contextConfigurationInterface->getEmailServerConfigurationInterface();
-        $self->setEmailServerConfigurationInterface($emailServerConfigurationInterface);
-}
-
-use java::lang::Object ();
-use org::allbinary::business::context::configuration::ContextConfigurationInterface ();
-use org::allbinary::business::user::modules::admin::configuration::AdminConfiguration ();
-use org::allbinary::business::user::modules::admin::configuration::AdminConfigurationInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationInterface ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::smtp::info::BasicEmailInfo ();
-
-1;
 

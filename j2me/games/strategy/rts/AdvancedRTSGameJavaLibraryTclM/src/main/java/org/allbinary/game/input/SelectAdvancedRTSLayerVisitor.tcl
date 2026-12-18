@@ -24,7 +24,8 @@ oo::class create ::SelectAdvancedRTSLayerVisitor {
 
 oo::define ::SelectAdvancedRTSLayerVisitor {
     method initDefaults_SelectAdvancedRTSLayerVisitor {} {
-        my jset selectedRTSLayersPlayerGameInput {}
+        my variable selectedRTSLayersPlayerGameInput
+        set selectedRTSLayersPlayerGameInput {}
     }
     method initFields_SelectAdvancedRTSLayerVisitor {} {
         
@@ -34,7 +35,6 @@ oo::define ::SelectAdvancedRTSLayerVisitor {
     constructor {selectedRTSLayersPlayerGameInput} {
         my initDefaults_SelectAdvancedRTSLayerVisitor
         next
-        my initFields_SelectAdvancedRTSLayerVisitor
         my jset selectedRTSLayersPlayerGameInput $selectedRTSLayersPlayerGameInput
     }
     

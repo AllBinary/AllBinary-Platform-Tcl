@@ -24,8 +24,9 @@ oo::class create ::GameKeyFromMotionGestureEventListener {
 
 oo::define ::GameKeyFromMotionGestureEventListener {
     method initDefaults_GameKeyFromMotionGestureEventListener {} {
-        my jset logUtil {}
-        my jset previousGameKeyEvent {}
+        my variable logUtil previousGameKeyEvent
+        set logUtil {}
+        set previousGameKeyEvent {}
     }
     method initFields_GameKeyFromMotionGestureEventListener {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -46,12 +47,13 @@ oo::define ::GameKeyFromMotionGestureEventListener {
     
 
     method onCompleteMotionGestureInputEvent {completeMotionGestureInputEvent} {
+        my variable previousGameKeyEvent
         try {
             set gameKeyCompleteMotionGestureInputEvent $completeMotionGestureInputEvent
             set gameKeyEvent [$gameKeyCompleteMotionGestureInputEvent getGameKeyEvent]
-            if {[expr {$gameKeyEvent ne [my jget previousGameKeyEvent]}]} {
-                if {[expr {[my jget previousGameKeyEvent] ne [::GameKeyEvent::staticGet_NONE]}]} {
-                    [::UpGameKeyEventHandler::getInstance] fireEvent [my jget previousGameKeyEvent]
+            if {[expr {$gameKeyEvent ne $previousGameKeyEvent}]} {
+                if {[expr {$previousGameKeyEvent ne [::GameKeyEvent::staticGet_NONE]}]} {
+                    [::UpGameKeyEventHandler::getInstance] fireEvent $previousGameKeyEvent
                 }
                 my jset previousGameKeyEvent $gameKeyEvent
                 if {[expr {[expr {$gameKeyEvent ne {}}] && [expr {$gameKeyEvent ne [::GameKeyEvent::staticGet_NONE]}]}]} {

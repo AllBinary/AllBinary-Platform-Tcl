@@ -24,8 +24,9 @@ oo::class create ::PathUtil {
 
 oo::define ::PathUtil {
     method initDefaults_PathUtil {} {
-        my jset abPathData {}
-        my jset filePathData {}
+        my variable abPathData filePathData
+        set abPathData {}
+        set filePathData {}
     }
     method initFields_PathUtil {} {
         my jset abPathData [::AbPathData::getInstance]
@@ -120,12 +121,13 @@ oo::define ::PathUtil {
     
 
     method adjust {path} {
+        my variable abPathData
         set stringValidationUtil [::StringValidationUtil::getInstance]
         if {[$stringValidationUtil isEmpty $path]} {
-            return [[my jget abPathData] jget SEPARATOR]
+            return [$abPathData jget SEPARATOR]
         }
         if {[expr {[jstringfind $path "\\" first] >= 0}]} {
-            set path [jreplace $path [scan "\\" %c] [[my jget abPathData] jget SEPARATORCHAR]]
+            set path [jreplace $path [scan "\\" %c] [$abPathData jget SEPARATORCHAR]]
         }
         return $path
     }

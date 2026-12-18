@@ -29,9 +29,7 @@ oo::define ::DatabaseEncoder {
     }
     
     constructor {} {
-        my initDefaults_DatabaseEncoder
         next
-        my initFields_DatabaseEncoder
     }
     
     

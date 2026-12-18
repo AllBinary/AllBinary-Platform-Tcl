@@ -23,8 +23,9 @@ oo::class create ::GeographicMapCellPositionEventUtil {
 
 oo::define ::GeographicMapCellPositionEventUtil {
     method initDefaults_GeographicMapCellPositionEventUtil {} {
-        my jset geographicMapCellPositionEvent {}
-        my jset geographicMapCellPositionEventHandler {}
+        my variable geographicMapCellPositionEvent geographicMapCellPositionEventHandler
+        set geographicMapCellPositionEvent {}
+        set geographicMapCellPositionEventHandler {}
     }
     method initFields_GeographicMapCellPositionEventUtil {} {
         
@@ -41,14 +42,16 @@ oo::define ::GeographicMapCellPositionEventUtil {
     
 
     method update {geographicMapCellPositionTracking} {
-        [my jget geographicMapCellPositionEvent] setGeographicMapCellPosition [$geographicMapCellPositionTracking getCurrentGeographicMapCellPosition]
-        [my jget geographicMapCellPositionEventHandler] fireEvent [my jget geographicMapCellPositionEvent]
+        my variable geographicMapCellPositionEvent
+        $geographicMapCellPositionEvent setGeographicMapCellPosition [$geographicMapCellPositionTracking getCurrentGeographicMapCellPosition]
+        [my jget geographicMapCellPositionEventHandler] fireEvent $geographicMapCellPositionEvent
     }
     
 
     method remove {geographicMapCellPositionTracking} {
-        [my jget geographicMapCellPositionEvent] setGeographicMapCellPosition [$geographicMapCellPositionTracking getCurrentGeographicMapCellPosition]
-        [my jget geographicMapCellPositionEventHandler] fireRemoveEvent [my jget geographicMapCellPositionEvent]
+        my variable geographicMapCellPositionEvent
+        $geographicMapCellPositionEvent setGeographicMapCellPosition [$geographicMapCellPositionTracking getCurrentGeographicMapCellPosition]
+        [my jget geographicMapCellPositionEventHandler] fireRemoveEvent $geographicMapCellPositionEvent
     }
 }
 jregisterclass {org.allbinary.media.graphics.geography.map.event.GeographicMapCellPositionEventUtil} ::GeographicMapCellPositionEventUtil

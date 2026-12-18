@@ -24,8 +24,9 @@ oo::class create ::GeographicMapCellPosition {
 
 oo::define ::GeographicMapCellPosition {
     method initDefaults_GeographicMapCellPosition {} {
-        my jset point {}
-        my jset midPoint {}
+        my variable point midPoint
+        set point {}
+        set midPoint {}
     }
     method initFields_GeographicMapCellPosition {} {
         
@@ -36,7 +37,6 @@ oo::define ::GeographicMapCellPosition {
     constructor {column row columns rows width height} {
         my initDefaults_GeographicMapCellPosition
         next $column $row $columns $rows
-        my initFields_GeographicMapCellPosition
         set x [jint [expr {[my getColumn] * $width}]]
         set y [jint [expr {[my getRow] * $height}]]
         set pointFactory [::PointFactory::getInstance]

@@ -24,11 +24,12 @@ oo::class create ::PooledThread {
 
 oo::define ::PooledThread {
     method initDefaults_PooledThread {} {
-        my jset logUtil {}
-        my jset commonStrings {}
-        my jset threadObjectUtil {}
-        my jset threadPool {}
-        my jset INTERRUPT_EXCEPTION {}
+        my variable logUtil commonStrings threadObjectUtil threadPool INTERRUPT_EXCEPTION
+        set logUtil {}
+        set commonStrings {}
+        set threadObjectUtil {}
+        set threadPool {}
+        set INTERRUPT_EXCEPTION {}
     }
     method initFields_PooledThread {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -49,33 +50,34 @@ oo::define ::PooledThread {
     
 
     method run {} {
-        [my jget threadPool] threadStarted
+        my variable commonStrings threadObjectUtil threadPool
+        $threadPool threadStarted
         while {true} {
-            set task2 [[my jget threadObjectUtil] jget NULL_PRIORITY_RUNNABLE]
+            set task2 [$threadObjectUtil jget NULL_PRIORITY_RUNNABLE]
             try {
-                set task2 [[my jget threadPool] getTask]
-                [my jget threadPool] jset runningTask true
-                [my jget threadPool] startTask $task2
+                set task2 [$threadPool getTask]
+                $threadPool jset runningTask true
+                $threadPool startTask $task2
             } on error {ex jcatchOptions} {
             set ex [jcaughtThrowable $ex $jcatchOptions]
                 set logUtil [::LogUtil::getInstance]
-                $logUtil putF [my jget INTERRUPT_EXCEPTION] [self] [[my jget commonStrings] jget RUN]
+                $logUtil putF [my jget INTERRUPT_EXCEPTION] [self] [$commonStrings jget RUN]
                 break
             }
-            if {[expr {$task2 eq [[my jget threadObjectUtil] jget NULL_PRIORITY_RUNNABLE]}]} {
+            if {[expr {$task2 eq [$threadObjectUtil jget NULL_PRIORITY_RUNNABLE]}]} {
                 break
             }
             try {
                 $task2 run
-                [my jget threadPool] completedTask $task2
-                [my jget threadPool] jset runningTask false
+                $threadPool completedTask $task2
+                $threadPool jset runningTask false
             } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
                 set logUtil [::LogUtil::getInstance]
-                $logUtil put [jstr [[[::StringMaker new] append [[my jget commonStrings] jget EXCEPTION_LABEL]] append [[::StringUtil::getInstance] toString1 $task2]]] [self] [[my jget commonStrings] jget RUN] $e
+                $logUtil put [jstr [[[::StringMaker new] append [$commonStrings jget EXCEPTION_LABEL]] append [[::StringUtil::getInstance] toString1 $task2]]] [self] [$commonStrings jget RUN] $e
             }
         }
-        [my jget threadPool] threadStopped
+        $threadPool threadStopped
     }
 }
 jregisterclass {org.allbinary.thread.PooledThread} ::PooledThread

@@ -1,39 +1,36 @@
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.media
 
-package org::allbinary::logic::visual::media::ImageIOUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::ImageIOUtil]} {
+    oo::define ::ImageIOUtil superclass ::JObject
+} else {
+oo::class create ::ImageIOUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::ImageIOUtil {
+    method initDefaults_ImageIOUtil {} {
+    }
+    method initFields_ImageIOUtil {} {
+        return
+    }
 
-# throws Exception
-sub read {
-    my ($class, $file) = @_;
-        return 'javax::imageio::ImageIO'->read('org::allbinary::logic::io::file::AbFileNativeUtil'->get($file));
+    constructor {} {
+        next
+    }
+    
+    
+}
+jregisterclass {org.allbinary.logic.visual.media.ImageIOUtil} ::ImageIOUtil
+
+namespace eval ::ImageIOUtil {
+    proc read {file} {
+        return [::ImageIO::read [::AbFileNativeUtil::get $file]]
+    }
+    proc write {renderedImage name file} {
+        return [::ImageIO::write $renderedImage $name [::AbFileNativeUtil::get $file]]
+    }
 }
 
-
-# throws Exception
-sub write {
-    my ($class, $renderedImage, $name, $file) = @_;
-        return 'javax::imageio::ImageIO'->write($renderedImage, $name, 'org::allbinary::logic::io::file::AbFileNativeUtil'->get($file));
-}
-
-use java::lang::Object ();
-# use java::awt::image::BufferedImage ();
-# use java::awt::image::RenderedImage ();
-# use javax::imageio::ImageIO ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::file::AbFileNativeUtil ();
-
-1;
 

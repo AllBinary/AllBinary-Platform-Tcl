@@ -30,9 +30,7 @@ oo::define ::TextItemVisitor {
     }
     
     constructor {} {
-        my initDefaults_TextItemVisitor
         next
-        my initFields_TextItemVisitor
     }
     
 

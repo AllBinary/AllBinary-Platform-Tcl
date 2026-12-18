@@ -30,9 +30,7 @@ oo::define ::OptimizedTickableLayerProcessor {
     }
     
     constructor {} {
-        my initDefaults_OptimizedTickableLayerProcessor
         next [::OptimizedTickableLayerManager new]
-        my initFields_OptimizedTickableLayerProcessor
     }
     
 

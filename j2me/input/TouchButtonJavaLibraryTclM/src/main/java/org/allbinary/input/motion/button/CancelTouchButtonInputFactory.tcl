@@ -23,7 +23,8 @@ oo::class create ::CancelTouchButtonInputFactory {
 
 oo::define ::CancelTouchButtonInputFactory {
     method initDefaults_CancelTouchButtonInputFactory {} {
-        my jset cancelInputArray {}
+        my variable cancelInputArray
+        set cancelInputArray {}
     }
     method initFields_CancelTouchButtonInputFactory {} {
         my jset cancelInputArray [jarray [[::InputFactory::getInstance] jget MAX] {} {ClassOrInterfaceType}]

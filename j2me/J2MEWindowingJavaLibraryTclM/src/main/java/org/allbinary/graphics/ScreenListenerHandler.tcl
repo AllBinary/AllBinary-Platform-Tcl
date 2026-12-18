@@ -23,7 +23,8 @@ oo::class create ::ScreenListenerHandler {
 
 oo::define ::ScreenListenerHandler {
     method initDefaults_ScreenListenerHandler {} {
-        my jset screenListenerInterface {}
+        my variable screenListenerInterface
+        set screenListenerInterface {}
     }
     method initFields_ScreenListenerHandler {} {
         my jset screenListenerInterface [::ScreenEmptyListener new]

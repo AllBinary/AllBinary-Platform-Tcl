@@ -29,9 +29,7 @@ oo::define ::LoadTextures {
     }
 
     constructor {} {
-        my initDefaults_LoadTextures
         next
-        my initFields_LoadTextures
     }
     
 

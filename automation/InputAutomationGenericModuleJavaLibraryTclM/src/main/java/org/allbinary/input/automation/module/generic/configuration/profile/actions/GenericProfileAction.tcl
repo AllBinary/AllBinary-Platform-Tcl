@@ -11,109 +11,108 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.generic.configuration.profile.actions
 
-package org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileAction;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::data::tree::dom::DomNodeInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{name} = undef;
-    $self->{genericProfileActionScript} = undef;
-    $self->{genericProfileActionJPanel} = undef;
+if {[info object isa class ::GenericProfileAction]} {
+    oo::define ::GenericProfileAction superclass ::JObject
+} else {
+oo::class create ::GenericProfileAction {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new2(@arguments) if scalar(@arguments) == 2;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of GenericProfileAction takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new2 {
-    my ($class, $genericProfileActionJPanel, $node) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        my $actionNameNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionData::NAME, $node->getChildNodes());
-        if (defined($actionNameNode)) {
-            $self->{name} = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($actionNameNode);
-        } else {
-            die ("Profile Action Name Node Null");
+oo::define ::GenericProfileAction {
+    method initDefaults_GenericProfileAction {} {
+        my variable logUtil name genericProfileActionScript genericProfileActionJPanel
+        set logUtil {}
+        set name {}
+        set genericProfileActionScript {}
+        set genericProfileActionJPanel {}
+    }
+    method initFields_GenericProfileAction {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_GenericProfileAction
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 2} {
+                lassign $jctorArgs genericProfileActionJPanel node
+                lappend jctorCalls [list jctor_GenericProfileAction_1 {*}$jctorArgs]
+                next 
+                my initFields_GenericProfileAction
+                break
+            }
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs name
+                lappend jctorCalls [list jctor_GenericProfileAction_2 {*}$jctorArgs]
+                next 
+                my initFields_GenericProfileAction
+                break
+            }
+            ::error "No matching GenericProfileAction constructor for [llength $jctorArgs] arguments"
         }
-        $self->setGenericProfileActionScript('org::allbinary::input::automation::module::generic::configuration::profile::actions::script::GenericProfileActionScript'->new($self->{genericProfileActionJPanel}, $node));
-    return $self;
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_GenericProfileAction_1 {genericProfileActionJPanel node} {
+        set actionNameNode [::DomSearchHelper::getNode [::GenericProfileActionData::staticGet_NAME] [$node getChildNodes]]
+        if {[expr {$actionNameNode ne {}}]} {
+            my jset name [::DomNodeHelper::getTextNodeValue $actionNameNode]
+        } else {
+            ::error [jexception Exception "Profile Action Name Node Null"]
+        }
+        my setGenericProfileActionScript [::GenericProfileActionScript new [my jget genericProfileActionJPanel] $node]
+    }
+    
+    method jctor_GenericProfileAction_2 {name} {
+        my jset name $name
+        my setGenericProfileActionScript [::GenericProfileActionScript new [my jget genericProfileActionJPanel]]
+    }
+    
+
+    method getName {} {
+        return [my jget name]
+    }
+    
+
+    method setName {name} {
+        my jset name $name
+    }
+    
+
+    method toHashMap {} {
+        set hashMap [[::StdUtil::getInstance] createHashMap]
+        $hashMap put [::GenericProfileActionData::staticGet_NAME] [my jget name]
+        [my jget logUtil] putF [string cat "HashMap: " [jstr $hashMap]] [self] "toHashMap()"
+        return $hashMap
+    }
+    
+
+    method toXmlNode {document} {
+        set node [::ModDomHelper::createNodeWithValueNodes $document [::GenericProfileActionData::staticGet_NAME] [my toHashMap]]
+        $node appendChild [[my getGenericProfileActionScript] toXmlNode $document]
+        return $node
+    }
+    
+
+    method getGenericProfileActionScript {} {
+        return [my jget genericProfileActionScript]
+    }
+    
+
+    method setGenericProfileActionScript {genericProfileActionScript} {
+        my jset genericProfileActionScript $genericProfileActionScript
+    }
+}
+jregisterclass {org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileAction} ::GenericProfileAction {::DomNodeInterface}
+
+namespace eval ::GenericProfileAction {
 }
 
-
-sub _new1 {
-    my ($class, $name) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{name} = $name;
-        $self->setGenericProfileActionScript('org::allbinary::input::automation::module::generic::configuration::profile::actions::script::GenericProfileActionScript'->new($self->{genericProfileActionJPanel}));
-    return $self;
-}
-
-
-sub getName {
-    my ($self) = @_;
-        return $self->{name};
-}
-
-
-sub setName {
-    my ($self, $name) = @_;
-        $self->{name} = $name;
-}
-
-
-sub toHashMap {
-    my ($self) = @_;
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $hashMap->put($org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionData::NAME, $self->{name});
-        $self->{logUtil}->putF("HashMap: " . $hashMap->toString(), $self, "toHashMap()");
-        return $hashMap;
-}
-
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-        my $node = 'org::allbinary::data::tree::dom::ModDomHelper'->createNodeWithValueNodes($document, $org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionData::NAME, $self->toHashMap());
-        $node->appendChild($self->getGenericProfileActionScript()->toXmlNode($document));
-        return $node;
-}
-
-
-sub getGenericProfileActionScript {
-    my ($self) = @_;
-        return $self->{genericProfileActionScript};
-}
-
-
-sub setGenericProfileActionScript {
-    my ($self, $genericProfileActionScript) = @_;
-        $self->{genericProfileActionScript} = $genericProfileActionScript;
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::data::tree::dom::DomNodeHelper ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::input::automation::module::generic::configuration::profile::actions::script::GenericProfileActionScript ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionData ();
-
-1;
 

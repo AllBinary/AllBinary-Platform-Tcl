@@ -11,48 +11,45 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.compound
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AbTransformer}
 
-package views::compound::CompoundTransform;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::visual::transform::AbTransformer';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{abeClientInformation} = 'org::allbinary::logic::system::security::licensing::ServiceClientInformationInterfaceFactory'->getInstance();
+if {[info object isa class ::CompoundTransform]} {
+    oo::define ::CompoundTransform superclass ::AbTransformer
+} else {
+oo::class create ::CompoundTransform {
+    superclass ::AbTransformer
+}
 }
 
-
-sub new {
-    my ($class, $transformInfoInterface) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->setURIResolver('org::allbinary::data::tree::dom::StoreUriResolver'->new($self->getTransformInfoInterface(), $self->getURIResolver()));
-        my $objectConfig = 'views::compound::objectConfig::CompoundContextTransformInfoObjectConfig'->new($self->{abeClientInformation}, $self->getTransformInfoInterface(), $self->getTransformInfoInterface()->getObjectConfigInterface()->toXmlDoc());
-        if ($views::compound::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::compound::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("\nObjectConfig: \n" . $objectConfig->toString(), $self, $self->{commonStrings}->{CONSTRUCTOR});
+oo::define ::CompoundTransform {
+    method initDefaults_CompoundTransform {} {
+        my variable logUtil abeClientInformation
+        set logUtil {}
+        set abeClientInformation {}
+    }
+    method initFields_CompoundTransform {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset abeClientInformation [::ServiceClientInformationInterfaceFactory::getInstance]
+        return
+    }
+    
+    constructor {transformInfoInterface} {
+        my initDefaults_CompoundTransform
+        next $transformInfoInterface
+        my initFields_CompoundTransform
+        my setURIResolver [::StoreUriResolver new [my getTransformInfoInterface] [my getURIResolver]]
+        set objectConfig [::CompoundContextTransformInfoObjectConfig new [my jget abeClientInformation] [my getTransformInfoInterface] [[[my getTransformInfoInterface] getObjectConfigInterface] toXmlDoc]]
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            [my jget logUtil] putF [string cat "\nObjectConfig: \n" [jstr $objectConfig]] [self] [[my jget commonStrings] jget CONSTRUCTOR]
         }
-        my $templateInputStream = $objectConfig->createInputStream();
-        $self->setInputStream($templateInputStream);
-    return $self;
+        set templateInputStream [$objectConfig createInputStream]
+        my setInputStream $templateInputStream
+    }
+}
+jregisterclass {views.compound.CompoundTransform} ::CompoundTransform
+
+namespace eval ::CompoundTransform {
 }
 
-use java::lang::Object ();
-# use java::io::InputStream ();
-# use javax::xml::transform::URIResolver ();
-use org::allbinary::data::tree::dom::BasicUriResolver ();
-use org::allbinary::data::tree::dom::StoreUriResolver ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::system::security::licensing::ServiceClientInformationInterfaceFactory ();
-use org::allbinary::logic::visual::transform::AbTransformer ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use views::compound::objectConfig::CompoundContextTransformInfoObjectConfig ();
-
-1;
 

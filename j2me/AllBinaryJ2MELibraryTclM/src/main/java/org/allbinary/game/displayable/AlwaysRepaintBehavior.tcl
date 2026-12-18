@@ -24,7 +24,8 @@ oo::class create ::AlwaysRepaintBehavior {
 
 oo::define ::AlwaysRepaintBehavior {
     method initDefaults_AlwaysRepaintBehavior {} {
-        my jset NAME {}
+        my variable NAME
+        set NAME {}
     }
     method initFields_AlwaysRepaintBehavior {} {
         my jset NAME "AlwaysRepaintBehavior"

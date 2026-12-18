@@ -31,9 +31,7 @@ oo::define ::NormalRaceTrackGeographicMapCellTypeFactory {
     
     
     constructor {} {
-        my initDefaults_NormalRaceTrackGeographicMapCellTypeFactory
         next
-        my initFields_NormalRaceTrackGeographicMapCellTypeFactory
         my jset EMPTY_CELL_TYPE [[::EmptyRaceRaceTrackGeographicMapCellTypeFactory::getInstance] jget EMPTY_CELL_TYPE]
         my jset EASY_CELL_TYPE [my jget EMPTY_CELL_TYPE]
         my jset FINISH_LINE_ROAD_CELL_TYPE [my jget DEFAULT_FINISH_LINE_ROAD_CELL_TYPE]

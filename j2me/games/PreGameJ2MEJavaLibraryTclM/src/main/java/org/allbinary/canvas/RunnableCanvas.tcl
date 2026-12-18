@@ -24,27 +24,28 @@ oo::class create ::RunnableCanvas {
 
 oo::define ::RunnableCanvas {
     method initDefaults_RunnableCanvas {} {
-        my jset nullUtil {}
-        my jset stdUtil {}
-        my jset systemWrapper {}
-        my jset tsUtil {}
-        my jset thread {}
-        my jset currentThread {}
-        my jset running false
-        my jset loopTimeHelper {}
-        my jset runnableCanvasRefreshHelper {}
-        my jset commonLabels {}
-        my jset threadObjectUtil {}
-        my jset SET_RUNNING {}
-        my jset IS_RUNNING {}
-        my jset THREAD {}
-        my jset NOT_EQUAL {}
-        my jset PAUSE_SLEEP {}
-        my jset START_PAUSE {}
-        my jset END_PAUSE {}
-        my jset PROCESS_LOOP_SLEEP {}
-        my jset pauseWait 0
-        my jset notified false
+        my variable nullUtil stdUtil systemWrapper tsUtil thread currentThread running loopTimeHelper runnableCanvasRefreshHelper commonLabels threadObjectUtil SET_RUNNING IS_RUNNING THREAD NOT_EQUAL PAUSE_SLEEP START_PAUSE END_PAUSE PROCESS_LOOP_SLEEP pauseWait notified
+        set nullUtil {}
+        set stdUtil {}
+        set systemWrapper {}
+        set tsUtil {}
+        set thread {}
+        set currentThread {}
+        set running false
+        set loopTimeHelper {}
+        set runnableCanvasRefreshHelper {}
+        set commonLabels {}
+        set threadObjectUtil {}
+        set SET_RUNNING {}
+        set IS_RUNNING {}
+        set THREAD {}
+        set NOT_EQUAL {}
+        set PAUSE_SLEEP {}
+        set START_PAUSE {}
+        set END_PAUSE {}
+        set PROCESS_LOOP_SLEEP {}
+        set pauseWait 0
+        set notified false
     }
     method initFields_RunnableCanvas {} {
         my jset nullUtil [::NullUtil::getInstance]
@@ -119,17 +120,18 @@ oo::define ::RunnableCanvas {
     
 
     method isRunning {} {
-        if {[expr {[my jget thread] eq [my jget currentThread]}]} {
+        my variable thread currentThread
+        if {[expr {$thread eq $currentThread}]} {
             return [my jget running]
         } else {
             set stringBuffer [::StringMaker new]
             $stringBuffer append [my jget THREAD]
-            if {[expr {[my jget thread] ne {}}]} {
-                $stringBuffer append [jstr [my jget thread]]
+            if {[expr {$thread ne {}}]} {
+                $stringBuffer append [jstr $thread]
             }
             $stringBuffer append [my jget NOT_EQUAL]
-            if {[expr {[my jget currentThread] ne {}}]} {
-                $stringBuffer append [[::StringUtil::getInstance] toString1 [my jget currentThread]]
+            if {[expr {$currentThread ne {}}]} {
+                $stringBuffer append [[::StringUtil::getInstance] toString1 $currentThread]
             }
             [my jget logUtil] putF [jstr $stringBuffer] [self] [my jget IS_RUNNING]
             return false
@@ -143,9 +145,10 @@ oo::define ::RunnableCanvas {
     
 
     method setWait {wait} {
-        [my jget loopTimeHelper] jset delay $wait
+        my variable loopTimeHelper
+        $loopTimeHelper jset delay $wait
         my jset pauseWait [jlong [expr {$wait * 3}]]
-        [my jget logUtil] putF [jstr [[[::StringMaker new] append "setWait - delay: "] appendint [[my jget loopTimeHelper] jget delay]]] [self] [[my jget commonStrings] jget CONSTRUCTOR]
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append "setWait - delay: "] appendint [$loopTimeHelper jget delay]]] [self] [[my jget commonStrings] jget CONSTRUCTOR]
     }
     
 
@@ -189,11 +192,12 @@ oo::define ::RunnableCanvas {
     
 
     method waitOnNotify {wait} {
+        my variable threadObjectUtil
         if {[expr {![my jget notified]}]} {
             if {[expr {$wait > 0}]} {
-                [my jget threadObjectUtil] waitObjectFor [self] $wait
+                $threadObjectUtil waitObjectFor [self] $wait
             } else {
-                [my jget threadObjectUtil] waitObject [self]
+                $threadObjectUtil waitObject [self]
             }
         }
     }
@@ -215,25 +219,26 @@ oo::define ::RunnableCanvas {
     
 
     method processLoopSleep {} {
+        my variable loopTimeHelper PROCESS_LOOP_SLEEP
         [my jget runnableCanvasRefreshHelper] process
         if {[my isPaused]} {
             set stringMaker [::StringMaker new]
             if {[expr {[my isRunning] && [expr {![my isSingleThread]}]}]} {
                 $stringMaker delete 0 [$stringMaker length]
                 set currentTimeMillis [[my jget systemWrapper] currentTimeMillis]
-                [my jget logUtil] putF [jstr [[[[$stringMaker append [my jget START_PAUSE]] appendlong $currentTimeMillis] append [my jget PAUSE_SLEEP]] appendlong [my jget pauseWait]]] [self] [my jget PROCESS_LOOP_SLEEP]
+                [my jget logUtil] putF [jstr [[[[$stringMaker append [my jget START_PAUSE]] appendlong $currentTimeMillis] append [my jget PAUSE_SLEEP]] appendlong [my jget pauseWait]]] [self] $PROCESS_LOOP_SLEEP
                 while {[expr {[expr {[my isPaused] && [my isRunning]}] && [expr {![my isSingleThread]}]}]} {
                     my processSleep
                     if {[expr {![my isPausable]}]} {
                         $stringMaker delete 0 [$stringMaker length]
-                        [my jget logUtil] putF [jstr [[$stringMaker append [my jget END_PAUSE]] appendlong $currentTimeMillis]] [self] [my jget PROCESS_LOOP_SLEEP]
+                        [my jget logUtil] putF [jstr [[$stringMaker append [my jget END_PAUSE]] appendlong $currentTimeMillis]] [self] $PROCESS_LOOP_SLEEP
                         return
                     }
                 }
             }
         }
-        set elapsedTime [[my jget loopTimeHelper] getElapsedTNT]
-        set wait [[my jget loopTimeHelper] jget delay]
+        set elapsedTime [$loopTimeHelper getElapsedTNT]
+        set wait [$loopTimeHelper jget delay]
         if {[expr {$elapsedTime > $wait}]} {
             set elapsedTime $wait
         } else {

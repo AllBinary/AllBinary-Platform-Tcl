@@ -11,56 +11,68 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.osgi
 
-package org::allbinary::input::automation::osgi::InputAutomationServiceFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::osgi::framework::ServiceFactory';
-
-tie our $inputAutomationServiceFactory, 'java::lang::LazyStatic', sub { 'org::allbinary::input::automation::osgi::InputAutomationServiceFactory'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+if {[info object isa class ::InputAutomationServiceFactory]} {
+    oo::define ::InputAutomationServiceFactory superclass ::JObject
+} else {
+oo::class create ::InputAutomationServiceFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::InputAutomationServiceFactory {
+    method initDefaults_InputAutomationServiceFactory {} {
+        my variable logUtil commonStrings
+        set logUtil {}
+        set commonStrings {}
+    }
+    method initFields_InputAutomationServiceFactory {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_InputAutomationServiceFactory
+        next
+        my initFields_InputAutomationServiceFactory
+    }
+    
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+    method getService {bundle registration} {
+        [my jget logUtil] putF [[my jget commonStrings] jget START] [self] "getService"
+        return [::InputAutomationJFrame::getInstance]
+    }
+    
+
+    method ungetService {bundle registration service} {
+    }
+}
+jregisterclass {org.allbinary.input.automation.osgi.InputAutomationServiceFactory} ::InputAutomationServiceFactory {::ServiceFactory}
+
+namespace eval ::InputAutomationServiceFactory {
+    variable inputAutomationServiceFactoryValue {}
+    variable inputAutomationServiceFactorySet 0
+    proc staticGet_inputAutomationServiceFactory {} {
+        variable inputAutomationServiceFactoryValue
+        variable inputAutomationServiceFactorySet
+        if {!$inputAutomationServiceFactorySet} {
+            set inputAutomationServiceFactorySet 1
+            set inputAutomationServiceFactoryValue [::InputAutomationServiceFactory new]
+        }
+        return $inputAutomationServiceFactoryValue
+    }
+    proc staticSet_inputAutomationServiceFactory {value} {
+        variable inputAutomationServiceFactoryValue
+        variable inputAutomationServiceFactorySet
+        set inputAutomationServiceFactorySet 1
+        set inputAutomationServiceFactoryValue $value
+    }
+    proc getInstance {} {
+        return [::InputAutomationServiceFactory::staticGet_inputAutomationServiceFactory]
+    }
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::input::automation::osgi::InputAutomationServiceFactory::inputAutomationServiceFactory;
-}
-
-
-sub getService {
-    my ($self, $bundle, $registration) = @_;
-        $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "getService");
-        return 'org::allbinary::input::automation::InputAutomationJFrame'->getInstance();
-}
-
-
-sub ungetService {
-    my ($self, $bundle, $registration, $service) = @_;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::osgi::framework::Bundle ();
-use org::osgi::framework::ServiceFactory ();
-use org::osgi::framework::ServiceRegistration ();
-use org::allbinary::input::automation::InputAutomationJFrame ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-
-1;
 

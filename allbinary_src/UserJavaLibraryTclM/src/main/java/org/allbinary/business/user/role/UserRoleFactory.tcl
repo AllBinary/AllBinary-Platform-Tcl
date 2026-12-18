@@ -11,71 +11,90 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.role
 
-package org::allbinary::business::user::role::UserRoleFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::business::user::role::UserRoleFactory'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{basicUserRoleFactory} = 'org::allbinary::business::user::role::BasicUserRoleFactory'->getInstance();
-    $self->{INSTALLER} = 'org::allbinary::business::user::role::UserRoleB'->new($self->{basicUserRoleFactory}->{INSTALLER}, undef);
-    $self->{ADMINISTRATOR} = 'org::allbinary::business::user::role::UserRoleB'->new($self->{basicUserRoleFactory}->{ADMINISTRATOR}, 'org::allbinary::business::user::modules::admin::AdminUserFactory'->new());
-    $self->{CUSTOMER} = 'org::allbinary::business::user::role::UserRoleB'->new($self->{basicUserRoleFactory}->{CUSTOMER}, 'org::allbinary::business::user::modules::UserFactory'->new());
-    $self->{SUBSCRIBERCUSTOMER} = 'org::allbinary::business::user::role::UserRoleB'->new($self->{basicUserRoleFactory}->{SUBSCRIBERCUSTOMER}, 'org::allbinary::business::user::modules::customer::subscriber::SubscriberUserFactory'->new());
-    $self->{WHOLESALECUSTOMER} = 'org::allbinary::business::user::role::UserRoleB'->new($self->{basicUserRoleFactory}->{WHOLESALECUSTOMER}, 'org::allbinary::business::user::modules::customer::wholesale::WholesaleUserFactory'->new());
-    $self->{STOREMANAGER} = 'org::allbinary::business::user::role::UserRoleB'->new($self->{basicUserRoleFactory}->{STOREMANAGER}, 'org::allbinary::business::user::modules::admin::store::StoreAdminUserFactory'->new());
-    $self->{PRODUCTMANAGER} = 'org::allbinary::business::user::role::UserRoleB'->new($self->{basicUserRoleFactory}->{PRODUCTMANAGER}, 'org::allbinary::business::user::modules::admin::store::product::ProductStoreAdminUserFactory'->new());
-    $self->{CUSTOMERMANAGER} = 'org::allbinary::business::user::role::UserRoleB'->new($self->{basicUserRoleFactory}->{CUSTOMERMANAGER}, 'org::allbinary::business::user::modules::admin::store::customer::CustomerStoreAdminUserFactory'->new());
-    $self->{PAYMENTMANAGER} = 'org::allbinary::business::user::role::UserRoleB'->new($self->{basicUserRoleFactory}->{PAYMENTMANAGER}, 'org::allbinary::business::user::modules::admin::store::payment::PaymentStoreAdminUserFactory'->new());
-    $self->{ORDERMANAGER} = 'org::allbinary::business::user::role::UserRoleB'->new($self->{basicUserRoleFactory}->{ORDERMANAGER}, 'org::allbinary::business::user::modules::admin::store::order::OrderStoreAdminUserFactory'->new());
-    $self->{WEBMANAGER} = 'org::allbinary::business::user::role::UserRoleB'->new($self->{basicUserRoleFactory}->{WEBMANAGER}, 'org::allbinary::business::user::modules::admin::store::web::WebStoreAdminUserFactory'->new());
-    $self->{REVIEWER} = 'org::allbinary::business::user::role::UserRoleB'->new($self->{basicUserRoleFactory}->{REVIEWER}, 'org::allbinary::business::user::modules::admin::store::order::review::ReviewOrderStoreAdminUserFactory'->new());
-    $self->{SHIPPING} = 'org::allbinary::business::user::role::UserRoleB'->new($self->{basicUserRoleFactory}->{SHIPPING}, 'org::allbinary::business::user::modules::admin::store::order::ship::ShipOrderStoreAdminUserFactory'->new());
-    $self->{ADJUSTER} = 'org::allbinary::business::user::role::UserRoleB'->new($self->{basicUserRoleFactory}->{ADJUSTER}, 'org::allbinary::business::user::modules::admin::store::order::adjust::AdjustOrderStoreAdminUserFactory'->new());
-    $self->{WORKFLOWEDITOR} = 'org::allbinary::business::user::role::UserRoleB'->new($self->{basicUserRoleFactory}->{WORKFLOWEDITOR}, 'org::allbinary::business::user::modules::admin::store::web::workflow::editor::WorkflowEditorWebStoreAdminUserFactory'->new());
-    $self->{WIZARD} = 'org::allbinary::business::user::role::UserRoleB'->new($self->{basicUserRoleFactory}->{WIZARD}, 'org::allbinary::business::user::modules::admin::store::web::wizard::WizardWebStoreAdminUserFactory'->new());
-    $self->{VIEWEDITOR} = 'org::allbinary::business::user::role::UserRoleB'->new($self->{basicUserRoleFactory}->{VIEWEDITOR}, 'org::allbinary::business::user::modules::admin::store::web::view::editor::ViewEditorWebStoreAdminUserFactory'->new());
+if {[info object isa class ::UserRoleFactory]} {
+    oo::define ::UserRoleFactory superclass ::JObject
+} else {
+oo::class create ::UserRoleFactory {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+oo::define ::UserRoleFactory {
+    method initDefaults_UserRoleFactory {} {
+        my variable basicUserRoleFactory INSTALLER ADMINISTRATOR CUSTOMER SUBSCRIBERCUSTOMER WHOLESALECUSTOMER STOREMANAGER PRODUCTMANAGER CUSTOMERMANAGER PAYMENTMANAGER ORDERMANAGER WEBMANAGER REVIEWER SHIPPING ADJUSTER WORKFLOWEDITOR WIZARD VIEWEDITOR
+        set basicUserRoleFactory {}
+        set INSTALLER {}
+        set ADMINISTRATOR {}
+        set CUSTOMER {}
+        set SUBSCRIBERCUSTOMER {}
+        set WHOLESALECUSTOMER {}
+        set STOREMANAGER {}
+        set PRODUCTMANAGER {}
+        set CUSTOMERMANAGER {}
+        set PAYMENTMANAGER {}
+        set ORDERMANAGER {}
+        set WEBMANAGER {}
+        set REVIEWER {}
+        set SHIPPING {}
+        set ADJUSTER {}
+        set WORKFLOWEDITOR {}
+        set WIZARD {}
+        set VIEWEDITOR {}
+    }
+    method initFields_UserRoleFactory {} {
+        my jset basicUserRoleFactory [::BasicUserRoleFactory::getInstance]
+        my jset INSTALLER [::UserRoleB new [[my jget basicUserRoleFactory] jget INSTALLER] {}]
+        my jset ADMINISTRATOR [::UserRoleB new [[my jget basicUserRoleFactory] jget ADMINISTRATOR] [::AdminUserFactory new]]
+        my jset CUSTOMER [::UserRoleB new [[my jget basicUserRoleFactory] jget CUSTOMER] [::UserFactory new]]
+        my jset SUBSCRIBERCUSTOMER [::UserRoleB new [[my jget basicUserRoleFactory] jget SUBSCRIBERCUSTOMER] [::SubscriberUserFactory new]]
+        my jset WHOLESALECUSTOMER [::UserRoleB new [[my jget basicUserRoleFactory] jget WHOLESALECUSTOMER] [::WholesaleUserFactory new]]
+        my jset STOREMANAGER [::UserRoleB new [[my jget basicUserRoleFactory] jget STOREMANAGER] [::StoreAdminUserFactory new]]
+        my jset PRODUCTMANAGER [::UserRoleB new [[my jget basicUserRoleFactory] jget PRODUCTMANAGER] [::ProductStoreAdminUserFactory new]]
+        my jset CUSTOMERMANAGER [::UserRoleB new [[my jget basicUserRoleFactory] jget CUSTOMERMANAGER] [::CustomerStoreAdminUserFactory new]]
+        my jset PAYMENTMANAGER [::UserRoleB new [[my jget basicUserRoleFactory] jget PAYMENTMANAGER] [::PaymentStoreAdminUserFactory new]]
+        my jset ORDERMANAGER [::UserRoleB new [[my jget basicUserRoleFactory] jget ORDERMANAGER] [::OrderStoreAdminUserFactory new]]
+        my jset WEBMANAGER [::UserRoleB new [[my jget basicUserRoleFactory] jget WEBMANAGER] [::WebStoreAdminUserFactory new]]
+        my jset REVIEWER [::UserRoleB new [[my jget basicUserRoleFactory] jget REVIEWER] [::ReviewOrderStoreAdminUserFactory new]]
+        my jset SHIPPING [::UserRoleB new [[my jget basicUserRoleFactory] jget SHIPPING] [::ShipOrderStoreAdminUserFactory new]]
+        my jset ADJUSTER [::UserRoleB new [[my jget basicUserRoleFactory] jget ADJUSTER] [::AdjustOrderStoreAdminUserFactory new]]
+        my jset WORKFLOWEDITOR [::UserRoleB new [[my jget basicUserRoleFactory] jget WORKFLOWEDITOR] [::WorkflowEditorWebStoreAdminUserFactory new]]
+        my jset WIZARD [::UserRoleB new [[my jget basicUserRoleFactory] jget WIZARD] [::WizardWebStoreAdminUserFactory new]]
+        my jset VIEWEDITOR [::UserRoleB new [[my jget basicUserRoleFactory] jget VIEWEDITOR] [::ViewEditorWebStoreAdminUserFactory new]]
+        return
+    }
+
+    constructor {} {
+        my initDefaults_UserRoleFactory
+        next
+        my initFields_UserRoleFactory
+    }
+    
+}
+jregisterclass {org.allbinary.business.user.role.UserRoleFactory} ::UserRoleFactory
+
+namespace eval ::UserRoleFactory {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::UserRoleFactory new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::UserRoleFactory::staticGet_instance]
+    }
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::business::user::role::UserRoleFactory::instance;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::business::user::modules::UserFactory ();
-use org::allbinary::business::user::modules::admin::AdminUserFactory ();
-use org::allbinary::business::user::modules::admin::store::StoreAdminUserFactory ();
-use org::allbinary::business::user::modules::admin::store::customer::CustomerStoreAdminUserFactory ();
-use org::allbinary::business::user::modules::admin::store::order::OrderStoreAdminUserFactory ();
-use org::allbinary::business::user::modules::admin::store::order::adjust::AdjustOrderStoreAdminUserFactory ();
-use org::allbinary::business::user::modules::admin::store::order::review::ReviewOrderStoreAdminUserFactory ();
-use org::allbinary::business::user::modules::admin::store::order::ship::ShipOrderStoreAdminUserFactory ();
-use org::allbinary::business::user::modules::admin::store::payment::PaymentStoreAdminUserFactory ();
-use org::allbinary::business::user::modules::admin::store::product::ProductStoreAdminUserFactory ();
-use org::allbinary::business::user::modules::admin::store::web::WebStoreAdminUserFactory ();
-use org::allbinary::business::user::modules::admin::store::web::view::editor::ViewEditorWebStoreAdminUserFactory ();
-use org::allbinary::business::user::modules::admin::store::web::wizard::WizardWebStoreAdminUserFactory ();
-use org::allbinary::business::user::modules::admin::store::web::workflow::editor::WorkflowEditorWebStoreAdminUserFactory ();
-use org::allbinary::business::user::modules::customer::subscriber::SubscriberUserFactory ();
-use org::allbinary::business::user::modules::customer::wholesale::WholesaleUserFactory ();
-use org::allbinary::business::user::role::BasicUserRoleFactory ();
-use org::allbinary::business::user::role::UserRoleB ();
-
-1;
 

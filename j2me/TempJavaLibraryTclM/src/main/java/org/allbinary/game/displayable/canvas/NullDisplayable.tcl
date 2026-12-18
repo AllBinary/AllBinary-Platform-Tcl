@@ -20,9 +20,7 @@ oo::define ::NullDisplayable {
     
     
     constructor {} {
-        my initDefaults_NullDisplayable
         next
-        my initFields_NullDisplayable
     }
     
 

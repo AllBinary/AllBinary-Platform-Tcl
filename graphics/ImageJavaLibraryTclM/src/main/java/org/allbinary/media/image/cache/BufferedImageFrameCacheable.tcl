@@ -11,75 +11,72 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image.cache
 
-package org::allbinary::media::image::cache::BufferedImageFrameCacheable;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::logic::util::cache::CacheableInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{frame} = undef;
-    $self->{bufferedImage} = undef;
+if {[info object isa class ::BufferedImageFrameCacheable]} {
+    oo::define ::BufferedImageFrameCacheable superclass ::JObject
+} else {
+oo::class create ::BufferedImageFrameCacheable {
+    superclass ::JObject
+}
 }
 
+oo::define ::BufferedImageFrameCacheable {
+    method initDefaults_BufferedImageFrameCacheable {} {
+        my variable frame bufferedImage
+        set frame {}
+        set bufferedImage {}
+    }
+    method initFields_BufferedImageFrameCacheable {} {
+        
+        
+        return
+    }
+    
+    constructor {bufferedImage frame} {
+        my initDefaults_BufferedImageFrameCacheable
+        next
+        my jset frame $frame
+        my setBufferedImage $bufferedImage
+    }
+    
 
-sub new {
-    my ($class, $bufferedImage, $frame) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{frame} = $frame;
-        $self->setBufferedImage($bufferedImage);
-    return $self;
+    method getKey {} {
+        return [my jget frame]
+    }
+    
+
+    method getBufferedImage {} {
+        return [my jget bufferedImage]
+    }
+    
+
+    method setBufferedImage {bufferedImage} {
+        my jset bufferedImage $bufferedImage
+    }
+    
+
+    method getFrame {} {
+        return [my jget frame]
+    }
+    
+
+    method setFrame {frame} {
+        my jset frame $frame
+    }
+    
+
+    method toString {} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [jclassname [self]]
+        $stringBuffer append " Frame: "
+        $stringBuffer appendlong [my getFrame]
+        return [jstr $stringBuffer]
+    }
+}
+jregisterclass {org.allbinary.media.image.cache.BufferedImageFrameCacheable} ::BufferedImageFrameCacheable {::CacheableInterface}
+
+namespace eval ::BufferedImageFrameCacheable {
 }
 
-
-sub getKey {
-    my ($self) = @_;
-        return $self->{frame};
-}
-
-
-sub getBufferedImage {
-    my ($self) = @_;
-        return $self->{bufferedImage};
-}
-
-
-sub setBufferedImage {
-    my ($self, $bufferedImage) = @_;
-        $self->{bufferedImage} = $bufferedImage;
-}
-
-
-sub getFrame {
-    my ($self) = @_;
-        return $self->{frame};
-}
-
-
-sub setFrame {
-    my ($self, $frame) = @_;
-        $self->{frame} = $frame;
-}
-
-
-sub toString {
-    my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append(ref($self));
-        $stringBuffer->append(" Frame: ");
-        $stringBuffer->appendlong($self->getFrame());
-        return $stringBuffer->toString();
-}
-
-use java::lang::Object ();
-# use java::awt::image::BufferedImage ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::util::cache::CacheableInterface ();
-
-1;
 

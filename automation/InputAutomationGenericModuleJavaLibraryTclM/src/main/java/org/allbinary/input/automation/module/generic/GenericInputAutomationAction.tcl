@@ -11,37 +11,39 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.generic
 
-package org::allbinary::input::automation::module::generic::GenericInputAutomationAction;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::input::automation::module::InputAutomationActionInterface';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::GenericInputAutomationAction]} {
+    oo::define ::GenericInputAutomationAction superclass ::JObject
+} else {
+oo::class create ::GenericInputAutomationAction {
+    superclass ::JObject
+}
 }
 
+oo::define ::GenericInputAutomationAction {
+    method initDefaults_GenericInputAutomationAction {} {
+    }
+    method initFields_GenericInputAutomationAction {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
 
-# throws Exception
-sub test {
-    my ($self) = @_;
+    method test {} {
+    }
+    
+
+    method getInputRobotInterfaceArray {} {
+        return {}
+    }
+}
+jregisterclass {org.allbinary.input.automation.module.generic.GenericInputAutomationAction} ::GenericInputAutomationAction {::InputAutomationActionInterface}
+
+namespace eval ::GenericInputAutomationAction {
 }
 
-
-sub getInputRobotInterfaceArray {
-    my ($self) = @_;
-        return undef;
-}
-
-use java::lang::Object ();
-use org::allbinary::input::automation::module::InputAutomationActionInterface ();
-use org::allbinary::input::automation::robot::InputRobotInterface ();
-
-1;
 

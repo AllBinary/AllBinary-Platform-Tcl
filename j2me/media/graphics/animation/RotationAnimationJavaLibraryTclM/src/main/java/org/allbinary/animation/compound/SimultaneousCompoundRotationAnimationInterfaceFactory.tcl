@@ -30,9 +30,7 @@ oo::define ::SimultaneousCompoundRotationAnimationInterfaceFactory {
     }
     
     constructor {basicAnimationInterfaceFactoryInterfaceArray animationBehaviorFactory} {
-        my initDefaults_SimultaneousCompoundRotationAnimationInterfaceFactory
         next $basicAnimationInterfaceFactoryInterfaceArray $animationBehaviorFactory
-        my initFields_SimultaneousCompoundRotationAnimationInterfaceFactory
         if {[expr {$animationBehaviorFactory eq [::AnimationBehaviorFactory::getInstance]}]} {
             ::ForcedLogUtil::log "Using default AnimationBehaviorFactory with IndexedAnimationFactory" [self]
         }

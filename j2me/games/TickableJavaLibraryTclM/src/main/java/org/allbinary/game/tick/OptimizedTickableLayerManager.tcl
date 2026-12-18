@@ -30,9 +30,7 @@ oo::define ::OptimizedTickableLayerManager {
     }
     
     constructor {} {
-        my initDefaults_OptimizedTickableLayerManager
         next [::LayerManagerNoDebug::getInstance]
-        my initFields_OptimizedTickableLayerManager
     }
 }
 jregisterclass {org.allbinary.game.tick.OptimizedTickableLayerManager} ::OptimizedTickableLayerManager

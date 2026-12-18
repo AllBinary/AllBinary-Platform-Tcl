@@ -11,164 +11,180 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.robot
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AbstractInputRobot}
 
-package org::allbinary::input::automation::robot::NullInputRobot;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::input::automation::AbstractInputRobot','org::allbinary::input::automation::robot::InputRobotInterface';
-
-our $LIBRARY_NAME = "null";
-our $NAME = "NULL";
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::NullInputRobot]} {
+    oo::define ::NullInputRobot superclass ::AbstractInputRobot
+} else {
+oo::class create ::NullInputRobot {
+    superclass ::AbstractInputRobot
+}
 }
 
+oo::define ::NullInputRobot {
+    method initDefaults_NullInputRobot {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_NullInputRobot {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_NullInputRobot
+        next {}
+        my initFields_NullInputRobot
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new(undef);
-    _init_fields($self);
-        # super(...) made $self above
-    return $self;
+    method getName {} {
+        return [::NullInputRobot::staticGet_NAME]
+    }
+    
+
+    method getHelpSet {} {
+        return {}
+    }
+    
+
+    method getMousePoint {} {
+        return [::PointFactory::getInstance 0 0]
+    }
+    
+
+    method keyPress {keycode} {
+        [my jget logUtil] putF [string cat "KeyCode: " [jstr $keycode]] [self] "keyPress"
+    }
+    
+
+    method keyRelease {keycode} {
+        [my jget logUtil] putF [string cat "KeyCode: " [jstr $keycode]] [self] "keyRelease"
+    }
+    
+    method mouseMove {args} {
+        if {[llength $args] == 2} {
+            lassign $args x y
+        [my jget logUtil] putF [string cat [string cat [string cat "X: " [jstr $x]] " Y: "] [jstr $y]] [self] "mouseMove"
+            return
+        }
+        if {[llength $args] == 1} {
+            lassign $args point
+        my [jsupermethod [self class] mouseMove] $point
+            return
+        }
+        return [next {*}$args]
+    }
+    
+
+    method mousePress {buttons} {
+        [my jget logUtil] putF [string cat "Buttons: " [jstr $buttons]] [self] "mousePress"
+    }
+    
+
+    method mouseRelease {buttons} {
+        [my jget logUtil] putF [string cat "Buttons: " [jstr $buttons]] [self] "mouseRelease"
+    }
+    
+
+    method createScreenCapture {screenRect} {
+        return {}
+    }
+    
+
+    method delay {ms} {
+    }
+    
+
+    method getAutoDelay {} {
+        return [expr {-1}]
+    }
+    
+
+    method getPixelColor {x y} {
+        return {}
+    }
+    
+
+    method isAutoWaitForIdle {} {
+        return false
+    }
+    
+
+    method mouseWheel {wheelAmt} {
+    }
+    
+
+    method setAutoDelay {ms} {
+    }
+    
+
+    method setAutoWaitForIdle {isOn} {
+    }
+    
+
+    method toString {} {
+        return "DirectXWindowsInputRobot"
+    }
+    
+
+    method waitForIdle {} {
+    }
+    
+    
+    method mouseMoveToTarget {args} {
+        if {[llength $args] == 1} {
+            lassign $args rectangle
+        my [jsupermethod [self class] mouseMoveToTarget] $rectangle
+            return
+        }
+        if {[llength $args] == 3} {
+            lassign $args rectangle x y
+        my [jsupermethod [self class] mouseMoveToTarget] $rectangle $x $y
+            return
+        }
+        return [next {*}$args]
+    }
+    
+}
+jregisterclass {org.allbinary.input.automation.robot.NullInputRobot} ::NullInputRobot {::InputRobotInterface}
+
+namespace eval ::NullInputRobot {
+    variable LIBRARY_NAMEValue {}
+    variable LIBRARY_NAMESet 0
+    proc staticGet_LIBRARY_NAME {} {
+        variable LIBRARY_NAMEValue
+        variable LIBRARY_NAMESet
+        if {!$LIBRARY_NAMESet} {
+            set LIBRARY_NAMESet 1
+            set LIBRARY_NAMEValue "null"
+        }
+        return $LIBRARY_NAMEValue
+    }
+    proc staticSet_LIBRARY_NAME {value} {
+        variable LIBRARY_NAMEValue
+        variable LIBRARY_NAMESet
+        set LIBRARY_NAMESet 1
+        set LIBRARY_NAMEValue $value
+    }
+    variable NAMEValue {}
+    variable NAMESet 0
+    proc staticGet_NAME {} {
+        variable NAMEValue
+        variable NAMESet
+        if {!$NAMESet} {
+            set NAMESet 1
+            set NAMEValue "NULL"
+        }
+        return $NAMEValue
+    }
+    proc staticSet_NAME {value} {
+        variable NAMEValue
+        variable NAMESet
+        set NAMESet 1
+        set NAMEValue $value
+    }
 }
 
-
-sub getName {
-    my ($self) = @_;
-        return $org::allbinary::input::automation::robot::NullInputRobot::NAME;
-}
-
-
-sub getHelpSet {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub getMousePoint {
-    my ($self) = @_;
-        return 'org::allbinary::input::automation::PointFactory'->getInstance(0, 0);
-}
-
-
-sub keyPress {
-    my ($self, $keycode) = @_;
-        $self->{logUtil}->putF("KeyCode: " . $keycode, $self, "keyPress");
-}
-
-
-sub keyRelease {
-    my ($self, $keycode) = @_;
-        $self->{logUtil}->putF("KeyCode: " . $keycode, $self, "keyRelease");
-}
-
-
-sub mouseMove {
-    my ($self, $x, $y) = @_;
-        $self->{logUtil}->putF("X: " . $x . " Y: " . $y, $self, "mouseMove");
-}
-
-
-sub mousePress {
-    my ($self, $buttons) = @_;
-        $self->{logUtil}->putF("Buttons: " . $buttons, $self, "mousePress");
-}
-
-
-sub mouseRelease {
-    my ($self, $buttons) = @_;
-        $self->{logUtil}->putF("Buttons: " . $buttons, $self, "mouseRelease");
-}
-
-
-sub createScreenCapture {
-    my ($self, $screenRect) = @_;
-        return undef;
-}
-
-
-sub delay {
-    my ($self, $ms) = @_;
-}
-
-
-sub getAutoDelay {
-    my ($self) = @_;
-        return -1;
-}
-
-
-sub getPixelColor {
-    my ($self, $x, $y) = @_;
-        return undef;
-}
-
-
-sub isAutoWaitForIdle {
-    my ($self) = @_;
-        return 0;
-}
-
-
-sub mouseWheel {
-    my ($self, $wheelAmt) = @_;
-}
-
-
-sub setAutoDelay {
-    my ($self, $ms) = @_;
-}
-
-
-sub setAutoWaitForIdle {
-    my ($self, $isOn) = @_;
-}
-
-
-sub toString {
-    my ($self) = @_;
-        return "DirectXWindowsInputRobot";
-}
-
-
-sub waitForIdle {
-    my ($self) = @_;
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub mouseMove {
-    my ($self, $point) = @_;
-        $self->SUPER::mouseMove($point);
-}
-
-
-# throws Exception
-sub mouseMoveToTarget {
-    my ($self, $rectangle) = @_;
-        $self->SUPER::mouseMoveToTarget($rectangle);
-}
-
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub mouseMoveToTarget {
-    my ($self, $rectangle, $x, $y) = @_;
-        $self->SUPER::mouseMoveToTarget($rectangle, $x, $y);
-}
-
-use java::lang::Object ();
-# use java::awt ();
-# use java::awt::image::BufferedImage ();
-# use javax::help::HelpSet ();
-use org::allbinary::input::automation::AbstractInputRobot ();
-use org::allbinary::input::automation::PointFactory ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::input::automation::robot::InputRobotInterface ();
-
-1;
 

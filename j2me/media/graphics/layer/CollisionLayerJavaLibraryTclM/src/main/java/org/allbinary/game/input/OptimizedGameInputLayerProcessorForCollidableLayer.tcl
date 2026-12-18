@@ -30,9 +30,7 @@ oo::define ::OptimizedGameInputLayerProcessorForCollidableLayer {
     }
     
     constructor {} {
-        my initDefaults_OptimizedGameInputLayerProcessorForCollidableLayer
         next [::OptimizedGameInputLayerManager new]
-        my initFields_OptimizedGameInputLayerProcessorForCollidableLayer
     }
     
 

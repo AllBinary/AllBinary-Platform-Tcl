@@ -31,9 +31,7 @@ oo::define ::UpOrientationInputToGameKeyEventAction {
     
     
     constructor {} {
-        my initDefaults_UpOrientationInputToGameKeyEventAction
         next "Up Action" [[::OrientationMotionGestureFactory::getInstance] jget UP] [[[::PlatformInputMappingFactory::getInstance] getPersistentInputMappingInstance] getInputMapping]
-        my initFields_UpOrientationInputToGameKeyEventAction
     }
 }
 jregisterclass {org.allbinary.input.motion.gyro.action.UpOrientationInputToGameKeyEventAction} ::UpOrientationInputToGameKeyEventAction

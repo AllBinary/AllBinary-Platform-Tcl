@@ -30,9 +30,7 @@ oo::define ::SWTJOGLProcessor {
     }
 
     constructor {} {
-        my initDefaults_SWTJOGLProcessor
         next
-        my initFields_SWTJOGLProcessor
     }
     
     

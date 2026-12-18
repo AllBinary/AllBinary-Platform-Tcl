@@ -23,7 +23,8 @@ oo::class create ::OpenGLFeatureUtil {
 
 oo::define ::OpenGLFeatureUtil {
     method initDefaults_OpenGLFeatureUtil {} {
-        my jset anyThreed false
+        my variable anyThreed
+        set anyThreed false
     }
     method initFields_OpenGLFeatureUtil {} {
         
@@ -34,7 +35,6 @@ oo::define ::OpenGLFeatureUtil {
     constructor {} {
         my initDefaults_OpenGLFeatureUtil
         next
-        my initFields_OpenGLFeatureUtil
         set openGLConfiguration [::OpenGLConfiguration::getInstance]
         set features [::Features::getInstance]
         set openGLFeatureFactory [::OpenGLFeatureFactory::getInstance]

@@ -30,9 +30,7 @@ oo::define ::InputFeature {
     }
     
     constructor {name} {
-        my initDefaults_InputFeature
         next $name
-        my initFields_InputFeature
     }
 }
 jregisterclass {org.allbinary.game.configuration.feature.InputFeature} ::InputFeature

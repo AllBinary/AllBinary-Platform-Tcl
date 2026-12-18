@@ -11,103 +11,108 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package tags
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TransformInfoTag}
 
-package tags::TransformTag;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'tags::transform::info::TransformInfoTag';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::TransformTag]} {
+    oo::define ::TransformTag superclass ::TransformInfoTag
+} else {
+oo::class create ::TransformTag {
+    superclass ::TransformInfoTag
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new0(@arguments) if scalar(@arguments) == 0;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of TransformTag takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new0 {
-    my ($class) = @_;
-    my $self = $class->SUPER::new('taghelpers::ViewHelperFactory'->new());
-    _init_fields($self);
-        # super(...) made $self above
-        if ($tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{JSPTAG})) {
-            $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{CONSTRUCTOR});
+oo::define ::TransformTag {
+    method initDefaults_TransformTag {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_TransformTag {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_TransformTag
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 0} {
+                lappend jctorCalls [list jctor_TransformTag_1 {*}$jctorArgs]
+                next [::ViewHelperFactory new]
+                my initFields_TransformTag
+                break
+            }
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs tagHelperFactoryInterface
+                lappend jctorCalls [list jctor_TransformTag_2 {*}$jctorArgs]
+                next $tagHelperFactoryInterface
+                my initFields_TransformTag
+                break
+            }
+            ::error "No matching TransformTag constructor for [llength $jctorArgs] arguments"
         }
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $tagHelperFactoryInterface) = @_;
-    my $self = $class->SUPER::new($tagHelperFactoryInterface);
-    _init_fields($self);
-        # super(...) made $self above
-        if ($tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{JSPTAG})) {
-            $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{CONSTRUCTOR});
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_TransformTag_1 {} {
+        
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget JSPTAG]]} {
+            [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget CONSTRUCTOR]
         }
-    return $self;
-}
+    }
+    
+    method jctor_TransformTag_2 {tagHelperFactoryInterface} {
+        
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget JSPTAG]]} {
+            [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget CONSTRUCTOR]
+        }
+    }
+    
 
-
-# throws Exception
-sub view {
-    my ($self) = @_;
+    method view {} {
         try {
-            my $result = ref($self->getHelper())->getMethod("view", undef)->invoke($self->getHelper(), undef);
-            return $result;
-        } catch ($e) {
-            if ($tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{JSPTAGERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "view()", $e);
+            set result [[[jclassname [my getHelper]] getMethod "view" {}] invoke [my getHelper] {}]
+            return $result
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget JSPTAGERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "view()" $e
             }
-            die $e;
+            ::error $e
         }
-}
+    }
+    
 
-
-# throws JspTagException
-sub doStartTag {
-    my ($self) = @_;
+    method doStartTag {} {
+        my variable logUtil
         try {
-            if ($tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{JSPTAG})) {
-                $self->{logUtil}->putF("Creating with: \n" . $self->getPropertiesHashMap()->toString(), $self, $self->{tagStrings}->{DO_START_TAG});
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget JSPTAG]]} {
+                $logUtil putF [string cat "Creating with: \n" [jstr [my getPropertiesHashMap]]] [self] [[my jget tagStrings] jget DO_START_TAG]
             }
-            if ($tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{JSPTAG})) {
-                my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-                $stringBuffer->append("ViewTag Start For: ");
-                $stringBuffer->append($self->getName());
-                $stringBuffer->append("\nViewFile: ");
-                $stringBuffer->append($self->getObjectFile());
-                $self->{logUtil}->putF($stringBuffer->toString(), $self, $self->{tagStrings}->{DO_START_TAG});
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget JSPTAG]]} {
+                set stringBuffer [::StringMaker new]
+                $stringBuffer append "ViewTag Start For: "
+                $stringBuffer append [my getName]
+                $stringBuffer append "\nViewFile: "
+                $stringBuffer append [my getObjectFile]
+                $logUtil putF [jstr $stringBuffer] [self] [[my jget tagStrings] jget DO_START_TAG]
             }
-            $self->setHelper();
-            $self->{pageContext}->getOut()->print($self->view());
-            if ($tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{JSPTAG})) {
-                $self->{logUtil}->putF("Tag End", $self, $self->{tagStrings}->{DO_START_TAG});
+            my setHelper
+            [[my jget pageContext] getOut] print [my view]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget JSPTAG]]} {
+                $logUtil putF "Tag End" [self] [[my jget tagStrings] jget DO_START_TAG]
             }
-            return $self->{SKIP_BODY};
-        } catch ($e) {
-            'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagLicensingRedirect($self->{pageContext}, $e);
-            return $self->{SKIP_BODY};
+            return [::TransformInfoTag::staticGet_SKIP_BODY]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::AbResponseHandler::sendJspTagLicensingRedirect [my jget pageContext] $e
+            return [::TransformInfoTag::staticGet_SKIP_BODY]
         }
+    }
+}
+jregisterclass {tags.TransformTag} ::TransformTag
+
+namespace eval ::TransformTag {
 }
 
-use java::lang::Object ();
-# use javax::servlet::jsp::JspTagException ();
-use admin::taghelpers::TagHelperFactoryInterface ();
-use org::allbinary::logic::communication::http::request::AbResponseHandler ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-use taghelpers::ViewHelperFactory ();
-use tags::transform::info::TransformInfoTag ();
-
-1;
 

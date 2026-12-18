@@ -11,71 +11,70 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image.analysis
 
-package org::allbinary::media::image::analysis::ImageAnalysisResults;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{imageColorRangeResults} = undef;
-    $self->{imageColorResults} = undef;
-    $self->{averageAmbientLevel} = 0.0;
+if {[info object isa class ::ImageAnalysisResults]} {
+    oo::define ::ImageAnalysisResults superclass ::JObject
+} else {
+oo::class create ::ImageAnalysisResults {
+    superclass ::JObject
+}
 }
 
+oo::define ::ImageAnalysisResults {
+    method initDefaults_ImageAnalysisResults {} {
+        my variable imageColorRangeResults imageColorResults averageAmbientLevel
+        set imageColorRangeResults {}
+        set imageColorResults {}
+        set averageAmbientLevel 0.0
+    }
+    method initFields_ImageAnalysisResults {} {
+        
+        
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_ImageAnalysisResults
+        next
+        my jset imageColorRangeResults [::ImageColorRangeResults new]
+        my jset imageColorResults [::ImageColorResults new]
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{imageColorRangeResults} = 'org::allbinary::media::image::analysis::ImageColorRangeResults'->new();
-        $self->{imageColorResults} = 'org::allbinary::media::image::analysis::ImageColorResults'->new();
-    return $self;
+    method getImageColorRangeResults {} {
+        return [my jget imageColorRangeResults]
+    }
+    
+
+    method setImageColorRangeResults {imageColorRangeResults} {
+        my jset imageColorRangeResults $imageColorRangeResults
+    }
+    
+
+    method getAverageAmbientLevel {} {
+        return [my jget averageAmbientLevel]
+    }
+    
+
+    method setAverageAmbientLevel {averageAmbientLevel} {
+        my jset averageAmbientLevel $averageAmbientLevel
+    }
+    
+
+    method getImageColorResults {} {
+        return [my jget imageColorResults]
+    }
+    
+
+    method setImageColorResults {imageColorResults} {
+        my jset imageColorResults $imageColorResults
+    }
+}
+jregisterclass {org.allbinary.media.image.analysis.ImageAnalysisResults} ::ImageAnalysisResults
+
+namespace eval ::ImageAnalysisResults {
 }
 
-
-sub getImageColorRangeResults {
-    my ($self) = @_;
-        return $self->{imageColorRangeResults};
-}
-
-
-sub setImageColorRangeResults {
-    my ($self, $imageColorRangeResults) = @_;
-        $self->{imageColorRangeResults} = $imageColorRangeResults;
-}
-
-
-sub getAverageAmbientLevel {
-    my ($self) = @_;
-        return $self->{averageAmbientLevel};
-}
-
-
-sub setAverageAmbientLevel {
-    my ($self, $averageAmbientLevel) = @_;
-        $self->{averageAmbientLevel} = $averageAmbientLevel;
-}
-
-
-sub getImageColorResults {
-    my ($self) = @_;
-        return $self->{imageColorResults};
-}
-
-
-sub setImageColorResults {
-    my ($self, $imageColorResults) = @_;
-        $self->{imageColorResults} = $imageColorResults;
-}
-
-use java::lang::Object ();
-use org::allbinary::media::image::analysis::ImageColorRangeResults ();
-use org::allbinary::media::image::analysis::ImageColorResults ();
-
-1;
 

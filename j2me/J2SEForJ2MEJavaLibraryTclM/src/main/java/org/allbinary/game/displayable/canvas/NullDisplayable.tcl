@@ -13,7 +13,8 @@ oo::class create ::NullDisplayable {
 
 oo::define ::NullDisplayable {
     method initDefaults_NullDisplayable {} {
-        my jset baseGameStatistics {}
+        my variable baseGameStatistics
+        set baseGameStatistics {}
     }
     method initFields_NullDisplayable {} {
         my jset baseGameStatistics [::GameStatisticsFactory::getInstance]

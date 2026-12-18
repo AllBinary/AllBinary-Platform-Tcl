@@ -11,101 +11,108 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.taghelpers
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ModifyTable}
 
-package admin::taghelpers::AdminConfigurationRequestHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'admin::taghelpers::ModifyTable';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{request} = undef;
+if {[info object isa class ::AdminConfigurationRequestHelper]} {
+    oo::define ::AdminConfigurationRequestHelper superclass ::ModifyTable
+} else {
+oo::class create ::AdminConfigurationRequestHelper {
+    superclass ::ModifyTable
+}
 }
 
-
-sub new {
-    my ($class, $hashMap, $pageContext) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-            $self->{logUtil}->putF($self->{commonStrings}->{CONSTRUCTOR}, $self, $self->{commonStrings}->{CONSTRUCTOR});
+oo::define ::AdminConfigurationRequestHelper {
+    method initDefaults_AdminConfigurationRequestHelper {} {
+        my variable logUtil request
+        set logUtil {}
+        set request {}
+    }
+    method initFields_AdminConfigurationRequestHelper {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        return
+    }
+    
+    constructor {hashMap pageContext} {
+        my initDefaults_AdminConfigurationRequestHelper
+        next
+        my initFields_AdminConfigurationRequestHelper
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+            [my jget logUtil] putF [[my jget commonStrings] jget CONSTRUCTOR] [self] [[my jget commonStrings] jget CONSTRUCTOR]
         }
-        $self->{request} = $pageContext->getRequest();
-    return $self;
-}
+        my jset request [$pageContext getRequest]
+    }
+    
 
-
-sub insert {
-    my ($self) = @_;
+    method insert {} {
+        my variable logUtil
         try {
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "insert()");
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF [[my jget commonStrings] jget START] [self] "insert()"
             }
-            my $success = "Successfully inserted AdminConfiguration";
-            my $adminConfigurationInterface = 'org::allbinary::business::user::modules::admin::configuration::AdminConfiguration'->new($self->{request});
-            $adminConfigurationInterface->write();
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "insert()");
+            set success "Successfully inserted AdminConfiguration"
+            set adminConfigurationInterface [::AdminConfiguration new [my jget request]]
+            $adminConfigurationInterface write
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "insert()"
             }
-            return $success;
-        } catch ($e) {
-            my $error = "Failed to created AdminConfiguration";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "insert()", $e);
+            return $success
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to created AdminConfiguration"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "insert()" $e
             }
-            return $error;
+            return $error
         }
-}
-
-
-sub delete {
-    my ($self) = @_;
+    }
+    
+    method delete {args} {
+        if {[llength $args] == 0} {
+        my variable logUtil
         try {
-            my $success = "Successfully deleted AdminConfiguration";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "delete()");
+            set success "Successfully deleted AdminConfiguration"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "delete()"
             }
-            return $success;
-        } catch ($e) {
-            my $error = "Failed to delete";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "delete()", $e);
+            return $success
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to delete"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "delete()" $e
             }
-            return $error;
+            return $error
         }
-}
+            return
+        }
+        return [next {*}$args]
+    }
+    
 
-
-sub update {
-    my ($self) = @_;
+    method update {} {
+        my variable logUtil
         try {
-            my $success = "Updated AdminConfiguration Successful";
-            my $adminConfigurationInterface = 'org::allbinary::business::user::modules::admin::configuration::AdminConfiguration'->new($self->{request});
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "update()");
+            set success "Updated AdminConfiguration Successful"
+            set adminConfigurationInterface [::AdminConfiguration new [my jget request]]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "update()"
             }
-            return $success;
-        } catch ($e) {
-            my $error = "Failed to update";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "update()", $e);
+            return $success
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to update"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "update()" $e
             }
-            return $error;
+            return $error
         }
+    }
+}
+jregisterclass {admin.taghelpers.AdminConfigurationRequestHelper} ::AdminConfigurationRequestHelper
+
+namespace eval ::AdminConfigurationRequestHelper {
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-# use javax::servlet::http::HttpServletRequest ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::business::user::modules::admin::configuration::AdminConfiguration ();
-use org::allbinary::business::user::modules::admin::configuration::AdminConfigurationInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use admin::taghelpers::ModifyTable ();
-
-1;
 

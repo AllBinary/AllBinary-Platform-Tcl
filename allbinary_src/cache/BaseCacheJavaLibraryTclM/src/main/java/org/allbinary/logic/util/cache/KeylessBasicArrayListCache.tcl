@@ -24,8 +24,9 @@ oo::class create ::KeylessBasicArrayListCache {
 
 oo::define ::KeylessBasicArrayListCache {
     method initDefaults_KeylessBasicArrayListCache {} {
-        my jset logUtil {}
-        my jset basicArrayListUtil {}
+        my variable logUtil basicArrayListUtil
+        set logUtil {}
+        set basicArrayListUtil {}
     }
     method initFields_KeylessBasicArrayListCache {} {
         my jset logUtil [::LogUtil::getInstance]

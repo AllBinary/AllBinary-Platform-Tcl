@@ -30,9 +30,7 @@ oo::define ::OptimizedAllBinaryCollisionLayerManager {
     }
     
     constructor {} {
-        my initDefaults_OptimizedAllBinaryCollisionLayerManager
         next [::LayerManagerNoDebug::getInstance]
-        my initFields_OptimizedAllBinaryCollisionLayerManager
     }
 }
 jregisterclass {org.allbinary.game.collision.OptimizedAllBinaryCollisionLayerManager} ::OptimizedAllBinaryCollisionLayerManager

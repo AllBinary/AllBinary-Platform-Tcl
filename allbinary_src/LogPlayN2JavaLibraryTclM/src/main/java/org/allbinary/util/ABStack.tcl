@@ -11,60 +11,61 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.util
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Stack}
 
-package org::allbinary::util::ABStack;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::util::Stack';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    return $self;
+if {[info object isa class ::ABStack]} {
+    oo::define ::ABStack superclass ::Stack
+} else {
+oo::class create ::ABStack {
+    superclass ::Stack
+}
 }
 
+oo::define ::ABStack {
+    method initDefaults_ABStack {} {
+    }
+    method initFields_ABStack {} {
+        return
+    }
 
-sub push {
-    my ($self, $item) = @_;
-        return $self->SUPER::push($item);
+    constructor {} {
+        next
+    }
+    
+
+    method push {item} {
+        return [my [jsupermethod [self class] push] $item]
+    }
+    
+
+    method pop {} {
+        return [my [jsupermethod [self class] pop]]
+    }
+    
+
+    method peek {} {
+        return [my [jsupermethod [self class] peek]]
+    }
+    
+
+    method empty {} {
+        return [my [jsupermethod [self class] empty]]
+    }
+    
+
+    method search {obj} {
+        return [my [jsupermethod [self class] search] $obj]
+    }
+    
+
+    method removeElement {obj} {
+        return [my [jsupermethod [self class] removeElement] $obj]
+    }
+}
+jregisterclass {org.allbinary.util.ABStack} ::ABStack
+
+namespace eval ::ABStack {
 }
 
-
-sub pop {
-    my ($self) = @_;
-        return $self->SUPER::pop();
-}
-
-
-sub peek {
-    my ($self) = @_;
-        return $self->SUPER::peek();
-}
-
-
-sub empty {
-    my ($self) = @_;
-        return $self->SUPER::empty();
-}
-
-
-sub search {
-    my ($self, $obj) = @_;
-        return $self->SUPER::search($obj);
-}
-
-
-sub removeElement {
-    my ($self, $obj) = @_;
-        return $self->SUPER::removeElement($obj);
-}
-
-use java::lang::Object ();
-use java::util::Stack ();
-# use jsinterop::annotations::JsType ();
-
-1;
 

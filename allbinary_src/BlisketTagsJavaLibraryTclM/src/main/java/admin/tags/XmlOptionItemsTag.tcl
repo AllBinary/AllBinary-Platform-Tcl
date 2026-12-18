@@ -11,28 +11,33 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.tags
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TableTag}
 
-package admin::tags::XmlOptionItemsTag;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'admin::tags::TableTag';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-        $self->setTagHelperFactory('admin::taghelpers::XmlOptionItemsHelperFactory'->new());
-        $self->setTagRequestHelperFactory('admin::taghelpers::XmlOptionItemsRequestHelperFactory'->new());
-    return $self;
+if {[info object isa class ::XmlOptionItemsTag]} {
+    oo::define ::XmlOptionItemsTag superclass ::TableTag
+} else {
+oo::class create ::XmlOptionItemsTag {
+    superclass ::TableTag
+}
 }
 
-use java::lang::Object ();
-use admin::taghelpers::XmlOptionItemsHelperFactory ();
-use admin::taghelpers::XmlOptionItemsRequestHelperFactory ();
-use admin::tags::TableTag ();
+oo::define ::XmlOptionItemsTag {
+    method initDefaults_XmlOptionItemsTag {} {
+    }
+    method initFields_XmlOptionItemsTag {} {
+        return
+    }
+    
+    constructor {} {
+        next
+        my setTagHelperFactory [::XmlOptionItemsHelperFactory new]
+        my setTagRequestHelperFactory [::XmlOptionItemsRequestHelperFactory new]
+    }
+}
+jregisterclass {admin.tags.XmlOptionItemsTag} ::XmlOptionItemsTag
 
-1;
+namespace eval ::XmlOptionItemsTag {
+}
+
 

@@ -11,28 +11,36 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.graphics.j2me.workarea.tools
 
-# Java interface
-package org::allbinary::graphics::j2me::workarea::tools::PointsInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getPoints {
-    my ($self) = @_;
-    die "abstract method getPoints";
+if {[info object isa class ::PointsInterface]} {
+    oo::define ::PointsInterface superclass ::JObject
+} else {
+oo::class create ::PointsInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::PointsInterface {
+    method initDefaults_PointsInterface {} {
+    }
+    method initFields_PointsInterface {} {
+        return
+    }
+    
 
-sub addPoints {
-    my ($self, $vector) = @_;
-    die "abstract method addPoints";
+    method getPoints {} {
+        ::error [jexception AbstractMethodError getPoints]
+    }
+    
+
+    method addPoints {vector} {
+        ::error [jexception AbstractMethodError addPoints]
+    }
+}
+jregisterclass {org.allbinary.graphics.j2me.workarea.tools.PointsInterface} ::PointsInterface
+
+namespace eval ::PointsInterface {
 }
 
-use org::allbinary::util::BasicArrayList ();
-
-1;
 

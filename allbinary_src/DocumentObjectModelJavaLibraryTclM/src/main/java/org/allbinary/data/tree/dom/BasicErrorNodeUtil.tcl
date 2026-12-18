@@ -11,40 +11,41 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tree.dom
 
-package org::allbinary::data::tree::dom::BasicErrorNodeUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::BasicErrorNodeUtil]} {
+    oo::define ::BasicErrorNodeUtil superclass ::JObject
+} else {
+oo::class create ::BasicErrorNodeUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::BasicErrorNodeUtil {
+    method initDefaults_BasicErrorNodeUtil {} {
+    }
+    method initFields_BasicErrorNodeUtil {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.data.tree.dom.BasicErrorNodeUtil} ::BasicErrorNodeUtil
 
-# throws Exception
-sub get {
-    my ($class, $document, $errorText) = @_;
+namespace eval ::BasicErrorNodeUtil {
+    proc get {document errorText} {
         try {
-            my $node = $document->createElement('org::allbinary::business::error::ErrorData'->getInstance()->{NAME});
-            $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, 'org::allbinary::business::error::ErrorData'->getInstance()->{TEXT}, $errorText));
-            return $node;
-        } catch ($e) {
-            die ("Error Node Creation Failure");
+            set node [$document createElement [[::ErrorData::getInstance] jget NAME]]
+            $node appendChild [::ModDomHelper::createNameValueNodes $document [[::ErrorData::getInstance] jget TEXT] $errorText]
+            return $node
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error [jexception Exception "Error Node Creation Failure"]
         }
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::business::error::ErrorData ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-
-1;
 

@@ -30,9 +30,7 @@ oo::define ::PCGameInputMapping {
     }
     
     constructor {} {
-        my initDefaults_PCGameInputMapping
         next [[::GamePersistanceStrings::getInstance] jget SAVED_INPUT_CONFIGURATION_RECORD_ID]
-        my initFields_PCGameInputMapping
     }
     
     method init {args} {

@@ -24,7 +24,8 @@ oo::class create ::CollidableNeverCollideBehaviorFactory {
 
 oo::define ::CollidableNeverCollideBehaviorFactory {
     method initDefaults_CollidableNeverCollideBehaviorFactory {} {
-        my jset instance {}
+        my variable instance
+        set instance {}
     }
     method initFields_CollidableNeverCollideBehaviorFactory {} {
         my jset instance [::CollidableNeverCollideBehavior new false]

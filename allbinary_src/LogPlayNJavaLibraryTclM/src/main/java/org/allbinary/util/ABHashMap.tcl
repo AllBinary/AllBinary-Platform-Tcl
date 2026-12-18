@@ -11,23 +11,33 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.util
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::HashMap}
 
-package org::allbinary::util::ABHashMap;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::util::HashMap';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    return $self;
+if {[info object isa class ::ABHashMap]} {
+    oo::define ::ABHashMap superclass ::HashMap
+} else {
+oo::class create ::ABHashMap {
+    superclass ::HashMap
+}
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
+oo::define ::ABHashMap {
+    method initDefaults_ABHashMap {} {
+    }
+    method initFields_ABHashMap {} {
+        return
+    }
 
-1;
+    constructor {} {
+        my initDefaults_ABHashMap
+        next
+        my initFields_ABHashMap
+    }
+}
+jregisterclass {org.allbinary.util.ABHashMap} ::ABHashMap
+
+namespace eval ::ABHashMap {
+}
+
 

@@ -11,62 +11,59 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.osgi
 
-package org::allbinary::input::automation::module::osgi::InputAutomationModuleServiceFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::osgi::framework::ServiceFactory';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{inputAutomationModuleInterfaceArray} = undef;
+if {[info object isa class ::InputAutomationModuleServiceFactory]} {
+    oo::define ::InputAutomationModuleServiceFactory superclass ::JObject
+} else {
+oo::class create ::InputAutomationModuleServiceFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::InputAutomationModuleServiceFactory {
+    method initDefaults_InputAutomationModuleServiceFactory {} {
+        my variable logUtil commonStrings inputAutomationModuleInterfaceArray
+        set logUtil {}
+        set commonStrings {}
+        set inputAutomationModuleInterfaceArray {}
+    }
+    method initFields_InputAutomationModuleServiceFactory {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_InputAutomationModuleServiceFactory
+        next
+        my initFields_InputAutomationModuleServiceFactory
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+    method getService {bundle registration} {
+        [my jget logUtil] putF [[my jget commonStrings] jget START] [self] "getService"
+        return [::InputAutomationModuleService new [my getInputAutomationModuleInterfaceArray]]
+    }
+    
+
+    method ungetService {bundle registration service} {
+    }
+    
+
+    method getInputAutomationModuleInterfaceArray {} {
+        return [my jget inputAutomationModuleInterfaceArray]
+    }
+    
+
+    method setInputAutomationModuleInterfaceArray {inputAutomationModuleInterfaceArray} {
+        my jset inputAutomationModuleInterfaceArray $inputAutomationModuleInterfaceArray
+    }
+}
+jregisterclass {org.allbinary.input.automation.module.osgi.InputAutomationModuleServiceFactory} ::InputAutomationModuleServiceFactory {::ServiceFactory}
+
+namespace eval ::InputAutomationModuleServiceFactory {
 }
 
-
-sub getService {
-    my ($self, $bundle, $registration) = @_;
-        $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "getService");
-        return 'bundle::input::automation::module::InputAutomationModuleService'->new($self->getInputAutomationModuleInterfaceArray());
-}
-
-
-sub ungetService {
-    my ($self, $bundle, $registration, $service) = @_;
-}
-
-
-sub getInputAutomationModuleInterfaceArray {
-    my ($self) = @_;
-        return $self->{inputAutomationModuleInterfaceArray};
-}
-
-
-sub setInputAutomationModuleInterfaceArray {
-    my ($self, $inputAutomationModuleInterfaceArray) = @_;
-        $self->{inputAutomationModuleInterfaceArray} = $inputAutomationModuleInterfaceArray;
-}
-
-use java::lang::Object ();
-use org::osgi::framework::Bundle ();
-use org::osgi::framework::ServiceFactory ();
-use org::osgi::framework::ServiceRegistration ();
-use bundle::input::automation::module::InputAutomationModuleService ();
-use org::allbinary::input::automation::module::InputAutomationModuleFactoryInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-
-1;
 

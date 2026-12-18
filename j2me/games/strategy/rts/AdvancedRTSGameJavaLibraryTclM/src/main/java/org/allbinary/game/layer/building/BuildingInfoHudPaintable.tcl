@@ -24,14 +24,15 @@ oo::class create ::BuildingInfoHudPaintable {
 
 oo::define ::BuildingInfoHudPaintable {
     method initDefaults_BuildingInfoHudPaintable {} {
-        my jset logUtil {}
-        my jset HEALTH {}
-        my jset productivityHud {}
-        my jset efficiencyHud {}
-        my jset healthHud {}
-        my jset maxHealthHud {}
-        my jset rtsLayer {}
-        my jset currentHealth 0
+        my variable logUtil HEALTH productivityHud efficiencyHud healthHud maxHealthHud rtsLayer currentHealth
+        set logUtil {}
+        set HEALTH {}
+        set productivityHud {}
+        set efficiencyHud {}
+        set healthHud {}
+        set maxHealthHud {}
+        set rtsLayer {}
+        set currentHealth 0
     }
     method initFields_BuildingInfoHudPaintable {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -113,13 +114,14 @@ oo::define ::BuildingInfoHudPaintable {
     
 
     method updateSelectionInfo {} {
+        my variable currentHealth
         set buildingLayer [my jget rtsLayer]
         my setName [$buildingLayer getName]
         my setAnimationInterface [$buildingLayer getVerticleBuildAnimationInterface]
         [my jget productivityHud] set [$buildingLayer getProductivity]
         [my jget efficiencyHud] set [jdiv [$buildingLayer getEfficiency] 100]
         my jset currentHealth [[$buildingLayer getHealthInterface] getHealth]
-        [my jget healthHud] set [my jget currentHealth]
+        [my jget healthHud] set $currentHealth
         my jset myFontProcessor [my jget updateMyFontProcessor]
         [my jget maxHealthHud] set [[$buildingLayer getHealthInterface] getMaxHealth]
     }
@@ -164,11 +166,12 @@ oo::class create ::BuildingInfoHudPaintable_BuildingNumberHud {
 
 oo::define ::BuildingInfoHudPaintable_BuildingNumberHud {
     method initDefaults_BuildingInfoHudPaintable_BuildingNumberHud {} {
-        my jset baseTextX 0
-        my jset baseY 0
-        my jset row 0
-        my jset prefixLength 0
-        my jset positionBeforeMeasurement false
+        my variable baseTextX baseY row prefixLength positionBeforeMeasurement
+        set baseTextX 0
+        set baseY 0
+        set row 0
+        set prefixLength 0
+        set positionBeforeMeasurement false
     }
     method initFields_BuildingInfoHudPaintable_BuildingNumberHud {} {
             
@@ -182,7 +185,6 @@ oo::define ::BuildingInfoHudPaintable_BuildingNumberHud {
     constructor {label maximum basicHudFactory basicColor baseTextX baseY row prefixLength positionBeforeMeasurement} {
         my initDefaults_BuildingInfoHudPaintable_BuildingNumberHud
             next $label $maximum [$basicHudFactory jget ABSOLUTE] [$basicHudFactory jget HORIZONTAL] 0 $basicColor
-            my initFields_BuildingInfoHudPaintable_BuildingNumberHud
             my jset baseTextX $baseTextX
             my jset baseY $baseY
             my jset row $row
@@ -192,13 +194,14 @@ oo::define ::BuildingInfoHudPaintable_BuildingNumberHud {
         
 
         method updateMeasurement {graphics} {
-            if {[expr {![my jget positionBeforeMeasurement]}]} {
+        my variable positionBeforeMeasurement
+            if {[expr {!$positionBeforeMeasurement}]} {
                 my [jsupermethod [self class] updateMeasurement] $graphics
             }
             set font [$graphics getFont]
             my jset updateMaxWidth [jint [expr {[my jget baseTextX] + [jint [expr {[my jget prefixLength] * [$font getHeight]}]]}]]
             my jset updateMaxHeight [jint [expr {[my jget baseY] + [jint [expr {[my jget row] * [$font getHeight]}]]}]]
-            if {[my jget positionBeforeMeasurement]} {
+            if {$positionBeforeMeasurement} {
                 my [jsupermethod [self class] updateMeasurement] $graphics
             }
         }

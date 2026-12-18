@@ -29,9 +29,7 @@ oo::define ::Waypoint2LogHelper {
     }
 
     constructor {} {
-        my initDefaults_Waypoint2LogHelper
         next
-        my initFields_Waypoint2LogHelper
     }
     
     

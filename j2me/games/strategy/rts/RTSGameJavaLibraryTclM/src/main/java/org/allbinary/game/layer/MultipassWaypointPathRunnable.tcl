@@ -24,17 +24,18 @@ oo::class create ::MultipassWaypointPathRunnable {
 
 oo::define ::MultipassWaypointPathRunnable {
     method initDefaults_MultipassWaypointPathRunnable {} {
-        my jset logUtil {}
-        my jset basicArrayListUtil {}
-        my jset multipassState {}
-        my jset done false
-        my jset list {}
-        my jset pathFindingInfo {}
-        my jset FIRST_RUNNABLE {}
-        my jset SECOND_RUNNABLE {}
-        my jset END_RUNNABLE {}
-        my jset ALREADY_ENDED_RUNNABLE {}
-        my jset currentPassRunnable {}
+        my variable logUtil basicArrayListUtil multipassState done list pathFindingInfo FIRST_RUNNABLE SECOND_RUNNABLE END_RUNNABLE ALREADY_ENDED_RUNNABLE currentPassRunnable
+        set logUtil {}
+        set basicArrayListUtil {}
+        set multipassState {}
+        set done false
+        set list {}
+        set pathFindingInfo {}
+        set FIRST_RUNNABLE {}
+        set SECOND_RUNNABLE {}
+        set END_RUNNABLE {}
+        set ALREADY_ENDED_RUNNABLE {}
+        set currentPassRunnable {}
     }
     method initFields_MultipassWaypointPathRunnable {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -81,9 +82,10 @@ oo::define ::MultipassWaypointPathRunnable {
     
 
     method reset2 {} {
-        [my jget multipassState] jset step 0
-        [my jget multipassState] jset iteration 0
-        [my jget multipassState] jset iteration2 0
+        my variable multipassState
+        $multipassState jset step 0
+        $multipassState jset iteration 0
+        $multipassState jset iteration2 0
         my jset pathFindingInfo [[::NullUtil::getInstance] jget NULL_OBJECT]
     }
     
@@ -108,6 +110,7 @@ oo::define ::MultipassWaypointPathRunnable {
     
 
     method processFirstRunnable {} {
+        my variable list pathFindingInfo
         try {
             [[my jget pathFindingLayer] getWaypointRunnableLogHelper] start [my jget pathFindingLayer]
             my reset2
@@ -116,9 +119,9 @@ oo::define ::MultipassWaypointPathRunnable {
                 ::error [jexception Exception "Should never be running here"]
             }
             my jset pathFindingInfo [[[[my jget targetPathFindingLayer] getWaypointBehavior] getWaypoint] getPathFindingInfo $geographicMapCellPosition]
-            set localPathFindingInfo [my jget pathFindingInfo]
+            set localPathFindingInfo $pathFindingInfo
             my jset list [[[[my jget targetPathFindingLayer] getWaypointBehavior] getWaypoint] getPathsList $geographicMapCellPosition $localPathFindingInfo [my jget multipassState]]
-            if {[expr {[my jget list] ne [[my jget basicArrayListUtil] getImmutableInstance]}]} {
+            if {[expr {$list ne [[my jget basicArrayListUtil] getImmutableInstance]}]} {
                 [my jget END_RUNNABLE] run
             } else {
                 my jset currentPassRunnable [my jget SECOND_RUNNABLE]
@@ -134,11 +137,12 @@ oo::define ::MultipassWaypointPathRunnable {
     
 
     method processSecondRunnable {} {
+        my variable list
         try {
             set geographicMapCellPosition [[my jget pathFindingLayer] getCurrentGeographicMapCellPosition]
             set localPathFindingInfo [my jget pathFindingInfo]
             my jset list [[[[my jget targetPathFindingLayer] getWaypointBehavior] getWaypoint] getPathsList $geographicMapCellPosition $localPathFindingInfo [my jget multipassState]]
-            if {[expr {[my jget list] ne [[my jget basicArrayListUtil] getImmutableInstance]}]} {
+            if {[expr {$list ne [[my jget basicArrayListUtil] getImmutableInstance]}]} {
                 [my jget END_RUNNABLE] run
             }
         } on error {e jcatchOptions} {
@@ -180,8 +184,9 @@ oo::class create ::MultipassWaypointPathRunnable_FirstRunnable {
 
 oo::define ::MultipassWaypointPathRunnable_FirstRunnable {
     method initDefaults_MultipassWaypointPathRunnable_FirstRunnable {} {
-        my jset jouter {}
-        my jset multipassWaypointPathRunnable {}
+        my variable jouter multipassWaypointPathRunnable
+        set jouter {}
+        set multipassWaypointPathRunnable {}
     }
     method initFields_MultipassWaypointPathRunnable_FirstRunnable {} {
             
@@ -192,7 +197,6 @@ oo::define ::MultipassWaypointPathRunnable_FirstRunnable {
     constructor {jouter multipassWaypointPathRunnable} {
         my initDefaults_MultipassWaypointPathRunnable_FirstRunnable
         next
-        my initFields_MultipassWaypointPathRunnable_FirstRunnable
             my jset jouter $jouter
             my jset multipassWaypointPathRunnable $multipassWaypointPathRunnable
         }
@@ -218,8 +222,9 @@ oo::class create ::MultipassWaypointPathRunnable_SecondRunnable {
 
 oo::define ::MultipassWaypointPathRunnable_SecondRunnable {
     method initDefaults_MultipassWaypointPathRunnable_SecondRunnable {} {
-        my jset jouter {}
-        my jset multipassWaypointPathRunnable {}
+        my variable jouter multipassWaypointPathRunnable
+        set jouter {}
+        set multipassWaypointPathRunnable {}
     }
     method initFields_MultipassWaypointPathRunnable_SecondRunnable {} {
             
@@ -230,7 +235,6 @@ oo::define ::MultipassWaypointPathRunnable_SecondRunnable {
     constructor {jouter multipassWaypointPathRunnable} {
         my initDefaults_MultipassWaypointPathRunnable_SecondRunnable
         next
-        my initFields_MultipassWaypointPathRunnable_SecondRunnable
             my jset jouter $jouter
             my jset multipassWaypointPathRunnable $multipassWaypointPathRunnable
         }
@@ -255,8 +259,9 @@ oo::class create ::MultipassWaypointPathRunnable_EndRunnable {
 
 oo::define ::MultipassWaypointPathRunnable_EndRunnable {
     method initDefaults_MultipassWaypointPathRunnable_EndRunnable {} {
-        my jset jouter {}
-        my jset multipassWaypointPathRunnable {}
+        my variable jouter multipassWaypointPathRunnable
+        set jouter {}
+        set multipassWaypointPathRunnable {}
     }
     method initFields_MultipassWaypointPathRunnable_EndRunnable {} {
             
@@ -267,7 +272,6 @@ oo::define ::MultipassWaypointPathRunnable_EndRunnable {
     constructor {jouter multipassWaypointPathRunnable} {
         my initDefaults_MultipassWaypointPathRunnable_EndRunnable
         next
-        my initFields_MultipassWaypointPathRunnable_EndRunnable
             my jset jouter $jouter
             my jset multipassWaypointPathRunnable $multipassWaypointPathRunnable
         }
@@ -298,9 +302,7 @@ oo::define ::MultipassWaypointPathRunnable_MultipassWaypointPathRunnable_Anon_AL
     }
         
     constructor {} {
-        my initDefaults_MultipassWaypointPathRunnable_MultipassWaypointPathRunnable_Anon_ALREADY_ENDED_RUNNABLE_1
             next
-            my initFields_MultipassWaypointPathRunnable_MultipassWaypointPathRunnable_Anon_ALREADY_ENDED_RUNNABLE_1
         }
         
 

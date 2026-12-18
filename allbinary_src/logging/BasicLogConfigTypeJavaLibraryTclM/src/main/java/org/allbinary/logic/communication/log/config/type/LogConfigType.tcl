@@ -23,8 +23,9 @@ oo::class create ::LogConfigType {
 
 oo::define ::LogConfigType {
     method initDefaults_LogConfigType {} {
-        my jset name {}
-        my jset description {}
+        my variable name description
+        set name {}
+        set description {}
     }
     method initFields_LogConfigType {} {
         
@@ -35,7 +36,6 @@ oo::define ::LogConfigType {
     constructor {name description} {
         my initDefaults_LogConfigType
         next
-        my initFields_LogConfigType
         my jset name $name
         my jset description $description
     }

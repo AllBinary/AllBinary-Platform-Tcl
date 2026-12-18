@@ -24,8 +24,9 @@ oo::class create ::CollidableUnitBehavior {
 
 oo::define ::CollidableUnitBehavior {
     method initDefaults_CollidableUnitBehavior {} {
-        my jset layerPartialCellPositionsUtil {}
-        my jset simpleSteeringVisitor {}
+        my variable layerPartialCellPositionsUtil simpleSteeringVisitor
+        set layerPartialCellPositionsUtil {}
+        set simpleSteeringVisitor {}
     }
     method initFields_CollidableUnitBehavior {} {
         my jset layerPartialCellPositionsUtil [::LayerPartialCellPositionsUtil::getInstance]
@@ -66,21 +67,23 @@ oo::define ::CollidableUnitBehavior {
     
 
     method chase {ownerLayer collidableInterfaceCompositeInterface} {
+        my variable simpleSteeringVisitor
         set rtsLayer $collidableInterfaceCompositeInterface
         if {[expr {[$rtsLayer getType] == [::UnitLayer::getStaticType]}]} {
-            if {[expr {![[[my jget simpleSteeringVisitor] getList] contains $collidableInterfaceCompositeInterface]}]} {
-                [[my jget simpleSteeringVisitor] getList] add $collidableInterfaceCompositeInterface
+            if {[expr {![[$simpleSteeringVisitor getList] contains $collidableInterfaceCompositeInterface]}]} {
+                [$simpleSteeringVisitor getList] add $collidableInterfaceCompositeInterface
             }
             set ownerUnitLayer $ownerLayer
             set list [[$ownerUnitLayer getUnitWaypointBehavior] getSteeringVisitorList]
-            if {[expr {![$list contains [my jget simpleSteeringVisitor]]}]} {
-                $list add [my jget simpleSteeringVisitor]
+            if {[expr {![$list contains $simpleSteeringVisitor]}]} {
+                $list add $simpleSteeringVisitor
             }
         }
     }
     
 
     method collideUnit {ownerLayer unitLayer} {
+        my variable layerPartialCellPositionsUtil
         set ownerUnitLayer $ownerLayer
         set partialPositionList [::UnitLayer::getPartialpositionlist]
         set geographicMapCompositeInterface [$ownerUnitLayer jget allBinaryGameLayerManagerP]
@@ -91,7 +94,7 @@ oo::define ::CollidableUnitBehavior {
         set tiledLayer [$basicGeographicMap getAllBinaryTiledLayer]
         if {[expr {[expr {[$ownerLayer getXP] < [$unitLayer getXP]}] && [expr {[$ownerLayer getX2] > [$unitLayer getXP]}]}]} {
             set diff [jint [expr {[$ownerLayer getWidth] + 1}]]
-            [my jget layerPartialCellPositionsUtil] getAllDXY $basicGeographicMap $ownerLayer [expr {-$diff}] 0 $partialPositionList
+            $layerPartialCellPositionsUtil getAllDXY $basicGeographicMap $ownerLayer [expr {-$diff}] 0 $partialPositionList
             if {[expr {![$dropCellPositionHistory anyCellPositionWithDrop $partialPositionList]}]} {
                 set x [jint [expr {[$unitLayer getXP] - $diff}]]
                 set y [$ownerLayer getYP]
@@ -99,7 +102,7 @@ oo::define ::CollidableUnitBehavior {
                 set y [$tiledLayerUtil keepOnMapY $tiledLayer $y [$ownerLayer getHeight]]
                 $ownerLayer setPosition $x $y [$ownerLayer getZP]
             }
-            [my jget layerPartialCellPositionsUtil] getAllDXY $basicGeographicMap $unitLayer $diff 0 $partialPositionList
+            $layerPartialCellPositionsUtil getAllDXY $basicGeographicMap $unitLayer $diff 0 $partialPositionList
             if {[expr {![$dropCellPositionHistory anyCellPositionWithDrop $partialPositionList]}]} {
                 set x [jint [expr {[$unitLayer getXP] + $diff}]]
                 set y [$unitLayer getYP]
@@ -110,7 +113,7 @@ oo::define ::CollidableUnitBehavior {
         }
         if {[expr {[expr {[$ownerLayer getYP] < [$unitLayer getYP]}] && [expr {[$ownerLayer getY2] > [$unitLayer getYP]}]}]} {
             set diff [jint [expr {[$ownerLayer getHeight] + 1}]]
-            [my jget layerPartialCellPositionsUtil] getAllDXY $basicGeographicMap $ownerLayer 0 [expr {-$diff}] $partialPositionList
+            $layerPartialCellPositionsUtil getAllDXY $basicGeographicMap $ownerLayer 0 [expr {-$diff}] $partialPositionList
             if {[expr {![$dropCellPositionHistory anyCellPositionWithDrop $partialPositionList]}]} {
                 set x [$ownerLayer getXP]
                 set y [jint [expr {[$unitLayer getYP] - $diff}]]
@@ -118,7 +121,7 @@ oo::define ::CollidableUnitBehavior {
                 set y [$tiledLayerUtil keepOnMapY $tiledLayer $y [$ownerLayer getHeight]]
                 $ownerLayer setPosition $x $y [$ownerLayer getZP]
             }
-            [my jget layerPartialCellPositionsUtil] getAllDXY $basicGeographicMap $unitLayer 0 $diff $partialPositionList
+            $layerPartialCellPositionsUtil getAllDXY $basicGeographicMap $unitLayer 0 $diff $partialPositionList
             if {[expr {![$dropCellPositionHistory anyCellPositionWithDrop $partialPositionList]}]} {
                 set x [$unitLayer getXP]
                 set y [jint [expr {[$unitLayer getYP] + $diff}]]
@@ -144,7 +147,8 @@ oo::class create ::CollidableUnitBehavior_SimpleSteeringVisitor {
 
 oo::define ::CollidableUnitBehavior_SimpleSteeringVisitor {
     method initDefaults_CollidableUnitBehavior_SimpleSteeringVisitor {} {
-        my jset jouter {}
+        my variable jouter
+        set jouter {}
     }
     method initFields_CollidableUnitBehavior_SimpleSteeringVisitor {} {
             
@@ -177,7 +181,6 @@ oo::define ::CollidableUnitBehavior_SimpleSteeringVisitor {
     constructor {jouter} {
         my initDefaults_CollidableUnitBehavior_SimpleSteeringVisitor
         next
-        my initFields_CollidableUnitBehavior_SimpleSteeringVisitor
             my jset jouter $jouter
         }
 }

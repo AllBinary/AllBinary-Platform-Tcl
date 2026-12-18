@@ -29,9 +29,7 @@ oo::define ::RemoteErrorHighScoresSingletonFactory {
     }
 
     constructor {} {
-        my initDefaults_RemoteErrorHighScoresSingletonFactory
         next
-        my initFields_RemoteErrorHighScoresSingletonFactory
     }
     
 }

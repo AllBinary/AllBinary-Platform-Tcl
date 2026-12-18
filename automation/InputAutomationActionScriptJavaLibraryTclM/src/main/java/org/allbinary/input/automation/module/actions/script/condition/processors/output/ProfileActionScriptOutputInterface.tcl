@@ -11,17 +11,26 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.actions.script.condition.processors.output
 
-# Java interface
-package org::allbinary::input::automation::module::actions::script::condition::processors::output::ProfileActionScriptOutputInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::input::automation::actions::script::condition::processors::ProfileActionScriptProcessorInterface';
+if {[info object isa class ::ProfileActionScriptOutputInterface]} {
+    oo::define ::ProfileActionScriptOutputInterface superclass ::JObject
+} else {
+oo::class create ::ProfileActionScriptOutputInterface {
+    superclass ::JObject
+}
+}
 
+oo::define ::ProfileActionScriptOutputInterface {
+    method initDefaults_ProfileActionScriptOutputInterface {} {
+    }
+    method initFields_ProfileActionScriptOutputInterface {} {
+        return
+    }
+}
+jregisterclass {org.allbinary.input.automation.module.actions.script.condition.processors.output.ProfileActionScriptOutputInterface} ::ProfileActionScriptOutputInterface {::ProfileActionScriptProcessorInterface}
 
-use org::allbinary::input::automation::actions::script::condition::processors::ProfileActionScriptProcessorInterface ();
+namespace eval ::ProfileActionScriptOutputInterface {
+}
 
-1;
 

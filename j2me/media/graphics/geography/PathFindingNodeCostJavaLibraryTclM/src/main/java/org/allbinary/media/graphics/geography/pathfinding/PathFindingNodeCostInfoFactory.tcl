@@ -24,7 +24,8 @@ oo::class create ::PathFindingNodeCostInfoFactory {
 
 oo::define ::PathFindingNodeCostInfoFactory {
     method initDefaults_PathFindingNodeCostInfoFactory {} {
-        my jset pathFindingNodeCostInfoAdjacencyList {}
+        my variable pathFindingNodeCostInfoAdjacencyList
+        set pathFindingNodeCostInfoAdjacencyList {}
     }
     method initFields_PathFindingNodeCostInfoFactory {} {
         
@@ -34,7 +35,6 @@ oo::define ::PathFindingNodeCostInfoFactory {
     constructor {max} {
         my initDefaults_PathFindingNodeCostInfoFactory
         next
-        my initFields_PathFindingNodeCostInfoFactory
         my jset pathFindingNodeCostInfoAdjacencyList [jarrayof $max {jarray $max {}}]
     }
     
@@ -50,7 +50,7 @@ oo::define ::PathFindingNodeCostInfoFactory {
         if {[expr {$pathFindingNodeCostInfo eq {}}]} {
             set pathFindingNodeCostInfo [::PathFindingNodeCostInfo new $costFromStart $costToEnd]
             $pathFindingNodeCostInfo setCalculatedTotalCost
-            [[my jget pathFindingNodeCostInfoAdjacencyList] get [$geographicMapCellPosition getId]] set [$goingToGeographicMapCellPosition getId] $pathFindingNodeCostInfo
+            {*}[[my jget pathFindingNodeCostInfoAdjacencyList] rowCommand [$geographicMapCellPosition getId]] set [$goingToGeographicMapCellPosition getId] $pathFindingNodeCostInfo
         } else {
             $pathFindingNodeCostInfo setCostFromStart $costFromStart
             $pathFindingNodeCostInfo setCostToEnd $costToEnd
@@ -61,7 +61,7 @@ oo::define ::PathFindingNodeCostInfoFactory {
         }
         if {[llength $args] == 2} {
             lassign $args goingToFromGeographicMapCellPosition geographicMapCellPosition
-        return [[[my jget pathFindingNodeCostInfoAdjacencyList] get [$geographicMapCellPosition getId]] get [$goingToFromGeographicMapCellPosition getId]]
+        return [{*}[[my jget pathFindingNodeCostInfoAdjacencyList] rowCommand [$geographicMapCellPosition getId]] get [$goingToFromGeographicMapCellPosition getId]]
             return
         }
         return [next {*}$args]

@@ -23,10 +23,11 @@ oo::class create ::Sounds {
 
 oo::define ::Sounds {
     method initDefaults_Sounds {} {
-        my jset logUtil {}
-        my jset commonStrings {}
-        my jset soundStrings {}
-        my jset soundsFactoryInterface {}
+        my variable logUtil commonStrings soundStrings soundsFactoryInterface
+        set logUtil {}
+        set commonStrings {}
+        set soundStrings {}
+        set soundsFactoryInterface {}
     }
     method initFields_Sounds {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -45,11 +46,12 @@ oo::define ::Sounds {
     
 
     method init {} {
-        [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget INIT]
+        my variable logUtil commonStrings soundStrings soundsFactoryInterface
+        $logUtil putF [$commonStrings jget START] [self] [$commonStrings jget INIT]
         set commonLabels [::CommonLabels::getInstance]
         set progressCanvas [::ProgressCanvasFactory::getInstance]
-        [my jget soundsFactoryInterface] init
-        set soundInterfaceArray [[my jget soundsFactoryInterface] getSoundInterfaceArray]
+        $soundsFactoryInterface init
+        set soundInterfaceArray [$soundsFactoryInterface getSoundInterfaceArray]
         set smallIntegerSingletonFactory [::SmallIntegerSingletonFactory::getInstance]
         set indexInteger {}
         set indexString {}
@@ -62,20 +64,21 @@ oo::define ::Sounds {
                 $stringBuffer delete 0 [$stringBuffer length]
                 $stringBuffer append [$commonLabels jget INDEX_LABEL]
                 $stringBuffer append $indexString
-                $stringBuffer append [[my jget soundStrings] jget SOUND]
+                $stringBuffer append [$soundStrings jget SOUND]
                 $stringBuffer append [jclassname $soundInterface]
-                [my jget logUtil] putF [jstr $stringBuffer] [self] [[my jget commonStrings] jget INIT]
+                $logUtil putF [jstr $stringBuffer] [self] [$commonStrings jget INIT]
                 $soundInterface init
-                $progressCanvas addNormalPortion 100 [jstr [[[::StringMaker new] append [[my jget soundStrings] jget INIT_SOUND]] append $indexString]]
+                $progressCanvas addNormalPortion 100 [jstr [[[::StringMaker new] append [$soundStrings jget INIT_SOUND]] append $indexString]]
             }
         }
-        [my jget soundsFactoryInterface] setInitialized true
-        [my jget logUtil] putF [[my jget commonStrings] jget END] [self] [[my jget commonStrings] jget INIT]
+        $soundsFactoryInterface setInitialized true
+        $logUtil putF [$commonStrings jget END] [self] [$commonStrings jget INIT]
     }
     
 
     method stopAll {} {
-        [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget soundStrings] jget STOP_ALL]
+        my variable soundStrings
+        [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [$soundStrings jget STOP_ALL]
         set soundInterfaceArray [[my jget soundsFactoryInterface] getSoundInterfaceArray]
         set progressCanvas [::ProgressCanvasFactory::getInstance]
         set player {}
@@ -84,7 +87,7 @@ oo::define ::Sounds {
                 set player [[$soundInterfaceArray get $index] getPlayerP]
                 if {[expr {$player ne {}}]} {
                     $player stop
-                    $progressCanvas addPortion 100 [[my jget soundStrings] jget STOPPING_SOUND] $index
+                    $progressCanvas addPortion 100 [$soundStrings jget STOPPING_SOUND] $index
                 }
             }
         }
@@ -92,7 +95,8 @@ oo::define ::Sounds {
     
 
     method closeAll {} {
-        [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget soundStrings] jget CLOSE_ALL]
+        my variable soundStrings
+        [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [$soundStrings jget CLOSE_ALL]
         set soundInterfaceArray [[my jget soundsFactoryInterface] getSoundInterfaceArray]
         set progressCanvas [::ProgressCanvasFactory::getInstance]
         set player {}
@@ -101,7 +105,7 @@ oo::define ::Sounds {
                 set player [[$soundInterfaceArray get $index] getPlayerP]
                 if {[expr {$player ne {}}]} {
                     $player close
-                    $progressCanvas addPortion 100 [[my jget soundStrings] jget CLOSING_SOUND] $index
+                    $progressCanvas addPortion 100 [$soundStrings jget CLOSING_SOUND] $index
                 }
             }
         }

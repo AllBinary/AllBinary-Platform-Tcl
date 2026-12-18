@@ -23,7 +23,8 @@ oo::class create ::BaseBasicArrayListCache {
 
 oo::define ::BaseBasicArrayListCache {
     method initDefaults_BaseBasicArrayListCache {} {
-        my jset list {}
+        my variable list
+        set list {}
     }
     method initFields_BaseBasicArrayListCache {} {
         my jset list [::BasicArrayListD new]

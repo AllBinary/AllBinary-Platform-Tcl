@@ -24,7 +24,8 @@ oo::class create ::UpdateMyFontProcessor {
 
 oo::define ::UpdateMyFontProcessor {
     method initDefaults_UpdateMyFontProcessor {} {
-        my jset updateMeasurementProcessor {}
+        my variable updateMeasurementProcessor
+        set updateMeasurementProcessor {}
     }
     method initFields_UpdateMyFontProcessor {} {
         
@@ -34,7 +35,6 @@ oo::define ::UpdateMyFontProcessor {
     constructor {keyValueDrawCharArray} {
         my initDefaults_UpdateMyFontProcessor
         next
-        my initFields_UpdateMyFontProcessor
         my jset updateMeasurementProcessor $keyValueDrawCharArray
     }
     

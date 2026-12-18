@@ -24,14 +24,15 @@ oo::class create ::AllBinaryMidlet {
 
 oo::define ::AllBinaryMidlet {
     method initDefaults_AllBinaryMidlet {} {
-        my jset logUtil {}
-        my jset commonStrings {}
-        my jset SET_DISPLAY {}
-        my jset SETTING_ {}
-        my jset _DISPLAY_ {}
-        my jset SETTING_NO_TITLE {}
-        my jset hashtable {}
-        my jset midletDestroyed false
+        my variable logUtil commonStrings SET_DISPLAY SETTING_ _DISPLAY_ SETTING_NO_TITLE hashtable midletDestroyed
+        set logUtil {}
+        set commonStrings {}
+        set SET_DISPLAY {}
+        set SETTING_ {}
+        set _DISPLAY_ {}
+        set SETTING_NO_TITLE {}
+        set hashtable {}
+        set midletDestroyed false
     }
     method initFields_AllBinaryMidlet {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -100,14 +101,15 @@ oo::define ::AllBinaryMidlet {
     
 
     method destroyApp {unconditional} {
+        my variable logUtil commonStrings
         set METHOD_NAME "AllBinaryMidlet::destroyApp"
         try {
-            [my jget logUtil] putF [[my jget commonStrings] jget START] [self] $METHOD_NAME
+            $logUtil putF [$commonStrings jget START] [self] $METHOD_NAME
             ::PreLogUtil::put [::Memory::getInfo] [self] $METHOD_NAME
             my setDestroyed true
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
-            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] $METHOD_NAME $e
+            $logUtil put [$commonStrings jget EXCEPTION] [self] $METHOD_NAME $e
         }
     }
     
@@ -119,8 +121,9 @@ oo::define ::AllBinaryMidlet {
     
 
     method getStartStateHashtable {} {
-        [my jget logUtil] putF [jstr [[[::StringMaker new] append [[::CommonLabels::getInstance] jget START_LABEL]] append [[::StringUtil::getInstance] toString1 [my jget hashtable]]]] [self] "getStartStateHashtable"
-        return [my jget hashtable]
+        my variable hashtable
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append [[::CommonLabels::getInstance] jget START_LABEL]] append [[::StringUtil::getInstance] toString1 $hashtable]]] [self] "getStartStateHashtable"
+        return $hashtable
     }
     
 

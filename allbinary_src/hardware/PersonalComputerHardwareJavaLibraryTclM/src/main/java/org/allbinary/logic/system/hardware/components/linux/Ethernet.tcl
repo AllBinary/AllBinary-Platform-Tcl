@@ -11,44 +11,45 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.system.hardware.components.linux
 
-package org::allbinary::logic::system::hardware::components::linux::Ethernet;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::logic::system::hardware::components::interfaces::HardwareComponentInterface','org::allbinary::logic::system::hardware::components::interfaces::EthernetInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{data} = undef;
+if {[info object isa class ::Ethernet]} {
+    oo::define ::Ethernet superclass ::JObject
+} else {
+oo::class create ::Ethernet {
+    superclass ::JObject
+}
 }
 
+oo::define ::Ethernet {
+    method initDefaults_Ethernet {} {
+        my variable data
+        set data {}
+    }
+    method initFields_Ethernet {} {
+        
+        return
+    }
+    
+    constructor {data} {
+        my initDefaults_Ethernet
+        next
+        my jset data $data
+    }
+    
 
-sub new {
-    my ($class, $data) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{data} = $data;
-    return $self;
+    method compareTo {componentInterface} {
+        return true
+    }
+    
+
+    method toString {} {
+        return [my jget data]
+    }
+}
+jregisterclass {org.allbinary.logic.system.hardware.components.linux.Ethernet} ::Ethernet {::HardwareComponentInterface ::EthernetInterface}
+
+namespace eval ::Ethernet {
 }
 
-
-sub compareTo {
-    my ($self, $componentInterface) = @_;
-        return 1;
-}
-
-
-sub toString {
-    my ($self) = @_;
-        return $self->{data};
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::system::hardware::components::interfaces::EthernetInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::HardwareComponentInterface ();
-
-1;
 

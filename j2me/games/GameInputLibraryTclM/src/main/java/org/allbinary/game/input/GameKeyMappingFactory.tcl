@@ -23,7 +23,8 @@ oo::class create ::GameKeyMappingFactory {
 
 oo::define ::GameKeyMappingFactory {
     method initDefaults_GameKeyMappingFactory {} {
-        my jset intKeyToGameKey {}
+        my variable intKeyToGameKey
+        set intKeyToGameKey {}
     }
     method initFields_GameKeyMappingFactory {} {
         my jset intKeyToGameKey [jarray [[::InputFactory::getInstance] jget MAX] {} {ClassOrInterfaceType}]

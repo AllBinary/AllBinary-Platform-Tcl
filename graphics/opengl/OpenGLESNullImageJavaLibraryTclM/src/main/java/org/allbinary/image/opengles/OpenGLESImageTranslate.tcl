@@ -29,9 +29,7 @@ oo::define ::OpenGLESImageTranslate {
     }
 
     constructor {} {
-        my initDefaults_OpenGLESImageTranslate
         next
-        my initFields_OpenGLESImageTranslate
     }
     
     

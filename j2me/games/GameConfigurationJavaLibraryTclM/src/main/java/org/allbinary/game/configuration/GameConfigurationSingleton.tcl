@@ -23,8 +23,9 @@ oo::class create ::GameConfigurationSingleton {
 
 oo::define ::GameConfigurationSingleton {
     method initDefaults_GameConfigurationSingleton {} {
-        my jset list {}
-        my jset hashtable {}
+        my variable list hashtable
+        set list {}
+        set hashtable {}
     }
     method initFields_GameConfigurationSingleton {} {
         
@@ -36,7 +37,6 @@ oo::define ::GameConfigurationSingleton {
     constructor {} {
         my initDefaults_GameConfigurationSingleton
         next
-        my initFields_GameConfigurationSingleton
         my jset list [::BasicArrayListD new]
         my jset hashtable [[::StdUtil::getInstance] createHashtable]
     }

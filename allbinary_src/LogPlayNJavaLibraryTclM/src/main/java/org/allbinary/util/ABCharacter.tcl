@@ -11,28 +11,34 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.util
 
-package org::allbinary::util::ABCharacter;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::ABCharacter]} {
+    oo::define ::ABCharacter superclass ::JObject
+} else {
+oo::class create ::ABCharacter {
+    superclass ::JObject
+}
 }
 
+oo::define ::ABCharacter {
+    method initDefaults_ABCharacter {} {
+    }
+    method initFields_ABCharacter {} {
+        return
+    }
 
-sub toString {
-    my ($class, $ch) = @_;
-        return ("" . ($ch));
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.util.ABCharacter} ::ABCharacter
+
+namespace eval ::ABCharacter {
+    proc toString1 {ch} {
+        return [jchar $ch]
+    }
 }
 
-use java::lang::Object ();
-
-1;
 

@@ -11,48 +11,51 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.actions.script.condition.processors.input
 
-# Java interface
-package org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::input::automation::actions::script::condition::processors::input::ProfileActionScriptInputInterface';
-
-
-
-sub setPoint {
-    my ($self, $point) = @_;
-    die "abstract method setPoint";
+if {[info object isa class ::MouseActionScriptInputInterface]} {
+    oo::define ::MouseActionScriptInputInterface superclass ::JObject
+} else {
+oo::class create ::MouseActionScriptInputInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::MouseActionScriptInputInterface {
+    method initDefaults_MouseActionScriptInputInterface {} {
+    }
+    method initFields_MouseActionScriptInputInterface {} {
+        return
+    }
+    
 
-sub getPoint {
-    my ($self) = @_;
-    die "abstract method getPoint";
+    method setPoint {point} {
+        ::error [jexception AbstractMethodError setPoint]
+    }
+    
+
+    method getPoint {} {
+        ::error [jexception AbstractMethodError getPoint]
+    }
+    
+
+    method getButtonClicks {} {
+        ::error [jexception AbstractMethodError getButtonClicks]
+    }
+    
+
+    method setButtonClicks {buttons} {
+        ::error [jexception AbstractMethodError setButtonClicks]
+    }
+    
+
+    method log {} {
+        ::error [jexception AbstractMethodError log]
+    }
+}
+jregisterclass {org.allbinary.input.automation.actions.script.condition.processors.input.MouseActionScriptInputInterface} ::MouseActionScriptInputInterface {::ProfileActionScriptInputInterface}
+
+namespace eval ::MouseActionScriptInputInterface {
 }
 
-
-sub getButtonClicks {
-    my ($self) = @_;
-    die "abstract method getButtonClicks";
-}
-
-
-sub setButtonClicks {
-    my ($self, $buttons) = @_;
-    die "abstract method setButtonClicks";
-}
-
-
-sub log {
-    my ($self) = @_;
-    die "abstract method log";
-}
-
-# use java::awt ();
-use org::allbinary::input::automation::actions::script::condition::processors::input::ProfileActionScriptInputInterface ();
-
-1;
 

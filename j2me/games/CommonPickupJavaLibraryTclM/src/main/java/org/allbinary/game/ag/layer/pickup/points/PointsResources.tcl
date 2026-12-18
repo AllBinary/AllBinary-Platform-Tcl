@@ -23,10 +23,11 @@ oo::class create ::PointsResources {
 
 oo::define ::PointsResources {
     method initDefaults_PointsResources {} {
-        my jset RESOURCE {}
-        my jset RESOURCE_2 {}
-        my jset RESOURCE_3 {}
-        my jset RESOURCE_4 {}
+        my variable RESOURCE RESOURCE_2 RESOURCE_3 RESOURCE_4
+        set RESOURCE {}
+        set RESOURCE_2 {}
+        set RESOURCE_3 {}
+        set RESOURCE_4 {}
     }
     method initFields_PointsResources {} {
         my jset RESOURCE "points_drop_20_by_20.png"

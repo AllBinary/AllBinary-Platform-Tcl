@@ -23,12 +23,13 @@ oo::class create ::OrientationMotionGestureFactory {
 
 oo::define ::OrientationMotionGestureFactory {
     method initDefaults_OrientationMotionGestureFactory {} {
-        my jset LEFT {}
-        my jset RIGHT {}
-        my jset UP {}
-        my jset DOWN {}
-        my jset ROLL_LEFT {}
-        my jset ROLL_RIGHT {}
+        my variable LEFT RIGHT UP DOWN ROLL_LEFT ROLL_RIGHT
+        set LEFT {}
+        set RIGHT {}
+        set UP {}
+        set DOWN {}
+        set ROLL_LEFT {}
+        set ROLL_RIGHT {}
     }
     method initFields_OrientationMotionGestureFactory {} {
         
@@ -44,7 +45,6 @@ oo::define ::OrientationMotionGestureFactory {
     constructor {} {
         my initDefaults_OrientationMotionGestureFactory
         next
-        my initFields_OrientationMotionGestureFactory
         set MAX [[::InputFactory::getInstance] jget MAX]
         my jset LEFT [::MotionGestureInput new [jint [expr {$MAX - 20}]] "Left Orient"]
         my jset RIGHT [::MotionGestureInput new [jint [expr {$MAX - 21}]] "Right Orient"]

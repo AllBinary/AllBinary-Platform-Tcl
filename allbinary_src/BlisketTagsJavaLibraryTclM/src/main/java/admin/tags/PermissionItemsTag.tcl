@@ -11,28 +11,33 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.tags
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TableTag}
 
-package admin::tags::PermissionItemsTag;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'admin::tags::TableTag';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-        $self->setTagHelperFactory('admin::taghelpers::PermissionItemsHelperFactory'->new());
-        $self->setTagRequestHelperFactory('admin::taghelpers::PermissionItemsRequestHelperFactory'->new());
-    return $self;
+if {[info object isa class ::PermissionItemsTag]} {
+    oo::define ::PermissionItemsTag superclass ::TableTag
+} else {
+oo::class create ::PermissionItemsTag {
+    superclass ::TableTag
+}
 }
 
-use java::lang::Object ();
-use admin::taghelpers::PermissionItemsHelperFactory ();
-use admin::taghelpers::PermissionItemsRequestHelperFactory ();
-use admin::tags::TableTag ();
+oo::define ::PermissionItemsTag {
+    method initDefaults_PermissionItemsTag {} {
+    }
+    method initFields_PermissionItemsTag {} {
+        return
+    }
+    
+    constructor {} {
+        next
+        my setTagHelperFactory [::PermissionItemsHelperFactory new]
+        my setTagRequestHelperFactory [::PermissionItemsRequestHelperFactory new]
+    }
+}
+jregisterclass {admin.tags.PermissionItemsTag} ::PermissionItemsTag
 
-1;
+namespace eval ::PermissionItemsTag {
+}
+
 

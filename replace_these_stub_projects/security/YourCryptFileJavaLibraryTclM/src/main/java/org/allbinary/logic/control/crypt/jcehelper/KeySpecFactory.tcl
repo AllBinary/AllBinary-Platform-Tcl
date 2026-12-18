@@ -11,32 +11,68 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.logic.control.crypt.jcehelper
 
-package org::allbinary::logic::control::crypt::jcehelper::KeySpecFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $DES = "DES";
-our $DESEDE = "DESede";
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::KeySpecFactory]} {
+    oo::define ::KeySpecFactory superclass ::JObject
+} else {
+oo::class create ::KeySpecFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::KeySpecFactory {
+    method initDefaults_KeySpecFactory {} {
+    }
+    method initFields_KeySpecFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.logic.control.crypt.jcehelper.KeySpecFactory} ::KeySpecFactory
 
-sub getInstance {
-    my ($class, $algorithm, $keyData) = @_;
-        return undef;
+namespace eval ::KeySpecFactory {
+    variable DESValue {}
+    variable DESSet 0
+    proc staticGet_DES {} {
+        variable DESValue
+        variable DESSet
+        if {!$DESSet} {
+            set DESSet 1
+            set DESValue "DES"
+        }
+        return $DESValue
+    }
+    proc staticSet_DES {value} {
+        variable DESValue
+        variable DESSet
+        set DESSet 1
+        set DESValue $value
+    }
+    variable DESEDEValue {}
+    variable DESEDESet 0
+    proc staticGet_DESEDE {} {
+        variable DESEDEValue
+        variable DESEDESet
+        if {!$DESEDESet} {
+            set DESEDESet 1
+            set DESEDEValue "DESede"
+        }
+        return $DESEDEValue
+    }
+    proc staticSet_DESEDE {value} {
+        variable DESEDEValue
+        variable DESEDESet
+        set DESEDESet 1
+        set DESEDEValue $value
+    }
+    proc getInstance {algorithm keyData} {
+        return {}
+    }
 }
 
-use java::lang::Object ();
-# use java::security::spec::KeySpec ();
-
-1;
 

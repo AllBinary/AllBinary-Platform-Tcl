@@ -11,37 +11,56 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.android
 
-package org::allbinary::android::NullParcelable;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','android::os::Parcelable';
-
-tie our $NULL_PARCELABLE, 'java::lang::LazyStatic', sub { 'org::allbinary::android::NullParcelable'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::NullParcelable]} {
+    oo::define ::NullParcelable superclass ::JObject
+} else {
+oo::class create ::NullParcelable {
+    superclass ::JObject
+}
 }
 
+oo::define ::NullParcelable {
+    method initDefaults_NullParcelable {} {
+    }
+    method initFields_NullParcelable {} {
+        return
+    }
 
-sub describeContents {
-    my ($self) = @_;
-        die ("RuntimeException");
+    constructor {} {
+        next
+    }
+    
+
+    method describeContents {} {
+        ::error [jexception RuntimeException {}]
+    }
+    
+
+    method writeToParcel {dest flags} {
+    }
+}
+jregisterclass {org.allbinary.android.NullParcelable} ::NullParcelable {::Parcelable}
+
+namespace eval ::NullParcelable {
+    variable NULL_PARCELABLEValue {}
+    variable NULL_PARCELABLESet 0
+    proc staticGet_NULL_PARCELABLE {} {
+        variable NULL_PARCELABLEValue
+        variable NULL_PARCELABLESet
+        if {!$NULL_PARCELABLESet} {
+            set NULL_PARCELABLESet 1
+            set NULL_PARCELABLEValue [::NullParcelable new]
+        }
+        return $NULL_PARCELABLEValue
+    }
+    proc staticSet_NULL_PARCELABLE {value} {
+        variable NULL_PARCELABLEValue
+        variable NULL_PARCELABLESet
+        set NULL_PARCELABLESet 1
+        set NULL_PARCELABLEValue $value
+    }
 }
 
-
-sub writeToParcel {
-    my ($self, $dest, $flags) = @_;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use android::os::Parcelable ();
-# use android::os::Parcel ();
-
-1;
 

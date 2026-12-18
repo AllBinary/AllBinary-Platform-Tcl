@@ -11,171 +11,146 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.info
 
-# Java interface
-package org::allbinary::logic::visual::transform::info::TransformInfoInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::data::tables::TableMappingInterface';
-
-
-
-sub log {
-    my ($self) = @_;
-    die "abstract method log";
+if {[info object isa class ::TransformInfoInterface]} {
+    oo::define ::TransformInfoInterface superclass ::JObject
+} else {
+oo::class create ::TransformInfoInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::TransformInfoInterface {
+    method initDefaults_TransformInfoInterface {} {
+    }
+    method initFields_TransformInfoInterface {} {
+        return
+    }
+    
 
-# throws Exception
-sub override {
-    my ($self, $hashMap) = @_;
-    die "abstract method override";
+    method log {} {
+        ::error [jexception AbstractMethodError log]
+    }
+    
+
+    method override {hashMap} {
+        ::error [jexception AbstractMethodError override]
+    }
+    
+
+    method getName {} {
+        ::error [jexception AbstractMethodError getName]
+    }
+    
+
+    method setStoreName {value} {
+        ::error [jexception AbstractMethodError setStoreName]
+    }
+    
+
+    method getStoreName {} {
+        ::error [jexception AbstractMethodError getStoreName]
+    }
+    
+
+    method getObjectFile {} {
+        ::error [jexception AbstractMethodError getObjectFile]
+    }
+    
+
+    method getObject {} {
+        ::error [jexception AbstractMethodError getObject]
+    }
+    
+
+    method getTemplateFilePath {} {
+        ::error [jexception AbstractMethodError getTemplateFilePath]
+    }
+    
+
+    method getTemplateFile {} {
+        ::error [jexception AbstractMethodError getTemplateFile]
+    }
+    
+
+    method getTemplate {} {
+        ::error [jexception AbstractMethodError getTemplate]
+    }
+    
+
+    method getDataFilePath {} {
+        ::error [jexception AbstractMethodError getDataFilePath]
+    }
+    
+
+    method getDataFile {} {
+        ::error [jexception AbstractMethodError getDataFile]
+    }
+    
+
+    method getDataDocument {} {
+        ::error [jexception AbstractMethodError getDataDocument]
+    }
+    
+
+    method setName {value} {
+        ::error [jexception AbstractMethodError setName]
+    }
+    
+
+    method setObjectFile {value} {
+        ::error [jexception AbstractMethodError setObjectFile]
+    }
+    
+
+    method setObject {anyType} {
+        ::error [jexception AbstractMethodError setObject]
+    }
+    
+
+    method setObjectConfigInterface {transformInfoObjectConfigInterface} {
+        ::error [jexception AbstractMethodError setObjectConfigInterface]
+    }
+    
+
+    method getObjectConfigInterface {} {
+        ::error [jexception AbstractMethodError getObjectConfigInterface]
+    }
+    
+
+    method setTemplateFile {value} {
+        ::error [jexception AbstractMethodError setTemplateFile]
+    }
+    
+
+    method setTemplate {value} {
+        ::error [jexception AbstractMethodError setTemplate]
+    }
+    
+
+    method setDataFile {value} {
+        ::error [jexception AbstractMethodError setDataFile]
+    }
+    
+
+    method setData {value} {
+        ::error [jexception AbstractMethodError setData]
+    }
+    
+
+    method setChild {} {
+        ::error [jexception AbstractMethodError setChild]
+    }
+    
+
+    method isChild {} {
+        ::error [jexception AbstractMethodError isChild]
+    }
+}
+jregisterclass {org.allbinary.logic.visual.transform.info.TransformInfoInterface} ::TransformInfoInterface {::TableMappingInterface}
+
+namespace eval ::TransformInfoInterface {
 }
 
-
-sub getName {
-    my ($self) = @_;
-    die "abstract method getName";
-}
-
-
-sub setStoreName {
-    my ($self, $value) = @_;
-    die "abstract method setStoreName";
-}
-
-
-sub getStoreName {
-    my ($self) = @_;
-    die "abstract method getStoreName";
-}
-
-
-sub getObjectFile {
-    my ($self) = @_;
-    die "abstract method getObjectFile";
-}
-
-
-sub getObject {
-    my ($self) = @_;
-    die "abstract method getObject";
-}
-
-
-# throws Exception
-sub getTemplateFilePath {
-    my ($self) = @_;
-    die "abstract method getTemplateFilePath";
-}
-
-
-sub getTemplateFile {
-    my ($self) = @_;
-    die "abstract method getTemplateFile";
-}
-
-
-sub getTemplate {
-    my ($self) = @_;
-    die "abstract method getTemplate";
-}
-
-
-# throws Exception
-sub getDataFilePath {
-    my ($self) = @_;
-    die "abstract method getDataFilePath";
-}
-
-
-sub getDataFile {
-    my ($self) = @_;
-    die "abstract method getDataFile";
-}
-
-
-# throws Exception
-sub getDataDocument {
-    my ($self) = @_;
-    die "abstract method getDataDocument";
-}
-
-
-sub setName {
-    my ($self, $value) = @_;
-    die "abstract method setName";
-}
-
-
-sub setObjectFile {
-    my ($self, $value) = @_;
-    die "abstract method setObjectFile";
-}
-
-
-sub setObject {
-    my ($self, $anyType) = @_;
-    die "abstract method setObject";
-}
-
-
-# throws Exception
-sub setObjectConfigInterface {
-    my ($self, $transformInfoObjectConfigInterface) = @_;
-    die "abstract method setObjectConfigInterface";
-}
-
-
-# throws Exception
-sub getObjectConfigInterface {
-    my ($self) = @_;
-    die "abstract method getObjectConfigInterface";
-}
-
-
-sub setTemplateFile {
-    my ($self, $value) = @_;
-    die "abstract method setTemplateFile";
-}
-
-
-sub setTemplate {
-    my ($self, $value) = @_;
-    die "abstract method setTemplate";
-}
-
-
-sub setDataFile {
-    my ($self, $value) = @_;
-    die "abstract method setDataFile";
-}
-
-
-sub setData {
-    my ($self, $value) = @_;
-    die "abstract method setData";
-}
-
-
-sub setChild {
-    my ($self) = @_;
-    die "abstract method setChild";
-}
-
-
-sub isChild {
-    my ($self) = @_;
-    die "abstract method isChild";
-}
-
-use java::util::HashMap ();
-use org::allbinary::data::tables::TableMappingInterface ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigInterface ();
-use org::w3c::dom::Document ();
-
-1;
 

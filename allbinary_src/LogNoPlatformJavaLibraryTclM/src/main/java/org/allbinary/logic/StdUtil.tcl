@@ -24,9 +24,10 @@ oo::class create ::StdUtil {
 
 oo::define ::StdUtil {
     method initDefaults_StdUtil {} {
-        my jset EMPTY_VECTOR {}
-        my jset NULL_TABLE {}
-        my jset NULL_MAP {}
+        my variable EMPTY_VECTOR NULL_TABLE NULL_MAP
+        set EMPTY_VECTOR {}
+        set NULL_TABLE {}
+        set NULL_MAP {}
     }
     method initFields_StdUtil {} {
         my jset EMPTY_VECTOR [my createVector]

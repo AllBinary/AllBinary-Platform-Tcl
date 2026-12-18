@@ -11,29 +11,36 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.advertisement.area
 
-# Java interface
-package org::allbinary::business::advertisement::area::AdvertisementAreaConstraintsInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getDisplayInBrowserContraints {
-    my ($self) = @_;
-    die "abstract method getDisplayInBrowserContraints";
+if {[info object isa class ::AdvertisementAreaConstraintsInterface]} {
+    oo::define ::AdvertisementAreaConstraintsInterface superclass ::JObject
+} else {
+oo::class create ::AdvertisementAreaConstraintsInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::AdvertisementAreaConstraintsInterface {
+    method initDefaults_AdvertisementAreaConstraintsInterface {} {
+    }
+    method initFields_AdvertisementAreaConstraintsInterface {} {
+        return
+    }
+    
 
-sub getTwoDimensionContraints {
-    my ($self) = @_;
-    die "abstract method getTwoDimensionContraints";
+    method getDisplayInBrowserContraints {} {
+        ::error [jexception AbstractMethodError getDisplayInBrowserContraints]
+    }
+    
+
+    method getTwoDimensionContraints {} {
+        ::error [jexception AbstractMethodError getTwoDimensionContraints]
+    }
+}
+jregisterclass {org.allbinary.business.advertisement.area.AdvertisementAreaConstraintsInterface} ::AdvertisementAreaConstraintsInterface
+
+namespace eval ::AdvertisementAreaConstraintsInterface {
 }
 
-use org::allbinary::logic::control::contraints::display::browser::DisplayInBrowserContraintsInterface ();
-use org::allbinary::logic::control::contraints::size::TwoDimensionalConstraintInterface ();
-
-1;
 

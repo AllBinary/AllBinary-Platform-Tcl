@@ -23,7 +23,8 @@ oo::class create ::CamelCaseUtil {
 
 oo::define ::CamelCaseUtil {
     method initDefaults_CamelCaseUtil {} {
-        my jset commonSeps {}
+        my variable commonSeps
+        set commonSeps {}
     }
     method initFields_CamelCaseUtil {} {
         my jset commonSeps [::CommonSeps::getInstance]

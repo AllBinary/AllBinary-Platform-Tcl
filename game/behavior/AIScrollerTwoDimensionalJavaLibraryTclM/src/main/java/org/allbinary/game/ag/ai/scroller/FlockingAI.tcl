@@ -24,7 +24,8 @@ oo::class create ::FlockingAI {
 
 oo::define ::FlockingAI {
     method initDefaults_FlockingAI {} {
-        my jset allowedDistance 0
+        my variable allowedDistance
+        set allowedDistance 0
     }
     method initFields_FlockingAI {} {
         
@@ -34,13 +35,13 @@ oo::define ::FlockingAI {
     constructor {hashtable ownerLayerInterface gameInput} {
         my initDefaults_FlockingAI
         next $ownerLayerInterface $gameInput
-        my initFields_FlockingAI
         set allowedDistance [$hashtable get [::BasePatrolAI::staticGet_MAX_DISTANCE]]
         my jset allowedDistance [junbox $allowedDistance intValue]
     }
     
 
     method processAI {allBinaryLayerManager} {
+        my variable allowedDistance
         set maxDistance 0
         set farAllbinaryLayer [::AllBinaryLayer::staticGet_NULL_ALLBINARY_LAYER]
         set groupLayerManagerListener [::GroupLayerManagerListener::getInstance]
@@ -55,13 +56,13 @@ oo::define ::FlockingAI {
                 if {[expr {$distance > $maxDistance}]} {
                     set maxDistance $distance
                     set farAllbinaryLayer $allBinaryLayer
-                    if {[expr {$distance > [my jget allowedDistance]}]} {
+                    if {[expr {$distance > $allowedDistance}]} {
                         break
                     }
                 }
             }
         }
-        if {[expr {$maxDistance > [my jget allowedDistance]}]} {
+        if {[expr {$maxDistance > $allowedDistance}]} {
             if {[expr {$farAllbinaryLayer ne [::AllBinaryLayer::staticGet_NULL_ALLBINARY_LAYER]}]} {
                 set ownerLayerInterface [my getOwnerLayerInterface]
                 if {[expr {[$farAllbinaryLayer getXP] < [$ownerLayerInterface getXP]}]} {

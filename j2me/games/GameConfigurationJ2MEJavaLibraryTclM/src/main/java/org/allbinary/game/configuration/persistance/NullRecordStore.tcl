@@ -30,9 +30,7 @@ oo::define ::NullRecordStore {
     }
 
     constructor {} {
-        my initDefaults_NullRecordStore
         next
-        my initFields_NullRecordStore
     }
 }
 jregisterclass {org.allbinary.game.configuration.persistance.NullRecordStore} ::NullRecordStore

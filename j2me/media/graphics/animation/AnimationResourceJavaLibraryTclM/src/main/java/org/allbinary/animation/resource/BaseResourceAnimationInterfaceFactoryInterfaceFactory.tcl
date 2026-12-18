@@ -23,13 +23,14 @@ oo::class create ::BaseResourceAnimationInterfaceFactoryInterfaceFactory {
 
 oo::define ::BaseResourceAnimationInterfaceFactoryInterfaceFactory {
     method initDefaults_BaseResourceAnimationInterfaceFactoryInterfaceFactory {} {
-        my jset logUtil {}
-        my jset commonStrings {}
-        my jset hashtable {}
-        my jset rectangleHashtable {}
-        my jset rectangleArrayOfArraysHashtable {}
-        my jset name {}
-        my jset initialized false
+        my variable logUtil commonStrings hashtable rectangleHashtable rectangleArrayOfArraysHashtable name initialized
+        set logUtil {}
+        set commonStrings {}
+        set hashtable {}
+        set rectangleHashtable {}
+        set rectangleArrayOfArraysHashtable {}
+        set name {}
+        set initialized false
     }
     method initFields_BaseResourceAnimationInterfaceFactoryInterfaceFactory {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -70,10 +71,11 @@ oo::define ::BaseResourceAnimationInterfaceFactoryInterfaceFactory {
     
 
     method add {resource animationInterfaceFactoryInterface} {
-        if {[[my jget hashtable] containsKey $resource]} {
+        my variable hashtable
+        if {[$hashtable containsKey $resource]} {
             ::error [jexception Exception [jstr [[[::StringMaker new] append "Resource Already Created: "] append $resource]]]
         }
-        [my jget hashtable] put $resource $animationInterfaceFactoryInterface
+        $hashtable put $resource $animationInterfaceFactoryInterface
     }
     
 

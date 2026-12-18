@@ -11,240 +11,326 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.smtp
 
-package org::allbinary::logic::communication::smtp::Email;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::logic::communication::smtp::EmailInterface';
-
-our $DEBUG = "mail.debug";
-our $SMTP_HOST = "mail.smtp.host";
-our $SMTP_PORT = "mail.smtp.port";
-our $SMTP_USER = "mail.smtp.user";
-our $SMTP_RETURN_ADDRESS = "mail.from";
-our $SMTP_LOCAL_HOST = "mail.smtp.localhost";
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{msg} = undef;
-    $self->{properties} = undef;
-    $self->{bs} = undef;
-    $self->{isDebug} = undef;
+if {[info object isa class ::Email]} {
+    oo::define ::Email superclass ::JObject
+} else {
+oo::class create ::Email {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new7(@arguments) if scalar(@arguments) == 7;
-    return $class->_new8(@arguments) if scalar(@arguments) == 8;
-    die "No constructor of Email takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new7 {
-    my ($class, $from, $to, $subject, $server, $textBody, $htmlAttachment, $contentBase) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{isDebug} = 0;
-        $self->init($from, $to, $subject, $server, $textBody, $htmlAttachment, $contentBase);
-    return $self;
-}
-
-
-sub _new8 {
-    my ($class, $from, $to, $subject, $server, $textBody, $htmlAttachment, $contentBase, $isDebug) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{isDebug} = $isDebug;
-        $self->init($from, $to, $subject, $server, $textBody, $htmlAttachment, $contentBase);
-    return $self;
-}
-
-
-# throws Exception
-sub init {
-    my ($self, $from, $to, $subject, $server, $textBody, $htmlAttachment, $contentBase) = @_;
+oo::define ::Email {
+    method initDefaults_Email {} {
+        my variable logUtil commonStrings msg properties bs isDebug
+        set logUtil {}
+        set commonStrings {}
+        set msg {}
+        set properties {}
+        set bs {}
+        set isDebug false
+    }
+    method initFields_Email {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_Email
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 7} {
+                lassign $jctorArgs from to subject server textBody htmlAttachment contentBase
+                lappend jctorCalls [list jctor_Email_1 {*}$jctorArgs]
+                next 
+                my initFields_Email
+                break
+            }
+            if {[llength $jctorArgs] == 8} {
+                lassign $jctorArgs from to subject server textBody htmlAttachment contentBase isDebug
+                lappend jctorCalls [list jctor_Email_2 {*}$jctorArgs]
+                next 
+                my initFields_Email
+                break
+            }
+            ::error "No matching Email constructor for [llength $jctorArgs] arguments"
+        }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_Email_1 {from to subject server textBody htmlAttachment contentBase} {
+        my jset isDebug false
+        my init $from $to $subject $server $textBody $htmlAttachment $contentBase
+    }
+    
+    method jctor_Email_2 {from to subject server textBody htmlAttachment contentBase isDebug} {
+        my jset isDebug $isDebug
+        my init $from $to $subject $server $textBody $htmlAttachment $contentBase
+    }
+    
+    method init {args} {
+        if {[llength $args] == 7} {
+            lassign $args from to subject server textBody htmlAttachment contentBase
         try {
-            my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
-            my $mimeBodyParts = [(undef) x ((!$stringValidationUtil->isEmpty($htmlAttachment) ? 2 : 1))];
-            $mimeBodyParts->[0] = 'javax::mail::internet::MimeBodyPart'->new();
-            $mimeBodyParts->[0]->setText($textBody);
-            if (!$stringValidationUtil->isEmpty($htmlAttachment)) {
-                my $internetHeaders = 'javax::mail::internet::InternetHeaders'->new();
-                $internetHeaders->addHeader("Content-Type", "text/html");
-                if (!$stringValidationUtil->isEmpty($contentBase)) {
-                    $internetHeaders->addHeader("Content-Base", $contentBase);
+            set stringValidationUtil [::StringValidationUtil::getInstance]
+            set mimeBodyParts [jarray [expr {[expr {![$stringValidationUtil isEmpty $htmlAttachment]}] ? 2 : 1}] {} {ClassOrInterfaceType}]
+            $mimeBodyParts set 0 [::MimeBodyPart new]
+            [$mimeBodyParts get 0] setText $textBody
+            if {[expr {![$stringValidationUtil isEmpty $htmlAttachment]}]} {
+                set internetHeaders [::InternetHeaders new]
+                $internetHeaders addHeader "Content-Type" "text/html"
+                if {[expr {![$stringValidationUtil isEmpty $contentBase]}]} {
+                    $internetHeaders addHeader "Content-Base" $contentBase
                 }
-                $mimeBodyParts->[1] = 'javax::mail::internet::MimeBodyPart'->new($internetHeaders, [unpack("C*", $htmlAttachment)]);
+                $mimeBodyParts set 1 [::MimeBodyPart new $internetHeaders [jgetbytes $htmlAttachment]]
             }
-            $self->init($server, undef, ['javax::mail::internet::InternetAddress'->new($from)], ['javax::mail::internet::InternetAddress'->new($to)], undef, undef, $subject, $mimeBodyParts);
-        } catch ($e) {
-            if ($org::allbinary::logic::communication::smtp::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::smtp::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{EMAILLOGGINGERROR})) {
-                my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-                $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, "emailConstructor", $e);
+            my init $server {} [jarrayfrom [list [::InternetAddress new $from]] {ClassOrInterfaceType}] [jarrayfrom [list [::InternetAddress new $to]] {ClassOrInterfaceType}] {} {} $subject $mimeBodyParts
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget EMAILLOGGINGERROR]]} {
+                set commonStrings [::CommonStrings::getInstance]
+                [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] "emailConstructor" $e
             }
-            die $e;
+            ::error $e
         }
-}
-
-
-# throws MessagingException
-# Java overloaded method: Perl keeps the last definition
-sub init {
-    my ($self, $server, $authenticator, $addresses_from, $addresses_to, $addresses_cc, $addresses_bcc, $subject, $mimeBodyParts) = @_;
-        $self->{properties} = 'java::util::Properties'->new();
-        $self->{properties}->put($org::allbinary::logic::communication::smtp::Email::SMTP_HOST, $server);
+            return
+        }
+        if {[llength $args] == 8} {
+            lassign $args server authenticator addresses_from addresses_to addresses_cc addresses_bcc subject mimeBodyParts
+        my variable logUtil msg properties bs isDebug
+        my jset properties [::Properties new]
+        $properties put [::Email::staticGet_SMTP_HOST] $server
         try {
-            my $hostName = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-            if ('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($hostName)) {
-                if ($org::allbinary::logic::communication::smtp::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::smtp::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{EMAILLOGGINGERROR})) {
-                    $self->{logUtil}->putF("Unable to get HostName so using fake", $self, "init()");
+            set hostName [[::StringUtil::getInstance] jget EMPTY_STRING]
+            if {[[::StringValidationUtil::getInstance] isEmpty $hostName]} {
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget EMAILLOGGINGERROR]]} {
+                    $logUtil putF "Unable to get HostName so using fake" [self] "init()"
                 }
-                $self->{properties}->put($org::allbinary::logic::communication::smtp::Email::SMTP_LOCAL_HOST, "FakeHostName");
+                $properties put [::Email::staticGet_SMTP_LOCAL_HOST] "FakeHostName"
             }
-        } catch ($e) {
-            if ($org::allbinary::logic::communication::smtp::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::smtp::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{EMAILLOGGINGERROR})) {
-                $self->{logUtil}->put("Continuing on Exception: Unable to get HostName", $self, "init()", $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget EMAILLOGGINGERROR]]} {
+                $logUtil put "Continuing on Exception: Unable to get HostName" [self] "init()" $e
             }
-            $self->{properties}->put($org::allbinary::logic::communication::smtp::Email::SMTP_LOCAL_HOST, "FakeHostName");
+            $properties put [::Email::staticGet_SMTP_LOCAL_HOST] "FakeHostName"
         }
-        if ($self->{isDebug}) {
-            $self->{properties}->put($org::allbinary::logic::communication::smtp::Email::DEBUG, "true");
+        if {$isDebug} {
+            $properties put [::Email::staticGet_DEBUG] "true"
         }
-        my $session = 'javax::mail::Session'->getInstance($self->{properties}, $authenticator);
-        if ($self->{isDebug}) {
-            $session->setDebug(1);
-            $self->{bs} = 'java::io::ByteArrayOutputStream'->new();
-            my $printStream = 'java::io::PrintStream'->new($self->{bs});
-            $session->setDebugOut($printStream);
+        set session [::Session::getInstance $properties $authenticator]
+        if {$isDebug} {
+            $session setDebug true
+            my jset bs [::ByteArrayOutputStream new]
+            set printStream [::PrintStream new $bs]
+            $session setDebugOut $printStream
         }
-        $self->{msg} = 'javax::mail::internet::MimeMessage'->new($session);
-        $self->{msg}->addFrom($addresses_from);
-        $self->{msg}->setRecipients($javax::mail::Message::RecipientType->{TO}, $addresses_to);
-        $self->{msg}->setRecipients($javax::mail::Message::RecipientType->{CC}, $addresses_cc);
-        $self->{msg}->setRecipients($javax::mail::Message::RecipientType->{BCC}, $addresses_bcc);
-        $self->{msg}->setSubject($subject);
-        my $mimeMultipart = 'javax::mail::internet::MimeMultipart'->new();
-        for (my $i = 0; $i < scalar(@{$mimeBodyParts}); $i++) {
-            $mimeMultipart->addBodyPart($mimeBodyParts->[$i]);
+        my jset msg [::MimeMessage new $session]
+        $msg addFrom $addresses_from
+        $msg setRecipients [[::Message::staticGet_RecipientType] jget TO] $addresses_to
+        $msg setRecipients [[::Message::staticGet_RecipientType] jget CC] $addresses_cc
+        $msg setRecipients [[::Message::staticGet_RecipientType] jget BCC] $addresses_bcc
+        $msg setSubject $subject
+        set mimeMultipart [::MimeMultipart new]
+        for {set i 0} {[expr {$i < [$mimeBodyParts length]}]} {jpostincr i 1} {
+            $mimeMultipart addBodyPart [$mimeBodyParts get $i]
         }
-        $self->{msg}->setContent($mimeMultipart);
-}
+        $msg setContent $mimeMultipart
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
 
+    method getMimeMessage {} {
+        return [my jget msg]
+    }
+    
 
-sub getMimeMessage {
-    my ($self) = @_;
-        return $self->{msg};
-}
-
-
-sub getDebugInfo {
-    my ($self) = @_;
-        if ($self->{isDebug}) {
-            return "More Logging Before This To Standard Out: " . ("" . $self->{bs}->toString());
+    method getDebugInfo {} {
+        if {[my jget isDebug]} {
+            return [string cat "More Logging Before This To Standard Out: " [jstr [jstringfrom [jstr [my jget bs]]]]]
         } else {
-            return "Debugging Is Off";
+            return "Debugging Is Off"
         }
-}
+    }
+    
 
+    method log {} {
+        return [string cat "\nHashMap: " [jstr [my toHashMap]]]
+    }
+    
 
-# throws Exception
-sub log {
-    my ($self) = @_;
-        return "\nHashMap: " . $self->toHashMap()->toString();
-}
-
-
-# throws Exception
-sub toHashMap {
-    my ($self) = @_;
+    method toHashMap {} {
+        my variable msg
         try {
-            my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-            $hashMap->put($org::allbinary::logic::communication::smtp::EmailData::SERVER, $self->{properties}->get($org::allbinary::logic::communication::smtp::Email::SMTP_HOST));
-            my $addresses = $self->{msg}->getFrom();
-            if (defined($addresses)) {
-                for (my $index = 0; $index < scalar(@{$addresses}); $index++) {
-                    $hashMap->put($org::allbinary::logic::communication::smtp::EmailData::FROM, $addresses->[$index]->toString());
+            set hashMap [[::StdUtil::getInstance] createHashMap]
+            $hashMap put [::EmailData::staticGet_SERVER] [[my jget properties] get [::Email::staticGet_SMTP_HOST]]
+            set addresses [$msg getFrom]
+            if {[expr {$addresses ne {}}]} {
+                for {set index 0} {[expr {$index < [$addresses length]}]} {jpostincr index 1} {
+                    $hashMap put [::EmailData::staticGet_FROM] [jstr [$addresses get $index]]
                 }
             }
-            $addresses = $self->{msg}->getRecipients($javax::mail::Message::RecipientType->{TO});
-            if (defined($addresses)) {
-                for (my $index = 0; $index < scalar(@{$addresses}); $index++) {
-                    $hashMap->put($org::allbinary::logic::communication::smtp::EmailData::TO, $addresses->[$index]->toString());
+            set addresses [$msg getRecipients [[::Message::staticGet_RecipientType] jget TO]]
+            if {[expr {$addresses ne {}}]} {
+                for {set index 0} {[expr {$index < [$addresses length]}]} {jpostincr index 1} {
+                    $hashMap put [::EmailData::staticGet_TO] [jstr [$addresses get $index]]
                 }
             }
-            $addresses = $self->{msg}->getRecipients($javax::mail::Message::RecipientType->{CC});
-            if (defined($addresses)) {
-                for (my $index = 0; $index < scalar(@{$addresses}); $index++) {
-                    $hashMap->put($org::allbinary::logic::communication::smtp::EmailData::CC, $addresses->[$index]->toString());
+            set addresses [$msg getRecipients [[::Message::staticGet_RecipientType] jget CC]]
+            if {[expr {$addresses ne {}}]} {
+                for {set index 0} {[expr {$index < [$addresses length]}]} {jpostincr index 1} {
+                    $hashMap put [::EmailData::staticGet_CC] [jstr [$addresses get $index]]
                 }
             }
-            $addresses = $self->{msg}->getRecipients($javax::mail::Message::RecipientType->{BCC});
-            if (defined($addresses)) {
-                for (my $index = 0; $index < scalar(@{$addresses}); $index++) {
-                    $hashMap->put($org::allbinary::logic::communication::smtp::EmailData::BCC, $addresses->[$index]->toString());
+            set addresses [$msg getRecipients [[::Message::staticGet_RecipientType] jget BCC]]
+            if {[expr {$addresses ne {}}]} {
+                for {set index 0} {[expr {$index < [$addresses length]}]} {jpostincr index 1} {
+                    $hashMap put [::EmailData::staticGet_BCC] [jstr [$addresses get $index]]
                 }
             }
-            $hashMap->put($org::allbinary::logic::communication::smtp::EmailData::SUBJECT, $self->{msg}->getSubject());
-            my $mimeMultipart = $self->{msg}->getContent();
-            if (defined($mimeMultipart)) {
-                for (my $index = 0; $index < $mimeMultipart->getCount(); $index++) {
-                    my $content = $mimeMultipart->getBodyPart($index)->getContent();
-                    $hashMap->put($org::allbinary::logic::communication::smtp::EmailData::CONTENT, $content);
+            $hashMap put [::EmailData::staticGet_SUBJECT] [$msg getSubject]
+            set mimeMultipart [$msg getContent]
+            if {[expr {$mimeMultipart ne {}}]} {
+                for {set index 0} {[expr {$index < [$mimeMultipart getCount]}]} {jpostincr index 1} {
+                    set content [[$mimeMultipart getBodyPart $index] getContent]
+                    $hashMap put [::EmailData::staticGet_CONTENT] $content
                 }
             }
-            return $hashMap;
-        } catch ($e) {
-            if ($org::allbinary::logic::communication::smtp::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::smtp::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{EMAILLOGGINGERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "toHashMap()", $e);
+            return $hashMap
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget EMAILLOGGINGERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "toHashMap()" $e
             }
-            die $e;
+            ::error $e
         }
+    }
+    
+
+    method toXmlNode {document} {
+        set node [::ModDomHelper::createNameValueNodes $document [::EmailData::staticGet_NAME] [my toHashMap]]
+        return $node
+    }
+    
+
+    method toXmlDoc {} {
+        ::error [jexception Exception [[::CommonStrings::getInstance] jget NOT_IMPLEMENTED]]
+    }
+}
+jregisterclass {org.allbinary.logic.communication.smtp.Email} ::Email {::EmailInterface}
+
+namespace eval ::Email {
+    variable DEBUGValue {}
+    variable DEBUGSet 0
+    proc staticGet_DEBUG {} {
+        variable DEBUGValue
+        variable DEBUGSet
+        if {!$DEBUGSet} {
+            set DEBUGSet 1
+            set DEBUGValue "mail.debug"
+        }
+        return $DEBUGValue
+    }
+    proc staticSet_DEBUG {value} {
+        variable DEBUGValue
+        variable DEBUGSet
+        set DEBUGSet 1
+        set DEBUGValue $value
+    }
+    variable SMTP_HOSTValue {}
+    variable SMTP_HOSTSet 0
+    proc staticGet_SMTP_HOST {} {
+        variable SMTP_HOSTValue
+        variable SMTP_HOSTSet
+        if {!$SMTP_HOSTSet} {
+            set SMTP_HOSTSet 1
+            set SMTP_HOSTValue "mail.smtp.host"
+        }
+        return $SMTP_HOSTValue
+    }
+    proc staticSet_SMTP_HOST {value} {
+        variable SMTP_HOSTValue
+        variable SMTP_HOSTSet
+        set SMTP_HOSTSet 1
+        set SMTP_HOSTValue $value
+    }
+    variable SMTP_PORTValue {}
+    variable SMTP_PORTSet 0
+    proc staticGet_SMTP_PORT {} {
+        variable SMTP_PORTValue
+        variable SMTP_PORTSet
+        if {!$SMTP_PORTSet} {
+            set SMTP_PORTSet 1
+            set SMTP_PORTValue "mail.smtp.port"
+        }
+        return $SMTP_PORTValue
+    }
+    proc staticSet_SMTP_PORT {value} {
+        variable SMTP_PORTValue
+        variable SMTP_PORTSet
+        set SMTP_PORTSet 1
+        set SMTP_PORTValue $value
+    }
+    variable SMTP_USERValue {}
+    variable SMTP_USERSet 0
+    proc staticGet_SMTP_USER {} {
+        variable SMTP_USERValue
+        variable SMTP_USERSet
+        if {!$SMTP_USERSet} {
+            set SMTP_USERSet 1
+            set SMTP_USERValue "mail.smtp.user"
+        }
+        return $SMTP_USERValue
+    }
+    proc staticSet_SMTP_USER {value} {
+        variable SMTP_USERValue
+        variable SMTP_USERSet
+        set SMTP_USERSet 1
+        set SMTP_USERValue $value
+    }
+    variable SMTP_RETURN_ADDRESSValue {}
+    variable SMTP_RETURN_ADDRESSSet 0
+    proc staticGet_SMTP_RETURN_ADDRESS {} {
+        variable SMTP_RETURN_ADDRESSValue
+        variable SMTP_RETURN_ADDRESSSet
+        if {!$SMTP_RETURN_ADDRESSSet} {
+            set SMTP_RETURN_ADDRESSSet 1
+            set SMTP_RETURN_ADDRESSValue "mail.from"
+        }
+        return $SMTP_RETURN_ADDRESSValue
+    }
+    proc staticSet_SMTP_RETURN_ADDRESS {value} {
+        variable SMTP_RETURN_ADDRESSValue
+        variable SMTP_RETURN_ADDRESSSet
+        set SMTP_RETURN_ADDRESSSet 1
+        set SMTP_RETURN_ADDRESSValue $value
+    }
+    variable SMTP_LOCAL_HOSTValue {}
+    variable SMTP_LOCAL_HOSTSet 0
+    proc staticGet_SMTP_LOCAL_HOST {} {
+        variable SMTP_LOCAL_HOSTValue
+        variable SMTP_LOCAL_HOSTSet
+        if {!$SMTP_LOCAL_HOSTSet} {
+            set SMTP_LOCAL_HOSTSet 1
+            set SMTP_LOCAL_HOSTValue "mail.smtp.localhost"
+        }
+        return $SMTP_LOCAL_HOSTValue
+    }
+    proc staticSet_SMTP_LOCAL_HOST {value} {
+        variable SMTP_LOCAL_HOSTValue
+        variable SMTP_LOCAL_HOSTSet
+        set SMTP_LOCAL_HOSTSet 1
+        set SMTP_LOCAL_HOSTValue $value
+    }
 }
 
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-        my $node = 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $org::allbinary::logic::communication::smtp::EmailData::NAME, $self->toHashMap());
-        return $node;
-}
-
-
-# throws Exception
-sub toXmlDoc {
-    my ($self) = @_;
-        die ('org::allbinary::string::CommonStrings'->getInstance()->{NOT_IMPLEMENTED});
-}
-
-use java::lang::Object ();
-# use java::io::ByteArrayOutputStream ();
-# use java::io::PrintStream ();
-use java::util::HashMap ();
-# use java::util::Properties ();
-# use javax::mail::Address ();
-# use javax::mail::Authenticator ();
-# use javax::mail::Message ();
-# use javax::mail::MessagingException ();
-# use javax::mail::Session ();
-# use javax::mail::internet::InternetAddress ();
-# use javax::mail::internet::InternetHeaders ();
-# use javax::mail::internet::MimeBodyPart ();
-# use javax::mail::internet::MimeMessage ();
-# use javax::mail::internet::MimeMultipart ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::logic::communication::smtp::EmailInterface ();
-use org::allbinary::logic::communication::smtp::EmailData ();
-
-1;
 

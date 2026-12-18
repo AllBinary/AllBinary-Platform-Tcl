@@ -24,9 +24,10 @@ oo::class create ::CustomGPoint {
 
 oo::define ::CustomGPoint {
     method initDefaults_CustomGPoint {} {
-        my jset cx 0
-        my jset cy 0
-        my jset cz 0
+        my variable cx cy cz
+        set cx 0
+        set cy 0
+        set cz 0
     }
     method initFields_CustomGPoint {} {
         
@@ -40,7 +41,6 @@ oo::define ::CustomGPoint {
     constructor {x y z} {
         my initDefaults_CustomGPoint
         next $x $y $z
-        my initFields_CustomGPoint
     }
     
 

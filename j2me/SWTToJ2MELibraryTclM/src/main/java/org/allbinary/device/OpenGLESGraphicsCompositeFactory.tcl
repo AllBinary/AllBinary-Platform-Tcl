@@ -23,7 +23,8 @@ oo::class create ::OpenGLESGraphicsCompositeFactory {
 
 oo::define ::OpenGLESGraphicsCompositeFactory {
     method initDefaults_OpenGLESGraphicsCompositeFactory {} {
-        my jset openGLESGraphicsFactory {}
+        my variable openGLESGraphicsFactory
+        set openGLESGraphicsFactory {}
     }
     method initFields_OpenGLESGraphicsCompositeFactory {} {
         my jset openGLESGraphicsFactory [::OpenGLESGraphicsFactory new]

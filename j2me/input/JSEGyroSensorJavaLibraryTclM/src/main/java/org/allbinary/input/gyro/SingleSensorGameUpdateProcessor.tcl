@@ -24,8 +24,9 @@ oo::class create ::SingleSensorGameUpdateProcessor {
 
 oo::define ::SingleSensorGameUpdateProcessor {
     method initDefaults_SingleSensorGameUpdateProcessor {} {
-        my jset accelerometerSensorUpdateProcessor {}
-        my jset gyroSensorUpdateProcessor {}
+        my variable accelerometerSensorUpdateProcessor gyroSensorUpdateProcessor
+        set accelerometerSensorUpdateProcessor {}
+        set gyroSensorUpdateProcessor {}
     }
     method initFields_SingleSensorGameUpdateProcessor {} {
         my jset accelerometerSensorUpdateProcessor [::AccelerometerSensorUpdateProcessor new]

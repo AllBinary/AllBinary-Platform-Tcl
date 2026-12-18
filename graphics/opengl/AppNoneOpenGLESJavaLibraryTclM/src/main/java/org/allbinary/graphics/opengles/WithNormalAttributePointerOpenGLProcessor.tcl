@@ -11,39 +11,57 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.graphics.opengles
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ObjectThreedOpenGLProcessor}
 
-package org::allbinary::graphics::opengles::WithNormalAttributePointerOpenGLProcessor;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::graphics::threed::min3d::renderer::processor::ObjectThreedOpenGLProcessor';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::graphics::opengles::WithNormalAttributePointerOpenGLProcessor'->new() };
-
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::graphics::opengles::WithNormalAttributePointerOpenGLProcessor::instance;
+if {[info object isa class ::WithNormalAttributePointerOpenGLProcessor]} {
+    oo::define ::WithNormalAttributePointerOpenGLProcessor superclass ::ObjectThreedOpenGLProcessor
+} else {
+oo::class create ::WithNormalAttributePointerOpenGLProcessor {
+    superclass ::ObjectThreedOpenGLProcessor
+}
 }
 
+oo::define ::WithNormalAttributePointerOpenGLProcessor {
+    method initDefaults_WithNormalAttributePointerOpenGLProcessor {} {
+    }
+    method initFields_WithNormalAttributePointerOpenGLProcessor {} {
+        return
+    }
+    
+    
+    constructor {} {
+        next
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    return $self;
+    method process {gl aObject3d} {
+        ::error [jexception RuntimeException {}]
+    }
+}
+jregisterclass {org.allbinary.graphics.opengles.WithNormalAttributePointerOpenGLProcessor} ::WithNormalAttributePointerOpenGLProcessor
+
+namespace eval ::WithNormalAttributePointerOpenGLProcessor {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::WithNormalAttributePointerOpenGLProcessor new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::WithNormalAttributePointerOpenGLProcessor::staticGet_instance]
+    }
 }
 
-
-sub process {
-    my ($self, $gl, $aObject3d) = @_;
-        die ("RuntimeException");
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use javax::microedition::khronos::opengles::GL10 ();
-use org::allbinary::graphics::threed::min3d::renderer::processor::ObjectThreedOpenGLProcessor ();
-
-1;
 

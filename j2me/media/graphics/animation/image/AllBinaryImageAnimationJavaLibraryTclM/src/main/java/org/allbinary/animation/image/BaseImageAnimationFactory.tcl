@@ -23,12 +23,13 @@ oo::class create ::BaseImageAnimationFactory {
 
 oo::define ::BaseImageAnimationFactory {
     method initDefaults_BaseImageAnimationFactory {} {
-        my jset animationFactoryImageScaleUtil {}
-        my jset image {}
-        my jset animationBehaviorFactory {}
-        my jset sequenceArray {}
-        my jset animationFactoryInitializationVisitor {}
-        my jset scaleProperties {}
+        my variable animationFactoryImageScaleUtil image animationBehaviorFactory sequenceArray animationFactoryInitializationVisitor scaleProperties
+        set animationFactoryImageScaleUtil {}
+        set image {}
+        set animationBehaviorFactory {}
+        set sequenceArray {}
+        set animationFactoryInitializationVisitor {}
+        set scaleProperties {}
     }
     method initFields_BaseImageAnimationFactory {} {
         my jset animationFactoryImageScaleUtil [::AnimationFactoryImageScaleUtil::getInstance]
@@ -72,10 +73,11 @@ oo::define ::BaseImageAnimationFactory {
     
 
     method setInitialScale {scaleProperties} {
+        my variable animationFactoryInitializationVisitor
         my jset scaleProperties $scaleProperties
         if {[[my jget scaleProperties] jget shouldScale]} {
-            [my jget scaleProperties] jset scaleWidth [jint [jd2i [expr {[expr {double([[my jget animationFactoryInitializationVisitor] jget width])}] * [[my jget scaleProperties] jget scaleX]}]]]
-            [my jget scaleProperties] jset scaleHeight [jint [jd2i [expr {[expr {double([[my jget animationFactoryInitializationVisitor] jget height])}] * [[my jget scaleProperties] jget scaleY]}]]]
+            [my jget scaleProperties] jset scaleWidth [jint [jd2i [expr {[expr {double([$animationFactoryInitializationVisitor jget width])}] * [[my jget scaleProperties] jget scaleX]}]]]
+            [my jget scaleProperties] jset scaleHeight [jint [jd2i [expr {[expr {double([$animationFactoryInitializationVisitor jget height])}] * [[my jget scaleProperties] jget scaleY]}]]]
         } else {
         }
     }

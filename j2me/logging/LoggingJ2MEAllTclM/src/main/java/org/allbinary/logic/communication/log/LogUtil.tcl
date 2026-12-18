@@ -24,8 +24,9 @@ oo::class create ::LogUtil {
 
 oo::define ::LogUtil {
     method initDefaults_LogUtil {} {
-        my jset logFormatUtil {}
-        my jset LOG_SUCCESS {}
+        my variable logFormatUtil LOG_SUCCESS
+        set logFormatUtil {}
+        set LOG_SUCCESS {}
     }
     method initFields_LogUtil {} {
         my jset logFormatUtil [::LogFormatUtil::getInstance]
@@ -53,7 +54,7 @@ oo::define ::LogUtil {
     method putF {specialMessage anyType functionName} {
         set className [[::CommonStrings::getInstance] jget EMPTY]
         if {[expr {[jclassname $anyType] ne {}}]} {
-            set className [jstr [[[[::StringMaker new] append [jclassname $anyType]] append [[::CommonSeps::getInstance] jget COLON]] append [::Integer::toHexString [[::TsUtil::getInstance] hashCode1 $anyType]]]]
+            set className [jstringfrom [jstr [[[[::StringMaker new] append [jclassname $anyType]] append [[::CommonSeps::getInstance] jget COLON]] append [::Integer::toHexString [[::TsUtil::getInstance] hashCode1 $anyType]]]]]
         }
         set message [[my jget logFormatUtil] getS $className $functionName $specialMessage]
         puts [jstr [my jget LOG_SUCCESS]]
@@ -73,7 +74,7 @@ oo::define ::LogUtil {
         if {[expr {[jclassname $anyType] ne {}}]} {
             set hashCodeValue [[::TsUtil::getInstance] hashCode1 $anyType]
             set hexString [::Integer::toHexString $hashCodeValue]
-            set className [jstr [[[[::StringMaker new] append [jclassname $anyType]] append [[::CommonSeps::getInstance] jget COLON]] append $hexString]]
+            set className [jstringfrom [jstr [[[[::StringMaker new] append [jclassname $anyType]] append [[::CommonSeps::getInstance] jget COLON]] append $hexString]]]
         }
         set message [[my jget logFormatUtil] get $className $functionName $specialMessage $exception]
         puts [jstr [my jget LOG_SUCCESS]]

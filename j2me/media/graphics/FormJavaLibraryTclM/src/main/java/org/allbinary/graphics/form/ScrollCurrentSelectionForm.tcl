@@ -24,14 +24,15 @@ oo::class create ::ScrollCurrentSelectionForm {
 
 oo::define ::ScrollCurrentSelectionForm {
     method initDefaults_ScrollCurrentSelectionForm {} {
-        my jset moveForSmallScreen false
-        my jset updateMyFontProcessor {}
-        my jset myFontProcessor {}
-        my jset processor {}
-        my jset preItemIndexDx {}
-        my jset dx 0
-        my jset dy 0
-        my jset maxWidth 0
+        my variable moveForSmallScreen updateMyFontProcessor myFontProcessor processor preItemIndexDx dx dy maxWidth
+        set moveForSmallScreen false
+        set updateMyFontProcessor {}
+        set myFontProcessor {}
+        set processor {}
+        set preItemIndexDx {}
+        set dx 0
+        set dy 0
+        set maxWidth 0
     }
     method initFields_ScrollCurrentSelectionForm {} {
         
@@ -55,6 +56,7 @@ oo::define ::ScrollCurrentSelectionForm {
     method init {args} {
         if {[llength $args] == 2} {
             lassign $args rectangle formType
+        my variable processor preItemIndexDx
         my [jsupermethod [self class] init] $rectangle $formType
         set formTypeFactory [::FormTypeFactory::getInstance]
         if {[expr {$formType eq [$formTypeFactory jget TEMP_HORIZONTAL_FORM]}]} {
@@ -89,6 +91,7 @@ oo::define ::ScrollCurrentSelectionForm {
     
 
     method processHorizontalForm {} {
+        my variable dy
         set size [my size]
         set totalWidth 0
         set item {}
@@ -100,7 +103,7 @@ oo::define ::ScrollCurrentSelectionForm {
         my jset dy [expr {[my jget y] + [expr {[[my jget rectangle] getHeight] >> 1}]}]
         if {[my jget moveForSmallScreen]} {
             set maxTitleHeight 175
-            if {[expr {[my jget dy] < $maxTitleHeight}]} {
+            if {[expr {$dy < $maxTitleHeight}]} {
                 my jset dy $maxTitleHeight
             }
         }
@@ -108,22 +111,23 @@ oo::define ::ScrollCurrentSelectionForm {
     
 
     method processVerticalForm {} {
+        my variable dy maxWidth
         set totalHeight 0
         set size [my size]
         set item2 {}
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
             set item2 [my get $index]
-            if {[expr {[my jget maxWidth] < [$item2 getMinimumWidth]}]} {
+            if {[expr {$maxWidth < [$item2 getMinimumWidth]}]} {
                 my jset maxWidth [$item2 getMinimumWidth]
             }
             set totalHeight [jint [expr {$totalHeight + [expr {[$item2 getMinimumHeight] + [my jget border]}]}]]
         }
-        my jset dx [jdiv [jint [expr {[[my jget rectangle] getWidth] - [my jget maxWidth]}]] 2]
+        my jset dx [jdiv [jint [expr {[[my jget rectangle] getWidth] - $maxWidth}]] 2]
         if {[expr {[my size] > 0}]} {
             my jset dy [expr {[my jget y] + [jdiv [jint [expr {[[my jget rectangle] getHeight] - $totalHeight}]] 2]}]
             if {[my jget moveForSmallScreen]} {
                 set maxTitleHeight 175
-                if {[expr {[my jget dy] < $maxTitleHeight}]} {
+                if {[expr {$dy < $maxTitleHeight}]} {
                     my jset dy $maxTitleHeight
                 }
             }

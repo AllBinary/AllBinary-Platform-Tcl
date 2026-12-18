@@ -11,48 +11,51 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package tags.generic.shipping
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::StoreValidationTransformTag}
 
-package tags::generic::shipping::ShippingMethodsTag;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'tags::StoreValidationTransformTag';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    return $self;
+if {[info object isa class ::ShippingMethodsTag]} {
+    oo::define ::ShippingMethodsTag superclass ::StoreValidationTransformTag
+} else {
+oo::class create ::ShippingMethodsTag {
+    superclass ::StoreValidationTransformTag
+}
 }
 
+oo::define ::ShippingMethodsTag {
+    method initDefaults_ShippingMethodsTag {} {
+    }
+    method initFields_ShippingMethodsTag {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
 
-# throws JspTagException
-sub doStartTag {
-    my ($self) = @_;
+    method doStartTag {} {
         try {
-            if (defined($self->getCommand())) {
-                $self->setName("Basic Shipping View");
-                $self->setObjectFile("views.generic.shipping.ValidationView");
-                if ($self->getCommand()->compareTo($tags::generic::shipping::org::allbinary->{globals}->{GLOBALS2}->{VIEW}) == 0) {
+            if {[expr {[my getCommand] ne {}}]} {
+                my setName "Basic Shipping View"
+                my setObjectFile "views.generic.shipping.ValidationView"
+                if {[expr {[[my getCommand] compareTo [::GLOBALS2::staticGet_VIEW]] == 0}]} {
                 } else {
-                    die ("No Such View Command: " . $self->getCommand());
+                    ::error [jexception Exception [string cat "No Such View Command: " [jstr [my getCommand]]]]
                 }
-                return $self->SUPER::doStartTag();
+                return [my [jsupermethod [self class] doStartTag]]
             }
-            die ("Command Null");
-        } catch ($e) {
-            'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagLicensingRedirect($self->{pageContext}, $e);
-            return $self->{SKIP_BODY};
+            ::error [jexception Exception "Command Null"]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::AbResponseHandler::sendJspTagLicensingRedirect [my jget pageContext] $e
+            return [::StoreValidationTransformTag::staticGet_SKIP_BODY]
         }
+    }
+}
+jregisterclass {tags.generic.shipping.ShippingMethodsTag} ::ShippingMethodsTag
+
+namespace eval ::ShippingMethodsTag {
 }
 
-use java::lang::Object ();
-# use javax::servlet::jsp::JspTagException ();
-use org::allbinary::logic::communication::http::request::AbResponseHandler ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-use tags::StoreValidationTransformTag ();
-
-1;
 

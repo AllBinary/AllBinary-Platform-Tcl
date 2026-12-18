@@ -30,9 +30,7 @@ oo::define ::UniformLightColorOpenGLProcessor {
     }
     
     constructor {shaderComposite handleIndex} {
-        my initDefaults_UniformLightColorOpenGLProcessor
         next
-        my initFields_UniformLightColorOpenGLProcessor
     }
     
     method process {args} {

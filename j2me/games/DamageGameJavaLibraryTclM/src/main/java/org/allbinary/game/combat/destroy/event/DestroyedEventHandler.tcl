@@ -24,7 +24,8 @@ oo::class create ::DestroyedEventHandler {
 
 oo::define ::DestroyedEventHandler {
     method initDefaults_DestroyedEventHandler {} {
-        my jset list {}
+        my variable list
+        set list {}
     }
     method initFields_DestroyedEventHandler {} {
         my jset list [::BasicArrayListD new]
@@ -40,8 +41,9 @@ oo::define ::DestroyedEventHandler {
     
 
     method addListener {collidableDestroyableDamageableLayer} {
-        if {[expr {![[my jget list] contains $collidableDestroyableDamageableLayer]}]} {
-            [my jget list] add $collidableDestroyableDamageableLayer
+        my variable list
+        if {[expr {![$list contains $collidableDestroyableDamageableLayer]}]} {
+            $list add $collidableDestroyableDamageableLayer
         }
     }
     
@@ -59,9 +61,10 @@ oo::define ::DestroyedEventHandler {
     
 
     method fireEvent {eventObject} {
-        for {set index [[my jget list] size]} {[expr {[jpreincr index -1] >= 0}]} {} {
+        my variable list
+        for {set index [$list size]} {[expr {[jpreincr index -1] >= 0}]} {} {
             try {
-                set collidableDestroyableDamageableLayer [[[my jget list] jget objectArray] get $index]
+                set collidableDestroyableDamageableLayer [[$list jget objectArray] get $index]
                 $collidableDestroyableDamageableLayer onDestroyed $eventObject
             } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]

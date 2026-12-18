@@ -11,67 +11,77 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.control.workflow
 
-package org::allbinary::logic::control::workflow::DbWorkFlowFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::control::workflow::DbWorkFlowFactory'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::DbWorkFlowFactory]} {
+    oo::define ::DbWorkFlowFactory superclass ::JObject
+} else {
+oo::class create ::DbWorkFlowFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::DbWorkFlowFactory {
+    method initDefaults_DbWorkFlowFactory {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_DbWorkFlowFactory {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_DbWorkFlowFactory
+        next
+        my initFields_DbWorkFlowFactory
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::control::workflow::DbWorkFlowFactory::instance;
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-# throws Exception, LicensingException
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($self, $abeClientInformation, $hashMap) = @_;
+    method getInstance {abeClientInformation hashMap} {
+        my variable logUtil
         try {
-            my $className = $hashMap->get($org::allbinary::business::DynamicObjectData::NAME);
-            my $params = [(undef) x (1)];
-            my $classes = [(undef) x (1)];
-            $classes->[0] = ref($hashMap);
-            $params->[0] = $hashMap;
-            my $anyType = 'org::allbinary::logic::system::loader::AbeFactory'->getInstance()->getInstance($abeClientInformation, $className, $classes, $params);
-            return 'org::allbinary::logic::control::workflow::WorkFlowWrapper'->new($anyType);
-        } catch ($e) {
-            if ($org::allbinary::logic::control::workflow::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::control::workflow::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERFACTORYERROR})) {
-                my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-                $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, "getInstance(HashMap)", $e);
+            set className [$hashMap get [::DynamicObjectData::staticGet_NAME]]
+            set params [jarray 1 {} {ClassOrInterfaceType}]
+            set classes [jarray 1 {} {ClassOrInterfaceType}]
+            $classes set 0 [jclassname $hashMap]
+            $params set 0 $hashMap
+            set anyType [[::AbeFactory::getInstance] getInstance $abeClientInformation $className $classes $params]
+            return [::WorkFlowWrapper new $anyType]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERFACTORYERROR]]} {
+                set commonStrings [::CommonStrings::getInstance]
+                $logUtil put [$commonStrings jget EXCEPTION] [self] "getInstance(HashMap)" $e
             }
-            die $e;
+            ::error $e
         }
+    }
+}
+jregisterclass {org.allbinary.logic.control.workflow.DbWorkFlowFactory} ::DbWorkFlowFactory
+
+namespace eval ::DbWorkFlowFactory {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::DbWorkFlowFactory new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::DbWorkFlowFactory::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use java::util::HashMap ();
-use org::allbinary::business::DynamicObjectData ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::system::loader::AbeFactory ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::control::workflow::WorkFlowWrapper ();
-
-1;
 

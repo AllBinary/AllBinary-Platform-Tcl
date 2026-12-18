@@ -11,83 +11,77 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.admin.workflow
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::HttpStoreComponentView}
 
-package views::admin::workflow::WorkFlowsView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'views::business::context::modules::storefront::HttpStoreComponentView','org::allbinary::data::tree::dom::DomNodeInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{workFlowsVector} = undef;
+if {[info object isa class ::WorkFlowsView]} {
+    oo::define ::WorkFlowsView superclass ::HttpStoreComponentView
+} else {
+oo::class create ::WorkFlowsView {
+    superclass ::HttpStoreComponentView
+}
 }
 
+oo::define ::WorkFlowsView {
+    method initDefaults_WorkFlowsView {} {
+        my variable logUtil workFlowsVector
+        set logUtil {}
+        set workFlowsVector {}
+    }
+    method initFields_WorkFlowsView {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        return
+    }
+    
+    constructor {transformInfoInterface} {
+        my initDefaults_WorkFlowsView
+        next $transformInfoInterface
+        my initFields_WorkFlowsView
+        my jset workFlowsVector [[[::WorkFlowEntityFactory::getInstance] create2] get [[my getWeblisketSession] getStoreName]]
+    }
+    
 
-sub new {
-    my ($class, $transformInfoInterface) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{workFlowsVector} = 'org::allbinary::data::tables::workflow::WorkFlowEntityFactory'->getInstance()->create2()->get($self->getWeblisketSession()->getStoreName());
-    return $self;
-}
+    method addDomNodeInterfaces {} {
+        my addDomNodeInterface [self]
+    }
+    
 
-
-sub addDomNodeInterfaces {
-    my ($self) = @_;
-        $self->addDomNodeInterface($self);
-}
-
-
-# throws Exception
-sub view {
-    my ($self) = @_;
+    method view {} {
         try {
-            $self->addDomNodeInterfaces();
-            return $self->SUPER::view();
-        } catch ($e) {
-            if ($views::admin::workflow::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::admin::workflow::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "view()", $e);
+            my addDomNodeInterfaces
+            return [my [jsupermethod [self class] view]]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "view()" $e
             }
-            die $e;
+            ::error $e
         }
-}
+    }
+    
 
-
-sub toXmlNode {
-    my ($self, $document) = @_;
+    method toXmlNode {document} {
+        my variable workFlowsVector
         try {
-            my $node = $document->createElement('org::allbinary::logic::control::workflow::WorkFlowData'->getInstance()->{WORKFLOWS});
-            my $size = $self->{workFlowsVector}->size();
-            for (my $index = 0; $index < $size; $index++) {
-                my $workFlowInterface = $self->{workFlowsVector}->get($index);
+            set node [$document createElement [[::WorkFlowData::getInstance] jget WORKFLOWS]]
+            set size [$workFlowsVector size]
+            for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                set workFlowInterface [$workFlowsVector get $index]
             }
-            return $node;
-        } catch ($e) {
-            if ($views::admin::workflow::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::admin::workflow::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "toXmlNode()", $e);
+            return $node
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "toXmlNode()" $e
             }
-            return undef;
+            return {}
         }
+    }
+}
+jregisterclass {views.admin.workflow.WorkFlowsView} ::WorkFlowsView {::DomNodeInterface}
+
+namespace eval ::WorkFlowsView {
 }
 
-use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::data::tables::workflow::WorkFlowEntityFactory ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::control::workflow::WorkFlowData ();
-use org::allbinary::logic::control::workflow::WorkFlowInterface ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use views::business::context::modules::storefront::HttpStoreComponentView ();
-
-1;
 

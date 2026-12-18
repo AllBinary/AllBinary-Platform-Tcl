@@ -23,11 +23,12 @@ oo::class create ::GameFeatureUtil {
 
 oo::define ::GameFeatureUtil {
     method initDefaults_GameFeatureUtil {} {
-        my jset logUtil {}
-        my jset tsUtil {}
-        my jset enumerationUtil {}
-        my jset ON_GAME_FEATURE_CHANGE {}
-        my jset GAME_FEATURE_CHANGED {}
+        my variable logUtil tsUtil enumerationUtil ON_GAME_FEATURE_CHANGE GAME_FEATURE_CHANGED
+        set logUtil {}
+        set tsUtil {}
+        set enumerationUtil {}
+        set ON_GAME_FEATURE_CHANGE {}
+        set GAME_FEATURE_CHANGED {}
     }
     method initFields_GameFeatureUtil {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -47,6 +48,7 @@ oo::define ::GameFeatureUtil {
     
 
     method setDefault {choiceGroup} {
+        my variable logUtil
         set stringBuffer [::StringMaker new]
         set METHOD_NAME "setDefault"
         set SELECTED_ARRAY_RETURN "selectedArray_return\["
@@ -55,7 +57,7 @@ oo::define ::GameFeatureUtil {
         set total [$choiceGroup getSelectedFlags $selectedArray_return]
         $stringBuffer append "Multiple Total Choices: "
         $stringBuffer appendint $total
-        [my jget logUtil] putF [jstr $stringBuffer] [self] $METHOD_NAME
+        $logUtil putF [jstr $stringBuffer] [self] $METHOD_NAME
         set features [::Features::getInstance]
         for {set index 0} {[expr {$index < [$selectedArray_return length]}]} {jpostincr index 1} {
             set isSelected [$selectedArray_return get $index]
@@ -64,7 +66,7 @@ oo::define ::GameFeatureUtil {
             $stringBuffer appendint $index
             $stringBuffer append $SELECTED_SEP
             $stringBuffer appendboolean $isSelected
-            [my jget logUtil] putF [jstr $stringBuffer] [self] $METHOD_NAME
+            $logUtil putF [jstr $stringBuffer] [self] $METHOD_NAME
             set selectedChoiceLabel [$choiceGroup getString $index]
             set gameFeature [::Feature::getInstance $selectedChoiceLabel]
             if {[$features isDefault $gameFeature]} {
@@ -79,6 +81,7 @@ oo::define ::GameFeatureUtil {
     
 
     method updateMultiple {choiceGroup} {
+        my variable logUtil
         set stringBuffer [::StringMaker new]
         set METHOD_NAME "updateMultiple"
         set SELECTED_ARRAY_RETURN "selectedArray_return\["
@@ -87,7 +90,7 @@ oo::define ::GameFeatureUtil {
         set total [$choiceGroup getSelectedFlags $selectedArray_return]
         $stringBuffer append "Multiple Total Choices: "
         $stringBuffer appendint $total
-        [my jget logUtil] putF [jstr $stringBuffer] [self] $METHOD_NAME
+        $logUtil putF [jstr $stringBuffer] [self] $METHOD_NAME
         set features [::Features::getInstance]
         for {set index 0} {[expr {$index < [$selectedArray_return length]}]} {jpostincr index 1} {
             set isSelected [$selectedArray_return get $index]
@@ -96,7 +99,7 @@ oo::define ::GameFeatureUtil {
             $stringBuffer appendint $index
             $stringBuffer append $SELECTED_SEP
             $stringBuffer appendboolean $isSelected
-            [my jget logUtil] putF [jstr $stringBuffer] [self] $METHOD_NAME
+            $logUtil putF [jstr $stringBuffer] [self] $METHOD_NAME
             set selectedChoiceLabel [$choiceGroup getString $index]
             set gameFeature [::Feature::getInstance $selectedChoiceLabel]
             if {[expr {[expr {!$isSelected}] && [$features isFeature $gameFeature]}]} {
@@ -109,6 +112,7 @@ oo::define ::GameFeatureUtil {
     
 
     method updateExclusiveForChoiceGroup {choiceGroup} {
+        my variable logUtil
         set stringBuffer [::StringMaker new]
         set METHOD_NAME "updateExclusive"
         set SELECTED_ARRAY_RETURN "selectedArray_return\["
@@ -117,7 +121,7 @@ oo::define ::GameFeatureUtil {
         set total [$choiceGroup getSelectedFlags $selectedArray_return]
         $stringBuffer append "Exclusive Total Choices: 1=="
         $stringBuffer appendint $total
-        [my jget logUtil] putF [jstr $stringBuffer] [self] $METHOD_NAME
+        $logUtil putF [jstr $stringBuffer] [self] $METHOD_NAME
         for {set index 0} {[expr {$index < [$selectedArray_return length]}]} {jpostincr index 1} {
             set isSelected [$selectedArray_return get $index]
             $stringBuffer delete 0 [$stringBuffer length]
@@ -125,7 +129,7 @@ oo::define ::GameFeatureUtil {
             $stringBuffer appendint $index
             $stringBuffer append $SELECTED_SEP
             $stringBuffer appendboolean $isSelected
-            [my jget logUtil] putF [jstr $stringBuffer] [self] $METHOD_NAME
+            $logUtil putF [jstr $stringBuffer] [self] $METHOD_NAME
             if {$isSelected} {
                 set selectedChoiceLabel [$choiceGroup getString $index]
                 my updateExclusive $selectedChoiceLabel
@@ -135,10 +139,11 @@ oo::define ::GameFeatureUtil {
     
 
     method isExclusive {itemLabel} {
+        my variable enumerationUtil
         set enumeration [[[::GameFeatureChoiceGroups::getExclusiveInstance] get] keys]
         set name {}
-        while {[[my jget enumerationUtil] hasMoreElements $enumeration]} {
-            set name [[my jget enumerationUtil] nextElement $enumeration]
+        while {[$enumerationUtil hasMoreElements $enumeration]} {
+            set name [$enumerationUtil nextElement $enumeration]
             if {[expr {[[my jget tsUtil] compareTo $itemLabel $name] == 0}]} {
                 return true
             }

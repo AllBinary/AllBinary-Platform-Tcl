@@ -11,68 +11,68 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.smtp.event
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::EventObject}
 
-package org::allbinary::logic::communication::smtp::event::EmailEvent;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{emailInfo} = undef;
-    $self->{userEmailEventNameData} = undef;
-    $self->{attempts} = 0;
+if {[info object isa class ::EmailEvent]} {
+    oo::define ::EmailEvent superclass ::EventObject
+} else {
+oo::class create ::EmailEvent {
+    superclass ::EventObject
+}
 }
 
+oo::define ::EmailEvent {
+    method initDefaults_EmailEvent {} {
+        my variable emailInfo userEmailEventNameData attempts
+        set emailInfo {}
+        set userEmailEventNameData {}
+        set attempts 0
+    }
+    method initFields_EmailEvent {} {
+        
+        
+        
+        return
+    }
+    
+    constructor {emailEventHandler userEmailEventNameData emailInfo attempts} {
+        my initDefaults_EmailEvent
+        next $emailEventHandler
+        my jset userEmailEventNameData $userEmailEventNameData
+        my jset emailInfo $emailInfo
+    }
+    
 
-sub new {
-    my ($class, $emailEventHandler, $userEmailEventNameData, $emailInfo, $attempts) = @_;
-    my $self = $class->SUPER::new($emailEventHandler);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{userEmailEventNameData} = $userEmailEventNameData;
-        $self->{emailInfo} = $emailInfo;
-    return $self;
+    method getEmailInfo {} {
+        return [my jget emailInfo]
+    }
+    
+
+    method getAttempts {} {
+        return [my jget attempts]
+    }
+    
+
+    method setAttempts {attempts} {
+        my jset attempts $attempts
+    }
+    
+
+    method toString {} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append "EmailEvent Log: \n"
+        $stringBuffer append "Event Name: "
+        $stringBuffer append [jstr [my jget userEmailEventNameData]]
+        $stringBuffer append [jstr [my getEmailInfo]]
+        $stringBuffer append "\nNumber of Attempts: "
+        $stringBuffer appendint [my getAttempts]
+        return [jstr $stringBuffer]
+    }
+}
+jregisterclass {org.allbinary.logic.communication.smtp.event.EmailEvent} ::EmailEvent
+
+namespace eval ::EmailEvent {
 }
 
-
-sub getEmailInfo {
-    my ($self) = @_;
-        return $self->{emailInfo};
-}
-
-
-sub getAttempts {
-    my ($self) = @_;
-        return $self->{attempts};
-}
-
-
-sub setAttempts {
-    my ($self, $attempts) = @_;
-        $self->{attempts} = $attempts;
-}
-
-
-sub toString {
-    my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append("EmailEvent Log: \n");
-        $stringBuffer->append("Event Name: ");
-        $stringBuffer->append($self->{userEmailEventNameData}->toString());
-        $stringBuffer->append($self->getEmailInfo()->toString());
-        $stringBuffer->append("\nNumber of Attempts: ");
-        $stringBuffer->appendint($self->getAttempts());
-        return $stringBuffer->toString();
-}
-
-use java::lang::Object ();
-# use java::util::EventObject ();
-use org::allbinary::logic::communication::smtp::info::EmailInfo ();
-use org::allbinary::logic::string::StringMaker ();
-
-1;
 

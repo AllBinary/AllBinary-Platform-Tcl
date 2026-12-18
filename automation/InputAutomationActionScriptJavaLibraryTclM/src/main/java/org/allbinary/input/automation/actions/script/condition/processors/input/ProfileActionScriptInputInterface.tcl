@@ -11,42 +11,46 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.actions.script.condition.processors.input
 
-# Java interface
-package org::allbinary::input::automation::actions::script::condition::processors::input::ProfileActionScriptInputInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::input::automation::actions::script::condition::processors::ProfileActionScriptProcessorInterface';
-
-
-
-sub setInputRobotInterface {
-    my ($self, $inputRobotInterface) = @_;
-    die "abstract method setInputRobotInterface";
+if {[info object isa class ::ProfileActionScriptInputInterface]} {
+    oo::define ::ProfileActionScriptInputInterface superclass ::JObject
+} else {
+oo::class create ::ProfileActionScriptInputInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::ProfileActionScriptInputInterface {
+    method initDefaults_ProfileActionScriptInputInterface {} {
+    }
+    method initFields_ProfileActionScriptInputInterface {} {
+        return
+    }
+    
 
-sub getInputRobotInterface {
-    my ($self) = @_;
-    die "abstract method getInputRobotInterface";
+    method setInputRobotInterface {inputRobotInterface} {
+        ::error [jexception AbstractMethodError setInputRobotInterface]
+    }
+    
+
+    method getInputRobotInterface {} {
+        ::error [jexception AbstractMethodError getInputRobotInterface]
+    }
+    
+
+    method getTime {} {
+        ::error [jexception AbstractMethodError getTime]
+    }
+    
+
+    method setTime {time} {
+        ::error [jexception AbstractMethodError setTime]
+    }
+}
+jregisterclass {org.allbinary.input.automation.actions.script.condition.processors.input.ProfileActionScriptInputInterface} ::ProfileActionScriptInputInterface {::ProfileActionScriptProcessorInterface}
+
+namespace eval ::ProfileActionScriptInputInterface {
 }
 
-
-sub getTime {
-    my ($self) = @_;
-    die "abstract method getTime";
-}
-
-
-sub setTime {
-    my ($self, $time) = @_;
-    die "abstract method setTime";
-}
-
-use org::allbinary::input::automation::actions::script::condition::processors::ProfileActionScriptProcessorInterface ();
-use org::allbinary::input::automation::robot::InputRobotInterface ();
-
-1;
 

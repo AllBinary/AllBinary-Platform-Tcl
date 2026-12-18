@@ -12,7 +12,8 @@ oo::class create ::OpenGLTextureFactory {
 
 oo::define ::OpenGLTextureFactory {
     method initDefaults_OpenGLTextureFactory {} {
-        my jset gluUtils {}
+        my variable gluUtils
+        set gluUtils {}
     }
     method initFields_OpenGLTextureFactory {} {
         my jset gluUtils [::OpenGLGLUUtils::getInstance]

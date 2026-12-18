@@ -23,7 +23,8 @@ oo::class create ::BasicGeographicMapUtil {
 
 oo::define ::BasicGeographicMapUtil {
     method initDefaults_BasicGeographicMapUtil {} {
-        my jset logUtil {}
+        my variable logUtil
+        set logUtil {}
     }
     method initFields_BasicGeographicMapUtil {} {
         my jset logUtil [::LogUtil::getInstance]

@@ -29,9 +29,7 @@ oo::define ::NullPlayerGameInputComposite {
     }
 
     constructor {} {
-        my initDefaults_NullPlayerGameInputComposite
         next
-        my initFields_NullPlayerGameInputComposite
     }
     
 

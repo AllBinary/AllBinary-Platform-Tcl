@@ -30,9 +30,7 @@ oo::define ::InApplicationPurchaseFactory {
     
     
     constructor {} {
-        my initDefaults_InApplicationPurchaseFactory
         next
-        my initFields_InApplicationPurchaseFactory
     }
     
 

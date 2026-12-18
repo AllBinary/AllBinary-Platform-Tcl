@@ -30,9 +30,7 @@ oo::define ::CompoundRotationAnimationInterfaceFactory {
     }
     
     constructor {basicAnimationInterfaceFactoryInterfaceArray animationBehaviorFactory} {
-        my initDefaults_CompoundRotationAnimationInterfaceFactory
         next $basicAnimationInterfaceFactoryInterfaceArray $animationBehaviorFactory
-        my initFields_CompoundRotationAnimationInterfaceFactory
         if {[expr {$animationBehaviorFactory eq [::AnimationBehaviorFactory::getInstance]}]} {
             ::ForcedLogUtil::log "Using default AnimationBehaviorFactory with IndexedAnimationFactory" [self]
         }

@@ -24,7 +24,8 @@ oo::class create ::NoCacheWaypoint {
 
 oo::define ::NoCacheWaypoint {
     method initDefaults_NoCacheWaypoint {} {
-        my jset ownerLayer {}
+        my variable ownerLayer
+        set ownerLayer {}
     }
     method initFields_NoCacheWaypoint {} {
         
@@ -34,7 +35,6 @@ oo::define ::NoCacheWaypoint {
     constructor {ownerLayer sound} {
         my initDefaults_NoCacheWaypoint
         next $sound
-        my initFields_NoCacheWaypoint
         my jset ownerLayer $ownerLayer
     }
     
@@ -92,8 +92,8 @@ oo::define ::NoCacheWaypoint {
         set customMapGenerator [$raceTrackGeographicMap getCustomMapGenerator]
         $customMapGenerator copyMapIntoCustomMap
         set customMapArray [$customMapGenerator getCustomMapArray]
-        [$customMapArray get [$startGeographicMapCellPosition getRow]] set [$startGeographicMapCellPosition getColumn] [$raceTrackGeographicMapCellTypeFactory getStartType]
-        [$customMapArray get [$endGeographicMapCellPosition getRow]] set [$endGeographicMapCellPosition getColumn] [$raceTrackGeographicMapCellTypeFactory getEndType]
+        {*}[$customMapArray rowCommand [$startGeographicMapCellPosition getRow]] set [$startGeographicMapCellPosition getColumn] [$raceTrackGeographicMapCellTypeFactory getStartType]
+        {*}[$customMapArray rowCommand [$endGeographicMapCellPosition getRow]] set [$endGeographicMapCellPosition getColumn] [$raceTrackGeographicMapCellTypeFactory getEndType]
         set pathFindingInfo [[::PathFindingInfoFactory::getInstance] getInstancePathFindingInfo $raceTrackGeographicMap $customMapArray]
         set list [[::PathGenerator::getInstance] getInstanceNoCache $geographicMapInterface $pathFindingInfo 2]
         if {[expr {[$list size] < 1}]} {
@@ -118,7 +118,8 @@ oo::define ::NoCacheWaypoint {
     
 
     method visit {unitLayer} {
-        if {[expr {[[$unitLayer getGroupInterface] get 0] != [[[my jget ownerLayer] getGroupInterface] get 0]}]} {
+        my variable ownerLayer
+        if {[expr {[[$unitLayer getGroupInterface] get 0] != [[$ownerLayer getGroupInterface] get 0]}]} {
             return
         }
         set size [[my getConnectedWaypointList] size]
@@ -129,7 +130,7 @@ oo::define ::NoCacheWaypoint {
                 if {[$rtsLayer isDestroyed]} {
                     [my getConnectedWaypointList] remove $rtsLayer
                 } else {
-                    $unitLayer handleCost [my jget ownerLayer]
+                    $unitLayer handleCost $ownerLayer
                     $unitWaypointBehavior insertWaypoint 0 $rtsLayer
                     break
                 }

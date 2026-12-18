@@ -23,7 +23,8 @@ oo::class create ::GameOptionsFormFactory {
 
 oo::define ::GameOptionsFormFactory {
     method initDefaults_GameOptionsFormFactory {} {
-        my jset logUtil {}
+        my variable logUtil
+        set logUtil {}
     }
     method initFields_GameOptionsFormFactory {} {
         my jset logUtil [::LogUtil::getInstance]

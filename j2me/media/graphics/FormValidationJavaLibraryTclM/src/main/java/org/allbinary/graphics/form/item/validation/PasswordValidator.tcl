@@ -30,9 +30,7 @@ oo::define ::PasswordValidator {
     }
     
     constructor {textFieldItem min max allowOnEmpty} {
-        my initDefaults_PasswordValidator
         next $textFieldItem $min $max $allowOnEmpty
-        my initFields_PasswordValidator
     }
 }
 jregisterclass {org.allbinary.graphics.form.item.validation.PasswordValidator} ::PasswordValidator

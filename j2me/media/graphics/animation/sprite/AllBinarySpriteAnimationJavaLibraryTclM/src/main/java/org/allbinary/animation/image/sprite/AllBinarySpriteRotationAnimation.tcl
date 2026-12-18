@@ -30,9 +30,7 @@ oo::define ::AllBinarySpriteRotationAnimation {
     }
     
     constructor {sprite image animationBehavior} {
-        my initDefaults_AllBinarySpriteRotationAnimation
         next $sprite $image [::AngleInfo::getInstance [jshort [jdiv [jint [[::AngleFactory::getInstance] jget TOTAL_ANGLE]] [$sprite getRawFrameCount]]]] $animationBehavior
-        my initFields_AllBinarySpriteRotationAnimation
         [my jget angleInfo] adjustAngle [[my jget sprite] getFrame]
     }
     

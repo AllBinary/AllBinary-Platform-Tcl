@@ -24,9 +24,10 @@ oo::class create ::OpenGLESGL10Image {
 
 oo::define ::OpenGLESGL10Image {
     method initDefaults_OpenGLESGL10Image {} {
-        my jset textureVertexFloatBuffer {}
-        my jset realOpenGLESImageDraw {}
-        my jset openGLESImageDraw {}
+        my variable textureVertexFloatBuffer realOpenGLESImageDraw openGLESImageDraw
+        set textureVertexFloatBuffer {}
+        set realOpenGLESImageDraw {}
+        set openGLESImageDraw {}
     }
     method initFields_OpenGLESGL10Image {} {
         my jset textureVertexFloatBuffer [[[::ByteBuffer::allocateDirect [jint [expr {[jint [expr {4 * 4}]] * 2}]]] order [::ByteOrder::nativeOrder]] asFloatBuffer]
@@ -44,15 +45,16 @@ oo::define ::OpenGLESGL10Image {
     
 
     method initVertices {} {
-        [my jget textureVertexFloatBuffer] put 0.0
-        [my jget textureVertexFloatBuffer] put 1.0
-        [my jget textureVertexFloatBuffer] put 1.0
-        [my jget textureVertexFloatBuffer] put 1.0
-        [my jget textureVertexFloatBuffer] put 0.0
-        [my jget textureVertexFloatBuffer] put 0.0
-        [my jget textureVertexFloatBuffer] put 1.0
-        [my jget textureVertexFloatBuffer] put 0.0
-        [my jget textureVertexFloatBuffer] rewind
+        my variable textureVertexFloatBuffer
+        $textureVertexFloatBuffer put 0.0
+        $textureVertexFloatBuffer put 1.0
+        $textureVertexFloatBuffer put 1.0
+        $textureVertexFloatBuffer put 1.0
+        $textureVertexFloatBuffer put 0.0
+        $textureVertexFloatBuffer put 0.0
+        $textureVertexFloatBuffer put 1.0
+        $textureVertexFloatBuffer put 0.0
+        $textureVertexFloatBuffer rewind
     }
     
     method set {args} {
@@ -79,9 +81,13 @@ oo::define ::OpenGLESGL10Image {
         return [next {*}$args]
     }
     
-
-    method draw {gl x y z} {
+    method draw {args} {
+        if {[llength $args] == 4} {
+            lassign $args gl x y z
         [my jget openGLESImageDraw] draw $gl $x $y $z
+            return
+        }
+        return [next {*}$args]
     }
 }
 jregisterclass {org.allbinary.image.opengles.OpenGLESGL10Image} ::OpenGLESGL10Image
@@ -99,15 +105,16 @@ oo::class create ::OpenGLESGL10Image_OpenGLESGL10Image_Anon_realOpenGLESImageDra
 
 oo::define ::OpenGLESGL10Image_OpenGLESGL10Image_Anon_realOpenGLESImageDraw_1 {
     method initDefaults_OpenGLESGL10Image_OpenGLESGL10Image_Anon_realOpenGLESImageDraw_1 {} {
-        my jset jouter {}
-        my jset glUtil {}
-        my jset displayInfoSingleton {}
-        my jset textureVertexFloatBuffer {}
-        my jset regionTextureRectangleFloatArray {}
-        my jset regionTextureVertexFloatBuffer {}
-        my jset regionRectangleFloatArray {}
-        my jset regionRectangleVertexFloatBuffer {}
-        my jset openGLESImageProperties {}
+        my variable jouter glUtil displayInfoSingleton textureVertexFloatBuffer regionTextureRectangleFloatArray regionTextureVertexFloatBuffer regionRectangleFloatArray regionRectangleVertexFloatBuffer openGLESImageProperties
+        set jouter {}
+        set glUtil {}
+        set displayInfoSingleton {}
+        set textureVertexFloatBuffer {}
+        set regionTextureRectangleFloatArray {}
+        set regionTextureVertexFloatBuffer {}
+        set regionRectangleFloatArray {}
+        set regionRectangleVertexFloatBuffer {}
+        set openGLESImageProperties {}
     }
     method initFields_OpenGLESGL10Image_OpenGLESGL10Image_Anon_realOpenGLESImageDraw_1 {} {
             
@@ -125,7 +132,6 @@ oo::define ::OpenGLESGL10Image_OpenGLESGL10Image_Anon_realOpenGLESImageDraw_1 {
     constructor {jouter} {
         my initDefaults_OpenGLESGL10Image_OpenGLESGL10Image_Anon_realOpenGLESImageDraw_1
             next
-            my initFields_OpenGLESGL10Image_OpenGLESGL10Image_Anon_realOpenGLESImageDraw_1
             my jset jouter $jouter
             my jset glUtil [::GLUtil::getInstance]
             my jset displayInfoSingleton [::DisplayInfoSingleton::getInstance]
@@ -140,41 +146,42 @@ oo::define ::OpenGLESGL10Image_OpenGLESGL10Image_Anon_realOpenGLESImageDraw_1 {
         method drawRegion {args} {
         if {[llength $args] == 9} {
             lassign $args gl viewHeight x_src y_src width height x y z
-            set imageWidth [[my jget jouter] getWidth]
-            set imageHeight [[my jget jouter] getHeight]
-            [my jget regionRectangleFloatArray] set 7 [expr {double($viewHeight)}]
-            [my jget regionRectangleFloatArray] set 1 [expr {[[my jget regionRectangleFloatArray] get 7] - $height}]
-            [my jget regionRectangleFloatArray] set 3 $width
-            [my jget regionRectangleFloatArray] set 4 [[my jget regionRectangleFloatArray] get 1]
-            [my jget regionRectangleFloatArray] set 9 [[my jget regionRectangleFloatArray] get 3]
-            [my jget regionRectangleFloatArray] set 10 [[my jget regionRectangleFloatArray] get 7]
-            [my jget regionTextureRectangleFloatArray] set 0 [expr {$x_src / [expr {double($imageWidth)}]}]
-            [my jget regionTextureRectangleFloatArray] set 1 [expr {[expr {$y_src + $height}] / [expr {double($imageHeight)}]}]
-            [my jget regionTextureRectangleFloatArray] set 2 [expr {[expr {$x_src + $width}] / [expr {double($imageWidth)}]}]
-            [my jget regionTextureRectangleFloatArray] set 3 [[my jget regionTextureRectangleFloatArray] get 1]
-            [my jget regionTextureRectangleFloatArray] set 4 [[my jget regionTextureRectangleFloatArray] get 0]
-            [my jget regionTextureRectangleFloatArray] set 5 [expr {$y_src / [expr {double($imageHeight)}]}]
-            [my jget regionTextureRectangleFloatArray] set 6 [[my jget regionTextureRectangleFloatArray] get 2]
-            [my jget regionTextureRectangleFloatArray] set 7 [[my jget regionTextureRectangleFloatArray] get 5]
-            set u_center [expr {[expr {[[my jget regionTextureRectangleFloatArray] get 0] + [[my jget regionTextureRectangleFloatArray] get 2]}] / 2.0}]
-            set v_center [expr {[expr {[[my jget regionTextureRectangleFloatArray] get 5] + [[my jget regionTextureRectangleFloatArray] get 1]}] / 2.0}]
-            [my jget glUtil] rotateUVs [my jget regionTextureRectangleFloatArray] [expr {double([expr {-[[my jget openGLESImageProperties] jget angle]}])}] $u_center $v_center
+        my variable jouter glUtil regionTextureRectangleFloatArray regionTextureVertexFloatBuffer regionRectangleFloatArray regionRectangleVertexFloatBuffer openGLESImageProperties
+            set imageWidth [$jouter getWidth]
+            set imageHeight [$jouter getHeight]
+            $regionRectangleFloatArray set 7 [expr {double($viewHeight)}]
+            $regionRectangleFloatArray set 1 [expr {[$regionRectangleFloatArray get 7] - $height}]
+            $regionRectangleFloatArray set 3 $width
+            $regionRectangleFloatArray set 4 [$regionRectangleFloatArray get 1]
+            $regionRectangleFloatArray set 9 [$regionRectangleFloatArray get 3]
+            $regionRectangleFloatArray set 10 [$regionRectangleFloatArray get 7]
+            $regionTextureRectangleFloatArray set 0 [expr {$x_src / [expr {double($imageWidth)}]}]
+            $regionTextureRectangleFloatArray set 1 [expr {[expr {$y_src + $height}] / [expr {double($imageHeight)}]}]
+            $regionTextureRectangleFloatArray set 2 [expr {[expr {$x_src + $width}] / [expr {double($imageWidth)}]}]
+            $regionTextureRectangleFloatArray set 3 [$regionTextureRectangleFloatArray get 1]
+            $regionTextureRectangleFloatArray set 4 [$regionTextureRectangleFloatArray get 0]
+            $regionTextureRectangleFloatArray set 5 [expr {$y_src / [expr {double($imageHeight)}]}]
+            $regionTextureRectangleFloatArray set 6 [$regionTextureRectangleFloatArray get 2]
+            $regionTextureRectangleFloatArray set 7 [$regionTextureRectangleFloatArray get 5]
+            set u_center [expr {[expr {[$regionTextureRectangleFloatArray get 0] + [$regionTextureRectangleFloatArray get 2]}] / 2.0}]
+            set v_center [expr {[expr {[$regionTextureRectangleFloatArray get 5] + [$regionTextureRectangleFloatArray get 1]}] / 2.0}]
+            $glUtil rotateUVs $regionTextureRectangleFloatArray [expr {double([expr {-[$openGLESImageProperties jget angle]}])}] $u_center $v_center
             $gl glPushMatrix
-            set imageProcessor [[my jget jouter] jget imageProcessor]
-            [[my jget jouter] jget openGLESImageTranslate] translate $gl [my jget jouter] [expr {double($x)}] [expr {double([expr {-$y}])}]
-            $imageProcessor scale $gl [[my jget openGLESImageProperties] jget scaleX] [[my jget openGLESImageProperties] jget scaleY]
-            $imageProcessor colorMask $gl [[my jget openGLESImageProperties] jget redf] [[my jget openGLESImageProperties] jget greenf] [[my jget openGLESImageProperties] jget bluef] [[my jget openGLESImageProperties] jget alphaf]
-            [[my jget jouter] jget openGLESImageTranslate] translate2 $gl [my jget jouter]
-            [my jget regionRectangleVertexFloatBuffer] put [my jget regionRectangleFloatArray]
-            [my jget glUtil] position [my jget regionRectangleVertexFloatBuffer] 0
-            $gl glVertexPointer 3 [::GL10::staticGet_GL_FLOAT] 0 [my jget regionRectangleVertexFloatBuffer]
+            set imageProcessor [$jouter jget imageProcessor]
+            [$jouter jget openGLESImageTranslate] translate $gl $jouter [expr {double($x)}] [expr {double([expr {-$y}])}]
+            $imageProcessor scale $gl [$openGLESImageProperties jget scaleX] [$openGLESImageProperties jget scaleY]
+            $imageProcessor colorMask $gl [$openGLESImageProperties jget redf] [$openGLESImageProperties jget greenf] [$openGLESImageProperties jget bluef] [$openGLESImageProperties jget alphaf]
+            [$jouter jget openGLESImageTranslate] translate2 $gl $jouter
+            $regionRectangleVertexFloatBuffer put $regionRectangleFloatArray
+            $glUtil position $regionRectangleVertexFloatBuffer 0
+            $gl glVertexPointer 3 [::GL10::staticGet_GL_FLOAT] 0 $regionRectangleVertexFloatBuffer
             $gl glEnableClientState [::GL10::staticGet_GL_VERTEX_ARRAY]
             $gl glEnable [::GL10::staticGet_GL_TEXTURE_2D]
-            $gl glBindTexture [::GL10::staticGet_GL_TEXTURE_2D] [[my jget openGLESImageProperties] jget textureID]
+            $gl glBindTexture [::GL10::staticGet_GL_TEXTURE_2D] [$openGLESImageProperties jget textureID]
             $gl glEnableClientState [::GL10::staticGet_GL_TEXTURE_COORD_ARRAY]
-            [my jget regionTextureVertexFloatBuffer] put [my jget regionTextureRectangleFloatArray]
-            [my jget glUtil] position [my jget regionTextureVertexFloatBuffer] 0
-            $gl glTexCoordPointer 2 [::GL10::staticGet_GL_FLOAT] 0 [my jget regionTextureVertexFloatBuffer]
+            $regionTextureVertexFloatBuffer put $regionTextureRectangleFloatArray
+            $glUtil position $regionTextureVertexFloatBuffer 0
+            $gl glTexCoordPointer 2 [::GL10::staticGet_GL_FLOAT] 0 $regionTextureVertexFloatBuffer
             $gl glDrawArrays [::GL10::staticGet_GL_TRIANGLE_STRIP] 0 4
             $gl glDisableClientState [::GL10::staticGet_GL_VERTEX_ARRAY]
             $gl glDisableClientState [::GL10::staticGet_GL_TEXTURE_COORD_ARRAY]
@@ -185,48 +192,53 @@ oo::define ::OpenGLESGL10Image_OpenGLESGL10Image_Anon_realOpenGLESImageDraw_1 {
         return [next {*}$args]
     }
         
-
-        method draw {gl x y z} {
-            set width [[my jget jouter] getWidth]
-            set height [[my jget jouter] getHeight]
-            [my jget regionRectangleFloatArray] set 7 [expr {double([[my jget displayInfoSingleton] getLastHeight])}]
-            [my jget regionRectangleFloatArray] set 1 [expr {[[my jget regionRectangleFloatArray] get 7] - [expr {double($height)}]}]
-            [my jget regionRectangleFloatArray] set 3 [expr {double($width)}]
-            [my jget regionRectangleFloatArray] set 4 [[my jget regionRectangleFloatArray] get 1]
-            [my jget regionRectangleFloatArray] set 9 [[my jget regionRectangleFloatArray] get 3]
-            [my jget regionRectangleFloatArray] set 10 [[my jget regionRectangleFloatArray] get 7]
-            [my jget regionTextureRectangleFloatArray] set 0 0.0
-            [my jget regionTextureRectangleFloatArray] set 1 1.0
-            [my jget regionTextureRectangleFloatArray] set 2 1.0
-            [my jget regionTextureRectangleFloatArray] set 3 1.0
-            [my jget regionTextureRectangleFloatArray] set 4 0.0
-            [my jget regionTextureRectangleFloatArray] set 5 0.0
-            [my jget regionTextureRectangleFloatArray] set 6 1.0
-            [my jget regionTextureRectangleFloatArray] set 7 0.0
+        method draw {args} {
+        if {[llength $args] == 4} {
+            lassign $args gl x y z
+        my variable jouter glUtil textureVertexFloatBuffer regionTextureRectangleFloatArray regionRectangleFloatArray regionRectangleVertexFloatBuffer openGLESImageProperties
+            set width [$jouter getWidth]
+            set height [$jouter getHeight]
+            $regionRectangleFloatArray set 7 [expr {double([[my jget displayInfoSingleton] getLastHeight])}]
+            $regionRectangleFloatArray set 1 [expr {[$regionRectangleFloatArray get 7] - [expr {double($height)}]}]
+            $regionRectangleFloatArray set 3 [expr {double($width)}]
+            $regionRectangleFloatArray set 4 [$regionRectangleFloatArray get 1]
+            $regionRectangleFloatArray set 9 [$regionRectangleFloatArray get 3]
+            $regionRectangleFloatArray set 10 [$regionRectangleFloatArray get 7]
+            $regionTextureRectangleFloatArray set 0 0.0
+            $regionTextureRectangleFloatArray set 1 1.0
+            $regionTextureRectangleFloatArray set 2 1.0
+            $regionTextureRectangleFloatArray set 3 1.0
+            $regionTextureRectangleFloatArray set 4 0.0
+            $regionTextureRectangleFloatArray set 5 0.0
+            $regionTextureRectangleFloatArray set 6 1.0
+            $regionTextureRectangleFloatArray set 7 0.0
             $gl glPushMatrix
-            [[my jget jouter] jget openGLESImageTranslate] translate $gl [my jget jouter] [expr {double($x)}] [expr {double([expr {-$y}])}]
-            set imageProcessor [[my jget jouter] jget imageProcessor]
-            $imageProcessor scale $gl [[my jget openGLESImageProperties] jget scaleX] [[my jget openGLESImageProperties] jget scaleY]
-            $imageProcessor colorMask $gl [[my jget openGLESImageProperties] jget redf] [[my jget openGLESImageProperties] jget greenf] [[my jget openGLESImageProperties] jget bluef] [[my jget openGLESImageProperties] jget alphaf]
-            [[my jget jouter] jget openGLESImageTranslate] translate2 $gl [my jget jouter]
-            [my jget regionRectangleVertexFloatBuffer] put [my jget regionRectangleFloatArray]
-            [my jget glUtil] position [my jget regionRectangleVertexFloatBuffer] 0
-            $gl glVertexPointer 3 [::GL10::staticGet_GL_FLOAT] 0 [my jget regionRectangleVertexFloatBuffer]
+            [$jouter jget openGLESImageTranslate] translate $gl $jouter [expr {double($x)}] [expr {double([expr {-$y}])}]
+            set imageProcessor [$jouter jget imageProcessor]
+            $imageProcessor scale $gl [$openGLESImageProperties jget scaleX] [$openGLESImageProperties jget scaleY]
+            $imageProcessor colorMask $gl [$openGLESImageProperties jget redf] [$openGLESImageProperties jget greenf] [$openGLESImageProperties jget bluef] [$openGLESImageProperties jget alphaf]
+            [$jouter jget openGLESImageTranslate] translate2 $gl $jouter
+            $regionRectangleVertexFloatBuffer put $regionRectangleFloatArray
+            $glUtil position $regionRectangleVertexFloatBuffer 0
+            $gl glVertexPointer 3 [::GL10::staticGet_GL_FLOAT] 0 $regionRectangleVertexFloatBuffer
             $gl glEnableClientState [::GL10::staticGet_GL_VERTEX_ARRAY]
             $gl glEnable [::GL10::staticGet_GL_TEXTURE_2D]
-            $gl glBindTexture [::GL10::staticGet_GL_TEXTURE_2D] [[my jget openGLESImageProperties] jget textureID]
+            $gl glBindTexture [::GL10::staticGet_GL_TEXTURE_2D] [$openGLESImageProperties jget textureID]
             $gl glEnableClientState [::GL10::staticGet_GL_TEXTURE_COORD_ARRAY]
-            [my jget glUtil] rotateUVs [my jget regionTextureRectangleFloatArray] [expr {double([expr {-[[my jget openGLESImageProperties] jget angle]}])}] 0.5 0.5
-            [my jget glUtil] position [my jget textureVertexFloatBuffer] 0
-            [my jget textureVertexFloatBuffer] put [my jget regionTextureRectangleFloatArray]
-            [my jget glUtil] position [my jget textureVertexFloatBuffer] 0
-            $gl glTexCoordPointer 2 [::GL10::staticGet_GL_FLOAT] 0 [my jget textureVertexFloatBuffer]
+            $glUtil rotateUVs $regionTextureRectangleFloatArray [expr {double([expr {-[$openGLESImageProperties jget angle]}])}] 0.5 0.5
+            $glUtil position $textureVertexFloatBuffer 0
+            $textureVertexFloatBuffer put $regionTextureRectangleFloatArray
+            $glUtil position $textureVertexFloatBuffer 0
+            $gl glTexCoordPointer 2 [::GL10::staticGet_GL_FLOAT] 0 $textureVertexFloatBuffer
             $gl glDrawArrays [::GL10::staticGet_GL_TRIANGLE_STRIP] 0 4
             $gl glDisableClientState [::GL10::staticGet_GL_VERTEX_ARRAY]
             $gl glDisableClientState [::GL10::staticGet_GL_TEXTURE_COORD_ARRAY]
             $gl glDisable [::GL10::staticGet_GL_TEXTURE_2D]
             $gl glPopMatrix
+            return
         }
+        return [next {*}$args]
+    }
 }
 jregisterclass {org.allbinary.image.opengles.OpenGLESGL10Image_OpenGLESGL10Image_Anon_realOpenGLESImageDraw_1} ::OpenGLESGL10Image_OpenGLESGL10Image_Anon_realOpenGLESImageDraw_1
 

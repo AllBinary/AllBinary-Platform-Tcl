@@ -24,14 +24,15 @@ oo::class create ::SimpleTextPaintable {
 
 oo::define ::SimpleTextPaintable {
     method initDefaults_SimpleTextPaintable {} {
-        my jset displayInfoSingleton {}
-        my jset updateMyFontProcessor {}
-        my jset myFontProcessor {}
-        my jset text {}
-        my jset basicColor {}
-        my jset topScoresWidth 0
-        my jset fontHeight 0
-        my jset anchor 0
+        my variable displayInfoSingleton updateMyFontProcessor myFontProcessor text basicColor topScoresWidth fontHeight anchor
+        set displayInfoSingleton {}
+        set updateMyFontProcessor {}
+        set myFontProcessor {}
+        set text {}
+        set basicColor {}
+        set topScoresWidth 0
+        set fontHeight 0
+        set anchor 0
     }
     method initFields_SimpleTextPaintable {} {
         my jset displayInfoSingleton [::DisplayInfoSingleton::getInstance]
@@ -63,8 +64,9 @@ oo::define ::SimpleTextPaintable {
     
 
     method paint {graphics} {
+        my variable displayInfoSingleton
         [my jget myFontProcessor] process $graphics
-        set width [[[my jget displayInfoSingleton] getLast] get [[my jget displayInfoSingleton] jget WIDTH]]
+        set width [[$displayInfoSingleton getLast] get [$displayInfoSingleton jget WIDTH]]
         $graphics setColor [junbox [my getBasicColorP] intValue]
         $graphics drawString [my jget text] [jint [expr {[expr {$width >> 1}] - [my jget topScoresWidth]}]] [my jget fontHeight] [my jget anchor]
     }

@@ -11,21 +11,31 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.advertisement.search.category
 
-# Java interface
-package org::allbinary::business::advertisement::search::category::AdvertisementCategoryInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub toString {
-    my ($self) = @_;
-    die "abstract method toString";
+if {[info object isa class ::AdvertisementCategoryInterface]} {
+    oo::define ::AdvertisementCategoryInterface superclass ::JObject
+} else {
+oo::class create ::AdvertisementCategoryInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::AdvertisementCategoryInterface {
+    method initDefaults_AdvertisementCategoryInterface {} {
+    }
+    method initFields_AdvertisementCategoryInterface {} {
+        return
+    }
+    
 
-1;
+    method toString {} {
+        ::error [jexception AbstractMethodError toString]
+    }
+}
+jregisterclass {org.allbinary.business.advertisement.search.category.AdvertisementCategoryInterface} ::AdvertisementCategoryInterface
+
+namespace eval ::AdvertisementCategoryInterface {
+}
+
 

@@ -11,30 +11,34 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.smtp.queue
 
-package org::allbinary::logic::communication::smtp::queue::FileEmailQueue;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{domDocumentQueueInterface} = undef;
+if {[info object isa class ::FileEmailQueue]} {
+    oo::define ::FileEmailQueue superclass ::JObject
+} else {
+oo::class create ::FileEmailQueue {
+    superclass ::JObject
+}
 }
 
+oo::define ::FileEmailQueue {
+    method initDefaults_FileEmailQueue {} {
+        my variable domDocumentQueueInterface
+        set domDocumentQueueInterface {}
+    }
+    method initFields_FileEmailQueue {} {
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_FileEmailQueue
+        next
+    }
+}
+jregisterclass {org.allbinary.logic.communication.smtp.queue.FileEmailQueue} ::FileEmailQueue
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+namespace eval ::FileEmailQueue {
 }
 
-use java::lang::Object ();
-use org::allbinary::data::tree::dom::document::DomDocumentQueueInterface ();
-
-1;
 

@@ -11,42 +11,43 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.smtp.event.modules.log
 
-package org::allbinary::logic::communication::smtp::event::modules::log::LogUserEmailEventListenerModule;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::logic::communication::smtp::event::UserEmailEventListenerInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::LogUserEmailEventListenerModule]} {
+    oo::define ::LogUserEmailEventListenerModule superclass ::JObject
+} else {
+oo::class create ::LogUserEmailEventListenerModule {
+    superclass ::JObject
+}
 }
 
+oo::define ::LogUserEmailEventListenerModule {
+    method initDefaults_LogUserEmailEventListenerModule {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_LogUserEmailEventListenerModule {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_LogUserEmailEventListenerModule
+        next
+        my initFields_LogUserEmailEventListenerModule
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-# throws Exception
-sub onEmailSendRequest {
-    my ($self, $userEmailInfoEvent) = @_;
-        if ($org::allbinary::logic::communication::smtp::event::modules::log::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::smtp::event::modules::log::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{EMAILLOGGING})) {
-            my $message = "Logging EmailEvent - Temporary Listener for debugging.\n\n" . $userEmailInfoEvent->toString();
-            $self->{logUtil}->putF($message, $self, "onEmailSendRequest");
+    method onEmailSendRequest {userEmailInfoEvent} {
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget EMAILLOGGING]]} {
+            set message [string cat "Logging EmailEvent - Temporary Listener for debugging.\n\n" [jstr $userEmailInfoEvent]]
+            [my jget logUtil] putF $message [self] "onEmailSendRequest"
         }
+    }
+}
+jregisterclass {org.allbinary.logic.communication.smtp.event.modules.log.LogUserEmailEventListenerModule} ::LogUserEmailEventListenerModule {::UserEmailEventListenerInterface}
+
+namespace eval ::LogUserEmailEventListenerModule {
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::smtp::event::EmailEvent ();
-use org::allbinary::logic::communication::smtp::event::UserEmailEventListenerInterface ();
-
-1;
 

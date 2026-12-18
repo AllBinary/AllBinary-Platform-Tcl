@@ -29,9 +29,7 @@ oo::define ::ImageArrayRotationAnimationCacheableInterfaceFactory {
     }
 
     constructor {} {
-        my initDefaults_ImageArrayRotationAnimationCacheableInterfaceFactory
         next
-        my initFields_ImageArrayRotationAnimationCacheableInterfaceFactory
     }
     
 

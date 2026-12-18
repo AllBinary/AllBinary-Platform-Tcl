@@ -23,7 +23,8 @@ oo::class create ::AndroidInfoFactory {
 
 oo::define ::AndroidInfoFactory {
     method initDefaults_AndroidInfoFactory {} {
-        my jset version 0
+        my variable version
+        set version 0
     }
     method initFields_AndroidInfoFactory {} {
         my jset version 8

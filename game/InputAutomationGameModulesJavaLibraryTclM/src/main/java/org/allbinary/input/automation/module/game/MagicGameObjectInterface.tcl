@@ -11,17 +11,26 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.game
 
-# Java interface
-package org::allbinary::input::automation::module::game::MagicGameObjectInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::input::automation::module::game::MeteredGameObjectInterface';
+if {[info object isa class ::MagicGameObjectInterface]} {
+    oo::define ::MagicGameObjectInterface superclass ::JObject
+} else {
+oo::class create ::MagicGameObjectInterface {
+    superclass ::JObject
+}
+}
 
+oo::define ::MagicGameObjectInterface {
+    method initDefaults_MagicGameObjectInterface {} {
+    }
+    method initFields_MagicGameObjectInterface {} {
+        return
+    }
+}
+jregisterclass {org.allbinary.input.automation.module.game.MagicGameObjectInterface} ::MagicGameObjectInterface {::MeteredGameObjectInterface}
 
-use org::allbinary::input::automation::module::game::MeteredGameObjectInterface ();
+namespace eval ::MagicGameObjectInterface {
+}
 
-1;
 

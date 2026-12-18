@@ -11,75 +11,82 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.io.file
 
-package org::allbinary::logic::io::file::FileFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $SINGLETON, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::io::file::FileFactory'->new('org::allbinary::data::resource::ResourceUtil'->getInstance()->getContext()) };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{context} = undef;
+if {[info object isa class ::FileFactory]} {
+    oo::define ::FileFactory superclass ::JObject
+} else {
+oo::class create ::FileFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::FileFactory {
+    method initDefaults_FileFactory {} {
+        my variable context
+        set context {}
+    }
+    method initFields_FileFactory {} {
+        
+        return
+    }
+    
+    constructor {context} {
+        my initDefaults_FileFactory
+        next
+        my jset context $context
+    }
+    
+    
 
-sub new {
-    my ($class, $context) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{context} = $context;
-    return $self;
-}
-
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::io::file::FileFactory::SINGLETON;
-}
-
-
-# throws Exception
-sub isFile {
-    my ($self, $path) = @_;
+    method isFile {path} {
         try {
-            $self->{context}->openFileInput($path);
-            return 1;
-        } catch ($e) {
-            return 0;
+            [my jget context] openFileInput $path
+            return true
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            return false
         }
+    }
+    
+
+    method getContext {} {
+        return [my jget context]
+    }
+    
+
+    method getFile {filePath} {
+        return [::AbFile::createAbFileFromRawPath $filePath]
+    }
+    
+
+    method getInstance {file childFilePath} {
+        return [::AbFile::createAbFileWithChild $file $childFilePath]
+    }
+}
+jregisterclass {org.allbinary.logic.io.file.FileFactory} ::FileFactory
+
+namespace eval ::FileFactory {
+    variable SINGLETONValue {}
+    variable SINGLETONSet 0
+    proc staticGet_SINGLETON {} {
+        variable SINGLETONValue
+        variable SINGLETONSet
+        if {!$SINGLETONSet} {
+            set SINGLETONSet 1
+            set SINGLETONValue [::FileFactory new [[::ResourceUtil::getInstance] getContext]]
+        }
+        return $SINGLETONValue
+    }
+    proc staticSet_SINGLETON {value} {
+        variable SINGLETONValue
+        variable SINGLETONSet
+        set SINGLETONSet 1
+        set SINGLETONValue $value
+    }
+    proc getInstance {} {
+        return [::FileFactory::staticGet_SINGLETON]
+    }
 }
 
-
-sub getContext {
-    my ($self) = @_;
-        return $self->{context};
-}
-
-
-# throws Exception
-sub getFile {
-    my ($self, $filePath) = @_;
-        return 'org::allbinary::logic::io::file::AbFile'->createAbFileFromRawPath($filePath);
-}
-
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($self, $file, $childFilePath) = @_;
-        return 'org::allbinary::logic::io::file::AbFile'->createAbFileWithChild($file, $childFilePath);
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use java::io::FileNotFoundException ();
-# use android::content::Context ();
-use org::allbinary::data::resource::ResourceUtil ();
-use org::allbinary::logic::io::file::AbFile ();
-
-1;
 

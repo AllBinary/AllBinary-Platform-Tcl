@@ -11,87 +11,86 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.money.payment
 
-# Java interface
-package org::allbinary::business::user::commerce::money::payment::PaymentInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub setName {
-    my ($self, $value) = @_;
-    die "abstract method setName";
+if {[info object isa class ::PaymentInterface]} {
+    oo::define ::PaymentInterface superclass ::JObject
+} else {
+oo::class create ::PaymentInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::PaymentInterface {
+    method initDefaults_PaymentInterface {} {
+    }
+    method initFields_PaymentInterface {} {
+        return
+    }
+    
 
-sub setType {
-    my ($self, $value) = @_;
-    die "abstract method setType";
+    method setName {value} {
+        ::error [jexception AbstractMethodError setName]
+    }
+    
+
+    method setType {value} {
+        ::error [jexception AbstractMethodError setType]
+    }
+    
+
+    method setExpiration {value} {
+        ::error [jexception AbstractMethodError setExpiration]
+    }
+    
+
+    method setNumber {value} {
+        ::error [jexception AbstractMethodError setNumber]
+    }
+    
+
+    method getId {} {
+        ::error [jexception AbstractMethodError getId]
+    }
+    
+
+    method getName {} {
+        ::error [jexception AbstractMethodError getName]
+    }
+    
+
+    method getType {} {
+        ::error [jexception AbstractMethodError getType]
+    }
+    
+
+    method getExpiration {} {
+        ::error [jexception AbstractMethodError getExpiration]
+    }
+    
+
+    method getEncryption {} {
+        ::error [jexception AbstractMethodError getEncryption]
+    }
+    
+
+    method getNumber {} {
+        ::error [jexception AbstractMethodError getNumber]
+    }
+    
+
+    method getLastFour {} {
+        ::error [jexception AbstractMethodError getLastFour]
+    }
+    
+
+    method isDefault {} {
+        ::error [jexception AbstractMethodError isDefault]
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.money.payment.PaymentInterface} ::PaymentInterface
+
+namespace eval ::PaymentInterface {
 }
 
-
-sub setExpiration {
-    my ($self, $value) = @_;
-    die "abstract method setExpiration";
-}
-
-
-sub setNumber {
-    my ($self, $value) = @_;
-    die "abstract method setNumber";
-}
-
-
-sub getId {
-    my ($self) = @_;
-    die "abstract method getId";
-}
-
-
-sub getName {
-    my ($self) = @_;
-    die "abstract method getName";
-}
-
-
-sub getType {
-    my ($self) = @_;
-    die "abstract method getType";
-}
-
-
-sub getExpiration {
-    my ($self) = @_;
-    die "abstract method getExpiration";
-}
-
-
-sub getEncryption {
-    my ($self) = @_;
-    die "abstract method getEncryption";
-}
-
-
-sub getNumber {
-    my ($self) = @_;
-    die "abstract method getNumber";
-}
-
-
-sub getLastFour {
-    my ($self) = @_;
-    die "abstract method getLastFour";
-}
-
-
-sub isDefault {
-    my ($self) = @_;
-    die "abstract method isDefault";
-}
-
-
-1;
 

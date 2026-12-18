@@ -25,8 +25,9 @@ oo::class create ::PositionWidget {
 
 oo::define ::PositionWidget {
     method initDefaults_PositionWidget {} {
-        my jset position 0
-        my jset positionString {}
+        my variable position positionString
+        set position 0
+        set positionString {}
     }
     method initFields_PositionWidget {} {
         

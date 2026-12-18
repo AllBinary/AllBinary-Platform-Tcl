@@ -24,7 +24,8 @@ oo::class create ::FormPaintable {
 
 oo::define ::FormPaintable {
     method initDefaults_FormPaintable {} {
-        my jset form {}
+        my variable form
+        set form {}
     }
     method initFields_FormPaintable {} {
         
@@ -34,7 +35,6 @@ oo::define ::FormPaintable {
     constructor {form} {
         my initDefaults_FormPaintable
         next
-        my initFields_FormPaintable
         my jset form $form
     }
     

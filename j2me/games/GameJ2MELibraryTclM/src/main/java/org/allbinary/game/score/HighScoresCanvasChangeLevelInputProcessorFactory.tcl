@@ -29,9 +29,7 @@ oo::define ::HighScoresCanvasChangeLevelInputProcessorFactory {
     }
 
     constructor {} {
-        my initDefaults_HighScoresCanvasChangeLevelInputProcessorFactory
         next
-        my initFields_HighScoresCanvasChangeLevelInputProcessorFactory
     }
     
 

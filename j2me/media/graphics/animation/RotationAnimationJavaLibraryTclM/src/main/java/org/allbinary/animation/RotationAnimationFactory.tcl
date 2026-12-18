@@ -23,8 +23,9 @@ oo::class create ::RotationAnimationFactory {
 
 oo::define ::RotationAnimationFactory {
     method initDefaults_RotationAnimationFactory {} {
-        my jset totalAngle 0
-        my jset angleIncrement 0
+        my variable totalAngle angleIncrement
+        set totalAngle 0
+        set angleIncrement 0
     }
     method initFields_RotationAnimationFactory {} {
         
@@ -36,7 +37,6 @@ oo::define ::RotationAnimationFactory {
     constructor {totalAngle angleIncrement} {
         my initDefaults_RotationAnimationFactory
         next
-        my initFields_RotationAnimationFactory
         my jset totalAngle $totalAngle
         my jset angleIncrement $angleIncrement
     }

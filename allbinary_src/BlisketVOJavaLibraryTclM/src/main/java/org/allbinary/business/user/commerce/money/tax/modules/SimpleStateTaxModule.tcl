@@ -11,142 +11,133 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.money.tax.modules
 
-package org::allbinary::business::user::commerce::money::tax::modules::SimpleStateTaxModule;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::business::user::commerce::money::tax::modules::TaxModuleInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{streetAddress} = undef;
-    $self->{storeFrontInterface} = undef;
-    $self->{ALL} = 'org::allbinary::string::CommonPhoneStrings'->getInstance()->{STAR};
-    $self->{STATETAXPATH} = "/generic/taxes/";
-    $self->{STATETAXFILE} = "stateTaxation.xml";
-    $self->{document} = undef;
+if {[info object isa class ::SimpleStateTaxModule]} {
+    oo::define ::SimpleStateTaxModule superclass ::JObject
+} else {
+oo::class create ::SimpleStateTaxModule {
+    superclass ::JObject
+}
 }
 
+oo::define ::SimpleStateTaxModule {
+    method initDefaults_SimpleStateTaxModule {} {
+        my variable logUtil commonStrings streetAddress storeFrontInterface ALL STATETAXPATH STATETAXFILE document
+        set logUtil {}
+        set commonStrings {}
+        set streetAddress {}
+        set storeFrontInterface {}
+        set ALL {}
+        set STATETAXPATH {}
+        set STATETAXFILE {}
+        set document {}
+    }
+    method initFields_SimpleStateTaxModule {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        
+        
+        my jset ALL [[::CommonPhoneStrings::getInstance] jget STAR]
+        my jset STATETAXPATH "/generic/taxes/"
+        my jset STATETAXFILE "stateTaxation.xml"
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_SimpleStateTaxModule
+        next
+        my initFields_SimpleStateTaxModule
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-# throws Exception
-sub getTaxRate {
-    my ($self, $streetAddress, $storeFrontInterface) = @_;
-        $self->{streetAddress} = $streetAddress;
-        $self->{storeFrontInterface} = $storeFrontInterface;
-        my $fileAbPath = 'org::allbinary::logic::io::path::AbPath'->new('org::allbinary::globals::URLGLOBALS'->getMainPath() + 'org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{XSLPATH} . $self->{storeFrontInterface}->getName() . $self->{STATETAXPATH}, $self->{STATETAXFILE});
-        my $data = 'org::allbinary::logic::control::crypt::file::CryptFileReader'->new('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'->getInstance()->{UNCRYPTED_EXTENSION}, 'org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'->getInstance()->{ENCRYPTED_EXTENSION})->get($fileAbPath);
-        $self->{document} = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create($data);
-        if ($org::allbinary::business::user::commerce::money::tax::modules::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::user::commerce::money::tax::modules::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAX})) {
-            $self->{logUtil}->putF("Tax Doc: " . 'org::allbinary::data::tree::dom::document::XmlDocumentHelper'->toString($self->{document}), $self, "getTaxRate");
+    method getTaxRate {streetAddress storeFrontInterface} {
+        my variable document
+        my jset streetAddress $streetAddress
+        my jset storeFrontInterface $storeFrontInterface
+        set fileAbPath [::AbPath new [string cat [string cat [string cat [::URLGLOBALS::getMainPath] [[::FREEBLISKET_PATH_GLOBALS::getInstance] jget XSLPATH]] [[my jget storeFrontInterface] getName]] [my jget STATETAXPATH]] [my jget STATETAXFILE]]
+        set data [[::CryptFileReader new [[::TransformInfoObjectConfigData::getInstance] jget UNCRYPTED_EXTENSION] [[::TransformInfoObjectConfigData::getInstance] jget ENCRYPTED_EXTENSION]] get $fileAbPath]
+        my jset document [::DomDocumentHelper::create $data]
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAX]]} {
+            [my jget logUtil] putF [string cat "Tax Doc: " [::XmlDocumentHelper::toString1 $document]] [self] "getTaxRate"
         }
-        my $state = $self->{streetAddress}->getState();
-        my $country = $self->{streetAddress}->getCountry();
-        $state = uc($state);
-        my $nodeList = $self->{document}->getElementsByTagName($org::allbinary::business::user::commerce::money::tax::components::TaxData::NAME);
-        for (my $index = 0; $index < $nodeList->getLength(); $index++) {
-            my $node = $nodeList->item($index);
-            my $taxNodeChildren = $node->getChildNodes();
-            my $streetAddressNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($org::allbinary::business::user::address::StreetAddressData::NAME, $taxNodeChildren);
-            my $taxableStreetAddress = 'org::allbinary::business::user::address::StreetAddress'->new($streetAddressNode);
-            my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
-            if (!$stringValidationUtil->isEmpty($country) && !$stringValidationUtil->isEmpty($taxableStreetAddress->getCountry()) && ($country cmp $taxableStreetAddress->getCountry()) == 0) {
-                if (defined($state) && defined($taxableStreetAddress->getState()) && ($state cmp $taxableStreetAddress->getState()) == 0) {
-                    my $rateNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($org::allbinary::business::user::commerce::money::tax::components::TaxData::RATE, $taxNodeChildren);
-                    my $taxRate = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($rateNode);
-                    my $taxRateFloat = $taxRate * .01;
-                    return $taxRateFloat;
+        set state [[my jget streetAddress] getState]
+        set country [[my jget streetAddress] getCountry]
+        set state [string toupper $state]
+        set nodeList [$document getElementsByTagName [::TaxData::staticGet_NAME]]
+        for {set index 0} {[expr {$index < [$nodeList getLength]}]} {jpostincr index 1} {
+            set node [$nodeList item $index]
+            set taxNodeChildren [$node getChildNodes]
+            set streetAddressNode [::DomSearchHelper::getNode [::StreetAddressData::staticGet_NAME] $taxNodeChildren]
+            set taxableStreetAddress [::StreetAddress new $streetAddressNode]
+            set stringValidationUtil [::StringValidationUtil::getInstance]
+            if {[expr {[expr {[expr {![$stringValidationUtil isEmpty $country]}] && [expr {![$stringValidationUtil isEmpty [$taxableStreetAddress getCountry]]}]}] && [expr {[jcompareto $country [$taxableStreetAddress getCountry]] == 0}]}]} {
+                if {[expr {[expr {[expr {$state ne {}}] && [expr {[$taxableStreetAddress getState] ne {}}]}] && [expr {[jcompareto $state [$taxableStreetAddress getState]] == 0}]}]} {
+                    set rateNode [::DomSearchHelper::getNode [::TaxData::staticGet_RATE] $taxNodeChildren]
+                    set taxRate [::DomNodeHelper::getTextNodeValue $rateNode]
+                    set taxRateFloat [expr {[expr {double([junbox $taxRate floatValue])}] * .01}]
+                    return $taxRateFloat
                 }
             }
         }
-        return 0;
-}
+        return 0
+    }
+    
 
-
-sub isValid {
-    my ($self, $streetAddress, $storeFrontInterface) = @_;
+    method isValid {streetAddress storeFrontInterface} {
+        my variable logUtil commonStrings document
         try {
-            $self->{streetAddress} = $streetAddress;
-            $self->{storeFrontInterface} = $storeFrontInterface;
-            my $fileAbPath = 'org::allbinary::logic::io::path::AbPath'->new('org::allbinary::globals::URLGLOBALS'->getMainPath() + 'org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{XSLPATH} . $self->{storeFrontInterface}->getName() . $self->{STATETAXPATH}, $self->{STATETAXFILE});
-            my $data = 'org::allbinary::logic::control::crypt::file::CryptFileReader'->new('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'->getInstance()->{UNCRYPTED_EXTENSION}, 'org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'->getInstance()->{ENCRYPTED_EXTENSION})->get($fileAbPath);
-            $self->{document} = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create($data);
-            if ($org::allbinary::business::user::commerce::money::tax::modules::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::user::commerce::money::tax::modules::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAX})) {
-                $self->{logUtil}->putF("Tax Doc: " . 'org::allbinary::data::tree::dom::document::XmlDocumentHelper'->toString($self->{document}), $self, $self->{commonStrings}->{IS_VALID});
+            my jset streetAddress $streetAddress
+            my jset storeFrontInterface $storeFrontInterface
+            set fileAbPath [::AbPath new [string cat [string cat [string cat [::URLGLOBALS::getMainPath] [[::FREEBLISKET_PATH_GLOBALS::getInstance] jget XSLPATH]] [[my jget storeFrontInterface] getName]] [my jget STATETAXPATH]] [my jget STATETAXFILE]]
+            set data [[::CryptFileReader new [[::TransformInfoObjectConfigData::getInstance] jget UNCRYPTED_EXTENSION] [[::TransformInfoObjectConfigData::getInstance] jget ENCRYPTED_EXTENSION]] get $fileAbPath]
+            my jset document [::DomDocumentHelper::create $data]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAX]]} {
+                $logUtil putF [string cat "Tax Doc: " [::XmlDocumentHelper::toString1 $document]] [self] [$commonStrings jget IS_VALID]
             }
-            my $country = $self->{streetAddress}->getCountry();
-            my $rootNode = $self->{document}->getElementsByTagName('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'->getInstance()->{NAME})->item(0);
-            my $nodeList = $self->{document}->getElementsByTagName($org::allbinary::business::user::commerce::money::tax::components::TaxData::NAME);
-            for (my $index = 0; $index < $nodeList->getLength(); $index++) {
-                my $node = $nodeList->item($index);
-                my $taxNodeChildren = $node->getChildNodes();
-                my $streetAddressNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($org::allbinary::business::user::address::StreetAddressData::NAME, $taxNodeChildren);
-                if ($org::allbinary::business::user::commerce::money::tax::modules::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::user::commerce::money::tax::modules::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAX})) {
-                    my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-                    $stringBuffer->append("StreetAddress Node: ");
-                    $stringBuffer->append($streetAddressNode->getNodeName());
-                    $stringBuffer->append(" Value: ");
-                    $stringBuffer->append($streetAddressNode->getNodeValue());
-                    $stringBuffer->append(" Number Of Children: ");
-                    $stringBuffer->appendint(int($streetAddressNode->getChildNodes()->getLength()));
-                    $self->{logUtil}->putF($stringBuffer->toString(), $self, $self->{commonStrings}->{IS_VALID});
+            set country [[my jget streetAddress] getCountry]
+            set rootNode [[$document getElementsByTagName [[::TransformInfoObjectConfigData::getInstance] jget NAME]] item 0]
+            set nodeList [$document getElementsByTagName [::TaxData::staticGet_NAME]]
+            for {set index 0} {[expr {$index < [$nodeList getLength]}]} {jpostincr index 1} {
+                set node [$nodeList item $index]
+                set taxNodeChildren [$node getChildNodes]
+                set streetAddressNode [::DomSearchHelper::getNode [::StreetAddressData::staticGet_NAME] $taxNodeChildren]
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAX]]} {
+                    set stringBuffer [::StringMaker new]
+                    $stringBuffer append "StreetAddress Node: "
+                    $stringBuffer append [$streetAddressNode getNodeName]
+                    $stringBuffer append " Value: "
+                    $stringBuffer append [$streetAddressNode getNodeValue]
+                    $stringBuffer append " Number Of Children: "
+                    $stringBuffer appendint [jint [[$streetAddressNode getChildNodes] getLength]]
+                    $logUtil putF [jstr $stringBuffer] [self] [$commonStrings jget IS_VALID]
                 }
-                my $taxableStreetAddress = 'org::allbinary::business::user::address::StreetAddress'->new($streetAddressNode);
-                my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
-                if (!$stringValidationUtil->isEmpty($country) && !$stringValidationUtil->isEmpty($taxableStreetAddress->getCountry()) && $taxableStreetAddress->getCountry()->compareTo($self->{ALL}) == 0) {
-                    return 1;
+                set taxableStreetAddress [::StreetAddress new $streetAddressNode]
+                set stringValidationUtil [::StringValidationUtil::getInstance]
+                if {[expr {[expr {[expr {![$stringValidationUtil isEmpty $country]}] && [expr {![$stringValidationUtil isEmpty [$taxableStreetAddress getCountry]]}]}] && [expr {[[$taxableStreetAddress getCountry] compareTo [my jget ALL]] == 0}]}]} {
+                    return true
                 }
-                if (!$stringValidationUtil->isEmpty($country) && !$stringValidationUtil->isEmpty($taxableStreetAddress->getCountry()) && ($country cmp $taxableStreetAddress->getCountry()) == 0) {
-                    my $state = $self->{streetAddress}->getState();
-                    if (defined($state)) {
-                        return 1;
+                if {[expr {[expr {[expr {![$stringValidationUtil isEmpty $country]}] && [expr {![$stringValidationUtil isEmpty [$taxableStreetAddress getCountry]]}]}] && [expr {[jcompareto $country [$taxableStreetAddress getCountry]] == 0}]}]} {
+                    set state [[my jget streetAddress] getState]
+                    if {[expr {$state ne {}}]} {
+                        return true
                     }
                 }
             }
-            return 0;
-        } catch ($e) {
-            if ($org::allbinary::business::user::commerce::money::tax::modules::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::user::commerce::money::tax::modules::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                $self->{logUtil}->put("Failed to validate", $self, $self->{commonStrings}->{IS_VALID}, $e);
+            return false
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                $logUtil put "Failed to validate" [self] [$commonStrings jget IS_VALID] $e
             }
-            return 0;
+            return false
         }
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.money.tax.modules.SimpleStateTaxModule} ::SimpleStateTaxModule {::TaxModuleInterface}
+
+namespace eval ::SimpleStateTaxModule {
 }
 
-use java::lang::Object ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::business::user::address::StreetAddress ();
-use org::allbinary::business::user::address::StreetAddressData ();
-use org::allbinary::business::user::commerce::money::tax::components::TaxData ();
-use org::allbinary::data::tree::dom::DomNodeHelper ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
-use org::allbinary::data::tree::dom::document::XmlDocumentHelper ();
-use org::allbinary::globals::FREEBLISKET_PATH_GLOBALS ();
-use org::allbinary::globals::URLGLOBALS ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::control::crypt::file::CryptFileReader ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData ();
-use org::allbinary::string::CommonPhoneStrings ();
-use org::allbinary::string::CommonStrings ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
-use org::allbinary::business::user::commerce::money::tax::modules::TaxModuleInterface ();
-
-1;
 

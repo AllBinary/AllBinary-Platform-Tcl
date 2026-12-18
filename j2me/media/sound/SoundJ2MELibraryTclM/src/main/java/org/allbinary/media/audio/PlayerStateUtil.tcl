@@ -23,12 +23,13 @@ oo::class create ::PlayerStateUtil {
 
 oo::define ::PlayerStateUtil {
     method initDefaults_PlayerStateUtil {} {
-        my jset commonStrings {}
-        my jset UNREALIZED {}
-        my jset REALIZED {}
-        my jset PREFETCHED {}
-        my jset STARTED {}
-        my jset CLOSED {}
+        my variable commonStrings UNREALIZED REALIZED PREFETCHED STARTED CLOSED
+        set commonStrings {}
+        set UNREALIZED {}
+        set REALIZED {}
+        set PREFETCHED {}
+        set STARTED {}
+        set CLOSED {}
     }
     method initFields_PlayerStateUtil {} {
         my jset commonStrings [::CommonStrings::getInstance]

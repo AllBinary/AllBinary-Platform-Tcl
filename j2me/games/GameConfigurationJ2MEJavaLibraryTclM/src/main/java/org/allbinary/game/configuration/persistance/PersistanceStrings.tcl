@@ -23,17 +23,18 @@ oo::class create ::PersistanceStrings {
 
 oo::define ::PersistanceStrings {
     method initDefaults_PersistanceStrings {} {
-        my jset SAVING {}
-        my jset NUMBER_OF_RECORDS {}
-        my jset LOADING_ID {}
-        my jset LOAD_ALL {}
-        my jset DELETING_WITH_ID {}
-        my jset CLOSING_RECORDSTORE {}
-        my jset NOT_SAVING {}
-        my jset ERROR_LOADING {}
-        my jset ERROR_LOADING_ID {}
-        my jset ID {}
-        my jset GAME_ACTION_INPUT {}
+        my variable SAVING NUMBER_OF_RECORDS LOADING_ID LOAD_ALL DELETING_WITH_ID CLOSING_RECORDSTORE NOT_SAVING ERROR_LOADING ERROR_LOADING_ID ID GAME_ACTION_INPUT
+        set SAVING {}
+        set NUMBER_OF_RECORDS {}
+        set LOADING_ID {}
+        set LOAD_ALL {}
+        set DELETING_WITH_ID {}
+        set CLOSING_RECORDSTORE {}
+        set NOT_SAVING {}
+        set ERROR_LOADING {}
+        set ERROR_LOADING_ID {}
+        set ID {}
+        set GAME_ACTION_INPUT {}
     }
     method initFields_PersistanceStrings {} {
         my jset SAVING "Saving: "

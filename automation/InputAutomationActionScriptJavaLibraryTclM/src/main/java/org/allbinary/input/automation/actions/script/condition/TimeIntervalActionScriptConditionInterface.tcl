@@ -11,28 +11,36 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.actions.script.condition
 
-# Java interface
-package org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptConditionInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getTimeDelayHelper {
-    my ($self) = @_;
-    die "abstract method getTimeDelayHelper";
+if {[info object isa class ::TimeIntervalActionScriptConditionInterface]} {
+    oo::define ::TimeIntervalActionScriptConditionInterface superclass ::JObject
+} else {
+oo::class create ::TimeIntervalActionScriptConditionInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::TimeIntervalActionScriptConditionInterface {
+    method initDefaults_TimeIntervalActionScriptConditionInterface {} {
+    }
+    method initFields_TimeIntervalActionScriptConditionInterface {} {
+        return
+    }
+    
 
-sub log {
-    my ($self) = @_;
-    die "abstract method log";
+    method getTimeDelayHelper {} {
+        ::error [jexception AbstractMethodError getTimeDelayHelper]
+    }
+    
+
+    method log {} {
+        ::error [jexception AbstractMethodError log]
+    }
+}
+jregisterclass {org.allbinary.input.automation.actions.script.condition.TimeIntervalActionScriptConditionInterface} ::TimeIntervalActionScriptConditionInterface
+
+namespace eval ::TimeIntervalActionScriptConditionInterface {
 }
 
-use org::allbinary::time::TimeDelayHelper ();
-
-1;
 

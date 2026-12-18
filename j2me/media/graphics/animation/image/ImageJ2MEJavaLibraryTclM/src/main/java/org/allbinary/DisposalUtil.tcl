@@ -29,9 +29,7 @@ oo::define ::DisposalUtil {
     }
 
     constructor {} {
-        my initDefaults_DisposalUtil
         next
-        my initFields_DisposalUtil
     }
     
     

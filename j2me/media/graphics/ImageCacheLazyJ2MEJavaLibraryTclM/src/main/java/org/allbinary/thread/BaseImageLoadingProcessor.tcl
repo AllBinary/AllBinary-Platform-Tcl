@@ -29,9 +29,7 @@ oo::define ::BaseImageLoadingProcessor {
     }
 
     constructor {} {
-        my initDefaults_BaseImageLoadingProcessor
         next
-        my initFields_BaseImageLoadingProcessor
     }
     
     

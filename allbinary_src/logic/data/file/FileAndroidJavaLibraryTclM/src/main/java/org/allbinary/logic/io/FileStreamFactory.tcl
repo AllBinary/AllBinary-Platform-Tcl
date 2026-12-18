@@ -11,75 +11,81 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.io
 
-package org::allbinary::logic::io::FileStreamFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $SINGLETON, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT} };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{context} = undef;
+if {[info object isa class ::FileStreamFactory]} {
+    oo::define ::FileStreamFactory superclass ::JObject
+} else {
+oo::class create ::FileStreamFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::FileStreamFactory {
+    method initDefaults_FileStreamFactory {} {
+        my variable context
+        set context {}
+    }
+    method initFields_FileStreamFactory {} {
+        
+        return
+    }
+    
+    
+    constructor {context} {
+        my initDefaults_FileStreamFactory
+        next
+        my jset context $context
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        if ($org::allbinary::logic::io::FileStreamFactory::SINGLETON == 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}) {
-            $org::allbinary::logic::io::FileStreamFactory::SINGLETON = 'org::allbinary::logic::io::FileStreamFactory'->new('org::allbinary::data::resource::ResourceUtil'->getInstance()->getContext());
+    method getFileInputStreamInstance {path fileName} {
+        return [::AbFileInputStream new [[my getContext] openFileInput $fileName]]
+    }
+    
+
+    method getFileOutputStreamInstance {path fileName} {
+        set context [my getContext]
+        $context deleteFile $fileName
+        return [::AbFileOutputStream new [$context openFileOutput $fileName 0]]
+    }
+    
+
+    method delete {path fileName} {
+        [my getContext] deleteFile $fileName
+    }
+    
+
+    method getContext {} {
+        return [my jget context]
+    }
+}
+jregisterclass {org.allbinary.logic.io.FileStreamFactory} ::FileStreamFactory
+
+namespace eval ::FileStreamFactory {
+    variable SINGLETONValue {}
+    variable SINGLETONSet 0
+    proc staticGet_SINGLETON {} {
+        variable SINGLETONValue
+        variable SINGLETONSet
+        if {!$SINGLETONSet} {
+            set SINGLETONSet 1
+            set SINGLETONValue [[::NullUtil::getInstance] jget NULL_OBJECT]
         }
-        return $org::allbinary::logic::io::FileStreamFactory::SINGLETON;
+        return $SINGLETONValue
+    }
+    proc staticSet_SINGLETON {value} {
+        variable SINGLETONValue
+        variable SINGLETONSet
+        set SINGLETONSet 1
+        set SINGLETONValue $value
+    }
+    proc getInstance {} {
+        if {[expr {[::FileStreamFactory::staticGet_SINGLETON] eq [[::NullUtil::getInstance] jget NULL_OBJECT]}]} {
+            ::FileStreamFactory::staticSet_SINGLETON [::FileStreamFactory new [[::ResourceUtil::getInstance] getContext]]
+        }
+        return [::FileStreamFactory::staticGet_SINGLETON]
+    }
 }
 
-
-sub new {
-    my ($class, $context) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{context} = $context;
-    return $self;
-}
-
-
-# throws Exception
-sub getFileInputStreamInstance {
-    my ($self, $path, $fileName) = @_;
-        return 'org::allbinary::logic::io::AbFileInputStream'->new($self->getContext()->openFileInput($fileName));
-}
-
-
-# throws Exception
-sub getFileOutputStreamInstance {
-    my ($self, $path, $fileName) = @_;
-        my $context = $self->getContext();
-        $context->deleteFile($fileName);
-        return 'org::allbinary::logic::io::AbFileOutputStream'->new($context->openFileOutput($fileName, 0));
-}
-
-
-# throws Exception
-sub delete {
-    my ($self, $path, $fileName) = @_;
-        $self->getContext()->deleteFile($fileName);
-}
-
-
-sub getContext {
-    my ($self) = @_;
-        return $self->{context};
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use android::content::Context ();
-use org::allbinary::data::resource::ResourceUtil ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::io::AbFileInputStream ();
-use org::allbinary::logic::io::AbFileOutputStream ();
-
-1;
 

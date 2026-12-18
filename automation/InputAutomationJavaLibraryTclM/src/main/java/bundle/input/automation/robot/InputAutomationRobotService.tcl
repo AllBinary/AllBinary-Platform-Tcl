@@ -11,44 +11,45 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package bundle.input.automation.robot
 
-package bundle::input::automation::robot::InputAutomationRobotService;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','bundle::input::automation::robot::InputAutomationRobotServiceInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{inputRobotInterfaceArray} = undef;
+if {[info object isa class ::InputAutomationRobotService]} {
+    oo::define ::InputAutomationRobotService superclass ::JObject
+} else {
+oo::class create ::InputAutomationRobotService {
+    superclass ::JObject
+}
 }
 
+oo::define ::InputAutomationRobotService {
+    method initDefaults_InputAutomationRobotService {} {
+        my variable inputRobotInterfaceArray
+        set inputRobotInterfaceArray {}
+    }
+    method initFields_InputAutomationRobotService {} {
+        
+        return
+    }
+    
+    constructor {inputRobotInterfaceArray} {
+        my initDefaults_InputAutomationRobotService
+        next
+        my setInputRobotInterfaceArray $inputRobotInterfaceArray
+    }
+    
 
-sub new {
-    my ($class, $inputRobotInterfaceArray) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->setInputRobotInterfaceArray($inputRobotInterfaceArray);
-    return $self;
+    method getInputRobotInterfaceArray {} {
+        return [my jget inputRobotInterfaceArray]
+    }
+    
+
+    method setInputRobotInterfaceArray {inputRobotInterfaceArray} {
+        my jset inputRobotInterfaceArray $inputRobotInterfaceArray
+    }
+}
+jregisterclass {bundle.input.automation.robot.InputAutomationRobotService} ::InputAutomationRobotService {::InputAutomationRobotServiceInterface}
+
+namespace eval ::InputAutomationRobotService {
 }
 
-
-sub getInputRobotInterfaceArray {
-    my ($self) = @_;
-        return $self->{inputRobotInterfaceArray};
-}
-
-
-sub setInputRobotInterfaceArray {
-    my ($self, $inputRobotInterfaceArray) = @_;
-        $self->{inputRobotInterfaceArray} = $inputRobotInterfaceArray;
-}
-
-use java::lang::Object ();
-use org::allbinary::input::automation::robot::InputRobotInterface ();
-use bundle::input::automation::robot::InputAutomationRobotServiceInterface ();
-
-1;
 

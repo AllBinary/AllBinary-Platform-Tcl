@@ -23,7 +23,8 @@ oo::class create ::InputProcessor {
 
 oo::define ::InputProcessor {
     method initDefaults_InputProcessor {} {
-        my jset gameInputStrings {}
+        my variable gameInputStrings
+        set gameInputStrings {}
     }
     method initFields_InputProcessor {} {
         my jset gameInputStrings [::GameInputStrings::getInstance]

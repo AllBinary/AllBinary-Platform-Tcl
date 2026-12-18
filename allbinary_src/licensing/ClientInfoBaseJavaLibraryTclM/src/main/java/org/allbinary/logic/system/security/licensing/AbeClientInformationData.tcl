@@ -23,22 +23,23 @@ oo::class create ::AbeClientInformationData {
 
 oo::define ::AbeClientInformationData {
     method initDefaults_AbeClientInformationData {} {
-        my jset KEY {}
-        my jset NAME {}
-        my jset VERSION {}
-        my jset SPECIALNAME {}
-        my jset LICENSEID {}
-        my jset LICENSE_TYPE {}
-        my jset PREVIOUSLICENSEID {}
-        my jset OSNAME {}
-        my jset OSARCH {}
-        my jset OSVERSION {}
-        my jset OS {}
-        my jset HARDWARE {}
-        my jset LICENSESERVERS {}
-        my jset NEWLICENSE {}
-        my jset ISNEW {}
-        my jset SPECIAL {}
+        my variable KEY NAME VERSION SPECIALNAME LICENSEID LICENSE_TYPE PREVIOUSLICENSEID OSNAME OSARCH OSVERSION OS HARDWARE LICENSESERVERS NEWLICENSE ISNEW SPECIAL
+        set KEY {}
+        set NAME {}
+        set VERSION {}
+        set SPECIALNAME {}
+        set LICENSEID {}
+        set LICENSE_TYPE {}
+        set PREVIOUSLICENSEID {}
+        set OSNAME {}
+        set OSARCH {}
+        set OSVERSION {}
+        set OS {}
+        set HARDWARE {}
+        set LICENSESERVERS {}
+        set NEWLICENSE {}
+        set ISNEW {}
+        set SPECIAL {}
     }
     method initFields_AbeClientInformationData {} {
         my jset KEY "KEY"

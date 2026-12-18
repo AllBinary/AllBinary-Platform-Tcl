@@ -23,12 +23,13 @@ oo::class create ::LicenseInitInfoUtil {
 
 oo::define ::LicenseInitInfoUtil {
     method initDefaults_LicenseInitInfoUtil {} {
-        my jset logUtil {}
-        my jset stringUtil {}
-        my jset INITFILENAME {}
-        my jset ABOUT {}
-        my jset PRIVACY_POLICY {}
-        my jset filePath {}
+        my variable logUtil stringUtil INITFILENAME ABOUT PRIVACY_POLICY filePath
+        set logUtil {}
+        set stringUtil {}
+        set INITFILENAME {}
+        set ABOUT {}
+        set PRIVACY_POLICY {}
+        set filePath {}
     }
     method initFields_LicenseInitInfoUtil {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -54,12 +55,13 @@ oo::define ::LicenseInitInfoUtil {
     
 
     method write {initData} {
-        if {[expr {[my jget filePath] eq [[my jget stringUtil] jget EMPTY_STRING]}]} {
+        my variable INITFILENAME filePath
+        if {[expr {$filePath eq [[my jget stringUtil] jget EMPTY_STRING]}]} {
             my jset filePath [string cat [::URLGLOBALS::getMainPath] [[::PATH_GLOBALS::getInstance] jget INIT_PATH]]
         }
         try {
             set tsUtil [::TsUtil::getInstance]
-            set dataOutputStream [[::DataOutputStreamFactory::getInstance] getInstance [my jget filePath] [my jget INITFILENAME]]
+            set dataOutputStream [[::DataOutputStreamFactory::getInstance] getInstance $filePath $INITFILENAME]
             set licenseIdCrypted [$tsUtil getByteArray [[::WeakCrypt new 1] encrypt [$initData getLicenseId]]]
             $dataOutputStream writeUTF [::DatabaseEncoder::encode $licenseIdCrypted]
             set numberOfLicenseServers [$initData getNumberOfServers]
@@ -71,8 +73,8 @@ oo::define ::LicenseInitInfoUtil {
             }
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
-            [my jget logUtil] put [string cat "Command Failed: " [my jget INITFILENAME]] [self] "write" $e
-            [::FileStreamFactory::getInstance] delete [my jget filePath] [my jget INITFILENAME]
+            [my jget logUtil] put [string cat "Command Failed: " $INITFILENAME] [self] "write" $e
+            [::FileStreamFactory::getInstance] delete $filePath $INITFILENAME
             ::error $e
         }
     }
@@ -84,42 +86,43 @@ oo::define ::LicenseInitInfoUtil {
     
 
     method readAgain {initializeCounter} {
+        my variable logUtil INITFILENAME filePath
         set METHOD_NAME "readAgain"
-        if {[expr {[my jget filePath] eq [[my jget stringUtil] jget EMPTY_STRING]}]} {
+        if {[expr {$filePath eq [[my jget stringUtil] jget EMPTY_STRING]}]} {
             my jset filePath [string cat [::URLGLOBALS::getMainPath] [[::PATH_GLOBALS::getInstance] jget INIT_PATH]]
         }
         try {
-            [my jget logUtil] putF [string cat "LicenseInitInfo File: " [my jget INITFILENAME]] [self] $METHOD_NAME
+            $logUtil putF [string cat "LicenseInitInfo File: " $INITFILENAME] [self] $METHOD_NAME
             set fileStreamFactory [::FileStreamFactory::getInstance]
-            set iFile [$fileStreamFactory getFileInputStreamInstance [my jget filePath] [my jget INITFILENAME]]
+            set iFile [$fileStreamFactory getFileInputStreamInstance $filePath $INITFILENAME]
             if {[expr {$iFile ne {}}]} {
                 set iData [::AbDataInputStream new $iFile]
                 set initInfo [::LicenseInitInfo new]
                 set decodedByteArray [::DatabaseEncoder::decode [$iData readUTF]]
-                set licenseIdDecoded $decodedByteArray
+                set licenseIdDecoded [jstringfrom $decodedByteArray]
                 $initInfo setLicenseId [[::WeakCrypt new 1] decrypt $licenseIdDecoded]
                 set numberOfLicenseServers [$iData readInt]
                 set NEXT_FILE [jstr [[[::StringMaker new] append [[::CommonLabels::getInstance] jget NEXT]] append " License Server From File: "]]
                 set licenseServerDecoded {}
                 for {set index 0} {[expr {$index < $numberOfLicenseServers}]} {jpostincr index 1} {
                     set decodedByteArray [::DatabaseEncoder::decode [$iData readUTF]]
-                    set licenseServerDecoded $decodedByteArray
+                    set licenseServerDecoded [jstringfrom $decodedByteArray]
                     $initInfo setServer [[::WeakCrypt new 3] decrypt $licenseServerDecoded] $index
-                    [my jget logUtil] putF [string cat $NEXT_FILE [$initInfo getServer $index]] [self] $METHOD_NAME
+                    $logUtil putF [string cat $NEXT_FILE [$initInfo getServer $index]] [self] $METHOD_NAME
                 }
                 return $initInfo
             } else {
-                ::error [jexception Exception [string cat "Could Not Load License InitInfo: " [my jget INITFILENAME]]]
+                ::error [jexception Exception [string cat "Could Not Load License InitInfo: " $INITFILENAME]]
             }
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
             try {
-                [my jget logUtil] put [string cat "Command Failed: " [my jget INITFILENAME]] [self] $METHOD_NAME $e
+                $logUtil put [string cat "Command Failed: " $INITFILENAME] [self] $METHOD_NAME $e
             } on error {e2 jcatchOptions} {
             set e2 [jcaughtThrowable $e2 $jcatchOptions]
-                [my jget logUtil] put [string cat "LicenseInitInfo Read Retry: " [my jget INITFILENAME]] [self] "readAgain()" $e2
+                $logUtil put [string cat "LicenseInitInfo Read Retry: " $INITFILENAME] [self] "readAgain()" $e2
             }
-            ::error [jexception Exception [string cat "LicenseInitInfo Read Error: " [my jget INITFILENAME]]]
+            ::error [jexception Exception [string cat "LicenseInitInfo Read Error: " $INITFILENAME]]
         }
     }
     

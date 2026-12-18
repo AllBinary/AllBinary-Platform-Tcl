@@ -30,9 +30,7 @@ oo::define ::GyroSensorUpdateProcessor {
     }
 
     constructor {} {
-        my initDefaults_GyroSensorUpdateProcessor
         next
-        my initFields_GyroSensorUpdateProcessor
     }
     
 

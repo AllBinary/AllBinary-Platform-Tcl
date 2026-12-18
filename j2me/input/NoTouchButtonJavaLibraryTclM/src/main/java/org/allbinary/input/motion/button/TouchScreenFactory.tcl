@@ -23,9 +23,10 @@ oo::class create ::TouchScreenFactory {
 
 oo::define ::TouchScreenFactory {
     method initDefaults_TouchScreenFactory {} {
-        my jset multiTouch false
-        my jset touch false
-        my jset touchScreenType {}
+        my variable multiTouch touch touchScreenType
+        set multiTouch false
+        set touch false
+        set touchScreenType {}
     }
     method initFields_TouchScreenFactory {} {
         

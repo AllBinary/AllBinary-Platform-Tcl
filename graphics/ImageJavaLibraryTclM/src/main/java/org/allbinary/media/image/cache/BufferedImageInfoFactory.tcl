@@ -11,45 +11,61 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image.cache
 
-package org::allbinary::media::image::cache::BufferedImageInfoFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $hashMap, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap() };
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::BufferedImageInfoFactory]} {
+    oo::define ::BufferedImageInfoFactory superclass ::JObject
+} else {
+oo::class create ::BufferedImageInfoFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::BufferedImageInfoFactory {
+    method initDefaults_BufferedImageInfoFactory {} {
+    }
+    method initFields_BufferedImageInfoFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.media.image.cache.BufferedImageInfoFactory} ::BufferedImageInfoFactory
 
-sub getInstance {
-    my ($class, $width, $height, $type) = @_;
-        my $stringbuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringbuffer->appendint($width);
-        $stringbuffer->appendint($height);
-        $stringbuffer->appendint($type);
-        my $key = $stringbuffer->toString();
-        my $bufferedImageInfo = $org::allbinary::media::image::cache::BufferedImageInfoFactory::hashMap->get($key);
-        if (!defined($bufferedImageInfo)) {
-            $bufferedImageInfo = 'org::allbinary::media::image::cache::BufferedImageInfo'->new($width, $height, $type);
-            $org::allbinary::media::image::cache::BufferedImageInfoFactory::hashMap->put($key, $bufferedImageInfo);
+namespace eval ::BufferedImageInfoFactory {
+    variable hashMapValue {}
+    variable hashMapSet 0
+    proc staticGet_hashMap {} {
+        variable hashMapValue
+        variable hashMapSet
+        if {!$hashMapSet} {
+            set hashMapSet 1
+            set hashMapValue [[::StdUtil::getInstance] createHashMap]
         }
-        return $bufferedImageInfo;
+        return $hashMapValue
+    }
+    proc staticSet_hashMap {value} {
+        variable hashMapValue
+        variable hashMapSet
+        set hashMapSet 1
+        set hashMapValue $value
+    }
+    proc getInstance {width height type} {
+        set stringbuffer [::StringMaker new]
+        $stringbuffer appendint $width
+        $stringbuffer appendint $height
+        $stringbuffer appendint $type
+        set key [jstr $stringbuffer]
+        set bufferedImageInfo [[::BufferedImageInfoFactory::staticGet_hashMap] get $key]
+        if {[expr {$bufferedImageInfo eq {}}]} {
+            set bufferedImageInfo [::BufferedImageInfo new $width $height $type]
+            [::BufferedImageInfoFactory::staticGet_hashMap] put $key $bufferedImageInfo
+        }
+        return $bufferedImageInfo
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use java::util::HashMap ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::media::image::cache::BufferedImageInfo ();
-
-1;
 

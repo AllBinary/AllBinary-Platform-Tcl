@@ -23,7 +23,8 @@ oo::class create ::GeologicalGeographicMapCellPositionFactory {
 
 oo::define ::GeologicalGeographicMapCellPositionFactory {
     method initDefaults_GeologicalGeographicMapCellPositionFactory {} {
-        my jset resourcePerMapCellType {}
+        my variable resourcePerMapCellType
+        set resourcePerMapCellType {}
     }
     method initFields_GeologicalGeographicMapCellPositionFactory {} {
         
@@ -33,7 +34,6 @@ oo::define ::GeologicalGeographicMapCellPositionFactory {
     constructor {resourcePerMapCellType} {
         my initDefaults_GeologicalGeographicMapCellPositionFactory
         next
-        my initFields_GeologicalGeographicMapCellPositionFactory
         my jset resourcePerMapCellType $resourcePerMapCellType
     }
     

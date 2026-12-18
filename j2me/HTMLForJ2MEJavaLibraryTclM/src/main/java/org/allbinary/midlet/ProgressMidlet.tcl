@@ -11,62 +11,60 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.midlet
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AllBinaryMidlet}
 
-package org::allbinary::midlet::ProgressMidlet;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::midlet::AllBinaryMidlet';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{abeClientInformation} = undef;
+if {[info object isa class ::ProgressMidlet]} {
+    oo::define ::ProgressMidlet superclass ::AllBinaryMidlet
+} else {
+oo::class create ::ProgressMidlet {
+    superclass ::AllBinaryMidlet
+}
 }
 
+oo::define ::ProgressMidlet {
+    method initDefaults_ProgressMidlet {} {
+        my variable abeClientInformation
+        set abeClientInformation {}
+    }
+    method initFields_ProgressMidlet {} {
+        
+        return
+    }
+    
+    constructor {clientInformationFactory} {
+        my initDefaults_ProgressMidlet
+        next
+        my preInit
+        my jset abeClientInformation [$clientInformationFactory getInstance]
+    }
+    
 
-sub new {
-    my ($class, $clientInformationFactory) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->preInit();
-        $self->{abeClientInformation} = $clientInformationFactory->getInstance();
-    return $self;
-}
+    method preInit {} {
+    }
+    
 
-
-sub preInit {
-    my ($self) = @_;
-}
-
-
-sub exitProgress {
-    my ($self, $isProgress) = @_;
-        my $processor = 'org::allbinary::midlet::MidletExitProcessorFactory'->getInstance()->getExitInstance($self);
+    method exitProgress {isProgress} {
+        set processor [[::MidletExitProcessorFactory::getInstance] getExitInstance [self]]
         try {
-            my $primaryThreadPool = 'org::allbinary::thread::PrimaryThreadPool'->getInstance();
-            my $runnable = 'org::allbinary::midlet::ExitRunnable'->new($self, $processor, $isProgress);
-            $primaryThreadPool->runTask($runnable);
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "exit", $e);
+            set primaryThreadPool [::PrimaryThreadPool::getInstance]
+            set runnable [::ExitRunnable new [self] $processor $isProgress]
+            $primaryThreadPool runTask $runnable
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "exit" $e
             try {
-                $processor->process();
-            } catch ($e2) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "exit", $e);
+                $processor process
+            } on error {e2 jcatchOptions} {
+            set e2 [jcaughtThrowable $e2 $jcatchOptions]
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "exit" $e
             }
         }
+    }
+}
+jregisterclass {org.allbinary.midlet.ProgressMidlet} ::ProgressMidlet
+
+namespace eval ::ProgressMidlet {
 }
 
-use java::lang::Object ();
-use org::allbinary::canvas::Processor ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::system::security::licensing::ClientInformationFactory ();
-use org::allbinary::thread::PrimaryThreadPool ();
-use org::allbinary::thread::ThreadPool ();
-use org::allbinary::midlet::AllBinaryMidlet ();
-use org::allbinary::midlet::MidletExitProcessorFactory ();
-use org::allbinary::midlet::ExitRunnable ();
-
-1;
 

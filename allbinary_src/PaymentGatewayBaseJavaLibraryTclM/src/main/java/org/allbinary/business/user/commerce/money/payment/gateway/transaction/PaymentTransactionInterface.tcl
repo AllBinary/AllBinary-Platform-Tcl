@@ -11,25 +11,31 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.money.payment.gateway.transaction
 
-# Java interface
-package org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::data::tables::TableMappingInterface','org::allbinary::data::tree::dom::DomNodeInterface';
-
-
-
-sub getOrderHistory {
-    my ($self) = @_;
-    die "abstract method getOrderHistory";
+if {[info object isa class ::PaymentTransactionInterface]} {
+    oo::define ::PaymentTransactionInterface superclass ::JObject
+} else {
+oo::class create ::PaymentTransactionInterface {
+    superclass ::JObject
+}
 }
 
-use org::allbinary::business::user::commerce::inventory::order::OrderHistory ();
-use org::allbinary::data::tables::TableMappingInterface ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
+oo::define ::PaymentTransactionInterface {
+    method initDefaults_PaymentTransactionInterface {} {
+    }
+    method initFields_PaymentTransactionInterface {} {
+        return
+    }
+    
 
-1;
+    method getOrderHistory {} {
+        ::error [jexception AbstractMethodError getOrderHistory]
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionInterface} ::PaymentTransactionInterface {::TableMappingInterface ::DomNodeInterface}
+
+namespace eval ::PaymentTransactionInterface {
+}
+
 

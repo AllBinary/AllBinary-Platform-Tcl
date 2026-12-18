@@ -11,36 +11,56 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.game.midlet
 
-package org::allbinary::game::midlet::LicenseLevelUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::midlet::LicenseLevelUtil'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::LicenseLevelUtil]} {
+    oo::define ::LicenseLevelUtil superclass ::JObject
+} else {
+oo::class create ::LicenseLevelUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::LicenseLevelUtil {
+    method initDefaults_LicenseLevelUtil {} {
+    }
+    method initFields_LicenseLevelUtil {} {
+        return
+    }
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::game::midlet::LicenseLevelUtil::instance;
+    constructor {} {
+        next
+    }
+    
+    
+
+    method getMaxLevel {maxLevel demoLevel} {
+        return $maxLevel
+    }
+}
+jregisterclass {org.allbinary.game.midlet.LicenseLevelUtil} ::LicenseLevelUtil
+
+namespace eval ::LicenseLevelUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::LicenseLevelUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::LicenseLevelUtil::staticGet_instance]
+    }
 }
 
-
-sub getMaxLevel {
-    my ($self, $maxLevel, $demoLevel) = @_;
-        return $maxLevel;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-
-1;
 

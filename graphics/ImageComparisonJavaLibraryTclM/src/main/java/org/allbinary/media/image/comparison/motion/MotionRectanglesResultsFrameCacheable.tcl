@@ -11,62 +11,62 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image.comparison.motion
 
-package org::allbinary::media::image::comparison::motion::MotionRectanglesResultsFrameCacheable;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::logic::util::cache::CacheableInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{motionRectangles} = undef;
-    $self->{frame} = undef;
+if {[info object isa class ::MotionRectanglesResultsFrameCacheable]} {
+    oo::define ::MotionRectanglesResultsFrameCacheable superclass ::JObject
+} else {
+oo::class create ::MotionRectanglesResultsFrameCacheable {
+    superclass ::JObject
+}
 }
 
+oo::define ::MotionRectanglesResultsFrameCacheable {
+    method initDefaults_MotionRectanglesResultsFrameCacheable {} {
+        my variable motionRectangles frame
+        set motionRectangles {}
+        set frame {}
+    }
+    method initFields_MotionRectanglesResultsFrameCacheable {} {
+        
+        
+        return
+    }
+    
+    constructor {motionRectangles frame} {
+        my initDefaults_MotionRectanglesResultsFrameCacheable
+        next
+        my jset frame $frame
+        my setMotionRectangles $motionRectangles
+    }
+    
 
-sub new {
-    my ($class, $motionRectangles, $frame) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{frame} = $frame;
-        $self->setMotionRectangles($motionRectangles);
-    return $self;
+    method getKey {} {
+        return [my jget frame]
+    }
+    
+
+    method getMotionRectangles {} {
+        return [my jget motionRectangles]
+    }
+    
+
+    method setMotionRectangles {motionRectangles} {
+        my jset motionRectangles $motionRectangles
+    }
+    
+
+    method toString {} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [jclassname [self]]
+        $stringBuffer append " Frame: "
+        $stringBuffer append [jstr [my getKey]]
+        return [jstr $stringBuffer]
+    }
+}
+jregisterclass {org.allbinary.media.image.comparison.motion.MotionRectanglesResultsFrameCacheable} ::MotionRectanglesResultsFrameCacheable {::CacheableInterface}
+
+namespace eval ::MotionRectanglesResultsFrameCacheable {
 }
 
-
-sub getKey {
-    my ($self) = @_;
-        return $self->{frame};
-}
-
-
-sub getMotionRectangles {
-    my ($self) = @_;
-        return $self->{motionRectangles};
-}
-
-
-sub setMotionRectangles {
-    my ($self, $motionRectangles) = @_;
-        $self->{motionRectangles} = $motionRectangles;
-}
-
-
-sub toString {
-    my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append(ref($self));
-        $stringBuffer->append(" Frame: ");
-        $stringBuffer->append($self->getKey()->toString());
-        return $stringBuffer->toString();
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::util::cache::CacheableInterface ();
-
-1;
 

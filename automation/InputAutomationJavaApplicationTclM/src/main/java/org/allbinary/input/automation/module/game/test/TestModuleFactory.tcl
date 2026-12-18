@@ -11,56 +11,67 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.game.test
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AbstractInputAutomationFactory}
 
-package org::allbinary::input::automation::module::game::test::TestModuleFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::input::automation::module::AbstractInputAutomationFactory';
-
-tie our $NAME, 'java::lang::LazyStatic', sub { "Test New Game" . $org::allbinary::input::automation::module::InputAutomationModuleData::MODULE_NAME_END };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{blankModuleConfigurationJPanel} = undef;
+if {[info object isa class ::TestModuleFactory]} {
+    oo::define ::TestModuleFactory superclass ::AbstractInputAutomationFactory
+} else {
+oo::class create ::TestModuleFactory {
+    superclass ::AbstractInputAutomationFactory
+}
 }
 
+oo::define ::TestModuleFactory {
+    method initDefaults_TestModuleFactory {} {
+        my variable blankModuleConfigurationJPanel
+        set blankModuleConfigurationJPanel {}
+    }
+    method initFields_TestModuleFactory {} {
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_TestModuleFactory
+        next [::TestModuleFactory::staticGet_NAME] [::BlankModuleConfigurationJPanel new]
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new($NAME, 'org::allbinary::input::automation::module::configuration::BlankModuleConfigurationJPanel'->new());
-    _init_fields($self);
-        # super(...) made $self above
-    return $self;
+    method getName {} {
+        return [::TestModuleFactory::staticGet_NAME]
+    }
+    
+
+    method getConfigurationJPanel {} {
+        return [my jget blankModuleConfigurationJPanel]
+    }
+    
+
+    method getInstance {} {
+        return {}
+    }
+}
+jregisterclass {org.allbinary.input.automation.module.game.test.TestModuleFactory} ::TestModuleFactory
+
+namespace eval ::TestModuleFactory {
+    variable NAMEValue {}
+    variable NAMESet 0
+    proc staticGet_NAME {} {
+        variable NAMEValue
+        variable NAMESet
+        if {!$NAMESet} {
+            set NAMESet 1
+            set NAMEValue [string cat "Test New Game" [::InputAutomationModuleData::staticGet_MODULE_NAME_END]]
+        }
+        return $NAMEValue
+    }
+    proc staticSet_NAME {value} {
+        variable NAMEValue
+        variable NAMESet
+        set NAMESet 1
+        set NAMEValue $value
+    }
 }
 
-
-sub getName {
-    my ($self) = @_;
-        return $org::allbinary::input::automation::module::game::test::TestModuleFactory::NAME;
-}
-
-
-sub getConfigurationJPanel {
-    my ($self) = @_;
-        return $self->{blankModuleConfigurationJPanel};
-}
-
-
-# throws Exception
-sub getInstance {
-    my ($self) = @_;
-        return undef;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use javax::swing ();
-use org::allbinary::input::automation::module::AbstractInputAutomationFactory ();
-use org::allbinary::input::automation::module::InputAutomationModuleData ();
-use org::allbinary::input::automation::module::configuration::BlankModuleConfigurationJPanel ();
-use org::allbinary::thread::RunnableInterface ();
-
-1;
 

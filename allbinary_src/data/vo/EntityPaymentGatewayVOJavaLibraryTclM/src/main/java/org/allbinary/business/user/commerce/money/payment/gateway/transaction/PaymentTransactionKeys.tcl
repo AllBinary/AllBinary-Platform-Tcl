@@ -11,36 +11,40 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.money.payment.gateway.transaction
 
-package org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{key} = undef;
+if {[info object isa class ::PaymentTransactionKeys]} {
+    oo::define ::PaymentTransactionKeys superclass ::JObject
+} else {
+oo::class create ::PaymentTransactionKeys {
+    superclass ::JObject
+}
 }
 
+oo::define ::PaymentTransactionKeys {
+    method initDefaults_PaymentTransactionKeys {} {
+        my variable key
+        set key {}
+    }
+    method initFields_PaymentTransactionKeys {} {
+        
+        return
+    }
+    
+    constructor {value} {
+        my initDefaults_PaymentTransactionKeys
+        next
+        my jset key $value
+    }
+    
 
-sub new {
-    my ($class, $value) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{key} = $value;
-    return $self;
+    method toString {} {
+        return [my jget key]
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionKeys} ::PaymentTransactionKeys
+
+namespace eval ::PaymentTransactionKeys {
 }
 
-
-sub toString {
-    my ($self) = @_;
-        return $self->{key};
-}
-
-use java::lang::Object ();
-
-1;
 

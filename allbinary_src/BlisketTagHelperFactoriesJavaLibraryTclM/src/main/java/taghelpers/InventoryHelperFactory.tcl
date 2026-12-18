@@ -11,50 +11,49 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package taghelpers
 
-package taghelpers::InventoryHelperFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::InventoryHelperFactory]} {
+    oo::define ::InventoryHelperFactory superclass ::JObject
+} else {
+oo::class create ::InventoryHelperFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::InventoryHelperFactory {
+    method initDefaults_InventoryHelperFactory {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_InventoryHelperFactory {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_InventoryHelperFactory
+        next
+        my initFields_InventoryHelperFactory
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-# throws LicensingException
-sub getInstance {
-    my ($self, $hashMap, $pageContext) = @_;
+    method getInstance {hashMap pageContext} {
         try {
-            return 'taghelpers::InventoryHelper'->new($hashMap, $pageContext);
-        } catch ($e) {
-            if ($taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERFACTORYERROR})) {
-                my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-                $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{GET_INSTANCE}, $e);
+            return [::InventoryHelper new $hashMap $pageContext]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERFACTORYERROR]]} {
+                set commonStrings [::CommonStrings::getInstance]
+                [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget GET_INSTANCE] $e
             }
-            return undef;
+            return {}
         }
+    }
+}
+jregisterclass {taghelpers.InventoryHelperFactory} ::InventoryHelperFactory
+
+namespace eval ::InventoryHelperFactory {
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-use org::allbinary::string::CommonStrings ();
-use taghelpers::InventoryHelper ();
-
-1;
 

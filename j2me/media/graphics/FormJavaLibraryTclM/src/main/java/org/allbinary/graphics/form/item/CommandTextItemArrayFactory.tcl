@@ -23,8 +23,9 @@ oo::class create ::CommandTextItemArrayFactory {
 
 oo::define ::CommandTextItemArrayFactory {
     method initDefaults_CommandTextItemArrayFactory {} {
-        my jset list {}
-        my jset visitorInterface {}
+        my variable list visitorInterface
+        set list {}
+        set visitorInterface {}
     }
     method initFields_CommandTextItemArrayFactory {} {
         my jset list [::BasicArrayListD new]
@@ -41,9 +42,10 @@ oo::define ::CommandTextItemArrayFactory {
     
 
     method getInstance {vector backgroundBasicColor foregroundBasicColor} {
+        my variable list
         set vectorUtil [::VectorUtil::getInstance]
         set size [$vectorUtil getSize $vector]
-        [my jget list] clear
+        $list clear
         set textItem {}
         set priorityLimit 7
         set displayInfo [::DisplayInfoSingleton::getInstance]
@@ -58,14 +60,14 @@ oo::define ::CommandTextItemArrayFactory {
                 set aBoolean [[my jget visitorInterface] visit $command]
                 if {[junbox $aBoolean booleanValue]} {
                     set textItem [::CommandTextItem new $command [::ImageItem::staticGet_LAYOUT_DEFAULT] [[::StringUtil::getInstance] jget EMPTY_STRING] $backgroundBasicColor $foregroundBasicColor]
-                    [my jget list] add $textItem
+                    $list add $textItem
                 }
             }
         }
-        set textItemArray [jarray [[my jget list] size] {} {ClassOrInterfaceType}]
+        set textItemArray [jarray [$list size] {} {ClassOrInterfaceType}]
         set size2 [$textItemArray length]
         for {set index 0} {[expr {$index < $size2}]} {jpostincr index 1} {
-            $textItemArray set $index [[[my jget list] jget objectArray] get $index]
+            $textItemArray set $index [[$list jget objectArray] get $index]
         }
         return $textItemArray
     }

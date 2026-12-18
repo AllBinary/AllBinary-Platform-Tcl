@@ -11,7 +11,8 @@ oo::class create ::ArrayUtil {
 
 oo::define ::ArrayUtil {
     method initDefaults_ArrayUtil {} {
-        my jset mathUtil {}
+        my variable mathUtil
+        set mathUtil {}
     }
     method initFields_ArrayUtil {} {
         my jset mathUtil [::MathUtil::getInstance]

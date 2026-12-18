@@ -23,10 +23,11 @@ oo::class create ::Shader {
 
 oo::define ::Shader {
     method initDefaults_Shader {} {
-        my jset shaderName {}
-        my jset shaderStringList {}
-        my jset shaderAsString {}
-        my jset shaderHandle 0
+        my variable shaderName shaderStringList shaderAsString shaderHandle
+        set shaderName {}
+        set shaderStringList {}
+        set shaderAsString {}
+        set shaderHandle 0
     }
     method initFields_Shader {} {
         my jset shaderName [[::StringUtil::getInstance] jget EMPTY_STRING]

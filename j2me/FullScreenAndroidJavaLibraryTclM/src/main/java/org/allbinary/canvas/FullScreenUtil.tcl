@@ -11,55 +11,69 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.canvas
 
-package org::allbinary::canvas::FullScreenUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::canvas::FullScreenUtil'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::FullScreenUtil]} {
+    oo::define ::FullScreenUtil superclass ::JObject
+} else {
+oo::class create ::FullScreenUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::FullScreenUtil {
+    method initDefaults_FullScreenUtil {} {
+    }
+    method initFields_FullScreenUtil {} {
+        return
+    }
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::canvas::FullScreenUtil::instance;
+    constructor {} {
+        next
+    }
+    
+    
+
+    method initOnRun {fullScreenInterface commandListener} {
+    }
+    
+
+    method init {fullScreenInterface} {
+    }
+    
+
+    method isScreenChange {isFullScreen} {
+        return false
+    }
+    
+
+    method isScreenChangeCanvas {fullScreenInterface} {
+        return [my isScreenChange [$fullScreenInterface isFullScreenMode]]
+    }
+}
+jregisterclass {org.allbinary.canvas.FullScreenUtil} ::FullScreenUtil
+
+namespace eval ::FullScreenUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::FullScreenUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::FullScreenUtil::staticGet_instance]
+    }
 }
 
-
-# throws Exception
-sub initOnRun {
-    my ($self, $fullScreenInterface, $commandListener) = @_;
-}
-
-
-sub init {
-    my ($self, $fullScreenInterface) = @_;
-}
-
-
-sub isScreenChange {
-    my ($self, $isFullScreen) = @_;
-        return 0;
-}
-
-
-sub isScreenChangeCanvas {
-    my ($self, $fullScreenInterface) = @_;
-        return $self->isScreenChange($fullScreenInterface->isFullScreenMode());
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Canvas ();
-use javax::microedition::lcdui::CommandListener ();
-
-1;
 

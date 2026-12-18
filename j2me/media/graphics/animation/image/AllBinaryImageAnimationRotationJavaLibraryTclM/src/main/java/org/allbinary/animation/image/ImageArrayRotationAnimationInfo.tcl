@@ -23,11 +23,12 @@ oo::class create ::ImageArrayRotationAnimationInfo {
 
 oo::define ::ImageArrayRotationAnimationInfo {
     method initDefaults_ImageArrayRotationAnimationInfo {} {
-        my jset imageArray {}
-        my jset angleIncrement 0
-        my jset totalAngle 0
-        my jset dx 0
-        my jset dy 0
+        my variable imageArray angleIncrement totalAngle dx dy
+        set imageArray {}
+        set angleIncrement 0
+        set totalAngle 0
+        set dx 0
+        set dy 0
     }
     method initFields_ImageArrayRotationAnimationInfo {} {
         
@@ -41,7 +42,6 @@ oo::define ::ImageArrayRotationAnimationInfo {
     constructor {imageArray angleIncrement totalAngle dx dy} {
         my initDefaults_ImageArrayRotationAnimationInfo
         next
-        my initFields_ImageArrayRotationAnimationInfo
         my jset imageArray $imageArray
         my jset angleIncrement $angleIncrement
         my jset totalAngle $totalAngle

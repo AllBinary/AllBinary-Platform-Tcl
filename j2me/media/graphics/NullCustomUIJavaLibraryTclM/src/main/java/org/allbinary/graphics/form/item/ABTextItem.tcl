@@ -18,9 +18,7 @@ oo::define ::ABTextItem {
     }
     
     constructor {label layout altText backgroundBasicColor foregroundBasicColor} {
-        my initDefaults_ABTextItem
         next $label $backgroundBasicColor $foregroundBasicColor
-        my initFields_ABTextItem
     }
     
 

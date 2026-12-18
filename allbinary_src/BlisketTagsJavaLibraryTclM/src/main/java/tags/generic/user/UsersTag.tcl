@@ -11,61 +11,61 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package tags.generic.user
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::StoreValidationTransformTag}
 
-package tags::generic::user::UsersTag;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'tags::StoreValidationTransformTag';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{role} = undef;
+if {[info object isa class ::UsersTag]} {
+    oo::define ::UsersTag superclass ::StoreValidationTransformTag
+} else {
+oo::class create ::UsersTag {
+    superclass ::StoreValidationTransformTag
+}
 }
 
+oo::define ::UsersTag {
+    method initDefaults_UsersTag {} {
+        my variable role
+        set role {}
+    }
+    method initFields_UsersTag {} {
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_UsersTag
+        next
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
-}
+    method setRole {value} {
+        my jset role $value
+    }
+    
 
-
-sub setRole {
-    my ($self, $value) = @_;
-        $self->{role} = $value;
-}
-
-
-# throws JspTagException
-sub doStartTag {
-    my ($self) = @_;
+    method doStartTag {} {
         try {
-            $self->setName("Generic Users View");
-            $self->setObjectFile("views.generic.user.UsersValidationView");
-            if (defined($self->getCommand())) {
-                $self->getPropertiesHashMap()->put($org::allbinary::business::user::role::UserRoleData::NAME, $self->{role});
-                if ($self->getCommand()->compareTo($tags::generic::user::org::allbinary->{globals}->{GLOBALS2}->{VIEW}) == 0) {
+            my setName "Generic Users View"
+            my setObjectFile "views.generic.user.UsersValidationView"
+            if {[expr {[my getCommand] ne {}}]} {
+                [my getPropertiesHashMap] put [::UserRoleData::staticGet_NAME] [my jget role]
+                if {[expr {[[my getCommand] compareTo [::GLOBALS2::staticGet_VIEW]] == 0}]} {
                 } else {
-                    die ("No Such View Command: " . $self->getCommand());
+                    ::error [jexception Exception [string cat "No Such View Command: " [jstr [my getCommand]]]]
                 }
-                return $self->SUPER::doStartTag();
+                return [my [jsupermethod [self class] doStartTag]]
             }
-            die ("Command Null");
-        } catch ($e) {
-            'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagRedirect($self->{pageContext}, $e);
-            return $self->{SKIP_BODY};
+            ::error [jexception Exception "Command Null"]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::AbResponseHandler::sendJspTagRedirect [my jget pageContext] $e
+            return [::StoreValidationTransformTag::staticGet_SKIP_BODY]
         }
+    }
+}
+jregisterclass {tags.generic.user.UsersTag} ::UsersTag
+
+namespace eval ::UsersTag {
 }
 
-use java::lang::Object ();
-# use javax::servlet::jsp::JspTagException ();
-use org::allbinary::business::user::role::UserRoleData ();
-use org::allbinary::logic::communication::http::request::AbResponseHandler ();
-use tags::StoreValidationTransformTag ();
-
-1;
 

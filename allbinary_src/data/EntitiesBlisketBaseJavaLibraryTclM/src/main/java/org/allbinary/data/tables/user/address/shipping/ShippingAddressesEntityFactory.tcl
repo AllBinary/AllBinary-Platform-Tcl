@@ -11,56 +11,70 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tables.user.address.shipping
 
-package org::allbinary::data::tables::user::address::shipping::ShippingAddressesEntityFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::data::tables::user::address::shipping::ShippingAddressesEntityFactory'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::ShippingAddressesEntityFactory]} {
+    oo::define ::ShippingAddressesEntityFactory superclass ::JObject
+} else {
+oo::class create ::ShippingAddressesEntityFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::ShippingAddressesEntityFactory {
+    method initDefaults_ShippingAddressesEntityFactory {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_ShippingAddressesEntityFactory {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_ShippingAddressesEntityFactory
+        next
+        my initFields_ShippingAddressesEntityFactory
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::data::tables::user::address::shipping::ShippingAddressesEntityFactory::instance;
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($self, $userName) = @_;
+    method getInstance {userName} {
         try {
-            return 'org::allbinary::data::tables::user::address::shipping::ShippingAddressesEntity'->new($userName);
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            if ($org::allbinary::data::tables::user::address::shipping::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::user::address::shipping::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{ENTITYFACTORYERROR})) {
-                $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, "getShippingAddressesEntityInstance()", $e);
+            return [::ShippingAddressesEntity new $userName]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set commonStrings [::CommonStrings::getInstance]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget ENTITYFACTORYERROR]]} {
+                [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] "getShippingAddressesEntityInstance()" $e
             }
-            return undef;
+            return {}
         }
+    }
+}
+jregisterclass {org.allbinary.data.tables.user.address.shipping.ShippingAddressesEntityFactory} ::ShippingAddressesEntityFactory
+
+namespace eval ::ShippingAddressesEntityFactory {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::ShippingAddressesEntityFactory new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::ShippingAddressesEntityFactory::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::data::tables::user::address::StreetAddressesEntity ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::data::tables::user::address::shipping::ShippingAddressesEntity ();
-
-1;
 

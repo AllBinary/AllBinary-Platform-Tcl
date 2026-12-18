@@ -29,9 +29,7 @@ oo::define ::LinuxHardware {
     }
     
     constructor {} {
-        my initDefaults_LinuxHardware
         next
-        my initFields_LinuxHardware
     }
     
 

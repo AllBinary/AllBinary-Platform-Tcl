@@ -23,10 +23,11 @@ oo::class create ::BaseChangedGameFeatureListener {
 
 oo::define ::BaseChangedGameFeatureListener {
     method initDefaults_BaseChangedGameFeatureListener {} {
-        my jset logUtil {}
-        my jset gameFeatureUtil {}
-        my jset list {}
-        my jset changed false
+        my variable logUtil gameFeatureUtil list changed
+        set logUtil {}
+        set gameFeatureUtil {}
+        set list {}
+        set changed false
     }
     method initFields_BaseChangedGameFeatureListener {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -49,7 +50,8 @@ oo::define ::BaseChangedGameFeatureListener {
     
 
     method onGameFeatureChange {gameFeatureEvent} {
-        [my jget logUtil] putF [jstr [[[::StringMaker new] append [[my jget gameFeatureUtil] jget GAME_FEATURE_CHANGED]] append [$gameFeatureEvent getWhatChanged]]] [self] [[my jget gameFeatureUtil] jget ON_GAME_FEATURE_CHANGE]
+        my variable gameFeatureUtil
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append [$gameFeatureUtil jget GAME_FEATURE_CHANGED]] append [$gameFeatureEvent getWhatChanged]]] [self] [$gameFeatureUtil jget ON_GAME_FEATURE_CHANGE]
         [my jget list] add [$gameFeatureEvent getGameOption]
         my setChanged true
     }

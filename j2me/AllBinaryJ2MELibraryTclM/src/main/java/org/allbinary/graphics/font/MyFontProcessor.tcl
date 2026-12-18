@@ -29,9 +29,7 @@ oo::define ::MyFontProcessor {
     }
 
     constructor {} {
-        my initDefaults_MyFontProcessor
         next
-        my initFields_MyFontProcessor
     }
     
     

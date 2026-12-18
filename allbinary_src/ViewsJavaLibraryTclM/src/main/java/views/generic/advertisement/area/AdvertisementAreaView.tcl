@@ -11,79 +11,73 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.generic.advertisement.area
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::HttpStoreComponentView}
 
-package views::generic::advertisement::area::AdvertisementAreaView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'views::business::context::modules::storefront::HttpStoreComponentView','org::allbinary::data::tree::dom::DomNodeInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{advertisementAreaName} = undef;
+if {[info object isa class ::AdvertisementAreaView]} {
+    oo::define ::AdvertisementAreaView superclass ::HttpStoreComponentView
+} else {
+oo::class create ::AdvertisementAreaView {
+    superclass ::HttpStoreComponentView
+}
 }
 
+oo::define ::AdvertisementAreaView {
+    method initDefaults_AdvertisementAreaView {} {
+        my variable logUtil advertisementAreaName
+        set logUtil {}
+        set advertisementAreaName {}
+    }
+    method initFields_AdvertisementAreaView {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        return
+    }
+    
+    constructor {transformInfoInterface} {
+        my initDefaults_AdvertisementAreaView
+        next $transformInfoInterface
+        my initFields_AdvertisementAreaView
+        my jset advertisementAreaName [[my getPropertiesHashMap] get [[::AdvertisementAreaData::getInstance] jget NAME]]
+    }
+    
 
-sub new {
-    my ($class, $transformInfoInterface) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{advertisementAreaName} = $self->getPropertiesHashMap()->get('org::allbinary::business::advertisement::area::AdvertisementAreaData'->getInstance()->{NAME});
-    return $self;
-}
-
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
+    method toXmlNode {document} {
         try {
-            my $advertisementAreasEntityInterface = 'org::allbinary::data::tables::advertisement::areas::AdvertisementAreasEntityFactory'->getInstance();
-            my $advertisementAreaInterface = $advertisementAreasEntityInterface->get($self->getTransformInfoInterface()->getStoreName(), $self->{advertisementAreaName});
-            return undef;
-        } catch ($e) {
-            if ($views::generic::advertisement::area::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::generic::advertisement::area::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{XSLLOGGINGERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, "toXmlNode", $e);
+            set advertisementAreasEntityInterface [::AdvertisementAreasEntityFactory::getInstance]
+            set advertisementAreaInterface [$advertisementAreasEntityInterface get [[my getTransformInfoInterface] getStoreName] [my jget advertisementAreaName]]
+            return {}
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget XSLLOGGINGERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget FAILURE] [self] "toXmlNode" $e
             }
-            die $e;
+            ::error $e
         }
-}
+    }
+    
 
+    method addDomNodeInterfaces {} {
+        my addDomNodeInterface [self]
+    }
+    
 
-sub addDomNodeInterfaces {
-    my ($self) = @_;
-        $self->addDomNodeInterface($self);
-}
-
-
-# throws Exception
-sub view {
-    my ($self) = @_;
+    method view {} {
         try {
-            $self->addDomNodeInterfaces();
-            return $self->SUPER::view();
-        } catch ($e) {
-            if ($views::generic::advertisement::area::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::generic::advertisement::area::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "view()", $e);
+            my addDomNodeInterfaces
+            return [my [jsupermethod [self class] view]]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "view()" $e
             }
-            die $e;
+            ::error $e
         }
+    }
+}
+jregisterclass {views.generic.advertisement.area.AdvertisementAreaView} ::AdvertisementAreaView {::DomNodeInterface}
+
+namespace eval ::AdvertisementAreaView {
 }
 
-use java::lang::Object ();
-use org::allbinary::business::advertisement::area::AdvertisementAreaData ();
-use org::allbinary::business::advertisement::area::AdvertisementAreaInterface ();
-use org::allbinary::data::tables::advertisement::areas::AdvertisementAreasEntityFactory ();
-use org::allbinary::data::tables::advertisement::areas::AdvertisementAreasEntityInterface ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use views::business::context::modules::storefront::HttpStoreComponentView ();
-
-1;
 

@@ -11,32 +11,38 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.android.input.motion
 
-package org::allbinary::android::input::motion::GameInputMotionInfo;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{MAX_API} = undef;
-    $self->{MAX_POINTERS} = undef;
+if {[info object isa class ::GameInputMotionInfo]} {
+    oo::define ::GameInputMotionInfo superclass ::JObject
+} else {
+oo::class create ::GameInputMotionInfo {
+    superclass ::JObject
+}
 }
 
+oo::define ::GameInputMotionInfo {
+    method initDefaults_GameInputMotionInfo {} {
+        my variable MAX_API MAX_POINTERS
+        set MAX_API 0
+        set MAX_POINTERS 0
+    }
+    method initFields_GameInputMotionInfo {} {
+        
+        
+        return
+    }
+    
+    constructor {maxApi maxPointers} {
+        my initDefaults_GameInputMotionInfo
+        next
+        my jset MAX_API $maxApi
+        my jset MAX_POINTERS $maxPointers
+    }
+}
+jregisterclass {org.allbinary.android.input.motion.GameInputMotionInfo} ::GameInputMotionInfo
 
-sub new {
-    my ($class, $maxApi, $maxPointers) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{MAX_API} = $maxApi;
-        $self->{MAX_POINTERS} = $maxPointers;
-    return $self;
+namespace eval ::GameInputMotionInfo {
 }
 
-use java::lang::Object ();
-
-1;
 

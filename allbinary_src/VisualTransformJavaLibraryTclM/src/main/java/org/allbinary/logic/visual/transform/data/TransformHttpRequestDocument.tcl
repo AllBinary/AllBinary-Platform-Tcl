@@ -11,125 +11,160 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.data
 
-package org::allbinary::logic::visual::transform::data::TransformHttpRequestDocument;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::logic::visual::transform::data::TransformDocumentInterface';
-
-our $language = "en";
-our $local = "US";
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{baseNode} = undef;
-    $self->{document} = undef;
+if {[info object isa class ::TransformHttpRequestDocument]} {
+    oo::define ::TransformHttpRequestDocument superclass ::JObject
+} else {
+oo::class create ::TransformHttpRequestDocument {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new2(@arguments) if scalar(@arguments) == 2;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of TransformHttpRequestDocument takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new2 {
-    my ($class, $pageContext, $weblisketSession) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        try {
-            my $contentType = 'org::allbinary::logic::communication::http::AcceptableResponseGenerator'->getInstance()->get($pageContext->getRequest());
-            $self->{document} = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create();
-            my $contentTypeNode = $self->{document}->createElement($contentType);
-            my $languageTypeNode = $self->{document}->createElement($language);
-            my $localTypeNode = $self->{document}->createElement($local);
-            $self->{baseNode} = $localTypeNode;
-            $languageTypeNode->appendChild($localTypeNode);
-            $contentTypeNode->appendChild($languageTypeNode);
-            $self->{document}->appendChild($contentTypeNode);
-            if ($org::allbinary::logic::visual::transform::data::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::data::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->putF($self->log(), $self, $self->{commonStrings}->{CONSTRUCTOR});
+oo::define ::TransformHttpRequestDocument {
+    method initDefaults_TransformHttpRequestDocument {} {
+        my variable logUtil commonStrings baseNode document
+        set logUtil {}
+        set commonStrings {}
+        set baseNode {}
+        set document {}
+    }
+    method initFields_TransformHttpRequestDocument {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_TransformHttpRequestDocument
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 2} {
+                lassign $jctorArgs pageContext weblisketSession
+                lappend jctorCalls [list jctor_TransformHttpRequestDocument_1 {*}$jctorArgs]
+                next 
+                my initFields_TransformHttpRequestDocument
+                break
             }
-        } catch ($e) {
-            if ($org::allbinary::logic::visual::transform::data::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::data::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{CONSTRUCTOR}, $e);
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs searchRequest
+                lappend jctorCalls [list jctor_TransformHttpRequestDocument_2 {*}$jctorArgs]
+                next 
+                my initFields_TransformHttpRequestDocument
+                break
             }
-            die $e;
+            ::error "No matching TransformHttpRequestDocument constructor for [llength $jctorArgs] arguments"
         }
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $searchRequest) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_TransformHttpRequestDocument_1 {pageContext weblisketSession} {
         try {
-            my $contentType = $searchRequest->getContentType();
-            $self->{document} = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create();
-            my $contentTypeNode = $self->{document}->createElement($contentType);
-            my $languageTypeNode = $self->{document}->createElement($language);
-            my $localTypeNode = $self->{document}->createElement($local);
-            $self->{baseNode} = $localTypeNode;
-            $languageTypeNode->appendChild($localTypeNode);
-            $contentTypeNode->appendChild($languageTypeNode);
-            $self->{document}->appendChild($contentTypeNode);
-        } catch ($e) {
-            if ($org::allbinary::logic::visual::transform::data::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::data::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{CONSTRUCTOR}, $e);
+            set contentType [[::AcceptableResponseGenerator::getInstance] get [$pageContext getRequest]]
+            my jset document [::DomDocumentHelper::create]
+            set contentTypeNode [[my jget document] createElement $contentType]
+            set languageTypeNode [[my jget document] createElement [::TransformHttpRequestDocument::staticGet_language]]
+            set localTypeNode [[my jget document] createElement [::TransformHttpRequestDocument::staticGet_local]]
+            my jset baseNode $localTypeNode
+            $languageTypeNode appendChild $localTypeNode
+            $contentTypeNode appendChild $languageTypeNode
+            [my jget document] appendChild $contentTypeNode
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                [my jget logUtil] putF [my log] [self] [[my jget commonStrings] jget CONSTRUCTOR]
             }
-            die $e;
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget CONSTRUCTOR] $e
+            }
+            ::error $e
         }
-    return $self;
-}
+    }
+    
+    method jctor_TransformHttpRequestDocument_2 {searchRequest} {
+        try {
+            set contentType [$searchRequest getContentType]
+            my jset document [::DomDocumentHelper::create]
+            set contentTypeNode [[my jget document] createElement $contentType]
+            set languageTypeNode [[my jget document] createElement [::TransformHttpRequestDocument::staticGet_language]]
+            set localTypeNode [[my jget document] createElement [::TransformHttpRequestDocument::staticGet_local]]
+            my jset baseNode $localTypeNode
+            $languageTypeNode appendChild $localTypeNode
+            $contentTypeNode appendChild $languageTypeNode
+            [my jget document] appendChild $contentTypeNode
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget CONSTRUCTOR] $e
+            }
+            ::error $e
+        }
+    }
+    
 
+    method getBaseNode {} {
+        return [my jget baseNode]
+    }
+    
 
-sub getBaseNode {
-    my ($self) = @_;
-        return $self->{baseNode};
-}
+    method getDoc {} {
+        return [my jget document]
+    }
+    
 
-
-sub getDoc {
-    my ($self) = @_;
-        return $self->{document};
-}
-
-
-# throws Exception
-sub log {
-    my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        if (defined($self->{baseNode})) {
-            $stringBuffer->append("BaseNode: ");
-            $stringBuffer->append($self->{baseNode}->getNodeName());
+    method log {} {
+        my variable baseNode
+        set stringBuffer [::StringMaker new]
+        if {[expr {$baseNode ne {}}]} {
+            $stringBuffer append "BaseNode: "
+            $stringBuffer append [$baseNode getNodeName]
         } else {
-            $stringBuffer->append("Log-Error: BaseNode is Null");
+            $stringBuffer append "Log-Error: BaseNode is Null"
         }
-        $stringBuffer->append("\nDocument: ");
-        $stringBuffer->append('org::allbinary::data::tree::dom::document::XmlDocumentHelper'->toString($self->{document}));
-        return $stringBuffer->toString();
+        $stringBuffer append "\nDocument: "
+        $stringBuffer append [::XmlDocumentHelper::toString1 [my jget document]]
+        return [jstr $stringBuffer]
+    }
+}
+jregisterclass {org.allbinary.logic.visual.transform.data.TransformHttpRequestDocument} ::TransformHttpRequestDocument {::TransformDocumentInterface}
+
+namespace eval ::TransformHttpRequestDocument {
+    variable languageValue {}
+    variable languageSet 0
+    proc staticGet_language {} {
+        variable languageValue
+        variable languageSet
+        if {!$languageSet} {
+            set languageSet 1
+            set languageValue "en"
+        }
+        return $languageValue
+    }
+    proc staticSet_language {value} {
+        variable languageValue
+        variable languageSet
+        set languageSet 1
+        set languageValue $value
+    }
+    variable localValue {}
+    variable localSet 0
+    proc staticGet_local {} {
+        variable localValue
+        variable localSet
+        if {!$localSet} {
+            set localSet 1
+            set localValue "US"
+        }
+        return $localValue
+    }
+    proc staticSet_local {value} {
+        variable localValue
+        variable localSet
+        set localSet 1
+        set localValue $value
+    }
 }
 
-use java::lang::Object ();
-# use javax::servlet::http::HttpServletRequest ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
-use org::allbinary::data::tree::dom::document::XmlDocumentHelper ();
-use org::allbinary::logic::communication::http::AcceptableResponseGenerator ();
-use org::allbinary::logic::communication::http::request::session::WeblisketSession ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::control::search::SearchRequest ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonStrings ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::logic::visual::transform::data::TransformDocumentInterface ();
-
-1;
 

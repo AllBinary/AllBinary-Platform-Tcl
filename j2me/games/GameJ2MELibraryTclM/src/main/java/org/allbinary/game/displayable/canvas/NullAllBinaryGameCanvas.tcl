@@ -29,9 +29,7 @@ oo::define ::NullAllBinaryGameCanvas {
     }
 
     constructor {} {
-        my initDefaults_NullAllBinaryGameCanvas
         next
-        my initFields_NullAllBinaryGameCanvas
     }
     
 

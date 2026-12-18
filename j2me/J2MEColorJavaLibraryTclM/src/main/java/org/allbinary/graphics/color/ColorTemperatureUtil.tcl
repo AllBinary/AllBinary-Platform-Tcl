@@ -23,7 +23,8 @@ oo::class create ::ColorTemperatureUtil {
 
 oo::define ::ColorTemperatureUtil {
     method initDefaults_ColorTemperatureUtil {} {
-        my jset basicColorFactory {}
+        my variable basicColorFactory
+        set basicColorFactory {}
     }
     method initFields_ColorTemperatureUtil {} {
         my jset basicColorFactory [::BasicColorFactory::getInstance]
@@ -39,21 +40,22 @@ oo::define ::ColorTemperatureUtil {
     
 
     method getBasicColor {thirdTemp} {
-        set basicColor [[my jget basicColorFactory] jget RED]
+        my variable basicColorFactory
+        set basicColor [$basicColorFactory jget RED]
         if {[expr {$thirdTemp > 3700}]} {
-            set basicColor [[my jget basicColorFactory] jget PURPLE]
+            set basicColor [$basicColorFactory jget PURPLE]
         } elseif {[expr {$thirdTemp > 3200}]} {
-            set basicColor [[my jget basicColorFactory] jget BLUE]
+            set basicColor [$basicColorFactory jget BLUE]
         } elseif {[expr {$thirdTemp > 2700}]} {
-            set basicColor [[my jget basicColorFactory] jget PUCE]
+            set basicColor [$basicColorFactory jget PUCE]
         } elseif {[expr {$thirdTemp > 2200}]} {
-            set basicColor [[my jget basicColorFactory] jget WHITE]
+            set basicColor [$basicColorFactory jget WHITE]
         } elseif {[expr {$thirdTemp > 1700}]} {
-            set basicColor [[my jget basicColorFactory] jget GREEN]
+            set basicColor [$basicColorFactory jget GREEN]
         } elseif {[expr {$thirdTemp > 1200}]} {
-            set basicColor [[my jget basicColorFactory] jget YELLOW]
+            set basicColor [$basicColorFactory jget YELLOW]
         } elseif {[expr {$thirdTemp > 700}]} {
-            set basicColor [[my jget basicColorFactory] jget ORANGE]
+            set basicColor [$basicColorFactory jget ORANGE]
         }
         return $basicColor
     }

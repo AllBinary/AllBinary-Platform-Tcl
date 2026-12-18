@@ -11,150 +11,137 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.robot.osgi
 
-package org::allbinary::input::automation::robot::osgi::InputAutomationRobotBundleActivator;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::osgi::framework::BundleActivator';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{inputRobotInterface} = undef;
-    $self->{serviceFactory} = undef;
+if {[info object isa class ::InputAutomationRobotBundleActivator]} {
+    oo::define ::InputAutomationRobotBundleActivator superclass ::JObject
+} else {
+oo::class create ::InputAutomationRobotBundleActivator {
+    superclass ::JObject
+}
 }
 
+oo::define ::InputAutomationRobotBundleActivator {
+    method initDefaults_InputAutomationRobotBundleActivator {} {
+        my variable logUtil commonStrings inputRobotInterface serviceFactory
+        set logUtil {}
+        set commonStrings {}
+        set inputRobotInterface {}
+        set serviceFactory {}
+    }
+    method initFields_InputAutomationRobotBundleActivator {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_InputAutomationRobotBundleActivator
+        next
+        my initFields_InputAutomationRobotBundleActivator
+        my init
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->init();
-    return $self;
-}
+    method init {} {
+        ::error [jexception RuntimeException {}]
+    }
+    
 
+    method registerAsService {bundleContext} {
+        ::OSGIActivatorUtil::registerAsService $bundleContext [my getServiceFactory] [{::InputAutomationRobotServiceInterface} getName]
+    }
+    
 
-# throws Exception
-sub init {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-sub registerAsService {
-    my ($self, $bundleContext) = @_;
-        'org::allbinary::osgi::OSGIActivatorUtil'->registerAsService($bundleContext, $self->getServiceFactory(), 'bundle::input::automation::robot::InputAutomationRobotServiceInterface'->getName());
-}
-
-
-# throws Exception
-sub getInputAutomationRobotChangeListener {
-    my ($self, $context) = @_;
-        my $serviceReference = $context->getServiceReference('bundle::input::automation::robot::InputAutomationRobotChangeListener'->getName());
-        if (defined($serviceReference)) {
-            my $inputAutomationRobotChangeListener = $context->getService($serviceReference);
-            if (!defined($inputAutomationRobotChangeListener)) {
-                die ("No Service For ServiceReference");
+    method getInputAutomationRobotChangeListener {context} {
+        set serviceReference [$context getServiceReference [{::InputAutomationRobotChangeListener} getName]]
+        if {[expr {$serviceReference ne {}}]} {
+            set inputAutomationRobotChangeListener [$context getService $serviceReference]
+            if {[expr {$inputAutomationRobotChangeListener eq {}}]} {
+                ::error [jexception Exception "No Service For ServiceReference"]
             }
-            return $inputAutomationRobotChangeListener;
+            return $inputAutomationRobotChangeListener
         } else {
-            $self->{logUtil}->putF("No ServiceReference: " . 'bundle::input::automation::robot::InputAutomationRobotChangeListener'->getName(), $self, "getInputAutomationRobotChangeListener");
-            return undef;
+            [my jget logUtil] putF [string cat "No ServiceReference: " [{::InputAutomationRobotChangeListener} getName]] [self] "getInputAutomationRobotChangeListener"
+            return {}
         }
-}
+    }
+    
 
-
-sub addRobots {
-    my ($self, $context) = @_;
+    method addRobots {context} {
+        my variable logUtil commonStrings
         try {
-            $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "addRobots");
-            my $inputAutomationRobotChangeListener = $self->getInputAutomationRobotChangeListener($context);
-            if (defined($inputAutomationRobotChangeListener)) {
-                for (my $index = 0; $index < scalar(@{$self->getInputRobotInterface()}); $index++) {
-                    my $inputAutomationRobotChangeEvent = 'org::allbinary::input::automation::robot::osgi::InputAutomationRobotUtil'->getChangeEvent($self->getInputRobotInterface()->[$index]);
-                    $inputAutomationRobotChangeListener->onAdd($inputAutomationRobotChangeEvent);
+            $logUtil putF [$commonStrings jget START] [self] "addRobots"
+            set inputAutomationRobotChangeListener [my getInputAutomationRobotChangeListener $context]
+            if {[expr {$inputAutomationRobotChangeListener ne {}}]} {
+                for {set index 0} {[expr {$index < [[my getInputRobotInterface] length]}]} {jpostincr index 1} {
+                    set inputAutomationRobotChangeEvent [::InputAutomationRobotUtil::getChangeEvent [[my getInputRobotInterface] get $index]]
+                    $inputAutomationRobotChangeListener onAdd $inputAutomationRobotChangeEvent
                 }
             }
-        } catch ($e) {
-            $self->{logUtil}->putF($self->{commonStrings}->{EXCEPTION}, $self, "addModules");
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil putF [$commonStrings jget EXCEPTION] [self] "addModules"
         }
-}
+    }
+    
 
-
-sub removeRobots {
-    my ($self, $context) = @_;
+    method removeRobots {context} {
+        my variable logUtil commonStrings
         try {
-            $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "removeRobots");
-            my $inputAutomationRobotChangeListener = $self->getInputAutomationRobotChangeListener($context);
-            if (defined($inputAutomationRobotChangeListener)) {
-                for (my $index = 0; $index < scalar(@{$self->getInputRobotInterface()}); $index++) {
-                    my $inputAutomationRobotChangeEvent = 'org::allbinary::input::automation::robot::osgi::InputAutomationRobotUtil'->getChangeEvent($self->getInputRobotInterface()->[$index]);
-                    $inputAutomationRobotChangeListener->onRemove($inputAutomationRobotChangeEvent);
+            $logUtil putF [$commonStrings jget START] [self] "removeRobots"
+            set inputAutomationRobotChangeListener [my getInputAutomationRobotChangeListener $context]
+            if {[expr {$inputAutomationRobotChangeListener ne {}}]} {
+                for {set index 0} {[expr {$index < [[my getInputRobotInterface] length]}]} {jpostincr index 1} {
+                    set inputAutomationRobotChangeEvent [::InputAutomationRobotUtil::getChangeEvent [[my getInputRobotInterface] get $index]]
+                    $inputAutomationRobotChangeListener onRemove $inputAutomationRobotChangeEvent
                 }
             }
-        } catch ($e) {
-            $self->{logUtil}->putF($self->{commonStrings}->{EXCEPTION}, $self, "removeRobots");
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil putF [$commonStrings jget EXCEPTION] [self] "removeRobots"
         }
+    }
+    
+
+    method start {context} {
+        my variable commonStrings
+        [my jget logUtil] putF [$commonStrings jget START] [self] [$commonStrings jget START]
+        my addRobots $context
+        my registerAsService $context
+    }
+    
+
+    method stop {context} {
+        [my jget logUtil] putF "Stop" [self] [[my jget commonStrings] jget START]
+        my removeRobots $context
+    }
+    
+
+    method getServiceFactory {} {
+        return [my jget serviceFactory]
+    }
+    
+
+    method setServiceFactory {serviceObject} {
+        my jset serviceFactory $serviceObject
+    }
+    
+
+    method getInputRobotInterface {} {
+        return [my jget inputRobotInterface]
+    }
+    
+
+    method setInputRobotInterface {inputRobotInterface} {
+        my jset inputRobotInterface $inputRobotInterface
+    }
+}
+jregisterclass {org.allbinary.input.automation.robot.osgi.InputAutomationRobotBundleActivator} ::InputAutomationRobotBundleActivator {::BundleActivator}
+
+namespace eval ::InputAutomationRobotBundleActivator {
 }
 
-
-# throws Exception
-sub start {
-    my ($self, $context) = @_;
-        $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{START});
-        $self->addRobots($context);
-        $self->registerAsService($context);
-}
-
-
-# throws Exception
-sub stop {
-    my ($self, $context) = @_;
-        $self->{logUtil}->putF("Stop", $self, $self->{commonStrings}->{START});
-        $self->removeRobots($context);
-}
-
-
-sub getServiceFactory {
-    my ($self) = @_;
-        return $self->{serviceFactory};
-}
-
-
-sub setServiceFactory {
-    my ($self, $serviceObject) = @_;
-        $self->{serviceFactory} = $serviceObject;
-}
-
-
-sub getInputRobotInterface {
-    my ($self) = @_;
-        return $self->{inputRobotInterface};
-}
-
-
-sub setInputRobotInterface {
-    my ($self, $inputRobotInterface) = @_;
-        $self->{inputRobotInterface} = $inputRobotInterface;
-}
-
-use java::lang::Object ();
-use org::osgi::framework::BundleActivator ();
-use org::osgi::framework::BundleContext ();
-use org::osgi::framework::ServiceFactory ();
-use org::osgi::framework::ServiceReference ();
-use bundle::input::automation::robot::InputAutomationRobotChangeListener ();
-use bundle::input::automation::robot::InputAutomationRobotServiceInterface ();
-use org::allbinary::input::automation::robot::InputRobotInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::osgi::OSGIActivatorUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::input::automation::robot::osgi::InputAutomationRobotUtil ();
-
-1;
 

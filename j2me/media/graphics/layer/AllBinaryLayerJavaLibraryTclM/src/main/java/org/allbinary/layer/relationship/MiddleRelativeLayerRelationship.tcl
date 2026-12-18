@@ -30,9 +30,7 @@ oo::define ::MiddleRelativeLayerRelationship {
     }
     
     constructor {layer} {
-        my initDefaults_MiddleRelativeLayerRelationship
         next $layer [[::PointFactory::getInstance] createXY [$layer getHalfWidth] [$layer getHalfHeight]] [[::BasicArrayListUtil::getInstance] getImmutableInstance]
-        my initFields_MiddleRelativeLayerRelationship
     }
 }
 jregisterclass {org.allbinary.layer.relationship.MiddleRelativeLayerRelationship} ::MiddleRelativeLayerRelationship

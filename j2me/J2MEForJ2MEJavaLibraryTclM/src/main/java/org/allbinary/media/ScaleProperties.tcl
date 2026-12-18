@@ -23,11 +23,12 @@ oo::class create ::ScaleProperties {
 
 oo::define ::ScaleProperties {
     method initDefaults_ScaleProperties {} {
-        my jset scaleX 0.0
-        my jset scaleY 0.0
-        my jset scaleWidth 0
-        my jset scaleHeight 0
-        my jset shouldScale false
+        my variable scaleX scaleY scaleWidth scaleHeight shouldScale
+        set scaleX 0.0
+        set scaleY 0.0
+        set scaleWidth 0
+        set scaleHeight 0
+        set shouldScale false
     }
     method initFields_ScaleProperties {} {
         my jset scaleX 1.0

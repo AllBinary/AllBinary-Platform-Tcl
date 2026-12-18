@@ -11,38 +11,40 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.dhtml.html
 
-package org::allbinary::logic::visual::dhtml::html::HtmlTag;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{otherAttributes} = undef;
+if {[info object isa class ::HtmlTag]} {
+    oo::define ::HtmlTag superclass ::JObject
+} else {
+oo::class create ::HtmlTag {
+    superclass ::JObject
+}
 }
 
+oo::define ::HtmlTag {
+    method initDefaults_HtmlTag {} {
+        my variable otherAttributes
+        set otherAttributes {}
+    }
+    method initFields_HtmlTag {} {
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_HtmlTag
+        next
+        my jset otherAttributes [[::StdUtil::getInstance] createHashMap]
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{otherAttributes} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-    return $self;
+    method addAttribute {key value} {
+        [my jget otherAttributes] put $key $value
+    }
+}
+jregisterclass {org.allbinary.logic.visual.dhtml.html.HtmlTag} ::HtmlTag
+
+namespace eval ::HtmlTag {
 }
 
-
-sub addAttribute {
-    my ($self, $key, $value) = @_;
-        $self->{otherAttributes}->put($key, $value);
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::logic::StdUtil ();
-
-1;
 

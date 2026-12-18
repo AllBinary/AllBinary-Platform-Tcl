@@ -11,359 +11,346 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.address
 
-package org::allbinary::business::user::address::StreetAddress;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{id} = undef;
-    $self->{name} = undef;
-    $self->{street} = undef;
-    $self->{city} = undef;
-    $self->{state} = undef;
-    $self->{code} = undef;
-    $self->{country} = undef;
-    $self->{isDefault} = 0;
+if {[info object isa class ::StreetAddress]} {
+    oo::define ::StreetAddress superclass ::JObject
+} else {
+oo::class create ::StreetAddress {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new0(@arguments) if scalar(@arguments) == 0;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new6(@arguments) if scalar(@arguments) == 6;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of StreetAddress takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new0 {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $node) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        my $nameNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($org::allbinary::business::user::address::StreetAddressData::NAME, $node->getChildNodes());
-        $self->{name} = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($nameNode);
-        my $streetNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($org::allbinary::business::user::address::StreetAddressData::STREET, $node->getChildNodes());
-        $self->{street} = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($streetNode);
-        my $cityNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($org::allbinary::business::user::address::StreetAddressData::CITY, $node->getChildNodes());
-        $self->{city} = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($cityNode);
-        my $stateNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($org::allbinary::business::user::address::StreetAddressData::STATE, $node->getChildNodes());
-        $self->{state} = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($stateNode);
-        my $codeNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($org::allbinary::business::user::address::StreetAddressData::CODE, $node->getChildNodes());
-        $self->{code} = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($codeNode);
-        my $countryNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($org::allbinary::business::user::address::StreetAddressData::COUNTRY, $node->getChildNodes());
-        $self->{country} = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($countryNode);
-        $self->log();
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $streetAddress) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{id} = $streetAddress->getId();
-        $self->{name} = $streetAddress->getName();
-        $self->{street} = $streetAddress->getStreet();
-        $self->{city} = $streetAddress->getCity();
-        $self->{state} = $streetAddress->getState();
-        $self->{code} = $streetAddress->getCode();
-        $self->{country} = $streetAddress->getCountry();
-        $self->{isDefault} = $streetAddress->isDefault();
-        $self->log();
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $request) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->setId($request->getParameter($org::allbinary::business::user::address::StreetAddressData::ID));
-        $self->setName($request->getParameter($org::allbinary::business::user::address::StreetAddressData::NAME));
-        $self->setStreet($request->getParameter($org::allbinary::business::user::address::StreetAddressData::STREET));
-        $self->setCity($request->getParameter($org::allbinary::business::user::address::StreetAddressData::CITY));
-        $self->setState($request->getParameter($org::allbinary::business::user::address::StreetAddressData::STATE));
-        $self->setCode($request->getParameter($org::allbinary::business::user::address::StreetAddressData::CODE));
-        $self->setCountry($request->getParameter($org::allbinary::business::user::address::StreetAddressData::COUNTRY));
-        $self->log();
-    return $self;
-}
-
-
-sub _new6 {
-    my ($class, $name, $street, $city, $state, $code, $country) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{name} = $name;
-        $self->{street} = $street;
-        $self->{city} = $city;
-        $self->{state} = $state;
-        $self->{code} = $code;
-        $self->{country} = $country;
-        $self->log();
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $address) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{id} = $address->get($org::allbinary::business::user::address::StreetAddressData::ID);
-        $self->{name} = $address->get($org::allbinary::business::user::address::StreetAddressData::NAME);
-        $self->{street} = $address->get($org::allbinary::business::user::address::StreetAddressData::STREET);
-        $self->{city} = $address->get($org::allbinary::business::user::address::StreetAddressData::CITY);
-        $self->{state} = $address->get($org::allbinary::business::user::address::StreetAddressData::STATE);
-        $self->{code} = $address->get($org::allbinary::business::user::address::StreetAddressData::CODE);
-        $self->{country} = $address->get($org::allbinary::business::user::address::StreetAddressData::COUNTRY);
-        my $def = $address->get($org::allbinary::business::user::address::StreetAddressData::DEFAULT);
-        if (defined($def) && ($def cmp $org::allbinary::business::user::address::StreetAddressData::DEFAULT) == 0) {
-            $self->{isDefault} = 1;
-        } else {
-            $self->{isDefault} = 0;
-        }
-        $self->log();
-    return $self;
-}
-
-
-sub log {
-    my ($self) = @_;
-        if ($org::allbinary::business::user::address::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::user::address::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-            $self->{logUtil}->putF("Created Address: \n" . $self->toHashMap(), $self, "log");
-        }
-}
-
-
-sub setId {
-    my ($self, $id) = @_;
-        $self->{id} = $id;
-}
-
-
-sub setName {
-    my ($self, $name) = @_;
-        $self->{name} = $name;
-}
-
-
-sub setStreet {
-    my ($self, $value) = @_;
-        $self->{street} = $value;
-}
-
-
-sub setCity {
-    my ($self, $value) = @_;
-        $self->{city} = $value;
-}
-
-
-sub setState {
-    my ($self, $value) = @_;
-        $self->{state} = $value;
-}
-
-
-sub setCode {
-    my ($self, $value) = @_;
-        $self->{code} = $value;
-}
-
-
-sub setCountry {
-    my ($self, $value) = @_;
-        $self->{country} = $value;
-}
-
-
-sub getName {
-    my ($self) = @_;
-        return $self->{name};
-}
-
-
-sub getStreet {
-    my ($self) = @_;
-        return $self->{street};
-}
-
-
-sub getCity {
-    my ($self) = @_;
-        return $self->{city};
-}
-
-
-sub getState {
-    my ($self) = @_;
-        return $self->{state};
-}
-
-
-sub getCode {
-    my ($self) = @_;
-        return $self->{code};
-}
-
-
-sub getCountry {
-    my ($self) = @_;
-        return $self->{country};
-}
-
-
-sub getId {
-    my ($self) = @_;
-        return $self->{id};
-}
-
-
-sub isDefault {
-    my ($self) = @_;
-        return $self->{isDefault};
-}
-
-
-sub isEmpty {
-    my ($self) = @_;
-        my $EMPTY_STRING = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-        if (!defined($self->getName()) && $self->getName()->compareTo($EMPTY_STRING) == 0 && !defined($self->getStreet()) && $self->getStreet()->compareTo($EMPTY_STRING) == 0 && !defined($self->getCity()) && $self->getCity()->compareTo($EMPTY_STRING) == 0 && !defined($self->getState()) && $self->getState()->compareTo($EMPTY_STRING) == 0 && !defined($self->getCode()) && $self->getCode()->compareTo($EMPTY_STRING) == 0 && !defined($self->getCountry()) && $self->getCountry()->compareTo($EMPTY_STRING) == 0) {
-            return 1;
-        }
-        return 0;
-}
-
-
-sub isValid {
-    my ($self) = @_;
-        my $EMPTY_STRING = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-        if (!defined($self->getName()) || $self->getName()->compareTo($EMPTY_STRING) == 0 || !defined($self->getStreet()) || $self->getStreet()->compareTo($EMPTY_STRING) == 0 || !defined($self->getCity()) || $self->getCity()->compareTo($EMPTY_STRING) == 0 || !defined($self->getState()) || $self->getState()->compareTo($EMPTY_STRING) == 0 || !defined($self->getCode()) || $self->getCode()->compareTo($EMPTY_STRING) == 0 || !defined($self->getCountry()) || $self->getCountry()->compareTo($EMPTY_STRING) == 0) {
-            return 0;
-        }
-        return 1;
-}
-
-
-sub validationInfo {
-    my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append("Address Failed To Validate - All fields must contain data.<br></br>");
-        my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
-        if (!$stringValidationUtil->isValidRequired($self->getName(), $org::allbinary::business::user::address::StreetAddressData::MIN, $org::allbinary::business::user::address::StreetAddressData::MAX)) {
-            $stringBuffer->append("Please enter a valid name");
-            $stringBuffer->append("<br></br>");
-        }
-        if (!$stringValidationUtil->isValidRequired($self->getStreet(), $org::allbinary::business::user::address::StreetAddressData::MIN, $org::allbinary::business::user::address::StreetAddressData::MAX)) {
-            $stringBuffer->append("Please enter a valid street");
-            $stringBuffer->append("<br></br>");
-        }
-        if (!$stringValidationUtil->isValidRequired($self->getCity(), $org::allbinary::business::user::address::StreetAddressData::MIN, $org::allbinary::business::user::address::StreetAddressData::MAX)) {
-            $stringBuffer->append("Please enter a valid city");
-            $stringBuffer->append("<br></br>");
-        }
-        if (!$stringValidationUtil->isValidRequired($self->getState(), $org::allbinary::business::user::address::StreetAddressData::MIN, $org::allbinary::business::user::address::StreetAddressData::MAX)) {
-            $stringBuffer->append("Please enter a valid state");
-            $stringBuffer->append("<br></br>");
-        }
-        if (!$stringValidationUtil->isValidRequired($self->getCode(), $org::allbinary::business::user::address::StreetAddressData::MIN, $org::allbinary::business::user::address::StreetAddressData::MAX)) {
-            $stringBuffer->append("Please enter a valid zipcode");
-            $stringBuffer->append("<br></br>");
-        }
-        if (!$stringValidationUtil->isValidRequired($self->getCountry(), $org::allbinary::business::user::address::StreetAddressData::MIN, $org::allbinary::business::user::address::StreetAddressData::MAX)) {
-            $stringBuffer->append("Please enter a valid country");
-            $stringBuffer->append("<br></br>");
-        }
-        return $stringBuffer->toString();
-}
-
-
-sub toValidationInfoDoc {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub toValidationInfoNode {
-    my ($self, $document) = @_;
-        try {
-            my $node = $document->createElement($org::allbinary::business::user::address::StreetAddressData::FORM);
-            $node->appendChild($self->toXmlNode($document));
-            return $node;
-        } catch ($e) {
-            if ($org::allbinary::business::user::address::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::user::address::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGINGERROR})) {
-                my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-                $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, "toValidationInfoNode", $e);
+oo::define ::StreetAddress {
+    method initDefaults_StreetAddress {} {
+        my variable logUtil id name street city state code country isDefault
+        set logUtil {}
+        set id {}
+        set name {}
+        set street {}
+        set city {}
+        set state {}
+        set code {}
+        set country {}
+        set isDefault false
+    }
+    method initFields_StreetAddress {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        
+        
+        
+        
+        
+        my jset isDefault false
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_StreetAddress
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 0} {
+                lappend jctorCalls [list jctor_StreetAddress_1 {*}$jctorArgs]
+                next 
+                my initFields_StreetAddress
+                break
             }
-            return undef;
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {Node}]} {
+                lassign $jctorArgs node
+                lappend jctorCalls [list jctor_StreetAddress_2 {*}$jctorArgs]
+                next 
+                my initFields_StreetAddress
+                break
+            }
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {StreetAddress}]} {
+                lassign $jctorArgs streetAddress
+                lappend jctorCalls [list jctor_StreetAddress_3 {*}$jctorArgs]
+                next 
+                my initFields_StreetAddress
+                break
+            }
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {HttpServletRequest}]} {
+                lassign $jctorArgs request
+                lappend jctorCalls [list jctor_StreetAddress_4 {*}$jctorArgs]
+                next 
+                my initFields_StreetAddress
+                break
+            }
+            if {[llength $jctorArgs] == 6} {
+                lassign $jctorArgs name street city state code country
+                lappend jctorCalls [list jctor_StreetAddress_5 {*}$jctorArgs]
+                next 
+                my initFields_StreetAddress
+                break
+            }
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {HashMap}]} {
+                lassign $jctorArgs address
+                lappend jctorCalls [list jctor_StreetAddress_6 {*}$jctorArgs]
+                next 
+                my initFields_StreetAddress
+                break
+            }
+            ::error "No matching StreetAddress constructor for [llength $jctorArgs] arguments"
         }
-}
-
-
-sub toHashMap {
-    my ($self) = @_;
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $hashMap->put($org::allbinary::business::user::address::StreetAddressData::ID, $self->{id});
-        $hashMap->put($org::allbinary::business::user::address::StreetAddressData::NAME, $self->{name});
-        $hashMap->put($org::allbinary::business::user::address::StreetAddressData::STREET, $self->{street});
-        $hashMap->put($org::allbinary::business::user::address::StreetAddressData::CITY, $self->{city});
-        $hashMap->put($org::allbinary::business::user::address::StreetAddressData::STATE, $self->{state});
-        $hashMap->put($org::allbinary::business::user::address::StreetAddressData::CODE, $self->{code});
-        $hashMap->put($org::allbinary::business::user::address::StreetAddressData::COUNTRY, $self->{country});
-        return $hashMap;
-}
-
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
-        my $hashMap = $self->toHashMap();
-        my $keySet = $hashMap->keySet();
-        my $keyArray = $keySet->toArray();
-        my $size = scalar(@{$keyArray});
-        my $node = $document->createElement($org::allbinary::business::user::address::StreetAddressData::ADDRESS);
-        for (my $i = 0; $i < $size; $i++) {
-            my $name = $keyArray->[$i];
-            my $value = $stringUtil->getNonNull($hashMap->get($name));
-            $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $name, $value));
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_StreetAddress_1 {} {
+    }
+    
+    method jctor_StreetAddress_2 {node} {
+        set nameNode [::DomSearchHelper::getNode [::StreetAddressData::staticGet_NAME] [$node getChildNodes]]
+        my jset name [::DomNodeHelper::getTextNodeValue $nameNode]
+        set streetNode [::DomSearchHelper::getNode [::StreetAddressData::staticGet_STREET] [$node getChildNodes]]
+        my jset street [::DomNodeHelper::getTextNodeValue $streetNode]
+        set cityNode [::DomSearchHelper::getNode [::StreetAddressData::staticGet_CITY] [$node getChildNodes]]
+        my jset city [::DomNodeHelper::getTextNodeValue $cityNode]
+        set stateNode [::DomSearchHelper::getNode [::StreetAddressData::staticGet_STATE] [$node getChildNodes]]
+        my jset state [::DomNodeHelper::getTextNodeValue $stateNode]
+        set codeNode [::DomSearchHelper::getNode [::StreetAddressData::staticGet_CODE] [$node getChildNodes]]
+        my jset code [::DomNodeHelper::getTextNodeValue $codeNode]
+        set countryNode [::DomSearchHelper::getNode [::StreetAddressData::staticGet_COUNTRY] [$node getChildNodes]]
+        my jset country [::DomNodeHelper::getTextNodeValue $countryNode]
+        my log
+    }
+    
+    method jctor_StreetAddress_3 {streetAddress} {
+        my jset id [$streetAddress getId]
+        my jset name [$streetAddress getName]
+        my jset street [$streetAddress getStreet]
+        my jset city [$streetAddress getCity]
+        my jset state [$streetAddress getState]
+        my jset code [$streetAddress getCode]
+        my jset country [$streetAddress getCountry]
+        my jset isDefault [$streetAddress isDefault]
+        my log
+    }
+    
+    method jctor_StreetAddress_4 {request} {
+        my setId [$request getParameter [::StreetAddressData::staticGet_ID]]
+        my setName [$request getParameter [::StreetAddressData::staticGet_NAME]]
+        my setStreet [$request getParameter [::StreetAddressData::staticGet_STREET]]
+        my setCity [$request getParameter [::StreetAddressData::staticGet_CITY]]
+        my setState [$request getParameter [::StreetAddressData::staticGet_STATE]]
+        my setCode [$request getParameter [::StreetAddressData::staticGet_CODE]]
+        my setCountry [$request getParameter [::StreetAddressData::staticGet_COUNTRY]]
+        my log
+    }
+    
+    method jctor_StreetAddress_5 {name street city state code country} {
+        my jset name $name
+        my jset street $street
+        my jset city $city
+        my jset state $state
+        my jset code $code
+        my jset country $country
+        my log
+    }
+    
+    method jctor_StreetAddress_6 {address} {
+        my jset id [$address get [::StreetAddressData::staticGet_ID]]
+        my jset name [$address get [::StreetAddressData::staticGet_NAME]]
+        my jset street [$address get [::StreetAddressData::staticGet_STREET]]
+        my jset city [$address get [::StreetAddressData::staticGet_CITY]]
+        my jset state [$address get [::StreetAddressData::staticGet_STATE]]
+        my jset code [$address get [::StreetAddressData::staticGet_CODE]]
+        my jset country [$address get [::StreetAddressData::staticGet_COUNTRY]]
+        set def [$address get [::StreetAddressData::staticGet_DEFAULT]]
+        if {[expr {[expr {$def ne {}}] && [expr {[jcompareto $def [::StreetAddressData::staticGet_DEFAULT]] == 0}]}]} {
+            my jset isDefault true
+        } else {
+            my jset isDefault false
         }
-        return $node;
+        my log
+    }
+    
+
+    method log {} {
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+            [my jget logUtil] putF [string cat "Created Address: \n" [jstr [my toHashMap]]] [self] "log"
+        }
+    }
+    
+
+    method setId {id} {
+        my jset id $id
+    }
+    
+
+    method setName {name} {
+        my jset name $name
+    }
+    
+
+    method setStreet {value} {
+        my jset street $value
+    }
+    
+
+    method setCity {value} {
+        my jset city $value
+    }
+    
+
+    method setState {value} {
+        my jset state $value
+    }
+    
+
+    method setCode {value} {
+        my jset code $value
+    }
+    
+
+    method setCountry {value} {
+        my jset country $value
+    }
+    
+
+    method getName {} {
+        return [my jget name]
+    }
+    
+
+    method getStreet {} {
+        return [my jget street]
+    }
+    
+
+    method getCity {} {
+        return [my jget city]
+    }
+    
+
+    method getState {} {
+        return [my jget state]
+    }
+    
+
+    method getCode {} {
+        return [my jget code]
+    }
+    
+
+    method getCountry {} {
+        return [my jget country]
+    }
+    
+
+    method getId {} {
+        return [my jget id]
+    }
+    
+
+    method isDefault {} {
+        return [my jget isDefault]
+    }
+    
+
+    method isEmpty {} {
+        set EMPTY_STRING [[::StringUtil::getInstance] jget EMPTY_STRING]
+        if {[expr {[expr {[expr {[expr {[expr {[expr {[expr {[expr {[expr {[expr {[expr {[expr {[my getName] eq {}}] && [expr {[jcompareto [my getName] $EMPTY_STRING] == 0}]}] && [expr {[my getStreet] eq {}}]}] && [expr {[jcompareto [my getStreet] $EMPTY_STRING] == 0}]}] && [expr {[my getCity] eq {}}]}] && [expr {[jcompareto [my getCity] $EMPTY_STRING] == 0}]}] && [expr {[my getState] eq {}}]}] && [expr {[jcompareto [my getState] $EMPTY_STRING] == 0}]}] && [expr {[my getCode] eq {}}]}] && [expr {[jcompareto [my getCode] $EMPTY_STRING] == 0}]}] && [expr {[my getCountry] eq {}}]}] && [expr {[jcompareto [my getCountry] $EMPTY_STRING] == 0}]}]} {
+            return true
+        }
+        return false
+    }
+    
+
+    method isValid {} {
+        set EMPTY_STRING [[::StringUtil::getInstance] jget EMPTY_STRING]
+        if {[expr {[expr {[expr {[expr {[expr {[expr {[expr {[expr {[expr {[expr {[expr {[expr {[my getName] eq {}}] || [expr {[jcompareto [my getName] $EMPTY_STRING] == 0}]}] || [expr {[my getStreet] eq {}}]}] || [expr {[jcompareto [my getStreet] $EMPTY_STRING] == 0}]}] || [expr {[my getCity] eq {}}]}] || [expr {[jcompareto [my getCity] $EMPTY_STRING] == 0}]}] || [expr {[my getState] eq {}}]}] || [expr {[jcompareto [my getState] $EMPTY_STRING] == 0}]}] || [expr {[my getCode] eq {}}]}] || [expr {[jcompareto [my getCode] $EMPTY_STRING] == 0}]}] || [expr {[my getCountry] eq {}}]}] || [expr {[jcompareto [my getCountry] $EMPTY_STRING] == 0}]}]} {
+            return false
+        }
+        return true
+    }
+    
+
+    method validationInfo {} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append "Address Failed To Validate - All fields must contain data.<br></br>"
+        set stringValidationUtil [::StringValidationUtil::getInstance]
+        if {[expr {![$stringValidationUtil isValidRequired [my getName] [::StreetAddressData::staticGet_MIN] [::StreetAddressData::staticGet_MAX]]}]} {
+            $stringBuffer append "Please enter a valid name"
+            $stringBuffer append "<br></br>"
+        }
+        if {[expr {![$stringValidationUtil isValidRequired [my getStreet] [::StreetAddressData::staticGet_MIN] [::StreetAddressData::staticGet_MAX]]}]} {
+            $stringBuffer append "Please enter a valid street"
+            $stringBuffer append "<br></br>"
+        }
+        if {[expr {![$stringValidationUtil isValidRequired [my getCity] [::StreetAddressData::staticGet_MIN] [::StreetAddressData::staticGet_MAX]]}]} {
+            $stringBuffer append "Please enter a valid city"
+            $stringBuffer append "<br></br>"
+        }
+        if {[expr {![$stringValidationUtil isValidRequired [my getState] [::StreetAddressData::staticGet_MIN] [::StreetAddressData::staticGet_MAX]]}]} {
+            $stringBuffer append "Please enter a valid state"
+            $stringBuffer append "<br></br>"
+        }
+        if {[expr {![$stringValidationUtil isValidRequired [my getCode] [::StreetAddressData::staticGet_MIN] [::StreetAddressData::staticGet_MAX]]}]} {
+            $stringBuffer append "Please enter a valid zipcode"
+            $stringBuffer append "<br></br>"
+        }
+        if {[expr {![$stringValidationUtil isValidRequired [my getCountry] [::StreetAddressData::staticGet_MIN] [::StreetAddressData::staticGet_MAX]]}]} {
+            $stringBuffer append "Please enter a valid country"
+            $stringBuffer append "<br></br>"
+        }
+        return [jstr $stringBuffer]
+    }
+    
+
+    method toValidationInfoDoc {} {
+        return {}
+    }
+    
+
+    method toValidationInfoNode {document} {
+        try {
+            set node [$document createElement [::StreetAddressData::staticGet_FORM]]
+            $node appendChild [my toXmlNode $document]
+            return $node
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGINGERROR]]} {
+                set commonStrings [::CommonStrings::getInstance]
+                [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] "toValidationInfoNode" $e
+            }
+            return {}
+        }
+    }
+    
+
+    method toHashMap {} {
+        set hashMap [[::StdUtil::getInstance] createHashMap]
+        $hashMap put [::StreetAddressData::staticGet_ID] [my jget id]
+        $hashMap put [::StreetAddressData::staticGet_NAME] [my jget name]
+        $hashMap put [::StreetAddressData::staticGet_STREET] [my jget street]
+        $hashMap put [::StreetAddressData::staticGet_CITY] [my jget city]
+        $hashMap put [::StreetAddressData::staticGet_STATE] [my jget state]
+        $hashMap put [::StreetAddressData::staticGet_CODE] [my jget code]
+        $hashMap put [::StreetAddressData::staticGet_COUNTRY] [my jget country]
+        return $hashMap
+    }
+    
+
+    method toXmlNode {document} {
+        set stringUtil [::StringUtil::getInstance]
+        set hashMap [my toHashMap]
+        set keySet [$hashMap keySet]
+        set keyArray [$keySet toArray]
+        set size [$keyArray length]
+        set node [$document createElement [::StreetAddressData::staticGet_ADDRESS]]
+        for {set i 0} {[expr {$i < $size}]} {jpostincr i 1} {
+            set name [$keyArray get $i]
+            set value [$stringUtil getNonNull [$hashMap get $name]]
+            $node appendChild [::ModDomHelper::createNameValueNodes $document $name $value]
+        }
+        return $node
+    }
+}
+jregisterclass {org.allbinary.business.user.address.StreetAddress} ::StreetAddress
+
+namespace eval ::StreetAddress {
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-# use java::util::Set ();
-# use javax::servlet::http::HttpServletRequest ();
-use org::allbinary::data::tree::dom::DomNodeHelper ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::business::user::address::StreetAddressData ();
-
-1;
 

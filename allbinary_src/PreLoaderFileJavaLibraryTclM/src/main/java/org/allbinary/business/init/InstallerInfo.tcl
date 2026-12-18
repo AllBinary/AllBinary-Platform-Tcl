@@ -11,156 +11,232 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.init
 
-package org::allbinary::business::init::InstallerInfo;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::business::init::InstallerInfo'->new() };
-our $INITFILENAME = "installerdata.dat";
-tie our $PACKAGE, 'java::lang::LazyStatic', sub { 'org::allbinary::globals::PATH_GLOBALS'->getInstance()->{INIT_PATH} };
-tie our $userName, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING} };
-tie our $password, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING} };
-our $hasRead = 0;
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::InstallerInfo]} {
+    oo::define ::InstallerInfo superclass ::JObject
+} else {
+oo::class create ::InstallerInfo {
+    superclass ::JObject
+}
 }
 
+oo::define ::InstallerInfo {
+    method initDefaults_InstallerInfo {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_InstallerInfo {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_InstallerInfo
+        next
+        my initFields_InstallerInfo
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-# throws Exception
-sub write {
-    my ($self) = @_;
-        my $FILEABPATH = 'org::allbinary::logic::io::path::AbPath'->new('org::allbinary::globals::URLGLOBALS'->getMainPath() + $org::allbinary::business::init::InstallerInfo::PACKAGE, $org::allbinary::business::init::InstallerInfo::INITFILENAME);
+    method write {} {
+        set FILEABPATH [::AbPath new [string cat [::URLGLOBALS::getMainPath] [::InstallerInfo::staticGet_PACKAGE]] [::InstallerInfo::staticGet_INITFILENAME]]
         try {
-            my $newFile = 'org::allbinary::logic::io::file::AbFile'->createAbFileFromAbPath($FILEABPATH);
-            $newFile->createNewFile();
-            my $dataOutputStream = 'org::allbinary::logic::io::DataOutputStreamFactory'->getInstance()->getInstanceForAbFile($newFile);
-            my $cryptedUserName = 'org::allbinary::logic::system::security::crypt::WeakCrypt'->new(1)->encrypt($self->getUserName())->getBytes();
-            my $cryptedPassword = 'org::allbinary::logic::system::security::crypt::WeakCrypt'->new(2)->encrypt($self->getPassword())->getBytes();
-            $dataOutputStream->writeUTF('org::allbinary::logic::system::security::crypt::DatabaseEncoder'->encode($cryptedUserName));
-            $dataOutputStream->writeUTF('org::allbinary::logic::system::security::crypt::DatabaseEncoder'->encode($cryptedPassword));
-            $org::allbinary::business::init::InstallerInfo::hasRead = 0;
-        } catch ($e) {
-            if ($org::allbinary::business::init::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::init::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{PRELOADERERROR})) {
-                $self->{logUtil}->putF("Failed", $self, "write");
+            set newFile [::AbFile::createAbFileFromAbPath $FILEABPATH]
+            $newFile createNewFile
+            set dataOutputStream [[::DataOutputStreamFactory::getInstance] getInstanceForAbFile $newFile]
+            set cryptedUserName [[[::WeakCrypt new 1] encrypt [my getUserName]] getBytes]
+            set cryptedPassword [[[::WeakCrypt new 2] encrypt [my getPassword]] getBytes]
+            $dataOutputStream writeUTF [::DatabaseEncoder::encode $cryptedUserName]
+            $dataOutputStream writeUTF [::DatabaseEncoder::encode $cryptedPassword]
+            ::InstallerInfo::staticSet_hasRead false
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget PRELOADERERROR]]} {
+                [my jget logUtil] putF "Failed" [self] "write"
             }
-            die $e;
+            ::error $e
         }
-}
+    }
+    
 
-
-# throws Exception
-sub read {
-    my ($self) = @_;
-        my $FILEABPATH = 'org::allbinary::logic::io::path::AbPath'->new('org::allbinary::globals::URLGLOBALS'->getMainPath() + $org::allbinary::business::init::InstallerInfo::PACKAGE, $org::allbinary::business::init::InstallerInfo::INITFILENAME);
+    method read {} {
+        my variable logUtil
+        set FILEABPATH [::AbPath new [string cat [::URLGLOBALS::getMainPath] [::InstallerInfo::staticGet_PACKAGE]] [::InstallerInfo::staticGet_INITFILENAME]]
         try {
-            my $file = 'org::allbinary::logic::io::file::AbFile'->createAbFileFromAbPath($FILEABPATH);
-            if ($file->isFile()) {
-                my $iFile = 'org::allbinary::logic::io::AbFileLocalInputStream'->new($file);
-                my $iData = 'org::allbinary::logic::io::AbDataInputStream'->new($iFile);
-                my $decryptedUserName = ("" . 'org::allbinary::logic::system::security::crypt::DatabaseEncoder'->decode($iData->readUTF()));
-                my $decryptedPassword = ("" . 'org::allbinary::logic::system::security::crypt::DatabaseEncoder'->decode($iData->readUTF()));
-                $self->setUserName('org::allbinary::logic::system::security::crypt::WeakCrypt'->new(1)->decrypt($decryptedUserName));
-                $self->setPassword('org::allbinary::logic::system::security::crypt::WeakCrypt'->new(2)->decrypt($decryptedPassword));
+            set file [::AbFile::createAbFileFromAbPath $FILEABPATH]
+            if {[$file isFile]} {
+                set iFile [::AbFileLocalInputStream new $file]
+                set iData [::AbDataInputStream new $iFile]
+                set decryptedUserName [jstringfrom [::DatabaseEncoder::decode [$iData readUTF]]]
+                set decryptedPassword [jstringfrom [::DatabaseEncoder::decode [$iData readUTF]]]
+                my setUserName [[::WeakCrypt new 1] decrypt $decryptedUserName]
+                my setPassword [[::WeakCrypt new 2] decrypt $decryptedPassword]
             } else {
-                if ($org::allbinary::business::init::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::init::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{PRELOADER})) {
-                    $self->{logUtil}->putF("Not a File - Failed Loading: " . $FILEABPATH->toString(), $self, "read");
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget PRELOADER]]} {
+                    $logUtil putF [string cat "Not a File - Failed Loading: " [jstr $FILEABPATH]] [self] "read"
                 }
             }
-        } catch ($e) {
-            if ($org::allbinary::business::init::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::init::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{PRELOADERERROR})) {
-                $self->{logUtil}->putF("Failed", $self, "read");
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget PRELOADERERROR]]} {
+                $logUtil putF "Failed" [self] "read"
             }
         }
-}
+    }
+    
+    
 
+    method setUserName {userName} {
+        ::InstallerInfo::staticSet_userName $userName
+    }
+    
 
-sub setHasRead {
-    my ($class, $value) = @_;
-        $org::allbinary::business::init::InstallerInfo::hasRead = $value;
-}
+    method setPassword {password} {
+        ::InstallerInfo::staticSet_password $password
+    }
+    
 
-
-sub setUserName {
-    my ($self, $userName) = @_;
-        $org::allbinary::business::init::InstallerInfo::userName = $userName;
-}
-
-
-sub setPassword {
-    my ($self, $password) = @_;
-        $org::allbinary::business::init::InstallerInfo::password = $password;
-}
-
-
-# throws Exception
-sub updateIfNeeded {
-    my ($self) = @_;
-        if (!$org::allbinary::business::init::InstallerInfo::hasRead) {
-            $org::allbinary::business::init::InstallerInfo::hasRead = 1;
-            $self->read();
-            if (!defined($org::allbinary::business::init::InstallerInfo::userName) || !defined($org::allbinary::business::init::InstallerInfo::password)) {
-                if ($org::allbinary::business::init::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::init::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{PRELOADER})) {
-                    $self->{logUtil}->putF("Failed", $self, "updateIfNeeded");
+    method updateIfNeeded {} {
+        if {[expr {![::InstallerInfo::staticGet_hasRead]}]} {
+            ::InstallerInfo::staticSet_hasRead true
+            my read
+            if {[expr {[expr {[::InstallerInfo::staticGet_userName] eq {}}] || [expr {[::InstallerInfo::staticGet_password] eq {}}]}]} {
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget PRELOADER]]} {
+                    [my jget logUtil] putF "Failed" [self] "updateIfNeeded"
                 }
             }
         }
-}
+    }
+    
 
+    method getUserName {} {
+        my updateIfNeeded
+        return [::InstallerInfo::staticGet_userName]
+    }
+    
 
-# throws Exception
-sub getUserName {
-    my ($self) = @_;
-        $self->updateIfNeeded();
-        return $org::allbinary::business::init::InstallerInfo::userName;
-}
+    method getPassword {} {
+        my updateIfNeeded
+        return [::InstallerInfo::staticGet_password]
+    }
+    
 
-
-# throws Exception
-sub getPassword {
-    my ($self) = @_;
-        $self->updateIfNeeded();
-        return $org::allbinary::business::init::InstallerInfo::password;
-}
-
-
-# throws Exception
-sub isValid {
-    my ($self, $userName, $password) = @_;
-        $self->updateIfNeeded();
-        if (defined($userName) && ($userName cmp $userName) == 0 && defined($password) && ($password cmp $password) == 0) {
-            return 1;
+    method isValid {userName password} {
+        my updateIfNeeded
+        if {[expr {[expr {[expr {[expr {[::InstallerInfo::staticGet_userName] ne {}}] && [expr {[jcompareto [::InstallerInfo::staticGet_userName] $userName] == 0}]}] && [expr {[::InstallerInfo::staticGet_password] ne {}}]}] && [expr {[jcompareto [::InstallerInfo::staticGet_password] $password] == 0}]}]} {
+            return true
         }
-        return 0;
+        return false
+    }
+}
+jregisterclass {org.allbinary.business.init.InstallerInfo} ::InstallerInfo
+
+namespace eval ::InstallerInfo {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::InstallerInfo new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    variable INITFILENAMEValue {}
+    variable INITFILENAMESet 0
+    proc staticGet_INITFILENAME {} {
+        variable INITFILENAMEValue
+        variable INITFILENAMESet
+        if {!$INITFILENAMESet} {
+            set INITFILENAMESet 1
+            set INITFILENAMEValue "installerdata.dat"
+        }
+        return $INITFILENAMEValue
+    }
+    proc staticSet_INITFILENAME {value} {
+        variable INITFILENAMEValue
+        variable INITFILENAMESet
+        set INITFILENAMESet 1
+        set INITFILENAMEValue $value
+    }
+    variable PACKAGEValue {}
+    variable PACKAGESet 0
+    proc staticGet_PACKAGE {} {
+        variable PACKAGEValue
+        variable PACKAGESet
+        if {!$PACKAGESet} {
+            set PACKAGESet 1
+            set PACKAGEValue [[::PATH_GLOBALS::getInstance] jget INIT_PATH]
+        }
+        return $PACKAGEValue
+    }
+    proc staticSet_PACKAGE {value} {
+        variable PACKAGEValue
+        variable PACKAGESet
+        set PACKAGESet 1
+        set PACKAGEValue $value
+    }
+    variable userNameValue {}
+    variable userNameSet 0
+    proc staticGet_userName {} {
+        variable userNameValue
+        variable userNameSet
+        if {!$userNameSet} {
+            set userNameSet 1
+            set userNameValue [[::StringUtil::getInstance] jget EMPTY_STRING]
+        }
+        return $userNameValue
+    }
+    proc staticSet_userName {value} {
+        variable userNameValue
+        variable userNameSet
+        set userNameSet 1
+        set userNameValue $value
+    }
+    variable passwordValue {}
+    variable passwordSet 0
+    proc staticGet_password {} {
+        variable passwordValue
+        variable passwordSet
+        if {!$passwordSet} {
+            set passwordSet 1
+            set passwordValue [[::StringUtil::getInstance] jget EMPTY_STRING]
+        }
+        return $passwordValue
+    }
+    proc staticSet_password {value} {
+        variable passwordValue
+        variable passwordSet
+        set passwordSet 1
+        set passwordValue $value
+    }
+    variable hasReadValue {}
+    variable hasReadSet 0
+    proc staticGet_hasRead {} {
+        variable hasReadValue
+        variable hasReadSet
+        if {!$hasReadSet} {
+            set hasReadSet 1
+            set hasReadValue false
+        }
+        return $hasReadValue
+    }
+    proc staticSet_hasRead {value} {
+        variable hasReadValue
+        variable hasReadSet
+        set hasReadSet 1
+        set hasReadValue $value
+    }
+    proc setHasRead {value} {
+        ::InstallerInfo::staticSet_hasRead $value
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::globals::PATH_GLOBALS ();
-use org::allbinary::globals::URLGLOBALS ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::AbDataInputStream ();
-use org::allbinary::logic::io::AbDataOutputStream ();
-use org::allbinary::logic::io::AbFileLocalInputStream ();
-use org::allbinary::logic::io::DataOutputStreamFactory ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::system::security::crypt::DatabaseEncoder ();
-use org::allbinary::logic::system::security::crypt::WeakCrypt ();
-
-1;
 

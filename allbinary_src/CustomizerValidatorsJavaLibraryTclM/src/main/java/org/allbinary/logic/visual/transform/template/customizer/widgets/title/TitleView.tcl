@@ -11,117 +11,132 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.template.customizer.widgets.title
 
-package org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::data::tree::dom::DomNodeInterface';
-
-our $NAME = "None";
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{title} = undef;
+if {[info object isa class ::TitleView]} {
+    oo::define ::TitleView superclass ::JObject
+} else {
+oo::class create ::TitleView {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new0(@arguments) if scalar(@arguments) == 0;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of TitleView takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new0 {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{title} = $org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleView::NAME;
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $node) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        my $titleTextNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode('org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleData'->getInstance()->{TEXT}, $node->getChildNodes());
-        my $valueNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($org::allbinary::data::tree::dom::DomData::VALUE, $titleTextNode->getChildNodes());
-        $self->{title} = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($valueNode);
-        if ('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($self->{title})) {
-            $self->{title} = $org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleView::NAME;
+oo::define ::TitleView {
+    method initDefaults_TitleView {} {
+        my variable logUtil commonStrings title
+        set logUtil {}
+        set commonStrings {}
+        set title {}
+    }
+    method initFields_TitleView {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_TitleView
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 0} {
+                lappend jctorCalls [list jctor_TitleView_1 {*}$jctorArgs]
+                next 
+                my initFields_TitleView
+                break
+            }
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {Node}]} {
+                lassign $jctorArgs node
+                lappend jctorCalls [list jctor_TitleView_2 {*}$jctorArgs]
+                next 
+                my initFields_TitleView
+                break
+            }
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {HashMap}]} {
+                lassign $jctorArgs hashMap
+                lappend jctorCalls [list jctor_TitleView_3 {*}$jctorArgs]
+                next 
+                my initFields_TitleView
+                break
+            }
+            ::error "No matching TitleView constructor for [llength $jctorArgs] arguments"
         }
-        if ($org::allbinary::logic::visual::transform::template::customizer::widgets::title::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::template::customizer::widgets::title::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("Title: " . $self->getTitle(), $self, "Consructor()");
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_TitleView_1 {} {
+        my jset title [::TitleView::staticGet_NAME]
+    }
+    
+    method jctor_TitleView_2 {node} {
+        set titleTextNode [::DomSearchHelper::getNode [[::TitleData::getInstance] jget TEXT] [$node getChildNodes]]
+        set valueNode [::DomSearchHelper::getNode [::DomData::staticGet_VALUE] [$titleTextNode getChildNodes]]
+        my jset title [::DomNodeHelper::getTextNodeValue $valueNode]
+        if {[[::StringValidationUtil::getInstance] isEmpty [my jget title]]} {
+            my jset title [::TitleView::staticGet_NAME]
         }
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $hashMap) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        if ($org::allbinary::logic::visual::transform::template::customizer::widgets::title::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::template::customizer::widgets::title::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("HashMap: " . $hashMap->toString(), $self, $self->{commonStrings}->{CONSTRUCTOR});
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            [my jget logUtil] putF [string cat "Title: " [jstr [my getTitle]]] [self] "Consructor()"
         }
-        $self->getFormData($hashMap);
-    return $self;
-}
-
-
-sub getTitle {
-    my ($self) = @_;
-        return $self->{title};
-}
-
-
-sub getFormData {
-    my ($self, $hashMap) = @_;
-        $self->{title} = $hashMap->get('org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleData'->getInstance()->{TEXT});
-        if ('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($self->{title})) {
-            $self->{title} = $org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleView::NAME;
+    }
+    
+    method jctor_TitleView_3 {hashMap} {
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            [my jget logUtil] putF [string cat "HashMap: " [jstr $hashMap]] [self] [[my jget commonStrings] jget CONSTRUCTOR]
         }
-}
+        my getFormData $hashMap
+    }
+    
 
+    method getTitle {} {
+        return [my jget title]
+    }
+    
 
-sub toHashMap {
-    my ($self) = @_;
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $hashMap->put('org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleData'->getInstance()->{TEXT}, $self->getTitle());
-        return $hashMap;
-}
-
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-        my $hashMap = $self->toHashMap();
-        if ($org::allbinary::logic::visual::transform::template::customizer::widgets::title::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::template::customizer::widgets::title::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("TitleView HashMap: " . $hashMap->toString(), $self, "toXmlNode()");
+    method getFormData {hashMap} {
+        my variable title
+        my jset title [$hashMap get [[::TitleData::getInstance] jget TEXT]]
+        if {[[::StringValidationUtil::getInstance] isEmpty $title]} {
+            my jset title [::TitleView::staticGet_NAME]
         }
-        return 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, 'org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleData'->getInstance()->{NAME}, $hashMap);
+    }
+    
+
+    method toHashMap {} {
+        set hashMap [[::StdUtil::getInstance] createHashMap]
+        $hashMap put [[::TitleData::getInstance] jget TEXT] [my getTitle]
+        return $hashMap
+    }
+    
+
+    method toXmlNode {document} {
+        set hashMap [my toHashMap]
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            [my jget logUtil] putF [string cat "TitleView HashMap: " [jstr $hashMap]] [self] "toXmlNode()"
+        }
+        return [::ModDomHelper::createNameValueNodes $document [[::TitleData::getInstance] jget NAME] $hashMap]
+    }
+}
+jregisterclass {org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleView} ::TitleView {::DomNodeInterface}
+
+namespace eval ::TitleView {
+    variable NAMEValue {}
+    variable NAMESet 0
+    proc staticGet_NAME {} {
+        variable NAMEValue
+        variable NAMESet
+        if {!$NAMESet} {
+            set NAMESet 1
+            set NAMEValue "None"
+        }
+        return $NAMEValue
+    }
+    proc staticSet_NAME {value} {
+        variable NAMEValue
+        variable NAMESet
+        set NAMESet 1
+        set NAMEValue $value
+    }
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::data::tree::dom::DomData ();
-use org::allbinary::data::tree::dom::DomNodeHelper ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleData ();
-
-1;
 

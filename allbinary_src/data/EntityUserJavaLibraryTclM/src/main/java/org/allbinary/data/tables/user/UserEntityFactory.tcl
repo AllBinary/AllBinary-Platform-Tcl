@@ -11,40 +11,44 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tables.user
 
-package org::allbinary::data::tables::user::UserEntityFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::UserEntityFactory]} {
+    oo::define ::UserEntityFactory superclass ::JObject
+} else {
+oo::class create ::UserEntityFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::UserEntityFactory {
+    method initDefaults_UserEntityFactory {} {
+    }
+    method initFields_UserEntityFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.data.tables.user.UserEntityFactory} ::UserEntityFactory
 
-sub getInstance {
-    my ($class) = @_;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+namespace eval ::UserEntityFactory {
+    proc getInstance {} {
+        set logUtil [::LogUtil::getInstance]
         try {
-            return 'org::allbinary::data::tables::user::UserEntity'->new();
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            if ($org::allbinary::data::tables::user::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::user::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{ENTITYFACTORYERROR})) {
-                $logUtil->put($commonStrings->{EXCEPTION}, "UserEntityFactory", $commonStrings->{GET_INSTANCE}, $e);
+            return [::UserEntity new]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set commonStrings [::CommonStrings::getInstance]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget ENTITYFACTORYERROR]]} {
+                $logUtil put [$commonStrings jget EXCEPTION] "UserEntityFactory" [$commonStrings jget GET_INSTANCE] $e
             }
-            return undef;
+            return {}
         }
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-
-1;
 

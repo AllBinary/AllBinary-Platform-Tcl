@@ -23,9 +23,10 @@ oo::class create ::LayerPlacer {
 
 oo::define ::LayerPlacer {
     method initDefaults_LayerPlacer {} {
-        my jset enumerationUtil {}
-        my jset layerInterfaceVisitor {}
-        my jset dimension {}
+        my variable enumerationUtil layerInterfaceVisitor dimension
+        set enumerationUtil {}
+        set layerInterfaceVisitor {}
+        set dimension {}
     }
     method initFields_LayerPlacer {} {
         my jset enumerationUtil [::EnumerationUtil::getInstance]
@@ -54,6 +55,7 @@ oo::define ::LayerPlacer {
     
 
     method process {layerPlacementInterface} {
+        my variable enumerationUtil
         set relativePoint [my getPoint $layerPlacementInterface]
         set layerInterfaceFactory [::LayerInterfaceFactory::getInstance]
         set hashtable [$layerPlacementInterface getInstance]
@@ -64,8 +66,8 @@ oo::define ::LayerPlacer {
         set y 0
         set z 0
         set layerInterface {}
-        while {[[my jget enumerationUtil] hasMoreElements $enumeration]} {
-            set point [[my jget enumerationUtil] nextElement $enumeration]
+        while {[$enumerationUtil hasMoreElements $enumeration]} {
+            set point [$enumerationUtil nextElement $enumeration]
             set layerHashtable [$hashtable get $point]
             set x [jint [expr {[$point getX] + [$relativePoint getX]}]]
             set y [jint [expr {[$point getY] + [$relativePoint getY]}]]
@@ -77,18 +79,19 @@ oo::define ::LayerPlacer {
     
 
     method getPoint {layerPlacementInterface} {
+        my variable dimension
         set pointFactory [::PointFactory::getInstance]
         set layerPlacementType [$layerPlacementInterface getLayerType]
         if {[expr {$layerPlacementType eq [[::LayerPlacementTypeFactory::getInstance] jget MAP]}]} {
             set width [$layerPlacementInterface getWidth]
             set height [$layerPlacementInterface getHeight]
-            set x [jdiv [jint [expr {[[my jget dimension] getX] - $width}]] 2]
-            set y [jdiv [jint [expr {[[my jget dimension] getY] - $height}]] 2]
+            set x [jdiv [jint [expr {[$dimension getX] - $width}]] 2]
+            set y [jdiv [jint [expr {[$dimension getY] - $height}]] 2]
             return [$pointFactory createXY $x $y]
         } elseif {[expr {$layerPlacementType eq [[::LayerPlacementTypeFactory::getInstance] jget UP]}]} {
             set width [$layerPlacementInterface getWidth]
             set height [$layerPlacementInterface getHeight]
-            set x [jdiv [jint [expr {[[my jget dimension] getX] - $width}]] 2]
+            set x [jdiv [jint [expr {[$dimension getX] - $width}]] 2]
             set y [expr {-$height}]
             return [$pointFactory createXY $x $y]
         } else {

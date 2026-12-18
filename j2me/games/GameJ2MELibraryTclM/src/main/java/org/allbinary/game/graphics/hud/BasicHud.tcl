@@ -23,25 +23,26 @@ oo::class create ::BasicHud {
 
 oo::define ::BasicHud {
     method initDefaults_BasicHud {} {
-        my jset logUtil {}
-        my jset commonStrings {}
-        my jset canvasStrings {}
-        my jset basicSetColorUtil {}
-        my jset displayInfo {}
-        my jset updateMyFontProcessor {}
-        my jset myFontProcessor {}
-        my jset location 0
-        my jset direction 0
-        my jset bufferZone 0
-        my jset bufferZoneY 0
-        my jset hudGraphicsPosition {}
-        my jset x 0
-        my jset y 0
-        my jset basicColor {}
-        my jset color 0
-        my jset updateMaxWidth 0
-        my jset updateMaxHeight 0
-        my jset offsetY 0
+        my variable logUtil commonStrings canvasStrings basicSetColorUtil displayInfo updateMyFontProcessor myFontProcessor location direction bufferZone bufferZoneY hudGraphicsPosition x y basicColor color updateMaxWidth updateMaxHeight offsetY
+        set logUtil {}
+        set commonStrings {}
+        set canvasStrings {}
+        set basicSetColorUtil {}
+        set displayInfo {}
+        set updateMyFontProcessor {}
+        set myFontProcessor {}
+        set location 0
+        set direction 0
+        set bufferZone 0
+        set bufferZoneY 0
+        set hudGraphicsPosition {}
+        set x 0
+        set y 0
+        set basicColor {}
+        set color 0
+        set updateMaxWidth 0
+        set updateMaxHeight 0
+        set offsetY 0
     }
     method initFields_BasicHud {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -80,10 +81,11 @@ oo::define ::BasicHud {
     
 
     method updateMeasurement {graphics} {
+        my variable displayInfo hudGraphicsPosition
         try {
-            my jset hudGraphicsPosition [my getHudGraphicsPositionWH [[my jget displayInfo] getLastWidth] [[my jget displayInfo] getLastHeight] [my jget updateMaxWidth] [my jget updateMaxHeight]]
-            my jset x [[[my jget hudGraphicsPosition] getPoint] getX]
-            my setY [[[my jget hudGraphicsPosition] getPoint] getY]
+            my jset hudGraphicsPosition [my getHudGraphicsPositionWH [$displayInfo getLastWidth] [$displayInfo getLastHeight] [my jget updateMaxWidth] [my jget updateMaxHeight]]
+            my jset x [[$hudGraphicsPosition getPoint] getX]
+            my setY [[$hudGraphicsPosition getPoint] getY]
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
@@ -104,33 +106,34 @@ oo::define ::BasicHud {
     
 
     method getHudGraphicsPositionWH {width height maxWidth maxHeight} {
+        my variable bufferZone bufferZoneY
         set x 0
         set y 0
         set anchor 0
         set basicHudFactory [::BasicHudFactory::getInstance]
         if {[expr {[$basicHudFactory jget BOTTOMLEFT] == [my getLocation]}]} {
-            set x [jint [expr {[my jget bufferZone] + 2}]]
-            set y [jint [expr {[jint [expr {$height - $maxHeight}]] - [my jget bufferZone]}]]
+            set x [jint [expr {$bufferZone + 2}]]
+            set y [jint [expr {[jint [expr {$height - $maxHeight}]] - $bufferZone}]]
             set anchor [expr {[::Graphics::staticGet_BOTTOM] & [::Graphics::staticGet_LEFT]}]
         } elseif {[expr {[$basicHudFactory jget BOTTOMRIGHT] == [my getLocation]}]} {
             set x [jint [expr {$width - $maxWidth}]]
-            set y [jint [expr {[jint [expr {$height - $maxHeight}]] - [my jget bufferZone]}]]
+            set y [jint [expr {[jint [expr {$height - $maxHeight}]] - $bufferZone}]]
             set anchor [expr {[::Graphics::staticGet_BOTTOM] & [::Graphics::staticGet_RIGHT]}]
         } elseif {[expr {[$basicHudFactory jget TOPLEFT] == [my getLocation]}]} {
-            set x [jint [expr {[my jget bufferZone] + 2}]]
-            set y [my jget bufferZoneY]
+            set x [jint [expr {$bufferZone + 2}]]
+            set y $bufferZoneY
             set anchor [::Anchor::staticGet_TOP_LEFT]
         } elseif {[expr {[$basicHudFactory jget TOPRIGHT] == [my getLocation]}]} {
             set x [jint [expr {$width - $maxWidth}]]
-            set y [my jget bufferZoneY]
+            set y $bufferZoneY
             set anchor [expr {[::Graphics::staticGet_TOP] & [::Graphics::staticGet_RIGHT]}]
         } elseif {[expr {[$basicHudFactory jget TOPCENTER] == [my getLocation]}]} {
             set x [jdiv [jint [expr {$width - $maxWidth}]] 2]
-            set y [my jget bufferZoneY]
+            set y $bufferZoneY
             set anchor [expr {[::Graphics::staticGet_TOP] & [::Graphics::staticGet_HCENTER]}]
         } elseif {[expr {[$basicHudFactory jget BOTTOMCENTER] == [my getLocation]}]} {
             set x [jdiv [jint [expr {$width - $maxWidth}]] 2]
-            set y [jint [expr {[jint [expr {$height - $maxHeight}]] - [my jget bufferZone]}]]
+            set y [jint [expr {[jint [expr {$height - $maxHeight}]] - $bufferZone}]]
             set anchor [expr {[::Graphics::staticGet_BOTTOM] & [::Graphics::staticGet_HCENTER]}]
         } elseif {[expr {[$basicHudFactory jget ABSOLUTE] == [my getLocation]}]} {
             set x $maxHeight
@@ -162,6 +165,7 @@ oo::define ::BasicHud {
     
 
     method setBufferZone {bufferZone} {
+        my variable bufferZoneY
         my jset bufferZone $bufferZone
         if {[::J2MEUtil::isHTML]} {
             my jset bufferZoneY [my jget bufferZone]
@@ -222,36 +226,40 @@ oo::define ::BasicHud {
     
 
     method paintSSO {graphics string string2 offset} {
+        my variable hudGraphicsPosition x
         [my jget myFontProcessor] process $graphics
         [my jget basicSetColorUtil] setBasicColorP $graphics [my getBasicColorP]
-        $graphics drawString $string [my jget x] [my getY] [[my jget hudGraphicsPosition] getAnchor]
-        $graphics drawString $string2 [jint [expr {[my jget x] + $offset}]] [my getY] [[my jget hudGraphicsPosition] getAnchor]
+        $graphics drawString $string $x [my getY] [$hudGraphicsPosition getAnchor]
+        $graphics drawString $string2 [jint [expr {$x + $offset}]] [my getY] [$hudGraphicsPosition getAnchor]
     }
     
 
     method paintSSOO {graphics string string2 offset offset2} {
+        my variable hudGraphicsPosition x
         [my jget myFontProcessor] process $graphics
         $graphics setColor [my getColor]
-        $graphics drawString $string [jint [expr {[my jget x] + $offset}]] [my getY] [[my jget hudGraphicsPosition] getAnchor]
-        $graphics drawString $string2 [jint [expr {[my jget x] + $offset2}]] [my getY] [[my jget hudGraphicsPosition] getAnchor]
+        $graphics drawString $string [jint [expr {$x + $offset}]] [my getY] [$hudGraphicsPosition getAnchor]
+        $graphics drawString $string2 [jint [expr {$x + $offset2}]] [my getY] [$hudGraphicsPosition getAnchor]
     }
     
 
     method paintDXY {graphics charArray offset len charArray2 offset2 len2 xOffset xOffset2} {
+        my variable hudGraphicsPosition x
         [my jget myFontProcessor] process $graphics
         [my jget basicSetColorUtil] setBasicColorP $graphics [my getBasicColorP]
         set y [my getY]
-        $graphics drawChars $charArray $offset $len [jint [expr {[my jget x] + $xOffset}]] $y [[my jget hudGraphicsPosition] getAnchor]
-        $graphics drawChars $charArray2 $offset2 $len2 [jint [expr {[my jget x] + $xOffset2}]] $y [[my jget hudGraphicsPosition] getAnchor]
+        $graphics drawChars $charArray $offset $len [jint [expr {$x + $xOffset}]] $y [$hudGraphicsPosition getAnchor]
+        $graphics drawChars $charArray2 $offset2 $len2 [jint [expr {$x + $xOffset2}]] $y [$hudGraphicsPosition getAnchor]
     }
     
 
     method paintDX {graphics charArray offset len charArray2 offset2 len2 xOffset} {
+        my variable hudGraphicsPosition x
         [my jget myFontProcessor] process $graphics
         [my jget basicSetColorUtil] setBasicColorP $graphics [my getBasicColorP]
         set y [my getY]
-        $graphics drawChars $charArray $offset $len [my jget x] $y [[my jget hudGraphicsPosition] getAnchor]
-        $graphics drawChars $charArray2 $offset2 $len2 [jint [expr {[my jget x] + $xOffset}]] $y [[my jget hudGraphicsPosition] getAnchor]
+        $graphics drawChars $charArray $offset $len $x $y [$hudGraphicsPosition getAnchor]
+        $graphics drawChars $charArray2 $offset2 $len2 [jint [expr {$x + $xOffset}]] $y [$hudGraphicsPosition getAnchor]
     }
     
 

@@ -24,7 +24,8 @@ oo::class create ::NumberLayersSequenceAI {
 
 oo::define ::NumberLayersSequenceAI {
     method initDefaults_NumberLayersSequenceAI {} {
-        my jset numberOfLayersLeft 0
+        my variable numberOfLayersLeft
+        set numberOfLayersLeft 0
     }
     method initFields_NumberLayersSequenceAI {} {
         
@@ -34,7 +35,6 @@ oo::define ::NumberLayersSequenceAI {
     constructor {numberOfEnemiesLeft artificialIntelligenceInterface ownerLayerInterface gameInput} {
         my initDefaults_NumberLayersSequenceAI
         next $artificialIntelligenceInterface $ownerLayerInterface $gameInput
-        my initFields_NumberLayersSequenceAI
         my jset numberOfLayersLeft $numberOfEnemiesLeft
     }
     

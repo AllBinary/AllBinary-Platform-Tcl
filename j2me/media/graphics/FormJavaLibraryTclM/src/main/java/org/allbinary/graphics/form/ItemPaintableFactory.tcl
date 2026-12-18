@@ -30,9 +30,7 @@ oo::define ::ItemPaintableFactory {
     }
 
     constructor {} {
-        my initDefaults_ItemPaintableFactory
         next
-        my initFields_ItemPaintableFactory
     }
     
     

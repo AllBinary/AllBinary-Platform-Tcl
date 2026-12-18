@@ -11,131 +11,142 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.generic.configuration.profile.actions.script
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::DefaultMutableTreeNode}
 
-package org::allbinary::input::automation::module::generic::configuration::profile::actions::script::GenericProfileActionScript;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::input::automation::actions::script::ProfileActionScriptNodeInterface';
-
-our $NAME = "Root";
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{genericProfileActionJPanel} = undef;
-    $self->{profileActionConditionInterfaceVector} = undef;
+if {[info object isa class ::GenericProfileActionScript]} {
+    oo::define ::GenericProfileActionScript superclass ::DefaultMutableTreeNode
+} else {
+oo::class create ::GenericProfileActionScript {
+    superclass ::DefaultMutableTreeNode
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new2(@arguments) if scalar(@arguments) == 2;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of GenericProfileActionScript takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new2 {
-    my ($class, $genericProfileActionJPanel, $node) = @_;
-    my $self = $class->SUPER::new($NAME);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{genericProfileActionJPanel} = $genericProfileActionJPanel;
-        $self->setProfileActionConditionInterfaceVector('org::allbinary::util::BasicArrayListD'->new());
-        my $actionScriptNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionData::SCRIPT, $node->getChildNodes());
-        if (defined($actionScriptNode)) {
-            my $nodeList = $actionScriptNode->getChildNodes();
-            for (my $index = 0; $index < $nodeList->getLength(); $index++) {
-                my $actionConditionNode = $nodeList->item($index);
-                if ($actionConditionNode->getNodeType() == $org::w3c::dom::Node::ELEMENT_NODE) {
-                    $self->addCondition('org::allbinary::input::automation::actions::script::condition::ProfileActionScriptConditionFactory'->getInstance($actionConditionNode));
+oo::define ::GenericProfileActionScript {
+    method initDefaults_GenericProfileActionScript {} {
+        my variable logUtil commonStrings genericProfileActionJPanel profileActionConditionInterfaceVector
+        set logUtil {}
+        set commonStrings {}
+        set genericProfileActionJPanel {}
+        set profileActionConditionInterfaceVector {}
+    }
+    method initFields_GenericProfileActionScript {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_GenericProfileActionScript
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 2} {
+                lassign $jctorArgs genericProfileActionJPanel node
+                lappend jctorCalls [list jctor_GenericProfileActionScript_1 {*}$jctorArgs]
+                next [::GenericProfileActionScript::staticGet_NAME]
+                my initFields_GenericProfileActionScript
+                break
+            }
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs genericProfileActionJPanel
+                lappend jctorCalls [list jctor_GenericProfileActionScript_2 {*}$jctorArgs]
+                next 
+                my initFields_GenericProfileActionScript
+                break
+            }
+            ::error "No matching GenericProfileActionScript constructor for [llength $jctorArgs] arguments"
+        }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_GenericProfileActionScript_1 {genericProfileActionJPanel node} {
+        
+        my jset genericProfileActionJPanel $genericProfileActionJPanel
+        my setProfileActionConditionInterfaceVector [::BasicArrayListD new]
+        set actionScriptNode [::DomSearchHelper::getNode [::GenericProfileActionData::staticGet_SCRIPT] [$node getChildNodes]]
+        if {[expr {$actionScriptNode ne {}}]} {
+            set nodeList [$actionScriptNode getChildNodes]
+            for {set index 0} {[expr {$index < [$nodeList getLength]}]} {jpostincr index 1} {
+                set actionConditionNode [$nodeList item $index]
+                if {[expr {[$actionConditionNode getNodeType] == [::Node::staticGet_ELEMENT_NODE]}]} {
+                    my addCondition [::ProfileActionScriptConditionFactory::getInstance $actionConditionNode]
                 }
             }
         } else {
-            die ("Profile Action Script Node Null");
+            ::error [jexception Exception "Profile Action Script Node Null"]
         }
-    return $self;
-}
+    }
+    
+    method jctor_GenericProfileActionScript_2 {genericProfileActionJPanel} {
+        my jset genericProfileActionJPanel $genericProfileActionJPanel
+        my setProfileActionConditionInterfaceVector [::BasicArrayListD new]
+    }
+    
 
+    method addCondition {profileActionScriptNodeInterface} {
+        [my jget logUtil] putF [[my jget commonStrings] jget START] [self] "addCondition"
+        [my getProfileActionConditionInterfaceVector] add $profileActionScriptNodeInterface
+        my add $profileActionScriptNodeInterface
+    }
+    
 
-sub _new1 {
-    my ($class, $genericProfileActionJPanel) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{genericProfileActionJPanel} = $genericProfileActionJPanel;
-        $self->setProfileActionConditionInterfaceVector('org::allbinary::util::BasicArrayListD'->new());
-    return $self;
-}
+    method removeCondition {profileActionScriptNodeInterface} {
+        [my jget logUtil] putF [[my jget commonStrings] jget START] [self] "removeCondition"
+        [my getProfileActionConditionInterfaceVector] remove $profileActionScriptNodeInterface
+        my remove $profileActionScriptNodeInterface
+    }
+    
 
+    method toHashMap {} {
+        set hashMap [[::StdUtil::getInstance] createHashMap]
+        [my jget logUtil] putF [string cat "HashMap: " [jstr $hashMap]] [self] "toHashMap()"
+        return $hashMap
+    }
+    
 
-sub addCondition {
-    my ($self, $profileActionScriptNodeInterface) = @_;
-        $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "addCondition");
-        $self->getProfileActionConditionInterfaceVector()->add($profileActionScriptNodeInterface);
-        $self->add($profileActionScriptNodeInterface);
-}
+    method getProfileActionConditionInterfaceVector {} {
+        return [my jget profileActionConditionInterfaceVector]
+    }
+    
 
+    method setProfileActionConditionInterfaceVector {profileActionConditionInterfaceVector} {
+        my jset profileActionConditionInterfaceVector $profileActionConditionInterfaceVector
+    }
+    
 
-sub removeCondition {
-    my ($self, $profileActionScriptNodeInterface) = @_;
-        $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "removeCondition");
-        $self->getProfileActionConditionInterfaceVector()->remove($profileActionScriptNodeInterface);
-        $self->remove($profileActionScriptNodeInterface);
-}
-
-
-sub toHashMap {
-    my ($self) = @_;
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $self->{logUtil}->putF("HashMap: " . $hashMap->toString(), $self, "toHashMap()");
-        return $hashMap;
-}
-
-
-sub getProfileActionConditionInterfaceVector {
-    my ($self) = @_;
-        return $self->{profileActionConditionInterfaceVector};
-}
-
-
-sub setProfileActionConditionInterfaceVector {
-    my ($self, $profileActionConditionInterfaceVector) = @_;
-        $self->{profileActionConditionInterfaceVector} = $profileActionConditionInterfaceVector;
-}
-
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-        my $node = $document->createElement($org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionData::SCRIPT);
-        my $vector = $self->getProfileActionConditionInterfaceVector();
-        my $size = $vector->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $profileActionConditionInterface = $vector->get($index);
-            $node->appendChild($profileActionConditionInterface->toXmlNode($document));
+    method toXmlNode {document} {
+        set node [$document createElement [::GenericProfileActionData::staticGet_SCRIPT]]
+        set vector [my getProfileActionConditionInterfaceVector]
+        set size [$vector size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set profileActionConditionInterface [$vector get $index]
+            $node appendChild [$profileActionConditionInterface toXmlNode $document]
         }
-        return $node;
+        return $node
+    }
+}
+jregisterclass {org.allbinary.input.automation.module.generic.configuration.profile.actions.script.GenericProfileActionScript} ::GenericProfileActionScript {::ProfileActionScriptNodeInterface}
+
+namespace eval ::GenericProfileActionScript {
+    variable NAMEValue {}
+    variable NAMESet 0
+    proc staticGet_NAME {} {
+        variable NAMEValue
+        variable NAMESet
+        if {!$NAMESet} {
+            set NAMESet 1
+            set NAMEValue "Root"
+        }
+        return $NAMEValue
+    }
+    proc staticSet_NAME {value} {
+        variable NAMEValue
+        variable NAMESet
+        set NAMESet 1
+        set NAMEValue $value
+    }
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-# use javax::swing::tree::DefaultMutableTreeNode ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::allbinary::input::automation::actions::script::ProfileActionScriptNodeInterface ();
-use org::allbinary::input::automation::actions::script::condition::ProfileActionScriptConditionFactory ();
-use org::allbinary::input::automation::actions::script::condition::ProfileActionScriptConditionInterface ();
-use org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionData ();
-use org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionJPanel ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
-
-1;
 

@@ -24,7 +24,8 @@ oo::class create ::HealPickedUpLayerInterfaceFactory {
 
 oo::define ::HealPickedUpLayerInterfaceFactory {
     method initDefaults_HealPickedUpLayerInterfaceFactory {} {
-        my jset pool {}
+        my variable pool
+        set pool {}
     }
     method initFields_HealPickedUpLayerInterfaceFactory {} {
         my jset pool [::HealLayerCircularStaticPool new [::HealLayerFactory new] 1]

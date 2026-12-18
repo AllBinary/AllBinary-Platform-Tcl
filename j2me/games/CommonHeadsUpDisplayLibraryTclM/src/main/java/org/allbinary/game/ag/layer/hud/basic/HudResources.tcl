@@ -23,8 +23,9 @@ oo::class create ::HudResources {
 
 oo::define ::HudResources {
     method initDefaults_HudResources {} {
-        my jset RESOURCE_LIFE {}
-        my jset RESOURCE_HEALTH {}
+        my variable RESOURCE_LIFE RESOURCE_HEALTH
+        set RESOURCE_LIFE {}
+        set RESOURCE_HEALTH {}
     }
     method initFields_HudResources {} {
         my jset RESOURCE_LIFE "/hud_life_10_by_10.png"

@@ -24,9 +24,10 @@ oo::class create ::CompositeRTSFormInput {
 
 oo::define ::CompositeRTSFormInput {
     method initDefaults_CompositeRTSFormInput {} {
-        my jset rtsFormInputArray {}
-        my jset itemIndex {}
-        my jset isPrimaryWaypointCreator false
+        my variable rtsFormInputArray itemIndex isPrimaryWaypointCreator
+        set rtsFormInputArray {}
+        set itemIndex {}
+        set isPrimaryWaypointCreator false
     }
     method initFields_CompositeRTSFormInput {} {
         
@@ -38,7 +39,6 @@ oo::define ::CompositeRTSFormInput {
     constructor {groupInterface isPrimaryWaypointCreator itemIndex} {
         my initDefaults_CompositeRTSFormInput
         next $groupInterface
-        my initFields_CompositeRTSFormInput
         my jset itemIndex $itemIndex
         my jset isPrimaryWaypointCreator $isPrimaryWaypointCreator
         my jset rtsFormInputArray [jarray 2 {} {ClassOrInterfaceType}]
@@ -48,38 +48,41 @@ oo::define ::CompositeRTSFormInput {
     
 
     method setAllBinaryGameLayerManager {allBinaryGameLayerManager} {
+        my variable rtsFormInputArray
         my [jsupermethod [self class] setAllBinaryGameLayerManager] $allBinaryGameLayerManager
         set geographicMapCompositeInterface $allBinaryGameLayerManager
         set geographicMapInterface [[$geographicMapCompositeInterface getGeographicMapInterface] get 0]
-        set size [[my jget rtsFormInputArray] length]
+        set size [$rtsFormInputArray length]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-            [[my jget rtsFormInputArray] get $index] setAllBinaryGameLayerManager $allBinaryGameLayerManager
+            [$rtsFormInputArray get $index] setAllBinaryGameLayerManager $allBinaryGameLayerManager
         }
     }
     
 
     method processAtPoint {associatedRtsLayer rtsPlayerLayerInterface layerManager point} {
+        my variable rtsFormInputArray itemIndex
         set scrollSelectionForm [$rtsPlayerLayerInterface getCurrentScrollSelectionForm]
         set index [$scrollSelectionForm getSelectedIndexForPoint $point]
         if {[expr {[my isStickyItemSelected] && [expr {$associatedRtsLayer eq [::CollidableDestroyableDamageableLayer::getNullInstance]}]}]} {
-            if {[expr {[my getSelectedStickyItemIndex] <= [[my jget itemIndex] get 0]}]} {
-                [[my jget rtsFormInputArray] get 0] processAtPoint $associatedRtsLayer $rtsPlayerLayerInterface $layerManager $point
+            if {[expr {[my getSelectedStickyItemIndex] <= [$itemIndex get 0]}]} {
+                [$rtsFormInputArray get 0] processAtPoint $associatedRtsLayer $rtsPlayerLayerInterface $layerManager $point
             }
-        } elseif {[expr {$index > [[my jget itemIndex] get 0]}]} {
-            [[my jget rtsFormInputArray] get 1] processAtPoint $associatedRtsLayer $rtsPlayerLayerInterface $layerManager $point
+        } elseif {[expr {$index > [$itemIndex get 0]}]} {
+            [$rtsFormInputArray get 1] processAtPoint $associatedRtsLayer $rtsPlayerLayerInterface $layerManager $point
         }
     }
     
 
     method processGameSpecific {associatedRtsLayer rtsPlayerLayerInterface layerManager item index} {
+        my variable rtsFormInputArray itemIndex
         set commonStrings [::CommonStrings::getInstance]
-        [my jget logUtil] putF [string cat [string cat [string cat [[::CommonLabels::getInstance] jget INDEX_LABEL] [jstr $index]] " > "] [jstr [[my jget itemIndex] get 0]]] [self] [$commonStrings jget PROCESS]
+        [my jget logUtil] putF [string cat [string cat [string cat [[::CommonLabels::getInstance] jget INDEX_LABEL] [jstr $index]] " > "] [jstr [$itemIndex get 0]]] [self] [$commonStrings jget PROCESS]
         if {[expr {[my isStickyItemSelected] && [expr {$associatedRtsLayer eq [::CollidableDestroyableDamageableLayer::getNullInstance]}]}]} {
-            if {[expr {[my getSelectedStickyItemIndex] <= [[my jget itemIndex] get 0]}]} {
-                [[my jget rtsFormInputArray] get 0] processGameSpecific $associatedRtsLayer $rtsPlayerLayerInterface $layerManager $item $index
+            if {[expr {[my getSelectedStickyItemIndex] <= [$itemIndex get 0]}]} {
+                [$rtsFormInputArray get 0] processGameSpecific $associatedRtsLayer $rtsPlayerLayerInterface $layerManager $item $index
             }
-        } elseif {[expr {$index > [[my jget itemIndex] get 0]}]} {
-            [[my jget rtsFormInputArray] get 1] processGameSpecific $associatedRtsLayer $rtsPlayerLayerInterface $layerManager $item $index
+        } elseif {[expr {$index > [$itemIndex get 0]}]} {
+            [$rtsFormInputArray get 1] processGameSpecific $associatedRtsLayer $rtsPlayerLayerInterface $layerManager $item $index
         }
     }
     

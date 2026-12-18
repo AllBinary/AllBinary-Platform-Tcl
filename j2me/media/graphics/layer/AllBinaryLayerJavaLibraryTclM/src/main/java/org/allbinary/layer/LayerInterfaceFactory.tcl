@@ -23,9 +23,10 @@ oo::class create ::LayerInterfaceFactory {
 
 oo::define ::LayerInterfaceFactory {
     method initDefaults_LayerInterfaceFactory {} {
-        my jset logUtil {}
-        my jset list {}
-        my jset HASHTABLE_LABEL {}
+        my variable logUtil list HASHTABLE_LABEL
+        set logUtil {}
+        set list {}
+        set HASHTABLE_LABEL {}
     }
     method initFields_LayerInterfaceFactory {} {
         my jset logUtil [::LogUtil::getInstance]

@@ -24,11 +24,12 @@ oo::class create ::GameKeyCompleteMotionGestureInputEvent {
 
 oo::define ::GameKeyCompleteMotionGestureInputEvent {
     method initDefaults_GameKeyCompleteMotionGestureInputEvent {} {
-        my jset gameKeyEventFactory {}
-        my jset SOURCE_ID 0
-        my jset gameKey {}
-        my jset gameKeyEvent {}
-        my jset inputToGameKeyMapping {}
+        my variable gameKeyEventFactory SOURCE_ID gameKey gameKeyEvent inputToGameKeyMapping
+        set gameKeyEventFactory {}
+        set SOURCE_ID 0
+        set gameKey {}
+        set gameKeyEvent {}
+        set inputToGameKeyMapping {}
     }
     method initFields_GameKeyCompleteMotionGestureInputEvent {} {
         my jset gameKeyEventFactory [::GameKeyEventFactory::getInstance]

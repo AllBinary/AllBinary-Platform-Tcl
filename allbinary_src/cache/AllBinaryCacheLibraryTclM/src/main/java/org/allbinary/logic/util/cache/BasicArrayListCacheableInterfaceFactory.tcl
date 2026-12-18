@@ -29,9 +29,7 @@ oo::define ::BasicArrayListCacheableInterfaceFactory {
     }
 
     constructor {} {
-        my initDefaults_BasicArrayListCacheableInterfaceFactory
         next
-        my initFields_BasicArrayListCacheableInterfaceFactory
     }
     
 

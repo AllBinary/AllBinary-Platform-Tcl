@@ -24,7 +24,8 @@ oo::class create ::AnalogControllerConfigurationEventHandler {
 
 oo::define ::AnalogControllerConfigurationEventHandler {
     method initDefaults_AnalogControllerConfigurationEventHandler {} {
-        my jset list {}
+        my variable list
+        set list {}
     }
     method initFields_AnalogControllerConfigurationEventHandler {} {
         my jset list [::BasicArrayListD new]
@@ -40,8 +41,9 @@ oo::define ::AnalogControllerConfigurationEventHandler {
     
 
     method addListener {analogControllerConfigurationEventListenerInterface} {
-        if {[expr {![[my jget list] contains $analogControllerConfigurationEventListenerInterface]}]} {
-            [my jget list] add $analogControllerConfigurationEventListenerInterface
+        my variable list
+        if {[expr {![$list contains $analogControllerConfigurationEventListenerInterface]}]} {
+            $list add $analogControllerConfigurationEventListenerInterface
         }
     }
     
@@ -59,9 +61,10 @@ oo::define ::AnalogControllerConfigurationEventHandler {
     
 
     method fireEvent {eventObject} {
-        for {set index [[my jget list] size]} {[expr {[jpreincr index -1] >= 0}]} {} {
+        my variable list
+        for {set index [$list size]} {[expr {[jpreincr index -1] >= 0}]} {} {
             try {
-                set playerGameInput [[[my jget list] jget objectArray] get $index]
+                set playerGameInput [[$list jget objectArray] get $index]
                 $playerGameInput onAnalogControllerConfigurationEvent $eventObject
             } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]

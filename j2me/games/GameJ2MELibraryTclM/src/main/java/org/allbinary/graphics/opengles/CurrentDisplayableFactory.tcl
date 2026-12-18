@@ -23,20 +23,21 @@ oo::class create ::CurrentDisplayableFactory {
 
 oo::define ::CurrentDisplayableFactory {
     method initDefaults_CurrentDisplayableFactory {} {
-        my jset commonStrings {}
-        my jset canvasStrings {}
-        my jset stringUtil {}
-        my jset SET_DISPLAYABLE {}
-        my jset SET_RUNNABLE {}
-        my jset CLEAR_RUNNABLE {}
-        my jset SET_USED_RUNNABLE {}
-        my jset RUNNABLE {}
-        my jset RUNNABLE_WAS_ALREADY_IN_USE {}
-        my jset DEFAULT_CHILD_NAME_LIST {}
-        my jset displayable {}
-        my jset openGlReadydisplayable {}
-        my jset runnable {}
-        my jset usedRunnable {}
+        my variable commonStrings canvasStrings stringUtil SET_DISPLAYABLE SET_RUNNABLE CLEAR_RUNNABLE SET_USED_RUNNABLE RUNNABLE RUNNABLE_WAS_ALREADY_IN_USE DEFAULT_CHILD_NAME_LIST displayable openGlReadydisplayable runnable usedRunnable
+        set commonStrings {}
+        set canvasStrings {}
+        set stringUtil {}
+        set SET_DISPLAYABLE {}
+        set SET_RUNNABLE {}
+        set CLEAR_RUNNABLE {}
+        set SET_USED_RUNNABLE {}
+        set RUNNABLE {}
+        set RUNNABLE_WAS_ALREADY_IN_USE {}
+        set DEFAULT_CHILD_NAME_LIST {}
+        set displayable {}
+        set openGlReadydisplayable {}
+        set runnable {}
+        set usedRunnable {}
     }
     method initFields_CurrentDisplayableFactory {} {
         my jset commonStrings [::CommonStrings::getInstance]
@@ -98,12 +99,13 @@ oo::define ::CurrentDisplayableFactory {
     
 
     method setRunnable {runnable} {
-        ::PreLogUtil::put [jstr [[[::StringMaker new] append [my jget RUNNABLE]] append [[my jget stringUtil] toString1 $runnable]]] [self] [my jget SET_RUNNABLE]
+        my variable stringUtil SET_RUNNABLE
+        ::PreLogUtil::put [jstr [[[::StringMaker new] append [my jget RUNNABLE]] append [$stringUtil toString1 $runnable]]] [self] $SET_RUNNABLE
         my jset runnable $runnable
         if {[expr {[my jget usedRunnable] ne [my jget runnable]}]} {
             my update
         } else {
-            ::PreLogUtil::put [jstr [[[::StringMaker new] append [my jget RUNNABLE_WAS_ALREADY_IN_USE]] append [[my jget stringUtil] toString1 $runnable]]] [self] [my jget SET_RUNNABLE]
+            ::PreLogUtil::put [jstr [[[::StringMaker new] append [my jget RUNNABLE_WAS_ALREADY_IN_USE]] append [$stringUtil toString1 $runnable]]] [self] $SET_RUNNABLE
         }
     }
     
@@ -115,27 +117,28 @@ oo::define ::CurrentDisplayableFactory {
     
 
     method update {} {
-        set jmonitorN90873 [self]
-        ::JThreads::enter $jmonitorN90873
+        my variable commonStrings stringUtil RUNNABLE openGlReadydisplayable runnable
+        set jmonitorN90984 [self]
+        ::JThreads::enter $jmonitorN90984
         try {
             set commonSeps [::CommonSeps::getInstance]
             set features [::Features::getInstance]
             set stringMaker [::StringMaker new]
-            $stringMaker append [[my jget stringUtil] toString1 [my jget openGlReadydisplayable]]
+            $stringMaker append [$stringUtil toString1 $openGlReadydisplayable]
             if {[expr {[::SWTUtil::staticGet_isSWT] && [expr {![$features isDefault [[::OpenGLFeatureFactory::getInstance] jget OPENGL]]}]}]} {
-                ::PreLogUtil::put [jstr [[[[[$stringMaker append [$commonSeps jget SPACE]] append [::SWTUtil::staticGet_SWT]] append [$commonSeps jget SPACE]] append [my jget RUNNABLE]] append [[my jget stringUtil] toString1 [::NullRunnable::getInstance]]]] [self] [[my jget commonStrings] jget UPDATE]
+                ::PreLogUtil::put [jstr [[[[[$stringMaker append [$commonSeps jget SPACE]] append [::SWTUtil::staticGet_SWT]] append [$commonSeps jget SPACE]] append $RUNNABLE] append [$stringUtil toString1 [::NullRunnable::getInstance]]]] [self] [$commonStrings jget UPDATE]
                 my setUsedRunnable [::NullWaitGameRunnable::getInstance]
             } elseif {[::J2MEUtil::isHTML]} {
-                ::PreLogUtil::put [jstr [[[[[$stringMaker append [$commonSeps jget SPACE]] append [[::GraphicsStrings::getInstance] jget HTML]] append [$commonSeps jget SPACE]] append [my jget RUNNABLE]] append [[my jget stringUtil] toString1 [my jget runnable]]]] [self] [[my jget commonStrings] jget UPDATE]
-                my setUsedRunnable [my jget runnable]
-            } elseif {[expr {[expr {[jinstanceof [my jget openGlReadydisplayable] ::DemoCanvas] || [jinstanceof [my jget openGlReadydisplayable] ::AllBinaryGameCanvas]}] || [$features isDefault [[::OpenGLFeatureFactory::getInstance] jget OPENGL]]}]} {
-                ::PreLogUtil::put [jstr [[[[[$stringMaker append [$commonSeps jget SPACE]] append [jstr [[::OpenGLFeatureFactory::getInstance] jget OPENGL]]] append [$commonSeps jget SPACE]] append [my jget RUNNABLE]] append [[my jget stringUtil] toString1 [my jget runnable]]]] [self] [[my jget commonStrings] jget UPDATE]
-                my setUsedRunnable [my jget runnable]
+                ::PreLogUtil::put [jstr [[[[[$stringMaker append [$commonSeps jget SPACE]] append [[::GraphicsStrings::getInstance] jget HTML]] append [$commonSeps jget SPACE]] append $RUNNABLE] append [$stringUtil toString1 $runnable]]] [self] [$commonStrings jget UPDATE]
+                my setUsedRunnable $runnable
+            } elseif {[expr {[expr {[jinstanceof $openGlReadydisplayable ::DemoCanvas] || [jinstanceof $openGlReadydisplayable ::AllBinaryGameCanvas]}] || [$features isDefault [[::OpenGLFeatureFactory::getInstance] jget OPENGL]]}]} {
+                ::PreLogUtil::put [jstr [[[[[$stringMaker append [$commonSeps jget SPACE]] append [jstr [[::OpenGLFeatureFactory::getInstance] jget OPENGL]]] append [$commonSeps jget SPACE]] append $RUNNABLE] append [$stringUtil toString1 $runnable]]] [self] [$commonStrings jget UPDATE]
+                my setUsedRunnable $runnable
             } else {
-                ::PreLogUtil::put [jstr [[$stringMaker append [my jget RUNNABLE]] append [[my jget stringUtil] toString1 [::NullRunnable::getInstance]]]] [self] [[my jget commonStrings] jget UPDATE]
+                ::PreLogUtil::put [jstr [[$stringMaker append $RUNNABLE] append [$stringUtil toString1 [::NullRunnable::getInstance]]]] [self] [$commonStrings jget UPDATE]
                 my setUsedRunnable [::NullWaitGameRunnable::getInstance]
             }
-        } finally {::JThreads::leave $jmonitorN90873}
+        } finally {::JThreads::leave $jmonitorN90984}
     }
     
 
@@ -150,7 +153,8 @@ oo::define ::CurrentDisplayableFactory {
     
 
     method setUsedRunnable {usedRunnable} {
-        ::PreLogUtil::put [jstr [[[[[::StringMaker new] append [my jget RUNNABLE]] append [[my jget stringUtil] toString1 [my jget runnable]]] append [[::CommonSeps::getInstance] jget COLON_SEP]] append [[my jget stringUtil] toString1 $usedRunnable]]] [self] [my jget SET_USED_RUNNABLE]
+        my variable stringUtil
+        ::PreLogUtil::put [jstr [[[[[::StringMaker new] append [my jget RUNNABLE]] append [$stringUtil toString1 [my jget runnable]]] append [[::CommonSeps::getInstance] jget COLON_SEP]] append [$stringUtil toString1 $usedRunnable]]] [self] [my jget SET_USED_RUNNABLE]
         my jset usedRunnable $usedRunnable
     }
 }

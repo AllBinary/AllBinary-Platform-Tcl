@@ -11,71 +11,76 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.modules.customer.affiliate
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::User}
 
-package org::allbinary::business::user::modules::customer::affiliate::AffiliateUser;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::business::user::modules::User';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{affiliateSales} = undef;
+if {[info object isa class ::AffiliateUser]} {
+    oo::define ::AffiliateUser superclass ::User
+} else {
+oo::class create ::AffiliateUser {
+    superclass ::User
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new0(@arguments) if scalar(@arguments) == 0;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of AffiliateUser takes " . scalar(@arguments) . " arguments";
+oo::define ::AffiliateUser {
+    method initDefaults_AffiliateUser {} {
+        my variable affiliateSales
+        set affiliateSales {}
+    }
+    method initFields_AffiliateUser {} {
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_AffiliateUser
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 0} {
+                lappend jctorCalls [list jctor_AffiliateUser_1 {*}$jctorArgs]
+                next 
+                break
+            }
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs userHashMap
+                lappend jctorCalls [list jctor_AffiliateUser_2 {*}$jctorArgs]
+                next $userHashMap
+                break
+            }
+            ::error "No matching AffiliateUser constructor for [llength $jctorArgs] arguments"
+        }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_AffiliateUser_1 {} {
+        
+        my jset affiliateSales [::AffiliateSales new]
+    }
+    
+    method jctor_AffiliateUser_2 {userHashMap} {
+        
+        my jset affiliateSales [::AffiliateSales new]
+    }
+    
+
+    method validateSession {weblisketSession} {
+        my [jsupermethod [self class] validateSession] $weblisketSession
+        my updateSession $weblisketSession
+    }
+    
+
+    method updateSession {weblisketSession} {
+        $weblisketSession setStoreName [my getPermissions]
+    }
+    
+
+    method isSessionValid {} {
+        return [[my jget affiliateSales] isValid]
+    }
+}
+jregisterclass {org.allbinary.business.user.modules.customer.affiliate.AffiliateUser} ::AffiliateUser
+
+namespace eval ::AffiliateUser {
 }
 
-
-sub _new0 {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{affiliateSales} = 'org::allbinary::business::advertisement::affiliate::sales::AffiliateSales'->new();
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $userHashMap) = @_;
-    my $self = $class->SUPER::new($userHashMap);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{affiliateSales} = 'org::allbinary::business::advertisement::affiliate::sales::AffiliateSales'->new();
-    return $self;
-}
-
-
-sub validateSession {
-    my ($self, $weblisketSession) = @_;
-        $self->SUPER::validateSession($weblisketSession);
-        $self->updateSession($weblisketSession);
-}
-
-
-sub updateSession {
-    my ($self, $weblisketSession) = @_;
-        $weblisketSession->setStoreName($self->getPermissions());
-}
-
-
-sub isSessionValid {
-    my ($self) = @_;
-        return $self->{affiliateSales}->isValid();
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::business::advertisement::affiliate::sales::AffiliateSales ();
-use org::allbinary::business::user::modules::User ();
-use org::allbinary::logic::communication::http::request::session::WeblisketSessionInterface ();
-
-1;
 

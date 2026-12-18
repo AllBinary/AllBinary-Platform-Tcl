@@ -24,8 +24,9 @@ oo::class create ::LurchAI {
 
 oo::define ::LurchAI {
     method initDefaults_LurchAI {} {
-        my jset currentRelativeAngle 0
-        my jset currentSpeed 0
+        my variable currentRelativeAngle currentSpeed
+        set currentRelativeAngle 0
+        set currentSpeed 0
     }
     method initFields_LurchAI {} {
         my jset currentRelativeAngle 0
@@ -41,47 +42,50 @@ oo::define ::LurchAI {
     
 
     method processAI {allBinaryLayerManager} {
-        if {[expr {[my jget currentSpeed] == [expr {-1}]}]} {
+        my variable currentRelativeAngle currentSpeed
+        if {[expr {$currentSpeed == [expr {-1}]}]} {
             my jset currentSpeed 5
         } else {
             my jset currentSpeed [expr {-1}]
         }
         set ownerLayerInterface [my getOwnerLayerInterface]
         set x [$ownerLayerInterface getXP]
-        if {[expr {[jint [expr {[$ownerLayerInterface getXP] - [my jget currentSpeed]}]] <= 0}]} {
+        if {[expr {[jint [expr {[$ownerLayerInterface getXP] - $currentSpeed}]] <= 0}]} {
             my reverse
             my drop
         }
-        if {[expr {[jint [expr {[$ownerLayerInterface getX2] + [my jget currentSpeed]}]] > [[::DisplayInfoSingleton::getInstance] getLastWidth]}]} {
+        if {[expr {[jint [expr {[$ownerLayerInterface getX2] + $currentSpeed}]] > [[::DisplayInfoSingleton::getInstance] getLastWidth]}]} {
             my reverse
             my accelerate
             my drop
         }
-        if {[expr {[my jget currentRelativeAngle] == 0}]} {
-            set x [jint [expr {$x + [my jget currentSpeed]}]]
-        } elseif {[expr {[my jget currentRelativeAngle] == 180}]} {
-            set x [jint [expr {$x - [my jget currentSpeed]}]]
+        if {[expr {$currentRelativeAngle == 0}]} {
+            set x [jint [expr {$x + $currentSpeed}]]
+        } elseif {[expr {$currentRelativeAngle == 180}]} {
+            set x [jint [expr {$x - $currentSpeed}]]
         }
         $ownerLayerInterface setPosition $x [$ownerLayerInterface getYP] [$ownerLayerInterface getZP]
-        if {[expr {[my jget currentRelativeAngle] == 0}]} {
+        if {[expr {$currentRelativeAngle == 0}]} {
             my [jsupermethod [self class] processKeyAI] [::Canvas::staticGet_KEY_NUM0]
-        } elseif {[expr {[my jget currentRelativeAngle] == 180}]} {
+        } elseif {[expr {$currentRelativeAngle == 180}]} {
             my [jsupermethod [self class] processKeyAI] [::Canvas::staticGet_KEY_POUND]
         }
     }
     
 
     method reverse {} {
-        if {[expr {[my jget currentRelativeAngle] == 180}]} {
+        my variable currentRelativeAngle
+        if {[expr {$currentRelativeAngle == 180}]} {
             my jset currentRelativeAngle 0
-        } elseif {[expr {[my jget currentRelativeAngle] == 0}]} {
+        } elseif {[expr {$currentRelativeAngle == 0}]} {
             my jset currentRelativeAngle 180
         }
     }
     
 
     method accelerate {} {
-        if {[expr {[my jget currentSpeed] < 20}]} {
+        my variable currentSpeed
+        if {[expr {$currentSpeed < 20}]} {
             my jpostinc currentSpeed 1
         }
     }

@@ -24,9 +24,10 @@ oo::class create ::IndexedAnimation {
 
 oo::define ::IndexedAnimation {
     method initDefaults_IndexedAnimation {} {
-        my jset logUtil {}
-        my jset commonStrings {}
-        my jset animationBehaviorP {}
+        my variable logUtil commonStrings animationBehaviorP
+        set logUtil {}
+        set commonStrings {}
+        set animationBehaviorP {}
     }
     method initFields_IndexedAnimation {} {
         my jset logUtil [::LogUtil::getInstance]

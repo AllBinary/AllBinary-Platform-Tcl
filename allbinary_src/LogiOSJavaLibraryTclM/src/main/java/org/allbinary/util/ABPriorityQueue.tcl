@@ -11,23 +11,33 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.util
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::PriorityQueue}
 
-package org::allbinary::util::ABPriorityQueue;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    return $self;
+if {[info object isa class ::ABPriorityQueue]} {
+    oo::define ::ABPriorityQueue superclass ::PriorityQueue
+} else {
+oo::class create ::ABPriorityQueue {
+    superclass ::PriorityQueue
+}
 }
 
-use java::lang::Object ();
-# use java::util::PriorityQueue ();
+oo::define ::ABPriorityQueue {
+    method initDefaults_ABPriorityQueue {} {
+    }
+    method initFields_ABPriorityQueue {} {
+        return
+    }
 
-1;
+    constructor {} {
+        my initDefaults_ABPriorityQueue
+        next
+        my initFields_ABPriorityQueue
+    }
+}
+jregisterclass {org.allbinary.util.ABPriorityQueue} ::ABPriorityQueue
+
+namespace eval ::ABPriorityQueue {
+}
+
 

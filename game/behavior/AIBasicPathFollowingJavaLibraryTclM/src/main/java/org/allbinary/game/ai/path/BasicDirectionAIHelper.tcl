@@ -11,103 +11,99 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.game.ai.path
 
-package org::allbinary::game::ai::path::BasicDirectionAIHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use POSIX ();
-use List::Util ();
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{name} = undef;
-    $self->{angleInfo} = undef;
+if {[info object isa class ::BasicDirectionAIHelper]} {
+    oo::define ::BasicDirectionAIHelper superclass ::JObject
+} else {
+oo::class create ::BasicDirectionAIHelper {
+    superclass ::JObject
+}
 }
 
+oo::define ::BasicDirectionAIHelper {
+    method initDefaults_BasicDirectionAIHelper {} {
+        my variable name angleInfo
+        set name {}
+        set angleInfo {}
+    }
+    method initFields_BasicDirectionAIHelper {} {
+        
+        
+        return
+    }
+    
+    constructor {name angleInfo} {
+        my initDefaults_BasicDirectionAIHelper
+        next
+        my jset name $name
+        my jset angleInfo $angleInfo
+    }
+    
 
-sub new {
-    my ($class, $name, $angleInfo) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{name} = $name;
-        $self->{angleInfo} = $angleInfo;
-    return $self;
-}
-
-
-sub turnAI {
-    my ($self, $frame) = @_;
-        my $keyDirection = -1;
-        my $directionAngle = $self->{angleInfo}->getAngleIncrementInfo()->getFrameAngle($frame);
-        my $angle = $self->{angleInfo}->getAngle();
-        my $degrees = abs($directionAngle - $angle);
-        if ($degrees < 180) {
-            if ($angle > $directionAngle) {
-                $keyDirection = $javax::microedition::lcdui::Canvas::LEFT;
-            } elsif ($angle < $directionAngle) {
-                $keyDirection = $javax::microedition::lcdui::Canvas::RIGHT;
+    method turnAI {frame} {
+        my variable angleInfo
+        set keyDirection [expr {-1}]
+        set directionAngle [[$angleInfo getAngleIncrementInfo] getFrameAngle $frame]
+        set angle [$angleInfo getAngle]
+        set degrees [expr {abs([jint [expr {$directionAngle - [jint $angle]}]])}]
+        if {[expr {$degrees < 180}]} {
+            if {[expr {[jint $angle] > $directionAngle}]} {
+                set keyDirection [::Canvas::staticGet_LEFT]
+            } elseif {[expr {[jint $angle] < $directionAngle}]} {
+                set keyDirection [::Canvas::staticGet_RIGHT]
             }
         } else {
-            if ($angle > $directionAngle) {
-                $keyDirection = $javax::microedition::lcdui::Canvas::RIGHT;
-            } elsif ($angle < $directionAngle) {
-                $keyDirection = $javax::microedition::lcdui::Canvas::LEFT;
+            if {[expr {[jint $angle] > $directionAngle}]} {
+                set keyDirection [::Canvas::staticGet_RIGHT]
+            } elseif {[expr {[jint $angle] < $directionAngle}]} {
+                set keyDirection [::Canvas::staticGet_LEFT]
             }
         }
-        return $keyDirection;
-}
+        return $keyDirection
+    }
+    
 
-
-sub getAIKeyPressed {
-    my ($self, $frame) = @_;
-        my $angle = ((int($self->{angleInfo}->getAngleIncrementInfo()->getFrameAngle(int($frame))) + 32768) % 65536 - 32768);
-        if ($self->{angleInfo}->getAngle() != $angle) {
-            return $self->turnAI(int($frame));
+    method getAIKeyPressed {frame} {
+        my variable angleInfo
+        set angle [jshort [[$angleInfo getAngleIncrementInfo] getFrameAngle [junbox $frame intValue]]]
+        if {[expr {[$angleInfo getAngle] != $angle}]} {
+            return [my turnAI [junbox $frame intValue]]
         } else {
-            return $javax::microedition::lcdui::Canvas::UP;
+            return [::Canvas::staticGet_UP]
         }
-}
+    }
+    
 
-
-sub getAIKeyPressedFromDirection {
-    my ($self, $geographicMapDirectionData) = @_;
-        my $keyDirection = -1;
-        my $angleIncrementInfo = $self->{angleInfo}->getAngleIncrementInfo();
-        my $directionFactory = 'org::allbinary::direction::DirectionFactory'->getInstance();
-        if ($geographicMapDirectionData == $directionFactory->{DOWN}) {
-            $keyDirection = $self->getAIKeyPressed($angleIncrementInfo->{DOWN_FRAME});
-        } elsif ($geographicMapDirectionData == $directionFactory->{UP}) {
-            $keyDirection = $self->getAIKeyPressed($angleIncrementInfo->{UP_FRAME});
-        } elsif ($geographicMapDirectionData == $directionFactory->{LEFT}) {
-            $keyDirection = $self->getAIKeyPressed($angleIncrementInfo->{LEFT_FRAME});
-        } elsif ($geographicMapDirectionData == $directionFactory->{RIGHT}) {
-            $keyDirection = $self->getAIKeyPressed($angleIncrementInfo->{RIGHT_FRAME});
+    method getAIKeyPressedFromDirection {geographicMapDirectionData} {
+        set keyDirection [expr {-1}]
+        set angleIncrementInfo [[my jget angleInfo] getAngleIncrementInfo]
+        set directionFactory [::DirectionFactory::getInstance]
+        if {[expr {$geographicMapDirectionData eq [$directionFactory jget DOWN]}]} {
+            set keyDirection [my getAIKeyPressed [$angleIncrementInfo jget DOWN_FRAME]]
+        } elseif {[expr {$geographicMapDirectionData eq [$directionFactory jget UP]}]} {
+            set keyDirection [my getAIKeyPressed [$angleIncrementInfo jget UP_FRAME]]
+        } elseif {[expr {$geographicMapDirectionData eq [$directionFactory jget LEFT]}]} {
+            set keyDirection [my getAIKeyPressed [$angleIncrementInfo jget LEFT_FRAME]]
+        } elseif {[expr {$geographicMapDirectionData eq [$directionFactory jget RIGHT]}]} {
+            set keyDirection [my getAIKeyPressed [$angleIncrementInfo jget RIGHT_FRAME]]
         }
-        return $keyDirection;
+        return $keyDirection
+    }
+    
+
+    method getAngleInfoP {} {
+        return [my jget angleInfo]
+    }
+    
+
+    method getName {} {
+        return [my jget name]
+    }
+}
+jregisterclass {org.allbinary.game.ai.path.BasicDirectionAIHelper} ::BasicDirectionAIHelper
+
+namespace eval ::BasicDirectionAIHelper {
 }
 
-
-sub getAngleInfoP {
-    my ($self) = @_;
-        return $self->{angleInfo};
-}
-
-
-sub getName {
-    my ($self) = @_;
-        return $self->{name};
-}
-
-use java::lang::Object ();
-use javax::microedition::lcdui::Canvas ();
-use org::allbinary::direction::Direction ();
-use org::allbinary::direction::DirectionFactory ();
-use org::allbinary::math::AngleIncrementInfo ();
-use org::allbinary::math::AngleInfo ();
-
-1;
 

@@ -11,54 +11,84 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.system.security.licensing
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AbeClientInformation}
 
-package org::allbinary::logic::system::security::licensing::MobileClientInformation;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::system::security::licensing::AbeClientInformation';
+if {[info object isa class ::MobileClientInformation]} {
+    oo::define ::MobileClientInformation superclass ::AbeClientInformation
+} else {
+oo::class create ::MobileClientInformation {
+    superclass ::AbeClientInformation
+}
+}
 
-our $DESC = "Mobile";
-tie our $ANDROID_DESC, 'java::lang::LazyStatic', sub { "Android" . $org::allbinary::logic::system::security::licensing::MobileClientInformation::DESC };
-
-
-sub new {
-    my ($class, $name, $version, $specialName, $shortName) = @_;
-    my $self = $class->SUPER::new($name, $version, 'org::allbinary::logic::string::StringMaker'->new()->append($specialName)->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE})->append('org::allbinary::logic::system::security::licensing::PartnerIdentifierFileUtil'->getInstance()->get())->toString(), $shortName);
-        # super(...) made $self above
-        my $string = $self->getSpecialName();
-        my $number = substr($string, length($string) - 1);
-        if (!defined('Integer'->getInteger($number))) {
-            $self->setHardSale(0);
+oo::define ::MobileClientInformation {
+    method initDefaults_MobileClientInformation {} {
+    }
+    method initFields_MobileClientInformation {} {
+        return
+    }
+    
+    constructor {name version specialName shortName} {
+        next $name $version [jstr [[[[::StringMaker new] append $specialName] append [[::CommonSeps::getInstance] jget SPACE]] append [[::PartnerIdentifierFileUtil::getInstance] get]]] $shortName
+        set string [my getSpecialName]
+        set number [jsubstring $string [jint [expr {[string length $string] - 1}]]]
+        if {[expr {[::Integer::getInteger $number] eq {}}]} {
+            my setHardSale false
         }
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        if ($self->isHardSale()) {
-            $self->{logUtil}->putF("Use Hard Coded Selling", $self, $commonStrings->{CONSTRUCTOR});
+        set commonStrings [::CommonStrings::getInstance]
+        if {[my isHardSale]} {
+            [my jget logUtil] putF "Use Hard Coded Selling" [self] [$commonStrings jget CONSTRUCTOR]
         } else {
-            $self->{logUtil}->putF("Don't Use Hard Coded Selling", $self, $commonStrings->{CONSTRUCTOR});
+            [my jget logUtil] putF "Don't Use Hard Coded Selling" [self] [$commonStrings jget CONSTRUCTOR]
         }
-    return $self;
+    }
+    
+
+    method toHashtable {} {
+        set hashtable [my [jsupermethod [self class] toHashtable]]
+        set registrationConfiguration [::RegistrationConfiguration::getInstance]
+        $hashtable put [$registrationConfiguration jget NAME] [$registrationConfiguration getRegistrationCode]
+        return $hashtable
+    }
+}
+jregisterclass {org.allbinary.logic.system.security.licensing.MobileClientInformation} ::MobileClientInformation
+
+namespace eval ::MobileClientInformation {
+    variable DESCValue {}
+    variable DESCSet 0
+    proc staticGet_DESC {} {
+        variable DESCValue
+        variable DESCSet
+        if {!$DESCSet} {
+            set DESCSet 1
+            set DESCValue "Mobile"
+        }
+        return $DESCValue
+    }
+    proc staticSet_DESC {value} {
+        variable DESCValue
+        variable DESCSet
+        set DESCSet 1
+        set DESCValue $value
+    }
+    variable ANDROID_DESCValue {}
+    variable ANDROID_DESCSet 0
+    proc staticGet_ANDROID_DESC {} {
+        variable ANDROID_DESCValue
+        variable ANDROID_DESCSet
+        if {!$ANDROID_DESCSet} {
+            set ANDROID_DESCSet 1
+            set ANDROID_DESCValue [string cat "Android" [::MobileClientInformation::staticGet_DESC]]
+        }
+        return $ANDROID_DESCValue
+    }
+    proc staticSet_ANDROID_DESC {value} {
+        variable ANDROID_DESCValue
+        variable ANDROID_DESCSet
+        set ANDROID_DESCSet 1
+        set ANDROID_DESCValue $value
+    }
 }
 
-
-sub toHashtable {
-    my ($self) = @_;
-        my $hashtable = $self->SUPER::toHashtable();
-        my $registrationConfiguration = 'org::allbinary::logic::system::security::licensing::registration::RegistrationConfiguration'->getInstance();
-        $hashtable->put($registrationConfiguration->{NAME}, $registrationConfiguration->getRegistrationCode());
-        return $hashtable;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::system::security::licensing::registration::RegistrationConfiguration ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformation ();
-use org::allbinary::logic::system::security::licensing::PartnerIdentifierFileUtil ();
-
-1;
 

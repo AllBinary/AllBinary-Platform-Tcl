@@ -24,7 +24,8 @@ oo::class create ::FormPlayerGameInputProcessor {
 
 oo::define ::FormPlayerGameInputProcessor {
     method initDefaults_FormPlayerGameInputProcessor {} {
-        my jset playerGameInputCompositeInterface {}
+        my variable playerGameInputCompositeInterface
+        set playerGameInputCompositeInterface {}
     }
     method initFields_FormPlayerGameInputProcessor {} {
         
@@ -34,7 +35,6 @@ oo::define ::FormPlayerGameInputProcessor {
     constructor {playerGameInputCompositeInterface} {
         my initDefaults_FormPlayerGameInputProcessor
         next
-        my initFields_FormPlayerGameInputProcessor
         my jset playerGameInputCompositeInterface $playerGameInputCompositeInterface
     }
     

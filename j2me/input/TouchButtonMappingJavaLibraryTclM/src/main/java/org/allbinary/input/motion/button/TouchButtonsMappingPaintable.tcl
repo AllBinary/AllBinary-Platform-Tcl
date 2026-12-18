@@ -24,10 +24,11 @@ oo::class create ::TouchButtonsMappingPaintable {
 
 oo::define ::TouchButtonsMappingPaintable {
     method initDefaults_TouchButtonsMappingPaintable {} {
-        my jset logUtil {}
-        my jset foregroundColor 0
-        my jset paintableTable {}
-        my jset touchButtonLocationHelper {}
+        my variable logUtil foregroundColor paintableTable touchButtonLocationHelper
+        set logUtil {}
+        set foregroundColor 0
+        set paintableTable {}
+        set touchButtonLocationHelper {}
     }
     method initFields_TouchButtonsMappingPaintable {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -61,14 +62,15 @@ oo::define ::TouchButtonsMappingPaintable {
     
 
     method createPaintableTable {} {
-        set totalColumns [[my jget touchButtonLocationHelper] getTotalColumns]
-        set totalRows [[my jget touchButtonLocationHelper] getTotalRows]
+        my variable touchButtonLocationHelper
+        set totalColumns [$touchButtonLocationHelper getTotalColumns]
+        set totalRows [$touchButtonLocationHelper getTotalRows]
         set paintableTable [jarrayof $totalColumns {jarray $totalRows {}}]
         set cellPositionFactory [::CellPositionFactory::getInstance]
         set commonButtons [::CommonButtons::getInstance]
         for {set index [jint [expr {$totalColumns - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
             for {set rowIndex [jint [expr {$totalRows - 1}]]} {[expr {$rowIndex >= 0}]} {jpostincr rowIndex -1} {
-                {*}[[my jget paintableTable] rowCommand $index] set $rowIndex [::TouchButton::createButton [[::BasicTouchInputFactory::getInstance] jget NONE] [::TouchButtonBlankResource::getInstance] [$commonButtons jget NORMAL_BUTTON] [$cellPositionFactory getInstanceColRow $index $rowIndex] [[my jget touchButtonLocationHelper] getColumnsRemainderHalf] [[my jget touchButtonLocationHelper] getRowsRemainderHalf]]
+                {*}[[my jget paintableTable] rowCommand $index] set $rowIndex [::TouchButton::createButton [[::BasicTouchInputFactory::getInstance] jget NONE] [::TouchButtonBlankResource::getInstance] [$commonButtons jget NORMAL_BUTTON] [$cellPositionFactory getInstanceColRow $index $rowIndex] [$touchButtonLocationHelper getColumnsRemainderHalf] [$touchButtonLocationHelper getRowsRemainderHalf]]
             }
         }
         return $paintableTable
@@ -76,8 +78,9 @@ oo::define ::TouchButtonsMappingPaintable {
     
 
     method paint {graphics} {
-        set totalColumns [[my jget touchButtonLocationHelper] getTotalColumns]
-        set totalRows [[my jget touchButtonLocationHelper] getTotalRows]
+        my variable touchButtonLocationHelper
+        set totalColumns [$touchButtonLocationHelper getTotalColumns]
+        set totalRows [$touchButtonLocationHelper getTotalRows]
         for {set index [jint [expr {$totalColumns - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
             for {set rowIndex [jint [expr {$totalRows - 1}]]} {[expr {$rowIndex >= 0}]} {jpostincr rowIndex -1} {
                 [{*}[[my jget paintableTable] rowCommand $index] get $rowIndex] paint $graphics

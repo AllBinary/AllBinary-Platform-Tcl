@@ -30,9 +30,7 @@ oo::define ::CollidableCharacterNoDamageBehavior {
     }
     
     constructor {collidable} {
-        my initDefaults_CollidableCharacterNoDamageBehavior
         next $collidable
-        my initFields_CollidableCharacterNoDamageBehavior
     }
     
 

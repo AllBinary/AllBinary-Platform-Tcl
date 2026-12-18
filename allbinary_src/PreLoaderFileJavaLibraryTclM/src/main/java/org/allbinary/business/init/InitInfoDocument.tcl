@@ -11,30 +11,34 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.init
 
-package org::allbinary::business::init::InitInfoDocument;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{initInfoDocument} = undef;
+if {[info object isa class ::InitInfoDocument]} {
+    oo::define ::InitInfoDocument superclass ::JObject
+} else {
+oo::class create ::InitInfoDocument {
+    superclass ::JObject
+}
 }
 
+oo::define ::InitInfoDocument {
+    method initDefaults_InitInfoDocument {} {
+        my variable initInfoDocument
+        set initInfoDocument {}
+    }
+    method initFields_InitInfoDocument {} {
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_InitInfoDocument
+        next
+    }
+}
+jregisterclass {org.allbinary.business.init.InitInfoDocument} ::InitInfoDocument
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+namespace eval ::InitInfoDocument {
 }
 
-use java::lang::Object ();
-use org::w3c::dom::Document ();
-
-1;
 

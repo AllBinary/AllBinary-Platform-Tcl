@@ -24,27 +24,28 @@ oo::class create ::ProgressCanvas {
 
 oo::define ::ProgressCanvas {
     method initDefaults_ProgressCanvas {} {
-        my jset hasPainted false
-        my jset backgroundBasicColor {}
-        my jset GAUGE_PAINTABLE {}
-        my jset maxValue 0.0
-        my jset gauge {}
-        my jset TEXT {}
-        my jset updateMyFontProcessor {}
-        my jset myFontProcessor {}
-        my jset allbinaryMidlet {}
-        my jset value 0.0
-        my jset text {}
-        my jset background false
-        my jset paintable {}
-        my jset inProgress false
-        my jset IN_GAME_PROCESSOR {}
-        my jset inGameProcessor {}
-        my jset progressEndListener {}
-        my jset backgroundLabel {}
-        my jset START_BACKGROUND {}
-        my jset ADD_PORTION {}
-        my jset ADD_EARLY_PORTION {}
+        my variable hasPainted backgroundBasicColor GAUGE_PAINTABLE maxValue gauge TEXT updateMyFontProcessor myFontProcessor allbinaryMidlet value text background paintable inProgress IN_GAME_PROCESSOR inGameProcessor progressEndListener backgroundLabel START_BACKGROUND ADD_PORTION ADD_EARLY_PORTION
+        set hasPainted false
+        set backgroundBasicColor {}
+        set GAUGE_PAINTABLE {}
+        set maxValue 0.0
+        set gauge {}
+        set TEXT {}
+        set updateMyFontProcessor {}
+        set myFontProcessor {}
+        set allbinaryMidlet {}
+        set value 0.0
+        set text {}
+        set background false
+        set paintable {}
+        set inProgress false
+        set IN_GAME_PROCESSOR {}
+        set inGameProcessor {}
+        set progressEndListener {}
+        set backgroundLabel {}
+        set START_BACKGROUND {}
+        set ADD_PORTION {}
+        set ADD_EARLY_PORTION {}
     }
     method initFields_ProgressCanvas {} {
         
@@ -114,10 +115,11 @@ oo::define ::ProgressCanvas {
     
 
     method start {} {
+        my variable gauge
         [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget START_METHOD_NAME]
         my setBackground true
-        [my jget gauge] setHeight 30
-        [my jget gauge] setLabel [[my jget commonStrings] jget PLEASE_WAIT]
+        $gauge setHeight 30
+        $gauge setLabel [[my jget commonStrings] jget PLEASE_WAIT]
         my setText [my jget TEXT]
         my setValue 0
         my jset inGameProcessor [::Processor::getInstance]
@@ -179,24 +181,27 @@ oo::define ::ProgressCanvas {
     
 
     method addEarlyPortion {value text index} {
+        my variable gauge
         my setText [jstr [[[::StringMaker new] append $text] append [jstr [[::SmallIntegerSingletonFactory::getInstance] getAt $index]]]]
-        [my jget gauge] setValue [expr {[[my jget gauge] getValue] + [expr {[my getMaxValue] / [expr {double($value)}]}]}]
+        $gauge setValue [expr {[$gauge getValue] + [expr {[my getMaxValue] / [expr {double($value)}]}]}]
     }
     
 
     method addPortion {value text index} {
+        my variable gauge
         my setText [jstr [[[::StringMaker new] append $text] append [jstr [[::SmallIntegerSingletonFactory::getInstance] getAt $index]]]]
         ::PreLogUtil::put [my jget text] [self] [my jget ADD_PORTION]
-        [my jget gauge] setValue [expr {[[my jget gauge] getValue] + [expr {[my getMaxValue] / [expr {double($value)}]}]}]
+        $gauge setValue [expr {[$gauge getValue] + [expr {[my getMaxValue] / [expr {double($value)}]}]}]
     }
     
 
     method addNormalPortion {value text} {
+        my variable gauge
         if {[expr {[my jget text] ne $text}]} {
             ::PreLogUtil::put $text [self] [my jget ADD_PORTION]
         }
         my setText $text
-        [my jget gauge] setValue [expr {[[my jget gauge] getValue] + [expr {[my getMaxValue] / [expr {double($value)}]}]}]
+        $gauge setValue [expr {[$gauge getValue] + [expr {[my getMaxValue] / [expr {double($value)}]}]}]
     }
     
 
@@ -267,7 +272,8 @@ oo::class create ::ProgressCanvas_ProgressCanvas_Anon_IN_GAME_PROCESSOR_1 {
 
 oo::define ::ProgressCanvas_ProgressCanvas_Anon_IN_GAME_PROCESSOR_1 {
     method initDefaults_ProgressCanvas_ProgressCanvas_Anon_IN_GAME_PROCESSOR_1 {} {
-        my jset pathFindingThreadPool {}
+        my variable pathFindingThreadPool
+        set pathFindingThreadPool {}
     }
     method initFields_ProgressCanvas_ProgressCanvas_Anon_IN_GAME_PROCESSOR_1 {} {
             
@@ -277,7 +283,6 @@ oo::define ::ProgressCanvas_ProgressCanvas_Anon_IN_GAME_PROCESSOR_1 {
     constructor {} {
         my initDefaults_ProgressCanvas_ProgressCanvas_Anon_IN_GAME_PROCESSOR_1
             next
-            my initFields_ProgressCanvas_ProgressCanvas_Anon_IN_GAME_PROCESSOR_1
             my jset pathFindingThreadPool [::PathFindingThreadPool::getInstance]
         }
         

@@ -23,7 +23,8 @@ oo::class create ::GameState {
 
 oo::define ::GameState {
     method initDefaults_GameState {} {
-        my jset name {}
+        my variable name
+        set name {}
     }
     method initFields_GameState {} {
         
@@ -33,7 +34,6 @@ oo::define ::GameState {
     constructor {name state} {
         my initDefaults_GameState
         next
-        my initFields_GameState
         my jset name $name
     }
     

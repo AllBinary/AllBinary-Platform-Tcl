@@ -23,7 +23,8 @@ oo::class create ::LockedResources {
 
 oo::define ::LockedResources {
     method initDefaults_LockedResources {} {
-        my jset LOCKED_DEMO_GAME_FEATURE_RESOURCE {}
+        my variable LOCKED_DEMO_GAME_FEATURE_RESOURCE
+        set LOCKED_DEMO_GAME_FEATURE_RESOURCE {}
     }
     method initFields_LockedResources {} {
         my jset LOCKED_DEMO_GAME_FEATURE_RESOURCE "/locked_demo_game_feature_64_by_64.png"

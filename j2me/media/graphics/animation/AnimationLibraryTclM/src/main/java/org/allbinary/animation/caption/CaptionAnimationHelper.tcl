@@ -24,10 +24,11 @@ oo::class create ::CaptionAnimationHelper {
 
 oo::define ::CaptionAnimationHelper {
     method initDefaults_CaptionAnimationHelper {} {
-        my jset timeHelper {}
-        my jset textAnimation {}
-        my jset captionAnimation {}
-        my jset animation {}
+        my variable timeHelper textAnimation captionAnimation animation
+        set timeHelper {}
+        set textAnimation {}
+        set captionAnimation {}
+        set animation {}
     }
     method initFields_CaptionAnimationHelper {} {
         my jset timeHelper [::TimeDelayHelper new 620]
@@ -62,8 +63,9 @@ oo::define ::CaptionAnimationHelper {
     
 
     method update {message basicColor} {
-        [my jget textAnimation] setBasicColorP $basicColor
-        [my jget textAnimation] setText $message
+        my variable textAnimation
+        $textAnimation setBasicColorP $basicColor
+        $textAnimation setText $message
         my jset animation [my jget captionAnimation]
         [my jget timeHelper] setStartTimeTNT
     }

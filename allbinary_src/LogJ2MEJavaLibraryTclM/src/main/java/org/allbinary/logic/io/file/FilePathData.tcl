@@ -23,8 +23,9 @@ oo::class create ::FilePathData {
 
 oo::define ::FilePathData {
     method initDefaults_FilePathData {} {
-        my jset SEPARATORCHAR 0
-        my jset PATH_START {}
+        my variable SEPARATORCHAR PATH_START
+        set SEPARATORCHAR 0
+        set PATH_START {}
     }
     method initFields_FilePathData {} {
         my jset SEPARATORCHAR [scan "\\" %c]

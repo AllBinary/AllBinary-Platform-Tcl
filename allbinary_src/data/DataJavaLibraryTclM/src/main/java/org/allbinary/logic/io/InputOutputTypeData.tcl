@@ -11,47 +11,76 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.io
 
-package org::allbinary::logic::io::InputOutputTypeData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::io::InputOutputTypeData'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{NAME} = "INPUT_OUTPUT_TYPE_NAME";
-    $self->{FILE} = "INPUT_OUTPUT_TYPE_FILE";
-    $self->{RESPONSE} = "INPUT_OUTPUT_TYPE_RESPONSE";
-    $self->{DB} = "INPUT_OUTPUT_TYPE_DB";
-    $self->{JSP} = "jsp";
-    $self->{JSP_FRAGMENT} = "jspf";
-    $self->{PHP} = "php";
-    $self->{ASP} = "asp";
-    $self->{PL} = "pl";
-    $self->{DEFAULT} = $self->{JSP};
-    $self->{DEFAULT_FRAGMENT} = $self->{JSP_FRAGMENT};
+if {[info object isa class ::InputOutputTypeData]} {
+    oo::define ::InputOutputTypeData superclass ::JObject
+} else {
+oo::class create ::InputOutputTypeData {
+    superclass ::JObject
+}
 }
 
+oo::define ::InputOutputTypeData {
+    method initDefaults_InputOutputTypeData {} {
+        my variable NAME FILE RESPONSE DB JSP JSP_FRAGMENT PHP ASP PL DEFAULT DEFAULT_FRAGMENT
+        set NAME {}
+        set FILE {}
+        set RESPONSE {}
+        set DB {}
+        set JSP {}
+        set JSP_FRAGMENT {}
+        set PHP {}
+        set ASP {}
+        set PL {}
+        set DEFAULT {}
+        set DEFAULT_FRAGMENT {}
+    }
+    method initFields_InputOutputTypeData {} {
+        my jset NAME "INPUT_OUTPUT_TYPE_NAME"
+        my jset FILE "INPUT_OUTPUT_TYPE_FILE"
+        my jset RESPONSE "INPUT_OUTPUT_TYPE_RESPONSE"
+        my jset DB "INPUT_OUTPUT_TYPE_DB"
+        my jset JSP "jsp"
+        my jset JSP_FRAGMENT "jspf"
+        my jset PHP "php"
+        my jset ASP "asp"
+        my jset PL "pl"
+        my jset DEFAULT [my jget JSP]
+        my jset DEFAULT_FRAGMENT [my jget JSP_FRAGMENT]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_InputOutputTypeData
+        next
+        my initFields_InputOutputTypeData
+    }
+}
+jregisterclass {org.allbinary.logic.io.InputOutputTypeData} ::InputOutputTypeData
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::io::InputOutputTypeData::instance;
+namespace eval ::InputOutputTypeData {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::InputOutputTypeData new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::InputOutputTypeData::staticGet_instance]
+    }
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-
-1;
 

@@ -29,9 +29,7 @@ oo::define ::ProgressEndListener {
     }
 
     constructor {} {
-        my initDefaults_ProgressEndListener
         next
-        my initFields_ProgressEndListener
     }
     
 

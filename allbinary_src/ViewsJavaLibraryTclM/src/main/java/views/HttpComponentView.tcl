@@ -11,137 +11,122 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TransformInfoHttpComposite}
 
-package views::HttpComponentView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::visual::transform::info::TransformInfoHttpComposite','org::allbinary::logic::visual::transform::TransformInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{abeClientInformation} = 'org::allbinary::logic::system::security::licensing::ServiceClientInformationInterfaceFactory'->getInstance();
-    $self->{domNodeInterfaceVector} = undef;
-    $self->{transformDocumentInterface} = undef;
-    $self->{NO_TYPE} = 0;
+if {[info object isa class ::HttpComponentView]} {
+    oo::define ::HttpComponentView superclass ::TransformInfoHttpComposite
+} else {
+oo::class create ::HttpComponentView {
+    superclass ::TransformInfoHttpComposite
+}
 }
 
-
-sub new {
-    my ($class, $transformInfoInterface) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface);
-    _init_fields($self);
-        # super(...) made $self above
-        if ($views::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("View Name: " . $transformInfoInterface->getName(), $self, $self->{commonStrings}->{CONSTRUCTOR});
+oo::define ::HttpComponentView {
+    method initDefaults_HttpComponentView {} {
+        my variable logUtil abeClientInformation domNodeInterfaceVector transformDocumentInterface NO_TYPE
+        set logUtil {}
+        set abeClientInformation {}
+        set domNodeInterfaceVector {}
+        set transformDocumentInterface {}
+        set NO_TYPE 0
+    }
+    method initFields_HttpComponentView {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset abeClientInformation [::ServiceClientInformationInterfaceFactory::getInstance]
+        
+        
+        my jset NO_TYPE 0
+        return
+    }
+    
+    constructor {transformInfoInterface} {
+        my initDefaults_HttpComponentView
+        next $transformInfoInterface
+        my initFields_HttpComponentView
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            [my jget logUtil] putF [string cat "View Name: " [$transformInfoInterface getName]] [self] [[my jget commonStrings] jget CONSTRUCTOR]
         }
-        $self->{domNodeInterfaceVector} = 'org::allbinary::util::BasicArrayListD'->new();
-        $self->setTransformDocumentInterface('org::allbinary::logic::visual::transform::data::TransformHttpRequestDocumentFactory'->getInstance($self->getPageContext(), $self->getWeblisketSession()));
-    return $self;
-}
+        my jset domNodeInterfaceVector [::BasicArrayListD new]
+        my setTransformDocumentInterface [::TransformHttpRequestDocumentFactory::getInstance [my getPageContext] [my getWeblisketSession]]
+    }
+    
 
+    method getTypeId {} {
+        return [my jget NO_TYPE]
+    }
+    
 
-sub getTypeId {
-    my ($self) = @_;
-        return $self->{NO_TYPE};
-}
+    method getTransformDocumentInterface {} {
+        return [my jget transformDocumentInterface]
+    }
+    
 
+    method setTransformDocumentInterface {transformDocumentInterface} {
+        my jset transformDocumentInterface $transformDocumentInterface
+    }
+    
 
-sub getTransformDocumentInterface {
-    my ($self) = @_;
-        return $self->{transformDocumentInterface};
-}
+    method addDomNodeInterface {domNodeInterface} {
+        [my jget domNodeInterfaceVector] add $domNodeInterface
+    }
+    
 
-
-sub setTransformDocumentInterface {
-    my ($self, $transformDocumentInterface) = @_;
-        $self->{transformDocumentInterface} = $transformDocumentInterface;
-}
-
-
-sub addDomNodeInterface {
-    my ($self, $domNodeInterface) = @_;
-        $self->{domNodeInterfaceVector}->add($domNodeInterface);
-}
-
-
-# throws Exception
-sub toXmlDoc {
-    my ($self) = @_;
+    method toXmlDoc {} {
+        my variable domNodeInterfaceVector transformDocumentInterface
         try {
-            my $size = $self->{domNodeInterfaceVector}->size();
-            for (my $index = 0; $index < $size; $index++) {
-                my $domNodeInterface = $self->{domNodeInterfaceVector}->get($index);
-                $self->{transformDocumentInterface}->getBaseNode()->appendChild($domNodeInterface->toXmlNode($self->{transformDocumentInterface}->getDoc()));
+            set size [$domNodeInterfaceVector size]
+            for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                set domNodeInterface [$domNodeInterfaceVector get $index]
+                [$transformDocumentInterface getBaseNode] appendChild [$domNodeInterface toXmlNode [$transformDocumentInterface getDoc]]
             }
-            return $self->getTransformDocumentInterface()->getDoc();
-        } catch ($e) {
-            if ($views::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "toXmlDoc()", $e);
+            return [[my getTransformDocumentInterface] getDoc]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "toXmlDoc()" $e
             }
-            die $e;
+            ::error $e
         }
-}
+    }
+    
 
-
-# throws Exception
-sub getDoc {
-    my ($self) = @_;
-        my $document = $self->getTransformInfoInterface()->getDataDocument();
-        my $node = 'org::allbinary::data::tree::dom::DomNodeHelper'->getFirstChildElement($document);
-        if (defined($node)) {
-            my $dataNode = $self->getTransformDocumentInterface()->getDoc()->importNode($node, 1);
-            if (defined($dataNode)) {
-                $self->getTransformDocumentInterface()->getBaseNode()->appendChild($dataNode);
+    method getDoc {} {
+        set document [[my getTransformInfoInterface] getDataDocument]
+        set node [::DomNodeHelper::getFirstChildElement $document]
+        if {[expr {$node ne {}}]} {
+            set dataNode [[[my getTransformDocumentInterface] getDoc] importNode $node true]
+            if {[expr {$dataNode ne {}}]} {
+                [[my getTransformDocumentInterface] getBaseNode] appendChild $dataNode
             }
         }
-        return $self->getTransformDocumentInterface()->getDoc();
-}
+        return [[my getTransformDocumentInterface] getDoc]
+    }
+    
 
-
-# throws Exception
-sub view {
-    my ($self) = @_;
+    method view {} {
         try {
-            $self->toXmlDoc();
-            my $success = 'org::allbinary::data::tree::dom::document::XmlDocumentHelper'->toString($self->getDoc());
-            my $result = 'org::allbinary::logic::visual::transform::BasicTransformer'->new($self->{abeClientInformation}, $self->getTransformInfoInterface())->translate($success);
-            return $result;
-        } catch ($e) {
-            if ($views::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "view()", $e);
+            my toXmlDoc
+            set success [::XmlDocumentHelper::toString1 [my getDoc]]
+            set result [[::BasicTransformer new [my jget abeClientInformation] [my getTransformInfoInterface]] translate $success]
+            return $result
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "view()" $e
             }
-            die $e;
+            ::error $e
         }
+    }
+    
+
+    method getTransformInfoInterface {} {
+        return [my [jsupermethod [self class] getTransformInfoInterface]]
+    }
+}
+jregisterclass {views.HttpComponentView} ::HttpComponentView {::TransformInterface}
+
+namespace eval ::HttpComponentView {
 }
 
-
-# throws Exception
-sub getTransformInfoInterface {
-    my ($self) = @_;
-        return $self->SUPER::getTransformInfoInterface();
-}
-
-use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::data::tree::dom::DomNodeHelper ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::data::tree::dom::document::XmlDocumentHelper ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::system::security::licensing::ServiceClientInformationInterfaceFactory ();
-use org::allbinary::logic::visual::transform::BasicTransformer ();
-use org::allbinary::logic::visual::transform::TransformInterface ();
-use org::allbinary::logic::visual::transform::data::TransformDocumentInterface ();
-use org::allbinary::logic::visual::transform::data::TransformHttpRequestDocumentFactory ();
-use org::allbinary::logic::visual::transform::info::TransformInfoHttpComposite ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-
-1;
 

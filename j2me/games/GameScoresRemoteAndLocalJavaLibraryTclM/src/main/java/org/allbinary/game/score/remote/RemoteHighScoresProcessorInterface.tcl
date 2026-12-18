@@ -11,24 +11,31 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.game.score.remote
 
-# Java interface
-package org::allbinary::game::score::remote::RemoteHighScoresProcessorInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-# throws Exception
-sub process {
-    my ($self, $remoteHighScores, $abeClientInformation, $gameInfo) = @_;
-    die "abstract method process";
+if {[info object isa class ::RemoteHighScoresProcessorInterface]} {
+    oo::define ::RemoteHighScoresProcessorInterface superclass ::JObject
+} else {
+oo::class create ::RemoteHighScoresProcessorInterface {
+    superclass ::JObject
+}
 }
 
-use org::allbinary::game::GameInfo ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
+oo::define ::RemoteHighScoresProcessorInterface {
+    method initDefaults_RemoteHighScoresProcessorInterface {} {
+    }
+    method initFields_RemoteHighScoresProcessorInterface {} {
+        return
+    }
+    
 
-1;
+    method process {remoteHighScores abeClientInformation gameInfo} {
+        ::error [jexception AbstractMethodError process]
+    }
+}
+jregisterclass {org.allbinary.game.score.remote.RemoteHighScoresProcessorInterface} ::RemoteHighScoresProcessorInterface
+
+namespace eval ::RemoteHighScoresProcessorInterface {
+}
+
 

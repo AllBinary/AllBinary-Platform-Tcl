@@ -11,11 +11,12 @@ oo::class create ::AnalogLocationInput {
 
 oo::define ::AnalogLocationInput {
     method initDefaults_AnalogLocationInput {} {
-        my jset playerId 0
-        my jset customGPoint {}
-        my jset rz 0
-        my jset rightTrigger 0
-        my jset leftTrigger 0
+        my variable playerId customGPoint rz rightTrigger leftTrigger
+        set playerId 0
+        set customGPoint {}
+        set rz 0
+        set rightTrigger 0
+        set leftTrigger 0
     }
     method initFields_AnalogLocationInput {} {
         
@@ -29,7 +30,6 @@ oo::define ::AnalogLocationInput {
     constructor {playerId} {
         my initDefaults_AnalogLocationInput
         next
-        my initFields_AnalogLocationInput
         my jset playerId $playerId
         my jset customGPoint [::CustomGPoint new 0 0 0]
     }

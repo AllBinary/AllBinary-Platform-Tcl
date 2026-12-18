@@ -29,9 +29,7 @@ oo::define ::BaseSecretComposite {
     }
 
     constructor {} {
-        my initDefaults_BaseSecretComposite
         next
-        my initFields_BaseSecretComposite
     }
     
 

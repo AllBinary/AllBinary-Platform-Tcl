@@ -11,78 +11,79 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.io.file.visitor
 
-package org::allbinary::logic::io::file::visitor::BooleanFileVisitor;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::logic::util::visitor::VisitorInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{filterStringBasicArrayList} = undef;
+if {[info object isa class ::BooleanFileVisitor]} {
+    oo::define ::BooleanFileVisitor superclass ::JObject
+} else {
+oo::class create ::BooleanFileVisitor {
+    superclass ::JObject
+}
 }
 
-
-sub new {
-    my ($class, $filterStringBasicArrayList) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->setFilterStringBasicArrayList($filterStringBasicArrayList);
-        'org::allbinary::logic::communication::log::PreLogUtil'->put("Filter BasicArrayList: " . $self->getFilterStringBasicArrayList()->toString(), $self, $self->{commonStrings}->{CONSTRUCTOR});
-    return $self;
-}
-
-
-sub visit {
-    my ($self, $anyType) = @_;
-        return $self->visit($anyType);
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub visit {
-    my ($self, $file) = @_;
-        my $list = $self->getFilterStringBasicArrayList();
-        my $size = $list->size();
-        my $nextFileFilterString = undef;
-        for (my $index = 0; $index < $size; $index++) {
-            $nextFileFilterString = $list->get($index);
-            if ($self->visit($file, $nextFileFilterString)) {
-                return 1;
+oo::define ::BooleanFileVisitor {
+    method initDefaults_BooleanFileVisitor {} {
+        my variable commonStrings filterStringBasicArrayList
+        set commonStrings {}
+        set filterStringBasicArrayList {}
+    }
+    method initFields_BooleanFileVisitor {} {
+        my jset commonStrings [::CommonStrings::getInstance]
+        
+        return
+    }
+    
+    constructor {filterStringBasicArrayList} {
+        my initDefaults_BooleanFileVisitor
+        next
+        my initFields_BooleanFileVisitor
+        my setFilterStringBasicArrayList $filterStringBasicArrayList
+        ::PreLogUtil::put [string cat "Filter BasicArrayList: " [jstr [my getFilterStringBasicArrayList]]] [self] [[my jget commonStrings] jget CONSTRUCTOR]
+    }
+    
+    method visit {args} {
+        if {[llength $args] == 1 && [joverload $args {Any}]} {
+            lassign $args anyType
+        return [my visit $anyType]
+            return
+        }
+        if {[llength $args] == 1 && [joverload $args {AbFile}]} {
+            lassign $args file
+        set list [my getFilterStringBasicArrayList]
+        set size [$list size]
+        set nextFileFilterString {}
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set nextFileFilterString [$list get $index]
+            if {[junbox [my visit $file $nextFileFilterString] booleanValue]} {
+                return true
             }
         }
-        return 0;
+        return false
+            return
+        }
+        if {[llength $args] == 2} {
+            lassign $args file fileNameString
+        return false
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
+
+    method getFilterStringBasicArrayList {} {
+        return [my jget filterStringBasicArrayList]
+    }
+    
+
+    method setFilterStringBasicArrayList {filterStringBasicArrayList} {
+        my jset filterStringBasicArrayList $filterStringBasicArrayList
+    }
+    
+}
+jregisterclass {org.allbinary.logic.io.file.visitor.BooleanFileVisitor} ::BooleanFileVisitor {::VisitorInterface}
+
+namespace eval ::BooleanFileVisitor {
 }
 
-
-sub getFilterStringBasicArrayList {
-    my ($self) = @_;
-        return $self->{filterStringBasicArrayList};
-}
-
-
-sub setFilterStringBasicArrayList {
-    my ($self, $filterStringBasicArrayList) = @_;
-        $self->{filterStringBasicArrayList} = $filterStringBasicArrayList;
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub visit {
-    my ($self, $file, $fileNameString) = @_;
-        return 0;
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::util::visitor::VisitorInterface ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::BasicArrayList ();
-
-1;
 

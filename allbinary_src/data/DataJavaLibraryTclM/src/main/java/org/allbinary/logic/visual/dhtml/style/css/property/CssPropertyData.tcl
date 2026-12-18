@@ -11,38 +11,58 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.dhtml.style.css.property
 
-package org::allbinary::logic::visual::dhtml::style::css::property::CssPropertyData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::visual::dhtml::style::css::property::CssPropertyData'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{NAME} = "CSS_PROPERTY_NAME";
-    $self->{VALUES} = "CSS_PROPERTY_VALUES";
+if {[info object isa class ::CssPropertyData]} {
+    oo::define ::CssPropertyData superclass ::JObject
+} else {
+oo::class create ::CssPropertyData {
+    superclass ::JObject
+}
 }
 
+oo::define ::CssPropertyData {
+    method initDefaults_CssPropertyData {} {
+        my variable NAME VALUES
+        set NAME {}
+        set VALUES {}
+    }
+    method initFields_CssPropertyData {} {
+        my jset NAME "CSS_PROPERTY_NAME"
+        my jset VALUES "CSS_PROPERTY_VALUES"
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_CssPropertyData
+        next
+        my initFields_CssPropertyData
+    }
+}
+jregisterclass {org.allbinary.logic.visual.dhtml.style.css.property.CssPropertyData} ::CssPropertyData
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::visual::dhtml::style::css::property::CssPropertyData::instance;
+namespace eval ::CssPropertyData {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::CssPropertyData new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::CssPropertyData::staticGet_instance]
+    }
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-
-1;
 

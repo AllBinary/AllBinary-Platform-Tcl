@@ -30,9 +30,7 @@ oo::define ::BasicArrayListPool {
     }
     
     constructor {cacheableInterfaceFactoryInterface} {
-        my initDefaults_BasicArrayListPool
         next $cacheableInterfaceFactoryInterface
-        my initFields_BasicArrayListPool
     }
     
 

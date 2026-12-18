@@ -23,7 +23,8 @@ oo::class create ::TerrainEventCircularStaticPool {
 
 oo::define ::TerrainEventCircularStaticPool {
     method initDefaults_TerrainEventCircularStaticPool {} {
-        my jset EVENT_POOL {}
+        my variable EVENT_POOL
+        set EVENT_POOL {}
     }
     method initFields_TerrainEventCircularStaticPool {} {
         my jset EVENT_POOL [::AllBinaryEventCircularPool new 20]

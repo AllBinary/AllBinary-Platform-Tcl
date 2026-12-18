@@ -23,20 +23,21 @@ oo::class create ::DirectionFactory {
 
 oo::define ::DirectionFactory {
     method initDefaults_DirectionFactory {} {
-        my jset NAME {}
-        my jset LEFT {}
-        my jset RIGHT {}
-        my jset DOWN {}
-        my jset UP {}
-        my jset UP_LEFT {}
-        my jset UP_RIGHT {}
-        my jset DOWN_LEFT {}
-        my jset DOWN_RIGHT {}
-        my jset NOT_BORDERED_WITH {}
-        my jset NO_DIRECTION {}
-        my jset TOP {}
-        my jset BOTTOM {}
-        my jset ALL_DIRECTION {}
+        my variable NAME LEFT RIGHT DOWN UP UP_LEFT UP_RIGHT DOWN_LEFT DOWN_RIGHT NOT_BORDERED_WITH NO_DIRECTION TOP BOTTOM ALL_DIRECTION
+        set NAME {}
+        set LEFT {}
+        set RIGHT {}
+        set DOWN {}
+        set UP {}
+        set UP_LEFT {}
+        set UP_RIGHT {}
+        set DOWN_LEFT {}
+        set DOWN_RIGHT {}
+        set NOT_BORDERED_WITH {}
+        set NO_DIRECTION {}
+        set TOP {}
+        set BOTTOM {}
+        set ALL_DIRECTION {}
     }
     method initFields_DirectionFactory {} {
         my jset NAME "DIRECTION"

@@ -11,42 +11,66 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.http.request
 
-package org::allbinary::logic::communication::http::request::AbeHttpRequestInfoData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::communication::http::request::AbeHttpRequestInfoData'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{HTTP_USER_AGENT} = "HTTP_USER_AGENT";
-    $self->{REMOTE_ADDRESS} = "REMOTE_ADDRESS";
-    $self->{REMOTE_HOST} = "REMOTE_HOST";
-    $self->{REMOTE_HOST_BY_ADDRESS} = "REMOTE_HOST_BY_ADDRESS";
-    $self->{REMOTE_PORT} = "REMOTE_PORT";
-    $self->{REQUEST_FILE_PATH} = "REQUEST_FILE_PATH";
+if {[info object isa class ::AbeHttpRequestInfoData]} {
+    oo::define ::AbeHttpRequestInfoData superclass ::JObject
+} else {
+oo::class create ::AbeHttpRequestInfoData {
+    superclass ::JObject
+}
 }
 
+oo::define ::AbeHttpRequestInfoData {
+    method initDefaults_AbeHttpRequestInfoData {} {
+        my variable HTTP_USER_AGENT REMOTE_ADDRESS REMOTE_HOST REMOTE_HOST_BY_ADDRESS REMOTE_PORT REQUEST_FILE_PATH
+        set HTTP_USER_AGENT {}
+        set REMOTE_ADDRESS {}
+        set REMOTE_HOST {}
+        set REMOTE_HOST_BY_ADDRESS {}
+        set REMOTE_PORT {}
+        set REQUEST_FILE_PATH {}
+    }
+    method initFields_AbeHttpRequestInfoData {} {
+        my jset HTTP_USER_AGENT "HTTP_USER_AGENT"
+        my jset REMOTE_ADDRESS "REMOTE_ADDRESS"
+        my jset REMOTE_HOST "REMOTE_HOST"
+        my jset REMOTE_HOST_BY_ADDRESS "REMOTE_HOST_BY_ADDRESS"
+        my jset REMOTE_PORT "REMOTE_PORT"
+        my jset REQUEST_FILE_PATH "REQUEST_FILE_PATH"
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_AbeHttpRequestInfoData
+        next
+        my initFields_AbeHttpRequestInfoData
+    }
+}
+jregisterclass {org.allbinary.logic.communication.http.request.AbeHttpRequestInfoData} ::AbeHttpRequestInfoData
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::communication::http::request::AbeHttpRequestInfoData::instance;
+namespace eval ::AbeHttpRequestInfoData {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::AbeHttpRequestInfoData new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::AbeHttpRequestInfoData::staticGet_instance]
+    }
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-
-1;
 

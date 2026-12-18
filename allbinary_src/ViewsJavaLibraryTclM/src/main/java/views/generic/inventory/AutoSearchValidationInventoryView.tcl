@@ -11,52 +11,51 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.generic.inventory
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::InventorySearch}
 
-package views::generic::inventory::AutoSearchValidationInventoryView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'views::generic::inventory::InventorySearch';
-
-
-
-sub new {
-    my ($class, $searchRequest) = @_;
-    my $self = $class->SUPER::new($searchRequest);
-        # super(...) made $self above
-    return $self;
+if {[info object isa class ::AutoSearchValidationInventoryView]} {
+    oo::define ::AutoSearchValidationInventoryView superclass ::InventorySearch
+} else {
+oo::class create ::AutoSearchValidationInventoryView {
+    superclass ::InventorySearch
+}
 }
 
+oo::define ::AutoSearchValidationInventoryView {
+    method initDefaults_AutoSearchValidationInventoryView {} {
+    }
+    method initFields_AutoSearchValidationInventoryView {} {
+        return
+    }
+    
+    constructor {searchRequest} {
+        next $searchRequest
+    }
+    
 
-sub isValid {
-    my ($self) = @_;
-        return 1;
+    method isValid {} {
+        return true
+    }
+    
+
+    method toValidationInfoDoc {} {
+        return {}
+    }
+    
+
+    method toValidationInfoNode {document} {
+        return {}
+    }
+    
+
+    method validationInfo {} {
+        return {}
+    }
+}
+jregisterclass {views.generic.inventory.AutoSearchValidationInventoryView} ::AutoSearchValidationInventoryView
+
+namespace eval ::AutoSearchValidationInventoryView {
 }
 
-
-sub toValidationInfoDoc {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub toValidationInfoNode {
-    my ($self, $document) = @_;
-        return undef;
-}
-
-
-sub validationInfo {
-    my ($self) = @_;
-        return undef;
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::control::search::SearchRequest ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use views::generic::inventory::InventorySearch ();
-
-1;
 

@@ -18,9 +18,7 @@ oo::define ::ShaderOpenGLProcessor {
     }
     
     constructor {} {
-        my initDefaults_ShaderOpenGLProcessor
         next
-        my initFields_ShaderOpenGLProcessor
     }
     
 

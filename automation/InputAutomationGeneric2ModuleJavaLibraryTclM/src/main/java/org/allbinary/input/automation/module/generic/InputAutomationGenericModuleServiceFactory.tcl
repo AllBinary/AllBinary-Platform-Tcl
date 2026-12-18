@@ -11,48 +11,65 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.generic
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::InputAutomationModuleServiceFactory}
 
-package org::allbinary::input::automation::module::generic::InputAutomationGenericModuleServiceFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::input::automation::module::osgi::InputAutomationModuleServiceFactory';
-
-tie our $inputAutomationGenericModuleServiceFactory, 'java::lang::LazyStatic', sub { 'org::allbinary::input::automation::module::generic::InputAutomationGenericModuleServiceFactory'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::InputAutomationGenericModuleServiceFactory]} {
+    oo::define ::InputAutomationGenericModuleServiceFactory superclass ::InputAutomationModuleServiceFactory
+} else {
+oo::class create ::InputAutomationGenericModuleServiceFactory {
+    superclass ::InputAutomationModuleServiceFactory
+}
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
+oo::define ::InputAutomationGenericModuleServiceFactory {
+    method initDefaults_InputAutomationGenericModuleServiceFactory {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_InputAutomationGenericModuleServiceFactory {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_InputAutomationGenericModuleServiceFactory
+        next
+        my initFields_InputAutomationGenericModuleServiceFactory
         try {
-            my $inputAutomationModuleInterfaceArray = [(undef) x (1)];
-            $inputAutomationModuleInterfaceArray->[0] = 'org::allbinary::input::automation::module::generic::GenericModuleFactory'->new();
-            $self->setInputAutomationModuleInterfaceArray($inputAutomationModuleInterfaceArray);
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{CONSTRUCTOR}, $e);
+            set inputAutomationModuleInterfaceArray [jarray 1 {} {ClassOrInterfaceType}]
+            $inputAutomationModuleInterfaceArray set 0 [::GenericModuleFactory new]
+            my setInputAutomationModuleInterfaceArray $inputAutomationModuleInterfaceArray
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget CONSTRUCTOR] $e
         }
-    return $self;
+    }
+    
+}
+jregisterclass {org.allbinary.input.automation.module.generic.InputAutomationGenericModuleServiceFactory} ::InputAutomationGenericModuleServiceFactory
+
+namespace eval ::InputAutomationGenericModuleServiceFactory {
+    variable inputAutomationGenericModuleServiceFactoryValue {}
+    variable inputAutomationGenericModuleServiceFactorySet 0
+    proc staticGet_inputAutomationGenericModuleServiceFactory {} {
+        variable inputAutomationGenericModuleServiceFactoryValue
+        variable inputAutomationGenericModuleServiceFactorySet
+        if {!$inputAutomationGenericModuleServiceFactorySet} {
+            set inputAutomationGenericModuleServiceFactorySet 1
+            set inputAutomationGenericModuleServiceFactoryValue [::InputAutomationGenericModuleServiceFactory new]
+        }
+        return $inputAutomationGenericModuleServiceFactoryValue
+    }
+    proc staticSet_inputAutomationGenericModuleServiceFactory {value} {
+        variable inputAutomationGenericModuleServiceFactoryValue
+        variable inputAutomationGenericModuleServiceFactorySet
+        set inputAutomationGenericModuleServiceFactorySet 1
+        set inputAutomationGenericModuleServiceFactoryValue $value
+    }
+    proc getInstance {} {
+        return [::InputAutomationGenericModuleServiceFactory::staticGet_inputAutomationGenericModuleServiceFactory]
+    }
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::input::automation::module::generic::InputAutomationGenericModuleServiceFactory::inputAutomationGenericModuleServiceFactory;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::input::automation::module::InputAutomationModuleFactoryInterface ();
-use org::allbinary::input::automation::module::osgi::InputAutomationModuleServiceFactory ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::input::automation::module::generic::GenericModuleFactory ();
-
-1;
 

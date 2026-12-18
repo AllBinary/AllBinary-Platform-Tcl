@@ -11,41 +11,46 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.theme
 
-# Java interface
-package org::allbinary::logic::visual::theme::ThemeInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::data::tables::TableMappingInterface';
-
-
-
-sub getName {
-    my ($self) = @_;
-    die "abstract method getName";
+if {[info object isa class ::ThemeInterface]} {
+    oo::define ::ThemeInterface superclass ::JObject
+} else {
+oo::class create ::ThemeInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::ThemeInterface {
+    method initDefaults_ThemeInterface {} {
+    }
+    method initFields_ThemeInterface {} {
+        return
+    }
+    
 
-sub getPath {
-    my ($self) = @_;
-    die "abstract method getPath";
+    method getName {} {
+        ::error [jexception AbstractMethodError getName]
+    }
+    
+
+    method getPath {} {
+        ::error [jexception AbstractMethodError getPath]
+    }
+    
+
+    method getPreviewImageName {} {
+        ::error [jexception AbstractMethodError getPreviewImageName]
+    }
+    
+
+    method getPreviewImagePath {} {
+        ::error [jexception AbstractMethodError getPreviewImagePath]
+    }
+}
+jregisterclass {org.allbinary.logic.visual.theme.ThemeInterface} ::ThemeInterface {::TableMappingInterface}
+
+namespace eval ::ThemeInterface {
 }
 
-
-sub getPreviewImageName {
-    my ($self) = @_;
-    die "abstract method getPreviewImageName";
-}
-
-
-sub getPreviewImagePath {
-    my ($self) = @_;
-    die "abstract method getPreviewImagePath";
-}
-
-use org::allbinary::data::tables::TableMappingInterface ();
-
-1;
 

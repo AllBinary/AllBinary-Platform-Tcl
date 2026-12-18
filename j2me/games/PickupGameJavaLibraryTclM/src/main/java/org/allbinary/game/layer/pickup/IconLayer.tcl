@@ -24,7 +24,8 @@ oo::class create ::IconLayer {
 
 oo::define ::IconLayer {
     method initDefaults_IconLayer {} {
-        my jset animationInterface {}
+        my variable animationInterface
+        set animationInterface {}
     }
     method initFields_IconLayer {} {
         
@@ -34,7 +35,6 @@ oo::define ::IconLayer {
     constructor {animationInterface width height} {
         my initDefaults_IconLayer
         next [[::StringUtil::getInstance] jget EMPTY_STRING] [::Rectangle new [[::PointFactory::getInstance] jget ZERO_ZERO] $width $height] [::ViewPosition::getInstanceD]
-        my initFields_IconLayer
         my jset animationInterface $animationInterface
     }
     

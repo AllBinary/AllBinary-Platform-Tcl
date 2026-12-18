@@ -24,7 +24,8 @@ oo::class create ::TempHorizontalItemIndexDx {
 
 oo::define ::TempHorizontalItemIndexDx {
     method initDefaults_TempHorizontalItemIndexDx {} {
-        my jset scrollCurrentSelectionForm {}
+        my variable scrollCurrentSelectionForm
+        set scrollCurrentSelectionForm {}
     }
     method initFields_TempHorizontalItemIndexDx {} {
         
@@ -34,7 +35,6 @@ oo::define ::TempHorizontalItemIndexDx {
     constructor {scrollCurrentSelectionForm} {
         my initDefaults_TempHorizontalItemIndexDx
         next
-        my initFields_TempHorizontalItemIndexDx
         my jset scrollCurrentSelectionForm $scrollCurrentSelectionForm
     }
     

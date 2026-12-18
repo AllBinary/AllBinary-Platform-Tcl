@@ -29,9 +29,7 @@ oo::define ::PropertyInitUtil {
     }
 
     constructor {} {
-        my initDefaults_PropertyInitUtil
         next
-        my initFields_PropertyInitUtil
     }
     
 }

@@ -11,29 +11,35 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.info
 
-package org::allbinary::logic::visual::transform::info::TransformInfoFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::TransformInfoFactory]} {
+    oo::define ::TransformInfoFactory superclass ::JObject
+} else {
+oo::class create ::TransformInfoFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::TransformInfoFactory {
+    method initDefaults_TransformInfoFactory {} {
+    }
+    method initFields_TransformInfoFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
 
-sub getInstance {
-    my ($self) = @_;
-        return undef;
+    method getInstance {} {
+        return {}
+    }
+}
+jregisterclass {org.allbinary.logic.visual.transform.info.TransformInfoFactory} ::TransformInfoFactory
+
+namespace eval ::TransformInfoFactory {
 }
 
-use java::lang::Object ();
-
-1;
 

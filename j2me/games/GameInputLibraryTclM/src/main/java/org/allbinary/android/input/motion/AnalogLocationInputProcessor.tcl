@@ -29,9 +29,7 @@ oo::define ::AnalogLocationInputProcessor {
     }
 
     constructor {} {
-        my initDefaults_AnalogLocationInputProcessor
         next
-        my initFields_AnalogLocationInputProcessor
     }
     
 

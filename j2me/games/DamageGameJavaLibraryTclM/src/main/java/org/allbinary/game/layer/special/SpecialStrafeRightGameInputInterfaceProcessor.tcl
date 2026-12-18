@@ -30,9 +30,7 @@ oo::define ::SpecialStrafeRightGameInputInterfaceProcessor {
     }
     
     constructor {collidableDestroyableDamageableLayer} {
-        my initDefaults_SpecialStrafeRightGameInputInterfaceProcessor
         next $collidableDestroyableDamageableLayer
-        my initFields_SpecialStrafeRightGameInputInterfaceProcessor
     }
     
 

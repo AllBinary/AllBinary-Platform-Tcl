@@ -29,9 +29,7 @@ oo::define ::AvianUtil {
     }
 
     constructor {} {
-        my initDefaults_AvianUtil
         next
-        my initFields_AvianUtil
     }
     
 }

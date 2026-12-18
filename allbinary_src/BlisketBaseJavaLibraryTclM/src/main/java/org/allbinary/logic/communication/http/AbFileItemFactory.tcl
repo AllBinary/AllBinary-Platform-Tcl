@@ -11,25 +11,31 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.http
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::DefaultFileItemFactory}
 
-package org::allbinary::logic::communication::http::AbFileItemFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::apache::commons::fileupload::DefaultFileItemFactory';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-        # super(...) made $self above
-    return $self;
+if {[info object isa class ::AbFileItemFactory]} {
+    oo::define ::AbFileItemFactory superclass ::DefaultFileItemFactory
+} else {
+oo::class create ::AbFileItemFactory {
+    superclass ::DefaultFileItemFactory
+}
 }
 
-use java::lang::Object ();
-use org::apache::commons::fileupload::DefaultFileItemFactory ();
+oo::define ::AbFileItemFactory {
+    method initDefaults_AbFileItemFactory {} {
+    }
+    method initFields_AbFileItemFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+}
+jregisterclass {org.allbinary.logic.communication.http.AbFileItemFactory} ::AbFileItemFactory
 
-1;
+namespace eval ::AbFileItemFactory {
+}
+
 

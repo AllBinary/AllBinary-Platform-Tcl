@@ -29,9 +29,7 @@ oo::define ::TouchButtonVisitor {
     }
 
     constructor {} {
-        my initDefaults_TouchButtonVisitor
         next
-        my initFields_TouchButtonVisitor
     }
     
 

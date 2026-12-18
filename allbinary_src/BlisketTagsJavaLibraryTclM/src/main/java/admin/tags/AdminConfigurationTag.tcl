@@ -11,28 +11,33 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.tags
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TableTag}
 
-package admin::tags::AdminConfigurationTag;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'admin::tags::TableTag';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-        $self->setTagHelperFactory('admin::taghelpers::AdminConfigurationHelperFactory'->new());
-        $self->setTagRequestHelperFactory('admin::taghelpers::AdminConfigurationRequestHelperFactory'->new());
-    return $self;
+if {[info object isa class ::AdminConfigurationTag]} {
+    oo::define ::AdminConfigurationTag superclass ::TableTag
+} else {
+oo::class create ::AdminConfigurationTag {
+    superclass ::TableTag
+}
 }
 
-use java::lang::Object ();
-use admin::taghelpers::AdminConfigurationHelperFactory ();
-use admin::taghelpers::AdminConfigurationRequestHelperFactory ();
-use admin::tags::TableTag ();
+oo::define ::AdminConfigurationTag {
+    method initDefaults_AdminConfigurationTag {} {
+    }
+    method initFields_AdminConfigurationTag {} {
+        return
+    }
+    
+    constructor {} {
+        next
+        my setTagHelperFactory [::AdminConfigurationHelperFactory new]
+        my setTagRequestHelperFactory [::AdminConfigurationRequestHelperFactory new]
+    }
+}
+jregisterclass {admin.tags.AdminConfigurationTag} ::AdminConfigurationTag
 
-1;
+namespace eval ::AdminConfigurationTag {
+}
+
 

@@ -11,43 +11,44 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicGeographicMapCellPositionFactory}
 
-package org::allbinary::media::graphics::geography::map::CachingGeographicMapCellPositionFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::media::graphics::geography::map::BasicGeographicMapCellPositionFactory';
-
-
-
-sub new {
-    my ($class, $geographicMapInterface) = @_;
-    my $self = $class->SUPER::new($geographicMapInterface);
-        # super(...) made $self above
-    return $self;
+if {[info object isa class ::CachingGeographicMapCellPositionFactory]} {
+    oo::define ::CachingGeographicMapCellPositionFactory superclass ::BasicGeographicMapCellPositionFactory
+} else {
+oo::class create ::CachingGeographicMapCellPositionFactory {
+    superclass ::BasicGeographicMapCellPositionFactory
+}
 }
 
+oo::define ::CachingGeographicMapCellPositionFactory {
+    method initDefaults_CachingGeographicMapCellPositionFactory {} {
+    }
+    method initFields_CachingGeographicMapCellPositionFactory {} {
+        return
+    }
+    
+    constructor {geographicMapInterface} {
+        next $geographicMapInterface
+    }
+    
 
-# throws Exception
-sub createInstance {
-    my ($self, $i_column, $i_row, $width, $height) = @_;
-        my $hashtable = 'org::allbinary::media::graphics::geography::map::GeographicMapCellPositionFactory'->getHashtable();
-        my $cellPositionKey = 'org::allbinary::graphics::CellPosition'->toStringColRow($i_column, $i_row);
-        my $cellPositionCanBeNull = $hashtable->get($cellPositionKey);
-        if (!defined($cellPositionCanBeNull)) {
-            $cellPositionCanBeNull = $self->{geographicMapCellPositionFactoryInterface}->getInstance($self->{geographicMapInterface}, $i_column, $i_row, $self->getColumns(), $self->getRows(), $width, $height);
-            $self->{geographicMapCellPositionArray}->[$i_row]->[$i_column] = $cellPositionCanBeNull;
-            $hashtable->put($cellPositionKey, $cellPositionCanBeNull);
+    method createInstance {i_column i_row width height} {
+        set hashtable [::GeographicMapCellPositionFactory::getHashtable]
+        set cellPositionKey [::CellPosition::toStringColRow $i_column $i_row]
+        set cellPositionCanBeNull [$hashtable get $cellPositionKey]
+        if {[expr {$cellPositionCanBeNull eq {}}]} {
+            set cellPositionCanBeNull [[my jget geographicMapCellPositionFactoryInterface] getInstance [my jget geographicMapInterface] $i_column $i_row [my getColumns] [my getRows] $width $height]
+            {*}[[my jget geographicMapCellPositionArray] rowCommand $i_row] set $i_column $cellPositionCanBeNull
+            $hashtable put $cellPositionKey $cellPositionCanBeNull
         }
-        return $cellPositionCanBeNull;
+        return $cellPositionCanBeNull
+    }
+}
+jregisterclass {org.allbinary.media.graphics.geography.map.CachingGeographicMapCellPositionFactory} ::CachingGeographicMapCellPositionFactory
+
+namespace eval ::CachingGeographicMapCellPositionFactory {
 }
 
-use java::lang::Object ();
-use org::allbinary::graphics::CellPosition ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMapCellPositionFactory ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPositionFactory ();
-
-1;
 

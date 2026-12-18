@@ -18,9 +18,7 @@ oo::define ::NullIndexedAnimation {
     }
     
     constructor {animationBehavior} {
-        my initDefaults_NullIndexedAnimation
         next $animationBehavior
-        my initFields_NullIndexedAnimation
     }
     
 

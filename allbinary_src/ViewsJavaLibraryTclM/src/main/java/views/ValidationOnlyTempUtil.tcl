@@ -11,60 +11,75 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views
 
 #Replace when validation node is added
-package views::ValidationOnlyTempUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'views::ValidationOnlyTempUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::ValidationOnlyTempUtil]} {
+    oo::define ::ValidationOnlyTempUtil superclass ::JObject
+} else {
+oo::class create ::ValidationOnlyTempUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::ValidationOnlyTempUtil {
+    method initDefaults_ValidationOnlyTempUtil {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_ValidationOnlyTempUtil {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_ValidationOnlyTempUtil
+        next
+        my initFields_ValidationOnlyTempUtil
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $views::ValidationOnlyTempUtil::instance;
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-# throws Exception
-sub view {
-    my ($self, $validationComponentInterface) = @_;
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+    method view {validationComponentInterface} {
+        my variable logUtil
+        set commonStrings [::CommonStrings::getInstance]
         try {
-            if ($views::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                $self->{logUtil}->putF("View Name: " . $validationComponentInterface->getTransformInfoInterface()->getName(), $self, "view()");
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                $logUtil putF [string cat "View Name: " [[$validationComponentInterface getTransformInfoInterface] getName]] [self] "view()"
             }
-            return 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-        } catch ($e) {
-            if ($views::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, "view()", $e);
+            return [[::StringUtil::getInstance] jget EMPTY_STRING]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                $logUtil put [$commonStrings jget EXCEPTION] [self] "view()" $e
             }
-            die $e;
+            ::error $e
         }
+    }
+}
+jregisterclass {views.ValidationOnlyTempUtil} ::ValidationOnlyTempUtil
+
+namespace eval ::ValidationOnlyTempUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::ValidationOnlyTempUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::ValidationOnlyTempUtil::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::control::validate::ValidationComponentInterface ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::string::CommonStrings ();
-
-1;
 

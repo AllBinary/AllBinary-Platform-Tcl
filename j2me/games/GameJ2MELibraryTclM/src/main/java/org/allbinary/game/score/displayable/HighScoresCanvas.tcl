@@ -24,17 +24,18 @@ oo::class create ::HighScoresCanvas {
 
 oo::define ::HighScoresCanvas {
     method initDefaults_HighScoresCanvas {} {
-        my jset paintable {}
-        my jset highScoreCommandsFactory {}
-        my jset waitPaintable {}
-        my jset highScoresPaintable {}
-        my jset highScoresFactoryInterface {}
-        my jset colorFillPaintable {}
-        my jset highScoresHelper {}
-        my jset gameInfo {}
-        my jset highScoresCanvasInputProcessor {}
-        my jset currentCommand {}
-        my jset hasPainted false
+        my variable paintable highScoreCommandsFactory waitPaintable highScoresPaintable highScoresFactoryInterface colorFillPaintable highScoresHelper gameInfo highScoresCanvasInputProcessor currentCommand hasPainted
+        set paintable {}
+        set highScoreCommandsFactory {}
+        set waitPaintable {}
+        set highScoresPaintable {}
+        set highScoresFactoryInterface {}
+        set colorFillPaintable {}
+        set highScoresHelper {}
+        set gameInfo {}
+        set highScoresCanvasInputProcessor {}
+        set currentCommand {}
+        set hasPainted false
     }
     method initFields_HighScoresCanvas {} {
         my jset paintable [::NullPaintable::getInstance]
@@ -95,9 +96,10 @@ oo::define ::HighScoresCanvas {
     method paint {args} {
         if {[llength $args] == 1} {
             lassign $args graphics
+        my variable paintable
         [my jget colorFillPaintable] paint $graphics
-        [my jget paintable] paint $graphics
-        if {[expr {[my jget waitPaintable] ne [my jget paintable]}]} {
+        $paintable paint $graphics
+        if {[expr {[my jget waitPaintable] ne $paintable}]} {
             [my jget highScoresCanvasInputProcessor] paint $graphics
         }
         my [jsupermethod [self class] paint] $graphics
@@ -141,10 +143,11 @@ oo::define ::HighScoresCanvas {
     
 
     method updateCommand {command} {
+        my variable highScoreCommandsFactory
         [my jget logUtil] putF [jstr [[[::StringMaker new] append [[my jget commonStrings] jget START]] append [[my jget stringUtil] toString1 $command]]] [self] [[my jget commonStrings] jget UPDATE]
         set gameCommandsFactory [::GameCommandsFactory::getInstance]
-        if {[[my jget highScoreCommandsFactory] isHighScoreCommand $command]} {
-            set index [[my jget highScoreCommandsFactory] getIndex $command]
+        if {[$highScoreCommandsFactory isHighScoreCommand $command]} {
+            set index [$highScoreCommandsFactory getIndex $command]
             set nextIndex [jint [expr {$index + 1}]]
             set highScoresArray [[my jget highScoresHelper] getHighScoresArray]
             if {[expr {$nextIndex >= [$highScoresArray length]}]} {
@@ -158,7 +161,7 @@ oo::define ::HighScoresCanvas {
             if {[expr {$index != $nextIndex}]} {
                 my removeAllCommands
                 my addCommand [$gameCommandsFactory jget CLOSE_AND_SHOW_GAME_CANVAS]
-                my addCommand [[[my jget highScoreCommandsFactory] jget HIGH_SCORE_COMMANDS] get $nextIndex]
+                my addCommand [[$highScoreCommandsFactory jget HIGH_SCORE_COMMANDS] get $nextIndex]
             }
         }
         my jset currentCommand $command

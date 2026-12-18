@@ -29,9 +29,7 @@ oo::define ::Anchor {
     }
 
     constructor {} {
-        my initDefaults_Anchor
         next
-        my initFields_Anchor
     }
 }
 jregisterclass {org.allbinary.graphics.Anchor} ::Anchor

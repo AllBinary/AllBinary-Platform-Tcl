@@ -11,23 +11,33 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.java
 
 #import org.omg.CosNaming.NamingContext;
-package org::allbinary::logic::java::JNDIUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::JNDIUtil]} {
+    oo::define ::JNDIUtil superclass ::JObject
+} else {
+oo::class create ::JNDIUtil {
+    superclass ::JObject
+}
 }
 
-use java::lang::Object ();
+oo::define ::JNDIUtil {
+    method initDefaults_JNDIUtil {} {
+    }
+    method initFields_JNDIUtil {} {
+        return
+    }
 
-1;
+    constructor {} {
+        my initDefaults_JNDIUtil
+        next
+        my initFields_JNDIUtil
+    }
+}
+jregisterclass {org.allbinary.logic.java.JNDIUtil} ::JNDIUtil
+
+namespace eval ::JNDIUtil {
+}
+
 

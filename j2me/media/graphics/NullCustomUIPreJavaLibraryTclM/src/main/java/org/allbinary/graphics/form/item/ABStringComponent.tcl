@@ -22,9 +22,7 @@ oo::define ::ABStringComponent {
     }
     
     constructor {backgroundBasicColor foregroundBasicColor} {
-        my initDefaults_ABStringComponent
         next
-        my initFields_ABStringComponent
     }
     
 

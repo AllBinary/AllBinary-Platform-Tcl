@@ -11,42 +11,66 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.money.payment.types
 
-package org::allbinary::business::user::commerce::money::payment::types::TransactionTypeFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::business::user::commerce::money::payment::types::TransactionTypeFactory'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{SALE} = 'org::allbinary::business::user::commerce::money::payment::types::TransactionType'->new("Sale");
-    $self->{CREDIT} = 'org::allbinary::business::user::commerce::money::payment::types::TransactionType'->new("Credit");
-    $self->{AUTHORIZATION} = 'org::allbinary::business::user::commerce::money::payment::types::TransactionType'->new("Authorization");
-    $self->{DELAYEDCAPTURE} = 'org::allbinary::business::user::commerce::money::payment::types::TransactionType'->new("Delayed Capture");
-    $self->{VOID} = 'org::allbinary::business::user::commerce::money::payment::types::TransactionType'->new("Void");
-    $self->{INQUIRY} = 'org::allbinary::business::user::commerce::money::payment::types::TransactionType'->new("Inquiry");
+if {[info object isa class ::TransactionTypeFactory]} {
+    oo::define ::TransactionTypeFactory superclass ::JObject
+} else {
+oo::class create ::TransactionTypeFactory {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+oo::define ::TransactionTypeFactory {
+    method initDefaults_TransactionTypeFactory {} {
+        my variable SALE CREDIT AUTHORIZATION DELAYEDCAPTURE VOID INQUIRY
+        set SALE {}
+        set CREDIT {}
+        set AUTHORIZATION {}
+        set DELAYEDCAPTURE {}
+        set VOID {}
+        set INQUIRY {}
+    }
+    method initFields_TransactionTypeFactory {} {
+        my jset SALE [::TransactionType new "Sale"]
+        my jset CREDIT [::TransactionType new "Credit"]
+        my jset AUTHORIZATION [::TransactionType new "Authorization"]
+        my jset DELAYEDCAPTURE [::TransactionType new "Delayed Capture"]
+        my jset VOID [::TransactionType new "Void"]
+        my jset INQUIRY [::TransactionType new "Inquiry"]
+        return
+    }
+
+    constructor {} {
+        my initDefaults_TransactionTypeFactory
+        next
+        my initFields_TransactionTypeFactory
+    }
+    
+}
+jregisterclass {org.allbinary.business.user.commerce.money.payment.types.TransactionTypeFactory} ::TransactionTypeFactory
+
+namespace eval ::TransactionTypeFactory {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::TransactionTypeFactory new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::TransactionTypeFactory::staticGet_instance]
+    }
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::business::user::commerce::money::payment::types::TransactionTypeFactory::instance;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::business::user::commerce::money::payment::types::TransactionType ();
-
-1;
 

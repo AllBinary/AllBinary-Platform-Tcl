@@ -29,9 +29,7 @@ oo::define ::NullEmulatorView {
     }
 
     constructor {} {
-        my initDefaults_NullEmulatorView
         next
-        my initFields_NullEmulatorView
     }
     
 

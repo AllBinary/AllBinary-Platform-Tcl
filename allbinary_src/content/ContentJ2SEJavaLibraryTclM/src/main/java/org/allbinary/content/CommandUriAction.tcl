@@ -11,65 +11,81 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.content
 
-package org::allbinary::content::CommandUriAction;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::content::CommandUriAction'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{hashtable} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashtable();
+if {[info object isa class ::CommandUriAction]} {
+    oo::define ::CommandUriAction superclass ::JObject
+} else {
+oo::class create ::CommandUriAction {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
+oo::define ::CommandUriAction {
+    method initDefaults_CommandUriAction {} {
+        my variable logUtil commonStrings hashtable
+        set logUtil {}
+        set commonStrings {}
+        set hashtable {}
+    }
+    method initFields_CommandUriAction {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset hashtable [[::StdUtil::getInstance] createHashtable]
+        return
+    }
 
+    constructor {} {
+        my initDefaults_CommandUriAction
+        next
+        my initFields_CommandUriAction
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::content::CommandUriAction::instance;
-}
+    method add {command url} {
+        [my jget hashtable] put $command $url
+    }
+    
 
-
-sub add {
-    my ($self, $command, $url) = @_;
-        $self->{hashtable}->put($command, $url);
-}
-
-
-sub process {
-    my ($self, $command) = @_;
+    method process {command} {
+        my variable commonStrings
         try {
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{PROCESS}, $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget PROCESS] $e
         }
+    }
+    
+
+    method getIntent {command} {
+        set url [[my jget hashtable] get $command]
+        return [my jget intent]
+    }
+}
+jregisterclass {org.allbinary.content.CommandUriAction} ::CommandUriAction
+
+namespace eval ::CommandUriAction {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::CommandUriAction new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::CommandUriAction::staticGet_instance]
+    }
 }
 
-
-sub getIntent {
-    my ($self, $command) = @_;
-        my $url = $self->{hashtable}->get($command);
-        return $self->{intent};
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Command ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::ABHashtable ();
-
-1;
 

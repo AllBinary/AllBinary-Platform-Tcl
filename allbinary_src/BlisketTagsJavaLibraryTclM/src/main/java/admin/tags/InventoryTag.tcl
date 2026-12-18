@@ -11,70 +11,64 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.tags
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TableTag}
 
-package admin::tags::InventoryTag;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'admin::tags::TableTag';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{storeName} = undef;
+if {[info object isa class ::InventoryTag]} {
+    oo::define ::InventoryTag superclass ::TableTag
+} else {
+oo::class create ::InventoryTag {
+    superclass ::TableTag
+}
 }
 
+oo::define ::InventoryTag {
+    method initDefaults_InventoryTag {} {
+        my variable storeName
+        set storeName {}
+    }
+    method initFields_InventoryTag {} {
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_InventoryTag
+        next
+        my setTagHelperFactory [::InventoryHelperFactory new]
+        my setTagRequestHelperFactory [::InventoryRequestHelperFactory new]
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        # super(...) made $self above
-        $self->setTagHelperFactory('admin::taghelpers::InventoryHelperFactory'->new());
-        $self->setTagRequestHelperFactory('admin::taghelpers::InventoryRequestHelperFactory'->new());
-    return $self;
-}
+    method setStoreName {value} {
+        my jset storeName $value
+    }
+    
 
-
-sub setStoreName {
-    my ($self, $value) = @_;
-        $self->{storeName} = $value;
-}
-
-
-# throws JspTagException
-sub doStartTag {
-    my ($self) = @_;
+    method doStartTag {} {
         try {
-            if ($self->isEnabled()) {
-                if (defined($self->getCommand())) {
-                    if ($self->getCommand()->compareTo($admin::tags::org::allbinary->{globals}->{GLOBALS2}->{BACKUP}) != 0 && $self->getCommand()->compareTo($admin::tags::org::allbinary->{globals}->{GLOBALS2}->{RESTORE}) != 0 && $self->getCommand()->compareTo($self->{commonStrings}->{CREATE}) != 0 && $self->getCommand()->compareTo($self->{commonStrings}->{DROP}) != 0) {
-                        my $parentTag = $self->getParent();
-                        'admin::tags::ParentInventoryTagHelper'->getInstance()->isValid($self, $parentTag);
-                        $self->getPropertiesHashMap()->put($admin::tags::AbTagData::PARENT, $parentTag);
-                        $self->getPropertiesHashMap()->put('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}, $self->{storeName});
+            if {[my isEnabled]} {
+                if {[expr {[my getCommand] ne {}}]} {
+                    if {[expr {[expr {[expr {[expr {[[my getCommand] compareTo [::GLOBALS2::staticGet_BACKUP]] != 0}] && [expr {[[my getCommand] compareTo [::GLOBALS2::staticGet_RESTORE]] != 0}]}] && [expr {[[my getCommand] compareTo [[my jget commonStrings] jget CREATE]] != 0}]}] && [expr {[[my getCommand] compareTo [[my jget commonStrings] jget DROP]] != 0}]}]} {
+                        set parentTag [my getParent]
+                        [::ParentInventoryTagHelper::getInstance] isValid [self] $parentTag
+                        [my getPropertiesHashMap] put [::AbTagData::staticGet_PARENT] $parentTag
+                        [my getPropertiesHashMap] put [[::StoreFrontData::getInstance] jget NAME] [my jget storeName]
                     }
-                    return $self->SUPER::doStartTag();
+                    return [my [jsupermethod [self class] doStartTag]]
                 }
             }
-            return $self->{SKIP_BODY};
-        } catch ($e) {
-            'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagRedirect($self->{pageContext}, $e);
-            return $self->{SKIP_BODY};
+            return [::TableTag::staticGet_SKIP_BODY]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::AbResponseHandler::sendJspTagRedirect [my jget pageContext] $e
+            return [::TableTag::staticGet_SKIP_BODY]
         }
+    }
+}
+jregisterclass {admin.tags.InventoryTag} ::InventoryTag
+
+namespace eval ::InventoryTag {
 }
 
-use java::lang::Object ();
-# use javax::servlet::jsp::JspTagException ();
-# use javax::servlet::jsp::tagext::Tag ();
-use admin::taghelpers::InventoryHelperFactory ();
-use admin::taghelpers::InventoryRequestHelperFactory ();
-use org::allbinary::business::context::modules::storefront::StoreFrontData ();
-use org::allbinary::logic::communication::http::request::AbResponseHandler ();
-use admin::tags::TableTag ();
-use admin::tags::ParentInventoryTagHelper ();
-use admin::tags::AbTagData ();
-
-1;
 

@@ -11,25 +11,31 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.money.payment.gateway.processor
 
-# Java interface
-package org::allbinary::business::user::commerce::money::payment::gateway::processor::PaymentProcessorInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::data::tree::dom::DomNodeInterface';
-
-
-
-# throws PaymentException, Exception
-sub process {
-    my ($self) = @_;
-    die "abstract method process";
+if {[info object isa class ::PaymentProcessorInterface]} {
+    oo::define ::PaymentProcessorInterface superclass ::JObject
+} else {
+oo::class create ::PaymentProcessorInterface {
+    superclass ::JObject
+}
 }
 
-use org::allbinary::business::user::commerce::money::payment::PaymentException ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
+oo::define ::PaymentProcessorInterface {
+    method initDefaults_PaymentProcessorInterface {} {
+    }
+    method initFields_PaymentProcessorInterface {} {
+        return
+    }
+    
 
-1;
+    method process {} {
+        ::error [jexception AbstractMethodError process]
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.money.payment.gateway.processor.PaymentProcessorInterface} ::PaymentProcessorInterface {::DomNodeInterface}
+
+namespace eval ::PaymentProcessorInterface {
+}
+
 

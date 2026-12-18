@@ -11,116 +11,129 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.system.loader
 
-package org::allbinary::logic::system::loader::AbeFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::system::loader::AbeFactory'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{useCustomLoader} = 0;
+if {[info object isa class ::AbeFactory]} {
+    oo::define ::AbeFactory superclass ::JObject
+} else {
+oo::class create ::AbeFactory {
+    superclass ::JObject
+}
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::system::loader::AbeFactory::instance;
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-# throws LicensingException
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($self, $abeClientInformation, $className) = @_;
+oo::define ::AbeFactory {
+    method initDefaults_AbeFactory {} {
+        my variable logUtil useCustomLoader
+        set logUtil {}
+        set useCustomLoader false
+    }
+    method initFields_AbeFactory {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset useCustomLoader false
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_AbeFactory
+        next
+        my initFields_AbeFactory
+    }
+    
+    method getInstance {args} {
+        if {[llength $args] == 2} {
+            lassign $args abeClientInformation className
+        my variable logUtil
         try {
-            return $self->getClass($abeClientInformation, $className)->newInstance();
-        } catch ($e) {
-            if ($org::allbinary::logic::system::loader::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::system::loader::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{LOADERERROR})) {
-                $self->{logUtil}->put("Failure for: " . $className, $self, "getInstance(classname)", $e);
+            return [[my getClass $abeClientInformation $className] newInstance]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget LOADERERROR]]} {
+                $logUtil put [string cat "Failure for: " $className] [self] "getInstance(classname)" $e
             }
-            die $e;
+            ::error $e
         }
-}
-
-
-# throws LicensingException
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($self, $abeClientInformation, $className, $classes, $params) = @_;
-        my $constructor = undef;
+            return
+        }
+        if {[llength $args] == 4} {
+            lassign $args abeClientInformation className classes params
+        my variable logUtil
+        set constructor {}
         try {
-            my $parent = 'org::allbinary::logic::system::loader::WebappClassLoaderInfo'->getLoader();
-            if ($self->{useCustomLoader}) {
-                my $loader = 'org::allbinary::logic::system::loader::AbeClassLoader'->new($parent, 'org::allbinary::logic::system::security::AbKeys'->getInstance()->getKey($abeClientInformation, $className));
-                my $myClass = $loader->loadClass($className);
-                $constructor = $myClass->getConstructor($classes);
-                return $constructor->newInstance($params);
+            set parent [::WebappClassLoaderInfo::getLoader]
+            if {[my jget useCustomLoader]} {
+                set loader [::AbeClassLoader new $parent [[::AbKeys::getInstance] getKey $abeClientInformation $className]]
+                set myClass [$loader loadClass $className]
+                set constructor [$myClass getConstructor $classes]
+                return [$constructor newInstance $params]
             } else {
-                my $myClass = $parent->loadClass($className);
-                $constructor = $myClass->getConstructor($classes);
-                return $constructor->newInstance($params);
+                set myClass [$parent loadClass $className]
+                set constructor [$myClass getConstructor $classes]
+                return [$constructor newInstance $params]
             }
-        } catch ($e) {
-            if ($org::allbinary::logic::system::loader::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::system::loader::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{LOADERERROR})) {
-                my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-                $stringBuffer->append("Failure for: ");
-                $stringBuffer->append($className);
-                $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE});
-                $stringBuffer->append('org::allbinary::logic::java::anyType::ConstructorUtil'->view($constructor, 'org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE}));
-                $self->{logUtil}->put($stringBuffer->toString(), $self, "getInstance(className,params)", $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget LOADERERROR]]} {
+                set stringBuffer [::StringMaker new]
+                $stringBuffer append "Failure for: "
+                $stringBuffer append $className
+                $stringBuffer append [[::CommonSeps::getInstance] jget SPACE]
+                $stringBuffer append [::ConstructorUtil::view $constructor [[::CommonSeps::getInstance] jget NEW_LINE]]
+                $logUtil put [jstr $stringBuffer] [self] "getInstance(className,params)" $e
             }
-            die $e;
+            ::error $e
         }
-}
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
 
-
-# throws LicensingException
-sub getClass {
-    my ($self, $abeClientInformation, $className) = @_;
+    method getClass {abeClientInformation className} {
+        my variable logUtil
         try {
-            my $parent = 'org::allbinary::logic::system::loader::WebappClassLoaderInfo'->getLoader();
-            if ($self->{useCustomLoader}) {
-                my $loader = 'org::allbinary::logic::system::loader::AbeClassLoader'->new($parent, 'org::allbinary::logic::system::security::AbKeys'->getInstance()->getKey($abeClientInformation, $className));
-                my $c = $loader->loadClass($className);
-                return $c;
+            set parent [::WebappClassLoaderInfo::getLoader]
+            if {[my jget useCustomLoader]} {
+                set loader [::AbeClassLoader new $parent [[::AbKeys::getInstance] getKey $abeClientInformation $className]]
+                set c [$loader loadClass $className]
+                return $c
             } else {
-                my $c = $parent->loadClass($className);
-                return $c;
+                set c [$parent loadClass $className]
+                return $c
             }
-        } catch ($e) {
-            if ($org::allbinary::logic::system::loader::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::system::loader::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{LOADERERROR})) {
-                $self->{logUtil}->put("Failure for: " . $className, $self, "getClass(className)", $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget LOADERERROR]]} {
+                $logUtil put [string cat "Failure for: " $className] [self] "getClass(className)" $e
             }
-            die $e;
+            ::error $e
         }
+    }
+}
+jregisterclass {org.allbinary.logic.system.loader.AbeFactory} ::AbeFactory
+
+namespace eval ::AbeFactory {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::AbeFactory new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::AbeFactory::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use java::lang::reflect::Constructor ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::java::anyType::ConstructorUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::system::security::AbKeys ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::logic::system::loader::WebappClassLoaderInfo ();
-use org::allbinary::logic::system::loader::AbeClassLoader ();
-
-1;
 

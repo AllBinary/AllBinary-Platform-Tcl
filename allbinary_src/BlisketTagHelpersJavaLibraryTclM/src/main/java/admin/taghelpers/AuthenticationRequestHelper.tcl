@@ -11,213 +11,212 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.taghelpers
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TagHelper}
 
-package admin::taghelpers::AuthenticationRequestHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'admin::taghelpers::TagHelper';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{abeClientInformation} = 'org::allbinary::logic::system::security::licensing::ServiceClientInformationInterfaceFactory'->getInstance();
-    $self->{weblisketSession} = undef;
-    $self->{request} = undef;
+if {[info object isa class ::AuthenticationRequestHelper]} {
+    oo::define ::AuthenticationRequestHelper superclass ::TagHelper
+} else {
+oo::class create ::AuthenticationRequestHelper {
+    superclass ::TagHelper
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new2(@arguments) if scalar(@arguments) == 2;
-    return $class->_new2(@arguments) if scalar(@arguments) == 2;
-    die "No constructor of AuthenticationRequestHelper takes " . scalar(@arguments) . " arguments";
-}
+oo::define ::AuthenticationRequestHelper {
+    method initDefaults_AuthenticationRequestHelper {} {
+        my variable logUtil abeClientInformation weblisketSession request
+        set logUtil {}
+        set abeClientInformation {}
+        set weblisketSession {}
+        set request {}
+    }
+    method initFields_AuthenticationRequestHelper {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset abeClientInformation [::ServiceClientInformationInterfaceFactory::getInstance]
+        
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_AuthenticationRequestHelper
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 2 && [joverload $jctorArgs {HashMap PageContext}]} {
+                lassign $jctorArgs hashMap pageContext
+                lappend jctorCalls [list jctor_AuthenticationRequestHelper_1 {*}$jctorArgs]
+                next 
+                my initFields_AuthenticationRequestHelper
+                break
+            }
+            if {[llength $jctorArgs] == 2 && [joverload $jctorArgs {HashMap HttpServletRequest}]} {
+                lassign $jctorArgs hashMap httpServletRequest
+                lappend jctorCalls [list jctor_AuthenticationRequestHelper_2 {*}$jctorArgs]
+                next 
+                my initFields_AuthenticationRequestHelper
+                break
+            }
+            ::error "No matching AuthenticationRequestHelper constructor for [llength $jctorArgs] arguments"
+        }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_AuthenticationRequestHelper_1 {hashMap pageContext} {
+        my jset weblisketSession [::WeblisketSession new $hashMap $pageContext]
+        my jset request [$pageContext getRequest]
+    }
+    
+    method jctor_AuthenticationRequestHelper_2 {hashMap httpServletRequest} {
+        my jset weblisketSession [::WeblisketSession new $hashMap $httpServletRequest]
+        my jset request $httpServletRequest
+    }
+    
 
-
-sub _new2 {
-    my ($class, $hashMap, $pageContext) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{weblisketSession} = 'org::allbinary::logic::communication::http::request::session::WeblisketSession'->new($hashMap, $pageContext);
-        $self->{request} = $pageContext->getRequest();
-    return $self;
-}
-
-
-sub _new2 {
-    my ($class, $hashMap, $httpServletRequest) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{weblisketSession} = 'org::allbinary::logic::communication::http::request::session::WeblisketSession'->new($hashMap, $httpServletRequest);
-        $self->{request} = $httpServletRequest;
-    return $self;
-}
-
-
-# throws Exception
-sub generateNewPassword {
-    my ($self) = @_;
-        if (defined($self->{weblisketSession}) && defined($self->{weblisketSession}->getId())) {
-            my $startIndex = $self->{weblisketSession}->getId()->length();
-            if ($startIndex >= 8) {
-                return $self->{weblisketSession}->getId()->substring($startIndex - 8);
+    method generateNewPassword {} {
+        my variable weblisketSession
+        if {[expr {[expr {$weblisketSession ne {}}] && [expr {[$weblisketSession getId] ne {}}]}]} {
+            set startIndex [[$weblisketSession getId] length]
+            if {[expr {$startIndex >= 8}]} {
+                return [[$weblisketSession getId] substring [jint [expr {$startIndex - 8}]]]
             } else {
-                die ("Error Generating New Password");
+                ::error [jexception Exception "Error Generating New Password"]
             }
         } else {
-            die ("No Session Available For Generating New Password");
+            ::error [jexception Exception "No Session Available For Generating New Password"]
         }
-}
+    }
+    
 
-
-sub newPassword {
-    my ($self) = @_;
+    method newPassword {} {
+        my variable logUtil request
         try {
-            my $userName = $self->{request}->getParameter($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::REMOVABLEUSERNAME);
-            my $email = $self->{request}->getParameter($org::allbinary::business::user::UserData::MAINEMAIL);
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPER})) {
-                $self->{logUtil}->putF("Generating New Password For: " . $userName, $self, "newPassword()");
+            set userName [$request getParameter [::WeblisketSessionData::staticGet_REMOVABLEUSERNAME]]
+            set email [$request getParameter [::UserData::staticGet_MAINEMAIL]]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPER]]} {
+                $logUtil putF [string cat "Generating New Password For: " $userName] [self] "newPassword()"
             }
-            my $userEntityInterface = 'org::allbinary::data::tables::user::UserEntityFactory'->getInstance();
-            my $userInterface = $userEntityInterface->getUser($userName);
-            if ($userInterface->getMainEmail()->compareTo($email) != 0) {
-                if (defined($userInterface->getSecondaryEmail()) && $userInterface->getSecondaryEmail()->compareTo($email) != 0) {
-                    if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPER})) {
-                        $self->{logUtil}->putF("Requested Email Is Not In User Profile", $self, "newPassword()");
+            set userEntityInterface [::UserEntityFactory::getInstance]
+            set userInterface [$userEntityInterface getUser $userName]
+            if {[expr {[[$userInterface getMainEmail] compareTo $email] != 0}]} {
+                if {[expr {[expr {[$userInterface getSecondaryEmail] ne {}}] && [expr {[[$userInterface getSecondaryEmail] compareTo $email] != 0}]}]} {
+                    if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPER]]} {
+                        $logUtil putF "Requested Email Is Not In User Profile" [self] "newPassword()"
                     }
-                    return 0;
+                    return false
                 }
             }
-            my $newPassword = $self->generateNewPassword();
-            $userInterface->setPassword($newPassword);
-            my $newPasswordHashMap = $userInterface->toPasswordHashMap();
-            'org::allbinary::data::tables::user::UserEntityFactory'->getInstance()->update($userName, $newPasswordHashMap);
-            'org::allbinary::logic::communication::smtp::email::NewPasswordEmail'->new($self->{abeClientInformation}, $userInterface, $newPassword)->process();
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPER})) {
-                $self->{logUtil}->putF("Generated New Password For: " . $userName, $self, "newPassword()");
+            set newPassword [my generateNewPassword]
+            $userInterface setPassword $newPassword
+            set newPasswordHashMap [$userInterface toPasswordHashMap]
+            [::UserEntityFactory::getInstance] update $userName $newPasswordHashMap
+            [::NewPasswordEmail new [my jget abeClientInformation] $userInterface $newPassword] process
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPER]]} {
+                $logUtil putF [string cat "Generated New Password For: " $userName] [self] "newPassword()"
             }
-            return 1;
-        } catch ($e) {
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "newPassword()", $e);
+            return true
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "newPassword()" $e
             }
-            return 0;
+            return false
         }
-}
+    }
+    
 
-
-sub changePassword {
-    my ($self) = @_;
+    method changePassword {} {
+        my variable logUtil request
         try {
-            my $userName = $self->{request}->getParameter($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::REMOVABLEUSERNAME);
-            my $passwordString = $self->{request}->getParameter($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::REMOVABLEPASSWORD);
-            my $newPassword = $self->{request}->getParameter($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::REMOVABLENEWPASSWORD);
-            my $newReenteredPassword = $self->{request}->getParameter($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::REMOVABLEREENTERNEWPASSWORD);
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPER})) {
-                $self->{logUtil}->putF("Changing Password For User: " . $userName, $self, "changePassword()");
+            set userName [$request getParameter [::WeblisketSessionData::staticGet_REMOVABLEUSERNAME]]
+            set passwordString [$request getParameter [::WeblisketSessionData::staticGet_REMOVABLEPASSWORD]]
+            set newPassword [$request getParameter [::WeblisketSessionData::staticGet_REMOVABLENEWPASSWORD]]
+            set newReenteredPassword [$request getParameter [::WeblisketSessionData::staticGet_REMOVABLEREENTERNEWPASSWORD]]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPER]]} {
+                $logUtil putF [string cat "Changing Password For User: " $userName] [self] "changePassword()"
             }
-            my $password = 'org::allbinary::business::user::password::Password'->new($newPassword);
-            if (!$password->isValid()) {
-                if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPER})) {
-                    $self->{logUtil}->putF("New Password Is Not Valid", $self, "changePassword()");
+            set password [::Password new $newPassword]
+            if {[expr {![junbox [$password isValid] booleanValue]}]} {
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPER]]} {
+                    $logUtil putF "New Password Is Not Valid" [self] "changePassword()"
                 }
-                return 0;
+                return false
             }
-            if (($newPassword cmp $newReenteredPassword) != 0) {
-                if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPER})) {
-                    $self->{logUtil}->putF("New Password Fields Do Not Match", $self, "changePassword()");
+            if {[expr {[jcompareto $newPassword $newReenteredPassword] != 0}]} {
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPER]]} {
+                    $logUtil putF "New Password Fields Do Not Match" [self] "changePassword()"
                 }
-                return 0;
+                return false
             }
-            my $sessionPassword = $self->{weblisketSession}->getPassword();
-            my $userEntityInterface = 'org::allbinary::data::tables::user::UserEntityFactory'->getInstance();
-            my $userInterface = $userEntityInterface->getUser($userName);
-            my $login = $userEntityInterface->login($userName, $passwordString);
-            if (($login cmp $org::allbinary::globals::GLOBALS2::LOGINSUCCESS) == 0) {
-                if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPER})) {
-                    $self->{logUtil}->putF("Authentication Successful", $self, "changePassword()");
+            set sessionPassword [[my jget weblisketSession] getPassword]
+            set userEntityInterface [::UserEntityFactory::getInstance]
+            set userInterface [$userEntityInterface getUser $userName]
+            set login [$userEntityInterface login $userName $passwordString]
+            if {[expr {[jcompareto $login [::GLOBALS2::staticGet_LOGINSUCCESS]] == 0}]} {
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPER]]} {
+                    $logUtil putF "Authentication Successful" [self] "changePassword()"
                 }
-                my $newPasswordHashMap = $password->toHashMap(undef);
-                'org::allbinary::data::tables::user::UserEntityFactory'->getInstance()->update($userName, $newPasswordHashMap);
-                'org::allbinary::logic::communication::smtp::email::NewPasswordEmail'->new($self->{abeClientInformation}, $userInterface, $newPassword)->process();
-                return 1;
+                set newPasswordHashMap [$password toHashMap {}]
+                [::UserEntityFactory::getInstance] update $userName $newPasswordHashMap
+                [::NewPasswordEmail new [my jget abeClientInformation] $userInterface $newPassword] process
+                return true
             }
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPER})) {
-                $self->{logUtil}->putF("Authentication Failed", $self, "changePassword()");
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPER]]} {
+                $logUtil putF "Authentication Failed" [self] "changePassword()"
             }
-            return 0;
-        } catch ($e) {
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERERROR})) {
-                $self->{logUtil}->put("Authentication Failed", $self, "changePassword()", $e);
+            return false
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERERROR]]} {
+                $logUtil put "Authentication Failed" [self] "changePassword()" $e
             }
-            return 0;
+            return false
         }
-}
+    }
+    
 
-
-sub isRoleValid {
-    my ($self, $userName, $password, $roles) = @_;
+    method isRoleValid {userName password roles} {
+        my variable logUtil request
         try {
-            my $userEntityInterface = 'org::allbinary::data::tables::user::UserEntityFactory'->getInstance();
-            my $userInterface = $userEntityInterface->getUser($userName);
-            if (!defined($userInterface->getRole())) {
-                if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPER})) {
-                    $self->{logUtil}->putF("Role is null: " . $userInterface->getRole() . " Valid Roles: " . $roles->toString(), $self, "isRoleValid()");
+            set userEntityInterface [::UserEntityFactory::getInstance]
+            set userInterface [$userEntityInterface getUser $userName]
+            if {[expr {[$userInterface getRole] eq {}}]} {
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPER]]} {
+                    $logUtil putF [string cat [string cat [string cat "Role is null: " [jstr [$userInterface getRole]]] " Valid Roles: "] [jstr $roles]] [self] "isRoleValid()"
                 }
-                return 0;
+                return false
             }
-            my $basicUserRoleArray = $roles->toArray();
-            my $size = scalar(@{$basicUserRoleArray});
-            for (my $index = 0; $index < $size; $index++) {
-                my $nextRole = $basicUserRoleArray->[$index];
-                if ($userInterface->getRole()->getBasicUserRole()->equals($nextRole)) {
-                    $userInterface->validateSession($self->{weblisketSession});
-                    $self->{request}->removeAttribute($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::REMOVABLEUSERNAME);
-                    $self->{request}->removeAttribute($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::REMOVABLEPASSWORD);
-                    return 1;
+            set basicUserRoleArray [$roles toArray]
+            set size [$basicUserRoleArray length]
+            for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                set nextRole [$basicUserRoleArray get $index]
+                if {[jequals [[$userInterface getRole] getBasicUserRole] $nextRole]} {
+                    $userInterface validateSession [my jget weblisketSession]
+                    $request removeAttribute [::WeblisketSessionData::staticGet_REMOVABLEUSERNAME]
+                    $request removeAttribute [::WeblisketSessionData::staticGet_REMOVABLEPASSWORD]
+                    return true
                 }
             }
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPER})) {
-                my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-                $stringBuffer->append("Role is not valid: ");
-                $stringBuffer->append($userInterface->getRole()->toString());
-                $stringBuffer->append(" Valid Roles: ");
-                $stringBuffer->append($roles->toString());
-                $self->{logUtil}->putF($stringBuffer->toString(), $self, "isRoleValid()");
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPER]]} {
+                set stringBuffer [::StringMaker new]
+                $stringBuffer append "Role is not valid: "
+                $stringBuffer append [jstr [$userInterface getRole]]
+                $stringBuffer append " Valid Roles: "
+                $stringBuffer append [jstr $roles]
+                $logUtil putF [jstr $stringBuffer] [self] "isRoleValid()"
             }
-            return 0;
-        } catch ($e) {
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "isRoleValid()", $e);
+            return false
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "isRoleValid()" $e
             }
-            return 0;
+            return false
         }
+    }
+}
+jregisterclass {admin.taghelpers.AuthenticationRequestHelper} ::AuthenticationRequestHelper
+
+namespace eval ::AuthenticationRequestHelper {
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-# use javax::servlet::http::HttpServletRequest ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::business::user::UserData ();
-use org::allbinary::business::user::UserInterface ();
-use org::allbinary::business::user::password::Password ();
-use org::allbinary::business::user::role::BasicUserRole ();
-use org::allbinary::data::tables::user::UserEntityFactory ();
-use org::allbinary::data::tables::user::UserEntityInterface ();
-use org::allbinary::globals::GLOBALS2 ();
-use org::allbinary::logic::communication::http::request::session::WeblisketSession ();
-use org::allbinary::logic::communication::http::request::session::WeblisketSessionData ();
-use org::allbinary::logic::communication::http::request::session::WeblisketSessionInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::smtp::email::NewPasswordEmail ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::system::security::licensing::ServiceClientInformationInterfaceFactory ();
-use admin::taghelpers::TagHelper ();
-
-1;
 

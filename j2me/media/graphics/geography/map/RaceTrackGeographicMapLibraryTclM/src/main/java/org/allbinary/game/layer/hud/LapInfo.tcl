@@ -23,8 +23,9 @@ oo::class create ::LapInfo {
 
 oo::define ::LapInfo {
     method initDefaults_LapInfo {} {
-        my jset numberOfLaps 0
-        my jset totalLaps 0
+        my variable numberOfLaps totalLaps
+        set numberOfLaps 0
+        set totalLaps 0
     }
     method initFields_LapInfo {} {
         
@@ -35,7 +36,6 @@ oo::define ::LapInfo {
     constructor {totalLaps} {
         my initDefaults_LapInfo
         next
-        my initFields_LapInfo
         my jset totalLaps $totalLaps
         my jset numberOfLaps 1
     }

@@ -11,67 +11,67 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.tags
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TableTag}
 
-package admin::tags::UserTag;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'admin::tags::TableTag';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{role} = undef;
-    $self->{enable} = undef;
+if {[info object isa class ::UserTag]} {
+    oo::define ::UserTag superclass ::TableTag
+} else {
+oo::class create ::UserTag {
+    superclass ::TableTag
+}
 }
 
+oo::define ::UserTag {
+    method initDefaults_UserTag {} {
+        my variable role enable
+        set role {}
+        set enable {}
+    }
+    method initFields_UserTag {} {
+        
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_UserTag
+        next
+        my setTagHelperFactory [::UserHelperFactory new]
+        my setTagRequestHelperFactory [::UserHelperFactory new]
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->setTagHelperFactory('admin::taghelpers::UserHelperFactory'->new());
-        $self->setTagRequestHelperFactory('admin::taghelpers::UserHelperFactory'->new());
-    return $self;
-}
+    method setRole {value} {
+        my variable role
+        my jset role $value
+        [my getPropertiesHashMap] put [::UserRoleData::staticGet_NAME] $role
+    }
+    
 
+    method setEnable {value} {
+        my variable enable
+        my jset enable $value
+        [my getPropertiesHashMap] put [[::EntryData::getInstance] jget ENABLE] $enable
+    }
+    
 
-sub setRole {
-    my ($self, $value) = @_;
-        $self->{role} = $value;
-        $self->getPropertiesHashMap()->put($org::allbinary::business::user::role::UserRoleData::NAME, $self->{role});
-}
-
-
-sub setEnable {
-    my ($self, $value) = @_;
-        $self->{enable} = $value;
-        $self->getPropertiesHashMap()->put('org::allbinary::business::entry::EntryData'->getInstance()->{ENABLE}, $self->{enable});
-}
-
-
-# throws JspTagException
-sub doStartTag {
-    my ($self) = @_;
+    method doStartTag {} {
         try {
-            if ($self->isEnabled()) {
-                return $self->SUPER::doStartTag();
+            if {[my isEnabled]} {
+                return [my [jsupermethod [self class] doStartTag]]
             }
-            return $self->{SKIP_BODY};
-        } catch ($e) {
-            'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagRedirect($self->{pageContext}, $e);
-            return $self->{SKIP_BODY};
+            return [::TableTag::staticGet_SKIP_BODY]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::AbResponseHandler::sendJspTagRedirect [my jget pageContext] $e
+            return [::TableTag::staticGet_SKIP_BODY]
         }
+    }
+}
+jregisterclass {admin.tags.UserTag} ::UserTag
+
+namespace eval ::UserTag {
 }
 
-use java::lang::Object ();
-# use javax::servlet::jsp::JspTagException ();
-use admin::taghelpers::UserHelperFactory ();
-use org::allbinary::business::entry::EntryData ();
-use org::allbinary::business::user::role::UserRoleData ();
-use org::allbinary::logic::communication::http::request::AbResponseHandler ();
-use admin::tags::TableTag ();
-
-1;
 

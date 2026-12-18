@@ -23,7 +23,8 @@ oo::class create ::DistanceUtil {
 
 oo::define ::DistanceUtil {
     method initDefaults_DistanceUtil {} {
-        my jset mathUtil {}
+        my variable mathUtil
+        set mathUtil {}
     }
     method initFields_DistanceUtil {} {
         my jset mathUtil [::MathUtil::getInstance]

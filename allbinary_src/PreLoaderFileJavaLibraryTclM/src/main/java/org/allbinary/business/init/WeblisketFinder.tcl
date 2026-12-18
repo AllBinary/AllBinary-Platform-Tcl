@@ -11,92 +11,117 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.init
 
-package org::allbinary::business::init::WeblisketFinder;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::business::init::WeblisketFinder'->new() };
-our $KEY = "installerdata.dat";
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{subDirectory} = 'org::allbinary::logic::io::file::directory::SubDirectory'->getInstance();
+if {[info object isa class ::WeblisketFinder]} {
+    oo::define ::WeblisketFinder superclass ::JObject
+} else {
+oo::class create ::WeblisketFinder {
+    superclass ::JObject
+}
 }
 
+oo::define ::WeblisketFinder {
+    method initDefaults_WeblisketFinder {} {
+        my variable logUtil commonStrings subDirectory
+        set logUtil {}
+        set commonStrings {}
+        set subDirectory {}
+    }
+    method initFields_WeblisketFinder {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset subDirectory [::SubDirectory::getInstance]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_WeblisketFinder
+        next
+        my initFields_WeblisketFinder
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::business::init::WeblisketFinder::instance;
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-sub findAll {
-    my ($self, $path) = @_;
+    method findAll {path} {
+        my variable logUtil commonStrings
         try {
-            $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "findAll");
-            return $self->{subDirectory}->search($org::allbinary::business::init::WeblisketFinder::KEY, 'org::allbinary::logic::io::file::AbFile'->createAbFile($path));
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "findAll", $e);
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADERERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "findAll", $e);
+            $logUtil putF [$commonStrings jget START] [self] "findAll"
+            return [[my jget subDirectory] search [::WeblisketFinder::staticGet_KEY] [::AbFile::createAbFile $path]]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put [$commonStrings jget EXCEPTION] [self] "findAll" $e
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget PRELOADERERROR]]} {
+                $logUtil put [$commonStrings jget EXCEPTION] [self] "findAll" $e
             }
-            return undef;
+            return {}
         }
-}
+    }
+    
 
-
-sub getInstallationPath {
-    my ($self, $file) = @_;
+    method getInstallationPath {file} {
         try {
-            my $filePath = $file->getPath();
-            my $end = index($filePath, $KEY);
-            if ($end < 0) {
-                return undef;
+            set filePath [$file getPath]
+            set end [jstringfind $filePath [::WeblisketFinder::staticGet_KEY] first]
+            if {[expr {$end < 0}]} {
+                return {}
             }
-            return substr($filePath, 0, ($end) - (0));
-        } catch ($e) {
-            if ($org::allbinary::business::init::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::init::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{PRELOADERERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "getInstallationPath", $e);
+            return [jsubstring $filePath 0 $end]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget PRELOADERERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "getInstallationPath" $e
             }
-            return undef;
+            return {}
         }
+    }
+    
+}
+jregisterclass {org.allbinary.business.init.WeblisketFinder} ::WeblisketFinder
+
+namespace eval ::WeblisketFinder {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::WeblisketFinder new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    variable KEYValue {}
+    variable KEYSet 0
+    proc staticGet_KEY {} {
+        variable KEYValue
+        variable KEYSet
+        if {!$KEYSet} {
+            set KEYSet 1
+            set KEYValue "installerdata.dat"
+        }
+        return $KEYValue
+    }
+    proc staticSet_KEY {value} {
+        variable KEYValue
+        variable KEYSet
+        set KEYSet 1
+        set KEYValue $value
+    }
+    proc getInstance {} {
+        return [::WeblisketFinder::staticGet_instance]
+    }
+    proc main {args} {
+        set stringUtil [::StringUtil::getInstance]
+        set vector [[::WeblisketFinder::getInstance] findAll [$stringUtil jget EMPTY_STRING]]
+        puts [jstr [$vector size]]
+    }
 }
 
-
-# throws Exception
-sub main {
-    my ($class, $args) = @_;
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
-        my $vector = 'org::allbinary::business::init::WeblisketFinder'->getInstance()->findAll($stringUtil->{EMPTY_STRING});
-        print($vector->size(), "\n");
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::file::directory::SubDirectory ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use java::lang::System ();
-
-1;
 

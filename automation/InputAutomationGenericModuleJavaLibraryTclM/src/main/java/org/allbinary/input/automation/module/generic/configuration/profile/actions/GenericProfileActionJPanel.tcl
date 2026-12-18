@@ -11,169 +11,242 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.generic.configuration.profile.actions
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::JPanel}
 
-package org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionJPanel;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{genericProfileAction} = undef;
-    $self->{genericProfileActionScriptJPanel} = undef;
-    $self->{blankProfileActionScriptJPanel} = undef;
-    $self->{genericProfileActionScriptJScrollPane} = undef;
-    $self->{ifJLabel} = undef;
-    $self->{newAlwaysJButton} = undef;
-    $self->{newColorAtJButton} = undef;
-    $self->{newTimeIntervalJButton} = undef;
+if {[info object isa class ::GenericProfileActionJPanel]} {
+    oo::define ::GenericProfileActionJPanel superclass ::JPanel
+} else {
+oo::class create ::GenericProfileActionJPanel {
+    superclass ::JPanel
+}
 }
 
+oo::define ::GenericProfileActionJPanel {
+    method initDefaults_GenericProfileActionJPanel {} {
+        my variable logUtil genericProfileAction genericProfileActionScriptJPanel blankProfileActionScriptJPanel genericProfileActionScriptJScrollPane ifJLabel newAlwaysJButton newColorAtJButton newTimeIntervalJButton
+        set logUtil {}
+        set genericProfileAction {}
+        set genericProfileActionScriptJPanel {}
+        set blankProfileActionScriptJPanel {}
+        set genericProfileActionScriptJScrollPane {}
+        set ifJLabel {}
+        set newAlwaysJButton {}
+        set newColorAtJButton {}
+        set newTimeIntervalJButton {}
+    }
+    method initFields_GenericProfileActionJPanel {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        
+        
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_GenericProfileActionJPanel
+        next
+        my initFields_GenericProfileActionJPanel
+        my initComponents
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->initComponents();
-    return $self;
+    method updateProfileActionUI {} {
+        my variable blankProfileActionScriptJPanel
+        $blankProfileActionScriptJPanel removeAll
+        set genericProfileActionScriptJPanel [::GenericProfileActionScriptJPanel new]
+        [::JTreeInterfaceFactory::getInstance] set $genericProfileActionScriptJPanel
+        my setGenericProfileActionScriptJPanel $genericProfileActionScriptJPanel
+        [my getGenericProfileActionScriptJPanel] setGenericProfileActionScript [[my getGenericProfileAction] getGenericProfileActionScript]
+        [my getGenericProfileActionScriptJPanel] updateJTree
+        set layout [$blankProfileActionScriptJPanel getLayout]
+        $layout setHorizontalGroup [[[$layout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGap 0 395 [::Short::staticGet_MAX_VALUE]] addComponent [my getGenericProfileActionScriptJPanel] [::GroupLayout::staticGet_PREFERRED_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_PREFERRED_SIZE]]
+        $layout setVerticalGroup [[[$layout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGap 0 256 [::Short::staticGet_MAX_VALUE]] addComponent [my getGenericProfileActionScriptJPanel] [::GroupLayout::staticGet_PREFERRED_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_PREFERRED_SIZE]]
+        [my jget logUtil] putF "Updated UI" [self] "updateUI"
+    }
+    
+
+    method getGenericProfileAction {} {
+        return [my jget genericProfileAction]
+    }
+    
+
+    method setGenericProfileAction {genericProfileAction} {
+        my jset genericProfileAction $genericProfileAction
+    }
+    
+
+    method getGenericProfileActionScriptJPanel {} {
+        return [my jget genericProfileActionScriptJPanel]
+    }
+    
+
+    method setGenericProfileActionScriptJPanel {genericProfileActionScriptJPanel} {
+        my jset genericProfileActionScriptJPanel $genericProfileActionScriptJPanel
+    }
+    
+
+    method initComponents {} {
+        my variable blankProfileActionScriptJPanel genericProfileActionScriptJScrollPane ifJLabel newAlwaysJButton newColorAtJButton newTimeIntervalJButton
+        my jset genericProfileActionScriptJScrollPane [::JScrollPane new]
+        my jset blankProfileActionScriptJPanel [::JPanel new]
+        my jset ifJLabel [::JLabel new]
+        my jset newColorAtJButton [::JButton new]
+        my jset newTimeIntervalJButton [::JButton new]
+        my jset newAlwaysJButton [::JButton new]
+        my setMinimumSize [::Dimension new 440 275]
+        my setPreferredSize [::Dimension new 440 275]
+        $genericProfileActionScriptJScrollPane setPreferredSize [::Dimension new 474 270]
+        $blankProfileActionScriptJPanel setMinimumSize [::Dimension new 400 200]
+        set blankProfileActionScriptJPanelLayout [::GroupLayout new $blankProfileActionScriptJPanel]
+        $blankProfileActionScriptJPanel setLayout $blankProfileActionScriptJPanelLayout
+        $blankProfileActionScriptJPanelLayout setHorizontalGroup [[$blankProfileActionScriptJPanelLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGap 0 9996 [::Short::staticGet_MAX_VALUE]]
+        $blankProfileActionScriptJPanelLayout setVerticalGroup [[$blankProfileActionScriptJPanelLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGap 0 9967 [::Short::staticGet_MAX_VALUE]]
+        $genericProfileActionScriptJScrollPane setViewportView $blankProfileActionScriptJPanel
+        $ifJLabel setText "Conditions:"
+        $newColorAtJButton setText "Color Range At"
+        $newColorAtJButton addActionListener [::GenericProfileActionJPanel_GenericProfileActionJPanel_Anon_initComponents_1 new [self]]
+        $newTimeIntervalJButton setText "Time Interval"
+        $newTimeIntervalJButton addActionListener [::GenericProfileActionJPanel_GenericProfileActionJPanel_Anon_initComponents_2 new [self]]
+        $newAlwaysJButton setText "Always On/Off"
+        $newAlwaysJButton addActionListener [::GenericProfileActionJPanel_GenericProfileActionJPanel_Anon_initComponents_3 new [self]]
+        set layout [::GroupLayout new [self]]
+        my setLayout $layout
+        $layout setHorizontalGroup [[[$layout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGroup [[[[[[[[[$layout createSequentialGroup] addComponent $ifJLabel] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED]] addComponent $newColorAtJButton] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED]] addComponent $newTimeIntervalJButton] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED]] addComponent $newAlwaysJButton] addContainerGap 61 [::Short::staticGet_MAX_VALUE]]] addComponent $genericProfileActionScriptJScrollPane [::GroupLayout::staticGet_DEFAULT_SIZE] 440 [::Short::staticGet_MAX_VALUE]]
+        $layout setVerticalGroup [[$layout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGroup [[[[$layout createSequentialGroup] addGroup [[[[[$layout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget BASELINE]] addComponent $ifJLabel [::GroupLayout::staticGet_PREFERRED_SIZE] 14 [::GroupLayout::staticGet_PREFERRED_SIZE]] addComponent $newColorAtJButton] addComponent $newTimeIntervalJButton] addComponent $newAlwaysJButton]] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED]] addComponent $genericProfileActionScriptJScrollPane [::GroupLayout::staticGet_DEFAULT_SIZE] 246 [::Short::staticGet_MAX_VALUE]]]
+    }
+    
+
+    method newTimeIntervalJButtonActionPerformed {evt} {
+        [my jget logUtil] putF "New Time Interval Action Condition" [self] "newTimeIntervalJButtonActionPerformed"
+        [[my getGenericProfileAction] getGenericProfileActionScript] addCondition [::TimeIntervalActionScriptCondition new]
+        my updateProfileActionUI
+    }
+    
+
+    method newAlwaysJButtonActionPerformed {evt} {
+        [my jget logUtil] putF "New EveryTime Action Condition" [self] "newEveryTimeJButtonActionPerformed"
+        [[my getGenericProfileAction] getGenericProfileActionScript] addCondition [::AlwaysActionScriptCondition new]
+        my updateProfileActionUI
+    }
+    
+
+    method newColorAtJButtonActionPerformed {evt} {
+        [my jget logUtil] putF "New Color At Action Condition" [self] "newColorAtJButtonActionPerformed"
+        [[my getGenericProfileAction] getGenericProfileActionScript] addCondition [::ColorAtActionScriptCondition new]
+        my updateProfileActionUI
+    }
+}
+jregisterclass {org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionJPanel} ::GenericProfileActionJPanel
+
+namespace eval ::GenericProfileActionJPanel {
 }
 
-
-sub updateProfileActionUI {
-    my ($self) = @_;
-        $self->{blankProfileActionScriptJPanel}->removeAll();
-        my $genericProfileActionScriptJPanel = 'org::allbinary::input::automation::module::generic::configuration::profile::actions::script::GenericProfileActionScriptJPanel'->new();
-        'org::allbinary::input::automation::actions::script::JTreeInterfaceFactory'->getInstance()->set($genericProfileActionScriptJPanel);
-        $self->setGenericProfileActionScriptJPanel($genericProfileActionScriptJPanel);
-        $self->getGenericProfileActionScriptJPanel()->setGenericProfileActionScript($self->getGenericProfileAction()->getGenericProfileActionScript());
-        $self->getGenericProfileActionScriptJPanel()->updateJTree();
-        my $layout = $self->{blankProfileActionScriptJPanel}->getLayout();
-        $layout->setHorizontalGroup($layout->createParallelGroup($org::allbinary::input::automation::module::generic::configuration::profile::actions::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGap(0, 395, 32767)->addComponent($self->getGenericProfileActionScriptJPanel(), $org::allbinary::input::automation::module::generic::configuration::profile::actions::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, $org::allbinary::input::automation::module::generic::configuration::profile::actions::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::input::automation::module::generic::configuration::profile::actions::javax::swing->{GroupLayout}->{PREFERRED_SIZE}));
-        $layout->setVerticalGroup($layout->createParallelGroup($org::allbinary::input::automation::module::generic::configuration::profile::actions::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGap(0, 256, 32767)->addComponent($self->getGenericProfileActionScriptJPanel(), $org::allbinary::input::automation::module::generic::configuration::profile::actions::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, $org::allbinary::input::automation::module::generic::configuration::profile::actions::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::input::automation::module::generic::configuration::profile::actions::javax::swing->{GroupLayout}->{PREFERRED_SIZE}));
-        $self->{logUtil}->putF("Updated UI", $self, "updateUI");
+if {[info object isa class ::GenericProfileActionJPanel_GenericProfileActionJPanel_Anon_initComponents_1]} {
+    oo::define ::GenericProfileActionJPanel_GenericProfileActionJPanel_Anon_initComponents_1 superclass ::JObject
+} else {
+oo::class create ::GenericProfileActionJPanel_GenericProfileActionJPanel_Anon_initComponents_1 {
+    superclass ::JObject
+}
 }
 
-
-sub getGenericProfileAction {
-    my ($self) = @_;
-        return $self->{genericProfileAction};
-}
-
-
-sub setGenericProfileAction {
-    my ($self, $genericProfileAction) = @_;
-        $self->{genericProfileAction} = $genericProfileAction;
-}
-
-
-sub getGenericProfileActionScriptJPanel {
-    my ($self) = @_;
-        return $self->{genericProfileActionScriptJPanel};
-}
-
-
-sub setGenericProfileActionScriptJPanel {
-    my ($self, $genericProfileActionScriptJPanel) = @_;
-        $self->{genericProfileActionScriptJPanel} = $genericProfileActionScriptJPanel;
-}
-
-
-sub initComponents {
-    my ($self) = @_;
-        $self->{genericProfileActionScriptJScrollPane} = 'javax::swing::JScrollPane'->new();
-        $self->{blankProfileActionScriptJPanel} = 'javax::swing::JPanel'->new();
-        $self->{ifJLabel} = 'javax::swing::JLabel'->new();
-        $self->{newColorAtJButton} = 'javax::swing::JButton'->new();
-        $self->{newTimeIntervalJButton} = 'javax::swing::JButton'->new();
-        $self->{newAlwaysJButton} = 'javax::swing::JButton'->new();
-        $self->setMinimumSize('java::awt::Dimension'->new(440, 275));
-        $self->setPreferredSize('java::awt::Dimension'->new(440, 275));
-        $self->{genericProfileActionScriptJScrollPane}->setPreferredSize('java::awt::Dimension'->new(474, 270));
-        $self->{blankProfileActionScriptJPanel}->setMinimumSize('java::awt::Dimension'->new(400, 200));
-        my $blankProfileActionScriptJPanelLayout = 'javax::swing::GroupLayout'->new($self->{blankProfileActionScriptJPanel});
-        $self->{blankProfileActionScriptJPanel}->setLayout($blankProfileActionScriptJPanelLayout);
-        $blankProfileActionScriptJPanelLayout->setHorizontalGroup($blankProfileActionScriptJPanelLayout->createParallelGroup($org::allbinary::input::automation::module::generic::configuration::profile::actions::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGap(0, 9996, 32767));
-        $blankProfileActionScriptJPanelLayout->setVerticalGroup($blankProfileActionScriptJPanelLayout->createParallelGroup($org::allbinary::input::automation::module::generic::configuration::profile::actions::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGap(0, 9967, 32767));
-        $self->{genericProfileActionScriptJScrollPane}->setViewportView($self->{blankProfileActionScriptJPanel});
-        $self->{ifJLabel}->setText("Conditions:");
-        $self->{newColorAtJButton}->setText("Color Range At");
-        $self->{newColorAtJButton}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN68172 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+oo::define ::GenericProfileActionJPanel_GenericProfileActionJPanel_Anon_initComponents_1 {
+    method initDefaults_GenericProfileActionJPanel_GenericProfileActionJPanel_Anon_initComponents_1 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_GenericProfileActionJPanel_GenericProfileActionJPanel_Anon_initComponents_1 {} {
             
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_GenericProfileActionJPanel_GenericProfileActionJPanel_Anon_initComponents_1
+        next
+            my jset jouter $jouter
+        }
+        
 
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->newColorAtJButtonActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN68172'->can('new') ? 'java::awt::event::ActionListener::AnonymousN68172'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN68172')
-        });
-        $self->{newTimeIntervalJButton}->setText("Time Interval");
-        $self->{newTimeIntervalJButton}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN68359 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+        method actionPerformed {evt} {
+            [my jget jouter] newColorAtJButtonActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionJPanel_GenericProfileActionJPanel_Anon_initComponents_1} ::GenericProfileActionJPanel_GenericProfileActionJPanel_Anon_initComponents_1 {::ActionListener}
+
+namespace eval ::GenericProfileActionJPanel_GenericProfileActionJPanel_Anon_initComponents_1 {
+}
+
+if {[info object isa class ::GenericProfileActionJPanel_GenericProfileActionJPanel_Anon_initComponents_2]} {
+    oo::define ::GenericProfileActionJPanel_GenericProfileActionJPanel_Anon_initComponents_2 superclass ::JObject
+} else {
+oo::class create ::GenericProfileActionJPanel_GenericProfileActionJPanel_Anon_initComponents_2 {
+    superclass ::JObject
+}
+}
+
+oo::define ::GenericProfileActionJPanel_GenericProfileActionJPanel_Anon_initComponents_2 {
+    method initDefaults_GenericProfileActionJPanel_GenericProfileActionJPanel_Anon_initComponents_2 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_GenericProfileActionJPanel_GenericProfileActionJPanel_Anon_initComponents_2 {} {
             
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_GenericProfileActionJPanel_GenericProfileActionJPanel_Anon_initComponents_2
+        next
+            my jset jouter $jouter
+        }
+        
 
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->newTimeIntervalJButtonActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN68359'->can('new') ? 'java::awt::event::ActionListener::AnonymousN68359'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN68359')
-        });
-        $self->{newAlwaysJButton}->setText("Always On/Off");
-        $self->{newAlwaysJButton}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN68546 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+        method actionPerformed {evt} {
+            [my jget jouter] newTimeIntervalJButtonActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionJPanel_GenericProfileActionJPanel_Anon_initComponents_2} ::GenericProfileActionJPanel_GenericProfileActionJPanel_Anon_initComponents_2 {::ActionListener}
+
+namespace eval ::GenericProfileActionJPanel_GenericProfileActionJPanel_Anon_initComponents_2 {
+}
+
+if {[info object isa class ::GenericProfileActionJPanel_GenericProfileActionJPanel_Anon_initComponents_3]} {
+    oo::define ::GenericProfileActionJPanel_GenericProfileActionJPanel_Anon_initComponents_3 superclass ::JObject
+} else {
+oo::class create ::GenericProfileActionJPanel_GenericProfileActionJPanel_Anon_initComponents_3 {
+    superclass ::JObject
+}
+}
+
+oo::define ::GenericProfileActionJPanel_GenericProfileActionJPanel_Anon_initComponents_3 {
+    method initDefaults_GenericProfileActionJPanel_GenericProfileActionJPanel_Anon_initComponents_3 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_GenericProfileActionJPanel_GenericProfileActionJPanel_Anon_initComponents_3 {} {
             
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_GenericProfileActionJPanel_GenericProfileActionJPanel_Anon_initComponents_3
+        next
+            my jset jouter $jouter
+        }
+        
 
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->newAlwaysJButtonActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN68546'->can('new') ? 'java::awt::event::ActionListener::AnonymousN68546'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN68546')
-        });
-        my $layout = 'javax::swing::GroupLayout'->new($self);
-        $self->setLayout($layout);
-        $layout->setHorizontalGroup($layout->createParallelGroup($org::allbinary::input::automation::module::generic::configuration::profile::actions::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGroup($layout->createSequentialGroup()->addComponent($self->{ifJLabel})->addPreferredGap($org::allbinary::input::automation::module::generic::configuration::profile::actions::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED})->addComponent($self->{newColorAtJButton})->addPreferredGap($org::allbinary::input::automation::module::generic::configuration::profile::actions::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED})->addComponent($self->{newTimeIntervalJButton})->addPreferredGap($org::allbinary::input::automation::module::generic::configuration::profile::actions::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED})->addComponent($self->{newAlwaysJButton})->addContainerGap(61, 32767))->addComponent($self->{genericProfileActionScriptJScrollPane}, $org::allbinary::input::automation::module::generic::configuration::profile::actions::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, 440, 32767));
-        $layout->setVerticalGroup($layout->createParallelGroup($org::allbinary::input::automation::module::generic::configuration::profile::actions::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGroup($layout->createSequentialGroup()->addGroup($layout->createParallelGroup($org::allbinary::input::automation::module::generic::configuration::profile::actions::javax::swing->{GroupLayout}->{Alignment}->{BASELINE})->addComponent($self->{ifJLabel}, $org::allbinary::input::automation::module::generic::configuration::profile::actions::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, 14, $org::allbinary::input::automation::module::generic::configuration::profile::actions::javax::swing->{GroupLayout}->{PREFERRED_SIZE})->addComponent($self->{newColorAtJButton})->addComponent($self->{newTimeIntervalJButton})->addComponent($self->{newAlwaysJButton}))->addPreferredGap($org::allbinary::input::automation::module::generic::configuration::profile::actions::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED})->addComponent($self->{genericProfileActionScriptJScrollPane}, $org::allbinary::input::automation::module::generic::configuration::profile::actions::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, 246, 32767)));
+        method actionPerformed {evt} {
+            [my jget jouter] newAlwaysJButtonActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionJPanel_GenericProfileActionJPanel_Anon_initComponents_3} ::GenericProfileActionJPanel_GenericProfileActionJPanel_Anon_initComponents_3 {::ActionListener}
+
+namespace eval ::GenericProfileActionJPanel_GenericProfileActionJPanel_Anon_initComponents_3 {
 }
 
-
-sub newTimeIntervalJButtonActionPerformed {
-    my ($self, $evt) = @_;
-        $self->{logUtil}->putF("New Time Interval Action Condition", $self, "newTimeIntervalJButtonActionPerformed");
-        $self->getGenericProfileAction()->getGenericProfileActionScript()->addCondition('org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptCondition'->new());
-        $self->updateProfileActionUI();
-}
-
-
-sub newAlwaysJButtonActionPerformed {
-    my ($self, $evt) = @_;
-        $self->{logUtil}->putF("New EveryTime Action Condition", $self, "newEveryTimeJButtonActionPerformed");
-        $self->getGenericProfileAction()->getGenericProfileActionScript()->addCondition('org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptCondition'->new());
-        $self->updateProfileActionUI();
-}
-
-
-sub newColorAtJButtonActionPerformed {
-    my ($self, $evt) = @_;
-        $self->{logUtil}->putF("New Color At Action Condition", $self, "newColorAtJButtonActionPerformed");
-        $self->getGenericProfileAction()->getGenericProfileActionScript()->addCondition('org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptCondition'->new());
-        $self->updateProfileActionUI();
-}
-
-use java::lang::Object ();
-use org::allbinary::input::automation::actions::script::JTreeInterfaceFactory ();
-use org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptCondition ();
-use org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptCondition ();
-use org::allbinary::input::automation::actions::script::condition::ProfileActionScriptConditionInterface ();
-use org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptCondition ();
-use org::allbinary::input::automation::module::generic::configuration::profile::actions::script::GenericProfileActionScriptJPanel ();
-use org::allbinary::logic::communication::log::LogUtil ();
-
-1;
 

@@ -24,9 +24,10 @@ oo::class create ::PickedUpLayerInterfaceFactory {
 
 oo::define ::PickedUpLayerInterfaceFactory {
     method initDefaults_PickedUpLayerInterfaceFactory {} {
-        my jset pickedUpLayerType {}
-        my jset iconLayer {}
-        my jset animationInterface {}
+        my variable pickedUpLayerType iconLayer animationInterface
+        set pickedUpLayerType {}
+        set iconLayer {}
+        set animationInterface {}
     }
     method initFields_PickedUpLayerInterfaceFactory {} {
         
@@ -38,7 +39,6 @@ oo::define ::PickedUpLayerInterfaceFactory {
     constructor {pickeUpLayerType iconLayer animationInterface} {
         my initDefaults_PickedUpLayerInterfaceFactory
         next
-        my initFields_PickedUpLayerInterfaceFactory
         my jset pickedUpLayerType $pickeUpLayerType
         my jset animationInterface $animationInterface
         my jset iconLayer $iconLayer

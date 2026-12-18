@@ -23,7 +23,8 @@ oo::class create ::MineLayerFactory {
 
 oo::define ::MineLayerFactory {
     method initDefaults_MineLayerFactory {} {
-        my jset viewPositionFactoryInterface {}
+        my variable viewPositionFactoryInterface
+        set viewPositionFactoryInterface {}
     }
     method initFields_MineLayerFactory {} {
         
@@ -33,7 +34,6 @@ oo::define ::MineLayerFactory {
     constructor {viewPositionFactoryInterface} {
         my initDefaults_MineLayerFactory
         next
-        my initFields_MineLayerFactory
         my jset viewPositionFactoryInterface $viewPositionFactoryInterface
     }
     

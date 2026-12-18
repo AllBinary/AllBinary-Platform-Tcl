@@ -11,56 +11,57 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package workflows.template.data
 
-package workflows::template::data::Properties;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{propertiesHashMap} = undef;
+if {[info object isa class ::Properties]} {
+    oo::define ::Properties superclass ::JObject
+} else {
+oo::class create ::Properties {
+    superclass ::JObject
+}
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        if ($workflows::template::data::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($workflows::template::data::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{JSPTAG})) {
-            $self->{logUtil}->putF("Start/Tag", $self, $self->{commonStrings}->{CONSTRUCTOR});
+oo::define ::Properties {
+    method initDefaults_Properties {} {
+        my variable logUtil commonStrings propertiesHashMap
+        set logUtil {}
+        set commonStrings {}
+        set propertiesHashMap {}
+    }
+    method initFields_Properties {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_Properties
+        next
+        my initFields_Properties
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget JSPTAG]]} {
+            [my jget logUtil] putF "Start/Tag" [self] [[my jget commonStrings] jget CONSTRUCTOR]
         }
-        $self->{propertiesHashMap} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-    return $self;
-}
+        my jset propertiesHashMap [[::StdUtil::getInstance] createHashMap]
+    }
+    
 
+    method getPropertiesHashMap {} {
+        return [my jget propertiesHashMap]
+    }
+    
 
-sub getPropertiesHashMap {
-    my ($self) = @_;
-        return $self->{propertiesHashMap};
-}
-
-
-sub doEndTag {
-    my ($self) = @_;
-        if ($workflows::template::data::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($workflows::template::data::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{JSPTAG})) {
-            $self->{logUtil}->putF("Tag Ended", $self, "doEndTag");
+    method doEndTag {} {
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget JSPTAG]]} {
+            [my jget logUtil] putF "Tag Ended" [self] "doEndTag"
         }
-        $self->{propertiesHashMap} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        return $javax::servlet::jsp::tagext::TagSupport::EVAL_PAGE;
+        my jset propertiesHashMap [[::StdUtil::getInstance] createHashMap]
+        return [::TagSupport::staticGet_EVAL_PAGE]
+    }
+}
+jregisterclass {workflows.template.data.Properties} ::Properties
+
+namespace eval ::Properties {
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-# use javax::servlet::jsp::tagext::TagSupport ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-
-1;
 

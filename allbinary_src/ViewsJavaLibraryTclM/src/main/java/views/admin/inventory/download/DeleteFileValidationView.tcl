@@ -11,128 +11,109 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.admin.inventory.download
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::DownloadableInventoryItemView}
 
-package views::admin::inventory::download::DeleteFileValidationView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'views::admin::inventory::download::DownloadableInventoryItemView','org::allbinary::logic::control::validate::ValidationComponentInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{downloadItemId} = undef;
+if {[info object isa class ::DeleteFileValidationView]} {
+    oo::define ::DeleteFileValidationView superclass ::DownloadableInventoryItemView
+} else {
+oo::class create ::DeleteFileValidationView {
+    superclass ::DownloadableInventoryItemView
+}
 }
 
+oo::define ::DeleteFileValidationView {
+    method initDefaults_DeleteFileValidationView {} {
+        my variable downloadItemId
+        set downloadItemId {}
+    }
+    method initFields_DeleteFileValidationView {} {
+        
+        return
+    }
+    
+    constructor {transformInfoInterface} {
+        my initDefaults_DeleteFileValidationView
+        next $transformInfoInterface [[::StringUtil::getInstance] jget EMPTY_STRING]
+        my getFormData
+    }
+    
 
-sub new {
-    my ($class, $transformInfoInterface) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-    _init_fields($self);
-        # super(...) made $self above
-        $self->getFormData();
-    return $self;
-}
-
-
-# throws Exception
-sub getFormData {
-    my ($self) = @_;
-        my $hashMap = 'org::allbinary::logic::communication::http::request::RequestParams'->new($self->{request})->toHashMap();
-        if (!defined($hashMap)) {
-            die ("No Request Params Found");
+    method getFormData {} {
+        set hashMap [[::RequestParams new [my jget request]] toHashMap]
+        if {[expr {$hashMap eq {}}]} {
+            ::error [jexception Exception "No Request Params Found"]
         }
-        $self->{id} = $hashMap->get($self->{basicItemData}->{ID});
-        $self->{downloadItemId} = $hashMap->get($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::ID);
-}
+        my jset id [$hashMap get [[my jget basicItemData] jget ID]]
+        my jset downloadItemId [$hashMap get [::DownloadItemData::staticGet_ID]]
+    }
+    
 
-
-sub isValid {
-    my ($self) = @_;
+    method isValid {} {
         try {
-            if (!defined($self->{id}) || !'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isNumber($self->{id})) {
-                return 0;
+            if {[expr {[expr {[my jget id] eq {}}] || [expr {![[::StringValidationUtil::getInstance] isNumber [my jget id]]}]}]} {
+                return false
             }
-            my $inventoryEntity = 'org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory'->getInstance()->getInventoryEntityInstance();
-            $self->{itemInterface} = $inventoryEntity->getItem($self->{id});
-            if (!defined($self->{itemInterface})) {
-                return 0;
+            set inventoryEntity [[::InventoryEntityFactory::getInstance] getInventoryEntityInstance]
+            my jset itemInterface [$inventoryEntity getItem [my jget id]]
+            if {[expr {[my jget itemInterface] eq {}}]} {
+                return false
             }
-            my $downloadItemsEntity = 'org::allbinary::data::tables::user::commerce::inventory::item::downloads::DownloadItemsEntityFactory'->getInstance()->getDownloadItemsEntityInstance();
-            my $vector = $downloadItemsEntity->getForItem($self->{id}, $self->{downloadItemId});
-            if ($vector->size() != 1) {
-                return 0;
+            set downloadItemsEntity [[::DownloadItemsEntityFactory::getInstance] getDownloadItemsEntityInstance]
+            set vector [$downloadItemsEntity getForItem [my jget id] [my jget downloadItemId]]
+            if {[expr {[$vector size] != 1}]} {
+                return false
             }
-            return 1;
-        } catch ($e) {
-            return 0;
+            return true
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            return false
         }
-}
+    }
+    
 
+    method toValidationInfoDoc {} {
+        return {}
+    }
+    
 
-sub toValidationInfoDoc {
-    my ($self) = @_;
-        return undef;
-}
+    method toValidationInfoNode {document} {
+        return {}
+    }
+    
 
-
-sub toValidationInfoNode {
-    my ($self, $document) = @_;
-        return undef;
-}
-
-
-sub validationInfo {
-    my ($self) = @_;
+    method validationInfo {} {
         try {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            if (!defined($self->{id}) || !'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isNumber($self->{id})) {
-                $stringBuffer->append("Id is not valid.<br />");
+            set stringBuffer [::StringMaker new]
+            if {[expr {[expr {[my jget id] eq {}}] || [expr {![[::StringValidationUtil::getInstance] isNumber [my jget id]]}]}]} {
+                $stringBuffer append "Id is not valid.<br />"
             }
-            if (!defined('org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory'->getInstance()->getInventoryEntityInstance()->getItem($self->{id}))) {
-                $stringBuffer->append("Item does not exist.<br />");
+            if {[expr {[[[::InventoryEntityFactory::getInstance] getInventoryEntityInstance] getItem [my jget id]] eq {}}]} {
+                $stringBuffer append "Item does not exist.<br />"
             }
-            my $downloadItemsEntity = 'org::allbinary::data::tables::user::commerce::inventory::item::downloads::DownloadItemsEntityFactory'->getInstance()->getDownloadItemsEntityInstance();
-            my $vector = $downloadItemsEntity->getForItem($self->{id}, $self->{downloadItemId});
-            if ($vector->size() == 0) {
-                $stringBuffer->append("DownloadItem does not exist.<br />");
+            set downloadItemsEntity [[::DownloadItemsEntityFactory::getInstance] getDownloadItemsEntityInstance]
+            set vector [$downloadItemsEntity getForItem [my jget id] [my jget downloadItemId]]
+            if {[expr {[$vector size] == 0}]} {
+                $stringBuffer append "DownloadItem does not exist.<br />"
             }
-            if ($vector->size() > 1) {
-                $stringBuffer->append("To Many DownloadItems exist.<br />");
+            if {[expr {[$vector size] > 1}]} {
+                $stringBuffer append "To Many DownloadItems exist.<br />"
             }
-            return $stringBuffer->toString();
-        } catch ($e) {
-            return "Unkown Validation Error.<br />";
+            return [jstr $stringBuffer]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            return "Unkown Validation Error.<br />"
         }
+    }
+    
+
+    method getTransformInfoInterface {} {
+        return [my [jsupermethod [self class] getTransformInfoInterface]]
+    }
+}
+jregisterclass {views.admin.inventory.download.DeleteFileValidationView} ::DeleteFileValidationView {::ValidationComponentInterface}
+
+namespace eval ::DeleteFileValidationView {
 }
 
-
-# throws Exception
-sub getTransformInfoInterface {
-    my ($self) = @_;
-        return $self->SUPER::getTransformInfoInterface();
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::user::commerce::inventory::item::BasicItemData ();
-use org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData ();
-use org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntity ();
-use org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory ();
-use org::allbinary::data::tables::user::commerce::inventory::item::downloads::DownloadItemsEntity ();
-use org::allbinary::data::tables::user::commerce::inventory::item::downloads::DownloadItemsEntityFactory ();
-use org::allbinary::logic::communication::http::request::RequestParams ();
-use org::allbinary::logic::control::validate::ValidationComponentInterface ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use views::admin::inventory::download::DownloadableInventoryItemView ();
-
-1;
 

@@ -23,10 +23,11 @@ oo::class create ::TouchButtonFactory {
 
 oo::define ::TouchButtonFactory {
     method initDefaults_TouchButtonFactory {} {
-        my jset LIST {}
-        my jset list {}
-        my jset savedList {}
-        my jset saved false
+        my variable LIST list savedList saved
+        set LIST {}
+        set list {}
+        set savedList {}
+        set saved false
     }
     method initFields_TouchButtonFactory {} {
         my jset LIST [[::BasicArrayListUtil::getInstance] getImmutableInstance]
@@ -45,27 +46,29 @@ oo::define ::TouchButtonFactory {
     
 
     method defaultList {} {
-        my jset list [my jget LIST]
-        my toggle false [my jget LIST]
+        my variable LIST
+        my jset list $LIST
+        my toggle false $LIST
     }
     
 
     method toggle {save list} {
+        my variable savedList saved
         if {[expr {$list ne [[::BasicArrayListUtil::getInstance] getImmutableInstance]}]} {
             my jset savedList $list
-            if {[expr {![my jget saved]}]} {
-                my jset list [my jget savedList]
+            if {[expr {!$saved}]} {
+                my jset list $savedList
             }
         } else {
             if {$save} {
-                if {[expr {![my jget saved]}]} {
+                if {[expr {!$saved}]} {
                     my jset saved true
                     my jset savedList [my jget list]
                     my jset list [my jget LIST]
                 } else {
                 }
             } else {
-                my jset list [my jget savedList]
+                my jset list $savedList
                 my jset saved false
             }
         }

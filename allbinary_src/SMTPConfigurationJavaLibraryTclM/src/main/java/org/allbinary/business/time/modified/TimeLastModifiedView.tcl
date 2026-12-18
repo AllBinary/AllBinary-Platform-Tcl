@@ -11,72 +11,73 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.time.modified
 
-package org::allbinary::business::time::modified::TimeLastModifiedView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::data::tree::dom::DomNodeInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{timeLastModified} = undef;
+if {[info object isa class ::TimeLastModifiedView]} {
+    oo::define ::TimeLastModifiedView superclass ::JObject
+} else {
+oo::class create ::TimeLastModifiedView {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of TimeLastModifiedView takes " . scalar(@arguments) . " arguments";
+oo::define ::TimeLastModifiedView {
+    method initDefaults_TimeLastModifiedView {} {
+        my variable timeLastModified
+        set timeLastModified {}
+    }
+    method initFields_TimeLastModifiedView {} {
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_TimeLastModifiedView
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {TimeLastModified}]} {
+                lassign $jctorArgs timeLastModified
+                lappend jctorCalls [list jctor_TimeLastModifiedView_1 {*}$jctorArgs]
+                next 
+                break
+            }
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {Node}]} {
+                lassign $jctorArgs node
+                lappend jctorCalls [list jctor_TimeLastModifiedView_2 {*}$jctorArgs]
+                next 
+                break
+            }
+            ::error "No matching TimeLastModifiedView constructor for [llength $jctorArgs] arguments"
+        }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_TimeLastModifiedView_1 {timeLastModified} {
+        my setTimeLastModified $timeLastModified
+    }
+    
+    method jctor_TimeLastModifiedView_2 {node} {
+        my setTimeLastModified [::TimeLastModified new [::DomNodeHelper::getTextNodeValue $node]]
+    }
+    
+
+    method toXmlNode {document} {
+        return [::ModDomHelper::createTextNode $document [[::EntryData::getInstance] jget TIMECREATED] [jstr [my getTimeLastModified]]]
+    }
+    
+
+    method getTimeLastModified {} {
+        return [my jget timeLastModified]
+    }
+    
+
+    method setTimeLastModified {timeLastModified} {
+        my jset timeLastModified $timeLastModified
+    }
+}
+jregisterclass {org.allbinary.business.time.modified.TimeLastModifiedView} ::TimeLastModifiedView {::DomNodeInterface}
+
+namespace eval ::TimeLastModifiedView {
 }
 
-
-sub _new1 {
-    my ($class, $timeLastModified) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->setTimeLastModified($timeLastModified);
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $node) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->setTimeLastModified('org::allbinary::business::time::modified::TimeLastModified'->new('org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($node)));
-    return $self;
-}
-
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-        return 'org::allbinary::data::tree::dom::ModDomHelper'->createTextNode($document, 'org::allbinary::business::entry::EntryData'->getInstance()->{TIMECREATED}, $self->getTimeLastModified()->toString());
-}
-
-
-sub getTimeLastModified {
-    my ($self) = @_;
-        return $self->{timeLastModified};
-}
-
-
-sub setTimeLastModified {
-    my ($self, $timeLastModified) = @_;
-        $self->{timeLastModified} = $timeLastModified;
-}
-
-use java::lang::Object ();
-use org::allbinary::business::entry::EntryData ();
-use org::allbinary::data::tree::dom::DomNodeHelper ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::business::time::modified::TimeLastModified ();
-
-1;
 

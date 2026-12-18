@@ -29,9 +29,7 @@ oo::define ::TileLayerPositionIntoViewPositionUtil {
     }
 
     constructor {} {
-        my initDefaults_TileLayerPositionIntoViewPositionUtil
         next
-        my initFields_TileLayerPositionIntoViewPositionUtil
     }
     
 }

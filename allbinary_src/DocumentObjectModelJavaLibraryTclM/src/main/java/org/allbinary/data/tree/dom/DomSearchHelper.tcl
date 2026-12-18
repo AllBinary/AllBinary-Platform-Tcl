@@ -11,86 +11,76 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tree.dom
 
-package org::allbinary::data::tree::dom::DomSearchHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::DomSearchHelper]} {
+    oo::define ::DomSearchHelper superclass ::JObject
+} else {
+oo::class create ::DomSearchHelper {
+    superclass ::JObject
+}
 }
 
+oo::define ::DomSearchHelper {
+    method initDefaults_DomSearchHelper {} {
+    }
+    method initFields_DomSearchHelper {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+    
+    
+    
+    
+}
+jregisterclass {org.allbinary.data.tree.dom.DomSearchHelper} ::DomSearchHelper
 
-sub getNodeNoThrow {
-    my ($class, $nodeName, $nodeList) = @_;
-        my $numberOfNodes = $nodeList->getLength();
-        for (my $index = 0; $index < $numberOfNodes; $index++) {
-            my $node = $nodeList->item($index);
-            if ($node->getNodeName()->compareTo($nodeName) == 0) {
-                return $node;
+namespace eval ::DomSearchHelper {
+    proc getNodeNoThrow {nodeName nodeList} {
+        set numberOfNodes [$nodeList getLength]
+        for {set index 0} {[expr {$index < $numberOfNodes}]} {jpostincr index 1} {
+            set node [$nodeList item $index]
+            if {[expr {[[$node getNodeName] compareTo $nodeName] == 0}]} {
+                return $node
             }
         }
-        return undef;
-}
-
-
-# throws Exception
-sub getNode {
-    my ($class, $nodeName, $nodeList) = @_;
-        my $node = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNodeNoThrow($nodeName, $nodeList);
-        if (defined($node)) {
-            return $node;
+        return {}
+    }
+    proc getNode {nodeName nodeList} {
+        set node [::DomSearchHelper::getNodeNoThrow $nodeName $nodeList]
+        if {[expr {$node ne {}}]} {
+            return $node
         } else {
-            die ($nodeName . " Node Not Found in search");
+            ::error [jexception Exception [string cat $nodeName " Node Not Found in search"]]
         }
-}
-
-
-# throws Exception
-sub getChildNodeList {
-    my ($class, $nodeName, $nodeList) = @_;
-        my $node = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($nodeName, $nodeList);
-        return $node->getChildNodes();
-}
-
-
-# throws Exception
-sub getAllNodes {
-    my ($class, $nodeName, $nodeList) = @_;
-        my $vector = 'org::allbinary::data::tree::dom::DomSearchHelper'->getAllNodesNoThrow($nodeName, $nodeList);
-        if (!defined($vector)) {
-            die ($nodeName . " Node Not Found in search");
+    }
+    proc getChildNodeList {nodeName nodeList} {
+        set node [::DomSearchHelper::getNode $nodeName $nodeList]
+        return [$node getChildNodes]
+    }
+    proc getAllNodes {nodeName nodeList} {
+        set vector [::DomSearchHelper::getAllNodesNoThrow $nodeName $nodeList]
+        if {[expr {$vector eq {}}]} {
+            ::error [jexception Exception [string cat $nodeName " Node Not Found in search"]]
         } else {
-            return $vector;
+            return $vector
         }
-}
-
-
-sub getAllNodesNoThrow {
-    my ($class, $nodeName, $nodeList) = @_;
-        my $nodeVector = 'org::allbinary::util::BasicArrayListD'->new();
-        my $numberOfNodes = $nodeList->getLength();
-        for (my $index = 0; $index < $numberOfNodes; $index++) {
-            my $node = $nodeList->item($index);
-            if ($node->getNodeName()->compareTo($nodeName) == 0) {
-                $nodeVector->add($node);
+    }
+    proc getAllNodesNoThrow {nodeName nodeList} {
+        set nodeVector [::BasicArrayListD new]
+        set numberOfNodes [$nodeList getLength]
+        for {set index 0} {[expr {$index < $numberOfNodes}]} {jpostincr index 1} {
+            set node [$nodeList item $index]
+            if {[expr {[[$node getNodeName] compareTo $nodeName] == 0}]} {
+                $nodeVector add $node
             }
         }
-        return $nodeVector;
+        return $nodeVector
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
-
-1;
 

@@ -11,89 +11,78 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.servlet
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::HttpServlet}
 
-package org::allbinary::servlet::MagicalImageServlet;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+if {[info object isa class ::MagicalImageServlet]} {
+    oo::define ::MagicalImageServlet superclass ::HttpServlet
+} else {
+oo::class create ::MagicalImageServlet {
+    superclass ::HttpServlet
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
-}
+oo::define ::MagicalImageServlet {
+    method initDefaults_MagicalImageServlet {} {
+        my variable logUtil commonStrings
+        set logUtil {}
+        set commonStrings {}
+    }
+    method initFields_MagicalImageServlet {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        return
+    }
 
+    constructor {} {
+        my initDefaults_MagicalImageServlet
+        next
+        my initFields_MagicalImageServlet
+    }
+    
 
-# throws ServletException, IOException
-sub processRequest {
-    my ($self, $request, $response) = @_;
-        my $inputStream = undef;
+    method processRequest {request response} {
+        set inputStream {}
         try {
-            'org::allbinary::servlet::BlisketServletUtil'->getInstance()->init($request);
-            my $requestURI = $request->getRequestURI();
-            my $file = 'org::allbinary::logic::io::file::AbFile'->createAbFile('org::allbinary::globals::URLGLOBALS'->getWebappPath() . $requestURI);
-            $inputStream = 'org::allbinary::logic::io::CloudStreamUtil'->getInstance()->getFileAnyWhere($file);
-            my $outputStream = 'java::io::ByteArrayOutputStream'->new(8000);
-            my $byteArray = 'org::allbinary::logic::io::StreamUtil'->getInstance()->getByteArray($inputStream, $outputStream, [(0) x (16384)]);
-            $response->setContentType("image/jpeg;charset=utf-8");
-            $response->getOutputStream()->write($byteArray);
-        } catch ($e) {
-            if ($org::allbinary::servlet::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::servlet::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "processRequest()", $e);
+            [::BlisketServletUtil::getInstance] init $request
+            set requestURI [$request getRequestURI]
+            set file [::AbFile::createAbFile [string cat [::URLGLOBALS::getWebappPath] $requestURI]]
+            set inputStream [[::CloudStreamUtil::getInstance] getFileAnyWhere $file]
+            set outputStream [::ByteArrayOutputStream new 8000]
+            set byteArray [[::StreamUtil::getInstance] getByteArray $inputStream $outputStream [jarray 16384 0 {BYTE}]]
+            $response setContentType "image/jpeg;charset=utf-8"
+            [$response getOutputStream] write $byteArray
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "processRequest()" $e
             }
         } finally {
-            'org::allbinary::logic::io::StreamUtil'->getInstance()->close($response->getOutputStream());
-            if (!'org::allbinary::logic::io::StreamUtil'->getInstance()->close($inputStream)) {
-                $response->sendError($javax::servlet::http::HttpServletResponse::SC_NOT_FOUND);
+            [::StreamUtil::getInstance] close [$response getOutputStream]
+            if {[expr {![[::StreamUtil::getInstance] close $inputStream]}]} {
+                $response sendError [::HttpServletResponse::staticGet_SC_NOT_FOUND]
             }
         }
+    }
+    
+
+    method doGet {request response} {
+        my processRequest $request $response
+    }
+    
+
+    method doPost {request response} {
+        my processRequest $request $response
+    }
+    
+
+    method getServletInfo {} {
+        return "Serves Up Image From Local or Cloud"
+    }
+}
+jregisterclass {org.allbinary.servlet.MagicalImageServlet} ::MagicalImageServlet
+
+namespace eval ::MagicalImageServlet {
 }
 
-
-# throws ServletException, IOException
-sub doGet {
-    my ($self, $request, $response) = @_;
-        $self->processRequest($request, $response);
-}
-
-
-# throws ServletException, IOException
-sub doPost {
-    my ($self, $request, $response) = @_;
-        $self->processRequest($request, $response);
-}
-
-
-sub getServletInfo {
-    my ($self) = @_;
-        return "Serves Up Image From Local or Cloud";
-}
-
-use java::lang::Object ();
-# use java::io::ByteArrayOutputStream ();
-# use java::io::IOException ();
-# use java::io::InputStream ();
-# use javax::servlet::ServletException ();
-# use javax::servlet::http::HttpServlet ();
-# use javax::servlet::http::HttpServletRequest ();
-# use javax::servlet::http::HttpServletResponse ();
-use org::allbinary::globals::URLGLOBALS ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::CloudStreamUtil ();
-use org::allbinary::logic::io::StreamUtil ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::servlet::BlisketServletUtil ();
-
-1;
 

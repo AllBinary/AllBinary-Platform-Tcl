@@ -23,11 +23,12 @@ oo::class create ::GameInput {
 
 oo::define ::GameInput {
     method initDefaults_GameInput {} {
-        my jset logUtil {}
-        my jset commonStrings {}
-        my jset gameKeyEventList {}
-        my jset removalGameKeyEventList {}
-        my jset isRemoveDuplicateKeyPresses false
+        my variable logUtil commonStrings gameKeyEventList removalGameKeyEventList isRemoveDuplicateKeyPresses
+        set logUtil {}
+        set commonStrings {}
+        set gameKeyEventList {}
+        set removalGameKeyEventList {}
+        set isRemoveDuplicateKeyPresses false
     }
     method initFields_GameInput {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -49,11 +50,12 @@ oo::define ::GameInput {
     
 
     method add {gameKeyEvent} {
-        if {[expr {[my jget isRemoveDuplicateKeyPresses] && [[my jget gameKeyEventList] contains $gameKeyEvent]}]} {
+        my variable gameKeyEventList
+        if {[expr {[my jget isRemoveDuplicateKeyPresses] && [$gameKeyEventList contains $gameKeyEvent]}]} {
             return
         }
         if {[expr {$gameKeyEvent ne {}}]} {
-            [my jget gameKeyEventList] add $gameKeyEvent
+            $gameKeyEventList add $gameKeyEvent
         } else {
             [my jget logUtil] putF "Danger Passed Null GameKeyEvent" [self] [[my jget commonStrings] jget ADD]
         }

@@ -11,130 +11,137 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.io.file.zip
 
-package org::allbinary::logic::io::file::zip::ZipFileUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::io::file::zip::ZipFileUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+if {[info object isa class ::ZipFileUtil]} {
+    oo::define ::ZipFileUtil superclass ::JObject
+} else {
+oo::class create ::ZipFileUtil {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
+oo::define ::ZipFileUtil {
+    method initDefaults_ZipFileUtil {} {
+        my variable logUtil commonStrings
+        set logUtil {}
+        set commonStrings {}
+    }
+    method initFields_ZipFileUtil {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        return
+    }
 
+    constructor {} {
+        my initDefaults_ZipFileUtil
+        next
+        my initFields_ZipFileUtil
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::io::file::zip::ZipFileUtil::instance;
-}
-
-
-sub create {
-    my ($self, $outFilename, $fileBasicArrayList) = @_;
+    method create {outFilename fileBasicArrayList} {
+        my variable logUtil
         try {
-            my $zipFile = 'org::allbinary::logic::io::file::AbFile'->createAbFile($outFilename);
-            if ($zipFile->exists()) {
-                $zipFile->delete();
+            set zipFile [::AbFile::createAbFile $outFilename]
+            if {[$zipFile exists]} {
+                $zipFile delete
             }
-            $zipFile->createNewFile();
-            my $outputStream = 'java::util::zip::ZipOutputStream'->new('org::allbinary::logic::io::AbFileOutputStream'->createFromAbFile($zipFile));
-            my $streamUtil = 'org::allbinary::logic::io::StreamUtil'->getInstance();
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            my $byteArray = [(0) x (16384)];
-            my $fileInputStream = undef;
-            my $size = $fileBasicArrayList->size();
-            my $current = 0;
-            for (my $i = 0; $i < $size; $i++) {
-                my $file = $fileBasicArrayList->get($i);
-                if ($file->isDirectory()) {
-                } elsif ($file->isFile()) {
-                    $stringBuffer->delete(0, $stringBuffer->length());
-                    $stringBuffer->appendint($current);
-                    $stringBuffer->append(" Creating Zip File Entry: ");
-                    $stringBuffer->append($file->getPath());
-                    $self->{logUtil}->putF($stringBuffer->toString(), $self, "create()");
+            $zipFile createNewFile
+            set outputStream [::ZipOutputStream new [::AbFileOutputStream::createFromAbFile $zipFile]]
+            set streamUtil [::StreamUtil::getInstance]
+            set stringBuffer [::StringMaker new]
+            set byteArray [jarray 16384 0 {BYTE}]
+            set fileInputStream {}
+            set size [$fileBasicArrayList size]
+            set current 0
+            for {set i 0} {[expr {$i < $size}]} {jpostincr i 1} {
+                set file [$fileBasicArrayList get $i]
+                if {[$file isDirectory]} {
+                } elseif {[$file isFile]} {
+                    $stringBuffer delete 0 [$stringBuffer length]
+                    $stringBuffer appendint $current
+                    $stringBuffer append " Creating Zip File Entry: "
+                    $stringBuffer append [$file getPath]
+                    $logUtil putF [jstr $stringBuffer] [self] "create()"
                     try {
-                        $fileInputStream = 'org::allbinary::logic::io::AbFileInputStream'->createFromAbFile($file);
-                        $outputStream->putNextEntry('java::util::zip::ZipEntry'->new($file->getPath()));
-                        $streamUtil->get($fileInputStream, $outputStream, $byteArray);
-                        $outputStream->closeEntry();
-                        $streamUtil->close($fileInputStream);
-                    } catch ($e) {
-                        $self->{logUtil}->putF("Skipping File (Probably Local): " . $file->getPath(), $self, "create()");
+                        set fileInputStream [::AbFileInputStream::createFromAbFile $file]
+                        $outputStream putNextEntry [::ZipEntry new [$file getPath]]
+                        $streamUtil get $fileInputStream $outputStream $byteArray
+                        $outputStream closeEntry
+                        $streamUtil close $fileInputStream
+                    } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+                        $logUtil putF [string cat "Skipping File (Probably Local): " [$file getPath]] [self] "create()"
                     }
                 }
-                $current++;
+                jpostincr current 1
             }
-            $streamUtil->close($outputStream);
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "create", $e);
+            $streamUtil close $outputStream
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "create" $e
         }
-}
+    }
+    
 
-
-# throws Exception
-sub unzip {
-    my ($self, $path, $zipFile, $fileName) = @_;
-        my $buffer = [(0) x (16384)];
-        my $inputStream = undef;
+    method unzip {path zipFile fileName} {
+        set buffer [jarray 16384 0 {BYTE}]
+        set inputStream {}
         try {
-            $inputStream = 'java::util::zip::ZipInputStream'->new('org::allbinary::logic::io::AbFileInputStream'->createFromAbFile($zipFile));
-            my $zipEntry = undef;
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            my $fileUtil = 'org::allbinary::logic::io::file::FileUtil'->getInstance();
-            while (defined((($zipEntry = $inputStream->getNextEntry())))) {
-                my $entryName = $zipEntry->getName();
-                if ($zipEntry->isDirectory()) {
+            set inputStream [::ZipInputStream new [::AbFileInputStream::createFromAbFile $zipFile]]
+            set zipEntry {}
+            set stringBuffer [::StringMaker new]
+            set fileUtil [::FileUtil::getInstance]
+            while {[expr {[set zipEntry [$inputStream getNextEntry]] ne {}}]} {
+                set entryName [$zipEntry getName]
+                if {[$zipEntry isDirectory]} {
                 } else {
-                    my $entryFile = 'org::allbinary::logic::io::file::AbFile'->createAbFile($path . $entryName);
-                    $stringBuffer->delete(0, $stringBuffer->length());
-                    $stringBuffer->append("ZipEntry Name: ");
-                    $stringBuffer->append($entryName);
-                    $stringBuffer->append(" isFile: ");
-                    $stringBuffer->appendboolean($entryFile->isFile());
-                    $stringBuffer->append(" isDirectory: ");
-                    $stringBuffer->appendboolean($entryFile->isDirectory());
-                    $stringBuffer->append(" getParent: ");
-                    $stringBuffer->append($entryFile->getParent());
-                    $self->{logUtil}->putF($stringBuffer->toString(), $self, "unzip");
-                    my $dataOutputStream = 'org::allbinary::logic::io::DataOutputStreamFactory'->getInstance()->getInstanceForAbFile($entryFile);
-                    $fileUtil->write($inputStream, $dataOutputStream, $buffer);
+                    set entryFile [::AbFile::createAbFile [string cat $path $entryName]]
+                    $stringBuffer delete 0 [$stringBuffer length]
+                    $stringBuffer append "ZipEntry Name: "
+                    $stringBuffer append $entryName
+                    $stringBuffer append " isFile: "
+                    $stringBuffer appendboolean [$entryFile isFile]
+                    $stringBuffer append " isDirectory: "
+                    $stringBuffer appendboolean [$entryFile isDirectory]
+                    $stringBuffer append " getParent: "
+                    $stringBuffer append [$entryFile getParent]
+                    [my jget logUtil] putF [jstr $stringBuffer] [self] "unzip"
+                    set dataOutputStream [[::DataOutputStreamFactory::getInstance] getInstanceForAbFile $entryFile]
+                    $fileUtil write $inputStream $dataOutputStream $buffer
                 }
-                $inputStream->closeEntry();
+                $inputStream closeEntry
             }
-        } catch ($exception) { die $exception; } finally {
-            'org::allbinary::logic::io::StreamUtil'->getInstance()->close($inputStream);
+        } finally {
+            [::StreamUtil::getInstance] close $inputStream
         }
+    }
+}
+jregisterclass {org.allbinary.logic.io.file.zip.ZipFileUtil} ::ZipFileUtil
+
+namespace eval ::ZipFileUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::ZipFileUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::ZipFileUtil::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use java::util::zip::ZipEntry ();
-# use java::util::zip::ZipInputStream ();
-# use java::util::zip::ZipOutputStream ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::AbDataOutputStream ();
-use org::allbinary::logic::io::AbFileInputStream ();
-use org::allbinary::logic::io::AbFileOutputStream ();
-use org::allbinary::logic::io::DataOutputStreamFactory ();
-use org::allbinary::logic::io::StreamUtil ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::file::FileUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::BasicArrayList ();
-
-1;
 

@@ -24,19 +24,20 @@ oo::class create ::LogFormatUtil {
 
 oo::define ::LogFormatUtil {
     method initDefaults_LogFormatUtil {} {
-        my jset timeStampUtil {}
-        my jset commonSeps {}
-        my jset NONE {}
-        my jset LOG_ERROR {}
-        my jset EMPTY {}
-        my jset STACK_TRACE {}
-        my jset TIME {}
-        my jset CLASS_NAME {}
-        my jset FUNCTION_CALL {}
-        my jset SPECIAL_MESSAGE {}
-        my jset stringUtil {}
-        my jset exceptionUtil {}
-        my jset nullUtil {}
+        my variable timeStampUtil commonSeps NONE LOG_ERROR EMPTY STACK_TRACE TIME CLASS_NAME FUNCTION_CALL SPECIAL_MESSAGE stringUtil exceptionUtil nullUtil
+        set timeStampUtil {}
+        set commonSeps {}
+        set NONE {}
+        set LOG_ERROR {}
+        set EMPTY {}
+        set STACK_TRACE {}
+        set TIME {}
+        set CLASS_NAME {}
+        set FUNCTION_CALL {}
+        set SPECIAL_MESSAGE {}
+        set stringUtil {}
+        set exceptionUtil {}
+        set nullUtil {}
     }
     method initFields_LogFormatUtil {} {
         my jset timeStampUtil [::TimeStampUtil::getInstance]
@@ -95,13 +96,14 @@ oo::define ::LogFormatUtil {
     
 
     method getO {exception} {
-        if {[expr {$exception ne [[my jget nullUtil] jget NULL_OBJECT]}]} {
+        my variable nullUtil
+        if {[expr {$exception ne [$nullUtil jget NULL_OBJECT]}]} {
             set stringBuffer [::StringMaker new]
             $stringBuffer append [my jget LOG_ERROR]
             set exceptionAsString [jstr $exception]
             $stringBuffer append $exceptionAsString
             $stringBuffer append [my jget STACK_TRACE]
-            if {[expr {$exception ne [[my jget nullUtil] jget NULL_OBJECT]}]} {
+            if {[expr {$exception ne [$nullUtil jget NULL_OBJECT]}]} {
                 $stringBuffer append [[my jget exceptionUtil] getStackTrace $exception]
             } else {
                 $stringBuffer append [[my jget stringUtil] jget NULL_STRING]

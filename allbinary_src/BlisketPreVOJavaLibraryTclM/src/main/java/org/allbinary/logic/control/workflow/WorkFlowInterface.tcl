@@ -11,30 +11,37 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.control.workflow
 
 #extends ValidationComponentInterface, ValidationInterface, ComponentInterface, DomNodeInterface, DataMappingInterface
-# Java interface
-package org::allbinary::logic::control::workflow::WorkFlowInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-# throws Exception
-sub getName {
-    my ($self) = @_;
-    die "abstract method getName";
+if {[info object isa class ::WorkFlowInterface]} {
+    oo::define ::WorkFlowInterface superclass ::JObject
+} else {
+oo::class create ::WorkFlowInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::WorkFlowInterface {
+    method initDefaults_WorkFlowInterface {} {
+    }
+    method initFields_WorkFlowInterface {} {
+        return
+    }
+    
 
-# throws Exception
-sub process {
-    my ($self) = @_;
-    die "abstract method process";
+    method getName {} {
+        ::error [jexception AbstractMethodError getName]
+    }
+    
+
+    method process {} {
+        ::error [jexception AbstractMethodError process]
+    }
+}
+jregisterclass {org.allbinary.logic.control.workflow.WorkFlowInterface} ::WorkFlowInterface
+
+namespace eval ::WorkFlowInterface {
 }
 
-
-1;
 

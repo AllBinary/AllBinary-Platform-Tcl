@@ -23,7 +23,8 @@ oo::class create ::CompleteMotionGestureInputToGameMotionGestureInput {
 
 oo::define ::CompleteMotionGestureInputToGameMotionGestureInput {
     method initDefaults_CompleteMotionGestureInputToGameMotionGestureInput {} {
-        my jset logUtil {}
+        my variable logUtil
+        set logUtil {}
     }
     method initFields_CompleteMotionGestureInputToGameMotionGestureInput {} {
         my jset logUtil [::LogUtil::getInstance]

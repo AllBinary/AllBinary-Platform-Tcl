@@ -24,7 +24,8 @@ oo::class create ::CompoundRotationAnimation {
 
 oo::define ::CompoundRotationAnimation {
     method initDefaults_CompoundRotationAnimation {} {
-        my jset animationInterfaceArray {}
+        my variable animationInterfaceArray
+        set animationInterfaceArray {}
     }
     method initFields_CompoundRotationAnimation {} {
         
@@ -34,7 +35,6 @@ oo::define ::CompoundRotationAnimation {
     constructor {animationInterfaceArray animationBehavior} {
         my initDefaults_CompoundRotationAnimation
         next [::AngleInfo::getInstance [[::AngleFactory::getInstance] jget QUARTER_TOTAL_ANGLE]] [::CircularIndexUtil::createInstance 4] $animationBehavior
-        my initFields_CompoundRotationAnimation
         my jset animationInterfaceArray $animationInterfaceArray
         my jset circularIndexUtil [::CircularIndexUtil::createInstance [[my jget animationInterfaceArray] length]]
     }
@@ -159,11 +159,16 @@ oo::define ::CompoundRotationAnimation {
         my jset animationInterfaceArray $animationInterfaceArray
     }
     
-
-    method set {gl} {
-        for {set index [[my jget animationInterfaceArray] length]} {[expr {[jpreincr index -1] >= 0}]} {} {
-            [[my jget animationInterfaceArray] get $index] set $gl
+    method set {args} {
+        if {[llength $args] == 1} {
+            lassign $args gl
+        my variable animationInterfaceArray
+        for {set index [$animationInterfaceArray length]} {[expr {[jpreincr index -1] >= 0}]} {} {
+            [$animationInterfaceArray get $index] set $gl
         }
+            return
+        }
+        return [next {*}$args]
     }
 }
 jregisterclass {org.allbinary.animation.compound.CompoundRotationAnimation} ::CompoundRotationAnimation {::CompoundAnimationInterface}

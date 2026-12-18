@@ -23,14 +23,15 @@ oo::class create ::BasicColorUtil {
 
 oo::define ::BasicColorUtil {
     method initDefaults_BasicColorUtil {} {
-        my jset ZERO_ARRAY {}
-        my jset ALPHA 0
-        my jset isAlpha false
-        my jset ffOpaque false
+        my variable ZERO_ARRAY ALPHA isAlpha ffOpaque
+        set ZERO_ARRAY {}
+        set ALPHA 0
+        set isAlpha false
+        set ffOpaque false
     }
     method initFields_BasicColorUtil {} {
         my jset ZERO_ARRAY [jarray 0 {} {ClassOrInterfaceType}]
-        my jset ALPHA 0xFF000000
+        my jset ALPHA [jint 0xFF000000]
         my jset isAlpha true
         my jset ffOpaque true
         return
@@ -59,7 +60,7 @@ oo::define ::BasicColorUtil {
     
 
     method getARGB {alphaValue r g b} {
-        return [jint [expr {[jint [expr {[jint [expr {[expr {[jint [expr {$alphaValue << 24}]] & [my jget ALPHA]}] + [expr {[jint [expr {$r << 16}]] & 0x00FF0000}]}]] + [expr {[jint [expr {$g << 8}]] & 0x0000FF00}]}]] + [expr {$b & 0x000000FF}]}]]
+        return [jint [expr {[jint [expr {[jint [expr {[expr {[jint [expr {$alphaValue << 24}]] & [my jget ALPHA]}] + [expr {[jint [expr {$r << 16}]] & [jint 0x00FF0000]}]}]] + [expr {[jint [expr {$g << 8}]] & [jint 0x0000FF00]}]}]] + [expr {$b & [jint 0x000000FF]}]}]]
     }
     
 

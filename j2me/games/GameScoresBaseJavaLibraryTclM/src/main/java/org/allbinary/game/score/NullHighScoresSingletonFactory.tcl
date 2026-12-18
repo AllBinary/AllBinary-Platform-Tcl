@@ -29,9 +29,7 @@ oo::define ::NullHighScoresSingletonFactory {
     }
 
     constructor {} {
-        my initDefaults_NullHighScoresSingletonFactory
         next
-        my initFields_NullHighScoresSingletonFactory
     }
     
 }

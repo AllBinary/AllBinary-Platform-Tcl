@@ -11,37 +11,40 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package dynamic
 
-package dynamic::NativeLibraryHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{library} = undef;
+if {[info object isa class ::NativeLibraryHelper]} {
+    oo::define ::NativeLibraryHelper superclass ::JObject
+} else {
+oo::class create ::NativeLibraryHelper {
+    superclass ::JObject
+}
 }
 
+oo::define ::NativeLibraryHelper {
+    method initDefaults_NativeLibraryHelper {} {
+        my variable library
+        set library {}
+    }
+    method initFields_NativeLibraryHelper {} {
+        
+        return
+    }
+    
+    constructor {library} {
+        my initDefaults_NativeLibraryHelper
+        next
+        my jset library $library
+    }
+    
 
-sub new {
-    my ($class, $library) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{library} = $library;
-    return $self;
+    method load {} {
+        ::System::loadLibrary [my jget library]
+    }
+}
+jregisterclass {dynamic.NativeLibraryHelper} ::NativeLibraryHelper
+
+namespace eval ::NativeLibraryHelper {
 }
 
-
-sub load {
-    my ($self) = @_;
-        'java::lang::System'->loadLibrary($self->{library});
-}
-
-use java::lang::Object ();
-use java::lang::System ();
-
-1;
 

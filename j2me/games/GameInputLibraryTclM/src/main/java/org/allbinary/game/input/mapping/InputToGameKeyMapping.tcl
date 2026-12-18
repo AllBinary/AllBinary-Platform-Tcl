@@ -24,10 +24,11 @@ oo::class create ::InputToGameKeyMapping {
 
 oo::define ::InputToGameKeyMapping {
     method initDefaults_InputToGameKeyMapping {} {
-        my jset gameKeyFactory {}
-        my jset mappedGameKeys {}
-        my jset platformToGameKeyMapping {}
-        my jset negativePlatformToGameKeyMapping {}
+        my variable gameKeyFactory mappedGameKeys platformToGameKeyMapping negativePlatformToGameKeyMapping
+        set gameKeyFactory {}
+        set mappedGameKeys {}
+        set platformToGameKeyMapping {}
+        set negativePlatformToGameKeyMapping {}
     }
     method initFields_InputToGameKeyMapping {} {
         my jset gameKeyFactory [::GameKeyFactory::getInstance]
@@ -48,8 +49,9 @@ oo::define ::InputToGameKeyMapping {
     
 
     method clear {} {
-        for {set index [jint [expr {[[my jget platformToGameKeyMapping] length] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
-            [my jget platformToGameKeyMapping] set $index [[my jget gameKeyFactory] jget NONE]
+        my variable platformToGameKeyMapping
+        for {set index [jint [expr {[$platformToGameKeyMapping length] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+            $platformToGameKeyMapping set $index [[my jget gameKeyFactory] jget NONE]
         }
     }
     
@@ -105,9 +107,10 @@ oo::define ::InputToGameKeyMapping {
     method set {args} {
         if {[llength $args] == 2} {
             lassign $args input mappedToInput
+        my variable platformToGameKeyMapping
         set id [$mappedToInput getId]
-        if {[expr {[expr {$id >= 0}] && [expr {$id < [[my jget platformToGameKeyMapping] length]}]}]} {
-            [my jget platformToGameKeyMapping] set $id $input
+        if {[expr {[expr {$id >= 0}] && [expr {$id < [$platformToGameKeyMapping length]}]}]} {
+            $platformToGameKeyMapping set $id $input
         }
             return
         }
@@ -121,10 +124,11 @@ oo::define ::InputToGameKeyMapping {
     
 
     method getReverseInstance {id} {
+        my variable platformToGameKeyMapping
         set list [::BasicArrayListD new]
         set inputFactory [::InputFactory::getInstance]
-        for {set index 0} {[expr {$index < [[my jget platformToGameKeyMapping] length]}]} {jpostincr index 1} {
-            if {[expr {[[[my jget platformToGameKeyMapping] get $index] getId] == $id}]} {
+        for {set index 0} {[expr {$index < [$platformToGameKeyMapping length]}]} {jpostincr index 1} {
+            if {[expr {[[$platformToGameKeyMapping get $index] getId] == $id}]} {
                 set input [$inputFactory getInstanceById $index]
                 if {[expr {$input ne {}}]} {
                     $list add $input
@@ -136,12 +140,13 @@ oo::define ::InputToGameKeyMapping {
     
 
     method initGameKey {canvas gameKey} {
+        my variable platformToGameKeyMapping negativePlatformToGameKeyMapping
         set key [$canvas getKeyCode [$gameKey getId]]
-        if {[expr {[expr {$key < 0}] && [expr {[expr {-$key}] < [[my jget negativePlatformToGameKeyMapping] length]}]}]} {
-            [my jget negativePlatformToGameKeyMapping] set [expr {-$key}] $gameKey
+        if {[expr {[expr {$key < 0}] && [expr {[expr {-$key}] < [$negativePlatformToGameKeyMapping length]}]}]} {
+            $negativePlatformToGameKeyMapping set [expr {-$key}] $gameKey
         } elseif {[expr {$key > 0}]} {
-            if {[expr {[[my jget platformToGameKeyMapping] get $key] eq [[my jget gameKeyFactory] jget NONE]}]} {
-                [my jget platformToGameKeyMapping] set $key $gameKey
+            if {[expr {[$platformToGameKeyMapping get $key] eq [[my jget gameKeyFactory] jget NONE]}]} {
+                $platformToGameKeyMapping set $key $gameKey
             }
         } else {
             ::PreLogUtil::putOE [jstr [[[[::StringMaker new] append [jstr $gameKey]] append [[::CommonSeps::getInstance] jget COLON_SEP]] appendint $key]] [self] [[my jget commonStrings] jget INIT] [jexception Exception {}]
@@ -150,10 +155,11 @@ oo::define ::InputToGameKeyMapping {
     
 
     method getSmallestCanvasGameKeyCode {canvas} {
+        my variable mappedGameKeys
         set nextKey 0
         set smallestKey 0
-        for {set index [[my jget mappedGameKeys] length]} {[expr {[jpreincr index -1] >= 0}]} {} {
-            set nextKey [$canvas getKeyCode [[[my jget mappedGameKeys] get $index] getId]]
+        for {set index [$mappedGameKeys length]} {[expr {[jpreincr index -1] >= 0}]} {} {
+            set nextKey [$canvas getKeyCode [[$mappedGameKeys get $index] getId]]
             if {[expr {$nextKey < $smallestKey}]} {
                 set smallestKey $nextKey
             }
@@ -164,6 +170,7 @@ oo::define ::InputToGameKeyMapping {
     method init {args} {
         if {[llength $args] == 1} {
             lassign $args canvas
+        my variable mappedGameKeys
         try {
             set negativePlatformToGameKeyMapping [jarray 0 {} {ClassOrInterfaceType}]
             set smallestKey [my getSmallestCanvasGameKeyCode $canvas]
@@ -178,8 +185,8 @@ oo::define ::InputToGameKeyMapping {
                 }
                 my jset negativePlatformToGameKeyMapping $negativePlatformToGameKeyMapping
             }
-            for {set index [[my jget mappedGameKeys] length]} {[expr {[jpreincr index -1] >= 0}]} {} {
-                my initGameKey $canvas [[my jget mappedGameKeys] get $index]
+            for {set index [$mappedGameKeys length]} {[expr {[jpreincr index -1] >= 0}]} {} {
+                my initGameKey $canvas [$mappedGameKeys get $index]
             }
         } on error {t jcatchOptions} {
             set t [jcaughtThrowable $t $jcatchOptions]
@@ -192,10 +199,11 @@ oo::define ::InputToGameKeyMapping {
     
 
     method getInstanceForCanvas {canvas id} {
-        if {[expr {[expr {$id >= 0}] && [expr {$id < [[my jget platformToGameKeyMapping] length]}]}]} {
-            return [[my jget platformToGameKeyMapping] get $id]
-        } elseif {[expr {[expr {$id < 0}] && [expr {[expr {-$id}] < [[my jget negativePlatformToGameKeyMapping] length]}]}]} {
-            return [[my jget negativePlatformToGameKeyMapping] get [expr {-$id}]]
+        my variable platformToGameKeyMapping negativePlatformToGameKeyMapping
+        if {[expr {[expr {$id >= 0}] && [expr {$id < [$platformToGameKeyMapping length]}]}]} {
+            return [$platformToGameKeyMapping get $id]
+        } elseif {[expr {[expr {$id < 0}] && [expr {[expr {-$id}] < [$negativePlatformToGameKeyMapping length]}]}]} {
+            return [$negativePlatformToGameKeyMapping get [expr {-$id}]]
         } else {
             return [[my jget gameKeyFactory] jget NONE]
         }
@@ -203,10 +211,11 @@ oo::define ::InputToGameKeyMapping {
     
 
     method getInstance {id} {
-        if {[expr {[expr {$id >= 0}] && [expr {$id < [[my jget platformToGameKeyMapping] length]}]}]} {
-            return [[my jget platformToGameKeyMapping] get $id]
-        } elseif {[expr {[expr {$id < 0}] && [expr {[expr {-$id}] < [[my jget negativePlatformToGameKeyMapping] length]}]}]} {
-            return [[my jget negativePlatformToGameKeyMapping] get [expr {-$id}]]
+        my variable platformToGameKeyMapping negativePlatformToGameKeyMapping
+        if {[expr {[expr {$id >= 0}] && [expr {$id < [$platformToGameKeyMapping length]}]}]} {
+            return [$platformToGameKeyMapping get $id]
+        } elseif {[expr {[expr {$id < 0}] && [expr {[expr {-$id}] < [$negativePlatformToGameKeyMapping length]}]}]} {
+            return [$negativePlatformToGameKeyMapping get [expr {-$id}]]
         } else {
             return [[my jget gameKeyFactory] jget NONE]
         }

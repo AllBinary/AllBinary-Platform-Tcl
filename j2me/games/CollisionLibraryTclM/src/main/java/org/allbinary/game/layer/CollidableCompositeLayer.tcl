@@ -24,7 +24,8 @@ oo::class create ::CollidableCompositeLayer {
 
 oo::define ::CollidableCompositeLayer {
     method initDefaults_CollidableCompositeLayer {} {
-        my jset collidableInferface {}
+        my variable collidableInferface
+        set collidableInferface {}
     }
     method initFields_CollidableCompositeLayer {} {
         my jset collidableInferface [[::CollidableNeverCollideBehaviorFactory::getInstance] createBehavior]

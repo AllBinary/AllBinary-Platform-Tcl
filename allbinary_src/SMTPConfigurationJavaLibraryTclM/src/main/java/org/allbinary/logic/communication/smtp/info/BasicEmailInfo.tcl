@@ -11,87 +11,84 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.smtp.info
 
-package org::allbinary::logic::communication::smtp::info::BasicEmailInfo;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{subject} = undef;
-    $self->{textBody} = undef;
-    $self->{emailServerConfigurationInterface} = undef;
+if {[info object isa class ::BasicEmailInfo]} {
+    oo::define ::BasicEmailInfo superclass ::JObject
+} else {
+oo::class create ::BasicEmailInfo {
+    superclass ::JObject
+}
 }
 
-
-sub new {
-    my ($class, $subject, $textBody) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        if ($org::allbinary::logic::communication::smtp::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::smtp::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{EMAILLOGGING})) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            $self->{logUtil}->putF($commonStrings->{START}, $self, $commonStrings->{CONSTRUCTOR});
+oo::define ::BasicEmailInfo {
+    method initDefaults_BasicEmailInfo {} {
+        my variable logUtil subject textBody emailServerConfigurationInterface
+        set logUtil {}
+        set subject {}
+        set textBody {}
+        set emailServerConfigurationInterface {}
+    }
+    method initFields_BasicEmailInfo {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        
+        return
+    }
+    
+    constructor {subject textBody} {
+        my initDefaults_BasicEmailInfo
+        next
+        my initFields_BasicEmailInfo
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget EMAILLOGGING]]} {
+            set commonStrings [::CommonStrings::getInstance]
+            [my jget logUtil] putF [$commonStrings jget START] [self] [$commonStrings jget CONSTRUCTOR]
         }
-        $self->{subject} = $subject;
-        $self->{textBody} = $textBody;
-    return $self;
+        my jset subject $subject
+        my jset textBody $textBody
+    }
+    
+
+    method getSubject {} {
+        return [my jget subject]
+    }
+    
+
+    method getTextBody {} {
+        return [my jget textBody]
+    }
+    
+
+    method getEmailServerConfigurationInterface {} {
+        return [my jget emailServerConfigurationInterface]
+    }
+    
+
+    method setEmailServerConfigurationInterface {emailServerConfigurationInterface} {
+        my jset emailServerConfigurationInterface $emailServerConfigurationInterface
+    }
+    
+
+    method toString {} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [jstr [my getEmailServerConfigurationInterface]]
+        $stringBuffer append [[::CommonSeps::getInstance] jget NEW_LINE]
+        $stringBuffer append "Subject: \n"
+        $stringBuffer append [my getSubject]
+        $stringBuffer append "\nText Body: \n"
+        $stringBuffer append [my getTextBody]
+        return [jstr $stringBuffer]
+    }
+    
+
+    method init {} {
+        ::error [jexception RuntimeException {}]
+    }
+}
+jregisterclass {org.allbinary.logic.communication.smtp.info.BasicEmailInfo} ::BasicEmailInfo
+
+namespace eval ::BasicEmailInfo {
 }
 
-
-sub getSubject {
-    my ($self) = @_;
-        return $self->{subject};
-}
-
-
-sub getTextBody {
-    my ($self) = @_;
-        return $self->{textBody};
-}
-
-
-sub getEmailServerConfigurationInterface {
-    my ($self) = @_;
-        return $self->{emailServerConfigurationInterface};
-}
-
-
-sub setEmailServerConfigurationInterface {
-    my ($self, $emailServerConfigurationInterface) = @_;
-        $self->{emailServerConfigurationInterface} = $emailServerConfigurationInterface;
-}
-
-
-sub toString {
-    my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($self->getEmailServerConfigurationInterface()->toString());
-        $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE});
-        $stringBuffer->append("Subject: \n");
-        $stringBuffer->append($self->getSubject());
-        $stringBuffer->append("\nText Body: \n");
-        $stringBuffer->append($self->getTextBody());
-        return $stringBuffer->toString();
-}
-
-
-# throws Exception
-sub init {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationInterface ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::string::CommonStrings ();
-
-1;
 

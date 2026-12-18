@@ -11,24 +11,47 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.money.payment.transaction
 
-package org::allbinary::business::user::commerce::money::payment::transaction::PaymentTransactionData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $NAME = "PAYMENTTRANSACTION_NAME";
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::PaymentTransactionData]} {
+    oo::define ::PaymentTransactionData superclass ::JObject
+} else {
+oo::class create ::PaymentTransactionData {
+    superclass ::JObject
+}
 }
 
-use java::lang::Object ();
+oo::define ::PaymentTransactionData {
+    method initDefaults_PaymentTransactionData {} {
+    }
+    method initFields_PaymentTransactionData {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.money.payment.transaction.PaymentTransactionData} ::PaymentTransactionData
 
-1;
+namespace eval ::PaymentTransactionData {
+    variable NAMEValue {}
+    variable NAMESet 0
+    proc staticGet_NAME {} {
+        variable NAMEValue
+        variable NAMESet
+        if {!$NAMESet} {
+            set NAMESet 1
+            set NAMEValue "PAYMENTTRANSACTION_NAME"
+        }
+        return $NAMEValue
+    }
+    proc staticSet_NAME {value} {
+        variable NAMEValue
+        variable NAMESet
+        set NAMESet 1
+        set NAMEValue $value
+    }
+}
+
 

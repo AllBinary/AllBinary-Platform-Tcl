@@ -11,43 +11,46 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.admin.inventory.listings
 
-# Java interface
-package views::admin::inventory::listings::InventoryViewSearchInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-# throws Exception
-sub searchSingleStaticPage {
-    my ($self) = @_;
-    die "abstract method searchSingleStaticPage";
+if {[info object isa class ::InventoryViewSearchInterface]} {
+    oo::define ::InventoryViewSearchInterface superclass ::JObject
+} else {
+oo::class create ::InventoryViewSearchInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::InventoryViewSearchInterface {
+    method initDefaults_InventoryViewSearchInterface {} {
+    }
+    method initFields_InventoryViewSearchInterface {} {
+        return
+    }
+    
 
-# throws Exception
-sub searchSingleDynamicPage {
-    my ($self) = @_;
-    die "abstract method searchSingleDynamicPage";
+    method searchSingleStaticPage {} {
+        ::error [jexception AbstractMethodError searchSingleStaticPage]
+    }
+    
+
+    method searchSingleDynamicPage {} {
+        ::error [jexception AbstractMethodError searchSingleDynamicPage]
+    }
+    
+
+    method search {} {
+        ::error [jexception AbstractMethodError search]
+    }
+    
+
+    method getProduct {product} {
+        ::error [jexception AbstractMethodError getProduct]
+    }
+}
+jregisterclass {views.admin.inventory.listings.InventoryViewSearchInterface} ::InventoryViewSearchInterface
+
+namespace eval ::InventoryViewSearchInterface {
 }
 
-
-# throws Exception
-sub search {
-    my ($self) = @_;
-    die "abstract method search";
-}
-
-
-# throws Exception
-sub getProduct {
-    my ($self, $product) = @_;
-    die "abstract method getProduct";
-}
-
-
-1;
 

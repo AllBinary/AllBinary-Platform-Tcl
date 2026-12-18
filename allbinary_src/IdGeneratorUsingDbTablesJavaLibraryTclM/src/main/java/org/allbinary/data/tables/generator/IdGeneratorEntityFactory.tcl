@@ -11,38 +11,42 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.data.tables.generator
 
-package org::allbinary::data::tables::generator::IdGeneratorEntityFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::IdGeneratorEntityFactory]} {
+    oo::define ::IdGeneratorEntityFactory superclass ::JObject
+} else {
+oo::class create ::IdGeneratorEntityFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::IdGeneratorEntityFactory {
+    method initDefaults_IdGeneratorEntityFactory {} {
+    }
+    method initFields_IdGeneratorEntityFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.data.tables.generator.IdGeneratorEntityFactory} ::IdGeneratorEntityFactory
 
-sub getInstance {
-    my ($class) = @_;
+namespace eval ::IdGeneratorEntityFactory {
+    proc getInstance {} {
         try {
-            return 'org::allbinary::data::tables::generator::IdGeneratorEntity'->new();
-        } catch ($e) {
-            my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            $logUtil->put($commonStrings->{EXCEPTION}, "ServerLicenseRequestEntityFactory", $commonStrings->{GET_INSTANCE}, $e);
-            return undef;
+            return [::IdGeneratorEntity new]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set logUtil [::LogUtil::getInstance]
+            set commonStrings [::CommonStrings::getInstance]
+            $logUtil put [$commonStrings jget EXCEPTION] "ServerLicenseRequestEntityFactory" [$commonStrings jget GET_INSTANCE] $e
+            return {}
         }
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-
-1;
 

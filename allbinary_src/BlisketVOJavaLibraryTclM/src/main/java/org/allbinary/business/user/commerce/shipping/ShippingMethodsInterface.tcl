@@ -11,38 +11,41 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.shipping
 
-# Java interface
-package org::allbinary::business::user::commerce::shipping::ShippingMethodsInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub get {
-    my ($self) = @_;
-    die "abstract method get";
+if {[info object isa class ::ShippingMethodsInterface]} {
+    oo::define ::ShippingMethodsInterface superclass ::JObject
+} else {
+oo::class create ::ShippingMethodsInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::ShippingMethodsInterface {
+    method initDefaults_ShippingMethodsInterface {} {
+    }
+    method initFields_ShippingMethodsInterface {} {
+        return
+    }
+    
 
-# throws Exception
-sub getShippingInterface {
-    my ($self, $name) = @_;
-    die "abstract method getShippingInterface";
+    method get {} {
+        ::error [jexception AbstractMethodError get]
+    }
+    
+
+    method getShippingInterface {name} {
+        ::error [jexception AbstractMethodError getShippingInterface]
+    }
+    
+
+    method getDefault {} {
+        ::error [jexception AbstractMethodError getDefault]
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.shipping.ShippingMethodsInterface} ::ShippingMethodsInterface
+
+namespace eval ::ShippingMethodsInterface {
 }
 
-
-# throws Exception
-sub getDefault {
-    my ($self) = @_;
-    die "abstract method getDefault";
-}
-
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::user::commerce::shipping::modules::ShippingInterface ();
-
-1;
 

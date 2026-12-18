@@ -30,9 +30,7 @@ oo::define ::PlatformImage {
     }
 
     constructor {} {
-        my initDefaults_PlatformImage
         next
-        my initFields_PlatformImage
     }
     
 

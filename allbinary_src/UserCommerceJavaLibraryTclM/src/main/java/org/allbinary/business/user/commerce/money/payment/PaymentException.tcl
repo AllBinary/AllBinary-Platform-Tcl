@@ -11,24 +11,31 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.money.payment
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Exception}
 
-package org::allbinary::business::user::commerce::money::payment::PaymentException;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class, $error) = @_;
-    my $self = $class->SUPER::new($error);
-        # super(...) made $self above
-    return $self;
+if {[info object isa class ::PaymentException]} {
+    oo::define ::PaymentException superclass ::Exception
+} else {
+oo::class create ::PaymentException {
+    superclass ::Exception
+}
 }
 
-use java::lang::Object ();
+oo::define ::PaymentException {
+    method initDefaults_PaymentException {} {
+    }
+    method initFields_PaymentException {} {
+        return
+    }
+    
+    constructor {error} {
+        next $error
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.money.payment.PaymentException} ::PaymentException
 
-1;
+namespace eval ::PaymentException {
+}
+
 

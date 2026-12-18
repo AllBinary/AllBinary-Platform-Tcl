@@ -11,117 +11,107 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.context.modules.storefront.statistics.orders.history
 
-package org::allbinary::business::context::modules::storefront::statistics::orders::history::StoreFrontOrdersHistoryStatistics;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::business::context::modules::storefront::statistics::orders::history::StoreFrontOrdersHistoryStatisticsInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{numberOfOrdersLong} = undef;
-    $self->{subTotalMoney} = undef;
-    $self->{shippingCostMoney} = undef;
-    $self->{taxesMoney} = undef;
-    $self->{totalMoney} = undef;
+if {[info object isa class ::StoreFrontOrdersHistoryStatistics]} {
+    oo::define ::StoreFrontOrdersHistoryStatistics superclass ::JObject
+} else {
+oo::class create ::StoreFrontOrdersHistoryStatistics {
+    superclass ::JObject
+}
 }
 
-
-sub new {
-    my ($class, $storeFrontInterface) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{subTotalMoney} = 'org::allbinary::business::user::commerce::money::Money'->new();
-        $self->{shippingCostMoney} = 'org::allbinary::business::user::commerce::money::Money'->new();
-        $self->{taxesMoney} = 'org::allbinary::business::user::commerce::money::Money'->new();
-        $self->{totalMoney} = 'org::allbinary::business::user::commerce::money::Money'->new();
-        my $orderHistoryEntityInterface = 'org::allbinary::data::tables::user::commerce::inventory::order::OrderHistoryEntityFactory'->getInstance();
-        my $orderHistoryInterfaceVector = $orderHistoryEntityInterface->getStoreOrders($storeFrontInterface);
-        my $numberOfOrders = 0;
-        my $orderHistoryInterface = undef;
-        my $size = $orderHistoryInterfaceVector->size();
-        for (my $index = 0; $index < $size; $index++) {
-            $orderHistoryInterface = $orderHistoryInterfaceVector->get($index);
-            $numberOfOrders = $numberOfOrders + 1;
-            $self->{subTotalMoney}->add($orderHistoryInterface->getSubTotal());
-            $self->{shippingCostMoney}->add($orderHistoryInterface->getShippingCost());
-            $self->{taxesMoney}->add($orderHistoryInterface->getTaxes());
-            $self->{totalMoney}->add($orderHistoryInterface->getTotal());
+oo::define ::StoreFrontOrdersHistoryStatistics {
+    method initDefaults_StoreFrontOrdersHistoryStatistics {} {
+        my variable numberOfOrdersLong subTotalMoney shippingCostMoney taxesMoney totalMoney
+        set numberOfOrdersLong {}
+        set subTotalMoney {}
+        set shippingCostMoney {}
+        set taxesMoney {}
+        set totalMoney {}
+    }
+    method initFields_StoreFrontOrdersHistoryStatistics {} {
+        
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {storeFrontInterface} {
+        my initDefaults_StoreFrontOrdersHistoryStatistics
+        next
+        my jset subTotalMoney [::Money new]
+        my jset shippingCostMoney [::Money new]
+        my jset taxesMoney [::Money new]
+        my jset totalMoney [::Money new]
+        set orderHistoryEntityInterface [::OrderHistoryEntityFactory::getInstance]
+        set orderHistoryInterfaceVector [$orderHistoryEntityInterface getStoreOrders $storeFrontInterface]
+        set numberOfOrders 0
+        set orderHistoryInterface {}
+        set size [$orderHistoryInterfaceVector size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set orderHistoryInterface [$orderHistoryInterfaceVector get $index]
+            set numberOfOrders [jlong [expr {$numberOfOrders + 1}]]
+            [my jget subTotalMoney] add [$orderHistoryInterface getSubTotal]
+            [my jget shippingCostMoney] add [$orderHistoryInterface getShippingCost]
+            [my jget taxesMoney] add [$orderHistoryInterface getTaxes]
+            [my jget totalMoney] add [$orderHistoryInterface getTotal]
         }
-        $self->{numberOfOrdersLong} = $numberOfOrders;
-    return $self;
+        my jset numberOfOrdersLong $numberOfOrders
+    }
+    
+
+    method getNumberOfOrders {} {
+        return [my jget numberOfOrdersLong]
+    }
+    
+
+    method getSubTotal {} {
+        return [my jget subTotalMoney]
+    }
+    
+
+    method getShippingCost {} {
+        return [my jget shippingCostMoney]
+    }
+    
+
+    method getTaxes {} {
+        return [my jget taxesMoney]
+    }
+    
+
+    method getTotal {} {
+        return [my jget totalMoney]
+    }
+    
+
+    method toHashMap {} {
+        set hashMap [[::StdUtil::getInstance] createHashMap]
+        set storeFrontOrdersHistoryStatisticsData [::StoreFrontOrdersHistoryStatisticsData::getInstance]
+        $hashMap put [$storeFrontOrdersHistoryStatisticsData jget NUMBEROFORDERS] [jstr [my getNumberOfOrders]]
+        $hashMap put [$storeFrontOrdersHistoryStatisticsData jget SUBTOTAL] [jstr [my getSubTotal]]
+        $hashMap put [$storeFrontOrdersHistoryStatisticsData jget SHIPPINGCOST] [jstr [my getShippingCost]]
+        $hashMap put [$storeFrontOrdersHistoryStatisticsData jget TAXES] [jstr [my getTaxes]]
+        $hashMap put [$storeFrontOrdersHistoryStatisticsData jget TOTAL] [jstr [my getTotal]]
+        return $hashMap
+    }
+    
+
+    method toVector {} {
+        return {}
+    }
+    
+
+    method getKey {} {
+        return {}
+    }
+}
+jregisterclass {org.allbinary.business.context.modules.storefront.statistics.orders.history.StoreFrontOrdersHistoryStatistics} ::StoreFrontOrdersHistoryStatistics {::StoreFrontOrdersHistoryStatisticsInterface}
+
+namespace eval ::StoreFrontOrdersHistoryStatistics {
 }
 
-
-sub getNumberOfOrders {
-    my ($self) = @_;
-        return $self->{numberOfOrdersLong};
-}
-
-
-sub getSubTotal {
-    my ($self) = @_;
-        return $self->{subTotalMoney};
-}
-
-
-sub getShippingCost {
-    my ($self) = @_;
-        return $self->{shippingCostMoney};
-}
-
-
-sub getTaxes {
-    my ($self) = @_;
-        return $self->{taxesMoney};
-}
-
-
-sub getTotal {
-    my ($self) = @_;
-        return $self->{totalMoney};
-}
-
-
-sub toHashMap {
-    my ($self) = @_;
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        my $storeFrontOrdersHistoryStatisticsData = 'org::allbinary::business::context::modules::storefront::statistics::orders::history::StoreFrontOrdersHistoryStatisticsData'->getInstance();
-        $hashMap->put($storeFrontOrdersHistoryStatisticsData->{NUMBEROFORDERS}, $self->getNumberOfOrders()->toString());
-        $hashMap->put($storeFrontOrdersHistoryStatisticsData->{SUBTOTAL}, $self->getSubTotal()->toString());
-        $hashMap->put($storeFrontOrdersHistoryStatisticsData->{SHIPPINGCOST}, $self->getShippingCost()->toString());
-        $hashMap->put($storeFrontOrdersHistoryStatisticsData->{TAXES}, $self->getTaxes()->toString());
-        $hashMap->put($storeFrontOrdersHistoryStatisticsData->{TOTAL}, $self->getTotal()->toString());
-        return $hashMap;
-}
-
-
-sub toVector {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub getKey {
-    my ($self) = @_;
-        return undef;
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::business::user::commerce::inventory::order::OrderHistoryInterface ();
-use org::allbinary::business::user::commerce::money::Money ();
-use org::allbinary::data::tables::user::commerce::inventory::order::OrderHistoryEntityFactory ();
-use org::allbinary::data::tables::user::commerce::inventory::order::OrderHistoryEntityInterface ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::business::context::modules::storefront::statistics::orders::history::StoreFrontOrdersHistoryStatisticsInterface ();
-use org::allbinary::business::context::modules::storefront::statistics::orders::history::StoreFrontOrdersHistoryStatisticsData ();
-
-1;
 

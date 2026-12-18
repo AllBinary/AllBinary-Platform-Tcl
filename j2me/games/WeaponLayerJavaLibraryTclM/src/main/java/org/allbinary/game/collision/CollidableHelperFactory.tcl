@@ -29,9 +29,7 @@ oo::define ::CollidableHelperFactory {
     }
 
     constructor {} {
-        my initDefaults_CollidableHelperFactory
         next
-        my initFields_CollidableHelperFactory
     }
     
 }

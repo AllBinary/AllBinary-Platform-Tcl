@@ -24,8 +24,9 @@ oo::class create ::TestingInputSingleton {
 
 oo::define ::TestingInputSingleton {
     method initDefaults_TestingInputSingleton {} {
-        my jset inputProcessorArray {}
-        my jset testInputPaintable {}
+        my variable inputProcessorArray testInputPaintable
+        set inputProcessorArray {}
+        set testInputPaintable {}
     }
     method initFields_TestingInputSingleton {} {
         my jset inputProcessorArray [jarray [[::InputFactory::getInstance] jget MAX] {} {ClassOrInterfaceType}]
@@ -47,15 +48,16 @@ oo::define ::TestingInputSingleton {
     
 
     method initInputProcessorsForTestInput {aTestInputInterface} {
+        my variable inputProcessorArray
         set testInputInterface $aTestInputInterface
         my jset testInputPaintable $testInputInterface
-        [my jget inputProcessorArray] set [::Canvas::staticGet_UP] [::TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_1 new $testInputInterface]
-        [my jget inputProcessorArray] set [::Canvas::staticGet_DOWN] [::TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_2 new $testInputInterface]
-        [my jget inputProcessorArray] set [::Canvas::staticGet_LEFT] [::TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_3 new $testInputInterface]
-        [my jget inputProcessorArray] set [::Canvas::staticGet_RIGHT] [::TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_4 new $testInputInterface]
-        [my jget inputProcessorArray] set [::Canvas::staticGet_KEY_NUM7] [::TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_5 new $testInputInterface]
-        [my jget inputProcessorArray] set [::Canvas::staticGet_KEY_NUM9] [::TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_6 new $testInputInterface]
-        ::GameInputProcessorUtil::init [my jget inputProcessorArray]
+        $inputProcessorArray set [::Canvas::staticGet_UP] [::TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_1 new $testInputInterface]
+        $inputProcessorArray set [::Canvas::staticGet_DOWN] [::TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_2 new $testInputInterface]
+        $inputProcessorArray set [::Canvas::staticGet_LEFT] [::TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_3 new $testInputInterface]
+        $inputProcessorArray set [::Canvas::staticGet_RIGHT] [::TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_4 new $testInputInterface]
+        $inputProcessorArray set [::Canvas::staticGet_KEY_NUM7] [::TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_5 new $testInputInterface]
+        $inputProcessorArray set [::Canvas::staticGet_KEY_NUM9] [::TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_6 new $testInputInterface]
+        ::GameInputProcessorUtil::init $inputProcessorArray
     }
     
 
@@ -125,7 +127,8 @@ oo::class create ::TestingInputSingleton_TestingInputSingleton_Anon_initInputPro
 
 oo::define ::TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_1 {
     method initDefaults_TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_1 {} {
-        my jset testInputInterface {}
+        my variable testInputInterface
+        set testInputInterface {}
     }
     method initFields_TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_1 {} {
             
@@ -135,7 +138,6 @@ oo::define ::TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessor
     constructor {testInputInterface} {
         my initDefaults_TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_1
             next
-            my initFields_TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_1
             my jset testInputInterface $testInputInterface
         }
         
@@ -159,7 +161,8 @@ oo::class create ::TestingInputSingleton_TestingInputSingleton_Anon_initInputPro
 
 oo::define ::TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_2 {
     method initDefaults_TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_2 {} {
-        my jset testInputInterface {}
+        my variable testInputInterface
+        set testInputInterface {}
     }
     method initFields_TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_2 {} {
             
@@ -169,7 +172,6 @@ oo::define ::TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessor
     constructor {testInputInterface} {
         my initDefaults_TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_2
             next
-            my initFields_TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_2
             my jset testInputInterface $testInputInterface
         }
         
@@ -193,7 +195,8 @@ oo::class create ::TestingInputSingleton_TestingInputSingleton_Anon_initInputPro
 
 oo::define ::TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_3 {
     method initDefaults_TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_3 {} {
-        my jset testInputInterface {}
+        my variable testInputInterface
+        set testInputInterface {}
     }
     method initFields_TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_3 {} {
             
@@ -203,7 +206,6 @@ oo::define ::TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessor
     constructor {testInputInterface} {
         my initDefaults_TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_3
             next
-            my initFields_TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_3
             my jset testInputInterface $testInputInterface
         }
         
@@ -227,7 +229,8 @@ oo::class create ::TestingInputSingleton_TestingInputSingleton_Anon_initInputPro
 
 oo::define ::TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_4 {
     method initDefaults_TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_4 {} {
-        my jset testInputInterface {}
+        my variable testInputInterface
+        set testInputInterface {}
     }
     method initFields_TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_4 {} {
             
@@ -237,7 +240,6 @@ oo::define ::TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessor
     constructor {testInputInterface} {
         my initDefaults_TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_4
             next
-            my initFields_TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_4
             my jset testInputInterface $testInputInterface
         }
         
@@ -261,7 +263,8 @@ oo::class create ::TestingInputSingleton_TestingInputSingleton_Anon_initInputPro
 
 oo::define ::TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_5 {
     method initDefaults_TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_5 {} {
-        my jset testInputInterface {}
+        my variable testInputInterface
+        set testInputInterface {}
     }
     method initFields_TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_5 {} {
             
@@ -271,7 +274,6 @@ oo::define ::TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessor
     constructor {testInputInterface} {
         my initDefaults_TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_5
             next
-            my initFields_TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_5
             my jset testInputInterface $testInputInterface
         }
         
@@ -295,7 +297,8 @@ oo::class create ::TestingInputSingleton_TestingInputSingleton_Anon_initInputPro
 
 oo::define ::TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_6 {
     method initDefaults_TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_6 {} {
-        my jset testInputInterface {}
+        my variable testInputInterface
+        set testInputInterface {}
     }
     method initFields_TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_6 {} {
             
@@ -305,7 +308,6 @@ oo::define ::TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessor
     constructor {testInputInterface} {
         my initDefaults_TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_6
             next
-            my initFields_TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_6
             my jset testInputInterface $testInputInterface
         }
         

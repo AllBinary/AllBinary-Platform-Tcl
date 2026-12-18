@@ -11,71 +11,76 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.modules.customer.subscriber
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::User}
 
-package org::allbinary::business::user::modules::customer::subscriber::SubscriberUser;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::business::user::modules::User';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{subscription} = undef;
+if {[info object isa class ::SubscriberUser]} {
+    oo::define ::SubscriberUser superclass ::User
+} else {
+oo::class create ::SubscriberUser {
+    superclass ::User
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new0(@arguments) if scalar(@arguments) == 0;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of SubscriberUser takes " . scalar(@arguments) . " arguments";
+oo::define ::SubscriberUser {
+    method initDefaults_SubscriberUser {} {
+        my variable subscription
+        set subscription {}
+    }
+    method initFields_SubscriberUser {} {
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_SubscriberUser
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 0} {
+                lappend jctorCalls [list jctor_SubscriberUser_1 {*}$jctorArgs]
+                next 
+                break
+            }
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs userHashMap
+                lappend jctorCalls [list jctor_SubscriberUser_2 {*}$jctorArgs]
+                next $userHashMap
+                break
+            }
+            ::error "No matching SubscriberUser constructor for [llength $jctorArgs] arguments"
+        }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_SubscriberUser_1 {} {
+        
+        my jset subscription [::Subscription new]
+    }
+    
+    method jctor_SubscriberUser_2 {userHashMap} {
+        
+        my jset subscription [::Subscription new]
+    }
+    
+
+    method validateSession {weblisketSession} {
+        my [jsupermethod [self class] validateSession] $weblisketSession
+        my updateSession $weblisketSession
+    }
+    
+
+    method updateSession {weblisketSession} {
+        $weblisketSession setStoreName [my getPermissions]
+    }
+    
+
+    method isSessionValid {} {
+        return [[my jget subscription] isSubscribed]
+    }
+}
+jregisterclass {org.allbinary.business.user.modules.customer.subscriber.SubscriberUser} ::SubscriberUser
+
+namespace eval ::SubscriberUser {
 }
 
-
-sub _new0 {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{subscription} = 'org::allbinary::business::user::subscription::Subscription'->new();
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $userHashMap) = @_;
-    my $self = $class->SUPER::new($userHashMap);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{subscription} = 'org::allbinary::business::user::subscription::Subscription'->new();
-    return $self;
-}
-
-
-sub validateSession {
-    my ($self, $weblisketSession) = @_;
-        $self->SUPER::validateSession($weblisketSession);
-        $self->updateSession($weblisketSession);
-}
-
-
-sub updateSession {
-    my ($self, $weblisketSession) = @_;
-        $weblisketSession->setStoreName($self->getPermissions());
-}
-
-
-sub isSessionValid {
-    my ($self) = @_;
-        return $self->{subscription}->isSubscribed();
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::business::user::modules::User ();
-use org::allbinary::business::user::subscription::Subscription ();
-use org::allbinary::logic::communication::http::request::session::WeblisketSessionInterface ();
-
-1;
 

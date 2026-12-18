@@ -11,54 +11,51 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.admin.payment.gateways
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::PaymentGatewayViewAbstract}
 
-package views::admin::payment::gateways::SelectExistingView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'views::admin::payment::gateway::PaymentGatewayViewAbstract';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::SelectExistingView]} {
+    oo::define ::SelectExistingView superclass ::PaymentGatewayViewAbstract
+} else {
+oo::class create ::SelectExistingView {
+    superclass ::PaymentGatewayViewAbstract
+}
 }
 
+oo::define ::SelectExistingView {
+    method initDefaults_SelectExistingView {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_SelectExistingView {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    constructor {transformInfoInterface} {
+        my initDefaults_SelectExistingView
+        next $transformInfoInterface
+        my initFields_SelectExistingView
+    }
+    
 
-sub new {
-    my ($class, $transformInfoInterface) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface);
-    _init_fields($self);
-        # super(...) made $self above
-    return $self;
-}
-
-
-# throws Exception
-sub view {
-    my ($self) = @_;
+    method view {} {
         try {
-            my $paymentGatewayEntityInterface = 'org::allbinary::data::tables::user::commerce::money::payment::gateway::PaymentGatewayEntityFactory'->getInstance();
-            my $existingGateways = $paymentGatewayEntityInterface->findPaymentTypeVectorByStore($self->getPaymentGatewayPrimaryKey()->getStoreName());
-            return 'views::admin::payment::gateways::PaymentGatewaysView'->new($self->getTransformInfoInterface(), $existingGateways)->view();
-        } catch ($e) {
-            if ($views::admin::payment::gateways::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::admin::payment::gateways::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "view", $e);
+            set paymentGatewayEntityInterface [::PaymentGatewayEntityFactory::getInstance]
+            set existingGateways [$paymentGatewayEntityInterface findPaymentTypeVectorByStore [[my getPaymentGatewayPrimaryKey] getStoreName]]
+            return [[::PaymentGatewaysView new [my getTransformInfoInterface] $existingGateways] view]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "view" $e
             }
-            die $e;
+            ::error $e
         }
+    }
+}
+jregisterclass {views.admin.payment.gateways.SelectExistingView} ::SelectExistingView
+
+namespace eval ::SelectExistingView {
 }
 
-use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::data::tables::user::commerce::money::payment::gateway::PaymentGatewayEntityFactory ();
-use org::allbinary::data::tables::user::commerce::money::payment::gateway::PaymentGatewayEntityInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use views::admin::payment::gateway::PaymentGatewayViewAbstract ();
-use views::admin::payment::gateways::PaymentGatewaysView ();
-
-1;
 

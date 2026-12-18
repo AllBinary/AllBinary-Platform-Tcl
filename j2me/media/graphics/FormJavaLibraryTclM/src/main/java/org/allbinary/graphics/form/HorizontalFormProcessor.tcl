@@ -24,7 +24,8 @@ oo::class create ::HorizontalFormProcessor {
 
 oo::define ::HorizontalFormProcessor {
     method initDefaults_HorizontalFormProcessor {} {
-        my jset scrollCurrentSelectionForm {}
+        my variable scrollCurrentSelectionForm
+        set scrollCurrentSelectionForm {}
     }
     method initFields_HorizontalFormProcessor {} {
         
@@ -34,14 +35,14 @@ oo::define ::HorizontalFormProcessor {
     constructor {scrollCurrentSelectionForm} {
         my initDefaults_HorizontalFormProcessor
         next
-        my initFields_HorizontalFormProcessor
         my jset scrollCurrentSelectionForm $scrollCurrentSelectionForm
     }
     
     method process {args} {
         if {[llength $args] == 0} {
-        [my jget scrollCurrentSelectionForm] processHorizontalForm
-        [my jget scrollCurrentSelectionForm] jset processor [::Processor::getInstance]
+        my variable scrollCurrentSelectionForm
+        $scrollCurrentSelectionForm processHorizontalForm
+        $scrollCurrentSelectionForm jset processor [::Processor::getInstance]
             return
         }
         return [next {*}$args]

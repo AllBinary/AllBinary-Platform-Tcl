@@ -29,9 +29,7 @@ oo::define ::ImageSwtUtil {
     }
 
     constructor {} {
-        my initDefaults_ImageSwtUtil
         next
-        my initFields_ImageSwtUtil
     }
     
 }

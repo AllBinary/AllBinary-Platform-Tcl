@@ -11,43 +11,46 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.context.modules.storefront.statistics
 
-# Java interface
-package org::allbinary::business::context::modules::storefront::statistics::StoreFrontStatisticsInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getAdvertisements {
-    my ($self) = @_;
-    die "abstract method getAdvertisements";
+if {[info object isa class ::StoreFrontStatisticsInterface]} {
+    oo::define ::StoreFrontStatisticsInterface superclass ::JObject
+} else {
+oo::class create ::StoreFrontStatisticsInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::StoreFrontStatisticsInterface {
+    method initDefaults_StoreFrontStatisticsInterface {} {
+    }
+    method initFields_StoreFrontStatisticsInterface {} {
+        return
+    }
+    
 
-sub getUsers {
-    my ($self) = @_;
-    die "abstract method getUsers";
+    method getAdvertisements {} {
+        ::error [jexception AbstractMethodError getAdvertisements]
+    }
+    
+
+    method getUsers {} {
+        ::error [jexception AbstractMethodError getUsers]
+    }
+    
+
+    method getInventory {} {
+        ::error [jexception AbstractMethodError getInventory]
+    }
+    
+
+    method getOrders {} {
+        ::error [jexception AbstractMethodError getOrders]
+    }
+}
+jregisterclass {org.allbinary.business.context.modules.storefront.statistics.StoreFrontStatisticsInterface} ::StoreFrontStatisticsInterface
+
+namespace eval ::StoreFrontStatisticsInterface {
 }
 
-
-sub getInventory {
-    my ($self) = @_;
-    die "abstract method getInventory";
-}
-
-
-sub getOrders {
-    my ($self) = @_;
-    die "abstract method getOrders";
-}
-
-use org::allbinary::business::context::modules::storefront::statistics::advertisements::StoreFrontAdvertisementsStatisticsInterface ();
-use org::allbinary::business::context::modules::storefront::statistics::inventory::StoreFrontInventoryStatisticsInterface ();
-use org::allbinary::business::context::modules::storefront::statistics::orders::history::StoreFrontOrdersHistoryStatisticsInterface ();
-use org::allbinary::business::context::modules::storefront::statistics::users::StoreFrontUsersStatisticsInterface ();
-
-1;
 

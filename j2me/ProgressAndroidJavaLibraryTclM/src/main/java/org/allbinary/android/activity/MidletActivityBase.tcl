@@ -11,89 +11,74 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.android.activity
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Activity}
 
-package org::allbinary::android::activity::MidletActivityBase;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'android::app::Activity','org::allbinary::game::configuration::event::GameFeatureListenerInterface','org::allbinary::game::configuration::event::GameInitializedListenerInterface','org::allbinary::android::activity::SimpleProgressActivityInterface','org::allbinary::android::activity::KeyInputViewCompositeInterface','org::allbinary::android::GenericMotionEventVerifyInterface';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    return $self;
+if {[info object isa class ::MidletActivityBase]} {
+    oo::define ::MidletActivityBase superclass ::Activity
+} else {
+oo::class create ::MidletActivityBase {
+    superclass ::Activity
+}
 }
 
+oo::define ::MidletActivityBase {
+    method initDefaults_MidletActivityBase {} {
+    }
+    method initFields_MidletActivityBase {} {
+        return
+    }
 
-sub onGameFeatureChange {
-    my ($self, $gameFeatureEvent) = @_;
+    constructor {} {
+        next
+    }
+    
+
+    method onGameFeatureChange {gameFeatureEvent} {
+    }
+    
+
+    method onEvent {eventObject} {
+    }
+    
+
+    method onGameInitialized {gameInitializedEvent} {
+    }
+    
+
+    method onSetProgress {value text} {
+    }
+    
+
+    method onDismissProgress {animationSequence} {
+    }
+    
+
+    method onShowProgress {indeterminate animationSequence} {
+    }
+    
+
+    method getRootView {} {
+        ::error [jexception RuntimeException {}]
+    }
+    
+
+    method getView {} {
+        ::error [jexception RuntimeException {}]
+    }
+    
+
+    method setKeyInputView {keyInputView} {
+    }
+    
+
+    method onGenericMotionEvent {event} {
+        ::error [jexception RuntimeException {}]
+    }
+}
+jregisterclass {org.allbinary.android.activity.MidletActivityBase} ::MidletActivityBase {::GameFeatureListenerInterface ::GameInitializedListenerInterface ::SimpleProgressActivityInterface ::KeyInputViewCompositeInterface ::GenericMotionEventVerifyInterface}
+
+namespace eval ::MidletActivityBase {
 }
 
-
-sub onEvent {
-    my ($self, $eventObject) = @_;
-}
-
-
-sub onGameInitialized {
-    my ($self, $gameInitializedEvent) = @_;
-}
-
-
-# throws Exception
-sub onSetProgress {
-    my ($self, $value, $text) = @_;
-}
-
-
-# throws Exception
-sub onDismissProgress {
-    my ($self, $animationSequence) = @_;
-}
-
-
-# throws Exception
-sub onShowProgress {
-    my ($self, $indeterminate, $animationSequence) = @_;
-}
-
-
-sub getRootView {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getView {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub setKeyInputView {
-    my ($self, $keyInputView) = @_;
-}
-
-
-sub onGenericMotionEvent {
-    my ($self, $event) = @_;
-        die ("RuntimeException");
-}
-
-use java::lang::Object ();
-# use android::app::Activity ();
-# use android::view::MotionEvent ();
-# use android::view::View ();
-use org::allbinary::android::GenericMotionEventVerifyInterface ();
-use org::allbinary::game::configuration::event::GameFeatureEvent ();
-use org::allbinary::game::configuration::event::GameFeatureListenerInterface ();
-use org::allbinary::game::configuration::event::GameInitializedEvent ();
-use org::allbinary::game::configuration::event::GameInitializedListenerInterface ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
-use org::allbinary::android::activity::SimpleProgressActivityInterface ();
-use org::allbinary::android::activity::KeyInputViewCompositeInterface ();
-
-1;
 

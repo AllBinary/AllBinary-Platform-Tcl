@@ -29,9 +29,7 @@ oo::define ::AllBinaryMediaManagerShutdown {
     }
 
     constructor {} {
-        my initDefaults_AllBinaryMediaManagerShutdown
         next
-        my initFields_AllBinaryMediaManagerShutdown
     }
     
 }

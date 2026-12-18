@@ -11,56 +11,53 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.taghelpers
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TagHelper}
 
-package admin::taghelpers::BasicTextEmailHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'admin::taghelpers::TagHelper';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{abeClientInformation} = 'org::allbinary::logic::system::security::licensing::ServiceClientInformationInterfaceFactory'->getInstance();
-    $self->{hashMap} = undef;
-    $self->{pageContext} = undef;
+if {[info object isa class ::BasicTextEmailHelper]} {
+    oo::define ::BasicTextEmailHelper superclass ::TagHelper
+} else {
+oo::class create ::BasicTextEmailHelper {
+    superclass ::TagHelper
+}
 }
 
+oo::define ::BasicTextEmailHelper {
+    method initDefaults_BasicTextEmailHelper {} {
+        my variable abeClientInformation hashMap pageContext
+        set abeClientInformation {}
+        set hashMap {}
+        set pageContext {}
+    }
+    method initFields_BasicTextEmailHelper {} {
+        my jset abeClientInformation [::ServiceClientInformationInterfaceFactory::getInstance]
+        
+        
+        return
+    }
+    
+    constructor {hashMap pageContext} {
+        my initDefaults_BasicTextEmailHelper
+        next
+        my initFields_BasicTextEmailHelper
+        my jset pageContext $pageContext
+        my jset hashMap $hashMap
+    }
+    
 
-sub new {
-    my ($class, $hashMap, $pageContext) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{pageContext} = $pageContext;
-        $self->{hashMap} = $hashMap;
-    return $self;
+    method send {} {
+        my variable hashMap
+        set adminEmailSubject [$hashMap get "Subject"]
+        set adminEmailTextBody [$hashMap get "Body"]
+        set adminBasicEmailInfo [::AdminEmailInfo new $adminEmailSubject $adminEmailTextBody]
+        set adminEmailInfo [::EmailInfo new $adminBasicEmailInfo]
+        set adminUserEmailEventHandler [[::AdminUserEmailEventHandlerSingletons::getInstance] getInstance [my jget abeClientInformation] [::UserEmailEventNameData::staticGet_INSTALLER]]
+        $adminUserEmailEventHandler receiveEmailInfo [::UserEmailEventNameData::staticGet_INSTALLER] $adminEmailInfo
+    }
+}
+jregisterclass {admin.taghelpers.BasicTextEmailHelper} ::BasicTextEmailHelper
+
+namespace eval ::BasicTextEmailHelper {
 }
 
-
-# throws Exception
-sub send {
-    my ($self) = @_;
-        my $adminEmailSubject = $self->{hashMap}->get("Subject");
-        my $adminEmailTextBody = $self->{hashMap}->get("Body");
-        my $adminBasicEmailInfo = 'org::allbinary::logic::communication::smtp::info::AdminEmailInfo'->new($adminEmailSubject, $adminEmailTextBody);
-        my $adminEmailInfo = 'org::allbinary::logic::communication::smtp::info::EmailInfo'->new($adminBasicEmailInfo);
-        my $adminUserEmailEventHandler = 'org::allbinary::logic::communication::smtp::event::handler::factory::AdminUserEmailEventHandlerSingletons'->getInstance()->getInstance($self->{abeClientInformation}, $org::allbinary::logic::communication::smtp::event::UserEmailEventNameData::INSTALLER);
-        $adminUserEmailEventHandler->receiveEmailInfo($org::allbinary::logic::communication::smtp::event::UserEmailEventNameData::INSTALLER, $adminEmailInfo);
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::logic::communication::smtp::event::UserEmailEventNameData ();
-use org::allbinary::logic::communication::smtp::event::handler::UserEmailEventHandler ();
-use org::allbinary::logic::communication::smtp::event::handler::factory::AdminUserEmailEventHandlerSingletons ();
-use org::allbinary::logic::communication::smtp::info::AdminEmailInfo ();
-use org::allbinary::logic::communication::smtp::info::BasicEmailInfo ();
-use org::allbinary::logic::communication::smtp::info::EmailInfo ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::system::security::licensing::ServiceClientInformationInterfaceFactory ();
-use admin::taghelpers::TagHelper ();
-
-1;
 

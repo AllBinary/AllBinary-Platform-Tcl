@@ -24,13 +24,14 @@ oo::class create ::AllBinaryTiledLayer {
 
 oo::define ::AllBinaryTiledLayer {
     method initDefaults_AllBinaryTiledLayer {} {
-        my jset cellWidth 0
-        my jset cellHeight 0
-        my jset halfWidth 0
-        my jset halfHeight 0
-        my jset halfCellWidth 0
-        my jset halfCellHeight 0
-        my jset dataId {}
+        my variable cellWidth cellHeight halfWidth halfHeight halfCellWidth halfCellHeight dataId
+        set cellWidth 0
+        set cellHeight 0
+        set halfWidth 0
+        set halfHeight 0
+        set halfCellWidth 0
+        set halfCellHeight 0
+        set dataId {}
     }
     method initFields_AllBinaryTiledLayer {} {
         
@@ -46,7 +47,6 @@ oo::define ::AllBinaryTiledLayer {
     constructor {dataId width height cellWidth cellHeight} {
         my initDefaults_AllBinaryTiledLayer
         next 0 0
-        my initFields_AllBinaryTiledLayer
         my jset dataId $dataId
         my setLayerWidth $width
         my setLayerHeight $height
@@ -75,7 +75,7 @@ oo::define ::AllBinaryTiledLayer {
         set columns [my getColumns]
         for {set col 0} {[expr {$col < $columns}]} {jpostincr col 1} {
             for {set row 0} {[expr {$row < $rows}]} {jpostincr row 1} {
-                my setCell $col $row [[$mapTwoDArray get $row] get $col]
+                my setCell $col $row [{*}[$mapTwoDArray rowCommand $row] get $col]
             }
         }
     }
@@ -86,9 +86,9 @@ oo::define ::AllBinaryTiledLayer {
         set columns [my getColumns]
         for {set col 0} {[expr {$col < $columns}]} {jpostincr col 1} {
             for {set row 0} {[expr {$row < $rows}]} {jpostincr row 1} {
-                if {[expr {$fromTileId == [[$mapTwoDArray get $row] get $col]}]} {
-                    [$mapTwoDArray get $row] set $col $toTileId
-                    my setCell $col $row [[$mapTwoDArray get $row] get $col]
+                if {[expr {$fromTileId == [{*}[$mapTwoDArray rowCommand $row] get $col]}]} {
+                    {*}[$mapTwoDArray rowCommand $row] set $col $toTileId
+                    my setCell $col $row [{*}[$mapTwoDArray rowCommand $row] get $col]
                 }
             }
         }

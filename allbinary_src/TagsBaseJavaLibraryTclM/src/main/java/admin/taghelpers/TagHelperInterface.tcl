@@ -11,15 +11,26 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.taghelpers
 
-# Java interface
-package admin::taghelpers::TagHelperInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
+if {[info object isa class ::TagHelperInterface]} {
+    oo::define ::TagHelperInterface superclass ::JObject
+} else {
+oo::class create ::TagHelperInterface {
+    superclass ::JObject
+}
+}
 
+oo::define ::TagHelperInterface {
+    method initDefaults_TagHelperInterface {} {
+    }
+    method initFields_TagHelperInterface {} {
+        return
+    }
+}
+jregisterclass {admin.taghelpers.TagHelperInterface} ::TagHelperInterface
 
+namespace eval ::TagHelperInterface {
+}
 
-1;
 

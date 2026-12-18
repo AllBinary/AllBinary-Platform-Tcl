@@ -29,9 +29,7 @@ oo::define ::BaseDropCellPositionGenerator {
     }
 
     constructor {} {
-        my initDefaults_BaseDropCellPositionGenerator
         next
-        my initFields_BaseDropCellPositionGenerator
     }
     
 

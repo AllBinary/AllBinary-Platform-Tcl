@@ -23,7 +23,8 @@ oo::class create ::Feature {
 
 oo::define ::Feature {
     method initDefaults_Feature {} {
-        my jset name {}
+        my variable name
+        set name {}
     }
     method initFields_Feature {} {
         
@@ -33,7 +34,6 @@ oo::define ::Feature {
     constructor {name} {
         my initDefaults_Feature
         next
-        my initFields_Feature
         my jset name $name
         ::Feature::add $name [self]
         [::ChangedGameFeatureListener::getInstance] add [self]

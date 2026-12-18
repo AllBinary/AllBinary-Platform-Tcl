@@ -23,14 +23,15 @@ oo::class create ::GraphicsStrings {
 
 oo::define ::GraphicsStrings {
     method initDefaults_GraphicsStrings {} {
-        my jset ANIMATION {}
-        my jset ANGLE {}
-        my jset MOVEMENT_ANGLE {}
-        my jset ROTATION {}
-        my jset OPACITY {}
-        my jset HTML {}
-        my jset WIDTH {}
-        my jset HEIGHT {}
+        my variable ANIMATION ANGLE MOVEMENT_ANGLE ROTATION OPACITY HTML WIDTH HEIGHT
+        set ANIMATION {}
+        set ANGLE {}
+        set MOVEMENT_ANGLE {}
+        set ROTATION {}
+        set OPACITY {}
+        set HTML {}
+        set WIDTH {}
+        set HEIGHT {}
     }
     method initFields_GraphicsStrings {} {
         my jset ANIMATION "animation"

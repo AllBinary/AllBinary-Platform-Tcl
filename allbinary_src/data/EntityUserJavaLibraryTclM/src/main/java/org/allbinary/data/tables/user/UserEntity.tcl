@@ -11,256 +11,245 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tables.user
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AbSqlBean}
 
-package org::allbinary::data::tables::user::UserEntity;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::communication::sql::AbSqlBean','org::allbinary::data::tables::user::UserEntityInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{tableName} = "user";
-    $self->{COMMAND_SUCCESS_FOR_USER} = "Command Success for user: ";
-    $self->{PASSWORD_LABEL} = " Password: ";
-    $self->{EQUALS} = "==";
-    $self->{COMMAND_SUCCESS_BUT_LOGIN_FAILED} = "Command Success but login failed for user: ";
-    $self->{INVALID_PASSWORD_LABEL} = " Password: \n\"";
-    $self->{NOT_EQUAL} = "\"!=\"";
-    $self->{END_QUOTES} = 'org::allbinary::string::CommonSeps'->getInstance()->{QUOTE};
+if {[info object isa class ::UserEntity]} {
+    oo::define ::UserEntity superclass ::AbSqlBean
+} else {
+oo::class create ::UserEntity {
+    superclass ::AbSqlBean
+}
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new('org::allbinary::business::init::db::UserDbInitInfo'->new());
-    _init_fields($self);
-        # super(...) made $self above
-        $self->setTableName($self->{tableName});
-    return $self;
-}
-
-
-sub insert {
-    my ($self, $values) = @_;
+oo::define ::UserEntity {
+    method initDefaults_UserEntity {} {
+        my variable logUtil tableName COMMAND_SUCCESS_FOR_USER PASSWORD_LABEL EQUALS COMMAND_SUCCESS_BUT_LOGIN_FAILED INVALID_PASSWORD_LABEL NOT_EQUAL END_QUOTES
+        set logUtil {}
+        set tableName {}
+        set COMMAND_SUCCESS_FOR_USER {}
+        set PASSWORD_LABEL {}
+        set EQUALS {}
+        set COMMAND_SUCCESS_BUT_LOGIN_FAILED {}
+        set INVALID_PASSWORD_LABEL {}
+        set NOT_EQUAL {}
+        set END_QUOTES {}
+    }
+    method initFields_UserEntity {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset tableName "user"
+        my jset COMMAND_SUCCESS_FOR_USER "Command Success for user: "
+        my jset PASSWORD_LABEL " Password: "
+        my jset EQUALS "=="
+        my jset COMMAND_SUCCESS_BUT_LOGIN_FAILED "Command Success but login failed for user: "
+        my jset INVALID_PASSWORD_LABEL " Password: \n\""
+        my jset NOT_EQUAL "\"!=\""
+        my jset END_QUOTES [[::CommonSeps::getInstance] jget QUOTE]
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_UserEntity
+        next [::UserDbInitInfo new]
+        my initFields_UserEntity
+        my setTableName [my jget tableName]
+    }
+    
+    method insert {args} {
+        if {[llength $args] == 1} {
+            lassign $args values
+        my variable logUtil
         try {
-            $self->SUPER::insert($values);
-            if ($org::allbinary::data::tables::user::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::user::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->putF($self->{commonStrings}->{SUCCESS}, $self, $self->{INSERT});
+            my [jsupermethod [self class] insert] $values
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $logUtil putF [[my jget commonStrings] jget SUCCESS] [self] [my jget INSERT]
             }
-        } catch ($e) {
-            if ($org::allbinary::data::tables::user::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::user::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, $self->{INSERT}, $e);
-            }
-        }
-}
-
-
-# throws Exception
-sub getAdministrators {
-    my ($self) = @_;
-        return $self->getUsersWithRole('org::allbinary::business::user::role::UserRoleFactory'->getInstance()->{ADMINISTRATOR});
-}
-
-
-# throws Exception
-sub getStoreManagers {
-    my ($self, $storeFrontInterface) = @_;
-        my $keysAndValues = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        my $usersVector = 'org::allbinary::util::BasicArrayListD'->new();
-        $keysAndValues->put($org::allbinary::business::user::role::UserRoleData::NAME->toString(), 'org::allbinary::business::user::role::UserRoleFactory'->getInstance()->{STOREMANAGER}->toString());
-        $keysAndValues->put($org::allbinary::business::user::UserData::PERMISSIONS, $storeFrontInterface->getName());
-        my $usersHashMapVector = $self->SUPER::getRows($keysAndValues);
-        my $size = $usersHashMapVector->size();
-        for (my $i = 0; $i < $size; $i++) {
-            my $userHashMap = $usersHashMapVector->get($i);
-            if (defined($userHashMap)) {
-                $usersVector->add('org::allbinary::business::user::modules::User'->new($userHashMap));
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $logUtil put [[my jget commonStrings] jget FAILURE] [self] [my jget INSERT] $e
             }
         }
-        return $usersVector;
-}
+            return
+        }
+        return [next {*}$args]
+    }
+    
 
+    method getAdministrators {} {
+        return [my getUsersWithRole [[::UserRoleFactory::getInstance] jget ADMINISTRATOR]]
+    }
+    
 
-# throws Exception
-sub getCustomers {
-    my ($self) = @_;
-        return $self->getUsersWithRole('org::allbinary::business::user::role::UserRoleFactory'->getInstance()->{CUSTOMER});
-}
-
-
-# throws Exception
-sub getUsersWithRole {
-    my ($self, $userRole) = @_;
-        my $keysAndValues = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        my $usersVector = 'org::allbinary::util::BasicArrayListD'->new();
-        $keysAndValues->put($org::allbinary::business::user::role::UserRoleData::NAME->toString(), $userRole->toString());
-        my $usersHashMapVector = $self->SUPER::getRows($keysAndValues);
-        my $size = $usersHashMapVector->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $userHashMap = $usersHashMapVector->get($index);
-            if (defined($userHashMap)) {
-                $usersVector->add('org::allbinary::business::user::modules::User'->new($userHashMap));
+    method getStoreManagers {storeFrontInterface} {
+        set keysAndValues [[::StdUtil::getInstance] createHashMap]
+        set usersVector [::BasicArrayListD new]
+        $keysAndValues put [jstr [::UserRoleData::staticGet_NAME]] [jstr [[::UserRoleFactory::getInstance] jget STOREMANAGER]]
+        $keysAndValues put [::UserData::staticGet_PERMISSIONS] [$storeFrontInterface getName]
+        set usersHashMapVector [my [jsupermethod [self class] getRows] $keysAndValues]
+        set size [$usersHashMapVector size]
+        for {set i 0} {[expr {$i < $size}]} {jpostincr i 1} {
+            set userHashMap [$usersHashMapVector get $i]
+            if {[expr {$userHashMap ne {}}]} {
+                $usersVector add [::User new $userHashMap]
             }
         }
-        return $usersVector;
-}
+        return $usersVector
+    }
+    
 
+    method getCustomers {} {
+        return [my getUsersWithRole [[::UserRoleFactory::getInstance] jget CUSTOMER]]
+    }
+    
 
-# throws Exception
-sub getUsers {
-    my ($self, $storeFrontInterface) = @_;
-        my $keysAndValues = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        my $usersVector = 'org::allbinary::util::BasicArrayListD'->new();
-        $keysAndValues->put('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}, $storeFrontInterface->getName());
-        my $usersHashMapVector = $self->SUPER::getRows($keysAndValues);
-        my $size = $usersHashMapVector->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $userHashMap = $usersHashMapVector->get($index);
-            if (defined($userHashMap)) {
-                $usersVector->add('org::allbinary::business::user::modules::User'->new($userHashMap));
+    method getUsersWithRole {userRole} {
+        set keysAndValues [[::StdUtil::getInstance] createHashMap]
+        set usersVector [::BasicArrayListD new]
+        $keysAndValues put [jstr [::UserRoleData::staticGet_NAME]] [jstr $userRole]
+        set usersHashMapVector [my [jsupermethod [self class] getRows] $keysAndValues]
+        set size [$usersHashMapVector size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set userHashMap [$usersHashMapVector get $index]
+            if {[expr {$userHashMap ne {}}]} {
+                $usersVector add [::User new $userHashMap]
             }
         }
-        return $usersVector;
-}
+        return $usersVector
+    }
+    
 
+    method getUsers {storeFrontInterface} {
+        set keysAndValues [[::StdUtil::getInstance] createHashMap]
+        set usersVector [::BasicArrayListD new]
+        $keysAndValues put [[::StoreFrontData::getInstance] jget NAME] [$storeFrontInterface getName]
+        set usersHashMapVector [my [jsupermethod [self class] getRows] $keysAndValues]
+        set size [$usersHashMapVector size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set userHashMap [$usersHashMapVector get $index]
+            if {[expr {$userHashMap ne {}}]} {
+                $usersVector add [::User new $userHashMap]
+            }
+        }
+        return $usersVector
+    }
+    
 
-# throws Exception
-sub getUser {
-    my ($self, $userName) = @_;
-        my $row = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $row->put($org::allbinary::business::user::UserData::USERNAME, $userName);
-        my $userHashMap = $self->SUPER::getRow($row);
-        if (defined($userHashMap)) {
-            return 'org::allbinary::business::user::CreateUserFactory'->getInstance($userHashMap);
+    method getUser {userName} {
+        set row [[::StdUtil::getInstance] createHashMap]
+        $row put [::UserData::staticGet_USERNAME] $userName
+        set userHashMap [my [jsupermethod [self class] getRow] $row]
+        if {[expr {$userHashMap ne {}}]} {
+            return [::CreateUserFactory::getInstance $userHashMap]
         } else {
-            return undef;
+            return {}
         }
-}
-
-
-sub deleteWhere {
-    my ($self, $key, $value) = @_;
+    }
+    
+    method deleteWhere {args} {
+        if {[llength $args] == 2} {
+            lassign $args key value
+        my variable logUtil
         try {
-            $self->SUPER::deleteWhere($key, $value);
-            if ($org::allbinary::data::tables::user::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::user::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->putF($self->{commonStrings}->{SUCCESS}, $self, "deleteWhere");
+            my [jsupermethod [self class] deleteWhere] $key $value
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $logUtil putF [[my jget commonStrings] jget SUCCESS] [self] "deleteWhere"
             }
-        } catch ($e) {
-            if ($org::allbinary::data::tables::user::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::user::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, "deleteWhere", $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $logUtil put [[my jget commonStrings] jget FAILURE] [self] "deleteWhere" $e
             }
         }
-}
+            return
+        }
+        return [next {*}$args]
+    }
+    
 
-
-sub login {
-    my ($self, $userName, $password) = @_;
+    method login {userName password} {
+        my variable logUtil
         try {
-            my $isUserNameAndPasswordCorrect = 0;
-            my $result = $self->SUPER::getField($org::allbinary::business::user::UserData::USERNAME, $userName, $org::allbinary::business::user::UserData::PASSWORD);
-            my $encryption = $self->SUPER::getField($org::allbinary::business::user::UserData::USERNAME, $userName, 'org::allbinary::business::entry::EntryData'->getInstance()->{ENCRYPTION});
-            if (defined($encryption) && ($encryption cmp $self->{stringUtil}->{EMPTY_STRING}) != 0) {
-                $isUserNameAndPasswordCorrect = ($result cmp 'org::allbinary::logic::control::crypt::SuperCrypt'->new(int($encryption))->encrypt($password));
+            set isUserNameAndPasswordCorrect 0
+            set result [my [jsupermethod [self class] getField] [::UserData::staticGet_USERNAME] $userName [::UserData::staticGet_PASSWORD]]
+            set encryption [my [jsupermethod [self class] getField] [::UserData::staticGet_USERNAME] $userName [[::EntryData::getInstance] jget ENCRYPTION]]
+            if {[expr {[expr {$encryption ne {}}] && [expr {[jcompareto $encryption [[my jget stringUtil] jget EMPTY_STRING]] != 0}]}]} {
+                set isUserNameAndPasswordCorrect [jcompareto $result [[::SuperCrypt new [junbox $encryption intValue]] encrypt $password]]
             } else {
-                if ($org::allbinary::data::tables::user::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::user::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                    $self->{logUtil}->putF("Command Success but login failed for user: " . $userName . " because user did not exist", $self, "login");
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                    $logUtil putF [string cat [string cat "Command Success but login failed for user: " $userName] " because user did not exist"] [self] "login"
                 }
-                return $org::allbinary::globals::GLOBALS2::LOGINFAILED;
+                return [::GLOBALS2::staticGet_LOGINFAILED]
             }
-            if ($isUserNameAndPasswordCorrect == 0) {
-                if ($org::allbinary::data::tables::user::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::user::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                    my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-                    $stringBuffer->append($self->{COMMAND_SUCCESS_FOR_USER});
-                    $stringBuffer->append($userName);
-                    $stringBuffer->append($self->{PASSWORD_LABEL});
-                    $stringBuffer->append($password);
-                    $stringBuffer->append($self->{EQUALS});
-                    $stringBuffer->append($result);
-                    $self->{logUtil}->putF($stringBuffer->toString(), $self, "login");
+            if {[expr {$isUserNameAndPasswordCorrect == 0}]} {
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                    set stringBuffer [::StringMaker new]
+                    $stringBuffer append [my jget COMMAND_SUCCESS_FOR_USER]
+                    $stringBuffer append $userName
+                    $stringBuffer append [my jget PASSWORD_LABEL]
+                    $stringBuffer append $password
+                    $stringBuffer append [my jget EQUALS]
+                    $stringBuffer append $result
+                    $logUtil putF [jstr $stringBuffer] [self] "login"
                 }
-                return $org::allbinary::globals::GLOBALS2::LOGINSUCCESS;
+                return [::GLOBALS2::staticGet_LOGINSUCCESS]
             } else {
-                if ($org::allbinary::data::tables::user::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::user::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                    my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-                    $stringBuffer->append($self->{COMMAND_SUCCESS_BUT_LOGIN_FAILED});
-                    $stringBuffer->append($userName);
-                    $stringBuffer->append($self->{INVALID_PASSWORD_LABEL});
-                    $stringBuffer->append('org::allbinary::logic::control::crypt::SuperCrypt'->new(int($encryption))->encrypt($password));
-                    $stringBuffer->append($self->{NOT_EQUAL});
-                    $stringBuffer->append($result);
-                    $stringBuffer->append($self->{END_QUOTES});
-                    $self->{logUtil}->putF($stringBuffer->toString(), $self, "login");
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                    set stringBuffer [::StringMaker new]
+                    $stringBuffer append [my jget COMMAND_SUCCESS_BUT_LOGIN_FAILED]
+                    $stringBuffer append $userName
+                    $stringBuffer append [my jget INVALID_PASSWORD_LABEL]
+                    $stringBuffer append [[::SuperCrypt new [junbox $encryption intValue]] encrypt $password]
+                    $stringBuffer append [my jget NOT_EQUAL]
+                    $stringBuffer append $result
+                    $stringBuffer append [my jget END_QUOTES]
+                    $logUtil putF [jstr $stringBuffer] [self] "login"
                 }
-                return $org::allbinary::globals::GLOBALS2::LOGINFAILED;
+                return [::GLOBALS2::staticGet_LOGINFAILED]
             }
-        } catch ($e) {
-            if ($org::allbinary::data::tables::user::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::user::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, "login", $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $logUtil put [[my jget commonStrings] jget FAILURE] [self] "login" $e
             }
-            return "Error";
+            return "Error"
         }
+    }
+    
+
+    method update {userName updatedValues} {
+        my [jsupermethod [self class] updateWhere] [::UserData::staticGet_USERNAME] $userName $updatedValues
+    }
+    
+
+    method dropTables {} {
+        return [my [jsupermethod [self class] dropTable]]
+    }
+    
+
+    method createTableStatement {} {
+        set entryData [::EntryData::getInstance]
+        set stringBuffer [::StringMaker new]
+        [[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[$stringBuffer append [[my jget sqlStrings] jget CREATE_TABLE]] append [my jget tableName]] append [[my jget sqlStrings] jget START]] append [::UserData::staticGet_USERNAME]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [::UserData::staticGet_PREFIXNAME]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN]] append [::UserData::staticGet_FIRSTNAME]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN]] append [::UserData::staticGet_LASTNAME]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN]] append [::UserData::staticGet_MIDDLENAME]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN]] append [::UserData::staticGet_SUFFIXNAME]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN]] append [::UserData::staticGet_COMPANY]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN]] append [::UserData::staticGet_POSITIONATCOMPANY]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN]] append [::UserData::staticGet_MAINEMAIL]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [::UserData::staticGet_SECONDARYEMAIL]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN]] append [::UserData::staticGet_HOMEPHONE]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN]] append [::UserData::staticGet_CELLPHONE]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN]] append [::UserData::staticGet_WORKPHONE]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN]] append [::UserData::staticGet_OTHERCONTACT]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN]] append [::UserData::staticGet_ELECTRONICDEVICE]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN]] append [::UserData::staticGet_FAX]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN]] append [jstr [::UserRoleData::staticGet_NAME]]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [::UserData::staticGet_CONFIGURATION]] append [[my jget sqlTypeStrings] jget BLOB_NOT_NULL]] append [::UserData::staticGet_PERMISSIONS]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN]] append [$entryData jget ENCRYPTION]] append [[my jget sqlTypeStrings] jget MAX_BIG_INT_UNSIGNED_NOT_NULL]] append [::UserData::staticGet_SECRET]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN]] append [::UserData::staticGet_PASSWORD]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [$entryData jget ENABLE]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN]] append [$entryData jget TIMECREATED]] append [[my jget sqlTypeStrings] jget MAX_BIG_INT_UNSIGNED_NOT_NULL]] append [$entryData jget LASTMODIFIED]] append [[my jget sqlTypeStrings] jget MAX_BIG_INT_UNSIGNED_NOT_NULL]] append [[my jget sqlStrings] jget PRIMARY_KEY]] append [::UserData::staticGet_USERNAME]] append [[my jget sqlStrings] jget END]
+        return [jstr $stringBuffer]
+    }
+    
+    method createTable {args} {
+        if {[llength $args] == 0} {
+        return [my [jsupermethod [self class] createTable] [my createTableStatement]]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+
+    method dropTable {} {
+        return [my [jsupermethod [self class] dropTable]]
+    }
+}
+jregisterclass {org.allbinary.data.tables.user.UserEntity} ::UserEntity {::UserEntityInterface}
+
+namespace eval ::UserEntity {
 }
 
-
-sub update {
-    my ($self, $userName, $updatedValues) = @_;
-        $self->SUPER::updateWhere($org::allbinary::business::user::UserData::USERNAME, $userName, $updatedValues);
-}
-
-
-sub dropTables {
-    my ($self) = @_;
-        return $self->SUPER::dropTable();
-}
-
-
-sub createTableStatement {
-    my ($self) = @_;
-        my $entryData = 'org::allbinary::business::entry::EntryData'->getInstance();
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($self->{sqlStrings}->{CREATE_TABLE})->append($self->{tableName})->append($self->{sqlStrings}->{START})->append($org::allbinary::business::user::UserData::USERNAME)->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($org::allbinary::business::user::UserData::PREFIXNAME)->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN})->append($org::allbinary::business::user::UserData::FIRSTNAME)->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN})->append($org::allbinary::business::user::UserData::LASTNAME)->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN})->append($org::allbinary::business::user::UserData::MIDDLENAME)->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN})->append($org::allbinary::business::user::UserData::SUFFIXNAME)->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN})->append($org::allbinary::business::user::UserData::COMPANY)->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN})->append($org::allbinary::business::user::UserData::POSITIONATCOMPANY)->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN})->append($org::allbinary::business::user::UserData::MAINEMAIL)->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($org::allbinary::business::user::UserData::SECONDARYEMAIL)->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN})->append($org::allbinary::business::user::UserData::HOMEPHONE)->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN})->append($org::allbinary::business::user::UserData::CELLPHONE)->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN})->append($org::allbinary::business::user::UserData::WORKPHONE)->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN})->append($org::allbinary::business::user::UserData::OTHERCONTACT)->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN})->append($org::allbinary::business::user::UserData::ELECTRONICDEVICE)->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN})->append($org::allbinary::business::user::UserData::FAX)->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN})->append($org::allbinary::business::user::role::UserRoleData::NAME->toString())->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($org::allbinary::business::user::UserData::CONFIGURATION)->append($self->{sqlTypeStrings}->{BLOB_NOT_NULL})->append($org::allbinary::business::user::UserData::PERMISSIONS)->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN})->append($entryData->{ENCRYPTION})->append($self->{sqlTypeStrings}->{MAX_BIG_INT_UNSIGNED_NOT_NULL})->append($org::allbinary::business::user::UserData::SECRET)->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN})->append($org::allbinary::business::user::UserData::PASSWORD)->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($entryData->{ENABLE})->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN})->append($entryData->{TIMECREATED})->append($self->{sqlTypeStrings}->{MAX_BIG_INT_UNSIGNED_NOT_NULL})->append($entryData->{LASTMODIFIED})->append($self->{sqlTypeStrings}->{MAX_BIG_INT_UNSIGNED_NOT_NULL})->append($self->{sqlStrings}->{PRIMARY_KEY})->append($org::allbinary::business::user::UserData::USERNAME)->append($self->{sqlStrings}->{END});
-        return $stringBuffer->toString();
-}
-
-
-sub createTable {
-    my ($self) = @_;
-        return $self->SUPER::createTable($self->createTableStatement());
-}
-
-
-sub dropTable {
-    my ($self) = @_;
-        return $self->SUPER::dropTable();
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::context::modules::storefront::StoreFrontData ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::business::entry::EntryData ();
-use org::allbinary::business::init::db::UserDbInitInfo ();
-use org::allbinary::business::user::CreateUserFactory ();
-use org::allbinary::business::user::UserData ();
-use org::allbinary::business::user::UserInterface ();
-use org::allbinary::business::user::modules::User ();
-use org::allbinary::business::user::role::UserRole ();
-use org::allbinary::business::user::role::UserRoleData ();
-use org::allbinary::business::user::role::UserRoleFactory ();
-use org::allbinary::globals::GLOBALS2 ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::sql::AbSqlBean ();
-use org::allbinary::logic::control::crypt::SuperCrypt ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::data::tables::user::UserEntityInterface ();
-
-1;
 

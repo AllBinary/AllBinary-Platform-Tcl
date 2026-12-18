@@ -30,9 +30,7 @@ oo::define ::PreGameScrollSelectionForm {
     }
     
     constructor {title items formPaintableFactory backgroundBasicColor foregroundBasicColor} {
-        my initDefaults_PreGameScrollSelectionForm
         next $title $items $formPaintableFactory 0 3 false $backgroundBasicColor $foregroundBasicColor
-        my initFields_PreGameScrollSelectionForm
     }
     
     method init {args} {

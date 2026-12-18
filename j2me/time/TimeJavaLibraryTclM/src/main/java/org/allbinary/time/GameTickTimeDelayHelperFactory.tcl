@@ -30,9 +30,7 @@ oo::define ::GameTickTimeDelayHelperFactory {
     
     
     constructor {} {
-        my initDefaults_GameTickTimeDelayHelperFactory
         next
-        my initFields_GameTickTimeDelayHelperFactory
     }
 }
 jregisterclass {org.allbinary.time.GameTickTimeDelayHelperFactory} ::GameTickTimeDelayHelperFactory

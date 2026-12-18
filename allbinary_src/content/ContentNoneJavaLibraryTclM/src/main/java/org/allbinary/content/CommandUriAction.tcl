@@ -23,7 +23,8 @@ oo::class create ::CommandUriAction {
 
 oo::define ::CommandUriAction {
     method initDefaults_CommandUriAction {} {
-        my jset logUtil {}
+        my variable logUtil
+        set logUtil {}
     }
     method initFields_CommandUriAction {} {
         my jset logUtil [::LogUtil::getInstance]

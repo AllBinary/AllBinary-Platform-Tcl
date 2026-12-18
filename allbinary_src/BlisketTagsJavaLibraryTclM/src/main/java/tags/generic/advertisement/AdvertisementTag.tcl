@@ -11,47 +11,51 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package tags.generic.advertisement
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::StoreValidationTransformTag}
 
-package tags::generic::advertisement::AdvertisementTag;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'tags::StoreValidationTransformTag';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    return $self;
+if {[info object isa class ::AdvertisementTag]} {
+    oo::define ::AdvertisementTag superclass ::StoreValidationTransformTag
+} else {
+oo::class create ::AdvertisementTag {
+    superclass ::StoreValidationTransformTag
+}
 }
 
+oo::define ::AdvertisementTag {
+    method initDefaults_AdvertisementTag {} {
+    }
+    method initFields_AdvertisementTag {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
 
-# throws JspTagException
-sub doStartTag {
-    my ($self) = @_;
+    method doStartTag {} {
         try {
-            $self->setName("Basic Ad View");
-            $self->setObjectFile("views.generic.advertisement.ValidationView");
-            if (defined($self->getCommand())) {
-                if ($self->getCommand()->compareTo($tags::generic::advertisement::org::allbinary->{globals}->{GLOBALS2}->{VIEW}) == 0) {
+            my setName "Basic Ad View"
+            my setObjectFile "views.generic.advertisement.ValidationView"
+            if {[expr {[my getCommand] ne {}}]} {
+                if {[expr {[[my getCommand] compareTo [::GLOBALS2::staticGet_VIEW]] == 0}]} {
                 } else {
-                    die ("No Such View Command: " . $self->getCommand());
+                    ::error [jexception Exception [string cat "No Such View Command: " [jstr [my getCommand]]]]
                 }
-                return $self->SUPER::doStartTag();
+                return [my [jsupermethod [self class] doStartTag]]
             }
-            die ("Command Null");
-        } catch ($e) {
-            'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagRedirect($self->{pageContext}, $e);
-            return $self->{SKIP_BODY};
+            ::error [jexception Exception "Command Null"]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::AbResponseHandler::sendJspTagRedirect [my jget pageContext] $e
+            return [::StoreValidationTransformTag::staticGet_SKIP_BODY]
         }
+    }
+}
+jregisterclass {tags.generic.advertisement.AdvertisementTag} ::AdvertisementTag
+
+namespace eval ::AdvertisementTag {
 }
 
-use java::lang::Object ();
-# use javax::servlet::jsp::JspTagException ();
-use org::allbinary::logic::communication::http::request::AbResponseHandler ();
-use tags::StoreValidationTransformTag ();
-
-1;
 

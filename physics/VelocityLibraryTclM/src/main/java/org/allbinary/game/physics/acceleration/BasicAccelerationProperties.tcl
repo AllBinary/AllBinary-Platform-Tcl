@@ -23,8 +23,9 @@ oo::class create ::BasicAccelerationProperties {
 
 oo::define ::BasicAccelerationProperties {
     method initDefaults_BasicAccelerationProperties {} {
-        my jset forward 0
-        my jset reverse 0
+        my variable forward reverse
+        set forward 0
+        set reverse 0
     }
     method initFields_BasicAccelerationProperties {} {
         
@@ -35,7 +36,6 @@ oo::define ::BasicAccelerationProperties {
     constructor {forward reverse} {
         my initDefaults_BasicAccelerationProperties
         next
-        my initFields_BasicAccelerationProperties
         my setForward $forward
         my setReverse $reverse
     }

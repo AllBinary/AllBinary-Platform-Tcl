@@ -30,9 +30,7 @@ oo::define ::NoThirdPartyStore {
     }
     
     constructor {} {
-        my initDefaults_NoThirdPartyStore
         next [[::StringUtil::getInstance] jget EMPTY_STRING]
-        my initFields_NoThirdPartyStore
     }
     
 

@@ -24,7 +24,8 @@ oo::class create ::ColorFillPaintable {
 
 oo::define ::ColorFillPaintable {
     method initDefaults_ColorFillPaintable {} {
-        my jset displayInfoSingleton {}
+        my variable displayInfoSingleton
+        set displayInfoSingleton {}
     }
     method initFields_ColorFillPaintable {} {
         my jset displayInfoSingleton [::DisplayInfoSingleton::getInstance]
@@ -39,8 +40,9 @@ oo::define ::ColorFillPaintable {
     
 
     method paint {graphics} {
+        my variable displayInfoSingleton
         $graphics setColor [my jget colorP]
-        $graphics fillRect 0 0 [[my jget displayInfoSingleton] getLastWidth] [[my jget displayInfoSingleton] getLastHeight]
+        $graphics fillRect 0 0 [$displayInfoSingleton getLastWidth] [$displayInfoSingleton getLastHeight]
     }
 }
 jregisterclass {org.allbinary.game.paint.ColorFillPaintable} ::ColorFillPaintable

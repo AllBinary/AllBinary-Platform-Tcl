@@ -23,18 +23,19 @@ oo::class create ::OperatingSystems {
 
 oo::define ::OperatingSystems {
     method initDefaults_OperatingSystems {} {
-        my jset LINUX {}
-        my jset WINDOWS {}
-        my jset SOLARIS {}
-        my jset WINDOWS2000 {}
-        my jset WINDOWS_NT {}
-        my jset WINDOWS_10 {}
-        my jset WINDOWS_11 {}
-        my jset WINDOWS_VISTA {}
-        my jset WINDOWS_XP {}
-        my jset ANDROID {}
-        my jset HARMONY {}
-        my jset unknownSpecificOSAllowed false
+        my variable LINUX WINDOWS SOLARIS WINDOWS2000 WINDOWS_NT WINDOWS_10 WINDOWS_11 WINDOWS_VISTA WINDOWS_XP ANDROID HARMONY unknownSpecificOSAllowed
+        set LINUX {}
+        set WINDOWS {}
+        set SOLARIS {}
+        set WINDOWS2000 {}
+        set WINDOWS_NT {}
+        set WINDOWS_10 {}
+        set WINDOWS_11 {}
+        set WINDOWS_VISTA {}
+        set WINDOWS_XP {}
+        set ANDROID {}
+        set HARMONY {}
+        set unknownSpecificOSAllowed false
     }
     method initFields_OperatingSystems {} {
         my jset LINUX "Linux"

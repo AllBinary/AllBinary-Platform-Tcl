@@ -11,61 +11,62 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package taghelpers
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TagHelper}
 
-package taghelpers::StoreTagWorkFlowHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'admin::taghelpers::TagHelper';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{abeClientInformation} = 'org::allbinary::logic::system::security::licensing::ServiceClientInformationInterfaceFactory'->getInstance();
-    $self->{storeWorkFlowInterface} = undef;
+if {[info object isa class ::StoreTagWorkFlowHelper]} {
+    oo::define ::StoreTagWorkFlowHelper superclass ::TagHelper
+} else {
+oo::class create ::StoreTagWorkFlowHelper {
+    superclass ::TagHelper
+}
 }
 
-
-sub new {
-    my ($class, $hashMap, $pageContext) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        if ($taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPER})) {
-            $self->{logUtil}->putF("Properties: " . $hashMap->toString(), $self, "StoreTagWorkFlowHelper()");
+oo::define ::StoreTagWorkFlowHelper {
+    method initDefaults_StoreTagWorkFlowHelper {} {
+        my variable logUtil abeClientInformation storeWorkFlowInterface
+        set logUtil {}
+        set abeClientInformation {}
+        set storeWorkFlowInterface {}
+    }
+    method initFields_StoreTagWorkFlowHelper {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset abeClientInformation [::ServiceClientInformationInterfaceFactory::getInstance]
+        
+        return
+    }
+    
+    constructor {hashMap pageContext} {
+        my initDefaults_StoreTagWorkFlowHelper
+        next
+        my initFields_StoreTagWorkFlowHelper
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPER]]} {
+            [my jget logUtil] putF [string cat "Properties: " [jstr $hashMap]] [self] "StoreTagWorkFlowHelper()"
         }
-        $self->{storeWorkFlowInterface} = 'org::allbinary::logic::control::workflow::StoreTagWorkFlowFactory'->getInstance()->getInstance($self->{abeClientInformation}, $hashMap, $pageContext);
-    return $self;
-}
+        my jset storeWorkFlowInterface [[::StoreTagWorkFlowFactory::getInstance] getInstance [my jget abeClientInformation] $hashMap $pageContext]
+    }
+    
 
-
-# throws Exception
-sub process {
-    my ($self) = @_;
+    method process {} {
+        my variable logUtil
         try {
-            if ($taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPER})) {
-                $self->{logUtil}->putF("Process", $self, $self->{commonStrings}->{PROCESS});
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPER]]} {
+                $logUtil putF "Process" [self] [[my jget commonStrings] jget PROCESS]
             }
-            return $self->{storeWorkFlowInterface}->process();
-        } catch ($e) {
-            my $error = "Failed to process workflow: ";
-            if ($taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "view()", $e);
+            return [[my jget storeWorkFlowInterface] process]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to process workflow: "
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "view()" $e
             }
-            die $e;
+            ::error $e
         }
+    }
+}
+jregisterclass {taghelpers.StoreTagWorkFlowHelper} ::StoreTagWorkFlowHelper
+
+namespace eval ::StoreTagWorkFlowHelper {
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-# use javax::servlet::jsp::PageContext ();
-use admin::taghelpers::TagHelper ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::control::workflow::StoreTagWorkFlowFactory ();
-use org::allbinary::logic::control::workflow::StoreWorkFlowInterface ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::system::security::licensing::ServiceClientInformationInterfaceFactory ();
-
-1;
 

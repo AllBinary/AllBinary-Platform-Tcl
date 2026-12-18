@@ -29,9 +29,7 @@ oo::define ::FullScreenUtil {
     }
 
     constructor {} {
-        my initDefaults_FullScreenUtil
         next
-        my initFields_FullScreenUtil
     }
     
     

@@ -11,99 +11,110 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package taghelpers.transform.info
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ModifyTable}
 
-package taghelpers::transform::info::TransformInfoRequestHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'admin::taghelpers::ModifyTable';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{transformInfoInterface} = undef;
+if {[info object isa class ::TransformInfoRequestHelper]} {
+    oo::define ::TransformInfoRequestHelper superclass ::ModifyTable
+} else {
+oo::class create ::TransformInfoRequestHelper {
+    superclass ::ModifyTable
+}
 }
 
-
-sub new {
-    my ($class, $propertiesHashMap, $pageContext) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{transformInfoInterface} = 'org::allbinary::logic::visual::transform::info::TransformInfoHttpStoreNoManipulation'->new($propertiesHashMap, $pageContext);
-    return $self;
-}
-
-
-sub update {
-    my ($self) = @_;
+oo::define ::TransformInfoRequestHelper {
+    method initDefaults_TransformInfoRequestHelper {} {
+        my variable logUtil transformInfoInterface
+        set logUtil {}
+        set transformInfoInterface {}
+    }
+    method initFields_TransformInfoRequestHelper {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        return
+    }
+    
+    constructor {propertiesHashMap pageContext} {
+        my initDefaults_TransformInfoRequestHelper
+        next
+        my initFields_TransformInfoRequestHelper
+        my jset transformInfoInterface [::TransformInfoHttpStoreNoManipulation new $propertiesHashMap $pageContext]
+    }
+    
+    method update {args} {
+        if {[llength $args] == 0} {
+        my variable logUtil
         try {
-            my $success = "Updated Successfully";
-            my $hashMapData = $self->{transformInfoInterface}->toHashMap();
-            'org::allbinary::data::tables::transform::info::TransformInfoEntityBuilder'->getInstance()->update($hashMapData);
-            if ($taghelpers::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($taghelpers::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "update()");
+            set success "Updated Successfully"
+            set hashMapData [[my jget transformInfoInterface] toHashMap]
+            [::TransformInfoEntityBuilder::getInstance] update $hashMapData
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "update()"
             }
-            return $success;
-        } catch ($e) {
-            my $error = "Failed to update storefronts table";
-            if ($taghelpers::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($taghelpers::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "update()", $e);
+            return $success
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to update storefronts table"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "update()" $e
             }
-            return $error;
+            return $error
         }
-}
-
-
-sub insert {
-    my ($self) = @_;
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    method insert {args} {
+        if {[llength $args] == 0} {
+        my variable logUtil
         try {
-            my $success = "Added TransformInfo Successfully";
-            my $values = $self->{transformInfoInterface}->toVector();
-            'org::allbinary::data::tables::transform::info::TransformInfoEntityBuilder'->getInstance()->insert($values);
-            if ($taghelpers::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($taghelpers::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "insert()");
+            set success "Added TransformInfo Successfully"
+            set values [[my jget transformInfoInterface] toVector]
+            [::TransformInfoEntityBuilder::getInstance] insert $values
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "insert()"
             }
-            return $success;
-        } catch ($e) {
-            my $error = "Failed to add storefronts table";
-            if ($taghelpers::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($taghelpers::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "insert()", $e);
+            return $success
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to add storefronts table"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "insert()" $e
             }
-            return $error;
+            return $error
         }
-}
-
-
-sub delete {
-    my ($self) = @_;
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    method delete {args} {
+        if {[llength $args] == 0} {
+        my variable logUtil
         try {
-            my $success = "Delete Successfully";
-            'org::allbinary::data::tables::transform::info::TransformInfoEntityBuilder'->getInstance()->delete($self->{transformInfoInterface}->getKey());
-            if ($taghelpers::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($taghelpers::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "delete()");
+            set success "Delete Successfully"
+            [::TransformInfoEntityBuilder::getInstance] delete [[my jget transformInfoInterface] getKey]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "delete()"
             }
-            return $success;
-        } catch ($e) {
-            my $error = "Failed to delete storefronts table";
-            if ($taghelpers::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($taghelpers::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "delete()", $e);
+            return $success
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to delete storefronts table"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "delete()" $e
             }
-            return $error;
+            return $error
         }
+            return
+        }
+        return [next {*}$args]
+    }
+}
+jregisterclass {taghelpers.transform.info.TransformInfoRequestHelper} ::TransformInfoRequestHelper
+
+namespace eval ::TransformInfoRequestHelper {
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-# use javax::servlet::jsp::PageContext ();
-use admin::taghelpers::ModifyTable ();
-use org::allbinary::data::tables::transform::info::TransformInfoEntityBuilder ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::visual::transform::info::TransformInfoHttpInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfoHttpStoreNoManipulation ();
-
-1;
 

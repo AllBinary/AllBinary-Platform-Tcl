@@ -17,9 +17,7 @@ oo::define ::EGLConfig {
     }
     
     constructor {} {
-        my initDefaults_EGLConfig
         next
-        my initFields_EGLConfig
         ::error [jexception RuntimeException {}]
     }
 }

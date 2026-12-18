@@ -30,9 +30,7 @@ oo::define ::NullJ2SEControl {
     }
     
     constructor {type} {
-        my initDefaults_NullJ2SEControl
         next $type
-        my initFields_NullJ2SEControl
     }
 }
 jregisterclass {org.allbinary.media.audio.NullJ2SEControl} ::NullJ2SEControl

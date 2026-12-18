@@ -11,66 +11,66 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.business.context.modules.storefront.generator
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::HttpStoreComponentView}
 
-package views::business::context::modules::storefront::generator::GeneratorStoreFrontContextView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'views::business::context::modules::storefront::HttpStoreComponentView';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::GeneratorStoreFrontContextView]} {
+    oo::define ::GeneratorStoreFrontContextView superclass ::HttpStoreComponentView
+} else {
+oo::class create ::GeneratorStoreFrontContextView {
+    superclass ::HttpStoreComponentView
+}
 }
 
-
-sub new {
-    my ($class, $transformInfoInterface) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface);
-    _init_fields($self);
-        # super(...) made $self above
-        if ($views::business::context::modules::storefront::generator::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::modules::storefront::generator::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("View Name: " . $transformInfoInterface->getName(), $self, $self->{commonStrings}->{CONSTRUCTOR});
+oo::define ::GeneratorStoreFrontContextView {
+    method initDefaults_GeneratorStoreFrontContextView {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_GeneratorStoreFrontContextView {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    constructor {transformInfoInterface} {
+        my initDefaults_GeneratorStoreFrontContextView
+        next $transformInfoInterface
+        my initFields_GeneratorStoreFrontContextView
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            [my jget logUtil] putF [string cat "View Name: " [$transformInfoInterface getName]] [self] [[my jget commonStrings] jget CONSTRUCTOR]
         }
-    return $self;
-}
-
-
-# throws Exception
-sub view {
-    my ($self, $group) = @_;
-        my $result = 'org::allbinary::logic::visual::transform::generator::TransformsGeneratorUtil'->getInstance()->generateComponentsFromObjectConfig($self->{abeClientInformation}, $self->getTransformInfoInterface(), $group);
-        if ($views::business::context::modules::storefront::generator::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::modules::storefront::generator::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{JSPEXTRAOUTPUT})) {
-            return $result;
+    }
+    
+    method view {args} {
+        if {[llength $args] == 1} {
+            lassign $args group
+        set result [[::TransformsGeneratorUtil::getInstance] generateComponentsFromObjectConfig [my jget abeClientInformation] [my getTransformInfoInterface] $group]
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget JSPEXTRAOUTPUT]]} {
+            return $result
         } else {
-            return 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+            return [[::StringUtil::getInstance] jget EMPTY_STRING]
         }
-}
-
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub view {
-    my ($self) = @_;
+            return
+        }
+        if {[llength $args] == 0} {
         try {
-            return $self->view('org::allbinary::logic::visual::transform::info::TransformInfosData'->getInstance()->{ALL});
-        } catch ($e) {
-            if ($views::business::context::modules::storefront::generator::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::modules::storefront::generator::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "view()", $e);
+            return [my view [[::TransformInfosData::getInstance] jget ALL]]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "view()" $e
             }
-            die $e;
+            ::error $e
         }
+            return
+        }
+        return [next {*}$args]
+    }
+    
+}
+jregisterclass {views.business.context.modules.storefront.generator.GeneratorStoreFrontContextView} ::GeneratorStoreFrontContextView
+
+namespace eval ::GeneratorStoreFrontContextView {
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::visual::transform::generator::TransformsGeneratorUtil ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfosData ();
-use views::business::context::modules::storefront::HttpStoreComponentView ();
-
-1;
 

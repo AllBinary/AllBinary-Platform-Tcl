@@ -30,9 +30,7 @@ oo::define ::SourceCollisionHelper {
     }
     
     constructor {layerInterface} {
-        my initDefaults_SourceCollisionHelper
         next $layerInterface
-        my initFields_SourceCollisionHelper
     }
     
 

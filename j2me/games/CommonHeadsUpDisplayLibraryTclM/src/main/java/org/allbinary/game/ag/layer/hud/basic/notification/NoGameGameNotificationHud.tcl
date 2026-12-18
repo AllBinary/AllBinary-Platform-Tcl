@@ -30,9 +30,7 @@ oo::define ::NoGameGameNotificationHud {
     }
     
     constructor {} {
-        my initDefaults_NoGameGameNotificationHud
         next [[::BasicHudFactory::getInstance] jget TOPCENTER] [[::BasicHudFactory::getInstance] jget HORIZONTAL] 2 [[::BasicColorFactory::getInstance] jget RED]
-        my initFields_NoGameGameNotificationHud
         my jset updateMaxWidth 40
         my jset updateMaxHeight 14
     }

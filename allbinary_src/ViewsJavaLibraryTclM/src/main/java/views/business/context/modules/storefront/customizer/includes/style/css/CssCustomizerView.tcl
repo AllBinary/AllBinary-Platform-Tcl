@@ -11,58 +11,57 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.business.context.modules.storefront.customizer.includes.style.css
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::HttpStoreComponentView}
 
-package views::business::context::modules::storefront::customizer::includes::style::css::CssCustomizerView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'views::business::context::modules::storefront::HttpStoreComponentView';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{styleValidationInterface} = undef;
+if {[info object isa class ::CssCustomizerView]} {
+    oo::define ::CssCustomizerView superclass ::HttpStoreComponentView
+} else {
+oo::class create ::CssCustomizerView {
+    superclass ::HttpStoreComponentView
+}
 }
 
+oo::define ::CssCustomizerView {
+    method initDefaults_CssCustomizerView {} {
+        my variable logUtil styleValidationInterface
+        set logUtil {}
+        set styleValidationInterface {}
+    }
+    method initFields_CssCustomizerView {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        return
+    }
+    
+    constructor {transformInfoInterface} {
+        my initDefaults_CssCustomizerView
+        next $transformInfoInterface
+        my initFields_CssCustomizerView
+    }
+    
 
-sub new {
-    my ($class, $transformInfoInterface) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface);
-    _init_fields($self);
-        # super(...) made $self above
-    return $self;
-}
+    method addDomNodeInterfaces {} {
+        my addDomNodeInterface [my jget styleValidationInterface]
+    }
+    
 
-
-# throws Exception
-sub addDomNodeInterfaces {
-    my ($self) = @_;
-        $self->addDomNodeInterface($self->{styleValidationInterface});
-}
-
-
-# throws Exception
-sub view {
-    my ($self) = @_;
+    method view {} {
         try {
-            $self->addDomNodeInterfaces();
-            return $self->SUPER::view();
-        } catch ($e) {
-            if ($views::business::context::modules::storefront::customizer::includes::style::css::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::modules::storefront::customizer::includes::style::css::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "view()", $e);
+            my addDomNodeInterfaces
+            return [my [jsupermethod [self class] view]]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "view()" $e
             }
-            die $e;
+            ::error $e
         }
+    }
+}
+jregisterclass {views.business.context.modules.storefront.customizer.includes.style.css.CssCustomizerView} ::CssCustomizerView
+
+namespace eval ::CssCustomizerView {
 }
 
-use java::lang::Object ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::control::validate::ValidationInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use views::business::context::modules::storefront::HttpStoreComponentView ();
-
-1;
 

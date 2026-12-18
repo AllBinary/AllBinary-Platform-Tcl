@@ -11,29 +11,34 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.io.file
 
-package org::allbinary::logic::io::file::AbFileNativeUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::AbFileNativeUtil]} {
+    oo::define ::AbFileNativeUtil superclass ::JObject
+} else {
+oo::class create ::AbFileNativeUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::AbFileNativeUtil {
+    method initDefaults_AbFileNativeUtil {} {
+    }
+    method initFields_AbFileNativeUtil {} {
+        return
+    }
 
-sub get {
-    my ($class, $file) = @_;
-        return $file->getFile();
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.logic.io.file.AbFileNativeUtil} ::AbFileNativeUtil
+
+namespace eval ::AbFileNativeUtil {
+    proc get {file} {
+        return [$file getFile]
+    }
 }
 
-use java::lang::Object ();
-use java::io::File ();
-
-1;
 

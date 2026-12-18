@@ -11,34 +11,41 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.android.activity
 
-# Java interface
-package org::allbinary::android::activity::ViewCompositeInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getRootView {
-    my ($self) = @_;
-    die "abstract method getRootView";
+if {[info object isa class ::ViewCompositeInterface]} {
+    oo::define ::ViewCompositeInterface superclass ::JObject
+} else {
+oo::class create ::ViewCompositeInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::ViewCompositeInterface {
+    method initDefaults_ViewCompositeInterface {} {
+    }
+    method initFields_ViewCompositeInterface {} {
+        return
+    }
+    
 
-sub getView {
-    my ($self) = @_;
-    die "abstract method getView";
+    method getRootView {} {
+        ::error [jexception AbstractMethodError getRootView]
+    }
+    
+
+    method getView {} {
+        ::error [jexception AbstractMethodError getView]
+    }
+    
+
+    method runOnUiThread {action} {
+        ::error [jexception AbstractMethodError runOnUiThread]
+    }
+}
+jregisterclass {org.allbinary.android.activity.ViewCompositeInterface} ::ViewCompositeInterface
+
+namespace eval ::ViewCompositeInterface {
 }
 
-
-sub runOnUiThread {
-    my ($self, $action) = @_;
-    die "abstract method runOnUiThread";
-}
-
-# use android::view::View ();
-
-1;
 

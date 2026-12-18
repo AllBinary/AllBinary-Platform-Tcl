@@ -23,7 +23,8 @@ oo::class create ::BaseAnimationInterfaceFactoryInterfaceComposite {
 
 oo::define ::BaseAnimationInterfaceFactoryInterfaceComposite {
     method initDefaults_BaseAnimationInterfaceFactoryInterfaceComposite {} {
-        my jset basicAnimationInterfaceFactoryInterfaceArray {}
+        my variable basicAnimationInterfaceFactoryInterfaceArray
+        set basicAnimationInterfaceFactoryInterfaceArray {}
     }
     method initFields_BaseAnimationInterfaceFactoryInterfaceComposite {} {
         
@@ -33,7 +34,6 @@ oo::define ::BaseAnimationInterfaceFactoryInterfaceComposite {
     constructor {basicAnimationInterfaceFactoryInterfaceArray} {
         my initDefaults_BaseAnimationInterfaceFactoryInterfaceComposite
         next
-        my initFields_BaseAnimationInterfaceFactoryInterfaceComposite
         my jset basicAnimationInterfaceFactoryInterfaceArray $basicAnimationInterfaceFactoryInterfaceArray
     }
     

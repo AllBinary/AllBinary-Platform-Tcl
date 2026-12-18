@@ -30,9 +30,7 @@ oo::define ::ScreenRepaintProcessorFactory {
     
     
     constructor {} {
-        my initDefaults_ScreenRepaintProcessorFactory
         next
-        my initFields_ScreenRepaintProcessorFactory
     }
     
 

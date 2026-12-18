@@ -24,8 +24,9 @@ oo::class create ::ImageMiniMapLayer {
 
 oo::define ::ImageMiniMapLayer {
     method initDefaults_ImageMiniMapLayer {} {
-        my jset image {}
-        my jset anchor 0
+        my variable image anchor
+        set image {}
+        set anchor 0
     }
     method initFields_ImageMiniMapLayer {} {
         my jset image [::NullImage::staticGet_NULL_IMAGE]

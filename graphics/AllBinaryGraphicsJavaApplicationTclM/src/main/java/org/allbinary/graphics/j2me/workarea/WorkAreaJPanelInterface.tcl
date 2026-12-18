@@ -11,92 +11,92 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.graphics.j2me.workarea
 
-# Java interface
-package org::allbinary::graphics::j2me::workarea::WorkAreaJPanelInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getName {
-    my ($self) = @_;
-    die "abstract method getName";
+if {[info object isa class ::WorkAreaJPanelInterface]} {
+    oo::define ::WorkAreaJPanelInterface superclass ::JObject
+} else {
+oo::class create ::WorkAreaJPanelInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::WorkAreaJPanelInterface {
+    method initDefaults_WorkAreaJPanelInterface {} {
+    }
+    method initFields_WorkAreaJPanelInterface {} {
+        return
+    }
+    
 
-sub deselect {
-    my ($self) = @_;
-    die "abstract method deselect";
+    method getName {} {
+        ::error [jexception AbstractMethodError getName]
+    }
+    
+    method deselect {args} {
+        if {[llength $args] == 0} {
+        ::error [jexception AbstractMethodError deselect]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    method select {args} {
+        if {[llength $args] == 0} {
+        ::error [jexception AbstractMethodError select]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+
+    method changeZoom {factor} {
+        ::error [jexception AbstractMethodError changeZoom]
+    }
+    
+
+    method explodeAll {} {
+        ::error [jexception AbstractMethodError explodeAll]
+    }
+    
+
+    method autoRotate {increments totalAngle} {
+        ::error [jexception AbstractMethodError autoRotate]
+    }
+    
+
+    method autoExplode {numberOfFrames explodeType} {
+        ::error [jexception AbstractMethodError autoExplode]
+    }
+    
+
+    method autoMirror {} {
+        ::error [jexception AbstractMethodError autoMirror]
+    }
+    
+
+    method play {} {
+        ::error [jexception AbstractMethodError play]
+    }
+    
+
+    method stop {} {
+        ::error [jexception AbstractMethodError stop]
+    }
+    
+
+    method isPlaying {} {
+        ::error [jexception AbstractMethodError isPlaying]
+    }
+    
+
+    method toDocument {} {
+        ::error [jexception AbstractMethodError toDocument]
+    }
+}
+jregisterclass {org.allbinary.graphics.j2me.workarea.WorkAreaJPanelInterface} ::WorkAreaJPanelInterface {::KeyListener}
+
+namespace eval ::WorkAreaJPanelInterface {
 }
 
-
-sub select {
-    my ($self) = @_;
-    die "abstract method select";
-}
-
-
-sub changeZoom {
-    my ($self, $factor) = @_;
-    die "abstract method changeZoom";
-}
-
-
-sub explodeAll {
-    my ($self) = @_;
-    die "abstract method explodeAll";
-}
-
-
-# throws Exception
-sub autoRotate {
-    my ($self, $increments, $totalAngle) = @_;
-    die "abstract method autoRotate";
-}
-
-
-# throws Exception
-sub autoExplode {
-    my ($self, $numberOfFrames, $explodeType) = @_;
-    die "abstract method autoExplode";
-}
-
-
-# throws Exception
-sub autoMirror {
-    my ($self) = @_;
-    die "abstract method autoMirror";
-}
-
-
-sub play {
-    my ($self) = @_;
-    die "abstract method play";
-}
-
-
-sub stop {
-    my ($self) = @_;
-    die "abstract method stop";
-}
-
-
-sub isPlaying {
-    my ($self) = @_;
-    die "abstract method isPlaying";
-}
-
-
-# throws Exception
-sub toDocument {
-    my ($self) = @_;
-    die "abstract method toDocument";
-}
-
-use org::w3c::dom::Document ();
-
-1;
 

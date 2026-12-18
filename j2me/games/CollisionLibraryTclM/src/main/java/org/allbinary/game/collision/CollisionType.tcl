@@ -23,7 +23,8 @@ oo::class create ::CollisionType {
 
 oo::define ::CollisionType {
     method initDefaults_CollisionType {} {
-        my jset name {}
+        my variable name
+        set name {}
     }
     method initFields_CollisionType {} {
         
@@ -33,7 +34,6 @@ oo::define ::CollisionType {
     constructor {name} {
         my initDefaults_CollisionType
         next
-        my initFields_CollisionType
         my jset name $name
     }
     

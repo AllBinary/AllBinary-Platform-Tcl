@@ -12,8 +12,9 @@ oo::class create ::BasicGeographicMapExtractedPathsCacheFactory {
 
 oo::define ::BasicGeographicMapExtractedPathsCacheFactory {
     method initDefaults_BasicGeographicMapExtractedPathsCacheFactory {} {
-        my jset maxConcurrentPaths 0
-        my jset maxPaths 0
+        my variable maxConcurrentPaths maxPaths
+        set maxConcurrentPaths 0
+        set maxPaths 0
     }
     method initFields_BasicGeographicMapExtractedPathsCacheFactory {} {
         
@@ -25,7 +26,6 @@ oo::define ::BasicGeographicMapExtractedPathsCacheFactory {
     constructor {} {
         my initDefaults_BasicGeographicMapExtractedPathsCacheFactory
         next
-        my initFields_BasicGeographicMapExtractedPathsCacheFactory
     }
     
 

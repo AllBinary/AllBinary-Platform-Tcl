@@ -11,56 +11,56 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.android.input.api3
 
-package org::allbinary::android::input::api3::ShowVirtualKeyboardRunnable;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{activity} = undef;
+if {[info object isa class ::ShowVirtualKeyboardRunnable]} {
+    oo::define ::ShowVirtualKeyboardRunnable superclass ::JObject
+} else {
+oo::class create ::ShowVirtualKeyboardRunnable {
+    superclass ::JObject
+}
 }
 
+oo::define ::ShowVirtualKeyboardRunnable {
+    method initDefaults_ShowVirtualKeyboardRunnable {} {
+        my variable logUtil activity
+        set logUtil {}
+        set activity {}
+    }
+    method initFields_ShowVirtualKeyboardRunnable {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        return
+    }
+    
+    constructor {activity} {
+        my initDefaults_ShowVirtualKeyboardRunnable
+        next
+        my initFields_ShowVirtualKeyboardRunnable
+        my jset activity $activity
+    }
+    
 
-sub new {
-    my ($class, $activity) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{activity} = $activity;
-    return $self;
-}
-
-
-sub run {
-    my ($self) = @_;
+    method run {} {
+        my variable activity
         try {
-            my $inputMethodManager = $self->{activity}->getSystemService($android::content::Context::INPUT_METHOD_SERVICE);
-            my $viewCompositeInterface = $self->{activity};
-            if (!defined($viewCompositeInterface)) {
-                'org::allbinary::logic::communication::log::ForcedLogUtil'->log("Activity Null", $self);
+            set inputMethodManager [$activity getSystemService [::Context::staticGet_INPUT_METHOD_SERVICE]]
+            set viewCompositeInterface $activity
+            if {[expr {$viewCompositeInterface eq {}}]} {
+                ::ForcedLogUtil::log "Activity Null" [self]
             }
-            my $view = $viewCompositeInterface->getView();
-            $inputMethodManager->toggleSoftInputFromWindow($view->getWindowToken(), $android::view::inputmethod::InputMethodManager::SHOW_FORCED, 0);
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{RUN}, $e);
+            set view [$viewCompositeInterface getView]
+            $inputMethodManager toggleSoftInputFromWindow [$view getWindowToken] [::InputMethodManager::staticGet_SHOW_FORCED] 0
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set commonStrings [::CommonStrings::getInstance]
+            [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget RUN] $e
         }
+    }
+}
+jregisterclass {org.allbinary.android.input.api3.ShowVirtualKeyboardRunnable} ::ShowVirtualKeyboardRunnable {::Runnable}
+
+namespace eval ::ShowVirtualKeyboardRunnable {
 }
 
-use java::lang::Object ();
-# use android::app::Activity ();
-# use android::content::Context ();
-# use android::view::View ();
-# use android::view::inputmethod::InputMethodManager ();
-use org::allbinary::android::activity::ViewCompositeInterface ();
-use org::allbinary::logic::communication::log::ForcedLogUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-
-1;
 

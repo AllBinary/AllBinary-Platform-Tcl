@@ -31,9 +31,7 @@ oo::define ::TouchButtonUpgradeResource {
     
     
     constructor {} {
-        my initDefaults_TouchButtonUpgradeResource
         next "/touch_button_upgrade_64_by_64.png" "/touch_button_upgrade_hint_64_by_64.png"
-        my initFields_TouchButtonUpgradeResource
     }
 }
 jregisterclass {org.allbinary.game.input.resource.TouchButtonUpgradeResource} ::TouchButtonUpgradeResource

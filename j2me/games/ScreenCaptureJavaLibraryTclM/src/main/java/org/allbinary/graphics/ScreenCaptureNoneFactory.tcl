@@ -29,9 +29,7 @@ oo::define ::ScreenCaptureNoneFactory {
     }
 
     constructor {} {
-        my initDefaults_ScreenCaptureNoneFactory
         next
-        my initFields_ScreenCaptureNoneFactory
     }
     
 }

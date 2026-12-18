@@ -29,9 +29,7 @@ oo::define ::StaticTileLayerViewPositionFactory {
     }
 
     constructor {} {
-        my initDefaults_StaticTileLayerViewPositionFactory
         next
-        my initFields_StaticTileLayerViewPositionFactory
     }
     
 

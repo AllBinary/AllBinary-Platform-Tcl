@@ -11,141 +11,199 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.actions.script.condition
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::JPanel}
 
-package org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionJPanel;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{alwaysActionScriptConditionInterface} = undef;
-    $self->{alwaysActionJButton} = undef;
-    $self->{alwaysActionJDialog} = undef;
-    $self->{alwaysJComboBox} = undef;
-    $self->{jLabel1} = undef;
-    $self->{jLabel2} = undef;
-    $self->{okJButton} = undef;
-    $self->{titleJLabel} = undef;
+if {[info object isa class ::AlwaysActionScriptConditionJPanel]} {
+    oo::define ::AlwaysActionScriptConditionJPanel superclass ::JPanel
+} else {
+oo::class create ::AlwaysActionScriptConditionJPanel {
+    superclass ::JPanel
+}
 }
 
+oo::define ::AlwaysActionScriptConditionJPanel {
+    method initDefaults_AlwaysActionScriptConditionJPanel {} {
+        my variable logUtil commonStrings alwaysActionScriptConditionInterface alwaysActionJButton alwaysActionJDialog alwaysJComboBox jLabel1 jLabel2 okJButton titleJLabel
+        set logUtil {}
+        set commonStrings {}
+        set alwaysActionScriptConditionInterface {}
+        set alwaysActionJButton {}
+        set alwaysActionJDialog {}
+        set alwaysJComboBox {}
+        set jLabel1 {}
+        set jLabel2 {}
+        set okJButton {}
+        set titleJLabel {}
+    }
+    method initFields_AlwaysActionScriptConditionJPanel {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        
+        
+        
+        
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {alwaysActionScriptConditionInterface} {
+        my initDefaults_AlwaysActionScriptConditionJPanel
+        next
+        my initFields_AlwaysActionScriptConditionJPanel
+        [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget CONSTRUCTOR]
+        my initComponents
+        my jset alwaysActionScriptConditionInterface $alwaysActionScriptConditionInterface
+        my set
+    }
+    
 
-sub new {
-    my ($class, $alwaysActionScriptConditionInterface) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{CONSTRUCTOR});
-        $self->initComponents();
-        $self->{alwaysActionScriptConditionInterface} = $alwaysActionScriptConditionInterface;
-        $self->set();
-    return $self;
-}
-
-
-sub set {
-    my ($self) = @_;
-        if ($self->{alwaysActionScriptConditionInterface}->isIsOn()) {
-            $self->{alwaysJComboBox}->setSelectedIndex(0);
+    method set {} {
+        my variable alwaysActionScriptConditionInterface alwaysJComboBox
+        if {[$alwaysActionScriptConditionInterface isIsOn]} {
+            $alwaysJComboBox setSelectedIndex 0
         } else {
-            $self->{alwaysJComboBox}->setSelectedIndex(1);
+            $alwaysJComboBox setSelectedIndex 1
         }
-        $self->{alwaysActionScriptConditionInterface}->log();
-}
+        $alwaysActionScriptConditionInterface log
+    }
+    
 
-
-sub update {
-    my ($self) = @_;
-        if ($self->{alwaysJComboBox}->getSelectedIndex() == 0) {
-            $self->{alwaysActionScriptConditionInterface}->setIsOn(1);
+    method update {} {
+        my variable alwaysActionScriptConditionInterface
+        if {[expr {[[my jget alwaysJComboBox] getSelectedIndex] == 0}]} {
+            $alwaysActionScriptConditionInterface setIsOn true
         } else {
-            $self->{alwaysActionScriptConditionInterface}->setIsOn(0);
+            $alwaysActionScriptConditionInterface setIsOn false
         }
-        $self->{alwaysActionScriptConditionInterface}->log();
+        $alwaysActionScriptConditionInterface log
+    }
+    
+
+    method getAlwaysActionJDialog {} {
+        return [my jget alwaysActionJDialog]
+    }
+    
+
+    method setAlwaysActionJDialog {alwaysActionJDialog} {
+        my jset alwaysActionJDialog $alwaysActionJDialog
+    }
+    
+
+    method initComponents {} {
+        my variable alwaysActionJButton alwaysActionJDialog alwaysJComboBox jLabel1 jLabel2 okJButton titleJLabel
+        my jset alwaysActionJDialog [::JDialog new]
+        my jset titleJLabel [::JLabel new]
+        my jset okJButton [::JButton new]
+        my jset jLabel2 [::JLabel new]
+        my jset alwaysJComboBox [::JComboBox new]
+        my jset alwaysActionJButton [::JButton new]
+        my jset jLabel1 [::JLabel new]
+        $alwaysActionJDialog setMinimumSize [::Dimension new 250 150]
+        $titleJLabel setText "Always Condition Options"
+        $okJButton setText "OK"
+        $okJButton addActionListener [::AlwaysActionScriptConditionJPanel_AlwaysActionScriptConditionJPanel_Anon_initComponents_1 new [self]]
+        $jLabel2 setText "On:"
+        $alwaysJComboBox setModel [::DefaultComboBoxModel new [jarrayfrom [list "true" "false"] {ClassOrInterfaceType}]]
+        set alwaysActionJDialogLayout [::GroupLayout new [$alwaysActionJDialog getContentPane]]
+        [$alwaysActionJDialog getContentPane] setLayout $alwaysActionJDialogLayout
+        $alwaysActionJDialogLayout setHorizontalGroup [[$alwaysActionJDialogLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGroup [[[$alwaysActionJDialogLayout createSequentialGroup] addGroup [[[$alwaysActionJDialogLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGroup [[[$alwaysActionJDialogLayout createSequentialGroup] addGap 47 47 47] addGroup [[[$alwaysActionJDialogLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING] false] addGroup [[::GroupLayout::staticGet_Alignment] jget TRAILING] [[[[$alwaysActionJDialogLayout createSequentialGroup] addComponent $jLabel2] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED] [::GroupLayout::staticGet_DEFAULT_SIZE] [::Short::staticGet_MAX_VALUE]] addComponent $alwaysJComboBox [::GroupLayout::staticGet_PREFERRED_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_PREFERRED_SIZE]]] addComponent $titleJLabel]]] addGroup [[[$alwaysActionJDialogLayout createSequentialGroup] addGap 79 79 79] addComponent $okJButton]]] addContainerGap 45 [::Short::staticGet_MAX_VALUE]]]
+        $alwaysActionJDialogLayout setVerticalGroup [[$alwaysActionJDialogLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGroup [[[[[[[[$alwaysActionJDialogLayout createSequentialGroup] addContainerGap] addComponent $titleJLabel] addGap 20 20 20] addGroup [[[$alwaysActionJDialogLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget BASELINE]] addComponent $alwaysJComboBox [::GroupLayout::staticGet_PREFERRED_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_PREFERRED_SIZE]] addComponent $jLabel2]] addGap 15 15 15] addComponent $okJButton] addContainerGap]]
+        my setMinimumSize [::Dimension new 100 0]
+        $alwaysActionJButton setText "Edit"
+        $alwaysActionJButton addActionListener [::AlwaysActionScriptConditionJPanel_AlwaysActionScriptConditionJPanel_Anon_initComponents_2 new [self]]
+        $jLabel1 setText "Always:"
+        set layout [::GroupLayout new [self]]
+        my setLayout $layout
+        $layout setHorizontalGroup [[$layout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGroup [[[[$layout createSequentialGroup] addComponent $jLabel1] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED] 33 [::Short::staticGet_MAX_VALUE]] addComponent $alwaysActionJButton]]
+        $layout setVerticalGroup [[$layout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGroup [[[$layout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget BASELINE]] addComponent $jLabel1] addComponent $alwaysActionJButton]]
+    }
+    
+
+    method okJButtonActionPerformed {evt} {
+        my update
+        [my getAlwaysActionJDialog] setVisible false
+    }
+    
+
+    method alwaysActionJButtonActionPerformed {evt} {
+        [my getAlwaysActionJDialog] setVisible true
+    }
+}
+jregisterclass {org.allbinary.input.automation.actions.script.condition.AlwaysActionScriptConditionJPanel} ::AlwaysActionScriptConditionJPanel
+
+namespace eval ::AlwaysActionScriptConditionJPanel {
 }
 
-
-sub getAlwaysActionJDialog {
-    my ($self) = @_;
-        return $self->{alwaysActionJDialog};
+if {[info object isa class ::AlwaysActionScriptConditionJPanel_AlwaysActionScriptConditionJPanel_Anon_initComponents_1]} {
+    oo::define ::AlwaysActionScriptConditionJPanel_AlwaysActionScriptConditionJPanel_Anon_initComponents_1 superclass ::JObject
+} else {
+oo::class create ::AlwaysActionScriptConditionJPanel_AlwaysActionScriptConditionJPanel_Anon_initComponents_1 {
+    superclass ::JObject
+}
 }
 
-
-sub setAlwaysActionJDialog {
-    my ($self, $alwaysActionJDialog) = @_;
-        $self->{alwaysActionJDialog} = $alwaysActionJDialog;
-}
-
-
-sub initComponents {
-    my ($self) = @_;
-        $self->{alwaysActionJDialog} = 'javax::swing::JDialog'->new();
-        $self->{titleJLabel} = 'javax::swing::JLabel'->new();
-        $self->{okJButton} = 'javax::swing::JButton'->new();
-        $self->{jLabel2} = 'javax::swing::JLabel'->new();
-        $self->{alwaysJComboBox} = 'javax::swing::JComboBox'->new();
-        $self->{alwaysActionJButton} = 'javax::swing::JButton'->new();
-        $self->{jLabel1} = 'javax::swing::JLabel'->new();
-        $self->{alwaysActionJDialog}->setMinimumSize('java::awt::Dimension'->new(250, 150));
-        $self->{titleJLabel}->setText("Always Condition Options");
-        $self->{okJButton}->setText("OK");
-        $self->{okJButton}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN66931 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+oo::define ::AlwaysActionScriptConditionJPanel_AlwaysActionScriptConditionJPanel_Anon_initComponents_1 {
+    method initDefaults_AlwaysActionScriptConditionJPanel_AlwaysActionScriptConditionJPanel_Anon_initComponents_1 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_AlwaysActionScriptConditionJPanel_AlwaysActionScriptConditionJPanel_Anon_initComponents_1 {} {
             
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_AlwaysActionScriptConditionJPanel_AlwaysActionScriptConditionJPanel_Anon_initComponents_1
+        next
+            my jset jouter $jouter
+        }
+        
 
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->okJButtonActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN66931'->can('new') ? 'java::awt::event::ActionListener::AnonymousN66931'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN66931')
-        });
-        $self->{jLabel2}->setText("On:");
-        $self->{alwaysJComboBox}->setModel('javax::swing::DefaultComboBoxModel'->new(["true", "false"]));
-        my $alwaysActionJDialogLayout = 'javax::swing::GroupLayout'->new($self->{alwaysActionJDialog}->getContentPane());
-        $self->{alwaysActionJDialog}->getContentPane()->setLayout($alwaysActionJDialogLayout);
-        $alwaysActionJDialogLayout->setHorizontalGroup($alwaysActionJDialogLayout->createParallelGroup($org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGroup($alwaysActionJDialogLayout->createSequentialGroup()->addGroup($alwaysActionJDialogLayout->createParallelGroup($org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGroup($alwaysActionJDialogLayout->createSequentialGroup()->addGap(47, 47, 47)->addGroup($alwaysActionJDialogLayout->createParallelGroup($org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{Alignment}->{LEADING}, 0)->addGroup($org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{Alignment}->{TRAILING}, $alwaysActionJDialogLayout->createSequentialGroup()->addComponent($self->{jLabel2})->addPreferredGap($org::allbinary::input::automation::actions::script::condition::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED}, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, 32767)->addComponent($self->{alwaysJComboBox}, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{PREFERRED_SIZE}))->addComponent($self->{titleJLabel})))->addGroup($alwaysActionJDialogLayout->createSequentialGroup()->addGap(79, 79, 79)->addComponent($self->{okJButton})))->addContainerGap(45, 32767)));
-        $alwaysActionJDialogLayout->setVerticalGroup($alwaysActionJDialogLayout->createParallelGroup($org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGroup($alwaysActionJDialogLayout->createSequentialGroup()->addContainerGap()->addComponent($self->{titleJLabel})->addGap(20, 20, 20)->addGroup($alwaysActionJDialogLayout->createParallelGroup($org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{Alignment}->{BASELINE})->addComponent($self->{alwaysJComboBox}, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{PREFERRED_SIZE})->addComponent($self->{jLabel2}))->addGap(15, 15, 15)->addComponent($self->{okJButton})->addContainerGap()));
-        $self->setMinimumSize('java::awt::Dimension'->new(100, 0));
-        $self->{alwaysActionJButton}->setText("Edit");
-        $self->{alwaysActionJButton}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN68562 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+        method actionPerformed {evt} {
+            [my jget jouter] okJButtonActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.input.automation.actions.script.condition.AlwaysActionScriptConditionJPanel_AlwaysActionScriptConditionJPanel_Anon_initComponents_1} ::AlwaysActionScriptConditionJPanel_AlwaysActionScriptConditionJPanel_Anon_initComponents_1 {::ActionListener}
+
+namespace eval ::AlwaysActionScriptConditionJPanel_AlwaysActionScriptConditionJPanel_Anon_initComponents_1 {
+}
+
+if {[info object isa class ::AlwaysActionScriptConditionJPanel_AlwaysActionScriptConditionJPanel_Anon_initComponents_2]} {
+    oo::define ::AlwaysActionScriptConditionJPanel_AlwaysActionScriptConditionJPanel_Anon_initComponents_2 superclass ::JObject
+} else {
+oo::class create ::AlwaysActionScriptConditionJPanel_AlwaysActionScriptConditionJPanel_Anon_initComponents_2 {
+    superclass ::JObject
+}
+}
+
+oo::define ::AlwaysActionScriptConditionJPanel_AlwaysActionScriptConditionJPanel_Anon_initComponents_2 {
+    method initDefaults_AlwaysActionScriptConditionJPanel_AlwaysActionScriptConditionJPanel_Anon_initComponents_2 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_AlwaysActionScriptConditionJPanel_AlwaysActionScriptConditionJPanel_Anon_initComponents_2 {} {
             
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_AlwaysActionScriptConditionJPanel_AlwaysActionScriptConditionJPanel_Anon_initComponents_2
+        next
+            my jset jouter $jouter
+        }
+        
 
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->alwaysActionJButtonActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN68562'->can('new') ? 'java::awt::event::ActionListener::AnonymousN68562'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN68562')
-        });
-        $self->{jLabel1}->setText("Always:");
-        my $layout = 'javax::swing::GroupLayout'->new($self);
-        $self->setLayout($layout);
-        $layout->setHorizontalGroup($layout->createParallelGroup($org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGroup($layout->createSequentialGroup()->addComponent($self->{jLabel1})->addPreferredGap($org::allbinary::input::automation::actions::script::condition::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED}, 33, 32767)->addComponent($self->{alwaysActionJButton})));
-        $layout->setVerticalGroup($layout->createParallelGroup($org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGroup($layout->createParallelGroup($org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{Alignment}->{BASELINE})->addComponent($self->{jLabel1})->addComponent($self->{alwaysActionJButton})));
+        method actionPerformed {evt} {
+            [my jget jouter] alwaysActionJButtonActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.input.automation.actions.script.condition.AlwaysActionScriptConditionJPanel_AlwaysActionScriptConditionJPanel_Anon_initComponents_2} ::AlwaysActionScriptConditionJPanel_AlwaysActionScriptConditionJPanel_Anon_initComponents_2 {::ActionListener}
+
+namespace eval ::AlwaysActionScriptConditionJPanel_AlwaysActionScriptConditionJPanel_Anon_initComponents_2 {
 }
 
-
-sub okJButtonActionPerformed {
-    my ($self, $evt) = @_;
-        $self->update();
-        $self->getAlwaysActionJDialog()->setVisible(0);
-}
-
-
-sub alwaysActionJButtonActionPerformed {
-    my ($self, $evt) = @_;
-        $self->getAlwaysActionJDialog()->setVisible(1);
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-
-1;
 

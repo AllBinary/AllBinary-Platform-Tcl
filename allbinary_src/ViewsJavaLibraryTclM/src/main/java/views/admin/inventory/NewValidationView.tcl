@@ -11,68 +11,62 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.admin.inventory
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::InventoryItemView}
 
-package views::admin::inventory::NewValidationView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'views::admin::inventory::InventoryItemView','org::allbinary::logic::control::validate::ValidationComponentInterface';
-
-
-
-sub new {
-    my ($class, $transformInfoInterface) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-        # super(...) made $self above
-        $self->{itemInterface} = 'org::allbinary::business::user::commerce::inventory::item::BasicItem'->new();
-    return $self;
+if {[info object isa class ::NewValidationView]} {
+    oo::define ::NewValidationView superclass ::InventoryItemView
+} else {
+oo::class create ::NewValidationView {
+    superclass ::InventoryItemView
+}
 }
 
+oo::define ::NewValidationView {
+    method initDefaults_NewValidationView {} {
+    }
+    method initFields_NewValidationView {} {
+        return
+    }
+    
+    constructor {transformInfoInterface} {
+        next $transformInfoInterface [[::StringUtil::getInstance] jget EMPTY_STRING]
+        my jset itemInterface [::BasicItem new]
+    }
+    
 
-sub isValid {
-    my ($self) = @_;
+    method isValid {} {
         try {
-            return 1;
-        } catch ($e) {
-            return 0;
+            return true
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            return false
         }
+    }
+    
+
+    method toValidationInfoDoc {} {
+        return {}
+    }
+    
+
+    method toValidationInfoNode {document} {
+        return {}
+    }
+    
+
+    method validationInfo {} {
+        return "Error Creating New Item"
+    }
+    
+
+    method getTransformInfoInterface {} {
+        return [my [jsupermethod [self class] getTransformInfoInterface]]
+    }
+}
+jregisterclass {views.admin.inventory.NewValidationView} ::NewValidationView {::ValidationComponentInterface}
+
+namespace eval ::NewValidationView {
 }
 
-
-sub toValidationInfoDoc {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub toValidationInfoNode {
-    my ($self, $document) = @_;
-        return undef;
-}
-
-
-sub validationInfo {
-    my ($self) = @_;
-        return "Error Creating New Item";
-}
-
-
-# throws Exception
-sub getTransformInfoInterface {
-    my ($self) = @_;
-        return $self->SUPER::getTransformInfoInterface();
-}
-
-use java::lang::Object ();
-use org::allbinary::business::user::commerce::inventory::item::BasicItem ();
-use org::allbinary::business::user::commerce::inventory::item::ItemInterface ();
-use org::allbinary::logic::control::validate::ValidationComponentInterface ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use views::admin::inventory::InventoryItemView ();
-
-1;
 

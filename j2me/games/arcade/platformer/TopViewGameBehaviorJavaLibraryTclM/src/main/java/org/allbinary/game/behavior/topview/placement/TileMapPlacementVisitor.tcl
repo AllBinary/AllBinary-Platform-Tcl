@@ -29,9 +29,7 @@ oo::define ::TileMapPlacementVisitor {
     }
 
     constructor {} {
-        my initDefaults_TileMapPlacementVisitor
         next
-        my initFields_TileMapPlacementVisitor
     }
     
 

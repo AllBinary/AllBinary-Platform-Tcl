@@ -25,8 +25,9 @@ oo::class create ::ProgressMidlet {
 
 oo::define ::ProgressMidlet {
     method initDefaults_ProgressMidlet {} {
-        my jset logUtil {}
-        my jset abeClientInformation {}
+        my variable logUtil abeClientInformation
+        set logUtil {}
+        set abeClientInformation {}
     }
     method initFields_ProgressMidlet {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -48,6 +49,7 @@ oo::define ::ProgressMidlet {
     
 
     method exitProgress {isProgress} {
+        my variable logUtil
         set processor [[::MidletExitProcessorFactory::getInstance] getExitInstance [self]]
         try {
             set primaryThreadPool [::PrimaryThreadPool::getInstance]
@@ -55,12 +57,12 @@ oo::define ::ProgressMidlet {
             $primaryThreadPool runTask $runnable
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
-            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "exit" $e
+            $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "exit" $e
             try {
                 $processor process
             } on error {e2 jcatchOptions} {
             set e2 [jcaughtThrowable $e2 $jcatchOptions]
-                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "exit" $e
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "exit" $e
             }
         }
     }

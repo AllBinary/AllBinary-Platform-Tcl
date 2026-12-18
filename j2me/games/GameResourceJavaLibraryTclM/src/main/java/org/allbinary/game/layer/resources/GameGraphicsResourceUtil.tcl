@@ -23,10 +23,11 @@ oo::class create ::GameGraphicsResourceUtil {
 
 oo::define ::GameGraphicsResourceUtil {
     method initDefaults_GameGraphicsResourceUtil {} {
-        my jset logUtil {}
-        my jset SPRITE {}
-        my jset QUARTER {}
-        my jset name {}
+        my variable logUtil SPRITE QUARTER name
+        set logUtil {}
+        set SPRITE {}
+        set QUARTER {}
+        set name {}
     }
     method initFields_GameGraphicsResourceUtil {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -69,6 +70,7 @@ oo::define ::GameGraphicsResourceUtil {
     
 
     method getStringForFeature {graphicsFeature} {
+        my variable SPRITE
         set stringBuffer [::StringMaker new]
         set graphicsFeatureFactory [::GraphicsFeatureFactory::getInstance]
         $stringBuffer delete 0 [$stringBuffer length]
@@ -77,10 +79,10 @@ oo::define ::GameGraphicsResourceUtil {
         } elseif {[$features isFeature [$graphicsFeatureFactory jget IMAGE_GRAPHICS]]} {
             if {[expr {[expr {$graphicsFeature eq [$graphicsFeatureFactory jget IMAGE_TO_ARRAY_GRAPHICS]}] || [expr {$graphicsFeature eq [$graphicsFeatureFactory jget IMAGE_ROTATION_ON_THE_FLY]}]}]} {
             } elseif {[expr {$graphicsFeature eq [$graphicsFeatureFactory jget SPRITE_FULL_GRAPHICS]}]} {
-                $stringBuffer append [my jget SPRITE]
+                $stringBuffer append $SPRITE
             } elseif {[expr {$graphicsFeature eq [$graphicsFeatureFactory jget SPRITE_QUARTER_ROTATION_GRAPHICS]}]} {
                 $stringBuffer append [my jget QUARTER]
-                $stringBuffer append [my jget SPRITE]
+                $stringBuffer append $SPRITE
             } else {
                 ::error [jexception Exception "None/Unknown Sub Image Resource Type Specified"]
             }

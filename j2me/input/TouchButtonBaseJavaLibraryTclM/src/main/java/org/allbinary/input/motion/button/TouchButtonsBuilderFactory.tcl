@@ -29,9 +29,7 @@ oo::define ::TouchButtonsBuilderFactory {
     }
 
     constructor {} {
-        my initDefaults_TouchButtonsBuilderFactory
         next
-        my initFields_TouchButtonsBuilderFactory
     }
     
 

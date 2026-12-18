@@ -24,7 +24,8 @@ oo::class create ::NoButtonsBuilder {
 
 oo::define ::NoButtonsBuilder {
     method initDefaults_NoButtonsBuilder {} {
-        my jset logUtil {}
+        my variable logUtil
+        set logUtil {}
     }
     method initFields_NoButtonsBuilder {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -39,13 +40,14 @@ oo::define ::NoButtonsBuilder {
     
 
     method getList {} {
+        my variable logUtil
         try {
-            [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget CONSTRUCTOR]
+            $logUtil putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget CONSTRUCTOR]
             set list [[::BasicArrayListUtil::getInstance] getImmutableInstance]
             return $list
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
-            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget GET_LIST] $e
+            $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget GET_LIST] $e
             return [[::BasicArrayListUtil::getInstance] getImmutableInstance]
         }
     }

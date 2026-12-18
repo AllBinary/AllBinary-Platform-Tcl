@@ -30,9 +30,7 @@ oo::define ::SimpleCompositeShaderUpdater {
     }
     
     constructor {uniformBlockArray uniformArray attributeArray attributeHandleArray} {
-        my initDefaults_SimpleCompositeShaderUpdater
         next $uniformBlockArray $uniformArray $attributeArray $attributeHandleArray
-        my initFields_SimpleCompositeShaderUpdater
     }
 }
 jregisterclass {org.allbinary.graphics.opengles.shader.SimpleCompositeShaderUpdater} ::SimpleCompositeShaderUpdater

@@ -30,7 +30,6 @@ oo::define ::ABHashtable {
     }
     
     constructor {args} {
-        my initDefaults_ABHashtable
         set jctorCalls {}
         set jctorArgs $args
         while {1} {
@@ -38,13 +37,11 @@ oo::define ::ABHashtable {
                 lassign $jctorArgs initialCapacity
                 lappend jctorCalls [list jctor_ABHashtable_1 {*}$jctorArgs]
                 next $initialCapacity
-                my initFields_ABHashtable
                 break
             }
             if {[llength $jctorArgs] == 0} {
                 lappend jctorCalls [list jctor_ABHashtable_2 {*}$jctorArgs]
                 next 
-                my initFields_ABHashtable
                 break
             }
             ::error "No matching ABHashtable constructor for [llength $jctorArgs] arguments"

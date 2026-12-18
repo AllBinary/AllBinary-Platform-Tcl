@@ -30,9 +30,7 @@ oo::define ::BuildingEventHandler {
     }
     
     constructor {} {
-        my initDefaults_BuildingEventHandler
         next
-        my initFields_BuildingEventHandler
     }
     
     

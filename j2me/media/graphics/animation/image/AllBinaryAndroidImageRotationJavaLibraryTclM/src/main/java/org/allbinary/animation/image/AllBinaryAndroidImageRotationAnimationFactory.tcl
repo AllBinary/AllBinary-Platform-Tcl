@@ -11,124 +11,101 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.animation.image
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BaseImageAnimationFactory}
 
-package org::allbinary::animation::image::AllBinaryAndroidImageRotationAnimationFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use POSIX ();
-use parent -norequire,'org::allbinary::animation::image::BaseImageAnimationFactory';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{angleIncrement} = undef;
-    $self->{resizeCanvasForRotation} = undef;
+if {[info object isa class ::AllBinaryAndroidImageRotationAnimationFactory]} {
+    oo::define ::AllBinaryAndroidImageRotationAnimationFactory superclass ::BaseImageAnimationFactory
+} else {
+oo::class create ::AllBinaryAndroidImageRotationAnimationFactory {
+    superclass ::BaseImageAnimationFactory
+}
 }
 
-
-# throws Exception
-sub createFactory {
-    my ($class, $image, $width, $height, $animationBehaviorFactory) = @_;
-        return 'org::allbinary::animation::image::AllBinaryAndroidImageRotationAnimationFactory'->new($image, $width, $height, ((int(('org::allbinary::math::AngleFactory'->getInstance()->{TOTAL_ANGLE} / 'org::allbinary::game::configuration::GameConfigurationCentral'->getInstance()->getGameControlFidelity())) + 32768) % 65536 - 32768), $animationBehaviorFactory, 0);
-}
-
-
-# throws Exception
-sub createFactoryA {
-    my ($class, $image, $width, $height, $angleIncrement, $animationBehaviorFactory) = @_;
-        return 'org::allbinary::animation::image::AllBinaryAndroidImageRotationAnimationFactory'->new($image, $width, $height, $angleIncrement, $animationBehaviorFactory, 0);
-}
-
-
-# throws Exception
-sub createFactoryU {
-    my ($class, $image, $animationBehaviorFactory) = @_;
-        my $androidImageRotationAnimationFactory = 'org::allbinary::animation::image::AllBinaryAndroidImageRotationAnimationFactory'->new($image, $image->getWidth(), $image->getHeight(), ((int(('org::allbinary::math::AngleFactory'->getInstance()->{TOTAL_ANGLE} / 'org::allbinary::game::configuration::GameConfigurationCentral'->getInstance()->getGameControlFidelity())) + 32768) % 65536 - 32768), $animationBehaviorFactory, 0);
-        $androidImageRotationAnimationFactory->init(-(POSIX::floor(($image->getWidth()) / (2 ** (2)))), -(POSIX::floor(($image->getHeight()) / (2 ** (2)))));
-        return $androidImageRotationAnimationFactory;
-}
-
-
-# throws Exception
-sub createFactoryDXYU {
-    my ($class, $image, $dx, $dy, $animationBehaviorFactory) = @_;
-        my $androidImageRotationAnimationFactory = 'org::allbinary::animation::image::AllBinaryAndroidImageRotationAnimationFactory'->new($image, $image->getWidth(), $image->getHeight(), ((int(('org::allbinary::math::AngleFactory'->getInstance()->{TOTAL_ANGLE} / 'org::allbinary::game::configuration::GameConfigurationCentral'->getInstance()->getGameControlFidelity())) + 32768) % 65536 - 32768), $animationBehaviorFactory, 0);
-        $androidImageRotationAnimationFactory->init($dx, $dy);
-        return $androidImageRotationAnimationFactory;
-}
-
-
-# throws Exception
-sub createFactoryADXY {
-    my ($class, $image, $width, $height, $dx, $dy, $angleIncrement, $animationBehaviorFactory, $resizeCanvasForRotation) = @_;
-        my $androidImageRotationAnimationFactory = 'org::allbinary::animation::image::AllBinaryAndroidImageRotationAnimationFactory'->new($image, $width, $height, $angleIncrement, $animationBehaviorFactory, $resizeCanvasForRotation);
-        $androidImageRotationAnimationFactory->init($dx, $dy);
-        return $androidImageRotationAnimationFactory;
-}
-
-
-sub init {
-    my ($self, $dx, $dy) = @_;
-        $self->{animationFactoryInitializationVisitor}->{dx} = $dx;
-        $self->{animationFactoryInitializationVisitor}->{dy} = $dy;
-        $self->{animationFactoryInitializationVisitor}->{originalDx} = $dx;
-        $self->{animationFactoryInitializationVisitor}->{originalDy} = $dy;
-}
-
-
-sub new {
-    my ($class, $image, $width, $height, $angleIncrement, $animationBehaviorFactory, $resizeCanvasForRotation) = @_;
-    my $self = $class->SUPER::new($image, 'org::allbinary::logic::math::PrimitiveIntUtil'->getArrayInstance(), $width, $height, 0, 0, $animationBehaviorFactory);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{angleIncrement} = $angleIncrement;
-        $self->{resizeCanvasForRotation} = $resizeCanvasForRotation;
-    return $self;
-}
-
-
-# throws Exception
-sub getCanvasImage {
-    my ($self) = @_;
-        my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
-        if ($self->{resizeCanvasForRotation} && !$features->isDefault('org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance()->{OPENGL})) {
-            return 'org::allbinary::media::image::ImageCopyUtil'->getInstance()->createImageScale($self->getImage(), 1.44, 0);
-        } else {
-            return $self->getImage();
+oo::define ::AllBinaryAndroidImageRotationAnimationFactory {
+    method initDefaults_AllBinaryAndroidImageRotationAnimationFactory {} {
+        my variable angleIncrement resizeCanvasForRotation
+        set angleIncrement 0
+        set resizeCanvasForRotation false
+    }
+    method initFields_AllBinaryAndroidImageRotationAnimationFactory {} {
+        
+        
+        return
+    }
+    
+    
+    
+    
+    
+    
+    method init {args} {
+        if {[llength $args] == 2} {
+            lassign $args dx dy
+        [my jget animationFactoryInitializationVisitor] jset dx $dx
+        [my jget animationFactoryInitializationVisitor] jset dy $dy
+        [my jget animationFactoryInitializationVisitor] jset originalDx $dx
+        [my jget animationFactoryInitializationVisitor] jset originalDy $dy
+            return
         }
-}
+        return [next {*}$args]
+    }
+    
+    constructor {image width height angleIncrement animationBehaviorFactory resizeCanvasForRotation} {
+        my initDefaults_AllBinaryAndroidImageRotationAnimationFactory
+        next $image [::PrimitiveIntUtil::getArrayInstance] $width $height 0 0 $animationBehaviorFactory
+        my jset angleIncrement $angleIncrement
+        my jset resizeCanvasForRotation $resizeCanvasForRotation
+    }
+    
 
-
-# throws Exception
-sub getInstance {
-    my ($self, $instanceId) = @_;
-        my $canvasImage = $self->getCanvasImage();
-        my $scaledImage = $self->{animationFactoryImageScaleUtil}->createImage($canvasImage, $self->{animationFactoryInitializationVisitor}->{width}, $self->{animationFactoryInitializationVisitor}->{height}, $self->{scaleProperties}->{scaleWidth}, $self->{scaleProperties}->{scaleHeight});
-        my $copyOfScaledImage = 'org::allbinary::media::image::ImageCopyUtil'->getInstance()->createImage($scaledImage);
-        if ($self->{animationFactoryInitializationVisitor}->{dx} != 0 || $self->{animationFactoryInitializationVisitor}->{dy} != 0) {
-            $self->{animationFactoryImageScaleUtil}->processAdjust($self);
-            return 'org::allbinary::animation::image::AllBinaryAdjustedAndroidImageRotationAnimation'->new($scaledImage, $copyOfScaledImage, 'org::allbinary::math::AngleInfo'->getInstance($self->{angleIncrement}), 'org::allbinary::math::AngleFactory'->getInstance()->{TOTAL_ANGLE}, $self->{animationFactoryInitializationVisitor}->{dx}, $self->{animationFactoryInitializationVisitor}->{dy}, $self->{animationBehaviorFactory}->getOrCreateInstance());
+    method getCanvasImage {} {
+        set features [::Features::getInstance]
+        if {[expr {[my jget resizeCanvasForRotation] && [expr {![$features isDefault [[::OpenGLFeatureFactory::getInstance] jget OPENGL]]}]}]} {
+            return [[::ImageCopyUtil::getInstance] createImageScale [my getImage] 1.44 false]
         } else {
-            return 'org::allbinary::animation::image::AllBinaryFlickerAndroidImageRotationAnimation'->new($scaledImage, $copyOfScaledImage, 'org::allbinary::math::AngleInfo'->getInstance($self->{angleIncrement}), 'org::allbinary::math::AngleFactory'->getInstance()->{TOTAL_ANGLE}, $self->{animationBehaviorFactory}->getOrCreateInstance());
+            return [my getImage]
         }
+    }
+    
+
+    method getInstance {instanceId} {
+        my variable angleIncrement
+        set canvasImage [my getCanvasImage]
+        set scaledImage [[my jget animationFactoryImageScaleUtil] createImage $canvasImage [[my jget animationFactoryInitializationVisitor] jget width] [[my jget animationFactoryInitializationVisitor] jget height] [[my jget scaleProperties] jget scaleWidth] [[my jget scaleProperties] jget scaleHeight]]
+        set copyOfScaledImage [[::ImageCopyUtil::getInstance] createImage $scaledImage]
+        if {[expr {[expr {[[my jget animationFactoryInitializationVisitor] jget dx] != 0}] || [expr {[[my jget animationFactoryInitializationVisitor] jget dy] != 0}]}]} {
+            [my jget animationFactoryImageScaleUtil] processAdjust [self]
+            return [::AllBinaryAdjustedAndroidImageRotationAnimation new $scaledImage $copyOfScaledImage [::AngleInfo::getInstance $angleIncrement] [[::AngleFactory::getInstance] jget TOTAL_ANGLE] [[my jget animationFactoryInitializationVisitor] jget dx] [[my jget animationFactoryInitializationVisitor] jget dy] [[my jget animationBehaviorFactory] getOrCreateInstance]]
+        } else {
+            return [::AllBinaryFlickerAndroidImageRotationAnimation new $scaledImage $copyOfScaledImage [::AngleInfo::getInstance $angleIncrement] [[::AngleFactory::getInstance] jget TOTAL_ANGLE] [[my jget animationBehaviorFactory] getOrCreateInstance]]
+        }
+    }
+}
+jregisterclass {org.allbinary.animation.image.AllBinaryAndroidImageRotationAnimationFactory} ::AllBinaryAndroidImageRotationAnimationFactory
+
+namespace eval ::AllBinaryAndroidImageRotationAnimationFactory {
+    proc createFactory {image width height animationBehaviorFactory} {
+        return [::AllBinaryAndroidImageRotationAnimationFactory new $image $width $height [jshort [jdiv [jint [[::AngleFactory::getInstance] jget TOTAL_ANGLE]] [[::GameConfigurationCentral::getInstance] getGameControlFidelity]]] $animationBehaviorFactory false]
+    }
+    proc createFactoryA {image width height angleIncrement animationBehaviorFactory} {
+        return [::AllBinaryAndroidImageRotationAnimationFactory new $image $width $height $angleIncrement $animationBehaviorFactory false]
+    }
+    proc createFactoryU {image animationBehaviorFactory} {
+        set androidImageRotationAnimationFactory [::AllBinaryAndroidImageRotationAnimationFactory new $image [$image getWidth] [$image getHeight] [jshort [jdiv [jint [[::AngleFactory::getInstance] jget TOTAL_ANGLE]] [[::GameConfigurationCentral::getInstance] getGameControlFidelity]]] $animationBehaviorFactory false]
+        $androidImageRotationAnimationFactory init [expr {-[expr {[$image getWidth] >> 2}]}] [expr {-[expr {[$image getHeight] >> 2}]}]
+        return $androidImageRotationAnimationFactory
+    }
+    proc createFactoryDXYU {image dx dy animationBehaviorFactory} {
+        set androidImageRotationAnimationFactory [::AllBinaryAndroidImageRotationAnimationFactory new $image [$image getWidth] [$image getHeight] [jshort [jdiv [jint [[::AngleFactory::getInstance] jget TOTAL_ANGLE]] [[::GameConfigurationCentral::getInstance] getGameControlFidelity]]] $animationBehaviorFactory false]
+        $androidImageRotationAnimationFactory init $dx $dy
+        return $androidImageRotationAnimationFactory
+    }
+    proc createFactoryADXY {image width height dx dy angleIncrement animationBehaviorFactory resizeCanvasForRotation} {
+        set androidImageRotationAnimationFactory [::AllBinaryAndroidImageRotationAnimationFactory new $image $width $height $angleIncrement $animationBehaviorFactory $resizeCanvasForRotation]
+        $androidImageRotationAnimationFactory init $dx $dy
+        return $androidImageRotationAnimationFactory
+    }
 }
 
-use java::lang::Object ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::animation::Animation ();
-use org::allbinary::animation::AnimationBehaviorFactory ();
-use org::allbinary::game::configuration::GameConfigurationCentral ();
-use org::allbinary::game::configuration::feature::Features ();
-use org::allbinary::graphics::opengles::OpenGLFeatureFactory ();
-use org::allbinary::logic::math::PrimitiveIntUtil ();
-use org::allbinary::media::image::ImageCopyUtil ();
-use org::allbinary::math::AngleFactory ();
-use org::allbinary::math::AngleInfo ();
-use org::allbinary::animation::image::BaseImageAnimationFactory ();
-use org::allbinary::animation::image::AllBinaryFlickerAndroidImageRotationAnimation ();
-use org::allbinary::animation::image::AllBinaryAdjustedAndroidImageRotationAnimation ();
-
-1;
 

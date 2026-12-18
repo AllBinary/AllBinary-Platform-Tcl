@@ -30,9 +30,7 @@ oo::define ::BasicArrayListCacheable {
     }
 
     constructor {} {
-        my initDefaults_BasicArrayListCacheable
         next
-        my initFields_BasicArrayListCacheable
     }
     
 

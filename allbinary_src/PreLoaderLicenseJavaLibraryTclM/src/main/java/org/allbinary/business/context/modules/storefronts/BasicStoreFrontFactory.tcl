@@ -11,57 +11,71 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.context.modules.storefronts
 
-package org::allbinary::business::context::modules::storefronts::BasicStoreFrontFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::business::context::modules::storefronts::BasicStoreFrontFactory'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::BasicStoreFrontFactory]} {
+    oo::define ::BasicStoreFrontFactory superclass ::JObject
+} else {
+oo::class create ::BasicStoreFrontFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::BasicStoreFrontFactory {
+    method initDefaults_BasicStoreFrontFactory {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_BasicStoreFrontFactory {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_BasicStoreFrontFactory
+        next
+        my initFields_BasicStoreFrontFactory
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::business::context::modules::storefronts::BasicStoreFrontFactory::instance;
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($self, $storeName) = @_;
+    method getInstance {storeName} {
         try {
-            my $storeFronts = 'org::allbinary::business::context::modules::storefronts::BasicStoreFrontsEntity'->new();
-            return $storeFronts->getStoreFrontInterface($storeName);
-        } catch ($e) {
-            if ($org::allbinary::business::context::modules::storefronts::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::context::modules::storefronts::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{FACTORYERROR})) {
-                my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-                $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{GET_INSTANCE}, $e);
+            set storeFronts [::BasicStoreFrontsEntity new]
+            return [$storeFronts getStoreFrontInterface $storeName]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget FACTORYERROR]]} {
+                set commonStrings [::CommonStrings::getInstance]
+                [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget GET_INSTANCE] $e
             }
-            return undef;
+            return {}
         }
+    }
+}
+jregisterclass {org.allbinary.business.context.modules.storefronts.BasicStoreFrontFactory} ::BasicStoreFrontFactory
+
+namespace eval ::BasicStoreFrontFactory {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::BasicStoreFrontFactory new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::BasicStoreFrontFactory::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::business::context::modules::storefronts::BasicStoreFrontsEntity ();
-
-1;
 

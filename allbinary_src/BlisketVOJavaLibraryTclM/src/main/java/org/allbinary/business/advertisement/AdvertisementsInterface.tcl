@@ -11,117 +11,111 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.advertisement
 
-# Java interface
-package org::allbinary::business::advertisement::AdvertisementsInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub add {
-    my ($self, $advertisementInterface) = @_;
-    die "abstract method add";
+if {[info object isa class ::AdvertisementsInterface]} {
+    oo::define ::AdvertisementsInterface superclass ::JObject
+} else {
+oo::class create ::AdvertisementsInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::AdvertisementsInterface {
+    method initDefaults_AdvertisementsInterface {} {
+    }
+    method initFields_AdvertisementsInterface {} {
+        return
+    }
+    
 
-sub get {
-    my ($self, $index) = @_;
-    die "abstract method get";
+    method add {advertisementInterface} {
+        ::error [jexception AbstractMethodError add]
+    }
+    
+
+    method get {index} {
+        ::error [jexception AbstractMethodError get]
+    }
+    
+
+    method getCurrentPageNum {} {
+        ::error [jexception AbstractMethodError getCurrentPageNum]
+    }
+    
+
+    method getErrorDescription {} {
+        ::error [jexception AbstractMethodError getErrorDescription]
+    }
+    
+
+    method getErrorNum {} {
+        ::error [jexception AbstractMethodError getErrorNum]
+    }
+    
+
+    method getNumberOfPosters {} {
+        ::error [jexception AbstractMethodError getNumberOfPosters]
+    }
+    
+
+    method getNumberOfProductsInPage {} {
+        ::error [jexception AbstractMethodError getNumberOfProductsInPage]
+    }
+    
+
+    method getStatusCode {} {
+        ::error [jexception AbstractMethodError getStatusCode]
+    }
+    
+
+    method getTotalNumberOfProducts {} {
+        ::error [jexception AbstractMethodError getTotalNumberOfProducts]
+    }
+    
+
+    method isSearchValid {} {
+        ::error [jexception AbstractMethodError isSearchValid]
+    }
+    
+
+    method setCurrentPageNum {currentPageNum} {
+        ::error [jexception AbstractMethodError setCurrentPageNum]
+    }
+    
+
+    method setErrorDescription {errorDescription} {
+        ::error [jexception AbstractMethodError setErrorDescription]
+    }
+    
+
+    method setErrorNum {errorNum} {
+        ::error [jexception AbstractMethodError setErrorNum]
+    }
+    
+
+    method setNumberOfProductsInPage {numberOfProductsInPage} {
+        ::error [jexception AbstractMethodError setNumberOfProductsInPage]
+    }
+    
+
+    method setStatusCode {statusCode} {
+        ::error [jexception AbstractMethodError setStatusCode]
+    }
+    
+
+    method setTotalNumberOfProducts {totalNumberOfProducts} {
+        ::error [jexception AbstractMethodError setTotalNumberOfProducts]
+    }
+    
+
+    method toString {} {
+        ::error [jexception AbstractMethodError toString]
+    }
+}
+jregisterclass {org.allbinary.business.advertisement.AdvertisementsInterface} ::AdvertisementsInterface
+
+namespace eval ::AdvertisementsInterface {
 }
 
-
-sub getCurrentPageNum {
-    my ($self) = @_;
-    die "abstract method getCurrentPageNum";
-}
-
-
-sub getErrorDescription {
-    my ($self) = @_;
-    die "abstract method getErrorDescription";
-}
-
-
-sub getErrorNum {
-    my ($self) = @_;
-    die "abstract method getErrorNum";
-}
-
-
-sub getNumberOfPosters {
-    my ($self) = @_;
-    die "abstract method getNumberOfPosters";
-}
-
-
-sub getNumberOfProductsInPage {
-    my ($self) = @_;
-    die "abstract method getNumberOfProductsInPage";
-}
-
-
-sub getStatusCode {
-    my ($self) = @_;
-    die "abstract method getStatusCode";
-}
-
-
-sub getTotalNumberOfProducts {
-    my ($self) = @_;
-    die "abstract method getTotalNumberOfProducts";
-}
-
-
-sub isSearchValid {
-    my ($self) = @_;
-    die "abstract method isSearchValid";
-}
-
-
-sub setCurrentPageNum {
-    my ($self, $currentPageNum) = @_;
-    die "abstract method setCurrentPageNum";
-}
-
-
-sub setErrorDescription {
-    my ($self, $errorDescription) = @_;
-    die "abstract method setErrorDescription";
-}
-
-
-sub setErrorNum {
-    my ($self, $errorNum) = @_;
-    die "abstract method setErrorNum";
-}
-
-
-sub setNumberOfProductsInPage {
-    my ($self, $numberOfProductsInPage) = @_;
-    die "abstract method setNumberOfProductsInPage";
-}
-
-
-sub setStatusCode {
-    my ($self, $statusCode) = @_;
-    die "abstract method setStatusCode";
-}
-
-
-sub setTotalNumberOfProducts {
-    my ($self, $totalNumberOfProducts) = @_;
-    die "abstract method setTotalNumberOfProducts";
-}
-
-
-sub toString {
-    my ($self) = @_;
-    die "abstract method toString";
-}
-
-
-1;
 

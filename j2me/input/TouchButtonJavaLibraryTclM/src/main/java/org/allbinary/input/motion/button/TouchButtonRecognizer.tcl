@@ -23,13 +23,14 @@ oo::class create ::TouchButtonRecognizer {
 
 oo::define ::TouchButtonRecognizer {
     method initDefaults_TouchButtonRecognizer {} {
-        my jset logUtil {}
-        my jset rectangleCollisionUtil {}
-        my jset upGameKeyEventHandler {}
-        my jset downGameKeyEventHandler {}
-        my jset lastPressedTouchButtonInput {}
-        my jset currentlyPressedTouchButtonSingleton {}
-        my jset releaseHelper {}
+        my variable logUtil rectangleCollisionUtil upGameKeyEventHandler downGameKeyEventHandler lastPressedTouchButtonInput currentlyPressedTouchButtonSingleton releaseHelper
+        set logUtil {}
+        set rectangleCollisionUtil {}
+        set upGameKeyEventHandler {}
+        set downGameKeyEventHandler {}
+        set lastPressedTouchButtonInput {}
+        set currentlyPressedTouchButtonSingleton {}
+        set releaseHelper {}
     }
     method initFields_TouchButtonRecognizer {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -55,16 +56,18 @@ oo::define ::TouchButtonRecognizer {
     
 
     method processRelease {touchButtonInput deviceId} {
+        my variable upGameKeyEventHandler
         [my jget releaseHelper] release $touchButtonInput $deviceId
         set gameKeyEvent [$touchButtonInput getGameKeyEvent]
-        [my jget upGameKeyEventHandler] fireEvent $gameKeyEvent
-        [[my jget upGameKeyEventHandler] getInstanceForDevice $deviceId] fireEvent $gameKeyEvent
+        $upGameKeyEventHandler fireEvent $gameKeyEvent
+        [$upGameKeyEventHandler getInstanceForDevice $deviceId] fireEvent $gameKeyEvent
         [my jget currentlyPressedTouchButtonSingleton] remove $touchButtonInput
     }
     
 
     method releaseTouchButtonInput {x y deviceId} {
-        set touchButtonInput [my jget lastPressedTouchButtonInput]
+        my variable lastPressedTouchButtonInput
+        set touchButtonInput $lastPressedTouchButtonInput
         if {[[my jget currentlyPressedTouchButtonSingleton] contains $touchButtonInput]} {
             my jset lastPressedTouchButtonInput [[::BasicTouchInputFactory::getInstance] jget NONE]
             my processRelease $touchButtonInput $deviceId
@@ -90,6 +93,7 @@ oo::define ::TouchButtonRecognizer {
     
 
     method pressTouchButtonInput {x y deviceId} {
+        my variable downGameKeyEventHandler currentlyPressedTouchButtonSingleton
         set list [[::TouchButtonFactory::getInstance] getList]
         set rectangle {}
         set point {}
@@ -102,13 +106,13 @@ oo::define ::TouchButtonRecognizer {
             set point [$rectangle getPoint]
             if {[[my jget rectangleCollisionUtil] isInside [$point getX] [$point getY] [$rectangle getMaxX] [$rectangle getMaxY] $x $y]} {
                 set touchButtonInput [$touchButton getTouchButtonInput]
-                if {[expr {![[my jget currentlyPressedTouchButtonSingleton] contains $touchButtonInput]}]} {
+                if {[expr {![$currentlyPressedTouchButtonSingleton contains $touchButtonInput]}]} {
                     [my jget releaseHelper] release $touchButtonInput $deviceId
                     my jset lastPressedTouchButtonInput $touchButtonInput
-                    [my jget currentlyPressedTouchButtonSingleton] add $touchButtonInput
+                    $currentlyPressedTouchButtonSingleton add $touchButtonInput
                     set gameKeyEvent [$touchButtonInput getGameKeyEvent]
-                    [my jget downGameKeyEventHandler] fireEvent $gameKeyEvent
-                    [[my jget downGameKeyEventHandler] getInstanceForDevice $deviceId] fireEvent $gameKeyEvent
+                    $downGameKeyEventHandler fireEvent $gameKeyEvent
+                    [$downGameKeyEventHandler getInstanceForDevice $deviceId] fireEvent $gameKeyEvent
                 }
                 return true
             }

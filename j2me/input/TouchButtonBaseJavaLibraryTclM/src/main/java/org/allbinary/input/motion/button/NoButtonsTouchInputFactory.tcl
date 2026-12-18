@@ -29,9 +29,7 @@ oo::define ::NoButtonsTouchInputFactory {
     }
 
     constructor {} {
-        my initDefaults_NoButtonsTouchInputFactory
         next
-        my initFields_NoButtonsTouchInputFactory
     }
     
 }

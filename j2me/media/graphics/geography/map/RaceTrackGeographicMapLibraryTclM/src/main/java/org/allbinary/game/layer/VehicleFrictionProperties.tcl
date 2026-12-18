@@ -24,10 +24,11 @@ oo::class create ::VehicleFrictionProperties {
 
 oo::define ::VehicleFrictionProperties {
     method initDefaults_VehicleFrictionProperties {} {
-        my jset TIRE_FRICTION_NOMINATOR 0
-        my jset BRAKE_FRICTION_NOMINATOR 0
-        my jset AIR_FRICTION_NOMINATOR 0
-        my jset CRASH_FRICTION_NOMINATOR 0
+        my variable TIRE_FRICTION_NOMINATOR BRAKE_FRICTION_NOMINATOR AIR_FRICTION_NOMINATOR CRASH_FRICTION_NOMINATOR
+        set TIRE_FRICTION_NOMINATOR 0
+        set BRAKE_FRICTION_NOMINATOR 0
+        set AIR_FRICTION_NOMINATOR 0
+        set CRASH_FRICTION_NOMINATOR 0
     }
     method initFields_VehicleFrictionProperties {} {
         
@@ -40,7 +41,6 @@ oo::define ::VehicleFrictionProperties {
     constructor {tireFriction brakeFriction airFriction crashFriction} {
         my initDefaults_VehicleFrictionProperties
         next
-        my initFields_VehicleFrictionProperties
         my jset TIRE_FRICTION_NOMINATOR [jint [expr {[::FrictionData::getFrictionDenominator] - $tireFriction}]]
         my jset BRAKE_FRICTION_NOMINATOR [jint [expr {[::FrictionData::getFrictionDenominator] - $brakeFriction}]]
         my jset AIR_FRICTION_NOMINATOR [jint [expr {[::FrictionData::getFrictionDenominator] - $airFriction}]]

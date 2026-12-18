@@ -11,44 +11,45 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package bundle.input.automation.module
 
-package bundle::input::automation::module::InputAutomationModuleService;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','bundle::input::automation::module::InputAutomationModuleServiceInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{inputAutomationModuleInterfaceArray} = undef;
+if {[info object isa class ::InputAutomationModuleService]} {
+    oo::define ::InputAutomationModuleService superclass ::JObject
+} else {
+oo::class create ::InputAutomationModuleService {
+    superclass ::JObject
+}
 }
 
+oo::define ::InputAutomationModuleService {
+    method initDefaults_InputAutomationModuleService {} {
+        my variable inputAutomationModuleInterfaceArray
+        set inputAutomationModuleInterfaceArray {}
+    }
+    method initFields_InputAutomationModuleService {} {
+        
+        return
+    }
+    
+    constructor {inputAutomationModuleInterfaceArray} {
+        my initDefaults_InputAutomationModuleService
+        next
+        my setInputAutomationModuleInterfaceArray $inputAutomationModuleInterfaceArray
+    }
+    
 
-sub new {
-    my ($class, $inputAutomationModuleInterfaceArray) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->setInputAutomationModuleInterfaceArray($inputAutomationModuleInterfaceArray);
-    return $self;
+    method getInputAutomationModuleInterfaceArray {} {
+        return [my jget inputAutomationModuleInterfaceArray]
+    }
+    
+
+    method setInputAutomationModuleInterfaceArray {inputAutomationModuleInterfaceArray} {
+        my jset inputAutomationModuleInterfaceArray $inputAutomationModuleInterfaceArray
+    }
+}
+jregisterclass {bundle.input.automation.module.InputAutomationModuleService} ::InputAutomationModuleService {::InputAutomationModuleServiceInterface}
+
+namespace eval ::InputAutomationModuleService {
 }
 
-
-sub getInputAutomationModuleInterfaceArray {
-    my ($self) = @_;
-        return $self->{inputAutomationModuleInterfaceArray};
-}
-
-
-sub setInputAutomationModuleInterfaceArray {
-    my ($self, $inputAutomationModuleInterfaceArray) = @_;
-        $self->{inputAutomationModuleInterfaceArray} = $inputAutomationModuleInterfaceArray;
-}
-
-use java::lang::Object ();
-use org::allbinary::input::automation::module::InputAutomationModuleFactoryInterface ();
-use bundle::input::automation::module::InputAutomationModuleServiceInterface ();
-
-1;
 

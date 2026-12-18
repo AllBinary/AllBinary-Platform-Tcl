@@ -11,196 +11,295 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.image.gui
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::JPanel ::Thread ::JPanel}
 
-package org::allbinary::image::gui::RotationSpriteImageJPanel;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::media::image::ImageProcessorInputCompositeInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{imageStrings} = 'org::allbinary::media::image::ImageStrings'->getInstance();
-    $self->{imageProcessorInput} = undef;
-    $self->{result} = undef;
-    $self->{generateJButton} = undef;
-    $self->{jLabel1} = undef;
-    $self->{jLabel2} = undef;
-    $self->{jLabel3} = undef;
-    $self->{jPanel1} = undef;
-    $self->{jPanel2} = undef;
-    $self->{jPanel3} = undef;
-    $self->{totalAngleJComboBox} = undef;
-    $self->{totalFramesJComboBox} = undef;
-    $self->{writeOverOriginalJCheckBox} = undef;
+if {[info object isa class ::RotationSpriteImageJPanel]} {
+    oo::define ::RotationSpriteImageJPanel superclass ::JPanel
+} else {
+oo::class create ::RotationSpriteImageJPanel {
+    superclass ::JPanel
+}
 }
 
+oo::define ::RotationSpriteImageJPanel {
+    method initDefaults_RotationSpriteImageJPanel {} {
+        my variable logUtil commonStrings imageStrings imageProcessorInput result generateJButton jLabel1 jLabel2 jLabel3 jPanel1 jPanel2 jPanel3 totalAngleJComboBox totalFramesJComboBox writeOverOriginalJCheckBox
+        set logUtil {}
+        set commonStrings {}
+        set imageStrings {}
+        set imageProcessorInput {}
+        set result {}
+        set generateJButton {}
+        set jLabel1 {}
+        set jLabel2 {}
+        set jLabel3 {}
+        set jPanel1 {}
+        set jPanel2 {}
+        set jPanel3 {}
+        set totalAngleJComboBox {}
+        set totalFramesJComboBox {}
+        set writeOverOriginalJCheckBox {}
+    }
+    method initFields_RotationSpriteImageJPanel {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset imageStrings [::ImageStrings::getInstance]
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {imageProcessorInput} {
+        my initDefaults_RotationSpriteImageJPanel
+        next
+        my initFields_RotationSpriteImageJPanel
+        my initComponents
+        my jset imageProcessorInput $imageProcessorInput
+    }
+    
 
-sub new {
-    my ($class, $imageProcessorInput) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        # super(...) made $self above
-        $self->initComponents();
-        $self->{imageProcessorInput} = $imageProcessorInput;
-    return $self;
+    method process {} {
+        [::RotationSpriteImageJPanel_RotationSpriteImageJPanel_Anon_process_1 new [self]] start
+    }
+    
+
+    method initComponents {} {
+        my variable generateJButton jLabel1 jLabel2 jLabel3 jPanel1 jPanel2 jPanel3 totalAngleJComboBox totalFramesJComboBox writeOverOriginalJCheckBox
+        my jset jPanel1 [::RotationSpriteImageJPanel_RotationSpriteImageJPanel_Anon_initComponents_1 new [self]]
+        my jset jPanel2 [::JPanel new]
+        my jset totalFramesJComboBox [::JComboBox new]
+        my jset jLabel1 [::JLabel new]
+        my jset generateJButton [::JButton new]
+        my jset totalAngleJComboBox [::JComboBox new]
+        my jset jLabel3 [::JLabel new]
+        my jset writeOverOriginalJCheckBox [::JCheckBox new]
+        my jset jPanel3 [::JPanel new]
+        my jset jLabel2 [::JLabel new]
+        set jPanel1Layout [::GroupLayout new $jPanel1]
+        $jPanel1 setLayout $jPanel1Layout
+        $jPanel1Layout setHorizontalGroup [[$jPanel1Layout createParallelGroup [::GroupLayout::staticGet_LEADING]] add 0 436 [::Short::staticGet_MAX_VALUE]]
+        $jPanel1Layout setVerticalGroup [[$jPanel1Layout createParallelGroup [::GroupLayout::staticGet_LEADING]] add 0 227 [::Short::staticGet_MAX_VALUE]]
+        $totalFramesJComboBox setModel [::DefaultComboBoxModel new [jarrayfrom [list [[::CommonPhoneStrings::getInstance] jget FOUR] [[::CommonPhoneStrings::getInstance] jget NINE] "18" "20" "36"] {ClassOrInterfaceType}]]
+        $jLabel1 setText "Total Frames:"
+        $generateJButton setText "Generate"
+        $generateJButton addActionListener [::RotationSpriteImageJPanel_RotationSpriteImageJPanel_Anon_initComponents_2 new [self]]
+        $totalAngleJComboBox setModel [::DefaultComboBoxModel new [jarrayfrom [list "360" "90"] {ClassOrInterfaceType}]]
+        $totalAngleJComboBox addActionListener [::RotationSpriteImageJPanel_RotationSpriteImageJPanel_Anon_initComponents_3 new [self]]
+        $jLabel3 setText "Total Angle:"
+        $writeOverOriginalJCheckBox setText "Write Over Original"
+        set jPanel2Layout [::GroupLayout new $jPanel2]
+        $jPanel2 setLayout $jPanel2Layout
+        $jPanel2Layout setHorizontalGroup [[$jPanel2Layout createParallelGroup [::GroupLayout::staticGet_LEADING]] add [[[[[[[[[[[[[[$jPanel2Layout createSequentialGroup] add 8 8 8] add $jLabel1] addPreferredGap [::LayoutStyle::staticGet_RELATED]] add $totalFramesJComboBox [::GroupLayout::staticGet_PREFERRED_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_PREFERRED_SIZE]] addPreferredGap [::LayoutStyle::staticGet_RELATED]] add $jLabel3] addPreferredGap [::LayoutStyle::staticGet_RELATED]] add $totalAngleJComboBox [::GroupLayout::staticGet_PREFERRED_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_PREFERRED_SIZE]] addPreferredGap [::LayoutStyle::staticGet_RELATED]] add $writeOverOriginalJCheckBox] addPreferredGap [::LayoutStyle::staticGet_RELATED]] add $generateJButton] addContainerGap [::GroupLayout::staticGet_DEFAULT_SIZE] [::Short::staticGet_MAX_VALUE]]]
+        $jPanel2Layout setVerticalGroup [[$jPanel2Layout createParallelGroup [::GroupLayout::staticGet_LEADING]] add [[[[[[[$jPanel2Layout createParallelGroup [::GroupLayout::staticGet_BASELINE]] add $jLabel1] add $totalFramesJComboBox [::GroupLayout::staticGet_PREFERRED_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_PREFERRED_SIZE]] add $generateJButton] add $totalAngleJComboBox [::GroupLayout::staticGet_PREFERRED_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_PREFERRED_SIZE]] add $jLabel3] add $writeOverOriginalJCheckBox]]
+        $jLabel2 setText "Results:"
+        set jPanel3Layout [::GroupLayout new $jPanel3]
+        $jPanel3 setLayout $jPanel3Layout
+        $jPanel3Layout setHorizontalGroup [[$jPanel3Layout createParallelGroup [::GroupLayout::staticGet_LEADING]] add [[[$jPanel3Layout createSequentialGroup] add $jLabel2] addContainerGap 377 [::Short::staticGet_MAX_VALUE]]]
+        $jPanel3Layout setVerticalGroup [[$jPanel3Layout createParallelGroup [::GroupLayout::staticGet_LEADING]] add $jLabel2]
+        set layout [::GroupLayout new [self]]
+        my setLayout $layout
+        $layout setHorizontalGroup [[[[$layout createParallelGroup [::GroupLayout::staticGet_LEADING]] add [::GroupLayout::staticGet_TRAILING] $jPanel2 [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::Short::staticGet_MAX_VALUE]] add [[[[$layout createSequentialGroup] addContainerGap] add $jPanel3 [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::Short::staticGet_MAX_VALUE]] addContainerGap]] add $jPanel1 [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::Short::staticGet_MAX_VALUE]]
+        $layout setVerticalGroup [[$layout createParallelGroup [::GroupLayout::staticGet_LEADING]] add [[[[[[$layout createSequentialGroup] add $jPanel2 [::GroupLayout::staticGet_PREFERRED_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_PREFERRED_SIZE]] addPreferredGap [::LayoutStyle::staticGet_UNRELATED]] add $jPanel3 [::GroupLayout::staticGet_PREFERRED_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_PREFERRED_SIZE]] addPreferredGap [::LayoutStyle::staticGet_RELATED]] add $jPanel1 [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::Short::staticGet_MAX_VALUE]]]
+    }
+    
+
+    method generateJButtonActionPerformed {evt} {
+        my process
+    }
+    
+
+    method totalAngleJComboBoxActionPerformed {evt} {
+    }
+    
+
+    method getImageProcessorInput {} {
+        return [my jget imageProcessorInput]
+    }
+    
+
+    method setImageProcessorInput {imageProcessorInput} {
+        my jset imageProcessorInput $imageProcessorInput
+    }
+}
+jregisterclass {org.allbinary.image.gui.RotationSpriteImageJPanel} ::RotationSpriteImageJPanel {::ImageProcessorInputCompositeInterface}
+
+namespace eval ::RotationSpriteImageJPanel {
 }
 
+if {[info object isa class ::RotationSpriteImageJPanel_RotationSpriteImageJPanel_Anon_process_1]} {
+    oo::define ::RotationSpriteImageJPanel_RotationSpriteImageJPanel_Anon_process_1 superclass ::Thread
+} else {
+oo::class create ::RotationSpriteImageJPanel_RotationSpriteImageJPanel_Anon_process_1 {
+    superclass ::Thread
+}
+}
 
-sub process {
-    my ($self) = @_;
-        do {
-            package java::lang::Thread::AnonymousN66314 { our @ISA = ('java::lang::Thread', 'java::lang::Object');
+oo::define ::RotationSpriteImageJPanel_RotationSpriteImageJPanel_Anon_process_1 {
+    method initDefaults_RotationSpriteImageJPanel_RotationSpriteImageJPanel_Anon_process_1 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_RotationSpriteImageJPanel_RotationSpriteImageJPanel_Anon_process_1 {} {
             
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_RotationSpriteImageJPanel_RotationSpriteImageJPanel_Anon_process_1
+            next
+            my jset jouter $jouter
+        }
+        
 
-            sub run {
-                my ($self) = @_;
-                my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-                try {
-                    my $generatedBufferedImageArray = undef;
-                    my $imageProcessorInput = $self->getImageProcessorInput();
-                    my $bufferedImageArray = $imageProcessorInput->getBufferedImageArray();
-                    for (my $index = 0; $index < scalar(@{$bufferedImageArray}); $index++) {
-                        my $totalFrames = ("" . ($self->{totalFramesJComboBox}->getSelectedItem()));
-                        my $totalAngle = ("" . ($self->{totalAngleJComboBox}->getSelectedItem()));
-                        $generatedBufferedImageArray = 'org::allbinary::media::image::ImageJ2SERotationUtil'->getInstance()->getRotatedImages($bufferedImageArray->[$index], $totalFrames, $totalAngle);
-                        $self->{result} = 'org::allbinary::media::image::ImageJ2SERotationUtil'->getInstance()->createSpriteImage($generatedBufferedImageArray);
-                        $self->getParent()->repaint();
-                        my $file = $imageProcessorInput->getFiles()->[$index];
-                        if (!$self->{writeOverOriginalJCheckBox}->isSelected()) {
-                            my $filePath = $file->getAbsolutePath();
-                            my $extensionIndex = index($filePath, $self->{imageStrings}->{PNG_EXTENSION});
-                            $filePath = 'org::allbinary::logic::string::StringMaker'->new()->append(substr($filePath, 0, ($extensionIndex) - (0)))->append('org::allbinary::string::CommonSeps'->getInstance()->{UNDERSCORE})->append("sprite")->append($self->{imageStrings}->{PNG_EXTENSION})->toString();
-                            $logUtil->putF("New File Path: " . $filePath, $self, $self->{commonStrings}->{RUN});
-                            $file = 'java::io::File'->new($filePath);
-                        }
-                        my $isWritten = 'javax::imageio::ImageIO'->write($self->{result}, $self->{imageStrings}->{PNG}, $file);
-                        $logUtil->putF("File: " . $file . " Wrote: " . $isWritten, $self, $self->{commonStrings}->{RUN});
+        method run {} {
+        my variable jouter
+            set logUtil [::LogUtil::getInstance]
+            try {
+                set generatedBufferedImageArray {}
+                set imageProcessorInput [$jouter getImageProcessorInput]
+                set bufferedImageArray [$imageProcessorInput getBufferedImageArray]
+                for {set index 0} {[expr {$index < [$bufferedImageArray length]}]} {jpostincr index 1} {
+                    set totalFrames [jstr [[$jouter jget totalFramesJComboBox] getSelectedItem]]
+                    set totalAngle [jstr [[$jouter jget totalAngleJComboBox] getSelectedItem]]
+                    set generatedBufferedImageArray [[::ImageJ2SERotationUtil::getInstance] getRotatedImages [$bufferedImageArray get $index] $totalFrames $totalAngle]
+                    $jouter jset result [[::ImageJ2SERotationUtil::getInstance] createSpriteImage $generatedBufferedImageArray]
+                    [$jouter getParent] repaint
+                    set file [[$imageProcessorInput getFiles] get $index]
+                    if {[expr {![[$jouter jget writeOverOriginalJCheckBox] isSelected]}]} {
+                        set filePath [$file getAbsolutePath]
+                        set extensionIndex [jstringfind $filePath [[$jouter jget imageStrings] jget PNG_EXTENSION] first]
+                        set filePath [jstr [[[[[::StringMaker new] append [jsubstring $filePath 0 $extensionIndex]] append [[::CommonSeps::getInstance] jget UNDERSCORE]] append "sprite"] append [[$jouter jget imageStrings] jget PNG_EXTENSION]]]
+                        $logUtil putF [string cat "New File Path: " $filePath] [self] [[$jouter jget commonStrings] jget RUN]
+                        set file [::File new $filePath]
                     }
-                } catch ($e) {
-                    $logUtil->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{RUN}, $e);
+                    set isWritten [::ImageIO::write [$jouter jget result] [[$jouter jget imageStrings] jget PNG] $file]
+                    $logUtil putF [string cat [string cat [string cat "File: " [jstr $file]] " Wrote: "] [jstr $isWritten]] [self] [[$jouter jget commonStrings] jget RUN]
                 }
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+                $logUtil put [[$jouter jget commonStrings] jget EXCEPTION] [self] [[$jouter jget commonStrings] jget RUN] $e
             }
-            }
-            'java::lang::Thread::AnonymousN66314'->can('new') ? 'java::lang::Thread::AnonymousN66314'->new() : bless({}, 'java::lang::Thread::AnonymousN66314')
-        }->start();
+        }
+}
+jregisterclass {org.allbinary.image.gui.RotationSpriteImageJPanel_RotationSpriteImageJPanel_Anon_process_1} ::RotationSpriteImageJPanel_RotationSpriteImageJPanel_Anon_process_1
+
+namespace eval ::RotationSpriteImageJPanel_RotationSpriteImageJPanel_Anon_process_1 {
 }
 
+if {[info object isa class ::RotationSpriteImageJPanel_RotationSpriteImageJPanel_Anon_initComponents_1]} {
+    oo::define ::RotationSpriteImageJPanel_RotationSpriteImageJPanel_Anon_initComponents_1 superclass ::JPanel
+} else {
+oo::class create ::RotationSpriteImageJPanel_RotationSpriteImageJPanel_Anon_initComponents_1 {
+    superclass ::JPanel
+}
+}
 
-sub initComponents {
-    my ($self) = @_;
-        $self->{jPanel1} = do {
-            package javax::swing::JPanel::AnonymousN67727 { our @ISA = ('javax::swing::JPanel', 'java::lang::Object');
+oo::define ::RotationSpriteImageJPanel_RotationSpriteImageJPanel_Anon_initComponents_1 {
+    method initDefaults_RotationSpriteImageJPanel_RotationSpriteImageJPanel_Anon_initComponents_1 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_RotationSpriteImageJPanel_RotationSpriteImageJPanel_Anon_initComponents_1 {} {
             
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_RotationSpriteImageJPanel_RotationSpriteImageJPanel_Anon_initComponents_1
+            next
+            my jset jouter $jouter
+        }
+        
 
-            sub paint {
-                my ($self, $graphics) = @_;
-                if (defined($self->{result})) {
-                    $graphics->drawImage($self->{result}, 0, 0, $self->{result}->getWidth(undef), $self->{result}->getHeight(undef), undef);
-                }
+        method paint {graphics} {
+        my variable jouter
+            if {[expr {[$jouter jget result] ne {}}]} {
+                $graphics drawImage [$jouter jget result] 0 0 [[$jouter jget result] getWidth {}] [[$jouter jget result] getHeight {}] {}
             }
-            }
-            'javax::swing::JPanel::AnonymousN67727'->can('new') ? 'javax::swing::JPanel::AnonymousN67727'->new() : bless({}, 'javax::swing::JPanel::AnonymousN67727')
-        };
-        $self->{jPanel2} = 'javax::swing::JPanel'->new();
-        $self->{totalFramesJComboBox} = 'javax::swing::JComboBox'->new();
-        $self->{jLabel1} = 'javax::swing::JLabel'->new();
-        $self->{generateJButton} = 'javax::swing::JButton'->new();
-        $self->{totalAngleJComboBox} = 'javax::swing::JComboBox'->new();
-        $self->{jLabel3} = 'javax::swing::JLabel'->new();
-        $self->{writeOverOriginalJCheckBox} = 'javax::swing::JCheckBox'->new();
-        $self->{jPanel3} = 'javax::swing::JPanel'->new();
-        $self->{jLabel2} = 'javax::swing::JLabel'->new();
-        my $jPanel1Layout = 'org::jdesktop::layout::GroupLayout'->new($self->{jPanel1});
-        $self->{jPanel1}->setLayout($jPanel1Layout);
-        $jPanel1Layout->setHorizontalGroup($jPanel1Layout->createParallelGroup($org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{LEADING})->add(0, 436, 32767));
-        $jPanel1Layout->setVerticalGroup($jPanel1Layout->createParallelGroup($org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{LEADING})->add(0, 227, 32767));
-        $self->{totalFramesJComboBox}->setModel('javax::swing::DefaultComboBoxModel'->new(['org::allbinary::string::CommonPhoneStrings'->getInstance()->{FOUR}, 'org::allbinary::string::CommonPhoneStrings'->getInstance()->{NINE}, "18", "20", "36"]));
-        $self->{jLabel1}->setText("Total Frames:");
-        $self->{generateJButton}->setText("Generate");
-        $self->{generateJButton}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN68976 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+        }
+}
+jregisterclass {org.allbinary.image.gui.RotationSpriteImageJPanel_RotationSpriteImageJPanel_Anon_initComponents_1} ::RotationSpriteImageJPanel_RotationSpriteImageJPanel_Anon_initComponents_1
+
+namespace eval ::RotationSpriteImageJPanel_RotationSpriteImageJPanel_Anon_initComponents_1 {
+}
+
+if {[info object isa class ::RotationSpriteImageJPanel_RotationSpriteImageJPanel_Anon_initComponents_2]} {
+    oo::define ::RotationSpriteImageJPanel_RotationSpriteImageJPanel_Anon_initComponents_2 superclass ::JObject
+} else {
+oo::class create ::RotationSpriteImageJPanel_RotationSpriteImageJPanel_Anon_initComponents_2 {
+    superclass ::JObject
+}
+}
+
+oo::define ::RotationSpriteImageJPanel_RotationSpriteImageJPanel_Anon_initComponents_2 {
+    method initDefaults_RotationSpriteImageJPanel_RotationSpriteImageJPanel_Anon_initComponents_2 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_RotationSpriteImageJPanel_RotationSpriteImageJPanel_Anon_initComponents_2 {} {
             
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_RotationSpriteImageJPanel_RotationSpriteImageJPanel_Anon_initComponents_2
+        next
+            my jset jouter $jouter
+        }
+        
 
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->generateJButtonActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN68976'->can('new') ? 'java::awt::event::ActionListener::AnonymousN68976'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN68976')
-        });
-        $self->{totalAngleJComboBox}->setModel('javax::swing::DefaultComboBoxModel'->new(["360", "90"]));
-        $self->{totalAngleJComboBox}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN69223 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+        method actionPerformed {evt} {
+            [my jget jouter] generateJButtonActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.image.gui.RotationSpriteImageJPanel_RotationSpriteImageJPanel_Anon_initComponents_2} ::RotationSpriteImageJPanel_RotationSpriteImageJPanel_Anon_initComponents_2 {::ActionListener}
+
+namespace eval ::RotationSpriteImageJPanel_RotationSpriteImageJPanel_Anon_initComponents_2 {
+}
+
+if {[info object isa class ::RotationSpriteImageJPanel_RotationSpriteImageJPanel_Anon_initComponents_3]} {
+    oo::define ::RotationSpriteImageJPanel_RotationSpriteImageJPanel_Anon_initComponents_3 superclass ::JObject
+} else {
+oo::class create ::RotationSpriteImageJPanel_RotationSpriteImageJPanel_Anon_initComponents_3 {
+    superclass ::JObject
+}
+}
+
+oo::define ::RotationSpriteImageJPanel_RotationSpriteImageJPanel_Anon_initComponents_3 {
+    method initDefaults_RotationSpriteImageJPanel_RotationSpriteImageJPanel_Anon_initComponents_3 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_RotationSpriteImageJPanel_RotationSpriteImageJPanel_Anon_initComponents_3 {} {
             
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_RotationSpriteImageJPanel_RotationSpriteImageJPanel_Anon_initComponents_3
+        next
+            my jset jouter $jouter
+        }
+        
 
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->totalAngleJComboBoxActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN69223'->can('new') ? 'java::awt::event::ActionListener::AnonymousN69223'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN69223')
-        });
-        $self->{jLabel3}->setText("Total Angle:");
-        $self->{writeOverOriginalJCheckBox}->setText("Write Over Original");
-        my $jPanel2Layout = 'org::jdesktop::layout::GroupLayout'->new($self->{jPanel2});
-        $self->{jPanel2}->setLayout($jPanel2Layout);
-        $jPanel2Layout->setHorizontalGroup($jPanel2Layout->createParallelGroup($org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{LEADING})->add($jPanel2Layout->createSequentialGroup()->add(8, 8, 8)->add($self->{jLabel1})->addPreferredGap($org::allbinary::image::gui::org::jdesktop->{layout}->{LayoutStyle}->{RELATED})->add($self->{totalFramesJComboBox}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{PREFERRED_SIZE}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{PREFERRED_SIZE})->addPreferredGap($org::allbinary::image::gui::org::jdesktop->{layout}->{LayoutStyle}->{RELATED})->add($self->{jLabel3})->addPreferredGap($org::allbinary::image::gui::org::jdesktop->{layout}->{LayoutStyle}->{RELATED})->add($self->{totalAngleJComboBox}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{PREFERRED_SIZE}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{PREFERRED_SIZE})->addPreferredGap($org::allbinary::image::gui::org::jdesktop->{layout}->{LayoutStyle}->{RELATED})->add($self->{writeOverOriginalJCheckBox})->addPreferredGap($org::allbinary::image::gui::org::jdesktop->{layout}->{LayoutStyle}->{RELATED})->add($self->{generateJButton})->addContainerGap($org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{DEFAULT_SIZE}, 32767)));
-        $jPanel2Layout->setVerticalGroup($jPanel2Layout->createParallelGroup($org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{LEADING})->add($jPanel2Layout->createParallelGroup($org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{BASELINE})->add($self->{jLabel1})->add($self->{totalFramesJComboBox}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{PREFERRED_SIZE}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{PREFERRED_SIZE})->add($self->{generateJButton})->add($self->{totalAngleJComboBox}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{PREFERRED_SIZE}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{PREFERRED_SIZE})->add($self->{jLabel3})->add($self->{writeOverOriginalJCheckBox})));
-        $self->{jLabel2}->setText("Results:");
-        my $jPanel3Layout = 'org::jdesktop::layout::GroupLayout'->new($self->{jPanel3});
-        $self->{jPanel3}->setLayout($jPanel3Layout);
-        $jPanel3Layout->setHorizontalGroup($jPanel3Layout->createParallelGroup($org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{LEADING})->add($jPanel3Layout->createSequentialGroup()->add($self->{jLabel2})->addContainerGap(377, 32767)));
-        $jPanel3Layout->setVerticalGroup($jPanel3Layout->createParallelGroup($org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{LEADING})->add($self->{jLabel2}));
-        my $layout = 'org::jdesktop::layout::GroupLayout'->new($self);
-        $self->setLayout($layout);
-        $layout->setHorizontalGroup($layout->createParallelGroup($org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{LEADING})->add($org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{TRAILING}, $self->{jPanel2}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{DEFAULT_SIZE}, 32767)->add($layout->createSequentialGroup()->addContainerGap()->add($self->{jPanel3}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{DEFAULT_SIZE}, 32767)->addContainerGap())->add($self->{jPanel1}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{DEFAULT_SIZE}, 32767));
-        $layout->setVerticalGroup($layout->createParallelGroup($org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{LEADING})->add($layout->createSequentialGroup()->add($self->{jPanel2}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{PREFERRED_SIZE}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{PREFERRED_SIZE})->addPreferredGap($org::allbinary::image::gui::org::jdesktop->{layout}->{LayoutStyle}->{UNRELATED})->add($self->{jPanel3}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{PREFERRED_SIZE}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{PREFERRED_SIZE})->addPreferredGap($org::allbinary::image::gui::org::jdesktop->{layout}->{LayoutStyle}->{RELATED})->add($self->{jPanel1}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{DEFAULT_SIZE}, 32767)));
+        method actionPerformed {evt} {
+            [my jget jouter] totalAngleJComboBoxActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.image.gui.RotationSpriteImageJPanel_RotationSpriteImageJPanel_Anon_initComponents_3} ::RotationSpriteImageJPanel_RotationSpriteImageJPanel_Anon_initComponents_3 {::ActionListener}
+
+namespace eval ::RotationSpriteImageJPanel_RotationSpriteImageJPanel_Anon_initComponents_3 {
 }
 
-
-sub generateJButtonActionPerformed {
-    my ($self, $evt) = @_;
-        $self->process();
-}
-
-
-sub totalAngleJComboBoxActionPerformed {
-    my ($self, $evt) = @_;
-}
-
-
-sub getImageProcessorInput {
-    my ($self) = @_;
-        return $self->{imageProcessorInput};
-}
-
-
-sub setImageProcessorInput {
-    my ($self, $imageProcessorInput) = @_;
-        $self->{imageProcessorInput} = $imageProcessorInput;
-}
-
-use java::lang::Object ();
-# use java::awt ();
-# use java::awt::image::BufferedImage ();
-# use java::awt::image::RenderedImage ();
-use java::io::File ();
-# use javax::imageio::ImageIO ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::media::image::ImageJ2SERotationUtil ();
-use org::allbinary::media::image::ImageProcessorInput ();
-use org::allbinary::media::image::ImageProcessorInputCompositeInterface ();
-use org::allbinary::media::image::ImageStrings ();
-use org::allbinary::string::CommonPhoneStrings ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::string::CommonStrings ();
-use java::lang::Thread ();
-
-1;
 

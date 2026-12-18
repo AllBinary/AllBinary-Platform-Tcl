@@ -11,51 +11,50 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.dhtml.html
 
-package org::allbinary::logic::visual::dhtml::html::HtmlTags;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{htmlTagVector} = undef;
+if {[info object isa class ::HtmlTags]} {
+    oo::define ::HtmlTags superclass ::JObject
+} else {
+oo::class create ::HtmlTags {
+    superclass ::JObject
+}
 }
 
+oo::define ::HtmlTags {
+    method initDefaults_HtmlTags {} {
+        my variable htmlTagVector
+        set htmlTagVector {}
+    }
+    method initFields_HtmlTags {} {
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_HtmlTags
+        next
+        my jset htmlTagVector [::BasicArrayListD new]
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{htmlTagVector} = 'org::allbinary::util::BasicArrayListD'->new();
-    return $self;
+    method get {index} {
+        return [[my jget htmlTagVector] get $index]
+    }
+    
+
+    method add {htmlTag} {
+        [my jget htmlTagVector] add $htmlTag
+    }
+    
+
+    method size {} {
+        return [[my jget htmlTagVector] size]
+    }
+}
+jregisterclass {org.allbinary.logic.visual.dhtml.html.HtmlTags} ::HtmlTags
+
+namespace eval ::HtmlTags {
 }
 
-
-sub get {
-    my ($self, $index) = @_;
-        return $self->{htmlTagVector}->get($index);
-}
-
-
-sub add {
-    my ($self, $htmlTag) = @_;
-        $self->{htmlTagVector}->add($htmlTag);
-}
-
-
-sub size {
-    my ($self) = @_;
-        return $self->{htmlTagVector}->size();
-}
-
-use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::StdUtil ();
-
-1;
 

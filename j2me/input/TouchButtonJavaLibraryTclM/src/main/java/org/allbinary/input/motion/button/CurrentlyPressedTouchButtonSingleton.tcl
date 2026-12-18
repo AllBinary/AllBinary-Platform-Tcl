@@ -23,7 +23,8 @@ oo::class create ::CurrentlyPressedTouchButtonSingleton {
 
 oo::define ::CurrentlyPressedTouchButtonSingleton {
     method initDefaults_CurrentlyPressedTouchButtonSingleton {} {
-        my jset list {}
+        my variable list
+        set list {}
     }
     method initFields_CurrentlyPressedTouchButtonSingleton {} {
         my jset list [::BasicArrayListD new]

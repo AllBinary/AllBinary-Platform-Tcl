@@ -23,11 +23,12 @@ oo::class create ::BasicWeaponPart {
 
 oo::define ::BasicWeaponPart {
     method initDefaults_BasicWeaponPart {} {
-        my jset animationInterface {}
-        my jset ownerLayerInterface {}
-        my jset weaponProperties {}
-        my jset scoreableInterface {}
-        my jset relativeRelationship {}
+        my variable animationInterface ownerLayerInterface weaponProperties scoreableInterface relativeRelationship
+        set animationInterface {}
+        set ownerLayerInterface {}
+        set weaponProperties {}
+        set scoreableInterface {}
+        set relativeRelationship {}
     }
     method initFields_BasicWeaponPart {} {
         my jset animationInterface [[::NullAnimationFactory::getFactoryInstance] getInstance 0]

@@ -24,7 +24,8 @@ oo::class create ::ColorChangeEvent {
 
 oo::define ::ColorChangeEvent {
     method initDefaults_ColorChangeEvent {} {
-        my jset basicColor {}
+        my variable basicColor
+        set basicColor {}
     }
     method initFields_ColorChangeEvent {} {
         my jset basicColor [[::BasicColorFactory::getInstance] jget WHITE]

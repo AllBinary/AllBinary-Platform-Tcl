@@ -11,115 +11,128 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.io.path
 
-package org::allbinary::logic::io::path::AbPathData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::io::path::AbPathData'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{EXTENSION_SEP} = 'org::allbinary::string::CommonSeps'->getInstance()->{PERIOD};
-    $self->{SEPARATORCHAR} = "/";
-    $self->{SEPARATOR} = 'org::allbinary::string::CommonSeps'->getInstance()->{FORWARD_SLASH};
+if {[info object isa class ::AbPathData]} {
+    oo::define ::AbPathData superclass ::JObject
+} else {
+oo::class create ::AbPathData {
+    superclass ::JObject
+}
 }
 
+oo::define ::AbPathData {
+    method initDefaults_AbPathData {} {
+        my variable EXTENSION_SEP SEPARATORCHAR SEPARATOR
+        set EXTENSION_SEP {}
+        set SEPARATORCHAR 0
+        set SEPARATOR {}
+    }
+    method initFields_AbPathData {} {
+        my jset EXTENSION_SEP [[::CommonSeps::getInstance] jget PERIOD]
+        my jset SEPARATORCHAR [scan "/" %c]
+        my jset SEPARATOR [[::CommonSeps::getInstance] jget FORWARD_SLASH]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_AbPathData
+        next
+        my initFields_AbPathData
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::io::path::AbPathData::instance;
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-sub getExtensionIndex {
-    my ($self, $filePath) = @_;
-        my $indexOfFileExtensionDelmiter = rindex($filePath, $self->{EXTENSION_SEP});
-        my $indexOfLatDelimiter = rindex($filePath, $self->{SEPARATORCHAR});
-        if ($indexOfFileExtensionDelmiter < 0) {
-            return -1;
+    method getExtensionIndex {filePath} {
+        set indexOfFileExtensionDelmiter [jstringfind $filePath [my jget EXTENSION_SEP] last]
+        set indexOfLatDelimiter [jstringfind $filePath [jchar [my jget SEPARATORCHAR]] last]
+        if {[expr {$indexOfFileExtensionDelmiter < 0}]} {
+            return [expr {-1}]
         }
-        if ($indexOfFileExtensionDelmiter < $indexOfLatDelimiter) {
-            return -1;
+        if {[expr {$indexOfFileExtensionDelmiter < $indexOfLatDelimiter}]} {
+            return [expr {-1}]
         }
-        return $indexOfFileExtensionDelmiter;
-}
+        return $indexOfFileExtensionDelmiter
+    }
+    
 
-
-sub getExtensionWithDot {
-    my ($self, $filePath) = @_;
-        my $indexOfFileExtensionDelmiter = $self->getExtensionIndex($filePath);
-        my $extension = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-        if ($indexOfFileExtensionDelmiter >= 0) {
-            $extension = substr($filePath, $indexOfFileExtensionDelmiter);
+    method getExtensionWithDot {filePath} {
+        set indexOfFileExtensionDelmiter [my getExtensionIndex $filePath]
+        set extension [[::StringUtil::getInstance] jget EMPTY_STRING]
+        if {[expr {$indexOfFileExtensionDelmiter >= 0}]} {
+            set extension [jsubstring $filePath $indexOfFileExtensionDelmiter]
         }
-        return $extension;
-}
+        return $extension
+    }
+    
 
-
-sub getExtension {
-    my ($self, $filePath) = @_;
-        my $indexOfFileExtensionDelmiter = $self->getExtensionIndex($filePath);
-        my $extension = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-        if ($indexOfFileExtensionDelmiter >= 0) {
-            $extension = substr($filePath, $indexOfFileExtensionDelmiter + 1);
+    method getExtension {filePath} {
+        set indexOfFileExtensionDelmiter [my getExtensionIndex $filePath]
+        set extension [[::StringUtil::getInstance] jget EMPTY_STRING]
+        if {[expr {$indexOfFileExtensionDelmiter >= 0}]} {
+            set extension [jsubstring $filePath [jint [expr {$indexOfFileExtensionDelmiter + 1}]]]
         }
-        return $extension;
-}
+        return $extension
+    }
+    
 
-
-sub getNameFromPath {
-    my ($self, $path) = @_;
-        my $endIndex = rindex($path, $self->{SEPARATORCHAR});
-        if ($endIndex < 0) {
-            $endIndex = rindex($path, 'org::allbinary::logic::io::file::FilePathData'->getInstance()->{SEPARATORCHAR});
+    method getNameFromPath {path} {
+        set endIndex [jstringfind $path [jchar [my jget SEPARATORCHAR]] last]
+        if {[expr {$endIndex < 0}]} {
+            set endIndex [jstringfind $path [[::FilePathData::getInstance] jget SEPARATORCHAR] last]
         }
-        if ($endIndex < 0) {
-            return $path;
+        if {[expr {$endIndex < 0}]} {
+            return $path
         }
-        if (length($path) == $endIndex + 1) {
-            my $categoryName = substr($path, 0, ($endIndex) - (0));
-            return $self->getNameFromPath($categoryName);
+        if {[expr {[string length $path] == [jint [expr {$endIndex + 1}]]}]} {
+            set categoryName [jsubstring $path 0 $endIndex]
+            return [my getNameFromPath $categoryName]
         } else {
-            my $categoryName = substr($path, $endIndex + 1);
-            return $categoryName;
+            set categoryName [jsubstring $path [jint [expr {$endIndex + 1}]]]
+            return $categoryName
         }
-}
+    }
+    
 
-
-sub removeNameFromPath {
-    my ($self, $path) = @_;
-        my $endIndex = rindex($path, $self->{SEPARATORCHAR});
-        if ($endIndex < 0) {
-            $endIndex = rindex($path, 'org::allbinary::logic::io::file::FilePathData'->getInstance()->{SEPARATORCHAR});
+    method removeNameFromPath {path} {
+        set endIndex [jstringfind $path [jchar [my jget SEPARATORCHAR]] last]
+        if {[expr {$endIndex < 0}]} {
+            set endIndex [jstringfind $path [[::FilePathData::getInstance] jget SEPARATORCHAR] last]
         }
-        if ($endIndex < 0) {
-            return 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+        if {[expr {$endIndex < 0}]} {
+            return [[::StringUtil::getInstance] jget EMPTY_STRING]
         }
-        if (length($path) == $endIndex + 1) {
-            return $self->removeNameFromPath(substr($path, 0, ($endIndex - 1) - (0)));
+        if {[expr {[string length $path] == [jint [expr {$endIndex + 1}]]}]} {
+            return [my removeNameFromPath [jsubstring $path 0 [jint [expr {$endIndex - 1}]]]]
         } else {
-            my $pathWithoutName = substr($path, 0, ($endIndex) - (0));
-            return $pathWithoutName;
+            set pathWithoutName [jsubstring $path 0 $endIndex]
+            return $pathWithoutName
         }
+    }
+}
+jregisterclass {org.allbinary.logic.io.path.AbPathData} ::AbPathData
+
+namespace eval ::AbPathData {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::AbPathData new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::AbPathData::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::logic::io::file::FilePathData ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::string::CommonSeps ();
-
-1;
 

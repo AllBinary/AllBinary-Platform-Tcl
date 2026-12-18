@@ -23,7 +23,8 @@ oo::class create ::ShaderInitializer {
 
 oo::define ::ShaderInitializer {
     method initDefaults_ShaderInitializer {} {
-        my jset commonStrings {}
+        my variable commonStrings
+        set commonStrings {}
     }
     method initFields_ShaderInitializer {} {
         my jset commonStrings [::CommonStrings::getInstance]

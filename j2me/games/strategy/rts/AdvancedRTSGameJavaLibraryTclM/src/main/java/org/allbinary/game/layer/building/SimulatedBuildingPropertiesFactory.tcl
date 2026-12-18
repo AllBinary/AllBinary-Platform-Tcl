@@ -30,9 +30,7 @@ oo::define ::SimulatedBuildingPropertiesFactory {
     }
 
     constructor {} {
-        my initDefaults_SimulatedBuildingPropertiesFactory
         next
-        my initFields_SimulatedBuildingPropertiesFactory
     }
     
     

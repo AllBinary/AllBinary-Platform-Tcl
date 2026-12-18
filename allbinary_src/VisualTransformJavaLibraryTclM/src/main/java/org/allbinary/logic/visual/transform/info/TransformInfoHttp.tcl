@@ -11,186 +11,182 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.info
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TransformInfo}
 
-package org::allbinary::logic::visual::transform::info::TransformInfoHttp;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::visual::transform::info::TransformInfo','org::allbinary::logic::visual::transform::info::TransformInfoHttpInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{abContext} = undef;
+if {[info object isa class ::TransformInfoHttp]} {
+    oo::define ::TransformInfoHttp superclass ::TransformInfo
+} else {
+oo::class create ::TransformInfoHttp {
+    superclass ::TransformInfo
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new3(@arguments) if scalar(@arguments) == 3;
-    return $class->_new3(@arguments) if scalar(@arguments) == 3;
-    return $class->_new3(@arguments) if scalar(@arguments) == 3;
-    return $class->_new2(@arguments) if scalar(@arguments) == 2;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of TransformInfoHttp takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new3 {
-    my ($class, $propertiesHashMap, $pageContext, $crud) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{abContext} = 'org::allbinary::business::context::AbContext'->new($propertiesHashMap, $pageContext);
-        if ($org::allbinary::logic::visual::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("Properties HashMap: " . $propertiesHashMap->toString(), $self, "Constructor(HashMap, PageContext, boolean)");
+oo::define ::TransformInfoHttp {
+    method initDefaults_TransformInfoHttp {} {
+        my variable logUtil abContext
+        set logUtil {}
+        set abContext {}
+    }
+    method initFields_TransformInfoHttp {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_TransformInfoHttp
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 3 && [joverload $jctorArgs {HashMap PageContext BOOLEAN}]} {
+                lassign $jctorArgs propertiesHashMap pageContext crud
+                lappend jctorCalls [list jctor_TransformInfoHttp_1 {*}$jctorArgs]
+                next 
+                my initFields_TransformInfoHttp
+                break
+            }
+            if {[llength $jctorArgs] == 3 && [joverload $jctorArgs {HttpServletRequest HashMap PageContext}]} {
+                lassign $jctorArgs request propertiesHashMap pageContext
+                lappend jctorCalls [list jctor_TransformInfoHttp_2 {*}$jctorArgs]
+                next 
+                my initFields_TransformInfoHttp
+                break
+            }
+            if {[llength $jctorArgs] == 3 && [joverload $jctorArgs {HashMap HashMap PageContext}]} {
+                lassign $jctorArgs databaseHashMap propertiesHashMap pageContext
+                lappend jctorCalls [list jctor_TransformInfoHttp_3 {*}$jctorArgs]
+                next 
+                my initFields_TransformInfoHttp
+                break
+            }
+            if {[llength $jctorArgs] == 2} {
+                lassign $jctorArgs propertiesHashMap pageContext
+                lappend jctorCalls [list jctor_TransformInfoHttp_4 {*}$jctorArgs]
+                next 
+                my initFields_TransformInfoHttp
+                break
+            }
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs parentViewOfThisTransformInfoInterface
+                lappend jctorCalls [list jctor_TransformInfoHttp_5 {*}$jctorArgs]
+                next 
+                my initFields_TransformInfoHttp
+                break
+            }
+            ::error "No matching TransformInfoHttp constructor for [llength $jctorArgs] arguments"
         }
-        $self->override($propertiesHashMap);
-    return $self;
-}
-
-
-sub _new3 {
-    my ($class, $request, $propertiesHashMap, $pageContext) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{abContext} = 'org::allbinary::business::context::AbContext'->new($propertiesHashMap, $pageContext);
-        if ($org::allbinary::logic::visual::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("Properties HashMap: " . $propertiesHashMap->toString(), $self, "Constructor(HttpServletRequest, HashMap, PageContext)");
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_TransformInfoHttp_1 {propertiesHashMap pageContext crud} {
+        
+        my jset abContext [::AbContext new $propertiesHashMap $pageContext]
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            [my jget logUtil] putF [string cat "Properties HashMap: " [jstr $propertiesHashMap]] [self] "Constructor(HashMap, PageContext, boolean)"
         }
-        $self->set('org::allbinary::logic::communication::http::request::RequestParams'->new($request)->toHashMap());
-        $self->override($propertiesHashMap);
-    return $self;
-}
-
-
-sub _new3 {
-    my ($class, $databaseHashMap, $propertiesHashMap, $pageContext) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{abContext} = 'org::allbinary::business::context::AbContext'->new($propertiesHashMap, $pageContext);
-        if ($org::allbinary::logic::visual::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("Properties HashMap: " . $propertiesHashMap->toString(), $self, "Constructor(HashMap, HashMap, PageContext)");
+        my override $propertiesHashMap
+    }
+    
+    method jctor_TransformInfoHttp_2 {request propertiesHashMap pageContext} {
+        
+        my jset abContext [::AbContext new $propertiesHashMap $pageContext]
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            [my jget logUtil] putF [string cat "Properties HashMap: " [jstr $propertiesHashMap]] [self] "Constructor(HttpServletRequest, HashMap, PageContext)"
         }
-        $self->set($databaseHashMap);
-    return $self;
-}
-
-
-sub _new2 {
-    my ($class, $propertiesHashMap, $pageContext) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{abContext} = 'org::allbinary::business::context::AbContext'->new($propertiesHashMap, $pageContext);
-        if ($org::allbinary::logic::visual::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("Properties HashMap: " . $propertiesHashMap->toString(), $self, "Constructor(HashMap, PageContext)");
+        my set [[::RequestParams new $request] toHashMap]
+        my override $propertiesHashMap
+    }
+    
+    method jctor_TransformInfoHttp_3 {databaseHashMap propertiesHashMap pageContext} {
+        
+        my jset abContext [::AbContext new $propertiesHashMap $pageContext]
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            [my jget logUtil] putF [string cat "Properties HashMap: " [jstr $propertiesHashMap]] [self] "Constructor(HashMap, HashMap, PageContext)"
         }
-        $self->set($propertiesHashMap);
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $parentViewOfThisTransformInfoInterface) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{abContext} = 'org::allbinary::business::context::AbContext'->new($parentViewOfThisTransformInfoInterface->getPropertiesHashMap(), $parentViewOfThisTransformInfoInterface->getPageContext());
-    return $self;
-}
-
-
-# throws Exception
-sub set {
-    my ($self, $hashMap) = @_;
-        if ($org::allbinary::logic::visual::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("Properties HashMap: " . $hashMap->toString(), $self, "set()");
+        my set $databaseHashMap
+    }
+    
+    method jctor_TransformInfoHttp_4 {propertiesHashMap pageContext} {
+        
+        my jset abContext [::AbContext new $propertiesHashMap $pageContext]
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            [my jget logUtil] putF [string cat "Properties HashMap: " [jstr $propertiesHashMap]] [self] "Constructor(HashMap, PageContext)"
         }
-        my $transformInfoData = 'org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance();
-        $self->setName($hashMap->get($transformInfoData->{NAME}));
-        $self->setStoreName($hashMap->get('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}));
-        $self->setObjectFile($hashMap->get($transformInfoData->{OBJECTFILENAME}));
-        $self->setObject($hashMap->get($transformInfoData->{OBJECT}));
-        my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
-        my $objectConfigString = $hashMap->get($transformInfoData->{OBJECTCONFIG});
-        if ($stringValidationUtil->isValidRequired($objectConfigString, 10, $org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB)) {
-            $self->setObjectConfig($objectConfigString);
+        my set $propertiesHashMap
+    }
+    
+    method jctor_TransformInfoHttp_5 {parentViewOfThisTransformInfoInterface} {
+        
+        my jset abContext [::AbContext new [$parentViewOfThisTransformInfoInterface getPropertiesHashMap] [$parentViewOfThisTransformInfoInterface getPageContext]]
+    }
+    
+    method set {args} {
+        if {[llength $args] == 1} {
+            lassign $args hashMap
+        my variable logUtil
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            $logUtil putF [string cat "Properties HashMap: " [jstr $hashMap]] [self] "set()"
+        }
+        set transformInfoData [::TransformInfoData::getInstance]
+        my setName [$hashMap get [$transformInfoData jget NAME]]
+        my setStoreName [$hashMap get [[::StoreFrontData::getInstance] jget NAME]]
+        my setObjectFile [$hashMap get [$transformInfoData jget OBJECTFILENAME]]
+        my setObject [$hashMap get [$transformInfoData jget OBJECT]]
+        set stringValidationUtil [::StringValidationUtil::getInstance]
+        set objectConfigString [$hashMap get [$transformInfoData jget OBJECTCONFIG]]
+        if {[$stringValidationUtil isValidRequired $objectConfigString 10 [::AbSqlData::staticGet_MAXBLOB]]} {
+            my setObjectConfig $objectConfigString
         } else {
-            $self->setObjectConfig('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfig'->new($self)->toString());
+            my setObjectConfig [jstr [::TransformInfoObjectConfig new [self]]]
         }
-        if (!$stringValidationUtil->isEmpty($hashMap->get($transformInfoData->{OBJECTCONFIGFILENAME}))) {
-            $self->setObjectConfigFile($hashMap->get($transformInfoData->{OBJECTCONFIGFILENAME}));
+        if {[expr {![$stringValidationUtil isEmpty [$hashMap get [$transformInfoData jget OBJECTCONFIGFILENAME]]]}]} {
+            my setObjectConfigFile [$hashMap get [$transformInfoData jget OBJECTCONFIGFILENAME]]
         }
-        $self->setTemplateFile($hashMap->get($transformInfoData->{TEMPLATEFILENAME}));
-        $self->setTemplate($hashMap->get($transformInfoData->{TEMPLATE}));
-        $self->setDataFile($hashMap->get($transformInfoData->{DATAFILENAME}));
-        $self->setData($hashMap->get($transformInfoData->{DATA}));
-        if ($org::allbinary::logic::visual::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERFACTORY})) {
-            $self->{logUtil}->putF($self->log(), $self, "set()");
+        my setTemplateFile [$hashMap get [$transformInfoData jget TEMPLATEFILENAME]]
+        my setTemplate [$hashMap get [$transformInfoData jget TEMPLATE]]
+        my setDataFile [$hashMap get [$transformInfoData jget DATAFILENAME]]
+        my setData [$hashMap get [$transformInfoData jget DATA]]
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERFACTORY]]} {
+            $logUtil putF [my log] [self] "set()"
         }
+            return
+        }
+        return [next {*}$args]
+    }
+    
+
+    method getWeblisketSession {} {
+        return [[my jget abContext] getWeblisketSession]
+    }
+    
+
+    method getPageContext {} {
+        return [[my jget abContext] getPageContext]
+    }
+    
+
+    method getPropertiesHashMap {} {
+        return [[my jget abContext] getPropertiesHashMap]
+    }
+    
+
+    method getTemplateFilePath {} {
+        return [::AbPath new [string cat [::URLGLOBALS::getMainPath] [[::FREEBLISKET_PATH_GLOBALS::getInstance] jget XSLPATH]] [my getTemplateFile]]
+    }
+    
+
+    method getObjectConfigFilePath {} {
+        return [::AbPath new [string cat [::URLGLOBALS::getMainPath] [[::FREEBLISKET_PATH_GLOBALS::getInstance] jget XSLPATH]] [my getObjectConfigFile]]
+    }
+    
+
+    method getDataFilePath {} {
+        return [::AbPath new [string cat [::URLGLOBALS::getMainPath] [[::FREEBLISKET_PATH_GLOBALS::getInstance] jget XSLPATH]] [my getDataFile]]
+    }
+}
+jregisterclass {org.allbinary.logic.visual.transform.info.TransformInfoHttp} ::TransformInfoHttp {::TransformInfoHttpInterface}
+
+namespace eval ::TransformInfoHttp {
 }
 
-
-sub getWeblisketSession {
-    my ($self) = @_;
-        return $self->{abContext}->getWeblisketSession();
-}
-
-
-sub getPageContext {
-    my ($self) = @_;
-        return $self->{abContext}->getPageContext();
-}
-
-
-sub getPropertiesHashMap {
-    my ($self) = @_;
-        return $self->{abContext}->getPropertiesHashMap();
-}
-
-
-# throws Exception
-sub getTemplateFilePath {
-    my ($self) = @_;
-        return 'org::allbinary::logic::io::path::AbPath'->new('org::allbinary::globals::URLGLOBALS'->getMainPath() + 'org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{XSLPATH}, $self->getTemplateFile());
-}
-
-
-# throws Exception
-sub getObjectConfigFilePath {
-    my ($self) = @_;
-        return 'org::allbinary::logic::io::path::AbPath'->new('org::allbinary::globals::URLGLOBALS'->getMainPath() + 'org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{XSLPATH}, $self->getObjectConfigFile());
-}
-
-
-# throws Exception
-sub getDataFilePath {
-    my ($self) = @_;
-        return 'org::allbinary::logic::io::path::AbPath'->new('org::allbinary::globals::URLGLOBALS'->getMainPath() + 'org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{XSLPATH}, $self->getDataFile());
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-# use javax::servlet::http::HttpServletRequest ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::business::context::AbContext ();
-use org::allbinary::business::context::modules::storefront::StoreFrontData ();
-use org::allbinary::globals::FREEBLISKET_PATH_GLOBALS ();
-use org::allbinary::globals::URLGLOBALS ();
-use org::allbinary::logic::communication::http::request::RequestParams ();
-use org::allbinary::logic::communication::http::request::session::WeblisketSessionInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::sql::AbSqlData ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfig ();
-use org::allbinary::logic::visual::transform::info::TransformInfo ();
-use org::allbinary::logic::visual::transform::info::TransformInfoHttpInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfoData ();
-
-1;
 

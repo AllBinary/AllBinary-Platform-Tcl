@@ -11,40 +11,55 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.time.created
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Time}
 
-package org::allbinary::business::time::created::TimeCreated;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::business::time::Time';
-
-
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of TimeCreated takes " . scalar(@arguments) . " arguments";
+if {[info object isa class ::TimeCreated]} {
+    oo::define ::TimeCreated superclass ::Time
+} else {
+oo::class create ::TimeCreated {
+    superclass ::Time
+}
 }
 
+oo::define ::TimeCreated {
+    method initDefaults_TimeCreated {} {
+    }
+    method initFields_TimeCreated {} {
+        return
+    }
+    
+    constructor {args} {
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {String}]} {
+                lassign $jctorArgs time
+                lappend jctorCalls [list jctor_TimeCreated_1 {*}$jctorArgs]
+                next [string trim $time]
+                break
+            }
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {LONG}]} {
+                lassign $jctorArgs time
+                lappend jctorCalls [list jctor_TimeCreated_2 {*}$jctorArgs]
+                next $time
+                break
+            }
+            ::error "No matching TimeCreated constructor for [llength $jctorArgs] arguments"
+        }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_TimeCreated_1 {time} {
+        
+    }
+    
+    method jctor_TimeCreated_2 {time} {
+        
+    }
+}
+jregisterclass {org.allbinary.business.time.created.TimeCreated} ::TimeCreated
 
-sub _new1 {
-    my ($class, $time) = @_;
-    my $self = $class->SUPER::new($time);
-        # super(...) made $self above
-    return $self;
+namespace eval ::TimeCreated {
 }
 
-
-sub _new1 {
-    my ($class, $time) = @_;
-    my $self = $class->SUPER::new($time);
-        # super(...) made $self above
-    return $self;
-}
-
-use java::lang::Object ();
-use org::allbinary::business::time::Time ();
-
-1;
 

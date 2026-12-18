@@ -11,55 +11,65 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.modules.admin.store.customer
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::User}
 
-package org::allbinary::business::user::modules::admin::store::customer::CustomerStoreAdminUser;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::business::user::modules::User';
-
-
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new0(@arguments) if scalar(@arguments) == 0;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of CustomerStoreAdminUser takes " . scalar(@arguments) . " arguments";
+if {[info object isa class ::CustomerStoreAdminUser]} {
+    oo::define ::CustomerStoreAdminUser superclass ::User
+} else {
+oo::class create ::CustomerStoreAdminUser {
+    superclass ::User
+}
 }
 
+oo::define ::CustomerStoreAdminUser {
+    method initDefaults_CustomerStoreAdminUser {} {
+    }
+    method initFields_CustomerStoreAdminUser {} {
+        return
+    }
+    
+    constructor {args} {
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 0} {
+                lappend jctorCalls [list jctor_CustomerStoreAdminUser_1 {*}$jctorArgs]
+                next 
+                break
+            }
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs userHashMap
+                lappend jctorCalls [list jctor_CustomerStoreAdminUser_2 {*}$jctorArgs]
+                next $userHashMap
+                break
+            }
+            ::error "No matching CustomerStoreAdminUser constructor for [llength $jctorArgs] arguments"
+        }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_CustomerStoreAdminUser_1 {} {
+        
+    }
+    
+    method jctor_CustomerStoreAdminUser_2 {userHashMap} {
+        
+    }
+    
 
-sub _new0 {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-        # super(...) made $self above
-    return $self;
+    method validateSession {weblisketSession} {
+        my [jsupermethod [self class] validateSession] $weblisketSession
+        my updateSession $weblisketSession
+    }
+    
+
+    method updateSession {weblisketSession} {
+        $weblisketSession setStoreName [my getPermissions]
+    }
+}
+jregisterclass {org.allbinary.business.user.modules.admin.store.customer.CustomerStoreAdminUser} ::CustomerStoreAdminUser
+
+namespace eval ::CustomerStoreAdminUser {
 }
 
-
-sub _new1 {
-    my ($class, $userHashMap) = @_;
-    my $self = $class->SUPER::new($userHashMap);
-        # super(...) made $self above
-    return $self;
-}
-
-
-sub validateSession {
-    my ($self, $weblisketSession) = @_;
-        $self->SUPER::validateSession($weblisketSession);
-        $self->updateSession($weblisketSession);
-}
-
-
-sub updateSession {
-    my ($self, $weblisketSession) = @_;
-        $weblisketSession->setStoreName($self->getPermissions());
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::business::user::modules::User ();
-use org::allbinary::logic::communication::http::request::session::WeblisketSessionInterface ();
-
-1;
 

@@ -24,10 +24,11 @@ oo::class create ::OpenGLESDeviceImageTranslate {
 
 oo::define ::OpenGLESDeviceImageTranslate {
     method initDefaults_OpenGLESDeviceImageTranslate {} {
-        my jset translateX 0.0
-        my jset translateY 0.0
-        my jset translateX2 0.0
-        my jset translateY2 0.0
+        my variable translateX translateY translateX2 translateY2
+        set translateX 0.0
+        set translateY 0.0
+        set translateX2 0.0
+        set translateY2 0.0
     }
     method initFields_OpenGLESDeviceImageTranslate {} {
         my jset translateX 0.0

@@ -11,66 +11,140 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image.comparison
 
-package org::allbinary::media::image::comparison::ChangedPixelsUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $START_X = 0;
-our $START_Y = 0;
-our $OFFSET = 0;
-our $SCAN_SIZE = 0;
-our $CLEAR_INT_ARRAY = [(0) x (1800 * 1600)];
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::ChangedPixelsUtil]} {
+    oo::define ::ChangedPixelsUtil superclass ::JObject
+} else {
+oo::class create ::ChangedPixelsUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::ChangedPixelsUtil {
+    method initDefaults_ChangedPixelsUtil {} {
+    }
+    method initFields_ChangedPixelsUtil {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.media.image.comparison.ChangedPixelsUtil} ::ChangedPixelsUtil
 
-# throws Exception
-sub generateBufferedImageChacheables {
-    my ($class, $imageComparisonInfo) = @_;
-        my $bufferedImageCacheables = undef;
-        my $originalBufferedImage = $imageComparisonInfo->getBufferedImages()->[0];
-        $bufferedImageCacheables = [(undef) x (2)];
-        my $bufferedImageInfo = 'org::allbinary::media::image::cache::BufferedImageInfoFactory'->getInstance($imageComparisonInfo->{imageWidth}, $imageComparisonInfo->{imageHeight}, $originalBufferedImage->getType());
-        my $poolInterface = 'org::allbinary::media::image::cache::BufferedImagePoolSingleton'->getInstance();
-        for (my $index = 0; $index < scalar(@{$bufferedImageCacheables}); $index++) {
-            my $bufferedImageCacheable = $poolInterface->remove($bufferedImageInfo);
-            $bufferedImageCacheables->[$index] = $bufferedImageCacheable;
-            $bufferedImageCacheables->[$index]->getBufferedImage()->setRGB($org::allbinary::media::image::comparison::ChangedPixelsUtil::START_X, $org::allbinary::media::image::comparison::ChangedPixelsUtil::START_Y, $bufferedImageInfo->getWidth(), $bufferedImageInfo->getHeight(), $org::allbinary::media::image::comparison::ChangedPixelsUtil::CLEAR_INT_ARRAY, $org::allbinary::media::image::comparison::ChangedPixelsUtil::OFFSET, $org::allbinary::media::image::comparison::ChangedPixelsUtil::SCAN_SIZE);
+namespace eval ::ChangedPixelsUtil {
+    variable START_XValue {}
+    variable START_XSet 0
+    proc staticGet_START_X {} {
+        variable START_XValue
+        variable START_XSet
+        if {!$START_XSet} {
+            set START_XSet 1
+            set START_XValue 0
         }
-        my $vector = $imageComparisonInfo->getNonMatchingPixelVector();
-        my $size = $vector->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $pixelDelta = $vector->get($index);
-            if (!defined($pixelDelta->getColorDelta())) {
-                print("ColorDelta");
-                exit(0);
+        return $START_XValue
+    }
+    proc staticSet_START_X {value} {
+        variable START_XValue
+        variable START_XSet
+        set START_XSet 1
+        set START_XValue $value
+    }
+    variable START_YValue {}
+    variable START_YSet 0
+    proc staticGet_START_Y {} {
+        variable START_YValue
+        variable START_YSet
+        if {!$START_YSet} {
+            set START_YSet 1
+            set START_YValue 0
+        }
+        return $START_YValue
+    }
+    proc staticSet_START_Y {value} {
+        variable START_YValue
+        variable START_YSet
+        set START_YSet 1
+        set START_YValue $value
+    }
+    variable OFFSETValue {}
+    variable OFFSETSet 0
+    proc staticGet_OFFSET {} {
+        variable OFFSETValue
+        variable OFFSETSet
+        if {!$OFFSETSet} {
+            set OFFSETSet 1
+            set OFFSETValue 0
+        }
+        return $OFFSETValue
+    }
+    proc staticSet_OFFSET {value} {
+        variable OFFSETValue
+        variable OFFSETSet
+        set OFFSETSet 1
+        set OFFSETValue $value
+    }
+    variable SCAN_SIZEValue {}
+    variable SCAN_SIZESet 0
+    proc staticGet_SCAN_SIZE {} {
+        variable SCAN_SIZEValue
+        variable SCAN_SIZESet
+        if {!$SCAN_SIZESet} {
+            set SCAN_SIZESet 1
+            set SCAN_SIZEValue 0
+        }
+        return $SCAN_SIZEValue
+    }
+    proc staticSet_SCAN_SIZE {value} {
+        variable SCAN_SIZEValue
+        variable SCAN_SIZESet
+        set SCAN_SIZESet 1
+        set SCAN_SIZEValue $value
+    }
+    variable CLEAR_INT_ARRAYValue {}
+    variable CLEAR_INT_ARRAYSet 0
+    proc staticGet_CLEAR_INT_ARRAY {} {
+        variable CLEAR_INT_ARRAYValue
+        variable CLEAR_INT_ARRAYSet
+        if {!$CLEAR_INT_ARRAYSet} {
+            set CLEAR_INT_ARRAYSet 1
+            set CLEAR_INT_ARRAYValue [jarray [jint [expr {1800 * 1600}]] 0 {INT}]
+        }
+        return $CLEAR_INT_ARRAYValue
+    }
+    proc staticSet_CLEAR_INT_ARRAY {value} {
+        variable CLEAR_INT_ARRAYValue
+        variable CLEAR_INT_ARRAYSet
+        set CLEAR_INT_ARRAYSet 1
+        set CLEAR_INT_ARRAYValue $value
+    }
+    proc generateBufferedImageChacheables {imageComparisonInfo} {
+        set bufferedImageCacheables {}
+        set originalBufferedImage [[$imageComparisonInfo getBufferedImages] get 0]
+        set bufferedImageCacheables [jarray 2 {} {ClassOrInterfaceType}]
+        set bufferedImageInfo [::BufferedImageInfoFactory::getInstance [$imageComparisonInfo jget imageWidth] [$imageComparisonInfo jget imageHeight] [$originalBufferedImage getType]]
+        set poolInterface [::BufferedImagePoolSingleton::getInstance]
+        for {set index 0} {[expr {$index < [$bufferedImageCacheables length]}]} {jpostincr index 1} {
+            set bufferedImageCacheable [$poolInterface remove $bufferedImageInfo]
+            $bufferedImageCacheables set $index $bufferedImageCacheable
+            [[$bufferedImageCacheables get $index] getBufferedImage] setRGB [::ChangedPixelsUtil::staticGet_START_X] [::ChangedPixelsUtil::staticGet_START_Y] [$bufferedImageInfo getWidth] [$bufferedImageInfo getHeight] [::ChangedPixelsUtil::staticGet_CLEAR_INT_ARRAY] [::ChangedPixelsUtil::staticGet_OFFSET] [::ChangedPixelsUtil::staticGet_SCAN_SIZE]
+        }
+        set vector [$imageComparisonInfo getNonMatchingPixelVector]
+        set size [$vector size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set pixelDelta [$vector get $index]
+            if {[expr {[$pixelDelta getColorDelta] eq {}}]} {
+                puts [jstr "ColorDelta"]
+                ::System::exit 0
             }
-            $bufferedImageCacheables->[0]->getBufferedImage()->setRGB($pixelDelta->getPoint()->getX(), $pixelDelta->getPoint()->getY(), $pixelDelta->getColorDelta()->getRgb1());
-            $bufferedImageCacheables->[1]->getBufferedImage()->setRGB($pixelDelta->getPoint()->getX(), $pixelDelta->getPoint()->getY(), $pixelDelta->getColorDelta()->getRgb2());
+            [[$bufferedImageCacheables get 0] getBufferedImage] setRGB [[$pixelDelta getPoint] getX] [[$pixelDelta getPoint] getY] [[$pixelDelta getColorDelta] getRgb1]
+            [[$bufferedImageCacheables get 1] getBufferedImage] setRGB [[$pixelDelta getPoint] getX] [[$pixelDelta getPoint] getY] [[$pixelDelta getColorDelta] getRgb2]
         }
-        return $bufferedImageCacheables;
+        return $bufferedImageCacheables
+    }
 }
 
-use java::lang::Object ();
-# use java::awt::image::BufferedImage ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::util::cache::PoolInterface ();
-use org::allbinary::media::image::cache::BufferedImageCacheable ();
-use org::allbinary::media::image::cache::BufferedImageInfo ();
-use org::allbinary::media::image::cache::BufferedImageInfoFactory ();
-use org::allbinary::media::image::cache::BufferedImagePoolSingleton ();
-use org::allbinary::media::image::comparison::pixel::PixelDelta ();
-use java::lang::System ();
-
-1;
 

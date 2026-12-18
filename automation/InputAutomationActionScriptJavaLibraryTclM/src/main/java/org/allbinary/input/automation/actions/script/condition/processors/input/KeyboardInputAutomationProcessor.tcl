@@ -11,70 +11,67 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.actions.script.condition.processors.input
 
-package org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardInputAutomationProcessor;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use Time::HiRes ();
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::KeyboardInputAutomationProcessor]} {
+    oo::define ::KeyboardInputAutomationProcessor superclass ::JObject
+} else {
+oo::class create ::KeyboardInputAutomationProcessor {
+    superclass ::JObject
+}
 }
 
+oo::define ::KeyboardInputAutomationProcessor {
+    method initDefaults_KeyboardInputAutomationProcessor {} {
+    }
+    method initFields_KeyboardInputAutomationProcessor {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.input.automation.actions.script.condition.processors.input.KeyboardInputAutomationProcessor} ::KeyboardInputAutomationProcessor
 
-# throws Exception
-sub process {
-    my ($class, $keyActionScriptInputInterface) = @_;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        $logUtil->putF('org::allbinary::string::CommonLabels'->getInstance()->{START} . $keyActionScriptInputInterface->toString(), "KeyInputAutomationProcessor", $commonStrings->{PROCESS});
-        my $inputRobotInterface = $keyActionScriptInputInterface->getInputRobotInterface();
-        my $integer = $keyActionScriptInputInterface->getKeyArray();
-        if ($keyActionScriptInputInterface->getDelayBetweenKeys() == 0) {
-            for (my $index = 0; $index < scalar(@{$keyActionScriptInputInterface->getKeyArray()}); $index++) {
-                if ($keyActionScriptInputInterface->isPress()) {
-                    $inputRobotInterface->keyPress($integer->[$index]);
+namespace eval ::KeyboardInputAutomationProcessor {
+    proc process {keyActionScriptInputInterface} {
+        set logUtil [::LogUtil::getInstance]
+        set commonStrings [::CommonStrings::getInstance]
+        $logUtil putF [string cat [[::CommonLabels::getInstance] jget START] [jstr $keyActionScriptInputInterface]] "KeyInputAutomationProcessor" [$commonStrings jget PROCESS]
+        set inputRobotInterface [$keyActionScriptInputInterface getInputRobotInterface]
+        set integer [$keyActionScriptInputInterface getKeyArray]
+        if {[expr {[$keyActionScriptInputInterface getDelayBetweenKeys] == 0}]} {
+            for {set index 0} {[expr {$index < [[$keyActionScriptInputInterface getKeyArray] length]}]} {jpostincr index 1} {
+                if {[$keyActionScriptInputInterface isPress]} {
+                    $inputRobotInterface keyPress [$integer get $index]
                 }
             }
-            Time::HiRes::sleep(($keyActionScriptInputInterface->getTime()) / 1000);
-            for (my $index = scalar(@{$keyActionScriptInputInterface->getKeyArray()}) - 1; $index >= 0; $index--) {
-                if ($keyActionScriptInputInterface->isRelease()) {
-                    $inputRobotInterface->keyRelease($integer->[$index]);
+            ::Thread::sleep [$keyActionScriptInputInterface getTime]
+            for {set index [jint [expr {[[$keyActionScriptInputInterface getKeyArray] length] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+                if {[$keyActionScriptInputInterface isRelease]} {
+                    $inputRobotInterface keyRelease [$integer get $index]
                 }
             }
         } else {
-            for (my $index = 0; $index < scalar(@{$keyActionScriptInputInterface->getKeyArray()}); $index++) {
-                if ($keyActionScriptInputInterface->isPress()) {
-                    $inputRobotInterface->keyPress($integer->[$index]);
+            for {set index 0} {[expr {$index < [[$keyActionScriptInputInterface getKeyArray] length]}]} {jpostincr index 1} {
+                if {[$keyActionScriptInputInterface isPress]} {
+                    $inputRobotInterface keyPress [$integer get $index]
                 }
-                Time::HiRes::sleep(($keyActionScriptInputInterface->getTime()) / 1000);
-                if ($keyActionScriptInputInterface->isRelease()) {
-                    $inputRobotInterface->keyRelease($integer->[$index]);
+                ::Thread::sleep [$keyActionScriptInputInterface getTime]
+                if {[$keyActionScriptInputInterface isRelease]} {
+                    $inputRobotInterface keyRelease [$integer get $index]
                 }
-                my $timeHelper = 'org::allbinary::time::TimeDelayHelper'->new($keyActionScriptInputInterface->getDelayBetweenKeys());
-                my $toLong = 0;
-                while (!$timeHelper->isTimeTNT() || $toLong > 6000) {
-                    $toLong++;
-                    Time::HiRes::sleep((50) / 1000);
+                set timeHelper [::TimeDelayHelper new [$keyActionScriptInputInterface getDelayBetweenKeys]]
+                set toLong 0
+                while {[expr {[expr {![$timeHelper isTimeTNT]}] || [expr {$toLong > 6000}]}]} {
+                    jpostincr toLong 1
+                    ::Thread::sleep 50
                 }
             }
         }
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::input::automation::robot::InputRobotInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::time::TimeDelayHelper ();
-use java::lang::Thread ();
-
-1;
 

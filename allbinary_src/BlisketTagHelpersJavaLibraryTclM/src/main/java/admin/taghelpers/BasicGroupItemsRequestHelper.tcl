@@ -11,174 +11,192 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.taghelpers
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ModifyTable}
 
-package admin::taghelpers::BasicGroupItemsRequestHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'admin::taghelpers::ModifyTable';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{basicItemData} = 'org::allbinary::business::user::commerce::inventory::item::BasicItemData'->getInstance();
-    $self->{request} = undef;
-    $self->{id} = undef;
-    $self->{itemOne} = undef;
-    $self->{itemTwo} = undef;
-    $self->{itemThree} = undef;
-    $self->{itemFour} = undef;
-    $self->{itemFive} = undef;
-    $self->{itemSix} = undef;
-    $self->{itemSeven} = undef;
-    $self->{itemEight} = undef;
-    $self->{itemNine} = undef;
-    $self->{itemTen} = undef;
-    $self->{timeEntered} = undef;
-    $self->{lastModified} = undef;
+if {[info object isa class ::BasicGroupItemsRequestHelper]} {
+    oo::define ::BasicGroupItemsRequestHelper superclass ::ModifyTable
+} else {
+oo::class create ::BasicGroupItemsRequestHelper {
+    superclass ::ModifyTable
+}
 }
 
+oo::define ::BasicGroupItemsRequestHelper {
+    method initDefaults_BasicGroupItemsRequestHelper {} {
+        my variable logUtil basicItemData request id itemOne itemTwo itemThree itemFour itemFive itemSix itemSeven itemEight itemNine itemTen timeEntered lastModified
+        set logUtil {}
+        set basicItemData {}
+        set request {}
+        set id {}
+        set itemOne {}
+        set itemTwo {}
+        set itemThree {}
+        set itemFour {}
+        set itemFive {}
+        set itemSix {}
+        set itemSeven {}
+        set itemEight {}
+        set itemNine {}
+        set itemTen {}
+        set timeEntered {}
+        set lastModified {}
+    }
+    method initFields_BasicGroupItemsRequestHelper {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset basicItemData [::BasicItemData::getInstance]
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {hashMap pageContext} {
+        my initDefaults_BasicGroupItemsRequestHelper
+        next
+        my initFields_BasicGroupItemsRequestHelper
+        my jset request [$pageContext getRequest]
+        my getFormData
+    }
+    
 
-sub new {
-    my ($class, $hashMap, $pageContext) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{request} = $pageContext->getRequest();
-        $self->getFormData();
-    return $self;
-}
+    method getFormData {} {
+        my variable request
+        my jset id [$request getParameter [[my jget basicItemData] jget ID]]
+        my jset itemOne [$request getParameter [::BasicGroupItemData::staticGet_ITEM_ONE]]
+        my jset itemTwo [$request getParameter [::BasicGroupItemData::staticGet_ITEM_TWO]]
+        my jset itemThree [$request getParameter [::BasicGroupItemData::staticGet_ITEM_THREE]]
+        my jset itemFour [$request getParameter [::BasicGroupItemData::staticGet_ITEM_FOUR]]
+        my jset itemFive [$request getParameter [::BasicGroupItemData::staticGet_ITEM_FIVE]]
+        my jset itemSix [$request getParameter [::BasicGroupItemData::staticGet_ITEM_SIX]]
+        my jset itemSeven [$request getParameter [::BasicGroupItemData::staticGet_ITEM_SEVEN]]
+        my jset itemEight [$request getParameter [::BasicGroupItemData::staticGet_ITEM_EIGHT]]
+        my jset itemNine [$request getParameter [::BasicGroupItemData::staticGet_ITEM_NINE]]
+        my jset itemTen [$request getParameter [::BasicGroupItemData::staticGet_ITEM_TEN]]
+        my jset timeEntered [$request getParameter [[::EntryData::getInstance] jget TIMECREATED]]
+        my jset lastModified [$request getParameter [[::EntryData::getInstance] jget LASTMODIFIED]]
+    }
+    
 
-
-sub getFormData {
-    my ($self) = @_;
-        $self->{id} = $self->{request}->getParameter($self->{basicItemData}->{ID});
-        $self->{itemOne} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData::ITEM_ONE);
-        $self->{itemTwo} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData::ITEM_TWO);
-        $self->{itemThree} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData::ITEM_THREE);
-        $self->{itemFour} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData::ITEM_FOUR);
-        $self->{itemFive} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData::ITEM_FIVE);
-        $self->{itemSix} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData::ITEM_SIX);
-        $self->{itemSeven} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData::ITEM_SEVEN);
-        $self->{itemEight} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData::ITEM_EIGHT);
-        $self->{itemNine} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData::ITEM_NINE);
-        $self->{itemTen} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData::ITEM_TEN);
-        $self->{timeEntered} = $self->{request}->getParameter('org::allbinary::business::entry::EntryData'->getInstance()->{TIMECREATED});
-        $self->{lastModified} = $self->{request}->getParameter('org::allbinary::business::entry::EntryData'->getInstance()->{LASTMODIFIED});
-}
-
-
-sub getHashMap {
-    my ($self) = @_;
-        my $values = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $values->put($self->{basicItemData}->{ID}, $self->{id});
-        $values->put($org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData::ITEM_ONE, $self->{itemOne});
-        $values->put($org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData::ITEM_TWO, $self->{itemTwo});
-        $values->put($org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData::ITEM_THREE, $self->{itemThree});
-        $values->put($org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData::ITEM_FOUR, $self->{itemFour});
-        $values->put($org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData::ITEM_FIVE, $self->{itemFive});
-        $values->put($org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData::ITEM_SIX, $self->{itemSix});
-        $values->put($org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData::ITEM_SEVEN, $self->{itemSeven});
-        $values->put($org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData::ITEM_EIGHT, $self->{itemEight});
-        $values->put($org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData::ITEM_NINE, $self->{itemNine});
-        $values->put($org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData::ITEM_TEN, $self->{itemTen});
-        my $calendar = 'java::util::Calendar'->getInstance();
-        my $time = ("" . $calendar->getTimeInMillis()->toString());
-        $values->put('org::allbinary::business::entry::EntryData'->getInstance()->{LASTMODIFIED}, $time);
-        return $values;
-}
-
-
-sub insert {
-    my ($self) = @_;
+    method getHashMap {} {
+        set values [[::StdUtil::getInstance] createHashMap]
+        $values put [[my jget basicItemData] jget ID] [my jget id]
+        $values put [::BasicGroupItemData::staticGet_ITEM_ONE] [my jget itemOne]
+        $values put [::BasicGroupItemData::staticGet_ITEM_TWO] [my jget itemTwo]
+        $values put [::BasicGroupItemData::staticGet_ITEM_THREE] [my jget itemThree]
+        $values put [::BasicGroupItemData::staticGet_ITEM_FOUR] [my jget itemFour]
+        $values put [::BasicGroupItemData::staticGet_ITEM_FIVE] [my jget itemFive]
+        $values put [::BasicGroupItemData::staticGet_ITEM_SIX] [my jget itemSix]
+        $values put [::BasicGroupItemData::staticGet_ITEM_SEVEN] [my jget itemSeven]
+        $values put [::BasicGroupItemData::staticGet_ITEM_EIGHT] [my jget itemEight]
+        $values put [::BasicGroupItemData::staticGet_ITEM_NINE] [my jget itemNine]
+        $values put [::BasicGroupItemData::staticGet_ITEM_TEN] [my jget itemTen]
+        set calendar [::Calendar::getInstance]
+        set time [jstringfrom [jstr [$calendar getTimeInMillis]]]
+        $values put [[::EntryData::getInstance] jget LASTMODIFIED] $time
+        return $values
+    }
+    
+    method insert {args} {
+        if {[llength $args] == 0} {
+        my variable logUtil id
         try {
-            my $calendar = 'java::util::Calendar'->getInstance();
-            my $time = ("" . $calendar->getTimeInMillis()->toString());
-            my $values = 'org::allbinary::util::BasicArrayListD'->new();
-            $values->add($self->{id});
-            $values->add($self->{itemOne});
-            $values->add($self->{itemTwo});
-            $values->add($self->{itemThree});
-            $values->add($self->{itemFour});
-            $values->add($self->{itemFive});
-            $values->add($self->{itemSix});
-            $values->add($self->{itemSeven});
-            $values->add($self->{itemEight});
-            $values->add($self->{itemNine});
-            $values->add($self->{itemTen});
-            $values->add($time);
-            $values->add($time);
-            'org::allbinary::data::tables::user::commerce::inventory::item::groups::BasicGroupItemsEntityFactory'->getInstance()->getBasicGroupItemsEntityInstance()->insert($values);
-            my $success = "Successfully inserted " . $self->{id} . " into items table";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "insert()");
+            set calendar [::Calendar::getInstance]
+            set time [jstringfrom [jstr [$calendar getTimeInMillis]]]
+            set values [::BasicArrayListD new]
+            $values add $id
+            $values add [my jget itemOne]
+            $values add [my jget itemTwo]
+            $values add [my jget itemThree]
+            $values add [my jget itemFour]
+            $values add [my jget itemFive]
+            $values add [my jget itemSix]
+            $values add [my jget itemSeven]
+            $values add [my jget itemEight]
+            $values add [my jget itemNine]
+            $values add [my jget itemTen]
+            $values add $time
+            $values add $time
+            [[::BasicGroupItemsEntityFactory::getInstance] getBasicGroupItemsEntityInstance] insert $values
+            set success [string cat [string cat "Successfully inserted " $id] " into items table"]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "insert()"
             }
-            return $success;
-        } catch ($e) {
-            my $error = "Failed to insert " . $self->{id} . " into items table";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "inserts()", $e);
+            return $success
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error [string cat [string cat "Failed to insert " $id] " into items table"]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "inserts()" $e
             }
-            return $error;
+            return $error
         }
-}
-
-
-sub delete {
-    my ($self) = @_;
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    method delete {args} {
+        if {[llength $args] == 0} {
+        my variable logUtil
         try {
-            'org::allbinary::data::tables::user::commerce::inventory::item::groups::BasicGroupItemsEntityFactory'->getInstance()->getBasicGroupItemsEntityInstance()->delete($self->{id});
-            my $success = "Successfully deleted";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "delete()");
+            [[::BasicGroupItemsEntityFactory::getInstance] getBasicGroupItemsEntityInstance] delete [my jget id]
+            set success "Successfully deleted"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "delete()"
             }
-            return $success;
-        } catch ($e) {
-            my $error = "Failed to delete";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "delete()", $e);
+            return $success
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to delete"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "delete()" $e
             }
-            return $error;
+            return $error
         }
-}
-
-
-sub update {
-    my ($self) = @_;
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    method update {args} {
+        if {[llength $args] == 0} {
+        my variable logUtil id
         try {
-            my $success = "Update Pricing Successful";
-            my $values = $self->getHashMap();
-            'org::allbinary::data::tables::user::commerce::inventory::item::groups::BasicGroupItemsEntityFactory'->getInstance()->getBasicGroupItemsEntityInstance()->update($values);
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($self->{id})->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE})->append($success)->toString(), $self, "update()");
+            set success "Update Pricing Successful"
+            set values [my getHashMap]
+            [[::BasicGroupItemsEntityFactory::getInstance] getBasicGroupItemsEntityInstance] update $values
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF [jstr [[[[::StringMaker new] append $id] append [[::CommonSeps::getInstance] jget SPACE]] append $success]] [self] "update()"
             }
-            return $success;
-        } catch ($e) {
-            my $error = "Failed to update: " . $self->{id};
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "update()", $e);
+            return $success
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error [string cat "Failed to update: " $id]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "update()" $e
             }
-            return $error;
+            return $error
         }
+            return
+        }
+        return [next {*}$args]
+    }
+}
+jregisterclass {admin.taghelpers.BasicGroupItemsRequestHelper} ::BasicGroupItemsRequestHelper
+
+namespace eval ::BasicGroupItemsRequestHelper {
 }
 
-use java::lang::Object ();
-use java::util::Calendar ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-# use javax::servlet::http::HttpServletRequest ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::business::entry::EntryData ();
-use org::allbinary::business::user::commerce::inventory::item::BasicItemData ();
-use org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData ();
-use org::allbinary::data::tables::user::commerce::inventory::item::groups::BasicGroupItemsEntityFactory ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonSeps ();
-use admin::taghelpers::ModifyTable ();
-
-1;
 

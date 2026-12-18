@@ -11,42 +11,46 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.android.activity
 
-# Java interface
-package org::allbinary::android::activity::SimpleProgressActivityInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub runOnUiThread {
-    my ($self, $action) = @_;
-    die "abstract method runOnUiThread";
+if {[info object isa class ::SimpleProgressActivityInterface]} {
+    oo::define ::SimpleProgressActivityInterface superclass ::JObject
+} else {
+oo::class create ::SimpleProgressActivityInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::SimpleProgressActivityInterface {
+    method initDefaults_SimpleProgressActivityInterface {} {
+    }
+    method initFields_SimpleProgressActivityInterface {} {
+        return
+    }
+    
 
-# throws Exception
-sub onSetProgress {
-    my ($self, $value, $text) = @_;
-    die "abstract method onSetProgress";
+    method runOnUiThread {action} {
+        ::error [jexception AbstractMethodError runOnUiThread]
+    }
+    
+
+    method onSetProgress {value text} {
+        ::error [jexception AbstractMethodError onSetProgress]
+    }
+    
+
+    method onDismissProgress {animationSequence} {
+        ::error [jexception AbstractMethodError onDismissProgress]
+    }
+    
+
+    method onShowProgress {indeterminate animationSequence} {
+        ::error [jexception AbstractMethodError onShowProgress]
+    }
+}
+jregisterclass {org.allbinary.android.activity.SimpleProgressActivityInterface} ::SimpleProgressActivityInterface
+
+namespace eval ::SimpleProgressActivityInterface {
 }
 
-
-# throws Exception
-sub onDismissProgress {
-    my ($self, $animationSequence) = @_;
-    die "abstract method onDismissProgress";
-}
-
-
-# throws Exception
-sub onShowProgress {
-    my ($self, $indeterminate, $animationSequence) = @_;
-    die "abstract method onShowProgress";
-}
-
-
-1;
 

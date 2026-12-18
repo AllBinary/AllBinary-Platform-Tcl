@@ -11,27 +11,33 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.tags
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TableTag}
 
-package admin::tags::LogTag;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'admin::tags::TableTag';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-        $self->setTagHelperFactory('admin::taghelpers::LogHelperFactory'->new());
-        $self->setTagRequestHelperFactory('admin::taghelpers::LogHelperFactory'->new());
-    return $self;
+if {[info object isa class ::LogTag]} {
+    oo::define ::LogTag superclass ::TableTag
+} else {
+oo::class create ::LogTag {
+    superclass ::TableTag
+}
 }
 
-use java::lang::Object ();
-use admin::taghelpers::LogHelperFactory ();
-use admin::tags::TableTag ();
+oo::define ::LogTag {
+    method initDefaults_LogTag {} {
+    }
+    method initFields_LogTag {} {
+        return
+    }
+    
+    constructor {} {
+        next
+        my setTagHelperFactory [::LogHelperFactory new]
+        my setTagRequestHelperFactory [::LogHelperFactory new]
+    }
+}
+jregisterclass {admin.tags.LogTag} ::LogTag
 
-1;
+namespace eval ::LogTag {
+}
+
 

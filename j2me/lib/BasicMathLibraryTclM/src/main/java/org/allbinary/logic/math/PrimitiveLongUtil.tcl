@@ -23,13 +23,14 @@ oo::class create ::PrimitiveLongUtil {
 
 oo::define ::PrimitiveLongUtil {
     method initDefaults_PrimitiveLongUtil {} {
-        my jset logUtil {}
-        my jset powerOfTen 0
-        my jset maxValue 0
-        my jset maxDigits 0
-        my jset charArray {}
-        my jset currentTotalDigits 0
-        my jset primitiveLongSingleton {}
+        my variable logUtil powerOfTen maxValue maxDigits charArray currentTotalDigits primitiveLongSingleton
+        set logUtil {}
+        set powerOfTen 0
+        set maxValue 0
+        set maxDigits 0
+        set charArray {}
+        set currentTotalDigits 0
+        set primitiveLongSingleton {}
     }
     method initFields_PrimitiveLongUtil {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -55,13 +56,14 @@ oo::define ::PrimitiveLongUtil {
     
 
     method getCharArray {value} {
+        my variable charArray primitiveLongSingleton
         if {[expr {$value < 10}]} {
             my setCurrentTotalDigits 1
-            return [[[my jget primitiveLongSingleton] jget NUMBER_CHAR_ARRAYS] get $value]
+            return [[$primitiveLongSingleton jget NUMBER_CHAR_ARRAYS] get $value]
         }
         if {[expr {$value > [my jget maxValue]}]} {
             my setCurrentTotalDigits 3
-            return [[my jget primitiveLongSingleton] jget UNK]
+            return [$primitiveLongSingleton jget UNK]
         }
         set index 0
         set div [my jget powerOfTen]
@@ -71,14 +73,14 @@ oo::define ::PrimitiveLongUtil {
             if {[expr {[expr {$digit >= 0}] && [expr {$digit < 10}]}]} {
                 if {[expr {[expr {$digit == 0}] && [expr {$index == 0}]}]} {
                 } else {
-                    [my jget charArray] set [jpostincr index 1] [[[my jget primitiveLongSingleton] jget NUMBER_CHAR_ARRAY] get $digit]
+                    $charArray set [jpostincr index 1] [[$primitiveLongSingleton jget NUMBER_CHAR_ARRAY] get $digit]
                 }
                 set lastValue [jint [expr {$lastValue + [jint [expr {$digit * $div}]]}]]
             }
             set div [jdiv $div 10]
         }
         my setCurrentTotalDigits $index
-        return [my jget charArray]
+        return $charArray
     }
     
 

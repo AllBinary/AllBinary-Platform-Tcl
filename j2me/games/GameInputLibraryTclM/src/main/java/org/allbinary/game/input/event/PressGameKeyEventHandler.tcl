@@ -24,7 +24,8 @@ oo::class create ::PressGameKeyEventHandler {
 
 oo::define ::PressGameKeyEventHandler {
     method initDefaults_PressGameKeyEventHandler {} {
-        my jset list {}
+        my variable list
+        set list {}
     }
     method initFields_PressGameKeyEventHandler {} {
         my jset list [::BasicArrayListD new]
@@ -40,8 +41,9 @@ oo::define ::PressGameKeyEventHandler {
     
 
     method addListener {playerGameInput} {
-        if {[expr {![[my jget list] contains $playerGameInput]}]} {
-            [my jget list] add $playerGameInput
+        my variable list
+        if {[expr {![$list contains $playerGameInput]}]} {
+            $list add $playerGameInput
         }
     }
     
@@ -59,9 +61,10 @@ oo::define ::PressGameKeyEventHandler {
     
 
     method fireEvent {eventObject} {
-        for {set index [[my jget list] size]} {[expr {[jpreincr index -1] >= 0}]} {} {
+        my variable list
+        for {set index [$list size]} {[expr {[jpreincr index -1] >= 0}]} {} {
             try {
-                set playerGameInput [[[my jget list] jget objectArray] get $index]
+                set playerGameInput [[$list jget objectArray] get $index]
                 $playerGameInput onPressGameKeyEvent $eventObject
             } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]

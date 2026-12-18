@@ -11,77 +11,69 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.info.dom
 
-package org::allbinary::logic::visual::transform::info::dom::TransformInfoPropertiesDocument;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{document} = undef;
+if {[info object isa class ::TransformInfoPropertiesDocument]} {
+    oo::define ::TransformInfoPropertiesDocument superclass ::JObject
+} else {
+oo::class create ::TransformInfoPropertiesDocument {
+    superclass ::JObject
+}
 }
 
+oo::define ::TransformInfoPropertiesDocument {
+    method initDefaults_TransformInfoPropertiesDocument {} {
+        my variable logUtil document
+        set logUtil {}
+        set document {}
+    }
+    method initFields_TransformInfoPropertiesDocument {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        return
+    }
+    
+    constructor {filePath} {
+        my initDefaults_TransformInfoPropertiesDocument
+        next
+        my initFields_TransformInfoPropertiesDocument
+        set xmlFile [::AbFile::createAbFile $filePath]
+        my jset document [::DomDocumentFileHelper::createDocument $xmlFile]
+    }
+    
 
-sub new {
-    my ($class, $filePath) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        my $xmlFile = 'org::allbinary::logic::io::file::AbFile'->createAbFile($filePath);
-        $self->{document} = 'org::allbinary::data::tree::dom::document::DomDocumentFileHelper'->createDocument($xmlFile);
-    return $self;
-}
-
-
-sub toTransformInfoPropertiesHashMap {
-    my ($self) = @_;
+    method toTransformInfoPropertiesHashMap {} {
+        my variable logUtil
         try {
-            my $transformInfoPropertiesHashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-            my $transformInfosNode = $self->{document}->getElementsByTagName('org::allbinary::logic::visual::transform::info::TransformInfosData'->getInstance()->{NAME})->item(0);
-            my $transformInfosChildNodeList = $transformInfosNode->getChildNodes();
-            my $transformInfoNodeVector = 'org::allbinary::data::tree::dom::DomSearchHelper'->getAllNodes('org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance()->{NAME}, $transformInfosChildNodeList);
-            if ($org::allbinary::logic::visual::transform::info::dom::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::info::dom::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                $self->{logUtil}->putF("Size: " . $transformInfoNodeVector->size(), $self, "toTransformInfoPropertiesHashMap()");
+            set transformInfoPropertiesHashMap [[::StdUtil::getInstance] createHashMap]
+            set transformInfosNode [[[my jget document] getElementsByTagName [[::TransformInfosData::getInstance] jget NAME]] item 0]
+            set transformInfosChildNodeList [$transformInfosNode getChildNodes]
+            set transformInfoNodeVector [::DomSearchHelper::getAllNodes [[::TransformInfoData::getInstance] jget NAME] $transformInfosChildNodeList]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                $logUtil putF [string cat "Size: " [jstr [$transformInfoNodeVector size]]] [self] "toTransformInfoPropertiesHashMap()"
             }
-            my $size = $transformInfoNodeVector->size();
-            my $node = undef;
-            my $transformInfoProperties = undef;
-            for (my $index = 0; $index < $size; $index++) {
-                $node = $transformInfoNodeVector->get($index);
-                $transformInfoProperties = 'org::allbinary::logic::visual::transform::info::TransformInfoPropertiesFactory'->getInstance()->getInstance($node);
-                $transformInfoPropertiesHashMap->put($transformInfoProperties->getName(), $transformInfoProperties);
+            set size [$transformInfoNodeVector size]
+            set node {}
+            set transformInfoProperties {}
+            for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                set node [$transformInfoNodeVector get $index]
+                set transformInfoProperties [[::TransformInfoPropertiesFactory::getInstance] getInstance $node]
+                $transformInfoPropertiesHashMap put [$transformInfoProperties getName] $transformInfoProperties
             }
-            return $transformInfoPropertiesHashMap;
-        } catch ($e) {
-            if ($org::allbinary::logic::visual::transform::info::dom::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::info::dom::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-                $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, "toTransformInfoPropertiesHashMap()", $e);
+            return $transformInfoPropertiesHashMap
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                set commonStrings [::CommonStrings::getInstance]
+                $logUtil put [$commonStrings jget EXCEPTION] [self] "toTransformInfoPropertiesHashMap()" $e
             }
-            return undef;
+            return {}
         }
+    }
+}
+jregisterclass {org.allbinary.logic.visual.transform.info.dom.TransformInfoPropertiesDocument} ::TransformInfoPropertiesDocument
+
+namespace eval ::TransformInfoPropertiesDocument {
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::allbinary::data::tree::dom::document::DomDocumentFileHelper ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::visual::transform::info::TransformInfoData ();
-use org::allbinary::logic::visual::transform::info::TransformInfoProperties ();
-use org::allbinary::logic::visual::transform::info::TransformInfoPropertiesFactory ();
-use org::allbinary::logic::visual::transform::info::TransformInfosData ();
-use org::allbinary::string::CommonStrings ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
-
-1;
 

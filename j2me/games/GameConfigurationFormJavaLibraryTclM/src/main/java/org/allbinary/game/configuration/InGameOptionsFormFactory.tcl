@@ -23,8 +23,9 @@ oo::class create ::InGameOptionsFormFactory {
 
 oo::define ::InGameOptionsFormFactory {
     method initDefaults_InGameOptionsFormFactory {} {
-        my jset logUtil {}
-        my jset SINGLETON {}
+        my variable logUtil SINGLETON
+        set logUtil {}
+        set SINGLETON {}
     }
     method initFields_InGameOptionsFormFactory {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -41,8 +42,9 @@ oo::define ::InGameOptionsFormFactory {
     
 
     method init {commandListener initInterface title backgrounBasicColor foregroundBasicColor} {
+        my variable SINGLETON
         try {
-            if {[expr {[my jget SINGLETON] eq [::CommandForm::getNullCommandForm]}]} {
+            if {[expr {$SINGLETON eq [::CommandForm::getNullCommandForm]}]} {
                 $initInterface init
                 my jset SINGLETON [::InGameOptionsForm new $commandListener $title $backgrounBasicColor $foregroundBasicColor]
             }

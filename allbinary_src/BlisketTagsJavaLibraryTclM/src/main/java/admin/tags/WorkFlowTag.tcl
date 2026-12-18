@@ -11,27 +11,33 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.tags
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TableTag}
 
-package admin::tags::WorkFlowTag;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'admin::tags::TableTag';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-        $self->setTagHelperFactory('admin::taghelpers::WorkFlowHelperFactory'->new());
-        $self->setTagRequestHelperFactory('admin::taghelpers::WorkFlowHelperFactory'->new());
-    return $self;
+if {[info object isa class ::WorkFlowTag]} {
+    oo::define ::WorkFlowTag superclass ::TableTag
+} else {
+oo::class create ::WorkFlowTag {
+    superclass ::TableTag
+}
 }
 
-use java::lang::Object ();
-use admin::taghelpers::WorkFlowHelperFactory ();
-use admin::tags::TableTag ();
+oo::define ::WorkFlowTag {
+    method initDefaults_WorkFlowTag {} {
+    }
+    method initFields_WorkFlowTag {} {
+        return
+    }
+    
+    constructor {} {
+        next
+        my setTagHelperFactory [::WorkFlowHelperFactory new]
+        my setTagRequestHelperFactory [::WorkFlowHelperFactory new]
+    }
+}
+jregisterclass {admin.tags.WorkFlowTag} ::WorkFlowTag
 
-1;
+namespace eval ::WorkFlowTag {
+}
+
 

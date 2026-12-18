@@ -23,7 +23,8 @@ oo::class create ::RunAtEndAnimationListener {
 
 oo::define ::RunAtEndAnimationListener {
     method initDefaults_RunAtEndAnimationListener {} {
-        my jset runnable {}
+        my variable runnable
+        set runnable {}
     }
     method initFields_RunAtEndAnimationListener {} {
         
@@ -33,7 +34,6 @@ oo::define ::RunAtEndAnimationListener {
     constructor {runnable} {
         my initDefaults_RunAtEndAnimationListener
         next
-        my initFields_RunAtEndAnimationListener
         my jset runnable $runnable
     }
     

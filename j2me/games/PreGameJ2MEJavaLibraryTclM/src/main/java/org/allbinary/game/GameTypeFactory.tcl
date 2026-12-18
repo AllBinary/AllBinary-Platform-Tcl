@@ -23,11 +23,12 @@ oo::class create ::GameTypeFactory {
 
 oo::define ::GameTypeFactory {
     method initDefaults_GameTypeFactory {} {
-        my jset NULL_GAME_TYPE_ARRAY {}
-        my jset NONE {}
-        my jset SINGLE_PLAYER {}
-        my jset MULTI_PLAYER {}
-        my jset BOT {}
+        my variable NULL_GAME_TYPE_ARRAY NONE SINGLE_PLAYER MULTI_PLAYER BOT
+        set NULL_GAME_TYPE_ARRAY {}
+        set NONE {}
+        set SINGLE_PLAYER {}
+        set MULTI_PLAYER {}
+        set BOT {}
     }
     method initFields_GameTypeFactory {} {
         my jset NULL_GAME_TYPE_ARRAY [jarray 0 {} {ClassOrInterfaceType}]

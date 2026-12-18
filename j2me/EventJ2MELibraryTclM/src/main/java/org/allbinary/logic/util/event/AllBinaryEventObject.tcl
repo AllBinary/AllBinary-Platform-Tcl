@@ -23,7 +23,8 @@ oo::class create ::AllBinaryEventObject {
 
 oo::define ::AllBinaryEventObject {
     method initDefaults_AllBinaryEventObject {} {
-        my jset source {}
+        my variable source
+        set source {}
     }
     method initFields_AllBinaryEventObject {} {
         
@@ -33,7 +34,6 @@ oo::define ::AllBinaryEventObject {
     constructor {anyType} {
         my initDefaults_AllBinaryEventObject
         next
-        my initFields_AllBinaryEventObject
         my jset source $anyType
     }
     

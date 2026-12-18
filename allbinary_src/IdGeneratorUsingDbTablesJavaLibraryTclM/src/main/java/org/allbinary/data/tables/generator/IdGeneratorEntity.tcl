@@ -11,116 +11,133 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.data.tables.generator
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AbSqlBean}
 
-package org::allbinary::data::tables::generator::IdGeneratorEntity;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::communication::sql::AbSqlBean','org::allbinary::data::tables::generator::IdGeneratorEntityInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{tableName} = "idgenerator";
-    $self->{tableData} = undef;
-    $self->{NAME} = "NAME";
-    $self->{VALUE} = "VALUE";
+if {[info object isa class ::IdGeneratorEntity]} {
+    oo::define ::IdGeneratorEntity superclass ::AbSqlBean
+} else {
+oo::class create ::IdGeneratorEntity {
+    superclass ::AbSqlBean
+}
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new('org::allbinary::business::init::db::UserDbInitInfo'->new());
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{tableData} = 'org::allbinary::logic::string::StringMaker'->new()->append($self->{sqlStrings}->{CREATE_TABLE})->append($self->{tableName})->append($self->{sqlStrings}->{START})->append($self->{NAME})->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($self->{VALUE})->append($self->{sqlTypeStrings}->{MAX_BIG_INT_UNSIGNED_NOT_NULL})->append($self->{sqlStrings}->{PRIMARY_KEY})->append($self->{NAME})->append($self->{sqlStrings}->{END})->toString();
-        $self->SUPER::setTableName($self->{tableName});
-    return $self;
-}
-
-
-# throws Exception
-sub get {
-    my ($self, $name) = @_;
-        my $keysAndValues = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $keysAndValues->put($self->{NAME}, $name);
-        my $hashMap = $self->SUPER::getRow($keysAndValues);
-        if (($hashMap->get($self->{NAME}))->compareTo($name) != 0) {
-            die ("results do not match");
+oo::define ::IdGeneratorEntity {
+    method initDefaults_IdGeneratorEntity {} {
+        my variable logUtil tableName tableData NAME VALUE
+        set logUtil {}
+        set tableName {}
+        set tableData {}
+        set NAME {}
+        set VALUE {}
+    }
+    method initFields_IdGeneratorEntity {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset tableName "idgenerator"
+        
+        my jset NAME "NAME"
+        my jset VALUE "VALUE"
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_IdGeneratorEntity
+        next [::UserDbInitInfo new]
+        my initFields_IdGeneratorEntity
+        my jset tableData [jstr [[[[[[[[[[[::StringMaker new] append [[my jget sqlStrings] jget CREATE_TABLE]] append [my jget tableName]] append [[my jget sqlStrings] jget START]] append [my jget NAME]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [my jget VALUE]] append [[my jget sqlTypeStrings] jget MAX_BIG_INT_UNSIGNED_NOT_NULL]] append [[my jget sqlStrings] jget PRIMARY_KEY]] append [my jget NAME]] append [[my jget sqlStrings] jget END]]]
+        my [jsupermethod [self class] setTableName] [my jget tableName]
+    }
+    
+    method get {args} {
+        if {[llength $args] == 1} {
+            lassign $args name
+        my variable NAME
+        set keysAndValues [[::StdUtil::getInstance] createHashMap]
+        $keysAndValues put $NAME $name
+        set hashMap [my [jsupermethod [self class] getRow] $keysAndValues]
+        if {[expr {[jcompareto [$hashMap get $NAME] $name] != 0}]} {
+            ::error [jexception Exception "results do not match"]
         }
-        my $value = $hashMap->get($self->{VALUE});
-        return int($value);
-}
+        set value [$hashMap get [my jget VALUE]]
+        return [string trim $value]
+            return
+        }
+        return [next {*}$args]
+    }
+    
 
-
-sub insert {
-    my ($self, $values) = @_;
+    method insert {values} {
+        my variable logUtil
         try {
-            $self->SUPER::insert($values);
-            $self->{logUtil}->putF($self->{commonStrings}->{SUCCESS}, $self, $self->{INSERT});
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, $self->{INSERT}, $e);
+            my [jsupermethod [self class] insert] $values
+            $logUtil putF [[my jget commonStrings] jget SUCCESS] [self] [my jget INSERT]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put [[my jget commonStrings] jget FAILURE] [self] [my jget INSERT] $e
         }
-}
-
-
-sub delete {
-    my ($self, $value) = @_;
+    }
+    
+    method delete {args} {
+        if {[llength $args] == 1} {
+            lassign $args value
+        my variable logUtil
         try {
-            $self->SUPER::deleteWhere($self->{NAME}, $value);
-            $self->{logUtil}->putF($self->{commonStrings}->{SUCCESS}, $self, $self->{commonStrings}->{delete});
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, $self->{commonStrings}->{delete}, $e);
+            my [jsupermethod [self class] deleteWhere] [my jget NAME] $value
+            $logUtil putF [[my jget commonStrings] jget SUCCESS] [self] [[my jget commonStrings] jget delete]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put [[my jget commonStrings] jget FAILURE] [self] [[my jget commonStrings] jget delete] $e
         }
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    method update {args} {
+        if {[llength $args] == 2} {
+            lassign $args name value
+        set map [[::StdUtil::getInstance] createHashMap]
+        $map put [my jget NAME] $name
+        $map put [my jget VALUE] [jstr $value]
+        my update $map
+            return
+        }
+        if {[llength $args] == 1} {
+            lassign $args hashMap
+        my variable NAME
+        my [jsupermethod [self class] updateWhere] $NAME [$hashMap get $NAME] $hashMap
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
+    method createTable {args} {
+        if {[llength $args] == 0} {
+        set returnStr [my [jsupermethod [self class] createTable] [my jget tableData]]
+        return $returnStr
+            return
+        }
+        return [next {*}$args]
+    }
+    
+
+    method dropTable {} {
+        return [my [jsupermethod [self class] dropTable]]
+    }
+    
+    method deleteWhere {args} {
+        if {[llength $args] == 2} {
+            lassign $args key value
+        my [jsupermethod [self class] deleteWhere] $key $value
+            return
+        }
+        return [next {*}$args]
+    }
+}
+jregisterclass {org.allbinary.data.tables.generator.IdGeneratorEntity} ::IdGeneratorEntity {::IdGeneratorEntityInterface}
+
+namespace eval ::IdGeneratorEntity {
 }
 
-
-sub update {
-    my ($self, $name, $value) = @_;
-        my $map = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $map->put($self->{NAME}, $name);
-        $map->put($self->{VALUE}, $value);
-        $self->update($map);
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub update {
-    my ($self, $hashMap) = @_;
-        $self->SUPER::updateWhere($self->{NAME}, $hashMap->get($self->{NAME}), $hashMap);
-}
-
-
-sub createTable {
-    my ($self) = @_;
-        my $returnStr = $self->SUPER::createTable($self->{tableData});
-        return $returnStr;
-}
-
-
-sub dropTable {
-    my ($self) = @_;
-        return $self->SUPER::dropTable();
-}
-
-
-sub deleteWhere {
-    my ($self, $key, $value) = @_;
-        $self->SUPER::deleteWhere($key, $value);
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::init::db::UserDbInitInfo ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::sql::AbSqlBean ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::data::tables::generator::IdGeneratorEntityInterface ();
-
-1;
 

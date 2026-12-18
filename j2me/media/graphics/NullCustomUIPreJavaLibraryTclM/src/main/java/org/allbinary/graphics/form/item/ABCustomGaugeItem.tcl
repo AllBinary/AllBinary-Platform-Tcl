@@ -18,9 +18,7 @@ oo::define ::ABCustomGaugeItem {
     }
     
     constructor {label maxValue initialValue backgroundBasicColor foregroundBasicColor} {
-        my initDefaults_ABCustomGaugeItem
         next $label $backgroundBasicColor $foregroundBasicColor
-        my initFields_ABCustomGaugeItem
     }
 }
 jregisterclass {org.allbinary.graphics.form.item.ABCustomGaugeItem} ::ABCustomGaugeItem

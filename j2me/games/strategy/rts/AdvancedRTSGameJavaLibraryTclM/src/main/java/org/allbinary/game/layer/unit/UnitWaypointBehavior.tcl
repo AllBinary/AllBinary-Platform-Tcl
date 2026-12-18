@@ -24,25 +24,26 @@ oo::class create ::UnitWaypointBehavior {
 
 oo::define ::UnitWaypointBehavior {
     method initDefaults_UnitWaypointBehavior {} {
-        my jset commonSeps {}
-        my jset unitWaypointStrings {}
-        my jset longWeaponRange 0
-        my jset sensorAction {}
-        my jset completeTimeDelayHelper {}
-        my jset currentGeographicMapCellHistoryP {}
-        my jset lastPathGeographicMapCellPosition {}
-        my jset currentPathGeographicMapCellPosition {}
-        my jset FAKE_WAYPOINT_LAYER {}
-        my jset targetList {}
-        my jset possibleTargetList {}
-        my jset associatedAdvancedRTSGameLayer {}
-        my jset moving false
-        my jset movingFromStopped false
-        my jset waypointPathsListP {}
-        my jset currentTargetDistance 0
-        my jset currentTargetLayerInterfaceP {}
-        my jset trackingWaypoint false
-        my jset repeatedToLong {}
+        my variable commonSeps unitWaypointStrings longWeaponRange sensorAction completeTimeDelayHelper currentGeographicMapCellHistoryP lastPathGeographicMapCellPosition currentPathGeographicMapCellPosition FAKE_WAYPOINT_LAYER targetList possibleTargetList associatedAdvancedRTSGameLayer moving movingFromStopped waypointPathsListP currentTargetDistance currentTargetLayerInterfaceP trackingWaypoint repeatedToLong
+        set commonSeps {}
+        set unitWaypointStrings {}
+        set longWeaponRange 0
+        set sensorAction {}
+        set completeTimeDelayHelper {}
+        set currentGeographicMapCellHistoryP {}
+        set lastPathGeographicMapCellPosition {}
+        set currentPathGeographicMapCellPosition {}
+        set FAKE_WAYPOINT_LAYER {}
+        set targetList {}
+        set possibleTargetList {}
+        set associatedAdvancedRTSGameLayer {}
+        set moving false
+        set movingFromStopped false
+        set waypointPathsListP {}
+        set currentTargetDistance 0
+        set currentTargetLayerInterfaceP {}
+        set trackingWaypoint false
+        set repeatedToLong {}
     }
     method initFields_UnitWaypointBehavior {} {
         my jset commonSeps [::CommonSeps::getInstance]
@@ -97,9 +98,10 @@ oo::define ::UnitWaypointBehavior {
     method onWaypointEvent {args} {
         if {[llength $args] == 1} {
             lassign $args event
+        my variable associatedAdvancedRTSGameLayer
         set advancedRTSGameLayer [$event getRtsLayer]
-        [[my jget associatedAdvancedRTSGameLayer] jget waypointLogHelperP] onWaypointEvent [my jget associatedAdvancedRTSGameLayer] $advancedRTSGameLayer
-        if {[[my jget associatedAdvancedRTSGameLayer] isSelected]} {
+        [$associatedAdvancedRTSGameLayer jget waypointLogHelperP] onWaypointEvent $associatedAdvancedRTSGameLayer $advancedRTSGameLayer
+        if {[$associatedAdvancedRTSGameLayer isSelected]} {
             my addWaypointFromUser $advancedRTSGameLayer
         } elseif {[$advancedRTSGameLayer shouldAddWaypointFromBuilding]} {
             my addWaypointFromBuilding $advancedRTSGameLayer
@@ -120,14 +122,15 @@ oo::define ::UnitWaypointBehavior {
     method addWaypointFromBuilding {args} {
         if {[llength $args] == 1} {
             lassign $args advancedRTSGameLayer
-        if {[expr {[expr {$advancedRTSGameLayer eq [[::PrimaryWaypointHelper::getInstance] getWaypointLayer]}] || [expr {[$advancedRTSGameLayer getParentLayer] == [[my jget associatedAdvancedRTSGameLayer] getParentLayer]}]}]} {
-            if {[expr {![[my jget targetList] contains $advancedRTSGameLayer]}]} {
-                [[my jget associatedAdvancedRTSGameLayer] jget waypointLogHelperP] addWaypointFromBuilding [my jget associatedAdvancedRTSGameLayer] $advancedRTSGameLayer
+        my variable targetList associatedAdvancedRTSGameLayer
+        if {[expr {[expr {$advancedRTSGameLayer eq [[::PrimaryWaypointHelper::getInstance] getWaypointLayer]}] || [expr {[$advancedRTSGameLayer getParentLayer] == [$associatedAdvancedRTSGameLayer getParentLayer]}]}]} {
+            if {[expr {![$targetList contains $advancedRTSGameLayer]}]} {
+                [$associatedAdvancedRTSGameLayer jget waypointLogHelperP] addWaypointFromBuilding $associatedAdvancedRTSGameLayer $advancedRTSGameLayer
                 if {[$advancedRTSGameLayer isDestroyed]} {
                     ::error [jexception Exception [string cat "Trying to add a dead: " [jstr $advancedRTSGameLayer]]]
                 }
-                [my jget targetList] add $advancedRTSGameLayer
-                [[my jget associatedAdvancedRTSGameLayer] jget waypointLogHelperP] addWaypointFromBuildingList [my jget associatedAdvancedRTSGameLayer] $advancedRTSGameLayer [my jget targetList]
+                $targetList add $advancedRTSGameLayer
+                [$associatedAdvancedRTSGameLayer jget waypointLogHelperP] addWaypointFromBuildingList $associatedAdvancedRTSGameLayer $advancedRTSGameLayer $targetList
             }
         }
             return
@@ -143,13 +146,14 @@ oo::define ::UnitWaypointBehavior {
     method insertWaypoint {args} {
         if {[llength $args] == 2} {
             lassign $args index rtsLayer
+        my variable targetList associatedAdvancedRTSGameLayer
         if {[my canInsertWaypoint $index $rtsLayer]} {
-            [[my jget associatedAdvancedRTSGameLayer] jget waypointLogHelperP] insertWaypoint [my jget associatedAdvancedRTSGameLayer] $index $rtsLayer [my getName]
+            [$associatedAdvancedRTSGameLayer jget waypointLogHelperP] insertWaypoint $associatedAdvancedRTSGameLayer $index $rtsLayer [my getName]
             if {[$rtsLayer isDestroyed]} {
                 ::error [jexception Exception [string cat "Trying to add a dead: " [jstr $rtsLayer]]]
             }
-            [my jget targetList] addAt $index $rtsLayer
-            [[my jget associatedAdvancedRTSGameLayer] jget waypointLogHelperP] insertWaypointList [my jget associatedAdvancedRTSGameLayer] $index $rtsLayer [my getName] [my jget targetList]
+            $targetList addAt $index $rtsLayer
+            [$associatedAdvancedRTSGameLayer jget waypointLogHelperP] insertWaypointList $associatedAdvancedRTSGameLayer $index $rtsLayer [my getName] $targetList
             return true
         }
         return false
@@ -173,8 +177,9 @@ oo::define ::UnitWaypointBehavior {
     
 
     method setRandomGeographicMapCellHistory {pathsList} {
+        my variable associatedAdvancedRTSGameLayer
         set size [$pathsList size]
-        [[my jget associatedAdvancedRTSGameLayer] jget waypointLogHelperP] setRandomGeographicMapCellHistoryList [my jget associatedAdvancedRTSGameLayer] $pathsList
+        [$associatedAdvancedRTSGameLayer jget waypointLogHelperP] setRandomGeographicMapCellHistoryList $associatedAdvancedRTSGameLayer $pathsList
         if {[expr {$size > 0}]} {
             set geographicMapCellPositionBasicArrayList [[::BasicArrayListUtil::getInstance] getRandom $pathsList]
             my setGeographicMapCellHistoryPath $geographicMapCellPositionBasicArrayList
@@ -183,20 +188,22 @@ oo::define ::UnitWaypointBehavior {
     
 
     method setGeographicMapCellHistoryPath {geographicMapCellPositionBasicArrayList} {
+        my variable currentGeographicMapCellHistoryP associatedAdvancedRTSGameLayer
         my jset lastPathGeographicMapCellPosition [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]
-        if {[[my jget associatedAdvancedRTSGameLayer] jget showMoreCaptionStates]} {
-            [[my jget associatedAdvancedRTSGameLayer] getCaptionAnimationHelper] update [[my jget unitWaypointStrings] jget PATHING] [[::BasicColorFactory::getInstance] jget GREEN]
+        if {[$associatedAdvancedRTSGameLayer jget showMoreCaptionStates]} {
+            [$associatedAdvancedRTSGameLayer getCaptionAnimationHelper] update [[my jget unitWaypointStrings] jget PATHING] [[::BasicColorFactory::getInstance] jget GREEN]
         }
-        [my jget currentGeographicMapCellHistoryP] init
-        [my jget associatedAdvancedRTSGameLayer] init [my jget currentGeographicMapCellHistoryP] $geographicMapCellPositionBasicArrayList
+        $currentGeographicMapCellHistoryP init
+        $associatedAdvancedRTSGameLayer init $currentGeographicMapCellHistoryP $geographicMapCellPositionBasicArrayList
         my setTrackingWaypoint true
         [my getCompleteTimeDelayHelper] setStartTimeTNT
     }
     
 
     method canInsertWaypoint {index rtsLayer} {
-        if {[expr {[[my jget targetList] size] > 4}]} {
-        } elseif {[[my jget targetList] contains $rtsLayer]} {
+        my variable targetList
+        if {[expr {[$targetList size] > 4}]} {
+        } elseif {[$targetList contains $rtsLayer]} {
         } else {
             return true
         }
@@ -209,28 +216,30 @@ oo::define ::UnitWaypointBehavior {
     
 
     method moveAwayFromBuilding {buildingLayer} {
-        set geographicMapCellPosition [[my jget associatedAdvancedRTSGameLayer] getCurrentGeographicMapCellPosition]
+        my variable FAKE_WAYPOINT_LAYER associatedAdvancedRTSGameLayer
+        set geographicMapCellPosition [$associatedAdvancedRTSGameLayer getCurrentGeographicMapCellPosition]
         set list [[$buildingLayer jget geographicMapCellPositionAreaBase] getOccupyingGeographicMapCellPositionList]
         if {[$list contains $geographicMapCellPosition]} {
-            if {[my insertWaypoint 0 [my jget FAKE_WAYPOINT_LAYER]]} {
-                [[my jget associatedAdvancedRTSGameLayer] jget waypointLogHelperP] moveAwayFromBuilding [my jget associatedAdvancedRTSGameLayer]
-                my setCurrentTargetLayerInterface [my jget FAKE_WAYPOINT_LAYER]
+            if {[my insertWaypoint 0 $FAKE_WAYPOINT_LAYER]} {
+                [$associatedAdvancedRTSGameLayer jget waypointLogHelperP] moveAwayFromBuilding $associatedAdvancedRTSGameLayer
+                my setCurrentTargetLayerInterface $FAKE_WAYPOINT_LAYER
                 set pathsList [$buildingLayer getMoveOutOfBuildAreaPath $geographicMapCellPosition]
-                [my jget associatedAdvancedRTSGameLayer] setClosestGeographicMapCellHistory $pathsList
+                $associatedAdvancedRTSGameLayer setClosestGeographicMapCellHistory $pathsList
             }
         }
     }
     
     method needToMove {args} {
         if {[llength $args] == 0} {
-        [[my jget associatedAdvancedRTSGameLayer] jget waypointLogHelperP] needToMove [my jget associatedAdvancedRTSGameLayer] [self]
-        if {[expr {[expr {[my isTrackingWaypoint] || [expr {[my jget sensorAction] eq [[::SensorActionFactory::getInstance] jget EVADE]}]}] || [expr {[expr {[my jget currentTargetLayerInterfaceP] ne [::CollidableDestroyableDamageableLayer::getNullInstance]}] && [expr {[my getCurrentTargetDistance] >= [jint [expr {[my jget longWeaponRange] + [[my jget currentTargetLayerInterfaceP] getHalfHeight]}]]}]}]}]} {
-            [my jget repeatedToLong] setStartTimeTNT
+        my variable associatedAdvancedRTSGameLayer currentTargetLayerInterfaceP repeatedToLong
+        [$associatedAdvancedRTSGameLayer jget waypointLogHelperP] needToMove $associatedAdvancedRTSGameLayer [self]
+        if {[expr {[expr {[my isTrackingWaypoint] || [expr {[my jget sensorAction] eq [[::SensorActionFactory::getInstance] jget EVADE]}]}] || [expr {[expr {$currentTargetLayerInterfaceP ne [::CollidableDestroyableDamageableLayer::getNullInstance]}] && [expr {[my getCurrentTargetDistance] >= [jint [expr {[my jget longWeaponRange] + [$currentTargetLayerInterfaceP getHalfHeight]}]]}]}]}]} {
+            $repeatedToLong setStartTimeTNT
             return true
         }
-        if {[[my jget repeatedToLong] isTimeTNT]} {
+        if {[$repeatedToLong isTimeTNT]} {
             set message [string cat "Repeating too long: " [jstr [my getMovementLogicAsString]]]
-            ::ForcedLogUtil::log $message [my jget associatedAdvancedRTSGameLayer]
+            ::ForcedLogUtil::log $message $associatedAdvancedRTSGameLayer
         }
         return false
             return
@@ -240,18 +249,19 @@ oo::define ::UnitWaypointBehavior {
     
 
     method getMovementLogicAsString {} {
+        my variable currentTargetLayerInterfaceP
         set stringBuffer [::StringMaker new]
         $stringBuffer append "isTrackingWaypoint: "
         $stringBuffer appendboolean [my isTrackingWaypoint]
         $stringBuffer append " sensorAction: "
         $stringBuffer append [[my jget sensorAction] jget name]
         $stringBuffer append " getCurrentTargetLayerInterface: "
-        $stringBuffer append [[::StringUtil::getInstance] toString1 [my jget currentTargetLayerInterfaceP]]
-        if {[expr {[my jget currentTargetLayerInterfaceP] ne [::CollidableDestroyableDamageableLayer::getNullInstance]}]} {
+        $stringBuffer append [[::StringUtil::getInstance] toString1 $currentTargetLayerInterfaceP]
+        if {[expr {$currentTargetLayerInterfaceP ne [::CollidableDestroyableDamageableLayer::getNullInstance]}]} {
             $stringBuffer append " Target Range: "
             $stringBuffer appendint [my getCurrentTargetDistance]
             $stringBuffer append " >= "
-            $stringBuffer appendint [jint [expr {[my jget longWeaponRange] + [[my jget currentTargetLayerInterfaceP] getHalfHeight]}]]
+            $stringBuffer appendint [jint [expr {[my jget longWeaponRange] + [$currentTargetLayerInterfaceP getHalfHeight]}]]
         }
         return [jstr $stringBuffer]
     }

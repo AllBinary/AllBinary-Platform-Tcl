@@ -11,38 +11,38 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.smtp.configuration.user.event
 
-package org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventListenerFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::UserEmailEventListenerFactory]} {
+    oo::define ::UserEmailEventListenerFactory superclass ::JObject
+} else {
+oo::class create ::UserEmailEventListenerFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::UserEmailEventListenerFactory {
+    method initDefaults_UserEmailEventListenerFactory {} {
+    }
+    method initFields_UserEmailEventListenerFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventListenerFactory} ::UserEmailEventListenerFactory
 
-# throws Exception
-sub getInstance {
-    my ($class, $abeClientInformation, $userEmailEventConfigurationInterface, $userInterface) = @_;
-        my $params = [(undef) x (1)];
-        my $classes = [(undef) x (1)];
-        $classes->[0] = 'org::allbinary::business::user::UserInterface';
-        $params->[0] = $userInterface;
-        return 'org::allbinary::logic::system::loader::AbeFactory'->getInstance()->getInstance($abeClientInformation, $userEmailEventConfigurationInterface->getEventListenerClassPath(), $classes, $params);
+namespace eval ::UserEmailEventListenerFactory {
+    proc getInstance {abeClientInformation userEmailEventConfigurationInterface userInterface} {
+        set params [jarray 1 {} {ClassOrInterfaceType}]
+        set classes [jarray 1 {} {ClassOrInterfaceType}]
+        $classes set 0 {::UserInterface}
+        $params set 0 $userInterface
+        return [[::AbeFactory::getInstance] getInstance $abeClientInformation [$userEmailEventConfigurationInterface getEventListenerClassPath] $classes $params]
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::business::user::UserInterface ();
-use org::allbinary::logic::communication::smtp::event::UserEmailEventListenerInterface ();
-use org::allbinary::logic::system::loader::AbeFactory ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-
-1;
 

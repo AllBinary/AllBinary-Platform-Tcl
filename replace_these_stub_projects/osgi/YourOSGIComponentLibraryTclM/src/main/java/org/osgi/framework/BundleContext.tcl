@@ -1,52 +1,54 @@
 # Generated Code Do Not Modify
+# package org.osgi.framework
 
-# Java interface
-package org::osgi::framework::BundleContext;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getBundles {
-    my ($self) = @_;
-    die "abstract method getBundles";
+if {[info object isa class ::BundleContext]} {
+    oo::define ::BundleContext superclass ::JObject
+} else {
+oo::class create ::BundleContext {
+    superclass ::JObject
+}
 }
 
+oo::define ::BundleContext {
+    method initDefaults_BundleContext {} {
+    }
+    method initFields_BundleContext {} {
+        return
+    }
+    
 
-# throws BundleException
-sub installBundle {
-    my ($self, $location) = @_;
-    die "abstract method installBundle";
+    method getBundles {} {
+        ::error [jexception AbstractMethodError getBundles]
+    }
+    
+
+    method installBundle {location} {
+        ::error [jexception AbstractMethodError installBundle]
+    }
+    
+
+    method registerService {clazz service properties} {
+        ::error [jexception AbstractMethodError registerService]
+    }
+    
+
+    method getService {reference} {
+        ::error [jexception AbstractMethodError getService]
+    }
+    
+
+    method getServiceReferences {clazz filter} {
+        ::error [jexception AbstractMethodError getServiceReferences]
+    }
+    
+
+    method getServiceReference {clazz} {
+        ::error [jexception AbstractMethodError getServiceReference]
+    }
+}
+jregisterclass {org.osgi.framework.BundleContext} ::BundleContext
+
+namespace eval ::BundleContext {
 }
 
-
-sub registerService {
-    my ($self, $clazz, $service, $properties) = @_;
-    die "abstract method registerService";
-}
-
-
-sub getService {
-    my ($self, $reference) = @_;
-    die "abstract method getService";
-}
-
-
-# throws InvalidSyntaxException
-sub getServiceReferences {
-    my ($self, $clazz, $filter) = @_;
-    die "abstract method getServiceReferences";
-}
-
-
-sub getServiceReference {
-    my ($self, $clazz) = @_;
-    die "abstract method getServiceReference";
-}
-
-# use java::util::Dictionary ();
-
-1;
 

@@ -11,28 +11,36 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package bundle.input.automation.module.configuration
 
-# Java interface
-package bundle::input::automation::module::configuration::InputAutomationConfigurationModuleChangeListener;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub onAdd {
-    my ($self, $inputAutomationConfigurationChangeEvent) = @_;
-    die "abstract method onAdd";
+if {[info object isa class ::InputAutomationConfigurationModuleChangeListener]} {
+    oo::define ::InputAutomationConfigurationModuleChangeListener superclass ::JObject
+} else {
+oo::class create ::InputAutomationConfigurationModuleChangeListener {
+    superclass ::JObject
+}
 }
 
+oo::define ::InputAutomationConfigurationModuleChangeListener {
+    method initDefaults_InputAutomationConfigurationModuleChangeListener {} {
+    }
+    method initFields_InputAutomationConfigurationModuleChangeListener {} {
+        return
+    }
+    
 
-sub onRemove {
-    my ($self, $inputAutomationConfigurationChangeEvent) = @_;
-    die "abstract method onRemove";
+    method onAdd {inputAutomationConfigurationChangeEvent} {
+        ::error [jexception AbstractMethodError onAdd]
+    }
+    
+
+    method onRemove {inputAutomationConfigurationChangeEvent} {
+        ::error [jexception AbstractMethodError onRemove]
+    }
+}
+jregisterclass {bundle.input.automation.module.configuration.InputAutomationConfigurationModuleChangeListener} ::InputAutomationConfigurationModuleChangeListener
+
+namespace eval ::InputAutomationConfigurationModuleChangeListener {
 }
 
-use org::allbinary::input::automation::configuration::InputAutomationConfigurationModuleChangeEvent ();
-
-1;
 

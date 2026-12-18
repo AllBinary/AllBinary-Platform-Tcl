@@ -23,9 +23,10 @@ oo::class create ::SystemHardwareFactory {
 
 oo::define ::SystemHardwareFactory {
     method initDefaults_SystemHardwareFactory {} {
-        my jset logUtil {}
-        my jset commonStrings {}
-        my jset hardwareInterface {}
+        my variable logUtil commonStrings hardwareInterface
+        set logUtil {}
+        set commonStrings {}
+        set hardwareInterface {}
     }
     method initFields_SystemHardwareFactory {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -43,16 +44,17 @@ oo::define ::SystemHardwareFactory {
     
 
     method getInstance {operatingSystemInterface} {
+        my variable logUtil commonStrings hardwareInterface
         try {
-            if {[expr {[my jget hardwareInterface] eq [::NoHardware::getInstance]}]} {
+            if {[expr {$hardwareInterface eq [::NoHardware::getInstance]}]} {
                 my jset hardwareInterface [[::HardwareFactory::getInstance] getInstance $operatingSystemInterface]
             }
-            [my jget logUtil] putF "Found Hardware" [self] [[my jget commonStrings] jget CONSTRUCTOR]
+            $logUtil putF "Found Hardware" [self] [$commonStrings jget CONSTRUCTOR]
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
-            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget CONSTRUCTOR] $e
+            $logUtil put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget CONSTRUCTOR] $e
         }
-        return [my jget hardwareInterface]
+        return $hardwareInterface
     }
     
 }

@@ -30,9 +30,7 @@ oo::define ::SingleLayerLayerProcessor {
     }
     
     constructor {} {
-        my initDefaults_SingleLayerLayerProcessor
         next [::SingleLayerLayerManager new]
-        my initFields_SingleLayerLayerProcessor
     }
     
     method process {args} {

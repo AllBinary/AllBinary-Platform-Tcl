@@ -23,13 +23,14 @@ oo::class create ::ResourceLoadingLevelFactory {
 
 oo::define ::ResourceLoadingLevelFactory {
     method initDefaults_ResourceLoadingLevelFactory {} {
-        my jset LOAD_EARLY {}
-        my jset LOAD_TOUCH {}
-        my jset LOAD_GAME {}
-        my jset LEVEL {}
-        my jset MAX_LEVEL {}
-        my jset LOAD_ALL {}
-        my jset RESOURCE_LOADING_LEVEL_ARRAY {}
+        my variable LOAD_EARLY LOAD_TOUCH LOAD_GAME LEVEL MAX_LEVEL LOAD_ALL RESOURCE_LOADING_LEVEL_ARRAY
+        set LOAD_EARLY {}
+        set LOAD_TOUCH {}
+        set LOAD_GAME {}
+        set LEVEL {}
+        set MAX_LEVEL {}
+        set LOAD_ALL {}
+        set RESOURCE_LOADING_LEVEL_ARRAY {}
     }
     method initFields_ResourceLoadingLevelFactory {} {
         my jset LOAD_EARLY [::ResourceLoadingLevel new "Load Early" [::Integer::staticGet_MAX_VALUE]]
@@ -51,9 +52,10 @@ oo::define ::ResourceLoadingLevelFactory {
     
 
     method getLevelString {level} {
-        for {set index 0} {[expr {$index < [[my jget RESOURCE_LOADING_LEVEL_ARRAY] length]}]} {jpostincr index 1} {
-            if {[expr {$level == [[[my jget RESOURCE_LOADING_LEVEL_ARRAY] get $index] getLevel]}]} {
-                return [[[my jget RESOURCE_LOADING_LEVEL_ARRAY] get $index] getName]
+        my variable RESOURCE_LOADING_LEVEL_ARRAY
+        for {set index 0} {[expr {$index < [$RESOURCE_LOADING_LEVEL_ARRAY length]}]} {jpostincr index 1} {
+            if {[expr {$level == [[$RESOURCE_LOADING_LEVEL_ARRAY get $index] getLevel]}]} {
+                return [[$RESOURCE_LOADING_LEVEL_ARRAY get $index] getName]
             }
         }
         return [jstr $level]

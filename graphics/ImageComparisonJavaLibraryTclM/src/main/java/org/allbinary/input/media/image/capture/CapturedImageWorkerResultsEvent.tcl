@@ -11,53 +11,54 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.media.image.capture
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AllBinaryEventObject}
 
-package org::allbinary::input::media::image::capture::CapturedImageWorkerResultsEvent;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::util::event::AllBinaryEventObject';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{frame} = undef;
-    $self->{bufferedImage} = undef;
+if {[info object isa class ::CapturedImageWorkerResultsEvent]} {
+    oo::define ::CapturedImageWorkerResultsEvent superclass ::AllBinaryEventObject
+} else {
+oo::class create ::CapturedImageWorkerResultsEvent {
+    superclass ::AllBinaryEventObject
+}
 }
 
+oo::define ::CapturedImageWorkerResultsEvent {
+    method initDefaults_CapturedImageWorkerResultsEvent {} {
+        my variable frame bufferedImage
+        set frame {}
+        set bufferedImage {}
+    }
+    method initFields_CapturedImageWorkerResultsEvent {} {
+        
+        
+        return
+    }
+    
+    constructor {anyType frame bufferedImage} {
+        my initDefaults_CapturedImageWorkerResultsEvent
+        next $anyType
+        my jset frame $frame
+        my setBufferedImage $bufferedImage
+    }
+    
 
-sub new {
-    my ($class, $anyType, $frame, $bufferedImage) = @_;
-    my $self = $class->SUPER::new($anyType);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{frame} = $frame;
-        $self->setBufferedImage($bufferedImage);
-    return $self;
+    method getBufferedImage {} {
+        return [my jget bufferedImage]
+    }
+    
+
+    method setBufferedImage {bufferedImage} {
+        my jset bufferedImage $bufferedImage
+    }
+    
+
+    method getFrame {} {
+        return [my jget frame]
+    }
+}
+jregisterclass {org.allbinary.input.media.image.capture.CapturedImageWorkerResultsEvent} ::CapturedImageWorkerResultsEvent
+
+namespace eval ::CapturedImageWorkerResultsEvent {
 }
 
-
-sub getBufferedImage {
-    my ($self) = @_;
-        return $self->{bufferedImage};
-}
-
-
-sub setBufferedImage {
-    my ($self, $bufferedImage) = @_;
-        $self->{bufferedImage} = $bufferedImage;
-}
-
-
-sub getFrame {
-    my ($self) = @_;
-        return $self->{frame};
-}
-
-use java::lang::Object ();
-# use java::awt::image::BufferedImage ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
-
-1;
 

@@ -29,9 +29,7 @@ oo::define ::AnalogInputBuilder {
     }
 
     constructor {} {
-        my initDefaults_AnalogInputBuilder
         next
-        my initFields_AnalogInputBuilder
     }
     
     

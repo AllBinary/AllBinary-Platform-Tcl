@@ -24,14 +24,15 @@ oo::class create ::ScrollSelectionForm {
 
 oo::define ::ScrollSelectionForm {
     method initDefaults_ScrollSelectionForm {} {
-        my jset rectangleCollisionUtil {}
-        my jset border 0
-        my jset halfBorder 0
-        my jset buttonBasicColor {}
-        my jset scrollSelectionFormFormTypeItemIndexPaintable {}
-        my jset formTypeItemIndexDx {}
-        my jset paintable {}
-        my jset adjustedExtraBorder 0
+        my variable rectangleCollisionUtil border halfBorder buttonBasicColor scrollSelectionFormFormTypeItemIndexPaintable formTypeItemIndexDx paintable adjustedExtraBorder
+        set rectangleCollisionUtil {}
+        set border 0
+        set halfBorder 0
+        set buttonBasicColor {}
+        set scrollSelectionFormFormTypeItemIndexPaintable {}
+        set formTypeItemIndexDx {}
+        set paintable {}
+        set adjustedExtraBorder 0
     }
     method initFields_ScrollSelectionForm {} {
         my jset rectangleCollisionUtil [::RectangleCollisionUtil::getInstance]
@@ -62,6 +63,7 @@ oo::define ::ScrollSelectionForm {
     method init {args} {
         if {[llength $args] == 2} {
             lassign $args rectangle formType
+        my variable scrollSelectionFormFormTypeItemIndexPaintable formTypeItemIndexDx
         my [jsupermethod [self class] init] $rectangle $formType
         set formTypeFactory [::FormTypeFactory::getInstance]
         if {[expr {$formType eq [$formTypeFactory jget HORIZONTAL_FORM]}]} {
@@ -149,6 +151,7 @@ oo::define ::ScrollSelectionForm {
     
 
     method getSelectedIndexForPoint {point} {
+        my variable border halfBorder
         set start [my getStartIndex]
         set size [my size]
         set dx [my getDx]
@@ -171,7 +174,7 @@ oo::define ::ScrollSelectionForm {
             set width [$item getMinimumWidth]
             set height [$item getMinimumHeight]
             set diffX [[my jget formTypeItemIndexDx] getDx $index $item $dx $dy]
-            if {[[my jget rectangleCollisionUtil] isInside $diffX [jint [expr {$dy - [my jget halfBorder]}]] [jint [expr {[jint [expr {$diffX + $width}]] + [my jget border]}]] [jint [expr {[jint [expr {[jint [expr {$dy + $height}]] + [my jget halfBorder]}]] + 1}]] [$point getX] [$point getY]]} {
+            if {[[my jget rectangleCollisionUtil] isInside $diffX [jint [expr {$dy - $halfBorder}]] [jint [expr {[jint [expr {$diffX + $width}]] + $border}]] [jint [expr {[jint [expr {[jint [expr {$dy + $height}]] + $halfBorder}]] + 1}]] [$point getX] [$point getY]]} {
                 $stringBuffer delete 0 [$stringBuffer length]
                 $stringBuffer append [$commonLabels jget ITEM_LABEL]
                 $stringBuffer append [$item getLabel]
@@ -182,12 +185,12 @@ oo::define ::ScrollSelectionForm {
                 return $index
             }
             if {[expr {[my jget formType] == [$formTypeFactory jget HORIZONTAL_FORM]}]} {
-                set dx [jint [expr {[jint [expr {$dx + $width}]] + [my jget border]}]]
+                set dx [jint [expr {[jint [expr {$dx + $width}]] + $border}]]
                 if {[expr {$dx > [[my jget rectangle] getMaxX]}]} {
                     break
                 }
             } elseif {[expr {[my jget formType] == [$formTypeFactory jget VERTICAL_CENTER_FORM]}]} {
-                set dy [jint [expr {[jint [expr {$dy + $height}]] + [my jget border]}]]
+                set dy [jint [expr {[jint [expr {$dy + $height}]] + $border}]]
                 if {[expr {$dy > [[my jget rectangle] getMaxY]}]} {
                     break
                 }
@@ -235,7 +238,8 @@ oo::define ::ScrollSelectionForm {
     
 
     method isInForm {point} {
-        if {[[my jget rectangleCollisionUtil] isInside [my jget x] [expr {[my jget y] - [my jget halfBorder]}] [jint [expr {[[my jget rectangle] getMaxX] + [my jget border]}]] [jint [expr {[[my jget rectangle] getMaxY] + [my jget border]}]] [$point getX] [$point getY]]} {
+        my variable border
+        if {[[my jget rectangleCollisionUtil] isInside [my jget x] [expr {[my jget y] - [my jget halfBorder]}] [jint [expr {[[my jget rectangle] getMaxX] + $border}]] [jint [expr {[[my jget rectangle] getMaxY] + $border}]] [$point getX] [$point getY]]} {
             [my jget logUtil] putF [jstr [[[::StringMaker new] append [[::StringUtil::getInstance] toString1 $point]] append [::ScrollSelectionForm::staticGet_INSIDE_FORM]]] [self] [::ScrollSelectionForm::staticGet_IS_IN_FORM]
             return true
         }
@@ -245,12 +249,13 @@ oo::define ::ScrollSelectionForm {
     method paintItem {args} {
         if {[llength $args] == 5} {
             lassign $args graphics index item x y
+        my variable border halfBorder adjustedExtraBorder
         $item paintXY $graphics $x $y
         set width [$item getMinimumWidth]
         set height [$item getMinimumHeight]
         $graphics setColor [junbox [my getButtonBasicColor] intValue]
         set adjustedBorder 3
-        $graphics drawRect [jint [expr {[jint [expr {$x - [my jget halfBorder]}]] - $adjustedBorder}]] [jint [expr {[jint [expr {$y - [my jget halfBorder]}]] - $adjustedBorder}]] [jint [expr {[jint [expr {$width + [my jget border]}]] + [my jget adjustedExtraBorder]}]] [jint [expr {[jint [expr {$height + [my jget border]}]] + [my jget adjustedExtraBorder]}]]
+        $graphics drawRect [jint [expr {[jint [expr {$x - $halfBorder}]] - $adjustedBorder}]] [jint [expr {[jint [expr {$y - $halfBorder}]] - $adjustedBorder}]] [jint [expr {[jint [expr {$width + $border}]] + $adjustedExtraBorder}]] [jint [expr {[jint [expr {$height + $border}]] + $adjustedExtraBorder}]]
         return [[my jget scrollSelectionFormFormTypeItemIndexPaintable] paint $graphics $index $item $x $y]
             return
         }

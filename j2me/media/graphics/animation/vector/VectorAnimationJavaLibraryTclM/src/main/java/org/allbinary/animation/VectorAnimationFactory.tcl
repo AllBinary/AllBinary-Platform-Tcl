@@ -29,9 +29,7 @@ oo::define ::VectorAnimationFactory {
     }
 
     constructor {} {
-        my initDefaults_VectorAnimationFactory
         next
-        my initFields_VectorAnimationFactory
     }
     
 

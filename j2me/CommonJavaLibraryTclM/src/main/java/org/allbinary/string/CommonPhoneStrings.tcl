@@ -23,23 +23,24 @@ oo::class create ::CommonPhoneStrings {
 
 oo::define ::CommonPhoneStrings {
     method initDefaults_CommonPhoneStrings {} {
-        my jset UP {}
-        my jset DOWN {}
-        my jset LEFT {}
-        my jset RIGHT {}
-        my jset ZERO {}
-        my jset ONE {}
-        my jset TWO {}
-        my jset THREE {}
-        my jset FOUR {}
-        my jset FIVE {}
-        my jset SIX {}
-        my jset SEVEN {}
-        my jset EIGHT {}
-        my jset NINE {}
-        my jset POUND {}
-        my jset STAR {}
-        my jset FIRE {}
+        my variable UP DOWN LEFT RIGHT ZERO ONE TWO THREE FOUR FIVE SIX SEVEN EIGHT NINE POUND STAR FIRE
+        set UP {}
+        set DOWN {}
+        set LEFT {}
+        set RIGHT {}
+        set ZERO {}
+        set ONE {}
+        set TWO {}
+        set THREE {}
+        set FOUR {}
+        set FIVE {}
+        set SIX {}
+        set SEVEN {}
+        set EIGHT {}
+        set NINE {}
+        set POUND {}
+        set STAR {}
+        set FIRE {}
     }
     method initFields_CommonPhoneStrings {} {
         my jset UP "UP"

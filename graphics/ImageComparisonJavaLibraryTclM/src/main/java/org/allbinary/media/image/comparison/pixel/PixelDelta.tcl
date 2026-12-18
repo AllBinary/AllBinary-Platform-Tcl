@@ -11,83 +11,75 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image.comparison.pixel
 
-package org::allbinary::media::image::comparison::pixel::PixelDelta;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::logic::util::cache::CacheableInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{point} = undef;
-    $self->{colorDelta} = undef;
-    $self->{key} = undef;
+if {[info object isa class ::PixelDelta]} {
+    oo::define ::PixelDelta superclass ::JObject
+} else {
+oo::class create ::PixelDelta {
+    superclass ::JObject
+}
 }
 
+oo::define ::PixelDelta {
+    method initDefaults_PixelDelta {} {
+        my variable point colorDelta key
+        set point {}
+        set colorDelta {}
+        set key {}
+    }
+    method initFields_PixelDelta {} {
+        
+        
+        
+        return
+    }
+    
+    constructor {point colorDelta} {
+        my initDefaults_PixelDelta
+        next
+        my setPoint $point
+        my setColorDelta $colorDelta
+        my jset key [::PixelDelta::getKey [my getPoint] [my getColorDelta]]
+    }
+    
 
-sub new {
-    my ($class, $point, $colorDelta) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->setPoint($point);
-        $self->setColorDelta($colorDelta);
-        $self->{key} = 'org::allbinary::media::image::comparison::pixel::PixelDelta'->getKey($self->getPoint(), $self->getColorDelta());
-    return $self;
+    method getKey {} {
+        return [my jget key]
+    }
+    
+    
+
+    method getPoint {} {
+        return [my jget point]
+    }
+    
+
+    method setPoint {point} {
+        my jset point $point
+    }
+    
+
+    method getColorDelta {} {
+        return [my jget colorDelta]
+    }
+    
+
+    method setColorDelta {colorDelta} {
+        my jset colorDelta $colorDelta
+    }
+    
+
+    method toString {} {
+        return [jstr [[[[[::StringMaker new] append "PixelDelta: Point: "] append [jstr [my jget point]]] append [[::CommonSeps::getInstance] jget SPACE]] append [jstr [my jget colorDelta]]]]
+    }
+}
+jregisterclass {org.allbinary.media.image.comparison.pixel.PixelDelta} ::PixelDelta {::CacheableInterface}
+
+namespace eval ::PixelDelta {
+    proc getKey {point colorDelta} {
+        return [jstr [[[[::StringMaker new] appendint [[::TsUtil::getInstance] hashCode1 $point]] append [[::CommonSeps::getInstance] jget UNDERSCORE]] append [jstr [$colorDelta getKey]]]]
+    }
 }
 
-
-sub getKey {
-    my ($self) = @_;
-        return $self->{key};
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub getKey {
-    my ($class, $point, $colorDelta) = @_;
-        return 'org::allbinary::logic::string::StringMaker'->new()->appendint(int('org::allbinary::TsUtil'->getInstance()->hashCode($point)))->append('org::allbinary::string::CommonSeps'->getInstance()->{UNDERSCORE})->append($colorDelta->getKey()->toString())->toString();
-}
-
-
-sub getPoint {
-    my ($self) = @_;
-        return $self->{point};
-}
-
-
-sub setPoint {
-    my ($self, $point) = @_;
-        $self->{point} = $point;
-}
-
-
-sub getColorDelta {
-    my ($self) = @_;
-        return $self->{colorDelta};
-}
-
-
-sub setColorDelta {
-    my ($self, $colorDelta) = @_;
-        $self->{colorDelta} = $colorDelta;
-}
-
-
-sub toString {
-    my ($self) = @_;
-        return 'org::allbinary::logic::string::StringMaker'->new()->append("PixelDelta: Point: ")->append($self->{point}->toString())->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE})->append($self->{colorDelta}->toString())->toString();
-}
-
-use java::lang::Object ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::TsUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::util::cache::CacheableInterface ();
-use org::allbinary::media::image::comparison::color::ColorDelta ();
-use org::allbinary::string::CommonSeps ();
-
-1;
 

@@ -24,10 +24,11 @@ oo::class create ::StartIntermissionProcessor {
 
 oo::define ::StartIntermissionProcessor {
     method initDefaults_StartIntermissionProcessor {} {
-        my jset logUtil {}
-        my jset commonStrings {}
-        my jset gameCanvas {}
-        my jset WAIT 0
+        my variable logUtil commonStrings gameCanvas WAIT
+        set logUtil {}
+        set commonStrings {}
+        set gameCanvas {}
+        set WAIT 0
     }
     method initFields_StartIntermissionProcessor {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -46,9 +47,10 @@ oo::define ::StartIntermissionProcessor {
     
     method process {args} {
         if {[llength $args] == 0} {
-        if {[[[[my jget gameCanvas] getStartIntermissionInterface] getTimeDelayHelper] isElapsedTNT [my jget WAIT]]} {
+        my variable gameCanvas
+        if {[[[$gameCanvas getStartIntermissionInterface] getTimeDelayHelper] isElapsedTNT [my jget WAIT]]} {
             [my jget logUtil] putF "Intermission End" [self] [[my jget commonStrings] jget PROCESS]
-            [[my jget gameCanvas] getStartIntermissionInterface] setEnabled false
+            [$gameCanvas getStartIntermissionInterface] setEnabled false
         }
             return
         }

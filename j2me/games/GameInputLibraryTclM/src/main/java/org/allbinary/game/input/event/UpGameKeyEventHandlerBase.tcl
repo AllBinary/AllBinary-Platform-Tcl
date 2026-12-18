@@ -24,7 +24,8 @@ oo::class create ::UpGameKeyEventHandlerBase {
 
 oo::define ::UpGameKeyEventHandlerBase {
     method initDefaults_UpGameKeyEventHandlerBase {} {
-        my jset list {}
+        my variable list
+        set list {}
     }
     method initFields_UpGameKeyEventHandlerBase {} {
         my jset list [::BasicArrayListD new]
@@ -39,8 +40,9 @@ oo::define ::UpGameKeyEventHandlerBase {
     
 
     method addListener {playerGameInput} {
-        if {[expr {![[my jget list] contains $playerGameInput]}]} {
-            [my jget list] add $playerGameInput
+        my variable list
+        if {[expr {![$list contains $playerGameInput]}]} {
+            $list add $playerGameInput
         }
     }
     
@@ -64,9 +66,10 @@ oo::define ::UpGameKeyEventHandlerBase {
     
 
     method fireEvent {eventObject} {
-        for {set index [[my jget list] size]} {[expr {[jpreincr index -1] >= 0}]} {} {
+        my variable list
+        for {set index [$list size]} {[expr {[jpreincr index -1] >= 0}]} {} {
             try {
-                set playerGameInput [[[my jget list] jget objectArray] get $index]
+                set playerGameInput [[$list jget objectArray] get $index]
                 $playerGameInput onUpGameKeyEvent $eventObject
             } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
@@ -84,14 +87,15 @@ oo::define ::UpGameKeyEventHandlerBase {
     
 
     method toString {} {
+        my variable list
         set stringBuffer [::StringMaker new]
-        set size [[my jget list] size]
+        set size [$list size]
         $stringBuffer append [my [jsupermethod [self class] toString]]
         $stringBuffer append [::UpGameKeyEventHandlerBase::staticGet_TOTAL_LISTENERS]
         $stringBuffer appendint $size
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
             try {
-                set eventListenerInterface [[my jget list] get $index]
+                set eventListenerInterface [$list get $index]
                 $stringBuffer append [::UpGameKeyEventHandlerBase::staticGet_LISTENER_LABEL]
                 $stringBuffer append [jstr $eventListenerInterface]
             } on error {e jcatchOptions} {

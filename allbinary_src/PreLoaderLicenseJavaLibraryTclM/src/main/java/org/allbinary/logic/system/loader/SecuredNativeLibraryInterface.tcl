@@ -11,47 +11,51 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.system.loader
 
-# Java interface
-package org::allbinary::logic::system::loader::SecuredNativeLibraryInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-# throws Exception
-sub load {
-    my ($self) = @_;
-    die "abstract method load";
+if {[info object isa class ::SecuredNativeLibraryInterface]} {
+    oo::define ::SecuredNativeLibraryInterface superclass ::JObject
+} else {
+oo::class create ::SecuredNativeLibraryInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::SecuredNativeLibraryInterface {
+    method initDefaults_SecuredNativeLibraryInterface {} {
+    }
+    method initFields_SecuredNativeLibraryInterface {} {
+        return
+    }
+    
 
-# throws Exception
-sub unload {
-    my ($self) = @_;
-    die "abstract method unload";
+    method load {} {
+        ::error [jexception AbstractMethodError load]
+    }
+    
+
+    method unload {} {
+        ::error [jexception AbstractMethodError unload]
+    }
+    
+
+    method unlock {key} {
+        ::error [jexception AbstractMethodError unlock]
+    }
+    
+
+    method getLibraryName {} {
+        ::error [jexception AbstractMethodError getLibraryName]
+    }
+    
+
+    method getName {} {
+        ::error [jexception AbstractMethodError getName]
+    }
+}
+jregisterclass {org.allbinary.logic.system.loader.SecuredNativeLibraryInterface} ::SecuredNativeLibraryInterface
+
+namespace eval ::SecuredNativeLibraryInterface {
 }
 
-
-sub unlock {
-    my ($self, $key) = @_;
-    die "abstract method unlock";
-}
-
-
-sub getLibraryName {
-    my ($self) = @_;
-    die "abstract method getLibraryName";
-}
-
-
-sub getName {
-    my ($self) = @_;
-    die "abstract method getName";
-}
-
-
-1;
 

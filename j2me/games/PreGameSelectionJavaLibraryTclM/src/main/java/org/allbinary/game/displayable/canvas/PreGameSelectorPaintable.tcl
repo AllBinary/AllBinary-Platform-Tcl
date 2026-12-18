@@ -24,9 +24,10 @@ oo::class create ::PreGameSelectorPaintable {
 
 oo::define ::PreGameSelectorPaintable {
     method initDefaults_PreGameSelectorPaintable {} {
-        my jset title {}
-        my jset canvasDrawLineString {}
-        my jset preGameScrollSelectionForm {}
+        my variable title canvasDrawLineString preGameScrollSelectionForm
+        set title {}
+        set canvasDrawLineString {}
+        set preGameScrollSelectionForm {}
     }
     method initFields_PreGameSelectorPaintable {} {
         
@@ -38,7 +39,6 @@ oo::define ::PreGameSelectorPaintable {
     constructor {title preGameScrollSelectionForm} {
         my initDefaults_PreGameSelectorPaintable
         next
-        my initFields_PreGameSelectorPaintable
         my jset title $title
         set displayInfo [::DisplayInfoSingleton::getInstance]
         my jset canvasDrawLineString [::CanvasDrawLineString new [$displayInfo getLastHalfWidth] 0]

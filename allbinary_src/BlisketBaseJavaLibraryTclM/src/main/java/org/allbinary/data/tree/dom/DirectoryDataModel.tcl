@@ -11,102 +11,88 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tree.dom
 
-package org::allbinary::data::tree::dom::DirectoryDataModel;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::data::tree::dom::DomNodeInterface','org::allbinary::logic::visual::transform::TransformInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{fileBasicArrayList} = undef;
-    $self->{transformDocumentInterface} = undef;
-    $self->{NO_TYPE} = 0;
+if {[info object isa class ::DirectoryDataModel]} {
+    oo::define ::DirectoryDataModel superclass ::JObject
+} else {
+oo::class create ::DirectoryDataModel {
+    superclass ::JObject
+}
 }
 
+oo::define ::DirectoryDataModel {
+    method initDefaults_DirectoryDataModel {} {
+        my variable fileBasicArrayList transformDocumentInterface NO_TYPE
+        set fileBasicArrayList {}
+        set transformDocumentInterface {}
+        set NO_TYPE 0
+    }
+    method initFields_DirectoryDataModel {} {
+        
+        
+        my jset NO_TYPE 0
+        return
+    }
+    
+    constructor {file} {
+        my initDefaults_DirectoryDataModel
+        next
+        my initFields_DirectoryDataModel
+        my jset fileBasicArrayList [[::Directory::getInstance] search $file]
+        my jset transformDocumentInterface [::TransformDocumentFactory::getInstance]
+    }
+    
 
-sub new {
-    my ($class, $file) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{fileBasicArrayList} = 'org::allbinary::logic::io::file::directory::Directory'->getInstance()->search($file);
-        $self->{transformDocumentInterface} = 'org::allbinary::logic::visual::transform::data::TransformDocumentFactory'->getInstance();
-    return $self;
-}
+    method getTypeId {} {
+        return [my jget NO_TYPE]
+    }
+    
 
+    method getTransformInfoInterface {} {
+        return {}
+    }
+    
 
-sub getTypeId {
-    my ($self) = @_;
-        return $self->{NO_TYPE};
-}
+    method setTransformDocumentInterface {transformDocumentInterface} {
+        my jset transformDocumentInterface $transformDocumentInterface
+    }
+    
 
+    method getTransformDocumentInterface {} {
+        return [my jget transformDocumentInterface]
+    }
+    
 
-# throws Exception
-sub getTransformInfoInterface {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub setTransformDocumentInterface {
-    my ($self, $transformDocumentInterface) = @_;
-        $self->{transformDocumentInterface} = $transformDocumentInterface;
-}
-
-
-sub getTransformDocumentInterface {
-    my ($self) = @_;
-        return $self->{transformDocumentInterface};
-}
-
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-        my $dirNode = $document->createElement("dir");
-        my $size = $self->{fileBasicArrayList}->size();
-        my $nextFile = undef;
-        my $fileNode = undef;
-        for (my $index = 0; $index < $size; $index++) {
-            $nextFile = $self->{fileBasicArrayList}->get($index);
-            $fileNode = 'org::allbinary::data::tree::dom::FileDomDataModel'->new($nextFile)->toXmlNode($document);
-            $dirNode->appendChild($fileNode);
+    method toXmlNode {document} {
+        my variable fileBasicArrayList
+        set dirNode [$document createElement "dir"]
+        set size [$fileBasicArrayList size]
+        set nextFile {}
+        set fileNode {}
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set nextFile [$fileBasicArrayList get $index]
+            set fileNode [[::FileDomDataModel new $nextFile] toXmlNode $document]
+            $dirNode appendChild $fileNode
         }
-        return $dirNode;
+        return $dirNode
+    }
+    
+
+    method toXmlDoc {} {
+        return [[my getTransformDocumentInterface] getDoc]
+    }
+    
+
+    method view {} {
+        set node [my toXmlNode [[my getTransformDocumentInterface] getDoc]]
+        [[my getTransformDocumentInterface] getBaseNode] appendChild $node
+        return [::XmlDocumentHelper::toString1 [[my getTransformDocumentInterface] getDoc]]
+    }
+}
+jregisterclass {org.allbinary.data.tree.dom.DirectoryDataModel} ::DirectoryDataModel {::DomNodeInterface ::TransformInterface}
+
+namespace eval ::DirectoryDataModel {
 }
 
-
-# throws Exception
-sub toXmlDoc {
-    my ($self) = @_;
-        return $self->getTransformDocumentInterface()->getDoc();
-}
-
-
-# throws Exception
-sub view {
-    my ($self) = @_;
-        my $node = $self->toXmlNode($self->getTransformDocumentInterface()->getDoc());
-        $self->getTransformDocumentInterface()->getBaseNode()->appendChild($node);
-        return 'org::allbinary::data::tree::dom::document::XmlDocumentHelper'->toString($self->getTransformDocumentInterface()->getDoc());
-}
-
-use java::lang::Object ();
-use org::allbinary::data::tree::dom::document::XmlDocumentHelper ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::file::directory::Directory ();
-use org::allbinary::logic::visual::transform::TransformInterface ();
-use org::allbinary::logic::visual::transform::data::TransformDocumentFactory ();
-use org::allbinary::logic::visual::transform::data::TransformDocumentInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::allbinary::util::BasicArrayList ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::data::tree::dom::FileDomDataModel ();
-
-1;
 

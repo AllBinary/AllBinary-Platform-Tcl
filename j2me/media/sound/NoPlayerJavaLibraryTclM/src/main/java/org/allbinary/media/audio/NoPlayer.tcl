@@ -30,9 +30,7 @@ oo::define ::NoPlayer {
     }
     
     constructor {} {
-        my initDefaults_NoPlayer
         next
-        my initFields_NoPlayer
     }
     
 

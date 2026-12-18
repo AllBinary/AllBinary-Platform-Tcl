@@ -18,9 +18,7 @@ oo::define ::Collision2DProcessor {
     }
 
     constructor {} {
-        my initDefaults_Collision2DProcessor
         next
-        my initFields_Collision2DProcessor
     }
     
 

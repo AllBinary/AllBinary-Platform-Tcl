@@ -11,69 +11,73 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.actions.script.condition.processors
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ProfileActionScriptItem}
 
-package org::allbinary::input::automation::actions::script::condition::processors::BasicProfileActionScriptProcessor;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use Scalar::Util ();
-use parent -norequire,'org::allbinary::input::automation::actions::script::ProfileActionScriptItem','org::allbinary::input::automation::actions::script::condition::processors::ProfileActionScriptProcessorInterface';
-
-
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new2(@arguments) if scalar(@arguments) == 2;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of BasicProfileActionScriptProcessor takes " . scalar(@arguments) . " arguments";
+if {[info object isa class ::BasicProfileActionScriptProcessor]} {
+    oo::define ::BasicProfileActionScriptProcessor superclass ::ProfileActionScriptItem
+} else {
+oo::class create ::BasicProfileActionScriptProcessor {
+    superclass ::ProfileActionScriptItem
+}
 }
 
+oo::define ::BasicProfileActionScriptProcessor {
+    method initDefaults_BasicProfileActionScriptProcessor {} {
+    }
+    method initFields_BasicProfileActionScriptProcessor {} {
+        return
+    }
+    
+    constructor {args} {
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 2} {
+                lassign $jctorArgs label node
+                lappend jctorCalls [list jctor_BasicProfileActionScriptProcessor_1 {*}$jctorArgs]
+                next $label $node
+                break
+            }
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs label
+                lappend jctorCalls [list jctor_BasicProfileActionScriptProcessor_2 {*}$jctorArgs]
+                next $label
+                break
+            }
+            ::error "No matching BasicProfileActionScriptProcessor constructor for [llength $jctorArgs] arguments"
+        }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_BasicProfileActionScriptProcessor_1 {label node} {
+        
+    }
+    
+    method jctor_BasicProfileActionScriptProcessor_2 {label} {
+        
+    }
+    
 
-sub _new2 {
-    my ($class, $label, $node) = @_;
-    my $self = $class->SUPER::new($label, $node);
-        # super(...) made $self above
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $label) = @_;
-    my $self = $class->SUPER::new($label);
-        # super(...) made $self above
-    return $self;
-}
-
-
-sub actionPerformed {
-    my ($self, $actionEvent) = @_;
-        $self->SUPER::actionPerformed($actionEvent);
-        if ($actionEvent->getActionCommand()->compareTo($self->{DELETE}) == 0) {
-            if ((Scalar::Util::blessed($self->getParent()) && $self->getParent()->isa('org::allbinary::input::automation::actions::script::condition::ProfileActionScriptConditionInterface'))) {
-                my $profileActionScriptConditionInterface = $self->getParent();
-                $profileActionScriptConditionInterface->removeProcessor($self);
-                'org::allbinary::input::automation::actions::script::JTreeInterfaceFactory'->getInstance()->getJTreeInterface()->updateJTree();
+    method actionPerformed {actionEvent} {
+        my [jsupermethod [self class] actionPerformed] $actionEvent
+        if {[expr {[[$actionEvent getActionCommand] compareTo [::ProfileActionScriptItem::staticGet_DELETE]] == 0}]} {
+            if {[jinstanceof [my getParent] ::ProfileActionScriptConditionInterface]} {
+                set profileActionScriptConditionInterface [my getParent]
+                $profileActionScriptConditionInterface removeProcessor [self]
+                [[::JTreeInterfaceFactory::getInstance] getJTreeInterface] updateJTree
             }
         }
+    }
+    
+
+    method toXmlNode {document} {
+        set node [$document createElement [::GenericProfileActionScriptProcessorData::staticGet_NAME]]
+        return $node
+    }
+}
+jregisterclass {org.allbinary.input.automation.actions.script.condition.processors.BasicProfileActionScriptProcessor} ::BasicProfileActionScriptProcessor {::ProfileActionScriptProcessorInterface}
+
+namespace eval ::BasicProfileActionScriptProcessor {
 }
 
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-        my $node = $document->createElement($org::allbinary::input::automation::actions::script::condition::processors::GenericProfileActionScriptProcessorData::NAME);
-        return $node;
-}
-
-use java::lang::Object ();
-# use java::awt::event::ActionEvent ();
-use org::allbinary::input::automation::actions::script::JTreeInterfaceFactory ();
-use org::allbinary::input::automation::actions::script::ProfileActionScriptItem ();
-use org::allbinary::input::automation::actions::script::condition::ProfileActionScriptConditionInterface ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::input::automation::actions::script::condition::processors::ProfileActionScriptProcessorInterface ();
-use org::allbinary::input::automation::actions::script::condition::processors::GenericProfileActionScriptProcessorData ();
-
-1;
 

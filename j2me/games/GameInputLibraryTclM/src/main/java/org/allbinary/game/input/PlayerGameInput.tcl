@@ -24,8 +24,9 @@ oo::class create ::PlayerGameInput {
 
 oo::define ::PlayerGameInput {
     method initDefaults_PlayerGameInput {} {
-        my jset gameInputStrings {}
-        my jset playerInputId 0
+        my variable gameInputStrings playerInputId
+        set gameInputStrings {}
+        set playerInputId 0
     }
     method initFields_PlayerGameInput {} {
         my jset gameInputStrings [::GameInputStrings::getInstance]

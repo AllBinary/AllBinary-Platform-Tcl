@@ -11,30 +11,35 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.system
 
 #NoPlatform
-package org::allbinary::system::Memory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::Memory]} {
+    oo::define ::Memory superclass ::JObject
+} else {
+oo::class create ::Memory {
+    superclass ::JObject
+}
 }
 
+oo::define ::Memory {
+    method initDefaults_Memory {} {
+    }
+    method initFields_Memory {} {
+        return
+    }
 
-sub getInfo {
-    my ($class) = @_;
-        die ("RuntimeException");
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.system.Memory} ::Memory
+
+namespace eval ::Memory {
+    proc getInfo {} {
+        ::error [jexception RuntimeException {}]
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::string::StringMaker ();
-
-1;
 

@@ -23,8 +23,9 @@ oo::class create ::DamageUtil {
 
 oo::define ::DamageUtil {
     method initDefaults_DamageUtil {} {
-        my jset logUtil {}
-        my jset COLLIDE {}
+        my variable logUtil COLLIDE
+        set logUtil {}
+        set COLLIDE {}
     }
     method initFields_DamageUtil {} {
         my jset logUtil [::LogUtil::getInstance]

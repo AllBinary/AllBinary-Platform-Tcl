@@ -11,205 +11,222 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.taghelpers
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Table}
 
-package admin::taghelpers::PaymentHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'admin::taghelpers::Table';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{weblisketSession} = undef;
-    $self->{request} = undef;
-    $self->{value} = undef;
-    $self->{portion} = undef;
+if {[info object isa class ::PaymentHelper]} {
+    oo::define ::PaymentHelper superclass ::Table
+} else {
+oo::class create ::PaymentHelper {
+    superclass ::Table
+}
 }
 
+oo::define ::PaymentHelper {
+    method initDefaults_PaymentHelper {} {
+        my variable logUtil weblisketSession request value portion
+        set logUtil {}
+        set weblisketSession {}
+        set request {}
+        set value {}
+        set portion {}
+    }
+    method initFields_PaymentHelper {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {hashMap pageContext} {
+        my initDefaults_PaymentHelper
+        next
+        my initFields_PaymentHelper
+        my jset request [$pageContext getRequest]
+        my jset weblisketSession [::WeblisketSession new $hashMap $pageContext]
+        my jset portion [::Portion new $hashMap]
+        my getFormData
+    }
+    
 
-sub new {
-    my ($class, $hashMap, $pageContext) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{request} = $pageContext->getRequest();
-        $self->{weblisketSession} = 'org::allbinary::logic::communication::http::request::session::WeblisketSession'->new($hashMap, $pageContext);
-        $self->{portion} = 'org::allbinary::business::installer::Portion'->new($hashMap);
-        $self->getFormData();
-    return $self;
-}
-
-
-sub getFormData {
-    my ($self) = @_;
-        $self->{value} = $self->{request}->getParameter("VALUE");
-}
-
-
-sub insert {
-    my ($self) = @_;
+    method getFormData {} {
+        my jset value [[my jget request] getParameter "VALUE"]
+    }
+    
+    method insert {args} {
+        if {[llength $args] == 0} {
+        my variable logUtil weblisketSession
         try {
-            my $success = "Successfully Added Payment";
-            my $paymentEntity = 'org::allbinary::data::tables::user::commerce::money::payment::PaymentEntityFactory'->getInstance()->getPaymentEntityInstance();
-            my $paymentInterface = 'org::allbinary::business::user::commerce::money::payment::PaymentFactory'->getInstance($self->{request});
-            $paymentEntity->add($self->{weblisketSession}->getUserName(), $paymentInterface);
-            $paymentEntity->setDefault($self->{weblisketSession}->getUserName(), $paymentEntity->getLastId($self->{weblisketSession}->getUserName()));
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "addPayment()");
+            set success "Successfully Added Payment"
+            set paymentEntity [[::PaymentEntityFactory::getInstance] getPaymentEntityInstance]
+            set paymentInterface [::PaymentFactory::getInstance [my jget request]]
+            $paymentEntity add [$weblisketSession getUserName] $paymentInterface
+            $paymentEntity setDefault [$weblisketSession getUserName] [$paymentEntity getLastId [$weblisketSession getUserName]]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "addPayment()"
             }
-            return $success;
-        } catch ($e) {
-            my $error = "Failed to add Payment";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "addPayment()", $e);
+            return $success
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to add Payment"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "addPayment()" $e
             }
-            return $error;
+            return $error
         }
-}
-
-
-sub select {
-    my ($self) = @_;
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    method select {args} {
+        if {[llength $args] == 0} {
+        my variable logUtil
         try {
-            my $success = "Successfully Selected Payment";
-            my $paymentEntity = 'org::allbinary::data::tables::user::commerce::money::payment::PaymentEntityFactory'->getInstance()->getPaymentEntityInstance();
-            $paymentEntity->setDefault($self->{weblisketSession}->getUserName(), $self->{value});
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "selectPayment()");
+            set success "Successfully Selected Payment"
+            set paymentEntity [[::PaymentEntityFactory::getInstance] getPaymentEntityInstance]
+            $paymentEntity setDefault [[my jget weblisketSession] getUserName] [my jget value]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "selectPayment()"
             }
-            return $success;
-        } catch ($e) {
-            my $error = "Failed to select Payment";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "selectPayment()", $e);
+            return $success
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to select Payment"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "selectPayment()" $e
             }
-            return $error;
+            return $error
         }
-}
-
-
-sub delete {
-    my ($self) = @_;
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    method delete {args} {
+        if {[llength $args] == 0} {
+        my variable logUtil weblisketSession
         try {
-            my $success = "Successfully Removed Payment";
-            my $paymentEntity = 'org::allbinary::data::tables::user::commerce::money::payment::PaymentEntityFactory'->getInstance()->getPaymentEntityInstance();
-            $paymentEntity->remove($self->{weblisketSession}->getUserName(), $self->{value});
-            my $paymentInterface = $paymentEntity->getDefault($self->{weblisketSession}->getUserName());
-            if (!defined($paymentInterface)) {
-                $paymentEntity->setDefault($self->{weblisketSession}->getUserName(), $paymentEntity->getLastId($self->{weblisketSession}->getUserName()));
+            set success "Successfully Removed Payment"
+            set paymentEntity [[::PaymentEntityFactory::getInstance] getPaymentEntityInstance]
+            $paymentEntity remove [$weblisketSession getUserName] [my jget value]
+            set paymentInterface [$paymentEntity getDefault [$weblisketSession getUserName]]
+            if {[expr {$paymentInterface eq {}}]} {
+                $paymentEntity setDefault [$weblisketSession getUserName] [$paymentEntity getLastId [$weblisketSession getUserName]]
             }
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "removePayment()");
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "removePayment()"
             }
-            return $success;
-        } catch ($e) {
-            my $error = "Failed to remove Payment";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "removePayment()", $e);
+            return $success
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to remove Payment"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "removePayment()" $e
             }
-            return $error;
+            return $error
         }
-}
+            return
+        }
+        return [next {*}$args]
+    }
+    
 
-
-sub drop {
-    my ($self) = @_;
+    method drop {} {
+        my variable logUtil
         try {
-            my $paymentEntity = 'org::allbinary::data::tables::user::commerce::money::payment::PaymentEntityFactory'->getInstance()->getPaymentEntityInstance();
-            my $success = $paymentEntity->dropTable();
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, $self->{commonStrings}->{DROP});
+            set paymentEntity [[::PaymentEntityFactory::getInstance] getPaymentEntityInstance]
+            set success [$paymentEntity dropTable]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] [[my jget commonStrings] jget DROP]
             }
-            return $success;
-        } catch ($e) {
-            my $error = "Failed to drop Admin table";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{DROP}, $e);
+            return $success
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to drop Admin table"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget DROP] $e
             }
-            return $error;
+            return $error
         }
-}
-
-
-sub create {
-    my ($self) = @_;
+    }
+    
+    method create {args} {
+        if {[llength $args] == 0} {
+        my variable logUtil
         try {
-            my $paymentEntity = 'org::allbinary::data::tables::user::commerce::money::payment::PaymentEntityFactory'->getInstance()->getPaymentEntityInstance();
-            my $success = $paymentEntity->createTable();
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "create()");
+            set paymentEntity [[::PaymentEntityFactory::getInstance] getPaymentEntityInstance]
+            set success [$paymentEntity createTable]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "create()"
             }
-            return $success;
-        } catch ($e) {
-            my $error = "Failed to create user table";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "create()", $e);
+            return $success
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to create user table"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "create()" $e
             }
-            return $error;
+            return $error
         }
-}
+            return
+        }
+        return [next {*}$args]
+    }
+    
 
-
-sub restore {
-    my ($self) = @_;
+    method restore {} {
+        my variable logUtil
         try {
-            my $success = "Restore Successful";
-            my $result = 'org::allbinary::logic::communication::sql::AbSqlTableUtil'->getInstance()->restoreTable('org::allbinary::data::tables::user::commerce::money::payment::PaymentEntityFactory'->getInstance()->getPaymentEntityInstance(), $self->{portion});
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "restore()");
+            set success "Restore Successful"
+            set result [[::AbSqlTableUtil::getInstance] restoreTable [[::PaymentEntityFactory::getInstance] getPaymentEntityInstance] [my jget portion]]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "restore()"
             }
-            return $result;
-        } catch ($e) {
-            my $error = "Failed to restore backup";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "restore()", $e);
+            return $result
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to restore backup"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "restore()" $e
             }
-            return $error;
+            return $error
         }
-}
+    }
+    
 
-
-sub backup {
-    my ($self) = @_;
+    method backup {} {
+        my variable logUtil
         try {
-            my $success = "Backup Successful";
-            my $result = 'org::allbinary::logic::communication::sql::AbSqlTableUtil'->getInstance()->backupTable('org::allbinary::data::tables::user::commerce::money::payment::PaymentEntityFactory'->getInstance()->getPaymentEntityInstance());
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "backup()");
+            set success "Backup Successful"
+            set result [[::AbSqlTableUtil::getInstance] backupTable [[::PaymentEntityFactory::getInstance] getPaymentEntityInstance]]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "backup()"
             }
-            return $result;
-        } catch ($e) {
-            my $error = "Failed to make backup";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "backup()", $e);
+            return $result
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to make backup"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "backup()" $e
             }
-            return $error;
+            return $error
         }
+    }
+    
+    method update {args} {
+        if {[llength $args] == 0} {
+        return [[my jget commonStrings] jget NOT_IMPLEMENTED]
+            return
+        }
+        return [next {*}$args]
+    }
+}
+jregisterclass {admin.taghelpers.PaymentHelper} ::PaymentHelper
+
+namespace eval ::PaymentHelper {
 }
 
-
-# throws LicensingException
-sub update {
-    my ($self) = @_;
-        return $self->{commonStrings}->{NOT_IMPLEMENTED};
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-# use javax::servlet::http::HttpServletRequest ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::business::installer::Portion ();
-use org::allbinary::business::user::commerce::money::payment::PaymentFactory ();
-use org::allbinary::business::user::commerce::money::payment::PaymentInterface ();
-use org::allbinary::data::tables::user::commerce::money::payment::PaymentEntity ();
-use org::allbinary::data::tables::user::commerce::money::payment::PaymentEntityFactory ();
-use org::allbinary::logic::communication::http::request::session::WeblisketSession ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::sql::AbSqlTableUtil ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-use admin::taghelpers::Table ();
-
-1;
 

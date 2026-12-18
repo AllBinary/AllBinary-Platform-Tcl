@@ -11,53 +11,54 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.shipping.modules
 
-package org::allbinary::business::user::commerce::shipping::modules::PickUpShippingModule;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::business::user::commerce::shipping::modules::ShippingInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{name} = "No Shipping (For Pickup Orders Only)";
-    $self->{description} = "This shipping method is for pickup orders only.";
+if {[info object isa class ::PickUpShippingModule]} {
+    oo::define ::PickUpShippingModule superclass ::JObject
+} else {
+oo::class create ::PickUpShippingModule {
+    superclass ::JObject
+}
 }
 
+oo::define ::PickUpShippingModule {
+    method initDefaults_PickUpShippingModule {} {
+        my variable commonStrings name description
+        set commonStrings {}
+        set name {}
+        set description {}
+    }
+    method initFields_PickUpShippingModule {} {
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset name "No Shipping (For Pickup Orders Only)"
+        my jset description "This shipping method is for pickup orders only."
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_PickUpShippingModule
+        next
+        my initFields_PickUpShippingModule
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+    method getCost {order} {
+        return [::Money new]
+    }
+    
+
+    method getDescription {} {
+        return [my jget description]
+    }
+    
+
+    method getName {} {
+        return [my jget name]
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.shipping.modules.PickUpShippingModule} ::PickUpShippingModule {::ShippingInterface}
+
+namespace eval ::PickUpShippingModule {
 }
 
-
-sub getCost {
-    my ($self, $order) = @_;
-        return 'org::allbinary::business::user::commerce::money::Money'->new();
-}
-
-
-sub getDescription {
-    my ($self) = @_;
-        return $self->{description};
-}
-
-
-sub getName {
-    my ($self) = @_;
-        return $self->{name};
-}
-
-use java::lang::Object ();
-use org::allbinary::business::user::commerce::inventory::order::OrderInterface ();
-use org::allbinary::business::user::commerce::money::Money ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::business::user::commerce::shipping::modules::ShippingInterface ();
-
-1;
 

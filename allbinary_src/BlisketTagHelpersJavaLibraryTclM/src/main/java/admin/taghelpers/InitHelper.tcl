@@ -11,122 +11,127 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.taghelpers
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicTable}
 
-package admin::taghelpers::InitHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'admin::taghelpers::BasicTable';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::InitHelper]} {
+    oo::define ::InitHelper superclass ::BasicTable
+} else {
+oo::class create ::InitHelper {
+    superclass ::BasicTable
+}
 }
 
+oo::define ::InitHelper {
+    method initDefaults_InitHelper {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_InitHelper {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    constructor {hashMap pageContext} {
+        my initDefaults_InitHelper
+        next
+        my initFields_InitHelper
+    }
+    
 
-sub new {
-    my ($class, $hashMap, $pageContext) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
-}
-
-
-sub drop {
-    my ($self) = @_;
+    method drop {} {
         try {
-            if ('org::allbinary::business::init::InitInfoEntity'->new()->dropTable()) {
-                return "Table Dropped Successfully";
+            if {[[::InitInfoEntity new] dropTable]} {
+                return "Table Dropped Successfully"
             } else {
-                return "Failed To Drop Table";
+                return "Failed To Drop Table"
             }
-        } catch ($e) {
-            my $error = "Failed to drop log table";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{DROP}, $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to drop log table"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget DROP] $e
             }
-            return $error;
+            return $error
         }
-}
+    }
+    
 
-
-sub create {
-    my ($self) = @_;
+    method create {} {
         try {
-            return 'org::allbinary::business::init::InitInfoEntity'->new()->createTable();
-        } catch ($e) {
-            my $error = "Failed to create new log table";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "create()", $e);
+            return [[::InitInfoEntity new] createTable]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to create new log table"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "create()" $e
             }
-            return $error;
+            return $error
         }
-}
+    }
+    
 
-
-sub view {
-    my ($self) = @_;
+    method view {} {
+        my variable logUtil
         try {
-            my $success = "Fix Me";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "view()");
+            set success "Fix Me"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "view()"
             }
-            return $success;
-        } catch ($e) {
-            my $error = "Failed to view Log table";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "view()", $e);
+            return $success
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to view Log table"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "view()" $e
             }
-            return $error;
+            return $error
         }
-}
+    }
+    
 
-
-sub restore {
-    my ($self) = @_;
+    method restore {} {
+        my variable logUtil
         try {
-            my $success = "Restore Successful";
-            my $result = "Fix Me";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "restore()");
+            set success "Restore Successful"
+            set result "Fix Me"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "restore()"
             }
-            return $result;
-        } catch ($e) {
-            my $error = "Failed to restore backup";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "restore()", $e);
+            return $result
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to restore backup"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "restore()" $e
             }
-            return $error;
+            return $error
         }
-}
+    }
+    
 
-
-sub backup {
-    my ($self) = @_;
+    method backup {} {
+        my variable logUtil
         try {
-            my $success = "Restore Successful";
-            my $result = "Fix Me";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "backup()");
+            set success "Restore Successful"
+            set result "Fix Me"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "backup()"
             }
-            return $result;
-        } catch ($e) {
-            my $error = "Failed to make backup";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "backup()", $e);
+            return $result
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to make backup"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "backup()" $e
             }
-            return $error;
+            return $error
         }
+    }
+}
+jregisterclass {admin.taghelpers.InitHelper} ::InitHelper
+
+namespace eval ::InitHelper {
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::business::init::InitInfoEntity ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use admin::taghelpers::BasicTable ();
-
-1;
 

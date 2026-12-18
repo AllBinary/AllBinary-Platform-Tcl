@@ -11,74 +11,72 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image.comparison
 
-package org::allbinary::media::image::comparison::ImageComparisonResultFrameCacheable;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::logic::util::cache::CacheableInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{frame} = undef;
-    $self->{imageComparisonResult} = undef;
+if {[info object isa class ::ImageComparisonResultFrameCacheable]} {
+    oo::define ::ImageComparisonResultFrameCacheable superclass ::JObject
+} else {
+oo::class create ::ImageComparisonResultFrameCacheable {
+    superclass ::JObject
+}
 }
 
+oo::define ::ImageComparisonResultFrameCacheable {
+    method initDefaults_ImageComparisonResultFrameCacheable {} {
+        my variable frame imageComparisonResult
+        set frame {}
+        set imageComparisonResult {}
+    }
+    method initFields_ImageComparisonResultFrameCacheable {} {
+        
+        
+        return
+    }
+    
+    constructor {imageComparisonResult frame} {
+        my initDefaults_ImageComparisonResultFrameCacheable
+        next
+        my setImageComparisonResult $imageComparisonResult
+        my jset frame $frame
+    }
+    
 
-sub new {
-    my ($class, $imageComparisonResult, $frame) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->setImageComparisonResult($imageComparisonResult);
-        $self->{frame} = $frame;
-    return $self;
+    method getKey {} {
+        return [my jget frame]
+    }
+    
+
+    method getFrame {} {
+        return [my jget frame]
+    }
+    
+
+    method setFrame {frame} {
+        my jset frame $frame
+    }
+    
+
+    method getImageComparisonResult {} {
+        return [my jget imageComparisonResult]
+    }
+    
+
+    method setImageComparisonResult {imageComparisonResult} {
+        my jset imageComparisonResult $imageComparisonResult
+    }
+    
+
+    method toString {} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [jclassname [self]]
+        $stringBuffer append " Frame: "
+        $stringBuffer appendlong [my getFrame]
+        return [jstr $stringBuffer]
+    }
+}
+jregisterclass {org.allbinary.media.image.comparison.ImageComparisonResultFrameCacheable} ::ImageComparisonResultFrameCacheable {::CacheableInterface}
+
+namespace eval ::ImageComparisonResultFrameCacheable {
 }
 
-
-sub getKey {
-    my ($self) = @_;
-        return $self->{frame};
-}
-
-
-sub getFrame {
-    my ($self) = @_;
-        return $self->{frame};
-}
-
-
-sub setFrame {
-    my ($self, $frame) = @_;
-        $self->{frame} = $frame;
-}
-
-
-sub getImageComparisonResult {
-    my ($self) = @_;
-        return $self->{imageComparisonResult};
-}
-
-
-sub setImageComparisonResult {
-    my ($self, $imageComparisonResult) = @_;
-        $self->{imageComparisonResult} = $imageComparisonResult;
-}
-
-
-sub toString {
-    my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append(ref($self));
-        $stringBuffer->append(" Frame: ");
-        $stringBuffer->appendlong($self->getFrame());
-        return $stringBuffer->toString();
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::util::cache::CacheableInterface ();
-
-1;
 

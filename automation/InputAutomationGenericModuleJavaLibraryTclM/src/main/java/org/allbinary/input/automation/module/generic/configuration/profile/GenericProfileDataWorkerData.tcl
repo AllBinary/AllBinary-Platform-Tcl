@@ -11,24 +11,47 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.generic.configuration.profile
 
-package org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $NAME = "GENERIC_PROFILE_DATA_WORKER_NAME";
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::GenericProfileDataWorkerData]} {
+    oo::define ::GenericProfileDataWorkerData superclass ::JObject
+} else {
+oo::class create ::GenericProfileDataWorkerData {
+    superclass ::JObject
+}
 }
 
-use java::lang::Object ();
+oo::define ::GenericProfileDataWorkerData {
+    method initDefaults_GenericProfileDataWorkerData {} {
+    }
+    method initFields_GenericProfileDataWorkerData {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+}
+jregisterclass {org.allbinary.input.automation.module.generic.configuration.profile.GenericProfileDataWorkerData} ::GenericProfileDataWorkerData
 
-1;
+namespace eval ::GenericProfileDataWorkerData {
+    variable NAMEValue {}
+    variable NAMESet 0
+    proc staticGet_NAME {} {
+        variable NAMEValue
+        variable NAMESet
+        if {!$NAMESet} {
+            set NAMESet 1
+            set NAMEValue "GENERIC_PROFILE_DATA_WORKER_NAME"
+        }
+        return $NAMEValue
+    }
+    proc staticSet_NAME {value} {
+        variable NAMEValue
+        variable NAMESet
+        set NAMESet 1
+        set NAMEValue $value
+    }
+}
+
 

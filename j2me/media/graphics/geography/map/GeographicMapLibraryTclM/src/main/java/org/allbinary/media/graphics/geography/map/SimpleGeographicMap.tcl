@@ -23,14 +23,15 @@ oo::class create ::SimpleGeographicMap {
 
 oo::define ::SimpleGeographicMap {
     method initDefaults_SimpleGeographicMap {} {
-        my jset commonStrings {}
-        my jset id {}
-        my jset name {}
-        my jset cellTypeIdToGeographicMapCellType {}
-        my jset tiledLayer {}
-        my jset foregroundBasicColor {}
-        my jset backgroundBasicColor {}
-        my jset geographicMapCellTypeFactory {}
+        my variable commonStrings id name cellTypeIdToGeographicMapCellType tiledLayer foregroundBasicColor backgroundBasicColor geographicMapCellTypeFactory
+        set commonStrings {}
+        set id {}
+        set name {}
+        set cellTypeIdToGeographicMapCellType {}
+        set tiledLayer {}
+        set foregroundBasicColor {}
+        set backgroundBasicColor {}
+        set geographicMapCellTypeFactory {}
     }
     method initFields_SimpleGeographicMap {} {
         my jset commonStrings [::CommonStrings::getInstance]
@@ -77,11 +78,12 @@ oo::define ::SimpleGeographicMap {
     
 
     method getCellTypeAt {cellPosition} {
+        my variable tiledLayer
         set i_column [$cellPosition getColumn]
         set i_row [$cellPosition getRow]
-        set cellTypeId [[my jget tiledLayer] getCell $i_column $i_row]
+        set cellTypeId [$tiledLayer getCell $i_column $i_row]
         if {[expr {$cellTypeId < 0}]} {
-            set cellTypeId [[my jget tiledLayer] getAnimatedTile $cellTypeId]
+            set cellTypeId [$tiledLayer getAnimatedTile $cellTypeId]
         }
         return [[my jget geographicMapCellTypeFactory] get [[my jget cellTypeIdToGeographicMapCellType] get $cellTypeId]]
     }

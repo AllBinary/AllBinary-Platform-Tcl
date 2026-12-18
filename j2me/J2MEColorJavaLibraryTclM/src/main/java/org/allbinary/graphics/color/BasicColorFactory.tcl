@@ -23,35 +23,36 @@ oo::class create ::BasicColorFactory {
 
 oo::define ::BasicColorFactory {
     method initDefaults_BasicColorFactory {} {
-        my jset NULL_COLOR {}
-        my jset TAN {}
-        my jset SKIN_PINK {}
-        my jset RED {}
-        my jset LIGHT_RED {}
-        my jset DARK_GREEN {}
-        my jset GREEN {}
-        my jset LIGHT_GREEN {}
-        my jset PURPLE {}
-        my jset BLUE {}
-        my jset LIGHT_BLUE {}
-        my jset VERY_LIGHT_BLUE {}
-        my jset PUCE {}
-        my jset AQUA {}
-        my jset YELLOW {}
-        my jset PINK {}
-        my jset BLACK {}
-        my jset GREY {}
-        my jset LIGHT_GREY {}
-        my jset DARK_GREY {}
-        my jset ORANGE {}
-        my jset BROWN {}
-        my jset WHITE {}
-        my jset TRANSPARENT_COLOR {}
-        my jset TRANSPARENT_GREY {}
-        my jset TRANSPARENT_BLACK {}
-        my jset TRANSPARENT_RED {}
-        my jset CLEAR_COLOR {}
-        my jset BORDER_COLOR {}
+        my variable NULL_COLOR TAN SKIN_PINK RED LIGHT_RED DARK_GREEN GREEN LIGHT_GREEN PURPLE BLUE LIGHT_BLUE VERY_LIGHT_BLUE PUCE AQUA YELLOW PINK BLACK GREY LIGHT_GREY DARK_GREY ORANGE BROWN WHITE TRANSPARENT_COLOR TRANSPARENT_GREY TRANSPARENT_BLACK TRANSPARENT_RED CLEAR_COLOR BORDER_COLOR
+        set NULL_COLOR {}
+        set TAN {}
+        set SKIN_PINK {}
+        set RED {}
+        set LIGHT_RED {}
+        set DARK_GREEN {}
+        set GREEN {}
+        set LIGHT_GREEN {}
+        set PURPLE {}
+        set BLUE {}
+        set LIGHT_BLUE {}
+        set VERY_LIGHT_BLUE {}
+        set PUCE {}
+        set AQUA {}
+        set YELLOW {}
+        set PINK {}
+        set BLACK {}
+        set GREY {}
+        set LIGHT_GREY {}
+        set DARK_GREY {}
+        set ORANGE {}
+        set BROWN {}
+        set WHITE {}
+        set TRANSPARENT_COLOR {}
+        set TRANSPARENT_GREY {}
+        set TRANSPARENT_BLACK {}
+        set TRANSPARENT_RED {}
+        set CLEAR_COLOR {}
+        set BORDER_COLOR {}
     }
     method initFields_BasicColorFactory {} {
         my jset NULL_COLOR [my createInstanceARGB 255 255 255 255 "null color"]
@@ -77,10 +78,10 @@ oo::define ::BasicColorFactory {
         my jset ORANGE [my createInstance 0xe07718]
         my jset BROWN [my createInstance 0x956B00]
         my jset WHITE [my createInstance 0xFFFFFF]
-        my jset TRANSPARENT_COLOR [my createInstanceAN 0x00000000 0x000000 [[::StringUtil::getInstance] jget EMPTY_STRING]]
-        my jset TRANSPARENT_GREY [my createInstanceAN 0x52000000 0xECECEC [[::StringUtil::getInstance] jget EMPTY_STRING]]
-        my jset TRANSPARENT_BLACK [my createInstanceAN 0x52000000 0x000000 [[::StringUtil::getInstance] jget EMPTY_STRING]]
-        my jset TRANSPARENT_RED [my createInstanceAN 0x52000000 0xFF0000 [[::StringUtil::getInstance] jget EMPTY_STRING]]
+        my jset TRANSPARENT_COLOR [my createInstanceAN [jint 0x00000000] 0x000000 [[::StringUtil::getInstance] jget EMPTY_STRING]]
+        my jset TRANSPARENT_GREY [my createInstanceAN [jint 0x52000000] 0xECECEC [[::StringUtil::getInstance] jget EMPTY_STRING]]
+        my jset TRANSPARENT_BLACK [my createInstanceAN [jint 0x52000000] 0x000000 [[::StringUtil::getInstance] jget EMPTY_STRING]]
+        my jset TRANSPARENT_RED [my createInstanceAN [jint 0x52000000] 0xFF0000 [[::StringUtil::getInstance] jget EMPTY_STRING]]
         my jset CLEAR_COLOR [my jget BLACK]
         my jset BORDER_COLOR [my jget WHITE]
         return
@@ -110,8 +111,8 @@ oo::define ::BasicColorFactory {
     
 
     method createInstanceARGB {alphaValue r g b name} {
-        set ALPHA_MASK 0xFF000000
-        return [::BasicColor new $alphaValue [jint [expr {[jint [expr {[jint [expr {[expr {[jint [expr {$alphaValue << 24}]] & $ALPHA_MASK}] + [expr {[jint [expr {$r << 16}]] & 0x00FF0000}]}]] + [expr {[jint [expr {$g << 8}]] & 0x0000FF00}]}]] + [expr {$b & 0x000000FF}]}]] [[::StringUtil::getInstance] jget EMPTY_STRING]]
+        set ALPHA_MASK [jint 0xFF000000]
+        return [::BasicColor new $alphaValue [jint [expr {[jint [expr {[jint [expr {[expr {[jint [expr {$alphaValue << 24}]] & $ALPHA_MASK}] + [expr {[jint [expr {$r << 16}]] & [jint 0x00FF0000]}]}]] + [expr {[jint [expr {$g << 8}]] & [jint 0x0000FF00]}]}]] + [expr {$b & [jint 0x000000FF]}]}]] [[::StringUtil::getInstance] jget EMPTY_STRING]]
     }
 }
 jregisterclass {org.allbinary.graphics.color.BasicColorFactory} ::BasicColorFactory

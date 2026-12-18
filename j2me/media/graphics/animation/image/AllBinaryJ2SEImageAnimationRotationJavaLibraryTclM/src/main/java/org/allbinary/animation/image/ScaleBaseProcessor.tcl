@@ -11,36 +11,55 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.animation.image
 
-package org::allbinary::animation::image::ScaleBaseProcessor;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::animation::image::ScaleBaseProcessor'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::ScaleBaseProcessor]} {
+    oo::define ::ScaleBaseProcessor superclass ::JObject
+} else {
+oo::class create ::ScaleBaseProcessor {
+    superclass ::JObject
+}
 }
 
+oo::define ::ScaleBaseProcessor {
+    method initDefaults_ScaleBaseProcessor {} {
+    }
+    method initFields_ScaleBaseProcessor {} {
+        return
+    }
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::animation::image::ScaleBaseProcessor::instance;
+    constructor {} {
+        next
+    }
+    
+    
+
+    method update {originalImage originalImageArray imageToShowArray index scaleX scaleY maxScaleX maxScaleY} {
+    }
+}
+jregisterclass {org.allbinary.animation.image.ScaleBaseProcessor} ::ScaleBaseProcessor
+
+namespace eval ::ScaleBaseProcessor {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::ScaleBaseProcessor new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::ScaleBaseProcessor::staticGet_instance]
+    }
 }
 
-
-sub update {
-    my ($self, $originalImage, $originalImageArray, $imageToShowArray, $index, $scaleX, $scaleY, $maxScaleX, $maxScaleY) = @_;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Image ();
-
-1;
 

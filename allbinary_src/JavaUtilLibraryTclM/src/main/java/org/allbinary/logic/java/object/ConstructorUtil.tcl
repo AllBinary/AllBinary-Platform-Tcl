@@ -11,60 +11,60 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.java.anyType
 
-package org::allbinary::logic::java::anyType::ConstructorUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::ConstructorUtil]} {
+    oo::define ::ConstructorUtil superclass ::JObject
+} else {
+oo::class create ::ConstructorUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::ConstructorUtil {
+    method initDefaults_ConstructorUtil {} {
+    }
+    method initFields_ConstructorUtil {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+    
+}
+jregisterclass {org.allbinary.logic.java.anyType.ConstructorUtil} ::ConstructorUtil
 
-sub viewAll {
-    my ($class, $myClass, $lineBreak) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        my $constructor = $myClass->getConstructors();
-        $stringBuffer->append("Constructors: ");
-        $stringBuffer->append($lineBreak);
-        for (my $index = 0; $index < scalar(@{$constructor}); $index++) {
-            $stringBuffer->append('org::allbinary::logic::java::anyType::ConstructorUtil'->view($constructor->[$index], $lineBreak));
+namespace eval ::ConstructorUtil {
+    proc viewAll {myClass lineBreak} {
+        set stringBuffer [::StringMaker new]
+        set constructor [$myClass getConstructors]
+        $stringBuffer append "Constructors: "
+        $stringBuffer append $lineBreak
+        for {set index 0} {[expr {$index < [$constructor length]}]} {jpostincr index 1} {
+            $stringBuffer append [::ConstructorUtil::view [$constructor get $index] $lineBreak]
         }
-        return $stringBuffer->toString();
-}
-
-
-sub view {
-    my ($class, $constructor, $lineBreak) = @_;
-        if (defined($constructor)) {
-            my $commonSeps = 'org::allbinary::string::CommonSeps'->getInstance();
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $stringBuffer->append($constructor->getName());
-            my $classes = $constructor->getParameterTypes();
-            for (my $index = 0; $index < scalar(@{$classes}); $index++) {
-                $stringBuffer->append($commonSeps->{SPACE});
-                $stringBuffer->append($classes->[$index]->getName());
-                $stringBuffer->append($commonSeps->{COLON});
-                $stringBuffer->appendint($index);
+        return [jstr $stringBuffer]
+    }
+    proc view {constructor lineBreak} {
+        if {[expr {$constructor ne {}}]} {
+            set commonSeps [::CommonSeps::getInstance]
+            set stringBuffer [::StringMaker new]
+            $stringBuffer append [$constructor getName]
+            set classes [$constructor getParameterTypes]
+            for {set index 0} {[expr {$index < [$classes length]}]} {jpostincr index 1} {
+                $stringBuffer append [$commonSeps jget SPACE]
+                $stringBuffer append [[$classes get $index] getName]
+                $stringBuffer append [$commonSeps jget COLON]
+                $stringBuffer appendint $index
             }
-            $stringBuffer->append($lineBreak);
-            return $stringBuffer->toString();
+            $stringBuffer append $lineBreak
+            return [jstr $stringBuffer]
         } else {
-            return "Constructor Null";
+            return "Constructor Null"
         }
+    }
 }
 
-use java::lang::Object ();
-# use java::lang::reflect::Constructor ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonSeps ();
-
-1;
 

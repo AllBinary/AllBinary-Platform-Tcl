@@ -24,7 +24,8 @@ oo::class create ::LockableFormPaintableFactory {
 
 oo::define ::LockableFormPaintableFactory {
     method initDefaults_LockableFormPaintableFactory {} {
-        my jset lockedIndex 0
+        my variable lockedIndex
+        set lockedIndex 0
     }
     method initFields_LockableFormPaintableFactory {} {
         
@@ -34,7 +35,6 @@ oo::define ::LockableFormPaintableFactory {
     constructor {lockedIndex} {
         my initDefaults_LockableFormPaintableFactory
         next
-        my initFields_LockableFormPaintableFactory
         my jset lockedIndex $lockedIndex
     }
     

@@ -11,40 +11,60 @@
 # Created By: Travis Berthelot
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.business.context.configuration
 
-package org::allbinary::business::context::configuration::ContextConfigurationData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::business::context::configuration::ContextConfigurationData'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{NAME} = "CONTEXT_CONFIGURATION_NAME";
-    $self->{UNCRYPTED_EXTENSION} = 'org::allbinary::logic::io::file::CommonDataFileStrings'->getInstance()->{UNCRYPTED_EXTENSION};
-    $self->{ENCRYPTED_EXTENSION} = 'org::allbinary::logic::io::file::CommonDataFileStrings'->getInstance()->{ENCRYPTED_EXTENSION};
+if {[info object isa class ::ContextConfigurationData]} {
+    oo::define ::ContextConfigurationData superclass ::JObject
+} else {
+oo::class create ::ContextConfigurationData {
+    superclass ::JObject
+}
 }
 
+oo::define ::ContextConfigurationData {
+    method initDefaults_ContextConfigurationData {} {
+        my variable NAME UNCRYPTED_EXTENSION ENCRYPTED_EXTENSION
+        set NAME {}
+        set UNCRYPTED_EXTENSION {}
+        set ENCRYPTED_EXTENSION {}
+    }
+    method initFields_ContextConfigurationData {} {
+        my jset NAME "CONTEXT_CONFIGURATION_NAME"
+        my jset UNCRYPTED_EXTENSION [[::CommonDataFileStrings::getInstance] jget UNCRYPTED_EXTENSION]
+        my jset ENCRYPTED_EXTENSION [[::CommonDataFileStrings::getInstance] jget ENCRYPTED_EXTENSION]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_ContextConfigurationData
+        next
+        my initFields_ContextConfigurationData
+    }
+}
+jregisterclass {org.allbinary.business.context.configuration.ContextConfigurationData} ::ContextConfigurationData
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::business::context::configuration::ContextConfigurationData::instance;
+namespace eval ::ContextConfigurationData {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::ContextConfigurationData new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::ContextConfigurationData::staticGet_instance]
+    }
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::logic::io::file::CommonDataFileStrings ();
-
-1;
 

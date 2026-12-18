@@ -23,9 +23,10 @@ oo::class create ::GPoint {
 
 oo::define ::GPoint {
     method initDefaults_GPoint {} {
-        my jset x 0
-        my jset y 0
-        my jset z 0
+        my variable x y z
+        set x 0
+        set y 0
+        set z 0
     }
     method initFields_GPoint {} {
         
@@ -38,7 +39,6 @@ oo::define ::GPoint {
     constructor {x y z} {
         my initDefaults_GPoint
         next
-        my initFields_GPoint
         my jset x $x
         my jset y $y
         my jset z $z

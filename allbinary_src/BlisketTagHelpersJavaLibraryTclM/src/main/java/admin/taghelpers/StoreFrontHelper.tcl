@@ -11,64 +11,60 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.taghelpers
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TagHelper}
 
-package admin::taghelpers::StoreFrontHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'admin::taghelpers::TagHelper';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{storeFrontInterface} = undef;
-    $self->{currentLocation} = undef;
-    $self->{currentHomeLocation} = undef;
+if {[info object isa class ::StoreFrontHelper]} {
+    oo::define ::StoreFrontHelper superclass ::TagHelper
+} else {
+oo::class create ::StoreFrontHelper {
+    superclass ::TagHelper
+}
 }
 
-
-sub new {
-    my ($class, $hashMap, $pageContext) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        my $storeName = $hashMap->get('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME});
-        if (defined($storeName)) {
-            $self->{storeFrontInterface} = 'org::allbinary::business::context::modules::storefront::StoreFrontFactory'->getInstance($storeName);
-            $self->{currentLocation} = 'org::allbinary::logic::string::regex::replace::Replace'->new('org::allbinary::string::CommonSeps'->getInstance()->{SPACE}, "%20")->all($self->{storeFrontInterface}->getCurrentHostName() + $self->{storeFrontInterface}->getCurrentHostNamePath());
-            $self->{currentHomeLocation} = 'org::allbinary::logic::string::regex::replace::Replace'->new('org::allbinary::string::CommonSeps'->getInstance()->{SPACE}, "%20")->all($self->{storeFrontInterface}->getCurrentHomeHostName() + $self->{storeFrontInterface}->getCurrentHomeHostNamePath());
+oo::define ::StoreFrontHelper {
+    method initDefaults_StoreFrontHelper {} {
+        my variable storeFrontInterface currentLocation currentHomeLocation
+        set storeFrontInterface {}
+        set currentLocation {}
+        set currentHomeLocation {}
+    }
+    method initFields_StoreFrontHelper {} {
+        
+        
+        
+        return
+    }
+    
+    constructor {hashMap pageContext} {
+        my initDefaults_StoreFrontHelper
+        next
+        set storeName [$hashMap get [[::StoreFrontData::getInstance] jget NAME]]
+        if {[expr {$storeName ne {}}]} {
+            my jset storeFrontInterface [::StoreFrontFactory::getInstance $storeName]
+            my jset currentLocation [[::Replace new [[::CommonSeps::getInstance] jget SPACE] "%20"] all [string cat [[my jget storeFrontInterface] getCurrentHostName] [[my jget storeFrontInterface] getCurrentHostNamePath]]]
+            my jset currentHomeLocation [[::Replace new [[::CommonSeps::getInstance] jget SPACE] "%20"] all [string cat [[my jget storeFrontInterface] getCurrentHomeHostName] [[my jget storeFrontInterface] getCurrentHomeHostNamePath]]]
         } else {
-            my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
-            $self->{storeFrontInterface} = 'org::allbinary::business::context::modules::storefront::StoreFront'->new();
-            $self->{currentLocation} = $stringUtil->{EMPTY_STRING};
-            $self->{currentHomeLocation} = $stringUtil->{EMPTY_STRING};
+            set stringUtil [::StringUtil::getInstance]
+            my jset storeFrontInterface [::StoreFront new]
+            my jset currentLocation [$stringUtil jget EMPTY_STRING]
+            my jset currentHomeLocation [$stringUtil jget EMPTY_STRING]
         }
-    return $self;
+    }
+    
+
+    method getCurrentLocation {} {
+        return [my jget currentLocation]
+    }
+    
+
+    method getCurrentHomeLocation {} {
+        return [my jget currentHomeLocation]
+    }
+}
+jregisterclass {admin.taghelpers.StoreFrontHelper} ::StoreFrontHelper
+
+namespace eval ::StoreFrontHelper {
 }
 
-
-sub getCurrentLocation {
-    my ($self) = @_;
-        return $self->{currentLocation};
-}
-
-
-sub getCurrentHomeLocation {
-    my ($self) = @_;
-        return $self->{currentHomeLocation};
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::business::context::modules::storefront::StoreFront ();
-use org::allbinary::business::context::modules::storefront::StoreFrontData ();
-use org::allbinary::business::context::modules::storefront::StoreFrontFactory ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::string::regex::replace::Replace ();
-use org::allbinary::string::CommonSeps ();
-use admin::taghelpers::TagHelper ();
-
-1;
 

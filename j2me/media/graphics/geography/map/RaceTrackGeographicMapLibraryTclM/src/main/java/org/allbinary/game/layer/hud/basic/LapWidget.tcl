@@ -24,9 +24,10 @@ oo::class create ::LapWidget {
 
 oo::define ::LapWidget {
     method initDefaults_LapWidget {} {
-        my jset LAP_STR {}
-        my jset OF_STR {}
-        my jset string {}
+        my variable LAP_STR OF_STR string
+        set LAP_STR {}
+        set OF_STR {}
+        set string {}
     }
     method initFields_LapWidget {} {
         my jset LAP_STR "Lap "

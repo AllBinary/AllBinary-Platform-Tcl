@@ -24,7 +24,8 @@ oo::class create ::GameFeatureEvent {
 
 oo::define ::GameFeatureEvent {
     method initDefaults_GameFeatureEvent {} {
-        my jset whatChanged {}
+        my variable whatChanged
+        set whatChanged {}
     }
     method initFields_GameFeatureEvent {} {
         
@@ -34,7 +35,6 @@ oo::define ::GameFeatureEvent {
     constructor {anyType whatChanged} {
         my initDefaults_GameFeatureEvent
         next $anyType
-        my initFields_GameFeatureEvent
         my jset whatChanged $whatChanged
     }
     

@@ -11,9 +11,10 @@ oo::class create ::BasicGameInfoFactory {
 
 oo::define ::BasicGameInfoFactory {
     method initDefaults_BasicGameInfoFactory {} {
-        my jset currentReleaseIndex 0
-        my jset currentDestroyIndex 0
-        my jset total 0
+        my variable currentReleaseIndex currentDestroyIndex total
+        set currentReleaseIndex 0
+        set currentDestroyIndex 0
+        set total 0
     }
     method initFields_BasicGameInfoFactory {} {
         
@@ -26,7 +27,6 @@ oo::define ::BasicGameInfoFactory {
     constructor {} {
         my initDefaults_BasicGameInfoFactory
         next
-        my initFields_BasicGameInfoFactory
     }
     
 

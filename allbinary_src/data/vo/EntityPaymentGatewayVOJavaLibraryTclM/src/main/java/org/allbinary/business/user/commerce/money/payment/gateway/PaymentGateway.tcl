@@ -11,742 +11,699 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.money.payment.gateway
 
-package org::allbinary::business::user::commerce::money::payment::gateway::PaymentGateway;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{storeName} = undef;
-    $self->{name} = undef;
-    $self->{enable} = undef;
-    $self->{paymentMethod} = undef;
-    $self->{mode} = undef;
-    $self->{testProtocol} = undef;
-    $self->{testServer} = undef;
-    $self->{testPort} = undef;
-    $self->{testPath} = undef;
-    $self->{serverProtocol} = undef;
-    $self->{server} = undef;
-    $self->{serverPort} = undef;
-    $self->{serverPath} = undef;
-    $self->{timeout} = undef;
-    $self->{userName} = undef;
-    $self->{password} = undef;
-    $self->{proxyProtocol} = undef;
-    $self->{proxyServer} = undef;
-    $self->{proxyPort} = undef;
-    $self->{proxyPath} = undef;
-    $self->{proxyUserName} = undef;
-    $self->{proxyPassword} = undef;
-    $self->{proxyTimeout} = undef;
-    $self->{special1} = undef;
-    $self->{special2} = undef;
-    $self->{special3} = undef;
-    $self->{special4} = undef;
-    $self->{special5} = undef;
-    $self->{special6} = undef;
-    $self->{special7} = undef;
-    $self->{special8} = undef;
-    $self->{special9} = undef;
-    $self->{lastModified} = undef;
-    $self->{timeEntered} = undef;
+if {[info object isa class ::PaymentGateway]} {
+    oo::define ::PaymentGateway superclass ::JObject
+} else {
+oo::class create ::PaymentGateway {
+    superclass ::JObject
+}
 }
 
+oo::define ::PaymentGateway {
+    method initDefaults_PaymentGateway {} {
+        my variable storeName name enable paymentMethod mode testProtocol testServer testPort testPath serverProtocol server serverPort serverPath timeout userName password proxyProtocol proxyServer proxyPort proxyPath proxyUserName proxyPassword proxyTimeout special1 special2 special3 special4 special5 special6 special7 special8 special9 lastModified timeEntered
+        set storeName {}
+        set name {}
+        set enable {}
+        set paymentMethod {}
+        set mode {}
+        set testProtocol {}
+        set testServer {}
+        set testPort {}
+        set testPath {}
+        set serverProtocol {}
+        set server {}
+        set serverPort {}
+        set serverPath {}
+        set timeout {}
+        set userName {}
+        set password {}
+        set proxyProtocol {}
+        set proxyServer {}
+        set proxyPort {}
+        set proxyPath {}
+        set proxyUserName {}
+        set proxyPassword {}
+        set proxyTimeout {}
+        set special1 {}
+        set special2 {}
+        set special3 {}
+        set special4 {}
+        set special5 {}
+        set special6 {}
+        set special7 {}
+        set special8 {}
+        set special9 {}
+        set lastModified {}
+        set timeEntered {}
+    }
+    method initFields_PaymentGateway {} {
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {hashMap} {
+        my initDefaults_PaymentGateway
+        next
+        my getFormData $hashMap
+    }
+    
 
-sub new {
-    my ($class, $hashMap) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->getFormData($hashMap);
-    return $self;
-}
-
-
-sub getFormData {
-    my ($self, $hashMap) = @_;
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
-        my $empty = $stringUtil->{EMPTY_STRING};
-        $self->{storeName} = $hashMap->get('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}->toString());
-        $self->{name} = $hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::NAME->toString());
-        $self->{enable} = $stringUtil->getNonNull($hashMap->get('org::allbinary::business::entry::EntryData'->getInstance()->{ENABLE}->toString()));
-        $self->{paymentMethod} = $stringUtil->getNonNull($hashMap->get($org::allbinary::business::user::commerce::money::payment::PaymentData::METHOD->toString()));
-        $self->{mode} = $stringUtil->getNonNull($hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::MODE->toString()));
-        $self->{testProtocol} = $stringUtil->getNonNull($hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::TESTPROTOCOL->toString()));
-        $self->{testServer} = $stringUtil->getNonNull($hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::TESTSERVER->toString()));
-        $self->{testPort} = $stringUtil->getNonNull($hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::TESTPORT->toString()));
-        $self->{testPath} = $hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::TESTPATH->toString());
-        if (!defined($self->{testPath})) {
-            $self->{testPath} = $empty;
+    method getFormData {hashMap} {
+        my variable testPath serverProtocol server serverPort serverPath timeout userName password proxyProtocol proxyServer proxyPort proxyPath proxyUserName proxyPassword proxyTimeout special1 special2 special3 special4 special5 special6 special7 special8 special9 lastModified timeEntered
+        set stringUtil [::StringUtil::getInstance]
+        set empty [$stringUtil jget EMPTY_STRING]
+        my jset storeName [$hashMap get [jstr [[::StoreFrontData::getInstance] jget NAME]]]
+        my jset name [$hashMap get [jstr [::PaymentGatewayData::staticGet_NAME]]]
+        my jset enable [$stringUtil getNonNull [$hashMap get [jstr [[::EntryData::getInstance] jget ENABLE]]]]
+        my jset paymentMethod [$stringUtil getNonNull [$hashMap get [jstr [::PaymentData::staticGet_METHOD]]]]
+        my jset mode [$stringUtil getNonNull [$hashMap get [jstr [::PaymentGatewayData::staticGet_MODE]]]]
+        my jset testProtocol [$stringUtil getNonNull [$hashMap get [jstr [::PaymentGatewayData::staticGet_TESTPROTOCOL]]]]
+        my jset testServer [$stringUtil getNonNull [$hashMap get [jstr [::PaymentGatewayData::staticGet_TESTSERVER]]]]
+        my jset testPort [$stringUtil getNonNull [$hashMap get [jstr [::PaymentGatewayData::staticGet_TESTPORT]]]]
+        my jset testPath [$hashMap get [jstr [::PaymentGatewayData::staticGet_TESTPATH]]]
+        if {[expr {$testPath eq {}}]} {
+            my jset testPath $empty
         }
-        $self->{serverProtocol} = $hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SERVERPROTOCOL->toString());
-        if (!defined($self->{serverProtocol})) {
-            $self->{serverProtocol} = $empty;
+        my jset serverProtocol [$hashMap get [jstr [::PaymentGatewayData::staticGet_SERVERPROTOCOL]]]
+        if {[expr {$serverProtocol eq {}}]} {
+            my jset serverProtocol $empty
         }
-        $self->{server} = $hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SERVER->toString());
-        if (!defined($self->{server})) {
-            $self->{server} = $empty;
+        my jset server [$hashMap get [jstr [::PaymentGatewayData::staticGet_SERVER]]]
+        if {[expr {$server eq {}}]} {
+            my jset server $empty
         }
-        $self->{serverPort} = $hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SERVERPORT->toString());
-        if (!defined($self->{serverPort})) {
-            $self->{serverPort} = $empty;
+        my jset serverPort [$hashMap get [jstr [::PaymentGatewayData::staticGet_SERVERPORT]]]
+        if {[expr {$serverPort eq {}}]} {
+            my jset serverPort $empty
         }
-        $self->{serverPath} = $hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SERVERPATH->toString());
-        if (!defined($self->{serverPath})) {
-            $self->{serverPath} = $empty;
+        my jset serverPath [$hashMap get [jstr [::PaymentGatewayData::staticGet_SERVERPATH]]]
+        if {[expr {$serverPath eq {}}]} {
+            my jset serverPath $empty
         }
-        $self->{userName} = $hashMap->get($org::allbinary::business::user::UserData::USERNAME->toString());
-        if (!defined($self->{userName})) {
-            $self->{userName} = $empty;
+        my jset userName [$hashMap get [jstr [::UserData::staticGet_USERNAME]]]
+        if {[expr {$userName eq {}}]} {
+            my jset userName $empty
         }
-        $self->{password} = $hashMap->get($org::allbinary::business::user::UserData::PASSWORD->toString());
-        if (!defined($self->{password})) {
-            $self->{password} = $empty;
+        my jset password [$hashMap get [jstr [::UserData::staticGet_PASSWORD]]]
+        if {[expr {$password eq {}}]} {
+            my jset password $empty
         }
-        $self->{timeout} = $hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::TIMEOUT->toString());
-        if (!defined($self->{timeout})) {
-            $self->{timeout} = $empty;
+        my jset timeout [$hashMap get [jstr [::PaymentGatewayData::staticGet_TIMEOUT]]]
+        if {[expr {$timeout eq {}}]} {
+            my jset timeout $empty
         }
-        $self->{proxyProtocol} = $hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PROXYPROTOCOL->toString());
-        if (!defined($self->{proxyProtocol})) {
-            $self->{proxyProtocol} = $empty;
+        my jset proxyProtocol [$hashMap get [jstr [::PaymentGatewayData::staticGet_PROXYPROTOCOL]]]
+        if {[expr {$proxyProtocol eq {}}]} {
+            my jset proxyProtocol $empty
         }
-        $self->{proxyServer} = $hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PROXYSERVER->toString());
-        if (!defined($self->{proxyServer})) {
-            $self->{proxyServer} = $empty;
+        my jset proxyServer [$hashMap get [jstr [::PaymentGatewayData::staticGet_PROXYSERVER]]]
+        if {[expr {$proxyServer eq {}}]} {
+            my jset proxyServer $empty
         }
-        $self->{proxyPort} = $hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PROXYPORT->toString());
-        if (!defined($self->{proxyPort})) {
-            $self->{proxyPort} = $empty;
+        my jset proxyPort [$hashMap get [jstr [::PaymentGatewayData::staticGet_PROXYPORT]]]
+        if {[expr {$proxyPort eq {}}]} {
+            my jset proxyPort $empty
         }
-        $self->{proxyPath} = $hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PROXYPATH->toString());
-        if (!defined($self->{proxyPath})) {
-            $self->{proxyPath} = $empty;
+        my jset proxyPath [$hashMap get [jstr [::PaymentGatewayData::staticGet_PROXYPATH]]]
+        if {[expr {$proxyPath eq {}}]} {
+            my jset proxyPath $empty
         }
-        $self->{proxyUserName} = $hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PROXYUSERNAME->toString());
-        if (!defined($self->{proxyUserName})) {
-            $self->{proxyUserName} = $empty;
+        my jset proxyUserName [$hashMap get [jstr [::PaymentGatewayData::staticGet_PROXYUSERNAME]]]
+        if {[expr {$proxyUserName eq {}}]} {
+            my jset proxyUserName $empty
         }
-        $self->{proxyPassword} = $hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PROXYPASSWORD->toString());
-        if (!defined($self->{proxyPassword})) {
-            $self->{proxyPassword} = $empty;
+        my jset proxyPassword [$hashMap get [jstr [::PaymentGatewayData::staticGet_PROXYPASSWORD]]]
+        if {[expr {$proxyPassword eq {}}]} {
+            my jset proxyPassword $empty
         }
-        $self->{proxyTimeout} = $hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PROXYTIMEOUT->toString());
-        if (!defined($self->{proxyTimeout})) {
-            $self->{proxyTimeout} = $empty;
+        my jset proxyTimeout [$hashMap get [jstr [::PaymentGatewayData::staticGet_PROXYTIMEOUT]]]
+        if {[expr {$proxyTimeout eq {}}]} {
+            my jset proxyTimeout $empty
         }
-        $self->{special1} = $hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL1->toString());
-        if (!defined($self->{special1})) {
-            $self->{special1} = $empty;
+        my jset special1 [$hashMap get [jstr [::PaymentGatewayData::staticGet_SPECIAL1]]]
+        if {[expr {$special1 eq {}}]} {
+            my jset special1 $empty
         }
-        $self->{special2} = $hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL2->toString());
-        if (!defined($self->{special2})) {
-            $self->{special2} = $empty;
+        my jset special2 [$hashMap get [jstr [::PaymentGatewayData::staticGet_SPECIAL2]]]
+        if {[expr {$special2 eq {}}]} {
+            my jset special2 $empty
         }
-        $self->{special3} = $hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL3->toString());
-        if (!defined($self->{special3})) {
-            $self->{special3} = $empty;
+        my jset special3 [$hashMap get [jstr [::PaymentGatewayData::staticGet_SPECIAL3]]]
+        if {[expr {$special3 eq {}}]} {
+            my jset special3 $empty
         }
-        $self->{special4} = $hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL4->toString());
-        if (!defined($self->{special4})) {
-            $self->{special4} = $empty;
+        my jset special4 [$hashMap get [jstr [::PaymentGatewayData::staticGet_SPECIAL4]]]
+        if {[expr {$special4 eq {}}]} {
+            my jset special4 $empty
         }
-        $self->{special5} = $hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL5->toString());
-        if (!defined($self->{special5})) {
-            $self->{special5} = $empty;
+        my jset special5 [$hashMap get [jstr [::PaymentGatewayData::staticGet_SPECIAL5]]]
+        if {[expr {$special5 eq {}}]} {
+            my jset special5 $empty
         }
-        $self->{special6} = $hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL6->toString());
-        if (!defined($self->{special6})) {
-            $self->{special6} = $empty;
+        my jset special6 [$hashMap get [jstr [::PaymentGatewayData::staticGet_SPECIAL6]]]
+        if {[expr {$special6 eq {}}]} {
+            my jset special6 $empty
         }
-        $self->{special7} = $hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL7->toString());
-        if (!defined($self->{special7})) {
-            $self->{special7} = $empty;
+        my jset special7 [$hashMap get [jstr [::PaymentGatewayData::staticGet_SPECIAL7]]]
+        if {[expr {$special7 eq {}}]} {
+            my jset special7 $empty
         }
-        $self->{special8} = $hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL8->toString());
-        if (!defined($self->{special8})) {
-            $self->{special8} = $empty;
+        my jset special8 [$hashMap get [jstr [::PaymentGatewayData::staticGet_SPECIAL8]]]
+        if {[expr {$special8 eq {}}]} {
+            my jset special8 $empty
         }
-        $self->{special9} = $hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL9->toString());
-        if (!defined($self->{special9})) {
-            $self->{special9} = $empty;
+        my jset special9 [$hashMap get [jstr [::PaymentGatewayData::staticGet_SPECIAL9]]]
+        if {[expr {$special9 eq {}}]} {
+            my jset special9 $empty
         }
-        $self->{lastModified} = $hashMap->get('org::allbinary::business::entry::EntryData'->getInstance()->{LASTMODIFIED}->toString());
-        if (!defined($self->{lastModified})) {
-            $self->{lastModified} = $empty;
+        my jset lastModified [$hashMap get [jstr [[::EntryData::getInstance] jget LASTMODIFIED]]]
+        if {[expr {$lastModified eq {}}]} {
+            my jset lastModified $empty
         }
-        $self->{timeEntered} = $hashMap->get('org::allbinary::business::entry::EntryData'->getInstance()->{TIMECREATED}->toString());
-        if (!defined($self->{timeEntered})) {
-            $self->{timeEntered} = $empty;
+        my jset timeEntered [$hashMap get [jstr [[::EntryData::getInstance] jget TIMECREATED]]]
+        if {[expr {$timeEntered eq {}}]} {
+            my jset timeEntered $empty
         }
-}
-
-
-sub getStoreName {
-    my ($self) = @_;
-        return $self->{storeName};
-}
-
-
-sub getName {
-    my ($self) = @_;
-        return $self->{name};
-}
-
-
-sub getEnable {
-    my ($self) = @_;
-        return $self->{enable};
-}
-
-
-sub getPaymentMethod {
-    my ($self) = @_;
-        return $self->{paymentMethod};
-}
-
-
-sub getMode {
-    my ($self) = @_;
-        return $self->{mode};
-}
-
-
-sub getTestProtocol {
-    my ($self) = @_;
-        return $self->{testProtocol};
-}
-
-
-sub getTestServer {
-    my ($self) = @_;
-        return $self->{testServer};
-}
-
-
-sub getTestPort {
-    my ($self) = @_;
-        return $self->{testPort};
-}
-
-
-sub getTestPath {
-    my ($self) = @_;
-        return $self->{testPath};
-}
-
-
-sub getServerProtocol {
-    my ($self) = @_;
-        return $self->{serverProtocol};
-}
-
-
-sub getServer {
-    my ($self) = @_;
-        return $self->{server};
-}
-
-
-sub getServerPort {
-    my ($self) = @_;
-        return $self->{serverPort};
-}
-
-
-sub getServerPath {
-    my ($self) = @_;
-        return $self->{serverPath};
-}
-
-
-sub getUserName {
-    my ($self) = @_;
-        return $self->{userName};
-}
-
-
-sub getPassword {
-    my ($self) = @_;
-        return $self->{password};
-}
-
-
-sub getProxyProtocol {
-    my ($self) = @_;
-        return $self->{proxyProtocol};
-}
-
-
-sub getProxyServer {
-    my ($self) = @_;
-        return $self->{proxyServer};
-}
-
-
-sub getProxyPath {
-    my ($self) = @_;
-        return $self->{proxyPath};
-}
-
-
-sub getProxyPort {
-    my ($self) = @_;
-        return $self->{proxyPort};
-}
-
-
-sub getProxyUserName {
-    my ($self) = @_;
-        return $self->{proxyUserName};
-}
-
-
-sub getProxyPassword {
-    my ($self) = @_;
-        return $self->{proxyPassword};
-}
-
-
-sub getTimeout {
-    my ($self) = @_;
-        return $self->{timeout};
-}
-
-
-sub getProxyTimeout {
-    my ($self) = @_;
-        return $self->{proxyTimeout};
-}
-
-
-sub getSpecial1 {
-    my ($self) = @_;
-        return $self->{special1};
-}
-
-
-sub getSpecial2 {
-    my ($self) = @_;
-        return $self->{special2};
-}
-
-
-sub getSpecial3 {
-    my ($self) = @_;
-        return $self->{special3};
-}
-
-
-sub getSpecial4 {
-    my ($self) = @_;
-        return $self->{special4};
-}
-
-
-sub getSpecial5 {
-    my ($self) = @_;
-        return $self->{special5};
-}
-
-
-sub getSpecial6 {
-    my ($self) = @_;
-        return $self->{special6};
-}
-
-
-sub getSpecial7 {
-    my ($self) = @_;
-        return $self->{special7};
-}
-
-
-sub getSpecial8 {
-    my ($self) = @_;
-        return $self->{special8};
-}
-
-
-sub getSpecial9 {
-    my ($self) = @_;
-        return $self->{special9};
-}
-
-
-sub getLastModified {
-    my ($self) = @_;
-        return $self->{lastModified};
-}
-
-
-sub getTimeEntered {
-    my ($self) = @_;
-        return $self->{timeEntered};
-}
-
-
-sub setEnable {
-    my ($self, $value) = @_;
-        $self->{enable} = $value;
-}
-
-
-sub setStoreName {
-    my ($self, $value) = @_;
-        $self->{storeName} = $value;
-}
-
-
-sub setName {
-    my ($self, $value) = @_;
-        $self->{name} = $value;
-}
-
-
-sub setPaymentMethod {
-    my ($self, $value) = @_;
-        $self->{paymentMethod} = $value;
-}
-
-
-sub setMode {
-    my ($self, $value) = @_;
-        $self->{mode} = $value;
-}
-
-
-sub setTestProtocol {
-    my ($self, $value) = @_;
-        $self->{testProtocol} = $value;
-}
-
-
-sub setTestServer {
-    my ($self, $value) = @_;
-        $self->{testServer} = $value;
-}
-
-
-sub setTestPort {
-    my ($self, $value) = @_;
-        $self->{testPort} = $value;
-}
-
-
-sub setTestPath {
-    my ($self, $value) = @_;
-        $self->{testPath} = $value;
-}
-
-
-sub setServerProtocol {
-    my ($self, $value) = @_;
-        $self->{serverProtocol} = $value;
-}
-
-
-sub setServer {
-    my ($self, $value) = @_;
-        $self->{server} = $value;
-}
-
-
-sub setServerPort {
-    my ($self, $value) = @_;
-        $self->{serverPort} = $value;
-}
-
-
-sub setServerPath {
-    my ($self, $value) = @_;
-        $self->{serverPath} = $value;
-}
-
-
-sub setTimeout {
-    my ($self, $value) = @_;
-        $self->{timeout} = $value;
-}
-
-
-sub setUserName {
-    my ($self, $value) = @_;
-        $self->{userName} = $value;
-}
-
-
-sub setPassword {
-    my ($self, $value) = @_;
-        $self->{password} = $value;
-}
-
-
-sub setProxyProtocol {
-    my ($self, $value) = @_;
-        $self->{proxyProtocol} = $value;
-}
-
-
-sub setProxyServer {
-    my ($self, $value) = @_;
-        $self->{proxyServer} = $value;
-}
-
-
-sub setProxyPort {
-    my ($self, $value) = @_;
-        $self->{proxyPort} = $value;
-}
-
-
-sub setProxyPath {
-    my ($self, $value) = @_;
-        $self->{proxyPath} = $value;
-}
-
-
-sub setProxyUserName {
-    my ($self, $value) = @_;
-        $self->{proxyUserName} = $value;
-}
-
-
-sub setProxyPassword {
-    my ($self, $value) = @_;
-        $self->{proxyPassword} = $value;
-}
-
-
-sub setProxyTimeout {
-    my ($self, $value) = @_;
-        $self->{proxyTimeout} = $value;
-}
-
-
-sub setSpecial1 {
-    my ($self, $value) = @_;
-        $self->{special1} = $value;
-}
-
-
-sub setSpecial2 {
-    my ($self, $value) = @_;
-        $self->{special2} = $value;
-}
-
-
-sub setSpecial3 {
-    my ($self, $value) = @_;
-        $self->{special3} = $value;
-}
-
-
-sub setSpecial4 {
-    my ($self, $value) = @_;
-        $self->{special4} = $value;
-}
-
-
-sub setSpecial5 {
-    my ($self, $value) = @_;
-        $self->{special5} = $value;
-}
-
-
-sub setSpecial6 {
-    my ($self, $value) = @_;
-        $self->{special6} = $value;
-}
-
-
-sub setSpecial7 {
-    my ($self, $value) = @_;
-        $self->{special7} = $value;
-}
-
-
-sub setSpecial8 {
-    my ($self, $value) = @_;
-        $self->{special8} = $value;
-}
-
-
-sub setSpecial9 {
-    my ($self, $value) = @_;
-        $self->{special9} = $value;
-}
-
-
-sub setLastModified {
-    my ($self, $value) = @_;
-        $self->{lastModified} = $value;
-}
-
-
-sub setTimeEntered {
-    my ($self, $value) = @_;
-        $self->{timeEntered} = $value;
-}
-
-
-# throws Exception
-sub toHashMap {
-    my ($self) = @_;
-        return $self->toHashMap(1);
-}
-
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub toHashMap {
-    my ($self, $isEncrypted) = @_;
-        my $paymentGatewayHashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $paymentGatewayHashMap->put('org::allbinary::business::entry::EntryData'->getInstance()->{ENABLE}, $self->{enable});
-        $paymentGatewayHashMap->put('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}->toString(), $self->{storeName});
-        $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::NAME->toString(), $self->getName());
-        $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::PaymentData::METHOD->toString(), $self->{paymentMethod});
-        $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::MODE->toString(), $self->{mode});
-        $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::TESTPROTOCOL->toString(), $self->{testProtocol});
-        $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::TESTSERVER->toString(), $self->{testServer});
-        $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::TESTPORT->toString(), $self->{testPort});
-        $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::TESTPATH->toString(), $self->{testPath});
-        $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SERVERPROTOCOL->toString(), $self->{serverProtocol});
-        $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SERVER->toString(), $self->{server});
-        $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SERVERPORT->toString(), $self->{serverPort});
-        $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SERVERPATH->toString(), $self->{serverPath});
-        if ($isEncrypted) {
-            my $superCrypt = 'org::allbinary::logic::control::crypt::SuperCrypt'->new($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::CRYPTNUM);
-            $paymentGatewayHashMap->put($org::allbinary::business::user::UserData::USERNAME->toString(), $superCrypt->encrypt($self->{userName}));
-            $paymentGatewayHashMap->put($org::allbinary::business::user::UserData::PASSWORD->toString(), $superCrypt->encrypt($self->{password}));
+    }
+    
+
+    method getStoreName {} {
+        return [my jget storeName]
+    }
+    
+
+    method getName {} {
+        return [my jget name]
+    }
+    
+
+    method getEnable {} {
+        return [my jget enable]
+    }
+    
+
+    method getPaymentMethod {} {
+        return [my jget paymentMethod]
+    }
+    
+
+    method getMode {} {
+        return [my jget mode]
+    }
+    
+
+    method getTestProtocol {} {
+        return [my jget testProtocol]
+    }
+    
+
+    method getTestServer {} {
+        return [my jget testServer]
+    }
+    
+
+    method getTestPort {} {
+        return [my jget testPort]
+    }
+    
+
+    method getTestPath {} {
+        return [my jget testPath]
+    }
+    
+
+    method getServerProtocol {} {
+        return [my jget serverProtocol]
+    }
+    
+
+    method getServer {} {
+        return [my jget server]
+    }
+    
+
+    method getServerPort {} {
+        return [my jget serverPort]
+    }
+    
+
+    method getServerPath {} {
+        return [my jget serverPath]
+    }
+    
+
+    method getUserName {} {
+        return [my jget userName]
+    }
+    
+
+    method getPassword {} {
+        return [my jget password]
+    }
+    
+
+    method getProxyProtocol {} {
+        return [my jget proxyProtocol]
+    }
+    
+
+    method getProxyServer {} {
+        return [my jget proxyServer]
+    }
+    
+
+    method getProxyPath {} {
+        return [my jget proxyPath]
+    }
+    
+
+    method getProxyPort {} {
+        return [my jget proxyPort]
+    }
+    
+
+    method getProxyUserName {} {
+        return [my jget proxyUserName]
+    }
+    
+
+    method getProxyPassword {} {
+        return [my jget proxyPassword]
+    }
+    
+
+    method getTimeout {} {
+        return [my jget timeout]
+    }
+    
+
+    method getProxyTimeout {} {
+        return [my jget proxyTimeout]
+    }
+    
+
+    method getSpecial1 {} {
+        return [my jget special1]
+    }
+    
+
+    method getSpecial2 {} {
+        return [my jget special2]
+    }
+    
+
+    method getSpecial3 {} {
+        return [my jget special3]
+    }
+    
+
+    method getSpecial4 {} {
+        return [my jget special4]
+    }
+    
+
+    method getSpecial5 {} {
+        return [my jget special5]
+    }
+    
+
+    method getSpecial6 {} {
+        return [my jget special6]
+    }
+    
+
+    method getSpecial7 {} {
+        return [my jget special7]
+    }
+    
+
+    method getSpecial8 {} {
+        return [my jget special8]
+    }
+    
+
+    method getSpecial9 {} {
+        return [my jget special9]
+    }
+    
+
+    method getLastModified {} {
+        return [my jget lastModified]
+    }
+    
+
+    method getTimeEntered {} {
+        return [my jget timeEntered]
+    }
+    
+
+    method setEnable {value} {
+        my jset enable $value
+    }
+    
+
+    method setStoreName {value} {
+        my jset storeName $value
+    }
+    
+
+    method setName {value} {
+        my jset name $value
+    }
+    
+
+    method setPaymentMethod {value} {
+        my jset paymentMethod $value
+    }
+    
+
+    method setMode {value} {
+        my jset mode $value
+    }
+    
+
+    method setTestProtocol {value} {
+        my jset testProtocol $value
+    }
+    
+
+    method setTestServer {value} {
+        my jset testServer $value
+    }
+    
+
+    method setTestPort {value} {
+        my jset testPort $value
+    }
+    
+
+    method setTestPath {value} {
+        my jset testPath $value
+    }
+    
+
+    method setServerProtocol {value} {
+        my jset serverProtocol $value
+    }
+    
+
+    method setServer {value} {
+        my jset server $value
+    }
+    
+
+    method setServerPort {value} {
+        my jset serverPort $value
+    }
+    
+
+    method setServerPath {value} {
+        my jset serverPath $value
+    }
+    
+
+    method setTimeout {value} {
+        my jset timeout $value
+    }
+    
+
+    method setUserName {value} {
+        my jset userName $value
+    }
+    
+
+    method setPassword {value} {
+        my jset password $value
+    }
+    
+
+    method setProxyProtocol {value} {
+        my jset proxyProtocol $value
+    }
+    
+
+    method setProxyServer {value} {
+        my jset proxyServer $value
+    }
+    
+
+    method setProxyPort {value} {
+        my jset proxyPort $value
+    }
+    
+
+    method setProxyPath {value} {
+        my jset proxyPath $value
+    }
+    
+
+    method setProxyUserName {value} {
+        my jset proxyUserName $value
+    }
+    
+
+    method setProxyPassword {value} {
+        my jset proxyPassword $value
+    }
+    
+
+    method setProxyTimeout {value} {
+        my jset proxyTimeout $value
+    }
+    
+
+    method setSpecial1 {value} {
+        my jset special1 $value
+    }
+    
+
+    method setSpecial2 {value} {
+        my jset special2 $value
+    }
+    
+
+    method setSpecial3 {value} {
+        my jset special3 $value
+    }
+    
+
+    method setSpecial4 {value} {
+        my jset special4 $value
+    }
+    
+
+    method setSpecial5 {value} {
+        my jset special5 $value
+    }
+    
+
+    method setSpecial6 {value} {
+        my jset special6 $value
+    }
+    
+
+    method setSpecial7 {value} {
+        my jset special7 $value
+    }
+    
+
+    method setSpecial8 {value} {
+        my jset special8 $value
+    }
+    
+
+    method setSpecial9 {value} {
+        my jset special9 $value
+    }
+    
+
+    method setLastModified {value} {
+        my jset lastModified $value
+    }
+    
+
+    method setTimeEntered {value} {
+        my jset timeEntered $value
+    }
+    
+    method toHashMap {args} {
+        if {[llength $args] == 0} {
+        return [my toHashMap true]
+            return
+        }
+        if {[llength $args] == 1} {
+            lassign $args isEncrypted
+        my variable userName password special1 special2 special3 special4 special5 special6 special7 special8
+        set paymentGatewayHashMap [[::StdUtil::getInstance] createHashMap]
+        $paymentGatewayHashMap put [[::EntryData::getInstance] jget ENABLE] [my jget enable]
+        $paymentGatewayHashMap put [jstr [[::StoreFrontData::getInstance] jget NAME]] [my jget storeName]
+        $paymentGatewayHashMap put [jstr [::PaymentGatewayData::staticGet_NAME]] [my getName]
+        $paymentGatewayHashMap put [jstr [::PaymentData::staticGet_METHOD]] [my jget paymentMethod]
+        $paymentGatewayHashMap put [jstr [::PaymentGatewayData::staticGet_MODE]] [my jget mode]
+        $paymentGatewayHashMap put [jstr [::PaymentGatewayData::staticGet_TESTPROTOCOL]] [my jget testProtocol]
+        $paymentGatewayHashMap put [jstr [::PaymentGatewayData::staticGet_TESTSERVER]] [my jget testServer]
+        $paymentGatewayHashMap put [jstr [::PaymentGatewayData::staticGet_TESTPORT]] [my jget testPort]
+        $paymentGatewayHashMap put [jstr [::PaymentGatewayData::staticGet_TESTPATH]] [my jget testPath]
+        $paymentGatewayHashMap put [jstr [::PaymentGatewayData::staticGet_SERVERPROTOCOL]] [my jget serverProtocol]
+        $paymentGatewayHashMap put [jstr [::PaymentGatewayData::staticGet_SERVER]] [my jget server]
+        $paymentGatewayHashMap put [jstr [::PaymentGatewayData::staticGet_SERVERPORT]] [my jget serverPort]
+        $paymentGatewayHashMap put [jstr [::PaymentGatewayData::staticGet_SERVERPATH]] [my jget serverPath]
+        if {$isEncrypted} {
+            set superCrypt [::SuperCrypt new [::PaymentGatewayData::staticGet_CRYPTNUM]]
+            $paymentGatewayHashMap put [jstr [::UserData::staticGet_USERNAME]] [$superCrypt encrypt $userName]
+            $paymentGatewayHashMap put [jstr [::UserData::staticGet_PASSWORD]] [$superCrypt encrypt $password]
         } else {
-            $paymentGatewayHashMap->put($org::allbinary::business::user::UserData::USERNAME->toString(), $self->{userName});
-            $paymentGatewayHashMap->put($org::allbinary::business::user::UserData::PASSWORD->toString(), $self->{password});
+            $paymentGatewayHashMap put [jstr [::UserData::staticGet_USERNAME]] $userName
+            $paymentGatewayHashMap put [jstr [::UserData::staticGet_PASSWORD]] $password
         }
-        $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::TIMEOUT->toString(), $self->{timeout});
-        $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PROXYPROTOCOL->toString(), $self->{proxyProtocol});
-        $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PROXYSERVER->toString(), $self->{proxyServer});
-        $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PROXYPORT->toString(), $self->{proxyPort});
-        $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PROXYPATH->toString(), $self->{proxyPath});
-        $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PROXYUSERNAME->toString(), $self->{proxyUserName});
-        $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PROXYPASSWORD->toString(), $self->{proxyPassword});
-        $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PROXYTIMEOUT->toString(), $self->{proxyTimeout});
-        if ($isEncrypted) {
-            my $superCrypt = 'org::allbinary::logic::control::crypt::SuperCrypt'->new($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::CRYPTNUM);
-            $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL1->toString(), $superCrypt->encrypt($self->{special1}));
-            $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL2->toString(), $superCrypt->encrypt($self->{special2}));
-            $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL3->toString(), $superCrypt->encrypt($self->{special3}));
-            $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL4->toString(), $superCrypt->encrypt($self->{special4}));
-            $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL5->toString(), $superCrypt->encrypt($self->{special5}));
-            $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL6->toString(), $superCrypt->encrypt($self->{special6}));
-            $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL7->toString(), $superCrypt->encrypt($self->{special7}));
-            $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL8->toString(), $superCrypt->encrypt($self->{special8}));
+        $paymentGatewayHashMap put [jstr [::PaymentGatewayData::staticGet_TIMEOUT]] [my jget timeout]
+        $paymentGatewayHashMap put [jstr [::PaymentGatewayData::staticGet_PROXYPROTOCOL]] [my jget proxyProtocol]
+        $paymentGatewayHashMap put [jstr [::PaymentGatewayData::staticGet_PROXYSERVER]] [my jget proxyServer]
+        $paymentGatewayHashMap put [jstr [::PaymentGatewayData::staticGet_PROXYPORT]] [my jget proxyPort]
+        $paymentGatewayHashMap put [jstr [::PaymentGatewayData::staticGet_PROXYPATH]] [my jget proxyPath]
+        $paymentGatewayHashMap put [jstr [::PaymentGatewayData::staticGet_PROXYUSERNAME]] [my jget proxyUserName]
+        $paymentGatewayHashMap put [jstr [::PaymentGatewayData::staticGet_PROXYPASSWORD]] [my jget proxyPassword]
+        $paymentGatewayHashMap put [jstr [::PaymentGatewayData::staticGet_PROXYTIMEOUT]] [my jget proxyTimeout]
+        if {$isEncrypted} {
+            set superCrypt [::SuperCrypt new [::PaymentGatewayData::staticGet_CRYPTNUM]]
+            $paymentGatewayHashMap put [jstr [::PaymentGatewayData::staticGet_SPECIAL1]] [$superCrypt encrypt $special1]
+            $paymentGatewayHashMap put [jstr [::PaymentGatewayData::staticGet_SPECIAL2]] [$superCrypt encrypt $special2]
+            $paymentGatewayHashMap put [jstr [::PaymentGatewayData::staticGet_SPECIAL3]] [$superCrypt encrypt $special3]
+            $paymentGatewayHashMap put [jstr [::PaymentGatewayData::staticGet_SPECIAL4]] [$superCrypt encrypt $special4]
+            $paymentGatewayHashMap put [jstr [::PaymentGatewayData::staticGet_SPECIAL5]] [$superCrypt encrypt $special5]
+            $paymentGatewayHashMap put [jstr [::PaymentGatewayData::staticGet_SPECIAL6]] [$superCrypt encrypt $special6]
+            $paymentGatewayHashMap put [jstr [::PaymentGatewayData::staticGet_SPECIAL7]] [$superCrypt encrypt $special7]
+            $paymentGatewayHashMap put [jstr [::PaymentGatewayData::staticGet_SPECIAL8]] [$superCrypt encrypt $special8]
         } else {
-            $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL1->toString(), $self->{special1});
-            $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL2->toString(), $self->{special2});
-            $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL3->toString(), $self->{special3});
-            $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL4->toString(), $self->{special4});
-            $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL5->toString(), $self->{special5});
-            $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL6->toString(), $self->{special6});
-            $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL7->toString(), $self->{special7});
-            $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL8->toString(), $self->{special8});
-            $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL9->toString(), $self->{special9});
+            $paymentGatewayHashMap put [jstr [::PaymentGatewayData::staticGet_SPECIAL1]] $special1
+            $paymentGatewayHashMap put [jstr [::PaymentGatewayData::staticGet_SPECIAL2]] $special2
+            $paymentGatewayHashMap put [jstr [::PaymentGatewayData::staticGet_SPECIAL3]] $special3
+            $paymentGatewayHashMap put [jstr [::PaymentGatewayData::staticGet_SPECIAL4]] $special4
+            $paymentGatewayHashMap put [jstr [::PaymentGatewayData::staticGet_SPECIAL5]] $special5
+            $paymentGatewayHashMap put [jstr [::PaymentGatewayData::staticGet_SPECIAL6]] $special6
+            $paymentGatewayHashMap put [jstr [::PaymentGatewayData::staticGet_SPECIAL7]] $special7
+            $paymentGatewayHashMap put [jstr [::PaymentGatewayData::staticGet_SPECIAL8]] $special8
+            $paymentGatewayHashMap put [jstr [::PaymentGatewayData::staticGet_SPECIAL9]] [my jget special9]
         }
-        $paymentGatewayHashMap->put('org::allbinary::business::entry::EntryData'->getInstance()->{LASTMODIFIED}->toString(), $self->{lastModified});
-        return $paymentGatewayHashMap;
-}
-
-
-sub toVector {
-    my ($self) = @_;
-        return $self->toVector(1);
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub toVector {
-    my ($self, $isEncrypted) = @_;
-        my $updateVector = 'org::allbinary::util::BasicArrayListD'->new();
-        $updateVector->add($self->{enable});
-        $updateVector->add($self->{storeName});
-        $updateVector->add($self->getName());
-        $updateVector->add($self->{paymentMethod});
-        $updateVector->add($self->{mode});
-        $updateVector->add($self->{testProtocol});
-        $updateVector->add($self->{testServer});
-        $updateVector->add($self->{testPort});
-        $updateVector->add($self->{testPath});
-        $updateVector->add($self->{serverProtocol});
-        $updateVector->add($self->{server});
-        $updateVector->add($self->{serverPort});
-        $updateVector->add($self->{serverPath});
-        if ($isEncrypted) {
-            my $superCrypt = 'org::allbinary::logic::control::crypt::SuperCrypt'->new($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::CRYPTNUM);
-            $updateVector->add($superCrypt->encrypt($self->{userName}));
-            $updateVector->add($superCrypt->encrypt($self->{password}));
+        $paymentGatewayHashMap put [jstr [[::EntryData::getInstance] jget LASTMODIFIED]] [my jget lastModified]
+        return $paymentGatewayHashMap
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
+    method toVector {args} {
+        if {[llength $args] == 0} {
+        return [my toVector true]
+            return
+        }
+        if {[llength $args] == 1} {
+            lassign $args isEncrypted
+        my variable userName password special1 special2 special3 special4 special5 special6 special7 special8 special9
+        set updateVector [::BasicArrayListD new]
+        $updateVector add [my jget enable]
+        $updateVector add [my jget storeName]
+        $updateVector add [my getName]
+        $updateVector add [my jget paymentMethod]
+        $updateVector add [my jget mode]
+        $updateVector add [my jget testProtocol]
+        $updateVector add [my jget testServer]
+        $updateVector add [my jget testPort]
+        $updateVector add [my jget testPath]
+        $updateVector add [my jget serverProtocol]
+        $updateVector add [my jget server]
+        $updateVector add [my jget serverPort]
+        $updateVector add [my jget serverPath]
+        if {$isEncrypted} {
+            set superCrypt [::SuperCrypt new [::PaymentGatewayData::staticGet_CRYPTNUM]]
+            $updateVector add [$superCrypt encrypt $userName]
+            $updateVector add [$superCrypt encrypt $password]
         } else {
-            $updateVector->add($self->{userName});
-            $updateVector->add($self->{password});
+            $updateVector add $userName
+            $updateVector add $password
         }
-        $updateVector->add($self->{timeout});
-        $updateVector->add($self->{proxyProtocol});
-        $updateVector->add($self->{proxyServer});
-        $updateVector->add($self->{proxyPort});
-        $updateVector->add($self->{proxyPath});
-        $updateVector->add($self->{proxyUserName});
-        $updateVector->add($self->{proxyPassword});
-        $updateVector->add($self->{proxyTimeout});
-        if ($isEncrypted) {
-            my $superCrypt = 'org::allbinary::logic::control::crypt::SuperCrypt'->new($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::CRYPTNUM);
-            $updateVector->add($superCrypt->encrypt($self->{special1}));
-            $updateVector->add($superCrypt->encrypt($self->{special2}));
-            $updateVector->add($superCrypt->encrypt($self->{special3}));
-            $updateVector->add($superCrypt->encrypt($self->{special4}));
-            $updateVector->add($superCrypt->encrypt($self->{special5}));
-            $updateVector->add($superCrypt->encrypt($self->{special6}));
-            $updateVector->add($superCrypt->encrypt($self->{special7}));
-            $updateVector->add($superCrypt->encrypt($self->{special8}));
-            $updateVector->add($superCrypt->encrypt($self->{special9}));
+        $updateVector add [my jget timeout]
+        $updateVector add [my jget proxyProtocol]
+        $updateVector add [my jget proxyServer]
+        $updateVector add [my jget proxyPort]
+        $updateVector add [my jget proxyPath]
+        $updateVector add [my jget proxyUserName]
+        $updateVector add [my jget proxyPassword]
+        $updateVector add [my jget proxyTimeout]
+        if {$isEncrypted} {
+            set superCrypt [::SuperCrypt new [::PaymentGatewayData::staticGet_CRYPTNUM]]
+            $updateVector add [$superCrypt encrypt $special1]
+            $updateVector add [$superCrypt encrypt $special2]
+            $updateVector add [$superCrypt encrypt $special3]
+            $updateVector add [$superCrypt encrypt $special4]
+            $updateVector add [$superCrypt encrypt $special5]
+            $updateVector add [$superCrypt encrypt $special6]
+            $updateVector add [$superCrypt encrypt $special7]
+            $updateVector add [$superCrypt encrypt $special8]
+            $updateVector add [$superCrypt encrypt $special9]
         } else {
-            $updateVector->add($self->{special1});
-            $updateVector->add($self->{special2});
-            $updateVector->add($self->{special3});
-            $updateVector->add($self->{special4});
-            $updateVector->add($self->{special5});
-            $updateVector->add($self->{special6});
-            $updateVector->add($self->{special7});
-            $updateVector->add($self->{special8});
-            $updateVector->add($self->{special9});
+            $updateVector add $special1
+            $updateVector add $special2
+            $updateVector add $special3
+            $updateVector add $special4
+            $updateVector add $special5
+            $updateVector add $special6
+            $updateVector add $special7
+            $updateVector add $special8
+            $updateVector add $special9
         }
-        return $updateVector;
+        return $updateVector
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
+
+    method getKey {} {
+        return [::PaymentGatewayPrimaryKey new [my getStoreName] [my getName]]
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.money.payment.gateway.PaymentGateway} ::PaymentGateway {::PaymentGatewayInterface}
+
+namespace eval ::PaymentGateway {
 }
 
-
-# throws Exception
-sub getKey {
-    my ($self) = @_;
-        return 'org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayPrimaryKey'->new($self->getStoreName(), $self->getName());
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::context::modules::storefront::StoreFrontData ();
-use org::allbinary::business::entry::EntryData ();
-use org::allbinary::business::user::UserData ();
-use org::allbinary::business::user::commerce::money::payment::PaymentData ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::control::crypt::SuperCrypt ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayInterface ();
-use org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData ();
-use org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayPrimaryKey ();
-
-1;
 

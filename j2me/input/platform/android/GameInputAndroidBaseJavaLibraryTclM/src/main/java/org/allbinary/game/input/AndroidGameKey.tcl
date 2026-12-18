@@ -1,44 +1,45 @@
 # Generated Code Do Not Modify
+# package org.allbinary.game.input
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Input}
 
-package org::allbinary::game::input::AndroidGameKey;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::input::Input';
-
-
-
-sub new {
-    my ($class, $keyCode, $name) = @_;
-    my $self = $class->SUPER::new($keyCode, $name);
-        # super(...) made $self above
-        my $inputFactory = 'org::allbinary::game::input::InputFactory'->getInstance();
-        $inputFactory->{inputIntegerArray}->[$self->getId()] = $self;
-    return $self;
+if {[info object isa class ::AndroidGameKey]} {
+    oo::define ::AndroidGameKey superclass ::Input
+} else {
+oo::class create ::AndroidGameKey {
+    superclass ::Input
+}
 }
 
+oo::define ::AndroidGameKey {
+    method initDefaults_AndroidGameKey {} {
+    }
+    method initFields_AndroidGameKey {} {
+        return
+    }
+    
+    constructor {keyCode name} {
+        next $keyCode $name
+        set inputFactory [::InputFactory::getInstance]
+        [$inputFactory jget inputIntegerArray] set [my getId] [self]
+    }
+    
 
-sub toString {
-    my ($self) = @_;
-        return "AndroidGameKey: " . $self->SUPER::toString();
+    method toString {} {
+        return [string cat "AndroidGameKey: " [my [jsupermethod [self class] toString]]]
+    }
+    
 }
+jregisterclass {org.allbinary.game.input.AndroidGameKey} ::AndroidGameKey
 
-
-sub getString {
-    my ($class, $keyCode) = @_;
-        my $input = 'org::allbinary::game::input::InputFactory'->getInstance()->getInstanceById($keyCode);
-        if (defined($input)) {
-            return $input->getName();
+namespace eval ::AndroidGameKey {
+    proc getString {keyCode} {
+        set input [[::InputFactory::getInstance] getInstanceById $keyCode]
+        if {[expr {$input ne {}}]} {
+            return [$input getName]
         } else {
-            return 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+            return [[::StringUtil::getInstance] jget EMPTY_STRING]
         }
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::game::input::Input ();
-use org::allbinary::game::input::InputFactory ();
-
-1;
 

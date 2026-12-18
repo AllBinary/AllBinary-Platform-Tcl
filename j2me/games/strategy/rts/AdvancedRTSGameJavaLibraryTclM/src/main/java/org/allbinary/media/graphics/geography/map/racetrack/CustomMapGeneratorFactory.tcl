@@ -30,9 +30,7 @@ oo::define ::CustomMapGeneratorFactory {
     }
 
     constructor {} {
-        my initDefaults_CustomMapGeneratorFactory
         next
-        my initFields_CustomMapGeneratorFactory
     }
     
 

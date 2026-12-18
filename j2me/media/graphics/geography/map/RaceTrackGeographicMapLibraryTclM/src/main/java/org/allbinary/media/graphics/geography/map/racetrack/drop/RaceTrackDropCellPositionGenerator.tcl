@@ -24,12 +24,13 @@ oo::class create ::RaceTrackDropCellPositionGenerator {
 
 oo::define ::RaceTrackDropCellPositionGenerator {
     method initDefaults_RaceTrackDropCellPositionGenerator {} {
-        my jset list {}
-        my jset timeDelayHelper {}
-        my jset STRAIGHTAWAY 0
-        my jset raceTrackGeographicMap {}
-        my jset raceTrackGeographicMapCellTypeFactory {}
-        my jset basicArrayListUtil {}
+        my variable list timeDelayHelper STRAIGHTAWAY raceTrackGeographicMap raceTrackGeographicMapCellTypeFactory basicArrayListUtil
+        set list {}
+        set timeDelayHelper {}
+        set STRAIGHTAWAY 0
+        set raceTrackGeographicMap {}
+        set raceTrackGeographicMapCellTypeFactory {}
+        set basicArrayListUtil {}
     }
     method initFields_RaceTrackDropCellPositionGenerator {} {
         my jset list [::BasicArrayListD new]
@@ -66,6 +67,7 @@ oo::define ::RaceTrackDropCellPositionGenerator {
     method update {args} {
         if {[llength $args] == 2} {
             lassign $args allBinaryGameLayerManager geographicMapInterface
+        my variable list
         my init
         set baseRaceTrackGeographicMap $geographicMapInterface
         my jset raceTrackGeographicMap $baseRaceTrackGeographicMap
@@ -83,7 +85,7 @@ oo::define ::RaceTrackDropCellPositionGenerator {
             while {[my isDropAllowedAt [$trackedList get $ahead]]} {
                 jpostincr total 1
                 if {[expr {$total > [my jget STRAIGHTAWAY]}]} {
-                    [my jget list] add $geographicMapCellPosition
+                    $list add $geographicMapCellPosition
                     break
                 }
                 jpostincr ahead 1
@@ -92,7 +94,7 @@ oo::define ::RaceTrackDropCellPositionGenerator {
                 }
             }
         }
-        set size [[my jget list] size]
+        set size [$list size]
         for {set index [jint [expr {$size - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
             my drop $allBinaryGameLayerManager $index
         }

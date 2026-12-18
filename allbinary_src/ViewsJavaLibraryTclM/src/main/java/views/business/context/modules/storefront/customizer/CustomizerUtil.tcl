@@ -11,194 +11,187 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.business.context.modules.storefront.customizer
 
-package views::business::context::modules::storefront::customizer::CustomizerUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'views::business::context::modules::storefront::customizer::CustomizerUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::CustomizerUtil]} {
+    oo::define ::CustomizerUtil superclass ::JObject
+} else {
+oo::class create ::CustomizerUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::CustomizerUtil {
+    method initDefaults_CustomizerUtil {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_CustomizerUtil {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_CustomizerUtil
+        next
+        my initFields_CustomizerUtil
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $views::business::context::modules::storefront::customizer::CustomizerUtil::instance;
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-# throws Exception
-sub getTransformInfoInterfaceToCustomize {
-    my ($self, $customizerTransformInfoInterface, $transformInfoInterface) = @_;
-        if ($views::business::context::modules::storefront::customizer::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::modules::storefront::customizer::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("View Name: " . $customizerTransformInfoInterface->getName(), $self, "getTransformInfoInterfaceToCustomize()");
+    method getTransformInfoInterfaceToCustomize {customizerTransformInfoInterface transformInfoInterface} {
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            [my jget logUtil] putF [string cat "View Name: " [$customizerTransformInfoInterface getName]] [self] "getTransformInfoInterfaceToCustomize()"
         }
-        my $transformInfoEntityInterface = 'org::allbinary::data::tables::transform::info::TransformInfoEntityBuilder'->getInstance();
-        my $viewName = $transformInfoInterface->getName();
-        my $httpTransformInfoInterface = $customizerTransformInfoInterface;
-        my $customizedTransformInfoInterface = $transformInfoEntityInterface->get($viewName, $httpTransformInfoInterface->getPropertiesHashMap(), $httpTransformInfoInterface->getPageContext());
-        return $customizedTransformInfoInterface;
-}
+        set transformInfoEntityInterface [::TransformInfoEntityBuilder::getInstance]
+        set viewName [$transformInfoInterface getName]
+        set httpTransformInfoInterface $customizerTransformInfoInterface
+        set customizedTransformInfoInterface [$transformInfoEntityInterface get $viewName [$httpTransformInfoInterface getPropertiesHashMap] [$httpTransformInfoInterface getPageContext]]
+        return $customizedTransformInfoInterface
+    }
+    
 
-
-# throws Exception
-sub getTransformInfoObjectConfigComponentNodesToCustomize {
-    my ($self, $customizerTransformInfoInterface, $transformInfoInterface) = @_;
-        if ($views::business::context::modules::storefront::customizer::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::modules::storefront::customizer::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("View Name: " . $customizerTransformInfoInterface->getName(), $self, "getTransformInfoObjectConfigComponentNodesToCustomize()");
+    method getTransformInfoObjectConfigComponentNodesToCustomize {customizerTransformInfoInterface transformInfoInterface} {
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            [my jget logUtil] putF [string cat "View Name: " [$customizerTransformInfoInterface getName]] [self] "getTransformInfoObjectConfigComponentNodesToCustomize()"
         }
-        my $transformInfoEntityInterface = 'org::allbinary::data::tables::transform::info::TransformInfoEntityBuilder'->getInstance();
-        my $viewName = $transformInfoInterface->getName();
-        my $httpTransformInfoInterface = $customizerTransformInfoInterface;
-        my $customizedTransformInfoInterface = $transformInfoEntityInterface->get($viewName, $httpTransformInfoInterface->getPropertiesHashMap(), $httpTransformInfoInterface->getPageContext());
-        return $self->getTransformInfoObjectConfigComponentNodes($customizedTransformInfoInterface);
-}
+        set transformInfoEntityInterface [::TransformInfoEntityBuilder::getInstance]
+        set viewName [$transformInfoInterface getName]
+        set httpTransformInfoInterface $customizerTransformInfoInterface
+        set customizedTransformInfoInterface [$transformInfoEntityInterface get $viewName [$httpTransformInfoInterface getPropertiesHashMap] [$httpTransformInfoInterface getPageContext]]
+        return [my getTransformInfoObjectConfigComponentNodes $customizedTransformInfoInterface]
+    }
+    
 
-
-# throws Exception
-sub getTransformInfoObjectConfigComponentNodes {
-    my ($self, $transformInfoInterface) = @_;
-        if ($views::business::context::modules::storefront::customizer::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::modules::storefront::customizer::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("View Name: " . $transformInfoInterface->getName(), $self, "getTransformInfoObjectConfigComponentNodes()");
+    method getTransformInfoObjectConfigComponentNodes {transformInfoInterface} {
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            [my jget logUtil] putF [string cat "View Name: " [$transformInfoInterface getName]] [self] "getTransformInfoObjectConfigComponentNodes()"
         }
-        my $transformInfoObjectConfigInterface = $transformInfoInterface->getObjectConfigInterface();
-        return $transformInfoObjectConfigInterface->getTransforms();
-}
+        set transformInfoObjectConfigInterface [$transformInfoInterface getObjectConfigInterface]
+        return [$transformInfoObjectConfigInterface getTransforms]
+    }
+    
 
-
-# throws Exception
-sub getTransformInfoObjectConfigGroupComponentNodes {
-    my ($self, $transformInfoInterface) = @_;
-        if ($views::business::context::modules::storefront::customizer::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::modules::storefront::customizer::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("View Name: " . $transformInfoInterface->getName(), $self, "getTransformInfoObjectConfigComponentNodes()");
+    method getTransformInfoObjectConfigGroupComponentNodes {transformInfoInterface} {
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            [my jget logUtil] putF [string cat "View Name: " [$transformInfoInterface getName]] [self] "getTransformInfoObjectConfigComponentNodes()"
         }
-        my $transformInfoObjectConfigInterface = $transformInfoInterface->getObjectConfigInterface();
-        return $transformInfoObjectConfigInterface->getGroupTransforms();
-}
+        set transformInfoObjectConfigInterface [$transformInfoInterface getObjectConfigInterface]
+        return [$transformInfoObjectConfigInterface getGroupTransforms]
+    }
+    
 
-
-# throws Exception
-sub insert {
-    my ($self, $transformInfoInterface, $domNodeInterface) = @_;
-        if ($views::business::context::modules::storefront::customizer::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::modules::storefront::customizer::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("View Name: " . $transformInfoInterface->getName(), $self, "insert()");
+    method insert {transformInfoInterface domNodeInterface} {
+        my variable logUtil
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            $logUtil putF [string cat "View Name: " [$transformInfoInterface getName]] [self] "insert()"
         }
-        my $transformInfoEntityInterface = 'org::allbinary::data::tables::transform::info::TransformInfoEntityBuilder'->getInstance();
-        my $allViewsToBeModified = $self->getTransformInfoObjectConfigGroupComponentNodes($transformInfoInterface);
-        my $document = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create();
-        $document->appendChild($domNodeInterface->toXmlNode($document));
-        my $documentString = 'org::allbinary::data::tree::dom::document::XmlDocumentHelper'->toString($document);
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        if ($views::business::context::modules::storefront::customizer::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::modules::storefront::customizer::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            $stringBuffer->append("Total Views For Modification: ");
-            $stringBuffer->appendint($allViewsToBeModified->size());
-            $stringBuffer->append(" New Xml/Data: ");
-            $stringBuffer->append($documentString);
-            $self->{logUtil}->putF($stringBuffer->toString(), $self, "insert()");
+        set transformInfoEntityInterface [::TransformInfoEntityBuilder::getInstance]
+        set allViewsToBeModified [my getTransformInfoObjectConfigGroupComponentNodes $transformInfoInterface]
+        set document [::DomDocumentHelper::create]
+        $document appendChild [$domNodeInterface toXmlNode $document]
+        set documentString [::XmlDocumentHelper::toString1 $document]
+        set stringBuffer [::StringMaker new]
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            $stringBuffer append "Total Views For Modification: "
+            $stringBuffer appendint [$allViewsToBeModified size]
+            $stringBuffer append " New Xml/Data: "
+            $stringBuffer append $documentString
+            $logUtil putF [jstr $stringBuffer] [self] "insert()"
         }
-        $transformInfoInterface->setData($documentString);
-        my $size = $allViewsToBeModified->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $transformInfo = $allViewsToBeModified->get($index);
-            my $viewNameOfViewToBeModified = $transformInfo->getName();
-            if ($views::business::context::modules::storefront::customizer::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::modules::storefront::customizer::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                $stringBuffer->delete(0, $stringBuffer->length());
-                $stringBuffer->append($transformInfoInterface->getName());
-                $stringBuffer->append(" is modifying view: ");
-                $stringBuffer->append($viewNameOfViewToBeModified);
-                $self->{logUtil}->putF($stringBuffer->toString(), $self, "insert()");
+        $transformInfoInterface setData $documentString
+        set size [$allViewsToBeModified size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set transformInfo [$allViewsToBeModified get $index]
+            set viewNameOfViewToBeModified [$transformInfo getName]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                $stringBuffer delete 0 [$stringBuffer length]
+                $stringBuffer append [$transformInfoInterface getName]
+                $stringBuffer append " is modifying view: "
+                $stringBuffer append $viewNameOfViewToBeModified
+                $logUtil putF [jstr $stringBuffer] [self] "insert()"
             }
-            my $httpTransformInfoInterface = $transformInfoInterface;
-            my $specifiedTransformInfoInterface = $transformInfoEntityInterface->get($viewNameOfViewToBeModified, $httpTransformInfoInterface->getPropertiesHashMap(), $httpTransformInfoInterface->getPageContext());
-            if (!defined($specifiedTransformInfoInterface)) {
-                if ($views::business::context::modules::storefront::customizer::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::modules::storefront::customizer::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                    $stringBuffer->delete(0, $stringBuffer->length());
-                    $stringBuffer->append($transformInfoInterface->getName());
-                    $stringBuffer->append(" is unable to add data to view: ");
-                    $stringBuffer->append($viewNameOfViewToBeModified);
-                    $stringBuffer->append(" since it does not exist");
-                    $self->{logUtil}->putF($stringBuffer->toString(), $self, "insert()");
+            set httpTransformInfoInterface $transformInfoInterface
+            set specifiedTransformInfoInterface [$transformInfoEntityInterface get $viewNameOfViewToBeModified [$httpTransformInfoInterface getPropertiesHashMap] [$httpTransformInfoInterface getPageContext]]
+            if {[expr {$specifiedTransformInfoInterface eq {}}]} {
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                    $stringBuffer delete 0 [$stringBuffer length]
+                    $stringBuffer append [$transformInfoInterface getName]
+                    $stringBuffer append " is unable to add data to view: "
+                    $stringBuffer append $viewNameOfViewToBeModified
+                    $stringBuffer append " since it does not exist"
+                    $logUtil putF [jstr $stringBuffer] [self] "insert()"
                 }
             } else {
-                if ($views::business::context::modules::storefront::customizer::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::modules::storefront::customizer::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                    $self->{logUtil}->putF($transformInfoInterface->getName() . " is adding data to view: " . $viewNameOfViewToBeModified, $self, "insert()");
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                    $logUtil putF [string cat [string cat [$transformInfoInterface getName] " is adding data to view: "] $viewNameOfViewToBeModified] [self] "insert()"
                 }
-                if ($views::business::context::modules::storefront::customizer::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::modules::storefront::customizer::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                    $stringBuffer->delete(0, $stringBuffer->length());
-                    $stringBuffer->append($viewNameOfViewToBeModified);
-                    $stringBuffer->append(" is changing data in ");
-                    $stringBuffer->append($specifiedTransformInfoInterface->getDataFilePath()->toString());
-                    $stringBuffer->append(" to the following data:\n");
-                    $stringBuffer->append($documentString);
-                    $self->{logUtil}->putF($stringBuffer->toString(), $self, "insert()");
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                    $stringBuffer delete 0 [$stringBuffer length]
+                    $stringBuffer append $viewNameOfViewToBeModified
+                    $stringBuffer append " is changing data in "
+                    $stringBuffer append [jstr [$specifiedTransformInfoInterface getDataFilePath]]
+                    $stringBuffer append " to the following data:\n"
+                    $stringBuffer append $documentString
+                    $logUtil putF [jstr $stringBuffer] [self] "insert()"
                 }
-                $self->write($specifiedTransformInfoInterface, $documentString);
+                my write $specifiedTransformInfoInterface $documentString
             }
         }
+    }
+    
+
+    method write {specifiedTransformInfoInterface documentString} {
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            [my jget logUtil] putF [string cat "View Name: " [$specifiedTransformInfoInterface getName]] [self] "write()"
+        }
+        set transformInfoEntityInterface [::TransformInfoEntityBuilder::getInstance]
+        $specifiedTransformInfoInterface setData $documentString
+        $transformInfoEntityInterface update [$specifiedTransformInfoInterface toHashMap]
+    }
+    
+
+    method getViewDataForComponentsInObjectConfig {transformInfoInterface} {
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            [my jget logUtil] putF [string cat "View Name: " [$transformInfoInterface getName]] [self] "getViewDataForComponentsInObjectConfig()"
+        }
+        set transformInfoObjectConfigInterface [$transformInfoInterface getObjectConfigInterface]
+        set allViewsToBeModified [$transformInfoObjectConfigInterface getGroupTransforms]
+        set transformInfoEntityInterface [::TransformInfoEntityBuilder::getInstance]
+        set size [$allViewsToBeModified size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set nextTransformInfoInterface [$allViewsToBeModified get $index]
+            set viewNameOfViewToBeModified [$nextTransformInfoInterface getName]
+            set httpTransformInfoInterface $transformInfoInterface
+            set specifiedTransformInfoInterface [$transformInfoEntityInterface get $viewNameOfViewToBeModified [$httpTransformInfoInterface getPropertiesHashMap] [$httpTransformInfoInterface getPageContext]]
+            return [$specifiedTransformInfoInterface getDataDocument]
+        }
+        ::error [jexception Exception "No Components Specified in ObjectConfig"]
+    }
+}
+jregisterclass {views.business.context.modules.storefront.customizer.CustomizerUtil} ::CustomizerUtil
+
+namespace eval ::CustomizerUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::CustomizerUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::CustomizerUtil::staticGet_instance]
+    }
 }
 
-
-# throws Exception
-sub write {
-    my ($self, $specifiedTransformInfoInterface, $documentString) = @_;
-        if ($views::business::context::modules::storefront::customizer::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::modules::storefront::customizer::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("View Name: " . $specifiedTransformInfoInterface->getName(), $self, "write()");
-        }
-        my $transformInfoEntityInterface = 'org::allbinary::data::tables::transform::info::TransformInfoEntityBuilder'->getInstance();
-        $specifiedTransformInfoInterface->setData($documentString);
-        $transformInfoEntityInterface->update($specifiedTransformInfoInterface->toHashMap());
-}
-
-
-# throws Exception
-sub getViewDataForComponentsInObjectConfig {
-    my ($self, $transformInfoInterface) = @_;
-        if ($views::business::context::modules::storefront::customizer::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::modules::storefront::customizer::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("View Name: " . $transformInfoInterface->getName(), $self, "getViewDataForComponentsInObjectConfig()");
-        }
-        my $transformInfoObjectConfigInterface = $transformInfoInterface->getObjectConfigInterface();
-        my $allViewsToBeModified = $transformInfoObjectConfigInterface->getGroupTransforms();
-        my $transformInfoEntityInterface = 'org::allbinary::data::tables::transform::info::TransformInfoEntityBuilder'->getInstance();
-        my $size = $allViewsToBeModified->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $nextTransformInfoInterface = $allViewsToBeModified->get($index);
-            my $viewNameOfViewToBeModified = $nextTransformInfoInterface->getName();
-            my $httpTransformInfoInterface = $transformInfoInterface;
-            my $specifiedTransformInfoInterface = $transformInfoEntityInterface->get($viewNameOfViewToBeModified, $httpTransformInfoInterface->getPropertiesHashMap(), $httpTransformInfoInterface->getPageContext());
-            return $specifiedTransformInfoInterface->getDataDocument();
-        }
-        die ("No Components Specified in ObjectConfig");
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::data::tables::transform::info::TransformInfoEntity ();
-use org::allbinary::data::tables::transform::info::TransformInfoEntityBuilder ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
-use org::allbinary::data::tree::dom::document::XmlDocumentHelper ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::visual::transform::info::TransformInfo ();
-use org::allbinary::logic::visual::transform::info::TransformInfoHttpInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigInterface ();
-use org::w3c::dom::Document ();
-
-1;
 

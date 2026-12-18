@@ -18,9 +18,7 @@ oo::define ::ABCustomItem {
     
     
     constructor {label backgroundBasicColor foregroundBasicColor} {
-        my initDefaults_ABCustomItem
         next
-        my initFields_ABCustomItem
     }
     
 

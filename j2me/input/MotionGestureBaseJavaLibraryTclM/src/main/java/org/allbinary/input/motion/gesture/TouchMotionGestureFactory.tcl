@@ -23,20 +23,21 @@ oo::class create ::TouchMotionGestureFactory {
 
 oo::define ::TouchMotionGestureFactory {
     method initDefaults_TouchMotionGestureFactory {} {
-        my jset LEFT {}
-        my jset RIGHT {}
-        my jset UP {}
-        my jset DOWN {}
-        my jset PRESSED {}
-        my jset RELEASED {}
-        my jset DIAGONAL_DOWN_RIGHT {}
-        my jset DIAGONAL_DOWN_LEFT {}
-        my jset DIAGONAL_UP_RIGHT {}
-        my jset DIAGONAL_UP_LEFT {}
-        my jset SCROLL_UP {}
-        my jset SCROLL_DOWN {}
-        my jset NO_MOTION {}
-        my jset LAST_MOTION {}
+        my variable LEFT RIGHT UP DOWN PRESSED RELEASED DIAGONAL_DOWN_RIGHT DIAGONAL_DOWN_LEFT DIAGONAL_UP_RIGHT DIAGONAL_UP_LEFT SCROLL_UP SCROLL_DOWN NO_MOTION LAST_MOTION
+        set LEFT {}
+        set RIGHT {}
+        set UP {}
+        set DOWN {}
+        set PRESSED {}
+        set RELEASED {}
+        set DIAGONAL_DOWN_RIGHT {}
+        set DIAGONAL_DOWN_LEFT {}
+        set DIAGONAL_UP_RIGHT {}
+        set DIAGONAL_UP_LEFT {}
+        set SCROLL_UP {}
+        set SCROLL_DOWN {}
+        set NO_MOTION {}
+        set LAST_MOTION {}
     }
     method initFields_TouchMotionGestureFactory {} {
         
@@ -60,7 +61,6 @@ oo::define ::TouchMotionGestureFactory {
     constructor {} {
         my initDefaults_TouchMotionGestureFactory
         next
-        my initFields_TouchMotionGestureFactory
         set MAX [[::InputFactory::getInstance] jget MAX]
         my jset LEFT [::MotionGestureInput new [jint [expr {$MAX - 3}]] "Left Touch"]
         my jset RIGHT [::MotionGestureInput new [jint [expr {$MAX - 4}]] "Right Touch"]

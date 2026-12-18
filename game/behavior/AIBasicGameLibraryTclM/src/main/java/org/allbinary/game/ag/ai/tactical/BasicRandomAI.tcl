@@ -24,11 +24,12 @@ oo::class create ::BasicRandomAI {
 
 oo::define ::BasicRandomAI {
     method initDefaults_BasicRandomAI {} {
-        my jset i_random 0
-        my jset inputProbability {}
-        my jset visitor {}
-        my jset keyArray {}
-        my jset myRandomFactory {}
+        my variable i_random inputProbability visitor keyArray myRandomFactory
+        set i_random 0
+        set inputProbability {}
+        set visitor {}
+        set keyArray {}
+        set myRandomFactory {}
     }
     method initFields_BasicRandomAI {} {
         my jset i_random 0
@@ -49,23 +50,24 @@ oo::define ::BasicRandomAI {
     
 
     method processAI {allBinaryLayerManager} {
-        if {[[[my jget inputProbability] getTimeDelayHelper] isTime [[::GameTickTimeDelayHelperFactory::getInstance] jget startTime]]} {
-            my jset i_random [[my jget myRandomFactory] getAbsoluteNextInt [[my jget inputProbability] getMax]]
+        my variable i_random inputProbability keyArray myRandomFactory
+        if {[[$inputProbability getTimeDelayHelper] isTime [[::GameTickTimeDelayHelperFactory::getInstance] jget startTime]]} {
+            my jset i_random [$myRandomFactory getAbsoluteNextInt [$inputProbability getMax]]
             set repeat false
-            set repeatLikelyhoodIntegerArray [[my jget inputProbability] getRepeatLikelyhoodIntegerArray]
-            if {[expr {[expr {[my getLastKey] != [expr {-1}]}] && [expr {[junbox [$repeatLikelyhoodIntegerArray get [my getLastKey]] intValue] >= [my jget i_random]}]}]} {
+            set repeatLikelyhoodIntegerArray [$inputProbability getRepeatLikelyhoodIntegerArray]
+            if {[expr {[expr {[my getLastKey] != [expr {-1}]}] && [expr {[junbox [$repeatLikelyhoodIntegerArray get [my getLastKey]] intValue] >= $i_random}]}]} {
                 set repeat true
             }
             if {[expr {!$repeat}]} {
-                set likelyhoodIntegerArray [[my jget inputProbability] getLikelyhoodIntegerArray]
-                my jset i_random [[my jget myRandomFactory] getAbsoluteNextInt [[my jget inputProbability] getMax]]
-                set size [[my jget keyArray] length]
+                set likelyhoodIntegerArray [$inputProbability getLikelyhoodIntegerArray]
+                my jset i_random [$myRandomFactory getAbsoluteNextInt [$inputProbability getMax]]
+                set size [$keyArray length]
                 set likelyhoodIntegerKeyArray {}
                 for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-                    set key [[my jget keyArray] get $index]
+                    set key [$keyArray get $index]
                     set likelyhoodIntegerKeyArray [$likelyhoodIntegerArray get $key]
                     if {[expr {[expr {[$likelyhoodIntegerArray length] >= $key}] && [expr {[$likelyhoodIntegerKeyArray get 0] ne {}}]}]} {
-                        if {[expr {[expr {[my jget i_random] >= [junbox [$likelyhoodIntegerKeyArray get 0] intValue]}] && [expr {[my jget i_random] < [junbox [$likelyhoodIntegerKeyArray get 1] intValue]}]}]} {
+                        if {[expr {[expr {$i_random >= [junbox [$likelyhoodIntegerKeyArray get 0] intValue]}] && [expr {$i_random < [junbox [$likelyhoodIntegerKeyArray get 1] intValue]}]}]} {
                             my setLastKey $key
                             break
                         }

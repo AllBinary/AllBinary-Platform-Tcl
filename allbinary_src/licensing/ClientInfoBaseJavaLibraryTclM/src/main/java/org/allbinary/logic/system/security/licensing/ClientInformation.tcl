@@ -24,15 +24,16 @@ oo::class create ::ClientInformation {
 
 oo::define ::ClientInformation {
     method initDefaults_ClientInformation {} {
-        my jset operatingSystemInterface {}
-        my jset tsUtil {}
-        my jset name {}
-        my jset shortName {}
-        my jset version {}
-        my jset specialName {}
-        my jset hardSale false
-        my jset licenseId {}
-        my jset licenseServers {}
+        my variable operatingSystemInterface tsUtil name shortName version specialName hardSale licenseId licenseServers
+        set operatingSystemInterface {}
+        set tsUtil {}
+        set name {}
+        set shortName {}
+        set version {}
+        set specialName {}
+        set hardSale false
+        set licenseId {}
+        set licenseServers {}
     }
     method initFields_ClientInformation {} {
         my jset operatingSystemInterface [::NoOperatingSystem::staticGet_NO_OPERATING_SYSTEM]
@@ -132,15 +133,16 @@ oo::define ::ClientInformation {
     
 
     method isLargerOrDifferentServerList {list} {
+        my variable licenseServers
         set size [jint [expr {[$list size] - 1}]]
-        set currentSize [jint [expr {[[my jget licenseServers] size] - 1}]]
+        set currentSize [jint [expr {[$licenseServers size] - 1}]]
         if {[expr {$size > $currentSize}]} {
             return true
         }
         for {set index $size} {[expr {$index >= 0}]} {jpostincr index -1} {
             set newServerName [[$list jget objectArray] get $index]
             for {set index2 $currentSize} {[expr {$index2 >= 0}]} {jpostincr index2 -1} {
-                set nextOldServerName [[[my jget licenseServers] jget objectArray] get $index]
+                set nextOldServerName [[$licenseServers jget objectArray] get $index]
                 if {[expr {[[my jget tsUtil] compareTo $newServerName $nextOldServerName] != 0}]} {
                     return true
                 }

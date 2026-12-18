@@ -11,108 +11,118 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.taghelpers
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ModifyTable}
 
-package admin::taghelpers::WorkFlowRequestHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'admin::taghelpers::ModifyTable';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{abeClientInformation} = 'org::allbinary::logic::system::security::licensing::ServiceClientInformationInterfaceFactory'->getInstance();
-    $self->{workFlowInterface} = undef;
+if {[info object isa class ::WorkFlowRequestHelper]} {
+    oo::define ::WorkFlowRequestHelper superclass ::ModifyTable
+} else {
+oo::class create ::WorkFlowRequestHelper {
+    superclass ::ModifyTable
+}
 }
 
-
-sub new {
-    my ($class, $hashMap, $pageContext) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{workFlowInterface} = 'org::allbinary::logic::control::workflow::NewWorkFlowFactory'->getInstance()->getInstance($self->{abeClientInformation}, $hashMap, $pageContext);
-    return $self;
-}
-
-
-# throws Exception
-sub delete {
-    my ($self) = @_;
+oo::define ::WorkFlowRequestHelper {
+    method initDefaults_WorkFlowRequestHelper {} {
+        my variable logUtil abeClientInformation workFlowInterface
+        set logUtil {}
+        set abeClientInformation {}
+        set workFlowInterface {}
+    }
+    method initFields_WorkFlowRequestHelper {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset abeClientInformation [::ServiceClientInformationInterfaceFactory::getInstance]
+        
+        return
+    }
+    
+    constructor {hashMap pageContext} {
+        my initDefaults_WorkFlowRequestHelper
+        next
+        my initFields_WorkFlowRequestHelper
+        my jset workFlowInterface [[::NewWorkFlowFactory::getInstance] getInstance [my jget abeClientInformation] $hashMap $pageContext]
+    }
+    
+    method delete {args} {
+        if {[llength $args] == 0} {
+        my variable logUtil workFlowInterface
         try {
-            my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
-            'org::allbinary::data::tables::workflow::WorkFlowEntityFactory'->getInstance()->create2()->delete($self->{workFlowInterface}->getName(), $stringUtil->{EMPTY_STRING});
-            my $success = "Successfully Removed the workflow with " . 'org::allbinary::logic::control::workflow::WorkFlowData'->getInstance()->{NAME} . "= " . $self->{workFlowInterface}->getName() . " from ";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "delete()");
+            set stringUtil [::StringUtil::getInstance]
+            [[::WorkFlowEntityFactory::getInstance] create2] delete [$workFlowInterface getName] [$stringUtil jget EMPTY_STRING]
+            set success [string cat [string cat [string cat [string cat "Successfully Removed the workflow with " [[::WorkFlowData::getInstance] jget NAME]] "= "] [$workFlowInterface getName]] " from "]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "delete()"
             }
-            return $success;
-        } catch ($e) {
+            return $success
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             try {
-                my $error = "Failed to remove workflow with " . 'org::allbinary::logic::control::workflow::WorkFlowData'->getInstance()->{NAME} . "= " . $self->{workFlowInterface}->getName() . " from ";
-                if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                    $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "delete()", $e);
+                set error [string cat [string cat [string cat [string cat "Failed to remove workflow with " [[::WorkFlowData::getInstance] jget NAME]] "= "] [$workFlowInterface getName]] " from "]
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                    $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "delete()" $e
                 }
-                die ($e);
-            } catch ($e2) {
-                my $error = "Failed to get data from workflowinterface to set error string";
-                if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                    $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "delete()", $e2);
+                ::error [jexception Exception $e]
+            } on error {e2 jcatchOptions} {
+            set e2 [jcaughtThrowable $e2 $jcatchOptions]
+                set error "Failed to get data from workflowinterface to set error string"
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                    $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "delete()" $e2
                 }
-                return $error;
+                return $error
             }
         }
-}
-
-
-sub insert {
-    my ($self) = @_;
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    method insert {args} {
+        if {[llength $args] == 0} {
+        my variable logUtil
         try {
-            my $success = "New User Successfully added to the Users Table";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "add()");
+            set success "New User Successfully added to the Users Table"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "add()"
             }
-            return $success;
-        } catch ($e) {
-            my $error = "Failed to add User";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "add()", $e);
+            return $success
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to add User"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "add()" $e
             }
-            return $error;
+            return $error
         }
-}
-
-
-sub update {
-    my ($self) = @_;
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    method update {args} {
+        if {[llength $args] == 0} {
+        my variable logUtil
         try {
-            my $success = "Updated WorkFlow Successfully";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "update()");
+            set success "Updated WorkFlow Successfully"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "update()"
             }
-            return $success;
-        } catch ($e) {
-            my $error = "Failed to update WorkFlow";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "update()", $e);
+            return $success
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to update WorkFlow"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "update()" $e
             }
-            return $error;
+            return $error
         }
+            return
+        }
+        return [next {*}$args]
+    }
+}
+jregisterclass {admin.taghelpers.WorkFlowRequestHelper} ::WorkFlowRequestHelper
+
+namespace eval ::WorkFlowRequestHelper {
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::data::tables::workflow::WorkFlowEntityFactory ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::control::workflow::NewWorkFlowFactory ();
-use org::allbinary::logic::control::workflow::WorkFlowData ();
-use org::allbinary::logic::control::workflow::WorkFlowInterface ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::system::security::licensing::ServiceClientInformationInterfaceFactory ();
-use admin::taghelpers::ModifyTable ();
-
-1;
 

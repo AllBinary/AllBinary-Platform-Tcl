@@ -23,8 +23,9 @@ oo::class create ::PathCacheFactory {
 
 oo::define ::PathCacheFactory {
     method initDefaults_PathCacheFactory {} {
-        my jset basicArrayListUtil {}
-        my jset hashtable {}
+        my variable basicArrayListUtil hashtable
+        set basicArrayListUtil {}
+        set hashtable {}
     }
     method initFields_PathCacheFactory {} {
         my jset basicArrayListUtil [::BasicArrayListUtil::getInstance]
@@ -56,8 +57,9 @@ oo::define ::PathCacheFactory {
     
 
     method removeAll {} {
-        [my jget hashtable] clear
-        if {[expr {[[my jget hashtable] size] > 0}]} {
+        my variable hashtable
+        $hashtable clear
+        if {[expr {[$hashtable size] > 0}]} {
             ::error [jexception Exception "Did not clear"]
         }
     }

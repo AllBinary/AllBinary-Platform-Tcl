@@ -24,11 +24,12 @@ oo::class create ::RaceTrackAdjacentDropCellPositionGenerator {
 
 oo::define ::RaceTrackAdjacentDropCellPositionGenerator {
     method initDefaults_RaceTrackAdjacentDropCellPositionGenerator {} {
-        my jset layerCoveringCellPositionsUtil {}
-        my jset groupCommonFactory {}
-        my jset surroundingCellPositions {}
-        my jset hashtable {}
-        my jset geographicMapDirectionUtil {}
+        my variable layerCoveringCellPositionsUtil groupCommonFactory surroundingCellPositions hashtable geographicMapDirectionUtil
+        set layerCoveringCellPositionsUtil {}
+        set groupCommonFactory {}
+        set surroundingCellPositions {}
+        set hashtable {}
+        set geographicMapDirectionUtil {}
     }
     method initFields_RaceTrackAdjacentDropCellPositionGenerator {} {
         my jset layerCoveringCellPositionsUtil [::LayerCoveringCellPositionsUtil::getInstance]
@@ -48,18 +49,19 @@ oo::define ::RaceTrackAdjacentDropCellPositionGenerator {
     
 
     method getFirstNonRoadAdjacentCellPosition {column row} {
+        my variable surroundingCellPositions
         set nonRoadGeographicMapCellPosition [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]
         set geographicMapCellPositionFactory [[my jget raceTrackGeographicMap] getGeographicMapCellPositionFactory]
-        [my jget surroundingCellPositions] set 0 [$geographicMapCellPositionFactory getAt $column [jint [expr {$row - 1}]]]
-        [my jget surroundingCellPositions] set 1 [$geographicMapCellPositionFactory getAt $column [jint [expr {$row + 1}]]]
-        [my jget surroundingCellPositions] set 2 [$geographicMapCellPositionFactory getAt [jint [expr {$column - 1}]] $row]
-        [my jget surroundingCellPositions] set 3 [$geographicMapCellPositionFactory getAt [jint [expr {$column + 1}]] $row]
+        $surroundingCellPositions set 0 [$geographicMapCellPositionFactory getAt $column [jint [expr {$row - 1}]]]
+        $surroundingCellPositions set 1 [$geographicMapCellPositionFactory getAt $column [jint [expr {$row + 1}]]]
+        $surroundingCellPositions set 2 [$geographicMapCellPositionFactory getAt [jint [expr {$column - 1}]] $row]
+        $surroundingCellPositions set 3 [$geographicMapCellPositionFactory getAt [jint [expr {$column + 1}]] $row]
         set baseRaceTrackGeographicMap [my jget raceTrackGeographicMap]
         set raceTrackGeographicMapCellTypeFactory [$baseRaceTrackGeographicMap getGeographicMapCellTypeFactory]
         set geographicMapCellPosition {}
         set raceTrackGeographicMapCellType {}
-        for {set index [[my jget surroundingCellPositions] length]} {[expr {[jpreincr index -1] >= 0}]} {} {
-            set geographicMapCellPosition [[my jget surroundingCellPositions] get $index]
+        for {set index [$surroundingCellPositions length]} {[expr {[jpreincr index -1] >= 0}]} {} {
+            set geographicMapCellPosition [$surroundingCellPositions get $index]
             set raceTrackGeographicMapCellType [[my jget raceTrackGeographicMap] getCellTypeAt $geographicMapCellPosition]
             if {[expr {![$raceTrackGeographicMapCellTypeFactory isPath $raceTrackGeographicMapCellType]}]} {
                 set nonRoadGeographicMapCellPosition $geographicMapCellPosition
@@ -81,6 +83,7 @@ oo::define ::RaceTrackAdjacentDropCellPositionGenerator {
     
 
     method drop {allBinaryLayerManager index} {
+        my variable groupCommonFactory hashtable
         set geographicMapCellPosition [[my jget list] get $index]
         set randomGeographicMapCellPosition [my getFirstNonRoadAdjacentCellPosition [$geographicMapCellPosition getColumn] [$geographicMapCellPosition getRow]]
         if {[expr {$randomGeographicMapCellPosition eq {}}]} {
@@ -89,17 +92,17 @@ oo::define ::RaceTrackAdjacentDropCellPositionGenerator {
         set dropCellPositionHistory [::DropCellPositionHistory::getInstance]
         if {[expr {![$dropCellPositionHistory isCellPositionWithDrop $geographicMapCellPosition]}]} {
             set direction [[my jget geographicMapDirectionUtil] getDirectionFromCellPositionToAdjacentCellPosition $randomGeographicMapCellPosition $geographicMapCellPosition]
-            set objectCanBeNull [[my jget hashtable] get [[my jget groupCommonFactory] jget ID]]
+            set objectCanBeNull [$hashtable get [$groupCommonFactory jget ID]]
             if {[expr {$objectCanBeNull ne {}}]} {
             } else {
-                [my jget hashtable] put [[my jget groupCommonFactory] jget ID] [[::BasicGroupFactory::getInstance] jget NONE_ARRAY]
+                $hashtable put [$groupCommonFactory jget ID] [[::BasicGroupFactory::getInstance] jget NONE_ARRAY]
             }
-            [my jget hashtable] put [[::DirectionFactory::getInstance] jget NAME] $direction
+            $hashtable put [[::DirectionFactory::getInstance] jget NAME] $direction
             set point [$randomGeographicMapCellPosition getPoint]
             set x [$point getX]
             set y [$point getY]
             set z [$point getZ]
-            set layerInterface [[[::RaceTrackAdjacentDropLayerFactory::getInstance] getRandomInstance] getNextInstance [my jget hashtable] $x $y $z]
+            set layerInterface [[[::RaceTrackAdjacentDropLayerFactory::getInstance] getRandomInstance] getNextInstance $hashtable $x $y $z]
             set baseRaceTrackGeographicMap [my jget raceTrackGeographicMap]
             set list [[my jget layerCoveringCellPositionsUtil] getAll $baseRaceTrackGeographicMap $randomGeographicMapCellPosition $layerInterface [::BasicArrayListD new]]
             if {[$dropCellPositionHistory anyCellPositionWithDrop $list]} {

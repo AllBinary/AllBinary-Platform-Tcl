@@ -11,40 +11,44 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package tags.admin.customizers
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::StoreValidationTransformTag}
 
-package tags::admin::customizers::ViewCustomizersTag;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'tags::StoreValidationTransformTag';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    return $self;
+if {[info object isa class ::ViewCustomizersTag]} {
+    oo::define ::ViewCustomizersTag superclass ::StoreValidationTransformTag
+} else {
+oo::class create ::ViewCustomizersTag {
+    superclass ::StoreValidationTransformTag
+}
 }
 
+oo::define ::ViewCustomizersTag {
+    method initDefaults_ViewCustomizersTag {} {
+    }
+    method initFields_ViewCustomizersTag {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
 
-# throws JspTagException
-sub doStartTag {
-    my ($self) = @_;
+    method doStartTag {} {
         try {
-            $self->setName("Add Validation Customizers View");
-            $self->setObjectFile("views.admin.customizers.CustomizersValidationView");
-            return $self->SUPER::doStartTag();
-        } catch ($e) {
-            'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagRedirect($self->{pageContext}, $e);
-            return $self->{SKIP_BODY};
+            my setName "Add Validation Customizers View"
+            my setObjectFile "views.admin.customizers.CustomizersValidationView"
+            return [my [jsupermethod [self class] doStartTag]]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::AbResponseHandler::sendJspTagRedirect [my jget pageContext] $e
+            return [::StoreValidationTransformTag::staticGet_SKIP_BODY]
         }
+    }
+}
+jregisterclass {tags.admin.customizers.ViewCustomizersTag} ::ViewCustomizersTag
+
+namespace eval ::ViewCustomizersTag {
 }
 
-use java::lang::Object ();
-# use javax::servlet::jsp::JspTagException ();
-use org::allbinary::logic::communication::http::request::AbResponseHandler ();
-use tags::StoreValidationTransformTag ();
-
-1;
 

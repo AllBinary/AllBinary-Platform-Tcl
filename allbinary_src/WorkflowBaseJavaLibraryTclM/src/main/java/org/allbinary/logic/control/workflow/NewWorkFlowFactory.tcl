@@ -11,93 +11,105 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.control.workflow
 
-package org::allbinary::logic::control::workflow::NewWorkFlowFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::control::workflow::NewWorkFlowFactory'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::NewWorkFlowFactory]} {
+    oo::define ::NewWorkFlowFactory superclass ::JObject
+} else {
+oo::class create ::NewWorkFlowFactory {
+    superclass ::JObject
+}
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::control::workflow::NewWorkFlowFactory::instance;
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-# throws Exception, LicensingException
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($self, $abeClientInformation, $hashMap, $pageContext) = @_;
+oo::define ::NewWorkFlowFactory {
+    method initDefaults_NewWorkFlowFactory {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_NewWorkFlowFactory {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_NewWorkFlowFactory
+        next
+        my initFields_NewWorkFlowFactory
+    }
+    
+    method getInstance {args} {
+        if {[llength $args] == 3} {
+            lassign $args abeClientInformation hashMap pageContext
+        my variable logUtil
         try {
-            my $className = $hashMap->get($org::allbinary::business::DynamicObjectData::NAME);
-            my $params = [(undef) x (2)];
-            my $classes = [(undef) x (2)];
-            $classes->[0] = ref($hashMap);
-            $classes->[1] = 'org::allbinary::logic::system::loader::AbeFactory'->getInstance()->getClass($abeClientInformation, "javax.servlet.jsp.PageContext");
-            $params->[0] = $hashMap;
-            $params->[1] = $pageContext;
-            my $anyType = 'org::allbinary::logic::system::loader::AbeFactory'->getInstance()->getInstance($abeClientInformation, $className, $classes, $params);
-            return 'org::allbinary::logic::control::workflow::WorkFlowWrapper'->new($anyType);
-        } catch ($e) {
-            if ($org::allbinary::logic::control::workflow::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::control::workflow::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERFACTORYERROR})) {
-                my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-                $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, "getInstance(HashMap)", $e);
+            set className [$hashMap get [::DynamicObjectData::staticGet_NAME]]
+            set params [jarray 2 {} {ClassOrInterfaceType}]
+            set classes [jarray 2 {} {ClassOrInterfaceType}]
+            $classes set 0 [jclassname $hashMap]
+            $classes set 1 [[::AbeFactory::getInstance] getClass $abeClientInformation "javax.servlet.jsp.PageContext"]
+            $params set 0 $hashMap
+            $params set 1 $pageContext
+            set anyType [[::AbeFactory::getInstance] getInstance $abeClientInformation $className $classes $params]
+            return [::WorkFlowWrapper new $anyType]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERFACTORYERROR]]} {
+                set commonStrings [::CommonStrings::getInstance]
+                $logUtil put [$commonStrings jget EXCEPTION] [self] "getInstance(HashMap)" $e
             }
-            die $e;
+            ::error $e
         }
-}
-
-
-# throws Exception, LicensingException
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($self, $abeClientInformation, $className) = @_;
+            return
+        }
+        if {[llength $args] == 2} {
+            lassign $args abeClientInformation className
+        my variable logUtil
         try {
-            my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
-            if (defined($className) && ($className cmp $stringUtil->{EMPTY_STRING}) != 0) {
-                my $anyType = 'org::allbinary::logic::system::loader::AbeFactory'->getInstance()->getInstance($abeClientInformation, $className, undef, undef);
-                return 'org::allbinary::logic::control::workflow::WorkFlowWrapper'->new($anyType);
+            set stringUtil [::StringUtil::getInstance]
+            if {[expr {[expr {$className ne {}}] && [expr {[jcompareto $className [$stringUtil jget EMPTY_STRING]] != 0}]}]} {
+                set anyType [[::AbeFactory::getInstance] getInstance $abeClientInformation $className {} {}]
+                return [::WorkFlowWrapper new $anyType]
             } else {
-                die ("No WorkFlow ClassName");
+                ::error [jexception Exception "No WorkFlow ClassName"]
             }
-        } catch ($e) {
-            if ($org::allbinary::logic::control::workflow::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::control::workflow::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERFACTORYERROR})) {
-                my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-                $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{GET_INSTANCE}, $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERFACTORYERROR]]} {
+                set commonStrings [::CommonStrings::getInstance]
+                $logUtil put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget GET_INSTANCE] $e
             }
-            die $e;
+            ::error $e
         }
+            return
+        }
+        return [next {*}$args]
+    }
+    
+}
+jregisterclass {org.allbinary.logic.control.workflow.NewWorkFlowFactory} ::NewWorkFlowFactory
+
+namespace eval ::NewWorkFlowFactory {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::NewWorkFlowFactory new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::NewWorkFlowFactory::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use java::util::HashMap ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::business::DynamicObjectData ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::system::loader::AbeFactory ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::control::workflow::WorkFlowWrapper ();
-
-1;
 

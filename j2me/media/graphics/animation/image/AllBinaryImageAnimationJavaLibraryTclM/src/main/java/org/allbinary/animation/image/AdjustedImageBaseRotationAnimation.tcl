@@ -24,8 +24,9 @@ oo::class create ::AdjustedImageBaseRotationAnimation {
 
 oo::define ::AdjustedImageBaseRotationAnimation {
     method initDefaults_AdjustedImageBaseRotationAnimation {} {
-        my jset dx 0
-        my jset dy 0
+        my variable dx dy
+        set dx 0
+        set dy 0
     }
     method initFields_AdjustedImageBaseRotationAnimation {} {
         
@@ -36,7 +37,6 @@ oo::define ::AdjustedImageBaseRotationAnimation {
     constructor {image angleInfo totalAngle dx dy animationBehavior} {
         my initDefaults_AdjustedImageBaseRotationAnimation
         next $image $angleInfo $totalAngle $animationBehavior
-        my initFields_AdjustedImageBaseRotationAnimation
         my init $dx $dy
     }
     

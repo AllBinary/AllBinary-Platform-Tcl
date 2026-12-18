@@ -30,9 +30,7 @@ oo::define ::RaceTrackGameFeature {
     }
     
     constructor {name} {
-        my initDefaults_RaceTrackGameFeature
         next $name
-        my initFields_RaceTrackGameFeature
     }
 }
 jregisterclass {org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGameFeature} ::RaceTrackGameFeature

@@ -29,9 +29,7 @@ oo::define ::ThirdPartyInApplicationPurchase {
     }
 
     constructor {} {
-        my initDefaults_ThirdPartyInApplicationPurchase
         next
-        my initFields_ThirdPartyInApplicationPurchase
     }
     
 

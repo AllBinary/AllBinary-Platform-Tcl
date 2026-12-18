@@ -24,14 +24,15 @@ oo::class create ::NumberStringHud {
 
 oo::define ::NumberStringHud {
     method initDefaults_NumberStringHud {} {
-        my jset primitiveLongUtil {}
-        my jset prependString {}
-        my jset PREPEND_STRING {}
-        my jset value 0
-        my jset max 0
-        my jset offset 0
-        my jset valueString {}
-        my jset valueTotalDigits 0
+        my variable primitiveLongUtil prependString PREPEND_STRING value max offset valueString valueTotalDigits
+        set primitiveLongUtil {}
+        set prependString {}
+        set PREPEND_STRING {}
+        set value 0
+        set max 0
+        set offset 0
+        set valueString {}
+        set valueTotalDigits 0
     }
     method initFields_NumberStringHud {} {
         
@@ -48,7 +49,6 @@ oo::define ::NumberStringHud {
     constructor {prependString max location direction bufferZone basicColor} {
         my initDefaults_NumberStringHud
         next $location $direction $bufferZone $basicColor
-        my initFields_NumberStringHud
         my jset prependString $prependString
         my jset PREPEND_STRING [jtochararray $prependString]
         my jset valueString [[[::PrimitiveLongSingleton::getInstance] jget NUMBER_CHAR_ARRAYS] get 0]
@@ -82,12 +82,13 @@ oo::define ::NumberStringHud {
     
 
     method set {value} {
+        my variable primitiveLongUtil
         my jset value $value
         if {[expr {[my jget value] > [my jget max]}]} {
             my jset value 0
         }
-        my jset valueString [[my jget primitiveLongUtil] getCharArray [my jget value]]
-        my jset valueTotalDigits [[my jget primitiveLongUtil] getCurrentTotalDigits]
+        my jset valueString [$primitiveLongUtil getCharArray [my jget value]]
+        my jset valueTotalDigits [$primitiveLongUtil getCurrentTotalDigits]
     }
     
 
@@ -97,14 +98,16 @@ oo::define ::NumberStringHud {
     
 
     method paint {graphics} {
-        my [jsupermethod [self class] paintDX] $graphics [my jget PREPEND_STRING] 0 [[my jget PREPEND_STRING] length] [my jget valueString] 0 [my jget valueTotalDigits] [my jget offset]
+        my variable PREPEND_STRING
+        my [jsupermethod [self class] paintDX] $graphics $PREPEND_STRING 0 [$PREPEND_STRING length] [my jget valueString] 0 [my jget valueTotalDigits] [my jget offset]
     }
     
 
     method paintXY {graphics x y} {
+        my variable PREPEND_STRING
         [my jget myFontProcessor] process $graphics
-        set charArray [my jget PREPEND_STRING]
-        set len [[my jget PREPEND_STRING] length]
+        set charArray $PREPEND_STRING
+        set len [$PREPEND_STRING length]
         set charArray2 [my jget valueString]
         set len2 [my jget valueTotalDigits]
         [my jget basicSetColorUtil] setBasicColorP $graphics [my getBasicColorP]

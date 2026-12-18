@@ -30,9 +30,7 @@ oo::define ::NoDragVelocityBehavior {
     }
 
     constructor {} {
-        my initDefaults_NoDragVelocityBehavior
         next
-        my initFields_NoDragVelocityBehavior
     }
 }
 jregisterclass {org.allbinary.game.physics.velocity.NoDragVelocityBehavior} ::NoDragVelocityBehavior

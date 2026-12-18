@@ -11,79 +11,70 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.generic.address.shipping
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ShippingAddressView}
 
-package views::generic::address::shipping::EditValidationView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'views::generic::address::shipping::ShippingAddressView','org::allbinary::logic::control::validate::ValidationComponentInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{value} = undef;
+if {[info object isa class ::EditValidationView]} {
+    oo::define ::EditValidationView superclass ::ShippingAddressView
+} else {
+oo::class create ::EditValidationView {
+    superclass ::ShippingAddressView
+}
 }
 
+oo::define ::EditValidationView {
+    method initDefaults_EditValidationView {} {
+        my variable value
+        set value {}
+    }
+    method initFields_EditValidationView {} {
+        
+        return
+    }
+    
+    constructor {transformInfoInterface} {
+        my initDefaults_EditValidationView
+        next $transformInfoInterface
+        set httpTransformInfoInterface [my getTransformInfoInterface]
+        my jset value [[[$httpTransformInfoInterface getPageContext] getRequest] getParameter [::StreetAddressData::staticGet_ID]]
+    }
+    
 
-sub new {
-    my ($class, $transformInfoInterface) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface);
-    _init_fields($self);
-        # super(...) made $self above
-        my $httpTransformInfoInterface = $self->getTransformInfoInterface();
-        $self->{value} = $httpTransformInfoInterface->getPageContext()->getRequest()->getParameter($org::allbinary::business::user::address::StreetAddressData::ID);
-    return $self;
-}
-
-
-sub isValid {
-    my ($self) = @_;
-        if (defined($self->getWeblisketSession()->getUserName())) {
-            return 0;
+    method isValid {} {
+        if {[expr {[[my getWeblisketSession] getUserName] ne {}}]} {
+            return false
         }
-        my $billingAddressesEntity = 'org::allbinary::data::tables::user::address::shipping::ShippingAddressesEntity'->new($self->getWeblisketSession()->getUserName());
-        $self->{streetAddress} = $billingAddressesEntity->get($self->{value});
-        if (!defined($self->{streetAddress})) {
-            return 0;
+        set billingAddressesEntity [::ShippingAddressesEntity new [[my getWeblisketSession] getUserName]]
+        my jset streetAddress [$billingAddressesEntity get [my jget value]]
+        if {[expr {[my jget streetAddress] eq {}}]} {
+            return false
         }
-        return $self->{streetAddress}->isValid();
+        return [[my jget streetAddress] isValid]
+    }
+    
+
+    method validationInfo {} {
+        return [[my jget streetAddress] validationInfo]
+    }
+    
+
+    method toValidationInfoDoc {} {
+        return {}
+    }
+    
+
+    method toValidationInfoNode {document} {
+        return {}
+    }
+    
+
+    method getTransformInfoInterface {} {
+        return [my [jsupermethod [self class] getTransformInfoInterface]]
+    }
+}
+jregisterclass {views.generic.address.shipping.EditValidationView} ::EditValidationView {::ValidationComponentInterface}
+
+namespace eval ::EditValidationView {
 }
 
-
-sub validationInfo {
-    my ($self) = @_;
-        return $self->{streetAddress}->validationInfo();
-}
-
-
-sub toValidationInfoDoc {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub toValidationInfoNode {
-    my ($self, $document) = @_;
-        return undef;
-}
-
-
-# throws Exception
-sub getTransformInfoInterface {
-    my ($self) = @_;
-        return $self->SUPER::getTransformInfoInterface();
-}
-
-use java::lang::Object ();
-use org::allbinary::business::user::address::StreetAddressData ();
-use org::allbinary::data::tables::user::address::shipping::ShippingAddressesEntity ();
-use org::allbinary::logic::control::validate::ValidationComponentInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfoHttpInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use views::generic::address::shipping::ShippingAddressView ();
-
-1;
 

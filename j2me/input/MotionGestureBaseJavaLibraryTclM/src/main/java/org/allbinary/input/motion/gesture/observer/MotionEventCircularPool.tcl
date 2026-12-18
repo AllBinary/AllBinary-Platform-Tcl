@@ -23,8 +23,9 @@ oo::class create ::MotionEventCircularPool {
 
 oo::define ::MotionEventCircularPool {
     method initDefaults_MotionEventCircularPool {} {
-        my jset MIN 0
-        my jset eventPool {}
+        my variable MIN eventPool
+        set MIN 0
+        set eventPool {}
     }
     method initFields_MotionEventCircularPool {} {
         my jset MIN [[[::TouchMotionGestureFactory::getInstance] jget LAST_MOTION] getId]

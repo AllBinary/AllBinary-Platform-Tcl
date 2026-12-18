@@ -30,9 +30,7 @@ oo::define ::ScrollOverAtHalfAI {
     }
     
     constructor {ownerLayerInterface gameInput} {
-        my initDefaults_ScrollOverAtHalfAI
         next $ownerLayerInterface $gameInput
-        my initFields_ScrollOverAtHalfAI
     }
     
 

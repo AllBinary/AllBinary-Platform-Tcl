@@ -24,8 +24,9 @@ oo::class create ::ImmediateCommandFormInputProcessor {
 
 oo::define ::ImmediateCommandFormInputProcessor {
     method initDefaults_ImmediateCommandFormInputProcessor {} {
-        my jset timeHelper {}
-        my jset gameCommandCanvas {}
+        my variable timeHelper gameCommandCanvas
+        set timeHelper {}
+        set gameCommandCanvas {}
     }
     method initFields_ImmediateCommandFormInputProcessor {} {
         my jset timeHelper [::TimeDelayHelper new 25]

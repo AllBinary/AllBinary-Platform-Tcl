@@ -11,124 +11,116 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.inventory.order
 
-# Java interface
-package org::allbinary::business::user::commerce::inventory::order::OrderInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub setShippingMethod {
-    my ($self, $shippingType) = @_;
-    die "abstract method setShippingMethod";
+if {[info object isa class ::OrderInterface]} {
+    oo::define ::OrderInterface superclass ::JObject
+} else {
+oo::class create ::OrderInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::OrderInterface {
+    method initDefaults_OrderInterface {} {
+    }
+    method initFields_OrderInterface {} {
+        return
+    }
+    
 
-sub setPaymentMethod {
-    my ($self, $value) = @_;
-    die "abstract method setPaymentMethod";
+    method setShippingMethod {shippingType} {
+        ::error [jexception AbstractMethodError setShippingMethod]
+    }
+    
+
+    method setPaymentMethod {value} {
+        ::error [jexception AbstractMethodError setPaymentMethod]
+    }
+    
+
+    method setSpecial {special} {
+        ::error [jexception AbstractMethodError setSpecial]
+    }
+    
+
+    method setStoreName {value} {
+        ::error [jexception AbstractMethodError setStoreName]
+    }
+    
+
+    method setUserComments {value} {
+        ::error [jexception AbstractMethodError setUserComments]
+    }
+    
+
+    method setUserCancelComments {value} {
+        ::error [jexception AbstractMethodError setUserCancelComments]
+    }
+    
+
+    method setStoreComments {value} {
+        ::error [jexception AbstractMethodError setStoreComments]
+    }
+    
+
+    method setStoreCancelComments {value} {
+        ::error [jexception AbstractMethodError setStoreCancelComments]
+    }
+    
+
+    method getBasket {} {
+        ::error [jexception AbstractMethodError getBasket]
+    }
+    
+
+    method getShippingMethod {} {
+        ::error [jexception AbstractMethodError getShippingMethod]
+    }
+    
+
+    method getPaymentMethod {} {
+        ::error [jexception AbstractMethodError getPaymentMethod]
+    }
+    
+
+    method getSpecial {} {
+        ::error [jexception AbstractMethodError getSpecial]
+    }
+    
+
+    method getId {} {
+        ::error [jexception AbstractMethodError getId]
+    }
+    
+
+    method getStoreName {} {
+        ::error [jexception AbstractMethodError getStoreName]
+    }
+    
+
+    method getUserComments {} {
+        ::error [jexception AbstractMethodError getUserComments]
+    }
+    
+
+    method getUserCancelComments {} {
+        ::error [jexception AbstractMethodError getUserCancelComments]
+    }
+    
+
+    method getStoreComments {} {
+        ::error [jexception AbstractMethodError getStoreComments]
+    }
+    
+
+    method getStoreCancelComments {} {
+        ::error [jexception AbstractMethodError getStoreCancelComments]
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.inventory.order.OrderInterface} ::OrderInterface
+
+namespace eval ::OrderInterface {
 }
 
-
-sub setSpecial {
-    my ($self, $special) = @_;
-    die "abstract method setSpecial";
-}
-
-
-sub setStoreName {
-    my ($self, $value) = @_;
-    die "abstract method setStoreName";
-}
-
-
-sub setUserComments {
-    my ($self, $value) = @_;
-    die "abstract method setUserComments";
-}
-
-
-sub setUserCancelComments {
-    my ($self, $value) = @_;
-    die "abstract method setUserCancelComments";
-}
-
-
-sub setStoreComments {
-    my ($self, $value) = @_;
-    die "abstract method setStoreComments";
-}
-
-
-sub setStoreCancelComments {
-    my ($self, $value) = @_;
-    die "abstract method setStoreCancelComments";
-}
-
-
-sub getBasket {
-    my ($self) = @_;
-    die "abstract method getBasket";
-}
-
-
-sub getShippingMethod {
-    my ($self) = @_;
-    die "abstract method getShippingMethod";
-}
-
-
-sub getPaymentMethod {
-    my ($self) = @_;
-    die "abstract method getPaymentMethod";
-}
-
-
-sub getSpecial {
-    my ($self) = @_;
-    die "abstract method getSpecial";
-}
-
-
-sub getId {
-    my ($self) = @_;
-    die "abstract method getId";
-}
-
-
-sub getStoreName {
-    my ($self) = @_;
-    die "abstract method getStoreName";
-}
-
-
-sub getUserComments {
-    my ($self) = @_;
-    die "abstract method getUserComments";
-}
-
-
-sub getUserCancelComments {
-    my ($self) = @_;
-    die "abstract method getUserCancelComments";
-}
-
-
-sub getStoreComments {
-    my ($self) = @_;
-    die "abstract method getStoreComments";
-}
-
-
-sub getStoreCancelComments {
-    my ($self) = @_;
-    die "abstract method getStoreCancelComments";
-}
-
-use org::allbinary::business::user::commerce::inventory::basket::BasketInterface ();
-
-1;
 

@@ -23,9 +23,10 @@ oo::class create ::GameRunnable {
 
 oo::define ::GameRunnable {
     method initDefaults_GameRunnable {} {
-        my jset WAIT 0
-        my jset FAST 0
-        my jset waitInMillis 0
+        my variable WAIT FAST waitInMillis
+        set WAIT 0
+        set FAST 0
+        set waitInMillis 0
     }
     method initFields_GameRunnable {} {
         my jset WAIT 240

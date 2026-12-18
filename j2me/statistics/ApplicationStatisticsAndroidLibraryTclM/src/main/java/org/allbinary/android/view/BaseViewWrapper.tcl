@@ -11,34 +11,55 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.android.view
 
-package org::allbinary::android::view::BaseViewWrapper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $NULL_VIEW_WRAPPER, 'java::lang::LazyStatic', sub { 'org::allbinary::android::view::BaseViewWrapper'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::BaseViewWrapper]} {
+    oo::define ::BaseViewWrapper superclass ::JObject
+} else {
+oo::class create ::BaseViewWrapper {
+    superclass ::JObject
+}
 }
 
+oo::define ::BaseViewWrapper {
+    method initDefaults_BaseViewWrapper {} {
+    }
+    method initFields_BaseViewWrapper {} {
+        return
+    }
 
-sub invalidate {
-    my ($self) = @_;
+    constructor {} {
+        next
+    }
+    
+
+    method invalidate {} {
+    }
+    
+
+    method postInvalidate {} {
+    }
+}
+jregisterclass {org.allbinary.android.view.BaseViewWrapper} ::BaseViewWrapper
+
+namespace eval ::BaseViewWrapper {
+    variable NULL_VIEW_WRAPPERValue {}
+    variable NULL_VIEW_WRAPPERSet 0
+    proc staticGet_NULL_VIEW_WRAPPER {} {
+        variable NULL_VIEW_WRAPPERValue
+        variable NULL_VIEW_WRAPPERSet
+        if {!$NULL_VIEW_WRAPPERSet} {
+            set NULL_VIEW_WRAPPERSet 1
+            set NULL_VIEW_WRAPPERValue [::BaseViewWrapper new]
+        }
+        return $NULL_VIEW_WRAPPERValue
+    }
+    proc staticSet_NULL_VIEW_WRAPPER {value} {
+        variable NULL_VIEW_WRAPPERValue
+        variable NULL_VIEW_WRAPPERSet
+        set NULL_VIEW_WRAPPERSet 1
+        set NULL_VIEW_WRAPPERValue $value
+    }
 }
 
-
-sub postInvalidate {
-    my ($self) = @_;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-
-1;
 

@@ -11,91 +11,96 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.smtp.configuration.user.event
 
-package org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfiguration;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{name} = undef;
-    $self->{eventListenerClassPath} = undef;
+if {[info object isa class ::UserEmailEventConfiguration]} {
+    oo::define ::UserEmailEventConfiguration superclass ::JObject
+} else {
+oo::class create ::UserEmailEventConfiguration {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new0(@arguments) if scalar(@arguments) == 0;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of UserEmailEventConfiguration takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new0 {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->setName('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-        $self->setEventListenerClassPath('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-        if ($org::allbinary::logic::communication::smtp::configuration::user::event::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::smtp::configuration::user::event::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{EMAILLOGGING})) {
-            $self->{logUtil}->putF("New", $self, " Constructor");
+oo::define ::UserEmailEventConfiguration {
+    method initDefaults_UserEmailEventConfiguration {} {
+        my variable logUtil name eventListenerClassPath
+        set logUtil {}
+        set name {}
+        set eventListenerClassPath {}
+    }
+    method initFields_UserEmailEventConfiguration {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_UserEmailEventConfiguration
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 0} {
+                lappend jctorCalls [list jctor_UserEmailEventConfiguration_1 {*}$jctorArgs]
+                next 
+                my initFields_UserEmailEventConfiguration
+                break
+            }
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs hashMap
+                lappend jctorCalls [list jctor_UserEmailEventConfiguration_2 {*}$jctorArgs]
+                next 
+                my initFields_UserEmailEventConfiguration
+                break
+            }
+            ::error "No matching UserEmailEventConfiguration constructor for [llength $jctorArgs] arguments"
         }
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $hashMap) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->setName($hashMap->get($org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationData::NAME));
-        $self->setEventListenerClassPath($hashMap->get($org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationData::LISTENER_CLASSPATH));
-        if ($org::allbinary::logic::communication::smtp::configuration::user::event::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::smtp::configuration::user::event::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{EMAILLOGGING})) {
-            $self->{logUtil}->putF("Log: " . $self->log(), $self, " Constructor");
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_UserEmailEventConfiguration_1 {} {
+        my setName [[::StringUtil::getInstance] jget EMPTY_STRING]
+        my setEventListenerClassPath [[::StringUtil::getInstance] jget EMPTY_STRING]
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget EMAILLOGGING]]} {
+            [my jget logUtil] putF "New" [self] " Constructor"
         }
-    return $self;
+    }
+    
+    method jctor_UserEmailEventConfiguration_2 {hashMap} {
+        my setName [$hashMap get [::UserEmailEventConfigurationData::staticGet_NAME]]
+        my setEventListenerClassPath [$hashMap get [::UserEmailEventConfigurationData::staticGet_LISTENER_CLASSPATH]]
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget EMAILLOGGING]]} {
+            [my jget logUtil] putF [string cat "Log: " [jstr [my log]]] [self] " Constructor"
+        }
+    }
+    
+
+    method getName {} {
+        return [my jget name]
+    }
+    
+
+    method setName {name} {
+        my jset name $name
+    }
+    
+
+    method getEventListenerClassPath {} {
+        return [my jget eventListenerClassPath]
+    }
+    
+
+    method setEventListenerClassPath {eventListenerClassPath} {
+        my jset eventListenerClassPath $eventListenerClassPath
+    }
+    
+
+    method log {} {
+        return [string cat [string cat [string cat [string cat "\nUser Email Event Log Info:" "\nName: "] [my getName]] "\nEventListenerClassPath: "] [jstr [my getEventListenerClassPath]]]
+    }
+}
+jregisterclass {org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventConfiguration} ::UserEmailEventConfiguration {::UserEmailEventConfigurationInterface}
+
+namespace eval ::UserEmailEventConfiguration {
 }
 
-
-sub getName {
-    my ($self) = @_;
-        return $self->{name};
-}
-
-
-sub setName {
-    my ($self, $name) = @_;
-        $self->{name} = $name;
-}
-
-
-sub getEventListenerClassPath {
-    my ($self) = @_;
-        return $self->{eventListenerClassPath};
-}
-
-
-sub setEventListenerClassPath {
-    my ($self, $eventListenerClassPath) = @_;
-        $self->{eventListenerClassPath} = $eventListenerClassPath;
-}
-
-
-sub log {
-    my ($self) = @_;
-        return "\nUser Email Event Log Info:" . "\nName: " . $self->getName() . "\nEventListenerClassPath: " . $self->getEventListenerClassPath();
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationInterface ();
-use org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationData ();
-
-1;
 

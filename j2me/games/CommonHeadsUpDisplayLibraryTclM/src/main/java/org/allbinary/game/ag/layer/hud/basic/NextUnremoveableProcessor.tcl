@@ -24,7 +24,8 @@ oo::class create ::NextUnremoveableProcessor {
 
 oo::define ::NextUnremoveableProcessor {
     method initDefaults_NextUnremoveableProcessor {} {
-        my jset updateMeasurementProcessor {}
+        my variable updateMeasurementProcessor
+        set updateMeasurementProcessor {}
     }
     method initFields_NextUnremoveableProcessor {} {
         
@@ -34,7 +35,6 @@ oo::define ::NextUnremoveableProcessor {
     constructor {updateMeasurementProcessor} {
         my initDefaults_NextUnremoveableProcessor
         next
-        my initFields_NextUnremoveableProcessor
         my jset updateMeasurementProcessor $updateMeasurementProcessor
     }
     

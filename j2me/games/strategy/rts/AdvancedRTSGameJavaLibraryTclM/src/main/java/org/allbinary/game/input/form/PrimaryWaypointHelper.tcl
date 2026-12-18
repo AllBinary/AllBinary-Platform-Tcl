@@ -23,7 +23,8 @@ oo::class create ::PrimaryWaypointHelper {
 
 oo::define ::PrimaryWaypointHelper {
     method initDefaults_PrimaryWaypointHelper {} {
-        my jset waypointLayer {}
+        my variable waypointLayer
+        set waypointLayer {}
     }
     method initFields_PrimaryWaypointHelper {} {
         my jset waypointLayer [::NullPathFindingLayer::staticGet_NULL_PATH_FINDING_LAYER]

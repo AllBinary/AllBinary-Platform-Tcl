@@ -29,9 +29,7 @@ oo::define ::NullVehicleLayer {
     }
 
     constructor {} {
-        my initDefaults_NullVehicleLayer
         next
-        my initFields_NullVehicleLayer
     }
     
 

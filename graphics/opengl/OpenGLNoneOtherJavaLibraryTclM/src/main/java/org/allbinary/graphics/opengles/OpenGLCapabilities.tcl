@@ -23,18 +23,19 @@ oo::class create ::OpenGLCapabilities {
 
 oo::define ::OpenGLCapabilities {
     method initDefaults_OpenGLCapabilities {} {
-        my jset CUSTOM_GL_SURFACE_VIEW false
-        my jset VERSION_1_0 {}
-        my jset VERSION_1_1 {}
-        my jset VERSION_2_0 {}
-        my jset VERSION_3_0 {}
-        my jset VERSION_3_1 {}
-        my jset VERSION_3_2 {}
-        my jset VERSION_HIGHER_THAN_EXISTS {}
-        my jset glVersion {}
-        my jset shaderVersion 0
-        my jset glInstanceVersion {}
-        my jset maxTextureSize 0
+        my variable CUSTOM_GL_SURFACE_VIEW VERSION_1_0 VERSION_1_1 VERSION_2_0 VERSION_3_0 VERSION_3_1 VERSION_3_2 VERSION_HIGHER_THAN_EXISTS glVersion shaderVersion glInstanceVersion maxTextureSize
+        set CUSTOM_GL_SURFACE_VIEW false
+        set VERSION_1_0 {}
+        set VERSION_1_1 {}
+        set VERSION_2_0 {}
+        set VERSION_3_0 {}
+        set VERSION_3_1 {}
+        set VERSION_3_2 {}
+        set VERSION_HIGHER_THAN_EXISTS {}
+        set glVersion {}
+        set shaderVersion 0
+        set glInstanceVersion {}
+        set maxTextureSize 0
     }
     method initFields_OpenGLCapabilities {} {
         my jset CUSTOM_GL_SURFACE_VIEW true

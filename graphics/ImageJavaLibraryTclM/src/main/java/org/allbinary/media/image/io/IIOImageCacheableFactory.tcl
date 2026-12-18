@@ -11,32 +11,35 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image.io
 
-package org::allbinary::media::image::io::IIOImageCacheableFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::logic::util::cache::CacheableInterfaceFactoryInterface';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::IIOImageCacheableFactory]} {
+    oo::define ::IIOImageCacheableFactory superclass ::JObject
+} else {
+oo::class create ::IIOImageCacheableFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::IIOImageCacheableFactory {
+    method initDefaults_IIOImageCacheableFactory {} {
+    }
+    method initFields_IIOImageCacheableFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
 
-sub getInstance {
-    my ($self, $key) = @_;
-        return 'org::allbinary::media::image::io::IIOImageCacheable'->new($key);
+    method getInstance {key} {
+        return [::IIOImageCacheable new $key]
+    }
+}
+jregisterclass {org.allbinary.media.image.io.IIOImageCacheableFactory} ::IIOImageCacheableFactory {::CacheableInterfaceFactoryInterface}
+
+namespace eval ::IIOImageCacheableFactory {
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::util::cache::CacheableInterface ();
-use org::allbinary::logic::util::cache::CacheableInterfaceFactoryInterface ();
-use org::allbinary::media::image::io::IIOImageCacheable ();
-
-1;
 

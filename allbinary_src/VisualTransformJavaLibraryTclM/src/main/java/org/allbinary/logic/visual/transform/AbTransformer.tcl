@@ -11,106 +11,99 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform
 
-package org::allbinary::logic::visual::transform::AbTransformer;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::logic::visual::transform::BasicTransformerInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{transformInfoInterface} = undef;
-    $self->{inputStream} = undef;
-    $self->{uriResolver} = undef;
+if {[info object isa class ::AbTransformer]} {
+    oo::define ::AbTransformer superclass ::JObject
+} else {
+oo::class create ::AbTransformer {
+    superclass ::JObject
+}
 }
 
+oo::define ::AbTransformer {
+    method initDefaults_AbTransformer {} {
+        my variable logUtil commonStrings transformInfoInterface inputStream uriResolver
+        set logUtil {}
+        set commonStrings {}
+        set transformInfoInterface {}
+        set inputStream {}
+        set uriResolver {}
+    }
+    method initFields_AbTransformer {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        
+        
+        
+        return
+    }
+    
+    constructor {transformInfoInterface} {
+        my initDefaults_AbTransformer
+        next
+        my initFields_AbTransformer
+        my jset transformInfoInterface $transformInfoInterface
+    }
+    
 
-sub new {
-    my ($class, $transformInfoInterface) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{transformInfoInterface} = $transformInfoInterface;
-    return $self;
-}
+    method getTransformInfoInterface {} {
+        return [my jget transformInfoInterface]
+    }
+    
 
+    method setInputStream {inputStream} {
+        my jset inputStream $inputStream
+    }
+    
 
-sub getTransformInfoInterface {
-    my ($self) = @_;
-        return $self->{transformInfoInterface};
-}
+    method setURIResolver {uriResolver} {
+        my jset uriResolver $uriResolver
+    }
+    
 
+    method getInputStream {} {
+        return [my jget inputStream]
+    }
+    
 
-sub setInputStream {
-    my ($self, $inputStream) = @_;
-        $self->{inputStream} = $inputStream;
-}
+    method getURIResolver {} {
+        return [my jget uriResolver]
+    }
+    
 
+    method getStreamSource {} {
+        return [::StreamSource new [my getInputStream]]
+    }
+    
 
-sub setURIResolver {
-    my ($self, $uriResolver) = @_;
-        $self->{uriResolver} = $uriResolver;
-}
-
-
-sub getInputStream {
-    my ($self) = @_;
-        return $self->{inputStream};
-}
-
-
-sub getURIResolver {
-    my ($self) = @_;
-        return $self->{uriResolver};
-}
-
-
-sub getStreamSource {
-    my ($self) = @_;
-        return 'javax::xml::transform::stream::StreamSource'->new($self->getInputStream());
-}
-
-
-# throws Exception
-sub translate {
-    my ($self, $xmlDocumentStr) = @_;
+    method translate {xmlDocumentStr} {
+        my variable logUtil
         try {
-            if ($org::allbinary::logic::visual::transform::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{XMLLOGGING})) {
-                $self->{logUtil}->putF("xml: \n" . $xmlDocumentStr, $self, "translate(String xmlDocumentStr)");
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget XMLLOGGING]]} {
+                $logUtil putF [string cat "xml: \n" $xmlDocumentStr] [self] "translate(String xmlDocumentStr)"
             }
-            if (!defined($self->getURIResolver())) {
-                die ("No URIResolver");
+            if {[expr {[my getURIResolver] eq {}}]} {
+                ::error [jexception Exception "No URIResolver"]
             }
-            my $result = 'org::allbinary::data::tree::dom::XslHelper'->getInstance()->translate($self->getURIResolver(), 'javax::xml::transform::stream::StreamSource'->new($self->getInputStream()), 'javax::xml::transform::stream::StreamSource'->new('java::io::StringBufferInputStream'->new($xmlDocumentStr)));
-            if ($org::allbinary::logic::visual::transform::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{XSLLOGGING})) {
-                $self->{logUtil}->putF("translated xml: " . $result, $self, "translate(String xmlDocumentStr)");
+            set result [[::XslHelper::getInstance] translate [my getURIResolver] [::StreamSource new [my getInputStream]] [::StreamSource new [::StringBufferInputStream new $xmlDocumentStr]]]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget XSLLOGGING]]} {
+                $logUtil putF [string cat "translated xml: " $result] [self] "translate(String xmlDocumentStr)"
             }
-            my $transformInfoObjectConfigGeneratorInterface = 'org::allbinary::logic::visual::transform::info::objectConfig::generator::TransformInfoObjectConfigGeneratorFactory'->getInstance()->getInstance($self->getTransformInfoInterface());
-            return $transformInfoObjectConfigGeneratorInterface->process($result);
-        } catch ($e) {
-            if ($org::allbinary::logic::visual::transform::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                $self->{logUtil}->put($self->{transformInfoInterface}->log(), $self, "translate(document)", $e);
+            set transformInfoObjectConfigGeneratorInterface [[::TransformInfoObjectConfigGeneratorFactory::getInstance] getInstance [my getTransformInfoInterface]]
+            return [$transformInfoObjectConfigGeneratorInterface process $result]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                $logUtil put [[my jget transformInfoInterface] log] [self] "translate(document)" $e
             }
-            die $e;
+            ::error $e
         }
+    }
+}
+jregisterclass {org.allbinary.logic.visual.transform.AbTransformer} ::AbTransformer {::BasicTransformerInterface}
+
+namespace eval ::AbTransformer {
 }
 
-use java::lang::Object ();
-# use java::io::InputStream ();
-# use java::io::StringBufferInputStream ();
-# use javax::xml::transform::URIResolver ();
-# use javax::xml::transform::stream::StreamSource ();
-use org::allbinary::data::tree::dom::XslHelper ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::allbinary::logic::visual::transform::info::objectConfig::generator::TransformInfoObjectConfigGenerator ();
-use org::allbinary::logic::visual::transform::info::objectConfig::generator::TransformInfoObjectConfigGeneratorFactory ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::visual::transform::BasicTransformerInterface ();
-
-1;
 

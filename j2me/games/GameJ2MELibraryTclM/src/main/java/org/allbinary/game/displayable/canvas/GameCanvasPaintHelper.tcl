@@ -24,7 +24,8 @@ oo::class create ::GameCanvasPaintHelper {
 
 oo::define ::GameCanvasPaintHelper {
     method initDefaults_GameCanvasPaintHelper {} {
-        my jset gameCanvas {}
+        my variable gameCanvas
+        set gameCanvas {}
     }
     method initFields_GameCanvasPaintHelper {} {
         
@@ -34,7 +35,6 @@ oo::define ::GameCanvasPaintHelper {
     constructor {gameCanvas} {
         my initDefaults_GameCanvasPaintHelper
         next
-        my initFields_GameCanvasPaintHelper
         my jset gameCanvas $gameCanvas
     }
     

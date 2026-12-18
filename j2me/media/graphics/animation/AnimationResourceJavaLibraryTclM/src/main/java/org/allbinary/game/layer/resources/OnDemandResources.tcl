@@ -23,7 +23,8 @@ oo::class create ::OnDemandResources {
 
 oo::define ::OnDemandResources {
     method initDefaults_OnDemandResources {} {
-        my jset logUtil {}
+        my variable logUtil
+        set logUtil {}
     }
     method initFields_OnDemandResources {} {
         my jset logUtil [::LogUtil::getInstance]

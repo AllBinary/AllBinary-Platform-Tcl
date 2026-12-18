@@ -11,50 +11,66 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.business.init
 
-package org::allbinary::business::init::InitInfo2;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::business::init::InitInfo2'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{directory} = 'org::allbinary::logic::io::file::directory::Directory'->getInstance();
+if {[info object isa class ::InitInfo2]} {
+    oo::define ::InitInfo2 superclass ::JObject
+} else {
+oo::class create ::InitInfo2 {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+oo::define ::InitInfo2 {
+    method initDefaults_InitInfo2 {} {
+        my variable directory
+        set directory {}
+    }
+    method initFields_InitInfo2 {} {
+        my jset directory [::Directory::getInstance]
+        return
+    }
+
+    constructor {} {
+        my initDefaults_InitInfo2
+        next
+        my initFields_InitInfo2
+    }
+    
+    
+
+    method isTestHtmlPathValid {value} {
+        return [[my jget directory] create $value]
+    }
+    
+
+    method isMainPathValid {value} {
+        return [[my jget directory] create $value]
+    }
+}
+jregisterclass {org.allbinary.business.init.InitInfo2} ::InitInfo2
+
+namespace eval ::InitInfo2 {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::InitInfo2 new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::InitInfo2::staticGet_instance]
+    }
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::business::init::InitInfo2::instance;
-}
-
-
-sub isTestHtmlPathValid {
-    my ($self, $value) = @_;
-        return $self->{directory}->create($value);
-}
-
-
-sub isMainPathValid {
-    my ($self, $value) = @_;
-        return $self->{directory}->create($value);
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::logic::io::file::directory::Directory ();
-use org::allbinary::logic::io::path::AbPath ();
-
-1;
 

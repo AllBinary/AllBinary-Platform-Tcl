@@ -24,7 +24,8 @@ oo::class create ::TimedVectorAnimation {
 
 oo::define ::TimedVectorAnimation {
     method initDefaults_TimedVectorAnimation {} {
-        my jset timeElapsedHelper {}
+        my variable timeElapsedHelper
+        set timeElapsedHelper {}
     }
     method initFields_TimedVectorAnimation {} {
         my jset timeElapsedHelper [::TimeDelayHelper new 200]

@@ -11,15 +11,26 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module
 
-# Java interface
-package org::allbinary::input::automation::module::InputAutomationActionInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
+if {[info object isa class ::InputAutomationActionInterface]} {
+    oo::define ::InputAutomationActionInterface superclass ::JObject
+} else {
+oo::class create ::InputAutomationActionInterface {
+    superclass ::JObject
+}
+}
 
+oo::define ::InputAutomationActionInterface {
+    method initDefaults_InputAutomationActionInterface {} {
+    }
+    method initFields_InputAutomationActionInterface {} {
+        return
+    }
+}
+jregisterclass {org.allbinary.input.automation.module.InputAutomationActionInterface} ::InputAutomationActionInterface
 
+namespace eval ::InputAutomationActionInterface {
+}
 
-1;
 

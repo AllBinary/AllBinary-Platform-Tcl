@@ -11,42 +11,44 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.modules.admin.store.product
 
-package org::allbinary::business::user::modules::admin::store::product::ProductStoreAdminUserFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::business::user::UserFactoryInterface';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::ProductStoreAdminUserFactory]} {
+    oo::define ::ProductStoreAdminUserFactory superclass ::JObject
+} else {
+oo::class create ::ProductStoreAdminUserFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::ProductStoreAdminUserFactory {
+    method initDefaults_ProductStoreAdminUserFactory {} {
+    }
+    method initFields_ProductStoreAdminUserFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+    method getInstance {args} {
+        if {[llength $args] == 0} {
+        return [::ProductStoreAdminUser new]
+            return
+        }
+        if {[llength $args] == 1} {
+            lassign $args hashMap
+        return [::ProductStoreAdminUser new $hashMap]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+}
+jregisterclass {org.allbinary.business.user.modules.admin.store.product.ProductStoreAdminUserFactory} ::ProductStoreAdminUserFactory {::UserFactoryInterface}
 
-# throws Exception
-sub getInstance {
-    my ($self) = @_;
-        return 'org::allbinary::business::user::modules::admin::store::product::ProductStoreAdminUser'->new();
+namespace eval ::ProductStoreAdminUserFactory {
 }
 
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($self, $hashMap) = @_;
-        return 'org::allbinary::business::user::modules::admin::store::product::ProductStoreAdminUser'->new($hashMap);
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::business::user::UserFactoryInterface ();
-use org::allbinary::business::user::UserInterface ();
-use org::allbinary::business::user::modules::admin::store::product::ProductStoreAdminUser ();
-
-1;
 

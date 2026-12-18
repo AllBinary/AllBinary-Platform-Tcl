@@ -29,9 +29,7 @@ oo::define ::DemoSetup {
     }
 
     constructor {} {
-        my initDefaults_DemoSetup
         next
-        my initFields_DemoSetup
     }
     
 

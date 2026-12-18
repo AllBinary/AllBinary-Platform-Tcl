@@ -11,229 +11,222 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.system.hardware.components.linux
 
-package org::allbinary::logic::system::hardware::components::linux::Cpu;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::logic::system::hardware::components::interfaces::CpuInterface','org::allbinary::logic::system::hardware::components::interfaces::HardwareComponentInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{CPUFILE} = "/proc/cpuinfo";
-    $self->{cpuHashMap} = undef;
+if {[info object isa class ::Cpu]} {
+    oo::define ::Cpu superclass ::JObject
+} else {
+oo::class create ::Cpu {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new0(@arguments) if scalar(@arguments) == 0;
-    die "No constructor of Cpu takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new1 {
-    my ($class, $filePath) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->init($filePath);
-    return $self;
-}
-
-
-sub _new0 {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->init($self->{CPUFILE});
-    return $self;
-}
-
-
-# throws Exception
-sub init {
-    my ($self, $filePath) = @_;
-        my $lineNumberReader = undef;
-        try {
-            $self->init($lineNumberReader, $filePath);
-        } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{OS})) {
-                $self->{logUtil}->put('org::allbinary::logic::string::StringMaker'->new()->append("Cpu Data: ")->append($self->toString())->toString(), $self, $self->{commonStrings}->{CONSTRUCTOR}, $e);
+oo::define ::Cpu {
+    method initDefaults_Cpu {} {
+        my variable logUtil commonStrings CPUFILE cpuHashMap
+        set logUtil {}
+        set commonStrings {}
+        set CPUFILE {}
+        set cpuHashMap {}
+    }
+    method initFields_Cpu {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset CPUFILE "/proc/cpuinfo"
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_Cpu
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs filePath
+                lappend jctorCalls [list jctor_Cpu_1 {*}$jctorArgs]
+                next 
+                my initFields_Cpu
+                break
             }
-            die $e;
+            if {[llength $jctorArgs] == 0} {
+                lappend jctorCalls [list jctor_Cpu_2 {*}$jctorArgs]
+                next 
+                my initFields_Cpu
+                break
+            }
+            ::error "No matching Cpu constructor for [llength $jctorArgs] arguments"
         }
-}
-
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub init {
-    my ($self, $lineNumberReader, $filePath) = @_;
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_Cpu_1 {filePath} {
+        my init $filePath
+    }
+    
+    method jctor_Cpu_2 {} {
+        my init [my jget CPUFILE]
+    }
+    
+    method init {args} {
+        if {[llength $args] == 1} {
+            lassign $args filePath
+        set lineNumberReader {}
         try {
-            my $fileReader = 'java::io::FileReader'->new($filePath);
-            $lineNumberReader = 'java::io::LineNumberReader'->new($fileReader);
-            $self->{cpuHashMap} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-            if (!defined($lineNumberReader)) {
-                my $fileVector = 'org::allbinary::logic::io::file::directory::SubDirectory'->getInstance()->search($filePath, 'org::allbinary::logic::io::file::AbFile'->createAbFile('org::allbinary::logic::io::file::FilePathData'->getInstance()->{PATH_START}));
-                if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{OS})) {
-                    $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("Cpu File BasicArrayList Size: ")->appendint($fileVector->size())->toString(), $self, $self->{commonStrings}->{CONSTRUCTOR});
+            my init $lineNumberReader $filePath
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget OS]]} {
+                [my jget logUtil] put [jstr [[[::StringMaker new] append "Cpu Data: "] append [jstr [self]]]] [self] [[my jget commonStrings] jget CONSTRUCTOR] $e
+            }
+            ::error $e
+        }
+            return
+        }
+        if {[llength $args] == 2} {
+            lassign $args lineNumberReader filePath
+        my variable cpuHashMap
+        try {
+            set fileReader [::FileReader new $filePath]
+            set lineNumberReader [::LineNumberReader new $fileReader]
+            my jset cpuHashMap [[::StdUtil::getInstance] createHashMap]
+            if {[expr {$lineNumberReader eq {}}]} {
+                set fileVector [[::SubDirectory::getInstance] search $filePath [::AbFile::createAbFile [[::FilePathData::getInstance] jget PATH_START]]]
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget OS]]} {
+                    [my jget logUtil] putF [jstr [[[::StringMaker new] append "Cpu File BasicArrayList Size: "] appendint [$fileVector size]]] [self] [[my jget commonStrings] jget CONSTRUCTOR]
                 }
-                if (!$fileVector->isEmpty()) {
-                    my $file = $fileVector->get(0);
-                    $lineNumberReader = 'java::io::LineNumberReader'->new('java::io::FileReader'->new($file->getPath()));
+                if {[expr {![$fileVector isEmpty]}]} {
+                    set file [$fileVector get 0]
+                    set lineNumberReader [::LineNumberReader new [::FileReader new [$file getPath]]]
                 }
             }
-            if (defined($lineNumberReader)) {
-                my $nextLine = $lineNumberReader->readLine();
-                while (defined($nextLine)) {
-                    my $index = index($nextLine, ":");
-                    if ($index >= 0) {
-                        my $key = substr($nextLine, 0, ($index) - (0));
-                        my $valueIndex = $index + 1;
-                        my $value = substr($nextLine, $valueIndex, (length($nextLine)) - ($valueIndex));
-                        if (index($key, $org::allbinary::logic::system::hardware::components::linux::CpuInfo::PROCESSOR->toString()) >= 0) {
-                            $self->{cpuHashMap}->put($org::allbinary::logic::system::hardware::components::linux::CpuInfo::PROCESSOR, $value);
+            if {[expr {$lineNumberReader ne {}}]} {
+                set nextLine [$lineNumberReader readLine]
+                while {[expr {$nextLine ne {}}]} {
+                    set index [jstringfind $nextLine [jchar [scan ":" %c]] first]
+                    if {[expr {$index >= 0}]} {
+                        set key [jsubstring $nextLine 0 $index]
+                        set valueIndex [jint [expr {$index + 1}]]
+                        set value [jsubstring $nextLine $valueIndex [string length $nextLine]]
+                        if {[expr {[jstringfind $key [jstr [::CpuInfo::staticGet_PROCESSOR]] first] >= 0}]} {
+                            $cpuHashMap put [::CpuInfo::staticGet_PROCESSOR] $value
                         }
-                        if (index($key, $org::allbinary::logic::system::hardware::components::linux::CpuInfo::VENDORID->toString()) >= 0) {
-                            $self->{cpuHashMap}->put($org::allbinary::logic::system::hardware::components::linux::CpuInfo::VENDORID, $value);
+                        if {[expr {[jstringfind $key [jstr [::CpuInfo::staticGet_VENDORID]] first] >= 0}]} {
+                            $cpuHashMap put [::CpuInfo::staticGet_VENDORID] $value
                         }
-                        if (index($key, $org::allbinary::logic::system::hardware::components::linux::CpuInfo::CPUFAMILY->toString()) >= 0) {
-                            $self->{cpuHashMap}->put($org::allbinary::logic::system::hardware::components::linux::CpuInfo::CPUFAMILY, $value);
+                        if {[expr {[jstringfind $key [jstr [::CpuInfo::staticGet_CPUFAMILY]] first] >= 0}]} {
+                            $cpuHashMap put [::CpuInfo::staticGet_CPUFAMILY] $value
                         }
-                        if (index($key, $org::allbinary::logic::system::hardware::components::linux::CpuInfo::MODEL->toString()) >= 0) {
-                            $self->{cpuHashMap}->put($org::allbinary::logic::system::hardware::components::linux::CpuInfo::MODEL, $value);
+                        if {[expr {[jstringfind $key [jstr [::CpuInfo::staticGet_MODEL]] first] >= 0}]} {
+                            $cpuHashMap put [::CpuInfo::staticGet_MODEL] $value
                         }
-                        if (index($key, $org::allbinary::logic::system::hardware::components::linux::CpuInfo::MODELNAME->toString()) >= 0) {
-                            $self->{cpuHashMap}->put($org::allbinary::logic::system::hardware::components::linux::CpuInfo::MODELNAME, $value);
+                        if {[expr {[jstringfind $key [jstr [::CpuInfo::staticGet_MODELNAME]] first] >= 0}]} {
+                            $cpuHashMap put [::CpuInfo::staticGet_MODELNAME] $value
                         }
-                        if (index($key, $org::allbinary::logic::system::hardware::components::linux::CpuInfo::STEPPING->toString()) >= 0) {
-                            $self->{cpuHashMap}->put($org::allbinary::logic::system::hardware::components::linux::CpuInfo::STEPPING, $value);
+                        if {[expr {[jstringfind $key [jstr [::CpuInfo::staticGet_STEPPING]] first] >= 0}]} {
+                            $cpuHashMap put [::CpuInfo::staticGet_STEPPING] $value
                         }
-                        if (index($key, $org::allbinary::logic::system::hardware::components::linux::CpuInfo::CPUMHZ->toString()) >= 0) {
-                            $self->{cpuHashMap}->put($org::allbinary::logic::system::hardware::components::linux::CpuInfo::CPUMHZ, $value);
+                        if {[expr {[jstringfind $key [jstr [::CpuInfo::staticGet_CPUMHZ]] first] >= 0}]} {
+                            $cpuHashMap put [::CpuInfo::staticGet_CPUMHZ] $value
                         }
-                        if (index($key, $org::allbinary::logic::system::hardware::components::linux::CpuInfo::CACHESIZE->toString()) >= 0) {
-                            $self->{cpuHashMap}->put($org::allbinary::logic::system::hardware::components::linux::CpuInfo::CACHESIZE, $value);
+                        if {[expr {[jstringfind $key [jstr [::CpuInfo::staticGet_CACHESIZE]] first] >= 0}]} {
+                            $cpuHashMap put [::CpuInfo::staticGet_CACHESIZE] $value
                         }
                     }
-                    $nextLine = $lineNumberReader->readLine();
+                    set nextLine [$lineNumberReader readLine]
                 }
             }
-        } catch ($exception) { die $exception; } finally {
-            if (defined($lineNumberReader)) {
-                $lineNumberReader->close();
+        } finally {
+            if {[expr {$lineNumberReader ne {}}]} {
+                $lineNumberReader close
             }
         }
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
+
+    method getProcessor {} {
+        return [[my jget cpuHashMap] get [::CpuInfo::staticGet_PROCESSOR]]
+    }
+    
+
+    method getVendorId {} {
+        return [[my jget cpuHashMap] get [::CpuInfo::staticGet_VENDORID]]
+    }
+    
+
+    method getCpuFamily {} {
+        return [[my jget cpuHashMap] get [::CpuInfo::staticGet_CPUFAMILY]]
+    }
+    
+
+    method getModel {} {
+        return [[my jget cpuHashMap] get [::CpuInfo::staticGet_MODEL]]
+    }
+    
+
+    method getModelName {} {
+        return [[my jget cpuHashMap] get [::CpuInfo::staticGet_MODELNAME]]
+    }
+    
+
+    method getStepping {} {
+        return [[my jget cpuHashMap] get [::CpuInfo::staticGet_STEPPING]]
+    }
+    
+
+    method getCpuSpeed {} {
+        return [[my jget cpuHashMap] get [::CpuInfo::staticGet_CPUMHZ]]
+    }
+    
+
+    method getCacheSize {} {
+        return [[my jget cpuHashMap] get [::CpuInfo::staticGet_CACHESIZE]]
+    }
+    
+    method compareTo {args} {
+        if {[llength $args] == 1 && [joverload $args {CpuInterface}]} {
+            lassign $args cpuInterface
+        return true
+            return
+        }
+        if {[llength $args] == 1 && [joverload $args {HardwareComponentInterface}]} {
+            lassign $args componentInterface
+        return true
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
+
+    method toString {} {
+        set commonLabels [::CommonLabels::getInstance]
+        set commonSeps [::CommonSeps::getInstance]
+        set stringMaker [::StringMaker new]
+        [[$stringMaker append [jstr [::CpuInfo::staticGet_PROCESSOR]]] append [$commonLabels jget COLON_SEP]] append [my getProcessor]
+        $stringMaker append [$commonSeps jget NEW_LINE]
+        [[$stringMaker append [jstr [::CpuInfo::staticGet_VENDORID]]] append [$commonLabels jget COLON_SEP]] append [my getVendorId]
+        $stringMaker append [$commonSeps jget NEW_LINE]
+        [[$stringMaker append [jstr [::CpuInfo::staticGet_CPUFAMILY]]] append [$commonLabels jget COLON_SEP]] append [my getCpuFamily]
+        $stringMaker append [$commonSeps jget NEW_LINE]
+        [[$stringMaker append [jstr [::CpuInfo::staticGet_MODEL]]] append [$commonLabels jget COLON_SEP]] append [my getModel]
+        $stringMaker append [$commonSeps jget NEW_LINE]
+        [[$stringMaker append [jstr [::CpuInfo::staticGet_MODELNAME]]] append [$commonLabels jget COLON_SEP]] append [my getModelName]
+        $stringMaker append [$commonSeps jget NEW_LINE]
+        [[$stringMaker append [jstr [::CpuInfo::staticGet_STEPPING]]] append [$commonLabels jget COLON_SEP]] append [my getStepping]
+        $stringMaker append [$commonSeps jget NEW_LINE]
+        [[$stringMaker append [jstr [::CpuInfo::staticGet_CPUMHZ]]] append [$commonLabels jget COLON_SEP]] append [my getCpuSpeed]
+        $stringMaker append [$commonSeps jget NEW_LINE]
+        [[$stringMaker append [jstr [::CpuInfo::staticGet_CACHESIZE]]] append [$commonLabels jget COLON_SEP]] append [my getCacheSize]
+        return [jstr $stringMaker]
+    }
+}
+jregisterclass {org.allbinary.logic.system.hardware.components.linux.Cpu} ::Cpu {::CpuInterface ::HardwareComponentInterface}
+
+namespace eval ::Cpu {
 }
 
-
-sub getProcessor {
-    my ($self) = @_;
-        return $self->{cpuHashMap}->get($org::allbinary::logic::system::hardware::components::linux::CpuInfo::PROCESSOR);
-}
-
-
-sub getVendorId {
-    my ($self) = @_;
-        return $self->{cpuHashMap}->get($org::allbinary::logic::system::hardware::components::linux::CpuInfo::VENDORID);
-}
-
-
-sub getCpuFamily {
-    my ($self) = @_;
-        return $self->{cpuHashMap}->get($org::allbinary::logic::system::hardware::components::linux::CpuInfo::CPUFAMILY);
-}
-
-
-sub getModel {
-    my ($self) = @_;
-        return $self->{cpuHashMap}->get($org::allbinary::logic::system::hardware::components::linux::CpuInfo::MODEL);
-}
-
-
-sub getModelName {
-    my ($self) = @_;
-        return $self->{cpuHashMap}->get($org::allbinary::logic::system::hardware::components::linux::CpuInfo::MODELNAME);
-}
-
-
-sub getStepping {
-    my ($self) = @_;
-        return $self->{cpuHashMap}->get($org::allbinary::logic::system::hardware::components::linux::CpuInfo::STEPPING);
-}
-
-
-sub getCpuSpeed {
-    my ($self) = @_;
-        return $self->{cpuHashMap}->get($org::allbinary::logic::system::hardware::components::linux::CpuInfo::CPUMHZ);
-}
-
-
-sub getCacheSize {
-    my ($self) = @_;
-        return $self->{cpuHashMap}->get($org::allbinary::logic::system::hardware::components::linux::CpuInfo::CACHESIZE);
-}
-
-
-sub compareTo {
-    my ($self, $cpuInterface) = @_;
-        return 1;
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub compareTo {
-    my ($self, $componentInterface) = @_;
-        return 1;
-}
-
-
-sub toString {
-    my ($self) = @_;
-        my $commonLabels = 'org::allbinary::string::CommonLabels'->getInstance();
-        my $commonSeps = 'org::allbinary::string::CommonSeps'->getInstance();
-        my $stringMaker = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringMaker->append($org::allbinary::logic::system::hardware::components::linux::CpuInfo::PROCESSOR->toString())->append($commonLabels->{COLON_SEP})->append($self->getProcessor());
-        $stringMaker->append($commonSeps->{NEW_LINE});
-        $stringMaker->append($org::allbinary::logic::system::hardware::components::linux::CpuInfo::VENDORID->toString())->append($commonLabels->{COLON_SEP})->append($self->getVendorId());
-        $stringMaker->append($commonSeps->{NEW_LINE});
-        $stringMaker->append($org::allbinary::logic::system::hardware::components::linux::CpuInfo::CPUFAMILY->toString())->append($commonLabels->{COLON_SEP})->append($self->getCpuFamily());
-        $stringMaker->append($commonSeps->{NEW_LINE});
-        $stringMaker->append($org::allbinary::logic::system::hardware::components::linux::CpuInfo::MODEL->toString())->append($commonLabels->{COLON_SEP})->append($self->getModel());
-        $stringMaker->append($commonSeps->{NEW_LINE});
-        $stringMaker->append($org::allbinary::logic::system::hardware::components::linux::CpuInfo::MODELNAME->toString())->append($commonLabels->{COLON_SEP})->append($self->getModelName());
-        $stringMaker->append($commonSeps->{NEW_LINE});
-        $stringMaker->append($org::allbinary::logic::system::hardware::components::linux::CpuInfo::STEPPING->toString())->append($commonLabels->{COLON_SEP})->append($self->getStepping());
-        $stringMaker->append($commonSeps->{NEW_LINE});
-        $stringMaker->append($org::allbinary::logic::system::hardware::components::linux::CpuInfo::CPUMHZ->toString())->append($commonLabels->{COLON_SEP})->append($self->getCpuSpeed());
-        $stringMaker->append($commonSeps->{NEW_LINE});
-        $stringMaker->append($org::allbinary::logic::system::hardware::components::linux::CpuInfo::CACHESIZE->toString())->append($commonLabels->{COLON_SEP})->append($self->getCacheSize());
-        return $stringMaker->toString();
-}
-
-use java::lang::Object ();
-# use java::io::FileReader ();
-# use java::io::LineNumberReader ();
-use java::util::HashMap ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::file::FilePathData ();
-use org::allbinary::logic::io::file::directory::SubDirectory ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::system::hardware::components::interfaces::CpuInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::HardwareComponentInterface ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::logic::system::hardware::components::linux::CpuInfo ();
-
-1;
 

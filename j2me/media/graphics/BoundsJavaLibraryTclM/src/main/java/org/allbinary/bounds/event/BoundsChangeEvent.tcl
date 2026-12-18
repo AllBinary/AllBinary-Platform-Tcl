@@ -30,9 +30,7 @@ oo::define ::BoundsChangeEvent {
     }
     
     constructor {rectangle} {
-        my initDefaults_BoundsChangeEvent
         next $rectangle
-        my initFields_BoundsChangeEvent
     }
     
 

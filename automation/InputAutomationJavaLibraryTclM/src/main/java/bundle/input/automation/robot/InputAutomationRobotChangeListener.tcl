@@ -11,28 +11,36 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package bundle.input.automation.robot
 
-# Java interface
-package bundle::input::automation::robot::InputAutomationRobotChangeListener;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub onAdd {
-    my ($self, $inputAutomationRobotChangeEvent) = @_;
-    die "abstract method onAdd";
+if {[info object isa class ::InputAutomationRobotChangeListener]} {
+    oo::define ::InputAutomationRobotChangeListener superclass ::JObject
+} else {
+oo::class create ::InputAutomationRobotChangeListener {
+    superclass ::JObject
+}
 }
 
+oo::define ::InputAutomationRobotChangeListener {
+    method initDefaults_InputAutomationRobotChangeListener {} {
+    }
+    method initFields_InputAutomationRobotChangeListener {} {
+        return
+    }
+    
 
-sub onRemove {
-    my ($self, $inputAutomationRobotChangeEvent) = @_;
-    die "abstract method onRemove";
+    method onAdd {inputAutomationRobotChangeEvent} {
+        ::error [jexception AbstractMethodError onAdd]
+    }
+    
+
+    method onRemove {inputAutomationRobotChangeEvent} {
+        ::error [jexception AbstractMethodError onRemove]
+    }
+}
+jregisterclass {bundle.input.automation.robot.InputAutomationRobotChangeListener} ::InputAutomationRobotChangeListener
+
+namespace eval ::InputAutomationRobotChangeListener {
 }
 
-use org::allbinary::input::automation::robot::osgi::InputAutomationRobotChangeEvent ();
-
-1;
 

@@ -23,8 +23,9 @@ oo::class create ::PartnerIdentifierFileUtil {
 
 oo::define ::PartnerIdentifierFileUtil {
     method initDefaults_PartnerIdentifierFileUtil {} {
-        my jset logUtil {}
-        my jset FILE_NAME {}
+        my variable logUtil FILE_NAME
+        set logUtil {}
+        set FILE_NAME {}
     }
     method initFields_PartnerIdentifierFileUtil {} {
         my jset logUtil [::LogUtil::getInstance]

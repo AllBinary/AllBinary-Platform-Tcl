@@ -30,9 +30,7 @@ oo::define ::GenericTrackingLayerCircularStaticPool {
     }
     
     constructor {} {
-        my initDefaults_GenericTrackingLayerCircularStaticPool
         next
-        my initFields_GenericTrackingLayerCircularStaticPool
     }
     
 }

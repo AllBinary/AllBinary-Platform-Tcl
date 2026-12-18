@@ -11,201 +11,188 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.system.hardware.windows
 
-package org::allbinary::logic::system::hardware::windows::WindowsHardware;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::logic::system::hardware::HardwareInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{componentInterfaceVector} = undef;
-    $self->{videoInterfaceVector} = undef;
-    $self->{hardDriveControllerInterfaceVector} = undef;
-    $self->{cpuInterfaceVector} = undef;
-    $self->{usbInterfaceVector} = undef;
-    $self->{ethernetInterfaceVector} = undef;
-    $self->{multimediaInterfaceVector} = undef;
-    $self->{fireWireInterfaceVector} = undef;
-    $self->{bridgeInterfaceVector} = undef;
-    $self->{hardDriveInterfaceVector} = undef;
-    $self->{macInterfaceVector} = undef;
-    $self->{monitorInterfaceVector} = undef;
-    $self->{NAME} = "Windows Hardware Profile";
-    $self->{MINHARDWARE} = 0;
-    $self->{componentFactory} = 'org::allbinary::logic::system::hardware::components::ComponentFactory'->getInstance();
+if {[info object isa class ::WindowsHardware]} {
+    oo::define ::WindowsHardware superclass ::JObject
+} else {
+oo::class create ::WindowsHardware {
+    superclass ::JObject
+}
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
+oo::define ::WindowsHardware {
+    method initDefaults_WindowsHardware {} {
+        my variable componentInterfaceVector videoInterfaceVector hardDriveControllerInterfaceVector cpuInterfaceVector usbInterfaceVector ethernetInterfaceVector multimediaInterfaceVector fireWireInterfaceVector bridgeInterfaceVector hardDriveInterfaceVector macInterfaceVector monitorInterfaceVector NAME MINHARDWARE componentFactory
+        set componentInterfaceVector {}
+        set videoInterfaceVector {}
+        set hardDriveControllerInterfaceVector {}
+        set cpuInterfaceVector {}
+        set usbInterfaceVector {}
+        set ethernetInterfaceVector {}
+        set multimediaInterfaceVector {}
+        set fireWireInterfaceVector {}
+        set bridgeInterfaceVector {}
+        set hardDriveInterfaceVector {}
+        set macInterfaceVector {}
+        set monitorInterfaceVector {}
+        set NAME {}
+        set MINHARDWARE 0
+        set componentFactory {}
+    }
+    method initFields_WindowsHardware {} {
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        my jset NAME "Windows Hardware Profile"
+        my jset MINHARDWARE 0
+        my jset componentFactory [::ComponentFactory::getInstance]
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_WindowsHardware
+        next
+        my initFields_WindowsHardware
         try {
-            $self->{componentInterfaceVector} = 'org::allbinary::util::BasicArrayListD'->new();
-            $self->{videoInterfaceVector} = 'org::allbinary::util::BasicArrayListD'->new();
-            $self->{hardDriveControllerInterfaceVector} = 'org::allbinary::util::BasicArrayListD'->new();
-            $self->{cpuInterfaceVector} = 'org::allbinary::util::BasicArrayListD'->new();
-            $self->{usbInterfaceVector} = 'org::allbinary::util::BasicArrayListD'->new();
-            $self->{ethernetInterfaceVector} = 'org::allbinary::util::BasicArrayListD'->new();
-            $self->{multimediaInterfaceVector} = 'org::allbinary::util::BasicArrayListD'->new();
-            $self->{fireWireInterfaceVector} = 'org::allbinary::util::BasicArrayListD'->new();
-            $self->{bridgeInterfaceVector} = 'org::allbinary::util::BasicArrayListD'->new();
-            $self->{hardDriveInterfaceVector} = 'org::allbinary::util::BasicArrayListD'->new();
-            $self->{macInterfaceVector} = 'org::allbinary::util::BasicArrayListD'->new();
-            $self->{monitorInterfaceVector} = 'org::allbinary::util::BasicArrayListD'->new();
-            if ($self->{componentInterfaceVector}->size() < $self->{MINHARDWARE}) {
-                die ("Not Enough Data For A Valid License On Windows");
+            my jset componentInterfaceVector [::BasicArrayListD new]
+            my jset videoInterfaceVector [::BasicArrayListD new]
+            my jset hardDriveControllerInterfaceVector [::BasicArrayListD new]
+            my jset cpuInterfaceVector [::BasicArrayListD new]
+            my jset usbInterfaceVector [::BasicArrayListD new]
+            my jset ethernetInterfaceVector [::BasicArrayListD new]
+            my jset multimediaInterfaceVector [::BasicArrayListD new]
+            my jset fireWireInterfaceVector [::BasicArrayListD new]
+            my jset bridgeInterfaceVector [::BasicArrayListD new]
+            my jset hardDriveInterfaceVector [::BasicArrayListD new]
+            my jset macInterfaceVector [::BasicArrayListD new]
+            my jset monitorInterfaceVector [::BasicArrayListD new]
+            if {[expr {[[my jget componentInterfaceVector] size] < [my jget MINHARDWARE]}]} {
+                ::error [jexception Exception "Not Enough Data For A Valid License On Windows"]
             }
-        } catch ($e) {
-            die $e;
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error $e
         }
-    return $self;
-}
+    }
+    
 
-
-sub getComponentType {
-    my ($self, $component) = @_;
-        if (index($component, $self->{componentFactory}->{ETHERNET}->toString()) >= 0) {
-            return $self->{componentFactory}->{ETHERNET}->toString();
-        } elsif (index($component, $self->{componentFactory}->{BRIDGE}->toString()) >= 0) {
-            return $self->{componentFactory}->{BRIDGE}->toString();
-        } elsif (index($component, $self->{componentFactory}->{IDE}->toString()) >= 0) {
-            return $self->{componentFactory}->{IDE}->toString();
-        } elsif (index($component, $self->{componentFactory}->{MULTIMEDIA}->toString()) >= 0) {
-            return $self->{componentFactory}->{MULTIMEDIA}->toString();
-        } elsif (index($component, $self->{componentFactory}->{SCSI}->toString()) >= 0) {
-            return $self->{componentFactory}->{SCSI}->toString();
-        } elsif (index($component, $self->{componentFactory}->{USB}->toString()) >= 0) {
-            return $self->{componentFactory}->{USB}->toString();
-        } elsif (index($component, $self->{componentFactory}->{VGA}->toString()) >= 0) {
-            return $self->{componentFactory}->{VGA}->toString();
+    method getComponentType {component} {
+        my variable componentFactory
+        if {[expr {[jstringfind $component [jstr [$componentFactory jget ETHERNET]] first] >= 0}]} {
+            return [jstr [$componentFactory jget ETHERNET]]
+        } elseif {[expr {[jstringfind $component [jstr [$componentFactory jget BRIDGE]] first] >= 0}]} {
+            return [jstr [$componentFactory jget BRIDGE]]
+        } elseif {[expr {[jstringfind $component [jstr [$componentFactory jget IDE]] first] >= 0}]} {
+            return [jstr [$componentFactory jget IDE]]
+        } elseif {[expr {[jstringfind $component [jstr [$componentFactory jget MULTIMEDIA]] first] >= 0}]} {
+            return [jstr [$componentFactory jget MULTIMEDIA]]
+        } elseif {[expr {[jstringfind $component [jstr [$componentFactory jget SCSI]] first] >= 0}]} {
+            return [jstr [$componentFactory jget SCSI]]
+        } elseif {[expr {[jstringfind $component [jstr [$componentFactory jget USB]] first] >= 0}]} {
+            return [jstr [$componentFactory jget USB]]
+        } elseif {[expr {[jstringfind $component [jstr [$componentFactory jget VGA]] first] >= 0}]} {
+            return [jstr [$componentFactory jget VGA]]
         } else {
-            return undef;
+            return {}
         }
-}
+    }
+    
 
+    method getMultimedia {index} {
+        return [[my jget multimediaInterfaceVector] get $index]
+    }
+    
 
-sub getMultimedia {
-    my ($self, $index) = @_;
-        return $self->{multimediaInterfaceVector}->get($index);
-}
+    method getBridge {index} {
+        return [[my jget bridgeInterfaceVector] get $index]
+    }
+    
 
+    method getCpu {index} {
+        return [[my jget cpuInterfaceVector] get $index]
+    }
+    
 
-sub getBridge {
-    my ($self, $index) = @_;
-        return $self->{bridgeInterfaceVector}->get($index);
-}
+    method getEthernet {index} {
+        return [[my jget ethernetInterfaceVector] get $index]
+    }
+    
 
+    method getFireWire {index} {
+        return [[my jget fireWireInterfaceVector] get $index]
+    }
+    
 
-sub getCpu {
-    my ($self, $index) = @_;
-        return $self->{cpuInterfaceVector}->get($index);
-}
+    method getHardDriveController {index} {
+        return [[my jget hardDriveControllerInterfaceVector] get $index]
+    }
+    
 
+    method getHardDrive {index} {
+        return [[my jget hardDriveInterfaceVector] get $index]
+    }
+    
 
-sub getEthernet {
-    my ($self, $index) = @_;
-        return $self->{ethernetInterfaceVector}->get($index);
-}
+    method getMachineAccessControlAddress {index} {
+        return [[my jget macInterfaceVector] get $index]
+    }
+    
 
+    method getMonitor {index} {
+        return [[my jget monitorInterfaceVector] get $index]
+    }
+    
 
-sub getFireWire {
-    my ($self, $index) = @_;
-        return $self->{fireWireInterfaceVector}->get($index);
-}
+    method getUsb {index} {
+        return [[my jget usbInterfaceVector] get $index]
+    }
+    
 
+    method getVideo {index} {
+        return [[my jget videoInterfaceVector] get $index]
+    }
+    
 
-sub getHardDriveController {
-    my ($self, $index) = @_;
-        return $self->{hardDriveControllerInterfaceVector}->get($index);
-}
+    method getComponent {index} {
+        return [[my jget componentInterfaceVector] get $index]
+    }
+    
 
-
-sub getHardDrive {
-    my ($self, $index) = @_;
-        return $self->{hardDriveInterfaceVector}->get($index);
-}
-
-
-sub getMachineAccessControlAddress {
-    my ($self, $index) = @_;
-        return $self->{macInterfaceVector}->get($index);
-}
-
-
-sub getMonitor {
-    my ($self, $index) = @_;
-        return $self->{monitorInterfaceVector}->get($index);
-}
-
-
-sub getUsb {
-    my ($self, $index) = @_;
-        return $self->{usbInterfaceVector}->get($index);
-}
-
-
-sub getVideo {
-    my ($self, $index) = @_;
-        return $self->{videoInterfaceVector}->get($index);
-}
-
-
-sub getComponent {
-    my ($self, $index) = @_;
-        return $self->{componentInterfaceVector}->get($index);
-}
-
-
-sub toString {
-    my ($self) = @_;
-        my $hardwareBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        my $size = $self->{componentInterfaceVector}->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $componentInterface = $self->{componentInterfaceVector}->get($index);
-            $hardwareBuffer->append($componentInterface->toString());
-            $hardwareBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE});
+    method toString {} {
+        my variable componentInterfaceVector
+        set hardwareBuffer [::StringMaker new]
+        set size [$componentInterfaceVector size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set componentInterface [$componentInterfaceVector get $index]
+            $hardwareBuffer append [jstr $componentInterface]
+            $hardwareBuffer append [[::CommonSeps::getInstance] jget NEW_LINE]
         }
-        return $hardwareBuffer->toString();
+        return [jstr $hardwareBuffer]
+    }
+    
+
+    method compareTo {hardwareInterface} {
+        return true
+    }
+    
+
+    method difference {hardwareInterface} {
+        return [[::StdUtil::getInstance] jget NULL_TABLE]
+    }
+}
+jregisterclass {org.allbinary.logic.system.hardware.windows.WindowsHardware} ::WindowsHardware {::HardwareInterface}
+
+namespace eval ::WindowsHardware {
 }
 
-
-sub compareTo {
-    my ($self, $hardwareInterface) = @_;
-        return 1;
-}
-
-
-sub difference {
-    my ($self, $hardwareInterface) = @_;
-        return 'org::allbinary::logic::StdUtil'->getInstance()->{NULL_TABLE};
-}
-
-use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::system::hardware::HardwareInterface ();
-use org::allbinary::logic::system::hardware::components::ComponentFactory ();
-use org::allbinary::logic::system::hardware::components::interfaces::BridgeInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::CpuInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::EthernetInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::FireWireInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::HardDriveControllerInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::HardDriveInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::HardwareComponentInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::MachineAccessControlAddressInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::MediaInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::MonitorInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::UsbInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::VideoInterface ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::util::ABHashtable ();
-
-1;
 

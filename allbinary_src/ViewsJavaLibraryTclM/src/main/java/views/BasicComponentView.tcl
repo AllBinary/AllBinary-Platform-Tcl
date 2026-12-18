@@ -11,115 +11,105 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views
 
-package views::BasicComponentView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::logic::visual::transform::TransformInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{abeClientInformation} = 'org::allbinary::logic::system::security::licensing::ServiceClientInformationInterfaceFactory'->getInstance();
-    $self->{transformDocumentInterface} = undef;
-    $self->{transformInfoInterface} = undef;
-    $self->{NO_TYPE} = 0;
+if {[info object isa class ::BasicComponentView]} {
+    oo::define ::BasicComponentView superclass ::JObject
+} else {
+oo::class create ::BasicComponentView {
+    superclass ::JObject
+}
 }
 
-
-sub new {
-    my ($class, $transformInfoInterface) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        if ($views::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("View Name: " . $transformInfoInterface->getName(), $self, $self->{commonStrings}->{CONSTRUCTOR});
+oo::define ::BasicComponentView {
+    method initDefaults_BasicComponentView {} {
+        my variable logUtil commonStrings abeClientInformation transformDocumentInterface transformInfoInterface NO_TYPE
+        set logUtil {}
+        set commonStrings {}
+        set abeClientInformation {}
+        set transformDocumentInterface {}
+        set transformInfoInterface {}
+        set NO_TYPE 0
+    }
+    method initFields_BasicComponentView {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset abeClientInformation [::ServiceClientInformationInterfaceFactory::getInstance]
+        
+        
+        my jset NO_TYPE 0
+        return
+    }
+    
+    constructor {transformInfoInterface} {
+        my initDefaults_BasicComponentView
+        next
+        my initFields_BasicComponentView
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            [my jget logUtil] putF [string cat "View Name: " [$transformInfoInterface getName]] [self] [[my jget commonStrings] jget CONSTRUCTOR]
         }
-        $self->setTransformInfoInterface($transformInfoInterface);
-        $self->setTransformDocumentInterface('org::allbinary::logic::visual::transform::data::TransformDocumentFactory'->getInstance());
-    return $self;
-}
+        my setTransformInfoInterface $transformInfoInterface
+        my setTransformDocumentInterface [::TransformDocumentFactory::getInstance]
+    }
+    
 
+    method getTypeId {} {
+        return [my jget NO_TYPE]
+    }
+    
 
-sub getTypeId {
-    my ($self) = @_;
-        return $self->{NO_TYPE};
-}
+    method getTransformDocumentInterface {} {
+        return [my jget transformDocumentInterface]
+    }
+    
 
+    method setTransformDocumentInterface {transformDocumentInterface} {
+        my jset transformDocumentInterface $transformDocumentInterface
+    }
+    
 
-sub getTransformDocumentInterface {
-    my ($self) = @_;
-        return $self->{transformDocumentInterface};
-}
+    method getTransformInfoInterface {} {
+        return [my jget transformInfoInterface]
+    }
+    
 
+    method setTransformInfoInterface {transformInfoInterface} {
+        my jset transformInfoInterface $transformInfoInterface
+    }
+    
 
-sub setTransformDocumentInterface {
-    my ($self, $transformDocumentInterface) = @_;
-        $self->{transformDocumentInterface} = $transformDocumentInterface;
-}
+    method toXmlDoc {} {
+        return [[my jget transformDocumentInterface] getDoc]
+    }
+    
 
-
-sub getTransformInfoInterface {
-    my ($self) = @_;
-        return $self->{transformInfoInterface};
-}
-
-
-sub setTransformInfoInterface {
-    my ($self, $transformInfoInterface) = @_;
-        $self->{transformInfoInterface} = $transformInfoInterface;
-}
-
-
-sub toXmlDoc {
-    my ($self) = @_;
-        return $self->{transformDocumentInterface}->getDoc();
-}
-
-
-# throws Exception
-sub getDoc {
-    my ($self) = @_;
-        my $document = $self->getTransformInfoInterface()->getDataDocument();
-        my $dataNode = $self->getTransformDocumentInterface()->getDoc()->importNode($document->getFirstChild(), 1);
-        if (defined($dataNode)) {
-            $self->getTransformDocumentInterface()->getBaseNode()->appendChild($dataNode);
+    method getDoc {} {
+        set document [[my getTransformInfoInterface] getDataDocument]
+        set dataNode [[[my getTransformDocumentInterface] getDoc] importNode [$document getFirstChild] true]
+        if {[expr {$dataNode ne {}}]} {
+            [[my getTransformDocumentInterface] getBaseNode] appendChild $dataNode
         }
-        return $self->getTransformDocumentInterface()->getDoc();
-}
+        return [[my getTransformDocumentInterface] getDoc]
+    }
+    
 
-
-# throws Exception
-sub view {
-    my ($self) = @_;
+    method view {} {
         try {
-            my $success = 'org::allbinary::data::tree::dom::document::XmlDocumentHelper'->toString($self->getDoc());
-            my $result = 'org::allbinary::logic::visual::transform::BasicTransformer'->new($self->{abeClientInformation}, $self->getTransformInfoInterface())->translate($success);
-            return $result;
-        } catch ($e) {
-            if ($views::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "view()", $e);
+            set success [::XmlDocumentHelper::toString1 [my getDoc]]
+            set result [[::BasicTransformer new [my jget abeClientInformation] [my getTransformInfoInterface]] translate $success]
+            return $result
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "view()" $e
             }
-            die $e;
+            ::error $e
         }
+    }
+}
+jregisterclass {views.BasicComponentView} ::BasicComponentView {::TransformInterface}
+
+namespace eval ::BasicComponentView {
 }
 
-use java::lang::Object ();
-use org::allbinary::data::tree::dom::document::XmlDocumentHelper ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::system::security::licensing::ServiceClientInformationInterfaceFactory ();
-use org::allbinary::logic::visual::transform::BasicTransformer ();
-use org::allbinary::logic::visual::transform::TransformInterface ();
-use org::allbinary::logic::visual::transform::data::TransformDocumentFactory ();
-use org::allbinary::logic::visual::transform::data::TransformDocumentInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::allbinary::string::CommonStrings ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-
-1;
 

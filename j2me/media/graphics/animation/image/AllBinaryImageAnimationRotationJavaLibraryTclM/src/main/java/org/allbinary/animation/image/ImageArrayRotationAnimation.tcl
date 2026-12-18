@@ -24,7 +24,8 @@ oo::class create ::ImageArrayRotationAnimation {
 
 oo::define ::ImageArrayRotationAnimation {
     method initDefaults_ImageArrayRotationAnimation {} {
-        my jset expectedTotalFrames 0
+        my variable expectedTotalFrames
+        set expectedTotalFrames 0
     }
     method initFields_ImageArrayRotationAnimation {} {
         
@@ -35,15 +36,15 @@ oo::define ::ImageArrayRotationAnimation {
     constructor {imageArray angleInfo totalAngle animationBehavior} {
         my initDefaults_ImageArrayRotationAnimation
         next $imageArray $angleInfo $animationBehavior
-        my initFields_ImageArrayRotationAnimation
         my initImageArray $imageArray $angleInfo $totalAngle
     }
     
 
     method initImageArray {imageArray angleInfo totalAngle} {
+        my variable expectedTotalFrames
         my jset expectedTotalFrames [jdiv $totalAngle [jint [[[my jget angleInfo] getAngleIncrementInfo] getAngleIncrement]]]
         [my jget angleInfo] adjustAngle 0
-        if {[expr {[my jget expectedTotalFrames] != [my getSize]}]} {
+        if {[expr {$expectedTotalFrames != [my getSize]}]} {
             ::error [jexception Exception "Wrong Number of Frames"]
         }
     }

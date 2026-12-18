@@ -11,24 +11,33 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.util
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::HashSet}
 
-package org::allbinary::util::ABHashSet;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    return $self;
+if {[info object isa class ::ABHashSet]} {
+    oo::define ::ABHashSet superclass ::HashSet
+} else {
+oo::class create ::ABHashSet {
+    superclass ::HashSet
+}
 }
 
-use java::lang::Object ();
-# use java::util::HashSet ();
-# use jsinterop::annotations::JsType ();
+oo::define ::ABHashSet {
+    method initDefaults_ABHashSet {} {
+    }
+    method initFields_ABHashSet {} {
+        return
+    }
 
-1;
+    constructor {} {
+        my initDefaults_ABHashSet
+        next
+        my initFields_ABHashSet
+    }
+}
+jregisterclass {org.allbinary.util.ABHashSet} ::ABHashSet
+
+namespace eval ::ABHashSet {
+}
+
 

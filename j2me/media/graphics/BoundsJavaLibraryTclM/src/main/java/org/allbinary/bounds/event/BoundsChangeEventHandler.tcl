@@ -30,9 +30,7 @@ oo::define ::BoundsChangeEventHandler {
     }
     
     constructor {} {
-        my initDefaults_BoundsChangeEventHandler
         next
-        my initFields_BoundsChangeEventHandler
     }
     
     

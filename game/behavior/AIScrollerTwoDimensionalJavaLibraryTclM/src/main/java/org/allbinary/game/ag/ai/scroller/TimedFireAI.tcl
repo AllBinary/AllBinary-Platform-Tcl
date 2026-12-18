@@ -24,8 +24,9 @@ oo::class create ::TimedFireAI {
 
 oo::define ::TimedFireAI {
     method initDefaults_TimedFireAI {} {
-        my jset maxFireDelayTimeHelper {}
-        my jset delay 0
+        my variable maxFireDelayTimeHelper delay
+        set maxFireDelayTimeHelper {}
+        set delay 0
     }
     method initFields_TimedFireAI {} {
         my jset maxFireDelayTimeHelper [::TimeDelayHelper new 0]
@@ -42,10 +43,11 @@ oo::define ::TimedFireAI {
     
 
     method processAI {allBinaryLayerManager} {
+        my variable maxFireDelayTimeHelper
         set timeFiredInterface [my getOwnerLayerInterface]
-        if {[expr {[[my jget maxFireDelayTimeHelper] isTime [[::GameTickTimeDelayHelperFactory::getInstance] jget startTime]] && [expr {[expr {[$timeFiredInterface getLastFireTime] + [[my jget maxFireDelayTimeHelper] jget delay]}] < [[my jget maxFireDelayTimeHelper] getStartTime]}]}]} {
+        if {[expr {[$maxFireDelayTimeHelper isTime [[::GameTickTimeDelayHelperFactory::getInstance] jget startTime]] && [expr {[expr {[$timeFiredInterface getLastFireTime] + [$maxFireDelayTimeHelper jget delay]}] < [$maxFireDelayTimeHelper getStartTime]}]}]} {
             my [jsupermethod [self class] processKeyAI] [::Canvas::staticGet_KEY_NUM1]
-            [my jget maxFireDelayTimeHelper] jset delay [my jget delay]
+            $maxFireDelayTimeHelper jset delay [my jget delay]
         }
     }
 }

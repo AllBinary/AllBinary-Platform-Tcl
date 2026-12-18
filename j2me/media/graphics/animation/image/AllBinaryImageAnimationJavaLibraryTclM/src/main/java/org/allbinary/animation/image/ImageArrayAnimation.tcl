@@ -24,10 +24,11 @@ oo::class create ::ImageArrayAnimation {
 
 oo::define ::ImageArrayAnimation {
     method initDefaults_ImageArrayAnimation {} {
-        my jset imageArray {}
-        my jset totalFrames 0
-        my jset circularIndexUtil {}
-        my jset anchor 0
+        my variable imageArray totalFrames circularIndexUtil anchor
+        set imageArray {}
+        set totalFrames 0
+        set circularIndexUtil {}
+        set anchor 0
     }
     method initFields_ImageArrayAnimation {} {
         my jset imageArray [::NullImage::staticGet_NULL_IMAGE_ARRAY]
@@ -99,9 +100,10 @@ oo::define ::ImageArrayAnimation {
     
 
     method setImageArray {imageArray} {
+        my variable totalFrames
         my jset imageArray $imageArray
         my jset totalFrames [$imageArray length]
-        my jset circularIndexUtil [::CircularIndexUtil::createInstance [my jget totalFrames]]
+        my jset circularIndexUtil [::CircularIndexUtil::createInstance $totalFrames]
     }
     
 

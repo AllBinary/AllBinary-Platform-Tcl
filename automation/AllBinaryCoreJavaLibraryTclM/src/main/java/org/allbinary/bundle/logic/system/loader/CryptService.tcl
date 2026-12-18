@@ -11,84 +11,79 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.bundle.logic.system.loader
 
-package org::allbinary::bundle::logic::system::loader::CryptService;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{abCryptUtil} = 'org::allbinary::logic::system::security::AbCryptUtil'->getInstance();
+if {[info object isa class ::CryptService]} {
+    oo::define ::CryptService superclass ::JObject
+} else {
+oo::class create ::CryptService {
+    superclass ::JObject
+}
 }
 
+oo::define ::CryptService {
+    method initDefaults_CryptService {} {
+        my variable logUtil commonStrings abCryptUtil
+        set logUtil {}
+        set commonStrings {}
+        set abCryptUtil {}
+    }
+    method initFields_CryptService {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset abCryptUtil [::AbCryptUtil::getInstance]
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_CryptService
+        next
+        my initFields_CryptService
+        [::Globals::getInstance] init [::ClassLoader::getSystemClassLoader] "./"
+        [my jget logUtil] putF [string cat "Set Globals: " [::URLGLOBALS::getWebappPath]] [self] [[my jget commonStrings] jget CONSTRUCTOR]
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        'org::allbinary::globals::Globals'->getInstance()->init(ref($self)->getClassLoader(), "./");
-        $self->{logUtil}->putF("Set Globals: " . 'org::allbinary::globals::URLGLOBALS'->getWebappPath(), $self, $self->{commonStrings}->{CONSTRUCTOR});
-    return $self;
-}
-
-
-sub getDecryptedInputStream {
-    my ($self, $abeClientInformation, $name, $inputStream) = @_;
+    method getDecryptedInputStream {abeClientInformation name inputStream} {
         try {
-            my $key = 'org::allbinary::logic::system::security::AbKeys'->getInstance()->getKey($abeClientInformation, $name);
-            my $decrypted = $self->{abCryptUtil}->decrypt($inputStream, $key);
-            return 'java::io::ByteArrayInputStream'->new($decrypted);
-        } catch ($e) {
-            $self->showLicenseDialog($abeClientInformation, $e);
+            set key [[::AbKeys::getInstance] getKey $abeClientInformation $name]
+            set decrypted [[my jget abCryptUtil] decrypt $inputStream $key]
+            return [::ByteArrayInputStream new $decrypted]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            my showLicenseDialog $abeClientInformation $e
         }
-        return undef;
-}
+        return {}
+    }
+    
 
-
-sub showLicenseDialog {
-    my ($self, $abeClientInformation, $e) = @_;
+    method showLicenseDialog {abeClientInformation e} {
+        my variable logUtil commonStrings
         try {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{INIT}, $e);
-            my $basicTextJDialog = 'org::allbinary::gui::dialog::BasicTextJDialog'->new(("" . $e));
+            $logUtil put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget INIT] $e
+            set basicTextJDialog [::BasicTextJDialog new [$e getMessage]]
             try {
-                my $abeLicenseInterface = 'org::allbinary::logic::system::security::licensing::AbeLicenseInterfaceFactory'->getInstance()->getLicenseInstance($abeClientInformation);
-                if ($abeLicenseInterface != 'org::allbinary::logic::system::security::licensing::AbeNoLicense'->getInstance()) {
-                    if ($abeLicenseInterface->isValid()) {
-                        $basicTextJDialog->setText("Subscription Invalid");
+                set abeLicenseInterface [[::AbeLicenseInterfaceFactory::getInstance] getLicenseInstance $abeClientInformation]
+                if {[expr {$abeLicenseInterface ne [::AbeNoLicense::getInstance]}]} {
+                    if {[$abeLicenseInterface isValid]} {
+                        $basicTextJDialog setText "Subscription Invalid"
                     }
                 }
-            } catch ($e2) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{INIT}, $e2);
+            } on error {e2 jcatchOptions} {
+            set e2 [jcaughtThrowable $e2 $jcatchOptions]
+                $logUtil put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget INIT] $e2
             }
-            $basicTextJDialog->addCloseListener('org::allbinary::gui::dialog::ExitCloseListener'->new());
-            $basicTextJDialog->setVisible(1);
-        } catch ($e3) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{INIT}, $e3);
+            $basicTextJDialog addCloseListener [::ExitCloseListener new]
+            $basicTextJDialog setVisible true
+        } on error {e3 jcatchOptions} {
+            set e3 [jcaughtThrowable $e3 $jcatchOptions]
+            $logUtil put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget INIT] $e3
         }
+    }
+}
+jregisterclass {org.allbinary.bundle.logic.system.loader.CryptService} ::CryptService
+
+namespace eval ::CryptService {
 }
 
-use java::lang::Object ();
-# use java::io::ByteArrayInputStream ();
-# use java::io::InputStream ();
-use org::allbinary::globals::Globals ();
-use org::allbinary::globals::URLGLOBALS ();
-use org::allbinary::gui::dialog::BasicTextJDialog ();
-use org::allbinary::gui::dialog::ExitCloseListener ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::system::security::AbCryptUtil ();
-use org::allbinary::logic::system::security::AbKeys ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::system::security::licensing::AbeLicenseInterface ();
-use org::allbinary::logic::system::security::licensing::AbeLicenseInterfaceFactory ();
-use org::allbinary::logic::system::security::licensing::AbeNoLicense ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-use org::allbinary::string::CommonStrings ();
-
-1;
 

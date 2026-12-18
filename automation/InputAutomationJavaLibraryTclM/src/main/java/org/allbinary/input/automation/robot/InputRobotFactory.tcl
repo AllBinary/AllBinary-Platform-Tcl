@@ -11,170 +11,164 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.robot
 
-package org::allbinary::input::automation::robot::InputRobotFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $inputRobotFactory, 'java::lang::LazyStatic', sub { 'org::allbinary::input::automation::robot::InputRobotFactory'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{hashtable} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashtable();
-    $self->{helpSetListenerInterface} = undef;
+if {[info object isa class ::InputRobotFactory]} {
+    oo::define ::InputRobotFactory superclass ::JObject
+} else {
+oo::class create ::InputRobotFactory {
+    superclass ::JObject
+}
 }
 
-
-# throws Exception
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::input::automation::robot::InputRobotFactory::inputRobotFactory;
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
+oo::define ::InputRobotFactory {
+    method initDefaults_InputRobotFactory {} {
+        my variable logUtil commonStrings hashtable helpSetListenerInterface
+        set logUtil {}
+        set commonStrings {}
+        set hashtable {}
+        set helpSetListenerInterface {}
+    }
+    method initFields_InputRobotFactory {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset hashtable [[::StdUtil::getInstance] createHashtable]
+        
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_InputRobotFactory
+        next
+        my initFields_InputRobotFactory
         try {
-            my $graphenv = 'java::awt::GraphicsEnvironment'->getLocalGraphicsEnvironment();
-            my $screens = $graphenv->getScreenDevices();
-            my $inputRobotInterface = undef;
-            for (my $i = 0; $i < scalar(@{$screens}); $i++) {
-                $inputRobotInterface = 'org::allbinary::input::automation::robot::InputRobot'->new($screens->[$i]);
-                $self->{logUtil}->putF("Adding Robot: " . $inputRobotInterface->getName(), $self, "getRobots");
-                $self->get()->put($inputRobotInterface->getName(), $inputRobotInterface);
+            set graphenv [::GraphicsEnvironment::getLocalGraphicsEnvironment]
+            set screens [$graphenv getScreenDevices]
+            set inputRobotInterface {}
+            for {set i 0} {[expr {$i < [$screens length]}]} {jpostincr i 1} {
+                set inputRobotInterface [::InputRobot new [$screens get $i]]
+                [my jget logUtil] putF [string cat "Adding Robot: " [$inputRobotInterface getName]] [self] "getRobots"
+                [my get] put [$inputRobotInterface getName] $inputRobotInterface
             }
-            $self->{logUtil}->putF("Number Of Robots: " . $self->{hashtable}->size(), $self, "getRobots");
-        } catch ($e) {
-            $self->{logUtil}->putF($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{CONSTRUCTOR});
+            [my jget logUtil] putF [string cat "Number Of Robots: " [jstr [[my jget hashtable] size]]] [self] "getRobots"
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            [my jget logUtil] putF [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget CONSTRUCTOR]
         }
-    return $self;
-}
+    }
+    
 
+    method addListener {helpSetListenerInterface} {
+        my jset helpSetListenerInterface $helpSetListenerInterface
+    }
+    
 
-sub addListener {
-    my ($self, $helpSetListenerInterface) = @_;
-        $self->{helpSetListenerInterface} = $helpSetListenerInterface;
-}
-
-
-# throws Exception
-sub add {
-    my ($self, $inputRobotInterface) = @_;
-        $self->{logUtil}->putF("Adding InputRobotInterface: " . $inputRobotInterface->getName(), $self, "add");
-        $self->get()->put($inputRobotInterface->getName(), $inputRobotInterface);
-        my $helpSet = $inputRobotInterface->getHelpSet();
-        if (defined($self->{helpSetListenerInterface})) {
-            if (defined($helpSet)) {
-                if (!'org::allbinary::logic::java::help::JavaHelpSetNotifier'->isNotified($helpSet)) {
-                    my $helpSetEvent = 'javax::help::event::HelpSetEvent'->new($self, $helpSet, $javax::help::event::HelpSetEvent::HELPSET_ADDED);
-                    $self->{helpSetListenerInterface}->helpSetAdded($helpSetEvent);
+    method add {inputRobotInterface} {
+        my variable logUtil helpSetListenerInterface
+        $logUtil putF [string cat "Adding InputRobotInterface: " [$inputRobotInterface getName]] [self] "add"
+        [my get] put [$inputRobotInterface getName] $inputRobotInterface
+        set helpSet [$inputRobotInterface getHelpSet]
+        if {[expr {$helpSetListenerInterface ne {}}]} {
+            if {[expr {$helpSet ne {}}]} {
+                if {[expr {![::JavaHelpSetNotifier::isNotified $helpSet]}]} {
+                    set helpSetEvent [::HelpSetEvent new [self] $helpSet [::HelpSetEvent::staticGet_HELPSET_ADDED]]
+                    $helpSetListenerInterface helpSetAdded $helpSetEvent
                 }
             } else {
-                $self->{logUtil}->putF("Null HelpSet For: " . $inputRobotInterface->getName(), $self, "add");
+                $logUtil putF [string cat "Null HelpSet For: " [$inputRobotInterface getName]] [self] "add"
             }
         } else {
-            $self->{logUtil}->putF("No HelpSet Listener", $self, "add");
+            $logUtil putF "No HelpSet Listener" [self] "add"
         }
-}
+    }
+    
 
-
-# throws Exception
-sub loadLibraries {
-    my ($self) = @_;
-        my $set = $self->get()->keySet();
-        $self->{logUtil}->putF("Loading Libraries", $self, "loadLibraries");
-        my $nameArray = $set->toArray();
-        my $size = scalar(@{$nameArray});
-        for (my $index = 0; $index < $size; $index++) {
-            my $inputRobotInterface = 'org::allbinary::input::automation::robot::InputRobotFactory'->getInstance()->get($nameArray->[$index]);
-            'org::allbinary::input::automation::robot::InputRobotFactory'->loadLibrary($inputRobotInterface);
+    method loadLibraries {} {
+        set set [[my get] keySet]
+        [my jget logUtil] putF "Loading Libraries" [self] "loadLibraries"
+        set nameArray [$set toArray]
+        set size [$nameArray length]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set inputRobotInterface [[::InputRobotFactory::getInstance] get [$nameArray get $index]]
+            ::InputRobotFactory::loadLibrary $inputRobotInterface
         }
-}
+    }
+    
+    
+    
 
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub loadLibraries {
-    my ($class, $collection) = @_;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-        $logUtil->putF("Loading Libraries", "InputRobotFactory", "loadLibraries");
-        my $iterator = $collection->iterator();
-        while ($iterator->hasNext()) {
-            'org::allbinary::input::automation::robot::InputRobotFactory'->loadLibrary($iterator->next());
-        }
-}
-
-
-# throws Exception
-sub loadLibrary {
-    my ($class, $inputRobotInterface) = @_;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-        if ('org::allbinary::logic::java::anyType::InterfaceUtil'->isImplemented('org::allbinary::logic::system::loader::SecuredNativeLibraryInterface', $inputRobotInterface)) {
-            $logUtil->putF("Loading Library: " . $inputRobotInterface->getName(), "InputRobotFactory", "loadLibraries");
-            my $securedNativeLibraryInterface = $inputRobotInterface;
-            $securedNativeLibraryInterface->load();
-        }
-}
-
-
-# throws Exception
-sub unloadLibraries {
-    my ($self) = @_;
-        $self->{logUtil}->putF("Unloading Libraries", $self, "unloadLibraries");
-        my $set = $self->get()->keySet();
-        my $inputRobotInterface = undef;
-        my $inputRobotArray = $set->toArray();
-        my $size = scalar(@{$inputRobotArray});
-        for (my $index = 0; $index < $size; $index++) {
-            $inputRobotInterface = $self->get($inputRobotArray->[$index]);
-            if ('org::allbinary::logic::java::anyType::InterfaceUtil'->isImplemented('org::allbinary::logic::system::loader::SecuredNativeLibraryInterface', $inputRobotInterface)) {
-                $self->{logUtil}->putF("Unloading Library: " . $inputRobotInterface->getName(), $self, "unloadLibraries");
-                my $securedNativeLibraryInterface = $inputRobotInterface;
-                $securedNativeLibraryInterface->unload();
+    method unloadLibraries {} {
+        my variable logUtil
+        $logUtil putF "Unloading Libraries" [self] "unloadLibraries"
+        set set [[my get] keySet]
+        set inputRobotInterface {}
+        set inputRobotArray [$set toArray]
+        set size [$inputRobotArray length]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set inputRobotInterface [my get [$inputRobotArray get $index]]
+            if {[::InterfaceUtil::isImplemented {::SecuredNativeLibraryInterface} $inputRobotInterface]} {
+                $logUtil putF [string cat "Unloading Library: " [$inputRobotInterface getName]] [self] "unloadLibraries"
+                set securedNativeLibraryInterface $inputRobotInterface
+                $securedNativeLibraryInterface unload
             }
         }
+    }
+    
+    method get {args} {
+        if {[llength $args] == 0} {
+        return [my jget hashtable]
+            return
+        }
+        if {[llength $args] == 1} {
+            lassign $args name
+        [my jget logUtil] putF [string cat "Getting Robot: " $name] [self] "getRobots"
+        return [[my jget hashtable] get $name]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+}
+jregisterclass {org.allbinary.input.automation.robot.InputRobotFactory} ::InputRobotFactory
+
+namespace eval ::InputRobotFactory {
+    variable inputRobotFactoryValue {}
+    variable inputRobotFactorySet 0
+    proc staticGet_inputRobotFactory {} {
+        variable inputRobotFactoryValue
+        variable inputRobotFactorySet
+        if {!$inputRobotFactorySet} {
+            set inputRobotFactorySet 1
+            set inputRobotFactoryValue [::InputRobotFactory new]
+        }
+        return $inputRobotFactoryValue
+    }
+    proc staticSet_inputRobotFactory {value} {
+        variable inputRobotFactoryValue
+        variable inputRobotFactorySet
+        set inputRobotFactorySet 1
+        set inputRobotFactoryValue $value
+    }
+    proc getInstance {} {
+        return [::InputRobotFactory::staticGet_inputRobotFactory]
+    }
+    proc loadLibraries {collection} {
+        set logUtil [::LogUtil::getInstance]
+        $logUtil putF "Loading Libraries" "InputRobotFactory" "loadLibraries"
+        set iterator [$collection iterator]
+        while {[$iterator hasNext]} {
+            ::InputRobotFactory::loadLibrary [$iterator next]
+        }
+    }
+    proc loadLibrary {inputRobotInterface} {
+        set logUtil [::LogUtil::getInstance]
+        if {[::InterfaceUtil::isImplemented {::SecuredNativeLibraryInterface} $inputRobotInterface]} {
+            $logUtil putF [string cat "Loading Library: " [$inputRobotInterface getName]] "InputRobotFactory" "loadLibraries"
+            set securedNativeLibraryInterface $inputRobotInterface
+            $securedNativeLibraryInterface load
+        }
+    }
 }
 
-
-# throws Exception
-sub get {
-    my ($self) = @_;
-        return $self->{hashtable};
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub get {
-    my ($self, $name) = @_;
-        $self->{logUtil}->putF("Getting Robot: " . $name, $self, "getRobots");
-        return $self->{hashtable}->get($name);
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use java::awt::GraphicsDevice ();
-# use java::awt::GraphicsEnvironment ();
-# use java::util::Collection ();
-use java::util::Iterator ();
-# use java::util::Set ();
-# use javax::help::HelpSet ();
-# use javax::help::event::HelpSetEvent ();
-# use javax::help::event::HelpSetListener ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::java::help::JavaHelpSetNotifier ();
-use org::allbinary::logic::java::anyType::InterfaceUtil ();
-use org::allbinary::logic::system::loader::SecuredNativeLibraryInterface ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::input::automation::robot::InputRobot ();
-
-1;
 

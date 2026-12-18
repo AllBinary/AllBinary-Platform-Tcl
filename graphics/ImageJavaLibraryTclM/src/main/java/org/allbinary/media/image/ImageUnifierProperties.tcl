@@ -11,79 +11,78 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image
 
-package org::allbinary::media::image::ImageUnifierProperties;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{rows} = undef;
-    $self->{columns} = undef;
-    $self->{imageUnifierCell} = undef;
+if {[info object isa class ::ImageUnifierProperties]} {
+    oo::define ::ImageUnifierProperties superclass ::JObject
+} else {
+oo::class create ::ImageUnifierProperties {
+    superclass ::JObject
+}
 }
 
+oo::define ::ImageUnifierProperties {
+    method initDefaults_ImageUnifierProperties {} {
+        my variable rows columns imageUnifierCell
+        set rows {}
+        set columns {}
+        set imageUnifierCell {}
+    }
+    method initFields_ImageUnifierProperties {} {
+        
+        
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_ImageUnifierProperties
+        next
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+    method getWidth {} {
+        return [jint [expr {[junbox [my getColumns] intValue] * [junbox [[my getImageUnifierCell] getWidth] intValue]}]]
+    }
+    
+
+    method getHeight {} {
+        return [jint [expr {[junbox [my getRows] intValue] * [junbox [[my getImageUnifierCell] getHeight] intValue]}]]
+    }
+    
+
+    method getRows {} {
+        return [my jget rows]
+    }
+    
+
+    method setRows {rows} {
+        my jset rows $rows
+    }
+    
+
+    method getColumns {} {
+        return [my jget columns]
+    }
+    
+
+    method setColumns {columns} {
+        my jset columns $columns
+    }
+    
+
+    method getImageUnifierCell {} {
+        return [my jget imageUnifierCell]
+    }
+    
+
+    method setImageUnifierCell {imageUnifierCell} {
+        my jset imageUnifierCell $imageUnifierCell
+    }
+}
+jregisterclass {org.allbinary.media.image.ImageUnifierProperties} ::ImageUnifierProperties
+
+namespace eval ::ImageUnifierProperties {
 }
 
-
-sub getWidth {
-    my ($self) = @_;
-        return int($self->getColumns()) * int($self->getImageUnifierCell()->getWidth());
-}
-
-
-sub getHeight {
-    my ($self) = @_;
-        return int($self->getRows()) * int($self->getImageUnifierCell()->getHeight());
-}
-
-
-sub getRows {
-    my ($self) = @_;
-        return $self->{rows};
-}
-
-
-sub setRows {
-    my ($self, $rows) = @_;
-        $self->{rows} = $rows;
-}
-
-
-sub getColumns {
-    my ($self) = @_;
-        return $self->{columns};
-}
-
-
-sub setColumns {
-    my ($self, $columns) = @_;
-        $self->{columns} = $columns;
-}
-
-
-sub getImageUnifierCell {
-    my ($self) = @_;
-        return $self->{imageUnifierCell};
-}
-
-
-sub setImageUnifierCell {
-    my ($self, $imageUnifierCell) = @_;
-        $self->{imageUnifierCell} = $imageUnifierCell;
-}
-
-use java::lang::Object ();
-
-1;
 

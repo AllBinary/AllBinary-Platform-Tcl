@@ -11,40 +11,62 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.template.customizer.widgets.title
 
-package org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleData'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{NAME} = "TITLE_NAME";
-    $self->{TEXT} = "TITLE_TEXT";
-    $self->{VIEWNAMEKEY} = "Title";
-    $self->{MAXLEN} = 255;
+if {[info object isa class ::TitleData]} {
+    oo::define ::TitleData superclass ::JObject
+} else {
+oo::class create ::TitleData {
+    superclass ::JObject
+}
 }
 
+oo::define ::TitleData {
+    method initDefaults_TitleData {} {
+        my variable NAME TEXT VIEWNAMEKEY MAXLEN
+        set NAME {}
+        set TEXT {}
+        set VIEWNAMEKEY {}
+        set MAXLEN 0
+    }
+    method initFields_TitleData {} {
+        my jset NAME "TITLE_NAME"
+        my jset TEXT "TITLE_TEXT"
+        my jset VIEWNAMEKEY "Title"
+        my jset MAXLEN 255
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_TitleData
+        next
+        my initFields_TitleData
+    }
+}
+jregisterclass {org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleData} ::TitleData
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleData::instance;
+namespace eval ::TitleData {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::TitleData new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::TitleData::staticGet_instance]
+    }
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-
-1;
 

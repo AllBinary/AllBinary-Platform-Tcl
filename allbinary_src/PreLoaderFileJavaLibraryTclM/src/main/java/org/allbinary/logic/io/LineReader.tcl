@@ -11,88 +11,96 @@
 # Created By: Travis Berthelot
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.logic.io
 
-package org::allbinary::logic::io::LineReader;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{fileName} = undef;
-    $self->{string} = undef;
-    $self->{index} = 0;
-    $self->{idFile} = undef;
-    $self->{idData} = undef;
+if {[info object isa class ::LineReader]} {
+    oo::define ::LineReader superclass ::JObject
+} else {
+oo::class create ::LineReader {
+    superclass ::JObject
+}
 }
 
-
-sub new {
-    my ($class, $fileName) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
+oo::define ::LineReader {
+    method initDefaults_LineReader {} {
+        my variable logUtil commonStrings fileName string index idFile idData
+        set logUtil {}
+        set commonStrings {}
+        set fileName {}
+        set string {}
+        set index 0
+        set idFile {}
+        set idData {}
+    }
+    method initFields_LineReader {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        
+        
+        my jset index 0
+        
+        
+        return
+    }
+    
+    constructor {fileName} {
+        my initDefaults_LineReader
+        next
+        my initFields_LineReader
         try {
-            my $bytes = [(0) x (100000)];
-            $self->{fileName} = $fileName;
-            $self->{idFile} = 'org::allbinary::logic::io::AbFileInputStream'->new($fileName);
-            $self->{idFile}->read($bytes);
-            $self->{string} = pack("C*", @{$bytes});
-        } catch ($e) {
-            $self->{logUtil}->put("File: " . $fileName, $self, "LineReader", $e);
-            {;
+            set bytes [jarray 100000 0 {BYTE}]
+            my jset fileName $fileName
+            my jset idFile [::AbFileInputStream new $fileName]
+            [my jget idFile] read $bytes
+            my jset string [jstringfrom $bytes]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            [my jget logUtil] put [string cat "File: " $fileName] [self] "LineReader" $e
+            if {1} {
             }
         }
-    return $self;
-}
+    }
+    
 
-
-sub hasNext {
-    my ($self) = @_;
+    method hasNext {} {
         try {
-            my $nextIndex = index($self->{string}, 'org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE}, $self->{index});
-            if ($nextIndex == -1) {
-                return 0;
+            set nextIndex [jstringfind [my jget string] [[::CommonSeps::getInstance] jget NEW_LINE] first [my jget index]]
+            if {[expr {$nextIndex == [expr {-1}]}]} {
+                return false
             }
-            return 1;
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "hasNext", $e);
-            {;
+            return true
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "hasNext" $e
+            if {1} {
             }
-            return 0;
+            return false
         }
-}
+    }
+    
 
-
-# throws Exception
-sub next {
-    my ($self) = @_;
+    method next {} {
+        my variable string index
         try {
-            my $nextIndex = index($self->{string}, 'org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE}, $self->{index});
-            if ($nextIndex == -1) {
-                die ("next() should have been called first");
+            set nextIndex [jstringfind $string [[::CommonSeps::getInstance] jget NEW_LINE] first $index]
+            if {[expr {$nextIndex == [expr {-1}]}]} {
+                ::error [jexception Exception "next() should have been called first"]
             }
-            my $temp = substr($self->{string}, $self->{index}, ($nextIndex) - ($self->{index}));
-            $self->{index} = $nextIndex + 1;
-            return $temp;
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "next", $e);
-            {;
+            set temp [jsubstring $string $index $nextIndex]
+            my jset index [jint [expr {$nextIndex + 1}]]
+            return $temp
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "next" $e
+            if {1} {
             }
-            die $e;
+            ::error $e
         }
+    }
+}
+jregisterclass {org.allbinary.logic.io.LineReader} ::LineReader
+
+namespace eval ::LineReader {
 }
 
-use java::lang::Object ();
-# use java::io::DataInputStream ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::io::AbFileInputStream ();
-
-1;
 

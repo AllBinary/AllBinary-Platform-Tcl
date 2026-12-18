@@ -23,7 +23,8 @@ oo::class create ::SensorAction {
 
 oo::define ::SensorAction {
     method initDefaults_SensorAction {} {
-        my jset name {}
+        my variable name
+        set name {}
     }
     method initFields_SensorAction {} {
         
@@ -33,7 +34,6 @@ oo::define ::SensorAction {
     constructor {name} {
         my initDefaults_SensorAction
         next
-        my initFields_SensorAction
         my jset name $name
     }
 }

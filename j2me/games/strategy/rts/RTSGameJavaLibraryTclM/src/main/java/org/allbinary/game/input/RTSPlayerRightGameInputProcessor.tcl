@@ -30,9 +30,7 @@ oo::define ::RTSPlayerRightGameInputProcessor {
     }
     
     constructor {rtsPlayerGameInput} {
-        my initDefaults_RTSPlayerRightGameInputProcessor
         next $rtsPlayerGameInput
-        my initFields_RTSPlayerRightGameInputProcessor
     }
     
 

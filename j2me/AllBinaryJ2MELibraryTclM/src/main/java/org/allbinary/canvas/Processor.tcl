@@ -29,9 +29,7 @@ oo::define ::Processor {
     }
 
     constructor {} {
-        my initDefaults_Processor
         next
-        my initFields_Processor
     }
     
     

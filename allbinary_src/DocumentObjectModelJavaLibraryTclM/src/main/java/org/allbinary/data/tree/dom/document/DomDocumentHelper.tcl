@@ -11,85 +11,83 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tree.dom.document
 
-package org::allbinary::data::tree::dom::document::DomDocumentHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::DomDocumentHelper]} {
+    oo::define ::DomDocumentHelper superclass ::JObject
+} else {
+oo::class create ::DomDocumentHelper {
+    superclass ::JObject
+}
 }
 
-
-sub init {
-    my ($class) = @_;
-        my $commonPhoneStrings = 'org::allbinary::string::CommonPhoneStrings'->getInstance();
-        'java::lang::System'->setProperty("jdk.xml.maxElementDepth", $commonPhoneStrings->{ZERO});
-        'java::lang::System'->setProperty("jdk.xml.xpathExprOpLimit", $commonPhoneStrings->{ZERO});
-        'java::lang::System'->setProperty("jdk.xml.xpathTotalOpLimit", $commonPhoneStrings->{ZERO});
-        my $LIMIT = "500000";
-        'java::lang::System'->setProperty("jdk.xml.maxGeneralEntitySizeLimit", $LIMIT);
-        'java::lang::System'->setProperty("jdk.xml.totalEntitySizeLimit", $LIMIT);
+oo::define ::DomDocumentHelper {
+    method initDefaults_DomDocumentHelper {} {
+    }
+    method initFields_DomDocumentHelper {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+    
+    
+    
 }
+jregisterclass {org.allbinary.data.tree.dom.document.DomDocumentHelper} ::DomDocumentHelper
 
-
-sub create {
-    my ($class) = @_;
+namespace eval ::DomDocumentHelper {
+    proc init {} {
+        set commonPhoneStrings [::CommonPhoneStrings::getInstance]
+        ::System::setProperty "jdk.xml.maxElementDepth" [$commonPhoneStrings jget ZERO]
+        ::System::setProperty "jdk.xml.xpathExprOpLimit" [$commonPhoneStrings jget ZERO]
+        ::System::setProperty "jdk.xml.xpathTotalOpLimit" [$commonPhoneStrings jget ZERO]
+        set LIMIT "500000"
+        ::System::setProperty "jdk.xml.maxGeneralEntitySizeLimit" $LIMIT
+        ::System::setProperty "jdk.xml.totalEntitySizeLimit" $LIMIT
+    }
+    proc create {args} {
+        if {[llength $args] == 0} {return [create_overload0 {*}$args]}
+        if {[llength $args] == 1 && [joverload $args {InputStream}]} {return [create_overload1 {*}$args]}
+        if {[llength $args] == 1 && [joverload $args {String}]} {return [create_overload2 {*}$args]}
+        if {[llength $args] ni {0 1 1}} {::error [jexception NoSuchMethodError "create with [llength $args] arguments"]}
+        ::error "No matching overload for create"
+    }
+    proc create_overload0 {} {
         try {
-            my $factory = 'javax::xml::parsers::DocumentBuilderFactory'->newInstance();
-            my $builder = $factory->newDocumentBuilder();
-            my $document = $builder->newDocument();
-            return $document;
-        } catch ($e) {
-            return undef;
+            set factory [::DocumentBuilderFactory::newInstance]
+            set builder [$factory newDocumentBuilder]
+            set document [$builder newDocument]
+            return $document
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            return {}
         }
-}
-
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub create {
-    my ($class, $inputStream) = @_;
+    }
+    proc create_overload1 {inputStream} {
         try {
-            my $factory = 'javax::xml::parsers::DocumentBuilderFactory'->newInstance();
-            my $builder = $factory->newDocumentBuilder();
-            my $document = $builder->parse($inputStream);
-            return $document;
-        } catch ($e) {
-            die $e;
+            set factory [::DocumentBuilderFactory::newInstance]
+            set builder [$factory newDocumentBuilder]
+            set document [$builder parse $inputStream]
+            return $document
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error $e
         }
-}
-
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub create {
-    my ($class, $xmlString) = @_;
+    }
+    proc create_overload2 {xmlString} {
         try {
-            my $factory = 'javax::xml::parsers::DocumentBuilderFactory'->newInstance();
-            my $builder = $factory->newDocumentBuilder();
-            my $document = $builder->parse('java::io::StringBufferInputStream'->new($xmlString));
-            return $document;
-        } catch ($e) {
-            die $e;
+            set factory [::DocumentBuilderFactory::newInstance]
+            set builder [$factory newDocumentBuilder]
+            set document [$builder parse [::StringBufferInputStream new $xmlString]]
+            return $document
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error $e
         }
+    }
 }
 
-use java::lang::Object ();
-# use java::io::InputStream ();
-# use java::io::StringBufferInputStream ();
-# use javax::xml::parsers::DocumentBuilder ();
-# use javax::xml::parsers::DocumentBuilderFactory ();
-use org::allbinary::string::CommonPhoneStrings ();
-use org::w3c::dom::Document ();
-use java::lang::System ();
-
-1;
 

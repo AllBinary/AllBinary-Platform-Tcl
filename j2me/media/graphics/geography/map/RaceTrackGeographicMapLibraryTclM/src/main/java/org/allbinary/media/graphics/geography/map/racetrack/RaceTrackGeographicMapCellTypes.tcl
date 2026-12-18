@@ -23,14 +23,15 @@ oo::class create ::RaceTrackGeographicMapCellTypes {
 
 oo::define ::RaceTrackGeographicMapCellTypes {
     method initDefaults_RaceTrackGeographicMapCellTypes {} {
-        my jset BOTTOM_LEFT_TURN_ROAD_CELL_TYPE {}
-        my jset BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE {}
-        my jset TOP_LEFT_TURN_ROAD_CELL_TYPE {}
-        my jset TOP_RIGHT_TURN_ROAD_CELL_TYPE {}
-        my jset HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE {}
-        my jset VERTICAL_STRAIGHT_ROAD_CELL_TYPE {}
-        my jset START_LINE_ROAD_CELL_TYPE {}
-        my jset DEFAULT_FINISH_LINE_ROAD_CELL_TYPE {}
+        my variable BOTTOM_LEFT_TURN_ROAD_CELL_TYPE BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE TOP_LEFT_TURN_ROAD_CELL_TYPE TOP_RIGHT_TURN_ROAD_CELL_TYPE HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE VERTICAL_STRAIGHT_ROAD_CELL_TYPE START_LINE_ROAD_CELL_TYPE DEFAULT_FINISH_LINE_ROAD_CELL_TYPE
+        set BOTTOM_LEFT_TURN_ROAD_CELL_TYPE {}
+        set BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE {}
+        set TOP_LEFT_TURN_ROAD_CELL_TYPE {}
+        set TOP_RIGHT_TURN_ROAD_CELL_TYPE {}
+        set HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE {}
+        set VERTICAL_STRAIGHT_ROAD_CELL_TYPE {}
+        set START_LINE_ROAD_CELL_TYPE {}
+        set DEFAULT_FINISH_LINE_ROAD_CELL_TYPE {}
     }
     method initFields_RaceTrackGeographicMapCellTypes {} {
         
@@ -48,7 +49,6 @@ oo::define ::RaceTrackGeographicMapCellTypes {
     constructor {} {
         my initDefaults_RaceTrackGeographicMapCellTypes
         next
-        my initFields_RaceTrackGeographicMapCellTypes
         my jset BOTTOM_LEFT_TURN_ROAD_CELL_TYPE [::RaceTrackGeographicMapCellType new "Bottom Left Turn" 1 1 0]
         my jset BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE [::RaceTrackGeographicMapCellType new "Bottom Right Turn" 2 1 0]
         my jset TOP_LEFT_TURN_ROAD_CELL_TYPE [::RaceTrackGeographicMapCellType new "Top Left Turn" 3 1 0]

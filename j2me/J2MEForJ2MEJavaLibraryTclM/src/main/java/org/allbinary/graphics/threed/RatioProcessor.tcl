@@ -29,9 +29,7 @@ oo::define ::RatioProcessor {
     }
 
     constructor {} {
-        my initDefaults_RatioProcessor
         next
-        my initFields_RatioProcessor
     }
     
 

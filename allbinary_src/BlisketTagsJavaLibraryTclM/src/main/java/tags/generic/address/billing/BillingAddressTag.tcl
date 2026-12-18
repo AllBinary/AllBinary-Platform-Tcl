@@ -11,67 +11,69 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package tags.generic.address.billing
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::StoreValidationTransformTag}
 
-package tags::generic::address::billing::BillingAddressTag;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'tags::StoreValidationTransformTag';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    return $self;
+if {[info object isa class ::BillingAddressTag]} {
+    oo::define ::BillingAddressTag superclass ::StoreValidationTransformTag
+} else {
+oo::class create ::BillingAddressTag {
+    superclass ::StoreValidationTransformTag
+}
 }
 
+oo::define ::BillingAddressTag {
+    method initDefaults_BillingAddressTag {} {
+    }
+    method initFields_BillingAddressTag {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
 
-# throws JspTagException
-sub doStartTag {
-    my ($self) = @_;
+    method doStartTag {} {
         try {
-            if (defined($self->getCommand())) {
-                if ($self->getCommand()->compareTo($tags::generic::address::billing::org::allbinary->{globals}->{GLOBALS2}->{VIEW}) == 0) {
-                    $self->setName("Basic Billing Address View");
-                    $self->setObjectFile("views.generic.address.billing.ValidationView");
-                } elsif ($self->getCommand()->compareTo($tags::generic::address::billing::org::allbinary->{globals}->{GLOBALS2}->{EDIT}) == 0) {
-                    $self->setName("Basic Billing Address View");
-                    $self->setObjectFile("views.generic.address.billing.EditValidationView");
-                } elsif ($self->getCommand()->compareTo($tags::generic::address::billing::org::allbinary->{globals}->{GLOBALS2}->{NEW}) == 0) {
-                    $self->setName("Basic Billing Address View");
-                    $self->setObjectFile("views.generic.address.billing.NewValidationView");
-                } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{INSERT}) == 0) {
-                    $self->setName("Basic Billing Address View");
-                    $self->setObjectFile("views.generic.address.billing.AddValidationView");
-                } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{DELETE}) == 0) {
-                    $self->setName("Basic Billing Address View");
-                    $self->setObjectFile("views.generic.address.billing.DeleteValidationView");
-                } elsif ($self->getCommand()->compareTo($org::allbinary::business::user::address::BillingAddressData::SELECT) == 0) {
-                    $self->setName("Basic Billing Address View");
-                    $self->setObjectFile("views.generic.address.billing.SelectValidationView");
-                } elsif ($self->getCommand()->compareTo($org::allbinary::business::user::address::BillingAddressData::SETTOSHIPPINGADDRESS) == 0) {
-                    $self->setName("Basic Billing Address View");
-                    $self->setObjectFile("views.generic.address.billing.SetValidationView");
+            if {[expr {[my getCommand] ne {}}]} {
+                if {[expr {[[my getCommand] compareTo [::GLOBALS2::staticGet_VIEW]] == 0}]} {
+                    my setName "Basic Billing Address View"
+                    my setObjectFile "views.generic.address.billing.ValidationView"
+                } elseif {[expr {[[my getCommand] compareTo [::GLOBALS2::staticGet_EDIT]] == 0}]} {
+                    my setName "Basic Billing Address View"
+                    my setObjectFile "views.generic.address.billing.EditValidationView"
+                } elseif {[expr {[[my getCommand] compareTo [::GLOBALS2::staticGet_NEW]] == 0}]} {
+                    my setName "Basic Billing Address View"
+                    my setObjectFile "views.generic.address.billing.NewValidationView"
+                } elseif {[expr {[[my getCommand] compareTo [[my jget commonStrings] jget INSERT]] == 0}]} {
+                    my setName "Basic Billing Address View"
+                    my setObjectFile "views.generic.address.billing.AddValidationView"
+                } elseif {[expr {[[my getCommand] compareTo [[my jget commonStrings] jget DELETE]] == 0}]} {
+                    my setName "Basic Billing Address View"
+                    my setObjectFile "views.generic.address.billing.DeleteValidationView"
+                } elseif {[expr {[[my getCommand] compareTo [::BillingAddressData::staticGet_SELECT]] == 0}]} {
+                    my setName "Basic Billing Address View"
+                    my setObjectFile "views.generic.address.billing.SelectValidationView"
+                } elseif {[expr {[[my getCommand] compareTo [::BillingAddressData::staticGet_SETTOSHIPPINGADDRESS]] == 0}]} {
+                    my setName "Basic Billing Address View"
+                    my setObjectFile "views.generic.address.billing.SetValidationView"
                 } else {
-                    die ("No Such View Command: " . $self->getCommand());
+                    ::error [jexception Exception [string cat "No Such View Command: " [jstr [my getCommand]]]]
                 }
-                return $self->SUPER::doStartTag();
+                return [my [jsupermethod [self class] doStartTag]]
             }
-            die ("Command Null");
-        } catch ($e) {
-            'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagLicensingRedirect($self->{pageContext}, $e);
-            return $self->{SKIP_BODY};
+            ::error [jexception Exception "Command Null"]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::AbResponseHandler::sendJspTagLicensingRedirect [my jget pageContext] $e
+            return [::StoreValidationTransformTag::staticGet_SKIP_BODY]
         }
+    }
+}
+jregisterclass {tags.generic.address.billing.BillingAddressTag} ::BillingAddressTag
+
+namespace eval ::BillingAddressTag {
 }
 
-use java::lang::Object ();
-# use javax::servlet::jsp::JspTagException ();
-use org::allbinary::business::user::address::BillingAddressData ();
-use org::allbinary::logic::communication::http::request::AbResponseHandler ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-use tags::StoreValidationTransformTag ();
-
-1;
 

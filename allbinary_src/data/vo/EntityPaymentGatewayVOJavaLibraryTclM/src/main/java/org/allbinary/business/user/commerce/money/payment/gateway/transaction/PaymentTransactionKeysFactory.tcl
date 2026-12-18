@@ -11,117 +11,216 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.money.payment.gateway.transaction
 
-package org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{TRXTYPE} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("TRXTYPE");
-    $self->{TENDER} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("TENDER");
-    $self->{ACCT} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("ACCT");
-    $self->{EXPDATE} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("EXPDATE");
-    $self->{AMT} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("AMT");
-    $self->{AUTHCODE} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("AUTHCODE");
-    $self->{MICR} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("MICR");
-    $self->{CHECKNUM} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("CHECKNUM");
-    $self->{NAME} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("NAME");
-    $self->{STREET} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("STREET");
-    $self->{CITY} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("CITY");
-    $self->{STATE} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("STATE");
-    $self->{ZIP} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("ZIP");
-    $self->{DL} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("DL");
-    $self->{EMAIL} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("EMAIL");
-    $self->{COMMENT1} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("COMMENT1");
-    $self->{COMMENT2} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("COMMENT2");
-    $self->{ORIGID} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("ORIGID");
-    $self->{PONUM} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("PONUM");
-    $self->{DESC} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("PaymentTransactionDESC");
-    $self->{DESC1TO4} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("DESC1TO4");
-    $self->{INVNUM} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("INVNUM");
-    $self->{SHIPTOZIP} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("SHIPTOZIP");
-    $self->{SWIPE} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("SWIPE");
-    $self->{TAXAMT} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("TAXAMT");
-    $self->{COMMCARD} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("COMMCARD");
-    $self->{DUTYAMT} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("DUTYAMT");
-    $self->{FRIEGHTAMT} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("FRIEGHTAMT");
-    $self->{ORDERDATE} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("ORDERDATE");
-    $self->{TAXEXEMPT} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("TAXEXEMPT");
-    $self->{COUNTRYCODE} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("COUNTRYCODE");
-    $self->{CUSTCODE} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("CUSTCODE");
-    $self->{CVV2} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("CVV2");
-    $self->{ABA} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("ABA");
-    $self->{ACCTTYPE} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("ACCTTYPE");
-    $self->{DISCOUNT} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("DISCOUNT");
-    $self->{FIRSTNAME} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("FIRSTNAME");
-    $self->{LASTNAME} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("LASNAME");
-    $self->{SHIPFROMZIP} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("SHIPFROMZIP");
-    $self->{PRENOTE} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("PRENOTE");
-    $self->{CHKTYPE} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("CHKTYPE");
-    $self->{DOB} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("DOB");
-    $self->{PHONENUM} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("PHONENUM");
-    $self->{SS} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("SS");
-    $self->{COMPANYNAME} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("COMPANYNAME");
-    $self->{COUNTRY} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("COUNTRY");
-    $self->{FREIGHTAMT} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("FREIGHTAMT");
-    $self->{SHIPTOCITY} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("SHIPTOCITY");
-    $self->{SHIPTOFIRSTNAME} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("SHIPTOFIRSTNAME");
-    $self->{SHIPTOLASTNAME} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("SHIPTOLASTNAME");
-    $self->{SHIPTOSTATE} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("SHIPTOSTATE");
-    $self->{SHIPTOSTREET} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("SHIPTOSTREET");
-    $self->{SPECIAL1} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("SPECIAL1");
-    $self->{SPECIAL2} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("SPECIAL2");
-    $self->{SPECIAL3} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("SPECIAL3");
-    $self->{PARTNER} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("PARTNER");
-    $self->{VENDOR} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("VENDOR");
-    $self->{USER} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("USER");
-    $self->{PWD} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("PWD");
-    $self->{CHKNUM} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("CHKNUM");
-    $self->{AVSADDR} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("AVSADDR");
-    $self->{AVSZIP} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("AVSZIP");
-    $self->{PNREF} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("PNREF");
-    $self->{RESPMSG} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("RESPMSG");
-    $self->{RESULT} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("RESULT");
-    $self->{ORIGRESULT} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("ORIGRESULT");
-    $self->{STATUS} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("STATUS");
-    $self->{FRAUDCODE} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("FRAUDCODE");
-    $self->{FRAUDMSG} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("FRAUDMSG");
-    $self->{ERRCODE} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("ERRCODE");
-    $self->{SCORE} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("SCORE");
-    $self->{REASON1} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("REASON1");
-    $self->{REASON2} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("REASON2");
-    $self->{REASON3} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("REASON3");
-    $self->{EXCEPTION1} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("EXCEPTION1");
-    $self->{EXCEPTION2} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("EXCEPTION2");
-    $self->{EXCEPTION3} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("EXCEPTION3");
-    $self->{EXCEPTION4} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("EXCEPTION4");
-    $self->{EXCEPTION5} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("EXCEPTION5");
-    $self->{EXCEPTION6} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("EXCEPTION6");
-    $self->{EXCEPTION7} = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys'->new("EXCEPTION7");
+if {[info object isa class ::PaymentTransactionKeysFactory]} {
+    oo::define ::PaymentTransactionKeysFactory superclass ::JObject
+} else {
+oo::class create ::PaymentTransactionKeysFactory {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+oo::define ::PaymentTransactionKeysFactory {
+    method initDefaults_PaymentTransactionKeysFactory {} {
+        my variable TRXTYPE TENDER ACCT EXPDATE AMT AUTHCODE MICR CHECKNUM NAME STREET CITY STATE ZIP DL EMAIL COMMENT1 COMMENT2 ORIGID PONUM DESC DESC1TO4 INVNUM SHIPTOZIP SWIPE TAXAMT COMMCARD DUTYAMT FRIEGHTAMT ORDERDATE TAXEXEMPT COUNTRYCODE CUSTCODE CVV2 ABA ACCTTYPE DISCOUNT FIRSTNAME LASTNAME SHIPFROMZIP PRENOTE CHKTYPE DOB PHONENUM SS COMPANYNAME COUNTRY FREIGHTAMT SHIPTOCITY SHIPTOFIRSTNAME SHIPTOLASTNAME SHIPTOSTATE SHIPTOSTREET SPECIAL1 SPECIAL2 SPECIAL3 PARTNER VENDOR USER PWD CHKNUM AVSADDR AVSZIP PNREF RESPMSG RESULT ORIGRESULT STATUS FRAUDCODE FRAUDMSG ERRCODE SCORE REASON1 REASON2 REASON3 EXCEPTION1 EXCEPTION2 EXCEPTION3 EXCEPTION4 EXCEPTION5 EXCEPTION6 EXCEPTION7
+        set TRXTYPE {}
+        set TENDER {}
+        set ACCT {}
+        set EXPDATE {}
+        set AMT {}
+        set AUTHCODE {}
+        set MICR {}
+        set CHECKNUM {}
+        set NAME {}
+        set STREET {}
+        set CITY {}
+        set STATE {}
+        set ZIP {}
+        set DL {}
+        set EMAIL {}
+        set COMMENT1 {}
+        set COMMENT2 {}
+        set ORIGID {}
+        set PONUM {}
+        set DESC {}
+        set DESC1TO4 {}
+        set INVNUM {}
+        set SHIPTOZIP {}
+        set SWIPE {}
+        set TAXAMT {}
+        set COMMCARD {}
+        set DUTYAMT {}
+        set FRIEGHTAMT {}
+        set ORDERDATE {}
+        set TAXEXEMPT {}
+        set COUNTRYCODE {}
+        set CUSTCODE {}
+        set CVV2 {}
+        set ABA {}
+        set ACCTTYPE {}
+        set DISCOUNT {}
+        set FIRSTNAME {}
+        set LASTNAME {}
+        set SHIPFROMZIP {}
+        set PRENOTE {}
+        set CHKTYPE {}
+        set DOB {}
+        set PHONENUM {}
+        set SS {}
+        set COMPANYNAME {}
+        set COUNTRY {}
+        set FREIGHTAMT {}
+        set SHIPTOCITY {}
+        set SHIPTOFIRSTNAME {}
+        set SHIPTOLASTNAME {}
+        set SHIPTOSTATE {}
+        set SHIPTOSTREET {}
+        set SPECIAL1 {}
+        set SPECIAL2 {}
+        set SPECIAL3 {}
+        set PARTNER {}
+        set VENDOR {}
+        set USER {}
+        set PWD {}
+        set CHKNUM {}
+        set AVSADDR {}
+        set AVSZIP {}
+        set PNREF {}
+        set RESPMSG {}
+        set RESULT {}
+        set ORIGRESULT {}
+        set STATUS {}
+        set FRAUDCODE {}
+        set FRAUDMSG {}
+        set ERRCODE {}
+        set SCORE {}
+        set REASON1 {}
+        set REASON2 {}
+        set REASON3 {}
+        set EXCEPTION1 {}
+        set EXCEPTION2 {}
+        set EXCEPTION3 {}
+        set EXCEPTION4 {}
+        set EXCEPTION5 {}
+        set EXCEPTION6 {}
+        set EXCEPTION7 {}
+    }
+    method initFields_PaymentTransactionKeysFactory {} {
+        my jset TRXTYPE [::PaymentTransactionKeys new "TRXTYPE"]
+        my jset TENDER [::PaymentTransactionKeys new "TENDER"]
+        my jset ACCT [::PaymentTransactionKeys new "ACCT"]
+        my jset EXPDATE [::PaymentTransactionKeys new "EXPDATE"]
+        my jset AMT [::PaymentTransactionKeys new "AMT"]
+        my jset AUTHCODE [::PaymentTransactionKeys new "AUTHCODE"]
+        my jset MICR [::PaymentTransactionKeys new "MICR"]
+        my jset CHECKNUM [::PaymentTransactionKeys new "CHECKNUM"]
+        my jset NAME [::PaymentTransactionKeys new "NAME"]
+        my jset STREET [::PaymentTransactionKeys new "STREET"]
+        my jset CITY [::PaymentTransactionKeys new "CITY"]
+        my jset STATE [::PaymentTransactionKeys new "STATE"]
+        my jset ZIP [::PaymentTransactionKeys new "ZIP"]
+        my jset DL [::PaymentTransactionKeys new "DL"]
+        my jset EMAIL [::PaymentTransactionKeys new "EMAIL"]
+        my jset COMMENT1 [::PaymentTransactionKeys new "COMMENT1"]
+        my jset COMMENT2 [::PaymentTransactionKeys new "COMMENT2"]
+        my jset ORIGID [::PaymentTransactionKeys new "ORIGID"]
+        my jset PONUM [::PaymentTransactionKeys new "PONUM"]
+        my jset DESC [::PaymentTransactionKeys new "PaymentTransactionDESC"]
+        my jset DESC1TO4 [::PaymentTransactionKeys new "DESC1TO4"]
+        my jset INVNUM [::PaymentTransactionKeys new "INVNUM"]
+        my jset SHIPTOZIP [::PaymentTransactionKeys new "SHIPTOZIP"]
+        my jset SWIPE [::PaymentTransactionKeys new "SWIPE"]
+        my jset TAXAMT [::PaymentTransactionKeys new "TAXAMT"]
+        my jset COMMCARD [::PaymentTransactionKeys new "COMMCARD"]
+        my jset DUTYAMT [::PaymentTransactionKeys new "DUTYAMT"]
+        my jset FRIEGHTAMT [::PaymentTransactionKeys new "FRIEGHTAMT"]
+        my jset ORDERDATE [::PaymentTransactionKeys new "ORDERDATE"]
+        my jset TAXEXEMPT [::PaymentTransactionKeys new "TAXEXEMPT"]
+        my jset COUNTRYCODE [::PaymentTransactionKeys new "COUNTRYCODE"]
+        my jset CUSTCODE [::PaymentTransactionKeys new "CUSTCODE"]
+        my jset CVV2 [::PaymentTransactionKeys new "CVV2"]
+        my jset ABA [::PaymentTransactionKeys new "ABA"]
+        my jset ACCTTYPE [::PaymentTransactionKeys new "ACCTTYPE"]
+        my jset DISCOUNT [::PaymentTransactionKeys new "DISCOUNT"]
+        my jset FIRSTNAME [::PaymentTransactionKeys new "FIRSTNAME"]
+        my jset LASTNAME [::PaymentTransactionKeys new "LASNAME"]
+        my jset SHIPFROMZIP [::PaymentTransactionKeys new "SHIPFROMZIP"]
+        my jset PRENOTE [::PaymentTransactionKeys new "PRENOTE"]
+        my jset CHKTYPE [::PaymentTransactionKeys new "CHKTYPE"]
+        my jset DOB [::PaymentTransactionKeys new "DOB"]
+        my jset PHONENUM [::PaymentTransactionKeys new "PHONENUM"]
+        my jset SS [::PaymentTransactionKeys new "SS"]
+        my jset COMPANYNAME [::PaymentTransactionKeys new "COMPANYNAME"]
+        my jset COUNTRY [::PaymentTransactionKeys new "COUNTRY"]
+        my jset FREIGHTAMT [::PaymentTransactionKeys new "FREIGHTAMT"]
+        my jset SHIPTOCITY [::PaymentTransactionKeys new "SHIPTOCITY"]
+        my jset SHIPTOFIRSTNAME [::PaymentTransactionKeys new "SHIPTOFIRSTNAME"]
+        my jset SHIPTOLASTNAME [::PaymentTransactionKeys new "SHIPTOLASTNAME"]
+        my jset SHIPTOSTATE [::PaymentTransactionKeys new "SHIPTOSTATE"]
+        my jset SHIPTOSTREET [::PaymentTransactionKeys new "SHIPTOSTREET"]
+        my jset SPECIAL1 [::PaymentTransactionKeys new "SPECIAL1"]
+        my jset SPECIAL2 [::PaymentTransactionKeys new "SPECIAL2"]
+        my jset SPECIAL3 [::PaymentTransactionKeys new "SPECIAL3"]
+        my jset PARTNER [::PaymentTransactionKeys new "PARTNER"]
+        my jset VENDOR [::PaymentTransactionKeys new "VENDOR"]
+        my jset USER [::PaymentTransactionKeys new "USER"]
+        my jset PWD [::PaymentTransactionKeys new "PWD"]
+        my jset CHKNUM [::PaymentTransactionKeys new "CHKNUM"]
+        my jset AVSADDR [::PaymentTransactionKeys new "AVSADDR"]
+        my jset AVSZIP [::PaymentTransactionKeys new "AVSZIP"]
+        my jset PNREF [::PaymentTransactionKeys new "PNREF"]
+        my jset RESPMSG [::PaymentTransactionKeys new "RESPMSG"]
+        my jset RESULT [::PaymentTransactionKeys new "RESULT"]
+        my jset ORIGRESULT [::PaymentTransactionKeys new "ORIGRESULT"]
+        my jset STATUS [::PaymentTransactionKeys new "STATUS"]
+        my jset FRAUDCODE [::PaymentTransactionKeys new "FRAUDCODE"]
+        my jset FRAUDMSG [::PaymentTransactionKeys new "FRAUDMSG"]
+        my jset ERRCODE [::PaymentTransactionKeys new "ERRCODE"]
+        my jset SCORE [::PaymentTransactionKeys new "SCORE"]
+        my jset REASON1 [::PaymentTransactionKeys new "REASON1"]
+        my jset REASON2 [::PaymentTransactionKeys new "REASON2"]
+        my jset REASON3 [::PaymentTransactionKeys new "REASON3"]
+        my jset EXCEPTION1 [::PaymentTransactionKeys new "EXCEPTION1"]
+        my jset EXCEPTION2 [::PaymentTransactionKeys new "EXCEPTION2"]
+        my jset EXCEPTION3 [::PaymentTransactionKeys new "EXCEPTION3"]
+        my jset EXCEPTION4 [::PaymentTransactionKeys new "EXCEPTION4"]
+        my jset EXCEPTION5 [::PaymentTransactionKeys new "EXCEPTION5"]
+        my jset EXCEPTION6 [::PaymentTransactionKeys new "EXCEPTION6"]
+        my jset EXCEPTION7 [::PaymentTransactionKeys new "EXCEPTION7"]
+        return
+    }
+
+    constructor {} {
+        my initDefaults_PaymentTransactionKeysFactory
+        next
+        my initFields_PaymentTransactionKeysFactory
+    }
+    
+}
+jregisterclass {org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionKeysFactory} ::PaymentTransactionKeysFactory
+
+namespace eval ::PaymentTransactionKeysFactory {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::PaymentTransactionKeysFactory new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::PaymentTransactionKeysFactory::staticGet_instance]
+    }
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory::instance;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeys ();
-
-1;
 

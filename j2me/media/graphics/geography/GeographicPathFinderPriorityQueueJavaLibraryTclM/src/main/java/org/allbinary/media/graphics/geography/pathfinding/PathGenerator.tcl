@@ -30,9 +30,7 @@ oo::define ::PathGenerator {
     
     
     constructor {} {
-        my initDefaults_PathGenerator
         next
-        my initFields_PathGenerator
     }
     
 

@@ -23,33 +23,34 @@ oo::class create ::GameCommandsFactory {
 
 oo::define ::GameCommandsFactory {
     method initDefaults_GameCommandsFactory {} {
-        my jset TOGGLE_FULLSCREEN {}
-        my jset TOGGLE_KEYBOARD {}
-        my jset SET_MENU_DISPLAYABLE {}
-        my jset APPLICATION_UPDATE {}
-        my jset DISPLAY_ABOUT {}
-        my jset OPEN_WEB_URL {}
-        my jset CLOSE_OPTIONS {}
-        my jset DISPLAY_OPTIONS {}
-        my jset START_TRACE {}
-        my jset STOP_TRACE {}
-        my jset DEFAULT_OPTIONS {}
-        my jset SHOW_GAME_CANVAS {}
-        my jset CLOSE_AND_SHOW_GAME_CANVAS {}
-        my jset QUIT_COMMAND {}
-        my jset RESTART_COMMAND {}
-        my jset DISPLAY_SAVE_FORM {}
-        my jset SAVE {}
-        my jset DISPLAY_LOAD_FORM {}
-        my jset LOAD_FILE {}
-        my jset DELETE_FILE {}
-        my jset EXIT_COMMAND {}
-        my jset EXIT_WITHOUT_PROGRESS_COMMAND {}
-        my jset START_COMMAND {}
-        my jset CONTINUE_COMMAND {}
-        my jset SELECT_COMMAND {}
-        my jset FEATURE_UPDATE {}
-        my jset BUY_COMMAND {}
+        my variable TOGGLE_FULLSCREEN TOGGLE_KEYBOARD SET_MENU_DISPLAYABLE APPLICATION_UPDATE DISPLAY_ABOUT OPEN_WEB_URL CLOSE_OPTIONS DISPLAY_OPTIONS START_TRACE STOP_TRACE DEFAULT_OPTIONS SHOW_GAME_CANVAS CLOSE_AND_SHOW_GAME_CANVAS QUIT_COMMAND RESTART_COMMAND DISPLAY_SAVE_FORM SAVE DISPLAY_LOAD_FORM LOAD_FILE DELETE_FILE EXIT_COMMAND EXIT_WITHOUT_PROGRESS_COMMAND START_COMMAND CONTINUE_COMMAND SELECT_COMMAND FEATURE_UPDATE BUY_COMMAND
+        set TOGGLE_FULLSCREEN {}
+        set TOGGLE_KEYBOARD {}
+        set SET_MENU_DISPLAYABLE {}
+        set APPLICATION_UPDATE {}
+        set DISPLAY_ABOUT {}
+        set OPEN_WEB_URL {}
+        set CLOSE_OPTIONS {}
+        set DISPLAY_OPTIONS {}
+        set START_TRACE {}
+        set STOP_TRACE {}
+        set DEFAULT_OPTIONS {}
+        set SHOW_GAME_CANVAS {}
+        set CLOSE_AND_SHOW_GAME_CANVAS {}
+        set QUIT_COMMAND {}
+        set RESTART_COMMAND {}
+        set DISPLAY_SAVE_FORM {}
+        set SAVE {}
+        set DISPLAY_LOAD_FORM {}
+        set LOAD_FILE {}
+        set DELETE_FILE {}
+        set EXIT_COMMAND {}
+        set EXIT_WITHOUT_PROGRESS_COMMAND {}
+        set START_COMMAND {}
+        set CONTINUE_COMMAND {}
+        set SELECT_COMMAND {}
+        set FEATURE_UPDATE {}
+        set BUY_COMMAND {}
     }
     method initFields_GameCommandsFactory {} {
         my jset TOGGLE_FULLSCREEN [::Command new "Toggle FullScreen" [[::StringUtil::getInstance] jget EMPTY_STRING] [::Command::staticGet_SCREEN] 1]

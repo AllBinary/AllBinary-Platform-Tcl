@@ -11,75 +11,83 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.content
 
-package org::allbinary::content::NotificationUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $SINGLETON, 'java::lang::LazyStatic', sub { 'org::allbinary::content::NotificationUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{notificationManager} = 'org::allbinary::data::resource::ResourceUtil'->getInstance()->getContext()->getSystemService($android::content::Context::NOTIFICATION_SERVICE);
-    $self->{notificationBuilder} = undef;
+if {[info object isa class ::NotificationUtil]} {
+    oo::define ::NotificationUtil superclass ::JObject
+} else {
+oo::class create ::NotificationUtil {
+    superclass ::JObject
+}
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::content::NotificationUtil::SINGLETON;
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        my $SDK_VERSION = 'org::allbinary::android::AndroidInfoFactory'->getInstance()->getVersion();
-        if ($SDK_VERSION > 22) {
-            $self->{notificationBuilder} = 'org::allbinary::content::NotificationBuilderAPI23'->new();
+oo::define ::NotificationUtil {
+    method initDefaults_NotificationUtil {} {
+        my variable logUtil notificationManager notificationBuilder
+        set logUtil {}
+        set notificationManager {}
+        set notificationBuilder {}
+    }
+    method initFields_NotificationUtil {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset notificationManager [[[::ResourceUtil::getInstance] getContext] getSystemService [::Context::staticGet_NOTIFICATION_SERVICE]]
+        
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_NotificationUtil
+        next
+        my initFields_NotificationUtil
+        set SDK_VERSION [[::AndroidInfoFactory::getInstance] getVersion]
+        if {[expr {$SDK_VERSION > 22}]} {
+            my jset notificationBuilder [::NotificationBuilderAPI23 new]
         } else {
-            $self->{notificationBuilder} = $org::allbinary::content::NotificationBuilder::NULL_NOTIFICATION_BUILDER;
+            my jset notificationBuilder [::NotificationBuilder::staticGet_NULL_NOTIFICATION_BUILDER]
         }
-    return $self;
+    }
+    
+
+    method notify {command resource message} {
+        my variable notificationBuilder
+        set context [[::ResourceUtil::getInstance] getContext]
+        set intent [[::CommandUriAction::getInstance] getIntent $command]
+        set integer [[::ResourceUtil::getInstance] getResourceId $resource]
+        set FLAG_IMMUTABLE [jint [expr {1 << 26}]]
+        set SDK_VERSION [[::AndroidInfoFactory::getInstance] getVersion]
+        set pendingIntent [::PendingIntent::getActivity $context 0 $intent [expr {[expr {$SDK_VERSION > 22}] ? $FLAG_IMMUTABLE : 0}]]
+        if {[expr {$notificationBuilder eq {}}]} {
+            set commonStrings [::CommonStrings::getInstance]
+            [my jget logUtil] putF [$commonStrings jget EXCEPTION] [self] [$commonStrings jget NOT_IMPLEMENTED]
+            return
+        }
+        $notificationBuilder build $context $command $message $integer $pendingIntent
+    }
+}
+jregisterclass {org.allbinary.content.NotificationUtil} ::NotificationUtil
+
+namespace eval ::NotificationUtil {
+    variable SINGLETONValue {}
+    variable SINGLETONSet 0
+    proc staticGet_SINGLETON {} {
+        variable SINGLETONValue
+        variable SINGLETONSet
+        if {!$SINGLETONSet} {
+            set SINGLETONSet 1
+            set SINGLETONValue [::NotificationUtil new]
+        }
+        return $SINGLETONValue
+    }
+    proc staticSet_SINGLETON {value} {
+        variable SINGLETONValue
+        variable SINGLETONSet
+        set SINGLETONSet 1
+        set SINGLETONValue $value
+    }
+    proc getInstance {} {
+        return [::NotificationUtil::staticGet_SINGLETON]
+    }
 }
 
-
-sub notify {
-    my ($self, $command, $resource, $message) = @_;
-        my $context = 'org::allbinary::data::resource::ResourceUtil'->getInstance()->getContext();
-        my $intent = 'org::allbinary::content::CommandUriAction'->getInstance()->getIntent($command);
-        my $integer = 'org::allbinary::data::resource::ResourceUtil'->getInstance()->getResourceId($resource);
-        my $FLAG_IMMUTABLE = 1 << 26;
-        my $SDK_VERSION = 'org::allbinary::android::AndroidInfoFactory'->getInstance()->getVersion();
-        my $pendingIntent = 'android::app::PendingIntent'->getActivity($context, 0, $intent, ($SDK_VERSION > 22 ? $FLAG_IMMUTABLE : 0));
-        if (!defined($self->{notificationBuilder})) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            $self->{logUtil}->putF($commonStrings->{EXCEPTION}, $self, $commonStrings->{NOT_IMPLEMENTED});
-            return;
-        }
-        $self->{notificationBuilder}->build($context, $command, $message, $integer, $pendingIntent);
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Command ();
-# use android::app::Notification ();
-# use android::app::NotificationManager ();
-# use android::app::PendingIntent ();
-# use android::content::Context ();
-# use android::content::Intent ();
-use org::allbinary::android::AndroidInfoFactory ();
-use org::allbinary::data::resource::ResourceUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::content::NotificationBuilder ();
-use org::allbinary::content::NotificationBuilderAPI23 ();
-use org::allbinary::content::CommandUriAction ();
-
-1;
 

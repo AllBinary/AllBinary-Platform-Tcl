@@ -24,7 +24,8 @@ oo::class create ::UpGameKeyEventHandler {
 
 oo::define ::UpGameKeyEventHandler {
     method initDefaults_UpGameKeyEventHandler {} {
-        my jset playerInputIdFactory {}
+        my variable playerInputIdFactory
+        set playerInputIdFactory {}
     }
     method initFields_UpGameKeyEventHandler {} {
         my jset playerInputIdFactory [::LocalPlayerInputIdFactory::getInstance]

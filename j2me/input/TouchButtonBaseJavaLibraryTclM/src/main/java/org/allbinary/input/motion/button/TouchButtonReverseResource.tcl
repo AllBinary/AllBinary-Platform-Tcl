@@ -31,9 +31,7 @@ oo::define ::TouchButtonReverseResource {
     
     
     constructor {} {
-        my initDefaults_TouchButtonReverseResource
         next "/touch_button_reverse_64_by_64.png" "/touch_button_reverse_hint_64_by_64.png"
-        my initFields_TouchButtonReverseResource
     }
 }
 jregisterclass {org.allbinary.input.motion.button.TouchButtonReverseResource} ::TouchButtonReverseResource

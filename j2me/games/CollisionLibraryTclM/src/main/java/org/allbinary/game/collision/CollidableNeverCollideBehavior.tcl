@@ -30,9 +30,7 @@ oo::define ::CollidableNeverCollideBehavior {
     }
     
     constructor {isCollidable} {
-        my initDefaults_CollidableNeverCollideBehavior
         next $isCollidable
-        my initFields_CollidableNeverCollideBehavior
     }
     
 

@@ -11,18 +11,26 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.taghelpers
 
-# Java interface
-package admin::taghelpers::TableInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'admin::taghelpers::BasicTableInterface','admin::taghelpers::ModifyTableInterface';
+if {[info object isa class ::TableInterface]} {
+    oo::define ::TableInterface superclass ::JObject
+} else {
+oo::class create ::TableInterface {
+    superclass ::JObject
+}
+}
 
+oo::define ::TableInterface {
+    method initDefaults_TableInterface {} {
+    }
+    method initFields_TableInterface {} {
+        return
+    }
+}
+jregisterclass {admin.taghelpers.TableInterface} ::TableInterface {::BasicTableInterface ::ModifyTableInterface}
 
-use admin::taghelpers::BasicTableInterface ();
-use admin::taghelpers::ModifyTableInterface ();
+namespace eval ::TableInterface {
+}
 
-1;
 

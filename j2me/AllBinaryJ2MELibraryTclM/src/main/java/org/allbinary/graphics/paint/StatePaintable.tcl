@@ -30,9 +30,7 @@ oo::define ::StatePaintable {
     }
     
     constructor {} {
-        my initDefaults_StatePaintable
         next
-        my initFields_StatePaintable
     }
     
 

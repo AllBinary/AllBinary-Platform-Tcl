@@ -23,9 +23,10 @@ oo::class create ::MyFormUtil {
 
 oo::define ::MyFormUtil {
     method initDefaults_MyFormUtil {} {
-        my jset logUtil {}
-        my jset commonStrings {}
-        my jset popupMenuRectangle {}
+        my variable logUtil commonStrings popupMenuRectangle
+        set logUtil {}
+        set commonStrings {}
+        set popupMenuRectangle {}
     }
     method initFields_MyFormUtil {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -43,6 +44,7 @@ oo::define ::MyFormUtil {
     
 
     method updateMeasurement {graphics} {
+        my variable popupMenuRectangle
         set font [$graphics getFont]
         set displayInfo [::DisplayInfoSingleton::getInstance]
         set features [::Features::getInstance]

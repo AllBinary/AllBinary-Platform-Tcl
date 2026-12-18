@@ -24,10 +24,11 @@ oo::class create ::RTSLayerSelectedLogHelper {
 
 oo::define ::RTSLayerSelectedLogHelper {
     method initDefaults_RTSLayerSelectedLogHelper {} {
-        my jset logUtil {}
-        my jset commonSeps {}
-        my jset positionStrings {}
-        my jset TRACKTO_TURNTO {}
+        my variable logUtil commonSeps positionStrings TRACKTO_TURNTO
+        set logUtil {}
+        set commonSeps {}
+        set positionStrings {}
+        set TRACKTO_TURNTO {}
     }
     method initFields_RTSLayerSelectedLogHelper {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -63,16 +64,17 @@ oo::define ::RTSLayerSelectedLogHelper {
     method trackTo {args} {
         if {[llength $args] == 5} {
             lassign $args associatedAdvancedRTSGameLayer nextUnvisitedPathGeographicMapCellPosition dx dy reason
+        my variable commonSeps positionStrings
         set stringBuffer [::StringMaker new]
         $stringBuffer append [$associatedAdvancedRTSGameLayer getName]
-        $stringBuffer append [[my jget commonSeps] jget SPACE]
+        $stringBuffer append [$commonSeps jget SPACE]
         $stringBuffer append [[::StringUtil::getInstance] toString1 $nextUnvisitedPathGeographicMapCellPosition]
-        $stringBuffer append [[my jget positionStrings] jget DX_LABEL]
+        $stringBuffer append [$positionStrings jget DX_LABEL]
         $stringBuffer appendint $dx
-        $stringBuffer append [[my jget commonSeps] jget SPACE]
-        $stringBuffer append [[my jget positionStrings] jget DY_LABEL]
+        $stringBuffer append [$commonSeps jget SPACE]
+        $stringBuffer append [$positionStrings jget DY_LABEL]
         $stringBuffer appendint $dy
-        $stringBuffer append [[my jget commonSeps] jget SPACE]
+        $stringBuffer append [$commonSeps jget SPACE]
         $stringBuffer append $reason
         [my jget logUtil] putF [jstr $stringBuffer] [self] "selected: trackTo"
             return
@@ -82,19 +84,20 @@ oo::define ::RTSLayerSelectedLogHelper {
     
 
     method turnTo {associatedAdvancedRTSGameLayer dx dy angleInfo angle movementAngle evading targetAngle} {
+        my variable commonSeps positionStrings
         set stringBuffer [::StringMaker new]
         $stringBuffer append [$associatedAdvancedRTSGameLayer getName]
         $stringBuffer append " steering - "
-        $stringBuffer append [[my jget positionStrings] jget DX_LABEL]
+        $stringBuffer append [$positionStrings jget DX_LABEL]
         $stringBuffer appendint $dx
-        $stringBuffer append [[my jget commonSeps] jget SPACE]
-        $stringBuffer append [[my jget positionStrings] jget DY_LABEL]
+        $stringBuffer append [$commonSeps jget SPACE]
+        $stringBuffer append [$positionStrings jget DY_LABEL]
         $stringBuffer appendint $dy
         $stringBuffer append " angle: "
         $stringBuffer appendint $angle
         $stringBuffer append " movementAngle: "
         $stringBuffer append [$movementAngle jget name]
-        $stringBuffer append [[my jget commonSeps] jget FORWARD_SLASH]
+        $stringBuffer append [$commonSeps jget FORWARD_SLASH]
         $stringBuffer appendshort [$movementAngle getValue]
         if {[expr {$angleInfo ne {}}]} {
             set angleIncrement [[$angleInfo getAngleIncrementInfo] getAngleIncrement]

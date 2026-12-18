@@ -23,11 +23,12 @@ oo::class create ::AnimationFactorySpriteScaleUtil {
 
 oo::define ::AnimationFactorySpriteScaleUtil {
     method initDefaults_AnimationFactorySpriteScaleUtil {} {
-        my jset imageCache {}
-        my jset imageScaleUtil {}
-        my jset openGLUtil {}
-        my jset j2seMath {}
-        my jset openGLESImageExclusionUtil {}
+        my variable imageCache imageScaleUtil openGLUtil j2seMath openGLESImageExclusionUtil
+        set imageCache {}
+        set imageScaleUtil {}
+        set openGLUtil {}
+        set j2seMath {}
+        set openGLESImageExclusionUtil {}
     }
     method initFields_AnimationFactorySpriteScaleUtil {} {
         my jset imageCache [::ImageCacheFactory::getInstance]
@@ -47,6 +48,7 @@ oo::define ::AnimationFactorySpriteScaleUtil {
     
 
     method createImage {image width height scaleWidth scaleHeight} {
+        my variable openGLUtil j2seMath
         set spriteFactory [::SpriteFactory::getInstance]
         set sprite {}
         set scaledImage {}
@@ -54,12 +56,12 @@ oo::define ::AnimationFactorySpriteScaleUtil {
             set scaleX [expr {[expr {double($scaleWidth)}] / [expr {double($width)}]}]
             set scaleY [expr {[expr {double($scaleHeight)}] / [expr {double($height)}]}]
             if {[expr {[expr {[expr {$scaleX == 1.0}] && [expr {$scaleY == 1.0}]}] || [expr {[expr {$scaleX == 0.0}] || [expr {$scaleY == 0.0}]}]}]} {
-                set scaledImage [[my jget openGLUtil] addImage $image]
+                set scaledImage [$openGLUtil addImage $image]
                 set sprite [$spriteFactory createSprite $scaledImage $width $height]
             } else {
                 if {[[my jget openGLESImageExclusionUtil] isCustomScaling $image]} {
-                    set width2 [[my jget j2seMath] round [expr {[expr {double($scaleWidth)}] - 0.5}]]
-                    set height2 [[my jget j2seMath] round [expr {[expr {double($scaleHeight)}] - 0.5}]]
+                    set width2 [$j2seMath round [expr {[expr {double($scaleWidth)}] - 0.5}]]
+                    set height2 [$j2seMath round [expr {[expr {double($scaleHeight)}] - 0.5}]]
                     set multiplesOf16Width [jdiv $width2 16]
                     set by16Width [jint [expr {$multiplesOf16Width * 16}]]
                     set scaleX [expr {[expr {double($by16Width)}] / [expr {double($width)}]}]
@@ -77,7 +79,7 @@ oo::define ::AnimationFactorySpriteScaleUtil {
                 set sprite [$spriteFactory createSprite $scaledImage [jint [jd2i [expr {[expr {double($width)}] * $scaleX}]]] [jint [jd2i [expr {[expr {double($height)}] * $scaleY}]]]]
             }
         } else {
-            set scaledImage [[my jget openGLUtil] addImage $image]
+            set scaledImage [$openGLUtil addImage $image]
             set sprite [$spriteFactory createSprite $scaledImage $width $height]
         }
         return $sprite

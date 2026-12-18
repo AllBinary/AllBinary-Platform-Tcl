@@ -23,7 +23,8 @@ oo::class create ::LockedFeatureNotificationUtil {
 
 oo::define ::LockedFeatureNotificationUtil {
     method initDefaults_LockedFeatureNotificationUtil {} {
-        my jset gameNotificationEvent {}
+        my variable gameNotificationEvent
+        set gameNotificationEvent {}
     }
     method initFields_LockedFeatureNotificationUtil {} {
         my jset gameNotificationEvent [::GameNotificationEvent new [self] [[::LicenseStrings::getInstance] jget LOCKED] [[::SmallIntegerSingletonFactory::getInstance] getAt 3] [[::BasicColorFactory::getInstance] jget RED] [[::BooleanFactory::getInstance] jget FALSE]]
@@ -45,9 +46,10 @@ oo::define ::LockedFeatureNotificationUtil {
     
 
     method fireWithColor {basicColor} {
+        my variable gameNotificationEvent
         [::PrimaryPlayerQueueFactory::getInstance] add [::ErrorSound::getInstance]
-        [my jget gameNotificationEvent] setBasicColorP $basicColor
-        [::GameNotificationEventHandler::getInstance] fireEvent [my jget gameNotificationEvent]
+        $gameNotificationEvent setBasicColorP $basicColor
+        [::GameNotificationEventHandler::getInstance] fireEvent $gameNotificationEvent
     }
 }
 jregisterclass {org.allbinary.logic.system.security.licensing.LockedFeatureNotificationUtil} ::LockedFeatureNotificationUtil

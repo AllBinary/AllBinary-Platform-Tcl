@@ -23,16 +23,17 @@ oo::class create ::GameStrings {
 
 oo::define ::GameStrings {
     method initDefaults_GameStrings {} {
-        my jset PROCESS_TICK {}
-        my jset ON_GAME_INITIALIZED {}
-        my jset UPDATESURFACE {}
-        my jset ON_SET_DISPLAYABLE {}
-        my jset UNPAUSE {}
-        my jset TOGGLE_MENU {}
-        my jset SET_GAME_OVER {}
-        my jset GAME_STATE {}
-        my jset SET_GAME_STATE {}
-        my jset STOP_GAME_CANVAS_RUNNABLE_INTERFACE {}
+        my variable PROCESS_TICK ON_GAME_INITIALIZED UPDATESURFACE ON_SET_DISPLAYABLE UNPAUSE TOGGLE_MENU SET_GAME_OVER GAME_STATE SET_GAME_STATE STOP_GAME_CANVAS_RUNNABLE_INTERFACE
+        set PROCESS_TICK {}
+        set ON_GAME_INITIALIZED {}
+        set UPDATESURFACE {}
+        set ON_SET_DISPLAYABLE {}
+        set UNPAUSE {}
+        set TOGGLE_MENU {}
+        set SET_GAME_OVER {}
+        set GAME_STATE {}
+        set SET_GAME_STATE {}
+        set STOP_GAME_CANVAS_RUNNABLE_INTERFACE {}
     }
     method initFields_GameStrings {} {
         my jset PROCESS_TICK "processTick"

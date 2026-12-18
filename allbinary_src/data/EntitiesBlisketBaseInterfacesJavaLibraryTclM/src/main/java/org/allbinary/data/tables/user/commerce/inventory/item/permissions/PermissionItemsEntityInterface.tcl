@@ -11,38 +11,41 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tables.user.commerce.inventory.item.permissions
 
-# Java interface
-package org::allbinary::data::tables::user::commerce::inventory::item::permissions::PermissionItemsEntityInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::data::tables::BasicDataTableInterface';
-
-
-
-sub delete {
-    my ($self, $value) = @_;
-    die "abstract method delete";
+if {[info object isa class ::PermissionItemsEntityInterface]} {
+    oo::define ::PermissionItemsEntityInterface superclass ::JObject
+} else {
+oo::class create ::PermissionItemsEntityInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::PermissionItemsEntityInterface {
+    method initDefaults_PermissionItemsEntityInterface {} {
+    }
+    method initFields_PermissionItemsEntityInterface {} {
+        return
+    }
+    
 
-sub insert {
-    my ($self, $values) = @_;
-    die "abstract method insert";
+    method delete {value} {
+        ::error [jexception AbstractMethodError delete]
+    }
+    
+
+    method insert {values} {
+        ::error [jexception AbstractMethodError insert]
+    }
+    
+
+    method update {updatedValues} {
+        ::error [jexception AbstractMethodError update]
+    }
+}
+jregisterclass {org.allbinary.data.tables.user.commerce.inventory.item.permissions.PermissionItemsEntityInterface} ::PermissionItemsEntityInterface {::BasicDataTableInterface}
+
+namespace eval ::PermissionItemsEntityInterface {
 }
 
-
-sub update {
-    my ($self, $updatedValues) = @_;
-    die "abstract method update";
-}
-
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::data::tables::BasicDataTableInterface ();
-
-1;
 

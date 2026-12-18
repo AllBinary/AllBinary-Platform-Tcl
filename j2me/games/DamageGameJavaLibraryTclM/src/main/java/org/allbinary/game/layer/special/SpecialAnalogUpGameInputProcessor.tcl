@@ -30,9 +30,7 @@ oo::define ::SpecialAnalogUpGameInputProcessor {
     }
     
     constructor {collidableDestroyableDamageableLayer} {
-        my initDefaults_SpecialAnalogUpGameInputProcessor
         next $collidableDestroyableDamageableLayer
-        my initFields_SpecialAnalogUpGameInputProcessor
     }
     
 

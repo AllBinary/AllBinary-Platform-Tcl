@@ -30,9 +30,7 @@ oo::define ::NullLocationPaintable {
     }
 
     constructor {} {
-        my initDefaults_NullLocationPaintable
         next
-        my initFields_NullLocationPaintable
     }
     
 }

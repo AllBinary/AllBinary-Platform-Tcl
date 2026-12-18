@@ -11,39 +11,41 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.smtp.configuration.user.event
 
-# Java interface
-package org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventsConfigurationInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getEventConfigurationHashMap {
-    my ($self) = @_;
-    die "abstract method getEventConfigurationHashMap";
+if {[info object isa class ::UserEmailEventsConfigurationInterface]} {
+    oo::define ::UserEmailEventsConfigurationInterface superclass ::JObject
+} else {
+oo::class create ::UserEmailEventsConfigurationInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::UserEmailEventsConfigurationInterface {
+    method initDefaults_UserEmailEventsConfigurationInterface {} {
+    }
+    method initFields_UserEmailEventsConfigurationInterface {} {
+        return
+    }
+    
 
-sub addUserEmailEventConfiguration {
-    my ($self, $userEmailEventConfigurationInterface) = @_;
-    die "abstract method addUserEmailEventConfiguration";
+    method getEventConfigurationHashMap {} {
+        ::error [jexception AbstractMethodError getEventConfigurationHashMap]
+    }
+    
+
+    method addUserEmailEventConfiguration {userEmailEventConfigurationInterface} {
+        ::error [jexception AbstractMethodError addUserEmailEventConfiguration]
+    }
+    
+
+    method getEventListener {abeClientInformation userEmailEventNameData userInterface} {
+        ::error [jexception AbstractMethodError getEventListener]
+    }
+}
+jregisterclass {org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventsConfigurationInterface} ::UserEmailEventsConfigurationInterface
+
+namespace eval ::UserEmailEventsConfigurationInterface {
 }
 
-
-# throws Exception
-sub getEventListener {
-    my ($self, $abeClientInformation, $userEmailEventNameData, $userInterface) = @_;
-    die "abstract method getEventListener";
-}
-
-use java::util::HashMap ();
-use org::allbinary::business::user::UserInterface ();
-use org::allbinary::logic::communication::smtp::event::UserEmailEventListenerInterface ();
-use org::allbinary::logic::communication::smtp::event::UserEmailEventNameData ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-
-1;
 

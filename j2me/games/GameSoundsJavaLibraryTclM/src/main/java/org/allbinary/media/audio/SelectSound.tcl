@@ -31,9 +31,7 @@ oo::define ::SelectSound {
     }
     
     constructor {} {
-        my initDefaults_SelectSound
         next "resource:/wav/select.wav"
-        my initFields_SelectSound
     }
     
 }

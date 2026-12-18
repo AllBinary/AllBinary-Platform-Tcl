@@ -23,14 +23,15 @@ oo::class create ::BasicTopViewGeographicMapStrings {
 
 oo::define ::BasicTopViewGeographicMapStrings {
     method initDefaults_BasicTopViewGeographicMapStrings {} {
-        my jset DEFAULT {}
-        my jset OTHER {}
-        my jset WALL {}
-        my jset OFF_MAP {}
-        my jset FLOOR {}
-        my jset DOOR {}
-        my jset STAIRS_UP {}
-        my jset STAIRS_DOWN {}
+        my variable DEFAULT OTHER WALL OFF_MAP FLOOR DOOR STAIRS_UP STAIRS_DOWN
+        set DEFAULT {}
+        set OTHER {}
+        set WALL {}
+        set OFF_MAP {}
+        set FLOOR {}
+        set DOOR {}
+        set STAIRS_UP {}
+        set STAIRS_DOWN {}
     }
     method initFields_BasicTopViewGeographicMapStrings {} {
         my jset DEFAULT "Default"

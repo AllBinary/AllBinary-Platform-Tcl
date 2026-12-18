@@ -23,27 +23,28 @@ oo::class create ::BasicUserRoleFactory {
 
 oo::define ::BasicUserRoleFactory {
     method initDefaults_BasicUserRoleFactory {} {
-        my jset INACTIVITYTIMEOUT 0
-        my jset CUSTOMERTIMEOUT 0
-        my jset CUSTOMERMAXSESSIONTIME 0
-        my jset MAXSESSIONTIME 0
-        my jset INSTALLER {}
-        my jset ADMINISTRATOR {}
-        my jset CUSTOMER {}
-        my jset SUBSCRIBERCUSTOMER {}
-        my jset WHOLESALECUSTOMER {}
-        my jset STOREMANAGER {}
-        my jset PRODUCTMANAGER {}
-        my jset CUSTOMERMANAGER {}
-        my jset PAYMENTMANAGER {}
-        my jset ORDERMANAGER {}
-        my jset WEBMANAGER {}
-        my jset REVIEWER {}
-        my jset SHIPPING {}
-        my jset ADJUSTER {}
-        my jset WORKFLOWEDITOR {}
-        my jset WIZARD {}
-        my jset VIEWEDITOR {}
+        my variable INACTIVITYTIMEOUT CUSTOMERTIMEOUT CUSTOMERMAXSESSIONTIME MAXSESSIONTIME INSTALLER ADMINISTRATOR CUSTOMER SUBSCRIBERCUSTOMER WHOLESALECUSTOMER STOREMANAGER PRODUCTMANAGER CUSTOMERMANAGER PAYMENTMANAGER ORDERMANAGER WEBMANAGER REVIEWER SHIPPING ADJUSTER WORKFLOWEDITOR WIZARD VIEWEDITOR
+        set INACTIVITYTIMEOUT 0
+        set CUSTOMERTIMEOUT 0
+        set CUSTOMERMAXSESSIONTIME 0
+        set MAXSESSIONTIME 0
+        set INSTALLER {}
+        set ADMINISTRATOR {}
+        set CUSTOMER {}
+        set SUBSCRIBERCUSTOMER {}
+        set WHOLESALECUSTOMER {}
+        set STOREMANAGER {}
+        set PRODUCTMANAGER {}
+        set CUSTOMERMANAGER {}
+        set PAYMENTMANAGER {}
+        set ORDERMANAGER {}
+        set WEBMANAGER {}
+        set REVIEWER {}
+        set SHIPPING {}
+        set ADJUSTER {}
+        set WORKFLOWEDITOR {}
+        set WIZARD {}
+        set VIEWEDITOR {}
     }
     method initFields_BasicUserRoleFactory {} {
         my jset INACTIVITYTIMEOUT 360000000

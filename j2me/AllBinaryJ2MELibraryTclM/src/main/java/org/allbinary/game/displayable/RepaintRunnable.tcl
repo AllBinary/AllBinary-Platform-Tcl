@@ -24,7 +24,8 @@ oo::class create ::RepaintRunnable {
 
 oo::define ::RepaintRunnable {
     method initDefaults_RepaintRunnable {} {
-        my jset canvas {}
+        my variable canvas
+        set canvas {}
     }
     method initFields_RepaintRunnable {} {
         
@@ -34,7 +35,6 @@ oo::define ::RepaintRunnable {
     constructor {canvas} {
         my initDefaults_RepaintRunnable
         next
-        my initFields_RepaintRunnable
         my jset canvas $canvas
     }
     

@@ -11,116 +11,119 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image
 
-package org::allbinary::media::image::ImageRotationUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use POSIX ();
-use List::Util ();
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::image::ImageRotationUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{playnUtil} = 'playn::html::HTMLPlaynUtil'->getInstance();
+if {[info object isa class ::ImageRotationUtil]} {
+    oo::define ::ImageRotationUtil superclass ::JObject
+} else {
+oo::class create ::ImageRotationUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::ImageRotationUtil {
+    method initDefaults_ImageRotationUtil {} {
+        my variable playnUtil
+        set playnUtil {}
+    }
+    method initFields_ImageRotationUtil {} {
+        my jset playnUtil [::HTMLPlaynUtil::getInstance]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_ImageRotationUtil
+        next
+        my initFields_ImageRotationUtil
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::media::image::ImageRotationUtil::instance;
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-sub rotateImage {
-    my ($self, $originalImage, $image, $totalAngle) = @_;
-        if ($image->isMutable()) {
-            my $htmlImage = $image;
-            my $canvasImage = $htmlImage->getImage();
-            my $canvas = $self->{playnUtil}->getCanvas($canvasImage);
-            $canvas->save();
-            $canvas->clear();
-            $canvas->translate($originalImage->getWidth() / 2, $originalImage->getHeight() / 2);
-            my $image2 = $self->rotateImageCanvasSurface($originalImage, $image, $canvas, $totalAngle);
-            $self->drawImage($originalImage, $image, $canvas);
-            $canvas->restore();
-            return $image2;
+    method rotateImage {originalImage image totalAngle} {
+        if {[$image isMutable]} {
+            set htmlImage $image
+            set canvasImage [$htmlImage getImage]
+            set canvas [[my jget playnUtil] getCanvas $canvasImage]
+            $canvas save
+            $canvas clear
+            $canvas translate [jdiv [$originalImage getWidth] 2] [jdiv [$originalImage getHeight] 2]
+            set image2 [my rotateImageCanvasSurface $originalImage $image $canvas $totalAngle]
+            my drawImage $originalImage $image $canvas
+            $canvas restore
+            return $image2
         } else {
-            return undef;
+            return {}
         }
-}
+    }
+    
 
-
-sub rotateImageCanvasSurfaceClear {
-    my ($self, $originalImage, $image, $canvasSurface, $totalAngle) = @_;
-        if ($image->isMutable()) {
-            $canvasSurface->translate(-$originalImage->getWidth() / 2, -$originalImage->getHeight() / 2);
-            $canvasSurface->clear();
-            $canvasSurface->translate($originalImage->getWidth() / 2, $originalImage->getHeight() / 2);
-            return $self->rotateImageCanvasSurface($originalImage, $image, $canvasSurface, $totalAngle);
+    method rotateImageCanvasSurfaceClear {originalImage image canvasSurface totalAngle} {
+        if {[$image isMutable]} {
+            $canvasSurface translate [jdiv [expr {-[$originalImage getWidth]}] 2] [jdiv [expr {-[$originalImage getHeight]}] 2]
+            $canvasSurface clear
+            $canvasSurface translate [jdiv [$originalImage getWidth] 2] [jdiv [$originalImage getHeight] 2]
+            return [my rotateImageCanvasSurface $originalImage $image $canvasSurface $totalAngle]
         } else {
-            return undef;
+            return {}
         }
-}
+    }
+    
 
-
-sub rotateImageCanvasSurface {
-    my ($self, $originalImage, $image, $canvasSurface, $totalAngle) = @_;
-        if ($image->isMutable()) {
-            $canvasSurface->rotate((($totalAngle) * 3.14159265358979 / 180));
-            return $image;
+    method rotateImageCanvasSurface {originalImage image canvasSurface totalAngle} {
+        if {[$image isMutable]} {
+            $canvasSurface rotate [expr {double([expr {toRadians($totalAngle)}])}]
+            return $image
         } else {
-            return undef;
+            return {}
         }
-}
+    }
+    
 
-
-sub drawImage {
-    my ($self, $originalImage, $image, $canvasSurface) = @_;
-        my $originalPlayNImage = undef;
-        if ($originalImage->isMutable()) {
-            my $originalHTMLImage = $originalImage;
-            $originalPlayNImage = $originalHTMLImage->getImage();
+    method drawImage {originalImage image canvasSurface} {
+        set originalPlayNImage {}
+        if {[$originalImage isMutable]} {
+            set originalHTMLImage $originalImage
+            set originalPlayNImage [$originalHTMLImage getImage]
         } else {
-            my $originalHTMLImage = $originalImage;
-            $originalPlayNImage = $originalHTMLImage->getImage();
+            set originalHTMLImage $originalImage
+            set originalPlayNImage [$originalHTMLImage getImage]
         }
-        $canvasSurface->draw($originalPlayNImage, -$originalImage->getWidth() / 2, -$originalImage->getHeight() / 2);
+        $canvasSurface draw $originalPlayNImage [jdiv [expr {-[$originalImage getWidth]}] 2] [jdiv [expr {-[$originalImage getHeight]}] 2]
+    }
+    
+
+    method createRotatedImage {originalImage rotationInDegrees} {
+        set image [[::ImageCreationUtil::getInstance] createImageWH [$originalImage getWidth] [$originalImage getHeight]]
+        set rotatedImage [my rotateImage $originalImage $image $rotationInDegrees]
+        if {[expr {$rotatedImage eq {}}]} {
+            ::error [jexception Exception "Not Mutable"]
+        }
+        return $rotatedImage
+    }
+}
+jregisterclass {org.allbinary.media.image.ImageRotationUtil} ::ImageRotationUtil
+
+namespace eval ::ImageRotationUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::ImageRotationUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::ImageRotationUtil::staticGet_instance]
+    }
 }
 
-
-# throws Exception
-sub createRotatedImage {
-    my ($self, $originalImage, $rotationInDegrees) = @_;
-        my $image = 'org::allbinary::media::image::ImageCreationUtil'->getInstance()->createImageWH($originalImage->getWidth(), $originalImage->getHeight());
-        my $rotatedImage = $self->rotateImage($originalImage, $image, $rotationInDegrees);
-        if (!defined($rotatedImage)) {
-            die ("Not Mutable");
-        }
-        return $rotatedImage;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Image ();
-use org::microemu::device::playn::PlaynImmutableImage ();
-use org::microemu::device::playn::PlaynMutableImage ();
-use playn::core::Canvas ();
-use playn::core::CoreImage ();
-use playn::core::ImageImpl ();
-use playn::html::HTMLPlaynUtil ();
-use org::allbinary::media::image::ImageCreationUtil ();
-
-1;
 

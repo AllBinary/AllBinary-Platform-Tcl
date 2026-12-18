@@ -11,42 +11,68 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.context.modules.storefront
 
-package org::allbinary::business::context::modules::storefront::StoreFrontsData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::business::context::modules::storefront::StoreFrontsData'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{TYPE} = "STOREFRONTS_TYPE";
-    $self->{RETAIL} = "STOREFRONTS_RETAIL";
-    $self->{SUBSCRIPTION} = "STOREFRONTS_SUBSCRIPTION";
-    $self->{AUCTION} = "STOREFRONTS_AUCTION";
-    $self->{NEWS} = "STOREFRONTS_NEWS";
-    $self->{BLOG} = "STOREFRONTS_BLOG";
-    $self->{FORUM} = "STOREFRONTS_FORUM";
+if {[info object isa class ::StoreFrontsData]} {
+    oo::define ::StoreFrontsData superclass ::JObject
+} else {
+oo::class create ::StoreFrontsData {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+oo::define ::StoreFrontsData {
+    method initDefaults_StoreFrontsData {} {
+        my variable TYPE RETAIL SUBSCRIPTION AUCTION NEWS BLOG FORUM
+        set TYPE {}
+        set RETAIL {}
+        set SUBSCRIPTION {}
+        set AUCTION {}
+        set NEWS {}
+        set BLOG {}
+        set FORUM {}
+    }
+    method initFields_StoreFrontsData {} {
+        my jset TYPE "STOREFRONTS_TYPE"
+        my jset RETAIL "STOREFRONTS_RETAIL"
+        my jset SUBSCRIPTION "STOREFRONTS_SUBSCRIPTION"
+        my jset AUCTION "STOREFRONTS_AUCTION"
+        my jset NEWS "STOREFRONTS_NEWS"
+        my jset BLOG "STOREFRONTS_BLOG"
+        my jset FORUM "STOREFRONTS_FORUM"
+        return
+    }
+
+    constructor {} {
+        my initDefaults_StoreFrontsData
+        next
+        my initFields_StoreFrontsData
+    }
+    
+}
+jregisterclass {org.allbinary.business.context.modules.storefront.StoreFrontsData} ::StoreFrontsData
+
+namespace eval ::StoreFrontsData {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::StoreFrontsData new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::StoreFrontsData::staticGet_instance]
+    }
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::business::context::modules::storefront::StoreFrontsData::instance;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-
-1;
 

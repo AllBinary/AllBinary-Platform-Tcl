@@ -24,7 +24,8 @@ oo::class create ::ReleaseTouchInputToGameKeyEventAction {
 
 oo::define ::ReleaseTouchInputToGameKeyEventAction {
     method initDefaults_ReleaseTouchInputToGameKeyEventAction {} {
-        my jset NONE {}
+        my variable NONE
+        set NONE {}
     }
     method initFields_ReleaseTouchInputToGameKeyEventAction {} {
         my jset NONE [[::GameKeyFactory::getInstance] jget NONE]

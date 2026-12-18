@@ -23,9 +23,10 @@ oo::class create ::GameTickTimeDelayHelper {
 
 oo::define ::GameTickTimeDelayHelper {
     method initDefaults_GameTickTimeDelayHelper {} {
-        my jset timeDelta 0
-        my jset startTime 0
-        my jset lastStartTime 0
+        my variable timeDelta startTime lastStartTime
+        set timeDelta 0
+        set startTime 0
+        set lastStartTime 0
     }
     method initFields_GameTickTimeDelayHelper {} {
         
@@ -37,23 +38,24 @@ oo::define ::GameTickTimeDelayHelper {
     constructor {startTime} {
         my initDefaults_GameTickTimeDelayHelper
         next
-        my initFields_GameTickTimeDelayHelper
         my jset startTime $startTime
         my jset lastStartTime 0
     }
     
 
     method setStartTime {} {
+        my variable startTime
         my jset startTime [clock milliseconds]
-        return [my jget startTime]
+        return $startTime
     }
     
 
     method loop {} {
-        if {[expr {[my jget lastStartTime] == [::Long::staticGet_MIN_VALUE]}]} {
+        my variable timeDelta lastStartTime
+        if {[expr {$lastStartTime == [::Long::staticGet_MIN_VALUE]}]} {
             my jset timeDelta 0
         } else {
-            my jset timeDelta [jlong [expr {[clock milliseconds] - [my jget lastStartTime]}]]
+            my jset timeDelta [jlong [expr {[clock milliseconds] - $lastStartTime}]]
         }
     }
     

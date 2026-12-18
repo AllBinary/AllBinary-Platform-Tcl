@@ -23,7 +23,8 @@ oo::class create ::SingletonAnimationInterfaceFactory {
 
 oo::define ::SingletonAnimationInterfaceFactory {
     method initDefaults_SingletonAnimationInterfaceFactory {} {
-        my jset animationInterface {}
+        my variable animationInterface
+        set animationInterface {}
     }
     method initFields_SingletonAnimationInterfaceFactory {} {
         
@@ -33,7 +34,6 @@ oo::define ::SingletonAnimationInterfaceFactory {
     constructor {animationInterface} {
         my initDefaults_SingletonAnimationInterfaceFactory
         next
-        my initFields_SingletonAnimationInterfaceFactory
         my jset animationInterface $animationInterface
     }
     

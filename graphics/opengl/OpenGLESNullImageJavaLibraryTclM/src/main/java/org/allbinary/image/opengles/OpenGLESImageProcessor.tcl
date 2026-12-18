@@ -29,9 +29,7 @@ oo::define ::OpenGLESImageProcessor {
     }
 
     constructor {} {
-        my initDefaults_OpenGLESImageProcessor
         next
-        my initFields_OpenGLESImageProcessor
     }
     
     

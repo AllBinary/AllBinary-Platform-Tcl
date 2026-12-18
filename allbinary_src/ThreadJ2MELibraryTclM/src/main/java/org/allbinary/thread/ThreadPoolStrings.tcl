@@ -23,9 +23,10 @@ oo::class create ::ThreadPoolStrings {
 
 oo::define ::ThreadPoolStrings {
     method initDefaults_ThreadPoolStrings {} {
-        my jset ADD_TASK {}
-        my jset START_TASK {}
-        my jset COMPLETE_TASK {}
+        my variable ADD_TASK START_TASK COMPLETE_TASK
+        set ADD_TASK {}
+        set START_TASK {}
+        set COMPLETE_TASK {}
     }
     method initFields_ThreadPoolStrings {} {
         my jset ADD_TASK "addTask"

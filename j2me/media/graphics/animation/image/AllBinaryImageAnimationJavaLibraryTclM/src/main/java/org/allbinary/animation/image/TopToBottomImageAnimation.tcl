@@ -24,8 +24,9 @@ oo::class create ::TopToBottomImageAnimation {
 
 oo::define ::TopToBottomImageAnimation {
     method initDefaults_TopToBottomImageAnimation {} {
-        my jset currentHeight 0
-        my jset anchor 0
+        my variable currentHeight anchor
+        set currentHeight 0
+        set anchor 0
     }
     method initFields_TopToBottomImageAnimation {} {
         

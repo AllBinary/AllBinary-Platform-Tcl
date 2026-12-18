@@ -11,74 +11,89 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.system.os
 
-package org::allbinary::logic::system::os::OperatingSystemFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::system::os::OperatingSystemFactory'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{genericOperatingSystem} = $org::allbinary::logic::system::os::NoOperatingSystem::NO_OPERATING_SYSTEM;
-    $self->{hasDetected} = 0;
+if {[info object isa class ::OperatingSystemFactory]} {
+    oo::define ::OperatingSystemFactory superclass ::JObject
+} else {
+oo::class create ::OperatingSystemFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::OperatingSystemFactory {
+    method initDefaults_OperatingSystemFactory {} {
+        my variable logUtil genericOperatingSystem hasDetected
+        set logUtil {}
+        set genericOperatingSystem {}
+        set hasDetected false
+    }
+    method initFields_OperatingSystemFactory {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset genericOperatingSystem [::NoOperatingSystem::staticGet_NO_OPERATING_SYSTEM]
+        my jset hasDetected false
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_OperatingSystemFactory
+        next
+        my initFields_OperatingSystemFactory
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::system::os::OperatingSystemFactory::instance;
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-sub getOperatingSystemInstance {
-    my ($self) = @_;
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+    method getOperatingSystemInstance {} {
+        my variable logUtil genericOperatingSystem hasDetected
+        set commonStrings [::CommonStrings::getInstance]
         try {
-            my $systemProperties = 'org::allbinary::logic::system::os::SystemProperties'->getInstance();
-            my $osName = $systemProperties->getName();
-            if (!$self->{hasDetected}) {
-                $self->{hasDetected} = 1;
-                if (index($osName, 'org::allbinary::logic::system::os::OperatingSystems'->getInstance()->{ANDROID}) >= 0) {
-                    $self->{logUtil}->putF("Found a Android OS", $self, $commonStrings->{GET_INSTANCE});
-                    $self->{genericOperatingSystem} = 'org::allbinary::logic::system::os::android::AndroidOperatingSystemFactory'->getInstance()->getOperatingSystemInstance();
-                    $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("Operating System Info: ")->append($self->{genericOperatingSystem}->toString())->toString(), $self, $commonStrings->{GET_INSTANCE});
-                } elsif (index($osName, 'org::allbinary::logic::system::os::OperatingSystems'->getInstance()->{HARMONY}) >= 0) {
-                    $self->{logUtil}->putF("Found a Harmony OS", $self, $commonStrings->{GET_INSTANCE});
-                    $self->{genericOperatingSystem} = 'org::allbinary::logic::system::os::android::AndroidOperatingSystemFactory'->getInstance()->getOperatingSystemInstance();
-                    $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("Operating System Info: ")->append($self->{genericOperatingSystem}->toString())->toString(), $self, $commonStrings->{GET_INSTANCE});
+            set systemProperties [::SystemProperties::getInstance]
+            set osName [$systemProperties getName]
+            if {[expr {!$hasDetected}]} {
+                my jset hasDetected true
+                if {[expr {[jstringfind $osName [[::OperatingSystems::getInstance] jget ANDROID] first] >= 0}]} {
+                    $logUtil putF "Found a Android OS" [self] [$commonStrings jget GET_INSTANCE]
+                    my jset genericOperatingSystem [[::AndroidOperatingSystemFactory::getInstance] getOperatingSystemInstance]
+                    $logUtil putF [jstr [[[::StringMaker new] append "Operating System Info: "] append [jstr $genericOperatingSystem]]] [self] [$commonStrings jget GET_INSTANCE]
+                } elseif {[expr {[jstringfind $osName [[::OperatingSystems::getInstance] jget HARMONY] first] >= 0}]} {
+                    $logUtil putF "Found a Harmony OS" [self] [$commonStrings jget GET_INSTANCE]
+                    my jset genericOperatingSystem [[::AndroidOperatingSystemFactory::getInstance] getOperatingSystemInstance]
+                    $logUtil putF [jstr [[[::StringMaker new] append "Operating System Info: "] append [jstr $genericOperatingSystem]]] [self] [$commonStrings jget GET_INSTANCE]
                 } else {
-                    die ('org::allbinary::logic::string::StringMaker'->new()->append("OS Not Supported: ")->append($osName)->toString());
+                    ::error [jexception Exception [jstr [[[::StringMaker new] append "OS Not Supported: "] append $osName]]]
                 }
             }
-        } catch ($e) {
-            $self->{genericOperatingSystem} = $org::allbinary::logic::system::os::NoOperatingSystem::NO_OPERATING_SYSTEM;
-            $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{GET_INSTANCE}, $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            my jset genericOperatingSystem [::NoOperatingSystem::staticGet_NO_OPERATING_SYSTEM]
+            $logUtil put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget GET_INSTANCE] $e
         }
-        return $self->{genericOperatingSystem};
+        return $genericOperatingSystem
+    }
+}
+jregisterclass {org.allbinary.logic.system.os.OperatingSystemFactory} ::OperatingSystemFactory
+
+namespace eval ::OperatingSystemFactory {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::OperatingSystemFactory new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::OperatingSystemFactory::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::logic::system::os::android::AndroidOperatingSystemFactory ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::system::os::NoOperatingSystem ();
-use org::allbinary::logic::system::os::SystemProperties ();
-use org::allbinary::logic::system::os::OperatingSystems ();
-
-1;
 

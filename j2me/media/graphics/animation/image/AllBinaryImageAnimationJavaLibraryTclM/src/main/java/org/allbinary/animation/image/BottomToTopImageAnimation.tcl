@@ -24,9 +24,10 @@ oo::class create ::BottomToTopImageAnimation {
 
 oo::define ::BottomToTopImageAnimation {
     method initDefaults_BottomToTopImageAnimation {} {
-        my jset startHeight 0
-        my jset currentHeight 0
-        my jset anchor 0
+        my variable startHeight currentHeight anchor
+        set startHeight 0
+        set currentHeight 0
+        set anchor 0
     }
     method initFields_BottomToTopImageAnimation {} {
         
@@ -62,13 +63,15 @@ oo::define ::BottomToTopImageAnimation {
     
 
     method update {} {
+        my variable startHeight
         my jset startHeight [jdiv [jint [expr {[my getDrawHeight] * [my getFrame]}]] [my getSize]]
-        my jset currentHeight [jint [expr {[my getDrawHeight] - [my jget startHeight]}]]
+        my jset currentHeight [jint [expr {[my getDrawHeight] - $startHeight}]]
     }
     
 
     method paintXY {graphics x y} {
-        $graphics drawRegion [my getImage] [my getStartX] [my jget startHeight] [my getDrawWidth] [my jget currentHeight] [::Sprite::staticGet_TRANS_NONE] $x [jint [expr {$y + [my jget startHeight]}]] [my jget anchor]
+        my variable startHeight
+        $graphics drawRegion [my getImage] [my getStartX] $startHeight [my getDrawWidth] [my jget currentHeight] [::Sprite::staticGet_TRANS_NONE] $x [jint [expr {$y + $startHeight}]] [my jget anchor]
     }
 }
 jregisterclass {org.allbinary.animation.image.BottomToTopImageAnimation} ::BottomToTopImageAnimation

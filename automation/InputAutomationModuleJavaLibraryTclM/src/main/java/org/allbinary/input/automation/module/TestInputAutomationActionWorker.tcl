@@ -11,68 +11,65 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AbstractInputAutomationWorker}
 
-package org::allbinary::input::automation::module::TestInputAutomationActionWorker;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use Time::HiRes ();
-use parent -norequire,'org::allbinary::input::automation::module::AbstractInputAutomationWorker';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{sleep} = undef;
+if {[info object isa class ::TestInputAutomationActionWorker]} {
+    oo::define ::TestInputAutomationActionWorker superclass ::AbstractInputAutomationWorker
+} else {
+oo::class create ::TestInputAutomationActionWorker {
+    superclass ::AbstractInputAutomationWorker
+}
 }
 
+oo::define ::TestInputAutomationActionWorker {
+    method initDefaults_TestInputAutomationActionWorker {} {
+        my variable logUtil sleep
+        set logUtil {}
+        set sleep 0
+    }
+    method initFields_TestInputAutomationActionWorker {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        return
+    }
+    
+    constructor {sleep inputAutomationActionInterface imageComparatorConstraintsInterface motionRectangleConstraintsInterface} {
+        my initDefaults_TestInputAutomationActionWorker
+        next $inputAutomationActionInterface
+        my initFields_TestInputAutomationActionWorker
+        [my jget logUtil] putF "BasicTestAttackWorder" [self] [[my jget commonStrings] jget CONSTRUCTOR]
+        my jset sleep $sleep
+    }
+    
 
-sub new {
-    my ($class, $sleep, $inputAutomationActionInterface, $imageComparatorConstraintsInterface, $motionRectangleConstraintsInterface) = @_;
-    my $self = $class->SUPER::new($inputAutomationActionInterface);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{logUtil}->putF("BasicTestAttackWorder", $self, $self->{commonStrings}->{CONSTRUCTOR});
-        $self->{sleep} = $sleep;
-    return $self;
-}
-
-
-# throws Exception
-sub processBetweenWorkers {
-    my ($self) = @_;
-        Time::HiRes::sleep((2000) / 1000);
-}
-
-
-# throws Exception
-sub process {
-    my ($self) = @_;
-        $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{PROCESS});
-        my $hashtable = 'org::allbinary::input::automation::robot::InputRobotFactory'->getInstance()->get();
-        my $set = $hashtable->keySet();
-        my $inputTypeNameArray = $set->toArray();
-        my $size = scalar(@{$inputTypeNameArray});
-        for (my $index = 0; $index < $size; $index++) {
-            my $inputTypeNameString = $inputTypeNameArray->[$index];
-            my $robot = $hashtable->get($inputTypeNameString);
-            if ($self->{sleep} > 0) {
-                Time::HiRes::sleep(($self->{sleep}) / 1000);
+    method processBetweenWorkers {} {
+        ::Thread::sleep 2000
+    }
+    
+    method process {args} {
+        if {[llength $args] == 0} {
+        my variable sleep
+        [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget PROCESS]
+        set hashtable [[::InputRobotFactory::getInstance] get]
+        set set [$hashtable keySet]
+        set inputTypeNameArray [$set toArray]
+        set size [$inputTypeNameArray length]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set inputTypeNameString [$inputTypeNameArray get $index]
+            set robot [$hashtable get $inputTypeNameString]
+            if {[expr {$sleep > 0}]} {
+                ::Thread::sleep $sleep
             }
         }
+            return
+        }
+        return [next {*}$args]
+    }
+}
+jregisterclass {org.allbinary.input.automation.module.TestInputAutomationActionWorker} ::TestInputAutomationActionWorker
+
+namespace eval ::TestInputAutomationActionWorker {
 }
 
-use java::lang::Object ();
-# use java::util::Set ();
-use org::allbinary::input::automation::robot::InputRobotFactory ();
-use org::allbinary::input::automation::robot::InputRobotInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::media::image::comparison::ImageComparatorConstraintsInterface ();
-use org::allbinary::media::image::comparison::motion::MotionRectangleConstraintsInterface ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::input::automation::module::AbstractInputAutomationWorker ();
-use java::lang::Thread ();
-
-1;
 

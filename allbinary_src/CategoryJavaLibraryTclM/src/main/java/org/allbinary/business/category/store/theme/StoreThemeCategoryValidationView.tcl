@@ -11,56 +11,51 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.category.store.theme
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::StoreThemeCategoryView}
 
-package org::allbinary::business::category::store::theme::StoreThemeCategoryValidationView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::business::category::store::theme::StoreThemeCategoryView','org::allbinary::logic::control::validate::ValidationInterface';
-
-
-
-sub new {
-    my ($class, $categoryInterface) = @_;
-    my $self = $class->SUPER::new($categoryInterface);
-        # super(...) made $self above
-    return $self;
+if {[info object isa class ::StoreThemeCategoryValidationView]} {
+    oo::define ::StoreThemeCategoryValidationView superclass ::StoreThemeCategoryView
+} else {
+oo::class create ::StoreThemeCategoryValidationView {
+    superclass ::StoreThemeCategoryView
+}
 }
 
+oo::define ::StoreThemeCategoryValidationView {
+    method initDefaults_StoreThemeCategoryValidationView {} {
+    }
+    method initFields_StoreThemeCategoryValidationView {} {
+        return
+    }
+    
+    constructor {categoryInterface} {
+        next $categoryInterface
+    }
+    
 
-# throws Exception
-sub isValid {
-    my ($self) = @_;
-        return 1;
+    method isValid {} {
+        return true
+    }
+    
+
+    method toValidationInfoDoc {} {
+        return {}
+    }
+    
+
+    method toValidationInfoNode {document} {
+        return {}
+    }
+    
+
+    method validationInfo {} {
+        return "Error"
+    }
+}
+jregisterclass {org.allbinary.business.category.store.theme.StoreThemeCategoryValidationView} ::StoreThemeCategoryValidationView {::ValidationInterface}
+
+namespace eval ::StoreThemeCategoryValidationView {
 }
 
-
-# throws Exception
-sub toValidationInfoDoc {
-    my ($self) = @_;
-        return undef;
-}
-
-
-# throws Exception
-sub toValidationInfoNode {
-    my ($self, $document) = @_;
-        return undef;
-}
-
-
-# throws Exception
-sub validationInfo {
-    my ($self) = @_;
-        return "Error";
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::control::validate::ValidationInterface ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::business::category::store::theme::StoreThemeCategoryView ();
-
-1;
 

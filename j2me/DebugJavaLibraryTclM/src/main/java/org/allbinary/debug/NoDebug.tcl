@@ -29,9 +29,7 @@ oo::define ::NoDebug {
     }
 
     constructor {} {
-        my initDefaults_NoDebug
         next
-        my initFields_NoDebug
     }
     
     

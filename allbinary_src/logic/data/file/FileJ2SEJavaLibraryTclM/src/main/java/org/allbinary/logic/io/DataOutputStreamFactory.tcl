@@ -29,9 +29,7 @@ oo::define ::DataOutputStreamFactory {
     }
 
     constructor {} {
-        my initDefaults_DataOutputStreamFactory
         next
-        my initFields_DataOutputStreamFactory
     }
     
     

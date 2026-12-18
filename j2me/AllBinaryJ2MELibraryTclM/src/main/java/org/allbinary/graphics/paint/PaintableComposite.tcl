@@ -24,7 +24,8 @@ oo::class create ::PaintableComposite {
 
 oo::define ::PaintableComposite {
     method initDefaults_PaintableComposite {} {
-        my jset paintableArray {}
+        my variable paintableArray
+        set paintableArray {}
     }
     method initFields_PaintableComposite {} {
         
@@ -34,21 +35,22 @@ oo::define ::PaintableComposite {
     constructor {paintableArray} {
         my initDefaults_PaintableComposite
         next
-        my initFields_PaintableComposite
         my jset paintableArray $paintableArray
     }
     
 
     method paint {graphics} {
-        for {set index [jint [expr {[[my jget paintableArray] length] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
-            [[my jget paintableArray] get $index] paint $graphics
+        my variable paintableArray
+        for {set index [jint [expr {[$paintableArray length] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+            [$paintableArray get $index] paint $graphics
         }
     }
     
 
     method paintThreed {graphics} {
-        for {set index [jint [expr {[[my jget paintableArray] length] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
-            [[my jget paintableArray] get $index] paintThreed $graphics
+        my variable paintableArray
+        for {set index [jint [expr {[$paintableArray length] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+            [$paintableArray get $index] paintThreed $graphics
         }
     }
 }

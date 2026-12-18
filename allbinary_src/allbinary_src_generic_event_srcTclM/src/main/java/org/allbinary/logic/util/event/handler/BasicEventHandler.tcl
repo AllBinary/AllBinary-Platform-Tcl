@@ -23,8 +23,9 @@ oo::class create ::BasicEventHandler {
 
 oo::define ::BasicEventHandler {
     method initDefaults_BasicEventHandler {} {
-        my jset logUtil {}
-        my jset eventListenerInterfaceList {}
+        my variable logUtil eventListenerInterfaceList
+        set logUtil {}
+        set eventListenerInterfaceList {}
     }
     method initFields_BasicEventHandler {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -41,15 +42,16 @@ oo::define ::BasicEventHandler {
     
 
     method toString {} {
+        my variable eventListenerInterfaceList
         set stringBuffer [::StringMaker new]
         set LISTENER " Listener: "
         $stringBuffer append "Total Listeners: "
-        $stringBuffer appendint [[my jget eventListenerInterfaceList] size]
+        $stringBuffer appendint [$eventListenerInterfaceList size]
         set eventListenerInterface {}
         set index 0
-        while {[expr {$index < [[my jget eventListenerInterfaceList] size]}]} {
+        while {[expr {$index < [$eventListenerInterfaceList size]}]} {
             try {
-                set eventListenerInterface [[[my jget eventListenerInterfaceList] jget objectArray] get $index]
+                set eventListenerInterface [[$eventListenerInterfaceList jget objectArray] get $index]
                 $stringBuffer append $LISTENER
                 $stringBuffer append [[::StringUtil::getInstance] toString1 $eventListenerInterface]
             } on error {e jcatchOptions} {
@@ -69,15 +71,17 @@ oo::define ::BasicEventHandler {
     
 
     method addListenerSingleThreaded {eventListenerInterface} {
-        if {[expr {![[my jget eventListenerInterfaceList] contains $eventListenerInterface]}]} {
-            [my jget eventListenerInterfaceList] add $eventListenerInterface
+        my variable eventListenerInterfaceList
+        if {[expr {![$eventListenerInterfaceList contains $eventListenerInterface]}]} {
+            $eventListenerInterfaceList add $eventListenerInterface
         }
     }
     
 
     method addListenerInterface {eventListenerInterface} {
-        if {[expr {![[my jget eventListenerInterfaceList] contains $eventListenerInterface]}]} {
-            [my jget eventListenerInterfaceList] add $eventListenerInterface
+        my variable eventListenerInterfaceList
+        if {[expr {![$eventListenerInterfaceList contains $eventListenerInterface]}]} {
+            $eventListenerInterfaceList add $eventListenerInterface
         }
     }
     
@@ -93,11 +97,12 @@ oo::define ::BasicEventHandler {
     
 
     method fireEvent {eventObject} {
+        my variable eventListenerInterfaceList
         set index 0
         set eventListenerInterface {}
-        while {[expr {$index < [[my jget eventListenerInterfaceList] size]}]} {
+        while {[expr {$index < [$eventListenerInterfaceList size]}]} {
             try {
-                set eventListenerInterface [[[my jget eventListenerInterfaceList] jget objectArray] get $index]
+                set eventListenerInterface [[$eventListenerInterfaceList jget objectArray] get $index]
                 my process $eventObject $eventListenerInterface
             } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]

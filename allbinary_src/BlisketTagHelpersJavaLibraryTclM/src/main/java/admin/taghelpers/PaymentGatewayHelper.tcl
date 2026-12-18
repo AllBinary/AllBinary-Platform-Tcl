@@ -11,207 +11,224 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.taghelpers
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicTable}
 
-package admin::taghelpers::PaymentGatewayHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'admin::taghelpers::BasicTable';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{weblisketSession} = undef;
-    $self->{httpServletRequest} = undef;
-    $self->{portion} = undef;
+if {[info object isa class ::PaymentGatewayHelper]} {
+    oo::define ::PaymentGatewayHelper superclass ::BasicTable
+} else {
+oo::class create ::PaymentGatewayHelper {
+    superclass ::BasicTable
+}
 }
 
-
-sub new {
-    my ($class, $hashMap, $pageContext) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
+oo::define ::PaymentGatewayHelper {
+    method initDefaults_PaymentGatewayHelper {} {
+        my variable logUtil weblisketSession httpServletRequest portion
+        set logUtil {}
+        set weblisketSession {}
+        set httpServletRequest {}
+        set portion {}
+    }
+    method initFields_PaymentGatewayHelper {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        
+        return
+    }
+    
+    constructor {hashMap pageContext} {
+        my initDefaults_PaymentGatewayHelper
+        next
+        my initFields_PaymentGatewayHelper
         try {
-            $self->{weblisketSession} = 'org::allbinary::logic::communication::http::request::session::WeblisketSession'->new($hashMap, $pageContext);
-            $self->{httpServletRequest} = $pageContext->getRequest();
-            $self->{portion} = 'org::allbinary::business::installer::Portion'->new($hashMap);
-        } catch ($e) {
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{PAYMENTERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{CONSTRUCTOR}, $e);
+            my jset weblisketSession [::WeblisketSession new $hashMap $pageContext]
+            my jset httpServletRequest [$pageContext getRequest]
+            my jset portion [::Portion new $hashMap]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget PAYMENTERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget CONSTRUCTOR] $e
             }
-            die $e;
+            ::error $e
         }
-    return $self;
-}
-
-
-sub insert {
-    my ($self) = @_;
+    }
+    
+    method insert {args} {
+        if {[llength $args] == 0} {
+        my variable logUtil
         try {
-            my $paymentGatewayInterface = 'org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayInterfaceFactory'->new()->getInstance($self->{httpServletRequest});
-            $paymentGatewayInterface->setStoreName($self->{weblisketSession}->getStoreName());
-            'org::allbinary::data::tables::user::commerce::money::payment::gateway::PaymentGatewayEntityFactory'->getInstance()->add($paymentGatewayInterface);
-            my $success = "Successfully Added New Payment Gateway";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "insert()");
+            set paymentGatewayInterface [[::PaymentGatewayInterfaceFactory new] getInstance [my jget httpServletRequest]]
+            $paymentGatewayInterface setStoreName [[my jget weblisketSession] getStoreName]
+            [::PaymentGatewayEntityFactory::getInstance] add $paymentGatewayInterface
+            set success "Successfully Added New Payment Gateway"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "insert()"
             }
-            return $success . "<br/>";
-        } catch ($e) {
-            my $error = "Failed to add";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "add()", $e);
+            return [string cat $success "<br/>"]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to add"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "add()" $e
             }
-            return $error . "<br>" . "Exception: " . $e . "<br>";
+            return [string cat [string cat [string cat [string cat $error "<br>"] "Exception: "] [jstr $e]] "<br>"]
         }
-}
-
-
-sub update {
-    my ($self) = @_;
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    method update {args} {
+        if {[llength $args] == 0} {
+        my variable logUtil
         try {
-            my $paymentGatewayInterface = 'org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayInterfaceFactory'->new()->getInstance($self->{httpServletRequest});
-            $paymentGatewayInterface->setStoreName($self->{weblisketSession}->getStoreName());
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-                $stringBuffer->append("Gateway Name: ");
-                $stringBuffer->append($paymentGatewayInterface->getName());
-                $stringBuffer->append(" HashMap=");
-                $stringBuffer->append($paymentGatewayInterface->toHashMap(1)->toString());
-                $self->{logUtil}->putF($stringBuffer->toString(), $self, "update()");
+            set paymentGatewayInterface [[::PaymentGatewayInterfaceFactory new] getInstance [my jget httpServletRequest]]
+            $paymentGatewayInterface setStoreName [[my jget weblisketSession] getStoreName]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                set stringBuffer [::StringMaker new]
+                $stringBuffer append "Gateway Name: "
+                $stringBuffer append [$paymentGatewayInterface getName]
+                $stringBuffer append " HashMap="
+                $stringBuffer append [jstr [$paymentGatewayInterface toHashMap true]]
+                $logUtil putF [jstr $stringBuffer] [self] "update()"
             }
-            'org::allbinary::data::tables::user::commerce::money::payment::gateway::PaymentGatewayEntityFactory'->getInstance()->update($paymentGatewayInterface);
-            my $success = "Successfully Updated Payment Gateway information";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "update()");
+            [::PaymentGatewayEntityFactory::getInstance] update $paymentGatewayInterface
+            set success "Successfully Updated Payment Gateway information"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "update()"
             }
-            return $success . "<br/>";
-        } catch ($e) {
-            my $error = "Failed to update payment gateway information";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "update()", $e);
+            return [string cat $success "<br/>"]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to update payment gateway information"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "update()" $e
             }
-            return $error . "<br/>" . "Exception: " . $e . "<br/>";
+            return [string cat [string cat [string cat [string cat $error "<br/>"] "Exception: "] [jstr $e]] "<br/>"]
         }
-}
-
-
-sub delete {
-    my ($self) = @_;
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    method delete {args} {
+        if {[llength $args] == 0} {
+        my variable logUtil
         try {
-            my $paymentGatewayInterface = 'org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayInterfaceFactory'->new()->getInstance($self->{httpServletRequest});
-            $paymentGatewayInterface->setStoreName($self->{weblisketSession}->getStoreName());
-            my $storeName = $paymentGatewayInterface->getStoreName();
-            my $gatewayName = $paymentGatewayInterface->getName();
-            'org::allbinary::data::tables::user::commerce::money::payment::gateway::PaymentGatewayEntityFactory'->getInstance()->remove($storeName, 'org::allbinary::business::user::commerce::money::payment::types::BasicPaymentTypeUtil'->getInstance()->get($gatewayName));
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $stringBuffer->append("Successfully Removed payment gateway where store name=");
-            $stringBuffer->append($storeName);
-            $stringBuffer->append(" and gateway name=");
-            $stringBuffer->append($gatewayName);
-            my $success = $stringBuffer->toString();
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "delete()");
+            set paymentGatewayInterface [[::PaymentGatewayInterfaceFactory new] getInstance [my jget httpServletRequest]]
+            $paymentGatewayInterface setStoreName [[my jget weblisketSession] getStoreName]
+            set storeName [$paymentGatewayInterface getStoreName]
+            set gatewayName [$paymentGatewayInterface getName]
+            [::PaymentGatewayEntityFactory::getInstance] remove $storeName [[::BasicPaymentTypeUtil::getInstance] get $gatewayName]
+            set stringBuffer [::StringMaker new]
+            $stringBuffer append "Successfully Removed payment gateway where store name="
+            $stringBuffer append $storeName
+            $stringBuffer append " and gateway name="
+            $stringBuffer append $gatewayName
+            set success [jstr $stringBuffer]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "delete()"
             }
-            return $success . "<br/>";
-        } catch ($e) {
-            my $error = "Failed to remove payment gateway from table";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "remove()", $e);
+            return [string cat $success "<br/>"]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to remove payment gateway from table"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "remove()" $e
             }
-            return $error . "<br/>" . "Exception: " . $e . "<br>";
+            return [string cat [string cat [string cat [string cat $error "<br/>"] "Exception: "] [jstr $e]] "<br>"]
         }
-}
+            return
+        }
+        return [next {*}$args]
+    }
+    
 
-
-sub drop {
-    my ($self) = @_;
+    method drop {} {
+        my variable logUtil
         try {
-            my $success = 'org::allbinary::data::tables::user::commerce::money::payment::gateway::PaymentGatewayEntityFactory'->getInstance()->dropTable();
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, $self->{commonStrings}->{DROP});
+            set success [[::PaymentGatewayEntityFactory::getInstance] dropTable]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] [[my jget commonStrings] jget DROP]
             }
-            return $success;
-        } catch ($e) {
-            my $error = "Failed to drop payment transaction result table";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{DROP}, $e);
+            return $success
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to drop payment transaction result table"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget DROP] $e
             }
-            return $error;
+            return $error
         }
-}
-
-
-sub create {
-    my ($self) = @_;
+    }
+    
+    method create {args} {
+        if {[llength $args] == 0} {
+        my variable logUtil
         try {
-            my $success = 'org::allbinary::data::tables::user::commerce::money::payment::gateway::PaymentGatewayEntityFactory'->getInstance()->createTable();
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "create()");
+            set success [[::PaymentGatewayEntityFactory::getInstance] createTable]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "create()"
             }
-            return $success;
-        } catch ($e) {
-            my $error = "Failed to create payment transaction result table";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "create()", $e);
+            return $success
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to create payment transaction result table"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "create()" $e
             }
-            return $error;
+            return $error
         }
-}
+            return
+        }
+        return [next {*}$args]
+    }
+    
 
-
-sub restore {
-    my ($self) = @_;
+    method restore {} {
+        my variable logUtil
         try {
-            my $success = "Restore Successful";
-            my $result = 'org::allbinary::logic::communication::sql::AbSqlTableUtil'->getInstance()->restoreTable('org::allbinary::data::tables::user::commerce::money::payment::gateway::PaymentGatewayEntityFactory'->getInstance(), $self->{portion});
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "restore()");
+            set success "Restore Successful"
+            set result [[::AbSqlTableUtil::getInstance] restoreTable [::PaymentGatewayEntityFactory::getInstance] [my jget portion]]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "restore()"
             }
-            return $result;
-        } catch ($e) {
-            my $error = "Failed to restore backup";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "restore()", $e);
+            return $result
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to restore backup"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "restore()" $e
             }
-            return $error;
+            return $error
         }
-}
+    }
+    
 
-
-sub backup {
-    my ($self) = @_;
+    method backup {} {
+        my variable logUtil
         try {
-            my $success = "Restore Successful";
-            my $result = 'org::allbinary::logic::communication::sql::AbSqlTableUtil'->getInstance()->backupTable('org::allbinary::data::tables::user::commerce::money::payment::gateway::PaymentGatewayEntityFactory'->getInstance());
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "backup()");
+            set success "Restore Successful"
+            set result [[::AbSqlTableUtil::getInstance] backupTable [::PaymentGatewayEntityFactory::getInstance]]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "backup()"
             }
-            return $result;
-        } catch ($e) {
-            my $error = "Failed to make backup";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "backup()", $e);
+            return $result
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to make backup"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "backup()" $e
             }
-            return $error;
+            return $error
         }
+    }
+}
+jregisterclass {admin.taghelpers.PaymentGatewayHelper} ::PaymentGatewayHelper
+
+namespace eval ::PaymentGatewayHelper {
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-# use javax::servlet::http::HttpServletRequest ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::business::installer::Portion ();
-use org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayInterface ();
-use org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayInterfaceFactory ();
-use org::allbinary::business::user::commerce::money::payment::types::BasicPaymentTypeUtil ();
-use org::allbinary::data::tables::user::commerce::money::payment::gateway::PaymentGatewayEntityFactory ();
-use org::allbinary::logic::communication::http::request::session::WeblisketSession ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::sql::AbSqlTableUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use admin::taghelpers::BasicTable ();
-
-1;
 

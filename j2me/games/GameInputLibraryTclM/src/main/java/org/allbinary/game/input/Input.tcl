@@ -23,8 +23,9 @@ oo::class create ::Input {
 
 oo::define ::Input {
     method initDefaults_Input {} {
-        my jset id 0
-        my jset name {}
+        my variable id name
+        set id 0
+        set name {}
     }
     method initFields_Input {} {
         

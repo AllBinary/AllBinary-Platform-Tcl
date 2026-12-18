@@ -11,182 +11,165 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.business.context.modules.storefront.customizer.template
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::HttpStoreComponentView}
 
 #Sets Template Type
-package views::business::context::modules::storefront::customizer::template::InsertCustomizerValidationView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'views::business::context::modules::storefront::HttpStoreComponentView','org::allbinary::logic::control::validate::ValidationComponentInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{viewName} = undef;
+if {[info object isa class ::InsertCustomizerValidationView]} {
+    oo::define ::InsertCustomizerValidationView superclass ::HttpStoreComponentView
+} else {
+oo::class create ::InsertCustomizerValidationView {
+    superclass ::HttpStoreComponentView
+}
 }
 
-
-sub new {
-    my ($class, $transformInfoInterface) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface);
-    _init_fields($self);
-        # super(...) made $self above
-        if ($views::business::context::modules::storefront::customizer::template::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::modules::storefront::customizer::template::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("View Name: " . $transformInfoInterface->getName(), $self, $self->{commonStrings}->{CONSTRUCTOR});
+oo::define ::InsertCustomizerValidationView {
+    method initDefaults_InsertCustomizerValidationView {} {
+        my variable logUtil viewName
+        set logUtil {}
+        set viewName {}
+    }
+    method initFields_InsertCustomizerValidationView {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        return
+    }
+    
+    constructor {transformInfoInterface} {
+        my initDefaults_InsertCustomizerValidationView
+        next $transformInfoInterface
+        my initFields_InsertCustomizerValidationView
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            [my jget logUtil] putF [string cat "View Name: " [$transformInfoInterface getName]] [self] [[my jget commonStrings] jget CONSTRUCTOR]
         }
-        my $requestHashMap = 'org::allbinary::logic::communication::http::request::RequestParams'->new($self->getPageContext())->toHashMap();
-        $self->{viewName} = $requestHashMap->get('org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance()->{NAME});
-    return $self;
-}
+        set requestHashMap [[::RequestParams new [my getPageContext]] toHashMap]
+        my jset viewName [$requestHashMap get [[::TransformInfoData::getInstance] jget NAME]]
+    }
+    
 
-
-sub isValid {
-    my ($self) = @_;
+    method isValid {} {
+        my variable logUtil viewName
         try {
-            if ($views::business::context::modules::storefront::customizer::template::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::modules::storefront::customizer::template::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                $self->{logUtil}->putF("Started Validation", $self, $self->{commonStrings}->{IS_VALID});
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                $logUtil putF "Started Validation" [self] [[my jget commonStrings] jget IS_VALID]
             }
-            my $isValid = 1;
-            if ('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($self->{viewName})) {
-                $isValid = 0;
+            set isValid true
+            if {[[::StringValidationUtil::getInstance] isEmpty $viewName]} {
+                set isValid false
             } else {
-                my $objectConfig = 'views::business::context::modules::storefront::customizer::template::objectConfig::NoTemplateTransformInfoObjectConfig'->new($self->getTransformInfoInterface(), $self->getTransformInfoInterface()->getObjectConfigInterface()->toXmlDoc());
-                my $componentVector = $objectConfig->getGroupTransforms();
-                my $size = $componentVector->size();
-                if ($views::business::context::modules::storefront::customizer::template::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::modules::storefront::customizer::template::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                    my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-                    $stringBuffer->append("Pointing ");
-                    $stringBuffer->appendint($componentVector->size());
-                    $stringBuffer->append(" Components");
-                    $self->{logUtil}->putF($stringBuffer->toString(), $self, $self->{commonStrings}->{IS_VALID});
+                set objectConfig [::NoTemplateTransformInfoObjectConfig new [my getTransformInfoInterface] [[[my getTransformInfoInterface] getObjectConfigInterface] toXmlDoc]]
+                set componentVector [$objectConfig getGroupTransforms]
+                set size [$componentVector size]
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                    set stringBuffer [::StringMaker new]
+                    $stringBuffer append "Pointing "
+                    $stringBuffer appendint [$componentVector size]
+                    $stringBuffer append " Components"
+                    $logUtil putF [jstr $stringBuffer] [self] [[my jget commonStrings] jget IS_VALID]
                 }
-                for (my $index = 0; $index < $size; $index++) {
-                    my $transformInfo = $componentVector->get($index);
-                    my $transformInfoName = $transformInfo->getName();
-                    if ($views::business::context::modules::storefront::customizer::template::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::modules::storefront::customizer::template::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                        $self->{logUtil}->putF("Setting Template Component with ViewName: " . $transformInfoName, $self, $self->{commonStrings}->{IS_VALID});
+                for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                    set transformInfo [$componentVector get $index]
+                    set transformInfoName [$transformInfo getName]
+                    if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                        $logUtil putF [string cat "Setting Template Component with ViewName: " $transformInfoName] [self] [[my jget commonStrings] jget IS_VALID]
                     }
-                    my $componentInterface = 'org::allbinary::logic::visual::transform::TransformFactory'->getInstance()->getInstance($self->{abeClientInformation}, $transformInfoName, $self->getTransformInfoInterface());
-                    my $templateViewObjectConfig = 'views::business::context::modules::storefront::customizer::template::objectConfig::InsertTemplateCustomizerTransformInfoObjectConfig'->new($componentInterface->getTransformInfoInterface(), $componentInterface->getTransformInfoInterface()->getObjectConfigInterface()->toXmlDoc());
-                    my $storeName = $self->getTransformInfoInterface()->getStoreName();
-                    my $endIndex = index($self->{viewName}, $storeName) + length($storeName);
-                    my $storePrepend = substr($self->{viewName}, 0, ($endIndex) - (0));
-                    my $viewNamePostfix = substr($self->{viewName}, $endIndex, (length($self->{viewName})) - ($endIndex));
-                    my $newViewNameStringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-                    $newViewNameStringBuffer->append($storePrepend);
-                    my $commonSeps = 'org::allbinary::string::CommonSeps'->getInstance();
-                    my $transformInfosData = 'org::allbinary::logic::visual::transform::info::TransformInfosData'->getInstance();
-                    if (index($transformInfoName, $transformInfosData->{SMALL_PREVIEW}) >= 0) {
-                        $newViewNameStringBuffer->append($commonSeps->{SPACE});
-                        $newViewNameStringBuffer->append($transformInfosData->{SMALL_PREVIEW});
-                    } elsif (index($transformInfoName, $transformInfosData->{PREVIEW}) >= 0) {
-                        $newViewNameStringBuffer->append($commonSeps->{SPACE});
-                        $newViewNameStringBuffer->append($transformInfosData->{PREVIEW});
+                    set componentInterface [[::TransformFactory::getInstance] getInstance [my jget abeClientInformation] $transformInfoName [my getTransformInfoInterface]]
+                    set templateViewObjectConfig [::InsertTemplateCustomizerTransformInfoObjectConfig new [$componentInterface getTransformInfoInterface] [[[$componentInterface getTransformInfoInterface] getObjectConfigInterface] toXmlDoc]]
+                    set storeName [[my getTransformInfoInterface] getStoreName]
+                    set endIndex [jint [expr {[jstringfind $viewName $storeName first] + [string length $storeName]}]]
+                    set storePrepend [jsubstring $viewName 0 $endIndex]
+                    set viewNamePostfix [jsubstring $viewName $endIndex [string length $viewName]]
+                    set newViewNameStringBuffer [::StringMaker new]
+                    $newViewNameStringBuffer append $storePrepend
+                    set commonSeps [::CommonSeps::getInstance]
+                    set transformInfosData [::TransformInfosData::getInstance]
+                    if {[expr {[jstringfind $transformInfoName [$transformInfosData jget SMALL_PREVIEW] first] >= 0}]} {
+                        $newViewNameStringBuffer append [$commonSeps jget SPACE]
+                        $newViewNameStringBuffer append [$transformInfosData jget SMALL_PREVIEW]
+                    } elseif {[expr {[jstringfind $transformInfoName [$transformInfosData jget PREVIEW] first] >= 0}]} {
+                        $newViewNameStringBuffer append [$commonSeps jget SPACE]
+                        $newViewNameStringBuffer append [$transformInfosData jget PREVIEW]
                     }
-                    $newViewNameStringBuffer->append($commonSeps->{SPACE});
-                    $newViewNameStringBuffer->append($viewNamePostfix);
-                    if (index($transformInfoName, $org::allbinary::logic::visual::transform::info::GeneratorTransformInfoData::NAME) >= 0) {
-                        $newViewNameStringBuffer->append($commonSeps->{SPACE});
-                        $newViewNameStringBuffer->append($org::allbinary::logic::visual::transform::info::GeneratorTransformInfoData::NAME);
+                    $newViewNameStringBuffer append [$commonSeps jget SPACE]
+                    $newViewNameStringBuffer append $viewNamePostfix
+                    if {[expr {[jstringfind $transformInfoName [::GeneratorTransformInfoData::staticGet_NAME] first] >= 0}]} {
+                        $newViewNameStringBuffer append [$commonSeps jget SPACE]
+                        $newViewNameStringBuffer append [::GeneratorTransformInfoData::staticGet_NAME]
                     }
-                    my $newViewName = $newViewNameStringBuffer->toString();
-                    if ($views::business::context::modules::storefront::customizer::template::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::modules::storefront::customizer::template::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-                        $stringBuffer->append("Template Component: ");
-                        $stringBuffer->append($transformInfoName);
-                        $stringBuffer->append("\n Now Pointing To View Name: ");
-                        $stringBuffer->append($newViewName);
-                        $self->{logUtil}->putF($stringBuffer->toString(), $self, $self->{commonStrings}->{IS_VALID});
+                    set newViewName [jstr $newViewNameStringBuffer]
+                    if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                        set stringBuffer [::StringMaker new]
+                        $stringBuffer append "Template Component: "
+                        $stringBuffer append $transformInfoName
+                        $stringBuffer append "\n Now Pointing To View Name: "
+                        $stringBuffer append $newViewName
+                        $logUtil putF [jstr $stringBuffer] [self] [[my jget commonStrings] jget IS_VALID]
                     }
-                    $templateViewObjectConfig->set($newViewName);
-                    if ($views::business::context::modules::storefront::customizer::template::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::modules::storefront::customizer::template::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-                        $stringBuffer->append("Template Component: ");
-                        $stringBuffer->append($transformInfoName);
-                        $stringBuffer->append("\n with ObjectConfig: ");
-                        $stringBuffer->append($templateViewObjectConfig->toString());
-                        $self->{logUtil}->putF($stringBuffer->toString(), $self, $self->{commonStrings}->{IS_VALID});
+                    $templateViewObjectConfig set $newViewName
+                    if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                        set stringBuffer [::StringMaker new]
+                        $stringBuffer append "Template Component: "
+                        $stringBuffer append $transformInfoName
+                        $stringBuffer append "\n with ObjectConfig: "
+                        $stringBuffer append [jstr $templateViewObjectConfig]
+                        $logUtil putF [jstr $stringBuffer] [self] [[my jget commonStrings] jget IS_VALID]
                     }
-                    $componentInterface->getTransformInfoInterface()->setObjectConfigInterface($templateViewObjectConfig);
-                    my $updatedTransformInfoHashMap = $componentInterface->getTransformInfoInterface()->toHashMap();
-                    'org::allbinary::data::tables::transform::info::TransformInfoEntityBuilder'->getInstance()->update($updatedTransformInfoHashMap);
+                    [$componentInterface getTransformInfoInterface] setObjectConfigInterface $templateViewObjectConfig
+                    set updatedTransformInfoHashMap [[$componentInterface getTransformInfoInterface] toHashMap]
+                    [::TransformInfoEntityBuilder::getInstance] update $updatedTransformInfoHashMap
                 }
             }
-            return $isValid;
-        } catch ($e) {
-            if ($views::business::context::modules::storefront::customizer::template::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::modules::storefront::customizer::template::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                $self->{logUtil}->put("Failed to validate", $self, $self->{commonStrings}->{IS_VALID}, $e);
+            return $isValid
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                $logUtil put "Failed to validate" [self] [[my jget commonStrings] jget IS_VALID] $e
             }
-            return 0;
+            return false
         }
-}
+    }
+    
 
-
-sub validationInfo {
-    my ($self) = @_;
+    method validationInfo {} {
         try {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $stringBuffer->append("Error: Template Name Is Empty.");
-            return $stringBuffer->toString();
-        } catch ($e) {
-            if ($views::business::context::modules::storefront::customizer::template::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::modules::storefront::customizer::template::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                $self->{logUtil}->put("Failed to generate validation error info", $self, "validationInfo()", $e);
+            set stringBuffer [::StringMaker new]
+            $stringBuffer append "Error: Template Name Is Empty."
+            return [jstr $stringBuffer]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                [my jget logUtil] put "Failed to generate validation error info" [self] "validationInfo()" $e
             }
-            return "Error Getting Validation Info";
+            return "Error Getting Validation Info"
         }
+    }
+    
+
+    method toValidationInfoDoc {} {
+        return {}
+    }
+    
+
+    method toValidationInfoNode {document} {
+        return {}
+    }
+    
+    method view {args} {
+        if {[llength $args] == 0} {
+        return [[::ValidationOnlyTempUtil::getInstance] view [self]]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+
+    method getTransformInfoInterface {} {
+        return [my [jsupermethod [self class] getTransformInfoInterface]]
+    }
+}
+jregisterclass {views.business.context.modules.storefront.customizer.template.InsertCustomizerValidationView} ::InsertCustomizerValidationView {::ValidationComponentInterface}
+
+namespace eval ::InsertCustomizerValidationView {
 }
 
-
-sub toValidationInfoDoc {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub toValidationInfoNode {
-    my ($self, $document) = @_;
-        return undef;
-}
-
-
-# throws Exception
-sub view {
-    my ($self) = @_;
-        return $self->{views}->{ValidationOnlyTempUtil}->getInstance()->view($self);
-}
-
-
-# throws Exception
-sub getTransformInfoInterface {
-    my ($self) = @_;
-        return $self->SUPER::getTransformInfoInterface();
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::data::tables::transform::info::TransformInfoEntityBuilder ();
-use org::allbinary::logic::communication::http::request::RequestParams ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::control::validate::ValidationComponentInterface ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::logic::visual::transform::TransformFactory ();
-use org::allbinary::logic::visual::transform::TransformInterface ();
-use org::allbinary::logic::visual::transform::info::GeneratorTransformInfoData ();
-use org::allbinary::logic::visual::transform::info::TransformInfo ();
-use org::allbinary::logic::visual::transform::info::TransformInfoData ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfosData ();
-use org::allbinary::string::CommonSeps ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use views::business::context::modules::storefront::HttpStoreComponentView ();
-use views::business::context::modules::storefront::customizer::template::objectConfig::InsertTemplateCustomizerTransformInfoObjectConfig ();
-use views::business::context::modules::storefront::customizer::template::objectConfig::NoTemplateTransformInfoObjectConfig ();
-
-1;
 

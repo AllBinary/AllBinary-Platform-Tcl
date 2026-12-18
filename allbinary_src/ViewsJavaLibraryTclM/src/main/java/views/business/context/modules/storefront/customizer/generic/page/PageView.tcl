@@ -11,51 +11,53 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.business.context.modules.storefront.customizer.generic.page
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::HttpStoreComponentView}
 
 #implements DomNodeInterface
-package views::business::context::modules::storefront::customizer::generic::page::PageView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'views::business::context::modules::storefront::HttpStoreComponentView';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::PageView]} {
+    oo::define ::PageView superclass ::HttpStoreComponentView
+} else {
+oo::class create ::PageView {
+    superclass ::HttpStoreComponentView
+}
 }
 
-
-sub new {
-    my ($class, $transformInfoInterface) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface);
-    _init_fields($self);
-        # super(...) made $self above
-        if ($views::business::context::modules::storefront::customizer::generic::page::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::modules::storefront::customizer::generic::page::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("View Name: " . $transformInfoInterface->getName(), $self, $self->{commonStrings}->{CONSTRUCTOR});
+oo::define ::PageView {
+    method initDefaults_PageView {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_PageView {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    constructor {transformInfoInterface} {
+        my initDefaults_PageView
+        next $transformInfoInterface
+        my initFields_PageView
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            [my jget logUtil] putF [string cat "View Name: " [$transformInfoInterface getName]] [self] [[my jget commonStrings] jget CONSTRUCTOR]
         }
-    return $self;
-}
+    }
+    
 
-
-# throws Exception
-sub view {
-    my ($self) = @_;
+    method view {} {
         try {
-            return $self->SUPER::view();
-        } catch ($e) {
-            if ($views::business::context::modules::storefront::customizer::generic::page::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::modules::storefront::customizer::generic::page::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "view()", $e);
+            return [my [jsupermethod [self class] view]]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "view()" $e
             }
-            die $e;
+            ::error $e
         }
+    }
+}
+jregisterclass {views.business.context.modules.storefront.customizer.generic.page.PageView} ::PageView
+
+namespace eval ::PageView {
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use views::business::context::modules::storefront::HttpStoreComponentView ();
-
-1;
 

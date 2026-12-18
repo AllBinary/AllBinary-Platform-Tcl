@@ -23,9 +23,10 @@ oo::class create ::WaypointBase {
 
 oo::define ::WaypointBase {
     method initDefaults_WaypointBase {} {
-        my jset connectedWaypointList {}
-        my jset sound {}
-        my jset allBinaryGameLayerManagerP {}
+        my variable connectedWaypointList sound allBinaryGameLayerManagerP
+        set connectedWaypointList {}
+        set sound {}
+        set allBinaryGameLayerManagerP {}
     }
     method initFields_WaypointBase {} {
         my jset connectedWaypointList [::BasicArrayListD new]

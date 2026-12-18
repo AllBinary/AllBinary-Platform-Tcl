@@ -29,9 +29,7 @@ oo::define ::TiledLayerUtil {
     }
 
     constructor {} {
-        my initDefaults_TiledLayerUtil
         next
-        my initFields_TiledLayerUtil
     }
     
     

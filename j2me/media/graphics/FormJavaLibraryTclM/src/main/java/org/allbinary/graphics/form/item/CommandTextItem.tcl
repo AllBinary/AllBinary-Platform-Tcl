@@ -24,7 +24,8 @@ oo::class create ::CommandTextItem {
 
 oo::define ::CommandTextItem {
     method initDefaults_CommandTextItem {} {
-        my jset command {}
+        my variable command
+        set command {}
     }
     method initFields_CommandTextItem {} {
         
@@ -34,7 +35,6 @@ oo::define ::CommandTextItem {
     constructor {command layout altText backgroundBasicColor foregroundBasicColor} {
         my initDefaults_CommandTextItem
         next [$command getLabel] $layout $altText $backgroundBasicColor $foregroundBasicColor
-        my initFields_CommandTextItem
         my jset command $command
     }
     

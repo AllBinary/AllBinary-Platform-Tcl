@@ -11,107 +11,96 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.admin.inventory
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::InventoryItemView}
 
-package views::admin::inventory::DeleteFileValidationView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'views::admin::inventory::InventoryItemView','org::allbinary::logic::control::validate::ValidationComponentInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{id} = undef;
+if {[info object isa class ::DeleteFileValidationView]} {
+    oo::define ::DeleteFileValidationView superclass ::InventoryItemView
+} else {
+oo::class create ::DeleteFileValidationView {
+    superclass ::InventoryItemView
+}
 }
 
+oo::define ::DeleteFileValidationView {
+    method initDefaults_DeleteFileValidationView {} {
+        my variable id
+        set id {}
+    }
+    method initFields_DeleteFileValidationView {} {
+        
+        return
+    }
+    
+    constructor {transformInfoInterface} {
+        my initDefaults_DeleteFileValidationView
+        next $transformInfoInterface [[::StringUtil::getInstance] jget EMPTY_STRING]
+        my getFormData
+    }
+    
 
-sub new {
-    my ($class, $transformInfoInterface) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-    _init_fields($self);
-        # super(...) made $self above
-        $self->getFormData();
-    return $self;
-}
-
-
-# throws Exception
-sub getFormData {
-    my ($self) = @_;
-        my $hashMap = 'org::allbinary::logic::communication::http::request::RequestParams'->new($self->{request})->toHashMap();
-        if (!defined($hashMap)) {
-            die ("No Request Params Found");
+    method getFormData {} {
+        set hashMap [[::RequestParams new [my jget request]] toHashMap]
+        if {[expr {$hashMap eq {}}]} {
+            ::error [jexception Exception "No Request Params Found"]
         }
-        $self->{id} = $hashMap->get($self->{basicItemData}->{ID});
-}
+        my jset id [$hashMap get [[my jget basicItemData] jget ID]]
+    }
+    
 
-
-sub isValid {
-    my ($self) = @_;
+    method isValid {} {
+        my variable id
         try {
-            if (!defined($self->{id}) || !'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isNumber($self->{id})) {
-                return 0;
+            if {[expr {[expr {$id eq {}}] || [expr {![[::StringValidationUtil::getInstance] isNumber $id]}]}]} {
+                return false
             }
-            $self->{itemInterface} = 'org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory'->getInstance()->getInventoryEntityInstance()->getItem($self->{id});
-            if (!defined($self->{itemInterface})) {
-                return 0;
+            my jset itemInterface [[[::InventoryEntityFactory::getInstance] getInventoryEntityInstance] getItem $id]
+            if {[expr {[my jget itemInterface] eq {}}]} {
+                return false
             }
-            return 1;
-        } catch ($e) {
-            return 0;
+            return true
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            return false
         }
-}
+    }
+    
 
+    method toValidationInfoDoc {} {
+        return {}
+    }
+    
 
-sub toValidationInfoDoc {
-    my ($self) = @_;
-        return undef;
-}
+    method toValidationInfoNode {document} {
+        return {}
+    }
+    
 
-
-sub toValidationInfoNode {
-    my ($self, $document) = @_;
-        return undef;
-}
-
-
-sub validationInfo {
-    my ($self) = @_;
+    method validationInfo {} {
+        my variable id
         try {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            if (!defined($self->{id}) || !'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isNumber($self->{id})) {
-                $stringBuffer->append("Id is not valid.<br />");
+            set stringBuffer [::StringMaker new]
+            if {[expr {[expr {$id eq {}}] || [expr {![[::StringValidationUtil::getInstance] isNumber $id]}]}]} {
+                $stringBuffer append "Id is not valid.<br />"
             }
-            if (!defined('org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory'->getInstance()->getInventoryEntityInstance()->getItem($self->{id}))) {
-                $stringBuffer->append("Item does not exist.<br />");
+            if {[expr {[[[::InventoryEntityFactory::getInstance] getInventoryEntityInstance] getItem $id] eq {}}]} {
+                $stringBuffer append "Item does not exist.<br />"
             }
-            return $stringBuffer->toString();
-        } catch ($e) {
-            return "Unkown Validation Error.<br />";
+            return [jstr $stringBuffer]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            return "Unkown Validation Error.<br />"
         }
+    }
+    
+
+    method getTransformInfoInterface {} {
+        return [my [jsupermethod [self class] getTransformInfoInterface]]
+    }
+}
+jregisterclass {views.admin.inventory.DeleteFileValidationView} ::DeleteFileValidationView {::ValidationComponentInterface}
+
+namespace eval ::DeleteFileValidationView {
 }
 
-
-# throws Exception
-sub getTransformInfoInterface {
-    my ($self) = @_;
-        return $self->SUPER::getTransformInfoInterface();
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::business::user::commerce::inventory::item::BasicItemData ();
-use org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory ();
-use org::allbinary::logic::communication::http::request::RequestParams ();
-use org::allbinary::logic::control::validate::ValidationComponentInterface ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use views::admin::inventory::InventoryItemView ();
-
-1;
 

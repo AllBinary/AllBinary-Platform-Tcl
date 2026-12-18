@@ -11,133 +11,141 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.taghelpers
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TagHelper}
 
-package admin::taghelpers::BasketRequestHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'admin::taghelpers::TagHelper';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{basicItemData} = 'org::allbinary::business::user::commerce::inventory::item::BasicItemData'->getInstance();
-    $self->{weblisketSession} = undef;
-    $self->{storeFrontInterface} = undef;
-    $self->{propertiesHashMap} = undef;
-    $self->{pageContext} = undef;
-    $self->{request} = undef;
-    $self->{id} = undef;
-    $self->{num} = undef;
-    $self->{MAX} = 200;
+if {[info object isa class ::BasketRequestHelper]} {
+    oo::define ::BasketRequestHelper superclass ::TagHelper
+} else {
+oo::class create ::BasketRequestHelper {
+    superclass ::TagHelper
+}
 }
 
-
-sub new {
-    my ($class, $propertiesHashMap, $pageContext) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{propertiesHashMap} = $propertiesHashMap;
-        $self->{pageContext} = $pageContext;
-        $self->{request} = $pageContext->getRequest();
-        my $storeName = $propertiesHashMap->get('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME});
-        if (defined($storeName)) {
-            $self->{storeFrontInterface} = 'org::allbinary::business::context::modules::storefront::StoreFrontFactory'->getInstance($storeName);
+oo::define ::BasketRequestHelper {
+    method initDefaults_BasketRequestHelper {} {
+        my variable logUtil basicItemData weblisketSession storeFrontInterface propertiesHashMap pageContext request id num MAX
+        set logUtil {}
+        set basicItemData {}
+        set weblisketSession {}
+        set storeFrontInterface {}
+        set propertiesHashMap {}
+        set pageContext {}
+        set request {}
+        set id {}
+        set num {}
+        set MAX 0
+    }
+    method initFields_BasketRequestHelper {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset basicItemData [::BasicItemData::getInstance]
+        
+        
+        
+        
+        
+        
+        
+        my jset MAX 200
+        return
+    }
+    
+    constructor {propertiesHashMap pageContext} {
+        my initDefaults_BasketRequestHelper
+        next
+        my initFields_BasketRequestHelper
+        my jset propertiesHashMap $propertiesHashMap
+        my jset pageContext $pageContext
+        my jset request [$pageContext getRequest]
+        set storeName [$propertiesHashMap get [[::StoreFrontData::getInstance] jget NAME]]
+        if {[expr {$storeName ne {}}]} {
+            my jset storeFrontInterface [::StoreFrontFactory::getInstance $storeName]
         } else {
-            $self->{storeFrontInterface} = 'org::allbinary::business::context::modules::storefront::StoreFront'->new();
+            my jset storeFrontInterface [::StoreFront new]
         }
-        $self->{weblisketSession} = 'org::allbinary::logic::communication::http::request::session::WeblisketSession'->new($propertiesHashMap, $pageContext);
-        $self->getFormData();
-    return $self;
-}
+        my jset weblisketSession [::WeblisketSession new $propertiesHashMap $pageContext]
+        my getFormData
+    }
+    
+    method getFormData {args} {
+        if {[llength $args] == 0} {
+        my variable request
+        my jset id [$request getParameter [[my jget basicItemData] jget ID]]
+        my jset num [$request getParameter [::BasketData::staticGet_ITEMTOTALINBASKET]]
+            return
+        }
+        return [next {*}$args]
+    }
+    
 
-
-sub getFormData {
-    my ($self) = @_;
-        $self->{id} = $self->{request}->getParameter($self->{basicItemData}->{ID});
-        $self->{num} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::basket::BasketData::ITEMTOTALINBASKET);
-}
-
-
-sub addItemToBasket {
-    my ($self) = @_;
+    method addItemToBasket {} {
+        my variable logUtil id num
         try {
-            if (defined($self->{id}) && defined($self->{num})) {
-                my $basket = $self->{weblisketSession}->getOrder()->getBasket();
-                if (!defined('org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory'->getInstance()->getInventoryEntityInstance()->getItem($self->{id}))) {
-                    return 0;
+            if {[expr {[expr {$id ne {}}] && [expr {$num ne {}}]}]} {
+                set basket [[[my jget weblisketSession] getOrder] getBasket]
+                if {[expr {[[[::InventoryEntityFactory::getInstance] getInventoryEntityInstance] getItem $id] eq {}}]} {
+                    return false
                 }
-                $basket->addItem($self->{id}, $self->{num});
+                $basket addItem $id $num
             }
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF("Successfully added item to Basket", $self, "addItemToBasket()");
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF "Successfully added item to Basket" [self] "addItemToBasket()"
             }
-            return 1;
-        } catch ($e) {
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "addItemToBasket()", $e);
+            return true
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "addItemToBasket()" $e
             }
-            return 0;
+            return false
         }
-}
+    }
+    
 
-
-sub removeItemFromBasket {
-    my ($self) = @_;
+    method removeItemFromBasket {} {
+        my variable logUtil id
         try {
-            if (defined($self->{id})) {
-                my $basket = $self->{weblisketSession}->getOrder()->getBasket();
-                $basket->removeItem($self->{id});
+            if {[expr {$id ne {}}]} {
+                set basket [[[my jget weblisketSession] getOrder] getBasket]
+                $basket removeItem $id
             }
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF("Successfully removed item from Basket", $self, "removeItemFromBasket()");
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF "Successfully removed item from Basket" [self] "removeItemFromBasket()"
             }
-            return 1;
-        } catch ($e) {
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "removeItemFromBasket()", $e);
+            return true
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "removeItemFromBasket()" $e
             }
-            return 0;
+            return false
         }
-}
+    }
+    
 
-
-sub adjustBasket {
-    my ($self) = @_;
+    method adjustBasket {} {
+        my variable logUtil id num
         try {
-            my $basket = $self->{weblisketSession}->getOrder()->getBasket();
-            if (defined($self->{id}) && defined($self->{num})) {
-                $basket->adjustItem($self->{id}, $self->{num});
+            set basket [[[my jget weblisketSession] getOrder] getBasket]
+            if {[expr {[expr {$id ne {}}] && [expr {$num ne {}}]}]} {
+                $basket adjustItem $id $num
             }
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF("Successfull Adjusted Basket", $self, "adjustBasket()");
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF "Successfull Adjusted Basket" [self] "adjustBasket()"
             }
-            return 1;
-        } catch ($e) {
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "adjustBasket()", $e);
+            return true
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "adjustBasket()" $e
             }
-            return 0;
+            return false
         }
+    }
+}
+jregisterclass {admin.taghelpers.BasketRequestHelper} ::BasketRequestHelper
+
+namespace eval ::BasketRequestHelper {
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-# use javax::servlet::http::HttpServletRequest ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::business::context::modules::storefront::StoreFront ();
-use org::allbinary::business::context::modules::storefront::StoreFrontData ();
-use org::allbinary::business::context::modules::storefront::StoreFrontFactory ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::business::user::commerce::inventory::basket::BasketData ();
-use org::allbinary::business::user::commerce::inventory::basket::BasketInterface ();
-use org::allbinary::business::user::commerce::inventory::item::BasicItemData ();
-use org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory ();
-use org::allbinary::logic::communication::http::request::session::WeblisketSession ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use admin::taghelpers::TagHelper ();
-
-1;
 

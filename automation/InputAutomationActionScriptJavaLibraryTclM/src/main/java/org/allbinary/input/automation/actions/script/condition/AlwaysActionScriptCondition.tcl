@@ -11,137 +11,146 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.actions.script.condition
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicProfileActionScriptCondition}
 
-package org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptCondition;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::input::automation::actions::script::condition::BasicProfileActionScriptCondition','org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionInterface';
-
-our $NAME = "Always On/Off";
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{alwaysActionScriptConditionJPanel} = undef;
-    $self->{isOn} = 0;
+if {[info object isa class ::AlwaysActionScriptCondition]} {
+    oo::define ::AlwaysActionScriptCondition superclass ::BasicProfileActionScriptCondition
+} else {
+oo::class create ::AlwaysActionScriptCondition {
+    superclass ::BasicProfileActionScriptCondition
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new0(@arguments) if scalar(@arguments) == 0;
-    die "No constructor of AlwaysActionScriptCondition takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new1 {
-    my ($class, $node) = @_;
-    my $self = $class->SUPER::new($org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptCondition::NAME, $node);
-    _init_fields($self);
-        # super(...) made $self above
-        my $actionNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionData::NAME, $node->getChildNodes());
-        if (defined($actionNode)) {
-            my $nodeList = $actionNode->getChildNodes();
-            for (my $index = 0; $index < $nodeList->getLength(); $index++) {
-                my $childNode = $nodeList->item($index);
-                if ($childNode->getNodeName()->compareTo($org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionData::IS_ON) == 0) {
-                    my $booleanString = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($childNode);
-                    $self->setIsOn($booleanString);
+oo::define ::AlwaysActionScriptCondition {
+    method initDefaults_AlwaysActionScriptCondition {} {
+        my variable logUtil alwaysActionScriptConditionJPanel isOn
+        set logUtil {}
+        set alwaysActionScriptConditionJPanel {}
+        set isOn false
+    }
+    method initFields_AlwaysActionScriptCondition {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_AlwaysActionScriptCondition
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs node
+                lappend jctorCalls [list jctor_AlwaysActionScriptCondition_1 {*}$jctorArgs]
+                next [::AlwaysActionScriptCondition::staticGet_NAME] $node
+                my initFields_AlwaysActionScriptCondition
+                break
+            }
+            if {[llength $jctorArgs] == 0} {
+                lappend jctorCalls [list jctor_AlwaysActionScriptCondition_2 {*}$jctorArgs]
+                next [::AlwaysActionScriptCondition::staticGet_NAME]
+                my initFields_AlwaysActionScriptCondition
+                break
+            }
+            ::error "No matching AlwaysActionScriptCondition constructor for [llength $jctorArgs] arguments"
+        }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_AlwaysActionScriptCondition_1 {node} {
+        
+        set actionNode [::DomSearchHelper::getNode [::AlwaysActionScriptConditionData::staticGet_NAME] [$node getChildNodes]]
+        if {[expr {$actionNode ne {}}]} {
+            set nodeList [$actionNode getChildNodes]
+            for {set index 0} {[expr {$index < [$nodeList getLength]}]} {jpostincr index 1} {
+                set childNode [$nodeList item $index]
+                if {[expr {[[$childNode getNodeName] compareTo [::AlwaysActionScriptConditionData::staticGet_IS_ON]] == 0}]} {
+                    set booleanString [::DomNodeHelper::getTextNodeValue $childNode]
+                    my setIsOn [junbox $booleanString booleanValue]
                 } else {
-                    die ("Action Script Condition Unknown Node");
+                    ::error [jexception Exception "Action Script Condition Unknown Node"]
                 }
             }
         } else {
-            die ("Action Script Condition Node Null");
+            ::error [jexception Exception "Action Script Condition Node Null"]
         }
-        $self->init();
-    return $self;
-}
+        my init
+    }
+    
+    method jctor_AlwaysActionScriptCondition_2 {} {
+        
+        my init
+    }
+    
 
+    method init {} {
+        my jset alwaysActionScriptConditionJPanel [::AlwaysActionScriptConditionJPanel new [self]]
+    }
+    
 
-sub _new0 {
-    my ($class) = @_;
-    my $self = $class->SUPER::new($org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptCondition::NAME);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->init();
-    return $self;
-}
+    method isIsOn {} {
+        return [my jget isOn]
+    }
+    
 
+    method setIsOn {isOn} {
+        my jset isOn $isOn
+    }
+    
 
-sub init {
-    my ($self) = @_;
-        $self->{alwaysActionScriptConditionJPanel} = 'org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionJPanel'->new($self);
-}
+    method showDialog {} {
+        [[my jget alwaysActionScriptConditionJPanel] getAlwaysActionJDialog] setVisible true
+    }
+    
 
+    method toHashMap {} {
+        set hashMap [[::StdUtil::getInstance] createHashMap]
+        $hashMap put [::AlwaysActionScriptConditionData::staticGet_IS_ON] [jstr [my isIsOn]]
+        [my jget logUtil] putF [string cat "HashMap: " [jstr $hashMap]] [self] "toHashMap()"
+        return $hashMap
+    }
+    
 
-sub isIsOn {
-    my ($self) = @_;
-        return $self->{isOn};
-}
+    method toXmlNode {document} {
+        set node [my [jsupermethod [self class] toXmlNode] $document]
+        $node appendChild [::ModDomHelper::createNodeWithValueNodes $document [::AlwaysActionScriptConditionData::staticGet_NAME] [my toHashMap]]
+        return $node
+    }
+    
 
-
-sub setIsOn {
-    my ($self, $isOn) = @_;
-        $self->{isOn} = $isOn;
-}
-
-
-sub showDialog {
-    my ($self) = @_;
-        $self->{alwaysActionScriptConditionJPanel}->getAlwaysActionJDialog()->setVisible(1);
-}
-
-
-sub toHashMap {
-    my ($self) = @_;
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $hashMap->put($org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionData::IS_ON, ("" . ($self->isIsOn())));
-        $self->{logUtil}->putF("HashMap: " . $hashMap->toString(), $self, "toHashMap()");
-        return $hashMap;
-}
-
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-        my $node = $self->SUPER::toXmlNode($document);
-        $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNodeWithValueNodes($document, $org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionData::NAME, $self->toHashMap()));
-        return $node;
-}
-
-
-# throws Exception
-sub shouldProcess {
-    my ($self, $frame) = @_;
-        if ($self->isIsOn()) {
-            return $self->SUPER::shouldProcess($frame);
+    method shouldProcess {frame} {
+        if {[my isIsOn]} {
+            return [my [jsupermethod [self class] shouldProcess] $frame]
         }
-        return 0;
+        return false
+    }
+    
+
+    method log {} {
+        [my jget logUtil] putF [string cat "Is On: " [jstr [my isIsOn]]] [self] "log"
+    }
+}
+jregisterclass {org.allbinary.input.automation.actions.script.condition.AlwaysActionScriptCondition} ::AlwaysActionScriptCondition {::AlwaysActionScriptConditionInterface}
+
+namespace eval ::AlwaysActionScriptCondition {
+    variable NAMEValue {}
+    variable NAMESet 0
+    proc staticGet_NAME {} {
+        variable NAMEValue
+        variable NAMESet
+        if {!$NAMESet} {
+            set NAMESet 1
+            set NAMEValue "Always On/Off"
+        }
+        return $NAMEValue
+    }
+    proc staticSet_NAME {value} {
+        variable NAMEValue
+        variable NAMESet
+        set NAMESet 1
+        set NAMEValue $value
+    }
 }
 
-
-sub log {
-    my ($self) = @_;
-        $self->{logUtil}->putF("Is On: " . $self->isIsOn(), $self, "log");
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::data::tree::dom::DomNodeHelper ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
-use org::allbinary::input::automation::actions::script::condition::BasicProfileActionScriptCondition ();
-use org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionInterface ();
-use org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionData ();
-use org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionJPanel ();
-
-1;
 

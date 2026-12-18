@@ -11,266 +11,294 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.sql
 
-package org::allbinary::logic::communication::sql::AbSqlTableUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::communication::sql::AbSqlTableUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{EXTENSION} = ".adb";
-    $self->{END} = "')\n";
-    $self->{SAVING_BACKUP_PATH} = "Saving Backup: Path: ";
-    $self->{FILE_LABEL} = " File: ";
-    $self->{METHOD_RESTORE_TABLE} = "restoreTable()";
-    $self->{METHOD_BACKUP_TABLE} = "backupTable()";
-    $self->{METHOD_BACKUP_FILE} = "backupFile()";
-    $self->{METHOD_GET_OUTPUT_STREAM} = "getOutputStream()";
-    $self->{TABLE_CREATION_SUCCESS} = "Table Creation Successful: ";
-    $self->{DROPPED_SUCCESS} = " Dropped Successfully";
-    $self->{SAVING} = "Saving: ";
-    $self->{APPENDING} = "Appending: ";
-    $self->{TABLE_LABEL} = "Table: ";
-    $self->{BACKUP_SUCCESS} = " Backup Success";
-    $self->{ERROR_CREATING} = "Error Creating: ";
-    $self->{TOTAL_LABEL} = " Total: ";
-    $self->{SECTION_LABEL} = " Section: ";
-    $self->{DASH} = " - ";
-    $self->{PORTION_RESTORED} = " Portion Restored";
-    $self->{specialCharArray} = ["\n", "\f", "\r"];
-    $self->{NEW_LINE} = "\\n";
-    $self->{stringUtil} = 'org::allbinary::logic::string::StringUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{commonSeps} = 'org::allbinary::string::CommonSeps'->getInstance();
-    $self->{sqlStrings} = 'org::allbinary::logic::communication::sql::SqlStrings'->getInstance();
+if {[info object isa class ::AbSqlTableUtil]} {
+    oo::define ::AbSqlTableUtil superclass ::JObject
+} else {
+oo::class create ::AbSqlTableUtil {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
+oo::define ::AbSqlTableUtil {
+    method initDefaults_AbSqlTableUtil {} {
+        my variable logUtil EXTENSION END SAVING_BACKUP_PATH FILE_LABEL METHOD_RESTORE_TABLE METHOD_BACKUP_TABLE METHOD_BACKUP_FILE METHOD_GET_OUTPUT_STREAM TABLE_CREATION_SUCCESS DROPPED_SUCCESS SAVING APPENDING TABLE_LABEL BACKUP_SUCCESS ERROR_CREATING TOTAL_LABEL SECTION_LABEL DASH PORTION_RESTORED specialCharArray NEW_LINE stringUtil commonStrings commonSeps sqlStrings
+        set logUtil {}
+        set EXTENSION {}
+        set END {}
+        set SAVING_BACKUP_PATH {}
+        set FILE_LABEL {}
+        set METHOD_RESTORE_TABLE {}
+        set METHOD_BACKUP_TABLE {}
+        set METHOD_BACKUP_FILE {}
+        set METHOD_GET_OUTPUT_STREAM {}
+        set TABLE_CREATION_SUCCESS {}
+        set DROPPED_SUCCESS {}
+        set SAVING {}
+        set APPENDING {}
+        set TABLE_LABEL {}
+        set BACKUP_SUCCESS {}
+        set ERROR_CREATING {}
+        set TOTAL_LABEL {}
+        set SECTION_LABEL {}
+        set DASH {}
+        set PORTION_RESTORED {}
+        set specialCharArray {}
+        set NEW_LINE {}
+        set stringUtil {}
+        set commonStrings {}
+        set commonSeps {}
+        set sqlStrings {}
+    }
+    method initFields_AbSqlTableUtil {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset EXTENSION ".adb"
+        my jset END "')\n"
+        my jset SAVING_BACKUP_PATH "Saving Backup: Path: "
+        my jset FILE_LABEL " File: "
+        my jset METHOD_RESTORE_TABLE "restoreTable()"
+        my jset METHOD_BACKUP_TABLE "backupTable()"
+        my jset METHOD_BACKUP_FILE "backupFile()"
+        my jset METHOD_GET_OUTPUT_STREAM "getOutputStream()"
+        my jset TABLE_CREATION_SUCCESS "Table Creation Successful: "
+        my jset DROPPED_SUCCESS " Dropped Successfully"
+        my jset SAVING "Saving: "
+        my jset APPENDING "Appending: "
+        my jset TABLE_LABEL "Table: "
+        my jset BACKUP_SUCCESS " Backup Success"
+        my jset ERROR_CREATING "Error Creating: "
+        my jset TOTAL_LABEL " Total: "
+        my jset SECTION_LABEL " Section: "
+        my jset DASH " - "
+        my jset PORTION_RESTORED " Portion Restored"
+        my jset specialCharArray [jarrayfrom [list [scan "\n" %c] [scan "\f" %c] [scan "\r" %c]] {CHAR}]
+        my jset NEW_LINE "\\n"
+        my jset stringUtil [::StringUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset commonSeps [::CommonSeps::getInstance]
+        my jset sqlStrings [::SqlStrings::getInstance]
+        return
+    }
 
+    constructor {} {
+        my initDefaults_AbSqlTableUtil
+        next
+        my initFields_AbSqlTableUtil
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::communication::sql::AbSqlTableUtil::instance;
-}
-
-
-sub getOutputStream {
-    my ($self, $backupPath, $tableName) = @_;
+    method getOutputStream {backupPath tableName} {
+        my variable logUtil METHOD_GET_OUTPUT_STREAM
         try {
-            my $fileName = $tableName . $self->{EXTENSION};
-            if ($org::allbinary::logic::communication::sql::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::sql::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->putF($self->{SAVING} . $tableName, $self, $self->{METHOD_GET_OUTPUT_STREAM});
+            set fileName [string cat $tableName [my jget EXTENSION]]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $logUtil putF [string cat [my jget SAVING] $tableName] [self] $METHOD_GET_OUTPUT_STREAM
             }
-            my $backupFilePath = 'org::allbinary::logic::io::path::AbPath'->new($backupPath, $fileName);
-            my $backupFile = 'org::allbinary::logic::io::file::AbFile'->createAbFile($backupFilePath);
-            if ($backupFile->exists()) {
-                $self->backupFile($backupFilePath, $backupPath, $tableName);
-                $backupFile->delete();
+            set backupFilePath [::AbPath new $backupPath $fileName]
+            set backupFile [::AbFile::createAbFile $backupFilePath]
+            if {[$backupFile exists]} {
+                my backupFile $backupFilePath $backupPath $tableName
+                $backupFile delete
             }
-            $backupFile->createNewFile();
-            my $outputStream = 'org::allbinary::logic::io::AbFileOutputStream'->new($backupFile);
-            return $outputStream;
-        } catch ($e) {
-            if ($org::allbinary::logic::communication::sql::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::sql::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGINGERROR})) {
-                $self->{logUtil}->put("Create File", $self, $self->{METHOD_GET_OUTPUT_STREAM}, $e);
+            $backupFile createNewFile
+            set outputStream [::AbFileOutputStream new $backupFile]
+            return $outputStream
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGINGERROR]]} {
+                $logUtil put "Create File" [self] $METHOD_GET_OUTPUT_STREAM $e
             }
-            return undef;
+            return {}
         }
-}
+    }
+    
 
-
-sub backupFile {
-    my ($self, $path, $backupPath, $tableName) = @_;
+    method backupFile {path backupPath tableName} {
+        my variable logUtil METHOD_BACKUP_FILE
         try {
-            my $calendar = 'java::util::Calendar'->getInstance();
-            my $timeLong = $calendar->getTimeInMillis();
-            my $time = ("" . ($timeLong));
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            my $fileName = $tableName . $self->{EXTENSION};
-            $stringBuffer->append($backupPath);
-            $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
-            $stringBuffer->append($time);
-            my $backupAbPath = 'org::allbinary::logic::io::path::AbPath'->new($stringBuffer->toString());
-            if ($org::allbinary::logic::communication::sql::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::sql::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $stringBuffer->delete(0, $stringBuffer->length());
-                $stringBuffer->append($self->{SAVING_BACKUP_PATH});
-                $stringBuffer->append($backupAbPath->toFileSystemString());
-                $stringBuffer->append($self->{FILE_LABEL});
-                $stringBuffer->append($fileName);
-                $self->{logUtil}->putF($stringBuffer->toString(), $self, $self->{METHOD_BACKUP_FILE});
+            set calendar [::Calendar::getInstance]
+            set timeLong [$calendar getTimeInMillis]
+            set time [jstr $timeLong]
+            set stringBuffer [::StringMaker new]
+            set fileName [string cat $tableName [my jget EXTENSION]]
+            $stringBuffer append $backupPath
+            $stringBuffer append [[::AbPathData::getInstance] jget SEPARATOR]
+            $stringBuffer append $time
+            set backupAbPath [::AbPath new [jstr $stringBuffer]]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $stringBuffer delete 0 [$stringBuffer length]
+                $stringBuffer append [my jget SAVING_BACKUP_PATH]
+                $stringBuffer append [$backupAbPath toFileSystemString]
+                $stringBuffer append [my jget FILE_LABEL]
+                $stringBuffer append $fileName
+                $logUtil putF [jstr $stringBuffer] [self] $METHOD_BACKUP_FILE
             }
-            'org::allbinary::logic::io::file::directory::Directory'->create($backupAbPath);
-            my $backupFileBak = 'org::allbinary::logic::io::file::AbFile'->createAbFile($backupAbPath->toFileSystemString());
-            $backupFileBak->createNewFile();
-            'org::allbinary::logic::io::file::FileUtil'->getInstance()->copy($path, $backupAbPath);
-            return 1;
-        } catch ($e) {
-            if ($org::allbinary::logic::communication::sql::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::sql::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGINGERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{METHOD_BACKUP_FILE}, $e);
+            ::Directory::create $backupAbPath
+            set backupFileBak [::AbFile::createAbFile [$backupAbPath toFileSystemString]]
+            $backupFileBak createNewFile
+            [::FileUtil::getInstance] copy $path $backupAbPath
+            return true
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGINGERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] $METHOD_BACKUP_FILE $e
             }
-            return 0;
+            return false
         }
-}
+    }
+    
 
-
-sub convertNewLines {
-    my ($self, $value) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        my $index = 0;
-        my $lastIndex = 0;
-        while ($index < length($value)) {
-            $index = index($value, $self->{specialCharArray}->[0], $lastIndex);
-            if ($index != -1) {
-                my $nextLine = substr($value, $lastIndex, ($index - 1) - ($lastIndex));
-                $stringBuffer->append($nextLine);
-                $stringBuffer->append($self->{NEW_LINE});
-                $lastIndex = $index + 1;
+    method convertNewLines {value} {
+        set stringBuffer [::StringMaker new]
+        set index 0
+        set lastIndex 0
+        while {[expr {$index < [string length $value]}]} {
+            set index [jstringfind $value [jchar [[my jget specialCharArray] get 0]] first $lastIndex]
+            if {[expr {$index != [expr {-1}]}]} {
+                set nextLine [jsubstring $value $lastIndex [jint [expr {$index - 1}]]]
+                $stringBuffer append $nextLine
+                $stringBuffer append [my jget NEW_LINE]
+                set lastIndex [jint [expr {$index + 1}]]
             } else {
-                last;
+                break
             }
         }
-        if ($lastIndex < length($value)) {
-            $stringBuffer->append(substr($value, $lastIndex, (length($value)) - ($lastIndex)));
+        if {[expr {$lastIndex < [string length $value]}]} {
+            $stringBuffer append [jsubstring $value $lastIndex [string length $value]]
         }
-        return $stringBuffer->toString();
-}
+        return [jstr $stringBuffer]
+    }
+    
 
-
-sub backupTable {
-    my ($self, $abSqlTable) = @_;
-        my $tableName = $abSqlTable->getTableName();
+    method backupTable {abSqlTable} {
+        my variable logUtil METHOD_BACKUP_TABLE TABLE_LABEL sqlStrings
+        set tableName [$abSqlTable getTableName]
         try {
-            my $count = 0;
-            my $sqlStatement = $self->{sqlStrings}->{SELECT_ALL_FROM} . $tableName;
-            my $path = $org::allbinary::logic::communication::sql::org::allbinary->{globals}->{URLGLOBALS}->getMainPath() + 'org::allbinary::globals::PATH_GLOBALS'->getInstance()->{BACKUP_PATH};
-            if (!'org::allbinary::logic::io::file::directory::Directory'->create('org::allbinary::logic::io::path::AbPath'->new($path))) {
-                if ($org::allbinary::logic::communication::sql::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::sql::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                    $self->{logUtil}->putF($self->{ERROR_CREATING} . $path, $self, $self->{METHOD_BACKUP_TABLE});
+            set count 0
+            set sqlStatement [string cat [$sqlStrings jget SELECT_ALL_FROM] $tableName]
+            set path [string cat [::URLGLOBALS::getMainPath] [[::PATH_GLOBALS::getInstance] jget BACKUP_PATH]]
+            if {[expr {![::Directory::create [::AbPath new $path]]}]} {
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                    $logUtil putF [string cat [my jget ERROR_CREATING] $path] [self] $METHOD_BACKUP_TABLE
                 }
             }
-            my $rset = $abSqlTable->executeSQLStatement($sqlStatement);
-            my $rsmd = $rset->getMetaData();
-            my $colNum = $rsmd->getColumnCount();
-            my $QUERY_START = ""->append($self->{sqlStrings}->{INSERT_INTO})->append($tableName)->append($self->{sqlStrings}->{VALUES})->toString();
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            my $outputStream = $self->getOutputStream($path, $tableName);
-            while ($rset->next()) {
-                $stringBuffer->delete(0, $stringBuffer->length());
-                $stringBuffer->append($QUERY_START);
-                for (my $i = 1; $i < $colNum; $i++) {
-                    my $value = $rset->getString($i);
-                    $stringBuffer->append($self->convertNewLines($value));
-                    $stringBuffer->append($self->{sqlStrings}->{SINGLE_QUOTE_COMMA_SEP});
+            set rset [$abSqlTable executeSQLStatement $sqlStatement]
+            set rsmd [$rset getMetaData]
+            set colNum [$rsmd getColumnCount]
+            set QUERY_START [jstr [[[[::StringBuilder new] append [$sqlStrings jget INSERT_INTO]] append $tableName] append [$sqlStrings jget VALUES]]]
+            set stringBuffer [::StringMaker new]
+            set outputStream [my getOutputStream $path $tableName]
+            while {[$rset next]} {
+                $stringBuffer delete 0 [$stringBuffer length]
+                $stringBuffer append $QUERY_START
+                for {set i 1} {[expr {$i < $colNum}]} {jpostincr i 1} {
+                    set value [$rset getString $i]
+                    $stringBuffer append [my convertNewLines $value]
+                    $stringBuffer append [$sqlStrings jget SINGLE_QUOTE_COMMA_SEP]
                 }
-                $stringBuffer->append($rset->getString($colNum));
-                $stringBuffer->append($self->{END});
-                my $sqlStatementLine = $stringBuffer->toString();
-                if ($org::allbinary::logic::communication::sql::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::sql::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                    $self->{logUtil}->putF($self->{APPENDING} . $sqlStatementLine, $self, $self->{METHOD_BACKUP_TABLE});
+                $stringBuffer append [$rset getString $colNum]
+                $stringBuffer append [my jget END]
+                set sqlStatementLine [jstr $stringBuffer]
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                    $logUtil putF [string cat [my jget APPENDING] $sqlStatementLine] [self] $METHOD_BACKUP_TABLE
                 }
-                $outputStream->write([unpack("C*", $sqlStatementLine)]);
+                $outputStream write [jgetbytes $sqlStatementLine]
             }
-            'org::allbinary::logic::io::StreamUtil'->getInstance()->close($outputStream);
-            return $self->{TABLE_LABEL} . $tableName . $self->{BACKUP_SUCCESS};
-        } catch ($e) {
-            if ($org::allbinary::logic::communication::sql::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::sql::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGINGERROR})) {
-                $self->{logUtil}->put("Backup Table Failed\nSQL Statement", $self, $self->{METHOD_BACKUP_TABLE}, $e);
+            [::StreamUtil::getInstance] close $outputStream
+            return [string cat [string cat $TABLE_LABEL $tableName] [my jget BACKUP_SUCCESS]]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGINGERROR]]} {
+                $logUtil put "Backup Table Failed\nSQL Statement" [self] $METHOD_BACKUP_TABLE $e
             }
-            return $self->{TABLE_LABEL} . $tableName . " Backup Failed";
+            return [string cat [string cat $TABLE_LABEL $tableName] " Backup Failed"]
         }
-}
+    }
+    
 
-
-sub restoreTable {
-    my ($self, $abSqlTable, $portion) = @_;
-        my $tableName = $abSqlTable->getTableName();
+    method restoreTable {abSqlTable portion} {
+        my variable logUtil METHOD_RESTORE_TABLE TABLE_LABEL
+        set tableName [$abSqlTable getTableName]
         try {
-            my $path = $org::allbinary::logic::communication::sql::org::allbinary->{globals}->{URLGLOBALS}->getMainPath() + 'org::allbinary::globals::PATH_GLOBALS'->getInstance()->{BACKUP_PATH};
-            my $current = int($portion->getCurrent());
-            if ($current == 0) {
-                if ('org::allbinary::logic::io::file::directory::Directory'->create('org::allbinary::logic::io::path::AbPath'->new($path))) {
-                    if ($org::allbinary::logic::communication::sql::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::sql::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                        $self->{logUtil}->putF($self->{ERROR_CREATING} . $path, $self, $self->{METHOD_RESTORE_TABLE});
+            set path [string cat [::URLGLOBALS::getMainPath] [[::PATH_GLOBALS::getInstance] jget BACKUP_PATH]]
+            set current [junbox [$portion getCurrent] intValue]
+            if {[expr {$current == 0}]} {
+                if {[::Directory::create [::AbPath new $path]]} {
+                    if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                        $logUtil putF [string cat [my jget ERROR_CREATING] $path] [self] $METHOD_RESTORE_TABLE
                     }
                 }
             }
-            my $backupFile = 'org::allbinary::logic::io::file::AbFile'->createAbFile($path, $tableName . $self->{EXTENSION});
-            my $bufferedLineReader = 'org::allbinary::logic::io::BufferedLineReader'->new($backupFile);
-            my $size = $bufferedLineReader->getSize();
-            my $section = $size / int($portion->getTotal()) + 1;
-            my $start = $section * $current;
-            my $end = $start + $section;
-            if ($end > $size) {
-                $end = $size;
+            set backupFile [::AbFile::createAbFile $path [string cat $tableName [my jget EXTENSION]]]
+            set bufferedLineReader [::BufferedLineReader new $backupFile]
+            set size [$bufferedLineReader getSize]
+            set section [jlong [expr {[jdiv $size [junbox [$portion getTotal] intValue]] + 1}]]
+            set start [jlong [expr {$section * $current}]]
+            set end [jlong [expr {$start + $section}]]
+            if {[expr {$end > $size}]} {
+                set end $size
             }
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $stringBuffer->append($self->{TOTAL_LABEL});
-            $stringBuffer->append($size);
-            $stringBuffer->append($self->{SECTION_LABEL});
-            $stringBuffer->append($start);
-            $stringBuffer->append($self->{DASH});
-            $stringBuffer->append($end);
-            if ($org::allbinary::logic::communication::sql::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::sql::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->putF($stringBuffer->toString(), $self, $self->{METHOD_RESTORE_TABLE});
+            set stringBuffer [::StringMaker new]
+            $stringBuffer append [my jget TOTAL_LABEL]
+            $stringBuffer append $size
+            $stringBuffer append [my jget SECTION_LABEL]
+            $stringBuffer append $start
+            $stringBuffer append [my jget DASH]
+            $stringBuffer append $end
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $logUtil putF [jstr $stringBuffer] [self] $METHOD_RESTORE_TABLE
             }
-            $bufferedLineReader->readUpToLines($start);
-            my $line = $self->{stringUtil}->{EMPTY_STRING};
-            while ($bufferedLineReader->getCurrent() < $end && $bufferedLineReader->ready()) {
-                $line = $bufferedLineReader->readLine();
-                if (length($line) > 1) {
-                    $abSqlTable->executeSQLStatement($line);
+            $bufferedLineReader readUpToLines $start
+            set line [[my jget stringUtil] jget EMPTY_STRING]
+            while {[expr {[expr {[$bufferedLineReader getCurrent] < $end}] && [$bufferedLineReader ready]}]} {
+                set line [$bufferedLineReader readLine]
+                if {[expr {[string length $line] > 1}]} {
+                    $abSqlTable executeSQLStatement $line
                 }
             }
-            $stringBuffer->append($self->{commonSeps}->{SPACE});
-            $stringBuffer->append($self->{TABLE_LABEL});
-            $stringBuffer->append($tableName);
-            $stringBuffer->append($self->{PORTION_RESTORED});
-            return $stringBuffer->toString();
-        } catch ($e) {
-            if ($org::allbinary::logic::communication::sql::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::sql::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGINGERROR})) {
-                $self->{logUtil}->put("Restore Table Failed\nSQL Statement", $self, $self->{METHOD_RESTORE_TABLE}, $e);
+            $stringBuffer append [[my jget commonSeps] jget SPACE]
+            $stringBuffer append $TABLE_LABEL
+            $stringBuffer append $tableName
+            $stringBuffer append [my jget PORTION_RESTORED]
+            return [jstr $stringBuffer]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGINGERROR]]} {
+                $logUtil put "Restore Table Failed\nSQL Statement" [self] $METHOD_RESTORE_TABLE $e
             }
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $stringBuffer->append($self->{TABLE_LABEL});
-            $stringBuffer->append($tableName);
-            $stringBuffer->append(" Restoration Failed");
-            return $stringBuffer->toString();
+            set stringBuffer [::StringMaker new]
+            $stringBuffer append $TABLE_LABEL
+            $stringBuffer append $tableName
+            $stringBuffer append " Restoration Failed"
+            return [jstr $stringBuffer]
         }
+    }
+}
+jregisterclass {org.allbinary.logic.communication.sql.AbSqlTableUtil} ::AbSqlTableUtil
+
+namespace eval ::AbSqlTableUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::AbSqlTableUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::AbSqlTableUtil::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::logic::string::StringMaker ();
-# use java::sql::ResultSet ();
-# use java::sql::ResultSetMetaData ();
-use java::util::Calendar ();
-use org::allbinary::business::installer::Portion ();
-use org::allbinary::logic::io::AbFileOutputStream ();
-use org::allbinary::logic::io::BufferedLineReader ();
-use org::allbinary::logic::io::StreamUtil ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::file::FileUtil ();
-use org::allbinary::logic::io::file::directory::Directory ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::logic::io::path::AbPathData ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::globals::PATH_GLOBALS ();
-# use java::io::OutputStream ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::communication::sql::SqlStrings ();
-
-1;
 

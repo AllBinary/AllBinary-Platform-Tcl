@@ -11,113 +11,99 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package bundle.input.automation
 
-package bundle::input::automation::ServiceReferenceMap;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{serviceReference} = undef;
+if {[info object isa class ::ServiceReferenceMap]} {
+    oo::define ::ServiceReferenceMap superclass ::JObject
+} else {
+oo::class create ::ServiceReferenceMap {
+    superclass ::JObject
+}
 }
 
+oo::define ::ServiceReferenceMap {
+    method initDefaults_ServiceReferenceMap {} {
+        my variable serviceReference
+        set serviceReference {}
+    }
+    method initFields_ServiceReferenceMap {} {
+        
+        return
+    }
+    
+    constructor {serviceReference} {
+        my initDefaults_ServiceReferenceMap
+        next
+        my jset serviceReference $serviceReference
+    }
+    
 
-sub new {
-    my ($class, $serviceReference) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{serviceReference} = $serviceReference;
-    return $self;
+    method size {} {
+        return [expr {-1}]
+    }
+    
+
+    method isEmpty {} {
+        return false
+    }
+    
+
+    method containsKey {key} {
+        return false
+    }
+    
+
+    method containsValue {value} {
+        return false
+    }
+    
+
+    method get {key} {
+        return [[my jget serviceReference] getProperty $key]
+    }
+    
+
+    method put {key value} {
+        return {}
+    }
+    
+
+    method remove {key} {
+        return {}
+    }
+    
+
+    method putAll {m} {
+    }
+    
+
+    method clear {} {
+    }
+    
+
+    method keySet {} {
+        set keyStringArray [[my jget serviceReference] getPropertyKeys]
+        return {}
+    }
+    
+
+    method values {} {
+        return {}
+    }
+    
+
+    method entrySet {} {
+        return {}
+    }
+    
+}
+jregisterclass {bundle.input.automation.ServiceReferenceMap} ::ServiceReferenceMap {::Map}
+
+namespace eval ::ServiceReferenceMap {
+    proc toString1 {map} {
+        set stringBuffer [::StringMaker new]
+        return [jstr $stringBuffer]
+    }
 }
 
-
-sub size {
-    my ($self) = @_;
-        return -1;
-}
-
-
-sub isEmpty {
-    my ($self) = @_;
-        return 0;
-}
-
-
-sub containsKey {
-    my ($self, $key) = @_;
-        return 0;
-}
-
-
-sub containsValue {
-    my ($self, $value) = @_;
-        return 0;
-}
-
-
-sub get {
-    my ($self, $key) = @_;
-        return $self->{serviceReference}->getProperty($key);
-}
-
-
-sub put {
-    my ($self, $key, $value) = @_;
-        return undef;
-}
-
-
-sub remove {
-    my ($self, $key) = @_;
-        return undef;
-}
-
-
-sub putAll {
-    my ($self, $m) = @_;
-}
-
-
-sub clear {
-    my ($self) = @_;
-}
-
-
-sub keySet {
-    my ($self) = @_;
-        my $keyStringArray = $self->{serviceReference}->getPropertyKeys();
-        return undef;
-}
-
-
-sub values {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub entrySet {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub toString {
-    my ($class, $map) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        return $stringBuffer->toString();
-}
-
-use java::lang::Object ();
-# use java::util::Collection ();
-# use java::util::Map ();
-# use java::util::Set ();
-use org::osgi::framework::ServiceReference ();
-use org::allbinary::logic::string::StringMaker ();
-
-1;
 

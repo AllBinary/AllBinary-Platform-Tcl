@@ -11,79 +11,93 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image.comparison.motion
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::MotionRectangles}
 
-package org::allbinary::media::image::comparison::motion::ConsolidateMotionRectangles;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::media::image::comparison::motion::MotionRectangles';
-
-our $NAME = "consolidatedMotionRectangles_";
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::ConsolidateMotionRectangles]} {
+    oo::define ::ConsolidateMotionRectangles superclass ::MotionRectangles
+} else {
+oo::class create ::ConsolidateMotionRectangles {
+    superclass ::MotionRectangles
+}
 }
 
-
-sub new {
-    my ($class, $motionRectangles) = @_;
-    my $self = $class->SUPER::new($NAME, $motionRectangles->getImageComparisonResult());
-    _init_fields($self);
-        # super(...) made $self above
-        my $vector = $motionRectangles->getVector();
-        my $size = $vector->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $motionRectangle = $vector->get($index);
-            $vector->add($motionRectangle->clone());
+oo::define ::ConsolidateMotionRectangles {
+    method initDefaults_ConsolidateMotionRectangles {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_ConsolidateMotionRectangles {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    constructor {motionRectangles} {
+        my initDefaults_ConsolidateMotionRectangles
+        next [::ConsolidateMotionRectangles::staticGet_NAME] [$motionRectangles getImageComparisonResult]
+        my initFields_ConsolidateMotionRectangles
+        set vector [$motionRectangles getVector]
+        set size [$vector size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set motionRectangle [$vector get $index]
+            $vector add [$motionRectangle clone]
         }
-        $self->consolidateMotionRectangles();
-    return $self;
-}
+        my consolidateMotionRectangles
+    }
+    
 
-
-sub consolidateMotionRectangles {
-    my ($self) = @_;
-        my $vector = $self->getVector();
-        $self->{logUtil}->putF("Start - Size Before: " . $vector->size(), $self, "consolidateMotionRectangleConstraints");
-        my $removeVector = 'org::allbinary::util::BasicArrayListD'->new();
-        my $size = $vector->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $motionRectangle = $vector->get($index);
-            for (my $i = $index + 1; $i < $vector->size(); $i++) {
-                my $motionRectangle2 = $vector->get($i);
-                my $rectangle = $motionRectangle->getRectangle();
-                my $rectangle2 = $motionRectangle2->getRectangle();
-                my $x2 = $rectangle->{x} + $rectangle->{width};
-                my $y2 = $rectangle->{y} + $rectangle->{height};
-                my $rightX = $rectangle2->{x} + $rectangle2->{width};
-                my $bottomY = $rectangle2->{y} + $rectangle2->{height};
-                if ($rectangle->{x} <= $rectangle2->{x} && $rectangle->{y} <= $rectangle2->{y} && $x2 >= $rightX && $y2 >= $bottomY) {
-                    $removeVector->add($motionRectangle2);
+    method consolidateMotionRectangles {} {
+        set vector [my getVector]
+        [my jget logUtil] putF [string cat "Start - Size Before: " [jstr [$vector size]]] [self] "consolidateMotionRectangleConstraints"
+        set removeVector [::BasicArrayListD new]
+        set size [$vector size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set motionRectangle [$vector get $index]
+            for {set i [jint [expr {$index + 1}]]} {[expr {$i < [$vector size]}]} {jpostincr i 1} {
+                set motionRectangle2 [$vector get $i]
+                set rectangle [$motionRectangle getRectangle]
+                set rectangle2 [$motionRectangle2 getRectangle]
+                set x2 [jint [expr {[$rectangle jget x] + [$rectangle jget width]}]]
+                set y2 [jint [expr {[$rectangle jget y] + [$rectangle jget height]}]]
+                set rightX [jint [expr {[$rectangle2 jget x] + [$rectangle2 jget width]}]]
+                set bottomY [jint [expr {[$rectangle2 jget y] + [$rectangle2 jget height]}]]
+                if {[expr {[expr {[expr {[expr {[$rectangle jget x] <= [$rectangle2 jget x]}] && [expr {[$rectangle jget y] <= [$rectangle2 jget y]}]}] && [expr {$x2 >= $rightX}]}] && [expr {$y2 >= $bottomY}]}]} {
+                    $removeVector add $motionRectangle2
                 }
             }
         }
-        $self->remove($removeVector);
-}
+        my remove $removeVector
+    }
+    
 
-
-sub remove {
-    my ($self, $removeVector) = @_;
-        my $vector = $self->getVector();
-        my $size = $removeVector->size();
-        for (my $index = 0; $index < $size; $index++) {
-            $vector->remove($removeVector->get($index));
+    method remove {removeVector} {
+        set vector [my getVector]
+        set size [$removeVector size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            $vector remove [$removeVector get $index]
         }
+    }
+}
+jregisterclass {org.allbinary.media.image.comparison.motion.ConsolidateMotionRectangles} ::ConsolidateMotionRectangles
+
+namespace eval ::ConsolidateMotionRectangles {
+    variable NAMEValue {}
+    variable NAMESet 0
+    proc staticGet_NAME {} {
+        variable NAMEValue
+        variable NAMESet
+        if {!$NAMESet} {
+            set NAMESet 1
+            set NAMEValue "consolidatedMotionRectangles_"
+        }
+        return $NAMEValue
+    }
+    proc staticSet_NAME {value} {
+        variable NAMEValue
+        variable NAMESet
+        set NAMESet 1
+        set NAMEValue $value
+    }
 }
 
-use java::lang::Object ();
-# use java::awt ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::media::image::comparison::motion::MotionRectangles ();
-
-1;
 

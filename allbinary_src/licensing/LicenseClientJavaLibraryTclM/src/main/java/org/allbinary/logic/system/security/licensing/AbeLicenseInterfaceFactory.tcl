@@ -11,105 +11,118 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.system.security.licensing
 
-package org::allbinary::logic::system::security::licensing::AbeLicenseInterfaceFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $SINGLETON, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::system::security::licensing::AbeLicenseInterfaceFactory'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{time} = 0;
-    $self->{check} = 0;
-    $self->{checkPeriod} = 36000000;
-    $self->{abeLicenseInterface} = undef;
+if {[info object isa class ::AbeLicenseInterfaceFactory]} {
+    oo::define ::AbeLicenseInterfaceFactory superclass ::JObject
+} else {
+oo::class create ::AbeLicenseInterfaceFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::AbeLicenseInterfaceFactory {
+    method initDefaults_AbeLicenseInterfaceFactory {} {
+        my variable logUtil commonStrings time check checkPeriod abeLicenseInterface
+        set logUtil {}
+        set commonStrings {}
+        set time 0
+        set check false
+        set checkPeriod 0
+        set abeLicenseInterface {}
+    }
+    method initFields_AbeLicenseInterfaceFactory {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset time 0
+        my jset check false
+        my jset checkPeriod 36000000
+        my jset abeLicenseInterface {}
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_AbeLicenseInterfaceFactory
+        next
+        my initFields_AbeLicenseInterfaceFactory
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::system::security::licensing::AbeLicenseInterfaceFactory::SINGLETON;
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-# throws LicensingException
-sub getLicenseInstance {
-    my ($self, $abeClientInformation) = @_;
-        if ($self->isTimeToGetKey()) {
-            return $self->get($abeClientInformation);
+    method getLicenseInstance {abeClientInformation} {
+        if {[my isTimeToGetKey]} {
+            return [my get $abeClientInformation]
         } else {
-            return $self->{abeLicenseInterface};
+            return [my jget abeLicenseInterface]
         }
-}
+    }
+    
 
-
-# throws LicensingException
-sub get {
-    my ($self, $abeClientInformation) = @_;
+    method get {abeClientInformation} {
+        my variable logUtil commonStrings abeLicenseInterface
         try {
-            $self->{logUtil}->putF("Getting Keys", $self, $self->{commonStrings}->{GET});
-            $self->{abeLicenseInterface} = 'org::allbinary::logic::system::security::licensing::AbeNoLicense'->getInstance();
-            my $licenseClient = 'org::allbinary::logic::system::security::licensing::client::AbeLicenseClient'->new();
-            $self->{abeLicenseInterface} = $licenseClient->get($abeClientInformation);
-            if (defined($self->{abeLicenseInterface})) {
-                $self->{logUtil}->putF("Default Key: " . $self->{abeLicenseInterface}->getKey('org::allbinary::logic::system::security::licensing::AbeClientInformationData'->getInstance()->{KEY}), $self, $self->{commonStrings}->{GET});
+            $logUtil putF "Getting Keys" [self] [$commonStrings jget GET]
+            my jset abeLicenseInterface [::AbeNoLicense::getInstance]
+            set licenseClient [::AbeLicenseClient new]
+            my jset abeLicenseInterface [$licenseClient get $abeClientInformation]
+            if {[expr {$abeLicenseInterface ne {}}]} {
+                $logUtil putF [string cat "Default Key: " [$abeLicenseInterface getKey [[::AbeClientInformationData::getInstance] jget KEY]]] [self] [$commonStrings jget GET]
             }
-            return $self->{abeLicenseInterface};
-        } catch ($e) {
-            $self->{logUtil}->put("Licensing IO Error", $self, $self->{commonStrings}->{GET}, $e);
-            die ("License Server Connection Error");
+            return $abeLicenseInterface
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put "Licensing IO Error" [self] [$commonStrings jget GET] $e
+            ::error [::LicensingException new "License Server Connection Error"]
         }
-}
+    }
+    
 
-
-sub isTimeToGetKey {
-    my ($self) = @_;
-        my $calendar = 'java::util::Calendar'->getInstance();
-        my $currentTime = $calendar->getTimeInMillis();
-        if (!defined($self->{abeLicenseInterface}) || $self->{abeLicenseInterface} == 'org::allbinary::logic::system::security::licensing::AbeNoLicense'->getInstance() || !$self->{abeLicenseInterface}->hasKey() || $self->isCheck() || $currentTime - $self->{checkPeriod} > $self->{time}) {
-            $self->{abeLicenseInterface} = undef;
-            $self->{time} = $currentTime;
-            return 1;
+    method isTimeToGetKey {} {
+        my variable time abeLicenseInterface
+        set calendar [::Calendar::getInstance]
+        set currentTime [$calendar getTimeInMillis]
+        if {[expr {[expr {[expr {[expr {[expr {$abeLicenseInterface eq {}}] || [expr {$abeLicenseInterface eq [::AbeNoLicense::getInstance]}]}] || [expr {![$abeLicenseInterface hasKey]}]}] || [my isCheck]}] || [expr {[jlong [expr {$currentTime - [my jget checkPeriod]}]] > $time}]}]} {
+            my jset abeLicenseInterface {}
+            my jset time $currentTime
+            return true
         } else {
-            return 0;
+            return false
         }
+    }
+    
+
+    method setCheck {check} {
+        my jset check $check
+    }
+    
+
+    method isCheck {} {
+        return [my jget check]
+    }
+}
+jregisterclass {org.allbinary.logic.system.security.licensing.AbeLicenseInterfaceFactory} ::AbeLicenseInterfaceFactory
+
+namespace eval ::AbeLicenseInterfaceFactory {
+    variable SINGLETONValue {}
+    variable SINGLETONSet 0
+    proc staticGet_SINGLETON {} {
+        variable SINGLETONValue
+        variable SINGLETONSet
+        if {!$SINGLETONSet} {
+            set SINGLETONSet 1
+            set SINGLETONValue [::AbeLicenseInterfaceFactory new]
+        }
+        return $SINGLETONValue
+    }
+    proc staticSet_SINGLETON {value} {
+        variable SINGLETONValue
+        variable SINGLETONSet
+        set SINGLETONSet 1
+        set SINGLETONValue $value
+    }
+    proc getInstance {} {
+        return [::AbeLicenseInterfaceFactory::staticGet_SINGLETON]
+    }
 }
 
-
-sub setCheck {
-    my ($self, $check) = @_;
-        $self->{check} = $check;
-}
-
-
-sub isCheck {
-    my ($self) = @_;
-        return $self->{check};
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use java::io::IOException ();
-use java::util::Calendar ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::system::security::licensing::client::AbeLicenseClient ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::system::security::licensing::AbeNoLicense ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationData ();
-
-1;
 

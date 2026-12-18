@@ -24,7 +24,8 @@ oo::class create ::VectorBaseRotationAnimation {
 
 oo::define ::VectorBaseRotationAnimation {
     method initDefaults_VectorBaseRotationAnimation {} {
-        my jset currentPoints {}
+        my variable currentPoints
+        set currentPoints {}
     }
     method initFields_VectorBaseRotationAnimation {} {
         my jset currentPoints [[::NullUtil::getInstance] jget NULL_INT_ARRAY_ARRAY_ARRAY]

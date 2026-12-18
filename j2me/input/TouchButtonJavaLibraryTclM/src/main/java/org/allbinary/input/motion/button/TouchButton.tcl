@@ -24,19 +24,20 @@ oo::class create ::TouchButton {
 
 oo::define ::TouchButton {
     method initDefaults_TouchButton {} {
-        my jset logUtil {}
-        my jset commonStrings {}
-        my jset touchButtonInput {}
-        my jset animationInterface {}
-        my jset hintAnimationInterface {}
-        my jset rawRectangle {}
-        my jset xBorder 0
-        my jset yBorder 0
-        my jset rectangleP {}
-        my jset cellPositionP {}
-        my jset animationX 0
-        my jset animationY 0
-        my jset hintAnimationY 0
+        my variable logUtil commonStrings touchButtonInput animationInterface hintAnimationInterface rawRectangle xBorder yBorder rectangleP cellPositionP animationX animationY hintAnimationY
+        set logUtil {}
+        set commonStrings {}
+        set touchButtonInput {}
+        set animationInterface {}
+        set hintAnimationInterface {}
+        set rawRectangle {}
+        set xBorder 0
+        set yBorder 0
+        set rectangleP {}
+        set cellPositionP {}
+        set animationX 0
+        set animationY 0
+        set hintAnimationY 0
     }
     method initFields_TouchButton {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -83,15 +84,16 @@ oo::define ::TouchButton {
     
 
     method updateRectangle {} {
+        my variable rawRectangle rectangleP cellPositionP animationY
         try {
             set pointFactory [::PointFactory::getInstance]
-            set x [jint [expr {[[my jget rawRectangle] getWidth] * [[my jget cellPositionP] getColumn]}]]
-            set y [jint [expr {[[my jget rawRectangle] getHeight] * [[my jget cellPositionP] getRow]}]]
-            my jset rectangleP [::Rectangle new [$pointFactory createXY [jint [expr {$x + [my jget xBorder]}]] [jint [expr {$y + [my jget yBorder]}]]] [[my jget rawRectangle] getWidth] [[my jget rawRectangle] getHeight]]
-            set point [[my jget rectangleP] getPoint]
+            set x [jint [expr {[$rawRectangle getWidth] * [$cellPositionP getColumn]}]]
+            set y [jint [expr {[$rawRectangle getHeight] * [$cellPositionP getRow]}]]
+            my jset rectangleP [::Rectangle new [$pointFactory createXY [jint [expr {$x + [my jget xBorder]}]] [jint [expr {$y + [my jget yBorder]}]]] [$rawRectangle getWidth] [$rawRectangle getHeight]]
+            set point [$rectangleP getPoint]
             my jset animationX [$point getX]
             my jset animationY [$point getY]
-            my jset hintAnimationY [jint [expr {[my jget animationY] - 32}]]
+            my jset hintAnimationY [jint [expr {$animationY - 32}]]
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "updateRectangle" $e

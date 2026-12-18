@@ -29,9 +29,7 @@ oo::define ::BufferedIOUtil {
     }
 
     constructor {} {
-        my initDefaults_BufferedIOUtil
         next
-        my initFields_BufferedIOUtil
     }
     
 }

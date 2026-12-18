@@ -11,89 +11,82 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.business.context.modules.storefront.customizer.includes.style.css
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::CssCustomizerView}
 
-package views::business::context::modules::storefront::customizer::includes::style::css::EditCssValidationView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'views::business::context::modules::storefront::customizer::includes::style::css::CssCustomizerView','org::allbinary::logic::control::validate::ValidationComponentInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::EditCssValidationView]} {
+    oo::define ::EditCssValidationView superclass ::CssCustomizerView
+} else {
+oo::class create ::EditCssValidationView {
+    superclass ::CssCustomizerView
+}
 }
 
+oo::define ::EditCssValidationView {
+    method initDefaults_EditCssValidationView {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_EditCssValidationView {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    constructor {transformInfoInterface} {
+        my initDefaults_EditCssValidationView
+        next $transformInfoInterface
+        my initFields_EditCssValidationView
+    }
+    
 
-sub new {
-    my ($class, $transformInfoInterface) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface);
-    _init_fields($self);
-        # super(...) made $self above
-    return $self;
-}
-
-
-sub isValid {
-    my ($self) = @_;
+    method isValid {} {
         try {
-            my $document = 'views::business::context::modules::storefront::customizer::CustomizerUtil'->getInstance()->getViewDataForComponentsInObjectConfig($self->getTransformInfoInterface());
-            $self->{styleValidationInterface} = 'org::allbinary::logic::visual::transform::template::customizer::includes::style::css::GenericCssStyleValidation'->new($document);
-            my $isValid = $self->{styleValidationInterface}->isValid();
-            return $isValid;
-        } catch ($e) {
-            if ($views::business::context::modules::storefront::customizer::includes::style::css::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::modules::storefront::customizer::includes::style::css::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                $self->{logUtil}->put("Failed to validate", $self, $self->{commonStrings}->{IS_VALID}, $e);
+            set document [[::CustomizerUtil::getInstance] getViewDataForComponentsInObjectConfig [my getTransformInfoInterface]]
+            my jset styleValidationInterface [::GenericCssStyleValidation new $document]
+            set isValid [[my jget styleValidationInterface] isValid]
+            return $isValid
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                [my jget logUtil] put "Failed to validate" [self] [[my jget commonStrings] jget IS_VALID] $e
             }
-            return 0;
+            return false
         }
-}
+    }
+    
 
-
-sub validationInfo {
-    my ($self) = @_;
+    method validationInfo {} {
         try {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $stringBuffer->append($self->{styleValidationInterface}->validationInfo());
-            return $stringBuffer->toString();
-        } catch ($e) {
-            if ($views::business::context::modules::storefront::customizer::includes::style::css::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::modules::storefront::customizer::includes::style::css::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                $self->{logUtil}->put("Failed to generate validation error info", $self, "validationInfo()", $e);
+            set stringBuffer [::StringMaker new]
+            $stringBuffer append [[my jget styleValidationInterface] validationInfo]
+            return [jstr $stringBuffer]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                [my jget logUtil] put "Failed to generate validation error info" [self] "validationInfo()" $e
             }
-            return "Error Getting Validation Info";
+            return "Error Getting Validation Info"
         }
+    }
+    
+
+    method toValidationInfoDoc {} {
+        return {}
+    }
+    
+
+    method toValidationInfoNode {document} {
+        return {}
+    }
+    
+
+    method getTransformInfoInterface {} {
+        return [my [jsupermethod [self class] getTransformInfoInterface]]
+    }
+}
+jregisterclass {views.business.context.modules.storefront.customizer.includes.style.css.EditCssValidationView} ::EditCssValidationView {::ValidationComponentInterface}
+
+namespace eval ::EditCssValidationView {
 }
 
-
-sub toValidationInfoDoc {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub toValidationInfoNode {
-    my ($self, $document) = @_;
-        return undef;
-}
-
-
-# throws Exception
-sub getTransformInfoInterface {
-    my ($self) = @_;
-        return $self->SUPER::getTransformInfoInterface();
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::control::validate::ValidationComponentInterface ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::allbinary::logic::visual::transform::template::customizer::includes::style::css::GenericCssStyleValidation ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use views::business::context::modules::storefront::customizer::CustomizerUtil ();
-use views::business::context::modules::storefront::customizer::includes::style::css::CssCustomizerView ();
-
-1;
 

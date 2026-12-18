@@ -28,9 +28,7 @@ oo::define ::AdvancedRTSLayerUtil {
     }
 
     constructor {} {
-        my initDefaults_AdvancedRTSLayerUtil
         next
-        my initFields_AdvancedRTSLayerUtil
     }
     
     

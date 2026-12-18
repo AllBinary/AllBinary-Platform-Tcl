@@ -11,85 +11,71 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.smtp
 
-package org::allbinary::logic::communication::smtp::BasicEmail;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::logic::communication::smtp::EmailInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{email} = undef;
+if {[info object isa class ::BasicEmail]} {
+    oo::define ::BasicEmail superclass ::JObject
+} else {
+oo::class create ::BasicEmail {
+    superclass ::JObject
+}
 }
 
+oo::define ::BasicEmail {
+    method initDefaults_BasicEmail {} {
+        my variable email
+        set email {}
+    }
+    method initFields_BasicEmail {} {
+        
+        return
+    }
+    
+    constructor {emailInfo to} {
+        my initDefaults_BasicEmail
+        next
+        set basicEmailInfo [$emailInfo getBasicEmailInfo]
+        my jset email [::AbEmail new [[$basicEmailInfo getEmailServerConfigurationInterface] getSmtpServer] [[$basicEmailInfo getEmailServerConfigurationInterface] getAccountName] $to [$basicEmailInfo getSubject] [$basicEmailInfo getTextBody] [$emailInfo getHtmlAttachment] [$emailInfo getContentBase]]
+    }
+    
 
-sub new {
-    my ($class, $emailInfo, $to) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        my $basicEmailInfo = $emailInfo->getBasicEmailInfo();
-        $self->{email} = 'org::allbinary::logic::communication::smtp::AbEmail'->new($basicEmailInfo->getEmailServerConfigurationInterface()->getSmtpServer(), $basicEmailInfo->getEmailServerConfigurationInterface()->getAccountName(), $to, $basicEmailInfo->getSubject(), $basicEmailInfo->getTextBody(), $emailInfo->getHtmlAttachment(), $emailInfo->getContentBase());
-    return $self;
+    method getEmail {} {
+        return [[my jget email] getEmail]
+    }
+    
+
+    method getMimeMessage {} {
+        return [[my jget email] getMimeMessage]
+    }
+    
+
+    method getDebugInfo {} {
+        return [[my jget email] getDebugInfo]
+    }
+    
+
+    method log {} {
+        return [[my jget email] log]
+    }
+    
+
+    method toHashMap {} {
+        return [[my jget email] toHashMap]
+    }
+    
+
+    method toXmlNode {document} {
+        return [[my jget email] toXmlNode $document]
+    }
+    
+
+    method toXmlDoc {} {
+        return [[my jget email] toXmlDoc]
+    }
+}
+jregisterclass {org.allbinary.logic.communication.smtp.BasicEmail} ::BasicEmail {::EmailInterface}
+
+namespace eval ::BasicEmail {
 }
 
-
-sub getEmail {
-    my ($self) = @_;
-        return $self->{email}->getEmail();
-}
-
-
-sub getMimeMessage {
-    my ($self) = @_;
-        return $self->{email}->getMimeMessage();
-}
-
-
-sub getDebugInfo {
-    my ($self) = @_;
-        return $self->{email}->getDebugInfo();
-}
-
-
-# throws Exception
-sub log {
-    my ($self) = @_;
-        return $self->{email}->log();
-}
-
-
-# throws Exception
-sub toHashMap {
-    my ($self) = @_;
-        return $self->{email}->toHashMap();
-}
-
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-        return $self->{email}->toXmlNode($document);
-}
-
-
-# throws Exception
-sub toXmlDoc {
-    my ($self) = @_;
-        return $self->{email}->toXmlDoc();
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-# use javax::mail::internet::MimeMessage ();
-use org::allbinary::logic::communication::smtp::info::BasicEmailInfo ();
-use org::allbinary::logic::communication::smtp::info::EmailInfo ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::logic::communication::smtp::EmailInterface ();
-use org::allbinary::logic::communication::smtp::AbEmail ();
-
-1;
 

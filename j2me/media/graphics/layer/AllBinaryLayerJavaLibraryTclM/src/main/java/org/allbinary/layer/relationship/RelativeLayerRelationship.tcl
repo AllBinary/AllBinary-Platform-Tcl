@@ -24,7 +24,8 @@ oo::class create ::RelativeLayerRelationship {
 
 oo::define ::RelativeLayerRelationship {
     method initDefaults_RelativeLayerRelationship {} {
-        my jset layer {}
+        my variable layer
+        set layer {}
     }
     method initFields_RelativeLayerRelationship {} {
         my jset layer [::AllBinaryLayer::staticGet_NULL_ALLBINARY_LAYER]

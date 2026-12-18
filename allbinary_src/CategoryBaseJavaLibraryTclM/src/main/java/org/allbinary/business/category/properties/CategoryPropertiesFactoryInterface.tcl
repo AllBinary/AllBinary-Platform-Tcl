@@ -11,21 +11,31 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.category.properties
 
-# Java interface
-package org::allbinary::business::category::properties::CategoryPropertiesFactoryInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getInstance {
-    my ($self) = @_;
-    die "abstract method getInstance";
+if {[info object isa class ::CategoryPropertiesFactoryInterface]} {
+    oo::define ::CategoryPropertiesFactoryInterface superclass ::JObject
+} else {
+oo::class create ::CategoryPropertiesFactoryInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::CategoryPropertiesFactoryInterface {
+    method initDefaults_CategoryPropertiesFactoryInterface {} {
+    }
+    method initFields_CategoryPropertiesFactoryInterface {} {
+        return
+    }
+    
 
-1;
+    method getInstance {} {
+        ::error [jexception AbstractMethodError getInstance]
+    }
+}
+jregisterclass {org.allbinary.business.category.properties.CategoryPropertiesFactoryInterface} ::CategoryPropertiesFactoryInterface
+
+namespace eval ::CategoryPropertiesFactoryInterface {
+}
+
 

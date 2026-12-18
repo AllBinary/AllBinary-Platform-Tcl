@@ -11,49 +11,47 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.system.security.licensing.registration
 
-package org::allbinary::logic::system::security::licensing::registration::LicenseRegistrationUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::LicenseRegistrationUtil]} {
+    oo::define ::LicenseRegistrationUtil superclass ::JObject
+} else {
+oo::class create ::LicenseRegistrationUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::LicenseRegistrationUtil {
+    method initDefaults_LicenseRegistrationUtil {} {
+    }
+    method initFields_LicenseRegistrationUtil {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.logic.system.security.licensing.registration.LicenseRegistrationUtil} ::LicenseRegistrationUtil
 
-sub process {
-    my ($class, $abeClientInformation, $registrationId) = @_;
+namespace eval ::LicenseRegistrationUtil {
+    proc process {abeClientInformation registrationId} {
         try {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            'org::allbinary::logic::communication::log::PreLogUtil'->put('org::allbinary::string::CommonLabels'->getInstance()->{START_LABEL} . "License Registration", "LicenseRegistrationUtil", $commonStrings->{PROCESS});
-            my $registrationConfiguration = 'org::allbinary::logic::system::security::licensing::registration::RegistrationConfiguration'->getInstance();
-            $registrationConfiguration->setRegistrationCode($registrationId);
-            $registrationConfiguration->write();
-            my $hashtable = $abeClientInformation->toHashtable();
-            $hashtable->put('org::allbinary::logic::system::security::licensing::registration::RegistrationConfiguration'->getInstance()->{NAME}, $registrationId);
-            $hashtable->put("message", 'org::allbinary::canvas::SpecialMessageUtil'->getInstance()->get());
-            'org::allbinary::logic::system::security::licensing::registration::XmlRpcRemoteLicenseRegistrationClient'->new($abeClientInformation)->get($hashtable);
-        } catch ($e) {
-            'org::allbinary::logic::communication::log::PreLogUtil'->putOE("License Registration Exception", "LicenseRegistrationUtil", "License Registration", $e);
+            set commonStrings [::CommonStrings::getInstance]
+            ::PreLogUtil::put [string cat [[::CommonLabels::getInstance] jget START_LABEL] "License Registration"] "LicenseRegistrationUtil" [$commonStrings jget PROCESS]
+            set registrationConfiguration [::RegistrationConfiguration::getInstance]
+            $registrationConfiguration setRegistrationCode $registrationId
+            $registrationConfiguration write
+            set hashtable [$abeClientInformation toHashtable]
+            $hashtable put [[::RegistrationConfiguration::getInstance] jget NAME] $registrationId
+            $hashtable put "message" [[::SpecialMessageUtil::getInstance] get]
+            [::XmlRpcRemoteLicenseRegistrationClient new $abeClientInformation] get $hashtable
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::PreLogUtil::putOE "License Registration Exception" "LicenseRegistrationUtil" "License Registration" $e
         }
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::canvas::SpecialMessageUtil ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::logic::system::security::licensing::registration::RegistrationConfiguration ();
-use org::allbinary::logic::system::security::licensing::registration::XmlRpcRemoteLicenseRegistrationClient ();
-
-1;
 

@@ -29,9 +29,7 @@ oo::define ::ShakeAnimationListenerFactory {
     }
 
     constructor {} {
-        my initDefaults_ShakeAnimationListenerFactory
         next
-        my initFields_ShakeAnimationListenerFactory
     }
     
 }

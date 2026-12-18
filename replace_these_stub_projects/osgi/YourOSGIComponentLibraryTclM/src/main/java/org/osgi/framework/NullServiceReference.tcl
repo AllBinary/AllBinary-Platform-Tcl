@@ -11,42 +11,45 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.osgi.framework
 
-package org::osgi::framework::NullServiceReference;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::NullServiceReference]} {
+    oo::define ::NullServiceReference superclass ::JObject
+} else {
+oo::class create ::NullServiceReference {
+    superclass ::JObject
+}
 }
 
+oo::define ::NullServiceReference {
+    method initDefaults_NullServiceReference {} {
+    }
+    method initFields_NullServiceReference {} {
+        return
+    }
 
-sub getProperty {
-    my ($self, $key) = @_;
-        return 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT};
+    constructor {} {
+        next
+    }
+    
+
+    method getProperty {key} {
+        return [[::NullUtil::getInstance] jget NULL_OBJECT]
+    }
+    
+
+    method getPropertyKeys {} {
+        return [[::StringUtil::getInstance] getArrayInstance]
+    }
+    
+
+    method compareTo {o} {
+        ::error [jexception RuntimeException {}]
+    }
+}
+jregisterclass {org.osgi.framework.NullServiceReference} ::NullServiceReference
+
+namespace eval ::NullServiceReference {
 }
 
-
-sub getPropertyKeys {
-    my ($self) = @_;
-        return 'org::allbinary::logic::string::StringUtil'->getInstance()->getArrayInstance();
-}
-
-
-sub compareTo {
-    my ($self, $o) = @_;
-        die ("RuntimeException");
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::string::StringUtil ();
-
-1;
 

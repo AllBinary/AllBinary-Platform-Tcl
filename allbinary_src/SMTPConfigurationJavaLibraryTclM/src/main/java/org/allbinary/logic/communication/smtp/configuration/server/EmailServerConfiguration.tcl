@@ -11,133 +11,136 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.smtp.configuration.server
 
-package org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfiguration;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{accountName} = undef;
-    $self->{password} = undef;
-    $self->{smtpServer} = undef;
+if {[info object isa class ::EmailServerConfiguration]} {
+    oo::define ::EmailServerConfiguration superclass ::JObject
+} else {
+oo::class create ::EmailServerConfiguration {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new0(@arguments) if scalar(@arguments) == 0;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new3(@arguments) if scalar(@arguments) == 3;
-    die "No constructor of EmailServerConfiguration takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new0 {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        if ($org::allbinary::logic::communication::smtp::configuration::server::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::smtp::configuration::server::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{EMAILLOGGING})) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            $self->{logUtil}->putF($commonStrings->{START}, $self, $commonStrings->{CONSTRUCTOR});
+oo::define ::EmailServerConfiguration {
+    method initDefaults_EmailServerConfiguration {} {
+        my variable logUtil accountName password smtpServer
+        set logUtil {}
+        set accountName {}
+        set password {}
+        set smtpServer {}
+    }
+    method initFields_EmailServerConfiguration {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_EmailServerConfiguration
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 0} {
+                lappend jctorCalls [list jctor_EmailServerConfiguration_1 {*}$jctorArgs]
+                next 
+                my initFields_EmailServerConfiguration
+                break
+            }
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs hashMap
+                lappend jctorCalls [list jctor_EmailServerConfiguration_2 {*}$jctorArgs]
+                next 
+                my initFields_EmailServerConfiguration
+                break
+            }
+            if {[llength $jctorArgs] == 3} {
+                lassign $jctorArgs account password server
+                lappend jctorCalls [list jctor_EmailServerConfiguration_3 {*}$jctorArgs]
+                next 
+                my initFields_EmailServerConfiguration
+                break
+            }
+            ::error "No matching EmailServerConfiguration constructor for [llength $jctorArgs] arguments"
         }
-        $self->setSmtpServer('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $hashMap) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        if ($org::allbinary::logic::communication::smtp::configuration::server::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::smtp::configuration::server::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{EMAILLOGGING})) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            $self->{logUtil}->putF($commonStrings->{START}, $self, "EmailServerConfiguration(HashMap)");
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_EmailServerConfiguration_1 {} {
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget EMAILLOGGING]]} {
+            set commonStrings [::CommonStrings::getInstance]
+            [my jget logUtil] putF [$commonStrings jget START] [self] [$commonStrings jget CONSTRUCTOR]
         }
-        $self->setAccountName($hashMap->get($org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData::ACCOUNT));
-        $self->setPassword($hashMap->get($org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData::PASSWORD));
-        $self->setSmtpServer($hashMap->get($org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData::SERVER));
-        $self->log();
-    return $self;
-}
-
-
-sub _new3 {
-    my ($class, $account, $password, $server) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        if ($org::allbinary::logic::communication::smtp::configuration::server::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::smtp::configuration::server::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{EMAILLOGGING})) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            $self->{logUtil}->putF($commonStrings->{START}, $self, "EmailServerConfiguration(HashMap)");
+        my setSmtpServer [[::StringUtil::getInstance] jget EMPTY_STRING]
+    }
+    
+    method jctor_EmailServerConfiguration_2 {hashMap} {
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget EMAILLOGGING]]} {
+            set commonStrings [::CommonStrings::getInstance]
+            [my jget logUtil] putF [$commonStrings jget START] [self] "EmailServerConfiguration(HashMap)"
         }
-        $self->setAccountName($account);
-        $self->setPassword($password);
-        $self->setSmtpServer($server);
-        $self->log();
-    return $self;
-}
-
-
-sub setSmtpServer {
-    my ($self, $value) = @_;
-        $self->{smtpServer} = $value;
-}
-
-
-sub getSmtpServer {
-    my ($self) = @_;
-        return $self->{smtpServer};
-}
-
-
-sub getAccountName {
-    my ($self) = @_;
-        return $self->{accountName};
-}
-
-
-sub setAccountName {
-    my ($self, $accountName) = @_;
-        $self->{accountName} = $accountName;
-}
-
-
-sub getPassword {
-    my ($self) = @_;
-        return $self->{password};
-}
-
-
-sub setPassword {
-    my ($self, $password) = @_;
-        $self->{password} = $password;
-}
-
-
-sub log {
-    my ($self) = @_;
-        if ($org::allbinary::logic::communication::smtp::configuration::server::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::smtp::configuration::server::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{EMAILLOGGING})) {
-            $self->{logUtil}->putF($self->toString(), $self, "EmailServerConfiguration");
+        my setAccountName [$hashMap get [::EmailServerConfigurationData::staticGet_ACCOUNT]]
+        my setPassword [$hashMap get [::EmailServerConfigurationData::staticGet_PASSWORD]]
+        my setSmtpServer [$hashMap get [::EmailServerConfigurationData::staticGet_SERVER]]
+        my log
+    }
+    
+    method jctor_EmailServerConfiguration_3 {account password server} {
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget EMAILLOGGING]]} {
+            set commonStrings [::CommonStrings::getInstance]
+            [my jget logUtil] putF [$commonStrings jget START] [self] "EmailServerConfiguration(HashMap)"
         }
+        my setAccountName $account
+        my setPassword $password
+        my setSmtpServer $server
+        my log
+    }
+    
+
+    method setSmtpServer {value} {
+        my jset smtpServer $value
+    }
+    
+
+    method getSmtpServer {} {
+        return [my jget smtpServer]
+    }
+    
+
+    method getAccountName {} {
+        return [my jget accountName]
+    }
+    
+
+    method setAccountName {accountName} {
+        my jset accountName $accountName
+    }
+    
+
+    method getPassword {} {
+        return [my jget password]
+    }
+    
+
+    method setPassword {password} {
+        my jset password $password
+    }
+    
+
+    method log {} {
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget EMAILLOGGING]]} {
+            [my jget logUtil] putF [jstr [self]] [self] "EmailServerConfiguration"
+        }
+    }
+    
+
+    method toString {} {
+        return [string cat [string cat [string cat [string cat [string cat [string cat "Email Server Configuration:\n" "Smtp Server: \n"] [jstr [my getSmtpServer]]] "\nAccount Name: "] [jstr [my getAccountName]]] "\nPassword: "] [jstr [my getPassword]]]
+    }
+}
+jregisterclass {org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfiguration} ::EmailServerConfiguration {::EmailServerConfigurationInterface}
+
+namespace eval ::EmailServerConfiguration {
 }
 
-
-sub toString {
-    my ($self) = @_;
-        return "Email Server Configuration:\n" . "Smtp Server: \n" . $self->getSmtpServer() . "\nAccount Name: " . $self->getAccountName() . "\nPassword: " . $self->getPassword();
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationInterface ();
-use org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData ();
-
-1;
 

@@ -17,9 +17,7 @@ oo::define ::ScreenRelationalUtil {
     }
 
     constructor {} {
-        my initDefaults_ScreenRelationalUtil
         next
-        my initFields_ScreenRelationalUtil
     }
     
     

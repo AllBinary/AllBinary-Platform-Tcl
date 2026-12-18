@@ -30,9 +30,7 @@ oo::define ::TouchScreenTypeFactory {
     
     
     constructor {} {
-        my initDefaults_TouchScreenTypeFactory
         next
-        my initFields_TouchScreenTypeFactory
         set touchScreenFactory [::TouchScreenFactory::getInstance]
         $touchScreenFactory setTouch false
     }

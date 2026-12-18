@@ -24,7 +24,8 @@ oo::class create ::SimultaneousCompoundIndexAnimation {
 
 oo::define ::SimultaneousCompoundIndexAnimation {
     method initDefaults_SimultaneousCompoundIndexAnimation {} {
-        my jset animationInterfaceArray {}
+        my variable animationInterfaceArray
+        set animationInterfaceArray {}
     }
     method initFields_SimultaneousCompoundIndexAnimation {} {
         
@@ -34,14 +35,14 @@ oo::define ::SimultaneousCompoundIndexAnimation {
     constructor {animationInterfaceArray animationBehavior} {
         my initDefaults_SimultaneousCompoundIndexAnimation
         next $animationBehavior
-        my initFields_SimultaneousCompoundIndexAnimation
         my jset animationInterfaceArray $animationInterfaceArray
     }
     
 
     method setFrame {frameIndex} {
-        for {set index [[my jget animationInterfaceArray] length]} {[expr {[jpreincr index -1] >= 0}]} {} {
-            [[my jget animationInterfaceArray] get $index] setFrame $frameIndex
+        my variable animationInterfaceArray
+        for {set index [$animationInterfaceArray length]} {[expr {[jpreincr index -1] >= 0}]} {} {
+            [$animationInterfaceArray get $index] setFrame $frameIndex
         }
     }
     
@@ -62,15 +63,17 @@ oo::define ::SimultaneousCompoundIndexAnimation {
     
 
     method previousFrame {} {
-        for {set index [[my jget animationInterfaceArray] length]} {[expr {[jpreincr index -1] >= 0}]} {} {
-            [[my jget animationInterfaceArray] get $index] previousFrame
+        my variable animationInterfaceArray
+        for {set index [$animationInterfaceArray length]} {[expr {[jpreincr index -1] >= 0}]} {} {
+            [$animationInterfaceArray get $index] previousFrame
         }
     }
     
 
     method nextFrame {} {
-        for {set index [[my jget animationInterfaceArray] length]} {[expr {[jpreincr index -1] >= 0}]} {} {
-            [[my jget animationInterfaceArray] get $index] nextFrame
+        my variable animationInterfaceArray
+        for {set index [$animationInterfaceArray length]} {[expr {[jpreincr index -1] >= 0}]} {} {
+            [$animationInterfaceArray get $index] nextFrame
         }
     }
     
@@ -85,23 +88,26 @@ oo::define ::SimultaneousCompoundIndexAnimation {
     
 
     method paintXY {graphics x y} {
-        for {set index [[my jget animationInterfaceArray] length]} {[expr {[jpreincr index -1] >= 0}]} {} {
-            [[my jget animationInterfaceArray] get $index] paintXY $graphics $x $y
+        my variable animationInterfaceArray
+        for {set index [$animationInterfaceArray length]} {[expr {[jpreincr index -1] >= 0}]} {} {
+            [$animationInterfaceArray get $index] paintXY $graphics $x $y
         }
     }
     
 
     method paintThreedXYZ {graphics x y z} {
-        for {set index [[my jget animationInterfaceArray] length]} {[expr {[jpreincr index -1] >= 0}]} {} {
-            [[my jget animationInterfaceArray] get $index] paintThreedXYZ $graphics $x $y $z
+        my variable animationInterfaceArray
+        for {set index [$animationInterfaceArray length]} {[expr {[jpreincr index -1] >= 0}]} {} {
+            [$animationInterfaceArray get $index] paintThreedXYZ $graphics $x $y $z
         }
     }
     
     method set {args} {
         if {[llength $args] == 1} {
             lassign $args gl
-        for {set index [[my jget animationInterfaceArray] length]} {[expr {[jpreincr index -1] >= 0}]} {} {
-            [[my jget animationInterfaceArray] get $index] set $gl
+        my variable animationInterfaceArray
+        for {set index [$animationInterfaceArray length]} {[expr {[jpreincr index -1] >= 0}]} {} {
+            [$animationInterfaceArray get $index] set $gl
         }
             return
         }

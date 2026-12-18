@@ -23,13 +23,14 @@ oo::class create ::UpdateMyFontProperties {
 
 oo::define ::UpdateMyFontProperties {
     method initDefaults_UpdateMyFontProperties {} {
-        my jset actionStringArray {}
-        my jset keymappingBeginWidthArray {}
-        my jset actionStringDeltaXArray {}
-        my jset inputDeltaXArray {}
-        my jset sepArray {}
-        my jset sepWidthArray {}
-        my jset charHeight 0
+        my variable actionStringArray keymappingBeginWidthArray actionStringDeltaXArray inputDeltaXArray sepArray sepWidthArray charHeight
+        set actionStringArray {}
+        set keymappingBeginWidthArray {}
+        set actionStringDeltaXArray {}
+        set inputDeltaXArray {}
+        set sepArray {}
+        set sepWidthArray {}
+        set charHeight 0
     }
     method initFields_UpdateMyFontProperties {} {
         my jset actionStringArray [[::StringUtil::getInstance] getArrayInstance]

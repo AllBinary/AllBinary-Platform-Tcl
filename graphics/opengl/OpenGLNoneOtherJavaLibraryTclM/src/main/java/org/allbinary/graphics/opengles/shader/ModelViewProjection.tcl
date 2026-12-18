@@ -29,9 +29,7 @@ oo::define ::ModelViewProjection {
     }
 
     constructor {} {
-        my initDefaults_ModelViewProjection
         next
-        my initFields_ModelViewProjection
     }
     
     

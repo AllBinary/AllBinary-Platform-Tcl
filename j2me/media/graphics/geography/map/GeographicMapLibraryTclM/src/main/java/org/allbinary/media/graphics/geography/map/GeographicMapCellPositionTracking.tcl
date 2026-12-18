@@ -23,10 +23,11 @@ oo::class create ::GeographicMapCellPositionTracking {
 
 oo::define ::GeographicMapCellPositionTracking {
     method initDefaults_GeographicMapCellPositionTracking {} {
-        my jset currentGeographicMapCellPosition {}
-        my jset previousGeographicMapCellPosition {}
-        my jset newGeographicMapCellPosition {}
-        my jset currentCellType {}
+        my variable currentGeographicMapCellPosition previousGeographicMapCellPosition newGeographicMapCellPosition currentCellType
+        set currentGeographicMapCellPosition {}
+        set previousGeographicMapCellPosition {}
+        set newGeographicMapCellPosition {}
+        set currentCellType {}
     }
     method initFields_GeographicMapCellPositionTracking {} {
         my jset currentGeographicMapCellPosition [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]
@@ -44,21 +45,23 @@ oo::define ::GeographicMapCellPositionTracking {
     
 
     method getCurrentOverCellType {geographicMap} {
+        my variable currentCellType
         set geographicMapCellPosition [my jget currentGeographicMapCellPosition]
         if {[expr {$geographicMapCellPosition ne [my jget previousGeographicMapCellPosition]}]} {
             my jset currentCellType [$geographicMap getCellTypeAt $geographicMapCellPosition]
         }
-        return [my jget currentCellType]
+        return $currentCellType
     }
     
 
     method updateStart {gameCanvasInterface layer} {
+        my variable currentGeographicMapCellPosition newGeographicMapCellPosition
         if {[expr {$gameCanvasInterface ne [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]}]} {
             set geographicMapCompositeInterface [$gameCanvasInterface getLayerManager]
             set geographicMapInterface [[$geographicMapCompositeInterface getGeographicMapInterface] get 0]
             my jset newGeographicMapCellPosition [$geographicMapInterface getCellPositionAtXY [jint [expr {[$layer getXP] + [$layer getHalfWidth]}]] [jint [expr {[$layer getYP] + [$layer getHalfHeight]}]]]
-            if {[expr {[my jget newGeographicMapCellPosition] ne [my jget currentGeographicMapCellPosition]}]} {
-                my jset currentGeographicMapCellPosition [my jget newGeographicMapCellPosition]
+            if {[expr {$newGeographicMapCellPosition ne $currentGeographicMapCellPosition}]} {
+                my jset currentGeographicMapCellPosition $newGeographicMapCellPosition
                 return true
             }
         }
@@ -67,8 +70,9 @@ oo::define ::GeographicMapCellPositionTracking {
     
 
     method updateEnd {} {
-        if {[expr {[my jget currentGeographicMapCellPosition] ne [my jget previousGeographicMapCellPosition]}]} {
-            my jset previousGeographicMapCellPosition [my jget currentGeographicMapCellPosition]
+        my variable currentGeographicMapCellPosition previousGeographicMapCellPosition
+        if {[expr {$currentGeographicMapCellPosition ne $previousGeographicMapCellPosition}]} {
+            my jset previousGeographicMapCellPosition $currentGeographicMapCellPosition
             return true
         }
         return false

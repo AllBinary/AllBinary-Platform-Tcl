@@ -11,56 +11,49 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.category
 
-package org::allbinary::business::category::CategoryUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::CategoryUtil]} {
+    oo::define ::CategoryUtil superclass ::JObject
+} else {
+oo::class create ::CategoryUtil {
+    superclass ::JObject
+}
 }
 
-
-sub getPathLevel {
-    my ($class, $categoryPath) = @_;
-        my $count = 'org::apache::commons::lang3::StringUtils'->countMatches($categoryPath->toString(), 'org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
-        return $count;
+oo::define ::CategoryUtil {
+    method initDefaults_CategoryUtil {} {
+    }
+    method initFields_CategoryUtil {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+    
 }
+jregisterclass {org.allbinary.business.category.CategoryUtil} ::CategoryUtil
 
-
-sub getNameFromNode {
-    my ($class, $node) = @_;
-        my $attributes = $node->getAttributes();
-        my $attrNode = $attributes->getNamedItem('org::allbinary::business::category::CategoryData'->getInstance()->{LABEL});
-        if (defined($attrNode)) {
-            return $attrNode->getValue();
+namespace eval ::CategoryUtil {
+    proc getPathLevel {categoryPath} {
+        set count [::StringUtils::countMatches [jstr $categoryPath] [[::AbPathData::getInstance] jget SEPARATOR]]
+        return $count
+    }
+    proc getNameFromNode {node} {
+        set attributes [$node getAttributes]
+        set attrNode [$attributes getNamedItem [[::CategoryData::getInstance] jget LABEL]]
+        if {[expr {$attrNode ne {}}]} {
+            return [$attrNode getValue]
         } else {
-            my $labelNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNodeNoThrow('org::allbinary::business::category::CategoryData'->getInstance()->{LABEL}, $node->getChildNodes());
-            if (defined($labelNode)) {
-                return 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($labelNode);
+            set labelNode [::DomSearchHelper::getNodeNoThrow [[::CategoryData::getInstance] jget LABEL] [$node getChildNodes]]
+            if {[expr {$labelNode ne {}}]} {
+                return [::DomNodeHelper::getTextNodeValue $labelNode]
             }
         }
-        return 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+        return [[::StringUtil::getInstance] jget EMPTY_STRING]
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::data::tree::dom::DomNodeHelper ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::logic::io::path::AbPathData ();
-use org::allbinary::logic::string::StringUtil ();
-use org::apache::commons::lang3::StringUtils ();
-use org::w3c::dom::Attr ();
-use org::w3c::dom::NamedNodeMap ();
-use org::w3c::dom::Node ();
-use org::allbinary::business::category::CategoryData ();
-
-1;
 

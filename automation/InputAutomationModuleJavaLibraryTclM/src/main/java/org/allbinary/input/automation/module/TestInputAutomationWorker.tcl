@@ -11,49 +11,53 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module
 
-package org::allbinary::input::automation::module::TestInputAutomationWorker;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{captureWorker} = undef;
-    $self->{imageComparisonWorker} = undef;
-    $self->{motionRectanglesWorker} = undef;
-    $self->{changedPixelsImageComparisonResultsWorker} = undef;
-    $self->{saveMotionRectanglesAsImagesWorker} = undef;
-    $self->{moveMouseToFirstMotionRectanglesResultsWorker} = undef;
+if {[info object isa class ::TestInputAutomationWorker]} {
+    oo::define ::TestInputAutomationWorker superclass ::JObject
+} else {
+oo::class create ::TestInputAutomationWorker {
+    superclass ::JObject
+}
 }
 
+oo::define ::TestInputAutomationWorker {
+    method initDefaults_TestInputAutomationWorker {} {
+        my variable captureWorker imageComparisonWorker motionRectanglesWorker changedPixelsImageComparisonResultsWorker saveMotionRectanglesAsImagesWorker moveMouseToFirstMotionRectanglesResultsWorker
+        set captureWorker {}
+        set imageComparisonWorker {}
+        set motionRectanglesWorker {}
+        set changedPixelsImageComparisonResultsWorker {}
+        set saveMotionRectanglesAsImagesWorker {}
+        set moveMouseToFirstMotionRectanglesResultsWorker {}
+    }
+    method initFields_TestInputAutomationWorker {} {
+        
+        
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_TestInputAutomationWorker
+        next
+        my jset captureWorker [::ScreenCaptureImagesWorker new]
+        my jset changedPixelsImageComparisonResultsWorker [::SaveImageComparisonWorker new]
+        my jset saveMotionRectanglesAsImagesWorker [::SaveMotionRectanglesResultsWorker new]
+        my jset moveMouseToFirstMotionRectanglesResultsWorker [::TestInputForMotionRectanglesResultsWorker new]
+        [my jget motionRectanglesWorker] addListenerInterface [my jget saveMotionRectanglesAsImagesWorker]
+        [my jget motionRectanglesWorker] addListenerInterface [my jget moveMouseToFirstMotionRectanglesResultsWorker]
+        [my jget imageComparisonWorker] addListenerInterface [my jget changedPixelsImageComparisonResultsWorker]
+        [my jget imageComparisonWorker] addListenerInterface [my jget motionRectanglesWorker]
+        [my jget captureWorker] addListenerInterface [my jget imageComparisonWorker]
+    }
+}
+jregisterclass {org.allbinary.input.automation.module.TestInputAutomationWorker} ::TestInputAutomationWorker
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{captureWorker} = 'org::allbinary::input::media::image::capture::ScreenCaptureImagesWorker'->new();
-        $self->{changedPixelsImageComparisonResultsWorker} = 'org::allbinary::media::image::comparison::SaveImageComparisonWorker'->new();
-        $self->{saveMotionRectanglesAsImagesWorker} = 'org::allbinary::media::image::comparison::motion::SaveMotionRectanglesResultsWorker'->new();
-        $self->{moveMouseToFirstMotionRectanglesResultsWorker} = 'org::allbinary::media::image::comparison::motion::TestInputForMotionRectanglesResultsWorker'->new();
-        $self->{motionRectanglesWorker}->addListenerInterface($self->{saveMotionRectanglesAsImagesWorker});
-        $self->{motionRectanglesWorker}->addListenerInterface($self->{moveMouseToFirstMotionRectanglesResultsWorker});
-        $self->{imageComparisonWorker}->addListenerInterface($self->{changedPixelsImageComparisonResultsWorker});
-        $self->{imageComparisonWorker}->addListenerInterface($self->{motionRectanglesWorker});
-        $self->{captureWorker}->addListenerInterface($self->{imageComparisonWorker});
-    return $self;
+namespace eval ::TestInputAutomationWorker {
 }
 
-use java::lang::Object ();
-use org::allbinary::input::media::image::capture::ScreenCaptureImagesWorker ();
-use org::allbinary::media::image::comparison::ImageComparisonWorker ();
-use org::allbinary::media::image::comparison::SaveImageComparisonWorker ();
-use org::allbinary::media::image::comparison::motion::MotionRectanglesWorker ();
-use org::allbinary::media::image::comparison::motion::SaveMotionRectanglesResultsWorker ();
-use org::allbinary::media::image::comparison::motion::TestInputForMotionRectanglesResultsWorker ();
-
-1;
 

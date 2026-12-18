@@ -11,37 +11,56 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.io
 
-package org::allbinary::logic::io::OutputTypeData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::io::OutputTypeData'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{NAME} = "OUTPUT_TYPE_NAME";
+if {[info object isa class ::OutputTypeData]} {
+    oo::define ::OutputTypeData superclass ::JObject
+} else {
+oo::class create ::OutputTypeData {
+    superclass ::JObject
+}
 }
 
+oo::define ::OutputTypeData {
+    method initDefaults_OutputTypeData {} {
+        my variable NAME
+        set NAME {}
+    }
+    method initFields_OutputTypeData {} {
+        my jset NAME "OUTPUT_TYPE_NAME"
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_OutputTypeData
+        next
+        my initFields_OutputTypeData
+    }
+    
+}
+jregisterclass {org.allbinary.logic.io.OutputTypeData} ::OutputTypeData
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+namespace eval ::OutputTypeData {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::OutputTypeData new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::OutputTypeData::staticGet_instance]
+    }
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::io::OutputTypeData::instance;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-
-1;
 

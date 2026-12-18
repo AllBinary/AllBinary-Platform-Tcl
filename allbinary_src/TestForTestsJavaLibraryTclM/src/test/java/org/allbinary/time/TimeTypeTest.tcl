@@ -1,148 +1,140 @@
 # Generated Code Do Not Modify
+# package org.allbinary.time
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TimeTypeUtil}
 
-package org::allbinary::time::TimeTypeTest;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::TimeTypeTest]} {
+    oo::define ::TimeTypeTest superclass ::JObject
+} else {
+oo::class create ::TimeTypeTest {
+    superclass ::JObject
+}
 }
 
+oo::define ::TimeTypeTest {
+    method initDefaults_TimeTypeTest {} {
+    }
+    method initFields_TimeTypeTest {} {
+        return
+    }
 
-sub millisForHourLocal {
-    my ($class, $hour) = @_;
-        my $cal = 'java::util::Calendar'->getInstance();
-        $cal->set($java::util::Calendar::HOUR_OF_DAY, $hour);
-        $cal->set($java::util::Calendar::MINUTE, 0);
-        $cal->set($java::util::Calendar::SECOND, 0);
-        $cal->set($java::util::Calendar::MILLISECOND, 0);
-        return $cal->getTimeInMillis();
-}
-
-
-sub isNight_returnsTrue_for_hours_less_than_6 {
-    my ($self) = @_;
-        # Otherwise - statement - ForEachStmt
-
-}
-
-
-sub isNight_returnsTrue_for_hours_greater_than_18 {
-    my ($self) = @_;
-        # Otherwise - statement - ForEachStmt
-
-}
-
-
-sub isNight_returnsFalse_for_boundary_hours_6_and_18 {
-    my ($self) = @_;
-        # Otherwise - statement - ForEachStmt
-
-}
-
-
-sub getNightOrDay_returns_expected_label {
-    my ($self) = @_;
-        my $nightUtil = 'org::allbinary::time::TestableTimeTypeUtil'->new(0);
-        'org::junit::jupiter::api::Assertions'->assertEquals($nightUtil->{NIGHT}, $nightUtil->getNightOrDay());
-        my $dayUtil = 'org::allbinary::time::TestableTimeTypeUtil'->new(12);
-        'org::junit::jupiter::api::Assertions'->assertEquals($dayUtil->{DAY}, $dayUtil->getNightOrDay());
-}
-
-
-sub getHourOfDay_long_converts_epoch_to_local_hour {
-    my ($self) = @_;
-        my $util = 'org::allbinary::time::TimeTypeUtil'->new();
-        # Otherwise - statement - ForEachStmt
-
-}
-
-
-sub isNight_long_expected_ranges {
-    my ($self) = @_;
-        my $util = 'org::allbinary::time::TimeTypeUtil'->new();
-        # Otherwise - statement - ForEachStmt
-
-        # Otherwise - statement - ForEachStmt
-
-}
-
-
-sub getNightOrDay_long_consistency {
-    my ($self) = @_;
-        my $util = 'org::allbinary::time::TimeTypeUtil'->new();
-        my $nightMillis = 'org::allbinary::time::TimeTypeTest'->millisForHourLocal(0);
-        my $dayMillis = 'org::allbinary::time::TimeTypeTest'->millisForHourLocal(12);
-        'org::junit::jupiter::api::Assertions'->assertEquals($util->{NIGHT}, $util->getNightOrDay($nightMillis));
-        'org::junit::jupiter::api::Assertions'->assertEquals($util->{DAY}, $util->getNightOrDay($dayMillis));
-}
-
-
-sub boundaries_day_for_long_based_api {
-    my ($self) = @_;
-        my $util = 'org::allbinary::time::TimeTypeUtil'->new();
-        # Otherwise - statement - ForEachStmt
-
-}
-
-
-sub constants_accessible_and_stable {
-    my ($self) = @_;
-        my $util = 'org::allbinary::time::TimeTypeUtil'->new();
-        'org::junit::jupiter::api::Assertions'->assertEquals("Night", $util->{NIGHT});
-        'org::junit::jupiter::api::Assertions'->assertEquals("Day", $util->{DAY});
-}
-
-
-sub getInstance_returns_same_singleton {
-    my ($self) = @_;
-        my $a = 'org::allbinary::time::TimeTypeUtil'->getInstance();
-        my $b = 'org::allbinary::time::TimeTypeUtil'->getInstance();
-        'org::junit::jupiter::api::Assertions'->assertSame($a, $b);
-}
-{
-    package org::allbinary::time::TestableTimeTypeUtil;
-    use strict;
-    use warnings;
-    use feature 'try';
-    no warnings 'experimental::try';
-    use parent -norequire,'org::allbinary::time::TimeTypeUtil';
+    constructor {} {
+        next
+    }
+    
     
 
-    sub _init_fields {
-        my ($self) = @_;
-        $self->{hour} = undef;
+    method isNight_returnsTrue_for_hours_less_than_6 {} {
+        {# Otherwise - statement - ForEachStmt}
     }
     
 
-    sub new {
-        my ($class, $hour) = @_;
-        my $self = $class->SUPER::new();
-        _init_fields($self);
-            $self->{hour} = $hour;
-        return $self;
+    method isNight_returnsTrue_for_hours_greater_than_18 {} {
+        {# Otherwise - statement - ForEachStmt}
     }
     
 
-    sub getHourOfDay {
-        my ($self) = @_;
-            return $self->{hour};
+    method isNight_returnsFalse_for_boundary_hours_6_and_18 {} {
+        {# Otherwise - statement - ForEachStmt}
     }
+    
+
+    method getNightOrDay_returns_expected_label {} {
+        set nightUtil [::TimeTypeTest_TestableTimeTypeUtil new 0]
+        ::Assertions::assertEquals [$nightUtil jget NIGHT] [$nightUtil getNightOrDay]
+        set dayUtil [::TimeTypeTest_TestableTimeTypeUtil new 12]
+        ::Assertions::assertEquals [$dayUtil jget DAY] [$dayUtil getNightOrDay]
     }
+    
 
+    method getHourOfDay_long_converts_epoch_to_local_hour {} {
+        set util [::TimeTypeUtil new]
+        {# Otherwise - statement - ForEachStmt}
+    }
+    
 
-use java::lang::Object ();
-use java::util::Calendar ();
-use org::junit::jupiter::api::Assertions ();
-use org::junit::jupiter::api::DisplayName ();
-use org::junit::jupiter::api::Test ();
-use org::allbinary::time::TimeTypeUtil ();
+    method isNight_long_expected_ranges {} {
+        set util [::TimeTypeUtil new]
+        {# Otherwise - statement - ForEachStmt}
+        {# Otherwise - statement - ForEachStmt}
+    }
+    
 
-1;
+    method getNightOrDay_long_consistency {} {
+        set util [::TimeTypeUtil new]
+        set nightMillis [::TimeTypeTest::millisForHourLocal 0]
+        set dayMillis [::TimeTypeTest::millisForHourLocal 12]
+        ::Assertions::assertEquals [$util jget NIGHT] [$util getNightOrDay $nightMillis]
+        ::Assertions::assertEquals [$util jget DAY] [$util getNightOrDay $dayMillis]
+    }
+    
+
+    method boundaries_day_for_long_based_api {} {
+        set util [::TimeTypeUtil new]
+        {# Otherwise - statement - ForEachStmt}
+    }
+    
+
+    method constants_accessible_and_stable {} {
+        set util [::TimeTypeUtil new]
+        ::Assertions::assertEquals "Night" [$util jget NIGHT]
+        ::Assertions::assertEquals "Day" [$util jget DAY]
+    }
+    
+
+    method getInstance_returns_same_singleton {} {
+        set a [::TimeTypeUtil::getInstance]
+        set b [::TimeTypeUtil::getInstance]
+        ::Assertions::assertSame $a $b
+    }
+}
+jregisterclass {org.allbinary.time.TimeTypeTest} ::TimeTypeTest
+
+namespace eval ::TimeTypeTest {
+    proc millisForHourLocal {hour} {
+        set cal [::Calendar::getInstance]
+        $cal set [::Calendar::staticGet_HOUR_OF_DAY] $hour
+        $cal set [::Calendar::staticGet_MINUTE] 0
+        $cal set [::Calendar::staticGet_SECOND] 0
+        $cal set [::Calendar::staticGet_MILLISECOND] 0
+        return [$cal getTimeInMillis]
+    }
+}
+
+if {[info object isa class ::TimeTypeTest_TestableTimeTypeUtil]} {
+    oo::define ::TimeTypeTest_TestableTimeTypeUtil superclass ::TimeTypeUtil
+} else {
+oo::class create ::TimeTypeTest_TestableTimeTypeUtil {
+    superclass ::TimeTypeUtil
+}
+}
+
+oo::define ::TimeTypeTest_TestableTimeTypeUtil {
+    method initDefaults_TimeTypeTest_TestableTimeTypeUtil {} {
+        my variable hour
+        set hour 0
+    }
+    method initFields_TimeTypeTest_TestableTimeTypeUtil {} {
+            
+        return
+    }
+        
+    constructor {hour} {
+        my initDefaults_TimeTypeTest_TestableTimeTypeUtil
+        next
+            my jset hour $hour
+        }
+        
+        method getHourOfDay {args} {
+        if {[llength $args] == 0} {
+            return [my jget hour]
+            return
+        }
+        return [next {*}$args]
+    }
+}
+jregisterclass {org.allbinary.time.TimeTypeTest_TestableTimeTypeUtil} ::TimeTypeTest_TestableTimeTypeUtil
+
+namespace eval ::TimeTypeTest_TestableTimeTypeUtil {
+}
+
 

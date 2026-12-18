@@ -30,9 +30,7 @@ oo::define ::J2MEGameInputMapping {
     }
     
     constructor {} {
-        my initDefaults_J2MEGameInputMapping
         next [[::GamePersistanceStrings::getInstance] jget SAVED_INPUT_CONFIGURATION_RECORD_ID]
-        my initFields_J2MEGameInputMapping
     }
     
     method init {args} {

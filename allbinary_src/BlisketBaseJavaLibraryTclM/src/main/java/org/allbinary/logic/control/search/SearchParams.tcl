@@ -11,210 +11,190 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.control.search
 
-package org::allbinary::logic::control::search::SearchParams;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{columnsAndSearchValues} = undef;
-    $self->{order} = undef;
-    $self->{sortBy} = undef;
-    $self->{listLength} = undef;
-    $self->{startPage} = undef;
-    $self->{endPage} = undef;
+if {[info object isa class ::SearchParams]} {
+    oo::define ::SearchParams superclass ::JObject
+} else {
+oo::class create ::SearchParams {
+    superclass ::JObject
+}
 }
 
-
-sub new {
-    my ($class, $request) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{columnsAndSearchValues} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $self->setLength($request->getParameter($org::allbinary::logic::control::search::SearchData::LENGTH));
-        $self->setOrder($request->getParameter($org::allbinary::logic::control::search::SearchData::ORDER));
-        my $page = $request->getParameter($org::allbinary::logic::control::search::SearchData::PAGE);
-        $self->setStartPage($page);
-        $self->setEndPage($page);
-        $self->setSortBy($request->getParameter($org::allbinary::logic::control::search::SearchData::SORTBY));
-        my $index = 0;
-        my $columnName = $request->getParameter($org::allbinary::logic::control::search::SearchData::COLUMNNAME . "[0]");
-        my $columnValue = $request->getParameter($org::allbinary::logic::control::search::SearchData::COLUMNVALUE . "[0]");
-        while (defined($columnName)) {
-            $self->add($columnName, $columnValue);
-            $index++;
-            $columnName = $request->getParameter($org::allbinary::logic::control::search::SearchData::COLUMNNAME . "[" . $index . "]");
-            $columnValue = $request->getParameter($org::allbinary::logic::control::search::SearchData::COLUMNVALUE . "[" . $index . "]");
+oo::define ::SearchParams {
+    method initDefaults_SearchParams {} {
+        my variable columnsAndSearchValues order sortBy listLength startPage endPage
+        set columnsAndSearchValues {}
+        set order {}
+        set sortBy {}
+        set listLength {}
+        set startPage {}
+        set endPage {}
+    }
+    method initFields_SearchParams {} {
+        
+        
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {request} {
+        my initDefaults_SearchParams
+        next
+        my jset columnsAndSearchValues [[::StdUtil::getInstance] createHashMap]
+        my setLength [$request getParameter [::SearchData::staticGet_LENGTH]]
+        my setOrder [$request getParameter [::SearchData::staticGet_ORDER]]
+        set page [$request getParameter [::SearchData::staticGet_PAGE]]
+        my setStartPage $page
+        my setEndPage $page
+        my setSortBy [$request getParameter [::SearchData::staticGet_SORTBY]]
+        set index 0
+        set columnName [$request getParameter [string cat [::SearchData::staticGet_COLUMNNAME] "\[0\]"]]
+        set columnValue [$request getParameter [string cat [::SearchData::staticGet_COLUMNVALUE] "\[0\]"]]
+        while {[expr {$columnName ne {}}]} {
+            my add $columnName $columnValue
+            jpostincr index 1
+            set columnName [$request getParameter [string cat [string cat [string cat [::SearchData::staticGet_COLUMNNAME] "\["] [jstr $index]] "\]"]]
+            set columnValue [$request getParameter [string cat [string cat [string cat [::SearchData::staticGet_COLUMNVALUE] "\["] [jstr $index]] "\]"]]
         }
-    return $self;
-}
+    }
+    
 
+    method add {column value} {
+        [my jget columnsAndSearchValues] put $column $value
+    }
+    
 
-sub add {
-    my ($self, $column, $value) = @_;
-        $self->{columnsAndSearchValues}->put($column, $value);
-}
+    method setOrder {value} {
+        my jset order $value
+    }
+    
 
+    method setSortBy {value} {
+        my jset sortBy $value
+    }
+    
 
-sub setOrder {
-    my ($self, $value) = @_;
-        $self->{order} = $value;
-}
+    method setLength {value} {
+        my jset listLength $value
+    }
+    
 
+    method setStartPage {value} {
+        my jset startPage $value
+    }
+    
 
-sub setSortBy {
-    my ($self, $value) = @_;
-        $self->{sortBy} = $value;
-}
+    method setEndPage {value} {
+        my jset endPage $value
+    }
+    
 
+    method get {} {
+        return [my jget columnsAndSearchValues]
+    }
+    
 
-sub setLength {
-    my ($self, $value) = @_;
-        $self->{listLength} = $value;
-}
+    method getOrder {} {
+        return [my jget order]
+    }
+    
 
+    method getSortBy {} {
+        return [my jget sortBy]
+    }
+    
 
-sub setStartPage {
-    my ($self, $value) = @_;
-        $self->{startPage} = $value;
-}
+    method getLength {} {
+        return [my jget listLength]
+    }
+    
 
-
-sub setEndPage {
-    my ($self, $value) = @_;
-        $self->{endPage} = $value;
-}
-
-
-sub get {
-    my ($self) = @_;
-        return $self->{columnsAndSearchValues};
-}
-
-
-sub getOrder {
-    my ($self) = @_;
-        return $self->{order};
-}
-
-
-sub getSortBy {
-    my ($self) = @_;
-        return $self->{sortBy};
-}
-
-
-sub getLength {
-    my ($self) = @_;
-        return $self->{listLength};
-}
-
-
-sub getLengthInt {
-    my ($self) = @_;
-        if (defined($self->{listLength})) {
-            return $self->{listLength};
+    method getLengthInt {} {
+        my variable listLength
+        if {[expr {$listLength ne {}}]} {
+            return $listLength
         } else {
-            return 0;
+            return 0
         }
-}
+    }
+    
 
+    method getStartPage {} {
+        return [my jget startPage]
+    }
+    
 
-sub getStartPage {
-    my ($self) = @_;
-        return $self->{startPage};
-}
+    method getEndPage {} {
+        return [my jget endPage]
+    }
+    
 
-
-sub getEndPage {
-    my ($self) = @_;
-        return $self->{endPage};
-}
-
-
-sub getStartPageInt {
-    my ($self) = @_;
-        if (defined($self->{startPage})) {
-            return $self->{startPage};
+    method getStartPageInt {} {
+        my variable startPage
+        if {[expr {$startPage ne {}}]} {
+            return $startPage
         } else {
-            return 0;
+            return 0
         }
-}
+    }
+    
 
-
-sub getEndPageInt {
-    my ($self) = @_;
-        if (defined($self->{endPage})) {
-            return $self->{endPage};
+    method getEndPageInt {} {
+        my variable endPage
+        if {[expr {$endPage ne {}}]} {
+            return $endPage
         } else {
-            return 0;
+            return 0
         }
-}
+    }
+    
 
+    method getParamsNode {document} {
+        set paramsNode [::ModDomHelper::createNameValueNodes $document [::SearchData::staticGet_PARAMS] [::SearchData::staticGet_PARAMS]]
+        $paramsNode appendChild [my getFieldsNode $document]
+        $paramsNode appendChild [my getOrderNode $document]
+        $paramsNode appendChild [my getSortByNode $document]
+        $paramsNode appendChild [my getLengthNode $document]
+        return $paramsNode
+    }
+    
 
-# throws Exception
-sub getParamsNode {
-    my ($self, $document) = @_;
-        my $paramsNode = 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $org::allbinary::logic::control::search::SearchData::PARAMS, $org::allbinary::logic::control::search::SearchData::PARAMS);
-        $paramsNode->appendChild($self->getFieldsNode($document));
-        $paramsNode->appendChild($self->getOrderNode($document));
-        $paramsNode->appendChild($self->getSortByNode($document));
-        $paramsNode->appendChild($self->getLengthNode($document));
-        return $paramsNode;
-}
-
-
-# throws Exception
-sub getFieldsNode {
-    my ($self, $document) = @_;
-        my $fieldsNode = 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $org::allbinary::logic::control::search::SearchData::FIELDS, $self->{columnsAndSearchValues}->size()->toString());
-        my $set = $self->{columnsAndSearchValues}->keySet();
-        my $searchValueArray = $set->toArray();
-        my $size = scalar(@{$searchValueArray});
-        for (my $index = 0; $index < $size; $index++) {
-            my $key = $searchValueArray->[$index];
-            my $searchValue = $self->{columnsAndSearchValues}->get($key);
-            $fieldsNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $org::allbinary::logic::control::search::SearchData::FIELD, $key, 'org::allbinary::data::tree::dom::ToDomHelper'->convertNull($searchValue)));
+    method getFieldsNode {document} {
+        my variable columnsAndSearchValues
+        set fieldsNode [::ModDomHelper::createNameValueNodes $document [::SearchData::staticGet_FIELDS] [jstr [$columnsAndSearchValues size]]]
+        set set [$columnsAndSearchValues keySet]
+        set searchValueArray [$set toArray]
+        set size [$searchValueArray length]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set key [$searchValueArray get $index]
+            set searchValue [$columnsAndSearchValues get $key]
+            $fieldsNode appendChild [::ModDomHelper::createNameValueNodes $document [::SearchData::staticGet_FIELD] $key [::ToDomHelper::convertNull $searchValue]]
         }
-        return $fieldsNode;
+        return $fieldsNode
+    }
+    
+
+    method getOrderNode {document} {
+        return [::ModDomHelper::createNameValueNodes $document [::SearchData::staticGet_ORDER] [::ToDomHelper::convertNull [my getOrder]]]
+    }
+    
+
+    method getSortByNode {document} {
+        return [::ModDomHelper::createNameValueNodes $document [::SearchData::staticGet_SORTBY] [::ToDomHelper::convertNull [my getSortBy]]]
+    }
+    
+
+    method getLengthNode {document} {
+        return [::ModDomHelper::createNameValueNodes $document [::SearchData::staticGet_LENGTH] [::ToDomHelper::convertNull [my getLength]]]
+    }
+}
+jregisterclass {org.allbinary.logic.control.search.SearchParams} ::SearchParams
+
+namespace eval ::SearchParams {
 }
 
-
-# throws Exception
-sub getOrderNode {
-    my ($self, $document) = @_;
-        return 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $org::allbinary::logic::control::search::SearchData::ORDER, 'org::allbinary::data::tree::dom::ToDomHelper'->convertNull($self->getOrder()));
-}
-
-
-# throws Exception
-sub getSortByNode {
-    my ($self, $document) = @_;
-        return 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $org::allbinary::logic::control::search::SearchData::SORTBY, 'org::allbinary::data::tree::dom::ToDomHelper'->convertNull($self->getSortBy()));
-}
-
-
-# throws Exception
-sub getLengthNode {
-    my ($self, $document) = @_;
-        return 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $org::allbinary::logic::control::search::SearchData::LENGTH, 'org::allbinary::data::tree::dom::ToDomHelper'->convertNull($self->getLength()));
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-# use java::util::Set ();
-# use javax::servlet::http::HttpServletRequest ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::data::tree::dom::ToDomHelper ();
-use org::allbinary::logic::StdUtil ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::logic::control::search::SearchData ();
-
-1;
 

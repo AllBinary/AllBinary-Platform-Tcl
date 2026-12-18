@@ -30,9 +30,7 @@ oo::define ::ImageCreationUtil {
     
     
     constructor {} {
-        my initDefaults_ImageCreationUtil
         next
-        my initFields_ImageCreationUtil
     }
     
 

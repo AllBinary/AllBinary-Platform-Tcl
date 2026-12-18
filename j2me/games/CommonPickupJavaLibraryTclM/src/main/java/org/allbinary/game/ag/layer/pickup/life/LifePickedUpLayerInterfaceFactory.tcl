@@ -24,7 +24,8 @@ oo::class create ::LifePickedUpLayerInterfaceFactory {
 
 oo::define ::LifePickedUpLayerInterfaceFactory {
     method initDefaults_LifePickedUpLayerInterfaceFactory {} {
-        my jset pool {}
+        my variable pool
+        set pool {}
     }
     method initFields_LifePickedUpLayerInterfaceFactory {} {
         my jset pool [::LifeLayerCircularStaticPool new [::LifeLayerFactory new] 1]

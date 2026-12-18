@@ -30,9 +30,7 @@ oo::define ::HealthBarTwodAnimation {
     }
     
     constructor {layerInterface location} {
-        my initDefaults_HealthBarTwodAnimation
         next $layerInterface $location
-        my initFields_HealthBarTwodAnimation
     }
     
 

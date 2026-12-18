@@ -11,24 +11,47 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.globals
 
-package org::allbinary::globals::MESSAGES;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $CONTACTADMIN = "Please contact the administrator.";
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::MESSAGES]} {
+    oo::define ::MESSAGES superclass ::JObject
+} else {
+oo::class create ::MESSAGES {
+    superclass ::JObject
+}
 }
 
-use java::lang::Object ();
+oo::define ::MESSAGES {
+    method initDefaults_MESSAGES {} {
+    }
+    method initFields_MESSAGES {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+}
+jregisterclass {org.allbinary.globals.MESSAGES} ::MESSAGES
 
-1;
+namespace eval ::MESSAGES {
+    variable CONTACTADMINValue {}
+    variable CONTACTADMINSet 0
+    proc staticGet_CONTACTADMIN {} {
+        variable CONTACTADMINValue
+        variable CONTACTADMINSet
+        if {!$CONTACTADMINSet} {
+            set CONTACTADMINSet 1
+            set CONTACTADMINValue "Please contact the administrator."
+        }
+        return $CONTACTADMINValue
+    }
+    proc staticSet_CONTACTADMIN {value} {
+        variable CONTACTADMINValue
+        variable CONTACTADMINSet
+        set CONTACTADMINSet 1
+        set CONTACTADMINValue $value
+    }
+}
+
 

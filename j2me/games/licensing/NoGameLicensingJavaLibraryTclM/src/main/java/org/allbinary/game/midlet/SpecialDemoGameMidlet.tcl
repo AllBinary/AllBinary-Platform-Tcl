@@ -30,9 +30,7 @@ oo::define ::SpecialDemoGameMidlet {
     }
     
     constructor {clientInformationFactory licenseLoadingType demoSetupFactory licenseCheckRunnableFactory} {
-        my initDefaults_SpecialDemoGameMidlet
         next $clientInformationFactory
-        my initFields_SpecialDemoGameMidlet
     }
     
 

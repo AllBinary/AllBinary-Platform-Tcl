@@ -31,9 +31,7 @@ oo::define ::PrimaryThreadPool {
     
     
     constructor {poolName numThreads priority} {
-        my initDefaults_PrimaryThreadPool
         next $poolName $numThreads $priority
-        my initFields_PrimaryThreadPool
     }
     
 

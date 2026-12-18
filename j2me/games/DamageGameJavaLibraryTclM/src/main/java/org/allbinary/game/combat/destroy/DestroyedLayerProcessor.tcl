@@ -30,9 +30,7 @@ oo::define ::DestroyedLayerProcessor {
     }
     
     constructor {} {
-        my initDefaults_DestroyedLayerProcessor
         next
-        my initFields_DestroyedLayerProcessor
     }
     
     

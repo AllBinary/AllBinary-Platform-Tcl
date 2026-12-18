@@ -11,136 +11,123 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.generic
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AbstractInputAutomationWorker}
 
-package org::allbinary::input::automation::module::generic::GenericInputAutomationWorker;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::input::automation::module::AbstractInputAutomationWorker';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{PROCESS_DATA_WORKER_RESULTS} = "processDataWorkerResults";
-    $self->{lastFrame} = -1;
-    $self->{frame} = undef;
-    $self->{genericProfile} = undef;
+if {[info object isa class ::GenericInputAutomationWorker]} {
+    oo::define ::GenericInputAutomationWorker superclass ::AbstractInputAutomationWorker
+} else {
+oo::class create ::GenericInputAutomationWorker {
+    superclass ::AbstractInputAutomationWorker
+}
 }
 
-
-sub new {
-    my ($class, $inputAutomationActionInterface, $genericProfile, $motionRectangleConstraintsInterface, $imageComparatorConstraintsInterface) = @_;
-    my $self = $class->SUPER::new($inputAutomationActionInterface);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{CONSTRUCTOR});
-        $self->setCaptureWorker('org::allbinary::input::automation::module::generic::GenericProfileCaptureWorkerFactory'->getInstance($genericProfile));
-        $self->setInputAutomationActionInterface($inputAutomationActionInterface);
-        $self->setImageComparisonWorker('org::allbinary::media::image::comparison::ImageComparisonWorker'->new($imageComparatorConstraintsInterface));
-        $self->setMotionRectanglesWorker('org::allbinary::media::image::comparison::motion::MotionRectanglesWorker'->new($motionRectangleConstraintsInterface));
-        $self->setGenericProfile($genericProfile);
-        my $vector = $self->getGenericProfile()->getGenericProfileDataWorkerTypeVector();
-        my $size = $vector->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $genericProfileDataWorkerType = $vector->get($index);
-            $self->{logUtil}->putF("Adding Listener: " . $genericProfileDataWorkerType, $self, $self->{commonStrings}->{CONSTRUCTOR});
-            if ($genericProfileDataWorkerType == $org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType::COMPARISON) {
-                $self->getCaptureWorker()->addListenerInterface($self->getImageComparisonWorker());
-            } elsif ($genericProfileDataWorkerType == $org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType::MOTION) {
-                $self->getImageComparisonWorker()->addListenerInterface($self->getMotionRectanglesWorker());
+oo::define ::GenericInputAutomationWorker {
+    method initDefaults_GenericInputAutomationWorker {} {
+        my variable logUtil PROCESS_DATA_WORKER_RESULTS lastFrame frame genericProfile
+        set logUtil {}
+        set PROCESS_DATA_WORKER_RESULTS {}
+        set lastFrame {}
+        set frame {}
+        set genericProfile {}
+    }
+    method initFields_GenericInputAutomationWorker {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset PROCESS_DATA_WORKER_RESULTS "processDataWorkerResults"
+        my jset lastFrame [expr {-1}]
+        
+        
+        return
+    }
+    
+    constructor {inputAutomationActionInterface genericProfile motionRectangleConstraintsInterface imageComparatorConstraintsInterface} {
+        my initDefaults_GenericInputAutomationWorker
+        next $inputAutomationActionInterface
+        my initFields_GenericInputAutomationWorker
+        [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget CONSTRUCTOR]
+        my setCaptureWorker [::GenericProfileCaptureWorkerFactory::getInstance $genericProfile]
+        my setInputAutomationActionInterface $inputAutomationActionInterface
+        my setImageComparisonWorker [::ImageComparisonWorker new $imageComparatorConstraintsInterface]
+        my setMotionRectanglesWorker [::MotionRectanglesWorker new $motionRectangleConstraintsInterface]
+        my setGenericProfile $genericProfile
+        set vector [[my getGenericProfile] getGenericProfileDataWorkerTypeVector]
+        set size [$vector size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set genericProfileDataWorkerType [$vector get $index]
+            [my jget logUtil] putF [string cat "Adding Listener: " [jstr $genericProfileDataWorkerType]] [self] [[my jget commonStrings] jget CONSTRUCTOR]
+            if {[expr {$genericProfileDataWorkerType eq [::GenericProfileDataWorkerType::staticGet_COMPARISON]}]} {
+                [my getCaptureWorker] addListenerInterface [my getImageComparisonWorker]
+            } elseif {[expr {$genericProfileDataWorkerType eq [::GenericProfileDataWorkerType::staticGet_MOTION]}]} {
+                [my getImageComparisonWorker] addListenerInterface [my getMotionRectanglesWorker]
             }
         }
-    return $self;
-}
+    }
+    
 
-
-# throws Exception
-sub processDataWorkerResults {
-    my ($self) = @_;
-        $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{PROCESS_DATA_WORKER_RESULTS});
-        $self->waitForDataWorkers();
-        my $cacheInterface = 'org::allbinary::input::media::image::capture::CapturedBufferedImagesCacheSingleton'->getInstance();
-        my $keyArray = $cacheInterface->keySet()->toArray();
-        if (scalar(@{$keyArray}) > 0) {
-            $self->{logUtil}->putF("Image Available", $self, $self->{PROCESS_DATA_WORKER_RESULTS});
-            $self->setFrame($keyArray->[scalar(@{$keyArray}) - 1]);
-            if ($self->getFrame() > $self->{lastFrame}) {
-                $self->{logUtil}->putF("Processing new frame: " . $self->getFrame(), $self, $self->{PROCESS_DATA_WORKER_RESULTS});
-                my $hashMap = $self->getGenericProfile()->getGenericProfileActions()->getHashMap();
-                my $set = $hashMap->keySet();
-                $self->{logUtil}->putF("Processing " . $set->size() . "Actions", $self, $self->{PROCESS_DATA_WORKER_RESULTS});
-                my $actionNameArray = $set->toArray();
-                my $size = scalar(@{$actionNameArray});
-                for (my $index = 0; $index < $size; $index++) {
-                    my $actionNameString = $actionNameArray->[$index];
-                    $self->{logUtil}->putF("Processing Action: " . $actionNameString, $self, $self->{PROCESS_DATA_WORKER_RESULTS});
-                    my $genericProfileAction = $hashMap->get($actionNameString);
-                    my $genericProfileActionScript = $genericProfileAction->getGenericProfileActionScript();
-                    my $vector = $genericProfileActionScript->getProfileActionConditionInterfaceVector();
-                    'org::allbinary::input::automation::module::generic::CaptureWorkerUtil'->processProfileActionConditions($vector, $self->getFrame());
+    method processDataWorkerResults {} {
+        my variable logUtil PROCESS_DATA_WORKER_RESULTS lastFrame
+        $logUtil putF [[my jget commonStrings] jget START] [self] $PROCESS_DATA_WORKER_RESULTS
+        my waitForDataWorkers
+        set cacheInterface [::CapturedBufferedImagesCacheSingleton::getInstance]
+        set keyArray [[$cacheInterface keySet] toArray]
+        if {[expr {[$keyArray length] > 0}]} {
+            $logUtil putF "Image Available" [self] $PROCESS_DATA_WORKER_RESULTS
+            my setFrame [$keyArray get [jint [expr {[$keyArray length] - 1}]]]
+            if {[expr {[my getFrame] > $lastFrame}]} {
+                $logUtil putF [string cat "Processing new frame: " [jstr [my getFrame]]] [self] $PROCESS_DATA_WORKER_RESULTS
+                set hashMap [[[my getGenericProfile] getGenericProfileActions] getHashMap]
+                set set [$hashMap keySet]
+                $logUtil putF [string cat [string cat "Processing " [jstr [$set size]]] "Actions"] [self] $PROCESS_DATA_WORKER_RESULTS
+                set actionNameArray [$set toArray]
+                set size [$actionNameArray length]
+                for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                    set actionNameString [$actionNameArray get $index]
+                    $logUtil putF [string cat "Processing Action: " $actionNameString] [self] $PROCESS_DATA_WORKER_RESULTS
+                    set genericProfileAction [$hashMap get $actionNameString]
+                    set genericProfileActionScript [$genericProfileAction getGenericProfileActionScript]
+                    set vector [$genericProfileActionScript getProfileActionConditionInterfaceVector]
+                    ::CaptureWorkerUtil::processProfileActionConditions $vector [my getFrame]
                 }
-                $self->{lastFrame} = $self->getFrame();
+                my jset lastFrame [my getFrame]
             }
         } else {
-            $self->{logUtil}->putF("Image Not Available", $self, $self->{PROCESS_DATA_WORKER_RESULTS});
+            $logUtil putF "Image Not Available" [self] $PROCESS_DATA_WORKER_RESULTS
         }
+    }
+    
+    method process {args} {
+        if {[llength $args] == 0} {
+        [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget PROCESS]
+        my startDataWorkers
+        my processDataWorkerResults
+            return
+        }
+        return [next {*}$args]
+    }
+    
+
+    method getGenericProfile {} {
+        return [my jget genericProfile]
+    }
+    
+
+    method setGenericProfile {genericProfile} {
+        my jset genericProfile $genericProfile
+    }
+    
+
+    method getFrame {} {
+        return [my jget frame]
+    }
+    
+
+    method setFrame {frame} {
+        my jset frame $frame
+    }
+}
+jregisterclass {org.allbinary.input.automation.module.generic.GenericInputAutomationWorker} ::GenericInputAutomationWorker
+
+namespace eval ::GenericInputAutomationWorker {
 }
 
-
-# throws Exception
-sub process {
-    my ($self) = @_;
-        $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{PROCESS});
-        $self->startDataWorkers();
-        $self->processDataWorkerResults();
-}
-
-
-sub getGenericProfile {
-    my ($self) = @_;
-        return $self->{genericProfile};
-}
-
-
-sub setGenericProfile {
-    my ($self, $genericProfile) = @_;
-        $self->{genericProfile} = $genericProfile;
-}
-
-
-sub getFrame {
-    my ($self) = @_;
-        return $self->{frame};
-}
-
-
-sub setFrame {
-    my ($self, $frame) = @_;
-        $self->{frame} = $frame;
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-# use java::util::Set ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::input::automation::module::AbstractInputAutomationWorker ();
-use org::allbinary::input::automation::module::InputAutomationActionInterface ();
-use org::allbinary::input::automation::module::generic::configuration::profile::GenericProfile ();
-use org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType ();
-use org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileAction ();
-use org::allbinary::input::automation::module::generic::configuration::profile::actions::script::GenericProfileActionScript ();
-use org::allbinary::input::media::image::capture::CapturedBufferedImagesCacheSingleton ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::util::cache::J2SECacheInterface ();
-use org::allbinary::media::image::comparison::ImageComparatorConstraintsInterface ();
-use org::allbinary::media::image::comparison::ImageComparisonWorker ();
-use org::allbinary::media::image::comparison::motion::MotionRectangleConstraintsInterface ();
-use org::allbinary::media::image::comparison::motion::MotionRectanglesWorker ();
-use org::allbinary::input::automation::module::generic::GenericProfileCaptureWorkerFactory ();
-use org::allbinary::input::automation::module::generic::CaptureWorkerUtil ();
-
-1;
 

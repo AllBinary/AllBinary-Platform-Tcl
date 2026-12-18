@@ -23,9 +23,10 @@ oo::class create ::LazyImageRotationAnimationFactory {
 
 oo::define ::LazyImageRotationAnimationFactory {
     method initDefaults_LazyImageRotationAnimationFactory {} {
-        my jset layoutIndex 0
-        my jset animationInterfaceFactoryInterface {}
-        my jset scaleProperties {}
+        my variable layoutIndex animationInterfaceFactoryInterface scaleProperties
+        set layoutIndex 0
+        set animationInterfaceFactoryInterface {}
+        set scaleProperties {}
     }
     method initFields_LazyImageRotationAnimationFactory {} {
         
@@ -48,11 +49,12 @@ oo::define ::LazyImageRotationAnimationFactory {
     
 
     method getInstance {instanceId} {
-        if {[[[my jget animationInterfaceFactoryInterface] getImage] isReady]} {
-            [my jget animationInterfaceFactoryInterface] setInitialScale [my jget scaleProperties]
-            return [[my jget animationInterfaceFactoryInterface] getInstance $instanceId]
+        my variable animationInterfaceFactoryInterface scaleProperties
+        if {[[$animationInterfaceFactoryInterface getImage] isReady]} {
+            $animationInterfaceFactoryInterface setInitialScale $scaleProperties
+            return [$animationInterfaceFactoryInterface getInstance $instanceId]
         } else {
-            return [::LazyImageRotationAnimation new [my jget layoutIndex] $instanceId [my jget scaleProperties] [my jget animationInterfaceFactoryInterface] [[[my jget animationInterfaceFactoryInterface] jget animationBehaviorFactory] getOrCreateInstance]]
+            return [::LazyImageRotationAnimation new [my jget layoutIndex] $instanceId $scaleProperties $animationInterfaceFactoryInterface [[$animationInterfaceFactoryInterface jget animationBehaviorFactory] getOrCreateInstance]]
         }
     }
     

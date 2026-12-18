@@ -30,9 +30,7 @@ oo::define ::CollidableInterfaceLayerManager {
     }
     
     constructor {} {
-        my initDefaults_CollidableInterfaceLayerManager
         next [::LayerManagerNoDebug::getInstance]
-        my initFields_CollidableInterfaceLayerManager
     }
 }
 jregisterclass {org.allbinary.game.collision.layer.CollidableInterfaceLayerManager} ::CollidableInterfaceLayerManager

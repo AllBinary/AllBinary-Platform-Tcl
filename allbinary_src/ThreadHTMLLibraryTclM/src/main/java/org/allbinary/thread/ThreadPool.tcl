@@ -11,195 +11,207 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.thread
 
-package org::allbinary::thread::ThreadPool;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $NORMAL_PRIORITY = 5;
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{NULL_RUNNABLE} = 'org::allbinary::thread::NullRunnable'->getInstance();
-    $self->{threadPoolStrings} = 'org::allbinary::thread::ThreadPoolStrings'->getInstance();
-    $self->{threadObjectUtil} = 'org::allbinary::thread::ThreadObjectUtil'->getInstance();
-    $self->{isAlive} = 0;
-    $self->{taskQueue} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{numThreads} = 0;
-    $self->{runningTask} = 0;
-    $self->{currentPriorityRunnable} = $self->{threadObjectUtil}->{NULL_PRIORITY_RUNNABLE};
+if {[info object isa class ::ThreadPool]} {
+    oo::define ::ThreadPool superclass ::JObject
+} else {
+oo::class create ::ThreadPool {
+    superclass ::JObject
+}
 }
 
+oo::define ::ThreadPool {
+    method initDefaults_ThreadPool {} {
+        my variable logUtil commonStrings NULL_RUNNABLE threadPoolStrings threadObjectUtil isAlive taskQueue numThreads runningTask currentPriorityRunnable
+        set logUtil {}
+        set commonStrings {}
+        set NULL_RUNNABLE {}
+        set threadPoolStrings {}
+        set threadObjectUtil {}
+        set isAlive false
+        set taskQueue {}
+        set numThreads 0
+        set runningTask false
+        set currentPriorityRunnable {}
+    }
+    method initFields_ThreadPool {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset NULL_RUNNABLE [::NullRunnable::getInstance]
+        my jset threadPoolStrings [::ThreadPoolStrings::getInstance]
+        my jset threadObjectUtil [::ThreadObjectUtil::getInstance]
+        
+        my jset taskQueue [::BasicArrayListD new]
+        
+        
+        my jset currentPriorityRunnable [[my jget threadObjectUtil] jget NULL_PRIORITY_RUNNABLE]
+        return
+    }
+    
+    constructor {poolName numThreads priority} {
+        my initDefaults_ThreadPool
+        next
+        my initFields_ThreadPool
+    }
+    
 
-sub new {
-    my ($class, $poolName, $numThreads, $priority) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-# throws Exception
-sub runAPriorityTask {
-    my ($self) = @_;
-        if (!$self->{currentPriorityRunnable}->isDone()) {
-            $self->{currentPriorityRunnable}->run();
+    method runAPriorityTask {} {
+        my variable currentPriorityRunnable
+        if {[expr {![$currentPriorityRunnable isDone]}]} {
+            $currentPriorityRunnable run
         } else {
-            my $runnable = $self->getTask();
-            if ($runnable == $self->{NULL_RUNNABLE}) {
-                return;
+            set runnable [my getTask]
+            if {[expr {$runnable eq [my jget NULL_RUNNABLE]}]} {
+                return
             }
-            $self->{currentPriorityRunnable} = $runnable;
-            if (!($self->{currentPriorityRunnable} == $self->{threadObjectUtil}->{NULL_PRIORITY_RUNNABLE})) {
-                $self->{currentPriorityRunnable}->reset();
-                $self->{currentPriorityRunnable}->run();
+            my jset currentPriorityRunnable $runnable
+            if {[expr {![expr {$currentPriorityRunnable eq [[my jget threadObjectUtil] jget NULL_PRIORITY_RUNNABLE]}]}]} {
+                $currentPriorityRunnable reset
+                $currentPriorityRunnable run
             }
         }
-}
+    }
+    
 
-
-# throws Exception
-sub runATask {
-    my ($self) = @_;
-        my $runnable = $self->getTask();
-        if (defined($runnable)) {
-            $runnable->run();
+    method runATask {} {
+        set runnable [my getTask]
+        if {[expr {$runnable ne {}}]} {
+            $runnable run
         }
-}
+    }
+    
 
-
-sub init {
-    my ($self) = @_;
-        if (!$self->{isAlive}) {
-            $self->{isAlive} = 1;
-            $self->{taskQueue} = 'org::allbinary::util::BasicArrayListD'->new();
+    method init {} {
+        my variable isAlive
+        if {[expr {!$isAlive}]} {
+            my jset isAlive true
+            my jset taskQueue [::BasicArrayListD new]
         }
-}
+    }
+    
 
-
-sub runTaskWithPriority {
-    my ($self, $task) = @_;
-        if (!$self->{isAlive}) {
-            $self->init();
+    method runTaskWithPriority {task} {
+        my variable threadObjectUtil taskQueue
+        if {[expr {![my jget isAlive]}]} {
+            my init
         }
-        if (defined($task)) {
-            my $size = $self->{taskQueue}->size();
-            my $runnable = undef;
-            my $lowerPriorityRunnable = $self->{threadObjectUtil}->{NULL_PRIORITY_RUNNABLE};
-            for (my $index = 0; $index < $size; $index++) {
-                $runnable = $self->{taskQueue}->get($index);
-                if ($runnable->getPriority() > $task->getPriority()) {
-                    $lowerPriorityRunnable = $runnable;
-                    last;
+        if {[expr {$task ne {}}]} {
+            set size [$taskQueue size]
+            set runnable {}
+            set lowerPriorityRunnable [$threadObjectUtil jget NULL_PRIORITY_RUNNABLE]
+            for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                set runnable [$taskQueue get $index]
+                if {[expr {[$runnable getPriority] > [$task getPriority]}]} {
+                    set lowerPriorityRunnable $runnable
+                    break
                 }
             }
-            if ($lowerPriorityRunnable == $self->{threadObjectUtil}->{NULL_PRIORITY_RUNNABLE}) {
-                $self->{taskQueue}->add($task);
+            if {[expr {$lowerPriorityRunnable eq [$threadObjectUtil jget NULL_PRIORITY_RUNNABLE]}]} {
+                $taskQueue add $task
             } else {
-                my $index = $self->{taskQueue}->indexOf($lowerPriorityRunnable);
-                $self->{taskQueue}->addAt($index, $task);
+                set index [$taskQueue indexOf $lowerPriorityRunnable]
+                $taskQueue addAt $index $task
             }
         }
-}
+    }
+    
 
-
-sub runTask {
-    my ($self, $task) = @_;
-        if (!$self->{isAlive}) {
-            $self->init();
+    method runTask {task} {
+        if {[expr {![my jget isAlive]}]} {
+            my init
         }
-        if (defined($task)) {
-            $self->{taskQueue}->add($task);
+        if {[expr {$task ne {}}]} {
+            [my jget taskQueue] add $task
         }
-}
+    }
+    
 
-
-# throws InterruptedException
-sub getTask {
-    my ($self) = @_;
-        if ($self->{taskQueue}->isEmpty()) {
-            return $self->{NULL_RUNNABLE};
+    method getTask {} {
+        my variable taskQueue
+        if {[$taskQueue isEmpty]} {
+            return [my jget NULL_RUNNABLE]
         }
-        return $self->{taskQueue}->removeAt(0);
-}
+        return [$taskQueue removeAt 0]
+    }
+    
 
+    method clear {} {
+        [my jget taskQueue] clear
+    }
+    
 
-sub clear {
-    my ($self) = @_;
-        $self->{taskQueue}->clear();
-}
-
-
-sub close {
-    my ($self) = @_;
-        if ($self->{isAlive}) {
-            $self->{isAlive} = 0;
-            $self->{taskQueue}->clear();
-            $self->{currentPriorityRunnable} = $self->{threadObjectUtil}->{NULL_PRIORITY_RUNNABLE};
+    method close {} {
+        my variable isAlive
+        if {$isAlive} {
+            my jset isAlive false
+            [my jget taskQueue] clear
+            my jset currentPriorityRunnable [[my jget threadObjectUtil] jget NULL_PRIORITY_RUNNABLE]
         }
-}
+    }
+    
 
+    method join {} {
+        my jset isAlive false
+        [my jget taskQueue] clear
+        my jset currentPriorityRunnable [[my jget threadObjectUtil] jget NULL_PRIORITY_RUNNABLE]
+    }
+    
 
-sub join {
-    my ($self) = @_;
-        $self->{isAlive} = 0;
-        $self->{taskQueue}->clear();
-        $self->{currentPriorityRunnable} = $self->{threadObjectUtil}->{NULL_PRIORITY_RUNNABLE};
-}
-
-
-sub isBusy {
-    my ($self) = @_;
-        if (!$self->{isAlive}) {
-            return 0;
+    method isBusy {} {
+        if {[expr {![my jget isAlive]}]} {
+            return false
         }
-        if ($self->{taskQueue}->size() > 0) {
-            return 1;
+        if {[expr {[[my jget taskQueue] size] > 0}]} {
+            return true
         }
-        if ($self->{runningTask}) {
-            return 1;
+        if {[my jget runningTask]} {
+            return true
         }
-        return 0;
-}
+        return false
+    }
+    
 
+    method threadStarted {} {
+    }
+    
 
-sub threadStarted {
-    my ($self) = @_;
-}
-
-
-sub threadStopped {
-    my ($self) = @_;
-        if ($self->{numThreads} == 1) {
-            $self->{isAlive} = 0;
-            $self->{taskQueue}->clear();
-            $self->{currentPriorityRunnable} = $self->{threadObjectUtil}->{NULL_PRIORITY_RUNNABLE};
+    method threadStopped {} {
+        if {[expr {[my jget numThreads] == 1}]} {
+            my jset isAlive false
+            [my jget taskQueue] clear
+            my jset currentPriorityRunnable [[my jget threadObjectUtil] jget NULL_PRIORITY_RUNNABLE]
         }
+    }
+    
+
+    method startTask {task} {
+    }
+    
+
+    method completedTask {task} {
+    }
+}
+jregisterclass {org.allbinary.thread.ThreadPool} ::ThreadPool
+
+namespace eval ::ThreadPool {
+    variable NORMAL_PRIORITYValue {}
+    variable NORMAL_PRIORITYSet 0
+    proc staticGet_NORMAL_PRIORITY {} {
+        variable NORMAL_PRIORITYValue
+        variable NORMAL_PRIORITYSet
+        if {!$NORMAL_PRIORITYSet} {
+            set NORMAL_PRIORITYSet 1
+            set NORMAL_PRIORITYValue 5
+        }
+        return $NORMAL_PRIORITYValue
+    }
+    proc staticSet_NORMAL_PRIORITY {value} {
+        variable NORMAL_PRIORITYValue
+        variable NORMAL_PRIORITYSet
+        set NORMAL_PRIORITYSet 1
+        set NORMAL_PRIORITYValue $value
+    }
 }
 
-
-sub startTask {
-    my ($self, $task) = @_;
-}
-
-
-sub completedTask {
-    my ($self, $task) = @_;
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::thread::NullRunnable ();
-use org::allbinary::thread::ThreadPoolStrings ();
-use org::allbinary::thread::ThreadObjectUtil ();
-
-1;
 

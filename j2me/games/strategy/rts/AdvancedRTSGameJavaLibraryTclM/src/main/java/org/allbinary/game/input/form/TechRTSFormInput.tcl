@@ -24,8 +24,9 @@ oo::class create ::TechRTSFormInput {
 
 oo::define ::TechRTSFormInput {
     method initDefaults_TechRTSFormInput {} {
-        my jset EVENT {}
-        my jset noMoneyGameNotificationEvent {}
+        my variable EVENT noMoneyGameNotificationEvent
+        set EVENT {}
+        set noMoneyGameNotificationEvent {}
     }
     method initFields_TechRTSFormInput {} {
         my jset EVENT [::AllBinaryEventObject new [self]]

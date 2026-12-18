@@ -11,257 +11,240 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.money.payment.gateway.transaction
 
-package org::allbinary::business::user::commerce::money::payment::gateway::transaction::TransactionResult;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::business::user::commerce::money::payment::gateway::transaction::TransactionResultInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{keyValuePairs} = undef;
-    $self->{result} = undef;
+if {[info object isa class ::TransactionResult]} {
+    oo::define ::TransactionResult superclass ::JObject
+} else {
+oo::class create ::TransactionResult {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of TransactionResult takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new1 {
-    my ($class, $result) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        try {
-            $self->{result} = $result;
-            my $tokenizer = 'org::allbinary::logic::string::tokens::Tokenizer'->new('org::allbinary::string::CommonSeps'->getInstance()->{AMPERSAND});
-            my $tokens = $tokenizer->getTokensFromString($result, 'org::allbinary::util::BasicArrayListD'->new());
-            my $tokenizer2 = 'org::allbinary::logic::string::tokens::Tokenizer'->new('org::allbinary::string::CommonSeps'->getInstance()->{EQUALS});
-            my $hashtable = $tokenizer2->getTokens($tokens);
-            $self->{keyValuePairs}->putAll($hashtable);
-        } catch ($e) {
-            my $exceptionMessage = "TransactionResult Constructor Failed";
-            $self->{logUtil}->putF($exceptionMessage, $self, $self->{commonStrings}->{CONSTRUCTOR});
+oo::define ::TransactionResult {
+    method initDefaults_TransactionResult {} {
+        my variable logUtil commonStrings keyValuePairs result
+        set logUtil {}
+        set commonStrings {}
+        set keyValuePairs {}
+        set result {}
+    }
+    method initFields_TransactionResult {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_TransactionResult
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {String}]} {
+                lassign $jctorArgs result
+                lappend jctorCalls [list jctor_TransactionResult_1 {*}$jctorArgs]
+                next 
+                my initFields_TransactionResult
+                break
+            }
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {HashMap}]} {
+                lassign $jctorArgs keyValuePairs
+                lappend jctorCalls [list jctor_TransactionResult_2 {*}$jctorArgs]
+                next 
+                my initFields_TransactionResult
+                break
+            }
+            ::error "No matching TransactionResult constructor for [llength $jctorArgs] arguments"
         }
-    return $self;
-}
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_TransactionResult_1 {result} {
+        try {
+            my jset result $result
+            set tokenizer [::Tokenizer new [[::CommonSeps::getInstance] jget AMPERSAND]]
+            set tokens [$tokenizer getTokensFromString $result [::BasicArrayListD new]]
+            set tokenizer2 [::Tokenizer new [[::CommonSeps::getInstance] jget EQUALS]]
+            set hashtable [$tokenizer2 getTokens $tokens]
+            [my jget keyValuePairs] putAll $hashtable
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set exceptionMessage "TransactionResult Constructor Failed"
+            [my jget logUtil] putF $exceptionMessage [self] [[my jget commonStrings] jget CONSTRUCTOR]
+        }
+    }
+    
+    method jctor_TransactionResult_2 {keyValuePairs} {
+        set keyValuePairs $keyValuePairs
+        my jset result "Needs to have the hashmap converted to string for other constructor"
+    }
+    
 
+    method toString {} {
+        return [my jget result]
+    }
+    
 
-sub _new1 {
-    my ($class, $keyValuePairs) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $keyValuePairs = $keyValuePairs;
-        $self->{result} = "Needs to have the hashmap converted to string for other constructor";
-    return $self;
-}
+    method toHashMap {} {
+        return [my jget keyValuePairs]
+    }
+    
 
+    method getAllPossibleKeys {} {
+        set paymentTransactionKeysFactory [::PaymentTransactionKeysFactory::getInstance]
+        set verisignResponseKeys [::BasicArrayListD new]
+        $verisignResponseKeys add [jstr [$paymentTransactionKeysFactory jget RESULT]]
+        $verisignResponseKeys add [jstr [$paymentTransactionKeysFactory jget PNREF]]
+        $verisignResponseKeys add [jstr [$paymentTransactionKeysFactory jget RESPMSG]]
+        $verisignResponseKeys add [jstr [$paymentTransactionKeysFactory jget AUTHCODE]]
+        $verisignResponseKeys add [jstr [$paymentTransactionKeysFactory jget AVSADDR]]
+        $verisignResponseKeys add [jstr [$paymentTransactionKeysFactory jget AVSZIP]]
+        $verisignResponseKeys add [jstr [$paymentTransactionKeysFactory jget ORIGRESULT]]
+        $verisignResponseKeys add [jstr [$paymentTransactionKeysFactory jget STATUS]]
+        $verisignResponseKeys add [jstr [$paymentTransactionKeysFactory jget FRAUDCODE]]
+        $verisignResponseKeys add [jstr [$paymentTransactionKeysFactory jget FRAUDMSG]]
+        $verisignResponseKeys add [jstr [$paymentTransactionKeysFactory jget ERRCODE]]
+        $verisignResponseKeys add [jstr [$paymentTransactionKeysFactory jget SCORE]]
+        $verisignResponseKeys add [jstr [$paymentTransactionKeysFactory jget REASON1]]
+        $verisignResponseKeys add [jstr [$paymentTransactionKeysFactory jget REASON2]]
+        $verisignResponseKeys add [jstr [$paymentTransactionKeysFactory jget REASON3]]
+        $verisignResponseKeys add [jstr [$paymentTransactionKeysFactory jget EXCEPTION1]]
+        $verisignResponseKeys add [jstr [$paymentTransactionKeysFactory jget EXCEPTION2]]
+        $verisignResponseKeys add [jstr [$paymentTransactionKeysFactory jget EXCEPTION3]]
+        $verisignResponseKeys add [jstr [$paymentTransactionKeysFactory jget EXCEPTION4]]
+        $verisignResponseKeys add [jstr [$paymentTransactionKeysFactory jget EXCEPTION5]]
+        $verisignResponseKeys add [jstr [$paymentTransactionKeysFactory jget EXCEPTION6]]
+        $verisignResponseKeys add [jstr [$paymentTransactionKeysFactory jget EXCEPTION7]]
+        return $verisignResponseKeys
+    }
+    
 
-sub toString {
-    my ($self) = @_;
-        return $self->{result};
-}
-
-
-sub toHashMap {
-    my ($self) = @_;
-        return $self->{keyValuePairs};
-}
-
-
-sub getAllPossibleKeys {
-    my ($self) = @_;
-        my $paymentTransactionKeysFactory = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance();
-        my $verisignResponseKeys = 'org::allbinary::util::BasicArrayListD'->new();
-        $verisignResponseKeys->add($paymentTransactionKeysFactory->{RESULT}->toString());
-        $verisignResponseKeys->add($paymentTransactionKeysFactory->{PNREF}->toString());
-        $verisignResponseKeys->add($paymentTransactionKeysFactory->{RESPMSG}->toString());
-        $verisignResponseKeys->add($paymentTransactionKeysFactory->{AUTHCODE}->toString());
-        $verisignResponseKeys->add($paymentTransactionKeysFactory->{AVSADDR}->toString());
-        $verisignResponseKeys->add($paymentTransactionKeysFactory->{AVSZIP}->toString());
-        $verisignResponseKeys->add($paymentTransactionKeysFactory->{ORIGRESULT}->toString());
-        $verisignResponseKeys->add($paymentTransactionKeysFactory->{STATUS}->toString());
-        $verisignResponseKeys->add($paymentTransactionKeysFactory->{FRAUDCODE}->toString());
-        $verisignResponseKeys->add($paymentTransactionKeysFactory->{FRAUDMSG}->toString());
-        $verisignResponseKeys->add($paymentTransactionKeysFactory->{ERRCODE}->toString());
-        $verisignResponseKeys->add($paymentTransactionKeysFactory->{SCORE}->toString());
-        $verisignResponseKeys->add($paymentTransactionKeysFactory->{REASON1}->toString());
-        $verisignResponseKeys->add($paymentTransactionKeysFactory->{REASON2}->toString());
-        $verisignResponseKeys->add($paymentTransactionKeysFactory->{REASON3}->toString());
-        $verisignResponseKeys->add($paymentTransactionKeysFactory->{EXCEPTION1}->toString());
-        $verisignResponseKeys->add($paymentTransactionKeysFactory->{EXCEPTION2}->toString());
-        $verisignResponseKeys->add($paymentTransactionKeysFactory->{EXCEPTION3}->toString());
-        $verisignResponseKeys->add($paymentTransactionKeysFactory->{EXCEPTION4}->toString());
-        $verisignResponseKeys->add($paymentTransactionKeysFactory->{EXCEPTION5}->toString());
-        $verisignResponseKeys->add($paymentTransactionKeysFactory->{EXCEPTION6}->toString());
-        $verisignResponseKeys->add($paymentTransactionKeysFactory->{EXCEPTION7}->toString());
-        return $verisignResponseKeys;
-}
-
-
-sub getValues {
-    my ($self) = @_;
-        my $keyVector = $self->getAllPossibleKeys();
-        my $valueVector = 'org::allbinary::util::BasicArrayListD'->new();
-        my $size = $keyVector->size();
-        for (my $i = 0; $i < $size; $i++) {
-            my $key = $keyVector->get($i);
-            if ($self->{keyValuePairs}->containsKey($key)) {
-                $valueVector->add($self->{keyValuePairs}->get($key));
+    method getValues {} {
+        my variable keyValuePairs
+        set keyVector [my getAllPossibleKeys]
+        set valueVector [::BasicArrayListD new]
+        set size [$keyVector size]
+        for {set i 0} {[expr {$i < $size}]} {jpostincr i 1} {
+            set key [$keyVector get $i]
+            if {[$keyValuePairs containsKey $key]} {
+                $valueVector add [$keyValuePairs get $key]
             } else {
-                my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
-                $valueVector->add($stringUtil->{EMPTY_STRING});
+                set stringUtil [::StringUtil::getInstance]
+                $valueVector add [$stringUtil jget EMPTY_STRING]
             }
         }
-        return $valueVector;
+        return $valueVector
+    }
+    
+
+    method getPnRef {} {
+        return [[my jget keyValuePairs] get [jstr [[::PaymentTransactionKeysFactory::getInstance] jget PNREF]]]
+    }
+    
+
+    method getRespMsg {} {
+        return [[my jget keyValuePairs] get [jstr [[::PaymentTransactionKeysFactory::getInstance] jget RESPMSG]]]
+    }
+    
+
+    method getResult {} {
+        return [[my jget keyValuePairs] get [jstr [[::PaymentTransactionKeysFactory::getInstance] jget RESULT]]]
+    }
+    
+
+    method getScore {} {
+        return [[my jget keyValuePairs] get [jstr [[::PaymentTransactionKeysFactory::getInstance] jget SCORE]]]
+    }
+    
+
+    method getStatus {} {
+        return [[my jget keyValuePairs] get [jstr [[::PaymentTransactionKeysFactory::getInstance] jget STATUS]]]
+    }
+    
+
+    method getFraudCode {} {
+        return [[my jget keyValuePairs] get [jstr [[::PaymentTransactionKeysFactory::getInstance] jget FRAUDCODE]]]
+    }
+    
+
+    method getFraudMsg {} {
+        return [[my jget keyValuePairs] get [jstr [[::PaymentTransactionKeysFactory::getInstance] jget FRAUDMSG]]]
+    }
+    
+
+    method getOrigResult {} {
+        return [[my jget keyValuePairs] get [jstr [[::PaymentTransactionKeysFactory::getInstance] jget ORIGRESULT]]]
+    }
+    
+
+    method getAvsAddr {} {
+        return [[my jget keyValuePairs] get [jstr [[::PaymentTransactionKeysFactory::getInstance] jget AVSADDR]]]
+    }
+    
+
+    method getAvsZip {} {
+        return [[my jget keyValuePairs] get [jstr [[::PaymentTransactionKeysFactory::getInstance] jget AVSZIP]]]
+    }
+    
+
+    method getErrCode {} {
+        return [[my jget keyValuePairs] get [jstr [[::PaymentTransactionKeysFactory::getInstance] jget ERRCODE]]]
+    }
+    
+
+    method getException1 {} {
+        return [[my jget keyValuePairs] get [jstr [[::PaymentTransactionKeysFactory::getInstance] jget EXCEPTION1]]]
+    }
+    
+
+    method getException2 {} {
+        return [[my jget keyValuePairs] get [jstr [[::PaymentTransactionKeysFactory::getInstance] jget EXCEPTION2]]]
+    }
+    
+
+    method getException3 {} {
+        return [[my jget keyValuePairs] get [jstr [[::PaymentTransactionKeysFactory::getInstance] jget EXCEPTION3]]]
+    }
+    
+
+    method getException4 {} {
+        return [[my jget keyValuePairs] get [jstr [[::PaymentTransactionKeysFactory::getInstance] jget EXCEPTION4]]]
+    }
+    
+
+    method getException5 {} {
+        return [[my jget keyValuePairs] get [jstr [[::PaymentTransactionKeysFactory::getInstance] jget EXCEPTION5]]]
+    }
+    
+
+    method getException6 {} {
+        return [[my jget keyValuePairs] get [jstr [[::PaymentTransactionKeysFactory::getInstance] jget EXCEPTION6]]]
+    }
+    
+
+    method getException7 {} {
+        return [[my jget keyValuePairs] get [jstr [[::PaymentTransactionKeysFactory::getInstance] jget EXCEPTION7]]]
+    }
+    
+
+    method getReason1 {} {
+        return [[my jget keyValuePairs] get [jstr [[::PaymentTransactionKeysFactory::getInstance] jget REASON1]]]
+    }
+    
+
+    method getReason2 {} {
+        return [[my jget keyValuePairs] get [jstr [[::PaymentTransactionKeysFactory::getInstance] jget REASON2]]]
+    }
+    
+
+    method getReason3 {} {
+        return [[my jget keyValuePairs] get [jstr [[::PaymentTransactionKeysFactory::getInstance] jget REASON3]]]
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.money.payment.gateway.transaction.TransactionResult} ::TransactionResult {::TransactionResultInterface}
+
+namespace eval ::TransactionResult {
 }
 
-
-sub getPnRef {
-    my ($self) = @_;
-        return $self->{keyValuePairs}->get('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{PNREF}->toString());
-}
-
-
-sub getRespMsg {
-    my ($self) = @_;
-        return $self->{keyValuePairs}->get('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{RESPMSG}->toString());
-}
-
-
-sub getResult {
-    my ($self) = @_;
-        return $self->{keyValuePairs}->get('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{RESULT}->toString());
-}
-
-
-sub getScore {
-    my ($self) = @_;
-        return $self->{keyValuePairs}->get('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{SCORE}->toString());
-}
-
-
-sub getStatus {
-    my ($self) = @_;
-        return $self->{keyValuePairs}->get('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{STATUS}->toString());
-}
-
-
-sub getFraudCode {
-    my ($self) = @_;
-        return $self->{keyValuePairs}->get('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{FRAUDCODE}->toString());
-}
-
-
-sub getFraudMsg {
-    my ($self) = @_;
-        return $self->{keyValuePairs}->get('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{FRAUDMSG}->toString());
-}
-
-
-sub getOrigResult {
-    my ($self) = @_;
-        return $self->{keyValuePairs}->get('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{ORIGRESULT}->toString());
-}
-
-
-sub getAvsAddr {
-    my ($self) = @_;
-        return $self->{keyValuePairs}->get('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{AVSADDR}->toString());
-}
-
-
-sub getAvsZip {
-    my ($self) = @_;
-        return $self->{keyValuePairs}->get('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{AVSZIP}->toString());
-}
-
-
-sub getErrCode {
-    my ($self) = @_;
-        return $self->{keyValuePairs}->get('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{ERRCODE}->toString());
-}
-
-
-sub getException1 {
-    my ($self) = @_;
-        return $self->{keyValuePairs}->get('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{EXCEPTION1}->toString());
-}
-
-
-sub getException2 {
-    my ($self) = @_;
-        return $self->{keyValuePairs}->get('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{EXCEPTION2}->toString());
-}
-
-
-sub getException3 {
-    my ($self) = @_;
-        return $self->{keyValuePairs}->get('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{EXCEPTION3}->toString());
-}
-
-
-sub getException4 {
-    my ($self) = @_;
-        return $self->{keyValuePairs}->get('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{EXCEPTION4}->toString());
-}
-
-
-sub getException5 {
-    my ($self) = @_;
-        return $self->{keyValuePairs}->get('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{EXCEPTION5}->toString());
-}
-
-
-sub getException6 {
-    my ($self) = @_;
-        return $self->{keyValuePairs}->get('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{EXCEPTION6}->toString());
-}
-
-
-sub getException7 {
-    my ($self) = @_;
-        return $self->{keyValuePairs}->get('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{EXCEPTION7}->toString());
-}
-
-
-sub getReason1 {
-    my ($self) = @_;
-        return $self->{keyValuePairs}->get('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{REASON1}->toString());
-}
-
-
-sub getReason2 {
-    my ($self) = @_;
-        return $self->{keyValuePairs}->get('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{REASON2}->toString());
-}
-
-
-sub getReason3 {
-    my ($self) = @_;
-        return $self->{keyValuePairs}->get('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{REASON3}->toString());
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::string::tokens::Tokenizer ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::user::commerce::money::payment::gateway::transaction::TransactionResultInterface ();
-use org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory ();
-
-1;
 

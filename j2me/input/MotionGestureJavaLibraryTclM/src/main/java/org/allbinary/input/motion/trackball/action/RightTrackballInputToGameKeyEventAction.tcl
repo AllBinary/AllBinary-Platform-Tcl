@@ -31,9 +31,7 @@ oo::define ::RightTrackballInputToGameKeyEventAction {
     
     
     constructor {} {
-        my initDefaults_RightTrackballInputToGameKeyEventAction
         next "Right Action" [[::TrackballMotionGestureFactory::getInstance] jget RIGHT] [[[::PlatformInputMappingFactory::getInstance] getPersistentInputMappingInstance] getInputMapping]
-        my initFields_RightTrackballInputToGameKeyEventAction
     }
 }
 jregisterclass {org.allbinary.input.motion.trackball.action.RightTrackballInputToGameKeyEventAction} ::RightTrackballInputToGameKeyEventAction

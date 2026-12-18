@@ -29,9 +29,7 @@ oo::define ::ProgressCanvasFactory {
     }
 
     constructor {} {
-        my initDefaults_ProgressCanvasFactory
         next
-        my initFields_ProgressCanvasFactory
     }
     
     

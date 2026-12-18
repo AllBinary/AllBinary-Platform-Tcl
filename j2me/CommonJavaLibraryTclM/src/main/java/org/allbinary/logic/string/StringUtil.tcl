@@ -23,12 +23,13 @@ oo::class create ::StringUtil {
 
 oo::define ::StringUtil {
     method initDefaults_StringUtil {} {
-        my jset INIT_STRING {}
-        my jset NULL_STRING {}
-        my jset EMPTY_STRING {}
-        my jset ONE_EMPTY_STRING_ARRAY {}
-        my jset ONE_EMPTY_STRING_ARRAY_OF_ARRAYS {}
-        my jset stringArray {}
+        my variable INIT_STRING NULL_STRING EMPTY_STRING ONE_EMPTY_STRING_ARRAY ONE_EMPTY_STRING_ARRAY_OF_ARRAYS stringArray
+        set INIT_STRING {}
+        set NULL_STRING {}
+        set EMPTY_STRING {}
+        set ONE_EMPTY_STRING_ARRAY {}
+        set ONE_EMPTY_STRING_ARRAY_OF_ARRAYS {}
+        set stringArray {}
     }
     method initFields_StringUtil {} {
         my jset INIT_STRING [jstringfrom ""]

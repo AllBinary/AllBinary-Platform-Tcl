@@ -11,58 +11,55 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package admin.taghelpers
 
-package admin::taghelpers::BasicTable;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','admin::taghelpers::BasicTableInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+if {[info object isa class ::BasicTable]} {
+    oo::define ::BasicTable superclass ::JObject
+} else {
+oo::class create ::BasicTable {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+oo::define ::BasicTable {
+    method initDefaults_BasicTable {} {
+        my variable commonStrings
+        set commonStrings {}
+    }
+    method initFields_BasicTable {} {
+        my jset commonStrings [::CommonStrings::getInstance]
+        return
+    }
+
+    constructor {} {
+        my initDefaults_BasicTable
+        next
+        my initFields_BasicTable
+    }
+    
+
+    method drop {} {
+        ::error [jexception RuntimeException {}]
+    }
+    
+
+    method create {} {
+        ::error [jexception RuntimeException {}]
+    }
+    
+
+    method restore {} {
+        ::error [jexception RuntimeException {}]
+    }
+    
+
+    method backup {} {
+        ::error [jexception RuntimeException {}]
+    }
+}
+jregisterclass {admin.taghelpers.BasicTable} ::BasicTable {::BasicTableInterface}
+
+namespace eval ::BasicTable {
 }
 
-
-# throws Exception
-sub drop {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-sub create {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-sub restore {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-sub backup {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-use java::lang::Object ();
-use org::allbinary::string::CommonStrings ();
-use admin::taghelpers::BasicTableInterface ();
-
-1;
 

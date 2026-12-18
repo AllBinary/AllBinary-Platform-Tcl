@@ -11,96 +11,97 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.template.customizer.includes.style.css.template.retail
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::CssStyleValidation}
 
-package org::allbinary::logic::visual::transform::template::customizer::includes::style::css::template::retail::EditCssStyleValidation;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::visual::transform::template::customizer::includes::style::css::template::retail::CssStyleValidation','org::allbinary::logic::control::validate::ValidationInterface','org::allbinary::data::tree::dom::DomNodeInterface';
-
-
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new0(@arguments) if scalar(@arguments) == 0;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of EditCssStyleValidation takes " . scalar(@arguments) . " arguments";
+if {[info object isa class ::EditCssStyleValidation]} {
+    oo::define ::EditCssStyleValidation superclass ::CssStyleValidation
+} else {
+oo::class create ::EditCssStyleValidation {
+    superclass ::CssStyleValidation
+}
 }
 
-
-sub _new0 {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $document) = @_;
-    my $self = $class->SUPER::new($document);
-        # super(...) made $self above
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $hashMap) = @_;
-    my $self = $class->SUPER::new($hashMap);
-        # super(...) made $self above
-    return $self;
-}
-
-
-sub isValid {
-    my ($self) = @_;
-        return $self->SUPER::isValid();
-}
-
-
-sub validationInfo {
-    my ($self) = @_;
-        return $self->SUPER::validationInfo();
-}
-
-
-sub toValidationInfoDoc {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub toValidationInfoNode {
-    my ($self, $document) = @_;
-        return undef;
-}
-
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-        my $node = $document->createElement('org::allbinary::logic::visual::dhtml::style::StylesData'->getInstance()->{NAME});
-        my $styleNode = $document->createElement('org::allbinary::logic::visual::dhtml::style::StyleData'->getInstance()->{NAME});
-        $node->appendChild($styleNode);
-        $styleNode->appendChild('org::allbinary::logic::visual::dhtml::style::color::ColorsView'->new()->toXmlNode($document));
-        my $size = $self->{cssStyleElementVector}->size();
-        for (my $i = 0; $i < $size; $i++) {
-            my $styleDomNodeInterface = $self->{cssStyleElementVector}->get($i);
-            $styleNode->appendChild($styleDomNodeInterface->toXmlNode($document));
+oo::define ::EditCssStyleValidation {
+    method initDefaults_EditCssStyleValidation {} {
+    }
+    method initFields_EditCssStyleValidation {} {
+        return
+    }
+    
+    constructor {args} {
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 0} {
+                lappend jctorCalls [list jctor_EditCssStyleValidation_1 {*}$jctorArgs]
+                next 
+                break
+            }
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {Document}]} {
+                lassign $jctorArgs document
+                lappend jctorCalls [list jctor_EditCssStyleValidation_2 {*}$jctorArgs]
+                next $document
+                break
+            }
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {HashMap}]} {
+                lassign $jctorArgs hashMap
+                lappend jctorCalls [list jctor_EditCssStyleValidation_3 {*}$jctorArgs]
+                next $hashMap
+                break
+            }
+            ::error "No matching EditCssStyleValidation constructor for [llength $jctorArgs] arguments"
         }
-        return $node;
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_EditCssStyleValidation_1 {} {
+    }
+    
+    method jctor_EditCssStyleValidation_2 {document} {
+        
+    }
+    
+    method jctor_EditCssStyleValidation_3 {hashMap} {
+        
+    }
+    
+
+    method isValid {} {
+        return [my [jsupermethod [self class] isValid]]
+    }
+    
+
+    method validationInfo {} {
+        return [my [jsupermethod [self class] validationInfo]]
+    }
+    
+
+    method toValidationInfoDoc {} {
+        return {}
+    }
+    
+
+    method toValidationInfoNode {document} {
+        return {}
+    }
+    
+
+    method toXmlNode {document} {
+        set node [$document createElement [[::StylesData::getInstance] jget NAME]]
+        set styleNode [$document createElement [[::StyleData::getInstance] jget NAME]]
+        $node appendChild $styleNode
+        $styleNode appendChild [[::ColorsView new] toXmlNode $document]
+        set size [[my jget cssStyleElementVector] size]
+        for {set i 0} {[expr {$i < $size}]} {jpostincr i 1} {
+            set styleDomNodeInterface [[my jget cssStyleElementVector] get $i]
+            $styleNode appendChild [$styleDomNodeInterface toXmlNode $document]
+        }
+        return $node
+    }
+}
+jregisterclass {org.allbinary.logic.visual.transform.template.customizer.includes.style.css.template.retail.EditCssStyleValidation} ::EditCssStyleValidation {::ValidationInterface ::DomNodeInterface}
+
+namespace eval ::EditCssStyleValidation {
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::logic::control::validate::ValidationInterface ();
-use org::allbinary::logic::visual::dhtml::style::StyleData ();
-use org::allbinary::logic::visual::dhtml::style::StylesData ();
-use org::allbinary::logic::visual::dhtml::style::color::ColorsView ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::logic::visual::transform::template::customizer::includes::style::css::template::retail::CssStyleValidation ();
-
-1;
 

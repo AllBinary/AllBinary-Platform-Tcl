@@ -11,22 +11,31 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image.io
 
-# Java interface
-package org::allbinary::media::image::io::ImageIOInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-# throws Exception
-sub save {
-    my ($self, $frame) = @_;
-    die "abstract method save";
+if {[info object isa class ::ImageIOInterface]} {
+    oo::define ::ImageIOInterface superclass ::JObject
+} else {
+oo::class create ::ImageIOInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::ImageIOInterface {
+    method initDefaults_ImageIOInterface {} {
+    }
+    method initFields_ImageIOInterface {} {
+        return
+    }
+    
 
-1;
+    method save {frame} {
+        ::error [jexception AbstractMethodError save]
+    }
+}
+jregisterclass {org.allbinary.media.image.io.ImageIOInterface} ::ImageIOInterface
+
+namespace eval ::ImageIOInterface {
+}
+
 

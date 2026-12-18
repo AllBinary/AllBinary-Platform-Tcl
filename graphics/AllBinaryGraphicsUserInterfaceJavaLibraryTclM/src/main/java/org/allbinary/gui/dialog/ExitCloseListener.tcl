@@ -11,31 +11,35 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.gui.dialog
 
-package org::allbinary::gui::dialog::ExitCloseListener;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::gui::dialog::CloseJDialogListenerInterface';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::ExitCloseListener]} {
+    oo::define ::ExitCloseListener superclass ::JObject
+} else {
+oo::class create ::ExitCloseListener {
+    superclass ::JObject
+}
 }
 
+oo::define ::ExitCloseListener {
+    method initDefaults_ExitCloseListener {} {
+    }
+    method initFields_ExitCloseListener {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
 
-sub onClose {
-    my ($self) = @_;
-        exit(-1);
+    method onClose {} {
+        ::System::exit [expr {-1}]
+    }
+}
+jregisterclass {org.allbinary.gui.dialog.ExitCloseListener} ::ExitCloseListener {::CloseJDialogListenerInterface}
+
+namespace eval ::ExitCloseListener {
 }
 
-use java::lang::Object ();
-use org::allbinary::gui::dialog::CloseJDialogListenerInterface ();
-use java::lang::System ();
-
-1;
 

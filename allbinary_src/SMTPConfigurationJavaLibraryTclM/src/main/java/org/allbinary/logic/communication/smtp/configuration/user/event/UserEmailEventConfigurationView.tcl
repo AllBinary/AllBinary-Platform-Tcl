@@ -11,85 +11,82 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.smtp.configuration.user.event
 
-package org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::data::tree::dom::DomNodeInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{userEmailEventConfigurationInterface} = undef;
+if {[info object isa class ::UserEmailEventConfigurationView]} {
+    oo::define ::UserEmailEventConfigurationView superclass ::JObject
+} else {
+oo::class create ::UserEmailEventConfigurationView {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of UserEmailEventConfigurationView takes " . scalar(@arguments) . " arguments";
+oo::define ::UserEmailEventConfigurationView {
+    method initDefaults_UserEmailEventConfigurationView {} {
+        my variable userEmailEventConfigurationInterface
+        set userEmailEventConfigurationInterface {}
+    }
+    method initFields_UserEmailEventConfigurationView {} {
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_UserEmailEventConfigurationView
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {Node}]} {
+                lassign $jctorArgs node
+                lappend jctorCalls [list jctor_UserEmailEventConfigurationView_1 {*}$jctorArgs]
+                next 
+                break
+            }
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {UserEmailEventConfigurationInterface}]} {
+                lassign $jctorArgs userEmailEventConfigurationInterface
+                lappend jctorCalls [list jctor_UserEmailEventConfigurationView_2 {*}$jctorArgs]
+                next 
+                break
+            }
+            ::error "No matching UserEmailEventConfigurationView constructor for [llength $jctorArgs] arguments"
+        }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_UserEmailEventConfigurationView_1 {node} {
+        set childNodeList [$node getChildNodes]
+        set hashMap [[::StdUtil::getInstance] createHashMap]
+        set name [::DomNodeHelper::getTextNodeValue [::UserEmailEventConfigurationData::staticGet_NAME] $childNodeList]
+        $hashMap put [::UserEmailEventConfigurationData::staticGet_NAME] $name
+        set eventListenerClassPath [::DomNodeHelper::getTextNodeValue [::UserEmailEventConfigurationData::staticGet_LISTENER_CLASSPATH] $childNodeList]
+        $hashMap put [::UserEmailEventConfigurationData::staticGet_LISTENER_CLASSPATH] $eventListenerClassPath
+        my setUserEmailEventConfigurationInterface [::UserEmailEventConfiguration new $hashMap]
+    }
+    
+    method jctor_UserEmailEventConfigurationView_2 {userEmailEventConfigurationInterface} {
+        my setUserEmailEventConfigurationInterface $userEmailEventConfigurationInterface
+    }
+    
+
+    method toXmlNode {document} {
+        set userEmailEventConfigurationMapping [::UserEmailEventConfigurationMapping new [my getUserEmailEventConfigurationInterface]]
+        set hashMap [$userEmailEventConfigurationMapping toHashMap]
+        set node [::ModDomHelper::createNameValueNodes $document [::UserEmailEventConfigurationData::staticGet_NAME] $hashMap]
+        return $node
+    }
+    
+
+    method getUserEmailEventConfigurationInterface {} {
+        return [my jget userEmailEventConfigurationInterface]
+    }
+    
+
+    method setUserEmailEventConfigurationInterface {userEmailEventConfigurationInterface} {
+        my jset userEmailEventConfigurationInterface $userEmailEventConfigurationInterface
+    }
+}
+jregisterclass {org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventConfigurationView} ::UserEmailEventConfigurationView {::DomNodeInterface}
+
+namespace eval ::UserEmailEventConfigurationView {
 }
 
-
-sub _new1 {
-    my ($class, $node) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        my $childNodeList = $node->getChildNodes();
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        my $name = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationData::NAME, $childNodeList);
-        $hashMap->put($org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationData::NAME, $name);
-        my $eventListenerClassPath = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationData::LISTENER_CLASSPATH, $childNodeList);
-        $hashMap->put($org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationData::LISTENER_CLASSPATH, $eventListenerClassPath);
-        $self->setUserEmailEventConfigurationInterface('org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfiguration'->new($hashMap));
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $userEmailEventConfigurationInterface) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->setUserEmailEventConfigurationInterface($userEmailEventConfigurationInterface);
-    return $self;
-}
-
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-        my $userEmailEventConfigurationMapping = 'org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationMapping'->new($self->getUserEmailEventConfigurationInterface());
-        my $hashMap = $userEmailEventConfigurationMapping->toHashMap();
-        my $node = 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationData::NAME, $hashMap);
-        return $node;
-}
-
-
-sub getUserEmailEventConfigurationInterface {
-    my ($self) = @_;
-        return $self->{userEmailEventConfigurationInterface};
-}
-
-
-sub setUserEmailEventConfigurationInterface {
-    my ($self, $userEmailEventConfigurationInterface) = @_;
-        $self->{userEmailEventConfigurationInterface} = $userEmailEventConfigurationInterface;
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::data::tree::dom::DomNodeHelper ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::logic::StdUtil ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
-use org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationData ();
-use org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfiguration ();
-use org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationMapping ();
-
-1;
 

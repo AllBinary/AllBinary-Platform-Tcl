@@ -23,8 +23,9 @@ oo::class create ::GeographicMapCellType {
 
 oo::define ::GeographicMapCellType {
     method initDefaults_GeographicMapCellType {} {
-        my jset logUtil {}
-        my jset type 0
+        my variable logUtil type
+        set logUtil {}
+        set type 0
     }
     method initFields_GeographicMapCellType {} {
         my jset logUtil [::LogUtil::getInstance]

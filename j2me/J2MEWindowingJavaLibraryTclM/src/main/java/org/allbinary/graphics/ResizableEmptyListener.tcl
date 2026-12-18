@@ -29,9 +29,7 @@ oo::define ::ResizableEmptyListener {
     }
 
     constructor {} {
-        my initDefaults_ResizableEmptyListener
         next
-        my initFields_ResizableEmptyListener
     }
     
 

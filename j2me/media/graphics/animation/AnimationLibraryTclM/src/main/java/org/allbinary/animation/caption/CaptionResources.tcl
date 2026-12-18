@@ -29,9 +29,7 @@ oo::define ::CaptionResources {
     }
 
     constructor {} {
-        my initDefaults_CaptionResources
         next
-        my initFields_CaptionResources
     }
 }
 jregisterclass {org.allbinary.animation.caption.CaptionResources} ::CaptionResources

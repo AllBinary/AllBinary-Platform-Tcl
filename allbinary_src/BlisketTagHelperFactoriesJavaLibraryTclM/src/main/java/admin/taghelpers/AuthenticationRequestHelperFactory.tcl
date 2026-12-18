@@ -11,65 +11,67 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.taghelpers
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TagHelperFactory}
 
-package admin::taghelpers::AuthenticationRequestHelperFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'admin::taghelpers::TagHelperFactory';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::AuthenticationRequestHelperFactory]} {
+    oo::define ::AuthenticationRequestHelperFactory superclass ::TagHelperFactory
+} else {
+oo::class create ::AuthenticationRequestHelperFactory {
+    superclass ::TagHelperFactory
+}
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
-}
-
-
-# throws LicensingException
-sub getInstance {
-    my ($self, $hashMap, $pageContext) = @_;
+oo::define ::AuthenticationRequestHelperFactory {
+    method initDefaults_AuthenticationRequestHelperFactory {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_AuthenticationRequestHelperFactory {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_AuthenticationRequestHelperFactory
+        next
+        my initFields_AuthenticationRequestHelperFactory
+    }
+    
+    method getInstance {args} {
+        if {[llength $args] == 2 && [joverload $args {HashMap PageContext}]} {
+            lassign $args hashMap pageContext
         try {
-            return 'admin::taghelpers::AuthenticationRequestHelper'->new($hashMap, $pageContext);
-        } catch ($e) {
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERFACTORYERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{GET_INSTANCE}, $e);
+            return [::AuthenticationRequestHelper new $hashMap $pageContext]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERFACTORYERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget GET_INSTANCE] $e
             }
-            return undef;
+            return {}
         }
-}
-
-
-# throws LicensingException
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($self, $hashMap, $httpServletRequest) = @_;
+            return
+        }
+        if {[llength $args] == 2 && [joverload $args {HashMap HttpServletRequest}]} {
+            lassign $args hashMap httpServletRequest
         try {
-            return 'admin::taghelpers::AuthenticationRequestHelper'->new($hashMap, $httpServletRequest);
-        } catch ($e) {
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERFACTORYERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{GET_INSTANCE}, $e);
+            return [::AuthenticationRequestHelper new $hashMap $httpServletRequest]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERFACTORYERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget GET_INSTANCE] $e
             }
-            return undef;
+            return {}
         }
+            return
+        }
+        return [next {*}$args]
+    }
+    
+}
+jregisterclass {admin.taghelpers.AuthenticationRequestHelperFactory} ::AuthenticationRequestHelperFactory
+
+namespace eval ::AuthenticationRequestHelperFactory {
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-# use javax::servlet::http::HttpServletRequest ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-use admin::taghelpers::TagHelperFactory ();
-use admin::taghelpers::AuthenticationRequestHelper ();
-
-1;
 

@@ -30,9 +30,7 @@ oo::define ::J2SEUtil {
     }
 
     constructor {} {
-        my initDefaults_J2SEUtil
         next
-        my initFields_J2SEUtil
     }
     
     

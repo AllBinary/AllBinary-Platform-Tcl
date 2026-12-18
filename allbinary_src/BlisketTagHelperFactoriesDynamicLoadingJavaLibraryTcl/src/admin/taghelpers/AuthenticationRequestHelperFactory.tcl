@@ -11,46 +11,79 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.taghelpers
 
-package admin::taghelpers::AuthenticationRequestHelperFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','admin::taghelpers::TagHelperFactoryInterface';
-
-our $CLASSNAME = "admin.taghelpers.AuthenticationRequestHelper";
-our $FACTORYNAME = "AuthenticationRequestHelperFactory";
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::AuthenticationRequestHelperFactory]} {
+    oo::define ::AuthenticationRequestHelperFactory superclass ::JObject
+} else {
+oo::class create ::AuthenticationRequestHelperFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::AuthenticationRequestHelperFactory {
+    method initDefaults_AuthenticationRequestHelperFactory {} {
+    }
+    method initFields_AuthenticationRequestHelperFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+    method getInstance {args} {
+        if {[llength $args] == 2 && [joverload $args {HashMap PageContext}]} {
+            lassign $args hashMap pageContext
+        return [::HelperFactory::getInstance [::AuthenticationRequestHelperFactory::staticGet_FACTORYNAME] [::AuthenticationRequestHelperFactory::staticGet_CLASSNAME] $hashMap $pageContext]
+            return
+        }
+        if {[llength $args] == 2 && [joverload $args {HashMap HttpServletRequest}]} {
+            lassign $args hashMap httpServletRequest
+        return [::HelperFactory::getInstance [::AuthenticationRequestHelperFactory::staticGet_FACTORYNAME] [::AuthenticationRequestHelperFactory::staticGet_CLASSNAME] $hashMap $httpServletRequest]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+}
+jregisterclass {admin.taghelpers.AuthenticationRequestHelperFactory} ::AuthenticationRequestHelperFactory {::TagHelperFactoryInterface}
 
-# throws LicensingException
-sub getInstance {
-    my ($self, $hashMap, $pageContext) = @_;
-        return 'admin::taghelpers::HelperFactory'->getInstance($admin::taghelpers::AuthenticationRequestHelperFactory::FACTORYNAME, $admin::taghelpers::AuthenticationRequestHelperFactory::CLASSNAME, $hashMap, $pageContext);
+namespace eval ::AuthenticationRequestHelperFactory {
+    variable CLASSNAMEValue {}
+    variable CLASSNAMESet 0
+    proc staticGet_CLASSNAME {} {
+        variable CLASSNAMEValue
+        variable CLASSNAMESet
+        if {!$CLASSNAMESet} {
+            set CLASSNAMESet 1
+            set CLASSNAMEValue "admin.taghelpers.AuthenticationRequestHelper"
+        }
+        return $CLASSNAMEValue
+    }
+    proc staticSet_CLASSNAME {value} {
+        variable CLASSNAMEValue
+        variable CLASSNAMESet
+        set CLASSNAMESet 1
+        set CLASSNAMEValue $value
+    }
+    variable FACTORYNAMEValue {}
+    variable FACTORYNAMESet 0
+    proc staticGet_FACTORYNAME {} {
+        variable FACTORYNAMEValue
+        variable FACTORYNAMESet
+        if {!$FACTORYNAMESet} {
+            set FACTORYNAMESet 1
+            set FACTORYNAMEValue "AuthenticationRequestHelperFactory"
+        }
+        return $FACTORYNAMEValue
+    }
+    proc staticSet_FACTORYNAME {value} {
+        variable FACTORYNAMEValue
+        variable FACTORYNAMESet
+        set FACTORYNAMESet 1
+        set FACTORYNAMEValue $value
+    }
 }
 
-
-# throws LicensingException
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($self, $hashMap, $httpServletRequest) = @_;
-        return 'admin::taghelpers::HelperFactory'->getInstance($admin::taghelpers::AuthenticationRequestHelperFactory::FACTORYNAME, $admin::taghelpers::AuthenticationRequestHelperFactory::CLASSNAME, $hashMap, $httpServletRequest);
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-# use javax::servlet::http::HttpServletRequest ();
-use admin::taghelpers::TagHelperFactoryInterface ();
-use admin::taghelpers::HelperFactory ();
-
-1;
 

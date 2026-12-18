@@ -23,9 +23,10 @@ oo::class create ::MultipassState {
 
 oo::define ::MultipassState {
     method initDefaults_MultipassState {} {
-        my jset step 0
-        my jset iteration 0
-        my jset iteration2 0
+        my variable step iteration iteration2
+        set step 0
+        set iteration 0
+        set iteration2 0
     }
     method initFields_MultipassState {} {
         
@@ -37,7 +38,6 @@ oo::define ::MultipassState {
     constructor {} {
         my initDefaults_MultipassState
         next
-        my initFields_MultipassState
     }
 }
 jregisterclass {org.allbinary.media.graphics.geography.pathfinding.MultipassState} ::MultipassState

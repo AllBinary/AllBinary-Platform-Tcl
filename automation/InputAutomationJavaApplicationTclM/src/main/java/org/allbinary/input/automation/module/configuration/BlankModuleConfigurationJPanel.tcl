@@ -11,41 +11,47 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.configuration
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::JPanel}
 
-package org::allbinary::input::automation::module::configuration::BlankModuleConfigurationJPanel;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{jLabel1} = undef;
+if {[info object isa class ::BlankModuleConfigurationJPanel]} {
+    oo::define ::BlankModuleConfigurationJPanel superclass ::JPanel
+} else {
+oo::class create ::BlankModuleConfigurationJPanel {
+    superclass ::JPanel
+}
 }
 
+oo::define ::BlankModuleConfigurationJPanel {
+    method initDefaults_BlankModuleConfigurationJPanel {} {
+        my variable jLabel1
+        set jLabel1 {}
+    }
+    method initFields_BlankModuleConfigurationJPanel {} {
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_BlankModuleConfigurationJPanel
+        next
+        my initComponents
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->initComponents();
-    return $self;
+    method initComponents {} {
+        my variable jLabel1
+        my jset jLabel1 [::JLabel new]
+        $jLabel1 setText "No Configuration Available"
+        set layout [::GroupLayout new [self]]
+        my setLayout $layout
+        $layout setHorizontalGroup [[$layout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGroup [[::GroupLayout::staticGet_Alignment] jget TRAILING] [[[[$layout createSequentialGroup] addContainerGap 231 [::Short::staticGet_MAX_VALUE]] addComponent $jLabel1] addGap 225 225 225]]
+        $layout setVerticalGroup [[$layout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGroup [[[[$layout createSequentialGroup] addContainerGap] addComponent $jLabel1] addContainerGap 362 [::Short::staticGet_MAX_VALUE]]]
+    }
+}
+jregisterclass {org.allbinary.input.automation.module.configuration.BlankModuleConfigurationJPanel} ::BlankModuleConfigurationJPanel
+
+namespace eval ::BlankModuleConfigurationJPanel {
 }
 
-
-sub initComponents {
-    my ($self) = @_;
-        $self->{jLabel1} = 'javax::swing::JLabel'->new();
-        $self->{jLabel1}->setText("No Configuration Available");
-        my $layout = 'javax::swing::GroupLayout'->new($self);
-        $self->setLayout($layout);
-        $layout->setHorizontalGroup($layout->createParallelGroup($org::allbinary::input::automation::module::configuration::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGroup($org::allbinary::input::automation::module::configuration::javax::swing->{GroupLayout}->{Alignment}->{TRAILING}, $layout->createSequentialGroup()->addContainerGap(231, 32767)->addComponent($self->{jLabel1})->addGap(225, 225, 225)));
-        $layout->setVerticalGroup($layout->createParallelGroup($org::allbinary::input::automation::module::configuration::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGroup($layout->createSequentialGroup()->addContainerGap()->addComponent($self->{jLabel1})->addContainerGap(362, 32767)));
-}
-
-use java::lang::Object ();
-
-1;
 

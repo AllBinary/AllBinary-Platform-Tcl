@@ -24,7 +24,8 @@ oo::class create ::InitGameProcessor {
 
 oo::define ::InitGameProcessor {
     method initDefaults_InitGameProcessor {} {
-        my jset gameCanvas {}
+        my variable gameCanvas
+        set gameCanvas {}
     }
     method initFields_InitGameProcessor {} {
         
@@ -34,7 +35,6 @@ oo::define ::InitGameProcessor {
     constructor {gameCanvas} {
         my initDefaults_InitGameProcessor
         next
-        my initFields_InitGameProcessor
         my jset gameCanvas $gameCanvas
     }
     

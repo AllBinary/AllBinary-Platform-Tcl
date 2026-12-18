@@ -11,48 +11,65 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.android.activity
 
-package org::allbinary::android::activity::NullKeyInputViewComposite;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::android::activity::KeyInputViewCompositeInterface';
-
-tie our $NULL_KEY_INPUT_VIEW_COMPOSITE, 'java::lang::LazyStatic', sub { 'org::allbinary::android::activity::NullKeyInputViewComposite'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::NullKeyInputViewComposite]} {
+    oo::define ::NullKeyInputViewComposite superclass ::JObject
+} else {
+oo::class create ::NullKeyInputViewComposite {
+    superclass ::JObject
+}
 }
 
+oo::define ::NullKeyInputViewComposite {
+    method initDefaults_NullKeyInputViewComposite {} {
+    }
+    method initFields_NullKeyInputViewComposite {} {
+        return
+    }
 
-sub setKeyInputView {
-    my ($self, $keyInputView) = @_;
+    constructor {} {
+        next
+    }
+    
+
+    method setKeyInputView {keyInputView} {
+    }
+    
+
+    method getRootView {} {
+        ::error [jexception RuntimeException {}]
+    }
+    
+
+    method getView {} {
+        ::error [jexception RuntimeException {}]
+    }
+    
+
+    method runOnUiThread {action} {
+    }
+}
+jregisterclass {org.allbinary.android.activity.NullKeyInputViewComposite} ::NullKeyInputViewComposite {::KeyInputViewCompositeInterface}
+
+namespace eval ::NullKeyInputViewComposite {
+    variable NULL_KEY_INPUT_VIEW_COMPOSITEValue {}
+    variable NULL_KEY_INPUT_VIEW_COMPOSITESet 0
+    proc staticGet_NULL_KEY_INPUT_VIEW_COMPOSITE {} {
+        variable NULL_KEY_INPUT_VIEW_COMPOSITEValue
+        variable NULL_KEY_INPUT_VIEW_COMPOSITESet
+        if {!$NULL_KEY_INPUT_VIEW_COMPOSITESet} {
+            set NULL_KEY_INPUT_VIEW_COMPOSITESet 1
+            set NULL_KEY_INPUT_VIEW_COMPOSITEValue [::NullKeyInputViewComposite new]
+        }
+        return $NULL_KEY_INPUT_VIEW_COMPOSITEValue
+    }
+    proc staticSet_NULL_KEY_INPUT_VIEW_COMPOSITE {value} {
+        variable NULL_KEY_INPUT_VIEW_COMPOSITEValue
+        variable NULL_KEY_INPUT_VIEW_COMPOSITESet
+        set NULL_KEY_INPUT_VIEW_COMPOSITESet 1
+        set NULL_KEY_INPUT_VIEW_COMPOSITEValue $value
+    }
 }
 
-
-sub getRootView {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getView {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub runOnUiThread {
-    my ($self, $action) = @_;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use android::view::View ();
-use org::allbinary::android::activity::KeyInputViewCompositeInterface ();
-
-1;
 

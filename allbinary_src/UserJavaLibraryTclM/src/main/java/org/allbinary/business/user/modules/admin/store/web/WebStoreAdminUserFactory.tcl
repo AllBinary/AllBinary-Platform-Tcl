@@ -11,42 +11,44 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.modules.admin.store.web
 
-package org::allbinary::business::user::modules::admin::store::web::WebStoreAdminUserFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::business::user::UserFactoryInterface';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::WebStoreAdminUserFactory]} {
+    oo::define ::WebStoreAdminUserFactory superclass ::JObject
+} else {
+oo::class create ::WebStoreAdminUserFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::WebStoreAdminUserFactory {
+    method initDefaults_WebStoreAdminUserFactory {} {
+    }
+    method initFields_WebStoreAdminUserFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+    method getInstance {args} {
+        if {[llength $args] == 0} {
+        return [::WebStoreAdminUser new]
+            return
+        }
+        if {[llength $args] == 1} {
+            lassign $args hashMap
+        return [::WebStoreAdminUser new $hashMap]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+}
+jregisterclass {org.allbinary.business.user.modules.admin.store.web.WebStoreAdminUserFactory} ::WebStoreAdminUserFactory {::UserFactoryInterface}
 
-# throws Exception
-sub getInstance {
-    my ($self) = @_;
-        return 'org::allbinary::business::user::modules::admin::store::web::WebStoreAdminUser'->new();
+namespace eval ::WebStoreAdminUserFactory {
 }
 
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($self, $hashMap) = @_;
-        return 'org::allbinary::business::user::modules::admin::store::web::WebStoreAdminUser'->new($hashMap);
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::business::user::UserFactoryInterface ();
-use org::allbinary::business::user::UserInterface ();
-use org::allbinary::business::user::modules::admin::store::web::WebStoreAdminUser ();
-
-1;
 

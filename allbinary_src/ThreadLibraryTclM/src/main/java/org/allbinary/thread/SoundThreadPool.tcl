@@ -29,9 +29,7 @@ oo::define ::SoundThreadPool {
     }
 
     constructor {} {
-        my initDefaults_SoundThreadPool
         next
-        my initFields_SoundThreadPool
     }
     
 }

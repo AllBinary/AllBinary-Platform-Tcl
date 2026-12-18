@@ -11,42 +11,45 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.robot.osgi
 
-package org::allbinary::input::automation::robot::osgi::InputAutomationRobotChangeEvent;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{inputAutomationRobotInterfaceWrapper} = undef;
+if {[info object isa class ::InputAutomationRobotChangeEvent]} {
+    oo::define ::InputAutomationRobotChangeEvent superclass ::JObject
+} else {
+oo::class create ::InputAutomationRobotChangeEvent {
+    superclass ::JObject
+}
 }
 
+oo::define ::InputAutomationRobotChangeEvent {
+    method initDefaults_InputAutomationRobotChangeEvent {} {
+        my variable inputAutomationRobotInterfaceWrapper
+        set inputAutomationRobotInterfaceWrapper {}
+    }
+    method initFields_InputAutomationRobotChangeEvent {} {
+        
+        return
+    }
+    
+    constructor {inputAutomationRobotInterfaceWrapper} {
+        my initDefaults_InputAutomationRobotChangeEvent
+        next
+        my setInputAutomationRobotInterfaceWrapper $inputAutomationRobotInterfaceWrapper
+    }
+    
 
-sub new {
-    my ($class, $inputAutomationRobotInterfaceWrapper) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->setInputAutomationRobotInterfaceWrapper($inputAutomationRobotInterfaceWrapper);
-    return $self;
+    method getInputAutomationRobotInterfaceWrapper {} {
+        return [my jget inputAutomationRobotInterfaceWrapper]
+    }
+    
+
+    method setInputAutomationRobotInterfaceWrapper {inputAutomationRobotInterfaceWrapper} {
+        my jset inputAutomationRobotInterfaceWrapper $inputAutomationRobotInterfaceWrapper
+    }
+}
+jregisterclass {org.allbinary.input.automation.robot.osgi.InputAutomationRobotChangeEvent} ::InputAutomationRobotChangeEvent
+
+namespace eval ::InputAutomationRobotChangeEvent {
 }
 
-
-sub getInputAutomationRobotInterfaceWrapper {
-    my ($self) = @_;
-        return $self->{inputAutomationRobotInterfaceWrapper};
-}
-
-
-sub setInputAutomationRobotInterfaceWrapper {
-    my ($self, $inputAutomationRobotInterfaceWrapper) = @_;
-        $self->{inputAutomationRobotInterfaceWrapper} = $inputAutomationRobotInterfaceWrapper;
-}
-
-use java::lang::Object ();
-
-1;
 

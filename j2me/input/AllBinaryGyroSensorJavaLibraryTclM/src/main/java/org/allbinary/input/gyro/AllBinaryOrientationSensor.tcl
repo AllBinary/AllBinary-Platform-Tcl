@@ -24,8 +24,9 @@ oo::class create ::AllBinaryOrientationSensor {
 
 oo::define ::AllBinaryOrientationSensor {
     method initDefaults_AllBinaryOrientationSensor {} {
-        my jset sensorDataFloatArray {}
-        my jset listener {}
+        my variable sensorDataFloatArray listener
+        set sensorDataFloatArray {}
+        set listener {}
     }
     method initFields_AllBinaryOrientationSensor {} {
         my jset sensorDataFloatArray [::PrimitiveFloatUtil::getArrayInstance]

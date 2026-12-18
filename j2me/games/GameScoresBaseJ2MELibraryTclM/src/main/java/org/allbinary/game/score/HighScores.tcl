@@ -23,11 +23,12 @@ oo::class create ::HighScores {
 
 oo::define ::HighScores {
     method initDefaults_HighScores {} {
-        my jset orderedHighScoresList {}
-        my jset name {}
-        my jset heading {}
-        my jset columnOneHeading {}
-        my jset columnTwoHeading {}
+        my variable orderedHighScoresList name heading columnOneHeading columnTwoHeading
+        set orderedHighScoresList {}
+        set name {}
+        set heading {}
+        set columnOneHeading {}
+        set columnTwoHeading {}
     }
     method initFields_HighScores {} {
         my jset orderedHighScoresList [::BasicArrayListD new]

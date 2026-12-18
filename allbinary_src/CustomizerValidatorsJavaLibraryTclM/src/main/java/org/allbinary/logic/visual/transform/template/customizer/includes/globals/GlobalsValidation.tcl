@@ -11,107 +11,108 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.template.customizer.includes.globals
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Validation}
 
-package org::allbinary::logic::visual::transform::template::customizer::includes::globals::GlobalsValidation;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::control::validate::Validation','org::allbinary::data::tree::dom::DomNodeInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{storeFrontInterface} = undef;
+if {[info object isa class ::GlobalsValidation]} {
+    oo::define ::GlobalsValidation superclass ::Validation
+} else {
+oo::class create ::GlobalsValidation {
+    superclass ::Validation
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of GlobalsValidation takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new1 {
-    my ($class, $storeName) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{storeFrontInterface} = 'org::allbinary::business::context::modules::storefront::StoreFrontFactory'->getInstance($storeName);
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $document) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        die ('org::allbinary::string::CommonStrings'->getInstance()->{NOT_IMPLEMENTED});
-    return $self;
-}
-
-
-sub isValid {
-    my ($self) = @_;
-        try {
-            my $valid = 1;
-            return $valid;
-        } catch ($e) {
-            if ($org::allbinary::logic::visual::transform::template::customizer::includes::globals::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::template::customizer::includes::globals::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put("Failed to validate form", $self, $self->{commonStrings}->{IS_VALID}, $e);
+oo::define ::GlobalsValidation {
+    method initDefaults_GlobalsValidation {} {
+        my variable logUtil storeFrontInterface
+        set logUtil {}
+        set storeFrontInterface {}
+    }
+    method initFields_GlobalsValidation {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_GlobalsValidation
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {String}]} {
+                lassign $jctorArgs storeName
+                lappend jctorCalls [list jctor_GlobalsValidation_1 {*}$jctorArgs]
+                next 
+                my initFields_GlobalsValidation
+                break
             }
-            return 0;
-        }
-}
-
-
-sub validationInfo {
-    my ($self) = @_;
-        try {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            return $stringBuffer->toString();
-        } catch ($e) {
-            if ($org::allbinary::logic::visual::transform::template::customizer::includes::globals::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::template::customizer::includes::globals::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put("Failed to generate validation error info", $self, "validationInfo()", $e);
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {Document}]} {
+                lassign $jctorArgs document
+                lappend jctorCalls [list jctor_GlobalsValidation_2 {*}$jctorArgs]
+                next 
+                my initFields_GlobalsValidation
+                break
             }
-            return "Error Validating Form";
+            ::error "No matching GlobalsValidation constructor for [llength $jctorArgs] arguments"
         }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_GlobalsValidation_1 {storeName} {
+        my jset storeFrontInterface [::StoreFrontFactory::getInstance $storeName]
+    }
+    
+    method jctor_GlobalsValidation_2 {document} {
+        ::error [jexception Exception [[::CommonStrings::getInstance] jget NOT_IMPLEMENTED]]
+    }
+    
+
+    method isValid {} {
+        try {
+            set valid true
+            return $valid
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                [my jget logUtil] put "Failed to validate form" [self] [[my jget commonStrings] jget IS_VALID] $e
+            }
+            return false
+        }
+    }
+    
+
+    method validationInfo {} {
+        try {
+            set stringBuffer [::StringMaker new]
+            return [jstr $stringBuffer]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                [my jget logUtil] put "Failed to generate validation error info" [self] "validationInfo()" $e
+            }
+            return "Error Validating Form"
+        }
+    }
+    
+
+    method toValidationInfoDoc {} {
+        return {}
+    }
+    
+
+    method toValidationInfoNode {document} {
+        return {}
+    }
+    
+
+    method toXmlNode {document} {
+        set node [$document createElement [::GlobalsData::staticGet_NAME]]
+        $node appendChild [[::StoreFrontView new [my jget storeFrontInterface]] toXmlNode $document]
+        return $node
+    }
+}
+jregisterclass {org.allbinary.logic.visual.transform.template.customizer.includes.globals.GlobalsValidation} ::GlobalsValidation {::DomNodeInterface}
+
+namespace eval ::GlobalsValidation {
 }
 
-
-sub toValidationInfoDoc {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub toValidationInfoNode {
-    my ($self, $document) = @_;
-        return undef;
-}
-
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-        my $node = $document->createElement($org::allbinary::logic::visual::transform::template::customizer::includes::globals::GlobalsData::NAME);
-        $node->appendChild('org::allbinary::business::context::modules::storefront::StoreFrontView'->new($self->{storeFrontInterface})->toXmlNode($document));
-        return $node;
-}
-
-use java::lang::Object ();
-use org::allbinary::business::context::modules::storefront::StoreFrontFactory ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::business::context::modules::storefront::StoreFrontView ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::control::validate::Validation ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonStrings ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::logic::visual::transform::template::customizer::includes::globals::GlobalsData ();
-
-1;
 

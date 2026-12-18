@@ -11,58 +11,60 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.advertisement.product
 
-package org::allbinary::business::advertisement::product::AdvertisementProduct;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::business::advertisement::product::AdvertisementProductInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{type} = undef;
-    $self->{link} = undef;
-    $self->{number} = 0;
-    $self->{constraint} = undef;
+if {[info object isa class ::AdvertisementProduct]} {
+    oo::define ::AdvertisementProduct superclass ::JObject
+} else {
+oo::class create ::AdvertisementProduct {
+    superclass ::JObject
+}
 }
 
+oo::define ::AdvertisementProduct {
+    method initDefaults_AdvertisementProduct {} {
+        my variable type link number constraint
+        set type {}
+        set link {}
+        set number 0
+        set constraint {}
+    }
+    method initFields_AdvertisementProduct {} {
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_AdvertisementProduct
+        next
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+    method getType {} {
+        return [my jget type]
+    }
+    
+
+    method getLink {} {
+        return [my jget link]
+    }
+    
+
+    method getNumber {} {
+        return [my jget number]
+    }
+    
+
+    method getTwoDimensionalConstraint {} {
+        return [my jget constraint]
+    }
+}
+jregisterclass {org.allbinary.business.advertisement.product.AdvertisementProduct} ::AdvertisementProduct {::AdvertisementProductInterface}
+
+namespace eval ::AdvertisementProduct {
 }
 
-
-sub getType {
-    my ($self) = @_;
-        return $self->{type};
-}
-
-
-sub getLink {
-    my ($self) = @_;
-        return $self->{link};
-}
-
-
-sub getNumber {
-    my ($self) = @_;
-        return $self->{number};
-}
-
-
-sub getTwoDimensionalConstraint {
-    my ($self) = @_;
-        return $self->{constraint};
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::control::contraints::size::TwoDimensionalConstraintInterface ();
-use org::allbinary::business::advertisement::product::AdvertisementProductInterface ();
-
-1;
 

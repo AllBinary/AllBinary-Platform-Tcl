@@ -23,11 +23,12 @@ oo::class create ::WeaponLayerArrayLayerCircularStaticPool {
 
 oo::define ::WeaponLayerArrayLayerCircularStaticPool {
     method initDefaults_WeaponLayerArrayLayerCircularStaticPool {} {
-        my jset MAX 0
-        my jset circularIndexUtil {}
-        my jset WEAPONLAYER_ARRAY {}
-        my jset TWO_WEAPONLAYER_ARRAY {}
-        my jset THREE_WEAPONLAYER_ARRAY {}
+        my variable MAX circularIndexUtil WEAPONLAYER_ARRAY TWO_WEAPONLAYER_ARRAY THREE_WEAPONLAYER_ARRAY
+        set MAX 0
+        set circularIndexUtil {}
+        set WEAPONLAYER_ARRAY {}
+        set TWO_WEAPONLAYER_ARRAY {}
+        set THREE_WEAPONLAYER_ARRAY {}
     }
     method initFields_WeaponLayerArrayLayerCircularStaticPool {} {
         my jset MAX 5
@@ -47,14 +48,15 @@ oo::define ::WeaponLayerArrayLayerCircularStaticPool {
     
 
     method init {} {
+        my variable WEAPONLAYER_ARRAY TWO_WEAPONLAYER_ARRAY THREE_WEAPONLAYER_ARRAY
         for {set index 0} {[expr {$index < [my jget MAX]}]} {jpostincr index 1} {
-            [my jget WEAPONLAYER_ARRAY] set $index [jarray 1 {} {ClassOrInterfaceType}]
-            [my jget TWO_WEAPONLAYER_ARRAY] set $index [jarray 2 {} {ClassOrInterfaceType}]
-            [my jget THREE_WEAPONLAYER_ARRAY] set $index [jarray 3 {} {ClassOrInterfaceType}]
+            $WEAPONLAYER_ARRAY set $index [jarray 1 {} {ClassOrInterfaceType}]
+            $TWO_WEAPONLAYER_ARRAY set $index [jarray 2 {} {ClassOrInterfaceType}]
+            $THREE_WEAPONLAYER_ARRAY set $index [jarray 3 {} {ClassOrInterfaceType}]
         }
-        my jset WEAPONLAYER_ARRAY [my jget WEAPONLAYER_ARRAY]
-        my jset TWO_WEAPONLAYER_ARRAY [my jget TWO_WEAPONLAYER_ARRAY]
-        my jset THREE_WEAPONLAYER_ARRAY [my jget THREE_WEAPONLAYER_ARRAY]
+        my jset WEAPONLAYER_ARRAY $WEAPONLAYER_ARRAY
+        my jset TWO_WEAPONLAYER_ARRAY $TWO_WEAPONLAYER_ARRAY
+        my jset THREE_WEAPONLAYER_ARRAY $THREE_WEAPONLAYER_ARRAY
     }
     
 
@@ -71,8 +73,9 @@ oo::define ::WeaponLayerArrayLayerCircularStaticPool {
     
 
     method getInstanceArray {size} {
-        set weaponLayerArray [[my getWeaponLayerArrays $size] get [[my jget circularIndexUtil] getIndex]]
-        [my jget circularIndexUtil] next
+        my variable circularIndexUtil
+        set weaponLayerArray [[my getWeaponLayerArrays $size] get [$circularIndexUtil getIndex]]
+        $circularIndexUtil next
         return $weaponLayerArray
     }
 }

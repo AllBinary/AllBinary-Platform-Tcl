@@ -11,81 +11,105 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.android.api5
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ActivityFractureUtilAPI1}
 
-package org::allbinary::android::api5::ActivityFractureUtilAPI5;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::android::api1::ActivityFractureUtilAPI1';
-
-tie our $instance5, 'java::lang::LazyStatic', sub { 'org::allbinary::android::api5::ActivityFractureUtilAPI5'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{FEATURE_TOUCHSCREEN_MULTITOUCH} = "android.hardware.touchscreen.multitouch";
-    $self->{FEATURE_TOUCHSCREEN} = "android.hardware.touchscreen";
-    $self->{FEATURE_TOUCHSCREEN_MULTITOUCH_DISTINCT} = "android.hardware.touchscreen.multitouch.distinct";
+if {[info object isa class ::ActivityFractureUtilAPI5]} {
+    oo::define ::ActivityFractureUtilAPI5 superclass ::ActivityFractureUtilAPI1
+} else {
+oo::class create ::ActivityFractureUtilAPI5 {
+    superclass ::ActivityFractureUtilAPI1
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
+oo::define ::ActivityFractureUtilAPI5 {
+    method initDefaults_ActivityFractureUtilAPI5 {} {
+        my variable FEATURE_TOUCHSCREEN_MULTITOUCH FEATURE_TOUCHSCREEN FEATURE_TOUCHSCREEN_MULTITOUCH_DISTINCT
+        set FEATURE_TOUCHSCREEN_MULTITOUCH {}
+        set FEATURE_TOUCHSCREEN {}
+        set FEATURE_TOUCHSCREEN_MULTITOUCH_DISTINCT {}
+    }
+    method initFields_ActivityFractureUtilAPI5 {} {
+        my jset FEATURE_TOUCHSCREEN_MULTITOUCH "android.hardware.touchscreen.multitouch"
+        my jset FEATURE_TOUCHSCREEN "android.hardware.touchscreen"
+        my jset FEATURE_TOUCHSCREEN_MULTITOUCH_DISTINCT "android.hardware.touchscreen.multitouch.distinct"
+        return
+    }
+
+    constructor {} {
+        my initDefaults_ActivityFractureUtilAPI5
+        next
+        my initFields_ActivityFractureUtilAPI5
+    }
+    
+    
+
+    method process {activity} {
+        set touchScreenFactory [::TouchScreenFactory::getInstance]
+        set touchScreenTypeFactory [::TouchScreenTypeFactory::getInstance]
+        $touchScreenFactory setTouch [my isTouch $activity]
+        $touchScreenFactory setMultiTouch [my isMultiTouch $activity]
+        $touchScreenFactory setMultiTouchDistinct [my isMultiTouchDistinct $activity]
+        $touchScreenTypeFactory update $activity
+        set commonStrings [::CommonStrings::getInstance]
+        ::PreLogUtil::put [jstr $touchScreenFactory] [self] [$commonStrings jget PROCESS]
+    }
+    
+    method isTouch {args} {
+        if {[llength $args] == 1} {
+            lassign $args activity
+        return [my isFeature $activity [my jget FEATURE_TOUCHSCREEN]]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    method isMultiTouch {args} {
+        if {[llength $args] == 1} {
+            lassign $args activity
+        return [my isFeature $activity [my jget FEATURE_TOUCHSCREEN_MULTITOUCH]]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    method isMultiTouchDistinct {args} {
+        if {[llength $args] == 1} {
+            lassign $args activity
+        return [my isFeature $activity [my jget FEATURE_TOUCHSCREEN_MULTITOUCH_DISTINCT]]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+
+    method isFeature {activity property} {
+        return [[$activity getPackageManager] hasSystemFeature $property]
+    }
+}
+jregisterclass {org.allbinary.android.api5.ActivityFractureUtilAPI5} ::ActivityFractureUtilAPI5
+
+namespace eval ::ActivityFractureUtilAPI5 {
+    variable instance5Value {}
+    variable instance5Set 0
+    proc staticGet_instance5 {} {
+        variable instance5Value
+        variable instance5Set
+        if {!$instance5Set} {
+            set instance5Set 1
+            set instance5Value [::ActivityFractureUtilAPI5 new]
+        }
+        return $instance5Value
+    }
+    proc staticSet_instance5 {value} {
+        variable instance5Value
+        variable instance5Set
+        set instance5Set 1
+        set instance5Value $value
+    }
+    proc getInstance {} {
+        return [::ActivityFractureUtilAPI5::staticGet_instance5]
+    }
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::android::api5::ActivityFractureUtilAPI5::instance5;
-}
-
-
-sub process {
-    my ($self, $activity) = @_;
-        my $touchScreenFactory = 'org::allbinary::input::motion::button::TouchScreenFactory'->getInstance();
-        my $touchScreenTypeFactory = 'org::allbinary::input::motion::button::TouchScreenTypeFactory'->getInstance();
-        $touchScreenFactory->setTouch($self->isTouch($activity));
-        $touchScreenFactory->setMultiTouch($self->isMultiTouch($activity));
-        $touchScreenFactory->setMultiTouchDistinct($self->isMultiTouchDistinct($activity));
-        $touchScreenTypeFactory->update($activity);
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        'org::allbinary::logic::communication::log::PreLogUtil'->put($touchScreenFactory->toString(), $self, $commonStrings->{PROCESS});
-}
-
-
-sub isTouch {
-    my ($self, $activity) = @_;
-        return $self->isFeature($activity, $self->{FEATURE_TOUCHSCREEN});
-}
-
-
-sub isMultiTouch {
-    my ($self, $activity) = @_;
-        return $self->isFeature($activity, $self->{FEATURE_TOUCHSCREEN_MULTITOUCH});
-}
-
-
-sub isMultiTouchDistinct {
-    my ($self, $activity) = @_;
-        return $self->isFeature($activity, $self->{FEATURE_TOUCHSCREEN_MULTITOUCH_DISTINCT});
-}
-
-
-sub isFeature {
-    my ($self, $activity, $property) = @_;
-        return $activity->getPackageManager()->hasSystemFeature($property);
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use android::app::Activity ();
-use org::allbinary::input::motion::button::TouchScreenTypeFactory ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::android::api1::ActivityFractureUtilAPI1 ();
-use org::allbinary::input::motion::button::TouchScreenFactory ();
-
-1;
 

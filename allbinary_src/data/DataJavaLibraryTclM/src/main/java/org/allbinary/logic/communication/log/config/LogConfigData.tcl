@@ -11,39 +11,60 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.log.config
 
-package org::allbinary::logic::communication::log::config::LogConfigData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::communication::log::config::LogConfigData'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{NAME} = "LOG_CONFIG_NAME";
-    $self->{DESCRIPTION} = "LOG_CONFIG_DESCRIPTION";
-    $self->{FILE} = "LOG_CONFIG_FILE";
+if {[info object isa class ::LogConfigData]} {
+    oo::define ::LogConfigData superclass ::JObject
+} else {
+oo::class create ::LogConfigData {
+    superclass ::JObject
+}
 }
 
+oo::define ::LogConfigData {
+    method initDefaults_LogConfigData {} {
+        my variable NAME DESCRIPTION FILE
+        set NAME {}
+        set DESCRIPTION {}
+        set FILE {}
+    }
+    method initFields_LogConfigData {} {
+        my jset NAME "LOG_CONFIG_NAME"
+        my jset DESCRIPTION "LOG_CONFIG_DESCRIPTION"
+        my jset FILE "LOG_CONFIG_FILE"
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_LogConfigData
+        next
+        my initFields_LogConfigData
+    }
+}
+jregisterclass {org.allbinary.logic.communication.log.config.LogConfigData} ::LogConfigData
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::communication::log::config::LogConfigData::instance;
+namespace eval ::LogConfigData {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::LogConfigData new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::LogConfigData::staticGet_instance]
+    }
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-
-1;
 

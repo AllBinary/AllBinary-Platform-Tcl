@@ -11,37 +11,39 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary
 
-package org::allbinary::AllBinaryAndroidGameInitializationUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::AllBinaryAndroidGameInitializationUtil]} {
+    oo::define ::AllBinaryAndroidGameInitializationUtil superclass ::JObject
+} else {
+oo::class create ::AllBinaryAndroidGameInitializationUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::AllBinaryAndroidGameInitializationUtil {
+    method initDefaults_AllBinaryAndroidGameInitializationUtil {} {
+    }
+    method initFields_AllBinaryAndroidGameInitializationUtil {} {
+        return
+    }
 
-sub init {
-    my ($class) = @_;
-        my $resourceUtil = 'org::allbinary::data::resource::ResourceUtil'->getInstance();
-        my $androidResources = 'org::allbinary::AndroidResources'->getInstance();
-        my $licenseInitInfoUtil = 'org::allbinary::business::init::LicenseInitInfoUtil'->getInstance();
-        $resourceUtil->addResource($licenseInitInfoUtil->{INITFILENAME}, ("" . ($androidResources->{raw}->{licenseinitdata})));
-        $resourceUtil->addResource('org::allbinary::logic::system::security::licensing::PartnerIdentifierFileUtil'->getInstance()->{FILE_NAME}, ("" . ($androidResources->{raw}->{partner})));
-        $resourceUtil->addResource($licenseInitInfoUtil->{ABOUT}, ("" . ($androidResources->{raw}->{about})));
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.AllBinaryAndroidGameInitializationUtil} ::AllBinaryAndroidGameInitializationUtil
+
+namespace eval ::AllBinaryAndroidGameInitializationUtil {
+    proc init {} {
+        set resourceUtil [::ResourceUtil::getInstance]
+        set androidResources [::AndroidResources::getInstance]
+        set licenseInitInfoUtil [::LicenseInitInfoUtil::getInstance]
+        $resourceUtil addResource [$licenseInitInfoUtil jget INITFILENAME] [jstr [[$androidResources jget raw] jget licenseinitdata]]
+        $resourceUtil addResource [[::PartnerIdentifierFileUtil::getInstance] jget FILE_NAME] [jstr [[$androidResources jget raw] jget partner]]
+        $resourceUtil addResource [$licenseInitInfoUtil jget ABOUT] [jstr [[$androidResources jget raw] jget about]]
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::business::init::LicenseInitInfoUtil ();
-use org::allbinary::data::resource::ResourceUtil ();
-use org::allbinary::logic::system::security::licensing::PartnerIdentifierFileUtil ();
-use org::allbinary::AndroidResources ();
-
-1;
 

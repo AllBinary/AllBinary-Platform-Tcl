@@ -11,182 +11,211 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.log.config
 
-package org::allbinary::logic::communication::log::config::LoggingInitInfo;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $INITFILENAME = "logConfig.xml";
-tie our $PACKAGE, 'java::lang::LazyStatic', sub { 'org::allbinary::globals::PATH_GLOBALS'->getInstance()->{INIT_PATH} };
-our $logConfigInfoList = undef;
-our $hasRead = 0;
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::LoggingInitInfo]} {
+    oo::define ::LoggingInitInfo superclass ::JObject
+} else {
+oo::class create ::LoggingInitInfo {
+    superclass ::JObject
+}
 }
 
+oo::define ::LoggingInitInfo {
+    method initDefaults_LoggingInitInfo {} {
+    }
+    method initFields_LoggingInitInfo {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+    
+    
+    
+    
+    
 
-# throws Exception
-sub getDoc {
-    my ($class) = @_;
-        my $path = 'org::allbinary::globals::URLGLOBALS'->getWebappPath() + $org::allbinary::logic::communication::log::config::LoggingInitInfo::PACKAGE;
-        my $FILEABPATH = 'org::allbinary::logic::io::path::AbPath'->new($path, $INITFILENAME);
-        my $file = 'org::allbinary::logic::io::file::AbFile'->createAbFileFromAbPath($FILEABPATH);
-        my $document = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create('org::allbinary::logic::io::AbFileLocalInputStream'->new($file));
-        return $document;
-}
-
-
-# throws Exception
-sub write {
-    my ($class) = @_;
+    method isValid {} {
         try {
-            $org::allbinary::logic::communication::log::config::LoggingInitInfo::hasRead = 0;
-        } catch ($e) {
-            die $e;
+            return true
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            return false
         }
-}
+    }
+    
+    
+    
+    
+    
 
+    method getNumberOfLogConfigs {} {
+        return [[::LoggingInitInfo::staticGet_logConfigInfoList] size]
+    }
+    
 
-# throws Exception
-sub read {
-    my ($class) = @_;
+    method toString {} {
         try {
-            my $document = 'org::allbinary::logic::communication::log::config::LoggingInitInfo'->getDoc();
-            my $logConfigsNodeList = $document->getElementsByTagName('org::allbinary::logic::communication::log::config::LogConfigsData'->getInstance()->{NAME});
-            my $logConfigsNode = $logConfigsNodeList->item(0);
-            my $logConfigNodeVector = 'org::allbinary::data::tree::dom::DomSearchHelper'->getAllNodes('org::allbinary::logic::communication::log::config::LogConfigData'->getInstance()->{NAME}, $logConfigsNode->getChildNodes());
-            $org::allbinary::logic::communication::log::config::LoggingInitInfo::logConfigInfoList = 'org::allbinary::util::BasicArrayListD'->new();
-            my $size = $logConfigNodeVector->size();
-            for (my $i = 0; $i < $size; $i++) {
-                my $node = $logConfigNodeVector->get($i);
-                my $logConfigInfo = 'org::allbinary::logic::communication::log::config::LogConfig'->new($node);
-                $org::allbinary::logic::communication::log::config::LoggingInitInfo::logConfigInfoList->add($logConfigInfo);
-            }
-        } catch ($e) {
-            die $e;
+            set document [::LoggingInitInfo::getDoc]
+            return [::XmlDocumentHelper::toString1 $document]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            return "Error"
         }
+    }
 }
+jregisterclass {org.allbinary.logic.communication.log.config.LoggingInitInfo} ::LoggingInitInfo
 
-
-sub setHasRead {
-    my ($class, $value) = @_;
-        $org::allbinary::logic::communication::log::config::LoggingInitInfo::hasRead = $value;
-}
-
-
-# throws Exception
-sub updateIfNeeded {
-    my ($class) = @_;
-        if (!$org::allbinary::logic::communication::log::config::LoggingInitInfo::hasRead) {
-            'org::allbinary::logic::communication::log::config::LoggingInitInfo'->read();
-            $org::allbinary::logic::communication::log::config::LoggingInitInfo::hasRead = 1;
-            if (!defined($org::allbinary::logic::communication::log::config::LoggingInitInfo::logConfigInfoList)) {
-                die ("Read Failed");
-            }
+namespace eval ::LoggingInitInfo {
+    variable INITFILENAMEValue {}
+    variable INITFILENAMESet 0
+    proc staticGet_INITFILENAME {} {
+        variable INITFILENAMEValue
+        variable INITFILENAMESet
+        if {!$INITFILENAMESet} {
+            set INITFILENAMESet 1
+            set INITFILENAMEValue "logConfig.xml"
         }
-}
-
-
-sub isValid {
-    my ($self) = @_;
+        return $INITFILENAMEValue
+    }
+    proc staticSet_INITFILENAME {value} {
+        variable INITFILENAMEValue
+        variable INITFILENAMESet
+        set INITFILENAMESet 1
+        set INITFILENAMEValue $value
+    }
+    variable PACKAGEValue {}
+    variable PACKAGESet 0
+    proc staticGet_PACKAGE {} {
+        variable PACKAGEValue
+        variable PACKAGESet
+        if {!$PACKAGESet} {
+            set PACKAGESet 1
+            set PACKAGEValue [[::PATH_GLOBALS::getInstance] jget INIT_PATH]
+        }
+        return $PACKAGEValue
+    }
+    proc staticSet_PACKAGE {value} {
+        variable PACKAGEValue
+        variable PACKAGESet
+        set PACKAGESet 1
+        set PACKAGEValue $value
+    }
+    variable logConfigInfoListValue {}
+    variable logConfigInfoListSet 0
+    proc staticGet_logConfigInfoList {} {
+        variable logConfigInfoListValue
+        variable logConfigInfoListSet
+        if {!$logConfigInfoListSet} {
+            set logConfigInfoListSet 1
+            set logConfigInfoListValue {}
+        }
+        return $logConfigInfoListValue
+    }
+    proc staticSet_logConfigInfoList {value} {
+        variable logConfigInfoListValue
+        variable logConfigInfoListSet
+        set logConfigInfoListSet 1
+        set logConfigInfoListValue $value
+    }
+    variable hasReadValue {}
+    variable hasReadSet 0
+    proc staticGet_hasRead {} {
+        variable hasReadValue
+        variable hasReadSet
+        if {!$hasReadSet} {
+            set hasReadSet 1
+            set hasReadValue false
+        }
+        return $hasReadValue
+    }
+    proc staticSet_hasRead {value} {
+        variable hasReadValue
+        variable hasReadSet
+        set hasReadSet 1
+        set hasReadValue $value
+    }
+    proc getDoc {} {
+        set path [string cat [::URLGLOBALS::getWebappPath] [::LoggingInitInfo::staticGet_PACKAGE]]
+        set FILEABPATH [::AbPath new $path [::LoggingInitInfo::staticGet_INITFILENAME]]
+        set file [::AbFile::createAbFileFromAbPath $FILEABPATH]
+        set document [::DomDocumentHelper::create [::AbFileLocalInputStream new $file]]
+        return $document
+    }
+    proc write {} {
         try {
-            return 1;
-        } catch ($e) {
-            return 0;
+            ::LoggingInitInfo::staticSet_hasRead false
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error $e
         }
-}
-
-
-sub set {
-    my ($class, $logConfigInfoVector) = @_;
-        $org::allbinary::logic::communication::log::config::LoggingInitInfo::logConfigInfoList = $logConfigInfoVector;
-}
-
-
-# throws Exception
-sub get {
-    my ($class) = @_;
-        'org::allbinary::logic::communication::log::config::LoggingInitInfo'->updateIfNeeded();
-        return $org::allbinary::logic::communication::log::config::LoggingInitInfo::logConfigInfoList;
-}
-
-
-# throws Exception
-sub getTypeNameList {
-    my ($class) = @_;
-        'org::allbinary::logic::communication::log::config::LoggingInitInfo'->updateIfNeeded();
-        my $allLogTypeVector = 'org::allbinary::util::BasicArrayListD'->new();
-        my $size = $org::allbinary::logic::communication::log::config::LoggingInitInfo::logConfigInfoList->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $logConfigInfo = $org::allbinary::logic::communication::log::config::LoggingInitInfo::logConfigInfoList->{objectArray}->[$index];
-            my $logTypeVector = $logConfigInfo->getTypeVector();
-            if ($logConfigInfo->isEnabled()) {
-                $allLogTypeVector->addAllList($logTypeVector);
-            }
-        }
-        return $allLogTypeVector;
-}
-
-
-# throws Exception
-sub getTypeList {
-    my ($class) = @_;
-        'org::allbinary::logic::communication::log::config::LoggingInitInfo'->updateIfNeeded();
-        my $allLogTypeVector = 'org::allbinary::util::BasicArrayListD'->new();
-        my $size = $org::allbinary::logic::communication::log::config::LoggingInitInfo::logConfigInfoList->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $logConfigInfo = $org::allbinary::logic::communication::log::config::LoggingInitInfo::logConfigInfoList->{objectArray}->[$index];
-            my $logTypeVector = $logConfigInfo->getTypeVector();
-            if ($logConfigInfo->isEnabled()) {
-                $allLogTypeVector->addAllList($logTypeVector);
-            }
-        }
-        return $allLogTypeVector;
-}
-
-
-# throws Exception
-sub getNumberOfLogConfigs {
-    my ($self) = @_;
-        return $org::allbinary::logic::communication::log::config::LoggingInitInfo::logConfigInfoList->size();
-}
-
-
-sub toString {
-    my ($self) = @_;
+    }
+    proc read {} {
         try {
-            my $document = 'org::allbinary::logic::communication::log::config::LoggingInitInfo'->getDoc();
-            return 'org::allbinary::data::tree::dom::document::XmlDocumentHelper'->toString($document);
-        } catch ($e) {
-            return "Error";
+            set document [::LoggingInitInfo::getDoc]
+            set logConfigsNodeList [$document getElementsByTagName [[::LogConfigsData::getInstance] jget NAME]]
+            set logConfigsNode [$logConfigsNodeList item 0]
+            set logConfigNodeVector [::DomSearchHelper::getAllNodes [[::LogConfigData::getInstance] jget NAME] [$logConfigsNode getChildNodes]]
+            ::LoggingInitInfo::staticSet_logConfigInfoList [::BasicArrayListD new]
+            set size [$logConfigNodeVector size]
+            for {set i 0} {[expr {$i < $size}]} {jpostincr i 1} {
+                set node [$logConfigNodeVector get $i]
+                set logConfigInfo [::LogConfig new $node]
+                [::LoggingInitInfo::staticGet_logConfigInfoList] add $logConfigInfo
+            }
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error $e
         }
+    }
+    proc setHasRead {value} {
+        ::LoggingInitInfo::staticSet_hasRead $value
+    }
+    proc updateIfNeeded {} {
+        if {[expr {![::LoggingInitInfo::staticGet_hasRead]}]} {
+            ::LoggingInitInfo::read
+            ::LoggingInitInfo::staticSet_hasRead true
+            if {[expr {[::LoggingInitInfo::staticGet_logConfigInfoList] eq {}}]} {
+                ::error [jexception Exception "Read Failed"]
+            }
+        }
+    }
+    proc set {logConfigInfoVector} {
+        ::LoggingInitInfo::staticSet_logConfigInfoList $logConfigInfoVector
+    }
+    proc get {} {
+        ::LoggingInitInfo::updateIfNeeded
+        return [::LoggingInitInfo::staticGet_logConfigInfoList]
+    }
+    proc getTypeNameList {} {
+        ::LoggingInitInfo::updateIfNeeded
+        set allLogTypeVector [::BasicArrayListD new]
+        set size [[::LoggingInitInfo::staticGet_logConfigInfoList] size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set logConfigInfo [[[::LoggingInitInfo::staticGet_logConfigInfoList] jget objectArray] get $index]
+            set logTypeVector [$logConfigInfo getTypeVector]
+            if {[$logConfigInfo isEnabled]} {
+                $allLogTypeVector addAllList $logTypeVector
+            }
+        }
+        return $allLogTypeVector
+    }
+    proc getTypeList {} {
+        ::LoggingInitInfo::updateIfNeeded
+        set allLogTypeVector [::BasicArrayListD new]
+        set size [[::LoggingInitInfo::staticGet_logConfigInfoList] size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set logConfigInfo [[[::LoggingInitInfo::staticGet_logConfigInfoList] jget objectArray] get $index]
+            set logTypeVector [$logConfigInfo getTypeVector]
+            if {[$logConfigInfo isEnabled]} {
+                $allLogTypeVector addAllList $logTypeVector
+            }
+        }
+        return $allLogTypeVector
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
-use org::allbinary::data::tree::dom::document::XmlDocumentHelper ();
-use org::allbinary::globals::PATH_GLOBALS ();
-use org::allbinary::globals::URLGLOBALS ();
-use org::allbinary::logic::io::AbFileLocalInputStream ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
-use org::allbinary::logic::communication::log::config::LogConfigsData ();
-use org::allbinary::logic::communication::log::config::LogConfigData ();
-use org::allbinary::logic::communication::log::config::LogConfig ();
-
-1;
 

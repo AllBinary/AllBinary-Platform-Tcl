@@ -24,8 +24,9 @@ oo::class create ::GameCanvasPauseRunnable {
 
 oo::define ::GameCanvasPauseRunnable {
     method initDefaults_GameCanvasPauseRunnable {} {
-        my jset logUtil {}
-        my jset allBinaryGameCanvas {}
+        my variable logUtil allBinaryGameCanvas
+        set logUtil {}
+        set allBinaryGameCanvas {}
     }
     method initFields_GameCanvasPauseRunnable {} {
         my jset logUtil [::LogUtil::getInstance]

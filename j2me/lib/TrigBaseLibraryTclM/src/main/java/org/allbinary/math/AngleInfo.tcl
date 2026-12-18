@@ -23,9 +23,10 @@ oo::class create ::AngleInfo {
 
 oo::define ::AngleInfo {
     method initDefaults_AngleInfo {} {
-        my jset angleIncrementInfo {}
-        my jset angle 0
-        my jset frameUtil {}
+        my variable angleIncrementInfo angle frameUtil
+        set angleIncrementInfo {}
+        set angle 0
+        set frameUtil {}
     }
     method initFields_AngleInfo {} {
         

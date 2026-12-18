@@ -11,25 +11,64 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.money.tax.components
 
-package org::allbinary::business::user::commerce::money::tax::components::TaxData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $NAME = "TAX_NAME";
-our $RATE = "TAX_RATE";
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::TaxData]} {
+    oo::define ::TaxData superclass ::JObject
+} else {
+oo::class create ::TaxData {
+    superclass ::JObject
+}
 }
 
-use java::lang::Object ();
+oo::define ::TaxData {
+    method initDefaults_TaxData {} {
+    }
+    method initFields_TaxData {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.money.tax.components.TaxData} ::TaxData
 
-1;
+namespace eval ::TaxData {
+    variable NAMEValue {}
+    variable NAMESet 0
+    proc staticGet_NAME {} {
+        variable NAMEValue
+        variable NAMESet
+        if {!$NAMESet} {
+            set NAMESet 1
+            set NAMEValue "TAX_NAME"
+        }
+        return $NAMEValue
+    }
+    proc staticSet_NAME {value} {
+        variable NAMEValue
+        variable NAMESet
+        set NAMESet 1
+        set NAMEValue $value
+    }
+    variable RATEValue {}
+    variable RATESet 0
+    proc staticGet_RATE {} {
+        variable RATEValue
+        variable RATESet
+        if {!$RATESet} {
+            set RATESet 1
+            set RATEValue "TAX_RATE"
+        }
+        return $RATEValue
+    }
+    proc staticSet_RATE {value} {
+        variable RATEValue
+        variable RATESet
+        set RATESet 1
+        set RATEValue $value
+    }
+}
+
 

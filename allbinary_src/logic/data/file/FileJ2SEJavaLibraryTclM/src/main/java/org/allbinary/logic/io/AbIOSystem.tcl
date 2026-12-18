@@ -23,7 +23,8 @@ oo::class create ::AbIOSystem {
 
 oo::define ::AbIOSystem {
     method initDefaults_AbIOSystem {} {
-        my jset type {}
+        my variable type
+        set type {}
     }
     method initFields_AbIOSystem {} {
         my jset type "java.io"

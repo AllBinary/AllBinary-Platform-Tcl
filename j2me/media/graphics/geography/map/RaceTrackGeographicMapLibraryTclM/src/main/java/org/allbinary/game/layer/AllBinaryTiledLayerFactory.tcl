@@ -29,9 +29,7 @@ oo::define ::AllBinaryTiledLayerFactory {
     }
 
     constructor {} {
-        my initDefaults_AllBinaryTiledLayerFactory
         next
-        my initFields_AllBinaryTiledLayerFactory
     }
     
 

@@ -11,91 +11,101 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.io
 
-package org::allbinary::logic::io::CloudStreamUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::io::CloudStreamUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::CloudStreamUtil]} {
+    oo::define ::CloudStreamUtil superclass ::JObject
+} else {
+oo::class create ::CloudStreamUtil {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
+oo::define ::CloudStreamUtil {
+    method initDefaults_CloudStreamUtil {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_CloudStreamUtil {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
 
+    constructor {} {
+        my initDefaults_CloudStreamUtil
+        next
+        my initFields_CloudStreamUtil
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::io::CloudStreamUtil::instance;
-}
-
-
-# throws Exception
-sub getFile {
-    my ($self, $file) = @_;
-        my $inputStream = 'org::allbinary::logic::io::AbFileInputStream'->createFromAbFile($file);
-        my $available = $inputStream->available();
-        if ($available > 0) {
-            if ($org::allbinary::logic::io::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::io::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                $self->{logUtil}->putF("Cloud File Bytes: " . $available, $self, "processRequest()");
+    method getFile {file} {
+        set inputStream [::AbFileInputStream::createFromAbFile $file]
+        set available [$inputStream available]
+        if {[expr {$available > 0}]} {
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                [my jget logUtil] putF [string cat "Cloud File Bytes: " [jstr $available]] [self] "processRequest()"
             }
         }
-        return $inputStream;
-}
+        return $inputStream
+    }
+    
 
-
-# throws Exception
-sub getFileAnyWhere {
-    my ($self, $file) = @_;
-        my $inputStream = 'org::allbinary::logic::io::AbFileLocalInputStream'->new($file);
-        my $available = $inputStream->available();
-        if ($available > 0) {
-            if ($org::allbinary::logic::io::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::io::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                $self->{logUtil}->putF("Local File Bytes: " . $available, $self, "processRequest()");
+    method getFileAnyWhere {file} {
+        my variable logUtil
+        set inputStream [::AbFileLocalInputStream new $file]
+        set available [$inputStream available]
+        if {[expr {$available > 0}]} {
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                $logUtil putF [string cat "Local File Bytes: " [jstr $available]] [self] "processRequest()"
             }
         } else {
-            $inputStream = 'org::allbinary::logic::io::AbFileInputStream'->createFromAbFile($file);
-            $available = $inputStream->available();
-            if ($available > 0) {
-                if ($org::allbinary::logic::io::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::io::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                    $self->{logUtil}->putF("Cloud File Bytes: " . $available, $self, "processRequest()");
+            set inputStream [::AbFileInputStream::createFromAbFile $file]
+            set available [$inputStream available]
+            if {[expr {$available > 0}]} {
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                    $logUtil putF [string cat "Cloud File Bytes: " [jstr $available]] [self] "processRequest()"
                 }
             }
         }
-        return $inputStream;
-}
+        return $inputStream
+    }
+    
 
-
-# throws Exception
-sub getFileLocal {
-    my ($self, $file) = @_;
-        my $inputStream = 'org::allbinary::logic::io::AbFileLocalInputStream'->new($file);
-        my $available = $inputStream->available();
-        if ($available > 0) {
-            if ($org::allbinary::logic::io::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::io::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                $self->{logUtil}->putF("Local File Bytes: " . $available, $self, "processRequest()");
+    method getFileLocal {file} {
+        set inputStream [::AbFileLocalInputStream new $file]
+        set available [$inputStream available]
+        if {[expr {$available > 0}]} {
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                [my jget logUtil] putF [string cat "Local File Bytes: " [jstr $available]] [self] "processRequest()"
             }
         }
-        return $inputStream;
+        return $inputStream
+    }
+}
+jregisterclass {org.allbinary.logic.io.CloudStreamUtil} ::CloudStreamUtil
+
+namespace eval ::CloudStreamUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::CloudStreamUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::CloudStreamUtil::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use java::io::InputStream ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::AbFileInputStream ();
-use org::allbinary::logic::io::AbFileLocalInputStream ();
-
-1;
 

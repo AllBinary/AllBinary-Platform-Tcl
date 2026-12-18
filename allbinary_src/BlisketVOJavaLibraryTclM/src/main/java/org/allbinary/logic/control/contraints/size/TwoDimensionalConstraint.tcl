@@ -11,56 +11,56 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.control.contraints.size
 
-package org::allbinary::logic::control::contraints::size::TwoDimensionalConstraint;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::logic::control::contraints::size::TwoDimensionalConstraintInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{widthSizeConstraintInterface} = undef;
-    $self->{heightSizeConstraintInterface} = undef;
+if {[info object isa class ::TwoDimensionalConstraint]} {
+    oo::define ::TwoDimensionalConstraint superclass ::JObject
+} else {
+oo::class create ::TwoDimensionalConstraint {
+    superclass ::JObject
+}
 }
 
+oo::define ::TwoDimensionalConstraint {
+    method initDefaults_TwoDimensionalConstraint {} {
+        my variable widthSizeConstraintInterface heightSizeConstraintInterface
+        set widthSizeConstraintInterface {}
+        set heightSizeConstraintInterface {}
+    }
+    method initFields_TwoDimensionalConstraint {} {
+        
+        
+        return
+    }
+    
+    constructor {node} {
+        my initDefaults_TwoDimensionalConstraint
+        next
+    }
+    
 
-sub new {
-    my ($class, $node) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+    method getHeight {} {
+        return [my jget heightSizeConstraintInterface]
+    }
+    
+
+    method getWidth {} {
+        return [my jget widthSizeConstraintInterface]
+    }
+    
+
+    method setHeight {heightSizeConstraintInterface} {
+        my jset heightSizeConstraintInterface $heightSizeConstraintInterface
+    }
+    
+
+    method setWidth {widthSizeConstraintInterface} {
+        my jset widthSizeConstraintInterface $widthSizeConstraintInterface
+    }
+}
+jregisterclass {org.allbinary.logic.control.contraints.size.TwoDimensionalConstraint} ::TwoDimensionalConstraint {::TwoDimensionalConstraintInterface}
+
+namespace eval ::TwoDimensionalConstraint {
 }
 
-
-sub getHeight {
-    my ($self) = @_;
-        return $self->{heightSizeConstraintInterface};
-}
-
-
-sub getWidth {
-    my ($self) = @_;
-        return $self->{widthSizeConstraintInterface};
-}
-
-
-sub setHeight {
-    my ($self, $heightSizeConstraintInterface) = @_;
-        $self->{heightSizeConstraintInterface} = $heightSizeConstraintInterface;
-}
-
-
-sub setWidth {
-    my ($self, $widthSizeConstraintInterface) = @_;
-        $self->{widthSizeConstraintInterface} = $widthSizeConstraintInterface;
-}
-
-use java::lang::Object ();
-use org::w3c::dom::Node ();
-use org::allbinary::logic::control::contraints::size::TwoDimensionalConstraintInterface ();
-
-1;
 

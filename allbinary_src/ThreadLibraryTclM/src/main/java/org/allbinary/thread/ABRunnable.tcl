@@ -23,7 +23,8 @@ oo::class create ::ABRunnable {
 
 oo::define ::ABRunnable {
     method initDefaults_ABRunnable {} {
-        my jset running false
+        my variable running
+        set running false
     }
     method initFields_ABRunnable {} {
         my jset running false

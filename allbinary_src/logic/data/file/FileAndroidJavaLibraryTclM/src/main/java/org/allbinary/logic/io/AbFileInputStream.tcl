@@ -11,104 +11,91 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.io
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::InputStream}
 
-package org::allbinary::logic::io::AbFileInputStream;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{fileInputStream} = undef;
+if {[info object isa class ::AbFileInputStream]} {
+    oo::define ::AbFileInputStream superclass ::InputStream
+} else {
+oo::class create ::AbFileInputStream {
+    superclass ::InputStream
+}
 }
 
+oo::define ::AbFileInputStream {
+    method initDefaults_AbFileInputStream {} {
+        my variable fileInputStream
+        set fileInputStream {}
+    }
+    method initFields_AbFileInputStream {} {
+        
+        return
+    }
+    
+    constructor {fileInputStream} {
+        my initDefaults_AbFileInputStream
+        next
+        my jset fileInputStream $fileInputStream
+    }
+    
 
-sub new {
-    my ($class, $fileInputStream) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{fileInputStream} = $fileInputStream;
-    return $self;
+    method mark {readlimit} {
+        [my jget fileInputStream] mark $readlimit
+    }
+    
+
+    method markSupported {} {
+        return [[my jget fileInputStream] markSupported]
+    }
+    
+
+    method reset {} {
+        [my jget fileInputStream] reset
+    }
+    
+
+    method available {} {
+        return [[my jget fileInputStream] available]
+    }
+    
+
+    method close {} {
+        [my jget fileInputStream] close
+    }
+    
+
+    method getChannel {} {
+        return [[my jget fileInputStream] getChannel]
+    }
+    
+    method read {args} {
+        if {[llength $args] == 0} {
+        return [[my jget fileInputStream] read]
+            return
+        }
+        if {[llength $args] == 1} {
+            lassign $args b
+        return [[my jget fileInputStream] read $b]
+            return
+        }
+        if {[llength $args] == 3} {
+            lassign $args buffer offset count
+        return [[my jget fileInputStream] read $buffer $offset $count]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
+    
+
+    method skip {n} {
+        return [[my jget fileInputStream] skip $n]
+    }
+}
+jregisterclass {org.allbinary.logic.io.AbFileInputStream} ::AbFileInputStream
+
+namespace eval ::AbFileInputStream {
 }
 
-
-sub mark {
-    my ($self, $readlimit) = @_;
-        $self->{fileInputStream}->mark($readlimit);
-}
-
-
-sub markSupported {
-    my ($self) = @_;
-        return $self->{fileInputStream}->markSupported();
-}
-
-
-# throws IOException
-sub reset {
-    my ($self) = @_;
-        $self->{fileInputStream}->reset();
-}
-
-
-# throws IOException
-sub available {
-    my ($self) = @_;
-        return $self->{fileInputStream}->available();
-}
-
-
-# throws IOException
-sub close {
-    my ($self) = @_;
-        $self->{fileInputStream}->close();
-}
-
-
-sub getChannel {
-    my ($self) = @_;
-        return $self->{fileInputStream}->getChannel();
-}
-
-
-# throws IOException
-sub read {
-    my ($self) = @_;
-        return $self->{fileInputStream}->read();
-}
-
-
-# throws IOException
-# Java overloaded method: Perl keeps the last definition
-sub read {
-    my ($self, $b) = @_;
-        return $self->{fileInputStream}->read($b);
-}
-
-
-# throws IOException
-# Java overloaded method: Perl keeps the last definition
-sub read {
-    my ($self, $buffer, $offset, $count) = @_;
-        return $self->{fileInputStream}->read($buffer, $offset, $count);
-}
-
-
-# throws IOException
-sub skip {
-    my ($self, $n) = @_;
-        return $self->{fileInputStream}->skip($n);
-}
-
-use java::lang::Object ();
-# use java::io::FileInputStream ();
-# use java::io::FileNotFoundException ();
-# use java::io::IOException ();
-# use java::io::InputStream ();
-# use java::nio::channels::FileChannel ();
-
-1;
 

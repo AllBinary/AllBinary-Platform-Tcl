@@ -24,7 +24,8 @@ oo::class create ::DownGameKeyEventHandlerBase {
 
 oo::define ::DownGameKeyEventHandlerBase {
     method initDefaults_DownGameKeyEventHandlerBase {} {
-        my jset list {}
+        my variable list
+        set list {}
     }
     method initFields_DownGameKeyEventHandlerBase {} {
         my jset list [::BasicArrayListD new]
@@ -39,8 +40,9 @@ oo::define ::DownGameKeyEventHandlerBase {
     
 
     method addListener {playerGameInput} {
-        if {[expr {![[my jget list] contains $playerGameInput]}]} {
-            [my jget list] add $playerGameInput
+        my variable list
+        if {[expr {![$list contains $playerGameInput]}]} {
+            $list add $playerGameInput
         }
     }
     
@@ -64,9 +66,10 @@ oo::define ::DownGameKeyEventHandlerBase {
     
 
     method fireEvent {eventObject} {
-        for {set index [[my jget list] size]} {[expr {[jpreincr index -1] >= 0}]} {} {
+        my variable list
+        for {set index [$list size]} {[expr {[jpreincr index -1] >= 0}]} {} {
             try {
-                set playerGameInput [[[my jget list] jget objectArray] get $index]
+                set playerGameInput [[$list jget objectArray] get $index]
                 $playerGameInput onDownGameKeyEvent $eventObject
             } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
@@ -84,16 +87,17 @@ oo::define ::DownGameKeyEventHandlerBase {
     
 
     method toString {} {
+        my variable list
         set stringBuffer [::StringMaker new]
         $stringBuffer append [my [jsupermethod [self class] toString]]
         $stringBuffer append [::DownGameKeyEventHandlerBase::staticGet_TOTAL_LISTENERS]
-        $stringBuffer appendint [[my jget list] size]
+        $stringBuffer appendint [$list size]
         set eventListenerInterface {}
-        set size [[my jget list] size]
+        set size [$list size]
         set index 0
         while {[expr {$index < $size}]} {
             try {
-                set eventListenerInterface [[my jget list] get $index]
+                set eventListenerInterface [$list get $index]
                 $stringBuffer append [::DownGameKeyEventHandlerBase::staticGet_LISTENER_LABEL]
                 $stringBuffer append [jstr $eventListenerInterface]
             } on error {e jcatchOptions} {

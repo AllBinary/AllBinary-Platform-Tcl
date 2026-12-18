@@ -11,33 +11,34 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.dhtml.style.css
 
-package org::allbinary::logic::visual::dhtml::style::css::CssElementValidationFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::CssElementValidationFactory]} {
+    oo::define ::CssElementValidationFactory superclass ::JObject
+} else {
+oo::class create ::CssElementValidationFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::CssElementValidationFactory {
+    method initDefaults_CssElementValidationFactory {} {
+    }
+    method initFields_CssElementValidationFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.logic.visual.dhtml.style.css.CssElementValidationFactory} ::CssElementValidationFactory
 
-# throws Exception
-sub getInstance {
-    my ($class, $node) = @_;
-        return 'org::allbinary::logic::visual::dhtml::style::css::CssElementValidation'->new($node);
+namespace eval ::CssElementValidationFactory {
+    proc getInstance {node} {
+        return [::CssElementValidation new $node]
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::control::validate::ValidationInterface ();
-use org::w3c::dom::Node ();
-use org::allbinary::logic::visual::dhtml::style::css::CssElementValidation ();
-
-1;
 

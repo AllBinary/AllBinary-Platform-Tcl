@@ -31,9 +31,7 @@ oo::define ::FireworksSound {
     }
     
     constructor {} {
-        my initDefaults_FireworksSound
         next "resource:/wav/fireworks.wav"
-        my initFields_FireworksSound
     }
     
 }

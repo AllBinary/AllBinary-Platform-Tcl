@@ -11,36 +11,36 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package workflows.template.data
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicWorkFlow}
 
-package workflows::template::data::BasicStoreWorkFlow;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'workflows::template::data::BasicWorkFlow','org::allbinary::logic::control::workflow::StoreWorkFlowInterface';
-
-
-
-sub new {
-    my ($class, $propertiesHashMap, $pageContext) = @_;
-    my $self = $class->SUPER::new($propertiesHashMap, $pageContext);
-        # super(...) made $self above
-    return $self;
+if {[info object isa class ::BasicStoreWorkFlow]} {
+    oo::define ::BasicStoreWorkFlow superclass ::BasicWorkFlow
+} else {
+oo::class create ::BasicStoreWorkFlow {
+    superclass ::BasicWorkFlow
+}
 }
 
+oo::define ::BasicStoreWorkFlow {
+    method initDefaults_BasicStoreWorkFlow {} {
+    }
+    method initFields_BasicStoreWorkFlow {} {
+        return
+    }
+    
+    constructor {propertiesHashMap pageContext} {
+        next $propertiesHashMap $pageContext
+    }
+    
 
-# throws Exception
-sub getStoreName {
-    my ($self) = @_;
-        return $self->getPropertiesHashMap()->get('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME});
+    method getStoreName {} {
+        return [[my getPropertiesHashMap] get [[::StoreFrontData::getInstance] jget NAME]]
+    }
+}
+jregisterclass {workflows.template.data.BasicStoreWorkFlow} ::BasicStoreWorkFlow {::StoreWorkFlowInterface}
+
+namespace eval ::BasicStoreWorkFlow {
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::business::context::modules::storefront::StoreFrontData ();
-use org::allbinary::logic::control::workflow::StoreWorkFlowInterface ();
-use workflows::template::data::BasicWorkFlow ();
-
-1;
 

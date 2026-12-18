@@ -11,41 +11,41 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.actions.script.condition.processors.input
 
-package org::allbinary::input::automation::actions::script::condition::processors::input::InputAutomationTypeDefaultComboBoxModelFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::InputAutomationTypeDefaultComboBoxModelFactory]} {
+    oo::define ::InputAutomationTypeDefaultComboBoxModelFactory superclass ::JObject
+} else {
+oo::class create ::InputAutomationTypeDefaultComboBoxModelFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::InputAutomationTypeDefaultComboBoxModelFactory {
+    method initDefaults_InputAutomationTypeDefaultComboBoxModelFactory {} {
+    }
+    method initFields_InputAutomationTypeDefaultComboBoxModelFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.input.automation.actions.script.condition.processors.input.InputAutomationTypeDefaultComboBoxModelFactory} ::InputAutomationTypeDefaultComboBoxModelFactory
 
-# throws Exception
-sub getInstance {
-    my ($class) = @_;
-        my $defaultComboBoxModel = 'org::allbinary::input::automation::actions::script::condition::processors::input::DefaultComboBoxModel'->new();
-        my $set = 'org::allbinary::input::automation::robot::InputRobotFactory'->getInstance()->get()->keySet();
-        my $nameArray = $set->toArray();
-        my $size = scalar(@{$nameArray});
-        for (my $index = 0; $index < $size; $index++) {
-            $defaultComboBoxModel->addElement($nameArray->[$index]);
+namespace eval ::InputAutomationTypeDefaultComboBoxModelFactory {
+    proc getInstance {} {
+        set defaultComboBoxModel [::DefaultComboBoxModel new]
+        set set [[[::InputRobotFactory::getInstance] get] keySet]
+        set nameArray [$set toArray]
+        set size [$nameArray length]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            $defaultComboBoxModel addElement [$nameArray get $index]
         }
-        return $defaultComboBoxModel;
+        return $defaultComboBoxModel
+    }
 }
 
-use java::lang::Object ();
-# use java::util::Set ();
-# use javax::swing ();
-use org::allbinary::input::automation::robot::InputRobotFactory ();
-use org::allbinary::input::automation::actions::script::condition::processors::input::DefaultComboBoxModel ();
-
-1;
 

@@ -11,7 +11,8 @@ oo::class create ::OpenGLObject3dProcessor {
 
 oo::define ::OpenGLObject3dProcessor {
     method initDefaults_OpenGLObject3dProcessor {} {
-        my jset commonStrings {}
+        my variable commonStrings
+        set commonStrings {}
     }
     method initFields_OpenGLObject3dProcessor {} {
         my jset commonStrings [::CommonStrings::getInstance]

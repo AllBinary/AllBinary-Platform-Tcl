@@ -29,9 +29,7 @@ oo::define ::RendererInitializedStupidTimerFactory {
     }
 
     constructor {} {
-        my initDefaults_RendererInitializedStupidTimerFactory
         next
-        my initFields_RendererInitializedStupidTimerFactory
     }
     
 }

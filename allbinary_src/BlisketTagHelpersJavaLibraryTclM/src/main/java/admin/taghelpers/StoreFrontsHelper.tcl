@@ -11,149 +11,184 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.taghelpers
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicTable}
 
-package admin::taghelpers::StoreFrontsHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'admin::taghelpers::BasicTable';
-
-our $CLASS = "class";
-our $TEXT = "text";
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{portion} = undef;
-    $self->{commonPhoneStrings} = 'org::allbinary::string::CommonPhoneStrings'->getInstance();
+if {[info object isa class ::StoreFrontsHelper]} {
+    oo::define ::StoreFrontsHelper superclass ::BasicTable
+} else {
+oo::class create ::StoreFrontsHelper {
+    superclass ::BasicTable
+}
 }
 
+oo::define ::StoreFrontsHelper {
+    method initDefaults_StoreFrontsHelper {} {
+        my variable logUtil portion commonPhoneStrings
+        set logUtil {}
+        set portion {}
+        set commonPhoneStrings {}
+    }
+    method initFields_StoreFrontsHelper {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        my jset commonPhoneStrings [::CommonPhoneStrings::getInstance]
+        return
+    }
+    
+    constructor {hashMap pageContext} {
+        my initDefaults_StoreFrontsHelper
+        next
+        my initFields_StoreFrontsHelper
+        my jset portion [::Portion new $hashMap]
+    }
+    
 
-sub new {
-    my ($class, $hashMap, $pageContext) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{portion} = 'org::allbinary::business::installer::Portion'->new($hashMap);
-    return $self;
-}
-
-
-sub drop {
-    my ($self) = @_;
+    method drop {} {
+        my variable logUtil
         try {
-            my $success = 'org::allbinary::data::tables::context::module::storefronts::StoreFrontsEntityFactory'->getInstance()->getStoreFrontsEntityInstance()->dropTable();
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, $self->{commonStrings}->{DROP});
+            set success [[[::StoreFrontsEntityFactory::getInstance] getStoreFrontsEntityInstance] dropTable]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] [[my jget commonStrings] jget DROP]
             }
-            return $success;
-        } catch ($e) {
-            my $error = "Failed to drop storefronts table";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{DROP}, $e);
+            return $success
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to drop storefronts table"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget DROP] $e
             }
-            return $error;
+            return $error
         }
-}
-
-
-sub create {
-    my ($self) = @_;
+    }
+    
+    method create {args} {
+        if {[llength $args] == 0} {
+        my variable logUtil
         try {
-            my $success = 'org::allbinary::data::tables::context::module::storefronts::StoreFrontsEntityFactory'->getInstance()->getStoreFrontsEntityInstance()->createTable();
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "create()");
+            set success [[[::StoreFrontsEntityFactory::getInstance] getStoreFrontsEntityInstance] createTable]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "create()"
             }
-            return $success;
-        } catch ($e) {
-            my $error = "Failed to create new storefronts table";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "create()", $e);
+            return $success
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to create new storefronts table"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "create()" $e
             }
-            return $error;
+            return $error
         }
-}
+            return
+        }
+        return [next {*}$args]
+    }
+    
 
-
-sub restore {
-    my ($self) = @_;
+    method restore {} {
+        my variable logUtil
         try {
-            my $success = "Restore Successful";
-            my $result = 'org::allbinary::logic::communication::sql::AbSqlTableUtil'->getInstance()->restoreTable('org::allbinary::data::tables::context::module::storefronts::StoreFrontsEntityFactory'->getInstance()->getStoreFrontsEntityInstance(), $self->{portion});
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "restore()");
+            set success "Restore Successful"
+            set result [[::AbSqlTableUtil::getInstance] restoreTable [[::StoreFrontsEntityFactory::getInstance] getStoreFrontsEntityInstance] [my jget portion]]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "restore()"
             }
-            return $result;
-        } catch ($e) {
-            my $error = "Failed to restore backup";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "restore()", $e);
+            return $result
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to restore backup"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "restore()" $e
             }
-            return $error;
+            return $error
         }
-}
+    }
+    
 
-
-sub backup {
-    my ($self) = @_;
+    method backup {} {
+        my variable logUtil
         try {
-            my $success = "Restore Successful";
-            my $result = 'org::allbinary::logic::communication::sql::AbSqlTableUtil'->getInstance()->backupTable('org::allbinary::data::tables::context::module::storefronts::StoreFrontsEntityFactory'->getInstance()->getStoreFrontsEntityInstance());
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "backup()");
+            set success "Restore Successful"
+            set result [[::AbSqlTableUtil::getInstance] backupTable [[::StoreFrontsEntityFactory::getInstance] getStoreFrontsEntityInstance]]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "backup()"
             }
-            return $result;
-        } catch ($e) {
-            my $error = "Failed to make backup";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "backup()", $e);
+            return $result
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to make backup"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "backup()" $e
             }
-            return $error;
+            return $error
         }
-}
+    }
+    
 
-
-sub generateSelect {
-    my ($self) = @_;
+    method generateSelect {} {
+        my variable logUtil
         try {
-            my $success = 'org::allbinary::string::CommonSeps'->getInstance()->{SPACE};
-            my $storeNamesVector = 'org::allbinary::data::tables::context::module::storefronts::StoreFrontsEntityFactory'->getInstance()->getStoreFrontsEntityInstance()->getStoreFrontNames();
-            my $storeSelect = 'org::allbinary::logic::visual::dhtml::html::select::HtmlSelect'->new('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, $self->{commonPhoneStrings}->{ONE}, 'org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{SELECTSTORENAME}, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-            $storeSelect->addAttribute($admin::taghelpers::StoreFrontsHelper::CLASS, $admin::taghelpers::StoreFrontsHelper::TEXT);
-            my $size = $storeNamesVector->size();
-            for (my $index = 0; $index < $size; $index++) {
-                my $storeName = $storeNamesVector->get($index);
-                $storeSelect->addOption($storeName);
+            set success [[::CommonSeps::getInstance] jget SPACE]
+            set storeNamesVector [[[::StoreFrontsEntityFactory::getInstance] getStoreFrontsEntityInstance] getStoreFrontNames]
+            set storeSelect [::HtmlSelect new [[::StringUtil::getInstance] jget EMPTY_STRING] [[my jget commonPhoneStrings] jget ONE] [[::StoreFrontData::getInstance] jget SELECTSTORENAME] [[::StringUtil::getInstance] jget EMPTY_STRING]]
+            $storeSelect addAttribute [::StoreFrontsHelper::staticGet_CLASS] [::StoreFrontsHelper::staticGet_TEXT]
+            set size [$storeNamesVector size]
+            for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                set storeName [$storeNamesVector get $index]
+                $storeSelect addOption $storeName
             }
-            $success .= $storeSelect;
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "generateSelect()");
+            set success [string cat $success [jstr $storeSelect]]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "generateSelect()"
             }
-            return $success;
-        } catch ($e) {
-            my $error = "Failed to generate storefronts select";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "generateSelect()", $e);
+            return $success
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to generate storefronts select"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "generateSelect()" $e
             }
-            return $error;
+            return $error
         }
+    }
+}
+jregisterclass {admin.taghelpers.StoreFrontsHelper} ::StoreFrontsHelper
+
+namespace eval ::StoreFrontsHelper {
+    variable CLASSValue {}
+    variable CLASSSet 0
+    proc staticGet_CLASS {} {
+        variable CLASSValue
+        variable CLASSSet
+        if {!$CLASSSet} {
+            set CLASSSet 1
+            set CLASSValue "class"
+        }
+        return $CLASSValue
+    }
+    proc staticSet_CLASS {value} {
+        variable CLASSValue
+        variable CLASSSet
+        set CLASSSet 1
+        set CLASSValue $value
+    }
+    variable TEXTValue {}
+    variable TEXTSet 0
+    proc staticGet_TEXT {} {
+        variable TEXTValue
+        variable TEXTSet
+        if {!$TEXTSet} {
+            set TEXTSet 1
+            set TEXTValue "text"
+        }
+        return $TEXTValue
+    }
+    proc staticSet_TEXT {value} {
+        variable TEXTValue
+        variable TEXTSet
+        set TEXTSet 1
+        set TEXTValue $value
+    }
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::business::context::modules::storefront::StoreFrontData ();
-use org::allbinary::business::installer::Portion ();
-use org::allbinary::data::tables::context::module::storefronts::StoreFrontsEntityFactory ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::sql::AbSqlTableUtil ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::visual::dhtml::html::select::HtmlSelect ();
-use org::allbinary::string::CommonPhoneStrings ();
-use org::allbinary::string::CommonSeps ();
-use admin::taghelpers::BasicTable ();
-
-1;
 

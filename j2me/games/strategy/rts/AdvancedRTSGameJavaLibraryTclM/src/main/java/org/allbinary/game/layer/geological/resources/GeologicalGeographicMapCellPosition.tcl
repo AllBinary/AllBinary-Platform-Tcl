@@ -24,7 +24,8 @@ oo::class create ::GeologicalGeographicMapCellPosition {
 
 oo::define ::GeologicalGeographicMapCellPosition {
     method initDefaults_GeologicalGeographicMapCellPosition {} {
-        my jset geologicalResource {}
+        my variable geologicalResource
+        set geologicalResource {}
     }
     method initFields_GeologicalGeographicMapCellPosition {} {
         
@@ -34,7 +35,6 @@ oo::define ::GeologicalGeographicMapCellPosition {
     constructor {column row columns rows width height geologicalResource} {
         my initDefaults_GeologicalGeographicMapCellPosition
         next $column $row $columns $rows $width $height
-        my initFields_GeologicalGeographicMapCellPosition
         my jset geologicalResource $geologicalResource
     }
     

@@ -24,18 +24,19 @@ oo::class create ::RTSPlayerGameInput {
 
 oo::define ::RTSPlayerGameInput {
     method initDefaults_RTSPlayerGameInput {} {
-        my jset inputProcessorArray {}
-        my jset removeInputProcessorArray {}
-        my jset inputList {}
-        my jset isSingleKeyProcessing false
-        my jset gameCanvas {}
-        my jset motionGestureInputList {}
-        my jset scrollPlayerGameInput {}
-        my jset selectedRTSLayerPlayerGameInput {}
-        my jset towerInfoPaintable {}
-        my jset rtsPlayerLayerInterface {}
-        my jset layerPositionFinderInterface {}
-        my jset selectedRtsFormInput {}
+        my variable inputProcessorArray removeInputProcessorArray inputList isSingleKeyProcessing gameCanvas motionGestureInputList scrollPlayerGameInput selectedRTSLayerPlayerGameInput towerInfoPaintable rtsPlayerLayerInterface layerPositionFinderInterface selectedRtsFormInput
+        set inputProcessorArray {}
+        set removeInputProcessorArray {}
+        set inputList {}
+        set isSingleKeyProcessing false
+        set gameCanvas {}
+        set motionGestureInputList {}
+        set scrollPlayerGameInput {}
+        set selectedRTSLayerPlayerGameInput {}
+        set towerInfoPaintable {}
+        set rtsPlayerLayerInterface {}
+        set layerPositionFinderInterface {}
+        set selectedRtsFormInput {}
     }
     method initFields_RTSPlayerGameInput {} {
         my jset inputProcessorArray [jarray [[::InputFactory::getInstance] jget MAX] {} {ClassOrInterfaceType}]
@@ -74,9 +75,10 @@ oo::define ::RTSPlayerGameInput {
     
 
     method setAllBinaryGameLayerManager {allBinaryGameLayerManager} {
+        my variable selectedRtsFormInput
         [my jget selectedRTSLayerPlayerGameInput] setAllBinaryGameLayerManager $allBinaryGameLayerManager
-        if {[expr {[my jget selectedRtsFormInput] ne [::NullRTSFormInputFactory::getInstance]}]} {
-            [my jget selectedRtsFormInput] setAllBinaryGameLayerManager $allBinaryGameLayerManager
+        if {[expr {$selectedRtsFormInput ne [::NullRTSFormInputFactory::getInstance]}]} {
+            $selectedRtsFormInput setAllBinaryGameLayerManager $allBinaryGameLayerManager
         }
     }
     
@@ -107,29 +109,31 @@ oo::define ::RTSPlayerGameInput {
     
 
     method initInputProcessors {} {
-        [my jget inputProcessorArray] set [::Canvas::staticGet_LEFT] [::RTSPlayerLeftGameInputProcessor new [self]]
-        [my jget inputProcessorArray] set [::Canvas::staticGet_KEY_NUM0] [[my jget inputProcessorArray] get [::Canvas::staticGet_LEFT]]
-        [my jget inputProcessorArray] set [::Canvas::staticGet_RIGHT] [::RTSPlayerRightGameInputProcessor new [self]]
-        [my jget inputProcessorArray] set [::Canvas::staticGet_KEY_POUND] [[my jget inputProcessorArray] get [::Canvas::staticGet_RIGHT]]
-        [my jget removeInputProcessorArray] set [::Canvas::staticGet_KEY_NUM1] [::RTSPlayerFireGameInputProcessor new [self]]
-        [my jget removeInputProcessorArray] set [::Canvas::staticGet_KEY_NUM3] [[my jget removeInputProcessorArray] get [::Canvas::staticGet_KEY_NUM1]]
-        [my jget removeInputProcessorArray] set [::Canvas::staticGet_KEY_NUM3] [[my jget removeInputProcessorArray] get [::Canvas::staticGet_KEY_NUM1]]
-        [my jget removeInputProcessorArray] set [::Canvas::staticGet_LEFT] [[my jget removeInputProcessorArray] get [::Canvas::staticGet_KEY_NUM1]]
-        [my jget removeInputProcessorArray] set [::Canvas::staticGet_RIGHT] [[my jget removeInputProcessorArray] get [::Canvas::staticGet_KEY_NUM1]]
-        [my jget removeInputProcessorArray] set [::Canvas::staticGet_KEY_NUM0] [[my jget removeInputProcessorArray] get [::Canvas::staticGet_KEY_NUM1]]
-        [my jget removeInputProcessorArray] set [::Canvas::staticGet_KEY_POUND] [[my jget removeInputProcessorArray] get [::Canvas::staticGet_KEY_NUM1]]
-        ::GameInputProcessorUtil::init [my jget inputProcessorArray]
-        ::GameInputProcessorUtil::init [my jget removeInputProcessorArray]
+        my variable inputProcessorArray removeInputProcessorArray
+        $inputProcessorArray set [::Canvas::staticGet_LEFT] [::RTSPlayerLeftGameInputProcessor new [self]]
+        $inputProcessorArray set [::Canvas::staticGet_KEY_NUM0] [$inputProcessorArray get [::Canvas::staticGet_LEFT]]
+        $inputProcessorArray set [::Canvas::staticGet_RIGHT] [::RTSPlayerRightGameInputProcessor new [self]]
+        $inputProcessorArray set [::Canvas::staticGet_KEY_POUND] [$inputProcessorArray get [::Canvas::staticGet_RIGHT]]
+        $removeInputProcessorArray set [::Canvas::staticGet_KEY_NUM1] [::RTSPlayerFireGameInputProcessor new [self]]
+        $removeInputProcessorArray set [::Canvas::staticGet_KEY_NUM3] [$removeInputProcessorArray get [::Canvas::staticGet_KEY_NUM1]]
+        $removeInputProcessorArray set [::Canvas::staticGet_KEY_NUM3] [$removeInputProcessorArray get [::Canvas::staticGet_KEY_NUM1]]
+        $removeInputProcessorArray set [::Canvas::staticGet_LEFT] [$removeInputProcessorArray get [::Canvas::staticGet_KEY_NUM1]]
+        $removeInputProcessorArray set [::Canvas::staticGet_RIGHT] [$removeInputProcessorArray get [::Canvas::staticGet_KEY_NUM1]]
+        $removeInputProcessorArray set [::Canvas::staticGet_KEY_NUM0] [$removeInputProcessorArray get [::Canvas::staticGet_KEY_NUM1]]
+        $removeInputProcessorArray set [::Canvas::staticGet_KEY_POUND] [$removeInputProcessorArray get [::Canvas::staticGet_KEY_NUM1]]
+        ::GameInputProcessorUtil::init $inputProcessorArray
+        ::GameInputProcessorUtil::init $removeInputProcessorArray
     }
     
 
     method processInput {layerManager} {
+        my variable inputList
         try {
             my processMotionInput $layerManager
-            set size [[my jget inputList] size]
+            set size [$inputList size]
             set key 0
             for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-                set gameKeyEvent [[my jget inputList] get $index]
+                set gameKeyEvent [$inputList get $index]
                 set key [$gameKeyEvent getKey]
                 [my getScrollPlayerGameInput] processInputKey $key
                 [my getSelectedBuildingPlayerGameInput] processInputKey $key

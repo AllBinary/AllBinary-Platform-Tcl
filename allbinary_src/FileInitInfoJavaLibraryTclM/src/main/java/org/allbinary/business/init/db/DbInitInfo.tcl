@@ -11,219 +11,211 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.business.init.db
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::DbConnectionInfo}
 
-package org::allbinary::business::init::db::DbInitInfo;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::business::init::db::DbConnectionInfo';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{directory} = 'org::allbinary::logic::io::file::directory::Directory'->getInstance();
-    $self->{httpData} = 'org::allbinary::logic::communication::http::HttpData'->getInstance();
-    $self->{GET_URL} = "getUrl";
-    $self->{PACKAGE} = 'org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{DBINITPATH};
-    $self->{initFileName} = undef;
-    $self->{hasRead} = 0;
+if {[info object isa class ::DbInitInfo]} {
+    oo::define ::DbInitInfo superclass ::DbConnectionInfo
+} else {
+oo::class create ::DbInitInfo {
+    superclass ::DbConnectionInfo
+}
 }
 
-
-sub new {
-    my ($class, $initFileName, $read) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{initFileName} = $initFileName;
-        if ($read) {
-            $self->updateIfNeeded();
+oo::define ::DbInitInfo {
+    method initDefaults_DbInitInfo {} {
+        my variable commonStrings directory httpData GET_URL PACKAGE initFileName hasRead
+        set commonStrings {}
+        set directory {}
+        set httpData {}
+        set GET_URL {}
+        set PACKAGE {}
+        set initFileName {}
+        set hasRead false
+    }
+    method initFields_DbInitInfo {} {
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset directory [::Directory::getInstance]
+        my jset httpData [::HttpData::getInstance]
+        my jset GET_URL "getUrl"
+        my jset PACKAGE [[::FREEBLISKET_PATH_GLOBALS::getInstance] jget DBINITPATH]
+        
+        my jset hasRead false
+        return
+    }
+    
+    constructor {initFileName read} {
+        my initDefaults_DbInitInfo
+        next
+        my initFields_DbInitInfo
+        my jset initFileName $initFileName
+        if {$read} {
+            my updateIfNeeded
         } else {
-            $self->setHasRead(1);
+            my setHasRead true
         }
-    return $self;
-}
+    }
+    
 
-
-sub getUrl {
-    my ($self) = @_;
-        my $url = $self->SUPER::getUrl();
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADER})) {
-            'org::allbinary::logic::communication::log::PreLogUtil'->put($self->{httpData}->{URL_LABEL} . $url, $self, $self->{GET_URL});
+    method getUrl {} {
+        set url [my [jsupermethod [self class] getUrl]]
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget PRELOADER]]} {
+            ::PreLogUtil::put [string cat [[my jget httpData] jget URL_LABEL] $url] [self] [my jget GET_URL]
         }
-        return $url;
-}
-
-
-# throws Exception
-sub write {
-    my ($self) = @_;
-        my $PATH = 'org::allbinary::logic::io::path::AbPath'->new('org::allbinary::globals::URLGLOBALS'->getWebappPath() . $self->{PACKAGE}, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-        $self->{directory}->create($PATH);
-        my $FILEABPATH = 'org::allbinary::logic::io::path::AbPath'->new('org::allbinary::globals::URLGLOBALS'->getWebappPath() . $self->{PACKAGE}, $self->{initFileName});
+        return $url
+    }
+    
+    method write {args} {
+        if {[llength $args] == 0} {
+        my variable PACKAGE
+        set PATH [::AbPath new [string cat [::URLGLOBALS::getWebappPath] $PACKAGE] [[::StringUtil::getInstance] jget EMPTY_STRING]]
+        [my jget directory] create $PATH
+        set FILEABPATH [::AbPath new [string cat [::URLGLOBALS::getWebappPath] $PACKAGE] [my jget initFileName]]
         try {
-            my $newFile = 'org::allbinary::logic::io::file::AbFile'->createAbFileFromAbPath($FILEABPATH);
-            $newFile->createNewFile();
-            my $dataOutputStream = 'org::allbinary::logic::io::DataOutputStreamFactory'->getInstance()->getInstanceForAbFile($newFile);
+            set newFile [::AbFile::createAbFileFromAbPath $FILEABPATH]
+            $newFile createNewFile
+            set dataOutputStream [[::DataOutputStreamFactory::getInstance] getInstanceForAbFile $newFile]
             try {
-                my $cryptedJdbcDriver = 'org::allbinary::logic::system::security::crypt::WeakCrypt'->new(1)->encrypt($self->getJdbcDriver())->getBytes();
-                my $cryptedName = 'org::allbinary::logic::system::security::crypt::WeakCrypt'->new(2)->encrypt($self->getName())->getBytes();
-                my $cryptedUserName = 'org::allbinary::logic::system::security::crypt::WeakCrypt'->new(3)->encrypt($self->getUserName())->getBytes();
-                my $cryptedPassword = 'org::allbinary::logic::system::security::crypt::WeakCrypt'->new(4)->encrypt($self->getPassword())->getBytes();
-                my $cryptedSchema = 'org::allbinary::logic::system::security::crypt::WeakCrypt'->new(5)->encrypt($self->getSchema())->getBytes();
-                my $cryptedServer = 'org::allbinary::logic::system::security::crypt::WeakCrypt'->new(6)->encrypt($self->getServer())->getBytes();
-                my $cryptedPort = 'org::allbinary::logic::system::security::crypt::WeakCrypt'->new(7)->encrypt($self->getPort())->getBytes();
-                $dataOutputStream->writeUTF('org::allbinary::logic::system::security::crypt::DatabaseEncoder'->encode($cryptedJdbcDriver));
-                $dataOutputStream->writeUTF('org::allbinary::logic::system::security::crypt::DatabaseEncoder'->encode($cryptedName));
-                $dataOutputStream->writeUTF('org::allbinary::logic::system::security::crypt::DatabaseEncoder'->encode($cryptedUserName));
-                $dataOutputStream->writeUTF('org::allbinary::logic::system::security::crypt::DatabaseEncoder'->encode($cryptedPassword));
-                $dataOutputStream->writeUTF('org::allbinary::logic::system::security::crypt::DatabaseEncoder'->encode($cryptedSchema));
-                $dataOutputStream->writeUTF('org::allbinary::logic::system::security::crypt::DatabaseEncoder'->encode($cryptedServer));
-                $dataOutputStream->writeUTF('org::allbinary::logic::system::security::crypt::DatabaseEncoder'->encode($cryptedPort));
-                $self->{hasRead} = 0;
-            } catch ($exception) { die $exception; } finally {
-                'org::allbinary::logic::io::StreamUtil'->getInstance()->close($dataOutputStream);
+                set cryptedJdbcDriver [[[::WeakCrypt new 1] encrypt [my getJdbcDriver]] getBytes]
+                set cryptedName [[[::WeakCrypt new 2] encrypt [my getName]] getBytes]
+                set cryptedUserName [[[::WeakCrypt new 3] encrypt [my getUserName]] getBytes]
+                set cryptedPassword [[[::WeakCrypt new 4] encrypt [my getPassword]] getBytes]
+                set cryptedSchema [[[::WeakCrypt new 5] encrypt [my getSchema]] getBytes]
+                set cryptedServer [[[::WeakCrypt new 6] encrypt [my getServer]] getBytes]
+                set cryptedPort [[[::WeakCrypt new 7] encrypt [my getPort]] getBytes]
+                $dataOutputStream writeUTF [::DatabaseEncoder::encode $cryptedJdbcDriver]
+                $dataOutputStream writeUTF [::DatabaseEncoder::encode $cryptedName]
+                $dataOutputStream writeUTF [::DatabaseEncoder::encode $cryptedUserName]
+                $dataOutputStream writeUTF [::DatabaseEncoder::encode $cryptedPassword]
+                $dataOutputStream writeUTF [::DatabaseEncoder::encode $cryptedSchema]
+                $dataOutputStream writeUTF [::DatabaseEncoder::encode $cryptedServer]
+                $dataOutputStream writeUTF [::DatabaseEncoder::encode $cryptedPort]
+                my jset hasRead false
+            } finally {
+                [::StreamUtil::getInstance] close $dataOutputStream
             }
-        } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADERERROR})) {
-                'org::allbinary::logic::communication::log::PreLogUtil'->putOE("Failed Write: " . $FILEABPATH->toString(), $self, "write", $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget PRELOADERERROR]]} {
+                ::PreLogUtil::putOE [string cat "Failed Write: " [jstr $FILEABPATH]] [self] "write" $e
             }
         }
-}
+            return
+        }
+        return [next {*}$args]
+    }
+    
 
-
-# throws Exception
-sub load {
-    my ($self) = @_;
-        my $FILEABPATH = 'org::allbinary::logic::io::path::AbPath'->new('org::allbinary::globals::URLGLOBALS'->getWebappPath() . $self->{PACKAGE}, $self->{initFileName});
+    method load {} {
+        my variable commonStrings
+        set FILEABPATH [::AbPath new [string cat [::URLGLOBALS::getWebappPath] [my jget PACKAGE]] [my jget initFileName]]
         try {
-            my $file = 'org::allbinary::logic::io::file::AbFile'->createAbFileFromAbPath($FILEABPATH);
-            if ($file->isFile()) {
-                my $iFile = 'org::allbinary::logic::io::AbFileInputStream'->createFromAbFile($file);
-                my $iData = 'org::allbinary::logic::io::AbDataInputStream'->new($iFile);
+            set file [::AbFile::createAbFileFromAbPath $FILEABPATH]
+            if {[$file isFile]} {
+                set iFile [::AbFileInputStream::createFromAbFile $file]
+                set iData [::AbDataInputStream new $iFile]
                 try {
-                    my $decryptedJdbcDriver = ("" . 'org::allbinary::logic::system::security::crypt::DatabaseEncoder'->decode($iData->readUTF()));
-                    my $decryptedName = ("" . 'org::allbinary::logic::system::security::crypt::DatabaseEncoder'->decode($iData->readUTF()));
-                    my $decryptedUserName = ("" . 'org::allbinary::logic::system::security::crypt::DatabaseEncoder'->decode($iData->readUTF()));
-                    my $decryptedPassword = ("" . 'org::allbinary::logic::system::security::crypt::DatabaseEncoder'->decode($iData->readUTF()));
-                    my $decryptedSchema = ("" . 'org::allbinary::logic::system::security::crypt::DatabaseEncoder'->decode($iData->readUTF()));
-                    my $decryptedServer = ("" . 'org::allbinary::logic::system::security::crypt::DatabaseEncoder'->decode($iData->readUTF()));
-                    my $decryptedPort = ("" . 'org::allbinary::logic::system::security::crypt::DatabaseEncoder'->decode($iData->readUTF()));
-                    $self->setJdbcDriver('org::allbinary::logic::system::security::crypt::WeakCrypt'->new(1)->decrypt($decryptedJdbcDriver));
-                    $self->setName('org::allbinary::logic::system::security::crypt::WeakCrypt'->new(2)->decrypt($decryptedName));
-                    $self->setUserName('org::allbinary::logic::system::security::crypt::WeakCrypt'->new(3)->decrypt($decryptedUserName));
-                    $self->setPassword('org::allbinary::logic::system::security::crypt::WeakCrypt'->new(4)->decrypt($decryptedPassword));
-                    $self->setSchema('org::allbinary::logic::system::security::crypt::WeakCrypt'->new(5)->decrypt($decryptedSchema));
-                    $self->setServer('org::allbinary::logic::system::security::crypt::WeakCrypt'->new(6)->decrypt($decryptedServer));
-                    $self->setPort('org::allbinary::logic::system::security::crypt::WeakCrypt'->new(7)->decrypt($decryptedPort));
-                    my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
-                } catch ($exception) { die $exception; } finally {
-                    'org::allbinary::logic::io::StreamUtil'->getInstance()->close($iData);
+                    set decryptedJdbcDriver [jstringfrom [::DatabaseEncoder::decode [$iData readUTF]]]
+                    set decryptedName [jstringfrom [::DatabaseEncoder::decode [$iData readUTF]]]
+                    set decryptedUserName [jstringfrom [::DatabaseEncoder::decode [$iData readUTF]]]
+                    set decryptedPassword [jstringfrom [::DatabaseEncoder::decode [$iData readUTF]]]
+                    set decryptedSchema [jstringfrom [::DatabaseEncoder::decode [$iData readUTF]]]
+                    set decryptedServer [jstringfrom [::DatabaseEncoder::decode [$iData readUTF]]]
+                    set decryptedPort [jstringfrom [::DatabaseEncoder::decode [$iData readUTF]]]
+                    my setJdbcDriver [[::WeakCrypt new 1] decrypt $decryptedJdbcDriver]
+                    my setName [[::WeakCrypt new 2] decrypt $decryptedName]
+                    my setUserName [[::WeakCrypt new 3] decrypt $decryptedUserName]
+                    my setPassword [[::WeakCrypt new 4] decrypt $decryptedPassword]
+                    my setSchema [[::WeakCrypt new 5] decrypt $decryptedSchema]
+                    my setServer [[::WeakCrypt new 6] decrypt $decryptedServer]
+                    my setPort [[::WeakCrypt new 7] decrypt $decryptedPort]
+                    set stringUtil [::StringUtil::getInstance]
+                } finally {
+                    [::StreamUtil::getInstance] close $iData
                 }
             } else {
-                $self->{hasRead} = 0;
-                if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADER})) {
-                    'org::allbinary::logic::communication::log::PreLogUtil'->put("Not a File - Failed Loading: " . $FILEABPATH->toString(), $self, $self->{commonStrings}->{LOAD});
+                my jset hasRead false
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget PRELOADER]]} {
+                    ::PreLogUtil::put [string cat "Not a File - Failed Loading: " [jstr $FILEABPATH]] [self] [$commonStrings jget LOAD]
                 }
             }
-        } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADERERROR})) {
-                'org::allbinary::logic::communication::log::PreLogUtil'->putOE("Failed Loading: " . $FILEABPATH->toString(), $self, $self->{commonStrings}->{LOAD}, $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget PRELOADERERROR]]} {
+                ::PreLogUtil::putOE [string cat "Failed Loading: " [jstr $FILEABPATH]] [self] [$commonStrings jget LOAD] $e
             }
         }
-}
+    }
+    
 
+    method setHasRead {value} {
+        my jset hasRead $value
+    }
+    
 
-sub setHasRead {
-    my ($self, $value) = @_;
-        $self->{hasRead} = $value;
-}
-
-
-sub updateIfNeeded {
-    my ($self) = @_;
+    method updateIfNeeded {} {
+        my variable hasRead
         try {
-            if (!$self->{hasRead}) {
-                $self->{hasRead} = 1;
-                $self->load();
+            if {[expr {!$hasRead}]} {
+                my jset hasRead true
+                my load
             }
-        } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADERERROR})) {
-                'org::allbinary::logic::communication::log::PreLogUtil'->putOE($self->{commonStrings}->{EXCEPTION}, $self, "updateIfNeeded", $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget PRELOADERERROR]]} {
+                ::PreLogUtil::putOE [[my jget commonStrings] jget EXCEPTION] [self] "updateIfNeeded" $e
             }
         }
-}
+    }
+    
 
-
-sub getName {
-    my ($self) = @_;
-        $self->updateIfNeeded();
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADER})) {
-            'org::allbinary::logic::communication::log::PreLogUtil'->put("Name: " . $self->SUPER::getName(), $self, "getName");
+    method getName {} {
+        my updateIfNeeded
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget PRELOADER]]} {
+            ::PreLogUtil::put [string cat "Name: " [my [jsupermethod [self class] getName]]] [self] "getName"
         }
-        return $self->SUPER::getName();
-}
+        return [my [jsupermethod [self class] getName]]
+    }
+    
 
-
-sub getUserName {
-    my ($self) = @_;
-        $self->updateIfNeeded();
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADER})) {
-            'org::allbinary::logic::communication::log::PreLogUtil'->put("Name: " . $self->SUPER::getUserName(), $self, "getUserName");
+    method getUserName {} {
+        my updateIfNeeded
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget PRELOADER]]} {
+            ::PreLogUtil::put [string cat "Name: " [jstr [my [jsupermethod [self class] getUserName]]]] [self] "getUserName"
         }
-        return $self->SUPER::getUserName();
+        return [my [jsupermethod [self class] getUserName]]
+    }
+    
+
+    method getPassword {} {
+        my updateIfNeeded
+        return [my [jsupermethod [self class] getPassword]]
+    }
+    
+    method getSchema {args} {
+        if {[llength $args] == 0} {
+        my updateIfNeeded
+        return [my [jsupermethod [self class] getSchema]]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+
+    method getServer {} {
+        my updateIfNeeded
+        return [my [jsupermethod [self class] getServer]]
+    }
+    
+
+    method getPort {} {
+        my updateIfNeeded
+        return [my [jsupermethod [self class] getPort]]
+    }
+}
+jregisterclass {org.allbinary.business.init.db.DbInitInfo} ::DbInitInfo
+
+namespace eval ::DbInitInfo {
 }
 
-
-sub getPassword {
-    my ($self) = @_;
-        $self->updateIfNeeded();
-        return $self->SUPER::getPassword();
-}
-
-
-sub getSchema {
-    my ($self) = @_;
-        $self->updateIfNeeded();
-        return $self->SUPER::getSchema();
-}
-
-
-sub getServer {
-    my ($self) = @_;
-        $self->updateIfNeeded();
-        return $self->SUPER::getServer();
-}
-
-
-sub getPort {
-    my ($self) = @_;
-        $self->updateIfNeeded();
-        return $self->SUPER::getPort();
-}
-
-use java::lang::Object ();
-use org::allbinary::globals::FREEBLISKET_PATH_GLOBALS ();
-use org::allbinary::globals::URLGLOBALS ();
-use org::allbinary::logic::communication::http::HttpData ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
-use org::allbinary::logic::io::AbDataInputStream ();
-use org::allbinary::logic::io::AbDataOutputStream ();
-use org::allbinary::logic::io::AbFileInputStream ();
-use org::allbinary::logic::io::DataOutputStreamFactory ();
-use org::allbinary::logic::io::StreamUtil ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::file::directory::Directory ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::system::security::crypt::DatabaseEncoder ();
-use org::allbinary::logic::system::security::crypt::WeakCrypt ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::business::init::db::DbConnectionInfo ();
-
-1;
 

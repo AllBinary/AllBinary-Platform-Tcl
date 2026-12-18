@@ -11,56 +11,71 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.system.security
 
-package org::allbinary::logic::system::security::AbKeys;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::system::security::AbKeys'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::AbKeys]} {
+    oo::define ::AbKeys superclass ::JObject
+} else {
+oo::class create ::AbKeys {
+    superclass ::JObject
+}
 }
 
+oo::define ::AbKeys {
+    method initDefaults_AbKeys {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_AbKeys {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_AbKeys
+        next
+        my initFields_AbKeys
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::system::security::AbKeys::instance;
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-# throws LicensingException
-sub getKey {
-    my ($self, $abeClientInformation, $keyName) = @_;
+    method getKey {abeClientInformation keyName} {
+        my variable logUtil
         try {
-            $self->{logUtil}->putF("Getting Key: " . $keyName, $self, "getKey");
-            if (($keyName cmp "DirectX 8") == 0 || ($keyName cmp "DirectX") == 0 || ($keyName cmp "Low Level") == 0 || ($keyName cmp "System Drivers") == 0) {
-                return "Temp For Input Library";
+            $logUtil putF [string cat "Getting Key: " $keyName] [self] "getKey"
+            if {[expr {[expr {[expr {[expr {[jcompareto $keyName "DirectX 8"] == 0}] || [expr {[jcompareto $keyName "DirectX"] == 0}]}] || [expr {[jcompareto $keyName "Low Level"] == 0}]}] || [expr {[jcompareto $keyName "System Drivers"] == 0}]}]} {
+                return "Temp For Input Library"
             }
-            return 'org::allbinary::logic::system::security::licensing::AbeLicenseInterfaceFactory'->getInstance()->getLicenseInstance($abeClientInformation)->getKey($keyName);
-        } catch ($e) {
-            die $e;
+            return [[[::AbeLicenseInterfaceFactory::getInstance] getLicenseInstance $abeClientInformation] getKey $keyName]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error $e
         }
+    }
+}
+jregisterclass {org.allbinary.logic.system.security.AbKeys} ::AbKeys
+
+namespace eval ::AbKeys {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::AbKeys new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::AbKeys::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::system::security::licensing::AbeLicenseInterfaceFactory ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-
-1;
 

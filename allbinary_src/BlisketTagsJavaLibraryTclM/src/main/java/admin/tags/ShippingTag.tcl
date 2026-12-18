@@ -11,88 +11,85 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.tags
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::CustomTagSupport}
 
-package admin::tags::ShippingTag;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'tags::CustomTagSupport';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{command} = undef;
-    $self->{storeName} = undef;
-    $self->{propertiesHashMap} = undef;
+if {[info object isa class ::ShippingTag]} {
+    oo::define ::ShippingTag superclass ::CustomTagSupport
+} else {
+oo::class create ::ShippingTag {
+    superclass ::CustomTagSupport
+}
 }
 
+oo::define ::ShippingTag {
+    method initDefaults_ShippingTag {} {
+        my variable logUtil command storeName propertiesHashMap
+        set logUtil {}
+        set command {}
+        set storeName {}
+        set propertiesHashMap {}
+    }
+    method initFields_ShippingTag {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_ShippingTag
+        next
+        my initFields_ShippingTag
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
-}
+    method setCommand {command} {
+        my jset command $command
+    }
+    
 
+    method setStoreName {value} {
+        my jset storeName $value
+    }
+    
 
-sub setCommand {
-    my ($self, $command) = @_;
-        $self->{command} = $command;
-}
-
-
-sub setStoreName {
-    my ($self, $value) = @_;
-        $self->{storeName} = $value;
-}
-
-
-# throws LicensingException
-sub setShippingType {
-    my ($self) = @_;
+    method setShippingType {} {
         try {
-            my $anyType = 'admin::taghelpers::ShippingHelperFactory'->new()->getInstance($self->{propertiesHashMap}, $self->{pageContext});
-            my $addressHelperClass = ref($anyType);
-            my $method = $addressHelperClass->getMethod("setShippingType", undef);
-            my $result = $method->invoke($anyType, undef);
-            return $result;
-        } catch ($e) {
-            die $e;
+            set anyType [[::ShippingHelperFactory new] getInstance [my jget propertiesHashMap] [my jget pageContext]]
+            set addressHelperClass [jclassname $anyType]
+            set method [$addressHelperClass getMethod "setShippingType" {}]
+            set result [$method invoke $anyType {}]
+            return $result
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error $e
         }
-}
+    }
+    
 
-
-# throws JspTagException
-sub doStartTag {
-    my ($self) = @_;
+    method doStartTag {} {
+        my variable command propertiesHashMap
         try {
-            if (defined($self->{command})) {
-                $self->{propertiesHashMap} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-                $self->{propertiesHashMap}->put('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}, $self->{storeName});
-                if (($self->{command} cmp $admin::tags::org::allbinary->{globals}->{GLOBALS2}->{SETSHIPPINGTYPE}) == 0) {
-                    $self->setShippingType();
+            if {[expr {$command ne {}}]} {
+                my jset propertiesHashMap [[::StdUtil::getInstance] createHashMap]
+                $propertiesHashMap put [[::StoreFrontData::getInstance] jget NAME] [my jget storeName]
+                if {[expr {[jcompareto $command [::GLOBALS2::staticGet_SETSHIPPINGTYPE]] == 0}]} {
+                    my setShippingType
                 }
             }
-            return $self->{SKIP_BODY};
-        } catch ($e) {
-            'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagLicensingRedirect($self->{pageContext}, $e);
-            return $self->{SKIP_BODY};
+            return [::CustomTagSupport::staticGet_SKIP_BODY]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::AbResponseHandler::sendJspTagLicensingRedirect [my jget pageContext] $e
+            return [::CustomTagSupport::staticGet_SKIP_BODY]
         }
+    }
+}
+jregisterclass {admin.tags.ShippingTag} ::ShippingTag
+
+namespace eval ::ShippingTag {
 }
 
-use java::lang::Object ();
-# use java::lang::reflect::Method ();
-use java::util::HashMap ();
-# use javax::servlet::jsp::JspTagException ();
-use admin::taghelpers::ShippingHelperFactory ();
-use org::allbinary::business::context::modules::storefront::StoreFrontData ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::http::request::AbResponseHandler ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-use tags::CustomTagSupport ();
-
-1;
 

@@ -11,94 +11,91 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image.analysis
 
-# Java interface
-package org::allbinary::media::image::analysis::ColorRangeInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getMinRed {
-    my ($self) = @_;
-    die "abstract method getMinRed";
+if {[info object isa class ::ColorRangeInterface]} {
+    oo::define ::ColorRangeInterface superclass ::JObject
+} else {
+oo::class create ::ColorRangeInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::ColorRangeInterface {
+    method initDefaults_ColorRangeInterface {} {
+    }
+    method initFields_ColorRangeInterface {} {
+        return
+    }
+    
 
-sub setMinRed {
-    my ($self, $minRed) = @_;
-    die "abstract method setMinRed";
+    method getMinRed {} {
+        ::error [jexception AbstractMethodError getMinRed]
+    }
+    
+
+    method setMinRed {minRed} {
+        ::error [jexception AbstractMethodError setMinRed]
+    }
+    
+
+    method getMaxRed {} {
+        ::error [jexception AbstractMethodError getMaxRed]
+    }
+    
+
+    method setMaxRed {maxRed} {
+        ::error [jexception AbstractMethodError setMaxRed]
+    }
+    
+
+    method getMinGreen {} {
+        ::error [jexception AbstractMethodError getMinGreen]
+    }
+    
+
+    method setMinGreen {minGreen} {
+        ::error [jexception AbstractMethodError setMinGreen]
+    }
+    
+
+    method getMaxGreen {} {
+        ::error [jexception AbstractMethodError getMaxGreen]
+    }
+    
+
+    method setMaxGreen {maxGreen} {
+        ::error [jexception AbstractMethodError setMaxGreen]
+    }
+    
+
+    method getMinBlue {} {
+        ::error [jexception AbstractMethodError getMinBlue]
+    }
+    
+
+    method setMinBlue {minBlue} {
+        ::error [jexception AbstractMethodError setMinBlue]
+    }
+    
+
+    method getMaxBlue {} {
+        ::error [jexception AbstractMethodError getMaxBlue]
+    }
+    
+
+    method setMaxBlue {maxBlue} {
+        ::error [jexception AbstractMethodError setMaxBlue]
+    }
+    
+
+    method isInRange {color} {
+        ::error [jexception AbstractMethodError isInRange]
+    }
+}
+jregisterclass {org.allbinary.media.image.analysis.ColorRangeInterface} ::ColorRangeInterface
+
+namespace eval ::ColorRangeInterface {
 }
 
-
-sub getMaxRed {
-    my ($self) = @_;
-    die "abstract method getMaxRed";
-}
-
-
-sub setMaxRed {
-    my ($self, $maxRed) = @_;
-    die "abstract method setMaxRed";
-}
-
-
-sub getMinGreen {
-    my ($self) = @_;
-    die "abstract method getMinGreen";
-}
-
-
-sub setMinGreen {
-    my ($self, $minGreen) = @_;
-    die "abstract method setMinGreen";
-}
-
-
-sub getMaxGreen {
-    my ($self) = @_;
-    die "abstract method getMaxGreen";
-}
-
-
-sub setMaxGreen {
-    my ($self, $maxGreen) = @_;
-    die "abstract method setMaxGreen";
-}
-
-
-sub getMinBlue {
-    my ($self) = @_;
-    die "abstract method getMinBlue";
-}
-
-
-sub setMinBlue {
-    my ($self, $minBlue) = @_;
-    die "abstract method setMinBlue";
-}
-
-
-sub getMaxBlue {
-    my ($self) = @_;
-    die "abstract method getMaxBlue";
-}
-
-
-sub setMaxBlue {
-    my ($self, $maxBlue) = @_;
-    die "abstract method setMaxBlue";
-}
-
-
-sub isInRange {
-    my ($self, $color) = @_;
-    die "abstract method isInRange";
-}
-
-# use java::awt ();
-
-1;
 

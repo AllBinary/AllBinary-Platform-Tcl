@@ -11,28 +11,36 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tree.category
 
-# Java interface
-package org::allbinary::data::tree::category::CategoryModifierTreeInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub insert {
-    my ($self, $parentCategoryInterface, $newChildCategoryInterface) = @_;
-    die "abstract method insert";
+if {[info object isa class ::CategoryModifierTreeInterface]} {
+    oo::define ::CategoryModifierTreeInterface superclass ::JObject
+} else {
+oo::class create ::CategoryModifierTreeInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::CategoryModifierTreeInterface {
+    method initDefaults_CategoryModifierTreeInterface {} {
+    }
+    method initFields_CategoryModifierTreeInterface {} {
+        return
+    }
+    
 
-sub delete {
-    my ($self, $parentCategoryInterface, $newChildCategoryInterface) = @_;
-    die "abstract method delete";
+    method insert {parentCategoryInterface newChildCategoryInterface} {
+        ::error [jexception AbstractMethodError insert]
+    }
+    
+
+    method delete {parentCategoryInterface newChildCategoryInterface} {
+        ::error [jexception AbstractMethodError delete]
+    }
+}
+jregisterclass {org.allbinary.data.tree.category.CategoryModifierTreeInterface} ::CategoryModifierTreeInterface
+
+namespace eval ::CategoryModifierTreeInterface {
 }
 
-use org::allbinary::business::category::CategoryInterface ();
-
-1;
 

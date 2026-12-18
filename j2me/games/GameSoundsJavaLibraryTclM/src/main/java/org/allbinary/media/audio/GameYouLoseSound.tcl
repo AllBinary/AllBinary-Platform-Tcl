@@ -31,9 +31,7 @@ oo::define ::GameYouLoseSound {
     }
     
     constructor {} {
-        my initDefaults_GameYouLoseSound
         next "resource:/wav/youlose.wav"
-        my initFields_GameYouLoseSound
     }
     
 }

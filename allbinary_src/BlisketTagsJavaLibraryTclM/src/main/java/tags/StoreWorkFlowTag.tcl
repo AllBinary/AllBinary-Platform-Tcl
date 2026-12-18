@@ -11,87 +11,86 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package tags
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::HelperTag}
 
 #and hidden field removal
-package tags::StoreWorkFlowTag;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'tags::HelperTag';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{viewName} = undef;
-    $self->{viewFile} = undef;
+if {[info object isa class ::StoreWorkFlowTag]} {
+    oo::define ::StoreWorkFlowTag superclass ::HelperTag
+} else {
+oo::class create ::StoreWorkFlowTag {
+    superclass ::HelperTag
+}
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new('taghelpers::StoreTagWorkFlowHelperFactory'->new());
-    _init_fields($self);
-        # super(...) made $self above
-        if ($tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{JSPTAG})) {
-            $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{CONSTRUCTOR});
+oo::define ::StoreWorkFlowTag {
+    method initDefaults_StoreWorkFlowTag {} {
+        my variable logUtil viewName viewFile
+        set logUtil {}
+        set viewName {}
+        set viewFile {}
+    }
+    method initFields_StoreWorkFlowTag {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_StoreWorkFlowTag
+        next [::StoreTagWorkFlowHelperFactory new]
+        my initFields_StoreWorkFlowTag
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget JSPTAG]]} {
+            [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget CONSTRUCTOR]
         }
-    return $self;
-}
+    }
+    
 
+    method setName {value} {
+        my variable viewName
+        my jset viewName $value
+        [my getPropertiesHashMap] put [[::TransformInfoData::getInstance] jget NAME] $viewName
+    }
+    
 
-sub setName {
-    my ($self, $value) = @_;
-        $self->{viewName} = $value;
-        $self->getPropertiesHashMap()->put('org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance()->{NAME}, $self->{viewName});
-}
-
-
-# throws Exception
-sub process {
-    my ($self) = @_;
+    method process {} {
+        my variable logUtil
         try {
-            if ($tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{JSPTAG})) {
-                $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{PROCESS});
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget JSPTAG]]} {
+                $logUtil putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget PROCESS]
             }
-            my $helperClass = ref($self->getHelper());
-            my $method = $helperClass->getMethod($self->{commonStrings}->{PROCESS}, undef);
-            my $result = $method->invoke($self->getHelper(), undef);
-            return int($result);
-        } catch ($e) {
-            if ($tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{PROCESS}, $e);
+            set helperClass [jclassname [my getHelper]]
+            set method [$helperClass getMethod [[my jget commonStrings] jget PROCESS] {}]
+            set result [$method invoke [my getHelper] {}]
+            return [junbox $result intValue]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget PROCESS] $e
             }
-            die $e;
+            ::error $e
         }
-}
+    }
+    
 
-
-# throws JspTagException
-sub doStartTag {
-    my ($self) = @_;
+    method doStartTag {} {
         try {
-            if ($tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{JSPTAG})) {
-                $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{tagStrings}->{DO_START_TAG});
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget JSPTAG]]} {
+                [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget tagStrings] jget DO_START_TAG]
             }
-            $self->setHelper();
-            return $self->process();
-        } catch ($e) {
-            'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagLicensingRedirect($self->{pageContext}, $e);
-            return $self->{SKIP_BODY};
+            my setHelper
+            return [my process]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::AbResponseHandler::sendJspTagLicensingRedirect [my jget pageContext] $e
+            return [::HelperTag::staticGet_SKIP_BODY]
         }
+    }
+}
+jregisterclass {tags.StoreWorkFlowTag} ::StoreWorkFlowTag
+
+namespace eval ::StoreWorkFlowTag {
 }
 
-use java::lang::Object ();
-# use java::lang::reflect::Method ();
-# use javax::servlet::jsp::JspTagException ();
-use org::allbinary::logic::communication::http::request::AbResponseHandler ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-use org::allbinary::logic::visual::transform::info::TransformInfoData ();
-use taghelpers::StoreTagWorkFlowHelperFactory ();
-use tags::HelperTag ();
-
-1;
 

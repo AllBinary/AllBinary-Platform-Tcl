@@ -11,27 +11,31 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.animation.image
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AllBinaryAndroidImageRotationAnimationFactory}
 
-package org::allbinary::animation::image::AllBinaryPlatformImageRotationAnimationFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::animation::image::AllBinaryAndroidImageRotationAnimationFactory';
-
-
-
-sub new {
-    my ($class, $image, $width, $height, $angleIncrement, $animationBehaviorFactory, $resizeCanvasForRotation) = @_;
-    my $self = $class->SUPER::new($image, $width, $height, $angleIncrement, $animationBehaviorFactory, $resizeCanvasForRotation);
-        # super(...) made $self above
-    return $self;
+if {[info object isa class ::AllBinaryPlatformImageRotationAnimationFactory]} {
+    oo::define ::AllBinaryPlatformImageRotationAnimationFactory superclass ::AllBinaryAndroidImageRotationAnimationFactory
+} else {
+oo::class create ::AllBinaryPlatformImageRotationAnimationFactory {
+    superclass ::AllBinaryAndroidImageRotationAnimationFactory
+}
 }
 
-use java::lang::Object ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::animation::AnimationBehaviorFactory ();
-use org::allbinary::animation::image::AllBinaryAndroidImageRotationAnimationFactory ();
+oo::define ::AllBinaryPlatformImageRotationAnimationFactory {
+    method initDefaults_AllBinaryPlatformImageRotationAnimationFactory {} {
+    }
+    method initFields_AllBinaryPlatformImageRotationAnimationFactory {} {
+        return
+    }
+    
+    constructor {image width height angleIncrement animationBehaviorFactory resizeCanvasForRotation} {
+        next $image $width $height $angleIncrement $animationBehaviorFactory $resizeCanvasForRotation
+    }
+}
+jregisterclass {org.allbinary.animation.image.AllBinaryPlatformImageRotationAnimationFactory} ::AllBinaryPlatformImageRotationAnimationFactory
 
-1;
+namespace eval ::AllBinaryPlatformImageRotationAnimationFactory {
+}
+
 

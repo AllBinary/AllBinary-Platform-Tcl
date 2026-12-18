@@ -23,7 +23,8 @@ oo::class create ::GeographicPathFinderBase {
 
 oo::define ::GeographicPathFinderBase {
     method initDefaults_GeographicPathFinderBase {} {
-        my jset commonStrings {}
+        my variable commonStrings
+        set commonStrings {}
     }
     method initFields_GeographicPathFinderBase {} {
         my jset commonStrings [::CommonStrings::getInstance]

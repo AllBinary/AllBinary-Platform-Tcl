@@ -24,7 +24,8 @@ oo::class create ::NamedAngle {
 
 oo::define ::NamedAngle {
     method initDefaults_NamedAngle {} {
-        my jset name {}
+        my variable name
+        set name {}
     }
     method initFields_NamedAngle {} {
         
@@ -34,7 +35,6 @@ oo::define ::NamedAngle {
     constructor {angle name} {
         my initDefaults_NamedAngle
         next $angle
-        my initFields_NamedAngle
         my jset name $name
     }
 }

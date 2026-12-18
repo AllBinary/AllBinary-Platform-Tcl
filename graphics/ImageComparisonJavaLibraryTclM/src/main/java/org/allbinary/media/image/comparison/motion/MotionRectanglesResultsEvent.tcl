@@ -11,52 +11,54 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image.comparison.motion
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AllBinaryEventObject}
 
-package org::allbinary::media::image::comparison::motion::MotionRectanglesResultsEvent;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::util::event::AllBinaryEventObject';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{frame} = undef;
-    $self->{motionRectangles} = undef;
+if {[info object isa class ::MotionRectanglesResultsEvent]} {
+    oo::define ::MotionRectanglesResultsEvent superclass ::AllBinaryEventObject
+} else {
+oo::class create ::MotionRectanglesResultsEvent {
+    superclass ::AllBinaryEventObject
+}
 }
 
+oo::define ::MotionRectanglesResultsEvent {
+    method initDefaults_MotionRectanglesResultsEvent {} {
+        my variable frame motionRectangles
+        set frame {}
+        set motionRectangles {}
+    }
+    method initFields_MotionRectanglesResultsEvent {} {
+        
+        
+        return
+    }
+    
+    constructor {anyType frame motionRectangles} {
+        my initDefaults_MotionRectanglesResultsEvent
+        next $anyType
+        my jset frame $frame
+        my setMotionRectangles $motionRectangles
+    }
+    
 
-sub new {
-    my ($class, $anyType, $frame, $motionRectangles) = @_;
-    my $self = $class->SUPER::new($anyType);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{frame} = $frame;
-        $self->setMotionRectangles($motionRectangles);
-    return $self;
+    method getMotionRectangles {} {
+        return [my jget motionRectangles]
+    }
+    
+
+    method setMotionRectangles {motionRectangles} {
+        my jset motionRectangles $motionRectangles
+    }
+    
+
+    method getFrame {} {
+        return [my jget frame]
+    }
+}
+jregisterclass {org.allbinary.media.image.comparison.motion.MotionRectanglesResultsEvent} ::MotionRectanglesResultsEvent
+
+namespace eval ::MotionRectanglesResultsEvent {
 }
 
-
-sub getMotionRectangles {
-    my ($self) = @_;
-        return $self->{motionRectangles};
-}
-
-
-sub setMotionRectangles {
-    my ($self, $motionRectangles) = @_;
-        $self->{motionRectangles} = $motionRectangles;
-}
-
-
-sub getFrame {
-    my ($self) = @_;
-        return $self->{frame};
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
-
-1;
 

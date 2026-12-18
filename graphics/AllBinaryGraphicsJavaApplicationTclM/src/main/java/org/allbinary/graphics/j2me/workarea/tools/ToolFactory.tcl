@@ -11,68 +11,88 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.graphics.j2me.workarea.tools
 
-package org::allbinary::graphics::j2me::workarea::tools::ToolFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::graphics::j2me::workarea::tools::ToolFactory'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{selectedTool} = undef;
-    $self->{tool} = undef;
-    $self->{SELECTED_LABEL} = "Selected: ";
+if {[info object isa class ::ToolFactory]} {
+    oo::define ::ToolFactory superclass ::JObject
+} else {
+oo::class create ::ToolFactory {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
+oo::define ::ToolFactory {
+    method initDefaults_ToolFactory {} {
+        my variable logUtil commonStrings selectedTool tool SELECTED_LABEL
+        set logUtil {}
+        set commonStrings {}
+        set selectedTool {}
+        set tool {}
+        set SELECTED_LABEL {}
+    }
+    method initFields_ToolFactory {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset selectedTool {}
+        my jset tool {}
+        my jset SELECTED_LABEL "Selected: "
+        return
+    }
 
+    constructor {} {
+        my initDefaults_ToolFactory
+        next
+        my initFields_ToolFactory
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::graphics::j2me::workarea::tools::ToolFactory::instance;
-}
-
-
-sub setSelectedTool {
-    my ($self, $tool) = @_;
+    method setSelectedTool {tool} {
         try {
-            'org::allbinary::graphics::j2me::StatusFactory'->getInstance()->setStatus($self->{SELECTED_LABEL} . $tool);
-            $self->{tool} = $tool;
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "setSelectionTool", $e);
+            [::StatusFactory::getInstance] setStatus [string cat [my jget SELECTED_LABEL] $tool]
+            my jset tool $tool
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "setSelectionTool" $e
         }
-}
+    }
+    
 
-
-sub getSelectedToolFactory {
-    my ($self) = @_;
-        'org::allbinary::graphics::j2me::StatusFactory'->getInstance()->setStatus("Tool In Use: " . $self->{tool});
-        if (defined($self->{tool})) {
-            $self->{selectedTool} = 'org::allbinary::graphics::j2me::workarea::tools::GraphicItemFactory'->getInstance()->getInstance($self->{tool});
-            $self->{logUtil}->putF("New Tool: " . $self->{selectedTool}, $self, "getSelectedToolFactory");
-            return $self->{selectedTool};
+    method getSelectedToolFactory {} {
+        my variable selectedTool tool
+        [::StatusFactory::getInstance] setStatus [string cat "Tool In Use: " $tool]
+        if {[expr {$tool ne {}}]} {
+            my jset selectedTool [[::GraphicItemFactory::getInstance] getInstance $tool]
+            [my jget logUtil] putF [string cat "New Tool: " [jstr $selectedTool]] [self] "getSelectedToolFactory"
+            return $selectedTool
         } else {
-            return undef;
+            return {}
         }
+    }
+}
+jregisterclass {org.allbinary.graphics.j2me.workarea.tools.ToolFactory} ::ToolFactory
+
+namespace eval ::ToolFactory {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::ToolFactory new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::ToolFactory::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::graphics::j2me::StatusFactory ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::graphics::j2me::workarea::tools::GraphicItemFactory ();
-
-1;
 

@@ -29,9 +29,7 @@ oo::define ::LicenseLoadingType {
     }
     
     constructor {name} {
-        my initDefaults_LicenseLoadingType
         next
-        my initFields_LicenseLoadingType
     }
 }
 jregisterclass {org.allbinary.game.midlet.LicenseLoadingType} ::LicenseLoadingType

@@ -30,9 +30,7 @@ oo::define ::NoTimeDelayHelper {
     }
     
     constructor {} {
-        my initDefaults_NoTimeDelayHelper
         next 0
-        my initFields_NoTimeDelayHelper
     }
     
 

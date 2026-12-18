@@ -23,24 +23,25 @@ oo::class create ::UnitWaypointStrings {
 
 oo::define ::UnitWaypointStrings {
     method initDefaults_UnitWaypointStrings {} {
-        my jset PATHING {}
-        my jset WANDERING {}
-        my jset THINKING {}
-        my jset THINKING_ABOUT_TARGET {}
-        my jset TARGET {}
-        my jset KILL {}
-        my jset STOP {}
-        my jset WAYPOINT_DESTROYED_SHORT {}
-        my jset WAYPOINT_DESTROYED {}
-        my jset ALL_VISITED_SHORT {}
-        my jset ALL_VISITED {}
-        my jset ALREADY_THERE_SHORT {}
-        my jset ALREADY_THERE {}
-        my jset NEXT_PATH_NODE {}
-        my jset _ALL_VISITED_SHORT {}
-        my jset _ALREADY_THERE_SHORT {}
-        my jset VISITED_MOST_OF_THE_PATH {}
-        my jset RETURNING_AS_WAYPOINT_PATH_LIST {}
+        my variable PATHING WANDERING THINKING THINKING_ABOUT_TARGET TARGET KILL STOP WAYPOINT_DESTROYED_SHORT WAYPOINT_DESTROYED ALL_VISITED_SHORT ALL_VISITED ALREADY_THERE_SHORT ALREADY_THERE NEXT_PATH_NODE _ALL_VISITED_SHORT _ALREADY_THERE_SHORT VISITED_MOST_OF_THE_PATH RETURNING_AS_WAYPOINT_PATH_LIST
+        set PATHING {}
+        set WANDERING {}
+        set THINKING {}
+        set THINKING_ABOUT_TARGET {}
+        set TARGET {}
+        set KILL {}
+        set STOP {}
+        set WAYPOINT_DESTROYED_SHORT {}
+        set WAYPOINT_DESTROYED {}
+        set ALL_VISITED_SHORT {}
+        set ALL_VISITED {}
+        set ALREADY_THERE_SHORT {}
+        set ALREADY_THERE {}
+        set NEXT_PATH_NODE {}
+        set _ALL_VISITED_SHORT {}
+        set _ALREADY_THERE_SHORT {}
+        set VISITED_MOST_OF_THE_PATH {}
+        set RETURNING_AS_WAYPOINT_PATH_LIST {}
     }
     method initFields_UnitWaypointStrings {} {
         my jset PATHING "Pathing"

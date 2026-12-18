@@ -23,7 +23,8 @@ oo::class create ::LineAnimationFactory {
 
 oo::define ::LineAnimationFactory {
     method initDefaults_LineAnimationFactory {} {
-        my jset basicColor {}
+        my variable basicColor
+        set basicColor {}
     }
     method initFields_LineAnimationFactory {} {
         
@@ -33,7 +34,6 @@ oo::define ::LineAnimationFactory {
     constructor {basicColor} {
         my initDefaults_LineAnimationFactory
         next
-        my initFields_LineAnimationFactory
         my jset basicColor $basicColor
     }
     

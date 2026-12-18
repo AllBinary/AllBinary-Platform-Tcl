@@ -30,9 +30,7 @@ oo::define ::HealLayer {
     }
     
     constructor {} {
-        my initDefaults_HealLayer
         next [[::StringUtil::getInstance] jget EMPTY_STRING] [::Rectangle new [[::PointFactory::getInstance] jget ZERO_ZERO] 0 0] [::ViewPosition::getInstanceD]
-        my initFields_HealLayer
     }
     
 

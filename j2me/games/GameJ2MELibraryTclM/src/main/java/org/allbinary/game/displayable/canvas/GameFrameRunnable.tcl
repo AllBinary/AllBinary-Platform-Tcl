@@ -24,10 +24,11 @@ oo::class create ::GameFrameRunnable {
 
 oo::define ::GameFrameRunnable {
     method initDefaults_GameFrameRunnable {} {
-        my jset logUtil {}
-        my jset gameTickDisplayInfoSingleton {}
-        my jset allBinaryGameCanvas {}
-        my jset gameTickTimeDelayHelper {}
+        my variable logUtil gameTickDisplayInfoSingleton allBinaryGameCanvas gameTickTimeDelayHelper
+        set logUtil {}
+        set gameTickDisplayInfoSingleton {}
+        set allBinaryGameCanvas {}
+        set gameTickTimeDelayHelper {}
     }
     method initFields_GameFrameRunnable {} {
         my jset logUtil [::LogUtil::getInstance]

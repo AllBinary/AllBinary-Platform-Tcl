@@ -24,7 +24,8 @@ oo::class create ::FeaturedResourceRelativeRelationshipFactory {
 
 oo::define ::FeaturedResourceRelativeRelationshipFactory {
     method initDefaults_FeaturedResourceRelativeRelationshipFactory {} {
-        my jset basicArrayListUtil {}
+        my variable basicArrayListUtil
+        set basicArrayListUtil {}
     }
     method initFields_FeaturedResourceRelativeRelationshipFactory {} {
         my jset basicArrayListUtil [::BasicArrayListUtil::getInstance]

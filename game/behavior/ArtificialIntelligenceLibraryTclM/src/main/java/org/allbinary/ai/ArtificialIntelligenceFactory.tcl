@@ -29,9 +29,7 @@ oo::define ::ArtificialIntelligenceFactory {
     }
 
     constructor {} {
-        my initDefaults_ArtificialIntelligenceFactory
         next
-        my initFields_ArtificialIntelligenceFactory
     }
     
 

@@ -23,11 +23,12 @@ oo::class create ::MainFeatureFactory {
 
 oo::define ::MainFeatureFactory {
     method initDefaults_MainFeatureFactory {} {
-        my jset FULL_SCREEN {}
-        my jset TITLE_BAR {}
-        my jset STATIC {}
-        my jset LOAD_ONDEMAND {}
-        my jset LOAD_ALL {}
+        my variable FULL_SCREEN TITLE_BAR STATIC LOAD_ONDEMAND LOAD_ALL
+        set FULL_SCREEN {}
+        set TITLE_BAR {}
+        set STATIC {}
+        set LOAD_ONDEMAND {}
+        set LOAD_ALL {}
     }
     method initFields_MainFeatureFactory {} {
         my jset FULL_SCREEN [::Feature new "Full Screen"]

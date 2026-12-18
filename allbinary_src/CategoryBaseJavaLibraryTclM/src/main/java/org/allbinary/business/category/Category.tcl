@@ -11,338 +11,328 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.category
 
-package org::allbinary::business::category::Category;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::business::category::CategoryInterface';
-
-our $NOT_ROOT = "This is not the root so it has no file path.";
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{categoryHierarchyInterface} = undef;
-    $self->{categoryPropertiesInterface} = undef;
-    $self->{childCategoryVector} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{typeVector} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{PROPERTIES} = 1;
-    $self->{CATEGORY} = 0;
+if {[info object isa class ::Category]} {
+    oo::define ::Category superclass ::JObject
+} else {
+oo::class create ::Category {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new2(@arguments) if scalar(@arguments) == 2;
-    return $class->_new3(@arguments) if scalar(@arguments) == 3;
-    die "No constructor of Category takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new1 {
-    my ($class, $categoryPropertiesFactoryInterface) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        if ($org::allbinary::business::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{CATEGORY})) {
-            $self->{logUtil}->putF($self->{commonStrings}->{CONSTRUCTOR}, $self, "Category(CategoryPropertiesFactoryInterface)");
+oo::define ::Category {
+    method initDefaults_Category {} {
+        my variable logUtil commonStrings categoryHierarchyInterface categoryPropertiesInterface childCategoryVector typeVector PROPERTIES CATEGORY
+        set logUtil {}
+        set commonStrings {}
+        set categoryHierarchyInterface {}
+        set categoryPropertiesInterface {}
+        set childCategoryVector {}
+        set typeVector {}
+        set PROPERTIES {}
+        set CATEGORY {}
+    }
+    method initFields_Category {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        
+        
+        my jset childCategoryVector [::BasicArrayListD new]
+        my jset typeVector [::BasicArrayListD new]
+        my jset PROPERTIES 1
+        my jset CATEGORY 0
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_Category
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs categoryPropertiesFactoryInterface
+                lappend jctorCalls [list jctor_Category_1 {*}$jctorArgs]
+                next 
+                my initFields_Category
+                break
+            }
+            if {[llength $jctorArgs] == 2} {
+                lassign $jctorArgs categoryPropertiesFactoryInterface level
+                lappend jctorCalls [list jctor_Category_2 {*}$jctorArgs]
+                next 
+                my initFields_Category
+                break
+            }
+            if {[llength $jctorArgs] == 3} {
+                lassign $jctorArgs rootCategoryInterface parentCategoryInterface categoryPropertiesFactoryInterface
+                lappend jctorCalls [list jctor_Category_3 {*}$jctorArgs]
+                next 
+                my initFields_Category
+                break
+            }
+            ::error "No matching Category constructor for [llength $jctorArgs] arguments"
         }
-        $self->{categoryPropertiesInterface} = $categoryPropertiesFactoryInterface->getInstance();
-        $self->{categoryHierarchyInterface} = 'org::allbinary::business::category::hierarchy::CategoryHierarchy'->new($self, $self);
-        $self->log();
-    return $self;
-}
-
-
-sub _new2 {
-    my ($class, $categoryPropertiesFactoryInterface, $level) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{categoryPropertiesInterface} = $categoryPropertiesFactoryInterface->getInstance();
-        $self->{categoryHierarchyInterface} = 'org::allbinary::business::category::hierarchy::CategoryHierarchy'->new($self, $self, $level);
-        $self->log();
-    return $self;
-}
-
-
-sub _new3 {
-    my ($class, $rootCategoryInterface, $parentCategoryInterface, $categoryPropertiesFactoryInterface) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{categoryPropertiesInterface} = $categoryPropertiesFactoryInterface->getInstance();
-        $self->{categoryHierarchyInterface} = 'org::allbinary::business::category::hierarchy::CategoryHierarchy'->new($rootCategoryInterface, $parentCategoryInterface);
-        $self->log();
-    return $self;
-}
-
-
-# throws Exception
-sub getKey {
-    my ($self) = @_;
-        return $self->{categoryPropertiesInterface}->getKey();
-}
-
-
-# throws Exception
-sub getRootFilePath {
-    my ($self) = @_;
-        my $rootAbPath = 'org::allbinary::logic::io::path::AbPath'->new($NOT_ROOT, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-        my $categoryInterface = $self->{categoryHierarchyInterface}->getRoot();
-        if ($categoryInterface->getProperties()->isRoot()) {
-            my $rootCategoryPropertiesInterface = $categoryInterface->getProperties();
-            $rootAbPath = $rootCategoryPropertiesInterface->getRootFilePath();
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_Category_1 {categoryPropertiesFactoryInterface} {
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget CATEGORY]]} {
+            [my jget logUtil] putF [[my jget commonStrings] jget CONSTRUCTOR] [self] "Category(CategoryPropertiesFactoryInterface)"
         }
-        return $rootAbPath;
-}
+        my jset categoryPropertiesInterface [$categoryPropertiesFactoryInterface getInstance]
+        my jset categoryHierarchyInterface [::CategoryHierarchy new [self] [self]]
+        my log
+    }
+    
+    method jctor_Category_2 {categoryPropertiesFactoryInterface level} {
+        my jset categoryPropertiesInterface [$categoryPropertiesFactoryInterface getInstance]
+        my jset categoryHierarchyInterface [::CategoryHierarchy new [self] [self] $level]
+        my log
+    }
+    
+    method jctor_Category_3 {rootCategoryInterface parentCategoryInterface categoryPropertiesFactoryInterface} {
+        my jset categoryPropertiesInterface [$categoryPropertiesFactoryInterface getInstance]
+        my jset categoryHierarchyInterface [::CategoryHierarchy new $rootCategoryInterface $parentCategoryInterface]
+        my log
+    }
+    
 
+    method getKey {} {
+        return [[my jget categoryPropertiesInterface] getKey]
+    }
+    
 
-# throws Exception
-sub getFilePath {
-    my ($self) = @_;
-        return 'org::allbinary::logic::io::path::AbPath'->new($self->getRootFilePath()->toString() . $self->getProperties()->getPath($self->getHierarchy())->toString(), $self->getProperties()->getFileName());
-}
-
-
-# throws Exception
-sub getWebAppPath {
-    my ($self) = @_;
-        my $categoryInterface = $self->{categoryHierarchyInterface}->getRoot();
-        return $categoryInterface->getProperties()->getWebAppPath();
-}
-
-
-# throws Exception
-sub getPath {
-    my ($self) = @_;
-        return $self->{categoryPropertiesInterface}->getPath($self->{categoryHierarchyInterface});
-}
-
-
-sub addChildProperty {
-    my ($self, $categoryPropertiesInterface) = @_;
-        $self->{typeVector}->add($self->{PROPERTIES});
-        return $self->{childCategoryVector}->add($categoryPropertiesInterface);
-}
-
-
-sub addChild {
-    my ($self, $categoryInterface) = @_;
-        $self->removeDuplicateChild($categoryInterface);
-        if ($org::allbinary::business::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{CATEGORY})) {
-            $self->{logUtil}->putF("adding", $self, "addChild");
+    method getRootFilePath {} {
+        set rootAbPath [::AbPath new [::Category::staticGet_NOT_ROOT] [[::StringUtil::getInstance] jget EMPTY_STRING]]
+        set categoryInterface [[my jget categoryHierarchyInterface] getRoot]
+        if {[[$categoryInterface getProperties] isRoot]} {
+            set rootCategoryPropertiesInterface [$categoryInterface getProperties]
+            set rootAbPath [$rootCategoryPropertiesInterface getRootFilePath]
         }
-        my $childCategoryHierarchyInterface = $categoryInterface->getHierarchy();
-        $childCategoryHierarchyInterface->setParent($self);
-        $childCategoryHierarchyInterface->setRoot($self->getHierarchy()->getRoot());
-        $categoryInterface->setHierarchy($childCategoryHierarchyInterface);
-        $self->{typeVector}->add($self->{CATEGORY});
-        return $self->{childCategoryVector}->add($categoryInterface);
-}
+        return $rootAbPath
+    }
+    
 
+    method getFilePath {} {
+        return [::AbPath new [string cat [jstr [my getRootFilePath]] [jstr [[my getProperties] getPath [my getHierarchy]]]] [[my getProperties] getFileName]]
+    }
+    
 
-sub getChildNodes {
-    my ($self) = @_;
-        return $self->{childCategoryVector};
-}
+    method getWebAppPath {} {
+        set categoryInterface [[my jget categoryHierarchyInterface] getRoot]
+        return [[$categoryInterface getProperties] getWebAppPath]
+    }
+    
 
+    method getPath {} {
+        return [[my jget categoryPropertiesInterface] getPath [my jget categoryHierarchyInterface]]
+    }
+    
 
-sub removeChild {
-    my ($self, $categoryInterface) = @_;
-        my $removalVector = 'org::allbinary::util::BasicArrayListD'->new();
-        my $bool_return = 0;
-        my $size = $self->{childCategoryVector}->size();
-        for (my $index = 0; $index < $size; $index++) {
-            if ($self->{CATEGORY} == $self->{typeVector}->get($index)) {
-                my $anyType = $self->{childCategoryVector}->get($index);
-                my $currentCategoryInterface = $anyType;
-                if ($currentCategoryInterface->getProperties()->getValue()->compareTo($categoryInterface->getProperties()->getValue()) == 0) {
-                    $removalVector->add($currentCategoryInterface);
-                    $bool_return = 1;
+    method addChildProperty {categoryPropertiesInterface} {
+        [my jget typeVector] add [my jget PROPERTIES]
+        return [[my jget childCategoryVector] add $categoryPropertiesInterface]
+    }
+    
+
+    method addChild {categoryInterface} {
+        my removeDuplicateChild $categoryInterface
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget CATEGORY]]} {
+            [my jget logUtil] putF "adding" [self] "addChild"
+        }
+        set childCategoryHierarchyInterface [$categoryInterface getHierarchy]
+        $childCategoryHierarchyInterface setParent [self]
+        $childCategoryHierarchyInterface setRoot [[my getHierarchy] getRoot]
+        $categoryInterface setHierarchy $childCategoryHierarchyInterface
+        [my jget typeVector] add [my jget CATEGORY]
+        return [[my jget childCategoryVector] add $categoryInterface]
+    }
+    
+
+    method getChildNodes {} {
+        return [my jget childCategoryVector]
+    }
+    
+
+    method removeChild {categoryInterface} {
+        my variable childCategoryVector
+        set removalVector [::BasicArrayListD new]
+        set bool_return false
+        set size [$childCategoryVector size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            if {[expr {[my jget CATEGORY] eq [[my jget typeVector] get $index]}]} {
+                set anyType [$childCategoryVector get $index]
+                set currentCategoryInterface $anyType
+                if {[expr {[[[$currentCategoryInterface getProperties] getValue] compareTo [[$categoryInterface getProperties] getValue]] == 0}]} {
+                    $removalVector add $currentCategoryInterface
+                    set bool_return true
                 }
             }
         }
-        $self->removal($removalVector);
-        return $bool_return;
-}
+        my removal $removalVector
+        return $bool_return
+    }
+    
 
-
-sub removal {
-    my ($self, $removalVector) = @_;
-        my $removalSize = $removalVector->size();
-        for (my $index = 0; $index < $removalSize; $index++) {
-            my $anyType = $removalVector->get($index);
-            my $objectIndex = $self->{childCategoryVector}->indexOf($anyType);
-            $self->{typeVector}->remove($objectIndex);
-            $self->{childCategoryVector}->remove($objectIndex);
+    method removal {removalVector} {
+        my variable childCategoryVector
+        set removalSize [$removalVector size]
+        for {set index 0} {[expr {$index < $removalSize}]} {jpostincr index 1} {
+            set anyType [$removalVector get $index]
+            set objectIndex [$childCategoryVector indexOf $anyType]
+            [my jget typeVector] remove $objectIndex
+            $childCategoryVector remove $objectIndex
         }
-}
+    }
+    
 
-
-sub removeDuplicateChild {
-    my ($self, $categoryInterface) = @_;
-        my $removalVector = 'org::allbinary::util::BasicArrayListD'->new();
-        my $bool_return = 0;
-        my $size = $self->{childCategoryVector}->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $anyType = $self->{childCategoryVector}->get($index);
-            if ($self->{PROPERTIES} == $self->{typeVector}->get($index)) {
-                my $categoryPropertiesInterface = $anyType;
-                if ($categoryInterface->getProperties()->getValue()->compareTo($categoryPropertiesInterface->getValue()) == 0) {
-                    $removalVector->add($categoryPropertiesInterface);
-                    $bool_return = 1;
-                    last;
+    method removeDuplicateChild {categoryInterface} {
+        my variable childCategoryVector typeVector
+        set removalVector [::BasicArrayListD new]
+        set bool_return false
+        set size [$childCategoryVector size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set anyType [$childCategoryVector get $index]
+            if {[expr {[my jget PROPERTIES] eq [$typeVector get $index]}]} {
+                set categoryPropertiesInterface $anyType
+                if {[expr {[[[$categoryInterface getProperties] getValue] compareTo [$categoryPropertiesInterface getValue]] == 0}]} {
+                    $removalVector add $categoryPropertiesInterface
+                    set bool_return true
+                    break
                 }
-            } elsif ($self->{CATEGORY} == $self->{typeVector}->get($index)) {
-                my $existingCategoryInterface = $anyType;
-                my $categoryPropertiesInterface = $existingCategoryInterface->getProperties();
-                if ($categoryInterface->getProperties()->getValue()->compareTo($categoryPropertiesInterface->getValue()) == 0) {
-                    $removalVector->add($existingCategoryInterface);
-                    $bool_return = 1;
-                    last;
+            } elseif {[expr {[my jget CATEGORY] eq [$typeVector get $index]}]} {
+                set existingCategoryInterface $anyType
+                set categoryPropertiesInterface [$existingCategoryInterface getProperties]
+                if {[expr {[[[$categoryInterface getProperties] getValue] compareTo [$categoryPropertiesInterface getValue]] == 0}]} {
+                    $removalVector add $existingCategoryInterface
+                    set bool_return true
+                    break
                 }
             }
         }
-        $self->removal($removalVector);
-        return $bool_return;
-}
+        my removal $removalVector
+        return $bool_return
+    }
+    
 
-
-# throws Exception
-sub isLeaf {
-    my ($self) = @_;
-        if (!defined($self->{childCategoryVector})) {
-            die ("Category Error");
+    method isLeaf {} {
+        my variable childCategoryVector
+        if {[expr {$childCategoryVector eq {}}]} {
+            ::error [jexception Exception "Category Error"]
         }
-        if ($self->{childCategoryVector}->size() == 0) {
-            return 1;
+        if {[expr {[$childCategoryVector size] == 0}]} {
+            return true
         } else {
-            return 0;
+            return false
         }
-}
+    }
+    
 
+    method getProperties {} {
+        return [my jget categoryPropertiesInterface]
+    }
+    
 
-sub getProperties {
-    my ($self) = @_;
-        return $self->{categoryPropertiesInterface};
-}
+    method setProperties {categoryPropertiesInterface} {
+        my jset categoryPropertiesInterface $categoryPropertiesInterface
+    }
+    
 
+    method getHierarchy {} {
+        return [my jget categoryHierarchyInterface]
+    }
+    
 
-sub setProperties {
-    my ($self, $categoryPropertiesInterface) = @_;
-        $self->{categoryPropertiesInterface} = $categoryPropertiesInterface;
-}
+    method setHierarchy {categoryHierarchyInterface} {
+        my jset categoryHierarchyInterface $categoryHierarchyInterface
+    }
+    
 
-
-sub getHierarchy {
-    my ($self) = @_;
-        return $self->{categoryHierarchyInterface};
-}
-
-
-sub setHierarchy {
-    my ($self, $categoryHierarchyInterface) = @_;
-        $self->{categoryHierarchyInterface} = $categoryHierarchyInterface;
-}
-
-
-# throws Exception
-sub isValid {
-    my ($self) = @_;
-        if (!$self->{categoryPropertiesInterface}->isValid()) {
-            return 0;
+    method isValid {} {
+        my variable childCategoryVector typeVector
+        if {[expr {![junbox [[my jget categoryPropertiesInterface] isValid] booleanValue]}]} {
+            return false
         }
-        my $size = $self->{childCategoryVector}->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $anyType = $self->{childCategoryVector}->get($index);
-            if ($self->{PROPERTIES} == $self->{typeVector}->get($index)) {
-                my $categoryPropertiesInterface = $anyType;
-                if (!$categoryPropertiesInterface->isValid()) {
-                    return 0;
+        set size [$childCategoryVector size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set anyType [$childCategoryVector get $index]
+            if {[expr {[my jget PROPERTIES] eq [$typeVector get $index]}]} {
+                set categoryPropertiesInterface $anyType
+                if {[expr {![junbox [$categoryPropertiesInterface isValid] booleanValue]}]} {
+                    return false
                 }
-            } elsif ($self->{CATEGORY} == $self->{typeVector}->get($index)) {
-                my $categoryInterface = $anyType;
-                if (!$categoryInterface->isValid()) {
-                    return 0;
+            } elseif {[expr {[my jget CATEGORY] eq [$typeVector get $index]}]} {
+                set categoryInterface $anyType
+                if {[expr {![junbox [$categoryInterface isValid] booleanValue]}]} {
+                    return false
                 }
             }
         }
-        return 1;
-}
+        return true
+    }
+    
 
+    method toValidationInfoDoc {} {
+        return {}
+    }
+    
 
-# throws Exception
-sub toValidationInfoDoc {
-    my ($self) = @_;
-        return undef;
-}
+    method toValidationInfoNode {document} {
+        return {}
+    }
+    
 
+    method validationInfo {} {
+        return {}
+    }
+    
 
-# throws Exception
-sub toValidationInfoNode {
-    my ($self, $document) = @_;
-        return undef;
-}
+    method toHashMap {} {
+        set categoryHashMap [[my jget categoryPropertiesInterface] toHashMap]
+        return $categoryHashMap
+    }
+    
 
+    method toVector {} {
+        set categoryVector [[my jget categoryPropertiesInterface] toVector]
+        $categoryVector add [my jget childCategoryVector]
+        return $categoryVector
+    }
+    
 
-# throws Exception
-sub validationInfo {
-    my ($self) = @_;
-        return undef;
-}
-
-
-# throws Exception
-sub toHashMap {
-    my ($self) = @_;
-        my $categoryHashMap = $self->{categoryPropertiesInterface}->toHashMap();
-        return $categoryHashMap;
-}
-
-
-# throws Exception
-sub toVector {
-    my ($self) = @_;
-        my $categoryVector = $self->{categoryPropertiesInterface}->toVector();
-        $categoryVector->add($self->{childCategoryVector});
-        return $categoryVector;
-}
-
-
-# throws Exception
-sub log {
-    my ($self) = @_;
-        if ($org::allbinary::business::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{CATEGORY})) {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $stringBuffer->append("Category Name: ");
-            $stringBuffer->append($self->{categoryPropertiesInterface}->getValue());
-            $stringBuffer->append("\nPath = ");
-            $stringBuffer->append($self->getPath()->toString());
-            $stringBuffer->append("\nFile Path: ");
-            $stringBuffer->append($self->getFilePath()->toString());
-            $self->{logUtil}->putF($stringBuffer->toString(), $self, "log()");
+    method log {} {
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget CATEGORY]]} {
+            set stringBuffer [::StringMaker new]
+            $stringBuffer append "Category Name: "
+            $stringBuffer append [[my jget categoryPropertiesInterface] getValue]
+            $stringBuffer append "\nPath = "
+            $stringBuffer append [jstr [my getPath]]
+            $stringBuffer append "\nFile Path: "
+            $stringBuffer append [jstr [my getFilePath]]
+            [my jget logUtil] putF [jstr $stringBuffer] [self] "log()"
         }
+    }
+}
+jregisterclass {org.allbinary.business.category.Category} ::Category {::CategoryInterface}
+
+namespace eval ::Category {
+    variable NOT_ROOTValue {}
+    variable NOT_ROOTSet 0
+    proc staticGet_NOT_ROOT {} {
+        variable NOT_ROOTValue
+        variable NOT_ROOTSet
+        if {!$NOT_ROOTSet} {
+            set NOT_ROOTSet 1
+            set NOT_ROOTValue "This is not the root so it has no file path."
+        }
+        return $NOT_ROOTValue
+    }
+    proc staticSet_NOT_ROOT {value} {
+        variable NOT_ROOTValue
+        variable NOT_ROOTSet
+        set NOT_ROOTSet 1
+        set NOT_ROOTValue $value
+    }
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::category::hierarchy::CategoryHierarchy ();
-use org::allbinary::business::category::hierarchy::CategoryHierarchyInterface ();
-use org::allbinary::business::category::properties::CategoryPropertiesFactoryInterface ();
-use org::allbinary::business::category::properties::CategoryPropertiesInterface ();
-use org::allbinary::business::category::properties::root::RootCategoryPropertiesInterface ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::business::category::CategoryInterface ();
-
-1;
 

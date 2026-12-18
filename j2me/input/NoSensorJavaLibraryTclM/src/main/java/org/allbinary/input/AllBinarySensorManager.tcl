@@ -23,11 +23,12 @@ oo::class create ::AllBinarySensorManager {
 
 oo::define ::AllBinarySensorManager {
     method initDefaults_AllBinarySensorManager {} {
-        my jset logUtil {}
-        my jset commonStrings {}
-        my jset ORIENTATION_SENSOR_INPUT {}
-        my jset ORIENTATION_TYPE {}
-        my jset list {}
+        my variable logUtil commonStrings ORIENTATION_SENSOR_INPUT ORIENTATION_TYPE list
+        set logUtil {}
+        set commonStrings {}
+        set ORIENTATION_SENSOR_INPUT {}
+        set ORIENTATION_TYPE {}
+        set list {}
     }
     method initFields_AllBinarySensorManager {} {
         my jset logUtil [::LogUtil::getInstance]

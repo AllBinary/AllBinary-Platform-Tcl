@@ -24,11 +24,12 @@ oo::class create ::RTSLayerHudPaintable {
 
 oo::define ::RTSLayerHudPaintable {
     method initDefaults_RTSLayerHudPaintable {} {
-        my jset weaponProperties {}
-        my jset rtsLayer {}
-        my jset costY 0
-        my jset costY1 0
-        my jset fontHeight 0
+        my variable weaponProperties rtsLayer costY costY1 fontHeight
+        set weaponProperties {}
+        set rtsLayer {}
+        set costY 0
+        set costY1 0
+        set fontHeight 0
     }
     method initFields_RTSLayerHudPaintable {} {
         my jset weaponProperties [[::StringUtil::getInstance] getArrayInstance]
@@ -48,14 +49,15 @@ oo::define ::RTSLayerHudPaintable {
     
 
     method updateMeasurement {graphics} {
+        my variable weaponProperties costY costY1 fontHeight
         my [jsupermethod [self class] updateMeasurement] $graphics
         set font [$graphics getFont]
         my jset fontHeight [$font getHeight]
-        my jset costY1 [expr {[my jget y] + [jint [expr {[jint [expr {[[my jget weaponProperties] length] + 1}]] * [my jget fontHeight]}]]}]
+        my jset costY1 [expr {[my jget y] + [jint [expr {[jint [expr {[$weaponProperties length] + 1}]] * $fontHeight}]]}]
         if {[expr {![::AndroidUtil::isAndroid]}]} {
-            my jset costY [my jget costY1]
+            my jset costY $costY1
         } else {
-            my jset costY [expr {[my jget y] + [jint [expr {[jint [expr {[[my jget weaponProperties] length] + 2}]] * [my jget fontHeight]}]]}]
+            my jset costY [expr {[my jget y] + [jint [expr {[jint [expr {[$weaponProperties length] + 2}]] * $fontHeight}]]}]
         }
     }
     
@@ -70,10 +72,11 @@ oo::define ::RTSLayerHudPaintable {
     method paint {args} {
         if {[llength $args] == 1} {
             lassign $args graphics
+        my variable weaponProperties
         my [jsupermethod [self class] paint] $graphics
-        set size [[my jget weaponProperties] length]
+        set size [$weaponProperties length]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-            $graphics drawString [[my jget weaponProperties] get $index] [my jget textX] [expr {[my jget y] + [jint [expr {[jint [expr {$index + 1}]] * [my jget fontHeight]}]]}] 0
+            $graphics drawString [$weaponProperties get $index] [my jget textX] [expr {[my jget y] + [jint [expr {[jint [expr {$index + 1}]] * [my jget fontHeight]}]]}] 0
         }
             return
         }

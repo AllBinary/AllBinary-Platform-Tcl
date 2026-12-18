@@ -11,47 +11,49 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.logic.io.file.directory
 
-package org::allbinary::logic::io::file::directory::DirectoryFileVisitor;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::logic::util::visitor::VisitorInterface';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::DirectoryFileVisitor]} {
+    oo::define ::DirectoryFileVisitor superclass ::JObject
+} else {
+oo::class create ::DirectoryFileVisitor {
+    superclass ::JObject
+}
 }
 
+oo::define ::DirectoryFileVisitor {
+    method initDefaults_DirectoryFileVisitor {} {
+    }
+    method initFields_DirectoryFileVisitor {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
 
-sub accept {
-    my ($self, $arg0) = @_;
-        return ($self->visit($arg0));
-}
+    method accept {arg0} {
+        return [junbox [my visit $arg0] booleanValue]
+    }
+    
 
-
-sub visit {
-    my ($self, $anyType) = @_;
-        my $file = $anyType;
-        my $index = 1;
-        my $aFile = $file->getParentFile();
-        while (defined((($aFile = $aFile->getParentFile())))) {
-            $index++;
+    method visit {anyType} {
+        set file $anyType
+        set index 1
+        set aFile [$file getParentFile]
+        while {[expr {[set aFile [$aFile getParentFile]] ne {}}]} {
+            jpostincr index 1
         }
-        if ($file->isDirectory() && $index < 5) {
-            return 1;
+        if {[expr {[$file isDirectory] && [expr {$index < 5}]}]} {
+            return true
         }
-        return 0;
+        return false
+    }
+}
+jregisterclass {org.allbinary.logic.io.file.directory.DirectoryFileVisitor} ::DirectoryFileVisitor {::VisitorInterface ::FileFilter}
+
+namespace eval ::DirectoryFileVisitor {
 }
 
-use java::lang::Object ();
-use java::io::File ();
-# use java::io::FileFilter ();
-use org::allbinary::logic::util::visitor::VisitorInterface ();
-
-1;
 

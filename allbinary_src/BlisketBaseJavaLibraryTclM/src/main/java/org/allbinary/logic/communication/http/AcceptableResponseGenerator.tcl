@@ -11,73 +11,88 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.http
 
-package org::allbinary::logic::communication::http::AcceptableResponseGenerator;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::communication::http::AcceptableResponseGenerator'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::AcceptableResponseGenerator]} {
+    oo::define ::AcceptableResponseGenerator superclass ::JObject
+} else {
+oo::class create ::AcceptableResponseGenerator {
+    superclass ::JObject
+}
 }
 
+oo::define ::AcceptableResponseGenerator {
+    method initDefaults_AcceptableResponseGenerator {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_AcceptableResponseGenerator {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_AcceptableResponseGenerator
+        next
+        my initFields_AcceptableResponseGenerator
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::communication::http::AcceptableResponseGenerator::instance;
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-# throws Exception
-sub get {
-    my ($self, $httpServletRequest) = @_;
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+    method get {httpServletRequest} {
+        my variable logUtil
+        set commonStrings [::CommonStrings::getInstance]
         try {
-            my $acceptableResponseUtil = 'org::allbinary::logic::communication::http::AcceptableResponseUtil'->getInstance();
-            my $acceptable = $httpServletRequest->getHeader("accept");
-            my $result = $acceptableResponseUtil->getTagName(0);
-            if ($org::allbinary::logic::communication::http::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::http::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{HTTP})) {
-                $self->{logUtil}->putF("Request Type: " . $acceptable, $self, $commonStrings->{GET});
+            set acceptableResponseUtil [::AcceptableResponseUtil::getInstance]
+            set acceptable [$httpServletRequest getHeader "accept"]
+            set result [$acceptableResponseUtil getTagName 0]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget HTTP]]} {
+                $logUtil putF [string cat "Request Type: " $acceptable] [self] [$commonStrings jget GET]
             }
-            if (defined($acceptable)) {
-                my $size = $acceptableResponseUtil->size();
-                for (my $index = 0; $index < $size; $index++) {
-                    if (($acceptable cmp $acceptableResponseUtil->get($index)) == 0) {
-                        $result = $acceptableResponseUtil->getTagName($index);
+            if {[expr {$acceptable ne {}}]} {
+                set size [$acceptableResponseUtil size]
+                for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                    if {[expr {[jcompareto $acceptable [$acceptableResponseUtil get $index]] == 0}]} {
+                        set result [$acceptableResponseUtil getTagName $index]
                     }
                 }
             }
-            if ($org::allbinary::logic::communication::http::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::http::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{HTTP})) {
-                $self->{logUtil}->putF("Response Type: " . $result, $self, $commonStrings->{GET});
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget HTTP]]} {
+                $logUtil putF [string cat "Response Type: " $result] [self] [$commonStrings jget GET]
             }
-            return $result;
-        } catch ($e) {
-            if ($org::allbinary::logic::communication::http::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::http::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{HTTPERROR})) {
-                $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{GET}, $e);
+            return $result
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget HTTPERROR]]} {
+                $logUtil put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget GET] $e
             }
-            die $e;
+            ::error $e
         }
+    }
+}
+jregisterclass {org.allbinary.logic.communication.http.AcceptableResponseGenerator} ::AcceptableResponseGenerator
+
+namespace eval ::AcceptableResponseGenerator {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::AcceptableResponseGenerator new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::AcceptableResponseGenerator::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use javax::servlet::http::HttpServletRequest ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::http::AcceptableResponseUtil ();
-
-1;
 

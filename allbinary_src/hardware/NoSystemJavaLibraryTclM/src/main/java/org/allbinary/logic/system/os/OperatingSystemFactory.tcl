@@ -23,8 +23,9 @@ oo::class create ::OperatingSystemFactory {
 
 oo::define ::OperatingSystemFactory {
     method initDefaults_OperatingSystemFactory {} {
-        my jset logUtil {}
-        my jset genericOperatingSystem {}
+        my variable logUtil genericOperatingSystem
+        set logUtil {}
+        set genericOperatingSystem {}
     }
     method initFields_OperatingSystemFactory {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -41,16 +42,17 @@ oo::define ::OperatingSystemFactory {
     
 
     method getOperatingSystemInstance {} {
+        my variable logUtil genericOperatingSystem
         set commonStrings [::CommonStrings::getInstance]
         try {
-            set osString [jstr [[[::StringMaker new] append "OperatingSystem Info: "] append [jstr [my jget genericOperatingSystem]]]]
+            set osString [jstr [[[::StringMaker new] append "OperatingSystem Info: "] append [jstr $genericOperatingSystem]]]
             puts [jstr $osString]
-            [my jget logUtil] putF $osString [self] [$commonStrings jget GET_INSTANCE]
+            $logUtil putF $osString [self] [$commonStrings jget GET_INSTANCE]
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
-            [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget GET_INSTANCE] $e
+            $logUtil put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget GET_INSTANCE] $e
         }
-        return [my jget genericOperatingSystem]
+        return $genericOperatingSystem
     }
 }
 jregisterclass {org.allbinary.logic.system.os.OperatingSystemFactory} ::OperatingSystemFactory

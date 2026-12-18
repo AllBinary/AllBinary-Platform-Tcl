@@ -23,7 +23,8 @@ oo::class create ::Angle {
 
 oo::define ::Angle {
     method initDefaults_Angle {} {
-        my jset value 0
+        my variable value
+        set value 0
     }
     method initFields_Angle {} {
         
@@ -33,7 +34,6 @@ oo::define ::Angle {
     constructor {angle} {
         my initDefaults_Angle
         next
-        my initFields_Angle
         my jset value $angle
     }
     

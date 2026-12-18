@@ -24,7 +24,8 @@ oo::class create ::HighScoresCanvasInputProcessor {
 
 oo::define ::HighScoresCanvasInputProcessor {
     method initDefaults_HighScoresCanvasInputProcessor {} {
-        my jset highScoresCanvas {}
+        my variable highScoresCanvas
+        set highScoresCanvas {}
     }
     method initFields_HighScoresCanvasInputProcessor {} {
         
@@ -34,7 +35,6 @@ oo::define ::HighScoresCanvasInputProcessor {
     constructor {highScoresCanvas} {
         my initDefaults_HighScoresCanvasInputProcessor
         next [::BasicArrayListD new] [::BasicArrayListD new] [expr {-1}]
-        my initFields_HighScoresCanvasInputProcessor
         my jset highScoresCanvas $highScoresCanvas
     }
     

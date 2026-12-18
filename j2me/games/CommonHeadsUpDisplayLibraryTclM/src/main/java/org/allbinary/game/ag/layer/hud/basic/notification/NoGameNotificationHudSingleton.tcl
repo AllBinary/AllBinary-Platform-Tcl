@@ -23,8 +23,9 @@ oo::class create ::NoGameNotificationHudSingleton {
 
 oo::define ::NoGameNotificationHudSingleton {
     method initDefaults_NoGameNotificationHudSingleton {} {
-        my jset logUtil {}
-        my jset gameNotificationHud {}
+        my variable logUtil gameNotificationHud
+        set logUtil {}
+        set gameNotificationHud {}
     }
     method initFields_NoGameNotificationHudSingleton {} {
         my jset logUtil [::LogUtil::getInstance]

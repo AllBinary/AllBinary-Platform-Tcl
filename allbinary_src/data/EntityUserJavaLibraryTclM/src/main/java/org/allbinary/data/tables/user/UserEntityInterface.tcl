@@ -11,89 +11,76 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tables.user
 
-# Java interface
-package org::allbinary::data::tables::user::UserEntityInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::data::tables::BasicDataTableInterface';
-
-
-
-# throws Exception
-sub getAdministrators {
-    my ($self) = @_;
-    die "abstract method getAdministrators";
+if {[info object isa class ::UserEntityInterface]} {
+    oo::define ::UserEntityInterface superclass ::JObject
+} else {
+oo::class create ::UserEntityInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::UserEntityInterface {
+    method initDefaults_UserEntityInterface {} {
+    }
+    method initFields_UserEntityInterface {} {
+        return
+    }
+    
 
-# throws Exception
-sub getStoreManagers {
-    my ($self, $storeFrontInterface) = @_;
-    die "abstract method getStoreManagers";
+    method getAdministrators {} {
+        ::error [jexception AbstractMethodError getAdministrators]
+    }
+    
+
+    method getStoreManagers {storeFrontInterface} {
+        ::error [jexception AbstractMethodError getStoreManagers]
+    }
+    
+
+    method getCustomers {} {
+        ::error [jexception AbstractMethodError getCustomers]
+    }
+    
+
+    method getUsersWithRole {userRole} {
+        ::error [jexception AbstractMethodError getUsersWithRole]
+    }
+    
+
+    method getUsers {storeFrontInterface} {
+        ::error [jexception AbstractMethodError getUsers]
+    }
+    
+
+    method getUser {userName} {
+        ::error [jexception AbstractMethodError getUser]
+    }
+    
+
+    method login {userName password} {
+        ::error [jexception AbstractMethodError login]
+    }
+    
+
+    method deleteWhere {key value} {
+        ::error [jexception AbstractMethodError deleteWhere]
+    }
+    
+
+    method insert {values} {
+        ::error [jexception AbstractMethodError insert]
+    }
+    
+
+    method update {userName updatedValues} {
+        ::error [jexception AbstractMethodError update]
+    }
+}
+jregisterclass {org.allbinary.data.tables.user.UserEntityInterface} ::UserEntityInterface {::BasicDataTableInterface}
+
+namespace eval ::UserEntityInterface {
 }
 
-
-# throws Exception
-sub getCustomers {
-    my ($self) = @_;
-    die "abstract method getCustomers";
-}
-
-
-# throws Exception
-sub getUsersWithRole {
-    my ($self, $userRole) = @_;
-    die "abstract method getUsersWithRole";
-}
-
-
-# throws Exception
-sub getUsers {
-    my ($self, $storeFrontInterface) = @_;
-    die "abstract method getUsers";
-}
-
-
-# throws Exception
-sub getUser {
-    my ($self, $userName) = @_;
-    die "abstract method getUser";
-}
-
-
-sub login {
-    my ($self, $userName, $password) = @_;
-    die "abstract method login";
-}
-
-
-sub deleteWhere {
-    my ($self, $key, $value) = @_;
-    die "abstract method deleteWhere";
-}
-
-
-sub insert {
-    my ($self, $values) = @_;
-    die "abstract method insert";
-}
-
-
-sub update {
-    my ($self, $userName, $updatedValues) = @_;
-    die "abstract method update";
-}
-
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::business::user::UserInterface ();
-use org::allbinary::business::user::role::UserRole ();
-use org::allbinary::data::tables::BasicDataTableInterface ();
-
-1;
 

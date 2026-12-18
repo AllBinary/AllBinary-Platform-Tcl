@@ -11,137 +11,135 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary
 
 #Android
-package org::allbinary::TsUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use Scalar::Util ();
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::TsUtil'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::TsUtil]} {
+    oo::define ::TsUtil superclass ::JObject
+} else {
+oo::class create ::TsUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::TsUtil {
+    method initDefaults_TsUtil {} {
+    }
+    method initFields_TsUtil {} {
+        return
+    }
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::TsUtil::instance;
-}
+    constructor {} {
+        next
+    }
+    
+    
 
+    method longBitsToDouble {bits} {
+        return [::Double::longBitsToDouble $bits]
+    }
+    
 
-sub longBitsToDouble {
-    my ($self, $bits) = @_;
-        return unpack('d', pack('q', $bits));
-}
+    method intBitsToFloat {bits} {
+        return [::Float::intBitsToFloat $bits]
+    }
+    
 
+    method hashCode1 {anyType} {
+        return [jobjecthash $anyType]
+    }
+    
 
-sub intBitsToFloat {
-    my ($self, $bits) = @_;
-        return unpack('f', pack('l', $bits));
-}
+    method waitFor {any timeoutMillis} {
+        set anyType $any
+        $anyType wait $timeoutMillis
+    }
+    
 
+    method getRecord {anyType recordId} {
+        set recordStore $anyType
+        set data {}
+        set jmonitorN75427 [self]
+        ::JThreads::enter $jmonitorN75427
+        try {
+            set data [jarray [$recordStore getRecordSize $recordId] 0 {BYTE}]
+            $recordStore getRecord $recordId $data 0
+        } finally {::JThreads::leave $jmonitorN75427}
+        return [expr {[expr {[$data length] < 1}] ? [[::NullUtil::getInstance] jget NULL_BYTE_ARRAY] : $data}]
+    }
+    
 
-sub hashCode {
-    my ($self, $anyType) = @_;
-        return $anyType->hashCode();
-}
+    method compareTo {a b} {
+        return [jcompareto $a $b]
+    }
+    
 
+    method equalIgnoreCase {a b} {
+        return [jequalsignorecase $a $b]
+    }
+    
 
-# throws InterruptedException
-sub waitFor {
-    my ($self, $any, $timeoutMillis) = @_;
-        my $anyType = $any;
-        $anyType->wait($timeoutMillis);
-}
+    method equalsNotstring {anyType object2} {
+        return [jequals $anyType $object2]
+    }
+    
 
+    method getClassClassLoader {anyType} {
+        return [::ClassLoader::getSystemClassLoader]
+    }
+    
 
-# throws RecordStoreNotOpenException, InvalidRecordIDException, RecordStoreException
-sub getRecord {
-    my ($self, $anyType, $recordId) = @_;
-        my $recordStore = $anyType;
-        my $data = undef;
-        {; # synchronized ($self)
-            $data = [(0) x ($recordStore->getRecordSize($recordId))];
-            $recordStore->getRecord($recordId, $data, 0);
-        }
-        return (scalar(@{$data}) < 1 ? 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_BYTE_ARRAY} : $data);
-}
+    method toNumberFromChar {value} {
+        return [jint $value]
+    }
+    
 
+    method toNumber {value} {
+        return $value
+    }
+    
 
-sub compareTo {
-    my ($self, $a, $b) = @_;
-        return ($a cmp $b);
-}
+    method getByteArray {string} {
+        return [jgetbytes $string]
+    }
+    
 
-
-sub equalIgnoreCase {
-    my ($self, $a, $b) = @_;
-        return (lc($a) eq lc($b));
-}
-
-
-sub equalsNotstring {
-    my ($self, $anyType, $object2) = @_;
-        return $anyType->equals($object2);
-}
-
-
-sub getClassClassLoader {
-    my ($self, $anyType) = @_;
-        return ref($anyType)->getClassLoader();
-}
-
-
-sub toNumberFromChar {
-    my ($self, $value) = @_;
-        return ord($value);
-}
-
-
-sub toNumber {
-    my ($self, $value) = @_;
-        return $value;
-}
-
-
-sub getByteArray {
-    my ($self, $string) = @_;
-        return [unpack("C*", $string)];
-}
-
-
-sub isItemListener {
-    my ($self, $owner) = @_;
-        if ((Scalar::Util::blessed($owner) && $owner->isa('javax::microedition::lcdui::Form'))) {
-            return 1;
+    method isItemListener {owner} {
+        if {[jinstanceof $owner ::Form]} {
+            return true
         } else {
-            return 0;
+            return false
         }
+    }
+    
+
+    method gc {} {
+        ::System::gc
+    }
+}
+jregisterclass {org.allbinary.TsUtil} ::TsUtil
+
+namespace eval ::TsUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::TsUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::TsUtil::staticGet_instance]
+    }
 }
 
-
-sub gc {
-    my ($self) = @_;
-        1;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Displayable ();
-use javax::microedition::lcdui::Form ();
-use javax::microedition::rms::InvalidRecordIDException ();
-use javax::microedition::rms::RecordStore ();
-use javax::microedition::rms::RecordStoreException ();
-use javax::microedition::rms::RecordStoreNotOpenException ();
-use org::allbinary::logic::NullUtil ();
-use java::lang::System ();
-
-1;
 

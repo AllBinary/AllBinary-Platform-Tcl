@@ -29,9 +29,7 @@ oo::define ::ABCharacter {
     }
 
     constructor {} {
-        my initDefaults_ABCharacter
         next
-        my initFields_ABCharacter
     }
     
 }

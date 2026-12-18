@@ -23,9 +23,10 @@ oo::class create ::CircularIndexUtil {
 
 oo::define ::CircularIndexUtil {
     method initDefaults_CircularIndexUtil {} {
-        my jset index 0
-        my jset lastIndex 0
-        my jset size 0
+        my variable index lastIndex size
+        set index 0
+        set lastIndex 0
+        set size 0
     }
     method initFields_CircularIndexUtil {} {
         my jset index 0
@@ -44,22 +45,24 @@ oo::define ::CircularIndexUtil {
     
 
     method next {} {
-        if {[expr {[my jget index] >= [my jget lastIndex]}]} {
+        my variable index
+        if {[expr {$index >= [my jget lastIndex]}]} {
             my jset index 0
         } else {
             my jpostinc index 1
         }
-        return [my jget index]
+        return $index
     }
     
 
     method previous {} {
-        if {[expr {[my jget index] < 1}]} {
+        my variable index
+        if {[expr {$index < 1}]} {
             my jset index [my jget lastIndex]
         } else {
             my jpostinc index -1
         }
-        return [my jget index]
+        return $index
     }
     
 

@@ -31,9 +31,7 @@ oo::define ::MusicThreadPool {
     
     
     constructor {poolName numThreads priority} {
-        my initDefaults_MusicThreadPool
         next $poolName $numThreads $priority
-        my initFields_MusicThreadPool
     }
     
 

@@ -24,13 +24,14 @@ oo::class create ::PersistentInputMapping {
 
 oo::define ::PersistentInputMapping {
     method initDefaults_PersistentInputMapping {} {
-        my jset logUtil {}
-        my jset commonStrings {}
-        my jset enumerationUtil {}
-        my jset inputMapping {}
-        my jset inputMappingEventListenerInterface {}
-        my jset inputPersistance {}
-        my jset inputMappingEvent {}
+        my variable logUtil commonStrings enumerationUtil inputMapping inputMappingEventListenerInterface inputPersistance inputMappingEvent
+        set logUtil {}
+        set commonStrings {}
+        set enumerationUtil {}
+        set inputMapping {}
+        set inputMappingEventListenerInterface {}
+        set inputPersistance {}
+        set inputMappingEvent {}
     }
     method initFields_PersistentInputMapping {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -81,26 +82,28 @@ oo::define ::PersistentInputMapping {
     
 
     method save {abeClientInformation} {
+        my variable inputMappingEvent
         [my jget inputPersistance] save $abeClientInformation [[my getInputMapping] getHashtable]
-        [my jget inputMappingEvent] setInputToGameKeyMapping [my getInputMapping]
+        $inputMappingEvent setInputToGameKeyMapping [my getInputMapping]
         if {[expr {[my getInputMappingEventListenerInterface] ne {}}]} {
-            [my getInputMappingEventListenerInterface] onInputMappingEvent [my jget inputMappingEvent]
+            [my getInputMappingEventListenerInterface] onInputMappingEvent $inputMappingEvent
         }
     }
     
 
     method init {abeClientInformation} {
-        [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget INIT]
+        my variable logUtil commonStrings enumerationUtil inputPersistance
+        $logUtil putF [$commonStrings jget START] [self] [$commonStrings jget INIT]
         try {
-            [my jget inputPersistance] loadAll $abeClientInformation
+            $inputPersistance loadAll $abeClientInformation
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
-            ::PreLogUtil::putOE [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget INIT] $e
-            [my jget inputPersistance] deleteRecoreStore $abeClientInformation
+            ::PreLogUtil::putOE [$commonStrings jget EXCEPTION] [self] [$commonStrings jget INIT] $e
+            $inputPersistance deleteRecoreStore $abeClientInformation
             my setDefault $abeClientInformation
-            [my jget inputPersistance] loadAll $abeClientInformation
+            $inputPersistance loadAll $abeClientInformation
         }
-        set list [[my jget inputPersistance] getList]
+        set list [$inputPersistance getList]
         set totalMappedTo 0
         set size [$list size]
         set hashtable {}
@@ -110,8 +113,8 @@ oo::define ::PersistentInputMapping {
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
             set hashtable [[$list jget objectArray] get $index]
             set enumeration [$hashtable keys]
-            while {[[my jget enumerationUtil] hasMoreElements $enumeration]} {
-                set mappedToInput [[my jget enumerationUtil] nextElement $enumeration]
+            while {[$enumerationUtil hasMoreElements $enumeration]} {
+                set mappedToInput [$enumerationUtil nextElement $enumeration]
                 set gameActionInput [$hashtable get $mappedToInput]
                 jpostincr totalMappedTo 1
                 [my getInputMapping] add $gameActionInput $mappedToInput
@@ -122,7 +125,7 @@ oo::define ::PersistentInputMapping {
         $stringBuffer appendint [my getTotalMapped]
         $stringBuffer append " to: "
         $stringBuffer appendint $totalMappedTo
-        [my jget logUtil] putF [jstr $stringBuffer] [self] [[my jget commonStrings] jget INIT]
+        $logUtil putF [jstr $stringBuffer] [self] [$commonStrings jget INIT]
     }
     
 

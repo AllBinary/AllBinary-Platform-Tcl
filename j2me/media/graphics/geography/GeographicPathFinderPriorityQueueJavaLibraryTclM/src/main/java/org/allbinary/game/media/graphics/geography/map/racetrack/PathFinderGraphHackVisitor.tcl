@@ -31,9 +31,7 @@ oo::define ::PathFinderGraphHackVisitor {
     }
     
     constructor {geographicMapInterface edgeMinimum minPathWeight maxPathWeight} {
-        my initDefaults_PathFinderGraphHackVisitor
         next $geographicMapInterface $edgeMinimum $minPathWeight $maxPathWeight
-        my initFields_PathFinderGraphHackVisitor
     }
     
     method visit {args} {

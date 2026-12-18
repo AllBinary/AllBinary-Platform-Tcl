@@ -23,13 +23,14 @@ oo::class create ::LocalPlayerInputIdFactory {
 
 oo::define ::LocalPlayerInputIdFactory {
     method initDefaults_LocalPlayerInputIdFactory {} {
-        my jset logUtil {}
-        my jset MAX_NUMBER_OF_PLAYERS 0
-        my jset MAX_FAST_DEVICEID 0
-        my jset deviceIdToplayerId {}
-        my jset playerIdToDeviceId {}
-        my jset playersInPlay {}
-        my jset totalDevicesMapped 0
+        my variable logUtil MAX_NUMBER_OF_PLAYERS MAX_FAST_DEVICEID deviceIdToplayerId playerIdToDeviceId playersInPlay totalDevicesMapped
+        set logUtil {}
+        set MAX_NUMBER_OF_PLAYERS 0
+        set MAX_FAST_DEVICEID 0
+        set deviceIdToplayerId {}
+        set playerIdToDeviceId {}
+        set playersInPlay {}
+        set totalDevicesMapped 0
     }
     method initFields_LocalPlayerInputIdFactory {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -59,29 +60,30 @@ oo::define ::LocalPlayerInputIdFactory {
     
 
     method getPlayerForDevice {deviceId} {
+        my variable logUtil MAX_FAST_DEVICEID deviceIdToplayerId playerIdToDeviceId totalDevicesMapped
         set index 0
-        if {[expr {$deviceId < [my jget MAX_FAST_DEVICEID]}]} {
-            set playerInputId [[my jget deviceIdToplayerId] get $deviceId]
+        if {[expr {$deviceId < $MAX_FAST_DEVICEID}]} {
+            set playerInputId [$deviceIdToplayerId get $deviceId]
             if {[expr {$playerInputId != [expr {-1}]}]} {
                 return $playerInputId
             }
         } else {
-            for {set index [jint [expr {[my jget totalDevicesMapped] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
-                if {[expr {[[my jget playerIdToDeviceId] get $index] == $deviceId}]} {
+            for {set index [jint [expr {$totalDevicesMapped - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+                if {[expr {[$playerIdToDeviceId get $index] == $deviceId}]} {
                     return $index
                 }
             }
         }
-        set index [my jget totalDevicesMapped]
-        if {[expr {$deviceId < [my jget MAX_FAST_DEVICEID]}]} {
-            [my jget deviceIdToplayerId] set $deviceId $index
+        set index $totalDevicesMapped
+        if {[expr {$deviceId < $MAX_FAST_DEVICEID}]} {
+            $deviceIdToplayerId set $deviceId $index
         } else {
-            [my jget logUtil] putF [jstr [[[[::StringMaker new] append "Added DeviceId: "] appendint $deviceId] append " beyond fast Id list"]] [self] "getPlayerForDevice"
+            $logUtil putF [jstr [[[[::StringMaker new] append "Added DeviceId: "] appendint $deviceId] append " beyond fast Id list"]] [self] "getPlayerForDevice"
         }
-        [my jget playerIdToDeviceId] set $index $deviceId
-        [::AnalogLocationInputFactory::getInstance] addPlayer [my jget totalDevicesMapped]
+        $playerIdToDeviceId set $index $deviceId
+        [::AnalogLocationInputFactory::getInstance] addPlayer $totalDevicesMapped
         my jpostinc totalDevicesMapped 1
-        [my jget logUtil] putF [jstr [[[[[[[::StringMaker new] append "Added DeviceId: "] appendint $deviceId] append " at: "] appendint $index] append " Total: "] appendint [my jget totalDevicesMapped]]] [self] "getPlayerForDevice"
+        $logUtil putF [jstr [[[[[[[::StringMaker new] append "Added DeviceId: "] appendint $deviceId] append " at: "] appendint $index] append " Total: "] appendint $totalDevicesMapped]] [self] "getPlayerForDevice"
         return $index
     }
     

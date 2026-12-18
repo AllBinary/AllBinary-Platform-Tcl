@@ -31,9 +31,7 @@ oo::define ::NoPlayerGameInput {
     
     
     constructor {} {
-        my initDefaults_NoPlayerGameInput
         next [::BasicArrayListD new] [::BasicArrayListD new] [expr {-1}]
-        my initFields_NoPlayerGameInput
     }
     
 

@@ -11,64 +11,70 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.modules.configuration
 
-package org::allbinary::business::user::modules::configuration::UserConfigurationInterfaceFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $configurationName = "DefaultUserConfiguration";
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::UserConfigurationInterfaceFactory]} {
+    oo::define ::UserConfigurationInterfaceFactory superclass ::JObject
+} else {
+oo::class create ::UserConfigurationInterfaceFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::UserConfigurationInterfaceFactory {
+    method initDefaults_UserConfigurationInterfaceFactory {} {
+    }
+    method initFields_UserConfigurationInterfaceFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+    
+    
+}
+jregisterclass {org.allbinary.business.user.modules.configuration.UserConfigurationInterfaceFactory} ::UserConfigurationInterfaceFactory
 
-# throws Exception
-sub getInstance {
-    my ($class, $document) = @_;
-        my $configurationNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($org::allbinary::business::user::modules::configuration::UserConfigurationData::NAME, $document->getChildNodes());
-        return 'org::allbinary::business::user::modules::configuration::UserConfigurationView'->new($configurationNode)->getUserConfigurationInterface();
+namespace eval ::UserConfigurationInterfaceFactory {
+    variable configurationNameValue {}
+    variable configurationNameSet 0
+    proc staticGet_configurationName {} {
+        variable configurationNameValue
+        variable configurationNameSet
+        if {!$configurationNameSet} {
+            set configurationNameSet 1
+            set configurationNameValue "DefaultUserConfiguration"
+        }
+        return $configurationNameValue
+    }
+    proc staticSet_configurationName {value} {
+        variable configurationNameValue
+        variable configurationNameSet
+        set configurationNameSet 1
+        set configurationNameValue $value
+    }
+    proc getInstance {args} {
+        if {[llength $args] == 1 && [joverload $args {Document}]} {return [getInstance_overload0 {*}$args]}
+        if {[llength $args] == 1 && [joverload $args {UserRole}]} {return [getInstance_overload1 {*}$args]}
+        if {[llength $args] == 0} {return [getInstance_overload2 {*}$args]}
+        if {[llength $args] ni {1 1 0}} {::error [jexception NoSuchMethodError "getInstance with [llength $args] arguments"]}
+        ::error "No matching overload for getInstance"
+    }
+    proc getInstance_overload0 {document} {
+        set configurationNode [::DomSearchHelper::getNode [::UserConfigurationData::staticGet_NAME] [$document getChildNodes]]
+        return [[::UserConfigurationView new $configurationNode] getUserConfigurationInterface]
+    }
+    proc getInstance_overload1 {userRole} {
+        set abPath [::AbPath new [string cat [::URLGLOBALS::getMainPath] [[::FREEBLISKET_PATH_GLOBALS::getInstance] jget USERCONFIGURATIONPATH]] [string cat [string cat [string cat [::UserConfigurationInterfaceFactory::staticGet_configurationName] [jstr $userRole]] [[::AbPathData::getInstance] jget EXTENSION_SEP]] [::UserConfigurationData::staticGet_UNCRYPTED_EXTENSION]]]
+        set documentString [[::CryptFileReader new [::UserConfigurationData::staticGet_UNCRYPTED_EXTENSION] [::UserConfigurationData::staticGet_ENCRYPTED_EXTENSION]] get $abPath]
+        set document [::DomDocumentHelper::create $documentString]
+        return [::UserConfigurationInterfaceFactory::getInstance $document]
+    }
+    proc getInstance_overload2 {} {
+        return [::UserConfiguration new]
+    }
 }
 
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($class, $userRole) = @_;
-        my $abPath = 'org::allbinary::logic::io::path::AbPath'->new('org::allbinary::globals::URLGLOBALS'->getMainPath() + 'org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{USERCONFIGURATIONPATH}, $org::allbinary::business::user::modules::configuration::UserConfigurationInterfaceFactory::configurationName . $userRole->toString() . 'org::allbinary::logic::io::path::AbPathData'->getInstance()->{EXTENSION_SEP} . $org::allbinary::business::user::modules::configuration::UserConfigurationData::UNCRYPTED_EXTENSION);
-        my $documentString = 'org::allbinary::logic::control::crypt::file::CryptFileReader'->new($org::allbinary::business::user::modules::configuration::UserConfigurationData::UNCRYPTED_EXTENSION, $org::allbinary::business::user::modules::configuration::UserConfigurationData::ENCRYPTED_EXTENSION)->get($abPath);
-        my $document = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create($documentString);
-        return 'org::allbinary::business::user::modules::configuration::UserConfigurationInterfaceFactory'->getInstance($document);
-}
-
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($class) = @_;
-        return 'org::allbinary::business::user::modules::configuration::UserConfiguration'->new();
-}
-
-use java::lang::Object ();
-use org::allbinary::business::user::role::UserRole ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
-use org::allbinary::globals::FREEBLISKET_PATH_GLOBALS ();
-use org::allbinary::globals::URLGLOBALS ();
-use org::allbinary::logic::control::crypt::file::CryptFileReader ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::logic::io::path::AbPathData ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::business::user::modules::configuration::UserConfigurationData ();
-use org::allbinary::business::user::modules::configuration::UserConfigurationView ();
-use org::allbinary::business::user::modules::configuration::UserConfiguration ();
-
-1;
 

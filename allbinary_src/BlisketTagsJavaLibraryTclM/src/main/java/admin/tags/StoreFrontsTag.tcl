@@ -11,114 +11,107 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.tags
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TableTag}
 
-package admin::tags::StoreFrontsTag;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'admin::tags::TableTag';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::StoreFrontsTag]} {
+    oo::define ::StoreFrontsTag superclass ::TableTag
+} else {
+oo::class create ::StoreFrontsTag {
+    superclass ::TableTag
+}
 }
 
+oo::define ::StoreFrontsTag {
+    method initDefaults_StoreFrontsTag {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_StoreFrontsTag {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_StoreFrontsTag
+        next
+        my initFields_StoreFrontsTag
+        my setTagHelperFactory [::StoreFrontsHelperFactory new]
+        my setTagRequestHelperFactory [::StoreFrontsRequestHelperFactory new]
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->setTagHelperFactory('admin::taghelpers::StoreFrontsHelperFactory'->new());
-        $self->setTagRequestHelperFactory('admin::taghelpers::StoreFrontsRequestHelperFactory'->new());
-    return $self;
-}
-
-
-# throws LicensingException
-sub generateSelect {
-    my ($self) = @_;
+    method generateSelect {} {
         try {
-            my $anyType = $self->getTagHelperFactoryInterface()->getInstance($self->getPropertiesHashMap(), $self->{pageContext});
-            my $method = ref($anyType)->getMethod("generateSelect", undef);
-            my $result = $method->invoke($anyType, undef);
-            return $result;
-        } catch ($e) {
-            die $e;
+            set anyType [[my getTagHelperFactoryInterface] getInstance [my getPropertiesHashMap] [my jget pageContext]]
+            set method [[jclassname $anyType] getMethod "generateSelect" {}]
+            set result [$method invoke $anyType {}]
+            return $result
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error $e
         }
-}
+    }
+    
 
-
-# throws LicensingException
-sub install {
-    my ($self) = @_;
+    method install {} {
         try {
-            my $anyType = $self->getTagRequestHelperFactoryInterface()->getInstance($self->getPropertiesHashMap(), $self->{pageContext});
-            my $method = ref($anyType)->getMethod("install", undef);
-            my $result = $method->invoke($anyType, undef);
-            return $result;
-        } catch ($e) {
-            die $e;
+            set anyType [[my getTagRequestHelperFactoryInterface] getInstance [my getPropertiesHashMap] [my jget pageContext]]
+            set method [[jclassname $anyType] getMethod "install" {}]
+            set result [$method invoke $anyType {}]
+            return $result
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error $e
         }
-}
+    }
+    
 
-
-# throws LicensingException
-sub sendStoreCreatedEmails {
-    my ($self) = @_;
+    method sendStoreCreatedEmails {} {
         try {
-            my $anyType = $self->getTagRequestHelperFactoryInterface()->getInstance($self->getPropertiesHashMap(), $self->{pageContext});
-            my $method = ref($anyType)->getMethod("sendStoreCreatedEmails", undef);
-            my $result = $method->invoke($anyType, undef);
-            return $result;
-        } catch ($e) {
-            die $e;
+            set anyType [[my getTagRequestHelperFactoryInterface] getInstance [my getPropertiesHashMap] [my jget pageContext]]
+            set method [[jclassname $anyType] getMethod "sendStoreCreatedEmails" {}]
+            set result [$method invoke $anyType {}]
+            return $result
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error $e
         }
-}
+    }
+    
 
-
-# throws JspTagException
-sub doStartTag {
-    my ($self) = @_;
+    method doStartTag {} {
         try {
-            if ($self->isEnabled()) {
-                if (defined($self->getCommand())) {
-                    my $storeFrontData = 'org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance();
-                    if ($self->getCommand()->compareTo($storeFrontData->{SELECT}) == 0) {
-                        $self->{pageContext}->getOut()->print($self->generateSelect());
-                    } elsif ($self->getCommand()->compareTo($storeFrontData->{INSTALL}) == 0) {
-                        $self->getPropertiesHashMap()->put("current", $self->getCurrent());
-                        $self->getPropertiesHashMap()->put("total", $self->getTotal());
-                        if (int($self->getCurrent()) == int($self->getTotal())) {
-                            return $javax::servlet::jsp::tagext::TagSupport::EVAL_BODY_INCLUDE;
+            if {[my isEnabled]} {
+                if {[expr {[my getCommand] ne {}}]} {
+                    set storeFrontData [::StoreFrontData::getInstance]
+                    if {[expr {[[my getCommand] compareTo [$storeFrontData jget SELECT]] == 0}]} {
+                        [[my jget pageContext] getOut] print [my generateSelect]
+                    } elseif {[expr {[[my getCommand] compareTo [$storeFrontData jget INSTALL]] == 0}]} {
+                        [my getPropertiesHashMap] put "current" [my getCurrent]
+                        [my getPropertiesHashMap] put "total" [my getTotal]
+                        if {[expr {[junbox [my getCurrent] intValue] == [junbox [my getTotal] intValue]}]} {
+                            return [::TagSupport::staticGet_EVAL_BODY_INCLUDE]
                         }
-                        $self->install();
-                    } elsif ($self->getCommand()->compareTo($storeFrontData->{INSTALL_COMPLETE}) == 0) {
-                        $self->sendStoreCreatedEmails();
+                        my install
+                    } elseif {[expr {[[my getCommand] compareTo [$storeFrontData jget INSTALL_COMPLETE]] == 0}]} {
+                        my sendStoreCreatedEmails
                     } else {
-                        return $self->SUPER::doStartTag();
+                        return [my [jsupermethod [self class] doStartTag]]
                     }
                 }
             }
-            return $self->{SKIP_BODY};
-        } catch ($e) {
-            'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagLicensingRedirect($self->{pageContext}, $e);
-            return $self->{SKIP_BODY};
+            return [::TableTag::staticGet_SKIP_BODY]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::AbResponseHandler::sendJspTagLicensingRedirect [my jget pageContext] $e
+            return [::TableTag::staticGet_SKIP_BODY]
         }
+    }
+}
+jregisterclass {admin.tags.StoreFrontsTag} ::StoreFrontsTag
+
+namespace eval ::StoreFrontsTag {
 }
 
-use java::lang::Object ();
-# use java::lang::reflect::Method ();
-# use javax::servlet::jsp::JspTagException ();
-# use javax::servlet::jsp::tagext::TagSupport ();
-use admin::taghelpers::StoreFrontsHelperFactory ();
-use admin::taghelpers::StoreFrontsRequestHelperFactory ();
-use org::allbinary::business::context::modules::storefront::StoreFrontData ();
-use org::allbinary::logic::communication::http::request::AbResponseHandler ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-use admin::tags::TableTag ();
-
-1;
 

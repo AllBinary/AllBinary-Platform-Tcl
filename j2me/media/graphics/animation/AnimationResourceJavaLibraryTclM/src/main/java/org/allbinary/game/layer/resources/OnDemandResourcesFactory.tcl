@@ -29,9 +29,7 @@ oo::define ::OnDemandResourcesFactory {
     }
 
     constructor {} {
-        my initDefaults_OnDemandResourcesFactory
         next
-        my initFields_OnDemandResourcesFactory
     }
     
 

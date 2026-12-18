@@ -29,9 +29,7 @@ oo::define ::NullInputMappingEventListener {
     }
 
     constructor {} {
-        my initDefaults_NullInputMappingEventListener
         next
-        my initFields_NullInputMappingEventListener
     }
     
 

@@ -30,9 +30,7 @@ oo::define ::TouchJ2ME {
     }
     
     constructor {} {
-        my initDefaults_TouchJ2ME
         next
-        my initFields_TouchJ2ME
     }
     
 

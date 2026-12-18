@@ -11,81 +11,105 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.bundle.logic.preloader
 
-package org::allbinary::bundle::logic::preloader::AllBinaryPreloaderActivator;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::osgi::framework::BundleActivator';
-
-our $context = undef;
-our $CRYPT_REGISTRY_NAME = "bundle.abcs.logic.system.loader.CryptService";
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+if {[info object isa class ::AllBinaryPreloaderActivator]} {
+    oo::define ::AllBinaryPreloaderActivator superclass ::JObject
+} else {
+oo::class create ::AllBinaryPreloaderActivator {
+    superclass ::JObject
+}
 }
 
+oo::define ::AllBinaryPreloaderActivator {
+    method initDefaults_AllBinaryPreloaderActivator {} {
+        my variable logUtil commonStrings
+        set logUtil {}
+        set commonStrings {}
+    }
+    method initFields_AllBinaryPreloaderActivator {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_AllBinaryPreloaderActivator
+        next
+        my initFields_AllBinaryPreloaderActivator
+    }
+    
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-sub getBundleContext {
-    my ($class) = @_;
-        return $org::allbinary::bundle::logic::preloader::AllBinaryPreloaderActivator::context;
-}
-
-
-# throws Exception
-sub start {
-    my ($self, $context) = @_;
+    method start {context} {
+        my variable logUtil commonStrings
         try {
-            $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "start");
-            $org::allbinary::bundle::logic::preloader::AllBinaryPreloaderActivator::context = $context;
-            $self->registerAsService();
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "start", $e);
-            die $e;
+            $logUtil putF [$commonStrings jget START] [self] "start"
+            ::AllBinaryPreloaderActivator::staticSet_context $context
+            my registerAsService
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put [$commonStrings jget EXCEPTION] [self] "start" $e
+            ::error $e
         }
-}
+    }
+    
 
-
-# throws Exception
-sub registerAsService {
-    my ($self) = @_;
-        my $properties = 'org::allbinary::logic::StdUtil'->getInstance()->createHashtable();
-        my $serviceRegistration = $org::allbinary::bundle::logic::preloader::AllBinaryPreloaderActivator::context->registerService($CRYPT_REGISTRY_NAME, 'org::allbinary::bundle::logic::system::loader::CryptServiceFactory'->new(), $properties);
-        my $serviceReference = $serviceRegistration->getReference();
-        $serviceReference = $org::allbinary::bundle::logic::preloader::AllBinaryPreloaderActivator::context->getServiceReference($CRYPT_REGISTRY_NAME);
-        if (!defined($serviceReference)) {
-            die ("No Such Service Reference");
+    method registerAsService {} {
+        set properties [[::StdUtil::getInstance] createHashtable]
+        set serviceRegistration [[::AllBinaryPreloaderActivator::staticGet_context] registerService [::AllBinaryPreloaderActivator::staticGet_CRYPT_REGISTRY_NAME] [::CryptServiceFactory new] $properties]
+        set serviceReference [$serviceRegistration getReference]
+        set serviceReference [[::AllBinaryPreloaderActivator::staticGet_context] getServiceReference [::AllBinaryPreloaderActivator::staticGet_CRYPT_REGISTRY_NAME]]
+        if {[expr {$serviceReference eq {}}]} {
+            ::error [jexception Exception "No Such Service Reference"]
         }
+    }
+    
+
+    method stop {context} {
+        [my jget logUtil] putF [[my jget commonStrings] jget START] [self] "stop"
+    }
+}
+jregisterclass {org.allbinary.bundle.logic.preloader.AllBinaryPreloaderActivator} ::AllBinaryPreloaderActivator {::BundleActivator}
+
+namespace eval ::AllBinaryPreloaderActivator {
+    variable contextValue {}
+    variable contextSet 0
+    proc staticGet_context {} {
+        variable contextValue
+        variable contextSet
+        if {!$contextSet} {
+            set contextSet 1
+            set contextValue {}
+        }
+        return $contextValue
+    }
+    proc staticSet_context {value} {
+        variable contextValue
+        variable contextSet
+        set contextSet 1
+        set contextValue $value
+    }
+    variable CRYPT_REGISTRY_NAMEValue {}
+    variable CRYPT_REGISTRY_NAMESet 0
+    proc staticGet_CRYPT_REGISTRY_NAME {} {
+        variable CRYPT_REGISTRY_NAMEValue
+        variable CRYPT_REGISTRY_NAMESet
+        if {!$CRYPT_REGISTRY_NAMESet} {
+            set CRYPT_REGISTRY_NAMESet 1
+            set CRYPT_REGISTRY_NAMEValue "bundle.abcs.logic.system.loader.CryptService"
+        }
+        return $CRYPT_REGISTRY_NAMEValue
+    }
+    proc staticSet_CRYPT_REGISTRY_NAME {value} {
+        variable CRYPT_REGISTRY_NAMEValue
+        variable CRYPT_REGISTRY_NAMESet
+        set CRYPT_REGISTRY_NAMESet 1
+        set CRYPT_REGISTRY_NAMEValue $value
+    }
+    proc getBundleContext {} {
+        return [::AllBinaryPreloaderActivator::staticGet_context]
+    }
 }
 
-
-# throws Exception
-sub stop {
-    my ($self, $context) = @_;
-        $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "stop");
-}
-
-use java::lang::Object ();
-use org::osgi::framework::BundleActivator ();
-use org::osgi::framework::BundleContext ();
-use org::osgi::framework::ServiceReference ();
-use org::osgi::framework::ServiceRegistration ();
-use org::allbinary::bundle::logic::system::loader::CryptServiceFactory ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::ABHashtable ();
-
-1;
 

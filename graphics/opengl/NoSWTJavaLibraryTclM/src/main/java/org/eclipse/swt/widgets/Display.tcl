@@ -29,9 +29,7 @@ oo::define ::EclipseDisplay {
     }
 
     constructor {} {
-        my initDefaults_EclipseDisplay
         next
-        my initFields_EclipseDisplay
     }
     
 

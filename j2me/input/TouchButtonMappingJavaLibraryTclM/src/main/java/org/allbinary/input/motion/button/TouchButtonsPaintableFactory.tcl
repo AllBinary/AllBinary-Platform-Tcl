@@ -29,9 +29,7 @@ oo::define ::TouchButtonsPaintableFactory {
     }
 
     constructor {} {
-        my initDefaults_TouchButtonsPaintableFactory
         next
-        my initFields_TouchButtonsPaintableFactory
     }
     
 }

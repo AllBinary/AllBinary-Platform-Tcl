@@ -30,9 +30,7 @@ oo::define ::CombatGameCanvas {
     }
     
     constructor {cmdListener gameLayerManager highScoresFactoryInterface gameInitializationInterfaceFactoryInterface buffered} {
-        my initDefaults_CombatGameCanvas
         next $cmdListener $gameLayerManager $highScoresFactoryInterface $gameInitializationInterfaceFactoryInterface $buffered
-        my initFields_CombatGameCanvas
     }
     
 

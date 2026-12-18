@@ -11,63 +11,79 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.log.config.type
 
-package org::allbinary::logic::communication::log::config::type::LogConfigType;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $availableLogConfigTypes, 'java::lang::LazyStatic', sub { 'org::allbinary::util::BasicArrayListD'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{name} = undef;
-    $self->{description} = undef;
+if {[info object isa class ::LogConfigType]} {
+    oo::define ::LogConfigType superclass ::JObject
+} else {
+oo::class create ::LogConfigType {
+    superclass ::JObject
+}
 }
 
+oo::define ::LogConfigType {
+    method initDefaults_LogConfigType {} {
+        my variable logUtil name description
+        set logUtil {}
+        set name {}
+        set description {}
+    }
+    method initFields_LogConfigType {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        return
+    }
+    
+    constructor {name description} {
+        my initDefaults_LogConfigType
+        next
+        my initFields_LogConfigType
+        my jset name $name
+        my jset description $description
+        [::LogConfigType::staticGet_availableLogConfigTypes] add [self]
+    }
+    
 
-sub new {
-    my ($class, $name, $description) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{name} = $name;
-        $self->{description} = $description;
-        $org::allbinary::logic::communication::log::config::type::LogConfigType::availableLogConfigTypes->add($self);
-    return $self;
+    method getName {} {
+        return [my jget name]
+    }
+    
+
+    method getDescription {} {
+        return [my jget description]
+    }
+    
+
+    method setName {value} {
+        my jset name $value
+    }
+    
+
+    method setDescription {value} {
+        my jset description $value
+    }
+}
+jregisterclass {org.allbinary.logic.communication.log.config.type.LogConfigType} ::LogConfigType
+
+namespace eval ::LogConfigType {
+    variable availableLogConfigTypesValue {}
+    variable availableLogConfigTypesSet 0
+    proc staticGet_availableLogConfigTypes {} {
+        variable availableLogConfigTypesValue
+        variable availableLogConfigTypesSet
+        if {!$availableLogConfigTypesSet} {
+            set availableLogConfigTypesSet 1
+            set availableLogConfigTypesValue [::BasicArrayListD new]
+        }
+        return $availableLogConfigTypesValue
+    }
+    proc staticSet_availableLogConfigTypes {value} {
+        variable availableLogConfigTypesValue
+        variable availableLogConfigTypesSet
+        set availableLogConfigTypesSet 1
+        set availableLogConfigTypesValue $value
+    }
 }
 
-
-sub getName {
-    my ($self) = @_;
-        return $self->{name};
-}
-
-
-sub getDescription {
-    my ($self) = @_;
-        return $self->{description};
-}
-
-
-sub setName {
-    my ($self, $value) = @_;
-        $self->{name} = $value;
-}
-
-
-sub setDescription {
-    my ($self, $value) = @_;
-        $self->{description} = $value;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-
-1;
 

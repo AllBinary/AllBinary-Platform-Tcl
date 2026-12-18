@@ -29,9 +29,7 @@ oo::define ::ViewPositionFactory {
     }
 
     constructor {} {
-        my initDefaults_ViewPositionFactory
         next
-        my initFields_ViewPositionFactory
     }
     
 

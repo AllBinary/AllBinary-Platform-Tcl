@@ -11,88 +11,100 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image.comparison.motion
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::MotionRectangles}
 
-package org::allbinary::media::image::comparison::motion::ConstrainedMotionRectangles;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::media::image::comparison::motion::MotionRectangles';
-
-our $NAME = "constrainedMotionRectangles_";
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{motionRectangleConstraintsInterface} = undef;
+if {[info object isa class ::ConstrainedMotionRectangles]} {
+    oo::define ::ConstrainedMotionRectangles superclass ::MotionRectangles
+} else {
+oo::class create ::ConstrainedMotionRectangles {
+    superclass ::MotionRectangles
+}
 }
 
+oo::define ::ConstrainedMotionRectangles {
+    method initDefaults_ConstrainedMotionRectangles {} {
+        my variable logUtil motionRectangleConstraintsInterface
+        set logUtil {}
+        set motionRectangleConstraintsInterface {}
+    }
+    method initFields_ConstrainedMotionRectangles {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        return
+    }
+    
+    constructor {motionRectangleConstraintsInterface motionRectangles} {
+        my initDefaults_ConstrainedMotionRectangles
+        next [::ConstrainedMotionRectangles::staticGet_NAME] [$motionRectangles getImageComparisonResult]
+        my initFields_ConstrainedMotionRectangles
+        my setMotionRectangleConstraintsInterface $motionRectangleConstraintsInterface
+    }
+    
 
-sub new {
-    my ($class, $motionRectangleConstraintsInterface, $motionRectangles) = @_;
-    my $self = $class->SUPER::new($NAME, $motionRectangles->getImageComparisonResult());
-    _init_fields($self);
-        # super(...) made $self above
-        $self->setMotionRectangleConstraintsInterface($motionRectangleConstraintsInterface);
-    return $self;
-}
-
-
-# throws Exception
-sub applyMotionRectangleConstraints {
-    my ($self, $motionRectangles) = @_;
-        $self->{logUtil}->putF("Start - Size Before: " . $motionRectangles->getVector()->size(), $self, "applyMotionRectangleConstraints");
-        my $bufferedImageArray = $motionRectangles->getImageComparisonResult()->getBufferedImages();
-        my $bufferedImage = $bufferedImageArray->[1];
-        my $vector = 'org::allbinary::util::BasicArrayListD'->new();
-        my $vector2 = $motionRectangles->getVector();
-        my $size = $vector2->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $motionRectangle = $vector2->get($index);
-            my $rectangle = $motionRectangle->getRectangle();
-            my $isTooSmall = $self->getMotionRectangleConstraintsInterface()->isTooSmall($rectangle);
-            if ($isTooSmall) {
-                next;
+    method applyMotionRectangleConstraints {motionRectangles} {
+        [my jget logUtil] putF [string cat "Start - Size Before: " [jstr [[$motionRectangles getVector] size]]] [self] "applyMotionRectangleConstraints"
+        set bufferedImageArray [[$motionRectangles getImageComparisonResult] getBufferedImages]
+        set bufferedImage [$bufferedImageArray get 1]
+        set vector [::BasicArrayListD new]
+        set vector2 [$motionRectangles getVector]
+        set size [$vector2 size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set motionRectangle [$vector2 get $index]
+            set rectangle [$motionRectangle getRectangle]
+            set isTooSmall [[my getMotionRectangleConstraintsInterface] isTooSmall $rectangle]
+            if {$isTooSmall} {
+                continue
             }
-            my $isAreaTooSmall = $self->getMotionRectangleConstraintsInterface()->isAreaTooSmall($rectangle);
-            if ($isAreaTooSmall) {
-                next;
+            set isAreaTooSmall [[my getMotionRectangleConstraintsInterface] isAreaTooSmall $rectangle]
+            if {$isAreaTooSmall} {
+                continue
             }
-            my $isTooBig = $self->getMotionRectangleConstraintsInterface()->isTooBig($rectangle);
-            if ($isTooBig) {
-                next;
+            set isTooBig [[my getMotionRectangleConstraintsInterface] isTooBig $rectangle]
+            if {$isTooBig} {
+                continue
             }
-            my $isValid = $self->getMotionRectangleConstraintsInterface()->isValid($self->getImageComparisonResult()->getFrameTwo(), $bufferedImage, $motionRectangle->getRectangle());
-            if (!$isValid) {
-                next;
+            set isValid [[my getMotionRectangleConstraintsInterface] isValid [[my getImageComparisonResult] getFrameTwo] $bufferedImage [$motionRectangle getRectangle]]
+            if {[expr {!$isValid}]} {
+                continue
             }
-            if (!$isTooSmall && !$isAreaTooSmall && !$isTooBig && $isValid) {
-                $vector->add($motionRectangle);
+            if {[expr {[expr {[expr {[expr {!$isTooSmall}] && [expr {!$isAreaTooSmall}]}] && [expr {!$isTooBig}]}] && $isValid}]} {
+                $vector add $motionRectangle
             }
         }
-        $self->setVector($vector);
+        my setVector $vector
+    }
+    
+
+    method getMotionRectangleConstraintsInterface {} {
+        return [my jget motionRectangleConstraintsInterface]
+    }
+    
+
+    method setMotionRectangleConstraintsInterface {motionRectangleConstraintsInterface} {
+        my jset motionRectangleConstraintsInterface $motionRectangleConstraintsInterface
+    }
+}
+jregisterclass {org.allbinary.media.image.comparison.motion.ConstrainedMotionRectangles} ::ConstrainedMotionRectangles
+
+namespace eval ::ConstrainedMotionRectangles {
+    variable NAMEValue {}
+    variable NAMESet 0
+    proc staticGet_NAME {} {
+        variable NAMEValue
+        variable NAMESet
+        if {!$NAMESet} {
+            set NAMESet 1
+            set NAMEValue "constrainedMotionRectangles_"
+        }
+        return $NAMEValue
+    }
+    proc staticSet_NAME {value} {
+        variable NAMEValue
+        variable NAMESet
+        set NAMESet 1
+        set NAMEValue $value
+    }
 }
 
-
-sub getMotionRectangleConstraintsInterface {
-    my ($self) = @_;
-        return $self->{motionRectangleConstraintsInterface};
-}
-
-
-sub setMotionRectangleConstraintsInterface {
-    my ($self, $motionRectangleConstraintsInterface) = @_;
-        $self->{motionRectangleConstraintsInterface} = $motionRectangleConstraintsInterface;
-}
-
-use java::lang::Object ();
-# use java::awt::Rectangle ();
-# use java::awt::image::BufferedImage ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::media::image::comparison::motion::MotionRectangles ();
-
-1;
 

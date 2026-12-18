@@ -25,8 +25,9 @@ oo::class create ::InputPersistance {
 
 oo::define ::InputPersistance {
     method initDefaults_InputPersistance {} {
-        my jset tsUtil {}
-        my jset hashtableUtil {}
+        my variable tsUtil hashtableUtil
+        set tsUtil {}
+        set hashtableUtil {}
     }
     method initFields_InputPersistance {} {
         my jset tsUtil [::TsUtil::getInstance]

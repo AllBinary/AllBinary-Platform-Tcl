@@ -24,19 +24,20 @@ oo::class create ::CollidableDestroyableDamageableLayer {
 
 oo::define ::CollidableDestroyableDamageableLayer {
     method initDefaults_CollidableDestroyableDamageableLayer {} {
-        my jset groupInterface {}
-        my jset readyForExplosion false
-        my jset initWidth 0
-        my jset initHeight 0
-        my jset initX 0
-        my jset initY 0
-        my jset initZ 0
-        my jset partInterfaceArrayP {}
-        my jset pickupBehavior {}
-        my jset allBinaryGameLayerManagerP {}
-        my jset isDraggable false
-        my jset isDragged false
-        my jset isDropped false
+        my variable groupInterface readyForExplosion initWidth initHeight initX initY initZ partInterfaceArrayP pickupBehavior allBinaryGameLayerManagerP isDraggable isDragged isDropped
+        set groupInterface {}
+        set readyForExplosion false
+        set initWidth 0
+        set initHeight 0
+        set initX 0
+        set initY 0
+        set initZ 0
+        set partInterfaceArrayP {}
+        set pickupBehavior {}
+        set allBinaryGameLayerManagerP {}
+        set isDraggable false
+        set isDragged false
+        set isDropped false
     }
     method initFields_CollidableDestroyableDamageableLayer {} {
         
@@ -114,8 +115,9 @@ oo::define ::CollidableDestroyableDamageableLayer {
     
 
     method setAllBinaryGameLayerManager {allBinaryGameLayerManager} {
+        my variable allBinaryGameLayerManagerP
         my jset allBinaryGameLayerManagerP $allBinaryGameLayerManager
-        if {[expr {[my jget allBinaryGameLayerManagerP] eq {}}]} {
+        if {[expr {$allBinaryGameLayerManagerP eq {}}]} {
             ::error [jexception RuntimeException {}]
         }
     }
@@ -252,6 +254,7 @@ oo::define ::CollidableDestroyableDamageableLayer {
     
 
     method toStringAppend {stringBuffer} {
+        my variable initX
         set commonSeps [::CommonSeps::getInstance]
         set positionStrings [::PositionStrings::getInstance]
         my [jsupermethod [self class] toStringAppend] $stringBuffer
@@ -274,9 +277,9 @@ oo::define ::CollidableDestroyableDamageableLayer {
         $stringBuffer append [[my jget commonStrings] jget INIT]
         $stringBuffer append [$commonSeps jget SPACE]
         $stringBuffer append [$positionStrings jget X_LABEL]
-        $stringBuffer appendint [my jget initX]
+        $stringBuffer appendint $initX
         $stringBuffer append [$positionStrings jget Y_LABEL]
-        $stringBuffer appendint [my jget initX]
+        $stringBuffer appendint $initX
         $stringBuffer append [$positionStrings jget Z_LABEL]
         $stringBuffer appendint [my jget initZ]
     }

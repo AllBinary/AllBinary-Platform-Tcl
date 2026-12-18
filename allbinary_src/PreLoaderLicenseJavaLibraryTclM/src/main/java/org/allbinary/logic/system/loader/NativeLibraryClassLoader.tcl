@@ -11,31 +11,36 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.system.loader
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ClassLoader}
 
-package org::allbinary::logic::system::loader::NativeLibraryClassLoader;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::system::loader::ClassLoader';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{message} = "This Class Loader Does Not Load Classes - Only For Loading and Unloading of Native Libraries";
+if {[info object isa class ::NativeLibraryClassLoader]} {
+    oo::define ::NativeLibraryClassLoader superclass ::ClassLoader
+} else {
+oo::class create ::NativeLibraryClassLoader {
+    superclass ::ClassLoader
+}
 }
 
+oo::define ::NativeLibraryClassLoader {
+    method initDefaults_NativeLibraryClassLoader {} {
+        my variable message
+        set message {}
+    }
+    method initFields_NativeLibraryClassLoader {} {
+        my jset message "This Class Loader Does Not Load Classes - Only For Loading and Unloading of Native Libraries"
+        return
+    }
+    
+    constructor {parent} {
+        my initDefaults_NativeLibraryClassLoader
+        next $parent
+        my initFields_NativeLibraryClassLoader
+    }
+}
+jregisterclass {org.allbinary.logic.system.loader.NativeLibraryClassLoader} ::NativeLibraryClassLoader
 
-sub new {
-    my ($class, $parent) = @_;
-    my $self = $class->SUPER::new($parent);
-    _init_fields($self);
-        # super(...) made $self above
-    return $self;
+namespace eval ::NativeLibraryClassLoader {
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::system::loader::ClassLoader ();
-
-1;
 

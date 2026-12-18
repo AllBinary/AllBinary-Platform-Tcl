@@ -11,70 +11,81 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.logic
 
 #ActualPlatform
-package org::allbinary::logic::StdUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::StdUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{EMPTY_VECTOR} = $self->createVector();
-    $self->{NULL_TABLE} = $self->createHashtable();
-    $self->{NULL_MAP} = $self->createHashMap();
+if {[info object isa class ::StdUtil]} {
+    oo::define ::StdUtil superclass ::JObject
+} else {
+oo::class create ::StdUtil {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+oo::define ::StdUtil {
+    method initDefaults_StdUtil {} {
+        my variable EMPTY_VECTOR NULL_TABLE NULL_MAP
+        set EMPTY_VECTOR {}
+        set NULL_TABLE {}
+        set NULL_MAP {}
+    }
+    method initFields_StdUtil {} {
+        my jset EMPTY_VECTOR [my createVector]
+        my jset NULL_TABLE [my createHashtable]
+        my jset NULL_MAP [my createHashMap]
+        return
+    }
+
+    constructor {} {
+        my initDefaults_StdUtil
+        next
+        my initFields_StdUtil
+    }
+    
+    
+
+    method createStack {} {
+        return [::ABStack new]
+    }
+    
+
+    method createVector {} {
+        return [::ABVector new]
+    }
+    
+
+    method createHashtable {} {
+        return [::ABHashtable new]
+    }
+    
+
+    method createHashMap {} {
+        return [::ABHashMap new]
+    }
+}
+jregisterclass {org.allbinary.logic.StdUtil} ::StdUtil
+
+namespace eval ::StdUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::StdUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::StdUtil::staticGet_instance]
+    }
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::StdUtil::instance;
-}
-
-
-sub createStack {
-    my ($self) = @_;
-        return 'org::allbinary::util::ABStack'->new();
-}
-
-
-sub createVector {
-    my ($self) = @_;
-        return 'org::allbinary::util::ABVector'->new();
-}
-
-
-sub createHashtable {
-    my ($self) = @_;
-        return 'org::allbinary::util::ABHashtable'->new();
-}
-
-
-sub createHashMap {
-    my ($self) = @_;
-        return 'org::allbinary::util::ABHashMap'->new();
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use jsinterop::annotations::JsType ();
-# use jsinterop::annotations::JsProperty ();
-# use jsinterop::annotations::JsMethod ();
-use org::allbinary::util::ABHashMap ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::util::ABStack ();
-use org::allbinary::util::ABVector ();
-
-1;
 

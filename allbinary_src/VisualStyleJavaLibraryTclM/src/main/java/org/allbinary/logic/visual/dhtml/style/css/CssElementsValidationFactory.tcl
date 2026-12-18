@@ -11,54 +11,54 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.dhtml.style.css
 
-package org::allbinary::logic::visual::dhtml::style::css::CssElementsValidationFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::CssElementsValidationFactory]} {
+    oo::define ::CssElementsValidationFactory superclass ::JObject
+} else {
+oo::class create ::CssElementsValidationFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::CssElementsValidationFactory {
+    method initDefaults_CssElementsValidationFactory {} {
+    }
+    method initFields_CssElementsValidationFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+    
+}
+jregisterclass {org.allbinary.logic.visual.dhtml.style.css.CssElementsValidationFactory} ::CssElementsValidationFactory
 
-# throws Exception
-sub getInstance {
-    my ($class, $cssElementStyleNodeList) = @_;
-        my $styles = 'org::allbinary::util::BasicArrayListD'->new();
-        my $size = $cssElementStyleNodeList->size();
-        my $cssElementStyleNode = undef;
-        my $cssValidationInterface = undef;
-        for (my $index = 0; $index < $size; $index++) {
-            $cssElementStyleNode = $cssElementStyleNodeList->get($index);
-            $cssValidationInterface = 'org::allbinary::logic::visual::dhtml::style::css::CssElementValidationFactory'->getInstance($cssElementStyleNode);
-            $styles->add($cssValidationInterface);
+namespace eval ::CssElementsValidationFactory {
+    proc getInstance {args} {
+        if {[llength $args] == 1 && [joverload $args {BasicArrayList}]} {return [getInstance_overload0 {*}$args]}
+        if {[llength $args] == 1 && [joverload $args {HashMap}]} {return [getInstance_overload1 {*}$args]}
+        if {[llength $args] ni {1 1}} {::error [jexception NoSuchMethodError "getInstance with [llength $args] arguments"]}
+        ::error "No matching overload for getInstance"
+    }
+    proc getInstance_overload0 {cssElementStyleNodeList} {
+        set styles [::BasicArrayListD new]
+        set size [$cssElementStyleNodeList size]
+        set cssElementStyleNode {}
+        set cssValidationInterface {}
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set cssElementStyleNode [$cssElementStyleNodeList get $index]
+            set cssValidationInterface [::CssElementValidationFactory::getInstance $cssElementStyleNode]
+            $styles add $cssValidationInterface
         }
-        return $styles;
+        return $styles
+    }
+    proc getInstance_overload1 {hashMap} {
+        set styles [::BasicArrayListD new]
+        return $styles
+    }
 }
 
-
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($class, $hashMap) = @_;
-        my $styles = 'org::allbinary::util::BasicArrayListD'->new();
-        return $styles;
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::control::validate::ValidationInterface ();
-use org::w3c::dom::Node ();
-use org::allbinary::logic::visual::dhtml::style::css::CssElementValidationFactory ();
-
-1;
 

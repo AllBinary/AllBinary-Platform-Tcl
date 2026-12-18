@@ -29,9 +29,7 @@ oo::define ::WindowsHardware {
     }
     
     constructor {} {
-        my initDefaults_WindowsHardware
         next
-        my initFields_WindowsHardware
     }
     
 

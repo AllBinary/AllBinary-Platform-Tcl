@@ -23,8 +23,9 @@ oo::class create ::BasicHighScoresGameInfoFactory {
 
 oo::define ::BasicHighScoresGameInfoFactory {
     method initDefaults_BasicHighScoresGameInfoFactory {} {
-        my jset MULTI_PLAYER_SERVER {}
-        my jset SINGLE_PLAYER_SERVER {}
+        my variable MULTI_PLAYER_SERVER SINGLE_PLAYER_SERVER
+        set MULTI_PLAYER_SERVER {}
+        set SINGLE_PLAYER_SERVER {}
     }
     method initFields_BasicHighScoresGameInfoFactory {} {
         my jset MULTI_PLAYER_SERVER [::GameInfo new [[::GameTypeFactory::getInstance] jget MULTI_PLAYER] [::GameMode::staticGet_SERVER] [[::PlayerTypesFactory::getInstance] jget PLAYER_TYPE_ONE] 0 0]

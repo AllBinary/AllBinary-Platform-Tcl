@@ -11,65 +11,63 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.role
 
-package org::allbinary::business::user::role::UserRole;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{basicUserRole} = undef;
-    $self->{userFactoryInterface} = undef;
+if {[info object isa class ::UserRole]} {
+    oo::define ::UserRole superclass ::JObject
+} else {
+oo::class create ::UserRole {
+    superclass ::JObject
+}
 }
 
+oo::define ::UserRole {
+    method initDefaults_UserRole {} {
+        my variable basicUserRole userFactoryInterface
+        set basicUserRole {}
+        set userFactoryInterface {}
+    }
+    method initFields_UserRole {} {
+        
+        
+        return
+    }
+    
+    constructor {aBasicUserRole aUserFactoryInterface} {
+        my initDefaults_UserRole
+        next
+        my jset basicUserRole $aBasicUserRole
+        my jset userFactoryInterface $aUserFactoryInterface
+    }
+    
 
-sub new {
-    my ($class, $aBasicUserRole, $aUserFactoryInterface) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{basicUserRole} = $aBasicUserRole;
-        $self->{userFactoryInterface} = $aUserFactoryInterface;
-    return $self;
+    method toString {} {
+        return [jstr [my jget basicUserRole]]
+    }
+    
+
+    method getBasicUserRole {} {
+        return [my jget basicUserRole]
+    }
+    
+
+    method getUserFactory {} {
+        return [my jget userFactoryInterface]
+    }
+    
+
+    method getSessionTimeout {} {
+        return [[my jget basicUserRole] getSessionTimeout]
+    }
+    
+
+    method getSessionInactivityTimeout {} {
+        return [[my jget basicUserRole] getSessionInactivityTimeout]
+    }
+}
+jregisterclass {org.allbinary.business.user.role.UserRole} ::UserRole {::Serializable}
+
+namespace eval ::UserRole {
 }
 
-
-sub toString {
-    my ($self) = @_;
-        return $self->{basicUserRole}->toString();
-}
-
-
-sub getBasicUserRole {
-    my ($self) = @_;
-        return $self->{basicUserRole};
-}
-
-
-# throws Exception
-sub getUserFactory {
-    my ($self) = @_;
-        return $self->{userFactoryInterface};
-}
-
-
-sub getSessionTimeout {
-    my ($self) = @_;
-        return $self->{basicUserRole}->getSessionTimeout();
-}
-
-
-sub getSessionInactivityTimeout {
-    my ($self) = @_;
-        return $self->{basicUserRole}->getSessionInactivityTimeout();
-}
-
-use java::lang::Object ();
-# use java::io::Serializable ();
-use org::allbinary::business::user::UserFactoryInterface ();
-
-1;
 

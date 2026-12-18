@@ -11,232 +11,189 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.info
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AbContext}
 
 #Hack class should not exist
-package org::allbinary::logic::visual::transform::info::TransformInfoBasic;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::business::context::AbContext','org::allbinary::logic::visual::transform::info::TransformInfoHttpInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{storeFrontInterface} = undef;
+if {[info object isa class ::TransformInfoBasic]} {
+    oo::define ::TransformInfoBasic superclass ::AbContext
+} else {
+oo::class create ::TransformInfoBasic {
+    superclass ::AbContext
+}
 }
 
+oo::define ::TransformInfoBasic {
+    method initDefaults_TransformInfoBasic {} {
+        my variable storeFrontInterface
+        set storeFrontInterface {}
+    }
+    method initFields_TransformInfoBasic {} {
+        
+        return
+    }
+    
+    constructor {storeFrontInterface propertiesHashMap pageContext} {
+        my initDefaults_TransformInfoBasic
+        next $propertiesHashMap $pageContext
+        my jset storeFrontInterface $storeFrontInterface
+    }
+    
 
-sub new {
-    my ($class, $storeFrontInterface, $propertiesHashMap, $pageContext) = @_;
-    my $self = $class->SUPER::new($propertiesHashMap, $pageContext);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{storeFrontInterface} = $storeFrontInterface;
-    return $self;
+    method getStoreName {} {
+        return [[my jget storeFrontInterface] getName]
+    }
+    
+
+    method log {} {
+        return [[my jget commonStrings] jget NOT_IMPLEMENTED]
+    }
+    
+
+    method override {hashMap} {
+    }
+    
+
+    method getName {} {
+        return {}
+    }
+    
+
+    method getObjectFile {} {
+        return {}
+    }
+    
+
+    method getObject {} {
+        return {}
+    }
+    
+
+    method getObjectConfigInterface {} {
+        return {}
+    }
+    
+
+    method setObjectConfigInterface {transformInfoObjectConfigInterface} {
+    }
+    
+
+    method getTemplateFilePath {} {
+        return {}
+    }
+    
+
+    method getTemplateFile {} {
+        return {}
+    }
+    
+
+    method getTemplate {} {
+        return {}
+    }
+    
+
+    method getDataFilePath {} {
+        return {}
+    }
+    
+
+    method getDataFile {} {
+        return {}
+    }
+    
+
+    method getDataDocument {} {
+        ::error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
+    }
+    
+
+    method setName {value} {
+    }
+    
+
+    method setStoreName {value} {
+    }
+    
+
+    method setObjectFile {value} {
+    }
+    
+
+    method setObject {anyType} {
+    }
+    
+
+    method setObjectConfigFile {value} {
+    }
+    
+
+    method setTemplateFile {value} {
+    }
+    
+
+    method setTemplate {value} {
+    }
+    
+
+    method setDataFile {value} {
+    }
+    
+
+    method setData {value} {
+    }
+    
+
+    method setChild {} {
+    }
+    
+
+    method isChild {} {
+        return true
+    }
+    
+
+    method getImportUriPath {} {
+        return {}
+    }
+    
+
+    method setImportUriPath {importUriPath} {
+    }
+    
+
+    method getKey {} {
+        return {}
+    }
+    
+
+    method toVector {} {
+        return {}
+    }
+    
+
+    method toHashMap {} {
+        return {}
+    }
+    
+
+    method getWeblisketSession {} {
+        return [my [jsupermethod [self class] getWeblisketSession]]
+    }
+    
+
+    method getPageContext {} {
+        return [my [jsupermethod [self class] getPageContext]]
+    }
+    
+
+    method getPropertiesHashMap {} {
+        return [my [jsupermethod [self class] getPropertiesHashMap]]
+    }
+}
+jregisterclass {org.allbinary.logic.visual.transform.info.TransformInfoBasic} ::TransformInfoBasic {::TransformInfoHttpInterface}
+
+namespace eval ::TransformInfoBasic {
 }
 
-
-sub getStoreName {
-    my ($self) = @_;
-        return $self->{storeFrontInterface}->getName();
-}
-
-
-sub log {
-    my ($self) = @_;
-        return $self->{commonStrings}->{NOT_IMPLEMENTED};
-}
-
-
-sub override {
-    my ($self, $hashMap) = @_;
-}
-
-
-sub getName {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub getObjectFile {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub getObject {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub getObjectConfigInterface {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub setObjectConfigInterface {
-    my ($self, $transformInfoObjectConfigInterface) = @_;
-}
-
-
-sub getTemplateFilePath {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub getTemplateFile {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub getTemplate {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub getDataFilePath {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub getDataFile {
-    my ($self) = @_;
-        return undef;
-}
-
-
-# throws Exception
-sub getDataDocument {
-    my ($self) = @_;
-        die ($self->{commonStrings}->{NOT_IMPLEMENTED});
-}
-
-
-sub setName {
-    my ($self, $value) = @_;
-}
-
-
-sub setStoreName {
-    my ($self, $value) = @_;
-}
-
-
-sub setObjectFile {
-    my ($self, $value) = @_;
-}
-
-
-sub setObject {
-    my ($self, $anyType) = @_;
-}
-
-
-sub setObjectConfigFile {
-    my ($self, $value) = @_;
-}
-
-
-sub setTemplateFile {
-    my ($self, $value) = @_;
-}
-
-
-sub setTemplate {
-    my ($self, $value) = @_;
-}
-
-
-sub setDataFile {
-    my ($self, $value) = @_;
-}
-
-
-sub setData {
-    my ($self, $value) = @_;
-}
-
-
-sub setChild {
-    my ($self) = @_;
-}
-
-
-sub isChild {
-    my ($self) = @_;
-        return 1;
-}
-
-
-sub getImportUriPath {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub setImportUriPath {
-    my ($self, $importUriPath) = @_;
-}
-
-
-# throws Exception
-sub getKey {
-    my ($self) = @_;
-        return undef;
-}
-
-
-# throws Exception
-sub toVector {
-    my ($self) = @_;
-        return undef;
-}
-
-
-# throws Exception
-sub toHashMap {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub getWeblisketSession {
-    my ($self) = @_;
-        return $self->SUPER::getWeblisketSession();
-}
-
-
-sub getPageContext {
-    my ($self) = @_;
-        return $self->SUPER::getPageContext();
-}
-
-
-sub getPropertiesHashMap {
-    my ($self) = @_;
-        return $self->SUPER::getPropertiesHashMap();
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::business::context::AbContext ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigInterface ();
-use org::w3c::dom::Document ();
-use org::allbinary::logic::communication::http::request::session::WeblisketSessionInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfoHttpInterface ();
-
-1;
 

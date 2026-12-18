@@ -11,77 +11,79 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tables.user.commerce.inventory.order
 
-# Java interface
-package org::allbinary::data::tables::user::commerce::inventory::order::OrderHistoryEntityInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::data::tables::BasicDataTableInterface';
-
-
-
-sub insert {
-    my ($self, $userName, $order) = @_;
-    die "abstract method insert";
+if {[info object isa class ::OrderHistoryEntityInterface]} {
+    oo::define ::OrderHistoryEntityInterface superclass ::JObject
+} else {
+oo::class create ::OrderHistoryEntityInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::OrderHistoryEntityInterface {
+    method initDefaults_OrderHistoryEntityInterface {} {
+    }
+    method initFields_OrderHistoryEntityInterface {} {
+        return
+    }
+    
 
-sub setStatus {
-    my ($self, $orderId, $status) = @_;
-    die "abstract method setStatus";
+    method insert {userName order} {
+        ::error [jexception AbstractMethodError insert]
+    }
+    
+    method setStatus {args} {
+        if {[llength $args] == 2} {
+            lassign $args orderId status
+        ::error [jexception AbstractMethodError setStatus]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    method setPaymentMethod {args} {
+        if {[llength $args] == 2} {
+            lassign $args orderId status
+        ::error [jexception AbstractMethodError setPaymentMethod]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+
+    method getStoreOrders {storeFrontInterface} {
+        ::error [jexception AbstractMethodError getStoreOrders]
+    }
+    
+    method getOrders {args} {
+        if {[llength $args] == 1} {
+            lassign $args userName
+        ::error [jexception AbstractMethodError getOrders]
+            return
+        }
+        if {[llength $args] == 3} {
+            lassign $args status fromDate toDate
+        ::error [jexception AbstractMethodError getOrders]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
+
+    method getOrder {id} {
+        ::error [jexception AbstractMethodError getOrder]
+    }
+    
+
+    method update {whereHashMap orderHashMap} {
+        ::error [jexception AbstractMethodError update]
+    }
+}
+jregisterclass {org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntityInterface} ::OrderHistoryEntityInterface {::BasicDataTableInterface}
+
+namespace eval ::OrderHistoryEntityInterface {
 }
 
-
-sub setPaymentMethod {
-    my ($self, $orderId, $status) = @_;
-    die "abstract method setPaymentMethod";
-}
-
-
-# throws Exception
-sub getStoreOrders {
-    my ($self, $storeFrontInterface) = @_;
-    die "abstract method getStoreOrders";
-}
-
-
-# throws Exception
-sub getOrders {
-    my ($self, $userName) = @_;
-    die "abstract method getOrders";
-}
-
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub getOrders {
-    my ($self, $status, $fromDate, $toDate) = @_;
-    die "abstract method getOrders";
-}
-
-
-# throws Exception
-sub getOrder {
-    my ($self, $id) = @_;
-    die "abstract method getOrder";
-}
-
-
-# throws Exception
-sub update {
-    my ($self, $whereHashMap, $orderHashMap) = @_;
-    die "abstract method update";
-}
-
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::business::user::commerce::inventory::order::Order ();
-use org::allbinary::business::user::commerce::inventory::order::OrderHistory ();
-use org::allbinary::data::tables::BasicDataTableInterface ();
-
-1;
 

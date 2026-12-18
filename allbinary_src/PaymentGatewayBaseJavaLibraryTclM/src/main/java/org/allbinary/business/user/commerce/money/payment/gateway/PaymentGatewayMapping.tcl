@@ -11,54 +11,50 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.money.payment.gateway
 
-package org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayMapping;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::data::tables::TableMappingInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{paymentGatewayInterface} = undef;
+if {[info object isa class ::PaymentGatewayMapping]} {
+    oo::define ::PaymentGatewayMapping superclass ::JObject
+} else {
+oo::class create ::PaymentGatewayMapping {
+    superclass ::JObject
+}
 }
 
+oo::define ::PaymentGatewayMapping {
+    method initDefaults_PaymentGatewayMapping {} {
+        my variable paymentGatewayInterface
+        set paymentGatewayInterface {}
+    }
+    method initFields_PaymentGatewayMapping {} {
+        
+        return
+    }
+    
+    constructor {paymentGatewayInterface} {
+        my initDefaults_PaymentGatewayMapping
+        next
+        my jset paymentGatewayInterface $paymentGatewayInterface
+    }
+    
 
-sub new {
-    my ($class, $paymentGatewayInterface) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{paymentGatewayInterface} = $paymentGatewayInterface;
-    return $self;
+    method toHashMap {} {
+        return [[my jget paymentGatewayInterface] toHashMap false]
+    }
+    
+
+    method toVector {} {
+        return [[my jget paymentGatewayInterface] toVector false]
+    }
+    
+
+    method getKey {} {
+        return [[my jget paymentGatewayInterface] getKey]
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayMapping} ::PaymentGatewayMapping {::TableMappingInterface}
+
+namespace eval ::PaymentGatewayMapping {
 }
 
-
-# throws Exception
-sub toHashMap {
-    my ($self) = @_;
-        return $self->{paymentGatewayInterface}->toHashMap(0);
-}
-
-
-sub toVector {
-    my ($self) = @_;
-        return $self->{paymentGatewayInterface}->toVector(0);
-}
-
-
-# throws Exception
-sub getKey {
-    my ($self) = @_;
-        return $self->{paymentGatewayInterface}->getKey();
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::data::tables::TableMappingInterface ();
-
-1;
 

@@ -11,34 +11,45 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.log
 
-package org::allbinary::logic::communication::log::LogData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{MAX} = 5000000;
-    $self->{extension} = "log";
-    $self->{backupFileExt} = 'org::allbinary::logic::io::path::AbPathData'->getInstance()->{EXTENSION_SEP} . "bak" . 'org::allbinary::logic::io::path::AbPathData'->getInstance()->{EXTENSION_SEP} . "txt";
-    $self->{ALLBINARY} = "allbinary";
-    $self->{NAME} = "LOG_NAME";
-    $self->{DESCRIPTION} = "LOG_DESCRIPTION";
+if {[info object isa class ::LogData]} {
+    oo::define ::LogData superclass ::JObject
+} else {
+oo::class create ::LogData {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+oo::define ::LogData {
+    method initDefaults_LogData {} {
+        my variable MAX extension backupFileExt ALLBINARY NAME DESCRIPTION
+        set MAX 0
+        set extension {}
+        set backupFileExt {}
+        set ALLBINARY {}
+        set NAME {}
+        set DESCRIPTION {}
+    }
+    method initFields_LogData {} {
+        my jset MAX 5000000
+        my jset extension "log"
+        my jset backupFileExt [string cat [string cat [string cat [[::AbPathData::getInstance] jget EXTENSION_SEP] "bak"] [[::AbPathData::getInstance] jget EXTENSION_SEP]] "txt"]
+        my jset ALLBINARY "allbinary"
+        my jset NAME "LOG_NAME"
+        my jset DESCRIPTION "LOG_DESCRIPTION"
+        return
+    }
+
+    constructor {} {
+        my initDefaults_LogData
+        next
+        my initFields_LogData
+    }
+}
+jregisterclass {org.allbinary.logic.communication.log.LogData} ::LogData
+
+namespace eval ::LogData {
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::io::path::AbPathData ();
-
-1;
 

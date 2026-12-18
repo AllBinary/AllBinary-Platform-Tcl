@@ -12,7 +12,8 @@ oo::class create ::ABTextFieldItem {
 
 oo::define ::ABTextFieldItem {
     method initDefaults_ABTextFieldItem {} {
-        my jset font {}
+        my variable font
+        set font {}
     }
     method initFields_ABTextFieldItem {} {
         
@@ -22,7 +23,6 @@ oo::define ::ABTextFieldItem {
     constructor {canvas visitor label value maxSize layout altText font backgroundBasicColor foregroundBasicColor} {
         my initDefaults_ABTextFieldItem
         next $label $layout $altText $backgroundBasicColor $foregroundBasicColor
-        my initFields_ABTextFieldItem
         my jset font $font
     }
     

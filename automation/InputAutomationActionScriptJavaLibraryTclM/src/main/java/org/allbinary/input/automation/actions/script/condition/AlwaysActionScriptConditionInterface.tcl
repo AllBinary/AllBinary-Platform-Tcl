@@ -11,33 +11,41 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.actions.script.condition
 
-# Java interface
-package org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub setIsOn {
-    my ($self, $isOn) = @_;
-    die "abstract method setIsOn";
+if {[info object isa class ::AlwaysActionScriptConditionInterface]} {
+    oo::define ::AlwaysActionScriptConditionInterface superclass ::JObject
+} else {
+oo::class create ::AlwaysActionScriptConditionInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::AlwaysActionScriptConditionInterface {
+    method initDefaults_AlwaysActionScriptConditionInterface {} {
+    }
+    method initFields_AlwaysActionScriptConditionInterface {} {
+        return
+    }
+    
 
-sub isIsOn {
-    my ($self) = @_;
-    die "abstract method isIsOn";
+    method setIsOn {isOn} {
+        ::error [jexception AbstractMethodError setIsOn]
+    }
+    
+
+    method isIsOn {} {
+        ::error [jexception AbstractMethodError isIsOn]
+    }
+    
+
+    method log {} {
+        ::error [jexception AbstractMethodError log]
+    }
+}
+jregisterclass {org.allbinary.input.automation.actions.script.condition.AlwaysActionScriptConditionInterface} ::AlwaysActionScriptConditionInterface
+
+namespace eval ::AlwaysActionScriptConditionInterface {
 }
 
-
-sub log {
-    my ($self) = @_;
-    die "abstract method log";
-}
-
-
-1;
 

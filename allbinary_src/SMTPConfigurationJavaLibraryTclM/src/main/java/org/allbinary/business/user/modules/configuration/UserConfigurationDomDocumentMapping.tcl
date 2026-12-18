@@ -11,53 +11,48 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.modules.configuration
 
-package org::allbinary::business::user::modules::configuration::UserConfigurationDomDocumentMapping;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::data::tree::dom::document::mapping::DomDocumentMappingInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{userConfigurationInterface} = undef;
+if {[info object isa class ::UserConfigurationDomDocumentMapping]} {
+    oo::define ::UserConfigurationDomDocumentMapping superclass ::JObject
+} else {
+oo::class create ::UserConfigurationDomDocumentMapping {
+    superclass ::JObject
+}
 }
 
+oo::define ::UserConfigurationDomDocumentMapping {
+    method initDefaults_UserConfigurationDomDocumentMapping {} {
+        my variable userConfigurationInterface
+        set userConfigurationInterface {}
+    }
+    method initFields_UserConfigurationDomDocumentMapping {} {
+        
+        return
+    }
+    
+    constructor {userConfigurationInterface} {
+        my initDefaults_UserConfigurationDomDocumentMapping
+        next
+        my jset userConfigurationInterface $userConfigurationInterface
+    }
+    
 
-sub new {
-    my ($class, $userConfigurationInterface) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{userConfigurationInterface} = $userConfigurationInterface;
-    return $self;
+    method toXmlDoc {} {
+        set document [::DomDocumentHelper::create]
+        set node [[::UserConfigurationView new [my jget userConfigurationInterface]] toXmlNode $document]
+        $document appendChild $node
+        return $document
+    }
+    
+
+    method toDomDocumentString {} {
+        return [::XmlDocumentHelper::toString1 [my toXmlDoc]]
+    }
+}
+jregisterclass {org.allbinary.business.user.modules.configuration.UserConfigurationDomDocumentMapping} ::UserConfigurationDomDocumentMapping {::DomDocumentMappingInterface}
+
+namespace eval ::UserConfigurationDomDocumentMapping {
 }
 
-
-# throws Exception
-sub toXmlDoc {
-    my ($self) = @_;
-        my $document = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create();
-        my $node = 'org::allbinary::business::user::modules::configuration::UserConfigurationView'->new($self->{userConfigurationInterface})->toXmlNode($document);
-        $document->appendChild($node);
-        return $document;
-}
-
-
-# throws Exception
-sub toDomDocumentString {
-    my ($self) = @_;
-        return 'org::allbinary::data::tree::dom::document::XmlDocumentHelper'->toString($self->toXmlDoc());
-}
-
-use java::lang::Object ();
-use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
-use org::allbinary::data::tree::dom::document::XmlDocumentHelper ();
-use org::allbinary::data::tree::dom::document::mapping::DomDocumentMappingInterface ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::business::user::modules::configuration::UserConfigurationView ();
-
-1;
 

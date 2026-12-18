@@ -11,108 +11,102 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.tags
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TableTag}
 
-package admin::tags::CategoryTag;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'admin::tags::TableTag';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{xsl} = undef;
+if {[info object isa class ::CategoryTag]} {
+    oo::define ::CategoryTag superclass ::TableTag
+} else {
+oo::class create ::CategoryTag {
+    superclass ::TableTag
+}
 }
 
+oo::define ::CategoryTag {
+    method initDefaults_CategoryTag {} {
+        my variable logUtil xsl
+        set logUtil {}
+        set xsl {}
+    }
+    method initFields_CategoryTag {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_CategoryTag
+        next
+        my initFields_CategoryTag
+        my setTagHelperFactory [::CategoryHelperFactory new]
+        my setTagRequestHelperFactory [::CategoryRequestHelperFactory new]
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->setTagHelperFactory('admin::taghelpers::CategoryHelperFactory'->new());
-        $self->setTagRequestHelperFactory('admin::taghelpers::CategoryRequestHelperFactory'->new());
-    return $self;
-}
+    method setXsl {value} {
+        my jset xsl $value
+    }
+    
 
-
-sub setXsl {
-    my ($self, $value) = @_;
-        $self->{xsl} = $value;
-}
-
-
-# throws LicensingException
-sub viewCategory {
-    my ($self) = @_;
+    method viewCategory {} {
         try {
-            my $anyType = 'admin::taghelpers::CategoryRequestHelperFactory'->new()->getInstance($self->getPropertiesHashMap(), $self->{pageContext});
-            my $helperClass = ref($anyType);
-            my $method = $helperClass->getMethod("viewCategory", undef);
-            my $result = $method->invoke($anyType, undef);
-            return $result;
-        } catch ($e) {
-            die $e;
+            set anyType [[::CategoryRequestHelperFactory new] getInstance [my getPropertiesHashMap] [my jget pageContext]]
+            set helperClass [jclassname $anyType]
+            set method [$helperClass getMethod "viewCategory" {}]
+            set result [$method invoke $anyType {}]
+            return $result
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error $e
         }
-}
+    }
+    
 
-
-# throws LicensingException
-sub viewCategories {
-    my ($self) = @_;
+    method viewCategories {} {
         try {
-            my $anyType = 'admin::taghelpers::CategoryRequestHelperFactory'->new()->getInstance($self->getPropertiesHashMap(), $self->{pageContext});
-            my $helperClass = ref($anyType);
-            my $method = $helperClass->getMethod("viewCategories", undef);
-            my $result = $method->invoke($anyType, undef);
-            return $result;
-        } catch ($e) {
-            die $e;
+            set anyType [[::CategoryRequestHelperFactory new] getInstance [my getPropertiesHashMap] [my jget pageContext]]
+            set helperClass [jclassname $anyType]
+            set method [$helperClass getMethod "viewCategories" {}]
+            set result [$method invoke $anyType {}]
+            return $result
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error $e
         }
-}
+    }
+    
 
-
-# throws JspTagException
-sub doStartTag {
-    my ($self) = @_;
+    method doStartTag {} {
         try {
-            if ($self->isEnabled()) {
-                if (defined($self->getCommand())) {
-                    $self->getPropertiesHashMap()->put('org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance()->{TEMPLATEFILENAME}, $self->{xsl});
-                    if ($self->getCommand()->compareTo('org::allbinary::business::category::CategoryData'->getInstance()->{VIEW}) == 0) {
-                        my $output = $self->viewCategory();
-                        if ($admin::tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{JSPTAGEXTRAOUTPUT})) {
-                            $self->{pageContext}->getOut()->print($output);
+            if {[my isEnabled]} {
+                if {[expr {[my getCommand] ne {}}]} {
+                    [my getPropertiesHashMap] put [[::TransformInfoData::getInstance] jget TEMPLATEFILENAME] [my jget xsl]
+                    if {[expr {[[my getCommand] compareTo [[::CategoryData::getInstance] jget VIEW]] == 0}]} {
+                        set output [my viewCategory]
+                        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget JSPTAGEXTRAOUTPUT]]} {
+                            [[my jget pageContext] getOut] print $output
                         }
-                    } elsif ($self->getCommand()->compareTo('org::allbinary::business::category::CategoryData'->getInstance()->{VIEW}) == 0) {
-                        my $output = $self->viewCategories();
-                        if ($admin::tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{JSPTAGEXTRAOUTPUT})) {
-                            $self->{pageContext}->getOut()->print($output);
+                    } elseif {[expr {[[my getCommand] compareTo [[::CategoryData::getInstance] jget VIEW]] == 0}]} {
+                        set output [my viewCategories]
+                        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget JSPTAGEXTRAOUTPUT]]} {
+                            [[my jget pageContext] getOut] print $output
                         }
                     } else {
-                        return $self->SUPER::doStartTag();
+                        return [my [jsupermethod [self class] doStartTag]]
                     }
                 }
             }
-            return $self->{SKIP_BODY};
-        } catch ($e) {
-            'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagLicensingRedirect($self->{pageContext}, $e);
-            return $self->{SKIP_BODY};
+            return [::TableTag::staticGet_SKIP_BODY]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::AbResponseHandler::sendJspTagLicensingRedirect [my jget pageContext] $e
+            return [::TableTag::staticGet_SKIP_BODY]
         }
+    }
+}
+jregisterclass {admin.tags.CategoryTag} ::CategoryTag
+
+namespace eval ::CategoryTag {
 }
 
-use java::lang::Object ();
-# use java::lang::reflect::Method ();
-# use javax::servlet::jsp::JspTagException ();
-use admin::taghelpers::CategoryHelperFactory ();
-use admin::taghelpers::CategoryRequestHelperFactory ();
-use org::allbinary::business::category::CategoryData ();
-use org::allbinary::logic::communication::http::request::AbResponseHandler ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-use org::allbinary::logic::visual::transform::info::TransformInfoData ();
-use admin::tags::TableTag ();
-
-1;
 

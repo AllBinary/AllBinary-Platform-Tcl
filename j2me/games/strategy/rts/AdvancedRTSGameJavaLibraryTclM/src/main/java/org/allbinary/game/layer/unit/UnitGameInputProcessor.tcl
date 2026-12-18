@@ -24,7 +24,8 @@ oo::class create ::UnitGameInputProcessor {
 
 oo::define ::UnitGameInputProcessor {
     method initDefaults_UnitGameInputProcessor {} {
-        my jset unitLayer {}
+        my variable unitLayer
+        set unitLayer {}
     }
     method initFields_UnitGameInputProcessor {} {
         
@@ -34,7 +35,6 @@ oo::define ::UnitGameInputProcessor {
     constructor {unitLayer} {
         my initDefaults_UnitGameInputProcessor
         next
-        my initFields_UnitGameInputProcessor
         my jset unitLayer $unitLayer
     }
 }

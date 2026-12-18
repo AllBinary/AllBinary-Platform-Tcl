@@ -24,7 +24,8 @@ oo::class create ::ScoreableAddOnlyForHud {
 
 oo::define ::ScoreableAddOnlyForHud {
     method initDefaults_ScoreableAddOnlyForHud {} {
-        my jset scoreHudWidget {}
+        my variable scoreHudWidget
+        set scoreHudWidget {}
     }
     method initFields_ScoreableAddOnlyForHud {} {
         
@@ -34,7 +35,6 @@ oo::define ::ScoreableAddOnlyForHud {
     constructor {scoreVectorGraphic} {
         my initDefaults_ScoreableAddOnlyForHud
         next 0
-        my initFields_ScoreableAddOnlyForHud
         my jset scoreHudWidget $scoreVectorGraphic
         [my getScoreHudWidget] set 0
     }

@@ -30,9 +30,7 @@ oo::define ::AllBinaryLayerCircularPool {
     }
     
     constructor {} {
-        my initDefaults_AllBinaryLayerCircularPool
         next
-        my initFields_AllBinaryLayerCircularPool
     }
     
 

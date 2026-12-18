@@ -23,13 +23,14 @@ oo::class create ::BasicPersitance {
 
 oo::define ::BasicPersitance {
     method initDefaults_BasicPersitance {} {
-        my jset logUtil {}
-        my jset commonStrings {}
-        my jset persistanceStrings {}
-        my jset platformRecordIdUtil {}
-        my jset recordId {}
-        my jset valueList {}
-        my jset idList {}
+        my variable logUtil commonStrings persistanceStrings platformRecordIdUtil recordId valueList idList
+        set logUtil {}
+        set commonStrings {}
+        set persistanceStrings {}
+        set platformRecordIdUtil {}
+        set recordId {}
+        set valueList {}
+        set idList {}
     }
     method initFields_BasicPersitance {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -56,9 +57,10 @@ oo::define ::BasicPersitance {
     
 
     method deleteAll {abeClientInformation} {
-        set size [[my jget idList] size]
+        my variable idList
+        set size [$idList size]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-            set integer [[[my jget idList] jget objectArray] get $index]
+            set integer [[$idList jget objectArray] get $index]
             my delete $abeClientInformation [junbox $integer intValue]
         }
         my clear
@@ -66,9 +68,10 @@ oo::define ::BasicPersitance {
     
 
     method delete {abeClientInformation deleteId} {
+        my variable commonStrings persistanceStrings
         set recordStore [::NullRecordStore::staticGet_NULL_RECORD_STORE]
         try {
-            [my jget logUtil] putF [jstr [[[::StringMaker new] append [[my jget persistanceStrings] jget DELETING_WITH_ID]] appendint $deleteId]] [self] [[my jget commonStrings] jget delete]
+            [my jget logUtil] putF [jstr [[[::StringMaker new] append [$persistanceStrings jget DELETING_WITH_ID]] appendint $deleteId]] [self] [$commonStrings jget delete]
             set recordStore [::RecordStore::openRecordStore [my getRecordId $abeClientInformation] true]
             $recordStore deleteRecord $deleteId
         } on error {e jcatchOptions} {
@@ -76,7 +79,7 @@ oo::define ::BasicPersitance {
             ::error $e
         } finally {
             if {[expr {$recordStore ne {}}]} {
-                ::PreLogUtil::put [[my jget persistanceStrings] jget CLOSING_RECORDSTORE] [self] [[my jget commonStrings] jget delete]
+                ::PreLogUtil::put [$persistanceStrings jget CLOSING_RECORDSTORE] [self] [$commonStrings jget delete]
                 $recordStore closeRecordStore
             }
         }

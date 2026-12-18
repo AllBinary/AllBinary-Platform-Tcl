@@ -30,9 +30,7 @@ oo::define ::NullWriter {
     }
 
     constructor {} {
-        my initDefaults_NullWriter
         next
-        my initFields_NullWriter
     }
     
     method write {args} {

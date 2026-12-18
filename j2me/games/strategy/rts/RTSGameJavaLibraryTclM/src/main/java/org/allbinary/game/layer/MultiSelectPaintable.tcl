@@ -24,13 +24,14 @@ oo::class create ::MultiSelectPaintable {
 
 oo::define ::MultiSelectPaintable {
     method initDefaults_MultiSelectPaintable {} {
-        my jset rootNameList {}
-        my jset totalCharArray {}
-        my jset rootNamesString {}
-        my jset TOTAL {}
-        my jset backgroundColor 0
-        my jset totalWidth 0
-        my jset textLine2Y 0
+        my variable rootNameList totalCharArray rootNamesString TOTAL backgroundColor totalWidth textLine2Y
+        set rootNameList {}
+        set totalCharArray {}
+        set rootNamesString {}
+        set TOTAL {}
+        set backgroundColor 0
+        set totalWidth 0
+        set textLine2Y 0
     }
     method initFields_MultiSelectPaintable {} {
         my jset rootNameList [::BasicArrayListD new]
@@ -60,19 +61,20 @@ oo::define ::MultiSelectPaintable {
     method update {args} {
         if {[llength $args] == 1} {
             lassign $args list
+        my variable rootNameList
         my clear
         set size [$list size]
         my jset totalCharArray [[my getPrimitiveLongUtil] getCharArray $size]
         for {set index [jint [expr {[$list size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
             set rtsLayer [$list get $index]
-            if {[expr {![[my jget rootNameList] contains [$rtsLayer getRootName]]}]} {
-                [my jget rootNameList] add [$rtsLayer getRootName]
+            if {[expr {![$rootNameList contains [$rtsLayer getRootName]]}]} {
+                $rootNameList add [$rtsLayer getRootName]
             }
         }
         set COMMA_SEP [[::CommonSeps::getInstance] jget COMMA_SEP]
         set stringBuffer [::StringMaker new]
-        for {set index [jint [expr {[[my jget rootNameList] size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
-            set rootName [[my jget rootNameList] get $index]
+        for {set index [jint [expr {[$rootNameList size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+            set rootName [$rootNameList get $index]
             $stringBuffer append $rootName
             if {[expr {$index != 0}]} {
                 $stringBuffer append $COMMA_SEP

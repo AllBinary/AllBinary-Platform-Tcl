@@ -30,9 +30,7 @@ oo::define ::OpenGLESGL11VBOImageFactory {
     }
 
     constructor {} {
-        my initDefaults_OpenGLESGL11VBOImageFactory
         next
-        my initFields_OpenGLESGL11VBOImageFactory
     }
     
 

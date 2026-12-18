@@ -24,9 +24,10 @@ oo::class create ::DemoGameRunnable {
 
 oo::define ::DemoGameRunnable {
     method initDefaults_DemoGameRunnable {} {
-        my jset logUtil {}
-        my jset demoCanvas {}
-        my jset gameTickTimeDelayHelper {}
+        my variable logUtil demoCanvas gameTickTimeDelayHelper
+        set logUtil {}
+        set demoCanvas {}
+        set gameTickTimeDelayHelper {}
     }
     method initFields_DemoGameRunnable {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -44,9 +45,10 @@ oo::define ::DemoGameRunnable {
     
 
     method run {} {
+        my variable demoCanvas
         try {
-            [[my jget demoCanvas] getLoopTimeHelperP] setStartTime [[my jget gameTickTimeDelayHelper] setStartTime]
-            [my jget demoCanvas] processGame
+            [$demoCanvas getLoopTimeHelperP] setStartTime [[my jget gameTickTimeDelayHelper] setStartTime]
+            $demoCanvas processGame
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]

@@ -29,9 +29,7 @@ oo::define ::FinalPositionRaceTrackFactory {
     }
     
     constructor {} {
-        my initDefaults_FinalPositionRaceTrackFactory
         next
-        my initFields_FinalPositionRaceTrackFactory
     }
     
     

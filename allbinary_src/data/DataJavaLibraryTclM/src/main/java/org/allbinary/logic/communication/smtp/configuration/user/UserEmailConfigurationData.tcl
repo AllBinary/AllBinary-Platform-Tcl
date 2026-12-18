@@ -11,24 +11,47 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.smtp.configuration.user
 
-package org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfigurationData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $NAME = "USER_EMAIL_CONFIGURATION_NAME";
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::UserEmailConfigurationData]} {
+    oo::define ::UserEmailConfigurationData superclass ::JObject
+} else {
+oo::class create ::UserEmailConfigurationData {
+    superclass ::JObject
+}
 }
 
-use java::lang::Object ();
+oo::define ::UserEmailConfigurationData {
+    method initDefaults_UserEmailConfigurationData {} {
+    }
+    method initFields_UserEmailConfigurationData {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+}
+jregisterclass {org.allbinary.logic.communication.smtp.configuration.user.UserEmailConfigurationData} ::UserEmailConfigurationData
 
-1;
+namespace eval ::UserEmailConfigurationData {
+    variable NAMEValue {}
+    variable NAMESet 0
+    proc staticGet_NAME {} {
+        variable NAMEValue
+        variable NAMESet
+        if {!$NAMESet} {
+            set NAMESet 1
+            set NAMEValue "USER_EMAIL_CONFIGURATION_NAME"
+        }
+        return $NAMEValue
+    }
+    proc staticSet_NAME {value} {
+        variable NAMEValue
+        variable NAMESet
+        set NAMESet 1
+        set NAMEValue $value
+    }
+}
+
 

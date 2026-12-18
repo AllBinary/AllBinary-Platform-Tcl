@@ -11,86 +11,86 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.smtp.event.handler
 
-package org::allbinary::logic::communication::smtp::event::handler::EmailEventHandlerUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::communication::smtp::event::handler::EmailEventHandlerUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::EmailEventHandlerUtil]} {
+    oo::define ::EmailEventHandlerUtil superclass ::JObject
+} else {
+oo::class create ::EmailEventHandlerUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::EmailEventHandlerUtil {
+    method initDefaults_EmailEventHandlerUtil {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_EmailEventHandlerUtil {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_EmailEventHandlerUtil
+        next
+        my initFields_EmailEventHandlerUtil
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::communication::smtp::event::handler::EmailEventHandlerUtil::instance;
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-# throws Exception
-sub getEventHandler {
-    my ($self, $abeClientInformation, $userEmailEventNameData, $userVector) = @_;
-        if ($org::allbinary::logic::communication::smtp::event::handler::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::smtp::event::handler::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{EMAILLOGGING})) {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $stringBuffer->append("Returning UserEmailEventHandler for ");
-            $stringBuffer->appendint($userVector->size());
-            $stringBuffer->append(" users.");
-            $self->{logUtil}->putF($stringBuffer->toString(), $self, "getEventHandler");
+    method getEventHandler {abeClientInformation userEmailEventNameData userVector} {
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget EMAILLOGGING]]} {
+            set stringBuffer [::StringMaker new]
+            $stringBuffer append "Returning UserEmailEventHandler for "
+            $stringBuffer appendint [$userVector size]
+            $stringBuffer append " users."
+            [my jget logUtil] putF [jstr $stringBuffer] [self] "getEventHandler"
         }
-        my $userEmailEventHandler = 'org::allbinary::logic::communication::smtp::event::handler::UserEmailEventHandler'->new();
-        $userEmailEventHandler->addListener('org::allbinary::logic::communication::smtp::event::modules::log::LogUserEmailEventListenerModule'->new());
-        my $size = $userVector->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $userInterface = $userVector->get($index);
-            my $vector = 'org::allbinary::logic::communication::smtp::event::handler::EmailEventHandlerUtil'->getUserEmailEventListenerVector($abeClientInformation, $userEmailEventNameData, $userInterface);
-            $userEmailEventHandler->addListener($vector);
+        set userEmailEventHandler [::UserEmailEventHandler new]
+        $userEmailEventHandler addListener [::LogUserEmailEventListenerModule new]
+        set size [$userVector size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set userInterface [$userVector get $index]
+            set vector [::EmailEventHandlerUtil::getUserEmailEventListenerVector $abeClientInformation $userEmailEventNameData $userInterface]
+            $userEmailEventHandler addListener $vector
         }
-        return $userEmailEventHandler;
+        return $userEmailEventHandler
+    }
+    
+}
+jregisterclass {org.allbinary.logic.communication.smtp.event.handler.EmailEventHandlerUtil} ::EmailEventHandlerUtil
+
+namespace eval ::EmailEventHandlerUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::EmailEventHandlerUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::EmailEventHandlerUtil::staticGet_instance]
+    }
+    proc getUserEmailEventListenerVector {abeClientInformation userEmailEventNameData userInterface} {
+        set userConfigurationInterface [$userInterface getUserConfigurationInterface]
+        set userEmailConfigurationInterface [$userConfigurationInterface getUserEmailConfigurationInterface]
+        set userEmailEventsConfigurationInterface [$userEmailConfigurationInterface getUserEmailEventsConfigurationInterface]
+        set userEmailEventListenerInterface [$userEmailEventsConfigurationInterface getEventListener $abeClientInformation $userEmailEventNameData $userInterface]
+        set vector [::BasicArrayListD new]
+        $vector add $userEmailEventListenerInterface
+        return $vector
+    }
 }
 
-
-# throws Exception
-sub getUserEmailEventListenerVector {
-    my ($class, $abeClientInformation, $userEmailEventNameData, $userInterface) = @_;
-        my $userConfigurationInterface = $userInterface->getUserConfigurationInterface();
-        my $userEmailConfigurationInterface = $userConfigurationInterface->getUserEmailConfigurationInterface();
-        my $userEmailEventsConfigurationInterface = $userEmailConfigurationInterface->getUserEmailEventsConfigurationInterface();
-        my $userEmailEventListenerInterface = $userEmailEventsConfigurationInterface->getEventListener($abeClientInformation, $userEmailEventNameData, $userInterface);
-        my $vector = 'org::allbinary::util::BasicArrayListD'->new();
-        $vector->add($userEmailEventListenerInterface);
-        return $vector;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::user::UserInterface ();
-use org::allbinary::business::user::modules::configuration::UserConfigurationInterface ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfigurationInterface ();
-use org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventsConfigurationInterface ();
-use org::allbinary::logic::communication::smtp::event::UserEmailEventListenerInterface ();
-use org::allbinary::logic::communication::smtp::event::UserEmailEventNameData ();
-use org::allbinary::logic::communication::smtp::event::modules::log::LogUserEmailEventListenerModule ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::communication::smtp::event::handler::UserEmailEventHandler ();
-
-1;
 

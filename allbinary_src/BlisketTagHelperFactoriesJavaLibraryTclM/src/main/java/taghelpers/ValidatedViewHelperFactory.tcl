@@ -11,49 +11,49 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package taghelpers
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TagHelperFactory}
 
-package taghelpers::ValidatedViewHelperFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'admin::taghelpers::TagHelperFactory';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::ValidatedViewHelperFactory]} {
+    oo::define ::ValidatedViewHelperFactory superclass ::TagHelperFactory
+} else {
+oo::class create ::ValidatedViewHelperFactory {
+    superclass ::TagHelperFactory
+}
 }
 
+oo::define ::ValidatedViewHelperFactory {
+    method initDefaults_ValidatedViewHelperFactory {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_ValidatedViewHelperFactory {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_ValidatedViewHelperFactory
+        next
+        my initFields_ValidatedViewHelperFactory
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
-}
-
-
-# throws Exception, LicensingException
-sub getInstance {
-    my ($self, $hashMap, $pageContext) = @_;
+    method getInstance {hashMap pageContext} {
         try {
-            return 'taghelpers::ValidationViewHelper'->new($hashMap, $pageContext);
-        } catch ($e) {
-            if ($taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERFACTORYERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{GET_INSTANCE}, $e);
+            return [::ValidationViewHelper new $hashMap $pageContext]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERFACTORYERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget GET_INSTANCE] $e
             }
-            return undef;
+            return {}
         }
+    }
+}
+jregisterclass {taghelpers.ValidatedViewHelperFactory} ::ValidatedViewHelperFactory
+
+namespace eval ::ValidatedViewHelperFactory {
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-# use javax::servlet::jsp::PageContext ();
-use admin::taghelpers::TagHelperFactory ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-use taghelpers::ValidationViewHelper ();
-
-1;
 

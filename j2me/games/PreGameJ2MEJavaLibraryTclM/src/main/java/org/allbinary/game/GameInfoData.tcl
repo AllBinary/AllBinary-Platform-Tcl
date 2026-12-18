@@ -23,12 +23,13 @@ oo::class create ::GameInfoData {
 
 oo::define ::GameInfoData {
     method initDefaults_GameInfoData {} {
-        my jset GAME_TYPE {}
-        my jset GAME_MODE {}
-        my jset PLAYER_TYPE {}
-        my jset HIGHEST_LEVEL {}
-        my jset CURRENT_LEVEL {}
-        my jset SOFTWARE_INFORMATION {}
+        my variable GAME_TYPE GAME_MODE PLAYER_TYPE HIGHEST_LEVEL CURRENT_LEVEL SOFTWARE_INFORMATION
+        set GAME_TYPE {}
+        set GAME_MODE {}
+        set PLAYER_TYPE {}
+        set HIGHEST_LEVEL {}
+        set CURRENT_LEVEL {}
+        set SOFTWARE_INFORMATION {}
     }
     method initFields_GameInfoData {} {
         my jset GAME_TYPE "GAME_TYPE"

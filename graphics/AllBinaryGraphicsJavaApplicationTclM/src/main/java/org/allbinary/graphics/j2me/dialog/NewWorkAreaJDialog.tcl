@@ -11,137 +11,179 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.graphics.j2me.dialog
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::JDialog ::WindowAdapter}
 
-package org::allbinary::graphics::j2me::dialog::NewWorkAreaJDialog;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{parent} = undef;
-    $self->{dimension} = undef;
-    $self->{xSizeJTextField} = undef;
-    $self->{ySizeJTextField} = undef;
-    $self->{nameJTextField} = undef;
+if {[info object isa class ::NewWorkAreaJDialog]} {
+    oo::define ::NewWorkAreaJDialog superclass ::JDialog
+} else {
+oo::class create ::NewWorkAreaJDialog {
+    superclass ::JDialog
+}
 }
 
-
-sub new {
-    my ($class, $parent, $modal, $dimension, $newName) = @_;
-    my $self = $class->SUPER::new($parent, $modal);
-    _init_fields($self);
-        # super(...) made $self above
+oo::define ::NewWorkAreaJDialog {
+    method initDefaults_NewWorkAreaJDialog {} {
+        my variable parent dimension xSizeJTextField ySizeJTextField nameJTextField
+        set parent {}
+        set dimension {}
+        set xSizeJTextField {}
+        set ySizeJTextField {}
+        set nameJTextField {}
+    }
+    method initFields_NewWorkAreaJDialog {} {
+        
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {parent modal dimension newName} {
+        my initDefaults_NewWorkAreaJDialog
+        next $parent $modal
         try {
-            $self->initComponents();
-            $self->{parent} = $parent;
-            $self->{xSizeJTextField} = 'org::allbinary::graphics::j2me::dialog::JTextField'->new("12");
-            $self->{ySizeJTextField} = 'org::allbinary::graphics::j2me::dialog::JTextField'->new("12");
-            $self->{nameJTextField} = 'org::allbinary::graphics::j2me::dialog::JTextField'->new($newName);
-            $self->{dimension} = $dimension;
-            my $submitButton = 'org::allbinary::graphics::j2me::dialog::JButton'->new("Ok");
-            $submitButton->addActionListener(do {
-                package java::awt::event::ActionListener::AnonymousN66301 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
-                
-
-                sub actionPerformed {
-                    my ($self, $evt) = @_;
-                    try {
-                        $self->disposeNewDialog();
-                    } catch ($e) {
-                    }
-                }
-                }
-                'java::awt::event::ActionListener::AnonymousN66301'->can('new') ? 'java::awt::event::ActionListener::AnonymousN66301'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN66301')
-            });
-            $self->setSize(150, 100);
-            $self->getContentPane()->setLayout('org::allbinary::graphics::j2me::dialog::GridLayout'->new(5, 2));
-            $self->getContentPane()->add('org::allbinary::graphics::j2me::dialog::JLabel'->new("Please enter"));
-            $self->getContentPane()->add('org::allbinary::graphics::j2me::dialog::JLabel'->new(" the size."));
-            $self->getContentPane()->add('org::allbinary::graphics::j2me::dialog::JLabel'->new("Name:"));
-            $self->getContentPane()->add($self->{nameJTextField});
-            $self->getContentPane()->add('org::allbinary::graphics::j2me::dialog::JLabel'->new("X: "));
-            $self->getContentPane()->add($self->{xSizeJTextField});
-            $self->getContentPane()->add('org::allbinary::graphics::j2me::dialog::JLabel'->new("Y: "));
-            $self->getContentPane()->add($self->{ySizeJTextField});
-            $self->getContentPane()->add($submitButton);
-            $self->show();
-        } catch ($e) {
-            die $e;
+            my initComponents
+            my jset parent $parent
+            my jset xSizeJTextField [::JTextField new "12"]
+            my jset ySizeJTextField [::JTextField new "12"]
+            my jset nameJTextField [::JTextField new $newName]
+            my jset dimension $dimension
+            set submitButton [::JButton new "Ok"]
+            $submitButton addActionListener [::NewWorkAreaJDialog_NewWorkAreaJDialog_Anon_init_1 new [self]]
+            my setSize 150 100
+            [my getContentPane] setLayout [::GridLayout new 5 2]
+            [my getContentPane] add [::JLabel new "Please enter"]
+            [my getContentPane] add [::JLabel new " the size."]
+            [my getContentPane] add [::JLabel new "Name:"]
+            [my getContentPane] add [my jget nameJTextField]
+            [my getContentPane] add [::JLabel new "X: "]
+            [my getContentPane] add [my jget xSizeJTextField]
+            [my getContentPane] add [::JLabel new "Y: "]
+            [my getContentPane] add [my jget ySizeJTextField]
+            [my getContentPane] add $submitButton
+            my show
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error $e
         }
-    return $self;
-}
+    }
+    
 
-
-# throws Exception
-sub disposeNewDialog {
-    my ($self) = @_;
+    method disposeNewDialog {} {
         try {
-            my $canvasWidth = $self->{xSizeJTextField}->getText();
-            my $canvasHeight = $self->{ySizeJTextField}->getText();
-            my $newName = $self->{nameJTextField}->getText();
-            if (!defined($newName)) {
-                die ("No Name", $self, "disposeNewDialog");
+            set canvasWidth [[my jget xSizeJTextField] getText]
+            set canvasHeight [[my jget ySizeJTextField] getText]
+            set newName [[my jget nameJTextField] getText]
+            if {[expr {$newName eq {}}]} {
+                ::error [::GraphicsException new "No Name" [self] "disposeNewDialog"]
             }
-            my $workAreaJPanel = 'org::allbinary::graphics::j2me::workarea::WorkAreaJPanel'->new($newName, $self->{dimension}, int($canvasWidth), int($canvasHeight));
-            $workAreaJPanel->setLayout('org::allbinary::graphics::j2me::dialog::GridLayout'->new(1, 1));
-            $self->{parent}->add($workAreaJPanel);
-            $self->dispose();
-        } catch ($e) {
-            die $e;
+            set workAreaJPanel [::WorkAreaJPanel new $newName [my jget dimension] [junbox $canvasWidth intValue] [junbox $canvasHeight intValue]]
+            $workAreaJPanel setLayout [::GridLayout new 1 1]
+            [my jget parent] add $workAreaJPanel
+            my dispose
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error $e
         }
+    }
+    
+
+    method initComponents {} {
+        my addWindowListener [::NewWorkAreaJDialog_NewWorkAreaJDialog_Anon_initComponents_1 new [self]]
+        my pack
+    }
+    
+
+    method closeDialog {evt} {
+        my setVisible false
+        my dispose
+    }
+    
+}
+jregisterclass {org.allbinary.graphics.j2me.dialog.NewWorkAreaJDialog} ::NewWorkAreaJDialog
+
+namespace eval ::NewWorkAreaJDialog {
+    proc main {args} {
+        try {
+            [::NewWorkAreaJDialog new [::MyFrame new] true [::Dimension new 100 100] "testing"] show
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+        }
+    }
 }
 
+if {[info object isa class ::NewWorkAreaJDialog_NewWorkAreaJDialog_Anon_init_1]} {
+    oo::define ::NewWorkAreaJDialog_NewWorkAreaJDialog_Anon_init_1 superclass ::JObject
+} else {
+oo::class create ::NewWorkAreaJDialog_NewWorkAreaJDialog_Anon_init_1 {
+    superclass ::JObject
+}
+}
 
-sub initComponents {
-    my ($self) = @_;
-        $self->addWindowListener(do {
-            package java::awt::event::WindowAdapter::AnonymousN67540 { our @ISA = ('java::awt::event::WindowAdapter', 'java::lang::Object');
+oo::define ::NewWorkAreaJDialog_NewWorkAreaJDialog_Anon_init_1 {
+    method initDefaults_NewWorkAreaJDialog_NewWorkAreaJDialog_Anon_init_1 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_NewWorkAreaJDialog_NewWorkAreaJDialog_Anon_init_1 {} {
             
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_NewWorkAreaJDialog_NewWorkAreaJDialog_Anon_init_1
+        next
+            my jset jouter $jouter
+        }
+        
 
-            sub windowClosing {
-                my ($self, $evt) = @_;
-                $self->closeDialog($evt);
+        method actionPerformed {evt} {
+            try {
+                [my jget jouter] disposeNewDialog
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             }
-            }
-            'java::awt::event::WindowAdapter::AnonymousN67540'->can('new') ? 'java::awt::event::WindowAdapter::AnonymousN67540'->new() : bless({}, 'java::awt::event::WindowAdapter::AnonymousN67540')
-        });
-        $self->pack();
-}
-
-
-sub closeDialog {
-    my ($self, $evt) = @_;
-        $self->setVisible(0);
-        $self->dispose();
-}
-
-
-sub main {
-    my ($class, $args) = @_;
-        try {
-            'org::allbinary::graphics::j2me::dialog::NewWorkAreaJDialog'->new('org::allbinary::graphics::j2me::MyFrame'->new(), 1, 'org::allbinary::graphics::j2me::dialog::Dimension'->new(100, 100), "testing")->show();
-        } catch ($e) {
         }
 }
+jregisterclass {org.allbinary.graphics.j2me.dialog.NewWorkAreaJDialog_NewWorkAreaJDialog_Anon_init_1} ::NewWorkAreaJDialog_NewWorkAreaJDialog_Anon_init_1 {::ActionListener}
 
-use java::lang::Object ();
-# use java::awt ();
-# use java::awt::event::ActionEvent ();
-# use java::awt::event::ActionListener ();
-# use javax::swing ();
-use org::allbinary::graphics::j2me::GraphicsException ();
-use org::allbinary::graphics::j2me::MyFrame ();
-use org::allbinary::graphics::j2me::workarea::WorkAreaJPanel ();
-use org::allbinary::graphics::j2me::workarea::WorkAreaJPanelInterface ();
-use org::allbinary::graphics::j2me::dialog::JTextField ();
-use org::allbinary::graphics::j2me::dialog::JButton ();
-use org::allbinary::graphics::j2me::dialog::GridLayout ();
-use org::allbinary::graphics::j2me::dialog::JLabel ();
-use org::allbinary::graphics::j2me::dialog::Dimension ();
+namespace eval ::NewWorkAreaJDialog_NewWorkAreaJDialog_Anon_init_1 {
+}
 
-1;
+if {[info object isa class ::NewWorkAreaJDialog_NewWorkAreaJDialog_Anon_initComponents_1]} {
+    oo::define ::NewWorkAreaJDialog_NewWorkAreaJDialog_Anon_initComponents_1 superclass ::WindowAdapter
+} else {
+oo::class create ::NewWorkAreaJDialog_NewWorkAreaJDialog_Anon_initComponents_1 {
+    superclass ::WindowAdapter
+}
+}
+
+oo::define ::NewWorkAreaJDialog_NewWorkAreaJDialog_Anon_initComponents_1 {
+    method initDefaults_NewWorkAreaJDialog_NewWorkAreaJDialog_Anon_initComponents_1 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_NewWorkAreaJDialog_NewWorkAreaJDialog_Anon_initComponents_1 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_NewWorkAreaJDialog_NewWorkAreaJDialog_Anon_initComponents_1
+            next
+            my jset jouter $jouter
+        }
+        
+
+        method windowClosing {evt} {
+            [my jget jouter] closeDialog $evt
+        }
+}
+jregisterclass {org.allbinary.graphics.j2me.dialog.NewWorkAreaJDialog_NewWorkAreaJDialog_Anon_initComponents_1} ::NewWorkAreaJDialog_NewWorkAreaJDialog_Anon_initComponents_1
+
+namespace eval ::NewWorkAreaJDialog_NewWorkAreaJDialog_Anon_initComponents_1 {
+}
+
 

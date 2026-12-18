@@ -29,9 +29,7 @@ oo::define ::PrimitiveArrayToString {
     }
 
     constructor {} {
-        my initDefaults_PrimitiveArrayToString
         next
-        my initFields_PrimitiveArrayToString
     }
     
 }

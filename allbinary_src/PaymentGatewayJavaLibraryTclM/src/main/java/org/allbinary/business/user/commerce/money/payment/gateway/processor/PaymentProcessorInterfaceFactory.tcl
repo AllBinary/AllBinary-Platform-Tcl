@@ -11,68 +11,77 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.money.payment.gateway.processor
 
-package org::allbinary::business::user::commerce::money::payment::gateway::processor::PaymentProcessorInterfaceFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::business::user::commerce::money::payment::gateway::processor::PaymentProcessorInterfaceFactory'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::PaymentProcessorInterfaceFactory]} {
+    oo::define ::PaymentProcessorInterfaceFactory superclass ::JObject
+} else {
+oo::class create ::PaymentProcessorInterfaceFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::PaymentProcessorInterfaceFactory {
+    method initDefaults_PaymentProcessorInterfaceFactory {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_PaymentProcessorInterfaceFactory {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_PaymentProcessorInterfaceFactory
+        next
+        my initFields_PaymentProcessorInterfaceFactory
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::business::user::commerce::money::payment::gateway::processor::PaymentProcessorInterfaceFactory::instance;
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($self, $transformInfoInterface) = @_;
+    method getInstance {transformInfoInterface} {
         try {
-            my $paymentTransactionInterface = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionInterfaceRequestFactory'->getInstance()->getInstance($transformInfoInterface);
-            my $gatewayName = $paymentTransactionInterface->getOrderHistory()->getPaymentMethod();
-            if (!'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($gatewayName)) {
-                my $paymentType = 'org::allbinary::business::user::commerce::money::payment::types::PaymentTypeUtil'->getInstance()->get($gatewayName);
-                my $paymentProcessorInterfaceFactoryInterface = $paymentType->getPaymentProcessorInterfaceFactoryInterface();
-                return $paymentProcessorInterfaceFactoryInterface->getInstance($transformInfoInterface, $paymentTransactionInterface);
+            set paymentTransactionInterface [[::PaymentTransactionInterfaceRequestFactory::getInstance] getInstance $transformInfoInterface]
+            set gatewayName [[$paymentTransactionInterface getOrderHistory] getPaymentMethod]
+            if {[expr {![[::StringValidationUtil::getInstance] isEmpty $gatewayName]}]} {
+                set paymentType [[::PaymentTypeUtil::getInstance] get $gatewayName]
+                set paymentProcessorInterfaceFactoryInterface [$paymentType getPaymentProcessorInterfaceFactoryInterface]
+                return [$paymentProcessorInterfaceFactoryInterface getInstance $transformInfoInterface $paymentTransactionInterface]
             }
-            die ("Error Getting PaymentProcessorInterface");
-        } catch ($e) {
-            if ($org::allbinary::business::user::commerce::money::payment::gateway::processor::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::user::commerce::money::payment::gateway::processor::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{PAYMENTERROR})) {
-                my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-                $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{GET_INSTANCE}, $e);
+            ::error [jexception Exception "Error Getting PaymentProcessorInterface"]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget PAYMENTERROR]]} {
+                set commonStrings [::CommonStrings::getInstance]
+                [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget GET_INSTANCE] $e
             }
-            die $e;
+            ::error $e
         }
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.money.payment.gateway.processor.PaymentProcessorInterfaceFactory} ::PaymentProcessorInterfaceFactory
+
+namespace eval ::PaymentProcessorInterfaceFactory {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::PaymentProcessorInterfaceFactory new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::PaymentProcessorInterfaceFactory::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionInterface ();
-use org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionInterfaceRequestFactory ();
-use org::allbinary::business::user::commerce::money::payment::types::PaymentType ();
-use org::allbinary::business::user::commerce::money::payment::types::PaymentTypeUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::allbinary::string::CommonStrings ();
-
-1;
 

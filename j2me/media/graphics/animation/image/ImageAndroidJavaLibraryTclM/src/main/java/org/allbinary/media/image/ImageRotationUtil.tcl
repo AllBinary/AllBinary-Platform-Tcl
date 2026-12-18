@@ -11,65 +11,76 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image
 
-package org::allbinary::media::image::ImageRotationUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use POSIX ();
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::image::ImageRotationUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{matrix} = 'android::graphics::Matrix'->new();
-    $self->{anchor} = $org::allbinary::graphics::Anchor::TOP_LEFT;
+if {[info object isa class ::ImageRotationUtil]} {
+    oo::define ::ImageRotationUtil superclass ::JObject
+} else {
+oo::class create ::ImageRotationUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::ImageRotationUtil {
+    method initDefaults_ImageRotationUtil {} {
+        my variable matrix anchor
+        set matrix {}
+        set anchor 0
+    }
+    method initFields_ImageRotationUtil {} {
+        my jset matrix [::Matrix new]
+        my jset anchor [::Anchor::staticGet_TOP_LEFT]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_ImageRotationUtil
+        next
+        my initFields_ImageRotationUtil
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::media::image::ImageRotationUtil::instance;
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-# throws Exception
-sub createRotatedImage {
-    my ($self, $originalImage, $rotationInDegrees) = @_;
-        my $image = 'org::allbinary::media::image::ImageCreationUtil'->getInstance()->createImageWH($originalImage->getWidth(), $originalImage->getHeight());
-        if ($image->isMutable()) {
-            my $bitmap = ($image)->getBitmap();
-            my $width = $bitmap->getWidth();
-            my $height = $bitmap->getHeight();
-            $self->{matrix}->setRotate($rotationInDegrees, (POSIX::floor(($width) / (2 ** (1)))), (POSIX::floor(($height) / (2 ** (1)))));
-            my $canvas = ($image)->getCanvas();
-            $canvas->concat($self->{matrix});
-            $image->getGraphics()->drawImage($originalImage, 0, 0, $self->{anchor});
-            return $image;
+    method createRotatedImage {originalImage rotationInDegrees} {
+        my variable matrix
+        set image [[::ImageCreationUtil::getInstance] createImageWH [$originalImage getWidth] [$originalImage getHeight]]
+        if {[$image isMutable]} {
+            set bitmap [$image getBitmap]
+            set width [$bitmap getWidth]
+            set height [$bitmap getHeight]
+            $matrix setRotate [expr {double($rotationInDegrees)}] [expr {double([expr {$width >> 1}])}] [expr {double([expr {$height >> 1}])}]
+            set canvas [$image getCanvas]
+            $canvas concat $matrix
+            [$image getGraphics] drawImage $originalImage 0 0 [my jget anchor]
+            return $image
         } else {
-            die ("Not Mutable");
+            ::error [jexception Exception "Not Mutable"]
         }
+    }
+}
+jregisterclass {org.allbinary.media.image.ImageRotationUtil} ::ImageRotationUtil
+
+namespace eval ::ImageRotationUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::ImageRotationUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::ImageRotationUtil::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::graphics::Anchor ();
-# use android::graphics::Bitmap ();
-# use android::graphics::Canvas ();
-# use android::graphics::Matrix ();
-use org::microemu::android::device::AndroidImageInterface ();
-use org::allbinary::media::image::ImageCreationUtil ();
-
-1;
 

@@ -31,9 +31,7 @@ oo::define ::LogFormatUtil {
     
     
     constructor {} {
-        my initDefaults_LogFormatUtil
         next
-        my initFields_LogFormatUtil
     }
     
 

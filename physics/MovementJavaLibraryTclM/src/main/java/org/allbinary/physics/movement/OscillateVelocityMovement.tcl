@@ -24,10 +24,11 @@ oo::class create ::OscillateVelocityMovement {
 
 oo::define ::OscillateVelocityMovement {
     method initDefaults_OscillateVelocityMovement {} {
-        my jset oscillateMin 0
-        my jset oscillateMax 0
-        my jset oscillate 0
-        my jset oscillatePositive false
+        my variable oscillateMin oscillateMax oscillate oscillatePositive
+        set oscillateMin 0
+        set oscillateMax 0
+        set oscillate 0
+        set oscillatePositive false
     }
     method initFields_OscillateVelocityMovement {} {
         
@@ -40,20 +41,20 @@ oo::define ::OscillateVelocityMovement {
     constructor {speedBasicDecimal oscillateMin oscillateMax} {
         my initDefaults_OscillateVelocityMovement
         next $speedBasicDecimal [::VelocityProperties new [jint [$speedBasicDecimal getUnscaled]] [jint [$speedBasicDecimal getUnscaled]]]
-        my initFields_OscillateVelocityMovement
         my jset oscillateMin $oscillateMin
         my jset oscillateMax $oscillateMax
     }
     
 
     method process {layer} {
+        my variable oscillate oscillatePositive
         my [jsupermethod [self class] process] $layer
-        if {[expr {[my jget oscillate] < [my jget oscillateMin]}]} {
+        if {[expr {$oscillate < [my jget oscillateMin]}]} {
             my jset oscillatePositive true
-        } elseif {[expr {[my jget oscillate] > [my jget oscillateMax]}]} {
+        } elseif {[expr {$oscillate > [my jget oscillateMax]}]} {
             my jset oscillatePositive false
         }
-        if {[my jget oscillatePositive]} {
+        if {$oscillatePositive} {
             my jpostinc oscillate 1
             [[my getVelocityProperties] getVelocityXBasicDecimalP] addint 2000
         } else {

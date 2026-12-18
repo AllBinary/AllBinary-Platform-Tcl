@@ -11,40 +11,46 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.advertisement.product
 
-# Java interface
-package org::allbinary::business::advertisement::product::AdvertisementProductInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getType {
-    my ($self) = @_;
-    die "abstract method getType";
+if {[info object isa class ::AdvertisementProductInterface]} {
+    oo::define ::AdvertisementProductInterface superclass ::JObject
+} else {
+oo::class create ::AdvertisementProductInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::AdvertisementProductInterface {
+    method initDefaults_AdvertisementProductInterface {} {
+    }
+    method initFields_AdvertisementProductInterface {} {
+        return
+    }
+    
 
-sub getLink {
-    my ($self) = @_;
-    die "abstract method getLink";
+    method getType {} {
+        ::error [jexception AbstractMethodError getType]
+    }
+    
+
+    method getLink {} {
+        ::error [jexception AbstractMethodError getLink]
+    }
+    
+
+    method getNumber {} {
+        ::error [jexception AbstractMethodError getNumber]
+    }
+    
+
+    method getTwoDimensionalConstraint {} {
+        ::error [jexception AbstractMethodError getTwoDimensionalConstraint]
+    }
+}
+jregisterclass {org.allbinary.business.advertisement.product.AdvertisementProductInterface} ::AdvertisementProductInterface
+
+namespace eval ::AdvertisementProductInterface {
 }
 
-
-sub getNumber {
-    my ($self) = @_;
-    die "abstract method getNumber";
-}
-
-
-sub getTwoDimensionalConstraint {
-    my ($self) = @_;
-    die "abstract method getTwoDimensionalConstraint";
-}
-
-use org::allbinary::logic::control::contraints::size::TwoDimensionalConstraintInterface ();
-
-1;
 

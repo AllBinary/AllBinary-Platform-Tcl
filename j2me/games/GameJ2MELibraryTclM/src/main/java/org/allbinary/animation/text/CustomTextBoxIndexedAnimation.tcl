@@ -24,10 +24,11 @@ oo::class create ::CustomTextBoxIndexedAnimation {
 
 oo::define ::CustomTextBoxIndexedAnimation {
     method initDefaults_CustomTextBoxIndexedAnimation {} {
-        my jset customTextBox {}
-        my jset lastText {}
-        my jset hasChanged false
-        my jset textChangeListener {}
+        my variable customTextBox lastText hasChanged textChangeListener
+        set customTextBox {}
+        set lastText {}
+        set hasChanged false
+        set textChangeListener {}
     }
     method initFields_CustomTextBoxIndexedAnimation {} {
         
@@ -66,14 +67,16 @@ oo::define ::CustomTextBoxIndexedAnimation {
     
 
     method updateMeasurement {graphics} {
+        my variable textChangeListener
         set font [$graphics getFont]
-        [my jget textChangeListener] onMeasure
+        $textChangeListener onMeasure
         my jset textChangeListener [::TextChangeListener::getInstance]
     }
     
 
     method setText {text} {
-        if {[expr {[my jget lastText] ne $text}]} {
+        my variable lastText
+        if {[expr {$lastText ne $text}]} {
             my jset hasChanged true
             my jset lastText $text
             [[my jget customTextBox] getTextFieldItem] setString $text

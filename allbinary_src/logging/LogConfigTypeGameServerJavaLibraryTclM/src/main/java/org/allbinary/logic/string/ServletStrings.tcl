@@ -11,38 +11,60 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.string
 
-package org::allbinary::logic::string::ServletStrings;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::string::ServletStrings'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{DOPOST} = "doPost";
-    $self->{DOGET} = "doGet";
-    $self->{REQUEST_EXCEPTION} = "Request Failed";
+if {[info object isa class ::ServletStrings]} {
+    oo::define ::ServletStrings superclass ::JObject
+} else {
+oo::class create ::ServletStrings {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+oo::define ::ServletStrings {
+    method initDefaults_ServletStrings {} {
+        my variable DOPOST DOGET REQUEST_EXCEPTION
+        set DOPOST {}
+        set DOGET {}
+        set REQUEST_EXCEPTION {}
+    }
+    method initFields_ServletStrings {} {
+        my jset DOPOST "doPost"
+        my jset DOGET "doGet"
+        my jset REQUEST_EXCEPTION "Request Failed"
+        return
+    }
+
+    constructor {} {
+        my initDefaults_ServletStrings
+        next
+        my initFields_ServletStrings
+    }
+    
+}
+jregisterclass {org.allbinary.logic.string.ServletStrings} ::ServletStrings
+
+namespace eval ::ServletStrings {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::ServletStrings new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::ServletStrings::staticGet_instance]
+    }
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::string::ServletStrings::instance;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-
-1;
 

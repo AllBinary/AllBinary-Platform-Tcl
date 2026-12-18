@@ -11,42 +11,66 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.context.modules.storefront.statistics.orders.history
 
-package org::allbinary::business::context::modules::storefront::statistics::orders::history::StoreFrontOrdersHistoryStatisticsData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::business::context::modules::storefront::statistics::orders::history::StoreFrontOrdersHistoryStatisticsData'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{NAME} = "STOREFRONT_ORDERS_HISTORY_STATISTICS_NAME";
-    $self->{NUMBEROFORDERS} = "STOREFRONT_ORDERS_HISTORY_STATISTICS_NUMBER_OF_ORDERS";
-    $self->{SUBTOTAL} = "STOREFRONT_ORDERS_HISTORY_STATISTICS_SUBTOTAL";
-    $self->{SHIPPINGCOST} = "STOREFRONT_ORDERS_HISTORY_STATISTICS_SHIPPINGCOST";
-    $self->{TAXES} = "STOREFRONT_ORDERS_HISTORY_STATISTICS_TAXES";
-    $self->{TOTAL} = "STOREFRONT_ORDERS_HISTORY_STATISTICS_TOTAL";
+if {[info object isa class ::StoreFrontOrdersHistoryStatisticsData]} {
+    oo::define ::StoreFrontOrdersHistoryStatisticsData superclass ::JObject
+} else {
+oo::class create ::StoreFrontOrdersHistoryStatisticsData {
+    superclass ::JObject
+}
 }
 
+oo::define ::StoreFrontOrdersHistoryStatisticsData {
+    method initDefaults_StoreFrontOrdersHistoryStatisticsData {} {
+        my variable NAME NUMBEROFORDERS SUBTOTAL SHIPPINGCOST TAXES TOTAL
+        set NAME {}
+        set NUMBEROFORDERS {}
+        set SUBTOTAL {}
+        set SHIPPINGCOST {}
+        set TAXES {}
+        set TOTAL {}
+    }
+    method initFields_StoreFrontOrdersHistoryStatisticsData {} {
+        my jset NAME "STOREFRONT_ORDERS_HISTORY_STATISTICS_NAME"
+        my jset NUMBEROFORDERS "STOREFRONT_ORDERS_HISTORY_STATISTICS_NUMBER_OF_ORDERS"
+        my jset SUBTOTAL "STOREFRONT_ORDERS_HISTORY_STATISTICS_SUBTOTAL"
+        my jset SHIPPINGCOST "STOREFRONT_ORDERS_HISTORY_STATISTICS_SHIPPINGCOST"
+        my jset TAXES "STOREFRONT_ORDERS_HISTORY_STATISTICS_TAXES"
+        my jset TOTAL "STOREFRONT_ORDERS_HISTORY_STATISTICS_TOTAL"
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_StoreFrontOrdersHistoryStatisticsData
+        next
+        my initFields_StoreFrontOrdersHistoryStatisticsData
+    }
+}
+jregisterclass {org.allbinary.business.context.modules.storefront.statistics.orders.history.StoreFrontOrdersHistoryStatisticsData} ::StoreFrontOrdersHistoryStatisticsData
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::business::context::modules::storefront::statistics::orders::history::StoreFrontOrdersHistoryStatisticsData::instance;
+namespace eval ::StoreFrontOrdersHistoryStatisticsData {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::StoreFrontOrdersHistoryStatisticsData new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::StoreFrontOrdersHistoryStatisticsData::staticGet_instance]
+    }
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-
-1;
 

@@ -24,14 +24,15 @@ oo::class create ::HorizontalScreenPatrolAI {
 
 oo::define ::HorizontalScreenPatrolAI {
     method initDefaults_HorizontalScreenPatrolAI {} {
-        my jset keyDirection 0
-        my jset displayInfoSingleton {}
-        my jset firingX 0
-        my jset firedIndex 0
-        my jset MAX_FIRE 0
-        my jset timeDelayHelper {}
-        my jset secondaryPlayerQueue {}
-        my jset sound {}
+        my variable keyDirection displayInfoSingleton firingX firedIndex MAX_FIRE timeDelayHelper secondaryPlayerQueue sound
+        set keyDirection 0
+        set displayInfoSingleton {}
+        set firingX 0
+        set firedIndex 0
+        set MAX_FIRE 0
+        set timeDelayHelper {}
+        set secondaryPlayerQueue {}
+        set sound {}
     }
     method initFields_HorizontalScreenPatrolAI {} {
         my jset keyDirection [::Canvas::staticGet_LEFT]
@@ -57,25 +58,26 @@ oo::define ::HorizontalScreenPatrolAI {
     
 
     method processAI {allBinaryLayerManager} {
+        my variable displayInfoSingleton firingX firedIndex MAX_FIRE
         my [jsupermethod [self class] processKeyAI] [my jget keyDirection]
         if {[[my jget timeDelayHelper] isTimeTNT]} {
             set layerInterface [my getOwnerLayerInterface]
             set currentOwnerLayerX [$layerInterface getXP]
             if {[expr {$currentOwnerLayerX < [expr {-[$layerInterface getWidth]}]}]} {
                 set y [[::MyRandomFactory::getInstance] getAbsoluteNextIntAllowZero 50]
-                $layerInterface setPosition [jint [expr {[jint [expr {[[my jget displayInfoSingleton] getLastWidth] + [$layerInterface getWidth]}]] + 50}]] $y [$layerInterface getZP]
+                $layerInterface setPosition [jint [expr {[jint [expr {[$displayInfoSingleton getLastWidth] + [$layerInterface getWidth]}]] + 50}]] $y [$layerInterface getZP]
                 my jset firedIndex 0
-                my jset firingX [jint [expr {[[my jget displayInfoSingleton] getLastHalfWidth] + [[::MyRandomFactory::getInstance] getNextInt [[my jget displayInfoSingleton] getLastHalfWidth]]}]]
+                my jset firingX [jint [expr {[$displayInfoSingleton getLastHalfWidth] + [[::MyRandomFactory::getInstance] getNextInt [$displayInfoSingleton getLastHalfWidth]]}]]
                 [my jget secondaryPlayerQueue] add [my jget sound]
             }
-            if {[expr {[expr {$currentOwnerLayerX < [my jget firingX]}] && [expr {$currentOwnerLayerX > [expr {-[$layerInterface getWidth]}]}]}]} {
+            if {[expr {[expr {$currentOwnerLayerX < $firingX}] && [expr {$currentOwnerLayerX > [expr {-[$layerInterface getWidth]}]}]}]} {
                 my [jsupermethod [self class] processKeyAI] [::Canvas::staticGet_KEY_NUM1]
                 set gameLayerManager $allBinaryLayerManager
                 set FIRE [expr {[jint [expr {[[$gameLayerManager getGameInfo] getCurrentLevel] + 12}]] >> 2}]
-                if {[expr {$FIRE > [my jget MAX_FIRE]}]} {
-                    set FIRE [my jget MAX_FIRE]
+                if {[expr {$FIRE > $MAX_FIRE}]} {
+                    set FIRE $MAX_FIRE
                 }
-                if {[expr {[my jget firedIndex] > $FIRE}]} {
+                if {[expr {$firedIndex > $FIRE}]} {
                     my jset firedIndex 0
                     my jset firingX [::Integer::staticGet_MIN_VALUE]
                 }

@@ -23,10 +23,11 @@ oo::class create ::DemoRunnable {
 
 oo::define ::DemoRunnable {
     method initDefaults_DemoRunnable {} {
-        my jset logUtil {}
-        my jset commonStrings {}
-        my jset demoGameMidlet {}
-        my jset startDemoGameMidletEvent {}
+        my variable logUtil commonStrings demoGameMidlet startDemoGameMidletEvent
+        set logUtil {}
+        set commonStrings {}
+        set demoGameMidlet {}
+        set startDemoGameMidletEvent {}
     }
     method initFields_DemoRunnable {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -46,18 +47,19 @@ oo::define ::DemoRunnable {
     
 
     method run {} {
+        my variable logUtil commonStrings demoGameMidlet
         try {
-            [my jget logUtil] putF [jstr [[[::StringMaker new] append [[::CommonLabels::getInstance] jget START_LABEL]] append "GameCanvasRunnableInterface"]] [self] [[my jget commonStrings] jget RUN]
-            [my jget demoGameMidlet] commandAction [[::MyCommandsFactory::getInstance] jget SET_DISPLAYABLE] [::ProgressCanvasFactory::getInstance]
-            [my jget demoGameMidlet] setGameCanvasRunnableInterface [[my jget demoGameMidlet] createDemoGameCanvasRunnableInterface]
-            [my jget demoGameMidlet] demoSetup
+            $logUtil putF [jstr [[[::StringMaker new] append [[::CommonLabels::getInstance] jget START_LABEL]] append "GameCanvasRunnableInterface"]] [self] [$commonStrings jget RUN]
+            $demoGameMidlet commandAction [[::MyCommandsFactory::getInstance] jget SET_DISPLAYABLE] [::ProgressCanvasFactory::getInstance]
+            $demoGameMidlet setGameCanvasRunnableInterface [$demoGameMidlet createDemoGameCanvasRunnableInterface]
+            $demoGameMidlet demoSetup
             [::DemoGameMidletEventHandler::getInstance] fireEvent [my jget startDemoGameMidletEvent]
-            [my jget demoGameMidlet] startGameCanvasRunnableInterface
-            [my jget demoGameMidlet] postDemoSetup
-            [my jget logUtil] putF [[my jget commonStrings] jget END_RUNNABLE] [self] [[my jget commonStrings] jget RUN]
+            $demoGameMidlet startGameCanvasRunnableInterface
+            $demoGameMidlet postDemoSetup
+            $logUtil putF [$commonStrings jget END_RUNNABLE] [self] [$commonStrings jget RUN]
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
-            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget RUN] $e
+            $logUtil put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget RUN] $e
         }
     }
 }

@@ -11,146 +11,143 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.http.request
 
-package org::allbinary::logic::communication::http::request::NameSpaceRequestParam;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{nameSpaceVector} = undef;
-    $self->{nameSpacePropertiesHashMap} = undef;
-    $self->{value} = undef;
+if {[info object isa class ::NameSpaceRequestParam]} {
+    oo::define ::NameSpaceRequestParam superclass ::JObject
+} else {
+oo::class create ::NameSpaceRequestParam {
+    superclass ::JObject
+}
 }
 
-
-sub new {
-    my ($class, $nameSpace, $value) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{nameSpaceVector} = 'org::allbinary::util::BasicArrayListD'->new();
-        $self->{nameSpacePropertiesHashMap} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $self->{value} = $value;
-        my $beginIndex = index($nameSpace, $org::allbinary::logic::communication::http::request::NameSpaceRequestParamData::NAME);
-        if ($beginIndex < 0) {
-            die ("Not a NameSpaceRequest");
+oo::define ::NameSpaceRequestParam {
+    method initDefaults_NameSpaceRequestParam {} {
+        my variable logUtil nameSpaceVector nameSpacePropertiesHashMap value
+        set logUtil {}
+        set nameSpaceVector {}
+        set nameSpacePropertiesHashMap {}
+        set value {}
+    }
+    method initFields_NameSpaceRequestParam {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        
+        return
+    }
+    
+    constructor {nameSpace value} {
+        my initDefaults_NameSpaceRequestParam
+        next
+        my initFields_NameSpaceRequestParam
+        my jset nameSpaceVector [::BasicArrayListD new]
+        my jset nameSpacePropertiesHashMap [[::StdUtil::getInstance] createHashMap]
+        my jset value $value
+        set beginIndex [jstringfind $nameSpace [::NameSpaceRequestParamData::staticGet_NAME] first]
+        if {[expr {$beginIndex < 0}]} {
+            ::error [jexception Exception "Not a NameSpaceRequest"]
         }
-        my $packages = substr($nameSpace, $beginIndex + $org::allbinary::logic::communication::http::request::NameSpaceRequestParamData::NAME->length() + $org::allbinary::logic::communication::http::request::NameSpaceRequestParamData::SEP->length());
-        my $sepTokenizer = 'org::allbinary::logic::string::tokens::Tokenizer'->new($org::allbinary::logic::communication::http::request::NameSpaceRequestParamData::SEP);
-        my $nameSpaceWithPropertiesVector = $sepTokenizer->getTokensFromString($packages, 'org::allbinary::util::BasicArrayListD'->new());
-        if ($org::allbinary::logic::communication::http::request::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::http::request::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{HTTPREQUEST})) {
-            $self->{logUtil}->putF("\nSep Tokens: " . $nameSpaceWithPropertiesVector->toString(), $self, "NameSpaceRequestParam()");
+        set packages [jsubstring $nameSpace [jint [expr {[jint [expr {$beginIndex + [[::NameSpaceRequestParamData::staticGet_NAME] length]}]] + [[::NameSpaceRequestParamData::staticGet_SEP] length]}]]]
+        set sepTokenizer [::Tokenizer new [::NameSpaceRequestParamData::staticGet_SEP]]
+        set nameSpaceWithPropertiesVector [$sepTokenizer getTokensFromString $packages [::BasicArrayListD new]]
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget HTTPREQUEST]]} {
+            [my jget logUtil] putF [string cat "\nSep Tokens: " [jstr $nameSpaceWithPropertiesVector]] [self] "NameSpaceRequestParam()"
         }
-        my $nameSpaceAndPropertiesTokenizer = 'org::allbinary::logic::string::tokens::Tokenizer'->new($org::allbinary::logic::communication::http::request::NameSpaceRequestParamData::PROPERTIES);
-        my $packageIndex = 0;
-        my $list = 'org::allbinary::util::BasicArrayListD'->new();
-        my $index = 0;
-        my $size = $nameSpaceWithPropertiesVector->size();
-        while ($index < $size) {
-            my $nameSpaceWithProperties = $nameSpaceWithPropertiesVector->get($index++);
-            $list->clear();
-            my $nameSpaceAndPropertiesVector = $nameSpaceAndPropertiesTokenizer->getTokensFromString($nameSpaceWithProperties, $list);
-            if ($org::allbinary::logic::communication::http::request::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::http::request::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{HTTPREQUEST})) {
-                $self->{logUtil}->putF("\nPackageName and PackageName Properties Tokens: " . $nameSpaceAndPropertiesVector->toString(), $self, "NameSpaceRequestParam()");
+        set nameSpaceAndPropertiesTokenizer [::Tokenizer new [::NameSpaceRequestParamData::staticGet_PROPERTIES]]
+        set packageIndex 0
+        set list [::BasicArrayListD new]
+        set index 0
+        set size [$nameSpaceWithPropertiesVector size]
+        while {[expr {$index < $size}]} {
+            set nameSpaceWithProperties [$nameSpaceWithPropertiesVector get [jpostincr index 1]]
+            $list clear
+            set nameSpaceAndPropertiesVector [$nameSpaceAndPropertiesTokenizer getTokensFromString $nameSpaceWithProperties $list]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget HTTPREQUEST]]} {
+                [my jget logUtil] putF [string cat "\nPackageName and PackageName Properties Tokens: " [jstr $nameSpaceAndPropertiesVector]] [self] "NameSpaceRequestParam()"
             }
-            if ($nameSpaceAndPropertiesVector->size() > 0) {
-                my $packageName = $nameSpaceAndPropertiesVector->get(0);
-                if (!defined($packageName)) {
-                    die ("Package Name Is Null");
+            if {[expr {[$nameSpaceAndPropertiesVector size] > 0}]} {
+                set packageName [$nameSpaceAndPropertiesVector get 0]
+                if {[expr {$packageName eq {}}]} {
+                    ::error [jexception Exception "Package Name Is Null"]
                 }
-                $self->{nameSpaceVector}->add($packageName);
-                if ($nameSpaceAndPropertiesVector->size() > 1) {
-                    my $properties = $nameSpaceAndPropertiesVector->get(1);
-                    my $packagePropertiesHashMap = $self->generatePackagePropertiesHashMap($properties);
-                    $self->{nameSpacePropertiesHashMap}->put(("" . ($packageIndex)), $packagePropertiesHashMap);
+                [my jget nameSpaceVector] add $packageName
+                if {[expr {[$nameSpaceAndPropertiesVector size] > 1}]} {
+                    set properties [$nameSpaceAndPropertiesVector get 1]
+                    set packagePropertiesHashMap [my generatePackagePropertiesHashMap $properties]
+                    [my jget nameSpacePropertiesHashMap] put [jstr $packageIndex] $packagePropertiesHashMap
                 }
-                $packageIndex++;
+                jpostincr packageIndex 1
             }
         }
-        if ($org::allbinary::logic::communication::http::request::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::http::request::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{HTTPREQUEST})) {
-            $self->{logUtil}->putF("NameSpace: " . $self->{nameSpaceVector}->toString(), $self, "NameSpaceRequestParam()");
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget HTTPREQUEST]]} {
+            [my jget logUtil] putF [string cat "NameSpace: " [jstr [my jget nameSpaceVector]]] [self] "NameSpaceRequestParam()"
         }
-    return $self;
-}
+    }
+    
 
-
-sub getPackages {
-    my ($self) = @_;
-        if ($org::allbinary::logic::communication::http::request::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::http::request::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{HTTPREQUEST})) {
-            $self->{logUtil}->putF("NameSpace: " . $self->{nameSpaceVector}->toString(), $self, "getPackages()");
+    method getPackages {} {
+        my variable nameSpaceVector
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget HTTPREQUEST]]} {
+            [my jget logUtil] putF [string cat "NameSpace: " [jstr $nameSpaceVector]] [self] "getPackages()"
         }
-        return $self->{nameSpaceVector};
-}
+        return $nameSpaceVector
+    }
+    
 
-
-sub getPackageProperties {
-    my ($self, $packageIndex) = @_;
-        my $packagePropertiesHashMap = $self->{nameSpacePropertiesHashMap}->get(("" . ($packageIndex)));
-        if (!defined($packagePropertiesHashMap)) {
-            $packagePropertiesHashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
+    method getPackageProperties {packageIndex} {
+        set packagePropertiesHashMap [[my jget nameSpacePropertiesHashMap] get [jstr $packageIndex]]
+        if {[expr {$packagePropertiesHashMap eq {}}]} {
+            set packagePropertiesHashMap [[::StdUtil::getInstance] createHashMap]
         }
-        if ($org::allbinary::logic::communication::http::request::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::http::request::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{HTTPREQUEST})) {
-            $self->{logUtil}->putF("Package Properties: " . $packagePropertiesHashMap->toString(), $self, "getPackagesProperties()");
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget HTTPREQUEST]]} {
+            [my jget logUtil] putF [string cat "Package Properties: " [jstr $packagePropertiesHashMap]] [self] "getPackagesProperties()"
         }
-        return $packagePropertiesHashMap;
-}
+        return $packagePropertiesHashMap
+    }
+    
 
-
-sub getValue {
-    my ($self) = @_;
-        if ($org::allbinary::logic::communication::http::request::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::http::request::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{HTTPREQUEST})) {
-            $self->{logUtil}->putF("\nValue: " . $self->{value}, $self, "getValue()");
+    method getValue {} {
+        my variable value
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget HTTPREQUEST]]} {
+            [my jget logUtil] putF [string cat "\nValue: " $value] [self] "getValue()"
         }
-        return $self->{value};
-}
+        return $value
+    }
+    
 
-
-# throws Exception
-sub generatePackagePropertiesHashMap {
-    my ($self, $properties) = @_;
-        my $propertiesTokenizer = 'org::allbinary::logic::string::tokens::Tokenizer'->new($org::allbinary::logic::communication::http::request::NameSpaceRequestParamData::PROPERTIESSEPARATOR);
-        my $packagePropertiesHashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        my $propertyVector = $propertiesTokenizer->getTokensFromString($properties, 'org::allbinary::util::BasicArrayListD'->new());
-        my $list = 'org::allbinary::util::BasicArrayListD'->new();
-        my $propertyTokenizer = 'org::allbinary::logic::string::tokens::Tokenizer'->new('org::allbinary::logic::visual::dhtml::html::name::HtmlNameMathData'->getInstance()->{EQUALS});
-        my $index = 0;
-        my $size = $propertyVector->size();
-        while ($index < $size) {
-            my $property = $propertyVector->get($index);
-            $list->clear();
-            my $propertyNameValueVector = $propertyTokenizer->getTokensFromString($property, $list);
-            my $index2 = 0;
-            while ($index2 < $propertyNameValueVector->size()) {
-                my $propertyName = $propertyNameValueVector->get($index2++);
-                if ($propertyNameValueVector->size() > 1) {
-                    my $propertyValue = $propertyNameValueVector->get($index2++);
-                    if ($org::allbinary::logic::communication::http::request::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::http::request::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{HTTPREQUEST})) {
-                        $self->{logUtil}->putF("\nProperty Name: " . $propertyName . "\nProperty Value: " . $propertyValue, $self, "generatePackagePropertiesHashMap()");
+    method generatePackagePropertiesHashMap {properties} {
+        set propertiesTokenizer [::Tokenizer new [::NameSpaceRequestParamData::staticGet_PROPERTIESSEPARATOR]]
+        set packagePropertiesHashMap [[::StdUtil::getInstance] createHashMap]
+        set propertyVector [$propertiesTokenizer getTokensFromString $properties [::BasicArrayListD new]]
+        set list [::BasicArrayListD new]
+        set propertyTokenizer [::Tokenizer new [[::HtmlNameMathData::getInstance] jget EQUALS]]
+        set index 0
+        set size [$propertyVector size]
+        while {[expr {$index < $size}]} {
+            set property [$propertyVector get $index]
+            $list clear
+            set propertyNameValueVector [$propertyTokenizer getTokensFromString $property $list]
+            set index2 0
+            while {[expr {$index2 < [$propertyNameValueVector size]}]} {
+                set propertyName [$propertyNameValueVector get [jpostincr index2 1]]
+                if {[expr {[$propertyNameValueVector size] > 1}]} {
+                    set propertyValue [$propertyNameValueVector get [jpostincr index2 1]]
+                    if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget HTTPREQUEST]]} {
+                        [my jget logUtil] putF [string cat [string cat [string cat "\nProperty Name: " $propertyName] "\nProperty Value: "] $propertyValue] [self] "generatePackagePropertiesHashMap()"
                     }
-                    $packagePropertiesHashMap->put($propertyName, $propertyValue);
+                    $packagePropertiesHashMap put $propertyName $propertyValue
                 } else {
-                    $packagePropertiesHashMap->put($propertyName, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+                    $packagePropertiesHashMap put $propertyName [[::StringUtil::getInstance] jget EMPTY_STRING]
                 }
             }
         }
-        return $packagePropertiesHashMap;
+        return $packagePropertiesHashMap
+    }
+}
+jregisterclass {org.allbinary.logic.communication.http.request.NameSpaceRequestParam} ::NameSpaceRequestParam
+
+namespace eval ::NameSpaceRequestParam {
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::string::tokens::Tokenizer ();
-use org::allbinary::logic::visual::dhtml::html::name::HtmlNameMathData ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::communication::http::request::NameSpaceRequestParamData ();
-
-1;
 

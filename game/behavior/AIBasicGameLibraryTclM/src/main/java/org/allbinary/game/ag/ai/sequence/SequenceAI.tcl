@@ -24,7 +24,8 @@ oo::class create ::SequenceAI {
 
 oo::define ::SequenceAI {
     method initDefaults_SequenceAI {} {
-        my jset index 0
+        my variable index
+        set index 0
     }
     method initFields_SequenceAI {} {
         
@@ -34,7 +35,6 @@ oo::define ::SequenceAI {
     constructor {artificialIntelligenceInterfaceArray ownerLayerInterface gameInput} {
         my initDefaults_SequenceAI
         next $artificialIntelligenceInterfaceArray $ownerLayerInterface $gameInput
-        my initFields_SequenceAI
     }
     
 

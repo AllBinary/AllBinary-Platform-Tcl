@@ -23,10 +23,11 @@ oo::class create ::ShaderStrings {
 
 oo::define ::ShaderStrings {
     method initDefaults_ShaderStrings {} {
-        my jset NO_PROGRAM_HANDLE {}
-        my jset UNIFORM_BLOCK_HANDLE {}
-        my jset UNIFORM_HANDLE {}
-        my jset UNIFORM_ATTRIBUTE_HANDLE {}
+        my variable NO_PROGRAM_HANDLE UNIFORM_BLOCK_HANDLE UNIFORM_HANDLE UNIFORM_ATTRIBUTE_HANDLE
+        set NO_PROGRAM_HANDLE {}
+        set UNIFORM_BLOCK_HANDLE {}
+        set UNIFORM_HANDLE {}
+        set UNIFORM_ATTRIBUTE_HANDLE {}
     }
     method initFields_ShaderStrings {} {
         my jset NO_PROGRAM_HANDLE "No program handle"

@@ -24,14 +24,15 @@ oo::class create ::AdvancedPlayerOwnedRTSLayers {
 
 oo::define ::AdvancedPlayerOwnedRTSLayers {
     method initDefaults_AdvancedPlayerOwnedRTSLayers {} {
-        my jset unitsList {}
-        my jset waypointsList {}
-        my jset buildingList {}
-        my jset baseList {}
-        my jset garrisonList {}
-        my jset houseList {}
-        my jset labList {}
-        my jset factoryList {}
+        my variable unitsList waypointsList buildingList baseList garrisonList houseList labList factoryList
+        set unitsList {}
+        set waypointsList {}
+        set buildingList {}
+        set baseList {}
+        set garrisonList {}
+        set houseList {}
+        set labList {}
+        set factoryList {}
     }
     method initFields_AdvancedPlayerOwnedRTSLayers {} {
         my jset unitsList [::BasicArrayListD new]

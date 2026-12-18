@@ -11,307 +11,273 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.actions.script.condition
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ProfileActionScriptItem}
 
-package org::allbinary::input::automation::actions::script::condition::BasicProfileActionScriptCondition;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use Scalar::Util ();
-use parent -norequire,'org::allbinary::input::automation::actions::script::ProfileActionScriptItem','org::allbinary::input::automation::actions::script::condition::ProfileActionScriptConditionInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{profileActionProcessorInterfaceVector} = undef;
-    $self->{profileActionConditionInterfaceVector} = undef;
+if {[info object isa class ::BasicProfileActionScriptCondition]} {
+    oo::define ::BasicProfileActionScriptCondition superclass ::ProfileActionScriptItem
+} else {
+oo::class create ::BasicProfileActionScriptCondition {
+    superclass ::ProfileActionScriptItem
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new2(@arguments) if scalar(@arguments) == 2;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of BasicProfileActionScriptCondition takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new2 {
-    my ($class, $label, $node) = @_;
-    my $self = $class->SUPER::new($label, $node);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->init();
-        my $nodeList = $node->getChildNodes();
-        for (my $index = 0; $index < $nodeList->getLength(); $index++) {
-            my $actionItemNode = $nodeList->item($index);
-            if ($actionItemNode->getNodeType() == $org::w3c::dom::Node::ELEMENT_NODE) {
-                if ($actionItemNode->getNodeName()->compareTo($org::allbinary::input::automation::actions::script::condition::GenericProfileActionScriptConditionData::NAME) == 0) {
-                    $self->addCondition('org::allbinary::input::automation::actions::script::condition::ProfileActionScriptConditionFactory'->getInstance($actionItemNode));
-                } elsif ($actionItemNode->getNodeName()->compareTo($org::allbinary::input::automation::actions::script::condition::processors::input::GenericProfileActionScriptInputData::NAME) == 0) {
-                    $self->addProcessor('org::allbinary::input::automation::actions::script::condition::processors::input::ProfileActionScriptInputFactory'->getInstance($actionItemNode));
-                } elsif ($actionItemNode->getNodeName()->compareTo($org::allbinary::input::automation::module::actions::script::condition::processors::output::GenericProfileActionScriptOutputData::NAME) == 0) {
-                    $self->addProcessor('org::allbinary::input::automation::module::actions::script::condition::processors::output::ProfileActionScriptOutputFactory'->getInstance($actionItemNode));
+oo::define ::BasicProfileActionScriptCondition {
+    method initDefaults_BasicProfileActionScriptCondition {} {
+        my variable logUtil profileActionProcessorInterfaceVector profileActionConditionInterfaceVector
+        set logUtil {}
+        set profileActionProcessorInterfaceVector {}
+        set profileActionConditionInterfaceVector {}
+    }
+    method initFields_BasicProfileActionScriptCondition {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_BasicProfileActionScriptCondition
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 2} {
+                lassign $jctorArgs label node
+                lappend jctorCalls [list jctor_BasicProfileActionScriptCondition_1 {*}$jctorArgs]
+                next $label $node
+                my initFields_BasicProfileActionScriptCondition
+                break
+            }
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs label
+                lappend jctorCalls [list jctor_BasicProfileActionScriptCondition_2 {*}$jctorArgs]
+                next $label
+                my initFields_BasicProfileActionScriptCondition
+                break
+            }
+            ::error "No matching BasicProfileActionScriptCondition constructor for [llength $jctorArgs] arguments"
+        }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_BasicProfileActionScriptCondition_1 {label node} {
+        
+        my init
+        set nodeList [$node getChildNodes]
+        for {set index 0} {[expr {$index < [$nodeList getLength]}]} {jpostincr index 1} {
+            set actionItemNode [$nodeList item $index]
+            if {[expr {[$actionItemNode getNodeType] == [::Node::staticGet_ELEMENT_NODE]}]} {
+                if {[expr {[[$actionItemNode getNodeName] compareTo [::GenericProfileActionScriptConditionData::staticGet_NAME]] == 0}]} {
+                    my addCondition [::ProfileActionScriptConditionFactory::getInstance $actionItemNode]
+                } elseif {[expr {[[$actionItemNode getNodeName] compareTo [::GenericProfileActionScriptInputData::staticGet_NAME]] == 0}]} {
+                    my addProcessor [::ProfileActionScriptInputFactory::getInstance $actionItemNode]
+                } elseif {[expr {[[$actionItemNode getNodeName] compareTo [::GenericProfileActionScriptOutputData::staticGet_NAME]] == 0}]} {
+                    my addProcessor [::ProfileActionScriptOutputFactory::getInstance $actionItemNode]
                 }
             }
         }
-    return $self;
-}
+    }
+    
 
-
-# throws Exception
-sub addProcessorNodes {
-    my ($self, $node) = @_;
-        my $nodeList = $node->getChildNodes();
-        for (my $index = 0; $index < $nodeList->getLength(); $index++) {
-            my $processorActionItemNode = $nodeList->item($index);
-            if ($processorActionItemNode->getNodeName()->compareTo($org::allbinary::input::automation::actions::script::condition::processors::input::GenericProfileActionScriptInputData::NAME) == 0) {
-                $self->addProcessor('org::allbinary::input::automation::actions::script::condition::processors::input::ProfileActionScriptInputFactory'->getInstance($processorActionItemNode));
-            } elsif ($processorActionItemNode->getNodeName()->compareTo($org::allbinary::input::automation::module::actions::script::condition::processors::output::GenericProfileActionScriptOutputData::NAME) == 0) {
-                $self->addProcessor('org::allbinary::input::automation::module::actions::script::condition::processors::output::ProfileActionScriptOutputFactory'->getInstance($processorActionItemNode));
+    method addProcessorNodes {node} {
+        set nodeList [$node getChildNodes]
+        for {set index 0} {[expr {$index < [$nodeList getLength]}]} {jpostincr index 1} {
+            set processorActionItemNode [$nodeList item $index]
+            if {[expr {[[$processorActionItemNode getNodeName] compareTo [::GenericProfileActionScriptInputData::staticGet_NAME]] == 0}]} {
+                my addProcessor [::ProfileActionScriptInputFactory::getInstance $processorActionItemNode]
+            } elseif {[expr {[[$processorActionItemNode getNodeName] compareTo [::GenericProfileActionScriptOutputData::staticGet_NAME]] == 0}]} {
+                my addProcessor [::ProfileActionScriptOutputFactory::getInstance $processorActionItemNode]
             }
         }
-}
+    }
+    
+    method jctor_BasicProfileActionScriptCondition_2 {label} {
+        
+        my init
+    }
+    
 
+    method init {} {
+        my setProfileActionProcessorInterfaceVector [::BasicArrayListD new]
+        my setProfileActionConditionInterfaceVector [::BasicArrayListD new]
+        [my getJPopupMenu] add [my getConditionJPopupMenu]
+        [my getJPopupMenu] add [my getInputJPopupMenu]
+        [my getJPopupMenu] add [my getOutputJPopupMenu]
+    }
+    
 
-sub _new1 {
-    my ($class, $label) = @_;
-    my $self = $class->SUPER::new($label);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->init();
-    return $self;
-}
+    method getConditionJPopupMenu {} {
+        set jMenu [::JMenu new [::ProfileActionScriptItem::staticGet_NEW_CONDITION]]
+        set jMenuItemColorAt [::JMenuItem new [::ProfileActionScriptItem::staticGet_NEW_COLOR_AT]]
+        set jMenuItemAlways [::JMenuItem new [::ProfileActionScriptItem::staticGet_NEW_ALWAYS]]
+        set jMenuItemTimeInterval [::JMenuItem new [::ProfileActionScriptItem::staticGet_NEW_TIME_INTERVAL]]
+        $jMenuItemColorAt addActionListener [self]
+        $jMenuItemAlways addActionListener [self]
+        $jMenuItemTimeInterval addActionListener [self]
+        $jMenu add $jMenuItemColorAt
+        $jMenu add $jMenuItemAlways
+        $jMenu add $jMenuItemTimeInterval
+        return $jMenu
+    }
+    
 
+    method getInputJPopupMenu {} {
+        set jMenu [::JMenu new [::ProfileActionScriptItem::staticGet_NEW_INPUT]]
+        set jMenuItemKey [::JMenuItem new [::ProfileActionScriptItem::staticGet_NEW_KEY_INPUT]]
+        set jMenuItemMouse [::JMenuItem new [::ProfileActionScriptItem::staticGet_NEW_MOUSE_INPUT]]
+        set jMenuItemJoystick [::JMenuItem new [::ProfileActionScriptItem::staticGet_NEW_JOYSTICK_INPUT]]
+        $jMenuItemKey addActionListener [self]
+        $jMenuItemMouse addActionListener [self]
+        $jMenuItemJoystick addActionListener [self]
+        $jMenu add $jMenuItemKey
+        $jMenu add $jMenuItemMouse
+        $jMenu add $jMenuItemJoystick
+        return $jMenu
+    }
+    
 
-sub init {
-    my ($self) = @_;
-        $self->setProfileActionProcessorInterfaceVector('org::allbinary::util::BasicArrayListD'->new());
-        $self->setProfileActionConditionInterfaceVector('org::allbinary::util::BasicArrayListD'->new());
-        $self->getJPopupMenu()->add($self->getConditionJPopupMenu());
-        $self->getJPopupMenu()->add($self->getInputJPopupMenu());
-        $self->getJPopupMenu()->add($self->getOutputJPopupMenu());
-}
+    method getOutputJPopupMenu {} {
+        set jMenu [::JMenu new [::ProfileActionScriptItem::staticGet_NEW_OUTPUT]]
+        set jMenuItemImage [::JMenuItem new [::ProfileActionScriptItem::staticGet_NEW_IMAGE_OUTPUT]]
+        $jMenuItemImage addActionListener [self]
+        $jMenu add $jMenuItemImage
+        return $jMenu
+    }
+    
 
+    method addProcessor {profileActionProcessorInterface} {
+        [my jget logUtil] putF [[my jget commonStrings] jget START] [self] "addInput"
+        [my getProfileActionProcessorInterfaceVector] add $profileActionProcessorInterface
+        my add $profileActionProcessorInterface
+    }
+    
 
-sub getConditionJPopupMenu {
-    my ($self) = @_;
-        my $jMenu = 'org::allbinary::input::automation::actions::script::condition::JMenu'->new($self->{NEW_CONDITION});
-        my $jMenuItemColorAt = 'org::allbinary::input::automation::actions::script::condition::JMenuItem'->new($self->{NEW_COLOR_AT});
-        my $jMenuItemAlways = 'org::allbinary::input::automation::actions::script::condition::JMenuItem'->new($self->{NEW_ALWAYS});
-        my $jMenuItemTimeInterval = 'org::allbinary::input::automation::actions::script::condition::JMenuItem'->new($self->{NEW_TIME_INTERVAL});
-        $jMenuItemColorAt->addActionListener($self);
-        $jMenuItemAlways->addActionListener($self);
-        $jMenuItemTimeInterval->addActionListener($self);
-        $jMenu->add($jMenuItemColorAt);
-        $jMenu->add($jMenuItemAlways);
-        $jMenu->add($jMenuItemTimeInterval);
-        return $jMenu;
-}
+    method removeProcessor {profileActionProcessorInterface} {
+        [my jget logUtil] putF [[my jget commonStrings] jget START] [self] "removeInput"
+        [my getProfileActionProcessorInterfaceVector] remove $profileActionProcessorInterface
+        my remove $profileActionProcessorInterface
+    }
+    
 
+    method removeCondition {profileActionScriptNodeInterface} {
+        [my jget logUtil] putF [[my jget commonStrings] jget START] [self] "removeCondition"
+        [my getProfileActionConditionInterfaceVector] remove $profileActionScriptNodeInterface
+        my remove $profileActionScriptNodeInterface
+    }
+    
 
-sub getInputJPopupMenu {
-    my ($self) = @_;
-        my $jMenu = 'org::allbinary::input::automation::actions::script::condition::JMenu'->new($self->{NEW_INPUT});
-        my $jMenuItemKey = 'org::allbinary::input::automation::actions::script::condition::JMenuItem'->new($self->{NEW_KEY_INPUT});
-        my $jMenuItemMouse = 'org::allbinary::input::automation::actions::script::condition::JMenuItem'->new($self->{NEW_MOUSE_INPUT});
-        my $jMenuItemJoystick = 'org::allbinary::input::automation::actions::script::condition::JMenuItem'->new($self->{NEW_JOYSTICK_INPUT});
-        $jMenuItemKey->addActionListener($self);
-        $jMenuItemMouse->addActionListener($self);
-        $jMenuItemJoystick->addActionListener($self);
-        $jMenu->add($jMenuItemKey);
-        $jMenu->add($jMenuItemMouse);
-        $jMenu->add($jMenuItemJoystick);
-        return $jMenu;
-}
+    method addCondition {profileActionScriptNodeInterface} {
+        [my jget logUtil] putF [[my jget commonStrings] jget START] [self] "addCondition"
+        [my getProfileActionConditionInterfaceVector] add $profileActionScriptNodeInterface
+        my add $profileActionScriptNodeInterface
+    }
+    
 
-
-sub getOutputJPopupMenu {
-    my ($self) = @_;
-        my $jMenu = 'org::allbinary::input::automation::actions::script::condition::JMenu'->new($self->{NEW_OUTPUT});
-        my $jMenuItemImage = 'org::allbinary::input::automation::actions::script::condition::JMenuItem'->new($self->{NEW_IMAGE_OUTPUT});
-        $jMenuItemImage->addActionListener($self);
-        $jMenu->add($jMenuItemImage);
-        return $jMenu;
-}
-
-
-sub addProcessor {
-    my ($self, $profileActionProcessorInterface) = @_;
-        $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "addInput");
-        $self->getProfileActionProcessorInterfaceVector()->add($profileActionProcessorInterface);
-        $self->add($profileActionProcessorInterface);
-}
-
-
-sub removeProcessor {
-    my ($self, $profileActionProcessorInterface) = @_;
-        $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "removeInput");
-        $self->getProfileActionProcessorInterfaceVector()->remove($profileActionProcessorInterface);
-        $self->remove($profileActionProcessorInterface);
-}
-
-
-sub removeCondition {
-    my ($self, $profileActionScriptNodeInterface) = @_;
-        $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "removeCondition");
-        $self->getProfileActionConditionInterfaceVector()->remove($profileActionScriptNodeInterface);
-        $self->remove($profileActionScriptNodeInterface);
-}
-
-
-sub addCondition {
-    my ($self, $profileActionScriptNodeInterface) = @_;
-        $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "addCondition");
-        $self->getProfileActionConditionInterfaceVector()->add($profileActionScriptNodeInterface);
-        $self->add($profileActionScriptNodeInterface);
-}
-
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-        my $node = $document->createElement($org::allbinary::input::automation::actions::script::condition::GenericProfileActionScriptConditionData::NAME);
-        my $profileActionConditionInterfaceVector = $self->getProfileActionConditionInterfaceVector();
-        my $size = $profileActionConditionInterfaceVector->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $profileActionConditionInterface = $profileActionConditionInterfaceVector->get($index);
-            $node->appendChild($profileActionConditionInterface->toXmlNode($document));
+    method toXmlNode {document} {
+        set node [$document createElement [::GenericProfileActionScriptConditionData::staticGet_NAME]]
+        set profileActionConditionInterfaceVector [my getProfileActionConditionInterfaceVector]
+        set size [$profileActionConditionInterfaceVector size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set profileActionConditionInterface [$profileActionConditionInterfaceVector get $index]
+            $node appendChild [$profileActionConditionInterface toXmlNode $document]
         }
-        my $profileActionProcessorInterfaceVector = $self->getProfileActionProcessorInterfaceVector();
-        my $size2 = $profileActionProcessorInterfaceVector->size();
-        for (my $index = 0; $index < $size2; $index++) {
-            my $profileActionProcessorInterface = $profileActionProcessorInterfaceVector->get($index);
-            $node->appendChild($profileActionProcessorInterface->toXmlNode($document));
+        set profileActionProcessorInterfaceVector [my getProfileActionProcessorInterfaceVector]
+        set size2 [$profileActionProcessorInterfaceVector size]
+        for {set index 0} {[expr {$index < $size2}]} {jpostincr index 1} {
+            set profileActionProcessorInterface [$profileActionProcessorInterfaceVector get $index]
+            $node appendChild [$profileActionProcessorInterface toXmlNode $document]
         }
-        return $node;
-}
+        return $node
+    }
+    
 
+    method getProfileActionConditionInterfaceVector {} {
+        return [my jget profileActionConditionInterfaceVector]
+    }
+    
 
-sub getProfileActionConditionInterfaceVector {
-    my ($self) = @_;
-        return $self->{profileActionConditionInterfaceVector};
-}
+    method setProfileActionConditionInterfaceVector {profileActionConditionInterfaceVector} {
+        my jset profileActionConditionInterfaceVector $profileActionConditionInterfaceVector
+    }
+    
 
-
-sub setProfileActionConditionInterfaceVector {
-    my ($self, $profileActionConditionInterfaceVector) = @_;
-        $self->{profileActionConditionInterfaceVector} = $profileActionConditionInterfaceVector;
-}
-
-
-sub actionPerformed {
-    my ($self, $actionEvent) = @_;
+    method actionPerformed {actionEvent} {
         try {
-            $self->SUPER::actionPerformed($actionEvent);
-            if ($actionEvent->getActionCommand()->compareTo($self->{DELETE}) == 0) {
-                if ((Scalar::Util::blessed($self->getParent()) && $self->getParent()->isa('org::allbinary::input::automation::actions::script::ProfileActionScriptNodeInterface'))) {
-                    my $profileActionScriptNodeInterface = $self->getParent();
-                    $profileActionScriptNodeInterface->removeCondition($self);
-                    'org::allbinary::input::automation::actions::script::JTreeInterfaceFactory'->getInstance()->getJTreeInterface()->updateJTree();
+            my [jsupermethod [self class] actionPerformed] $actionEvent
+            if {[expr {[[$actionEvent getActionCommand] compareTo [::ProfileActionScriptItem::staticGet_DELETE]] == 0}]} {
+                if {[jinstanceof [my getParent] ::ProfileActionScriptNodeInterface]} {
+                    set profileActionScriptNodeInterface [my getParent]
+                    $profileActionScriptNodeInterface removeCondition [self]
+                    [[::JTreeInterfaceFactory::getInstance] getJTreeInterface] updateJTree
                 }
-            } elsif ($actionEvent->getActionCommand()->compareTo($self->{NEW_COLOR_AT}) == 0) {
-                $self->addCondition('org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptCondition'->new());
-                $self->updateTree();
-            } elsif ($actionEvent->getActionCommand()->compareTo($self->{NEW_ALWAYS}) == 0) {
-                $self->addCondition('org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptCondition'->new());
-                $self->updateTree();
-            } elsif ($actionEvent->getActionCommand()->compareTo($self->{NEW_TIME_INTERVAL}) == 0) {
-                $self->addCondition('org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptCondition'->new());
-                $self->updateTree();
-            } elsif ($actionEvent->getActionCommand()->compareTo($self->{NEW_KEY_INPUT}) == 0) {
-                $self->addProcessor('org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInput'->new());
-                $self->updateTree();
-            } elsif ($actionEvent->getActionCommand()->compareTo($self->{NEW_MOUSE_INPUT}) == 0) {
-                $self->addProcessor('org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInput'->new());
-                $self->updateTree();
-            } elsif ($actionEvent->getActionCommand()->compareTo($self->{NEW_IMAGE_OUTPUT}) == 0) {
-                $self->addProcessor('org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutput'->new());
-                $self->updateTree();
+            } elseif {[expr {[[$actionEvent getActionCommand] compareTo [::ProfileActionScriptItem::staticGet_NEW_COLOR_AT]] == 0}]} {
+                my addCondition [::ColorAtActionScriptCondition new]
+                my updateTree
+            } elseif {[expr {[[$actionEvent getActionCommand] compareTo [::ProfileActionScriptItem::staticGet_NEW_ALWAYS]] == 0}]} {
+                my addCondition [::AlwaysActionScriptCondition new]
+                my updateTree
+            } elseif {[expr {[[$actionEvent getActionCommand] compareTo [::ProfileActionScriptItem::staticGet_NEW_TIME_INTERVAL]] == 0}]} {
+                my addCondition [::TimeIntervalActionScriptCondition new]
+                my updateTree
+            } elseif {[expr {[[$actionEvent getActionCommand] compareTo [::ProfileActionScriptItem::staticGet_NEW_KEY_INPUT]] == 0}]} {
+                my addProcessor [::KeyboardActionScriptInput new]
+                my updateTree
+            } elseif {[expr {[[$actionEvent getActionCommand] compareTo [::ProfileActionScriptItem::staticGet_NEW_MOUSE_INPUT]] == 0}]} {
+                my addProcessor [::MouseActionScriptInput new]
+                my updateTree
+            } elseif {[expr {[[$actionEvent getActionCommand] compareTo [::ProfileActionScriptItem::staticGet_NEW_IMAGE_OUTPUT]] == 0}]} {
+                my addProcessor [::ImageActionScriptOutput new]
+                my updateTree
             }
-        } catch ($e) {
-            $self->{logUtil}->put("Error", $self, "actionPerformed", $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            [my jget logUtil] put "Error" [self] "actionPerformed" $e
         }
-}
+    }
+    
 
+    method getProfileActionProcessorInterfaceVector {} {
+        return [my jget profileActionProcessorInterfaceVector]
+    }
+    
 
-sub getProfileActionProcessorInterfaceVector {
-    my ($self) = @_;
-        return $self->{profileActionProcessorInterfaceVector};
-}
+    method setProfileActionProcessorInterfaceVector {profileActionProcessorInterfaceVector} {
+        my jset profileActionProcessorInterfaceVector $profileActionProcessorInterfaceVector
+    }
+    
 
+    method updateTree {} {
+        [[::JTreeInterfaceFactory::getInstance] getJTreeInterface] updateJTree
+        set treePath [::TreePath new [self]]
+        [[[::JTreeInterfaceFactory::getInstance] getJTreeInterface] getActionScriptJTree] expandPath $treePath
+    }
+    
 
-sub setProfileActionProcessorInterfaceVector {
-    my ($self, $profileActionProcessorInterfaceVector) = @_;
-        $self->{profileActionProcessorInterfaceVector} = $profileActionProcessorInterfaceVector;
-}
-
-
-sub updateTree {
-    my ($self) = @_;
-        'org::allbinary::input::automation::actions::script::JTreeInterfaceFactory'->getInstance()->getJTreeInterface()->updateJTree();
-        my $treePath = 'javax::swing::tree::TreePath'->new($self);
-        'org::allbinary::input::automation::actions::script::JTreeInterfaceFactory'->getInstance()->getJTreeInterface()->getActionScriptJTree()->expandPath($treePath);
-}
-
-
-# throws Exception
-sub shouldProcess {
-    my ($self, $frame) = @_;
-        my $profileActionConditionInterfaceVector = $self->getProfileActionConditionInterfaceVector();
-        my $size = $profileActionConditionInterfaceVector->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $profileActionScriptConditionInterface = $profileActionConditionInterfaceVector->get($index);
-            if (!$profileActionScriptConditionInterface->shouldProcess($frame)) {
-                return 0;
+    method shouldProcess {frame} {
+        set profileActionConditionInterfaceVector [my getProfileActionConditionInterfaceVector]
+        set size [$profileActionConditionInterfaceVector size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set profileActionScriptConditionInterface [$profileActionConditionInterfaceVector get $index]
+            if {[expr {![$profileActionScriptConditionInterface shouldProcess $frame]}]} {
+                return false
             }
         }
-        return 1;
-}
+        return true
+    }
+    
 
-
-# throws Exception
-sub process {
-    my ($self, $frame) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("Start - Processing ")->appendint($self->getProfileActionProcessorInterfaceVector()->size())->append(" inputs")->toString(), $self, $self->{commonStrings}->{PROCESS});
-        my $profileActionProcessorInterfaceVector = $self->getProfileActionProcessorInterfaceVector();
-        my $size = $profileActionProcessorInterfaceVector->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $profileActionScriptProcessorInterface = $profileActionProcessorInterfaceVector->get($index);
-            $profileActionScriptProcessorInterface->process($frame);
+    method process {frame} {
+        [my jget logUtil] putF [jstr [[[[::StringMaker new] append "Start - Processing "] appendint [[my getProfileActionProcessorInterfaceVector] size]] append " inputs"]] [self] [[my jget commonStrings] jget PROCESS]
+        set profileActionProcessorInterfaceVector [my getProfileActionProcessorInterfaceVector]
+        set size [$profileActionProcessorInterfaceVector size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set profileActionScriptProcessorInterface [$profileActionProcessorInterfaceVector get $index]
+            $profileActionScriptProcessorInterface process $frame
         }
+    }
+}
+jregisterclass {org.allbinary.input.automation.actions.script.condition.BasicProfileActionScriptCondition} ::BasicProfileActionScriptCondition {::ProfileActionScriptConditionInterface}
+
+namespace eval ::BasicProfileActionScriptCondition {
 }
 
-use java::lang::Object ();
-# use java::awt::event::ActionEvent ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-# use javax::swing ();
-# use javax::swing::tree::TreePath ();
-use org::allbinary::input::automation::actions::script::JTreeInterfaceFactory ();
-use org::allbinary::input::automation::actions::script::ProfileActionScriptItem ();
-use org::allbinary::input::automation::actions::script::ProfileActionScriptNodeInterface ();
-use org::allbinary::input::automation::actions::script::condition::processors::ProfileActionScriptProcessorInterface ();
-use org::allbinary::input::automation::actions::script::condition::processors::input::GenericProfileActionScriptInputData ();
-use org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInput ();
-use org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInput ();
-use org::allbinary::input::automation::actions::script::condition::processors::input::ProfileActionScriptInputFactory ();
-use org::allbinary::input::automation::module::actions::script::condition::processors::output::GenericProfileActionScriptOutputData ();
-use org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutput ();
-use org::allbinary::input::automation::module::actions::script::condition::processors::output::ProfileActionScriptOutputFactory ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
-use org::allbinary::input::automation::actions::script::condition::ProfileActionScriptConditionInterface ();
-use org::allbinary::input::automation::actions::script::condition::GenericProfileActionScriptConditionData ();
-use org::allbinary::input::automation::actions::script::condition::ProfileActionScriptConditionFactory ();
-use org::allbinary::input::automation::actions::script::condition::JMenu ();
-use org::allbinary::input::automation::actions::script::condition::JMenuItem ();
-use org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptCondition ();
-use org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptCondition ();
-use org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptCondition ();
-
-1;
 

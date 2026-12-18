@@ -30,9 +30,7 @@ oo::define ::GraphicsFeature {
     }
     
     constructor {name} {
-        my initDefaults_GraphicsFeature
         next $name
-        my initFields_GraphicsFeature
     }
 }
 jregisterclass {org.allbinary.game.configuration.feature.GraphicsFeature} ::GraphicsFeature

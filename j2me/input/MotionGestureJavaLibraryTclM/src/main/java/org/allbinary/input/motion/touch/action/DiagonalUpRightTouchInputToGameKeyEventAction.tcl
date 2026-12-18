@@ -31,9 +31,7 @@ oo::define ::DiagonalUpRightTouchInputToGameKeyEventAction {
     
     
     constructor {} {
-        my initDefaults_DiagonalUpRightTouchInputToGameKeyEventAction
         next "Diagonal Up Right Action" [[::TouchMotionGestureFactory::getInstance] jget DIAGONAL_UP_RIGHT] [[[::PlatformInputMappingFactory::getInstance] getPersistentInputMappingInstance] getInputMapping]
-        my initFields_DiagonalUpRightTouchInputToGameKeyEventAction
     }
 }
 jregisterclass {org.allbinary.input.motion.touch.action.DiagonalUpRightTouchInputToGameKeyEventAction} ::DiagonalUpRightTouchInputToGameKeyEventAction

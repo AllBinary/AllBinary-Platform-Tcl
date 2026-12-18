@@ -11,25 +11,64 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.smtp.configuration.user.event
 
-package org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $NAME = "EMAIL_EVENT_CONFIGURATION_NAME";
-our $LISTENER_CLASSPATH = "EMAIL_EVENT_CONFIGURATION_LISTENER_CLASSPATH";
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::UserEmailEventConfigurationData]} {
+    oo::define ::UserEmailEventConfigurationData superclass ::JObject
+} else {
+oo::class create ::UserEmailEventConfigurationData {
+    superclass ::JObject
+}
 }
 
-use java::lang::Object ();
+oo::define ::UserEmailEventConfigurationData {
+    method initDefaults_UserEmailEventConfigurationData {} {
+    }
+    method initFields_UserEmailEventConfigurationData {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+}
+jregisterclass {org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventConfigurationData} ::UserEmailEventConfigurationData
 
-1;
+namespace eval ::UserEmailEventConfigurationData {
+    variable NAMEValue {}
+    variable NAMESet 0
+    proc staticGet_NAME {} {
+        variable NAMEValue
+        variable NAMESet
+        if {!$NAMESet} {
+            set NAMESet 1
+            set NAMEValue "EMAIL_EVENT_CONFIGURATION_NAME"
+        }
+        return $NAMEValue
+    }
+    proc staticSet_NAME {value} {
+        variable NAMEValue
+        variable NAMESet
+        set NAMESet 1
+        set NAMEValue $value
+    }
+    variable LISTENER_CLASSPATHValue {}
+    variable LISTENER_CLASSPATHSet 0
+    proc staticGet_LISTENER_CLASSPATH {} {
+        variable LISTENER_CLASSPATHValue
+        variable LISTENER_CLASSPATHSet
+        if {!$LISTENER_CLASSPATHSet} {
+            set LISTENER_CLASSPATHSet 1
+            set LISTENER_CLASSPATHValue "EMAIL_EVENT_CONFIGURATION_LISTENER_CLASSPATH"
+        }
+        return $LISTENER_CLASSPATHValue
+    }
+    proc staticSet_LISTENER_CLASSPATH {value} {
+        variable LISTENER_CLASSPATHValue
+        variable LISTENER_CLASSPATHSet
+        set LISTENER_CLASSPATHSet 1
+        set LISTENER_CLASSPATHValue $value
+    }
+}
+
 

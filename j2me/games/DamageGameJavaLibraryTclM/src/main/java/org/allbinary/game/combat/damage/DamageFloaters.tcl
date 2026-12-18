@@ -30,9 +30,7 @@ oo::define ::DamageFloaters {
     }
 
     constructor {} {
-        my initDefaults_DamageFloaters
         next
-        my initFields_DamageFloaters
     }
     
     

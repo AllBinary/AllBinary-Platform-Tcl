@@ -23,7 +23,8 @@ oo::class create ::BasicTerrainInfo {
 
 oo::define ::BasicTerrainInfo {
     method initDefaults_BasicTerrainInfo {} {
-        my jset angle {}
+        my variable angle
+        set angle {}
     }
     method initFields_BasicTerrainInfo {} {
         
@@ -33,7 +34,6 @@ oo::define ::BasicTerrainInfo {
     constructor {angle} {
         my initDefaults_BasicTerrainInfo
         next
-        my initFields_BasicTerrainInfo
         my jset angle $angle
     }
     

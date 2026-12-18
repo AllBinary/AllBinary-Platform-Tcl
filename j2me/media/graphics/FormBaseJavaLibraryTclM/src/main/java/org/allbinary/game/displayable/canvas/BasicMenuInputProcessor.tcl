@@ -24,8 +24,9 @@ oo::class create ::BasicMenuInputProcessor {
 
 oo::define ::BasicMenuInputProcessor {
     method initDefaults_BasicMenuInputProcessor {} {
-        my jset motionGestureEventList {}
-        my jset canvas {}
+        my variable motionGestureEventList canvas
+        set motionGestureEventList {}
+        set canvas {}
     }
     method initFields_BasicMenuInputProcessor {} {
         my jset motionGestureEventList [::BasicArrayListD new]

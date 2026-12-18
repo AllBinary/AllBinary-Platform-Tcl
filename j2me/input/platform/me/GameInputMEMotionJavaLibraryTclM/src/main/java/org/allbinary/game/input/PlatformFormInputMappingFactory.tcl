@@ -23,8 +23,9 @@ oo::class create ::PlatformFormInputMappingFactory {
 
 oo::define ::PlatformFormInputMappingFactory {
     method initDefaults_PlatformFormInputMappingFactory {} {
-        my jset logUtil {}
-        my jset inputToGameKeyMapping {}
+        my variable logUtil inputToGameKeyMapping
+        set logUtil {}
+        set inputToGameKeyMapping {}
     }
     method initFields_PlatformFormInputMappingFactory {} {
         my jset logUtil [::LogUtil::getInstance]

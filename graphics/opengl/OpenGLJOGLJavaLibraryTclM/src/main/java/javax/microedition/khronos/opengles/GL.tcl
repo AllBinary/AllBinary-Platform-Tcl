@@ -1,13 +1,24 @@
 # Generated Code Do Not Modify
+# package javax.microedition.khronos.opengles
 
-# Java interface
-package javax::microedition::khronos::opengles::GL;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
+if {[info object isa class ::GL]} {
+    oo::define ::GL superclass ::JObject
+} else {
+oo::class create ::GL {
+    superclass ::JObject
+}
+}
 
+oo::define ::GL {
+    method initDefaults_GL {} {
+    }
+    method initFields_GL {} {
+        return
+    }
+}
+jregisterclass {javax.microedition.khronos.opengles.GL} ::GL
 
+namespace eval ::GL {
+}
 
-1;
 

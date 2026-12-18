@@ -23,19 +23,20 @@ oo::class create ::ComponentFactory {
 
 oo::define ::ComponentFactory {
     method initDefaults_ComponentFactory {} {
-        my jset VGA {}
-        my jset IDE {}
-        my jset SCSI {}
-        my jset BRIDGE {}
-        my jset ETHERNET {}
-        my jset USB {}
-        my jset MULTIMEDIA {}
-        my jset PCI {}
-        my jset RAID {}
-        my jset SMBUS {}
-        my jset PIC {}
-        my jset Class {}
-        my jset UNKNOWN {}
+        my variable VGA IDE SCSI BRIDGE ETHERNET USB MULTIMEDIA PCI RAID SMBUS PIC Class UNKNOWN
+        set VGA {}
+        set IDE {}
+        set SCSI {}
+        set BRIDGE {}
+        set ETHERNET {}
+        set USB {}
+        set MULTIMEDIA {}
+        set PCI {}
+        set RAID {}
+        set SMBUS {}
+        set PIC {}
+        set Class {}
+        set UNKNOWN {}
     }
     method initFields_ComponentFactory {} {
         my jset VGA [::Component new "VGA"]

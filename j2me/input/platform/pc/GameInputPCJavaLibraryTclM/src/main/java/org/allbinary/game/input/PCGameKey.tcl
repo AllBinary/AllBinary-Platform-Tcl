@@ -30,9 +30,7 @@ oo::define ::PCGameKey {
     }
     
     constructor {keyCode name} {
-        my initDefaults_PCGameKey
         next $keyCode $name
-        my initFields_PCGameKey
         set id [my getId]
         if {[expr {$id >= 0}]} {
             [::InputFactory::getInstance] add $id [self]

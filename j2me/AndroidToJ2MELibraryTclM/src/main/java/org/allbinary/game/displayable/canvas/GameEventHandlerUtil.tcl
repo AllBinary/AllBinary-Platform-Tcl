@@ -11,33 +11,36 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.game.displayable.canvas
 
-package org::allbinary::game::displayable::canvas::GameEventHandlerUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::GameEventHandlerUtil]} {
+    oo::define ::GameEventHandlerUtil superclass ::JObject
+} else {
+oo::class create ::GameEventHandlerUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::GameEventHandlerUtil {
+    method initDefaults_GameEventHandlerUtil {} {
+    }
+    method initFields_GameEventHandlerUtil {} {
+        return
+    }
 
-sub removeAllListeners {
-    my ($class) = @_;
-        'org::allbinary::input::motion::gesture::observer::BasicMotionGesturesHandler'->getInstance()->removeAllListeners();
-        'org::allbinary::game::input::event::GameKeyEventHandler'->getInstance()->removeAllListeners();
-        'org::allbinary::android::input::motion::GameInputMotionEventProcessorFactory'->getInstance()->addListener();
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.game.displayable.canvas.GameEventHandlerUtil} ::GameEventHandlerUtil
+
+namespace eval ::GameEventHandlerUtil {
+    proc removeAllListeners {} {
+        [::BasicMotionGesturesHandler::getInstance] removeAllListeners
+        [::GameKeyEventHandler::getInstance] removeAllListeners
+        [::GameInputMotionEventProcessorFactory::getInstance] addListener
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::android::input::motion::GameInputMotionEventProcessorFactory ();
-use org::allbinary::game::input::event::GameKeyEventHandler ();
-use org::allbinary::input::motion::gesture::observer::BasicMotionGesturesHandler ();
-
-1;
 

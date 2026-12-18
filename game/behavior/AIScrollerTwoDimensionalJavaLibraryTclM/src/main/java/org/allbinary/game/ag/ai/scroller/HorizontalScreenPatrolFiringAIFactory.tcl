@@ -29,9 +29,7 @@ oo::define ::HorizontalScreenPatrolFiringAIFactory {
     }
 
     constructor {} {
-        my initDefaults_HorizontalScreenPatrolFiringAIFactory
         next
-        my initFields_HorizontalScreenPatrolFiringAIFactory
     }
     
 

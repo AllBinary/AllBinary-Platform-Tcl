@@ -30,9 +30,7 @@ oo::define ::OpenGLFeatureUtil {
     
     
     constructor {} {
-        my initDefaults_OpenGLFeatureUtil
         next
-        my initFields_OpenGLFeatureUtil
     }
     
 

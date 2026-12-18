@@ -11,77 +11,73 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tree.category
 
-package org::allbinary::data::tree::category::CategoryPrivateTree;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{categoryFactoryInterface} = undef;
+if {[info object isa class ::CategoryPrivateTree]} {
+    oo::define ::CategoryPrivateTree superclass ::JObject
+} else {
+oo::class create ::CategoryPrivateTree {
+    superclass ::JObject
+}
 }
 
-
-sub new {
-    my ($class, $categoryFactoryInterface) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        if ($org::allbinary::data::tree::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tree::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{CATEGORY})) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            $self->{logUtil}->putF($commonStrings->{START}, $self, "CategoryPrivateTree(CategoryFactoryInterface categoryFactoryInterface)");
+oo::define ::CategoryPrivateTree {
+    method initDefaults_CategoryPrivateTree {} {
+        my variable logUtil categoryFactoryInterface
+        set logUtil {}
+        set categoryFactoryInterface {}
+    }
+    method initFields_CategoryPrivateTree {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        return
+    }
+    
+    constructor {categoryFactoryInterface} {
+        my initDefaults_CategoryPrivateTree
+        next
+        my initFields_CategoryPrivateTree
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget CATEGORY]]} {
+            set commonStrings [::CommonStrings::getInstance]
+            [my jget logUtil] putF [$commonStrings jget START] [self] "CategoryPrivateTree(CategoryFactoryInterface categoryFactoryInterface)"
         }
-        $self->{categoryFactoryInterface} = $categoryFactoryInterface;
-    return $self;
-}
+        my jset categoryFactoryInterface $categoryFactoryInterface
+    }
+    
 
-
-# throws Exception
-sub save {
-    my ($self, $categoryInterface) = @_;
-        if ($org::allbinary::data::tree::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tree::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-            $self->{logUtil}->putF("Saving Category File: " . $categoryInterface->getFilePath(), $self, "save()");
+    method save {categoryInterface} {
+        my variable logUtil
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+            $logUtil putF [string cat "Saving Category File: " [jstr [$categoryInterface getFilePath]]] [self] "save()"
         }
-        my $document = 'org::allbinary::business::category::CategoryComponent'->new($categoryInterface)->toXmlDoc();
-        my $cryptFileWriter = 'org::allbinary::logic::control::crypt::file::CryptFileWriter'->new('org::allbinary::business::category::CategoryData'->getInstance()->{UNCRYPTED_EXTENSION}, 'org::allbinary::business::category::CategoryData'->getInstance()->{ENCRYPTED_EXTENSION});
-        $cryptFileWriter->write($categoryInterface->getFilePath(), $document);
-        if ($org::allbinary::data::tree::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tree::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-            $self->{logUtil}->putF("end", $self, "save()");
+        set document [[::CategoryComponent new $categoryInterface] toXmlDoc]
+        set cryptFileWriter [::CryptFileWriter new [[::CategoryData::getInstance] jget UNCRYPTED_EXTENSION] [[::CategoryData::getInstance] jget ENCRYPTED_EXTENSION]]
+        $cryptFileWriter write [$categoryInterface getFilePath] $document
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+            $logUtil putF "end" [self] "save()"
         }
-}
+    }
+    
 
-
-# throws Exception
-sub delete {
-    my ($self, $categoryInterface) = @_;
-        if ($categoryInterface->isLeaf()) {
-            my $categoryFile = 'org::allbinary::logic::io::file::AbFile'->createAbFileFromAbPath($categoryInterface->getFilePath());
-            if ($categoryFile->delete()) {
-                if ($org::allbinary::data::tree::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tree::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                    $self->{logUtil}->putF("Removed: " . $categoryInterface->getFilePath(), $self, "delete(CategoryInterface)");
+    method delete {categoryInterface} {
+        my variable logUtil
+        if {[$categoryInterface isLeaf]} {
+            set categoryFile [::AbFile::createAbFileFromAbPath [$categoryInterface getFilePath]]
+            if {[$categoryFile delete]} {
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                    $logUtil putF [string cat "Removed: " [jstr [$categoryInterface getFilePath]]] [self] "delete(CategoryInterface)"
                 }
             }
         } else {
-            if ($org::allbinary::data::tree::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tree::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->putF("Not a leaf unable to remove", $self, "delete(CategoryInterface)");
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $logUtil putF "Not a leaf unable to remove" [self] "delete(CategoryInterface)"
             }
         }
+    }
+}
+jregisterclass {org.allbinary.data.tree.category.CategoryPrivateTree} ::CategoryPrivateTree
+
+namespace eval ::CategoryPrivateTree {
 }
 
-use java::lang::Object ();
-use org::allbinary::business::category::CategoryComponent ();
-use org::allbinary::business::category::CategoryData ();
-use org::allbinary::business::category::CategoryFactoryInterface ();
-use org::allbinary::business::category::CategoryInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::control::crypt::file::CryptFileWriter ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::string::CommonStrings ();
-use org::w3c::dom::Document ();
-
-1;
 

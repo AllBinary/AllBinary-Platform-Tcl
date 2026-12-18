@@ -11,53 +11,52 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package admin.taghelpers
 
-package admin::taghelpers::ModifyTable;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','admin::taghelpers::ModifyTableInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{tagStrings} = 'tags::TagStrings'->getInstance();
+if {[info object isa class ::ModifyTable]} {
+    oo::define ::ModifyTable superclass ::JObject
+} else {
+oo::class create ::ModifyTable {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+oo::define ::ModifyTable {
+    method initDefaults_ModifyTable {} {
+        my variable commonStrings tagStrings
+        set commonStrings {}
+        set tagStrings {}
+    }
+    method initFields_ModifyTable {} {
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset tagStrings [::TagStrings::getInstance]
+        return
+    }
+
+    constructor {} {
+        my initDefaults_ModifyTable
+        next
+        my initFields_ModifyTable
+    }
+    
+
+    method insert {} {
+        ::error [jexception RuntimeException {}]
+    }
+    
+
+    method delete {} {
+        ::error [jexception RuntimeException {}]
+    }
+    
+
+    method update {} {
+        ::error [jexception RuntimeException {}]
+    }
+}
+jregisterclass {admin.taghelpers.ModifyTable} ::ModifyTable {::ModifyTableInterface}
+
+namespace eval ::ModifyTable {
 }
 
-
-# throws Exception
-sub insert {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-sub delete {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-sub update {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-use java::lang::Object ();
-use org::allbinary::string::CommonStrings ();
-use tags::TagStrings ();
-use admin::taghelpers::ModifyTableInterface ();
-
-1;
 

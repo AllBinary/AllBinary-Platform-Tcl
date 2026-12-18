@@ -11,38 +11,36 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.http.file.upload
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::FileUpload}
 
-package org::allbinary::logic::communication::http::file::upload::AbFileUpload;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::apache::commons::fileupload::FileUpload';
-
-
-
-sub new {
-    my ($class, $fileItemFactory) = @_;
-    my $self = $class->SUPER::new($fileItemFactory);
-        # super(...) made $self above
-    return $self;
+if {[info object isa class ::AbFileUpload]} {
+    oo::define ::AbFileUpload superclass ::FileUpload
+} else {
+oo::class create ::AbFileUpload {
+    superclass ::FileUpload
+}
 }
 
+oo::define ::AbFileUpload {
+    method initDefaults_AbFileUpload {} {
+    }
+    method initFields_AbFileUpload {} {
+        return
+    }
+    
+    constructor {fileItemFactory} {
+        next $fileItemFactory
+    }
+    
 
-# throws FileUploadException, IOException
-sub getItemIterator {
-    my ($self, $request) = @_;
-        return $self->SUPER::getItemIterator('org::apache::commons::fileupload::servlet::ServletRequestContext'->new($request));
+    method getItemIterator {request} {
+        return [my [jsupermethod [self class] getItemIterator] [::ServletRequestContext new $request]]
+    }
+}
+jregisterclass {org.allbinary.logic.communication.http.file.upload.AbFileUpload} ::AbFileUpload
+
+namespace eval ::AbFileUpload {
 }
 
-use java::lang::Object ();
-# use java::io::IOException ();
-# use javax::servlet::http::HttpServletRequest ();
-use org::apache::commons::fileupload::FileItemFactory ();
-use org::apache::commons::fileupload::FileItemIterator ();
-use org::apache::commons::fileupload::FileUpload ();
-use org::apache::commons::fileupload::FileUploadException ();
-use org::apache::commons::fileupload::servlet::ServletRequestContext ();
-
-1;
 

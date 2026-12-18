@@ -23,11 +23,12 @@ oo::class create ::GroupCommonFactory {
 
 oo::define ::GroupCommonFactory {
     method initDefaults_GroupCommonFactory {} {
-        my jset ID {}
-        my jset GROUP_NAME_LABEL {}
-        my jset ID_LABEL {}
-        my jset ADDING_LABEL {}
-        my jset TO_LABEL {}
+        my variable ID GROUP_NAME_LABEL ID_LABEL ADDING_LABEL TO_LABEL
+        set ID {}
+        set GROUP_NAME_LABEL {}
+        set ID_LABEL {}
+        set ADDING_LABEL {}
+        set TO_LABEL {}
     }
     method initFields_GroupCommonFactory {} {
         my jset ID [[::SmallIntegerSingletonFactory::getInstance] getAt 10]

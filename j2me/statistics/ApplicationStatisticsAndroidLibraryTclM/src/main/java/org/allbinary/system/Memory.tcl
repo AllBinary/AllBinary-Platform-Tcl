@@ -11,44 +11,48 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.system
 
 #ActualPlatform
-package org::allbinary::system::Memory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::Memory]} {
+    oo::define ::Memory superclass ::JObject
+} else {
+oo::class create ::Memory {
+    superclass ::JObject
+}
 }
 
+oo::define ::Memory {
+    method initDefaults_Memory {} {
+    }
+    method initFields_Memory {} {
+        return
+    }
 
-sub getInfo {
-    my ($class) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        my $maxUtilizedMemoryAvailable = 'java::lang::Runtime'->getRuntime()->maxMemory();
-        my $memoryUsed = 'java::lang::Runtime'->getRuntime()->totalMemory();
-        $stringBuffer->append("APK Memory: Available: ");
-        $stringBuffer->appendlong($maxUtilizedMemoryAvailable);
-        $stringBuffer->append("/");
-        $stringBuffer->appendlong(int('java::lang::Runtime'->getRuntime()->maxMemory()));
-        $stringBuffer->append(" Used: ");
-        $stringBuffer->appendlong($memoryUsed);
-        $stringBuffer->append(" Free: ");
-        $stringBuffer->appendlong($maxUtilizedMemoryAvailable - $memoryUsed);
-        $stringBuffer->append("/");
-        $stringBuffer->appendlong(int('java::lang::Runtime'->getRuntime()->maxMemory() - $memoryUsed));
-        return $stringBuffer->toString();
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.system.Memory} ::Memory
+
+namespace eval ::Memory {
+    proc getInfo {} {
+        set stringBuffer [::StringMaker new]
+        set maxUtilizedMemoryAvailable [[::Runtime::getRuntime] maxMemory]
+        set memoryUsed [[::Runtime::getRuntime] totalMemory]
+        $stringBuffer append "APK Memory: Available: "
+        $stringBuffer appendlong $maxUtilizedMemoryAvailable
+        $stringBuffer append "/"
+        $stringBuffer appendlong [[::Runtime::getRuntime] maxMemory]
+        $stringBuffer append " Used: "
+        $stringBuffer appendlong $memoryUsed
+        $stringBuffer append " Free: "
+        $stringBuffer appendlong [jlong [expr {$maxUtilizedMemoryAvailable - $memoryUsed}]]
+        $stringBuffer append "/"
+        $stringBuffer appendlong [jlong [expr {[[::Runtime::getRuntime] maxMemory] - $memoryUsed}]]
+        return [jstr $stringBuffer]
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::string::StringMaker ();
-use java::lang::Runtime ();
-
-1;
 

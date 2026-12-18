@@ -23,9 +23,10 @@ oo::class create ::GDLazyResources {
 
 oo::define ::GDLazyResources {
     method initDefaults_GDLazyResources {} {
-        my jset imageResourceWidthArray {}
-        my jset imageResourceHeightArray {}
-        my jset requiredResourcesBeforeLoadingArray {}
+        my variable imageResourceWidthArray imageResourceHeightArray requiredResourcesBeforeLoadingArray
+        set imageResourceWidthArray {}
+        set imageResourceHeightArray {}
+        set requiredResourcesBeforeLoadingArray {}
     }
     method initFields_GDLazyResources {} {
         my jset imageResourceWidthArray [jarrayfrom [list ] {INT}]

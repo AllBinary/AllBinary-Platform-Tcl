@@ -24,7 +24,8 @@ oo::class create ::CollidableAlwaysPickupNeverCollideBehaviorFactory {
 
 oo::define ::CollidableAlwaysPickupNeverCollideBehaviorFactory {
     method initDefaults_CollidableAlwaysPickupNeverCollideBehaviorFactory {} {
-        my jset instance {}
+        my variable instance
+        set instance {}
     }
     method initFields_CollidableAlwaysPickupNeverCollideBehaviorFactory {} {
         my jset instance [::CollidableAlwaysPickupNeverCollideBehavior new]

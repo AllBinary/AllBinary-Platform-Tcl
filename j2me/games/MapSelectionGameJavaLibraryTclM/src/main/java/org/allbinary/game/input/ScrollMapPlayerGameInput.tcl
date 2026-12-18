@@ -24,14 +24,15 @@ oo::class create ::ScrollMapPlayerGameInput {
 
 oo::define ::ScrollMapPlayerGameInput {
     method initDefaults_ScrollMapPlayerGameInput {} {
-        my jset inputProcessorArray {}
-        my jset border 0
-        my jset inputList {}
-        my jset isSingleKeyProcessing false
-        my jset geographicMapInterface {}
-        my jset maxBottom 0
-        my jset maxRight 0
-        my jset scrollMapEvent {}
+        my variable inputProcessorArray border inputList isSingleKeyProcessing geographicMapInterface maxBottom maxRight scrollMapEvent
+        set inputProcessorArray {}
+        set border 0
+        set inputList {}
+        set isSingleKeyProcessing false
+        set geographicMapInterface {}
+        set maxBottom 0
+        set maxRight 0
+        set scrollMapEvent {}
     }
     method initFields_ScrollMapPlayerGameInput {} {
         my jset inputProcessorArray [jarray [[::InputFactory::getInstance] jget MAX] {} {ClassOrInterfaceType}]
@@ -58,10 +59,11 @@ oo::define ::ScrollMapPlayerGameInput {
     method move {args} {
         if {[llength $args] == 2} {
             lassign $args dx dy
+        my variable scrollMapEvent
         set terrainTiledLayer [[my jget geographicMapInterface] getAllBinaryTiledLayer]
         $terrainTiledLayer moveDXY [expr {-$dx}] [expr {-$dy}]
-        [my jget scrollMapEvent] setDxDy [expr {-$dx}] [expr {-$dy}]
-        [::ScrollMapEventHandler::getInstance] fireEvent [my jget scrollMapEvent]
+        $scrollMapEvent setDxDy [expr {-$dx}] [expr {-$dy}]
+        [::ScrollMapEventHandler::getInstance] fireEvent $scrollMapEvent
             return
         }
         return [next {*}$args]
@@ -143,11 +145,12 @@ oo::define ::ScrollMapPlayerGameInput {
     
 
     method initInputProcessors {} {
-        [my jget inputProcessorArray] set [::Canvas::staticGet_UP] [::ScrollMapUpGameInputProcessor new [self]]
-        [my jget inputProcessorArray] set [::Canvas::staticGet_DOWN] [::ScrollMapDownGameInputProcessor new [self]]
-        [my jget inputProcessorArray] set [::Canvas::staticGet_KEY_NUM9] [::ScrollMapRightGameInputProcessor new [self]]
-        [my jget inputProcessorArray] set [::Canvas::staticGet_KEY_NUM7] [::ScrollMapLeftGameInputProcessor new [self]]
-        ::GameInputProcessorUtil::init [my jget inputProcessorArray]
+        my variable inputProcessorArray
+        $inputProcessorArray set [::Canvas::staticGet_UP] [::ScrollMapUpGameInputProcessor new [self]]
+        $inputProcessorArray set [::Canvas::staticGet_DOWN] [::ScrollMapDownGameInputProcessor new [self]]
+        $inputProcessorArray set [::Canvas::staticGet_KEY_NUM9] [::ScrollMapRightGameInputProcessor new [self]]
+        $inputProcessorArray set [::Canvas::staticGet_KEY_NUM7] [::ScrollMapLeftGameInputProcessor new [self]]
+        ::GameInputProcessorUtil::init $inputProcessorArray
     }
     
 
@@ -157,11 +160,12 @@ oo::define ::ScrollMapPlayerGameInput {
     
 
     method processInput {layerManager} {
+        my variable inputList
         try {
-            set size [[my jget inputList] size]
+            set size [$inputList size]
             set key 0
             for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-                set gameKeyEvent [[my jget inputList] get $index]
+                set gameKeyEvent [$inputList get $index]
                 set key [$gameKeyEvent getKey]
                 my processInputKey $key
             }

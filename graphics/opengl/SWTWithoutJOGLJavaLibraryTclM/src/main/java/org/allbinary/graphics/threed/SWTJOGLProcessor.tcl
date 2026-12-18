@@ -25,7 +25,8 @@ oo::class create ::SWTJOGLProcessor {
 
 oo::define ::SWTJOGLProcessor {
     method initDefaults_SWTJOGLProcessor {} {
-        my jset glHolder {}
+        my variable glHolder
+        set glHolder {}
     }
     method initFields_SWTJOGLProcessor {} {
         my jset glHolder [::SWTJOGLProcessor_SWTJOGLProcessor_Anon_glHolder_1 new]
@@ -162,9 +163,7 @@ oo::define ::SWTJOGLProcessor_SWTJOGLProcessor_Anon_glHolder_1 {
     }
         
     constructor {} {
-        my initDefaults_SWTJOGLProcessor_SWTJOGLProcessor_Anon_glHolder_1
             next
-            my initFields_SWTJOGLProcessor_SWTJOGLProcessor_Anon_glHolder_1
         }
         
         method run {args} {

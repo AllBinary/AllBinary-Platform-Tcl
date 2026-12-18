@@ -11,56 +11,61 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image.comparison
 
-# Java interface
-package org::allbinary::media::image::comparison::ImageComparatorConstraintsInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getMaxNonMatchingPixelDeltas {
-    my ($self) = @_;
-    die "abstract method getMaxNonMatchingPixelDeltas";
+if {[info object isa class ::ImageComparatorConstraintsInterface]} {
+    oo::define ::ImageComparatorConstraintsInterface superclass ::JObject
+} else {
+oo::class create ::ImageComparatorConstraintsInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::ImageComparatorConstraintsInterface {
+    method initDefaults_ImageComparatorConstraintsInterface {} {
+    }
+    method initFields_ImageComparatorConstraintsInterface {} {
+        return
+    }
+    
 
-sub isCollisionWithAvoidRectangles {
-    my ($self, $rectangle) = @_;
-    die "abstract method isCollisionWithAvoidRectangles";
+    method getMaxNonMatchingPixelDeltas {} {
+        ::error [jexception AbstractMethodError getMaxNonMatchingPixelDeltas]
+    }
+    
+    method isCollisionWithAvoidRectangles {args} {
+        if {[llength $args] == 1 && [joverload $args {Rectangle}]} {
+            lassign $args rectangle
+        ::error [jexception AbstractMethodError isCollisionWithAvoidRectangles]
+            return
+        }
+        if {[llength $args] == 1 && [joverload $args {GPoint}]} {
+            lassign $args point
+        ::error [jexception AbstractMethodError isCollisionWithAvoidRectangles]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
+
+    method isColorAllowed {frame point color} {
+        ::error [jexception AbstractMethodError isColorAllowed]
+    }
+    
+
+    method isImageValid {bufferedImage} {
+        ::error [jexception AbstractMethodError isImageValid]
+    }
+    
+
+    method isFrameAllowed {frame} {
+        ::error [jexception AbstractMethodError isFrameAllowed]
+    }
+}
+jregisterclass {org.allbinary.media.image.comparison.ImageComparatorConstraintsInterface} ::ImageComparatorConstraintsInterface
+
+namespace eval ::ImageComparatorConstraintsInterface {
 }
 
-
-# Java overloaded method: Perl keeps the last definition
-sub isCollisionWithAvoidRectangles {
-    my ($self, $point) = @_;
-    die "abstract method isCollisionWithAvoidRectangles";
-}
-
-
-sub isColorAllowed {
-    my ($self, $frame, $point, $color) = @_;
-    die "abstract method isColorAllowed";
-}
-
-
-# throws Exception
-sub isImageValid {
-    my ($self, $bufferedImage) = @_;
-    die "abstract method isImageValid";
-}
-
-
-sub isFrameAllowed {
-    my ($self, $frame) = @_;
-    die "abstract method isFrameAllowed";
-}
-
-# use java::awt ();
-# use java::awt::image::BufferedImage ();
-use org::allbinary::graphics::GPoint ();
-
-1;
 

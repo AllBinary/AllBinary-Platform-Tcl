@@ -11,142 +11,152 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.taghelpers
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ModifyTable}
 
-package admin::taghelpers::XmlOptionItemsRequestHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'admin::taghelpers::ModifyTable';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{basicItemData} = 'org::allbinary::business::user::commerce::inventory::item::BasicItemData'->getInstance();
-    $self->{request} = undef;
-    $self->{id} = undef;
-    $self->{xmlFileStatus} = undef;
-    $self->{optionXmlFile} = undef;
-    $self->{timeEntered} = undef;
-    $self->{lastModified} = undef;
+if {[info object isa class ::XmlOptionItemsRequestHelper]} {
+    oo::define ::XmlOptionItemsRequestHelper superclass ::ModifyTable
+} else {
+oo::class create ::XmlOptionItemsRequestHelper {
+    superclass ::ModifyTable
+}
 }
 
+oo::define ::XmlOptionItemsRequestHelper {
+    method initDefaults_XmlOptionItemsRequestHelper {} {
+        my variable logUtil basicItemData request id xmlFileStatus optionXmlFile timeEntered lastModified
+        set logUtil {}
+        set basicItemData {}
+        set request {}
+        set id {}
+        set xmlFileStatus {}
+        set optionXmlFile {}
+        set timeEntered {}
+        set lastModified {}
+    }
+    method initFields_XmlOptionItemsRequestHelper {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset basicItemData [::BasicItemData::getInstance]
+        
+        
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {hashMap pageContext} {
+        my initDefaults_XmlOptionItemsRequestHelper
+        next
+        my initFields_XmlOptionItemsRequestHelper
+        my jset request [$pageContext getRequest]
+        my getFormData
+    }
+    
 
-sub new {
-    my ($class, $hashMap, $pageContext) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{request} = $pageContext->getRequest();
-        $self->getFormData();
-    return $self;
-}
+    method getFormData {} {
+        my variable request
+        my jset id [$request getParameter [[my jget basicItemData] jget ID]]
+        my jset xmlFileStatus [$request getParameter [::XmlOptionItemData::staticGet_XML_FILE_STATUS]]
+        my jset optionXmlFile [$request getParameter [::XmlOptionItemData::staticGet_OPTION_XML_FILE]]
+        my jset timeEntered [$request getParameter [[::EntryData::getInstance] jget TIMECREATED]]
+        my jset lastModified [$request getParameter [[::EntryData::getInstance] jget LASTMODIFIED]]
+    }
+    
 
-
-sub getFormData {
-    my ($self) = @_;
-        $self->{id} = $self->{request}->getParameter($self->{basicItemData}->{ID});
-        $self->{xmlFileStatus} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::option::XmlOptionItemData::XML_FILE_STATUS);
-        $self->{optionXmlFile} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::option::XmlOptionItemData::OPTION_XML_FILE);
-        $self->{timeEntered} = $self->{request}->getParameter('org::allbinary::business::entry::EntryData'->getInstance()->{TIMECREATED});
-        $self->{lastModified} = $self->{request}->getParameter('org::allbinary::business::entry::EntryData'->getInstance()->{LASTMODIFIED});
-}
-
-
-sub getHashMap {
-    my ($self) = @_;
-        my $values = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $values->put($self->{basicItemData}->{ID}, $self->{id});
-        $values->put($org::allbinary::business::user::commerce::inventory::item::option::XmlOptionItemData::XML_FILE_STATUS, $self->{xmlFileStatus});
-        $values->put($org::allbinary::business::user::commerce::inventory::item::option::XmlOptionItemData::OPTION_XML_FILE, $self->{optionXmlFile});
-        my $calendar = 'java::util::Calendar'->getInstance();
-        my $time = ("" . $calendar->getTimeInMillis()->toString());
-        $values->put('org::allbinary::business::entry::EntryData'->getInstance()->{LASTMODIFIED}, $time);
-        return $values;
-}
-
-
-sub insert {
-    my ($self) = @_;
+    method getHashMap {} {
+        set values [[::StdUtil::getInstance] createHashMap]
+        $values put [[my jget basicItemData] jget ID] [my jget id]
+        $values put [::XmlOptionItemData::staticGet_XML_FILE_STATUS] [my jget xmlFileStatus]
+        $values put [::XmlOptionItemData::staticGet_OPTION_XML_FILE] [my jget optionXmlFile]
+        set calendar [::Calendar::getInstance]
+        set time [jstringfrom [jstr [$calendar getTimeInMillis]]]
+        $values put [[::EntryData::getInstance] jget LASTMODIFIED] $time
+        return $values
+    }
+    
+    method insert {args} {
+        if {[llength $args] == 0} {
+        my variable logUtil id
         try {
-            my $calendar = 'java::util::Calendar'->getInstance();
-            my $time = ("" . $calendar->getTimeInMillis()->toString());
-            my $values = 'org::allbinary::util::BasicArrayListD'->new();
-            $values->add($self->{id});
-            $values->add($self->{xmlFileStatus});
-            $values->add($self->{optionXmlFile});
-            $values->add($time);
-            $values->add($time);
-            'org::allbinary::data::tables::user::commerce::inventory::item::options::XmlOptionItemsEntityFactory'->getInstance()->getXmlOptionItemsEntityInstance()->insert($values);
-            my $success = "Successfully inserted " . $self->{id} . " into items table";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "insert()");
+            set calendar [::Calendar::getInstance]
+            set time [jstringfrom [jstr [$calendar getTimeInMillis]]]
+            set values [::BasicArrayListD new]
+            $values add $id
+            $values add [my jget xmlFileStatus]
+            $values add [my jget optionXmlFile]
+            $values add $time
+            $values add $time
+            [[::XmlOptionItemsEntityFactory::getInstance] getXmlOptionItemsEntityInstance] insert $values
+            set success [string cat [string cat "Successfully inserted " $id] " into items table"]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "insert()"
             }
-            return $success;
-        } catch ($e) {
-            my $error = "Failed to insert " . $self->{id} . " into items table";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "inserts()", $e);
+            return $success
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error [string cat [string cat "Failed to insert " $id] " into items table"]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "inserts()" $e
             }
-            return $error;
+            return $error
         }
-}
-
-
-sub delete {
-    my ($self) = @_;
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    method delete {args} {
+        if {[llength $args] == 0} {
+        my variable logUtil
         try {
-            'org::allbinary::data::tables::user::commerce::inventory::item::options::XmlOptionItemsEntityFactory'->getInstance()->getXmlOptionItemsEntityInstance()->delete($self->{id});
-            my $success = "Successfully deleted";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "delete()");
+            [[::XmlOptionItemsEntityFactory::getInstance] getXmlOptionItemsEntityInstance] delete [my jget id]
+            set success "Successfully deleted"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "delete()"
             }
-            return $success;
-        } catch ($e) {
-            my $error = "Failed to delete";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "delete()", $e);
+            return $success
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to delete"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "delete()" $e
             }
-            return $error;
+            return $error
         }
-}
-
-
-sub update {
-    my ($self) = @_;
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    method update {args} {
+        if {[llength $args] == 0} {
+        my variable logUtil id
         try {
-            my $success = "Update Successful";
-            my $values = $self->getHashMap();
-            'org::allbinary::data::tables::user::commerce::inventory::item::options::XmlOptionItemsEntityFactory'->getInstance()->getXmlOptionItemsEntityInstance()->update($values);
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($self->{id})->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE})->append($success)->toString(), $self, "update()");
+            set success "Update Successful"
+            set values [my getHashMap]
+            [[::XmlOptionItemsEntityFactory::getInstance] getXmlOptionItemsEntityInstance] update $values
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF [jstr [[[[::StringMaker new] append $id] append [[::CommonSeps::getInstance] jget SPACE]] append $success]] [self] "update()"
             }
-            return $success;
-        } catch ($e) {
-            my $error = "Failed to update: " . $self->{id};
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "update()", $e);
+            return $success
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error [string cat "Failed to update: " $id]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "update()" $e
             }
-            return $error;
+            return $error
         }
+            return
+        }
+        return [next {*}$args]
+    }
+}
+jregisterclass {admin.taghelpers.XmlOptionItemsRequestHelper} ::XmlOptionItemsRequestHelper
+
+namespace eval ::XmlOptionItemsRequestHelper {
 }
 
-use java::lang::Object ();
-use java::util::Calendar ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-# use javax::servlet::http::HttpServletRequest ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::business::entry::EntryData ();
-use org::allbinary::business::user::commerce::inventory::item::BasicItemData ();
-use org::allbinary::business::user::commerce::inventory::item::option::XmlOptionItemData ();
-use org::allbinary::data::tables::user::commerce::inventory::item::options::XmlOptionItemsEntityFactory ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonSeps ();
-use admin::taghelpers::ModifyTable ();
-
-1;
 

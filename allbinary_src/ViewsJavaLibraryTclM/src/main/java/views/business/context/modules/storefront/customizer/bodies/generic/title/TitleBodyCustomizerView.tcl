@@ -11,81 +11,85 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.business.context.modules.storefront.customizer.bodies.generic.title
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::HttpStoreComponentView}
 
-package views::business::context::modules::storefront::customizer::bodies::generic::title::TitleBodyCustomizerView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'views::business::context::modules::storefront::HttpStoreComponentView','org::allbinary::data::tree::dom::DomNodeInterface';
-
-our $NAME = "None";
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{titleBody} = undef;
+if {[info object isa class ::TitleBodyCustomizerView]} {
+    oo::define ::TitleBodyCustomizerView superclass ::HttpStoreComponentView
+} else {
+oo::class create ::TitleBodyCustomizerView {
+    superclass ::HttpStoreComponentView
+}
 }
 
+oo::define ::TitleBodyCustomizerView {
+    method initDefaults_TitleBodyCustomizerView {} {
+        my variable logUtil titleBody
+        set logUtil {}
+        set titleBody {}
+    }
+    method initFields_TitleBodyCustomizerView {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        return
+    }
+    
+    constructor {transformInfoInterface} {
+        my initDefaults_TitleBodyCustomizerView
+        next $transformInfoInterface
+        my initFields_TitleBodyCustomizerView
+    }
+    
 
-sub new {
-    my ($class, $transformInfoInterface) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface);
-    _init_fields($self);
-        # super(...) made $self above
-    return $self;
-}
+    method addDomNodeInterfaces {} {
+        my addDomNodeInterface [my jget titleBody]
+        my addDomNodeInterface [self]
+    }
+    
 
-
-# throws Exception
-sub addDomNodeInterfaces {
-    my ($self) = @_;
-        $self->addDomNodeInterface($self->{titleBody});
-        $self->addDomNodeInterface($self);
-}
-
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-        my $pageName = 'org::allbinary::logic::visual::transform::template::util::TransformTemplateCustomizerUtil'->getInstance()->getPageNameHack($self->getTransformInfoInterface()->getName(), $self->getWeblisketSession()->getStoreName());
-        if ('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($pageName)) {
-            $pageName = $views::business::context::modules::storefront::customizer::bodies::generic::title::TitleBodyCustomizerView::NAME;
+    method toXmlNode {document} {
+        set pageName [[::TransformTemplateCustomizerUtil::getInstance] getPageNameHack [[my getTransformInfoInterface] getName] [[my getWeblisketSession] getStoreName]]
+        if {[[::StringValidationUtil::getInstance] isEmpty $pageName]} {
+            set pageName [::TitleBodyCustomizerView::staticGet_NAME]
         }
-        return 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, 'org::allbinary::business::page::PageData'->getInstance()->{NAME}, $pageName);
-}
+        return [::ModDomHelper::createNameValueNodes $document [[::PageData::getInstance] jget NAME] $pageName]
+    }
+    
 
-
-# throws Exception
-sub view {
-    my ($self) = @_;
+    method view {} {
         try {
-            my $success = 'org::allbinary::data::tree::dom::document::XmlDocumentHelper'->toString($self->getDoc());
-            my $result = 'org::allbinary::logic::visual::transform::StoreTransformer'->new($self->{abeClientInformation}, $self->getTransformInfoInterface())->translate($success);
-            return 'org::apache::commons::lang3::StringEscapeUtils'->unescapeHtml3($result);
-        } catch ($e) {
-            if ($views::business::context::modules::storefront::customizer::bodies::generic::title::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::modules::storefront::customizer::bodies::generic::title::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "view()", $e);
+            set success [::XmlDocumentHelper::toString1 [my getDoc]]
+            set result [[::StoreTransformer new [my jget abeClientInformation] [my getTransformInfoInterface]] translate $success]
+            return [::StringEscapeUtils::unescapeHtml3 $result]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "view()" $e
             }
-            die $e;
+            ::error $e
         }
+    }
+}
+jregisterclass {views.business.context.modules.storefront.customizer.bodies.generic.title.TitleBodyCustomizerView} ::TitleBodyCustomizerView {::DomNodeInterface}
+
+namespace eval ::TitleBodyCustomizerView {
+    variable NAMEValue {}
+    variable NAMESet 0
+    proc staticGet_NAME {} {
+        variable NAMEValue
+        variable NAMESet
+        if {!$NAMESet} {
+            set NAMESet 1
+            set NAMEValue "None"
+        }
+        return $NAMEValue
+    }
+    proc staticSet_NAME {value} {
+        variable NAMEValue
+        variable NAMESet
+        set NAMESet 1
+        set NAMEValue $value
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::business::page::PageData ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::data::tree::dom::document::XmlDocumentHelper ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::logic::visual::transform::StoreTransformer ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::allbinary::logic::visual::transform::template::customizer::bodies::title::TitleBodyValidation ();
-use org::allbinary::logic::visual::transform::template::util::TransformTemplateCustomizerUtil ();
-use org::apache::commons::lang3::StringEscapeUtils ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use views::business::context::modules::storefront::HttpStoreComponentView ();
-
-1;
 

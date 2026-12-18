@@ -24,8 +24,9 @@ oo::class create ::AdjustedImageArrayAnimation {
 
 oo::define ::AdjustedImageArrayAnimation {
     method initDefaults_AdjustedImageArrayAnimation {} {
-        my jset dx 0
-        my jset dy 0
+        my variable dx dy
+        set dx 0
+        set dy 0
     }
     method initFields_AdjustedImageArrayAnimation {} {
         
@@ -36,7 +37,6 @@ oo::define ::AdjustedImageArrayAnimation {
     constructor {imageArray dx dy animationBehavior} {
         my initDefaults_AdjustedImageArrayAnimation
         next $imageArray $animationBehavior
-        my initFields_AdjustedImageArrayAnimation
         my init $dx $dy
     }
     

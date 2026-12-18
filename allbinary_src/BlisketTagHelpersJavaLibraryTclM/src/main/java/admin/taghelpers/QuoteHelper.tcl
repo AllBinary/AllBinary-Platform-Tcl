@@ -11,220 +11,205 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.taghelpers
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicTable}
 
-package admin::taghelpers::QuoteHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'admin::taghelpers::BasicTable';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{abeClientInformation} = 'org::allbinary::logic::system::security::licensing::ServiceClientInformationInterfaceFactory'->getInstance();
-    $self->{weblisketSession} = undef;
-    $self->{storeFrontInterface} = undef;
-    $self->{portion} = undef;
+if {[info object isa class ::QuoteHelper]} {
+    oo::define ::QuoteHelper superclass ::BasicTable
+} else {
+oo::class create ::QuoteHelper {
+    superclass ::BasicTable
+}
 }
 
-
-sub new {
-    my ($class, $hashMap, $pageContext) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        my $storeName = $hashMap->get('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME});
-        if (defined($storeName)) {
-            $self->{storeFrontInterface} = 'org::allbinary::business::context::modules::storefront::StoreFrontFactory'->getInstance($storeName);
+oo::define ::QuoteHelper {
+    method initDefaults_QuoteHelper {} {
+        my variable logUtil abeClientInformation weblisketSession storeFrontInterface portion
+        set logUtil {}
+        set abeClientInformation {}
+        set weblisketSession {}
+        set storeFrontInterface {}
+        set portion {}
+    }
+    method initFields_QuoteHelper {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset abeClientInformation [::ServiceClientInformationInterfaceFactory::getInstance]
+        
+        
+        
+        return
+    }
+    
+    constructor {hashMap pageContext} {
+        my initDefaults_QuoteHelper
+        next
+        my initFields_QuoteHelper
+        set storeName [$hashMap get [[::StoreFrontData::getInstance] jget NAME]]
+        if {[expr {$storeName ne {}}]} {
+            my jset storeFrontInterface [::StoreFrontFactory::getInstance $storeName]
         } else {
-            $self->{storeFrontInterface} = 'org::allbinary::business::context::modules::storefront::StoreFront'->new();
+            my jset storeFrontInterface [::StoreFront new]
         }
-        $self->{weblisketSession} = 'org::allbinary::logic::communication::http::request::session::WeblisketSession'->new($hashMap, $pageContext);
-        $self->{portion} = 'org::allbinary::business::installer::Portion'->new($hashMap);
-    return $self;
-}
+        my jset weblisketSession [::WeblisketSession new $hashMap $pageContext]
+        my jset portion [::Portion new $hashMap]
+    }
+    
 
+    method emailUser {quoteRequest} {
+        set user [[::UserEntityFactory::getInstance] getUser [$quoteRequest getUserName]]
+        set userEmailSubject "Quote Request Receipt"
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append "This is just a verification email. "
+        $stringBuffer append "We usually respond to quote request within 24 hours."
+        $stringBuffer append "\n\nThank You For Your Business."
+        set userEmailTextBody [jstr $stringBuffer]
+        set basicEmailInfo [::StoreEmailInfo new [my jget storeFrontInterface] $userEmailSubject $userEmailTextBody]
+        set emailInfo [::EmailInfo new $basicEmailInfo]
+        set userEmailEventHandler [[::UserEmailEventHandlerSingletons::getInstance] getInstance [my jget abeClientInformation] [::UserEmailEventNameData::staticGet_QUOTEREQUEST] $user]
+        $userEmailEventHandler receiveEmailInfo [::UserEmailEventNameData::staticGet_QUOTEREQUEST] $emailInfo
+    }
+    
 
-# throws Exception
-sub emailUser {
-    my ($self, $quoteRequest) = @_;
-        my $user = 'org::allbinary::data::tables::user::UserEntityFactory'->getInstance()->getUser($quoteRequest->getUserName());
-        my $userEmailSubject = "Quote Request Receipt";
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append("This is just a verification email. ");
-        $stringBuffer->append("We usually respond to quote request within 24 hours.");
-        $stringBuffer->append("\n\nThank You For Your Business.");
-        my $userEmailTextBody = $stringBuffer->toString();
-        my $basicEmailInfo = 'org::allbinary::logic::communication::smtp::info::StoreEmailInfo'->new($self->{storeFrontInterface}, $userEmailSubject, $userEmailTextBody);
-        my $emailInfo = 'org::allbinary::logic::communication::smtp::info::EmailInfo'->new($basicEmailInfo);
-        my $userEmailEventHandler = 'org::allbinary::logic::communication::smtp::event::handler::factory::UserEmailEventHandlerSingletons'->getInstance()->getInstance($self->{abeClientInformation}, $org::allbinary::logic::communication::smtp::event::UserEmailEventNameData::QUOTEREQUEST, $user);
-        $userEmailEventHandler->receiveEmailInfo($org::allbinary::logic::communication::smtp::event::UserEmailEventNameData::QUOTEREQUEST, $emailInfo);
-}
+    method emailAdmins {quoteRequest} {
+        my variable abeClientInformation storeFrontInterface
+        set adminEmailSubject "Quote Request"
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append "\nUserName: "
+        $stringBuffer append [$quoteRequest getUserName]
+        $stringBuffer append "\nProject Info: \n"
+        $stringBuffer append [$quoteRequest getProjectInfo]
+        $stringBuffer append "\nUser Comments: \n"
+        $stringBuffer append [$quoteRequest getUserComments]
+        $stringBuffer append "\nBudget: \n"
+        $stringBuffer append [$quoteRequest getBudget]
+        $stringBuffer append "\nTime Frame: \n"
+        $stringBuffer append [$quoteRequest getTimeFrame]
+        $stringBuffer append "\nComments: \n"
+        $stringBuffer append [$quoteRequest getComments]
+        set adminEmailTextBody [jstr $stringBuffer]
+        set basicEmailInfo [::StoreEmailInfo new $storeFrontInterface $adminEmailSubject $adminEmailTextBody]
+        set emailInfo [::EmailInfo new $basicEmailInfo]
+        set storeAdminUserEmailEventHandler [[::AdminUserEmailEventHandlerSingletons::getInstance] getInstance $abeClientInformation [::UserEmailEventNameData::staticGet_QUOTEREQUEST]]
+        set adminUserEmailEventHandler [[::StoreAdminUserEmailEventHandlerSingletons::getInstance] getInstance [::UserEmailEventNameData::staticGet_QUOTEREQUEST] $abeClientInformation $storeFrontInterface]
+        $storeAdminUserEmailEventHandler receiveEmailInfo [::UserEmailEventNameData::staticGet_QUOTEREQUEST] $emailInfo
+        $adminUserEmailEventHandler receiveEmailInfo [::UserEmailEventNameData::staticGet_QUOTEREQUEST] $emailInfo
+    }
+    
 
-
-# throws Exception
-sub emailAdmins {
-    my ($self, $quoteRequest) = @_;
-        my $adminEmailSubject = "Quote Request";
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append("\nUserName: ");
-        $stringBuffer->append($quoteRequest->getUserName());
-        $stringBuffer->append("\nProject Info: \n");
-        $stringBuffer->append($quoteRequest->getProjectInfo());
-        $stringBuffer->append("\nUser Comments: \n");
-        $stringBuffer->append($quoteRequest->getUserComments());
-        $stringBuffer->append("\nBudget: \n");
-        $stringBuffer->append($quoteRequest->getBudget());
-        $stringBuffer->append("\nTime Frame: \n");
-        $stringBuffer->append($quoteRequest->getTimeFrame());
-        $stringBuffer->append("\nComments: \n");
-        $stringBuffer->append($quoteRequest->getComments());
-        my $adminEmailTextBody = $stringBuffer->toString();
-        my $basicEmailInfo = 'org::allbinary::logic::communication::smtp::info::StoreEmailInfo'->new($self->{storeFrontInterface}, $adminEmailSubject, $adminEmailTextBody);
-        my $emailInfo = 'org::allbinary::logic::communication::smtp::info::EmailInfo'->new($basicEmailInfo);
-        my $storeAdminUserEmailEventHandler = 'org::allbinary::logic::communication::smtp::event::handler::factory::AdminUserEmailEventHandlerSingletons'->getInstance()->getInstance($self->{abeClientInformation}, $org::allbinary::logic::communication::smtp::event::UserEmailEventNameData::QUOTEREQUEST);
-        my $adminUserEmailEventHandler = 'org::allbinary::logic::communication::smtp::event::handler::factory::StoreAdminUserEmailEventHandlerSingletons'->getInstance()->getInstance($org::allbinary::logic::communication::smtp::event::UserEmailEventNameData::QUOTEREQUEST, $self->{abeClientInformation}, $self->{storeFrontInterface});
-        $storeAdminUserEmailEventHandler->receiveEmailInfo($org::allbinary::logic::communication::smtp::event::UserEmailEventNameData::QUOTEREQUEST, $emailInfo);
-        $adminUserEmailEventHandler->receiveEmailInfo($org::allbinary::logic::communication::smtp::event::UserEmailEventNameData::QUOTEREQUEST, $emailInfo);
-}
-
-
-# throws Exception
-sub email {
-    my ($self) = @_;
+    method email {} {
         try {
-            my $quoteRequestEntity = 'org::allbinary::data::tables::user::quoterequest::QuoteRequestEntityFactory'->getInstance()->getQuoteRequestEntityInstance();
-            my $userName = $self->{weblisketSession}->getUserName();
-            my $vector = $quoteRequestEntity->getIds($userName);
-            my $id = 0;
-            my $size = $vector->size();
-            for (my $index = 0; $index < $size; $index++) {
-                my $nextId = int(($vector->get($index)));
-                if ($id < $nextId) {
-                    $id = $nextId;
+            set quoteRequestEntity [[::QuoteRequestEntityFactory::getInstance] getQuoteRequestEntityInstance]
+            set userName [[my jget weblisketSession] getUserName]
+            set vector [$quoteRequestEntity getIds $userName]
+            set id 0
+            set size [$vector size]
+            for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                set nextId [junbox [$vector get $index] intValue]
+                if {[expr {$id < $nextId}]} {
+                    set id $nextId
                 }
             }
-            my $quoteRequest = $quoteRequestEntity->get($userName, $id);
-            if (defined($quoteRequest)) {
-                $self->emailUser($quoteRequest);
-                $self->emailAdmins($quoteRequest);
-                return "Thank You For Your Business.<p/>";
+            set quoteRequest [$quoteRequestEntity get $userName $id]
+            if {[expr {$quoteRequest ne {}}]} {
+                my emailUser $quoteRequest
+                my emailAdmins $quoteRequest
+                return "Thank You For Your Business.<p/>"
             } else {
-                die ("No Quote Request");
+                ::error [jexception Exception "No Quote Request"]
             }
-        } catch ($e) {
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{EMAILLOGGINGERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, "email", $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget EMAILLOGGINGERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget FAILURE] [self] "email" $e
             }
-            return "Thank You For Your Business.<p>";
+            return "Thank You For Your Business.<p>"
         }
-}
+    }
+    
 
-
-sub drop {
-    my ($self) = @_;
+    method drop {} {
+        my variable logUtil
         try {
-            my $success = 'org::allbinary::data::tables::user::quoterequest::QuoteRequestEntityFactory'->getInstance()->getQuoteRequestEntityInstance()->dropTable();
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, $self->{commonStrings}->{DROP});
+            set success [[[::QuoteRequestEntityFactory::getInstance] getQuoteRequestEntityInstance] dropTable]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] [[my jget commonStrings] jget DROP]
             }
-            return $success;
-        } catch ($e) {
-            my $error = "Failed to drop QuoteRequest table";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{DROP}, $e);
+            return $success
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to drop QuoteRequest table"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget DROP] $e
             }
-            return $error;
+            return $error
         }
-}
-
-
-sub create {
-    my ($self) = @_;
+    }
+    
+    method create {args} {
+        if {[llength $args] == 0} {
+        my variable logUtil
         try {
-            my $success = 'org::allbinary::data::tables::user::quoterequest::QuoteRequestEntityFactory'->getInstance()->getQuoteRequestEntityInstance()->createTable();
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "create()");
+            set success [[[::QuoteRequestEntityFactory::getInstance] getQuoteRequestEntityInstance] createTable]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "create()"
             }
-            return $success;
-        } catch ($e) {
-            my $error = "Failed to create new QuoteRequest table";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "create()", $e);
+            return $success
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to create new QuoteRequest table"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "create()" $e
             }
-            return $error;
+            return $error
         }
-}
+            return
+        }
+        return [next {*}$args]
+    }
+    
 
-
-sub restore {
-    my ($self) = @_;
+    method restore {} {
+        my variable logUtil
         try {
-            my $success = "Restore Successful";
-            my $result = 'org::allbinary::logic::communication::sql::AbSqlTableUtil'->getInstance()->restoreTable('org::allbinary::data::tables::user::quoterequest::QuoteRequestEntityFactory'->getInstance()->getQuoteRequestEntityInstance(), $self->{portion});
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "restore()");
+            set success "Restore Successful"
+            set result [[::AbSqlTableUtil::getInstance] restoreTable [[::QuoteRequestEntityFactory::getInstance] getQuoteRequestEntityInstance] [my jget portion]]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "restore()"
             }
-            return $result;
-        } catch ($e) {
-            my $error = "Failed to restore backup";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "restore()", $e);
+            return $result
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to restore backup"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "restore()" $e
             }
-            return $error;
+            return $error
         }
-}
+    }
+    
 
-
-sub backup {
-    my ($self) = @_;
+    method backup {} {
+        my variable logUtil
         try {
-            my $success = "Restore Successful";
-            my $result = 'org::allbinary::logic::communication::sql::AbSqlTableUtil'->getInstance()->backupTable('org::allbinary::data::tables::user::quoterequest::QuoteRequestEntityFactory'->getInstance()->getQuoteRequestEntityInstance());
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "backup()");
+            set success "Restore Successful"
+            set result [[::AbSqlTableUtil::getInstance] backupTable [[::QuoteRequestEntityFactory::getInstance] getQuoteRequestEntityInstance]]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "backup()"
             }
-            return $result;
-        } catch ($e) {
-            my $error = "Failed to make backup";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "backup()", $e);
+            return $result
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to make backup"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "backup()" $e
             }
-            return $error;
+            return $error
         }
+    }
+}
+jregisterclass {admin.taghelpers.QuoteHelper} ::QuoteHelper
+
+namespace eval ::QuoteHelper {
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::business::context::modules::storefront::StoreFront ();
-use org::allbinary::business::context::modules::storefront::StoreFrontData ();
-use org::allbinary::business::context::modules::storefront::StoreFrontFactory ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::business::installer::Portion ();
-use org::allbinary::business::user::UserInterface ();
-use org::allbinary::business::user::quoterequest::QuoteRequest ();
-use org::allbinary::data::tables::user::UserEntityFactory ();
-use org::allbinary::data::tables::user::quoterequest::QuoteRequestEntity ();
-use org::allbinary::data::tables::user::quoterequest::QuoteRequestEntityFactory ();
-use org::allbinary::logic::communication::http::request::session::WeblisketSession ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::smtp::event::UserEmailEventNameData ();
-use org::allbinary::logic::communication::smtp::event::handler::UserEmailEventHandler ();
-use org::allbinary::logic::communication::smtp::event::handler::factory::AdminUserEmailEventHandlerSingletons ();
-use org::allbinary::logic::communication::smtp::event::handler::factory::StoreAdminUserEmailEventHandlerSingletons ();
-use org::allbinary::logic::communication::smtp::event::handler::factory::UserEmailEventHandlerSingletons ();
-use org::allbinary::logic::communication::smtp::info::BasicEmailInfo ();
-use org::allbinary::logic::communication::smtp::info::EmailInfo ();
-use org::allbinary::logic::communication::smtp::info::StoreEmailInfo ();
-use org::allbinary::logic::communication::sql::AbSqlTableUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::system::security::licensing::ServiceClientInformationInterfaceFactory ();
-use admin::taghelpers::BasicTable ();
-
-1;
 

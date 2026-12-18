@@ -30,9 +30,7 @@ oo::define ::UniformTextureOpenGLProcessor {
     }
     
     constructor {shaderComposite handleIndex} {
-        my initDefaults_UniformTextureOpenGLProcessor
         next
-        my initFields_UniformTextureOpenGLProcessor
     }
     
     method process {args} {

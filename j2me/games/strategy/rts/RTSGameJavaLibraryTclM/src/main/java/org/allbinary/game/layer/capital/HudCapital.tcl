@@ -24,7 +24,8 @@ oo::class create ::HudCapital {
 
 oo::define ::HudCapital {
     method initDefaults_HudCapital {} {
-        my jset capitalGraphic {}
+        my variable capitalGraphic
+        set capitalGraphic {}
     }
     method initFields_HudCapital {} {
         
@@ -34,7 +35,6 @@ oo::define ::HudCapital {
     constructor {moneyGraphic} {
         my initDefaults_HudCapital
         next
-        my initFields_HudCapital
         my jset capitalGraphic $moneyGraphic
     }
     

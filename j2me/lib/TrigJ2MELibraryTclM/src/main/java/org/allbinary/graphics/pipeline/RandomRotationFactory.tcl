@@ -23,8 +23,9 @@ oo::class create ::RandomRotationFactory {
 
 oo::define ::RandomRotationFactory {
     method initDefaults_RandomRotationFactory {} {
-        my jset myRandomFactory {}
-        my jset angleFactory {}
+        my variable myRandomFactory angleFactory
+        set myRandomFactory {}
+        set angleFactory {}
     }
     method initFields_RandomRotationFactory {} {
         my jset myRandomFactory [::MyRandomFactory::getInstance]

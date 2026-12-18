@@ -11,40 +11,57 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.animation.image
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ModifierBaseProcessor}
 
-package org::allbinary::animation::image::ChangeColorProcessor;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::animation::image::ModifierBaseProcessor';
-
-tie our $instanceC, 'java::lang::LazyStatic', sub { 'org::allbinary::animation::image::ChangeColorProcessor'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    return $self;
+if {[info object isa class ::ChangeColorProcessor]} {
+    oo::define ::ChangeColorProcessor superclass ::ModifierBaseProcessor
+} else {
+oo::class create ::ChangeColorProcessor {
+    superclass ::ModifierBaseProcessor
+}
 }
 
+oo::define ::ChangeColorProcessor {
+    method initDefaults_ChangeColorProcessor {} {
+    }
+    method initFields_ChangeColorProcessor {} {
+        return
+    }
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::animation::image::ChangeColorProcessor::instanceC;
+    constructor {} {
+        next
+    }
+    
+    
+
+    method updateColor {imageModifierUtil originalImage imageToShow index basicColor} {
+        $imageModifierUtil changeColor $originalImage $imageToShow $index $basicColor
+    }
+}
+jregisterclass {org.allbinary.animation.image.ChangeColorProcessor} ::ChangeColorProcessor
+
+namespace eval ::ChangeColorProcessor {
+    variable instanceCValue {}
+    variable instanceCSet 0
+    proc staticGet_instanceC {} {
+        variable instanceCValue
+        variable instanceCSet
+        if {!$instanceCSet} {
+            set instanceCSet 1
+            set instanceCValue [::ChangeColorProcessor new]
+        }
+        return $instanceCValue
+    }
+    proc staticSet_instanceC {value} {
+        variable instanceCValue
+        variable instanceCSet
+        set instanceCSet 1
+        set instanceCValue $value
+    }
+    proc getInstance {} {
+        return [::ChangeColorProcessor::staticGet_instanceC]
+    }
 }
 
-
-sub updateColor {
-    my ($self, $imageModifierUtil, $originalImage, $imageToShow, $index, $basicColor) = @_;
-        $imageModifierUtil->changeColor($originalImage, $imageToShow, $index, $basicColor);
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::media::image::ImageModifierUtil ();
-use org::allbinary::animation::image::ModifierBaseProcessor ();
-
-1;
 

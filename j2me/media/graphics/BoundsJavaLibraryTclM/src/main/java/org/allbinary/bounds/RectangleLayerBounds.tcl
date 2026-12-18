@@ -30,9 +30,7 @@ oo::define ::RectangleLayerBounds {
     }
     
     constructor {rectangle} {
-        my initDefaults_RectangleLayerBounds
         next $rectangle
-        my initFields_RectangleLayerBounds
     }
     
 

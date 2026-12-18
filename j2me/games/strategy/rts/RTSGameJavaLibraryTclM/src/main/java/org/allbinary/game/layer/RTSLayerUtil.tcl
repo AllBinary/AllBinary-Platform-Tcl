@@ -23,9 +23,10 @@ oo::class create ::RTSLayerUtil {
 
 oo::define ::RTSLayerUtil {
     method initDefaults_RTSLayerUtil {} {
-        my jset logUtil {}
-        my jset groupCommonFactory {}
-        my jset MAX_RELOAD_TIME 0
+        my variable logUtil groupCommonFactory MAX_RELOAD_TIME
+        set logUtil {}
+        set groupCommonFactory {}
+        set MAX_RELOAD_TIME 0
     }
     method initFields_RTSLayerUtil {} {
         my jset logUtil [::LogUtil::getInstance]

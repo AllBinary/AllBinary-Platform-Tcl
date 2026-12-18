@@ -24,7 +24,8 @@ oo::class create ::OverlayPaintable {
 
 oo::define ::OverlayPaintable {
     method initDefaults_OverlayPaintable {} {
-        my jset logUtil {}
+        my variable logUtil
+        set logUtil {}
     }
     method initFields_OverlayPaintable {} {
         my jset logUtil [::LogUtil::getInstance]

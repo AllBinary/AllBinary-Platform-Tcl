@@ -24,11 +24,12 @@ oo::class create ::WeaponProperties {
 
 oo::define ::WeaponProperties {
     method initDefaults_WeaponProperties {} {
-        my jset reloadTime 0
-        my jset targetingTime 0
-        my jset speed {}
-        my jset MAX 0
-        my jset ZERO 0
+        my variable reloadTime targetingTime speed MAX ZERO
+        set reloadTime 0
+        set targetingTime 0
+        set speed {}
+        set MAX 0
+        set ZERO 0
     }
     method initFields_WeaponProperties {} {
         

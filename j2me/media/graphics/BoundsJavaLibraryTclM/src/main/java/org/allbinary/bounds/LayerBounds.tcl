@@ -23,8 +23,9 @@ oo::class create ::LayerBounds {
 
 oo::define ::LayerBounds {
     method initDefaults_LayerBounds {} {
-        my jset logUtil {}
-        my jset rectangle {}
+        my variable logUtil rectangle
+        set logUtil {}
+        set rectangle {}
     }
     method initFields_LayerBounds {} {
         my jset logUtil [::LogUtil::getInstance]

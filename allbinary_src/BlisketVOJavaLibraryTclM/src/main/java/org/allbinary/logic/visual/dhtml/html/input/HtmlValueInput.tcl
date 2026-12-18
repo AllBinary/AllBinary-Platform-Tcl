@@ -11,36 +11,41 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.dhtml.html.input
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::HtmlInput}
 
-package org::allbinary::logic::visual::dhtml::html::input::HtmlValueInput;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::visual::dhtml::html::input::HtmlInput';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{value} = undef;
-    $self->{VALUE} = "VALUE";
+if {[info object isa class ::HtmlValueInput]} {
+    oo::define ::HtmlValueInput superclass ::HtmlInput
+} else {
+oo::class create ::HtmlValueInput {
+    superclass ::HtmlInput
+}
 }
 
+oo::define ::HtmlValueInput {
+    method initDefaults_HtmlValueInput {} {
+        my variable value VALUE
+        set value {}
+        set VALUE {}
+    }
+    method initFields_HtmlValueInput {} {
+        
+        my jset VALUE "VALUE"
+        return
+    }
+    
+    constructor {before type name value after} {
+        my initDefaults_HtmlValueInput
+        next $before $type $name $after
+        my initFields_HtmlValueInput
+        set stringUtil [::StringUtil::getInstance]
+        my jset value [$stringUtil jget EMPTY_STRING]
+        my addAttribute [my jget VALUE] $value
+    }
+}
+jregisterclass {org.allbinary.logic.visual.dhtml.html.input.HtmlValueInput} ::HtmlValueInput
 
-sub new {
-    my ($class, $before, $type, $name, $value, $after) = @_;
-    my $self = $class->SUPER::new($before, $type, $name, $after);
-    _init_fields($self);
-        # super(...) made $self above
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
-        $self->{value} = $stringUtil->{EMPTY_STRING};
-        $self->addAttribute($self->{VALUE}, $value);
-    return $self;
+namespace eval ::HtmlValueInput {
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::visual::dhtml::html::input::HtmlInput ();
-
-1;
 

@@ -23,7 +23,8 @@ oo::class create ::TestInputExample {
 
 oo::define ::TestInputExample {
     method initDefaults_TestInputExample {} {
-        my jset testValue 0
+        my variable testValue
+        set testValue 0
     }
     method initFields_TestInputExample {} {
         
@@ -33,7 +34,6 @@ oo::define ::TestInputExample {
     constructor {} {
         my initDefaults_TestInputExample
         next
-        my initFields_TestInputExample
     }
     
 

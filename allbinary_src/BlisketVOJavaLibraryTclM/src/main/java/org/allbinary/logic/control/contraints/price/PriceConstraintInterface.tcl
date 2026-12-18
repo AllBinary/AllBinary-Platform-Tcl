@@ -11,17 +11,26 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.control.contraints.price
 
-# Java interface
-package org::allbinary::logic::control::contraints::price::PriceConstraintInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::control::contraints::MinMaxDoubleConstraintInterface';
+if {[info object isa class ::PriceConstraintInterface]} {
+    oo::define ::PriceConstraintInterface superclass ::JObject
+} else {
+oo::class create ::PriceConstraintInterface {
+    superclass ::JObject
+}
+}
 
+oo::define ::PriceConstraintInterface {
+    method initDefaults_PriceConstraintInterface {} {
+    }
+    method initFields_PriceConstraintInterface {} {
+        return
+    }
+}
+jregisterclass {org.allbinary.logic.control.contraints.price.PriceConstraintInterface} ::PriceConstraintInterface {::MinMaxDoubleConstraintInterface}
 
-use org::allbinary::logic::control::contraints::MinMaxDoubleConstraintInterface ();
+namespace eval ::PriceConstraintInterface {
+}
 
-1;
 

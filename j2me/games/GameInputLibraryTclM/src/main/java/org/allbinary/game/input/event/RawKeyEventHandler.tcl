@@ -23,8 +23,9 @@ oo::class create ::RawKeyEventHandler {
 
 oo::define ::RawKeyEventHandler {
     method initDefaults_RawKeyEventHandler {} {
-        my jset logUtil {}
-        my jset eventListenerInterfaceList {}
+        my variable logUtil eventListenerInterfaceList
+        set logUtil {}
+        set eventListenerInterfaceList {}
     }
     method initFields_RawKeyEventHandler {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -57,15 +58,17 @@ oo::define ::RawKeyEventHandler {
     
 
     method addListenerSingleThreaded {eventListenerInterface} {
-        if {[expr {![[my jget eventListenerInterfaceList] contains $eventListenerInterface]}]} {
-            [my jget eventListenerInterfaceList] add $eventListenerInterface
+        my variable eventListenerInterfaceList
+        if {[expr {![$eventListenerInterfaceList contains $eventListenerInterface]}]} {
+            $eventListenerInterfaceList add $eventListenerInterface
         }
     }
     
 
     method addListener {eventListenerInterface} {
-        if {[expr {![[my jget eventListenerInterfaceList] contains $eventListenerInterface]}]} {
-            [my jget eventListenerInterfaceList] add $eventListenerInterface
+        my variable eventListenerInterfaceList
+        if {[expr {![$eventListenerInterfaceList contains $eventListenerInterface]}]} {
+            $eventListenerInterfaceList add $eventListenerInterface
         }
     }
     
@@ -81,11 +84,12 @@ oo::define ::RawKeyEventHandler {
     
 
     method fireEvent {keyCode deviceId repeated} {
+        my variable eventListenerInterfaceList
         set eventListenerInterface {}
         set index 0
-        while {[expr {$index < [[my jget eventListenerInterfaceList] size]}]} {
+        while {[expr {$index < [$eventListenerInterfaceList size]}]} {
             try {
-                set eventListenerInterface [[my jget eventListenerInterfaceList] get $index]
+                set eventListenerInterface [$eventListenerInterfaceList get $index]
                 my process $keyCode $deviceId $repeated $eventListenerInterface
             } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
@@ -108,14 +112,15 @@ oo::define ::RawKeyEventHandler {
     
 
     method toString {} {
+        my variable eventListenerInterfaceList
         set stringBuffer [::StringMaker new]
         $stringBuffer append [::RawKeyEventHandler::staticGet_TOTAL_LISTENERS]
-        $stringBuffer appendint [[my jget eventListenerInterfaceList] size]
+        $stringBuffer appendint [$eventListenerInterfaceList size]
         set eventListenerInterface {}
         set index 0
-        while {[expr {$index < [[my jget eventListenerInterfaceList] size]}]} {
+        while {[expr {$index < [$eventListenerInterfaceList size]}]} {
             try {
-                set eventListenerInterface [[my jget eventListenerInterfaceList] get $index]
+                set eventListenerInterface [$eventListenerInterfaceList get $index]
                 $stringBuffer append [::RawKeyEventHandler::staticGet_LISTENER_LABEL]
                 $stringBuffer append [jstr $eventListenerInterface]
             } on error {e jcatchOptions} {

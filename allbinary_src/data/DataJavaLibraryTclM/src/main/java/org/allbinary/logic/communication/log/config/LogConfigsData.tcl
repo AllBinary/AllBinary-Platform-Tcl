@@ -11,36 +11,56 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.log.config
 
-package org::allbinary::logic::communication::log::config::LogConfigsData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::communication::log::config::LogConfigsData'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{NAME} = "LOG_CONFIGS_NAME";
+if {[info object isa class ::LogConfigsData]} {
+    oo::define ::LogConfigsData superclass ::JObject
+} else {
+oo::class create ::LogConfigsData {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+oo::define ::LogConfigsData {
+    method initDefaults_LogConfigsData {} {
+        my variable NAME
+        set NAME {}
+    }
+    method initFields_LogConfigsData {} {
+        my jset NAME "LOG_CONFIGS_NAME"
+        return
+    }
+
+    constructor {} {
+        my initDefaults_LogConfigsData
+        next
+        my initFields_LogConfigsData
+    }
+    
+}
+jregisterclass {org.allbinary.logic.communication.log.config.LogConfigsData} ::LogConfigsData
+
+namespace eval ::LogConfigsData {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::LogConfigsData new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::LogConfigsData::staticGet_instance]
+    }
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::communication::log::config::LogConfigsData::instance;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-
-1;
 

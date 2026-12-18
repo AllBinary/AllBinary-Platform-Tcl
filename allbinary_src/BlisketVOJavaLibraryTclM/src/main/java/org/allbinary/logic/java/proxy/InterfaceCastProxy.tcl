@@ -11,50 +11,50 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.java.proxy
 
-package org::allbinary::logic::java::proxy::InterfaceCastProxy;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{anyType} = undef;
+if {[info object isa class ::InterfaceCastProxy]} {
+    oo::define ::InterfaceCastProxy superclass ::JObject
+} else {
+oo::class create ::InterfaceCastProxy {
+    superclass ::JObject
+}
 }
 
+oo::define ::InterfaceCastProxy {
+    method initDefaults_InterfaceCastProxy {} {
+        my variable anyType
+        set anyType {}
+    }
+    method initFields_InterfaceCastProxy {} {
+        
+        return
+    }
+    
+    constructor {anyType} {
+        my initDefaults_InterfaceCastProxy
+        next
+        my jset anyType $anyType
+    }
+    
+    
 
-sub new {
-    my ($class, $anyType) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{anyType} = $anyType;
-    return $self;
-}
-
-
-sub newInstance {
-    my ($class, $anyType) = @_;
-        return 'java::lang::reflect::Proxy'->newProxyInstance(ref($anyType)->getClassLoader(), ref($anyType)->getInterfaces(), 'org::allbinary::logic::java::proxy::InterfaceCastProxy'->new($anyType));
-}
-
-
-# throws Throwable
-sub invoke {
-    my ($self, $proxyObject, $proxyMethod, $proxyArgs) = @_;
-        my $methodName = $proxyMethod->getName();
-        my $realMethod = ref($self->{anyType})->getMethod($methodName, $proxyMethod->getParameterTypes());
-        if (!$realMethod->isAccessible()) {
-            $realMethod->setAccessible(1);
+    method invoke {proxyObject proxyMethod proxyArgs} {
+        my variable anyType
+        set methodName [$proxyMethod getName]
+        set realMethod [[jclassname $anyType] getMethod $methodName [$proxyMethod getParameterTypes]]
+        if {[expr {![$realMethod isAccessible]}]} {
+            $realMethod setAccessible true
         }
-        return $proxyMethod->invoke($self->{anyType}, $proxyArgs);
+        return [$proxyMethod invoke $anyType $proxyArgs]
+    }
+}
+jregisterclass {org.allbinary.logic.java.proxy.InterfaceCastProxy} ::InterfaceCastProxy {::InvocationHandler}
+
+namespace eval ::InterfaceCastProxy {
+    proc newInstance {anyType} {
+        return [::Proxy::newProxyInstance [::ClassLoader::getSystemClassLoader] [[jclassname $anyType] getInterfaces] [::InterfaceCastProxy new $anyType]]
+    }
 }
 
-use java::lang::Object ();
-# use java::lang::reflect::Method ();
-# use java::lang::reflect::Proxy ();
-
-1;
 

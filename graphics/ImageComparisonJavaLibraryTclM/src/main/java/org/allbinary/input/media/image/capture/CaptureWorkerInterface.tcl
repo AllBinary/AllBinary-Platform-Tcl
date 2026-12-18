@@ -11,18 +11,26 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.media.image.capture
 
-# Java interface
-package org::allbinary::input::media::image::capture::CaptureWorkerInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::thread::RunnableInterface','org::allbinary::logic::util::event::handler::BasicEventHandlerInterface';
+if {[info object isa class ::CaptureWorkerInterface]} {
+    oo::define ::CaptureWorkerInterface superclass ::JObject
+} else {
+oo::class create ::CaptureWorkerInterface {
+    superclass ::JObject
+}
+}
 
+oo::define ::CaptureWorkerInterface {
+    method initDefaults_CaptureWorkerInterface {} {
+    }
+    method initFields_CaptureWorkerInterface {} {
+        return
+    }
+}
+jregisterclass {org.allbinary.input.media.image.capture.CaptureWorkerInterface} ::CaptureWorkerInterface {::RunnableInterface ::BasicEventHandlerInterface}
 
-use org::allbinary::logic::util::event::handler::BasicEventHandlerInterface ();
-use org::allbinary::thread::RunnableInterface ();
+namespace eval ::CaptureWorkerInterface {
+}
 
-1;
 

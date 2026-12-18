@@ -24,7 +24,8 @@ oo::class create ::WaypointPathRunnable {
 
 oo::define ::WaypointPathRunnable {
     method initDefaults_WaypointPathRunnable {} {
-        my jset logUtil {}
+        my variable logUtil
+        set logUtil {}
     }
     method initFields_WaypointPathRunnable {} {
         my jset logUtil [::LogUtil::getInstance]

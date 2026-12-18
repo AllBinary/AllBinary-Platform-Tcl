@@ -23,8 +23,9 @@ oo::class create ::ScoreComparator {
 
 oo::define ::ScoreComparator {
     method initDefaults_ScoreComparator {} {
-        my jset logUtil {}
-        my jset isHighestBest false
+        my variable logUtil isHighestBest
+        set logUtil {}
+        set isHighestBest false
     }
     method initFields_ScoreComparator {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -46,6 +47,7 @@ oo::define ::ScoreComparator {
     
 
     method compare {recordOne recordTwo} {
+        my variable logUtil
         set byteArrayInputStreamOne [::ByteArrayInputStream new $recordOne]
         set inputStreamOne [::DataInputStream new $byteArrayInputStreamOne]
         set byteArrayInputStreamTwo [::ByteArrayInputStream new $recordTwo]
@@ -60,7 +62,7 @@ oo::define ::ScoreComparator {
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
-            [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] "compare" $e
+            $logUtil put [$commonStrings jget EXCEPTION] [self] "compare" $e
         }
         if {[my jget isHighestBest]} {
             return [my getHighTooLow $scoreOne $scoreTwo]

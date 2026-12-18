@@ -11,41 +11,64 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.info
 
-package org::allbinary::logic::visual::transform::info::TransformInfosData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::visual::transform::info::TransformInfosData'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{NAME} = "TRANSFORM_INFOS_NAME";
-    $self->{GROUP} = "TRANSFORM_INFOS_GROUP";
-    $self->{ALL} = "TRANSFORM_INFOS_ALL";
-    $self->{PREVIEW} = "TRANSFORM_INFOS_PREVIEW";
-    $self->{SMALL_PREVIEW} = "TRANSFORM_INFOS_SMALL_PREVIEW";
+if {[info object isa class ::TransformInfosData]} {
+    oo::define ::TransformInfosData superclass ::JObject
+} else {
+oo::class create ::TransformInfosData {
+    superclass ::JObject
+}
 }
 
+oo::define ::TransformInfosData {
+    method initDefaults_TransformInfosData {} {
+        my variable NAME GROUP ALL PREVIEW SMALL_PREVIEW
+        set NAME {}
+        set GROUP {}
+        set ALL {}
+        set PREVIEW {}
+        set SMALL_PREVIEW {}
+    }
+    method initFields_TransformInfosData {} {
+        my jset NAME "TRANSFORM_INFOS_NAME"
+        my jset GROUP "TRANSFORM_INFOS_GROUP"
+        my jset ALL "TRANSFORM_INFOS_ALL"
+        my jset PREVIEW "TRANSFORM_INFOS_PREVIEW"
+        my jset SMALL_PREVIEW "TRANSFORM_INFOS_SMALL_PREVIEW"
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_TransformInfosData
+        next
+        my initFields_TransformInfosData
+    }
+    
+}
+jregisterclass {org.allbinary.logic.visual.transform.info.TransformInfosData} ::TransformInfosData
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+namespace eval ::TransformInfosData {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::TransformInfosData new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::TransformInfosData::staticGet_instance]
+    }
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::visual::transform::info::TransformInfosData::instance;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-
-1;
 

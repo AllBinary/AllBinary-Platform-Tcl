@@ -30,9 +30,7 @@ oo::define ::DamageWeaponLayer {
     }
     
     constructor {name remoteInfo movement animationInterface destroyedAnimationInterface rectangle viewPosition username actorSessionId id multiPlayerType} {
-        my initDefaults_DamageWeaponLayer
         next $name $remoteInfo $multiPlayerType $movement $animationInterface $destroyedAnimationInterface $rectangle $viewPosition
-        my initFields_DamageWeaponLayer
         my setCollidableInferface [::CollidableDamageWeaponBehavior new true]
     }
 }

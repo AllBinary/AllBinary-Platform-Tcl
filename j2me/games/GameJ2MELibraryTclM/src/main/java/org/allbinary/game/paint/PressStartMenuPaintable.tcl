@@ -24,17 +24,18 @@ oo::class create ::PressStartMenuPaintable {
 
 oo::define ::PressStartMenuPaintable {
     method initDefaults_PressStartMenuPaintable {} {
-        my jset displayInfo {}
-        my jset PRESS_START {}
-        my jset KEY_START {}
-        my jset MENU_START {}
-        my jset myFontProcessor {}
-        my jset startString {}
-        my jset timeDelayHelper {}
-        my jset flash false
-        my jset anchor 0
-        my jset beginWidth 0
-        my jset line 0
+        my variable displayInfo PRESS_START KEY_START MENU_START myFontProcessor startString timeDelayHelper flash anchor beginWidth line
+        set displayInfo {}
+        set PRESS_START {}
+        set KEY_START {}
+        set MENU_START {}
+        set myFontProcessor {}
+        set startString {}
+        set timeDelayHelper {}
+        set flash false
+        set anchor 0
+        set beginWidth 0
+        set line 0
     }
     method initFields_PressStartMenuPaintable {} {
         my jset displayInfo [::DisplayInfoSingleton::getInstance]
@@ -74,6 +75,7 @@ oo::define ::PressStartMenuPaintable {
     
 
     method paint {graphics} {
+        my variable displayInfo
         if {[[my jget timeDelayHelper] isTimeTNT]} {
             if {[my isFlash]} {
                 my setFlash false
@@ -83,7 +85,7 @@ oo::define ::PressStartMenuPaintable {
         }
         if {[my isFlash]} {
             [my jget myFontProcessor] process $graphics
-            $graphics drawString [my jget startString] [jint [expr {[[my jget displayInfo] getLastHalfWidth] - [my jget beginWidth]}]] [jint [expr {[[my jget displayInfo] getLastHeight] - [my jget line]}]] [my jget anchor]
+            $graphics drawString [my jget startString] [jint [expr {[$displayInfo getLastHalfWidth] - [my jget beginWidth]}]] [jint [expr {[$displayInfo getLastHeight] - [my jget line]}]] [my jget anchor]
         }
     }
     

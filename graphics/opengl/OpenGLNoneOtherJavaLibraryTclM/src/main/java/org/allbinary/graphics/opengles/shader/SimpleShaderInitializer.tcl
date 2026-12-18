@@ -30,9 +30,7 @@ oo::define ::SimpleShaderInitializer {
     }
 
     constructor {} {
-        my initDefaults_SimpleShaderInitializer
         next
-        my initFields_SimpleShaderInitializer
     }
     
 }

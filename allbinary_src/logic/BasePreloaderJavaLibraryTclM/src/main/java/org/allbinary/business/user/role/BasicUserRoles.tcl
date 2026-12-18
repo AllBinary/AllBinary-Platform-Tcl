@@ -23,7 +23,8 @@ oo::class create ::BasicUserRoles {
 
 oo::define ::BasicUserRoles {
     method initDefaults_BasicUserRoles {} {
-        my jset roleVector {}
+        my variable roleVector
+        set roleVector {}
     }
     method initFields_BasicUserRoles {} {
         my jset roleVector [::BasicArrayListD new]

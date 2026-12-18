@@ -24,9 +24,10 @@ oo::class create ::CircleAnimation {
 
 oo::define ::CircleAnimation {
     method initDefaults_CircleAnimation {} {
-        my jset TOTAL_ANGLE 0
-        my jset width 0
-        my jset height 0
+        my variable TOTAL_ANGLE width height
+        set TOTAL_ANGLE 0
+        set width 0
+        set height 0
     }
     method initFields_CircleAnimation {} {
         my jset TOTAL_ANGLE [jint [[::AngleFactory::getInstance] jget TOTAL_ANGLE]]

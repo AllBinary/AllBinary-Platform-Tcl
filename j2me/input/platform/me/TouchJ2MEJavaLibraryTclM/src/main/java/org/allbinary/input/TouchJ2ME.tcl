@@ -24,9 +24,10 @@ oo::class create ::TouchJ2ME {
 
 oo::define ::TouchJ2ME {
     method initDefaults_TouchJ2ME {} {
-        my jset logUtil {}
-        my jset DEVICE_ID 0
-        my jset motionRecognizer {}
+        my variable logUtil DEVICE_ID motionRecognizer
+        set logUtil {}
+        set DEVICE_ID 0
+        set motionRecognizer {}
     }
     method initFields_TouchJ2ME {} {
         my jset logUtil [::LogUtil::getInstance]

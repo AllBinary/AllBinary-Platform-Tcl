@@ -12,7 +12,8 @@ oo::class create ::ABCustomImageItem {
 
 oo::define ::ABCustomImageItem {
     method initDefaults_ABCustomImageItem {} {
-        my jset yOffset 0
+        my variable yOffset
+        set yOffset 0
     }
     method initFields_ABCustomImageItem {} {
         my jset yOffset 0

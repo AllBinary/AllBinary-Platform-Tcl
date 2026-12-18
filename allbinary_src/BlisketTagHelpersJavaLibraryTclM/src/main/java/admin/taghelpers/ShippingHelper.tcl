@@ -11,80 +11,85 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.taghelpers
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TagHelper}
 
-package admin::taghelpers::ShippingHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'admin::taghelpers::TagHelper';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{weblisketSession} = undef;
-    $self->{storeFrontInterface} = undef;
-    $self->{propertiesHashMap} = undef;
-    $self->{pageContext} = undef;
-    $self->{request} = undef;
-    $self->{shippingType} = undef;
+if {[info object isa class ::ShippingHelper]} {
+    oo::define ::ShippingHelper superclass ::TagHelper
+} else {
+oo::class create ::ShippingHelper {
+    superclass ::TagHelper
+}
 }
 
-
-sub new {
-    my ($class, $hashMap, $pageContext) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{pageContext} = $pageContext;
-        $self->{request} = $pageContext->getRequest();
-        my $storeName = $hashMap->get('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME});
-        if (defined($storeName)) {
-            $self->{storeFrontInterface} = 'org::allbinary::business::context::modules::storefront::StoreFrontFactory'->getInstance($storeName);
+oo::define ::ShippingHelper {
+    method initDefaults_ShippingHelper {} {
+        my variable logUtil weblisketSession storeFrontInterface propertiesHashMap pageContext request shippingType
+        set logUtil {}
+        set weblisketSession {}
+        set storeFrontInterface {}
+        set propertiesHashMap {}
+        set pageContext {}
+        set request {}
+        set shippingType {}
+    }
+    method initFields_ShippingHelper {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {hashMap pageContext} {
+        my initDefaults_ShippingHelper
+        next
+        my initFields_ShippingHelper
+        my jset pageContext $pageContext
+        my jset request [$pageContext getRequest]
+        set storeName [$hashMap get [[::StoreFrontData::getInstance] jget NAME]]
+        if {[expr {$storeName ne {}}]} {
+            my jset storeFrontInterface [::StoreFrontFactory::getInstance $storeName]
         }
-        $self->{weblisketSession} = 'org::allbinary::logic::communication::http::request::session::WeblisketSession'->new($hashMap, $pageContext);
-        $self->getFormData();
-    return $self;
-}
+        my jset weblisketSession [::WeblisketSession new $hashMap $pageContext]
+        my getFormData
+    }
+    
+    method getFormData {args} {
+        if {[llength $args] == 0} {
+        my jset shippingType [[my jget request] getParameter [::ShippingMethodData::staticGet_NAME]]
+            return
+        }
+        return [next {*}$args]
+    }
+    
 
-
-sub getFormData {
-    my ($self) = @_;
-        $self->{shippingType} = $self->{request}->getParameter($org::allbinary::business::user::commerce::shipping::ShippingMethodData::NAME);
-}
-
-
-sub setShippingType {
-    my ($self) = @_;
+    method setShippingType {} {
+        my variable logUtil
         try {
-            my $success = "Successfully Set Shipping Type";
-            my $order = $self->{weblisketSession}->getOrder();
-            $order->setShippingMethod($self->{shippingType});
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "setShippingType()");
+            set success "Successfully Set Shipping Type"
+            set order [[my jget weblisketSession] getOrder]
+            $order setShippingMethod [my jget shippingType]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "setShippingType()"
             }
-            return $success;
-        } catch ($e) {
-            my $error = "Failed to view Shipping Type";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "setShippingType()", $e);
+            return $success
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to view Shipping Type"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "setShippingType()" $e
             }
-            return $error;
+            return $error
         }
+    }
+}
+jregisterclass {admin.taghelpers.ShippingHelper} ::ShippingHelper
+
+namespace eval ::ShippingHelper {
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-# use javax::servlet::http::HttpServletRequest ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::business::context::modules::storefront::StoreFrontData ();
-use org::allbinary::business::context::modules::storefront::StoreFrontFactory ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::business::user::commerce::inventory::order::OrderInterface ();
-use org::allbinary::business::user::commerce::shipping::ShippingMethodData ();
-use org::allbinary::logic::communication::http::request::session::WeblisketSession ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use admin::taghelpers::TagHelper ();
-
-1;
 

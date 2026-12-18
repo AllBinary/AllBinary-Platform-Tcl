@@ -11,65 +11,56 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.game.score.remote
 
-package org::allbinary::game::score::remote::RemoteHighScoresProcessor;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::game::score::remote::RemoteHighScoresProcessorInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{noCrypt} = 'org::allbinary::logic::system::security::crypt::jcehelper::NoCrypt'->new();
+if {[info object isa class ::RemoteHighScoresProcessor]} {
+    oo::define ::RemoteHighScoresProcessor superclass ::JObject
+} else {
+oo::class create ::RemoteHighScoresProcessor {
+    superclass ::JObject
+}
 }
 
+oo::define ::RemoteHighScoresProcessor {
+    method initDefaults_RemoteHighScoresProcessor {} {
+        my variable logUtil commonStrings noCrypt
+        set logUtil {}
+        set commonStrings {}
+        set noCrypt {}
+    }
+    method initFields_RemoteHighScoresProcessor {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset noCrypt [::NoCrypt new]
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_RemoteHighScoresProcessor
+        next
+        my initFields_RemoteHighScoresProcessor
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-# throws Exception
-sub process {
-    my ($self, $remoteHighScores, $abeClientInformation, $gameInfo) = @_;
-        $self->{logUtil}->putF("Begin Remote HighScores Retrieval", $self, $self->{commonStrings}->{PROCESS});
-        my $gameInfoData = 'org::allbinary::game::GameInfoData'->getInstance();
-        my $hashtable = $abeClientInformation->toHashtable();
-        'org::allbinary::util::HashtableUtil'->getInstance()->putAll($gameInfo->toHashtable(), $hashtable);
-        $hashtable->put($gameInfoData->{SOFTWARE_INFORMATION}, $remoteHighScores->getSoftwareInformation()->toString());
-        $hashtable->put($remoteHighScores->{ASCENDING}, $remoteHighScores->getAscending()->toString());
-        my $displayInfoSingleton = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
-        $hashtable->put($displayInfoSingleton->{ORIENTATION}, 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->toStringb($displayInfoSingleton->isPortrait()));
-        $hashtable->put('org::allbinary::game::score::remote::RemoteHighScoresData'->getInstance()->{GAME_CONFIGURATION}, 'org::allbinary::game::configuration::GameConfigurationCentral'->getInstance()->toString());
-        if ($org::allbinary::logic::communication::xmlrpc::XmlRpcAbeClient::isOnline) {
-            my $resultHashtable = 'org::allbinary::game::score::remote::XmlRpcRemoteHighScoresClient'->new($abeClientInformation, "highscoresservicessl.php", "HighScoresService.process")->get($hashtable, $self->{noCrypt});
-            $remoteHighScores->update($resultHashtable);
+    method process {remoteHighScores abeClientInformation gameInfo} {
+        [my jget logUtil] putF "Begin Remote HighScores Retrieval" [self] [[my jget commonStrings] jget PROCESS]
+        set gameInfoData [::GameInfoData::getInstance]
+        set hashtable [$abeClientInformation toHashtable]
+        [::HashtableUtil::getInstance] putAll [$gameInfo toHashtable] $hashtable
+        $hashtable put [$gameInfoData jget SOFTWARE_INFORMATION] [jstr [$remoteHighScores getSoftwareInformation]]
+        $hashtable put [$remoteHighScores jget ASCENDING] [jstr [$remoteHighScores getAscending]]
+        set displayInfoSingleton [::DisplayInfoSingleton::getInstance]
+        $hashtable put [$displayInfoSingleton jget ORIENTATION] [[::BooleanFactory::getInstance] toStringb [$displayInfoSingleton isPortrait]]
+        $hashtable put [[::RemoteHighScoresData::getInstance] jget GAME_CONFIGURATION] [jstr [::GameConfigurationCentral::getInstance]]
+        if {[::XmlRpcAbeClient::staticGet_isOnline]} {
+            set resultHashtable [[::XmlRpcRemoteHighScoresClient new $abeClientInformation "highscoresservicessl.php" "HighScoresService.process"] get $hashtable [my jget noCrypt]]
+            $remoteHighScores update $resultHashtable
         }
+    }
+}
+jregisterclass {org.allbinary.game.score.remote.RemoteHighScoresProcessor} ::RemoteHighScoresProcessor {::RemoteHighScoresProcessorInterface}
+
+namespace eval ::RemoteHighScoresProcessor {
 }
 
-use java::lang::Object ();
-use org::allbinary::game::GameInfo ();
-use org::allbinary::game::GameInfoData ();
-use org::allbinary::game::configuration::GameConfigurationCentral ();
-use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::xmlrpc::XmlRpcAbeClient ();
-use org::allbinary::logic::java::bool::BooleanFactory ();
-use org::allbinary::logic::system::security::crypt::jcehelper::NoCrypt ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::util::HashtableUtil ();
-use org::allbinary::game::score::remote::RemoteHighScoresProcessorInterface ();
-use org::allbinary::game::score::remote::RemoteHighScoresData ();
-use org::allbinary::game::score::remote::XmlRpcRemoteHighScoresClient ();
-
-1;
 

@@ -11,42 +11,61 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tables.advertisement
 
-package org::allbinary::data::tables::advertisement::AdvertisementsEntityFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $CLASSNAME = "org.allbinary.data.tables.AdvertisementEntity";
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::AdvertisementsEntityFactory]} {
+    oo::define ::AdvertisementsEntityFactory superclass ::JObject
+} else {
+oo::class create ::AdvertisementsEntityFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::AdvertisementsEntityFactory {
+    method initDefaults_AdvertisementsEntityFactory {} {
+    }
+    method initFields_AdvertisementsEntityFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.data.tables.advertisement.AdvertisementsEntityFactory} ::AdvertisementsEntityFactory
 
-sub getInstance {
-    my ($class) = @_;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-        try {
-            return 'org::allbinary::data::tables::advertisement::AdvertisementsEntity'->new();
-        } catch ($e) {
-            if ($org::allbinary::data::tables::advertisement::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::advertisement::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{ENTITYFACTORYERROR})) {
-                my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-                $logUtil->put($commonStrings->{EXCEPTION}, "AdvertisementEntityFactory", $commonStrings->{GET_INSTANCE}, $e);
-            }
-            return undef;
+namespace eval ::AdvertisementsEntityFactory {
+    variable CLASSNAMEValue {}
+    variable CLASSNAMESet 0
+    proc staticGet_CLASSNAME {} {
+        variable CLASSNAMEValue
+        variable CLASSNAMESet
+        if {!$CLASSNAMESet} {
+            set CLASSNAMESet 1
+            set CLASSNAMEValue "org.allbinary.data.tables.AdvertisementEntity"
         }
+        return $CLASSNAMEValue
+    }
+    proc staticSet_CLASSNAME {value} {
+        variable CLASSNAMEValue
+        variable CLASSNAMESet
+        set CLASSNAMESet 1
+        set CLASSNAMEValue $value
+    }
+    proc getInstance {} {
+        set logUtil [::LogUtil::getInstance]
+        try {
+            return [::AdvertisementsEntity new]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget ENTITYFACTORYERROR]]} {
+                set commonStrings [::CommonStrings::getInstance]
+                $logUtil put [$commonStrings jget EXCEPTION] "AdvertisementEntityFactory" [$commonStrings jget GET_INSTANCE] $e
+            }
+            return {}
+        }
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::data::tables::advertisement::AdvertisementsEntity ();
-
-1;
 

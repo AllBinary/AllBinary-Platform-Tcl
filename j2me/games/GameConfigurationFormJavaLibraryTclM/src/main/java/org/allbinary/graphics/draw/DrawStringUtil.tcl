@@ -23,8 +23,9 @@ oo::class create ::DrawStringUtil {
 
 oo::define ::DrawStringUtil {
     method initDefaults_DrawStringUtil {} {
-        my jset EMPTY_STRING {}
-        my jset anchor 0
+        my variable EMPTY_STRING anchor
+        set EMPTY_STRING {}
+        set anchor 0
     }
     method initFields_DrawStringUtil {} {
         my jset EMPTY_STRING [[::StringUtil::getInstance] jget EMPTY_STRING]

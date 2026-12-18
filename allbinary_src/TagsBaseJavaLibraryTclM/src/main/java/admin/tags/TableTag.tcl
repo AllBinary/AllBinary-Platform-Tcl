@@ -11,335 +11,325 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.tags
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::PropertiesTag}
 
-package admin::tags::TableTag;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'tags::PropertiesTag';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{enabled} = undef;
-    $self->{tagHelperFactoryInterface} = undef;
-    $self->{tagRequestHelperFactoryInterface} = undef;
-    $self->{requestObject} = undef;
-    $self->{current} = undef;
-    $self->{total} = undef;
+if {[info object isa class ::TableTag]} {
+    oo::define ::TableTag superclass ::PropertiesTag
+} else {
+oo::class create ::TableTag {
+    superclass ::PropertiesTag
+}
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        if ($admin::tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{JSPTAG})) {
-            $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{CONSTRUCTOR});
+oo::define ::TableTag {
+    method initDefaults_TableTag {} {
+        my variable logUtil enabled tagHelperFactoryInterface tagRequestHelperFactoryInterface requestObject current total
+        set logUtil {}
+        set enabled {}
+        set tagHelperFactoryInterface {}
+        set tagRequestHelperFactoryInterface {}
+        set requestObject {}
+        set current {}
+        set total {}
+    }
+    method initFields_TableTag {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_TableTag
+        next
+        my initFields_TableTag
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget JSPTAG]]} {
+            [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget CONSTRUCTOR]
         }
-    return $self;
-}
+    }
+    
 
+    method setIsSelected {enabled} {
+        my jset enabled $enabled
+    }
+    
 
-sub setIsSelected {
-    my ($self, $enabled) = @_;
-        $self->{enabled} = $enabled;
-}
-
-
-# throws Exception
-sub isEnabled {
-    my ($self) = @_;
-        if (!'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($self->{enabled})) {
-            if ('org::allbinary::logic::java::bool::BooleanUtil'->getInstance()->getFromString($self->{enabled}) || ($self->{enabled} cmp "on") == 0) {
-                return 1;
+    method isEnabled {} {
+        my variable enabled
+        if {[expr {![[::StringValidationUtil::getInstance] isEmpty $enabled]}]} {
+            if {[expr {[[::BooleanUtil::getInstance] getFromString $enabled] || [expr {[jcompareto $enabled "on"] == 0}]}]} {
+                return true
             }
         }
-        return 0;
-}
+        return false
+    }
+    
 
+    method setTagHelperFactory {tagHelperFactoryInterface} {
+        my jset tagHelperFactoryInterface $tagHelperFactoryInterface
+    }
+    
 
-sub setTagHelperFactory {
-    my ($self, $tagHelperFactoryInterface) = @_;
-        $self->{tagHelperFactoryInterface} = $tagHelperFactoryInterface;
-}
+    method getTagHelperFactoryInterface {} {
+        return [my jget tagHelperFactoryInterface]
+    }
+    
 
+    method setTagRequestHelperFactory {tagHelperFactoryInterface} {
+        my jset tagRequestHelperFactoryInterface $tagHelperFactoryInterface
+    }
+    
 
-sub getTagHelperFactoryInterface {
-    my ($self) = @_;
-        return $self->{tagHelperFactoryInterface};
-}
+    method getTagRequestHelperFactoryInterface {} {
+        return [my jget tagRequestHelperFactoryInterface]
+    }
+    
 
+    method setCurrent {current} {
+        my jset current $current
+    }
+    
 
-sub setTagRequestHelperFactory {
-    my ($self, $tagHelperFactoryInterface) = @_;
-        $self->{tagRequestHelperFactoryInterface} = $tagHelperFactoryInterface;
-}
+    method getCurrent {} {
+        return [my jget current]
+    }
+    
 
+    method setTotal {total} {
+        my jset total $total
+    }
+    
 
-sub getTagRequestHelperFactoryInterface {
-    my ($self) = @_;
-        return $self->{tagRequestHelperFactoryInterface};
-}
+    method getTotal {} {
+        return [my jget total]
+    }
+    
 
-
-sub setCurrent {
-    my ($self, $current) = @_;
-        $self->{current} = $current;
-}
-
-
-sub getCurrent {
-    my ($self) = @_;
-        return $self->{current};
-}
-
-
-sub setTotal {
-    my ($self, $total) = @_;
-        $self->{total} = $total;
-}
-
-
-sub getTotal {
-    my ($self) = @_;
-        return $self->{total};
-}
-
-
-# throws LicensingException
-sub drop {
-    my ($self) = @_;
+    method drop {} {
         try {
-            my $anyType = $self->getTagHelperFactoryInterface()->getInstance($self->getPropertiesHashMap(), $self->{pageContext});
-            my $addressHelperClass = ref($anyType);
-            my $method = $addressHelperClass->getMethod("drop", undef);
-            my $result = $method->invoke($anyType, undef);
-            return $result;
-        } catch ($e) {
-            my $error = "Failed to drop table";
-            if ($admin::tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{DROP}, $e);
+            set anyType [[my getTagHelperFactoryInterface] getInstance [my getPropertiesHashMap] [my jget pageContext]]
+            set addressHelperClass [jclassname $anyType]
+            set method [$addressHelperClass getMethod "drop" {}]
+            set result [$method invoke $anyType {}]
+            return $result
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to drop table"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget DROP] $e
             }
-            return $error;
+            return $error
         }
-}
+    }
+    
 
-
-# throws LicensingException
-sub create {
-    my ($self) = @_;
+    method create {} {
         try {
-            my $anyType = $self->getTagHelperFactoryInterface()->getInstance($self->getPropertiesHashMap(), $self->{pageContext});
-            my $addressHelperClass = ref($anyType);
-            my $method = $addressHelperClass->getMethod("create", undef);
-            my $result = $method->invoke($anyType, undef);
-            return $result;
-        } catch ($e) {
-            my $error = "Failed to create table";
-            if ($admin::tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "create()", $e);
+            set anyType [[my getTagHelperFactoryInterface] getInstance [my getPropertiesHashMap] [my jget pageContext]]
+            set addressHelperClass [jclassname $anyType]
+            set method [$addressHelperClass getMethod "create" {}]
+            set result [$method invoke $anyType {}]
+            return $result
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to create table"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "create()" $e
             }
-            return $error;
+            return $error
         }
-}
+    }
+    
 
-
-# throws LicensingException
-sub restore {
-    my ($self) = @_;
+    method restore {} {
         try {
-            my $anyType = $self->getTagHelperFactoryInterface()->getInstance($self->getPropertiesHashMap(), $self->{pageContext});
-            my $addressHelperClass = ref($anyType);
-            my $method = $addressHelperClass->getMethod("restore", undef);
-            my $result = $method->invoke($anyType, undef);
-            return $result;
-        } catch ($e) {
-            my $error = "Failed to restore backup";
-            if ($admin::tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "restore()", $e);
+            set anyType [[my getTagHelperFactoryInterface] getInstance [my getPropertiesHashMap] [my jget pageContext]]
+            set addressHelperClass [jclassname $anyType]
+            set method [$addressHelperClass getMethod "restore" {}]
+            set result [$method invoke $anyType {}]
+            return $result
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to restore backup"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "restore()" $e
             }
-            return $error;
+            return $error
         }
-}
+    }
+    
 
-
-# throws LicensingException
-sub backup {
-    my ($self) = @_;
+    method backup {} {
         try {
-            my $anyType = $self->getTagHelperFactoryInterface()->getInstance($self->getPropertiesHashMap(), $self->{pageContext});
-            my $addressHelperClass = ref($anyType);
-            my $method = $addressHelperClass->getMethod("backup", undef);
-            my $result = $method->invoke($anyType, undef);
-            return $result;
-        } catch ($e) {
-            my $error = "Failed to make backup";
-            if ($admin::tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "backup()", $e);
+            set anyType [[my getTagHelperFactoryInterface] getInstance [my getPropertiesHashMap] [my jget pageContext]]
+            set addressHelperClass [jclassname $anyType]
+            set method [$addressHelperClass getMethod "backup" {}]
+            set result [$method invoke $anyType {}]
+            return $result
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to make backup"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "backup()" $e
             }
-            return $error;
+            return $error
         }
-}
+    }
+    
 
-
-# throws LicensingException
-sub insert {
-    my ($self) = @_;
+    method insert {} {
+        my variable requestObject
         try {
-            my $helperClass = ref($self->{requestObject});
-            my $method = $helperClass->getMethod("insert", undef);
-            my $result = $method->invoke($self->{requestObject}, undef);
-            return $result;
-        } catch ($e) {
-            my $error = "Failed to insert";
-            if ($admin::tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "insert()", $e);
+            set helperClass [jclassname $requestObject]
+            set method [$helperClass getMethod "insert" {}]
+            set result [$method invoke $requestObject {}]
+            return $result
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to insert"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "insert()" $e
             }
-            return $error;
+            return $error
         }
-}
-
-
-# throws LicensingException
-sub delete {
-    my ($self) = @_;
+    }
+    
+    method delete {args} {
+        if {[llength $args] == 0} {
+        my variable requestObject
         try {
-            my $helperClass = ref($self->{requestObject});
-            my $method = $helperClass->getMethod($self->{commonStrings}->{delete}, undef);
-            my $result = $method->invoke($self->{requestObject}, undef);
-            return $result;
-        } catch ($e) {
-            my $error = "Failed to delete";
-            if ($admin::tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "delete()", $e);
+            set helperClass [jclassname $requestObject]
+            set method [$helperClass getMethod [[my jget commonStrings] jget delete] {}]
+            set result [$method invoke $requestObject {}]
+            return $result
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to delete"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "delete()" $e
             }
-            return $error;
+            return $error
         }
-}
-
-
-# throws LicensingException
-sub update {
-    my ($self) = @_;
-        try {
-            my $helperClass = ref($self->{requestObject});
-            my $method = $helperClass->getMethod("update", undef);
-            my $result = $method->invoke($self->{requestObject}, undef);
-            return $result;
-        } catch ($e) {
-            my $error = "Failed to update";
-            if ($admin::tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "update()", $e);
-            }
-            return $error;
+            return
         }
-}
+        return [next {*}$args]
+    }
+    
 
-
-# throws JspTagException
-sub doStartTag {
-    my ($self) = @_;
+    method update {} {
+        my variable requestObject
         try {
-            if ($admin::tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{JSPTAG})) {
-                my $request = $self->{pageContext}->getRequest();
-                my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-                $stringBuffer->append("TableTag Helper: ");
-                $stringBuffer->append(ref($self->getTagHelperFactoryInterface()));
-                $stringBuffer->append(" Request URI: ");
-                $stringBuffer->append($request->getRequestURI());
-                $self->{logUtil}->putF($stringBuffer->toString(), $self, $self->{tagStrings}->{DO_START_TAG});
+            set helperClass [jclassname $requestObject]
+            set method [$helperClass getMethod "update" {}]
+            set result [$method invoke $requestObject {}]
+            return $result
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to update"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "update()" $e
             }
-            if (defined($self->getTagRequestHelperFactoryInterface())) {
-                if ($admin::tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{JSPTAG})) {
-                    $self->{logUtil}->putF("TableTag RequestHelper: " . ref($self->getTagRequestHelperFactoryInterface()), $self, $self->{tagStrings}->{DO_START_TAG});
+            return $error
+        }
+    }
+    
+
+    method doStartTag {} {
+        my variable logUtil
+        try {
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget JSPTAG]]} {
+                set request [[my jget pageContext] getRequest]
+                set stringBuffer [::StringMaker new]
+                $stringBuffer append "TableTag Helper: "
+                $stringBuffer append [jclassname [my getTagHelperFactoryInterface]]
+                $stringBuffer append " Request URI: "
+                $stringBuffer append [$request getRequestURI]
+                $logUtil putF [jstr $stringBuffer] [self] [[my jget tagStrings] jget DO_START_TAG]
+            }
+            if {[expr {[my getTagRequestHelperFactoryInterface] ne {}}]} {
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget JSPTAG]]} {
+                    $logUtil putF [string cat "TableTag RequestHelper: " [jclassname [my getTagRequestHelperFactoryInterface]]] [self] [[my jget tagStrings] jget DO_START_TAG]
                 }
             } else {
-                if ($admin::tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{JSPTAG})) {
-                    $self->{logUtil}->putF("TableTag RequestHelper: null", $self, $self->{tagStrings}->{DO_START_TAG});
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget JSPTAG]]} {
+                    $logUtil putF "TableTag RequestHelper: null" [self] [[my jget tagStrings] jget DO_START_TAG]
                 }
             }
-            if ($admin::tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{JSPTAG})) {
-                $self->{logUtil}->putF("TableTag this.getCommand(): " . $self->getCommand(), $self, $self->{tagStrings}->{DO_START_TAG});
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget JSPTAG]]} {
+                $logUtil putF [string cat "TableTag this.getCommand(): " [jstr [my getCommand]]] [self] [[my jget tagStrings] jget DO_START_TAG]
             }
-            if ($self->isEnabled()) {
-                if (defined($self->getCommand())) {
-                    if ($self->getCommand()->compareTo($self->{commonStrings}->{INSERT}) == 0 || $self->getCommand()->compareTo('org::allbinary::logic::communication::sql::SqlStrings'->getInstance()->{INSERT_INTO}) == 0 || $self->getCommand()->compareTo($self->{commonStrings}->{DELETE}) == 0 || $self->getCommand()->compareTo($self->{commonStrings}->{UPDATE}) == 0 || $self->getCommand()->compareTo('org::allbinary::logic::communication::sql::SqlStrings'->getInstance()->{UPDATE}) == 0) {
-                        $self->{requestObject} = $self->getTagRequestHelperFactoryInterface()->getInstance($self->getPropertiesHashMap(), $self->{pageContext});
+            if {[my isEnabled]} {
+                if {[expr {[my getCommand] ne {}}]} {
+                    if {[expr {[expr {[expr {[expr {[expr {[[my getCommand] compareTo [[my jget commonStrings] jget INSERT]] == 0}] || [expr {[[my getCommand] compareTo [[::SqlStrings::getInstance] jget INSERT_INTO]] == 0}]}] || [expr {[[my getCommand] compareTo [[my jget commonStrings] jget DELETE]] == 0}]}] || [expr {[[my getCommand] compareTo [[my jget commonStrings] jget UPDATE]] == 0}]}] || [expr {[[my getCommand] compareTo [[::SqlStrings::getInstance] jget UPDATE]] == 0}]}]} {
+                        my jset requestObject [[my getTagRequestHelperFactoryInterface] getInstance [my getPropertiesHashMap] [my jget pageContext]]
                     }
-                    if ($self->getCommand()->compareTo($self->{commonStrings}->{INSERT}) == 0 || $self->getCommand()->compareTo('org::allbinary::logic::communication::sql::SqlStrings'->getInstance()->{INSERT_INTO}) == 0) {
-                        $self->insert();
-                    } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{DELETE}) == 0) {
-                        $self->delete();
-                    } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{UPDATE}) == 0 || $self->getCommand()->compareTo('org::allbinary::logic::communication::sql::SqlStrings'->getInstance()->{UPDATE}) == 0) {
-                        $self->update();
+                    if {[expr {[expr {[[my getCommand] compareTo [[my jget commonStrings] jget INSERT]] == 0}] || [expr {[[my getCommand] compareTo [[::SqlStrings::getInstance] jget INSERT_INTO]] == 0}]}]} {
+                        my insert
+                    } elseif {[expr {[[my getCommand] compareTo [[my jget commonStrings] jget DELETE]] == 0}]} {
+                        my delete
+                    } elseif {[expr {[expr {[[my getCommand] compareTo [[my jget commonStrings] jget UPDATE]] == 0}] || [expr {[[my getCommand] compareTo [[::SqlStrings::getInstance] jget UPDATE]] == 0}]}]} {
+                        my update
                     }
-                    if ($self->getCommand()->compareTo($admin::tags::org::allbinary->{globals}->{GLOBALS2}->{BACKUP}) == 0) {
-                        my $output = $self->backup();
-                        if ($admin::tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{JSPTAGEXTRAOUTPUT})) {
-                            $self->{pageContext}->getOut()->print($output . "<br />");
+                    if {[expr {[[my getCommand] compareTo [::GLOBALS2::staticGet_BACKUP]] == 0}]} {
+                        set output [my backup]
+                        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget JSPTAGEXTRAOUTPUT]]} {
+                            [[my jget pageContext] getOut] print [string cat $output "<br />"]
                         }
-                        return $self->{SKIP_BODY};
-                    } elsif ($self->getCommand()->compareTo($admin::tags::org::allbinary->{globals}->{GLOBALS2}->{RESTORE}) == 0) {
-                        $self->getPropertiesHashMap()->put("current", $self->getCurrent());
-                        $self->getPropertiesHashMap()->put("total", $self->getTotal());
-                        my $output = $self->restore();
-                        if ($admin::tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{JSPTAGEXTRAOUTPUT})) {
-                            $self->{pageContext}->getOut()->print($output . "<br />");
+                        return [::PropertiesTag::staticGet_SKIP_BODY]
+                    } elseif {[expr {[[my getCommand] compareTo [::GLOBALS2::staticGet_RESTORE]] == 0}]} {
+                        [my getPropertiesHashMap] put "current" [my getCurrent]
+                        [my getPropertiesHashMap] put "total" [my getTotal]
+                        set output [my restore]
+                        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget JSPTAGEXTRAOUTPUT]]} {
+                            [[my jget pageContext] getOut] print [string cat $output "<br />"]
                         }
-                        return $self->{SKIP_BODY};
-                    } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{DROP}) == 0) {
-                        my $output = $self->drop();
-                        if ($admin::tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{JSPTAGEXTRAOUTPUT})) {
-                            $self->{pageContext}->getOut()->print($output . "<br />");
+                        return [::PropertiesTag::staticGet_SKIP_BODY]
+                    } elseif {[expr {[[my getCommand] compareTo [[my jget commonStrings] jget DROP]] == 0}]} {
+                        set output [my drop]
+                        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget JSPTAGEXTRAOUTPUT]]} {
+                            [[my jget pageContext] getOut] print [string cat $output "<br />"]
                         }
-                        return $self->{SKIP_BODY};
-                    } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{CREATE}) == 0) {
-                        my $output = $self->create();
-                        if ($admin::tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{JSPTAGEXTRAOUTPUT})) {
-                            $self->{pageContext}->getOut()->print($output . "<br />");
+                        return [::PropertiesTag::staticGet_SKIP_BODY]
+                    } elseif {[expr {[[my getCommand] compareTo [[my jget commonStrings] jget CREATE]] == 0}]} {
+                        set output [my create]
+                        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget JSPTAGEXTRAOUTPUT]]} {
+                            [[my jget pageContext] getOut] print [string cat $output "<br />"]
                         }
-                        return $self->{SKIP_BODY};
-                    } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{INSERT}) == 0) {
-                        my $output = $self->insert();
-                        if ($admin::tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{JSPTAGEXTRAOUTPUT})) {
-                            $self->{pageContext}->getOut()->print($output . "<br />");
+                        return [::PropertiesTag::staticGet_SKIP_BODY]
+                    } elseif {[expr {[[my getCommand] compareTo [[my jget commonStrings] jget INSERT]] == 0}]} {
+                        set output [my insert]
+                        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget JSPTAGEXTRAOUTPUT]]} {
+                            [[my jget pageContext] getOut] print [string cat $output "<br />"]
                         }
-                    } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{DELETE}) == 0) {
-                        my $output = $self->delete();
-                        if ($admin::tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{JSPTAGEXTRAOUTPUT})) {
-                            $self->{pageContext}->getOut()->print($output . "<br />");
+                    } elseif {[expr {[[my getCommand] compareTo [[my jget commonStrings] jget DELETE]] == 0}]} {
+                        set output [my delete]
+                        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget JSPTAGEXTRAOUTPUT]]} {
+                            [[my jget pageContext] getOut] print [string cat $output "<br />"]
                         }
-                    } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{UPDATE}) == 0) {
-                        my $output = $self->update();
-                        if ($admin::tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{JSPTAGEXTRAOUTPUT})) {
-                            $self->{pageContext}->getOut()->print($output . "<br />");
+                    } elseif {[expr {[[my getCommand] compareTo [[my jget commonStrings] jget UPDATE]] == 0}]} {
+                        set output [my update]
+                        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget JSPTAGEXTRAOUTPUT]]} {
+                            [[my jget pageContext] getOut] print [string cat $output "<br />"]
                         }
                     }
                 }
             }
-            return $self->{EVAL_BODY_INCLUDE};
-        } catch ($e) {
-            'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagLicensingRedirect($self->{pageContext}, $e);
-            return $self->{SKIP_BODY};
+            return [::PropertiesTag::staticGet_EVAL_BODY_INCLUDE]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::AbResponseHandler::sendJspTagLicensingRedirect [my jget pageContext] $e
+            return [::PropertiesTag::staticGet_SKIP_BODY]
         }
+    }
+}
+jregisterclass {admin.tags.TableTag} ::TableTag
+
+namespace eval ::TableTag {
 }
 
-use java::lang::Object ();
-# use java::lang::reflect::Method ();
-# use javax::servlet::http::HttpServletRequest ();
-# use javax::servlet::jsp::JspTagException ();
-use admin::taghelpers::TagHelperFactoryInterface ();
-use org::allbinary::logic::communication::http::request::AbResponseHandler ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::sql::SqlStrings ();
-use org::allbinary::logic::java::bool::BooleanUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-use tags::PropertiesTag ();
-
-1;
 

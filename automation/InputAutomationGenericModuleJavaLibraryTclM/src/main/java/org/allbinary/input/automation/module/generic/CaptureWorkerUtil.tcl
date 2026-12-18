@@ -11,51 +11,49 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.generic
 
-package org::allbinary::input::automation::module::generic::CaptureWorkerUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::CaptureWorkerUtil]} {
+    oo::define ::CaptureWorkerUtil superclass ::JObject
+} else {
+oo::class create ::CaptureWorkerUtil {
+    superclass ::JObject
+}
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+oo::define ::CaptureWorkerUtil {
+    method initDefaults_CaptureWorkerUtil {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_CaptureWorkerUtil {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_CaptureWorkerUtil
+        next
+        my initFields_CaptureWorkerUtil
+    }
+    
 }
+jregisterclass {org.allbinary.input.automation.module.generic.CaptureWorkerUtil} ::CaptureWorkerUtil
 
-
-# throws Exception
-sub processProfileActionConditions {
-    my ($class, $vector, $frame) = @_;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        $logUtil->putF($commonStrings->{START}, "CaptureWorkerUtil", "processProfileActionConditions");
-        my $size = $vector->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $profileActionConditionInterface = $vector->get($index);
-            if ($profileActionConditionInterface->shouldProcess($frame)) {
-                $profileActionConditionInterface->process($frame);
+namespace eval ::CaptureWorkerUtil {
+    proc processProfileActionConditions {vector frame} {
+        set logUtil [::LogUtil::getInstance]
+        set commonStrings [::CommonStrings::getInstance]
+        $logUtil putF [$commonStrings jget START] "CaptureWorkerUtil" "processProfileActionConditions"
+        set size [$vector size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set profileActionConditionInterface [$vector get $index]
+            if {[$profileActionConditionInterface shouldProcess $frame]} {
+                $profileActionConditionInterface process $frame
             } else {
             }
         }
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::input::automation::actions::script::condition::ProfileActionScriptConditionInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-
-1;
 

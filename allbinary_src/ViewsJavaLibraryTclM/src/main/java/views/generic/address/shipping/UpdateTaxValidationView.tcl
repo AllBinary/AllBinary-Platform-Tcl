@@ -11,90 +11,77 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.generic.address.shipping
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ShippingAddressView}
 
-package views::generic::address::shipping::UpdateTaxValidationView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'views::generic::address::shipping::ShippingAddressView','org::allbinary::logic::control::validate::ValidationComponentInterface';
-
-
-
-sub new {
-    my ($class, $transformInfoInterface) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface);
-        # super(...) made $self above
-    return $self;
+if {[info object isa class ::UpdateTaxValidationView]} {
+    oo::define ::UpdateTaxValidationView superclass ::ShippingAddressView
+} else {
+oo::class create ::UpdateTaxValidationView {
+    superclass ::ShippingAddressView
+}
 }
 
+oo::define ::UpdateTaxValidationView {
+    method initDefaults_UpdateTaxValidationView {} {
+    }
+    method initFields_UpdateTaxValidationView {} {
+        return
+    }
+    
+    constructor {transformInfoInterface} {
+        next $transformInfoInterface
+    }
+    
 
-# throws Exception
-sub isValid {
-    my ($self) = @_;
-        $self->{streetAddress} = 'org::allbinary::business::user::address::StreetAddress'->new($self->getRequest());
-        my $storeFrontInterface = 'org::allbinary::business::context::modules::storefront::StoreFrontFactory'->getInstance($self->getTransformInfoInterface()->getStoreName());
-        if ('org::allbinary::business::user::commerce::money::tax::TaxFactory'->getInstance()->getInstance($self->{abeClientInformation}, $storeFrontInterface)->isValid($self->{streetAddress}, $storeFrontInterface) == 0) {
-            return 0;
+    method isValid {} {
+        my jset streetAddress [::StreetAddress new [my getRequest]]
+        set storeFrontInterface [::StoreFrontFactory::getInstance [[my getTransformInfoInterface] getStoreName]]
+        if {[expr {[[[::TaxFactory::getInstance] getInstance [my jget abeClientInformation] $storeFrontInterface] isValid [my jget streetAddress] $storeFrontInterface] == false}]} {
+            return false
         }
-        my $billingAddressesEntity = 'org::allbinary::data::tables::user::address::shipping::ShippingAddressesEntity'->new($self->getWeblisketSession()->getUserName());
-        my $streetAddressList = $billingAddressesEntity->get();
-        if (!defined($streetAddressList)) {
-            return 0;
+        set billingAddressesEntity [::ShippingAddressesEntity new [[my getWeblisketSession] getUserName]]
+        set streetAddressList [$billingAddressesEntity get]
+        if {[expr {$streetAddressList eq {}}]} {
+            return false
         }
-        my $count = 0;
-        my $size = $streetAddressList->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $aStreetAddress = $streetAddressList->get($index);
-            if ($aStreetAddress->getName()->compareTo($org::allbinary::business::user::address::ShippingAddressData::TAX) == 0) {
-                $count++;
+        set count 0
+        set size [$streetAddressList size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set aStreetAddress [$streetAddressList get $index]
+            if {[expr {[[$aStreetAddress getName] compareTo [::ShippingAddressData::staticGet_TAX]] == 0}]} {
+                jpostincr count 1
             }
         }
-        if ($count != 1) {
-            return 0;
+        if {[expr {$count != 1}]} {
+            return false
         }
-        return 1;
+        return true
+    }
+    
+
+    method validationInfo {} {
+        return "Unable to update tax location."
+    }
+    
+
+    method toValidationInfoDoc {} {
+        return {}
+    }
+    
+
+    method toValidationInfoNode {document} {
+        return {}
+    }
+    
+
+    method getTransformInfoInterface {} {
+        return [my [jsupermethod [self class] getTransformInfoInterface]]
+    }
+}
+jregisterclass {views.generic.address.shipping.UpdateTaxValidationView} ::UpdateTaxValidationView {::ValidationComponentInterface}
+
+namespace eval ::UpdateTaxValidationView {
 }
 
-
-sub validationInfo {
-    my ($self) = @_;
-        return "Unable to update tax location.";
-}
-
-
-sub toValidationInfoDoc {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub toValidationInfoNode {
-    my ($self, $document) = @_;
-        return undef;
-}
-
-
-# throws Exception
-sub getTransformInfoInterface {
-    my ($self) = @_;
-        return $self->SUPER::getTransformInfoInterface();
-}
-
-use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::context::modules::storefront::StoreFrontFactory ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::business::user::address::ShippingAddressData ();
-use org::allbinary::business::user::address::StreetAddress ();
-use org::allbinary::business::user::commerce::money::tax::TaxFactory ();
-use org::allbinary::data::tables::user::address::shipping::ShippingAddressesEntity ();
-use org::allbinary::logic::control::validate::ValidationComponentInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use views::generic::address::shipping::ShippingAddressView ();
-
-1;
 

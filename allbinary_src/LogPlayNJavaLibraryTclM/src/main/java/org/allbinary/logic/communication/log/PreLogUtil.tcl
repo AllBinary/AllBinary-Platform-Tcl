@@ -11,75 +11,82 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.log
 
 #ActualPlatform
-package org::allbinary::logic::communication::log::PreLogUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $LOG_SUCCESS = "org.allbinary: ";
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::PreLogUtil]} {
+    oo::define ::PreLogUtil superclass ::JObject
+} else {
+oo::class create ::PreLogUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::PreLogUtil {
+    method initDefaults_PreLogUtil {} {
+    }
+    method initFields_PreLogUtil {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+    
+    
+    
+    
+}
+jregisterclass {org.allbinary.logic.communication.log.PreLogUtil} ::PreLogUtil
 
-sub put {
-    my ($class, $specialMessage, $anyType, $functionName) = @_;
-        my $className = 'org::allbinary::logic::communication::log::PreLogUtil'->getClassName($anyType);
-        if (!defined($className)) {
-            $className = 'org::allbinary::string::CommonStrings'->getInstance()->{EMPTY};
+namespace eval ::PreLogUtil {
+    variable LOG_SUCCESSValue {}
+    variable LOG_SUCCESSSet 0
+    proc staticGet_LOG_SUCCESS {} {
+        variable LOG_SUCCESSValue
+        variable LOG_SUCCESSSet
+        if {!$LOG_SUCCESSSet} {
+            set LOG_SUCCESSSet 1
+            set LOG_SUCCESSValue "org.allbinary: "
         }
-        $className = 'org::allbinary::logic::string::StringMaker'->new()->append($className)->append('org::allbinary::string::CommonSeps'->getInstance()->{FORWARD_SLASH})->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($anyType))->toString();
-        my $message = 'org::allbinary::logic::communication::log::LogFormatUtil'->getInstance()->getS($className, $functionName, $specialMessage);
-        'playn::core::PlayN'->log()->debug($org::allbinary::logic::communication::log::PreLogUtil::LOG_SUCCESS . $message);
-}
-
-
-sub putOE {
-    my ($class, $specialMessage, $anyType, $functionName, $exception) = @_;
-        my $className = 'org::allbinary::logic::communication::log::PreLogUtil'->getClassName($anyType);
-        if (!defined($className)) {
-            $className = 'org::allbinary::string::CommonStrings'->getInstance()->{EMPTY};
+        return $LOG_SUCCESSValue
+    }
+    proc staticSet_LOG_SUCCESS {value} {
+        variable LOG_SUCCESSValue
+        variable LOG_SUCCESSSet
+        set LOG_SUCCESSSet 1
+        set LOG_SUCCESSValue $value
+    }
+    proc put {specialMessage anyType functionName} {
+        set className [::PreLogUtil::getClassName $anyType]
+        if {[expr {$className eq {}}]} {
+            set className [[::CommonStrings::getInstance] jget EMPTY]
         }
-        $className = 'org::allbinary::logic::string::StringMaker'->new()->append($className)->append('org::allbinary::string::CommonSeps'->getInstance()->{FORWARD_SLASH})->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($anyType))->toString();
-        my $message = 'org::allbinary::logic::communication::log::LogFormatUtil'->getInstance()->get($className, $functionName, $specialMessage, $exception);
-        'playn::core::PlayN'->log()->error($org::allbinary::logic::communication::log::PreLogUtil::LOG_SUCCESS . $message, $exception);
+        set className [jstr [[[[::StringMaker new] append $className] append [[::CommonSeps::getInstance] jget FORWARD_SLASH]] append [[::StringUtil::getInstance] toString1 $anyType]]]
+        set message [[::LogFormatUtil::getInstance] getS $className $functionName $specialMessage]
+        [::PlayN::log] debug [string cat [::PreLogUtil::staticGet_LOG_SUCCESS] $message]
+    }
+    proc putOE {specialMessage anyType functionName exception} {
+        set className [::PreLogUtil::getClassName $anyType]
+        if {[expr {$className eq {}}]} {
+            set className [[::CommonStrings::getInstance] jget EMPTY]
+        }
+        set className [jstr [[[[::StringMaker new] append $className] append [[::CommonSeps::getInstance] jget FORWARD_SLASH]] append [[::StringUtil::getInstance] toString1 $anyType]]]
+        set message [[::LogFormatUtil::getInstance] get $className $functionName $specialMessage $exception]
+        [::PlayN::log] error [string cat [::PreLogUtil::staticGet_LOG_SUCCESS] $message] $exception
+    }
+    proc putS {specialMessage className functionName} {
+        set message [[::LogFormatUtil::getInstance] getS $className $functionName $specialMessage]
+        [::PlayN::log] debug [string cat [::PreLogUtil::staticGet_LOG_SUCCESS] $message]
+    }
+    proc putSE {specialMessage className functionName exception} {
+        set message [[::LogFormatUtil::getInstance] get $className $functionName $specialMessage $exception]
+        [::PlayN::log] error [string cat [::PreLogUtil::staticGet_LOG_SUCCESS] $message] $exception
+    }
+    proc getClassName {anyType} {
+        ::error [jexception UnsupportedOperationException "native method getClassName"]
+    }
 }
 
-
-sub putS {
-    my ($class, $specialMessage, $className, $functionName) = @_;
-        my $message = 'org::allbinary::logic::communication::log::LogFormatUtil'->getInstance()->getS($className, $functionName, $specialMessage);
-        'playn::core::PlayN'->log()->debug($org::allbinary::logic::communication::log::PreLogUtil::LOG_SUCCESS . $message);
-}
-
-
-sub putSE {
-    my ($class, $specialMessage, $className, $functionName, $exception) = @_;
-        my $message = 'org::allbinary::logic::communication::log::LogFormatUtil'->getInstance()->get($className, $functionName, $specialMessage, $exception);
-        'playn::core::PlayN'->log()->error($org::allbinary::logic::communication::log::PreLogUtil::LOG_SUCCESS . $message, $exception);
-}
-
-
-sub getClassName {
-    my ($class, $anyType) = @_;
-    die "abstract method getClassName";
-}
-
-use java::lang::Object ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use playn::core::PlayN ();
-use org::allbinary::logic::communication::log::LogFormatUtil ();
-
-1;
 

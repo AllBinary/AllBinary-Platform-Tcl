@@ -11,43 +11,46 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.animation
 
-package org::allbinary::animation::SideScrollerAnimation;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::SideScrollerAnimation]} {
+    oo::define ::SideScrollerAnimation superclass ::JObject
+} else {
+oo::class create ::SideScrollerAnimation {
+    superclass ::JObject
+}
 }
 
+oo::define ::SideScrollerAnimation {
+    method initDefaults_SideScrollerAnimation {} {
+    }
+    method initFields_SideScrollerAnimation {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
 
-sub jump {
-    my ($self) = @_;
+    method jump {} {
+    }
+    
+
+    method walk {} {
+    }
+    
+
+    method run {} {
+    }
+    
+
+    method crouch {} {
+    }
+}
+jregisterclass {org.allbinary.animation.SideScrollerAnimation} ::SideScrollerAnimation
+
+namespace eval ::SideScrollerAnimation {
 }
 
-
-sub walk {
-    my ($self) = @_;
-}
-
-
-sub run {
-    my ($self) = @_;
-}
-
-
-sub crouch {
-    my ($self) = @_;
-}
-
-use java::lang::Object ();
-
-1;
 

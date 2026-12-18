@@ -29,9 +29,7 @@ oo::define ::PrimitiveIntUtil {
     }
     
     constructor {} {
-        my initDefaults_PrimitiveIntUtil
         next
-        my initFields_PrimitiveIntUtil
     }
     
     

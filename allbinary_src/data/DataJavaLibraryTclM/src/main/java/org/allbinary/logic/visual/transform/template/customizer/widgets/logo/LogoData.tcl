@@ -11,40 +11,62 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.template.customizer.widgets.logo
 
-package org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{NAME} = "LOGO_NAME";
-    $self->{IMAGEPATH} = "LOGO_IMAGE_PATH";
-    $self->{IMAGEFILENAME} = "LOGO_IMAGE_FILE_NAME";
-    $self->{IMAGE} = "LOGO_IMAGE";
+if {[info object isa class ::LogoData]} {
+    oo::define ::LogoData superclass ::JObject
+} else {
+oo::class create ::LogoData {
+    superclass ::JObject
+}
 }
 
+oo::define ::LogoData {
+    method initDefaults_LogoData {} {
+        my variable NAME IMAGEPATH IMAGEFILENAME IMAGE
+        set NAME {}
+        set IMAGEPATH {}
+        set IMAGEFILENAME {}
+        set IMAGE {}
+    }
+    method initFields_LogoData {} {
+        my jset NAME "LOGO_NAME"
+        my jset IMAGEPATH "LOGO_IMAGE_PATH"
+        my jset IMAGEFILENAME "LOGO_IMAGE_FILE_NAME"
+        my jset IMAGE "LOGO_IMAGE"
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_LogoData
+        next
+        my initFields_LogoData
+    }
+}
+jregisterclass {org.allbinary.logic.visual.transform.template.customizer.widgets.logo.LogoData} ::LogoData
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData::instance;
+namespace eval ::LogoData {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::LogoData new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::LogoData::staticGet_instance]
+    }
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-
-1;
 

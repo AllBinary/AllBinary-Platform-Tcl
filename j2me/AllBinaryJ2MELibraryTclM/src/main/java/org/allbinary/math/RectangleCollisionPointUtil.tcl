@@ -29,9 +29,7 @@ oo::define ::RectangleCollisionPointUtil {
     }
     
     constructor {} {
-        my initDefaults_RectangleCollisionPointUtil
         next
-        my initFields_RectangleCollisionPointUtil
     }
     
     

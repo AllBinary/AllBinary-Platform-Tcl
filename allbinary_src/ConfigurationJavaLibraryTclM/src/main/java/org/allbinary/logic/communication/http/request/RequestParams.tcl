@@ -11,138 +11,141 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.http.request
 
 #Note: if request is destroyed or messed up this will not work. Use fileRequestParams
-package org::allbinary::logic::communication::http::request::RequestParams;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{map} = undef;
-    $self->{KEY} = "Key: ";
-    $self->{VALUE} = " Value: ";
+if {[info object isa class ::RequestParams]} {
+    oo::define ::RequestParams superclass ::JObject
+} else {
+oo::class create ::RequestParams {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new0(@arguments) if scalar(@arguments) == 0;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of RequestParams takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new0 {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{logUtil}->putF("New RequestParams Size: 0", $self, $self->{commonStrings}->{CONSTRUCTOR});
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $request) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{map} = $request->getParameterMap();
-        $self->{logUtil}->putF("RequestParams Size: " . $self->getMap()->keySet()->size(), $self, $self->{commonStrings}->{CONSTRUCTOR});
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $pageContext) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{map} = $pageContext->getRequest()->getParameterMap();
-        $self->{logUtil}->putF("Request Params Size: " . $self->getMap()->keySet()->size(), $self, $self->{commonStrings}->{CONSTRUCTOR});
-    return $self;
-}
-
-
-sub setMap {
-    my ($self, $map) = @_;
-        $self->{map} = $map;
-}
-
-
-sub getMap {
-    my ($self) = @_;
-        return $self->{map};
-}
-
-
-sub toXmlNode {
-    my ($self, $document) = @_;
-        try {
-            my $node = $document->createElement($org::allbinary::logic::communication::http::request::RequestData::REQUEST);
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            my $keys = $self->{map}->keySet();
-            my $keyArray = $keys->toArray();
-            my $size = scalar(@{$keyArray});
-            for (my $i = 0; $i < $size; $i++) {
-                my $key = $keyArray->[$i];
-                my $values = $self->{map}->get($key);
-                $stringBuffer->delete(0, $stringBuffer->length());
-                $stringBuffer->append($self->{KEY});
-                $stringBuffer->append($key);
-                $stringBuffer->append($self->{VALUE});
-                $stringBuffer->append($values->[0]);
-                $self->{logUtil}->putF($stringBuffer->toString(), $self, "toXmlNode(document)");
-                $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $org::allbinary::logic::communication::http::request::RequestData::PARAMETER, ("" . $key), ("" . $values->[0])));
+oo::define ::RequestParams {
+    method initDefaults_RequestParams {} {
+        my variable logUtil commonStrings map KEY VALUE
+        set logUtil {}
+        set commonStrings {}
+        set map {}
+        set KEY {}
+        set VALUE {}
+    }
+    method initFields_RequestParams {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        
+        my jset KEY "Key: "
+        my jset VALUE " Value: "
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_RequestParams
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 0} {
+                lappend jctorCalls [list jctor_RequestParams_1 {*}$jctorArgs]
+                next 
+                my initFields_RequestParams
+                break
             }
-            return $node;
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "toXmlNode(document)", $e);
-            return undef;
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {HttpServletRequest}]} {
+                lassign $jctorArgs request
+                lappend jctorCalls [list jctor_RequestParams_2 {*}$jctorArgs]
+                next 
+                my initFields_RequestParams
+                break
+            }
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {PageContext}]} {
+                lassign $jctorArgs pageContext
+                lappend jctorCalls [list jctor_RequestParams_3 {*}$jctorArgs]
+                next 
+                my initFields_RequestParams
+                break
+            }
+            ::error "No matching RequestParams constructor for [llength $jctorArgs] arguments"
         }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_RequestParams_1 {} {
+        [my jget logUtil] putF "New RequestParams Size: 0" [self] [[my jget commonStrings] jget CONSTRUCTOR]
+    }
+    
+    method jctor_RequestParams_2 {request} {
+        my jset map [$request getParameterMap]
+        [my jget logUtil] putF [string cat "RequestParams Size: " [jstr [[[my getMap] keySet] size]]] [self] [[my jget commonStrings] jget CONSTRUCTOR]
+    }
+    
+    method jctor_RequestParams_3 {pageContext} {
+        my jset map [[$pageContext getRequest] getParameterMap]
+        [my jget logUtil] putF [string cat "Request Params Size: " [jstr [[[my getMap] keySet] size]]] [self] [[my jget commonStrings] jget CONSTRUCTOR]
+    }
+    
+
+    method setMap {map} {
+        my jset map $map
+    }
+    
+
+    method getMap {} {
+        return [my jget map]
+    }
+    
+
+    method toXmlNode {document} {
+        my variable logUtil map
+        try {
+            set node [$document createElement [::RequestData::staticGet_REQUEST]]
+            set stringBuffer [::StringMaker new]
+            set keys [$map keySet]
+            set keyArray [$keys toArray]
+            set size [$keyArray length]
+            for {set i 0} {[expr {$i < $size}]} {jpostincr i 1} {
+                set key [$keyArray get $i]
+                set values [$map get $key]
+                $stringBuffer delete 0 [$stringBuffer length]
+                $stringBuffer append [my jget KEY]
+                $stringBuffer append $key
+                $stringBuffer append [my jget VALUE]
+                $stringBuffer append [$values get 0]
+                $logUtil putF [jstr $stringBuffer] [self] "toXmlNode(document)"
+                $node appendChild [::ModDomHelper::createNameValueNodes $document [::RequestData::staticGet_PARAMETER] [jstringfrom $key] [jstringfrom [$values get 0]]]
+            }
+            return $node
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "toXmlNode(document)" $e
+            return {}
+        }
+    }
+    
+
+    method toHashMap {} {
+        my variable map
+        set hashMap [[::StdUtil::getInstance] createHashMap]
+        set keys [$map keySet]
+        set keyArray [$keys toArray]
+        set size [$keyArray length]
+        set stringBuffer [::StringMaker new]
+        for {set i 0} {[expr {$i < $size}]} {jpostincr i 1} {
+            set key [$keyArray get $i]
+            set values [$map get $key]
+            $hashMap put [jstringfrom $key] [jstringfrom [$values get 0]]
+        }
+        $stringBuffer delete 0 [$stringBuffer length]
+        $stringBuffer append "RequestParams: "
+        $stringBuffer append [jstr $map]
+        $stringBuffer append "\ntoHashMap: "
+        $stringBuffer append [jstr $hashMap]
+        [my jget logUtil] putF [jstr $stringBuffer] [self] "toHashMap()"
+        return $hashMap
+    }
+}
+jregisterclass {org.allbinary.logic.communication.http.request.RequestParams} ::RequestParams
+
+namespace eval ::RequestParams {
 }
 
-
-# throws Exception
-sub toHashMap {
-    my ($self) = @_;
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        my $keys = $self->{map}->keySet();
-        my $keyArray = $keys->toArray();
-        my $size = scalar(@{$keyArray});
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        for (my $i = 0; $i < $size; $i++) {
-            my $key = $keyArray->[$i];
-            my $values = $self->{map}->get($key);
-            $hashMap->put(("" . $key), ("" . $values->[0]));
-        }
-        $stringBuffer->delete(0, $stringBuffer->length());
-        $stringBuffer->append("RequestParams: ");
-        $stringBuffer->append($self->{map}->toString());
-        $stringBuffer->append("\ntoHashMap: ");
-        $stringBuffer->append($hashMap->toString());
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, "toHashMap()");
-        return $hashMap;
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-# use java::util::Map ();
-# use java::util::Set ();
-# use javax::servlet::http::HttpServletRequest ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonStrings ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::logic::communication::http::request::RequestData ();
-
-1;
 

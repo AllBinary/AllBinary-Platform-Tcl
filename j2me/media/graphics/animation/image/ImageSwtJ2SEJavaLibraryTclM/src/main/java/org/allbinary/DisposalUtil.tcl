@@ -23,7 +23,8 @@ oo::class create ::DisposalUtil {
 
 oo::define ::DisposalUtil {
     method initDefaults_DisposalUtil {} {
-        my jset commonStrings {}
+        my variable commonStrings
+        set commonStrings {}
     }
     method initFields_DisposalUtil {} {
         my jset commonStrings [::CommonStrings::getInstance]

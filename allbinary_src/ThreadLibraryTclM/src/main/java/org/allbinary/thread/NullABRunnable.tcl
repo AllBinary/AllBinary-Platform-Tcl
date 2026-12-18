@@ -30,9 +30,7 @@ oo::define ::NullABRunnable {
     }
 
     constructor {} {
-        my initDefaults_NullABRunnable
         next
-        my initFields_NullABRunnable
     }
     
     

@@ -29,9 +29,7 @@ oo::define ::TrackingEventFactory {
     }
     
     constructor {} {
-        my initDefaults_TrackingEventFactory
         next
-        my initFields_TrackingEventFactory
     }
     
 

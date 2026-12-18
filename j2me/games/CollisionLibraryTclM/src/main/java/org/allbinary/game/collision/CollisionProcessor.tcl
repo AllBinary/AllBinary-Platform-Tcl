@@ -17,9 +17,7 @@ oo::define ::CollisionProcessor {
     }
 
     constructor {} {
-        my initDefaults_CollisionProcessor
         next
-        my initFields_CollisionProcessor
     }
     
 

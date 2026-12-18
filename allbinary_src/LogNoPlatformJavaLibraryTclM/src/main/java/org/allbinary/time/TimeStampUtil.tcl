@@ -31,9 +31,7 @@ oo::define ::TimeStampUtil {
     
     
     constructor {} {
-        my initDefaults_TimeStampUtil
         next
-        my initFields_TimeStampUtil
     }
     
 

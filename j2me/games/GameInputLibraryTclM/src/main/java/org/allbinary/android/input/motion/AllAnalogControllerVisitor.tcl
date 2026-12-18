@@ -30,9 +30,7 @@ oo::define ::AllAnalogControllerVisitor {
     }
 
     constructor {} {
-        my initDefaults_AllAnalogControllerVisitor
         next
-        my initFields_AllAnalogControllerVisitor
     }
     
     method process {args} {

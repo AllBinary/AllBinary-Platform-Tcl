@@ -11,90 +11,89 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.configuration
 
 #name="inputAutomationConfiguration", 
-package org::allbinary::input::automation::configuration::InputAutomationConfiguration;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $FILENAME = "InputAutomationConfig.xml";
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{installed} = 0;
-    $self->{inputAutomationModuleConfigurationList} = undef;
+if {[info object isa class ::InputAutomationConfiguration]} {
+    oo::define ::InputAutomationConfiguration superclass ::JObject
+} else {
+oo::class create ::InputAutomationConfiguration {
+    superclass ::JObject
+}
 }
 
+oo::define ::InputAutomationConfiguration {
+    method initDefaults_InputAutomationConfiguration {} {
+        my variable logUtil installed inputAutomationModuleConfigurationList
+        set logUtil {}
+        set installed false
+        set inputAutomationModuleConfigurationList {}
+    }
+    method initFields_InputAutomationConfiguration {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_InputAutomationConfiguration
+        next
+        my initFields_InputAutomationConfiguration
+    }
+    
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+    method isInstalled {} {
+        return [my jget installed]
+    }
+    
+
+    method setInstalled {installed} {
+        my jset installed $installed
+        [my jget logUtil] putF [string cat "Installed: " [jstr $installed]] [self] "setIntalled"
+    }
+    
+
+    method getInputAutomationModuleConfigurationList {} {
+        return [my jget inputAutomationModuleConfigurationList]
+    }
+    
+
+    method save {} {
+        set document [::DomDocumentHelper::create]
+        set file [::File new [::InputAutomationConfiguration::staticGet_FILENAME]]
+        [::FileUtil::getInstance] copy [::AbPath new [$file getAbsolutePath] [[::StringUtil::getInstance] jget EMPTY_STRING]] [::AbPath new [string cat [$file getAbsolutePath] ".bak.xml"] [[::StringUtil::getInstance] jget EMPTY_STRING]]
+        set jaxbContext [::JAXBContext::newInstance {::InputAutomationConfiguration}]
+        set marshaller [$jaxbContext createMarshaller]
+        $marshaller setProperty [::Marshaller::staticGet_JAXB_FORMATTED_OUTPUT] true
+        $marshaller marshal [self] $document
+        ::DomDocumentFileHelper::save [::FileWrapperUtil::wrapFile $file] $document
+    }
+}
+jregisterclass {org.allbinary.input.automation.configuration.InputAutomationConfiguration} ::InputAutomationConfiguration
+
+namespace eval ::InputAutomationConfiguration {
+    variable FILENAMEValue {}
+    variable FILENAMESet 0
+    proc staticGet_FILENAME {} {
+        variable FILENAMEValue
+        variable FILENAMESet
+        if {!$FILENAMESet} {
+            set FILENAMESet 1
+            set FILENAMEValue "InputAutomationConfig.xml"
+        }
+        return $FILENAMEValue
+    }
+    proc staticSet_FILENAME {value} {
+        variable FILENAMEValue
+        variable FILENAMESet
+        set FILENAMESet 1
+        set FILENAMEValue $value
+    }
+    proc getFile {} {
+        return [::File new [::InputAutomationConfiguration::staticGet_FILENAME]]
+    }
 }
 
-
-sub getFile {
-    my ($class) = @_;
-        return 'java::io::File'->new($FILENAME);
-}
-
-
-sub isInstalled {
-    my ($self) = @_;
-        return $self->{installed};
-}
-
-
-sub setInstalled {
-    my ($self, $installed) = @_;
-        $self->{installed} = $installed;
-        $self->{logUtil}->putF("Installed: " . $installed, $self, "setIntalled");
-}
-
-
-sub getInputAutomationModuleConfigurationList {
-    my ($self) = @_;
-        return $self->{inputAutomationModuleConfigurationList};
-}
-
-
-# throws Exception
-sub save {
-    my ($self) = @_;
-        my $document = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create();
-        my $file = 'java::io::File'->new($FILENAME);
-        'org::allbinary::logic::io::file::FileUtil'->getInstance()->copy('org::allbinary::logic::io::path::AbPath'->new($file->getAbsolutePath(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}), 'org::allbinary::logic::io::path::AbPath'->new($file->getAbsolutePath() . ".bak.xml", 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}));
-        my $jaxbContext = 'javax::xml::bind::JAXBContext'->newInstance('org::allbinary::input::automation::configuration::InputAutomationConfiguration');
-        my $marshaller = $jaxbContext->createMarshaller();
-        $marshaller->setProperty($javax::xml::bind::Marshaller::JAXB_FORMATTED_OUTPUT, 1);
-        $marshaller->marshal($self, $document);
-        'org::allbinary::data::tree::dom::document::DomDocumentFileHelper'->save('org::allbinary::logic::io::file::FileWrapperUtil'->wrapFile($file), $document);
-}
-
-use java::lang::Object ();
-use java::io::File ();
-# use java::util::List ();
-# use javax::xml::bind::JAXBContext ();
-# use javax::xml::bind::Marshaller ();
-# use javax::xml::bind::annotation::XmlAccessType ();
-# use javax::xml::bind::annotation::XmlAccessorType ();
-# use javax::xml::bind::annotation::XmlElement ();
-# use javax::xml::bind::annotation::XmlRootElement ();
-# use javax::xml::bind::annotation::XmlType ();
-use org::allbinary::data::tree::dom::document::DomDocumentFileHelper ();
-use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
-use org::allbinary::input::automation::module::configuration::InputAutomationModuleConfiguration ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::file::FileUtil ();
-use org::allbinary::logic::io::file::FileWrapperUtil ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::logic::string::StringUtil ();
-use org::w3c::dom::Document ();
-
-1;
 

@@ -11,30 +11,34 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.android.input.motion
 
-package org::allbinary::android::input::motion::MotionEventProcessor;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::MotionEventProcessor]} {
+    oo::define ::MotionEventProcessor superclass ::JObject
+} else {
+oo::class create ::MotionEventProcessor {
+    superclass ::JObject
+}
 }
 
+oo::define ::MotionEventProcessor {
+    method initDefaults_MotionEventProcessor {} {
+    }
+    method initFields_MotionEventProcessor {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
 
-# throws Exception
-sub process {
-    my ($self, $motionEvent) = @_;
+    method process {motionEvent} {
+    }
+}
+jregisterclass {org.allbinary.android.input.motion.MotionEventProcessor} ::MotionEventProcessor
+
+namespace eval ::MotionEventProcessor {
 }
 
-use java::lang::Object ();
-# use android::view::MotionEvent ();
-
-1;
 

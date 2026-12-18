@@ -24,7 +24,8 @@ oo::class create ::MidletExitProcessor {
 
 oo::define ::MidletExitProcessor {
     method initDefaults_MidletExitProcessor {} {
-        my jset midlet {}
+        my variable midlet
+        set midlet {}
     }
     method initFields_MidletExitProcessor {} {
         
@@ -34,7 +35,6 @@ oo::define ::MidletExitProcessor {
     constructor {midlet} {
         my initDefaults_MidletExitProcessor
         next
-        my initFields_MidletExitProcessor
         my jset midlet $midlet
     }
     

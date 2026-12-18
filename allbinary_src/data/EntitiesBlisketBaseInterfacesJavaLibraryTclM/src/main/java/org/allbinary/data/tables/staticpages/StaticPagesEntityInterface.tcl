@@ -11,44 +11,46 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tables.staticpages
 
-# Java interface
-package org::allbinary::data::tables::staticpages::StaticPagesEntityInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::data::tables::BasicDataTableInterface';
-
-
-
-sub getFile {
-    my ($self, $store, $keywords) = @_;
-    die "abstract method getFile";
+if {[info object isa class ::StaticPagesEntityInterface]} {
+    oo::define ::StaticPagesEntityInterface superclass ::JObject
+} else {
+oo::class create ::StaticPagesEntityInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::StaticPagesEntityInterface {
+    method initDefaults_StaticPagesEntityInterface {} {
+    }
+    method initFields_StaticPagesEntityInterface {} {
+        return
+    }
+    
 
-sub delete {
-    my ($self, $value) = @_;
-    die "abstract method delete";
+    method getFile {store keywords} {
+        ::error [jexception AbstractMethodError getFile]
+    }
+    
+
+    method delete {value} {
+        ::error [jexception AbstractMethodError delete]
+    }
+    
+
+    method insert {values} {
+        ::error [jexception AbstractMethodError insert]
+    }
+    
+
+    method update {updatedValues} {
+        ::error [jexception AbstractMethodError update]
+    }
+}
+jregisterclass {org.allbinary.data.tables.staticpages.StaticPagesEntityInterface} ::StaticPagesEntityInterface {::BasicDataTableInterface}
+
+namespace eval ::StaticPagesEntityInterface {
 }
 
-
-sub insert {
-    my ($self, $values) = @_;
-    die "abstract method insert";
-}
-
-
-sub update {
-    my ($self, $updatedValues) = @_;
-    die "abstract method update";
-}
-
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::data::tables::BasicDataTableInterface ();
-
-1;
 

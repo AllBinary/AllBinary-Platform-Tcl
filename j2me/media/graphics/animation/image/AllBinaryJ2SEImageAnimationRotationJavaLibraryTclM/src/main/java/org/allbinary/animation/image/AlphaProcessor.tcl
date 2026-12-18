@@ -11,39 +11,57 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.animation.image
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ModifierBaseProcessor}
 
-package org::allbinary::animation::image::AlphaProcessor;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::animation::image::ModifierBaseProcessor';
-
-tie our $instanceC, 'java::lang::LazyStatic', sub { 'org::allbinary::animation::image::AlphaProcessor'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    return $self;
+if {[info object isa class ::AlphaProcessor]} {
+    oo::define ::AlphaProcessor superclass ::ModifierBaseProcessor
+} else {
+oo::class create ::AlphaProcessor {
+    superclass ::ModifierBaseProcessor
+}
 }
 
+oo::define ::AlphaProcessor {
+    method initDefaults_AlphaProcessor {} {
+    }
+    method initFields_AlphaProcessor {} {
+        return
+    }
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::animation::image::AlphaProcessor::instanceC;
+    constructor {} {
+        next
+    }
+    
+    
+
+    method updateAlpha {imageModifierUtil originalImage imageToShow index alpha} {
+        $imageModifierUtil setAlpha $originalImage $imageToShow $index $alpha
+    }
+}
+jregisterclass {org.allbinary.animation.image.AlphaProcessor} ::AlphaProcessor
+
+namespace eval ::AlphaProcessor {
+    variable instanceCValue {}
+    variable instanceCSet 0
+    proc staticGet_instanceC {} {
+        variable instanceCValue
+        variable instanceCSet
+        if {!$instanceCSet} {
+            set instanceCSet 1
+            set instanceCValue [::AlphaProcessor new]
+        }
+        return $instanceCValue
+    }
+    proc staticSet_instanceC {value} {
+        variable instanceCValue
+        variable instanceCSet
+        set instanceCSet 1
+        set instanceCValue $value
+    }
+    proc getInstance {} {
+        return [::AlphaProcessor::staticGet_instanceC]
+    }
 }
 
-
-sub updateAlpha {
-    my ($self, $imageModifierUtil, $originalImage, $imageToShow, $index, $alpha) = @_;
-        $imageModifierUtil->setAlpha($originalImage, $imageToShow, $index, $alpha);
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::media::image::ImageModifierUtil ();
-use org::allbinary::animation::image::ModifierBaseProcessor ();
-
-1;
 

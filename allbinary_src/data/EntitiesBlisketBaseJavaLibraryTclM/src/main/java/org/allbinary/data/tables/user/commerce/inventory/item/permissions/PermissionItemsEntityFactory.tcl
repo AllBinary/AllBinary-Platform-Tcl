@@ -11,54 +11,70 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tables.user.commerce.inventory.item.permissions
 
-package org::allbinary::data::tables::user::commerce::inventory::item::permissions::PermissionItemsEntityFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::data::tables::user::commerce::inventory::item::permissions::PermissionItemsEntityFactory'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::PermissionItemsEntityFactory]} {
+    oo::define ::PermissionItemsEntityFactory superclass ::JObject
+} else {
+oo::class create ::PermissionItemsEntityFactory {
+    superclass ::JObject
+}
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::data::tables::user::commerce::inventory::item::permissions::PermissionItemsEntityFactory::instance;
+oo::define ::PermissionItemsEntityFactory {
+    method initDefaults_PermissionItemsEntityFactory {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_PermissionItemsEntityFactory {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_PermissionItemsEntityFactory
+        next
+        my initFields_PermissionItemsEntityFactory
+    }
+    
 }
+jregisterclass {org.allbinary.data.tables.user.commerce.inventory.item.permissions.PermissionItemsEntityFactory} ::PermissionItemsEntityFactory
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-sub getPermissionItemsEntityInstance {
-    my ($class) = @_;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-        try {
-            return 'org::allbinary::data::tables::user::commerce::inventory::item::permissions::PermissionItemsEntity'->new();
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            if ($org::allbinary::data::tables::user::commerce::inventory::item::permissions::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::user::commerce::inventory::item::permissions::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{ENTITYFACTORYERROR})) {
-                $logUtil->put($commonStrings->{EXCEPTION}, "PermissionItemsEntityFactory", $commonStrings->{GET_INSTANCE}, $e);
-            }
-            return undef;
+namespace eval ::PermissionItemsEntityFactory {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::PermissionItemsEntityFactory new]
         }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::PermissionItemsEntityFactory::staticGet_instance]
+    }
+    proc getPermissionItemsEntityInstance {} {
+        set logUtil [::LogUtil::getInstance]
+        try {
+            return [::PermissionItemsEntity new]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set commonStrings [::CommonStrings::getInstance]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget ENTITYFACTORYERROR]]} {
+                $logUtil put [$commonStrings jget EXCEPTION] "PermissionItemsEntityFactory" [$commonStrings jget GET_INSTANCE] $e
+            }
+            return {}
+        }
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-
-1;
 

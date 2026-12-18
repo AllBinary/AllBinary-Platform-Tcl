@@ -11,65 +11,63 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.info
 
-package org::allbinary::logic::visual::transform::info::TransformInfoHttpComposite;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{transformInfoInterface} = undef;
+if {[info object isa class ::TransformInfoHttpComposite]} {
+    oo::define ::TransformInfoHttpComposite superclass ::JObject
+} else {
+oo::class create ::TransformInfoHttpComposite {
+    superclass ::JObject
+}
 }
 
-
-sub new {
-    my ($class, $transformInfoInterface) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        if ($org::allbinary::logic::visual::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("View Name: " . $transformInfoInterface->getName(), $self, $self->{commonStrings}->{CONSTRUCTOR});
+oo::define ::TransformInfoHttpComposite {
+    method initDefaults_TransformInfoHttpComposite {} {
+        my variable logUtil commonStrings transformInfoInterface
+        set logUtil {}
+        set commonStrings {}
+        set transformInfoInterface {}
+    }
+    method initFields_TransformInfoHttpComposite {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        
+        return
+    }
+    
+    constructor {transformInfoInterface} {
+        my initDefaults_TransformInfoHttpComposite
+        next
+        my initFields_TransformInfoHttpComposite
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            [my jget logUtil] putF [string cat "View Name: " [$transformInfoInterface getName]] [self] [[my jget commonStrings] jget CONSTRUCTOR]
         }
-        $self->{transformInfoInterface} = $transformInfoInterface;
-    return $self;
+        my jset transformInfoInterface $transformInfoInterface
+    }
+    
+
+    method getTransformInfoInterface {} {
+        return [my jget transformInfoInterface]
+    }
+    
+
+    method getWeblisketSession {} {
+        return [::WeblisketSession new [my getPropertiesHashMap] [my getPageContext]]
+    }
+    
+
+    method getPageContext {} {
+        return [[my jget transformInfoInterface] getPageContext]
+    }
+    
+
+    method getPropertiesHashMap {} {
+        return [[my jget transformInfoInterface] getPropertiesHashMap]
+    }
+}
+jregisterclass {org.allbinary.logic.visual.transform.info.TransformInfoHttpComposite} ::TransformInfoHttpComposite
+
+namespace eval ::TransformInfoHttpComposite {
 }
 
-
-# throws Exception
-sub getTransformInfoInterface {
-    my ($self) = @_;
-        return $self->{transformInfoInterface};
-}
-
-
-sub getWeblisketSession {
-    my ($self) = @_;
-        return 'org::allbinary::logic::communication::http::request::session::WeblisketSession'->new($self->getPropertiesHashMap(), $self->getPageContext());
-}
-
-
-sub getPageContext {
-    my ($self) = @_;
-        return $self->{transformInfoInterface}->getPageContext();
-}
-
-
-sub getPropertiesHashMap {
-    my ($self) = @_;
-        return $self->{transformInfoInterface}->getPropertiesHashMap();
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::logic::communication::http::request::session::WeblisketSession ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-
-1;
 

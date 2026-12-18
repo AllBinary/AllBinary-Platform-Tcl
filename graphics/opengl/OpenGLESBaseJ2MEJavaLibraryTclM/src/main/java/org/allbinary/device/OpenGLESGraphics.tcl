@@ -11,8 +11,9 @@ oo::class create ::OpenGLESGraphics {
 
 oo::define ::OpenGLESGraphics {
     method initDefaults_OpenGLESGraphics {} {
-        my jset commonStrings {}
-        my jset gl {}
+        my variable commonStrings gl
+        set commonStrings {}
+        set gl {}
     }
     method initFields_OpenGLESGraphics {} {
         my jset commonStrings [::CommonStrings::getInstance]

@@ -11,39 +11,57 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.system.security.licensing
 
-package org::allbinary::logic::system::security::licensing::LicenseInterfaceSingleton;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $licenseInterface, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::system::security::licensing::AbeNoLicense'->getInstance() };
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::LicenseInterfaceSingleton]} {
+    oo::define ::LicenseInterfaceSingleton superclass ::JObject
+} else {
+oo::class create ::LicenseInterfaceSingleton {
+    superclass ::JObject
+}
 }
 
+oo::define ::LicenseInterfaceSingleton {
+    method initDefaults_LicenseInterfaceSingleton {} {
+    }
+    method initFields_LicenseInterfaceSingleton {} {
+        return
+    }
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::system::security::licensing::LicenseInterfaceSingleton::licenseInterface;
+    constructor {} {
+        next
+    }
+    
+    
 }
+jregisterclass {org.allbinary.logic.system.security.licensing.LicenseInterfaceSingleton} ::LicenseInterfaceSingleton
 
-
-sub init {
-    my ($class, $licenseInterface) = @_;
-        if (defined($licenseInterface)) {
-            $org::allbinary::logic::system::security::licensing::LicenseInterfaceSingleton::licenseInterface = $licenseInterface;
+namespace eval ::LicenseInterfaceSingleton {
+    variable licenseInterfaceValue {}
+    variable licenseInterfaceSet 0
+    proc staticGet_licenseInterface {} {
+        variable licenseInterfaceValue
+        variable licenseInterfaceSet
+        if {!$licenseInterfaceSet} {
+            set licenseInterfaceSet 1
+            set licenseInterfaceValue [::AbeNoLicense::getInstance]
         }
+        return $licenseInterfaceValue
+    }
+    proc staticSet_licenseInterface {value} {
+        variable licenseInterfaceValue
+        variable licenseInterfaceSet
+        set licenseInterfaceSet 1
+        set licenseInterfaceValue $value
+    }
+    proc getInstance {} {
+        return [::LicenseInterfaceSingleton::staticGet_licenseInterface]
+    }
+    proc init {licenseInterface} {
+        if {[expr {$licenseInterface ne {}}]} {
+            ::LicenseInterfaceSingleton::staticSet_licenseInterface $licenseInterface
+        }
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::logic::system::security::licensing::AbeNoLicense ();
-
-1;
 

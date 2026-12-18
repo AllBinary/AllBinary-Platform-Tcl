@@ -24,11 +24,12 @@ oo::class create ::HighScoreTextBox {
 
 oo::define ::HighScoreTextBox {
     method initDefaults_HighScoreTextBox {} {
-        my jset virtualKeyboardEventHandler {}
-        my jset highScoreUtil {}
-        my jset pleaseWait {}
-        my jset paintable {}
-        my jset submitted false
+        my variable virtualKeyboardEventHandler highScoreUtil pleaseWait paintable submitted
+        set virtualKeyboardEventHandler {}
+        set highScoreUtil {}
+        set pleaseWait {}
+        set paintable {}
+        set submitted false
     }
     method initFields_HighScoreTextBox {} {
         my jset virtualKeyboardEventHandler [::VirtualKeyboardEventHandler::getInstance]
@@ -68,6 +69,7 @@ oo::define ::HighScoreTextBox {
     
 
     method close {} {
+        my variable paintable
         [my jget virtualKeyboardEventHandler] close
         my jset paintable [my jget pleaseWait]
         [my jget repaintBehavior] onChangeRepaint [self]

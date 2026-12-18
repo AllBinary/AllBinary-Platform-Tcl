@@ -11,65 +11,82 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.image.opengles
 
-package org::allbinary::image::opengles::OpenGLESImageExclusionUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::image::opengles::OpenGLESImageExclusionUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{EXCLUSION} = "font";
-    $self->{list} = 'org::allbinary::util::BasicArrayListD'->new();
+if {[info object isa class ::OpenGLESImageExclusionUtil]} {
+    oo::define ::OpenGLESImageExclusionUtil superclass ::JObject
+} else {
+oo::class create ::OpenGLESImageExclusionUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::OpenGLESImageExclusionUtil {
+    method initDefaults_OpenGLESImageExclusionUtil {} {
+        my variable EXCLUSION list
+        set EXCLUSION {}
+        set list {}
+    }
+    method initFields_OpenGLESImageExclusionUtil {} {
+        my jset EXCLUSION "font"
+        my jset list [::BasicArrayListD new]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_OpenGLESImageExclusionUtil
+        next
+        my initFields_OpenGLESImageExclusionUtil
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::image::opengles::OpenGLESImageExclusionUtil::instance;
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-sub isCustomScaling {
-    my ($self, $image) = @_;
-        my $imageName = $image->getName();
-        my $isNormalScaling = $self->{list}->size() == 0 || (index($imageName, $self->{EXCLUSION}) == 0);
-        if ($isNormalScaling) {
-            return 0;
+    method isCustomScaling {image} {
+        my variable list
+        set imageName [$image getName]
+        set isNormalScaling [expr {[expr {[$list size] == 0}] || [jstartswith $imageName [my jget EXCLUSION]]}]
+        if {$isNormalScaling} {
+            return false
         } else {
-            my $size = $self->{list}->size();
-            my $name = undef;
-            for (my $index = 0; $index < $size; $index++) {
-                $name = $self->{list}->get($index);
-                if ((index($imageName, $name) == 0)) {
-                    $isNormalScaling = 1;
+            set size [$list size]
+            set name {}
+            for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                set name [$list get $index]
+                if {[jstartswith $imageName $name]} {
+                    set isNormalScaling true
                 }
             }
         }
-        if ($isNormalScaling) {
-            return 0;
+        if {$isNormalScaling} {
+            return false
         } else {
-            return 1;
+            return true
         }
+    }
+}
+jregisterclass {org.allbinary.image.opengles.OpenGLESImageExclusionUtil} ::OpenGLESImageExclusionUtil
+
+namespace eval ::OpenGLESImageExclusionUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::OpenGLESImageExclusionUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::OpenGLESImageExclusionUtil::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-
-1;
 

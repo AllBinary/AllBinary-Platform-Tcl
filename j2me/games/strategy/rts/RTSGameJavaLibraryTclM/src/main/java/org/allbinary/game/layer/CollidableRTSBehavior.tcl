@@ -30,9 +30,7 @@ oo::define ::CollidableRTSBehavior {
     }
     
     constructor {collidable} {
-        my initDefaults_CollidableRTSBehavior
         next $collidable
-        my initFields_CollidableRTSBehavior
     }
     
 

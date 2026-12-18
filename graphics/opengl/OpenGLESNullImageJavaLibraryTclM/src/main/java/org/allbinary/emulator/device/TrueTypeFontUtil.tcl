@@ -24,7 +24,8 @@ oo::class create ::TrueTypeFontUtil {
 
 oo::define ::TrueTypeFontUtil {
     method initDefaults_TrueTypeFontUtil {} {
-        my jset fontImage {}
+        my variable fontImage
+        set fontImage {}
     }
     method initFields_TrueTypeFontUtil {} {
         my jset fontImage [::OpenGLESImage::staticGet_NULL_OPENGL_IMAGE]

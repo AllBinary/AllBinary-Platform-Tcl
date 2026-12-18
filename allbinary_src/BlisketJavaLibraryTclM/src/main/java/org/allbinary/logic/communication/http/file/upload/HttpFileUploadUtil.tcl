@@ -11,108 +11,118 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.http.file.upload
 
-package org::allbinary::logic::communication::http::file::upload::HttpFileUploadUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use Scalar::Util ();
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::communication::http::file::upload::HttpFileUploadUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::HttpFileUploadUtil]} {
+    oo::define ::HttpFileUploadUtil superclass ::JObject
+} else {
+oo::class create ::HttpFileUploadUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::HttpFileUploadUtil {
+    method initDefaults_HttpFileUploadUtil {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_HttpFileUploadUtil {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_HttpFileUploadUtil
+        next
+        my initFields_HttpFileUploadUtil
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::communication::http::file::upload::HttpFileUploadUtil::instance;
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-# throws Exception
-sub isValid {
-    my ($self, $anyType) = @_;
-        if (defined($anyType) && !((Scalar::Util::blessed($anyType) && $anyType->isa('String')))) {
-            if ((Scalar::Util::blessed($anyType) && $anyType->isa('org::apache::commons::fileupload::FileItem'))) {
-                return 1;
+    method isValid {anyType} {
+        if {[expr {[expr {$anyType ne {}}] && [expr {![jinstanceof $anyType ::String]}]}]} {
+            if {[jinstanceof $anyType ::FileItem]} {
+                return true
             } else {
-                die ("Object Not Instance Of FileItem but is: " . 'org::allbinary::logic::java::anyType::clazz::ClassUtil'->viewAll($anyType, 'org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE}));
+                ::error [jexception Exception [string cat "Object Not Instance Of FileItem but is: " [::ClassUtil::viewAll $anyType [[::CommonSeps::getInstance] jget NEW_LINE]]]]
             }
         }
-        return 0;
+        return false
+    }
+    
+    
 }
+jregisterclass {org.allbinary.logic.communication.http.file.upload.HttpFileUploadUtil} ::HttpFileUploadUtil
 
-
-# throws Exception
-sub log {
-    my ($class, $fileItem) = @_;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        my $commonSeps = 'org::allbinary::string::CommonSeps'->getInstance();
-        $stringBuffer->append("FileItem Log:");
-        $stringBuffer->append($commonSeps->{NEW_LINE});
-        $stringBuffer->append("Content Type:");
-        $stringBuffer->append($fileItem->getContentType());
-        $stringBuffer->append($commonSeps->{NEW_LINE});
-        $stringBuffer->append("Field Name:");
-        $stringBuffer->append($fileItem->getFieldName());
-        $stringBuffer->append($commonSeps->{NEW_LINE});
-        $stringBuffer->append("Name:");
-        $stringBuffer->append($fileItem->getName());
-        $stringBuffer->append($commonSeps->{NEW_LINE});
-        $stringBuffer->append("Size:");
-        $stringBuffer->append(" Not Calculated Yet");
-        if ($org::allbinary::logic::communication::http::file::upload::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::http::file::upload::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{HTTP})) {
-            $logUtil->putF($stringBuffer->toString(), __PACKAGE__->getInstance(), "log()");
+namespace eval ::HttpFileUploadUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::HttpFileUploadUtil new]
         }
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub log {
-    my ($class, $fileItem) = @_;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        my $commonSeps = 'org::allbinary::string::CommonSeps'->getInstance();
-        $stringBuffer->append("FileItem Log:");
-        $stringBuffer->append($commonSeps->{NEW_LINE});
-        $stringBuffer->append("Content Type:");
-        $stringBuffer->append($fileItem->getContentType());
-        $stringBuffer->append($commonSeps->{NEW_LINE});
-        $stringBuffer->append("Field Name:");
-        $stringBuffer->append($fileItem->getFieldName());
-        $stringBuffer->append($commonSeps->{NEW_LINE});
-        $stringBuffer->append("Name:");
-        $stringBuffer->append($fileItem->getName());
-        $stringBuffer->append($commonSeps->{NEW_LINE});
-        $stringBuffer->append("Size:");
-        $stringBuffer->appendlong(int($fileItem->getSize()));
-        if ($org::allbinary::logic::communication::http::file::upload::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::http::file::upload::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{HTTPREQUEST})) {
-            $logUtil->putF($stringBuffer->toString(), __PACKAGE__->getInstance(), "log()");
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::HttpFileUploadUtil::staticGet_instance]
+    }
+    proc log {args} {
+        if {[llength $args] == 1 && [joverload $args {FileItemStream}]} {return [log_overload0 {*}$args]}
+        if {[llength $args] == 1 && [joverload $args {FileItem}]} {return [log_overload1 {*}$args]}
+        if {[llength $args] ni {1 1}} {::error [jexception NoSuchMethodError "log with [llength $args] arguments"]}
+        ::error "No matching overload for log"
+    }
+    proc log_overload0 {fileItem} {
+        set logUtil [::LogUtil::getInstance]
+        set stringBuffer [::StringMaker new]
+        set commonSeps [::CommonSeps::getInstance]
+        $stringBuffer append "FileItem Log:"
+        $stringBuffer append [$commonSeps jget NEW_LINE]
+        $stringBuffer append "Content Type:"
+        $stringBuffer append [$fileItem getContentType]
+        $stringBuffer append [$commonSeps jget NEW_LINE]
+        $stringBuffer append "Field Name:"
+        $stringBuffer append [$fileItem getFieldName]
+        $stringBuffer append [$commonSeps jget NEW_LINE]
+        $stringBuffer append "Name:"
+        $stringBuffer append [$fileItem getName]
+        $stringBuffer append [$commonSeps jget NEW_LINE]
+        $stringBuffer append "Size:"
+        $stringBuffer append " Not Calculated Yet"
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget HTTP]]} {
+            $logUtil putF [jstr $stringBuffer] [::HttpFileUploadUtil::getInstance] "log()"
         }
+    }
+    proc log_overload1 {fileItem} {
+        set logUtil [::LogUtil::getInstance]
+        set stringBuffer [::StringMaker new]
+        set commonSeps [::CommonSeps::getInstance]
+        $stringBuffer append "FileItem Log:"
+        $stringBuffer append [$commonSeps jget NEW_LINE]
+        $stringBuffer append "Content Type:"
+        $stringBuffer append [$fileItem getContentType]
+        $stringBuffer append [$commonSeps jget NEW_LINE]
+        $stringBuffer append "Field Name:"
+        $stringBuffer append [$fileItem getFieldName]
+        $stringBuffer append [$commonSeps jget NEW_LINE]
+        $stringBuffer append "Name:"
+        $stringBuffer append [$fileItem getName]
+        $stringBuffer append [$commonSeps jget NEW_LINE]
+        $stringBuffer append "Size:"
+        $stringBuffer appendlong [$fileItem getSize]
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget HTTPREQUEST]]} {
+            $logUtil putF [jstr $stringBuffer] [::HttpFileUploadUtil::getInstance] "log()"
+        }
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::java::anyType::clazz::ClassUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonSeps ();
-use org::apache::commons::fileupload::FileItem ();
-use org::apache::commons::fileupload::FileItemStream ();
-
-1;
 

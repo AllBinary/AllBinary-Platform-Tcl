@@ -11,23 +11,31 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.info.objectConfig.generator
 
-# Java interface
-package org::allbinary::logic::visual::transform::info::objectConfig::generator::TransformInfoObjectConfigGeneratorFactoryInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-# throws Exception
-sub getInstance {
-    my ($self, $transformInfoInterface) = @_;
-    die "abstract method getInstance";
+if {[info object isa class ::TransformInfoObjectConfigGeneratorFactoryInterface]} {
+    oo::define ::TransformInfoObjectConfigGeneratorFactoryInterface superclass ::JObject
+} else {
+oo::class create ::TransformInfoObjectConfigGeneratorFactoryInterface {
+    superclass ::JObject
+}
 }
 
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
+oo::define ::TransformInfoObjectConfigGeneratorFactoryInterface {
+    method initDefaults_TransformInfoObjectConfigGeneratorFactoryInterface {} {
+    }
+    method initFields_TransformInfoObjectConfigGeneratorFactoryInterface {} {
+        return
+    }
+    
 
-1;
+    method getInstance {transformInfoInterface} {
+        ::error [jexception AbstractMethodError getInstance]
+    }
+}
+jregisterclass {org.allbinary.logic.visual.transform.info.objectConfig.generator.TransformInfoObjectConfigGeneratorFactoryInterface} ::TransformInfoObjectConfigGeneratorFactoryInterface
+
+namespace eval ::TransformInfoObjectConfigGeneratorFactoryInterface {
+}
+
 

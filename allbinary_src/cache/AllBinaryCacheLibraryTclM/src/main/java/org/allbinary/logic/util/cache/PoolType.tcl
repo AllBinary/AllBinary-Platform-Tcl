@@ -23,7 +23,8 @@ oo::class create ::PoolType {
 
 oo::define ::PoolType {
     method initDefaults_PoolType {} {
-        my jset cacheType {}
+        my variable cacheType
+        set cacheType {}
     }
     method initFields_PoolType {} {
         
@@ -33,7 +34,6 @@ oo::define ::PoolType {
     constructor {cacheType} {
         my initDefaults_PoolType
         next
-        my initFields_PoolType
         my jset cacheType $cacheType
     }
     

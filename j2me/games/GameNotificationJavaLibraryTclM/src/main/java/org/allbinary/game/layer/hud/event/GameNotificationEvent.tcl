@@ -24,10 +24,11 @@ oo::class create ::GameNotificationEvent {
 
 oo::define ::GameNotificationEvent {
     method initDefaults_GameNotificationEvent {} {
-        my jset string {}
-        my jset seconds {}
-        my jset basicColor {}
-        my jset removeable {}
+        my variable string seconds basicColor removeable
+        set string {}
+        set seconds {}
+        set basicColor {}
+        set removeable {}
     }
     method initFields_GameNotificationEvent {} {
         my jset string [[::StringUtil::getInstance] jget EMPTY_STRING]

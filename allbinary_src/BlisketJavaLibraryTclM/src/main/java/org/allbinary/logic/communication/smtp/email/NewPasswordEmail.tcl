@@ -11,98 +11,95 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.smtp.email
 
-package org::allbinary::logic::communication::smtp::email::NewPasswordEmail;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{abeClientInformation} = undef;
-    $self->{userInterface} = undef;
-    $self->{newPassword} = undef;
+if {[info object isa class ::NewPasswordEmail]} {
+    oo::define ::NewPasswordEmail superclass ::JObject
+} else {
+oo::class create ::NewPasswordEmail {
+    superclass ::JObject
+}
 }
 
+oo::define ::NewPasswordEmail {
+    method initDefaults_NewPasswordEmail {} {
+        my variable logUtil commonStrings abeClientInformation userInterface newPassword
+        set logUtil {}
+        set commonStrings {}
+        set abeClientInformation {}
+        set userInterface {}
+        set newPassword {}
+    }
+    method initFields_NewPasswordEmail {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        
+        
+        
+        return
+    }
+    
+    constructor {abeClientInformation userInterface newPassword} {
+        my initDefaults_NewPasswordEmail
+        next
+        my initFields_NewPasswordEmail
+        my jset abeClientInformation $abeClientInformation
+        my jset userInterface $userInterface
+        my jset newPassword $newPassword
+    }
+    
 
-sub new {
-    my ($class, $abeClientInformation, $userInterface, $newPassword) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{abeClientInformation} = $abeClientInformation;
-        $self->{userInterface} = $userInterface;
-        $self->{newPassword} = $newPassword;
-    return $self;
-}
+    method process {} {
+        my notifyStoreAdmin
+        my notifyUser
+    }
+    
 
-
-# throws Exception
-sub process {
-    my ($self) = @_;
-        $self->notifyStoreAdmin();
-        $self->notifyUser();
-}
-
-
-# throws Exception
-sub notifyStoreAdmin {
-    my ($self) = @_;
+    method notifyStoreAdmin {} {
+        my variable logUtil
         try {
-            if ($org::allbinary::logic::communication::smtp::email::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::smtp::email::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{EMAILLOGGING})) {
-                $self->{logUtil}->putF("notifyStoreAdmin", $self, "notifyStoreAdmin");
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget EMAILLOGGING]]} {
+                $logUtil putF "notifyStoreAdmin" [self] "notifyStoreAdmin"
             }
-            my $emailSubject = "New Password For User: " . $self->{userInterface}->getUserName();
-            my $emailBody = "New Password: " . $self->{newPassword};
-            my $basicEmailInfo = 'org::allbinary::logic::communication::smtp::info::AdminEmailInfo'->new($emailSubject, $emailBody);
-            my $emailInfo = 'org::allbinary::logic::communication::smtp::info::EmailInfo'->new($basicEmailInfo);
-            my $adminUserEmailEventHandler = 'org::allbinary::logic::communication::smtp::event::handler::factory::AdminUserEmailEventHandlerSingletons'->getInstance()->getInstance($self->{abeClientInformation}, $org::allbinary::logic::communication::smtp::event::UserEmailEventNameData::NEWPASSWORD);
-            $adminUserEmailEventHandler->receiveEmailInfo($org::allbinary::logic::communication::smtp::event::UserEmailEventNameData::NEWPASSWORD, $emailInfo);
-        } catch ($e) {
-            if ($org::allbinary::logic::communication::smtp::email::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::smtp::email::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{EMAILLOGGINGERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "emailAdmin", $e);
+            set emailSubject [string cat "New Password For User: " [[my jget userInterface] getUserName]]
+            set emailBody [string cat "New Password: " [my jget newPassword]]
+            set basicEmailInfo [::AdminEmailInfo new $emailSubject $emailBody]
+            set emailInfo [::EmailInfo new $basicEmailInfo]
+            set adminUserEmailEventHandler [[::AdminUserEmailEventHandlerSingletons::getInstance] getInstance [my jget abeClientInformation] [::UserEmailEventNameData::staticGet_NEWPASSWORD]]
+            $adminUserEmailEventHandler receiveEmailInfo [::UserEmailEventNameData::staticGet_NEWPASSWORD] $emailInfo
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget EMAILLOGGINGERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "emailAdmin" $e
             }
         }
-}
+    }
+    
 
-
-# throws Exception
-sub notifyUser {
-    my ($self) = @_;
+    method notifyUser {} {
+        my variable logUtil
         try {
-            if ($org::allbinary::logic::communication::smtp::email::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::smtp::email::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{EMAILLOGGING})) {
-                $self->{logUtil}->putF("Email User", $self, "notifyUser()");
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget EMAILLOGGING]]} {
+                $logUtil putF "Email User" [self] "notifyUser()"
             }
-            my $subject = "New Password";
-            my $body = "New Password: " . $self->{newPassword};
-            my $basicEmailInfo = 'org::allbinary::logic::communication::smtp::info::AdminEmailInfo'->new($subject, $body);
-            my $emailInfo = 'org::allbinary::logic::communication::smtp::info::EmailInfo'->new($basicEmailInfo);
-            my $userEmailEventHandler = 'org::allbinary::logic::communication::smtp::event::handler::factory::UserEmailEventHandlerSingletons'->getInstance()->getInstance($self->{abeClientInformation}, $org::allbinary::logic::communication::smtp::event::UserEmailEventNameData::NEWPASSWORD, $self->{userInterface});
-            $userEmailEventHandler->receiveEmailInfo($org::allbinary::logic::communication::smtp::event::UserEmailEventNameData::NEWPASSWORD, $emailInfo);
-        } catch ($e) {
-            if ($org::allbinary::logic::communication::smtp::email::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::smtp::email::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{EMAILLOGGINGERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "notifyUser", $e);
+            set subject "New Password"
+            set body [string cat "New Password: " [my jget newPassword]]
+            set basicEmailInfo [::AdminEmailInfo new $subject $body]
+            set emailInfo [::EmailInfo new $basicEmailInfo]
+            set userEmailEventHandler [[::UserEmailEventHandlerSingletons::getInstance] getInstance [my jget abeClientInformation] [::UserEmailEventNameData::staticGet_NEWPASSWORD] [my jget userInterface]]
+            $userEmailEventHandler receiveEmailInfo [::UserEmailEventNameData::staticGet_NEWPASSWORD] $emailInfo
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget EMAILLOGGINGERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "notifyUser" $e
             }
-            die $e;
+            ::error $e
         }
+    }
+}
+jregisterclass {org.allbinary.logic.communication.smtp.email.NewPasswordEmail} ::NewPasswordEmail
+
+namespace eval ::NewPasswordEmail {
 }
 
-use java::lang::Object ();
-use org::allbinary::business::user::UserInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::smtp::event::UserEmailEventNameData ();
-use org::allbinary::logic::communication::smtp::event::handler::UserEmailEventHandler ();
-use org::allbinary::logic::communication::smtp::event::handler::factory::AdminUserEmailEventHandlerSingletons ();
-use org::allbinary::logic::communication::smtp::event::handler::factory::UserEmailEventHandlerSingletons ();
-use org::allbinary::logic::communication::smtp::info::AdminEmailInfo ();
-use org::allbinary::logic::communication::smtp::info::BasicEmailInfo ();
-use org::allbinary::logic::communication::smtp::info::EmailInfo ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::string::CommonStrings ();
-
-1;
 

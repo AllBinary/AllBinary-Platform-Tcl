@@ -23,18 +23,19 @@ oo::class create ::ThreadPool {
 
 oo::define ::ThreadPool {
     method initDefaults_ThreadPool {} {
-        my jset logUtil {}
-        my jset commonStrings {}
-        my jset NULL_RUNNABLE {}
-        my jset threadPoolStrings {}
-        my jset threadObjectUtil {}
-        my jset poolName {}
-        my jset priority 0
-        my jset isAlive false
-        my jset taskQueue {}
-        my jset threadID 0
-        my jset numThreads 0
-        my jset runningTask false
+        my variable logUtil commonStrings NULL_RUNNABLE threadPoolStrings threadObjectUtil poolName priority isAlive taskQueue threadID numThreads runningTask
+        set logUtil {}
+        set commonStrings {}
+        set NULL_RUNNABLE {}
+        set threadPoolStrings {}
+        set threadObjectUtil {}
+        set poolName {}
+        set priority 0
+        set isAlive false
+        set taskQueue {}
+        set threadID 0
+        set numThreads 0
+        set runningTask false
     }
     method initFields_ThreadPool {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -63,7 +64,8 @@ oo::define ::ThreadPool {
     
 
     method init {} {
-        if {[expr {![my jget isAlive]}]} {
+        my variable isAlive
+        if {[expr {!$isAlive}]} {
             my jset isAlive true
             my jset taskQueue [::BasicArrayListD new]
             set pooledThread {}
@@ -82,6 +84,7 @@ oo::define ::ThreadPool {
     
 
     method runTaskWithPriority {task} {
+        my variable threadObjectUtil taskQueue
         set jmonitorN70967 [self]
         ::JThreads::enter $jmonitorN70967
         try {
@@ -89,21 +92,21 @@ oo::define ::ThreadPool {
                 my init
             }
             if {[expr {$task ne {}}]} {
-                set size [[my jget taskQueue] size]
+                set size [$taskQueue size]
                 set runnable {}
-                set lowerPriorityRunnable [[my jget threadObjectUtil] jget NULL_PRIORITY_RUNNABLE]
+                set lowerPriorityRunnable [$threadObjectUtil jget NULL_PRIORITY_RUNNABLE]
                 for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-                    set runnable [[my jget taskQueue] get $index]
+                    set runnable [$taskQueue get $index]
                     if {[expr {[$runnable getPriority] > [$task getPriority]}]} {
                         set lowerPriorityRunnable $runnable
                         break
                     }
                 }
-                if {[expr {$lowerPriorityRunnable eq [[my jget threadObjectUtil] jget NULL_PRIORITY_RUNNABLE]}]} {
-                    [my jget taskQueue] add $task
+                if {[expr {$lowerPriorityRunnable eq [$threadObjectUtil jget NULL_PRIORITY_RUNNABLE]}]} {
+                    $taskQueue add $task
                 } else {
-                    set index [[my jget taskQueue] indexOf $lowerPriorityRunnable]
-                    [my jget taskQueue] addAt $index $task
+                    set index [$taskQueue indexOf $lowerPriorityRunnable]
+                    $taskQueue addAt $index $task
                 }
                 my notify
             }
@@ -127,16 +130,17 @@ oo::define ::ThreadPool {
     
 
     method getTask {} {
+        my variable taskQueue
         set jmonitorN71842 [self]
         ::JThreads::enter $jmonitorN71842
         try {
-            while {[expr {[[my jget taskQueue] size] == 0}]} {
+            while {[expr {[$taskQueue size] == 0}]} {
                 if {[expr {![my jget isAlive]}]} {
                     return [my jget NULL_RUNNABLE]
                 }
                 my wait
             }
-            set runnable [[my jget taskQueue] removeAt 0]
+            set runnable [$taskQueue removeAt 0]
             return $runnable
         } finally {::JThreads::leave $jmonitorN71842}
     }
@@ -154,10 +158,11 @@ oo::define ::ThreadPool {
     
 
     method close {} {
+        my variable isAlive
         set jmonitorN72165 [self]
         ::JThreads::enter $jmonitorN72165
         try {
-            if {[my jget isAlive]} {
+            if {$isAlive} {
                 my jset isAlive false
                 [my jget taskQueue] clear
             }

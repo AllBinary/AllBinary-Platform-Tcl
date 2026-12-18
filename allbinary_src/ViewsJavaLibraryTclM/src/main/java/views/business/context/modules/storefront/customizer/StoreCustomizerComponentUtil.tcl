@@ -11,84 +11,95 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.business.context.modules.storefront.customizer
 
-package views::business::context::modules::storefront::customizer::StoreCustomizerComponentUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'views::business::context::modules::storefront::customizer::StoreCustomizerComponentUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::StoreCustomizerComponentUtil]} {
+    oo::define ::StoreCustomizerComponentUtil superclass ::JObject
+} else {
+oo::class create ::StoreCustomizerComponentUtil {
+    superclass ::JObject
+}
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $views::business::context::modules::storefront::customizer::StoreCustomizerComponentUtil::instance;
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-# throws Exception
-sub generate {
-    my ($self, $abeClientInformation, $transformInfoInterface) = @_;
-        if ($views::business::context::modules::storefront::customizer::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::modules::storefront::customizer::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("Generating Modified Views For: " . $transformInfoInterface->getName(), $self, "generateModifiedViews()");
+oo::define ::StoreCustomizerComponentUtil {
+    method initDefaults_StoreCustomizerComponentUtil {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_StoreCustomizerComponentUtil {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_StoreCustomizerComponentUtil
+        next
+        my initFields_StoreCustomizerComponentUtil
+    }
+    
+    method generate {args} {
+        if {[llength $args] == 2} {
+            lassign $args abeClientInformation transformInfoInterface
+        my variable logUtil
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            $logUtil putF [string cat "Generating Modified Views For: " [$transformInfoInterface getName]] [self] "generateModifiedViews()"
         }
-        my $customizerUtil = 'views::business::context::modules::storefront::customizer::CustomizerUtil'->getInstance();
-        my $allCustomizedViews = $customizerUtil->getTransformInfoObjectConfigGroupComponentNodes($transformInfoInterface);
-        my $size = $allCustomizedViews->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $nextTransformInfoInterface = $allCustomizedViews->get($index);
-            my $allViewsToBeModified = $customizerUtil->getTransformInfoObjectConfigComponentNodesToCustomize($transformInfoInterface, $nextTransformInfoInterface);
-            if ($views::business::context::modules::storefront::customizer::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::modules::storefront::customizer::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                $self->{logUtil}->putF("View or component that was modified by a Customizer: " . $nextTransformInfoInterface->getName(), $self, "generateModifiedViews()");
+        set customizerUtil [::CustomizerUtil::getInstance]
+        set allCustomizedViews [$customizerUtil getTransformInfoObjectConfigGroupComponentNodes $transformInfoInterface]
+        set size [$allCustomizedViews size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set nextTransformInfoInterface [$allCustomizedViews get $index]
+            set allViewsToBeModified [$customizerUtil getTransformInfoObjectConfigComponentNodesToCustomize $transformInfoInterface $nextTransformInfoInterface]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                $logUtil putF [string cat "View or component that was modified by a Customizer: " [$nextTransformInfoInterface getName]] [self] "generateModifiedViews()"
             }
-            $self->generate($abeClientInformation, $transformInfoInterface, $allViewsToBeModified);
+            my generate $abeClientInformation $transformInfoInterface $allViewsToBeModified
         }
-        return 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-}
-
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub generate {
-    my ($self, $abeClientInformation, $transformInfoInterface, $allViewsToBeModifiedVector) = @_;
-        my $customizerUtil = 'views::business::context::modules::storefront::customizer::CustomizerUtil'->getInstance();
-        my $size = $allViewsToBeModifiedVector->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $nextTransformInfoInterface = $allViewsToBeModifiedVector->get($index);
-            my $specifiedTransformInfoInterface = $customizerUtil->getTransformInfoInterfaceToCustomize($transformInfoInterface, $nextTransformInfoInterface);
-            if ($views::business::context::modules::storefront::customizer::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::modules::storefront::customizer::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                $self->{logUtil}->putF("Retrieved: " . $specifiedTransformInfoInterface->getName(), $self, "generateModifiedViews()");
+        return [[::StringUtil::getInstance] jget EMPTY_STRING]
+            return
+        }
+        if {[llength $args] == 3} {
+            lassign $args abeClientInformation transformInfoInterface allViewsToBeModifiedVector
+        set customizerUtil [::CustomizerUtil::getInstance]
+        set size [$allViewsToBeModifiedVector size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set nextTransformInfoInterface [$allViewsToBeModifiedVector get $index]
+            set specifiedTransformInfoInterface [$customizerUtil getTransformInfoInterfaceToCustomize $transformInfoInterface $nextTransformInfoInterface]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                [my jget logUtil] putF [string cat "Retrieved: " [$specifiedTransformInfoInterface getName]] [self] "generateModifiedViews()"
             }
-            'org::allbinary::logic::visual::transform::generator::TransformGeneratorUtil'->getInstance()->generate($abeClientInformation, $nextTransformInfoInterface, $specifiedTransformInfoInterface);
+            [::TransformGeneratorUtil::getInstance] generate $abeClientInformation $nextTransformInfoInterface $specifiedTransformInfoInterface
         }
+            return
+        }
+        return [next {*}$args]
+    }
+    
+}
+jregisterclass {views.business.context.modules.storefront.customizer.StoreCustomizerComponentUtil} ::StoreCustomizerComponentUtil
+
+namespace eval ::StoreCustomizerComponentUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::StoreCustomizerComponentUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::StoreCustomizerComponentUtil::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::visual::transform::generator::TransformGeneratorUtil ();
-use org::allbinary::logic::visual::transform::info::TransformInfo ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use views::business::context::modules::storefront::customizer::CustomizerUtil ();
-
-1;
 

@@ -11,109 +11,115 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.system.hardware.linux
 
-package org::allbinary::logic::system::hardware::linux::PCComponentFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::system::hardware::linux::PCComponentFactory'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{componentFactory} = 'org::allbinary::logic::system::hardware::components::ComponentFactory'->getInstance();
+if {[info object isa class ::PCComponentFactory]} {
+    oo::define ::PCComponentFactory superclass ::JObject
+} else {
+oo::class create ::PCComponentFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::PCComponentFactory {
+    method initDefaults_PCComponentFactory {} {
+        my variable logUtil componentFactory
+        set logUtil {}
+        set componentFactory {}
+    }
+    method initFields_PCComponentFactory {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset componentFactory [::ComponentFactory::getInstance]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_PCComponentFactory
+        next
+        my initFields_PCComponentFactory
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::system::hardware::linux::PCComponentFactory::instance;
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($self, $component, $componentData) = @_;
+    method getInstance {component componentData} {
+        my variable componentFactory
         try {
-            if (defined($component)) {
-                if (($component cmp $self->{componentFactory}->{ETHERNET}->toString()) == 0) {
-                    return 'org::allbinary::logic::system::hardware::components::linux::Ethernet'->new($componentData);
-                } elsif (($component cmp $self->{componentFactory}->{BRIDGE}->toString()) == 0) {
-                    return 'org::allbinary::logic::system::hardware::components::linux::Bridge'->new($componentData);
-                } elsif (($component cmp $self->{componentFactory}->{IDE}->toString()) == 0) {
-                    return 'org::allbinary::logic::system::hardware::components::linux::HardDriveController'->new($componentData);
-                } elsif (($component cmp $self->{componentFactory}->{MULTIMEDIA}->toString()) == 0) {
-                    return 'org::allbinary::logic::system::hardware::components::linux::Media'->new($componentData);
-                } elsif (($component cmp $self->{componentFactory}->{SCSI}->toString()) == 0) {
-                    return 'org::allbinary::logic::system::hardware::components::linux::HardDriveController'->new($componentData);
-                } elsif (($component cmp $self->{componentFactory}->{USB}->toString()) == 0) {
-                    return 'org::allbinary::logic::system::hardware::components::linux::Usb'->new($componentData);
-                } elsif (($component cmp $self->{componentFactory}->{VGA}->toString()) == 0) {
-                    return 'org::allbinary::logic::system::hardware::components::linux::Video'->new($componentData);
-                } elsif (($component cmp $self->{componentFactory}->{PCI}->toString()) == 0) {
-                    return 'org::allbinary::logic::system::hardware::components::linux::PCI'->new($componentData);
+            if {[expr {$component ne {}}]} {
+                if {[expr {[jcompareto $component [jstr [$componentFactory jget ETHERNET]]] == 0}]} {
+                    return [::Ethernet new $componentData]
+                } elseif {[expr {[jcompareto $component [jstr [$componentFactory jget BRIDGE]]] == 0}]} {
+                    return [::Bridge new $componentData]
+                } elseif {[expr {[jcompareto $component [jstr [$componentFactory jget IDE]]] == 0}]} {
+                    return [::HardDriveController new $componentData]
+                } elseif {[expr {[jcompareto $component [jstr [$componentFactory jget MULTIMEDIA]]] == 0}]} {
+                    return [::Media new $componentData]
+                } elseif {[expr {[jcompareto $component [jstr [$componentFactory jget SCSI]]] == 0}]} {
+                    return [::HardDriveController new $componentData]
+                } elseif {[expr {[jcompareto $component [jstr [$componentFactory jget USB]]] == 0}]} {
+                    return [::Usb new $componentData]
+                } elseif {[expr {[jcompareto $component [jstr [$componentFactory jget VGA]]] == 0}]} {
+                    return [::Video new $componentData]
+                } elseif {[expr {[jcompareto $component [jstr [$componentFactory jget PCI]]] == 0}]} {
+                    return [::PCI new $componentData]
                 }
             }
-            return 'org::allbinary::logic::system::hardware::components::linux::Unknown'->new($componentData);
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{FACTORYERROR})) {
-                $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{GET_INSTANCE}, $e);
+            return [::Unknown new $componentData]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set commonStrings [::CommonStrings::getInstance]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget FACTORYERROR]]} {
+                [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget GET_INSTANCE] $e
             }
-            return 'org::allbinary::logic::system::hardware::components::linux::Unknown'->new($commonStrings->{EXCEPTION});
+            return [::Unknown new [$commonStrings jget EXCEPTION]]
         }
+    }
+    
+
+    method getComponentType {component} {
+        my variable componentFactory
+        if {[expr {[jstringfind $component [jstr [$componentFactory jget ETHERNET]] first] >= 0}]} {
+            return [jstr [$componentFactory jget ETHERNET]]
+        } elseif {[expr {[jstringfind $component [jstr [$componentFactory jget BRIDGE]] first] >= 0}]} {
+            return [jstr [$componentFactory jget BRIDGE]]
+        } elseif {[expr {[jstringfind $component [jstr [$componentFactory jget IDE]] first] >= 0}]} {
+            return [jstr [$componentFactory jget IDE]]
+        } elseif {[expr {[jstringfind $component [jstr [$componentFactory jget MULTIMEDIA]] first] >= 0}]} {
+            return [jstr [$componentFactory jget MULTIMEDIA]]
+        } elseif {[expr {[jstringfind $component [jstr [$componentFactory jget SCSI]] first] >= 0}]} {
+            return [jstr [$componentFactory jget SCSI]]
+        } elseif {[expr {[jstringfind $component [jstr [$componentFactory jget USB]] first] >= 0}]} {
+            return [jstr [$componentFactory jget USB]]
+        } elseif {[expr {[jstringfind $component [jstr [$componentFactory jget VGA]] first] >= 0}]} {
+            return [jstr [$componentFactory jget VGA]]
+        } elseif {[expr {[jcompareto $component [jstr [$componentFactory jget PCI]]] == 0}]} {
+            return [jstr [$componentFactory jget PCI]]
+        }
+        return [jstr [$componentFactory jget UNKNOWN]]
+    }
+}
+jregisterclass {org.allbinary.logic.system.hardware.linux.PCComponentFactory} ::PCComponentFactory
+
+namespace eval ::PCComponentFactory {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::PCComponentFactory new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::PCComponentFactory::staticGet_instance]
+    }
 }
 
-
-sub getComponentType {
-    my ($self, $component) = @_;
-        if (index($component, $self->{componentFactory}->{ETHERNET}->toString()) >= 0) {
-            return $self->{componentFactory}->{ETHERNET}->toString();
-        } elsif (index($component, $self->{componentFactory}->{BRIDGE}->toString()) >= 0) {
-            return $self->{componentFactory}->{BRIDGE}->toString();
-        } elsif (index($component, $self->{componentFactory}->{IDE}->toString()) >= 0) {
-            return $self->{componentFactory}->{IDE}->toString();
-        } elsif (index($component, $self->{componentFactory}->{MULTIMEDIA}->toString()) >= 0) {
-            return $self->{componentFactory}->{MULTIMEDIA}->toString();
-        } elsif (index($component, $self->{componentFactory}->{SCSI}->toString()) >= 0) {
-            return $self->{componentFactory}->{SCSI}->toString();
-        } elsif (index($component, $self->{componentFactory}->{USB}->toString()) >= 0) {
-            return $self->{componentFactory}->{USB}->toString();
-        } elsif (index($component, $self->{componentFactory}->{VGA}->toString()) >= 0) {
-            return $self->{componentFactory}->{VGA}->toString();
-        } elsif (($component cmp $self->{componentFactory}->{PCI}->toString()) == 0) {
-            return $self->{componentFactory}->{PCI}->toString();
-        }
-        return $self->{componentFactory}->{UNKNOWN}->toString();
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
-use org::allbinary::logic::system::hardware::components::ComponentFactory ();
-use org::allbinary::logic::system::hardware::components::interfaces::HardwareComponentInterface ();
-use org::allbinary::logic::system::hardware::components::linux::Bridge ();
-use org::allbinary::logic::system::hardware::components::linux::Ethernet ();
-use org::allbinary::logic::system::hardware::components::linux::HardDriveController ();
-use org::allbinary::logic::system::hardware::components::linux::Media ();
-use org::allbinary::logic::system::hardware::components::linux::PCI ();
-use org::allbinary::logic::system::hardware::components::linux::Unknown ();
-use org::allbinary::logic::system::hardware::components::linux::Usb ();
-use org::allbinary::logic::system::hardware::components::linux::Video ();
-use org::allbinary::string::CommonStrings ();
-
-1;
 

@@ -23,11 +23,12 @@ oo::class create ::PATH_GLOBALS {
 
 oo::define ::PATH_GLOBALS {
     method initDefaults_PATH_GLOBALS {} {
-        my jset DATA_PATH {}
-        my jset INIT_PATH {}
-        my jset VIEWS_PATH {}
-        my jset LOG_PATH {}
-        my jset BACKUP_PATH {}
+        my variable DATA_PATH INIT_PATH VIEWS_PATH LOG_PATH BACKUP_PATH
+        set DATA_PATH {}
+        set INIT_PATH {}
+        set VIEWS_PATH {}
+        set LOG_PATH {}
+        set BACKUP_PATH {}
     }
     method initFields_PATH_GLOBALS {} {
         
@@ -42,7 +43,6 @@ oo::define ::PATH_GLOBALS {
     constructor {} {
         my initDefaults_PATH_GLOBALS
         next
-        my initFields_PATH_GLOBALS
         set stringBuffer [::StringMaker new]
         set abPathData [::AbPathData::getInstance]
         $stringBuffer append "data"

@@ -31,9 +31,7 @@ oo::define ::DownTouchInputToGameKeyEventAction {
     
     
     constructor {} {
-        my initDefaults_DownTouchInputToGameKeyEventAction
         next "Down Action" [[::TouchMotionGestureFactory::getInstance] jget DOWN] [[[::PlatformInputMappingFactory::getInstance] getPersistentInputMappingInstance] getInputMapping]
-        my initFields_DownTouchInputToGameKeyEventAction
     }
 }
 jregisterclass {org.allbinary.input.motion.touch.action.DownTouchInputToGameKeyEventAction} ::DownTouchInputToGameKeyEventAction

@@ -29,9 +29,7 @@ oo::define ::PartInterfaceUtil {
     }
 
     constructor {} {
-        my initDefaults_PartInterfaceUtil
         next
-        my initFields_PartInterfaceUtil
     }
     
 }

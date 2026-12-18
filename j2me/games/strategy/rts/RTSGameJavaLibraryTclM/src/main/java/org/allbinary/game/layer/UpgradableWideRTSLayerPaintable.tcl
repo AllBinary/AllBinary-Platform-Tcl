@@ -24,7 +24,8 @@ oo::class create ::UpgradableWideRTSLayerPaintable {
 
 oo::define ::UpgradableWideRTSLayerPaintable {
     method initDefaults_UpgradableWideRTSLayerPaintable {} {
-        my jset cost {}
+        my variable cost
+        set cost {}
     }
     method initFields_UpgradableWideRTSLayerPaintable {} {
         my jset cost [[::StringUtil::getInstance] jget EMPTY_STRING]

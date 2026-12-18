@@ -11,382 +11,349 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.info.objectConfig
 
-package org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfig;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{ownerTransformInfoInterface} = undef;
-    $self->{document} = undef;
-    $self->{outputTypeName} = undef;
+if {[info object isa class ::TransformInfoObjectConfig]} {
+    oo::define ::TransformInfoObjectConfig superclass ::JObject
+} else {
+oo::class create ::TransformInfoObjectConfig {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new2(@arguments) if scalar(@arguments) == 2;
-    return $class->_new3(@arguments) if scalar(@arguments) == 3;
-    die "No constructor of TransformInfoObjectConfig takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new1 {
-    my ($class, $transformInfoInterface) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{ownerTransformInfoInterface} = $transformInfoInterface;
-        $self->createDocument();
-        if ($org::allbinary::logic::visual::transform::info::objectConfig::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::info::objectConfig::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $stringBuffer->append("TransformInfo: ");
-            if (defined($self->{ownerTransformInfoInterface})) {
-                $stringBuffer->append($self->{ownerTransformInfoInterface}->getName());
+oo::define ::TransformInfoObjectConfig {
+    method initDefaults_TransformInfoObjectConfig {} {
+        my variable logUtil commonStrings ownerTransformInfoInterface document outputTypeName
+        set logUtil {}
+        set commonStrings {}
+        set ownerTransformInfoInterface {}
+        set document {}
+        set outputTypeName {}
+    }
+    method initFields_TransformInfoObjectConfig {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        
+        
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_TransformInfoObjectConfig
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs transformInfoInterface
+                lappend jctorCalls [list jctor_TransformInfoObjectConfig_1 {*}$jctorArgs]
+                next 
+                my initFields_TransformInfoObjectConfig
+                break
+            }
+            if {[llength $jctorArgs] == 2} {
+                lassign $jctorArgs transformInfoInterface document
+                lappend jctorCalls [list jctor_TransformInfoObjectConfig_2 {*}$jctorArgs]
+                next 
+                my initFields_TransformInfoObjectConfig
+                break
+            }
+            if {[llength $jctorArgs] == 3} {
+                lassign $jctorArgs transformInfoInterface name type
+                lappend jctorCalls [list jctor_TransformInfoObjectConfig_3 {*}$jctorArgs]
+                next 
+                my initFields_TransformInfoObjectConfig
+                break
+            }
+            ::error "No matching TransformInfoObjectConfig constructor for [llength $jctorArgs] arguments"
+        }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_TransformInfoObjectConfig_1 {transformInfoInterface} {
+        my jset ownerTransformInfoInterface $transformInfoInterface
+        my createDocument
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            set stringBuffer [::StringMaker new]
+            $stringBuffer append "TransformInfo: "
+            if {[expr {[my jget ownerTransformInfoInterface] ne {}}]} {
+                $stringBuffer append [[my jget ownerTransformInfoInterface] getName]
             } else {
-                $stringBuffer->append("No Owner!?#\@");
+                $stringBuffer append "No Owner!?#@"
             }
-            $stringBuffer->append("\nConstructed with document: ");
-            $stringBuffer->append($self->toString());
-            $self->{logUtil}->putF($stringBuffer->toString(), $self, "Constructor(TransformInfoInterface)");
+            $stringBuffer append "\nConstructed with document: "
+            $stringBuffer append [jstr [self]]
+            [my jget logUtil] putF [jstr $stringBuffer] [self] "Constructor(TransformInfoInterface)"
         }
-    return $self;
-}
-
-
-sub _new2 {
-    my ($class, $transformInfoInterface, $document) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{ownerTransformInfoInterface} = $transformInfoInterface;
-        $self->{document} = $document;
-        my $node = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNodeNoThrow('org::allbinary::logic::io::OutputTypeData'->getInstance()->{NAME}, $self->getRootNode()->getChildNodes());
-        if (defined($node)) {
-            $self->setOutputTypeName('org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($node));
+    }
+    
+    method jctor_TransformInfoObjectConfig_2 {transformInfoInterface document} {
+        my jset ownerTransformInfoInterface $transformInfoInterface
+        my jset document $document
+        set node [::DomSearchHelper::getNodeNoThrow [[::OutputTypeData::getInstance] jget NAME] [[my getRootNode] getChildNodes]]
+        if {[expr {$node ne {}}]} {
+            my setOutputTypeName [::DomNodeHelper::getTextNodeValue $node]
         }
-        if ($org::allbinary::logic::visual::transform::info::objectConfig::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::info::objectConfig::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $stringBuffer->append("TransformInfo: ");
-            if (defined($self->{ownerTransformInfoInterface})) {
-                $stringBuffer->append($self->{ownerTransformInfoInterface}->getName());
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            set stringBuffer [::StringMaker new]
+            $stringBuffer append "TransformInfo: "
+            if {[expr {[my jget ownerTransformInfoInterface] ne {}}]} {
+                $stringBuffer append [[my jget ownerTransformInfoInterface] getName]
             } else {
-                $stringBuffer->append("No Owner!?#\@");
+                $stringBuffer append "No Owner!?#@"
             }
-            $stringBuffer->append("\nConstructed with document: ");
-            $stringBuffer->append($self->toString());
-            $self->{logUtil}->putF($stringBuffer->toString(), $self, "Constructor(TransformInfoInterface, Document)");
+            $stringBuffer append "\nConstructed with document: "
+            $stringBuffer append [jstr [self]]
+            [my jget logUtil] putF [jstr $stringBuffer] [self] "Constructor(TransformInfoInterface, Document)"
         }
-    return $self;
-}
-
-
-sub _new3 {
-    my ($class, $transformInfoInterface, $name, $type) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{ownerTransformInfoInterface} = $transformInfoInterface;
-        $self->createDocument();
-        my $configNameAttr = $self->{document}->createAttribute('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'->getInstance()->{NAME});
-        $configNameAttr->setValue($name);
-        my $objectConfigNode = $self->{document}->getElementsByTagName('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'->getInstance()->{NAME})->item(0);
-        $objectConfigNode->appendChild($configNameAttr);
-        if ($org::allbinary::logic::visual::transform::info::objectConfig::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::info::objectConfig::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $stringBuffer->append("TransformInfo: ");
-            if (defined($self->{ownerTransformInfoInterface})) {
-                $stringBuffer->append($self->{ownerTransformInfoInterface}->getName());
+    }
+    
+    method jctor_TransformInfoObjectConfig_3 {transformInfoInterface name type} {
+        my jset ownerTransformInfoInterface $transformInfoInterface
+        my createDocument
+        set configNameAttr [[my jget document] createAttribute [[::TransformInfoObjectConfigData::getInstance] jget NAME]]
+        $configNameAttr setValue $name
+        set objectConfigNode [[[my jget document] getElementsByTagName [[::TransformInfoObjectConfigData::getInstance] jget NAME]] item 0]
+        $objectConfigNode appendChild $configNameAttr
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            set stringBuffer [::StringMaker new]
+            $stringBuffer append "TransformInfo: "
+            if {[expr {[my jget ownerTransformInfoInterface] ne {}}]} {
+                $stringBuffer append [[my jget ownerTransformInfoInterface] getName]
             } else {
-                $stringBuffer->append("No Owner!?#\@");
+                $stringBuffer append "No Owner!?#@"
             }
-            $stringBuffer->append("\nConstructed with document: ");
-            $stringBuffer->append($self->toString());
-            $self->{logUtil}->putF($stringBuffer->toString(), $self, "Constructor(TransformInfoInterface, name, type)");
+            $stringBuffer append "\nConstructed with document: "
+            $stringBuffer append [jstr [self]]
+            [my jget logUtil] putF [jstr $stringBuffer] [self] "Constructor(TransformInfoInterface, name, type)"
         }
-    return $self;
-}
+    }
+    
 
+    method createDocument {} {
+        my variable document
+        my jset document [::DomDocumentHelper::create]
+        set objectConfigNode [$document createElement [[::TransformInfoObjectConfigData::getInstance] jget NAME]]
+        $document appendChild $objectConfigNode
+    }
+    
 
-sub createDocument {
-    my ($self) = @_;
-        $self->{document} = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create();
-        my $objectConfigNode = $self->{document}->createElement('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'->getInstance()->{NAME});
-        $self->{document}->appendChild($objectConfigNode);
-}
+    method getTransformInfoInterface {} {
+        return [my jget ownerTransformInfoInterface]
+    }
+    
 
+    method toXmlDoc {} {
+        return [my jget document]
+    }
+    
 
-sub getTransformInfoInterface {
-    my ($self) = @_;
-        return $self->{ownerTransformInfoInterface};
-}
+    method setDocument {document} {
+        my jset document $document
+    }
+    
 
-
-# throws Exception
-sub toXmlDoc {
-    my ($self) = @_;
-        return $self->{document};
-}
-
-
-sub setDocument {
-    my ($self, $document) = @_;
-        $self->{document} = $document;
-}
-
-
-sub containsView {
-    my ($self, $transformInfoInterface) = @_;
-        my $objectConfigNode = $self->{document}->getElementsByTagName('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'->getInstance()->{NAME})->item(0);
-        my $viewNodeList = $objectConfigNode->getChildNodes();
-        my $numberOfViews = $viewNodeList->getLength();
-        for (my $index = 0; $index < $numberOfViews; $index++) {
-            my $viewNode = $viewNodeList->item($index);
-            my $viewAttributes = $viewNode->getAttributes();
-            my $attrNode = $viewAttributes->getNamedItem('org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance()->{NAME});
-            if ($transformInfoInterface->getName()->compareTo($attrNode->getValue()) == 0) {
-                return 1;
+    method containsView {transformInfoInterface} {
+        set objectConfigNode [[[my jget document] getElementsByTagName [[::TransformInfoObjectConfigData::getInstance] jget NAME]] item 0]
+        set viewNodeList [$objectConfigNode getChildNodes]
+        set numberOfViews [$viewNodeList getLength]
+        for {set index 0} {[expr {$index < $numberOfViews}]} {jpostincr index 1} {
+            set viewNode [$viewNodeList item $index]
+            set viewAttributes [$viewNode getAttributes]
+            set attrNode [$viewAttributes getNamedItem [[::TransformInfoData::getInstance] jget NAME]]
+            if {[expr {[[$transformInfoInterface getName] compareTo [$attrNode getValue]] == 0}]} {
+                return true
             }
         }
-        return 0;
-}
+        return false
+    }
+    
 
+    method getTemplateAttributes {} {
+        set componentNode [[[my jget document] getElementsByTagName [[::TransformInfoObjectConfigData::getInstance] jget NAME]] item 0]
+        return [$componentNode getAttributes]
+    }
+    
 
-# throws Exception
-sub getTemplateAttributes {
-    my ($self) = @_;
-        my $componentNode = $self->{document}->getElementsByTagName('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'->getInstance()->{NAME})->item(0);
-        return $componentNode->getAttributes();
-}
+    method getName {} {
+        set attrNode [[my getTemplateAttributes] getNamedItem [[::TransformInfoObjectConfigData::getInstance] jget NAME]]
+        return [$attrNode getValue]
+    }
+    
 
+    method setName {name} {
+        set attrNode [[my getTemplateAttributes] getNamedItem [[::TransformInfoObjectConfigData::getInstance] jget NAME]]
+        $attrNode setValue $name
+    }
+    
 
-# throws Exception
-sub getName {
-    my ($self) = @_;
-        my $attrNode = $self->getTemplateAttributes()->getNamedItem('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'->getInstance()->{NAME});
-        return $attrNode->getValue();
-}
-
-
-# throws Exception
-sub setName {
-    my ($self, $name) = @_;
-        my $attrNode = $self->getTemplateAttributes()->getNamedItem('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'->getInstance()->{NAME});
-        $attrNode->setValue($name);
-}
-
-
-# throws Exception
-sub getNodeVector {
-    my ($self, $nodeName) = @_;
-        my $componentsNodeList = $self->{document}->getElementsByTagName($nodeName);
-        if (defined($componentsNodeList) && $componentsNodeList->getLength() > 0) {
-            my $viewNodeVector = 'org::allbinary::data::tree::dom::DomSearchHelper'->getAllNodes('org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance()->{NAME}, $componentsNodeList->item(0)->getChildNodes());
-            my $numberOfViews = $viewNodeVector->size();
-            if ($org::allbinary::logic::visual::transform::info::objectConfig::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::info::objectConfig::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-                $stringBuffer->append("Number Of ");
-                $stringBuffer->append($nodeName);
-                $stringBuffer->append(" Nodes: ");
-                $stringBuffer->appendint($numberOfViews);
-                $self->{logUtil}->putF($stringBuffer->toString(), $self, "getNodeVector(nodename)");
+    method getNodeVector {nodeName} {
+        set componentsNodeList [[my jget document] getElementsByTagName $nodeName]
+        if {[expr {[expr {$componentsNodeList ne {}}] && [expr {[$componentsNodeList getLength] > 0}]}]} {
+            set viewNodeVector [::DomSearchHelper::getAllNodes [[::TransformInfoData::getInstance] jget NAME] [[$componentsNodeList item 0] getChildNodes]]
+            set numberOfViews [$viewNodeVector size]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                set stringBuffer [::StringMaker new]
+                $stringBuffer append "Number Of "
+                $stringBuffer append $nodeName
+                $stringBuffer append " Nodes: "
+                $stringBuffer appendint $numberOfViews
+                [my jget logUtil] putF [jstr $stringBuffer] [self] "getNodeVector(nodename)"
             }
-            return $viewNodeVector;
+            return $viewNodeVector
         }
-        return 'org::allbinary::util::BasicArrayListD'->new();
-}
-
-
-# throws Exception
-sub getTransformDomNodes {
-    my ($self, $nodeName) = @_;
-        my $viewVector = 'org::allbinary::util::BasicArrayListD'->new();
-        my $viewNodeVector = $self->getNodeVector($nodeName);
-        my $size = $viewNodeVector->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $viewNode = $viewNodeVector->get($index);
-            $viewVector->add('org::allbinary::logic::visual::transform::info::TransformInfoDomNode'->new($viewNode));
+        return [::BasicArrayListD new]
+    }
+    
+    method getTransformDomNodes {args} {
+        if {[llength $args] == 1} {
+            lassign $args nodeName
+        set viewVector [::BasicArrayListD new]
+        set viewNodeVector [my getNodeVector $nodeName]
+        set size [$viewNodeVector size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set viewNode [$viewNodeVector get $index]
+            $viewVector add [::TransformInfoDomNode new $viewNode]
         }
-        return $viewVector;
-}
-
-
-# throws Exception
-sub getTransforms {
-    my ($self, $nodeName) = @_;
-        my $viewVector = 'org::allbinary::util::BasicArrayListD'->new();
-        my $viewNodeVector = $self->getNodeVector($nodeName);
-        my $size = $viewNodeVector->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $viewNode = $viewNodeVector->get($index);
-            $viewVector->add('org::allbinary::logic::visual::transform::info::TransformInfoDomNode'->new($viewNode)->getTransformInfoInterface());
+        return $viewVector
+            return
         }
-        return $viewVector;
-}
-
-
-# throws Exception
-sub getTransformsGroup {
-    my ($self, $group) = @_;
-        if ($org::allbinary::logic::visual::transform::info::objectConfig::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::info::objectConfig::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("Started: " . $group, $self, "getTransformsGroup()");
+        if {[llength $args] == 0} {
+        return [my getTransformDomNodes [[::TransformInfosData::getInstance] jget GROUP]]
+            return
         }
-        my $viewVector = 'org::allbinary::util::BasicArrayListD'->new();
-        my $GROUP = 'org::allbinary::logic::visual::transform::info::TransformInfosData'->getInstance()->{GROUP};
-        my $componentsNodeList = $self->{document}->getElementsByTagName($GROUP);
-        if (defined($componentsNodeList) && $componentsNodeList->getLength() > 0) {
-            my $componentsNode = $componentsNodeList->item(0);
-            my $length = $componentsNodeList->getLength();
-            for (my $index = 0; $index < $length; $index++) {
-                my $node = $componentsNodeList->item($index);
-                my $attributes = $node->getAttributes();
-                my $attrNode = $attributes->getNamedItem($GROUP);
-                my $value = $attrNode->getValue();
-                if (($value cmp $group) == 0) {
-                    $componentsNode = $node;
-                    last;
+        return [next {*}$args]
+    }
+    
+    method getTransforms {args} {
+        if {[llength $args] == 1} {
+            lassign $args nodeName
+        set viewVector [::BasicArrayListD new]
+        set viewNodeVector [my getNodeVector $nodeName]
+        set size [$viewNodeVector size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set viewNode [$viewNodeVector get $index]
+            $viewVector add [[::TransformInfoDomNode new $viewNode] getTransformInfoInterface]
+        }
+        return $viewVector
+            return
+        }
+        if {[llength $args] == 0} {
+        return [my getTransforms [[::TransformInfosData::getInstance] jget NAME]]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+
+    method getTransformsGroup {group} {
+        my variable logUtil
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            $logUtil putF [string cat "Started: " $group] [self] "getTransformsGroup()"
+        }
+        set viewVector [::BasicArrayListD new]
+        set GROUP [[::TransformInfosData::getInstance] jget GROUP]
+        set componentsNodeList [[my jget document] getElementsByTagName $GROUP]
+        if {[expr {[expr {$componentsNodeList ne {}}] && [expr {[$componentsNodeList getLength] > 0}]}]} {
+            set componentsNode [$componentsNodeList item 0]
+            set length [$componentsNodeList getLength]
+            for {set index 0} {[expr {$index < $length}]} {jpostincr index 1} {
+                set node [$componentsNodeList item $index]
+                set attributes [$node getAttributes]
+                set attrNode [$attributes getNamedItem $GROUP]
+                set value [$attrNode getValue]
+                if {[expr {[jcompareto $value $group] == 0}]} {
+                    set componentsNode $node
+                    break
                 }
             }
-            my $viewNodeVector = 'org::allbinary::data::tree::dom::DomSearchHelper'->getAllNodes('org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance()->{NAME}, $componentsNode->getChildNodes());
-            my $numberOfViews = $viewNodeVector->size();
-            if ($org::allbinary::logic::visual::transform::info::objectConfig::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::info::objectConfig::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                $self->{logUtil}->putF("Number Of Nodes: " . $numberOfViews, $self, "getTransformsGroup()");
+            set viewNodeVector [::DomSearchHelper::getAllNodes [[::TransformInfoData::getInstance] jget NAME] [$componentsNode getChildNodes]]
+            set numberOfViews [$viewNodeVector size]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                $logUtil putF [string cat "Number Of Nodes: " [jstr $numberOfViews]] [self] "getTransformsGroup()"
             }
-            my $size = $viewNodeVector->size();
-            for (my $index = 0; $index < $size; $index++) {
-                my $viewNode = $viewNodeVector->get($index);
-                $viewVector->add('org::allbinary::logic::visual::transform::info::TransformInfoDomNode'->new($viewNode));
+            set size [$viewNodeVector size]
+            for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                set viewNode [$viewNodeVector get $index]
+                $viewVector add [::TransformInfoDomNode new $viewNode]
             }
         } else {
-            if ($org::allbinary::logic::visual::transform::info::objectConfig::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::info::objectConfig::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                if (!defined($componentsNodeList)) {
-                    $self->{logUtil}->putF("Number Of Nodes: NULL", $self, "getTransformsGroup()");
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                if {[expr {$componentsNodeList eq {}}]} {
+                    $logUtil putF "Number Of Nodes: NULL" [self] "getTransformsGroup()"
                 } else {
-                    $self->{logUtil}->putF("Number Of Nodes: 0", $self, "getTransformsGroup()");
+                    $logUtil putF "Number Of Nodes: 0" [self] "getTransformsGroup()"
                 }
             }
         }
-        return $viewVector;
-}
+        return $viewVector
+    }
+    
+    
+    
 
+    method getGroupTransforms {} {
+        return [my getTransforms [[::TransformInfosData::getInstance] jget GROUP]]
+    }
+    
 
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub getTransformDomNodes {
-    my ($self) = @_;
-        return $self->getTransformDomNodes('org::allbinary::logic::visual::transform::info::TransformInfosData'->getInstance()->{GROUP});
-}
+    method getParentTransforms {} {
+        return [my getTransforms [[::TransformInfoData::getInstance] jget PARENT]]
+    }
+    
 
+    method getRootNode {} {
+        return [[[my jget document] getElementsByTagName [[::TransformInfoObjectConfigData::getInstance] jget NAME]] item 0]
+    }
+    
 
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub getTransforms {
-    my ($self) = @_;
-        return $self->getTransforms('org::allbinary::logic::visual::transform::info::TransformInfosData'->getInstance()->{NAME});
-}
+    method setOutputTypeName {outputTypeName} {
+        my jset outputTypeName $outputTypeName
+    }
+    
 
+    method getOutputTypeName {} {
+        return [my jget outputTypeName]
+    }
+    
 
-# throws Exception
-sub getGroupTransforms {
-    my ($self) = @_;
-        return $self->getTransforms('org::allbinary::logic::visual::transform::info::TransformInfosData'->getInstance()->{GROUP});
-}
+    method getInputOutputTypeName {} {
+        set node [::DomSearchHelper::getNode [[::InputOutputTypeData::getInstance] jget NAME] [[my getRootNode] getChildNodes]]
+        return [::DomNodeHelper::getTextNodeValue $node]
+    }
+    
 
+    method getInputOutputTypeFile {} {
+        set node [::DomSearchHelper::getNode [[::InputOutputTypeData::getInstance] jget FILE] [[my getRootNode] getChildNodes]]
+        return [::DomNodeHelper::getTextNodeValue $node]
+    }
+    
 
-# throws Exception
-sub getParentTransforms {
-    my ($self) = @_;
-        return $self->getTransforms('org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance()->{PARENT});
-}
+    method getImportUriPath {} {
+        set node [::DomSearchHelper::getNode [[::XslData::getInstance] jget ROOT_IMPORT_URI] [[my getRootNode] getChildNodes]]
+        return [::DomNodeHelper::getTextNodeValue $node]
+    }
+    
 
-
-sub getRootNode {
-    my ($self) = @_;
-        return $self->{document}->getElementsByTagName('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'->getInstance()->{NAME})->item(0);
-}
-
-
-sub setOutputTypeName {
-    my ($self, $outputTypeName) = @_;
-        $self->{outputTypeName} = $outputTypeName;
-}
-
-
-# throws Exception
-sub getOutputTypeName {
-    my ($self) = @_;
-        return $self->{outputTypeName};
-}
-
-
-# throws Exception
-sub getInputOutputTypeName {
-    my ($self) = @_;
-        my $node = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode('org::allbinary::logic::io::InputOutputTypeData'->getInstance()->{NAME}, $self->getRootNode()->getChildNodes());
-        return 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($node);
-}
-
-
-# throws Exception
-sub getInputOutputTypeFile {
-    my ($self) = @_;
-        my $node = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode('org::allbinary::logic::io::InputOutputTypeData'->getInstance()->{FILE}, $self->getRootNode()->getChildNodes());
-        return 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($node);
-}
-
-
-# throws Exception
-sub getImportUriPath {
-    my ($self) = @_;
-        my $node = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode('org::allbinary::logic::visual::transform::template::XslData'->getInstance()->{ROOT_IMPORT_URI}, $self->getRootNode()->getChildNodes());
-        return 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($node);
-}
-
-
-sub toString {
-    my ($self) = @_;
+    method toString {} {
+        my variable document
         try {
-            if (defined($self->{document})) {
-                return 'org::allbinary::data::tree::dom::document::XmlDocumentHelper'->toString($self->{document});
+            if {[expr {$document ne {}}]} {
+                return [::XmlDocumentHelper::toString1 $document]
             } else {
-                return undef;
+                return {}
             }
-        } catch ($e) {
-            if ($org::allbinary::logic::visual::transform::info::objectConfig::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::info::objectConfig::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                $self->{logUtil}->putF("DOM Document error", $self, $self->{commonStrings}->{TOSTRING});
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                [my jget logUtil] putF "DOM Document error" [self] [[my jget commonStrings] jget TOSTRING]
             }
-            return undef;
+            return {}
         }
+    }
+}
+jregisterclass {org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfig} ::TransformInfoObjectConfig {::TransformInfoObjectConfigInterface}
+
+namespace eval ::TransformInfoObjectConfig {
 }
 
-use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::data::tree::dom::DomNodeHelper ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
-use org::allbinary::data::tree::dom::document::XmlDocumentHelper ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::InputOutputTypeData ();
-use org::allbinary::logic::io::OutputTypeData ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::visual::transform::info::TransformInfoData ();
-use org::allbinary::logic::visual::transform::info::TransformInfoDomNode ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfosData ();
-use org::allbinary::logic::visual::transform::template::XslData ();
-use org::allbinary::string::CommonStrings ();
-use org::w3c::dom::Attr ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::NamedNodeMap ();
-use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
-use org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigInterface ();
-use org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData ();
-
-1;
 

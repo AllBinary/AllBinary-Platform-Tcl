@@ -30,9 +30,7 @@ oo::define ::NullRTSLayer {
     }
 
     constructor {} {
-        my initDefaults_NullRTSLayer
         next
-        my initFields_NullRTSLayer
     }
     
 

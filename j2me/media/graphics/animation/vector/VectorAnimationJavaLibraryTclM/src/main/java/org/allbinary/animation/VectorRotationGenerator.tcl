@@ -23,9 +23,10 @@ oo::class create ::VectorRotationGenerator {
 
 oo::define ::VectorRotationGenerator {
     method initDefaults_VectorRotationGenerator {} {
-        my jset logUtil {}
-        my jset vectorAnimationUtil {}
-        my jset angleFactory {}
+        my variable logUtil vectorAnimationUtil angleFactory
+        set logUtil {}
+        set vectorAnimationUtil {}
+        set angleFactory {}
     }
     method initFields_VectorRotationGenerator {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -48,8 +49,9 @@ oo::define ::VectorRotationGenerator {
     
 
     method getInstanceFrames {width height points frames} {
+        my variable angleFactory
         try {
-            set totalAngle [[my jget angleFactory] jget TOTAL_ANGLE]
+            set totalAngle [$angleFactory jget TOTAL_ANGLE]
             set angleIncrement [jdiv [jint $totalAngle] $frames]
             set pointsBasicArrayList [::BasicArrayListS new [jdiv [jint $totalAngle] $angleIncrement]]
             set pointBasicArrayList [::BasicArrayListS new [$points length]]
@@ -60,7 +62,7 @@ oo::define ::VectorRotationGenerator {
             }
             set index 0
             while {[expr {$index < [jint $totalAngle]}]} {
-                $pointsBasicArrayList add [my getListAtAngle $width $height $pointBasicArrayList [[my jget angleFactory] getAt $index]]
+                $pointsBasicArrayList add [my getListAtAngle $width $height $pointBasicArrayList [$angleFactory getAt $index]]
                 set index [jint [expr {$index + $angleIncrement}]]
             }
             set newPoints [[my jget vectorAnimationUtil] toAnimationArrayFromListOfPointListWithPointsPerFrame $pointsBasicArrayList [$pointBasicArrayList size]]

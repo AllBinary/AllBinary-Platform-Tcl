@@ -30,9 +30,7 @@ oo::define ::AnalogControllerConfigurationEvent {
     }
     
     constructor {anyType} {
-        my initDefaults_AnalogControllerConfigurationEvent
         next $anyType
-        my initFields_AnalogControllerConfigurationEvent
     }
 }
 jregisterclass {org.allbinary.android.input.motion.event.AnalogControllerConfigurationEvent} ::AnalogControllerConfigurationEvent

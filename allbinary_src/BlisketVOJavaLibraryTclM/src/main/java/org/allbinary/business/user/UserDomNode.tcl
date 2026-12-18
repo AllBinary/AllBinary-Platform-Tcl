@@ -11,65 +11,55 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user
 
-package org::allbinary::business::user::UserDomNode;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::data::tree::dom::DomNodeInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{dataMappingInterface} = undef;
+if {[info object isa class ::UserDomNode]} {
+    oo::define ::UserDomNode superclass ::JObject
+} else {
+oo::class create ::UserDomNode {
+    superclass ::JObject
+}
 }
 
+oo::define ::UserDomNode {
+    method initDefaults_UserDomNode {} {
+        my variable dataMappingInterface
+        set dataMappingInterface {}
+    }
+    method initFields_UserDomNode {} {
+        
+        return
+    }
+    
+    constructor {dataMappingInterface} {
+        my initDefaults_UserDomNode
+        next
+        my jset dataMappingInterface $dataMappingInterface
+    }
+    
 
-sub new {
-    my ($class, $dataMappingInterface) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{dataMappingInterface} = $dataMappingInterface;
-    return $self;
+    method toXmlNode {document} {
+        set EMPTY_STRING [[::StringUtil::getInstance] jget EMPTY_STRING]
+        set hashMap [[my jget dataMappingInterface] toHashMap]
+        $hashMap put [[::EntryData::getInstance] jget LASTMODIFIED] $EMPTY_STRING
+        $hashMap put [[::EntryData::getInstance] jget ENCRYPTION] $EMPTY_STRING
+        $hashMap put [::UserData::staticGet_PASSWORD] $EMPTY_STRING
+        return [::ModDomHelper::createNameValueNodes $document [::UserData::staticGet_NAME] $hashMap]
+    }
+    
+
+    method toXmlDoc {} {
+        return {}
+    }
+    
+
+    method view {} {
+        return {}
+    }
+}
+jregisterclass {org.allbinary.business.user.UserDomNode} ::UserDomNode {::DomNodeInterface}
+
+namespace eval ::UserDomNode {
 }
 
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-        my $EMPTY_STRING = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-        my $hashMap = $self->{dataMappingInterface}->toHashMap();
-        $hashMap->put('org::allbinary::business::entry::EntryData'->getInstance()->{LASTMODIFIED}, $EMPTY_STRING);
-        $hashMap->put('org::allbinary::business::entry::EntryData'->getInstance()->{ENCRYPTION}, $EMPTY_STRING);
-        $hashMap->put($org::allbinary::business::user::UserData::PASSWORD, $EMPTY_STRING);
-        return 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $org::allbinary::business::user::UserData::NAME, $hashMap);
-}
-
-
-# throws Exception
-sub toXmlDoc {
-    my ($self) = @_;
-        return undef;
-}
-
-
-# throws Exception
-sub view {
-    my ($self) = @_;
-        return undef;
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::business::entry::EntryData ();
-use org::allbinary::data::tables::TableMappingInterface ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::logic::string::StringUtil ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::business::user::UserData ();
-
-1;
 

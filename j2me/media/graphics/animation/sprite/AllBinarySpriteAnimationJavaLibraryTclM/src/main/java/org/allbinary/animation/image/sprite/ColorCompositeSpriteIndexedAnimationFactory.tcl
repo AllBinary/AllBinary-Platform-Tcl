@@ -24,8 +24,9 @@ oo::class create ::ColorCompositeSpriteIndexedAnimationFactory {
 
 oo::define ::ColorCompositeSpriteIndexedAnimationFactory {
     method initDefaults_ColorCompositeSpriteIndexedAnimationFactory {} {
-        my jset animationFactorySpriteScaleUtil {}
-        my jset basicColorArray {}
+        my variable animationFactorySpriteScaleUtil basicColorArray
+        set animationFactorySpriteScaleUtil {}
+        set basicColorArray {}
     }
     method initFields_ColorCompositeSpriteIndexedAnimationFactory {} {
         my jset animationFactorySpriteScaleUtil [::AnimationFactorySpriteScaleUtil::getInstance]

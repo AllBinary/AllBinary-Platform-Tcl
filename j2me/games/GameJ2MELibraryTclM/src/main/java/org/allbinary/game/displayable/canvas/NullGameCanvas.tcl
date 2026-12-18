@@ -24,7 +24,8 @@ oo::class create ::NullGameCanvas {
 
 oo::define ::NullGameCanvas {
     method initDefaults_NullGameCanvas {} {
-        my jset runningNull false
+        my variable runningNull
+        set runningNull false
     }
     method initFields_NullGameCanvas {} {
         my jset runningNull true

@@ -23,12 +23,13 @@ oo::class create ::SoundStrings {
 
 oo::define ::SoundStrings {
     method initDefaults_SoundStrings {} {
-        my jset STOP_ALL {}
-        my jset CLOSE_ALL {}
-        my jset SOUND {}
-        my jset INIT_SOUND {}
-        my jset STOPPING_SOUND {}
-        my jset CLOSING_SOUND {}
+        my variable STOP_ALL CLOSE_ALL SOUND INIT_SOUND STOPPING_SOUND CLOSING_SOUND
+        set STOP_ALL {}
+        set CLOSE_ALL {}
+        set SOUND {}
+        set INIT_SOUND {}
+        set STOPPING_SOUND {}
+        set CLOSING_SOUND {}
     }
     method initFields_SoundStrings {} {
         my jset STOP_ALL "stopAll"

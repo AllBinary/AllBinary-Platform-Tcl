@@ -11,54 +11,55 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package tags.workflow.processing.basic
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::StoreWorkFlowTag}
 
 #and remove the hidden fields
-package tags::workflow::processing::basic::BasicWorkFlowTag;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'tags::StoreWorkFlowTag';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::BasicWorkFlowTag]} {
+    oo::define ::BasicWorkFlowTag superclass ::StoreWorkFlowTag
+} else {
+oo::class create ::BasicWorkFlowTag {
+    superclass ::StoreWorkFlowTag
+}
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        if ($tags::workflow::processing::basic::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($tags::workflow::processing::basic::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{JSPTAG})) {
-            $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{CONSTRUCTOR});
+oo::define ::BasicWorkFlowTag {
+    method initDefaults_BasicWorkFlowTag {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_BasicWorkFlowTag {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_BasicWorkFlowTag
+        next
+        my initFields_BasicWorkFlowTag
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget JSPTAG]]} {
+            [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget CONSTRUCTOR]
         }
-    return $self;
-}
+    }
+    
 
-
-# throws JspTagException
-sub doStartTag {
-    my ($self) = @_;
+    method doStartTag {} {
         try {
-            if ($tags::workflow::processing::basic::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($tags::workflow::processing::basic::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{JSPTAG})) {
-                $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{tagStrings}->{DO_START_TAG});
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget JSPTAG]]} {
+                [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget tagStrings] jget DO_START_TAG]
             }
-            $self->getPropertiesHashMap()->put($org::allbinary::business::DynamicObjectData::NAME, "workflows.template.data.BasicStoreWorkFlow");
-            return $self->SUPER::doStartTag();
-        } catch ($e) {
-            'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagRedirect($self->{pageContext}, $e);
-            return $self->{SKIP_BODY};
+            [my getPropertiesHashMap] put [::DynamicObjectData::staticGet_NAME] "workflows.template.data.BasicStoreWorkFlow"
+            return [my [jsupermethod [self class] doStartTag]]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::AbResponseHandler::sendJspTagRedirect [my jget pageContext] $e
+            return [::StoreWorkFlowTag::staticGet_SKIP_BODY]
         }
+    }
+}
+jregisterclass {tags.workflow.processing.basic.BasicWorkFlowTag} ::BasicWorkFlowTag
+
+namespace eval ::BasicWorkFlowTag {
 }
 
-use java::lang::Object ();
-# use javax::servlet::jsp::JspTagException ();
-use org::allbinary::business::DynamicObjectData ();
-use org::allbinary::logic::communication::http::request::AbResponseHandler ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use tags::StoreWorkFlowTag ();
-
-1;
 

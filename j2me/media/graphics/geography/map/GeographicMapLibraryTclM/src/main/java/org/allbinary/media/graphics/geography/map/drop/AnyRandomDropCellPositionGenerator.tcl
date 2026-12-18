@@ -24,8 +24,9 @@ oo::class create ::AnyRandomDropCellPositionGenerator {
 
 oo::define ::AnyRandomDropCellPositionGenerator {
     method initDefaults_AnyRandomDropCellPositionGenerator {} {
-        my jset list {}
-        my jset geographicMapInterface {}
+        my variable list geographicMapInterface
+        set list {}
+        set geographicMapInterface {}
     }
     method initFields_AnyRandomDropCellPositionGenerator {} {
         my jset list [::BasicArrayListD new]

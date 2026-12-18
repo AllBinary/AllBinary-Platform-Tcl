@@ -11,54 +11,68 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.audio
 
-package org::allbinary::media::audio::MediaPlayerUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use Time::HiRes ();
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::audio::MediaPlayerUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::MediaPlayerUtil]} {
+    oo::define ::MediaPlayerUtil superclass ::JObject
+} else {
+oo::class create ::MediaPlayerUtil {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
+oo::define ::MediaPlayerUtil {
+    method initDefaults_MediaPlayerUtil {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_MediaPlayerUtil {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
 
+    constructor {} {
+        my initDefaults_MediaPlayerUtil
+        next
+        my initFields_MediaPlayerUtil
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::media::audio::MediaPlayerUtil::instance;
-}
-
-
-# throws Exception
-sub waitForMediaPlayer {
-    my ($self, $mediaPlayer) = @_;
-        my $MESSAGE = "Not Stopped Waiting";
-        my $METHOD_NAME = "wait";
-        my $index = 0;
-        while ($mediaPlayer->isPlaying() && $index < 50) {
-            $self->{logUtil}->putF($MESSAGE, $self, $METHOD_NAME);
-            Time::HiRes::sleep((100) / 1000);
-            $index++;
+    method waitForMediaPlayer {mediaPlayer} {
+        set MESSAGE "Not Stopped Waiting"
+        set METHOD_NAME "wait"
+        set index 0
+        while {[expr {[$mediaPlayer isPlaying] && [expr {$index < 50}]}]} {
+            [my jget logUtil] putF $MESSAGE [self] $METHOD_NAME
+            ::Thread::sleep 100
+            jpostincr index 1
         }
+    }
+}
+jregisterclass {org.allbinary.media.audio.MediaPlayerUtil} ::MediaPlayerUtil
+
+namespace eval ::MediaPlayerUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::MediaPlayerUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::MediaPlayerUtil::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use android::media::MediaPlayer ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use java::lang::Thread ();
-
-1;
 

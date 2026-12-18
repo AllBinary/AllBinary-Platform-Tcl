@@ -23,7 +23,8 @@ oo::class create ::NumberOnOwnGroupSequenceAIFactory {
 
 oo::define ::NumberOnOwnGroupSequenceAIFactory {
     method initDefaults_NumberOnOwnGroupSequenceAIFactory {} {
-        my jset logUtil {}
+        my variable logUtil
+        set logUtil {}
     }
     method initFields_NumberOnOwnGroupSequenceAIFactory {} {
         my jset logUtil [::LogUtil::getInstance]

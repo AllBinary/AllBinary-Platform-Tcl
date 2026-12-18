@@ -11,60 +11,55 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.logic.control.validate
 
-package org::allbinary::logic::control::validate::Validation;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::logic::control::validate::ValidationInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+if {[info object isa class ::Validation]} {
+    oo::define ::Validation superclass ::JObject
+} else {
+oo::class create ::Validation {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+oo::define ::Validation {
+    method initDefaults_Validation {} {
+        my variable commonStrings
+        set commonStrings {}
+    }
+    method initFields_Validation {} {
+        my jset commonStrings [::CommonStrings::getInstance]
+        return
+    }
+
+    constructor {} {
+        my initDefaults_Validation
+        next
+        my initFields_Validation
+    }
+    
+
+    method isValid {} {
+        ::error [jexception RuntimeException {}]
+    }
+    
+
+    method toValidationInfoNode {document} {
+        ::error [jexception RuntimeException {}]
+    }
+    
+
+    method toValidationInfoDoc {} {
+        ::error [jexception RuntimeException {}]
+    }
+    
+
+    method validationInfo {} {
+        ::error [jexception RuntimeException {}]
+    }
+}
+jregisterclass {org.allbinary.logic.control.validate.Validation} ::Validation {::ValidationInterface}
+
+namespace eval ::Validation {
 }
 
-
-# throws Exception
-sub isValid {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-sub toValidationInfoNode {
-    my ($self, $document) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-sub toValidationInfoDoc {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-sub validationInfo {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-use java::lang::Object ();
-use org::allbinary::string::CommonStrings ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::logic::control::validate::ValidationInterface ();
-
-1;
 

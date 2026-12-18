@@ -23,10 +23,11 @@ oo::class create ::ImageTypeUtil {
 
 oo::define ::ImageTypeUtil {
     method initDefaults_ImageTypeUtil {} {
-        my jset PNG {}
-        my jset JPG {}
-        my jset GIF {}
-        my jset list {}
+        my variable PNG JPG GIF list
+        set PNG {}
+        set JPG {}
+        set GIF {}
+        set list {}
     }
     method initFields_ImageTypeUtil {} {
         my jset PNG "png"
@@ -47,9 +48,10 @@ oo::define ::ImageTypeUtil {
     
 
     method isSupported {mediaFileType} {
+        my variable list
         set mediaFileType [string tolower $mediaFileType]
-        for {set index [jint [expr {[[my jget list] size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
-            set name [[my jget list] get $index]
+        for {set index [jint [expr {[$list size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+            set name [$list get $index]
             if {[expr {[jcompareto $mediaFileType $name] == 0}]} {
                 return true
             }

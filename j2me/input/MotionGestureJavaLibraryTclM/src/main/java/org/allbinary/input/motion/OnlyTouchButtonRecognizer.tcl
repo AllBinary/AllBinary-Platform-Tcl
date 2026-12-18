@@ -24,8 +24,9 @@ oo::class create ::OnlyTouchButtonRecognizer {
 
 oo::define ::OnlyTouchButtonRecognizer {
     method initDefaults_OnlyTouchButtonRecognizer {} {
-        my jset touchButtonRecognizer {}
-        my jset touchButtonProcessing false
+        my variable touchButtonRecognizer touchButtonProcessing
+        set touchButtonRecognizer {}
+        set touchButtonProcessing false
     }
     method initFields_OnlyTouchButtonRecognizer {} {
         
@@ -49,7 +50,8 @@ oo::define ::OnlyTouchButtonRecognizer {
     
 
     method processEndMotionEvent {x y deviceId modifiers} {
-        if {[my jget touchButtonProcessing]} {
+        my variable touchButtonProcessing
+        if {$touchButtonProcessing} {
             my jset touchButtonProcessing false
         }
         if {[[my jget touchButtonRecognizer] releaseTouchButtonInput $x $y $deviceId]} {

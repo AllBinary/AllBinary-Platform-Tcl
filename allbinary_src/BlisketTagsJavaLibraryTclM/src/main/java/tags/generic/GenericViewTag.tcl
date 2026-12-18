@@ -11,51 +11,57 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package tags.generic
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TransformTag}
 
-package tags::generic::GenericViewTag;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'tags::TransformTag';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{output} = undef;
-    $self->{file} = undef;
+if {[info object isa class ::GenericViewTag]} {
+    oo::define ::GenericViewTag superclass ::TransformTag
+} else {
+oo::class create ::GenericViewTag {
+    superclass ::TransformTag
+}
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        if ($tags::generic::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($tags::generic::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{JSPTAG})) {
-            $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{CONSTRUCTOR});
+oo::define ::GenericViewTag {
+    method initDefaults_GenericViewTag {} {
+        my variable logUtil output file
+        set logUtil {}
+        set output {}
+        set file {}
+    }
+    method initFields_GenericViewTag {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_GenericViewTag
+        next
+        my initFields_GenericViewTag
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget JSPTAG]]} {
+            [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget CONSTRUCTOR]
         }
-    return $self;
+    }
+    
+
+    method setOutput {value} {
+        my variable output
+        my jset output $value
+        [my getPropertiesHashMap] put [[::InputOutputTypeData::getInstance] jget NAME] $output
+    }
+    
+
+    method setFile {value} {
+        my variable file
+        my jset file $value
+        [my getPropertiesHashMap] put [[::InputOutputTypeData::getInstance] jget FILE] $file
+    }
+}
+jregisterclass {tags.generic.GenericViewTag} ::GenericViewTag
+
+namespace eval ::GenericViewTag {
 }
 
-
-sub setOutput {
-    my ($self, $value) = @_;
-        $self->{output} = $value;
-        $self->getPropertiesHashMap()->put('org::allbinary::logic::io::InputOutputTypeData'->getInstance()->{NAME}, $self->{output});
-}
-
-
-sub setFile {
-    my ($self, $value) = @_;
-        $self->{file} = $value;
-        $self->getPropertiesHashMap()->put('org::allbinary::logic::io::InputOutputTypeData'->getInstance()->{FILE}, $self->{file});
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::InputOutputTypeData ();
-use tags::TransformTag ();
-
-1;
 

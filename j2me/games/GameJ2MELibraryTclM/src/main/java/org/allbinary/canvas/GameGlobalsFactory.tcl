@@ -23,9 +23,10 @@ oo::class create ::GameGlobalsFactory {
 
 oo::define ::GameGlobalsFactory {
     method initDefaults_GameGlobalsFactory {} {
-        my jset newCanvas false
-        my jset newDisplaybleTime 0
-        my jset point {}
+        my variable newCanvas newDisplaybleTime point
+        set newCanvas false
+        set newDisplaybleTime 0
+        set point {}
     }
     method initFields_GameGlobalsFactory {} {
         my jset newCanvas true

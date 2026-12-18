@@ -23,7 +23,8 @@ oo::class create ::Visitor {
 
 oo::define ::Visitor {
     method initDefaults_Visitor {} {
-        my jset nullUtil {}
+        my variable nullUtil
+        set nullUtil {}
     }
     method initFields_Visitor {} {
         my jset nullUtil [::NullUtil::getInstance]

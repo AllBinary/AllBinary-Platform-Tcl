@@ -11,209 +11,204 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.category.properties
 
-package org::allbinary::business::category::properties::CategoryProperties;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::business::category::properties::CategoryPropertiesInterface';
-
-our $MAXDEPTH = 100;
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{category} = undef;
+if {[info object isa class ::CategoryProperties]} {
+    oo::define ::CategoryProperties superclass ::JObject
+} else {
+oo::class create ::CategoryProperties {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of CategoryProperties takes " . scalar(@arguments) . " arguments";
-}
+oo::define ::CategoryProperties {
+    method initDefaults_CategoryProperties {} {
+        my variable logUtil category
+        set logUtil {}
+        set category {}
+    }
+    method initFields_CategoryProperties {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_CategoryProperties
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {String}]} {
+                lassign $jctorArgs name
+                lappend jctorCalls [list jctor_CategoryProperties_1 {*}$jctorArgs]
+                next 
+                my initFields_CategoryProperties
+                break
+            }
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {Node}]} {
+                lassign $jctorArgs node
+                lappend jctorCalls [list jctor_CategoryProperties_2 {*}$jctorArgs]
+                next 
+                my initFields_CategoryProperties
+                break
+            }
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {HashMap}]} {
+                lassign $jctorArgs categoryPropertiesHashMap
+                lappend jctorCalls [list jctor_CategoryProperties_3 {*}$jctorArgs]
+                next 
+                my initFields_CategoryProperties
+                break
+            }
+            ::error "No matching CategoryProperties constructor for [llength $jctorArgs] arguments"
+        }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_CategoryProperties_1 {name} {
+        my jset category $name
+    }
+    
+    method jctor_CategoryProperties_2 {node} {
+        my jset category [::CategoryUtil::getNameFromNode $node]
+    }
+    
+    method jctor_CategoryProperties_3 {categoryPropertiesHashMap} {
+        my jset category [jstringfrom [$categoryPropertiesHashMap get [[::CategoryData::getInstance] jget NAME]]]
+    }
+    
 
+    method isRealRoot {} {
+        return false
+    }
+    
 
-sub _new1 {
-    my ($class, $name) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{category} = $name;
-    return $self;
-}
+    method isRoot {} {
+        return false
+    }
+    
 
+    method getKey {} {
+        return [my getValue]
+    }
+    
 
-sub _new1 {
-    my ($class, $node) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{category} = 'org::allbinary::business::category::CategoryUtil'->getNameFromNode($node);
-    return $self;
-}
+    method getValue {} {
+        return [my jget category]
+    }
+    
 
-
-sub _new1 {
-    my ($class, $categoryPropertiesHashMap) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{category} = ("" . $categoryPropertiesHashMap->get('org::allbinary::business::category::CategoryData'->getInstance()->{NAME}));
-    return $self;
-}
-
-
-sub isRealRoot {
-    my ($self) = @_;
-        return 0;
-}
-
-
-sub isRoot {
-    my ($self) = @_;
-        return 0;
-}
-
-
-sub getKey {
-    my ($self) = @_;
-        return $self->getValue();
-}
-
-
-sub getValue {
-    my ($self) = @_;
-        return $self->{category};
-}
-
-
-# throws Exception
-sub getPath {
-    my ($self, $categoryHierarchyInterface) = @_;
-        my $abPathData = 'org::allbinary::logic::io::path::AbPathData'->getInstance();
-        my $pathStringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        my $list = 'org::allbinary::util::BasicArrayListD'->new();
-        my $nextParentCategoryInterface = $categoryHierarchyInterface->getParent();
-        if ($self != $nextParentCategoryInterface->getProperties()) {
-            my $depthIndex = 0;
-            while (defined($nextParentCategoryInterface)) {
-                if ($nextParentCategoryInterface->getProperties()->isRealRoot()) {
-                    last;
+    method getPath {categoryHierarchyInterface} {
+        set abPathData [::AbPathData::getInstance]
+        set pathStringBuffer [::StringMaker new]
+        set list [::BasicArrayListD new]
+        set nextParentCategoryInterface [$categoryHierarchyInterface getParent]
+        if {[expr {[self] != [$nextParentCategoryInterface getProperties]}]} {
+            set depthIndex 0
+            while {[expr {$nextParentCategoryInterface ne {}}]} {
+                if {[[$nextParentCategoryInterface getProperties] isRealRoot]} {
+                    break
                 }
-                if ($nextParentCategoryInterface->getProperties()->isRoot()) {
-                    $list->addAt(0, $nextParentCategoryInterface->getPath()->toString());
+                if {[[$nextParentCategoryInterface getProperties] isRoot]} {
+                    $list addAt 0 [jstr [$nextParentCategoryInterface getPath]]
                 } else {
-                    $pathStringBuffer->delete(0, $pathStringBuffer->length());
-                    $list->addAt(0, $pathStringBuffer->append($abPathData->{SEPARATOR})->append($nextParentCategoryInterface->getProperties()->getValue())->toString());
+                    $pathStringBuffer delete 0 [$pathStringBuffer length]
+                    $list addAt 0 [jstr [[$pathStringBuffer append [$abPathData jget SEPARATOR]] append [[$nextParentCategoryInterface getProperties] getValue]]]
                 }
-                if ($nextParentCategoryInterface == $nextParentCategoryInterface->getHierarchy()->getParent()) {
-                    last;
+                if {[expr {$nextParentCategoryInterface eq [[$nextParentCategoryInterface getHierarchy] getParent]}]} {
+                    break
                 }
-                $nextParentCategoryInterface = $nextParentCategoryInterface->getHierarchy()->getParent();
-                $depthIndex++;
-                if ($depthIndex > $org::allbinary::business::category::properties::CategoryProperties::MAXDEPTH) {
-                    die ("Probably Major Error");
+                set nextParentCategoryInterface [[$nextParentCategoryInterface getHierarchy] getParent]
+                jpostincr depthIndex 1
+                if {[expr {$depthIndex > [::CategoryProperties::staticGet_MAXDEPTH]}]} {
+                    ::error [jexception Exception "Probably Major Error"]
                 }
             }
         }
-        $pathStringBuffer->delete(0, $pathStringBuffer->length());
-        $pathStringBuffer->append($abPathData->{SEPARATOR})->append($self->getValue());
-        my $size = $list->size();
-        for (my $index = 0; $index < $size; $index++) {
-            $pathStringBuffer->append($list->get($index));
+        $pathStringBuffer delete 0 [$pathStringBuffer length]
+        [$pathStringBuffer append [$abPathData jget SEPARATOR]] append [my getValue]
+        set size [$list size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            $pathStringBuffer append [$list get $index]
         }
-        $pathStringBuffer->append($abPathData->{SEPARATOR});
-        if ($org::allbinary::business::category::properties::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::category::properties::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{CATEGORY})) {
-            $self->{logUtil}->putF("path = " . $pathStringBuffer->toString(), $self, "getPath");
+        $pathStringBuffer append [$abPathData jget SEPARATOR]
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget CATEGORY]]} {
+            [my jget logUtil] putF [string cat "path = " [jstr $pathStringBuffer]] [self] "getPath"
         }
-        return 'org::allbinary::logic::io::path::AbPath'->new($pathStringBuffer->toString(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-}
+        return [::AbPath new [jstr $pathStringBuffer] [[::StringUtil::getInstance] jget EMPTY_STRING]]
+    }
+    
 
+    method getFileName {} {
+        return [string cat [string cat [jstr [my getValue]] [[::AbPathData::getInstance] jget EXTENSION_SEP]] [[::CategoryData::getInstance] jget UNCRYPTED_EXTENSION]]
+    }
+    
 
-sub getFileName {
-    my ($self) = @_;
-        return $self->getValue() + 'org::allbinary::logic::io::path::AbPathData'->getInstance()->{EXTENSION_SEP} + 'org::allbinary::business::category::CategoryData'->getInstance()->{UNCRYPTED_EXTENSION};
-}
+    method getWebAppPath {} {
+        ::error [jexception Exception "Not Root"]
+    }
+    
 
+    method setValue {value} {
+        my jset category $value
+    }
+    
 
-# throws Exception
-sub getWebAppPath {
-    my ($self) = @_;
-        die ("Not Root");
-}
-
-
-sub setValue {
-    my ($self, $value) = @_;
-        $self->{category} = $value;
-}
-
-
-sub isValid {
-    my ($self) = @_;
-        my $returnBoolean = 0;
-        if ('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isValidRequired($self->{category}, 1, $org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING)) {
-            $returnBoolean = 1;
+    method isValid {} {
+        set returnBoolean false
+        if {[[::StringValidationUtil::getInstance] isValidRequired [my jget category] 1 [::AbSqlData::staticGet_MAXSTRING]]} {
+            set returnBoolean true
         }
-        return $returnBoolean;
+        return $returnBoolean
+    }
+    
+
+    method toHashMap {} {
+        set categoryHashMap [[::StdUtil::getInstance] createHashMap]
+        $categoryHashMap put [[::CategoryData::getInstance] jget NAME] [my jget category]
+        return $categoryHashMap
+    }
+    
+
+    method toVector {} {
+        set categoryVector [::BasicArrayListD new]
+        $categoryVector add [my jget category]
+        return $categoryVector
+    }
+    
+
+    method toValidationInfoDoc {} {
+        return {}
+    }
+    
+
+    method toValidationInfoNode {document} {
+        return {}
+    }
+    
+
+    method validationInfo {} {
+        return {}
+    }
+}
+jregisterclass {org.allbinary.business.category.properties.CategoryProperties} ::CategoryProperties {::CategoryPropertiesInterface}
+
+namespace eval ::CategoryProperties {
+    variable MAXDEPTHValue {}
+    variable MAXDEPTHSet 0
+    proc staticGet_MAXDEPTH {} {
+        variable MAXDEPTHValue
+        variable MAXDEPTHSet
+        if {!$MAXDEPTHSet} {
+            set MAXDEPTHSet 1
+            set MAXDEPTHValue 100
+        }
+        return $MAXDEPTHValue
+    }
+    proc staticSet_MAXDEPTH {value} {
+        variable MAXDEPTHValue
+        variable MAXDEPTHSet
+        set MAXDEPTHSet 1
+        set MAXDEPTHValue $value
+    }
 }
 
-
-sub toHashMap {
-    my ($self) = @_;
-        my $categoryHashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $categoryHashMap->put('org::allbinary::business::category::CategoryData'->getInstance()->{NAME}, $self->{category});
-        return $categoryHashMap;
-}
-
-
-sub toVector {
-    my ($self) = @_;
-        my $categoryVector = 'org::allbinary::util::BasicArrayListD'->new();
-        $categoryVector->add($self->{category});
-        return $categoryVector;
-}
-
-
-# throws Exception
-sub toValidationInfoDoc {
-    my ($self) = @_;
-        return undef;
-}
-
-
-# throws Exception
-sub toValidationInfoNode {
-    my ($self, $document) = @_;
-        return undef;
-}
-
-
-# throws Exception
-sub validationInfo {
-    my ($self) = @_;
-        return undef;
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::business::category::CategoryData ();
-use org::allbinary::business::category::CategoryInterface ();
-use org::allbinary::business::category::CategoryUtil ();
-use org::allbinary::business::category::hierarchy::CategoryHierarchyInterface ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::sql::AbSqlData ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::logic::io::path::AbPathData ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::business::category::properties::CategoryPropertiesInterface ();
-
-1;
 

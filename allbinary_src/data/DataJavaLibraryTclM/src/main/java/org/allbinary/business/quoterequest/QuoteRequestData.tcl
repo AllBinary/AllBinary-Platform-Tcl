@@ -11,42 +11,66 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.quoterequest
 
-package org::allbinary::business::quoterequest::QuoteRequestData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::business::quoterequest::QuoteRequestData'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{ID} = "QUOTEREQUEST_ID";
-    $self->{PROJECT_INFO} = "QUOTEREQUEST_PROJECT_INFO";
-    $self->{CUSTOMER_COMMENTS} = "QUOTEREQUEST_CUSTOMER_COMMENTS";
-    $self->{BUDGET} = "QUOTEREQUEST_BUDGET";
-    $self->{TIMEFRAME} = "QUOTEREQUEST_TIMEFRAME";
-    $self->{COMMENTS} = "QUOTEREQUEST_COMMENTS";
+if {[info object isa class ::QuoteRequestData]} {
+    oo::define ::QuoteRequestData superclass ::JObject
+} else {
+oo::class create ::QuoteRequestData {
+    superclass ::JObject
+}
 }
 
+oo::define ::QuoteRequestData {
+    method initDefaults_QuoteRequestData {} {
+        my variable ID PROJECT_INFO CUSTOMER_COMMENTS BUDGET TIMEFRAME COMMENTS
+        set ID {}
+        set PROJECT_INFO {}
+        set CUSTOMER_COMMENTS {}
+        set BUDGET {}
+        set TIMEFRAME {}
+        set COMMENTS {}
+    }
+    method initFields_QuoteRequestData {} {
+        my jset ID "QUOTEREQUEST_ID"
+        my jset PROJECT_INFO "QUOTEREQUEST_PROJECT_INFO"
+        my jset CUSTOMER_COMMENTS "QUOTEREQUEST_CUSTOMER_COMMENTS"
+        my jset BUDGET "QUOTEREQUEST_BUDGET"
+        my jset TIMEFRAME "QUOTEREQUEST_TIMEFRAME"
+        my jset COMMENTS "QUOTEREQUEST_COMMENTS"
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_QuoteRequestData
+        next
+        my initFields_QuoteRequestData
+    }
+}
+jregisterclass {org.allbinary.business.quoterequest.QuoteRequestData} ::QuoteRequestData
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::business::quoterequest::QuoteRequestData::instance;
+namespace eval ::QuoteRequestData {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::QuoteRequestData new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::QuoteRequestData::staticGet_instance]
+    }
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-
-1;
 

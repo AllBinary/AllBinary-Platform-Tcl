@@ -24,8 +24,9 @@ oo::class create ::LockablePaintable {
 
 oo::define ::LockablePaintable {
     method initDefaults_LockablePaintable {} {
-        my jset animation {}
-        my jset lockedIndex 0
+        my variable animation lockedIndex
+        set animation {}
+        set lockedIndex 0
     }
     method initFields_LockablePaintable {} {
         my jset animation [[[::FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance] get [[::LockedResources::getInstance] jget LOCKED_DEMO_GAME_FEATURE_RESOURCE]] getInstance 0]

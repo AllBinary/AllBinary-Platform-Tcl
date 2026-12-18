@@ -24,18 +24,19 @@ oo::class create ::Waypoint2SelectedLogHelper {
 
 oo::define ::Waypoint2SelectedLogHelper {
     method initDefaults_Waypoint2SelectedLogHelper {} {
-        my jset logUtil {}
-        my jset commonSeps {}
-        my jset positionStrings {}
-        my jset stringUtil {}
-        my jset ENEMY_POSSIBLE_TARGET {}
-        my jset CLOSE_RANGE {}
-        my jset SENSOR_RANGE {}
-        my jset ONLY_TARGETS {}
-        my jset SHORTER_THAN_CURRENT_TARGET_DISTANCE {}
-        my jset CURRENT_TARGET_DESTROYED {}
-        my jset CURRENT_TARGET_NOT_AVAILABLE {}
-        my jset PROCESS_POSSIBLE_TARGET {}
+        my variable logUtil commonSeps positionStrings stringUtil ENEMY_POSSIBLE_TARGET CLOSE_RANGE SENSOR_RANGE ONLY_TARGETS SHORTER_THAN_CURRENT_TARGET_DISTANCE CURRENT_TARGET_DESTROYED CURRENT_TARGET_NOT_AVAILABLE PROCESS_POSSIBLE_TARGET
+        set logUtil {}
+        set commonSeps {}
+        set positionStrings {}
+        set stringUtil {}
+        set ENEMY_POSSIBLE_TARGET {}
+        set CLOSE_RANGE {}
+        set SENSOR_RANGE {}
+        set ONLY_TARGETS {}
+        set SHORTER_THAN_CURRENT_TARGET_DISTANCE {}
+        set CURRENT_TARGET_DESTROYED {}
+        set CURRENT_TARGET_NOT_AVAILABLE {}
+        set PROCESS_POSSIBLE_TARGET {}
     }
     method initFields_Waypoint2SelectedLogHelper {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -168,14 +169,15 @@ oo::define ::Waypoint2SelectedLogHelper {
     
 
     method processWaypointTracked {associatedAdvancedRTSGameLayer waypointBehaviorBase} {
+        my variable stringUtil
         set stringBuffer [::StringMaker new]
         $stringBuffer append [$associatedAdvancedRTSGameLayer getName]
         $stringBuffer append " currentPathGeographicMapCellPosition: "
-        $stringBuffer append [[my jget stringUtil] toString1 [$waypointBehaviorBase getCurrentPathGeographicMapCellPosition]]
+        $stringBuffer append [$stringUtil toString1 [$waypointBehaviorBase getCurrentPathGeographicMapCellPosition]]
         $stringBuffer append " nextUnvisitedPathGeographicMapCellPosition: "
-        $stringBuffer append [[my jget stringUtil] toString1 [$waypointBehaviorBase getNextUnvisitedPathGeographicMapCellPosition]]
+        $stringBuffer append [$stringUtil toString1 [$waypointBehaviorBase getNextUnvisitedPathGeographicMapCellPosition]]
         $stringBuffer append " Tracked: "
-        $stringBuffer append [[my jget stringUtil] toString1 [[$waypointBehaviorBase getCurrentGeographicMapCellHistory] getTracked]]
+        $stringBuffer append [$stringUtil toString1 [[$waypointBehaviorBase getCurrentGeographicMapCellHistory] getTracked]]
         [my jget logUtil] putF [jstr $stringBuffer] [self] "selected: processWaypoint"
     }
     
@@ -205,26 +207,28 @@ oo::define ::Waypoint2SelectedLogHelper {
     
 
     method processTargeting {associatedAdvancedRTSGameLayer dx dy} {
+        my variable commonSeps positionStrings
         set stringBuffer [::StringMaker new]
         $stringBuffer append [$associatedAdvancedRTSGameLayer getName]
-        $stringBuffer append [[my jget commonSeps] jget SPACE]
-        $stringBuffer append [[my jget positionStrings] jget DX_LABEL]
+        $stringBuffer append [$commonSeps jget SPACE]
+        $stringBuffer append [$positionStrings jget DX_LABEL]
         $stringBuffer appendint $dx
-        $stringBuffer append [[my jget commonSeps] jget SPACE]
-        $stringBuffer append [[my jget positionStrings] jget DY_LABEL]
+        $stringBuffer append [$commonSeps jget SPACE]
+        $stringBuffer append [$positionStrings jget DY_LABEL]
         $stringBuffer appendint $dy
         [my jget logUtil] putF [jstr $stringBuffer] [self] "selected: processTargeting"
     }
     
 
     method processTargetingNonWayPoint {associatedAdvancedRTSGameLayer dx dy} {
+        my variable positionStrings
         set stringBuffer [::StringMaker new]
         $stringBuffer append [$associatedAdvancedRTSGameLayer getName]
         $stringBuffer append " Targeting Non Waypoint "
-        $stringBuffer append [[my jget positionStrings] jget DX_LABEL]
+        $stringBuffer append [$positionStrings jget DX_LABEL]
         $stringBuffer appendint $dx
         $stringBuffer append [[my jget commonSeps] jget SPACE]
-        $stringBuffer append [[my jget positionStrings] jget DY_LABEL]
+        $stringBuffer append [$positionStrings jget DY_LABEL]
         $stringBuffer appendint $dy
         [my jget logUtil] putF [jstr $stringBuffer] [self] "selected: processTargeting"
     }

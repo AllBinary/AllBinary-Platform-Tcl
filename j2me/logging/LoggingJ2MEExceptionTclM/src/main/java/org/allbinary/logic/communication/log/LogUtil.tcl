@@ -24,8 +24,9 @@ oo::class create ::LogUtil {
 
 oo::define ::LogUtil {
     method initDefaults_LogUtil {} {
-        my jset logFormatUtil {}
-        my jset LOG_SUCCESS {}
+        my variable logFormatUtil LOG_SUCCESS
+        set logFormatUtil {}
+        set LOG_SUCCESS {}
     }
     method initFields_LogUtil {} {
         my jset logFormatUtil [::LogFormatUtil::getInstance]
@@ -67,7 +68,7 @@ oo::define ::LogUtil {
     method put {specialMessage anyType functionName exception} {
         set className [[::CommonStrings::getInstance] jget EMPTY]
         if {[expr {[jclassname $anyType] ne {}}]} {
-            set className [jclassname $anyType]
+            set className [jstringfrom [jclassname $anyType]]
         }
         set message [[my jget logFormatUtil] get $className $functionName $specialMessage $exception]
         puts [jstr [my jget LOG_SUCCESS]]

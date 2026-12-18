@@ -11,76 +11,75 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.context.configuration
 
-package org::allbinary::business::context::configuration::ContextConfigurationView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::data::tree::dom::DomNodeInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{contextConfigurationInterface} = undef;
+if {[info object isa class ::ContextConfigurationView]} {
+    oo::define ::ContextConfigurationView superclass ::JObject
+} else {
+oo::class create ::ContextConfigurationView {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of ContextConfigurationView takes " . scalar(@arguments) . " arguments";
+oo::define ::ContextConfigurationView {
+    method initDefaults_ContextConfigurationView {} {
+        my variable contextConfigurationInterface
+        set contextConfigurationInterface {}
+    }
+    method initFields_ContextConfigurationView {} {
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_ContextConfigurationView
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {Node}]} {
+                lassign $jctorArgs node
+                lappend jctorCalls [list jctor_ContextConfigurationView_1 {*}$jctorArgs]
+                next 
+                break
+            }
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {ContextConfigurationInterface}]} {
+                lassign $jctorArgs contextConfigurationInterface
+                lappend jctorCalls [list jctor_ContextConfigurationView_2 {*}$jctorArgs]
+                next 
+                break
+            }
+            ::error "No matching ContextConfigurationView constructor for [llength $jctorArgs] arguments"
+        }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_ContextConfigurationView_1 {node} {
+        set childNodeList [$node getChildNodes]
+        my jset contextConfigurationInterface [::ContextConfiguration new]
+        set emailConfigurationNode [::DomSearchHelper::getNode [::EmailServerConfigurationData::staticGet_NAME] $childNodeList]
+        set emailServerConfigurationView [::EmailServerConfigurationView new $emailConfigurationNode]
+        [my jget contextConfigurationInterface] setEmailServerConfigurationInterface [$emailServerConfigurationView getEmailConfigurationInterface]
+    }
+    
+    method jctor_ContextConfigurationView_2 {contextConfigurationInterface} {
+        my jset contextConfigurationInterface $contextConfigurationInterface
+    }
+    
+
+    method getContextConfigurationInterface {} {
+        return [my jget contextConfigurationInterface]
+    }
+    
+
+    method toXmlNode {document} {
+        set node [$document createElement [[::ContextConfigurationData::getInstance] jget NAME]]
+        set emailServerConfigurationView [::EmailServerConfigurationView new [[my getContextConfigurationInterface] getEmailServerConfigurationInterface]]
+        $node appendChild [$emailServerConfigurationView toXmlNode $document]
+        return $node
+    }
+}
+jregisterclass {org.allbinary.business.context.configuration.ContextConfigurationView} ::ContextConfigurationView {::DomNodeInterface}
+
+namespace eval ::ContextConfigurationView {
 }
 
-
-sub _new1 {
-    my ($class, $node) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        my $childNodeList = $node->getChildNodes();
-        $self->{contextConfigurationInterface} = 'org::allbinary::business::context::configuration::ContextConfiguration'->new();
-        my $emailConfigurationNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData::NAME, $childNodeList);
-        my $emailServerConfigurationView = 'org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationView'->new($emailConfigurationNode);
-        $self->{contextConfigurationInterface}->setEmailServerConfigurationInterface($emailServerConfigurationView->getEmailConfigurationInterface());
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $contextConfigurationInterface) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{contextConfigurationInterface} = $contextConfigurationInterface;
-    return $self;
-}
-
-
-sub getContextConfigurationInterface {
-    my ($self) = @_;
-        return $self->{contextConfigurationInterface};
-}
-
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-        my $node = $document->createElement('org::allbinary::business::context::configuration::ContextConfigurationData'->getInstance()->{NAME});
-        my $emailServerConfigurationView = 'org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationView'->new($self->getContextConfigurationInterface()->getEmailServerConfigurationInterface());
-        $node->appendChild($emailServerConfigurationView->toXmlNode($document));
-        return $node;
-}
-
-use java::lang::Object ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData ();
-use org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationInterface ();
-use org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationView ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
-use org::allbinary::business::context::configuration::ContextConfiguration ();
-use org::allbinary::business::context::configuration::ContextConfigurationData ();
-
-1;
 

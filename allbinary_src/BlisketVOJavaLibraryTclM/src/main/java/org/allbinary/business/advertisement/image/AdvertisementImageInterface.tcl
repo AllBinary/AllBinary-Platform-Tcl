@@ -11,34 +11,41 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.advertisement.image
 
-# Java interface
-package org::allbinary::business::advertisement::image::AdvertisementImageInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getFileName {
-    my ($self) = @_;
-    die "abstract method getFileName";
+if {[info object isa class ::AdvertisementImageInterface]} {
+    oo::define ::AdvertisementImageInterface superclass ::JObject
+} else {
+oo::class create ::AdvertisementImageInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::AdvertisementImageInterface {
+    method initDefaults_AdvertisementImageInterface {} {
+    }
+    method initFields_AdvertisementImageInterface {} {
+        return
+    }
+    
 
-sub getUrl {
-    my ($self) = @_;
-    die "abstract method getUrl";
+    method getFileName {} {
+        ::error [jexception AbstractMethodError getFileName]
+    }
+    
+
+    method getUrl {} {
+        ::error [jexception AbstractMethodError getUrl]
+    }
+    
+
+    method getTwoDimensionalConstraint {} {
+        ::error [jexception AbstractMethodError getTwoDimensionalConstraint]
+    }
+}
+jregisterclass {org.allbinary.business.advertisement.image.AdvertisementImageInterface} ::AdvertisementImageInterface
+
+namespace eval ::AdvertisementImageInterface {
 }
 
-
-sub getTwoDimensionalConstraint {
-    my ($self) = @_;
-    die "abstract method getTwoDimensionalConstraint";
-}
-
-use org::allbinary::logic::control::contraints::size::TwoDimensionalConstraintInterface ();
-
-1;
 

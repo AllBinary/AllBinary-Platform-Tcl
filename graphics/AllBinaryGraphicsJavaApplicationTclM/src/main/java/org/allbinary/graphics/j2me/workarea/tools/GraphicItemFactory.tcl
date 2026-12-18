@@ -11,76 +11,87 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.graphics.j2me.workarea.tools
 
-package org::allbinary::graphics::j2me::workarea::tools::GraphicItemFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::graphics::j2me::workarea::tools::GraphicItemFactory'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{graphicItems} = undef;
-    $self->{DEFAULT} = 'org::allbinary::graphics::j2me::workarea::tools::SelectionToolFactory'->new();
+if {[info object isa class ::GraphicItemFactory]} {
+    oo::define ::GraphicItemFactory superclass ::JObject
+} else {
+oo::class create ::GraphicItemFactory {
+    superclass ::JObject
+}
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::graphics::j2me::workarea::tools::GraphicItemFactory::instance;
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{graphicItems} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $self->{graphicItems}->put('org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem'->getStaticName(), 'org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItemFactory'->new());
-    return $self;
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($self, $itemName) = @_;
-        my $graphicsItemInterfaceFactoryInterface = $self->{graphicItems}->get($itemName);
-        if (!defined($graphicsItemInterfaceFactoryInterface)) {
-            $graphicsItemInterfaceFactoryInterface = $self->{DEFAULT};
+oo::define ::GraphicItemFactory {
+    method initDefaults_GraphicItemFactory {} {
+        my variable graphicItems DEFAULT
+        set graphicItems {}
+        set DEFAULT {}
+    }
+    method initFields_GraphicItemFactory {} {
+        
+        my jset DEFAULT [::SelectionToolFactory new]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_GraphicItemFactory
+        next
+        my initFields_GraphicItemFactory
+        my jset graphicItems [[::StdUtil::getInstance] createHashMap]
+        [my jget graphicItems] put [::LinesGraphicItem::getStaticName] [::LinesGraphicItemFactory new]
+    }
+    
+    method getInstance {args} {
+        if {[llength $args] == 1 && [joverload $args {String}]} {
+            lassign $args itemName
+        set graphicsItemInterfaceFactoryInterface [[my jget graphicItems] get $itemName]
+        if {[expr {$graphicsItemInterfaceFactoryInterface eq {}}]} {
+            set graphicsItemInterfaceFactoryInterface [my jget DEFAULT]
         }
-        return $graphicsItemInterfaceFactoryInterface;
+        return $graphicsItemInterfaceFactoryInterface
+            return
+        }
+        if {[llength $args] == 1 && [joverload $args {BasicArrayList}]} {
+            lassign $args graphicItemNodeList
+        set numberOfItems [$graphicItemNodeList size]
+        set graphicItemHashMap [[::StdUtil::getInstance] createHashMap]
+        if {[::LOGGING::contains [::LOGGING::staticGet_MENUEVENT]]} {
+        }
+        for {set index 0} {[expr {$index < $numberOfItems}]} {jpostincr index 1} {
+            set graphicItem [::GraphicItemBuilder::getInstance [$graphicItemNodeList get $index]]
+            $graphicItemHashMap put [$graphicItem getTreeNode] $graphicItem
+        }
+        return $graphicItemHashMap
+            return
+        }
+        return [next {*}$args]
+    }
+    
+}
+jregisterclass {org.allbinary.graphics.j2me.workarea.tools.GraphicItemFactory} ::GraphicItemFactory
+
+namespace eval ::GraphicItemFactory {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::GraphicItemFactory new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::GraphicItemFactory::staticGet_instance]
+    }
 }
 
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($self, $graphicItemNodeList) = @_;
-        my $numberOfItems = $graphicItemNodeList->size();
-        my $graphicItemHashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        if ('org::allbinary::log::LOGGING'->contains($org::allbinary::log::LOGGING::MENUEVENT)) {
-        }
-        for (my $index = 0; $index < $numberOfItems; $index++) {
-            my $graphicItem = 'org::allbinary::graphics::j2me::workarea::tools::GraphicItemBuilder'->getInstance($graphicItemNodeList->get($index));
-            $graphicItemHashMap->put($graphicItem->getTreeNode(), $graphicItem);
-        }
-        return $graphicItemHashMap;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use java::util::HashMap ();
-use org::allbinary::log::LOGGING ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::util::BasicArrayList ();
-use org::w3c::dom::Node ();
-use org::allbinary::graphics::j2me::workarea::tools::SelectionToolFactory ();
-use org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem ();
-use org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItemFactory ();
-use org::allbinary::graphics::j2me::workarea::tools::GraphicItemBuilder ();
-
-1;
 

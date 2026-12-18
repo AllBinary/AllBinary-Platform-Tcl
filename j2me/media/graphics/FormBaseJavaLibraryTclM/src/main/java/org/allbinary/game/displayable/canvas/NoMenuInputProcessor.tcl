@@ -31,9 +31,7 @@ oo::define ::NoMenuInputProcessor {
     
     
     constructor {} {
-        my initDefaults_NoMenuInputProcessor
         next [[::BasicArrayListUtil::getInstance] getImmutableInstance] [expr {-1}] [::NullCanvas::staticGet_NULL_CANVAS]
-        my initFields_NoMenuInputProcessor
     }
     
 

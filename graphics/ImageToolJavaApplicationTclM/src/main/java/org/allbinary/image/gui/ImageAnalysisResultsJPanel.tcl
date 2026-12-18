@@ -11,142 +11,168 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.image.gui
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::JPanel}
 
-package org::allbinary::image::gui::ImageAnalysisResultsJPanel;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{avgBlueJTextField} = undef;
-    $self->{avgGreenJTextField} = undef;
-    $self->{avgRedJTextField} = undef;
-    $self->{jComboBox1} = undef;
-    $self->{jLabel1} = undef;
-    $self->{jLabel10} = undef;
-    $self->{jLabel11} = undef;
-    $self->{jLabel12} = undef;
-    $self->{jLabel13} = undef;
-    $self->{jLabel2} = undef;
-    $self->{jLabel3} = undef;
-    $self->{jLabel4} = undef;
-    $self->{jLabel5} = undef;
-    $self->{jLabel6} = undef;
-    $self->{jLabel7} = undef;
-    $self->{jLabel8} = undef;
-    $self->{jLabel9} = undef;
-    $self->{matchingPixelsJTextField} = undef;
-    $self->{maxBlueJTextField} = undef;
-    $self->{maxGreenJTextField} = undef;
-    $self->{maxRedJTextField} = undef;
-    $self->{minBlueJTextField} = undef;
-    $self->{minGreenJTextField} = undef;
-    $self->{minRedJTextField} = undef;
-    $self->{percentMatchingJTextField} = undef;
-    $self->{totalPixelsJTextField} = undef;
+if {[info object isa class ::ImageAnalysisResultsJPanel]} {
+    oo::define ::ImageAnalysisResultsJPanel superclass ::JPanel
+} else {
+oo::class create ::ImageAnalysisResultsJPanel {
+    superclass ::JPanel
+}
 }
 
+oo::define ::ImageAnalysisResultsJPanel {
+    method initDefaults_ImageAnalysisResultsJPanel {} {
+        my variable avgBlueJTextField avgGreenJTextField avgRedJTextField jComboBox1 jLabel1 jLabel10 jLabel11 jLabel12 jLabel13 jLabel2 jLabel3 jLabel4 jLabel5 jLabel6 jLabel7 jLabel8 jLabel9 matchingPixelsJTextField maxBlueJTextField maxGreenJTextField maxRedJTextField minBlueJTextField minGreenJTextField minRedJTextField percentMatchingJTextField totalPixelsJTextField
+        set avgBlueJTextField {}
+        set avgGreenJTextField {}
+        set avgRedJTextField {}
+        set jComboBox1 {}
+        set jLabel1 {}
+        set jLabel10 {}
+        set jLabel11 {}
+        set jLabel12 {}
+        set jLabel13 {}
+        set jLabel2 {}
+        set jLabel3 {}
+        set jLabel4 {}
+        set jLabel5 {}
+        set jLabel6 {}
+        set jLabel7 {}
+        set jLabel8 {}
+        set jLabel9 {}
+        set matchingPixelsJTextField {}
+        set maxBlueJTextField {}
+        set maxGreenJTextField {}
+        set maxRedJTextField {}
+        set minBlueJTextField {}
+        set minGreenJTextField {}
+        set minRedJTextField {}
+        set percentMatchingJTextField {}
+        set totalPixelsJTextField {}
+    }
+    method initFields_ImageAnalysisResultsJPanel {} {
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {imageAnalysisResultsArray} {
+        my initDefaults_ImageAnalysisResultsJPanel
+        next
+        my initComponents
+        set imageAnalysisResults [$imageAnalysisResultsArray get 0]
+        my updateImageColorRangeResults $imageAnalysisResults
+    }
+    
 
-sub new {
-    my ($class, $imageAnalysisResultsArray) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->initComponents();
-        my $imageAnalysisResults = $imageAnalysisResultsArray->[0];
-        $self->updateImageColorRangeResults($imageAnalysisResults);
-    return $self;
+    method initComponents {} {
+        my variable avgBlueJTextField avgGreenJTextField avgRedJTextField jComboBox1 jLabel1 jLabel10 jLabel11 jLabel12 jLabel13 jLabel2 jLabel3 jLabel4 jLabel5 jLabel6 jLabel7 jLabel8 jLabel9 matchingPixelsJTextField maxBlueJTextField maxGreenJTextField maxRedJTextField minBlueJTextField minGreenJTextField minRedJTextField percentMatchingJTextField totalPixelsJTextField
+        my jset jLabel1 [::JLabel new]
+        my jset jLabel2 [::JLabel new]
+        my jset jLabel3 [::JLabel new]
+        my jset percentMatchingJTextField [::JTextField new]
+        my jset totalPixelsJTextField [::JTextField new]
+        my jset matchingPixelsJTextField [::JTextField new]
+        my jset jComboBox1 [::JComboBox new]
+        my jset jLabel4 [::JLabel new]
+        my jset jLabel5 [::JLabel new]
+        my jset jLabel6 [::JLabel new]
+        my jset jLabel7 [::JLabel new]
+        my jset avgRedJTextField [::JTextField new]
+        my jset avgGreenJTextField [::JTextField new]
+        my jset avgBlueJTextField [::JTextField new]
+        my jset minGreenJTextField [::JTextField new]
+        my jset jLabel8 [::JLabel new]
+        my jset jLabel9 [::JLabel new]
+        my jset jLabel10 [::JLabel new]
+        my jset minRedJTextField [::JTextField new]
+        my jset minBlueJTextField [::JTextField new]
+        my jset jLabel11 [::JLabel new]
+        my jset jLabel12 [::JLabel new]
+        my jset jLabel13 [::JLabel new]
+        my jset maxRedJTextField [::JTextField new]
+        my jset maxGreenJTextField [::JTextField new]
+        my jset maxBlueJTextField [::JTextField new]
+        $jLabel1 setText "Matching Pixels:"
+        $jLabel2 setText "Total Pixels:"
+        $jLabel3 setText "Percent Matching:"
+        $percentMatchingJTextField setEditable false
+        $totalPixelsJTextField setEditable false
+        $matchingPixelsJTextField setEditable false
+        $jComboBox1 setModel [::DefaultComboBoxModel new [jarrayfrom [list [[::CommonPhoneStrings::getInstance] jget ONE]] {ClassOrInterfaceType}]]
+        $jComboBox1 setEnabled false
+        $jLabel4 setText "Image:"
+        $jLabel5 setText "Average Red:"
+        $jLabel6 setText "Average Green:"
+        $jLabel7 setText "Average Blue:"
+        $avgRedJTextField setEditable false
+        $avgGreenJTextField setEditable false
+        $avgBlueJTextField setEditable false
+        $minGreenJTextField setEditable false
+        $jLabel8 setText "Min Red:"
+        $jLabel9 setText "Min Green:"
+        $jLabel10 setText "Min Blue:"
+        $minRedJTextField setEditable false
+        $minBlueJTextField setEditable false
+        $jLabel11 setText "Max Red:"
+        $jLabel12 setText "Max Green:"
+        $jLabel13 setText "Max Blue:"
+        $maxRedJTextField setEditable false
+        $maxGreenJTextField setEditable false
+        $maxBlueJTextField setEditable false
+        set layout [::GroupLayout new [self]]
+        my setLayout $layout
+        $layout setHorizontalGroup [[$layout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGroup [[[[[[[[[[$layout createSequentialGroup] addContainerGap] addGroup [[[[[[[[$layout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addComponent $jLabel3] addComponent $jLabel2] addComponent $jLabel1] addComponent $jLabel5] addComponent $jLabel6] addComponent $jLabel7] addComponent $jLabel4]] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED]] addGroup [[[[[[[[$layout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addComponent $jComboBox1 [::GroupLayout::staticGet_PREFERRED_SIZE] 81 [::GroupLayout::staticGet_PREFERRED_SIZE]] addComponent $avgBlueJTextField [::GroupLayout::staticGet_DEFAULT_SIZE] 81 [::Short::staticGet_MAX_VALUE]] addComponent $avgGreenJTextField [::GroupLayout::staticGet_DEFAULT_SIZE] 81 [::Short::staticGet_MAX_VALUE]] addComponent $avgRedJTextField [::GroupLayout::staticGet_DEFAULT_SIZE] 81 [::Short::staticGet_MAX_VALUE]] addComponent $totalPixelsJTextField [::GroupLayout::staticGet_DEFAULT_SIZE] 81 [::Short::staticGet_MAX_VALUE]] addComponent $percentMatchingJTextField [::GroupLayout::staticGet_DEFAULT_SIZE] 81 [::Short::staticGet_MAX_VALUE]] addComponent $matchingPixelsJTextField [::GroupLayout::staticGet_DEFAULT_SIZE] 81 [::Short::staticGet_MAX_VALUE]]] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED]] addGroup [[[[[[[$layout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addComponent $jLabel12] addComponent $jLabel13] addComponent $jLabel8] addComponent $jLabel9] addComponent $jLabel10] addComponent $jLabel11]] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED]] addGroup [[[[[[[$layout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addComponent $minRedJTextField [::GroupLayout::staticGet_PREFERRED_SIZE] 82 [::GroupLayout::staticGet_PREFERRED_SIZE]] addComponent $maxGreenJTextField [::GroupLayout::staticGet_PREFERRED_SIZE] 82 [::GroupLayout::staticGet_PREFERRED_SIZE]] addComponent $minGreenJTextField [::GroupLayout::staticGet_PREFERRED_SIZE] 82 [::GroupLayout::staticGet_PREFERRED_SIZE]] addComponent $minBlueJTextField [::GroupLayout::staticGet_PREFERRED_SIZE] 82 [::GroupLayout::staticGet_PREFERRED_SIZE]] addComponent $maxRedJTextField [::GroupLayout::staticGet_PREFERRED_SIZE] 82 [::GroupLayout::staticGet_PREFERRED_SIZE]] addComponent $maxBlueJTextField [::GroupLayout::staticGet_PREFERRED_SIZE] 82 [::GroupLayout::staticGet_PREFERRED_SIZE]]] addContainerGap 18 [::Short::staticGet_MAX_VALUE]]]
+        $layout setVerticalGroup [[$layout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGroup [[[[[[[[[[[[[[$layout createSequentialGroup] addGroup [[[$layout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget BASELINE]] addComponent $jLabel4] addComponent $jComboBox1 [::GroupLayout::staticGet_PREFERRED_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_PREFERRED_SIZE]]] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED]] addGroup [[[[[$layout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget BASELINE]] addComponent $jLabel1] addComponent $matchingPixelsJTextField [::GroupLayout::staticGet_PREFERRED_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_PREFERRED_SIZE]] addComponent $jLabel8] addComponent $minRedJTextField [::GroupLayout::staticGet_PREFERRED_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_PREFERRED_SIZE]]] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED]] addGroup [[[[[$layout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget BASELINE]] addComponent $jLabel2] addComponent $totalPixelsJTextField [::GroupLayout::staticGet_PREFERRED_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_PREFERRED_SIZE]] addComponent $jLabel9] addComponent $minGreenJTextField [::GroupLayout::staticGet_PREFERRED_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_PREFERRED_SIZE]]] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED]] addGroup [[[[[$layout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget BASELINE]] addComponent $jLabel3] addComponent $percentMatchingJTextField [::GroupLayout::staticGet_PREFERRED_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_PREFERRED_SIZE]] addComponent $jLabel10] addComponent $minBlueJTextField [::GroupLayout::staticGet_PREFERRED_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_PREFERRED_SIZE]]] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED]] addGroup [[[[[$layout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget BASELINE]] addComponent $jLabel5] addComponent $avgRedJTextField [::GroupLayout::staticGet_PREFERRED_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_PREFERRED_SIZE]] addComponent $jLabel11] addComponent $maxRedJTextField [::GroupLayout::staticGet_PREFERRED_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_PREFERRED_SIZE]]] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED]] addGroup [[[[[$layout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget BASELINE]] addComponent $jLabel6] addComponent $avgGreenJTextField [::GroupLayout::staticGet_PREFERRED_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_PREFERRED_SIZE]] addComponent $maxGreenJTextField [::GroupLayout::staticGet_PREFERRED_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_PREFERRED_SIZE]] addComponent $jLabel12]] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED]] addGroup [[[[[$layout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget BASELINE]] addComponent $jLabel7] addComponent $avgBlueJTextField [::GroupLayout::staticGet_PREFERRED_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_PREFERRED_SIZE]] addComponent $jLabel13] addComponent $maxBlueJTextField [::GroupLayout::staticGet_PREFERRED_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_PREFERRED_SIZE]]]]
+    }
+    
+
+    method updateImageColorRangeResults {imageAnalysisResults} {
+        set imageColorRangeResults [$imageAnalysisResults getImageColorRangeResults]
+        [my jget matchingPixelsJTextField] setText [jstr [$imageColorRangeResults getMatchingPixelsChecked]]
+        [my jget totalPixelsJTextField] setText [jstr [$imageColorRangeResults getTotalPixelsChecked]]
+        [my jget percentMatchingJTextField] setText [jstr [$imageColorRangeResults getPercent]]
+        set imageColorResults [$imageAnalysisResults getImageColorResults]
+        [my jget avgRedJTextField] setText [jstr [[$imageColorResults getColorAverage] getAvgRed]]
+        [my jget avgGreenJTextField] setText [jstr [[$imageColorResults getColorAverage] getAvgGreen]]
+        [my jget avgBlueJTextField] setText [jstr [[$imageColorResults getColorAverage] getAvgBlue]]
+        [my jget minRedJTextField] setText [jstr [[$imageColorResults getColorRange] getMinRed]]
+        [my jget minGreenJTextField] setText [jstr [[$imageColorResults getColorRange] getMinGreen]]
+        [my jget minBlueJTextField] setText [jstr [[$imageColorResults getColorRange] getMinBlue]]
+        [my jget maxRedJTextField] setText [jstr [[$imageColorResults getColorRange] getMaxRed]]
+        [my jget maxGreenJTextField] setText [jstr [[$imageColorResults getColorRange] getMaxGreen]]
+        [my jget maxBlueJTextField] setText [jstr [[$imageColorResults getColorRange] getMaxBlue]]
+    }
+}
+jregisterclass {org.allbinary.image.gui.ImageAnalysisResultsJPanel} ::ImageAnalysisResultsJPanel
+
+namespace eval ::ImageAnalysisResultsJPanel {
 }
 
-
-sub initComponents {
-    my ($self) = @_;
-        $self->{jLabel1} = 'javax::swing::JLabel'->new();
-        $self->{jLabel2} = 'javax::swing::JLabel'->new();
-        $self->{jLabel3} = 'javax::swing::JLabel'->new();
-        $self->{percentMatchingJTextField} = 'javax::swing::JTextField'->new();
-        $self->{totalPixelsJTextField} = 'javax::swing::JTextField'->new();
-        $self->{matchingPixelsJTextField} = 'javax::swing::JTextField'->new();
-        $self->{jComboBox1} = 'javax::swing::JComboBox'->new();
-        $self->{jLabel4} = 'javax::swing::JLabel'->new();
-        $self->{jLabel5} = 'javax::swing::JLabel'->new();
-        $self->{jLabel6} = 'javax::swing::JLabel'->new();
-        $self->{jLabel7} = 'javax::swing::JLabel'->new();
-        $self->{avgRedJTextField} = 'javax::swing::JTextField'->new();
-        $self->{avgGreenJTextField} = 'javax::swing::JTextField'->new();
-        $self->{avgBlueJTextField} = 'javax::swing::JTextField'->new();
-        $self->{minGreenJTextField} = 'javax::swing::JTextField'->new();
-        $self->{jLabel8} = 'javax::swing::JLabel'->new();
-        $self->{jLabel9} = 'javax::swing::JLabel'->new();
-        $self->{jLabel10} = 'javax::swing::JLabel'->new();
-        $self->{minRedJTextField} = 'javax::swing::JTextField'->new();
-        $self->{minBlueJTextField} = 'javax::swing::JTextField'->new();
-        $self->{jLabel11} = 'javax::swing::JLabel'->new();
-        $self->{jLabel12} = 'javax::swing::JLabel'->new();
-        $self->{jLabel13} = 'javax::swing::JLabel'->new();
-        $self->{maxRedJTextField} = 'javax::swing::JTextField'->new();
-        $self->{maxGreenJTextField} = 'javax::swing::JTextField'->new();
-        $self->{maxBlueJTextField} = 'javax::swing::JTextField'->new();
-        $self->{jLabel1}->setText("Matching Pixels:");
-        $self->{jLabel2}->setText("Total Pixels:");
-        $self->{jLabel3}->setText("Percent Matching:");
-        $self->{percentMatchingJTextField}->setEditable(0);
-        $self->{totalPixelsJTextField}->setEditable(0);
-        $self->{matchingPixelsJTextField}->setEditable(0);
-        $self->{jComboBox1}->setModel('javax::swing::DefaultComboBoxModel'->new(['org::allbinary::string::CommonPhoneStrings'->getInstance()->{ONE}]));
-        $self->{jComboBox1}->setEnabled(0);
-        $self->{jLabel4}->setText("Image:");
-        $self->{jLabel5}->setText("Average Red:");
-        $self->{jLabel6}->setText("Average Green:");
-        $self->{jLabel7}->setText("Average Blue:");
-        $self->{avgRedJTextField}->setEditable(0);
-        $self->{avgGreenJTextField}->setEditable(0);
-        $self->{avgBlueJTextField}->setEditable(0);
-        $self->{minGreenJTextField}->setEditable(0);
-        $self->{jLabel8}->setText("Min Red:");
-        $self->{jLabel9}->setText("Min Green:");
-        $self->{jLabel10}->setText("Min Blue:");
-        $self->{minRedJTextField}->setEditable(0);
-        $self->{minBlueJTextField}->setEditable(0);
-        $self->{jLabel11}->setText("Max Red:");
-        $self->{jLabel12}->setText("Max Green:");
-        $self->{jLabel13}->setText("Max Blue:");
-        $self->{maxRedJTextField}->setEditable(0);
-        $self->{maxGreenJTextField}->setEditable(0);
-        $self->{maxBlueJTextField}->setEditable(0);
-        my $layout = 'javax::swing::GroupLayout'->new($self);
-        $self->setLayout($layout);
-        $layout->setHorizontalGroup($layout->createParallelGroup($org::allbinary::image::gui::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGroup($layout->createSequentialGroup()->addContainerGap()->addGroup($layout->createParallelGroup($org::allbinary::image::gui::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addComponent($self->{jLabel3})->addComponent($self->{jLabel2})->addComponent($self->{jLabel1})->addComponent($self->{jLabel5})->addComponent($self->{jLabel6})->addComponent($self->{jLabel7})->addComponent($self->{jLabel4}))->addPreferredGap($org::allbinary::image::gui::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED})->addGroup($layout->createParallelGroup($org::allbinary::image::gui::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addComponent($self->{jComboBox1}, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, 81, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{PREFERRED_SIZE})->addComponent($self->{avgBlueJTextField}, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, 81, 32767)->addComponent($self->{avgGreenJTextField}, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, 81, 32767)->addComponent($self->{avgRedJTextField}, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, 81, 32767)->addComponent($self->{totalPixelsJTextField}, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, 81, 32767)->addComponent($self->{percentMatchingJTextField}, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, 81, 32767)->addComponent($self->{matchingPixelsJTextField}, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, 81, 32767))->addPreferredGap($org::allbinary::image::gui::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED})->addGroup($layout->createParallelGroup($org::allbinary::image::gui::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addComponent($self->{jLabel12})->addComponent($self->{jLabel13})->addComponent($self->{jLabel8})->addComponent($self->{jLabel9})->addComponent($self->{jLabel10})->addComponent($self->{jLabel11}))->addPreferredGap($org::allbinary::image::gui::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED})->addGroup($layout->createParallelGroup($org::allbinary::image::gui::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addComponent($self->{minRedJTextField}, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, 82, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{PREFERRED_SIZE})->addComponent($self->{maxGreenJTextField}, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, 82, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{PREFERRED_SIZE})->addComponent($self->{minGreenJTextField}, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, 82, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{PREFERRED_SIZE})->addComponent($self->{minBlueJTextField}, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, 82, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{PREFERRED_SIZE})->addComponent($self->{maxRedJTextField}, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, 82, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{PREFERRED_SIZE})->addComponent($self->{maxBlueJTextField}, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, 82, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{PREFERRED_SIZE}))->addContainerGap(18, 32767)));
-        $layout->setVerticalGroup($layout->createParallelGroup($org::allbinary::image::gui::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGroup($layout->createSequentialGroup()->addGroup($layout->createParallelGroup($org::allbinary::image::gui::javax::swing->{GroupLayout}->{Alignment}->{BASELINE})->addComponent($self->{jLabel4})->addComponent($self->{jComboBox1}, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{PREFERRED_SIZE}))->addPreferredGap($org::allbinary::image::gui::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED})->addGroup($layout->createParallelGroup($org::allbinary::image::gui::javax::swing->{GroupLayout}->{Alignment}->{BASELINE})->addComponent($self->{jLabel1})->addComponent($self->{matchingPixelsJTextField}, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{PREFERRED_SIZE})->addComponent($self->{jLabel8})->addComponent($self->{minRedJTextField}, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{PREFERRED_SIZE}))->addPreferredGap($org::allbinary::image::gui::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED})->addGroup($layout->createParallelGroup($org::allbinary::image::gui::javax::swing->{GroupLayout}->{Alignment}->{BASELINE})->addComponent($self->{jLabel2})->addComponent($self->{totalPixelsJTextField}, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{PREFERRED_SIZE})->addComponent($self->{jLabel9})->addComponent($self->{minGreenJTextField}, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{PREFERRED_SIZE}))->addPreferredGap($org::allbinary::image::gui::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED})->addGroup($layout->createParallelGroup($org::allbinary::image::gui::javax::swing->{GroupLayout}->{Alignment}->{BASELINE})->addComponent($self->{jLabel3})->addComponent($self->{percentMatchingJTextField}, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{PREFERRED_SIZE})->addComponent($self->{jLabel10})->addComponent($self->{minBlueJTextField}, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{PREFERRED_SIZE}))->addPreferredGap($org::allbinary::image::gui::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED})->addGroup($layout->createParallelGroup($org::allbinary::image::gui::javax::swing->{GroupLayout}->{Alignment}->{BASELINE})->addComponent($self->{jLabel5})->addComponent($self->{avgRedJTextField}, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{PREFERRED_SIZE})->addComponent($self->{jLabel11})->addComponent($self->{maxRedJTextField}, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{PREFERRED_SIZE}))->addPreferredGap($org::allbinary::image::gui::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED})->addGroup($layout->createParallelGroup($org::allbinary::image::gui::javax::swing->{GroupLayout}->{Alignment}->{BASELINE})->addComponent($self->{jLabel6})->addComponent($self->{avgGreenJTextField}, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{PREFERRED_SIZE})->addComponent($self->{maxGreenJTextField}, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{PREFERRED_SIZE})->addComponent($self->{jLabel12}))->addPreferredGap($org::allbinary::image::gui::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED})->addGroup($layout->createParallelGroup($org::allbinary::image::gui::javax::swing->{GroupLayout}->{Alignment}->{BASELINE})->addComponent($self->{jLabel7})->addComponent($self->{avgBlueJTextField}, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{PREFERRED_SIZE})->addComponent($self->{jLabel13})->addComponent($self->{maxBlueJTextField}, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::image::gui::javax::swing->{GroupLayout}->{PREFERRED_SIZE}))));
-}
-
-
-sub updateImageColorRangeResults {
-    my ($self, $imageAnalysisResults) = @_;
-        my $imageColorRangeResults = $imageAnalysisResults->getImageColorRangeResults();
-        $self->{matchingPixelsJTextField}->setText($imageColorRangeResults->getMatchingPixelsChecked()->toString());
-        $self->{totalPixelsJTextField}->setText($imageColorRangeResults->getTotalPixelsChecked()->toString());
-        $self->{percentMatchingJTextField}->setText($imageColorRangeResults->getPercent()->toString());
-        my $imageColorResults = $imageAnalysisResults->getImageColorResults();
-        $self->{avgRedJTextField}->setText($imageColorResults->getColorAverage()->getAvgRed()->toString());
-        $self->{avgGreenJTextField}->setText($imageColorResults->getColorAverage()->getAvgGreen()->toString());
-        $self->{avgBlueJTextField}->setText($imageColorResults->getColorAverage()->getAvgBlue()->toString());
-        $self->{minRedJTextField}->setText($imageColorResults->getColorRange()->getMinRed()->toString());
-        $self->{minGreenJTextField}->setText($imageColorResults->getColorRange()->getMinGreen()->toString());
-        $self->{minBlueJTextField}->setText($imageColorResults->getColorRange()->getMinBlue()->toString());
-        $self->{maxRedJTextField}->setText($imageColorResults->getColorRange()->getMaxRed()->toString());
-        $self->{maxGreenJTextField}->setText($imageColorResults->getColorRange()->getMaxGreen()->toString());
-        $self->{maxBlueJTextField}->setText($imageColorResults->getColorRange()->getMaxBlue()->toString());
-}
-
-use java::lang::Object ();
-use org::allbinary::media::image::analysis::ImageAnalysisResults ();
-use org::allbinary::media::image::analysis::ImageColorRangeResults ();
-use org::allbinary::media::image::analysis::ImageColorResults ();
-use org::allbinary::string::CommonPhoneStrings ();
-
-1;
 

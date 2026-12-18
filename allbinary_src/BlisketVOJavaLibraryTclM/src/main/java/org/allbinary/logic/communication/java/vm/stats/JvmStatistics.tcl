@@ -11,218 +11,190 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.java.vm.stats
 
-package org::allbinary::logic::communication::java::vm::stats::JvmStatistics;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{runtime} = undef;
+if {[info object isa class ::JvmStatistics]} {
+    oo::define ::JvmStatistics superclass ::JObject
+} else {
+oo::class create ::JvmStatistics {
+    superclass ::JObject
+}
 }
 
+oo::define ::JvmStatistics {
+    method initDefaults_JvmStatistics {} {
+        my variable runtime
+        set runtime {}
+    }
+    method initFields_JvmStatistics {} {
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_JvmStatistics
+        next
+        my jset runtime [::Runtime::getRuntime]
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{runtime} = 'java::lang::Runtime'->getRuntime();
-    return $self;
+    method getFreeMemoryBytes {} {
+        return [[my jget runtime] freeMemory]
+    }
+    
+
+    method getFreeMemoryKilobytes {} {
+        return [jdiv [my getFreeMemoryBytes] 1024]
+    }
+    
+
+    method getFreeMemoryMegabytes {} {
+        return [jdiv [my getFreeMemoryKilobytes] 1024]
+    }
+    
+
+    method getMaxMemoryBytes {} {
+        return [[my jget runtime] maxMemory]
+    }
+    
+
+    method getMaxMemoryKilobytes {} {
+        return [jdiv [my getMaxMemoryBytes] 1024]
+    }
+    
+
+    method getMaxMemoryMegabytes {} {
+        return [jdiv [my getMaxMemoryKilobytes] 1024]
+    }
+    
+
+    method getTotalMemoryBytes {} {
+        return [[my jget runtime] totalMemory]
+    }
+    
+
+    method getTotalMemoryKilobytes {} {
+        return [jdiv [my getTotalMemoryBytes] 1024]
+    }
+    
+
+    method getTotalMemoryMegabytes {} {
+        return [jdiv [my getTotalMemoryKilobytes] 1024]
+    }
+    
+
+    method getFreeMemoryBytesLong {} {
+        return [my getFreeMemoryBytes]
+    }
+    
+
+    method getFreeMemoryKilobytesLong {} {
+        return [my getFreeMemoryKilobytes]
+    }
+    
+
+    method getFreeMemoryMegabytesLong {} {
+        return [my getFreeMemoryMegabytes]
+    }
+    
+
+    method getMaxMemoryBytesLong {} {
+        return [my getMaxMemoryBytes]
+    }
+    
+
+    method getMaxMemoryKilobytesLong {} {
+        return [my getMaxMemoryKilobytes]
+    }
+    
+
+    method getMaxMemoryMegabytesLong {} {
+        return [my getMaxMemoryMegabytes]
+    }
+    
+
+    method getTotalMemoryBytesLong {} {
+        return [my getTotalMemoryBytes]
+    }
+    
+
+    method getTotalMemoryKilobytesLong {} {
+        return [my getTotalMemoryKilobytes]
+    }
+    
+
+    method getTotalMemoryMegabytesLong {} {
+        return [my getTotalMemoryMegabytes]
+    }
+    
+
+    method getFreeMemoryBytesString {} {
+        return [jstr [my getFreeMemoryBytesLong]]
+    }
+    
+
+    method getFreeMemoryKilobytesString {} {
+        return [jstr [my getFreeMemoryKilobytesLong]]
+    }
+    
+
+    method getFreeMemoryMegabytesString {} {
+        return [jstr [my getFreeMemoryMegabytesLong]]
+    }
+    
+
+    method getMaxMemoryBytesString {} {
+        return [jstr [my getMaxMemoryBytesLong]]
+    }
+    
+
+    method getMaxMemoryKilobytesString {} {
+        return [jstr [my getMaxMemoryKilobytesLong]]
+    }
+    
+
+    method getMaxMemoryMegabytesString {} {
+        return [jstr [my getMaxMemoryMegabytesLong]]
+    }
+    
+
+    method getTotalMemoryBytesString {} {
+        return [jstr [my getTotalMemoryBytesLong]]
+    }
+    
+
+    method getTotalMemoryKilobytesString {} {
+        return [jstr [my getTotalMemoryKilobytesLong]]
+    }
+    
+
+    method getTotalMemoryMegabytesString {} {
+        return [jstr [my getTotalMemoryMegabytesLong]]
+    }
+    
+
+    method getNumberOfThreads {} {
+        return [::Thread::activeCount]
+    }
+    
+
+    method getNumberOfThreadsLong {} {
+        return [my getNumberOfThreads]
+    }
+    
+
+    method getNumberOfThreadsString {} {
+        return [jstr [my getNumberOfThreadsLong]]
+    }
+    
+
+    method collectGarbage {} {
+        [my jget runtime] gc
+    }
+}
+jregisterclass {org.allbinary.logic.communication.java.vm.stats.JvmStatistics} ::JvmStatistics
+
+namespace eval ::JvmStatistics {
 }
 
-
-sub getFreeMemoryBytes {
-    my ($self) = @_;
-        return $self->{runtime}->freeMemory();
-}
-
-
-sub getFreeMemoryKilobytes {
-    my ($self) = @_;
-        return int($self->getFreeMemoryBytes() / 1024);
-}
-
-
-sub getFreeMemoryMegabytes {
-    my ($self) = @_;
-        return int($self->getFreeMemoryKilobytes() / 1024);
-}
-
-
-sub getMaxMemoryBytes {
-    my ($self) = @_;
-        return $self->{runtime}->maxMemory();
-}
-
-
-sub getMaxMemoryKilobytes {
-    my ($self) = @_;
-        return int($self->getMaxMemoryBytes() / 1024);
-}
-
-
-sub getMaxMemoryMegabytes {
-    my ($self) = @_;
-        return int($self->getMaxMemoryKilobytes() / 1024);
-}
-
-
-sub getTotalMemoryBytes {
-    my ($self) = @_;
-        return $self->{runtime}->totalMemory();
-}
-
-
-sub getTotalMemoryKilobytes {
-    my ($self) = @_;
-        return int($self->getTotalMemoryBytes() / 1024);
-}
-
-
-sub getTotalMemoryMegabytes {
-    my ($self) = @_;
-        return int($self->getTotalMemoryKilobytes() / 1024);
-}
-
-
-sub getFreeMemoryBytesLong {
-    my ($self) = @_;
-        return $self->getFreeMemoryBytes();
-}
-
-
-sub getFreeMemoryKilobytesLong {
-    my ($self) = @_;
-        return $self->getFreeMemoryKilobytes();
-}
-
-
-sub getFreeMemoryMegabytesLong {
-    my ($self) = @_;
-        return $self->getFreeMemoryMegabytes();
-}
-
-
-sub getMaxMemoryBytesLong {
-    my ($self) = @_;
-        return $self->getMaxMemoryBytes();
-}
-
-
-sub getMaxMemoryKilobytesLong {
-    my ($self) = @_;
-        return $self->getMaxMemoryKilobytes();
-}
-
-
-sub getMaxMemoryMegabytesLong {
-    my ($self) = @_;
-        return $self->getMaxMemoryMegabytes();
-}
-
-
-sub getTotalMemoryBytesLong {
-    my ($self) = @_;
-        return $self->getTotalMemoryBytes();
-}
-
-
-sub getTotalMemoryKilobytesLong {
-    my ($self) = @_;
-        return $self->getTotalMemoryKilobytes();
-}
-
-
-sub getTotalMemoryMegabytesLong {
-    my ($self) = @_;
-        return $self->getTotalMemoryMegabytes();
-}
-
-
-sub getFreeMemoryBytesString {
-    my ($self) = @_;
-        return $self->getFreeMemoryBytesLong()->toString();
-}
-
-
-sub getFreeMemoryKilobytesString {
-    my ($self) = @_;
-        return $self->getFreeMemoryKilobytesLong()->toString();
-}
-
-
-sub getFreeMemoryMegabytesString {
-    my ($self) = @_;
-        return $self->getFreeMemoryMegabytesLong()->toString();
-}
-
-
-sub getMaxMemoryBytesString {
-    my ($self) = @_;
-        return $self->getMaxMemoryBytesLong()->toString();
-}
-
-
-sub getMaxMemoryKilobytesString {
-    my ($self) = @_;
-        return $self->getMaxMemoryKilobytesLong()->toString();
-}
-
-
-sub getMaxMemoryMegabytesString {
-    my ($self) = @_;
-        return $self->getMaxMemoryMegabytesLong()->toString();
-}
-
-
-sub getTotalMemoryBytesString {
-    my ($self) = @_;
-        return $self->getTotalMemoryBytesLong()->toString();
-}
-
-
-sub getTotalMemoryKilobytesString {
-    my ($self) = @_;
-        return $self->getTotalMemoryKilobytesLong()->toString();
-}
-
-
-sub getTotalMemoryMegabytesString {
-    my ($self) = @_;
-        return $self->getTotalMemoryMegabytesLong()->toString();
-}
-
-
-sub getNumberOfThreads {
-    my ($self) = @_;
-        return 'java::lang::Thread'->activeCount();
-}
-
-
-sub getNumberOfThreadsLong {
-    my ($self) = @_;
-        return $self->getNumberOfThreads();
-}
-
-
-sub getNumberOfThreadsString {
-    my ($self) = @_;
-        return $self->getNumberOfThreadsLong()->toString();
-}
-
-
-sub collectGarbage {
-    my ($self) = @_;
-        $self->{runtime}->gc();
-}
-
-use java::lang::Object ();
-use java::lang::Runtime ();
-use java::lang::Thread ();
-
-1;
 

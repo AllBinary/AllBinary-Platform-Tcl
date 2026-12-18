@@ -23,11 +23,12 @@ oo::class create ::GameKeyEventHandler {
 
 oo::define ::GameKeyEventHandler {
     method initDefaults_GameKeyEventHandler {} {
-        my jset logUtil {}
-        my jset commonStrings {}
-        my jset pressGameKeyEventHandler {}
-        my jset upGameKeyEventHandler {}
-        my jset downGameKeyEventHandler {}
+        my variable logUtil commonStrings pressGameKeyEventHandler upGameKeyEventHandler downGameKeyEventHandler
+        set logUtil {}
+        set commonStrings {}
+        set pressGameKeyEventHandler {}
+        set upGameKeyEventHandler {}
+        set downGameKeyEventHandler {}
     }
     method initFields_GameKeyEventHandler {} {
         my jset logUtil [::LogUtil::getInstance]

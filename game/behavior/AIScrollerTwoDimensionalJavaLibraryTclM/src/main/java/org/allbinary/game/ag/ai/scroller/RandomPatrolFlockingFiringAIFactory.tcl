@@ -29,9 +29,7 @@ oo::define ::RandomPatrolFlockingFiringAIFactory {
     }
 
     constructor {} {
-        my initDefaults_RandomPatrolFlockingFiringAIFactory
         next
-        my initFields_RandomPatrolFlockingFiringAIFactory
     }
     
 

@@ -24,7 +24,8 @@ oo::class create ::RaceTrackPickupLayer {
 
 oo::define ::RaceTrackPickupLayer {
     method initDefaults_RaceTrackPickupLayer {} {
-        my jset viewPositionEventHandler {}
+        my variable viewPositionEventHandler
+        set viewPositionEventHandler {}
     }
     method initFields_RaceTrackPickupLayer {} {
         my jset viewPositionEventHandler [::ViewPositionEventHandler::getInstance]

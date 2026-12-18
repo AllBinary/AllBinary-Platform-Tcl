@@ -11,50 +11,54 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.android.input.motion
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::MotionEventProcessor}
 
-package org::allbinary::android::input::motion::BaseGameInputMotionEventProcessor;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::android::input::motion::MotionEventProcessor';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{gameMotionGestureListener} = undef;
+if {[info object isa class ::BaseGameInputMotionEventProcessor]} {
+    oo::define ::BaseGameInputMotionEventProcessor superclass ::MotionEventProcessor
+} else {
+oo::class create ::BaseGameInputMotionEventProcessor {
+    superclass ::MotionEventProcessor
+}
 }
 
+oo::define ::BaseGameInputMotionEventProcessor {
+    method initDefaults_BaseGameInputMotionEventProcessor {} {
+        my variable commonStrings gameMotionGestureListener
+        set commonStrings {}
+        set gameMotionGestureListener {}
+    }
+    method initFields_BaseGameInputMotionEventProcessor {} {
+        my jset commonStrings [::CommonStrings::getInstance]
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_BaseGameInputMotionEventProcessor
+        next
+        my initFields_BaseGameInputMotionEventProcessor
+        my jset gameMotionGestureListener [::GameMotionGestureListener new [::MotionGestureReceiveInterfaceFactory::getInstance]]
+        my addListener
+    }
+    
+    method process {args} {
+        if {[llength $args] == 1} {
+            lassign $args motionEvent
+            return
+        }
+        return [next {*}$args]
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{gameMotionGestureListener} = 'org::allbinary::input::motion::gesture::observer::GameMotionGestureListener'->new('org::allbinary::input::motion::gesture::observer::MotionGestureReceiveInterfaceFactory'->getInstance());
-        $self->addListener();
-    return $self;
+    method addListener {} {
+        set motionGesturesHandler [::BasicMotionGesturesHandler::getInstance]
+        $motionGesturesHandler addListenerInterface [my jget gameMotionGestureListener]
+    }
+}
+jregisterclass {org.allbinary.android.input.motion.BaseGameInputMotionEventProcessor} ::BaseGameInputMotionEventProcessor
+
+namespace eval ::BaseGameInputMotionEventProcessor {
 }
 
-
-sub process {
-    my ($self, $motionEvent) = @_;
-}
-
-
-sub addListener {
-    my ($self) = @_;
-        my $motionGesturesHandler = 'org::allbinary::input::motion::gesture::observer::BasicMotionGesturesHandler'->getInstance();
-        $motionGesturesHandler->addListenerInterface($self->{gameMotionGestureListener});
-}
-
-use java::lang::Object ();
-# use android::view::MotionEvent ();
-use org::allbinary::input::motion::gesture::observer::BasicMotionGesturesHandler ();
-use org::allbinary::input::motion::gesture::observer::GameMotionGestureListener ();
-use org::allbinary::input::motion::gesture::observer::MotionGestureReceiveInterfaceFactory ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::android::input::motion::MotionEventProcessor ();
-
-1;
 

@@ -31,9 +31,7 @@ oo::define ::NullShaderComposite {
     
     
     constructor {requiresOpenGLVersion shaderArray compositeShaderUpdater shaderInitializer modelViewProjection colorOpenGLProcessor vertexOpenGLProcessor disableProgramShaderOpenGLProcessor} {
-        my initDefaults_NullShaderComposite
         next $requiresOpenGLVersion $shaderArray $compositeShaderUpdater $shaderInitializer $modelViewProjection $colorOpenGLProcessor $vertexOpenGLProcessor $disableProgramShaderOpenGLProcessor
-        my initFields_NullShaderComposite
         my jset useProgramShaderOpenGLProcessor [::NullOpenGLProcessorFactory::getInstance]
     }
 }
@@ -78,9 +76,7 @@ oo::define ::NullShaderComposite_NullShaderComposite_Anon_instance_1 {
     }
         
     constructor {jarg0 jarg1 jarg2 jarg3 jarg4 jarg5 jarg6 jarg7} {
-        my initDefaults_NullShaderComposite_NullShaderComposite_Anon_instance_1
             next $jarg0 $jarg1 $jarg2 $jarg3 $jarg4 $jarg5 $jarg6 $jarg7
-            my initFields_NullShaderComposite_NullShaderComposite_Anon_instance_1
         }
         
         method init {args} {

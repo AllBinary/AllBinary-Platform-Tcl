@@ -11,322 +11,276 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user
 
-# Java interface
-package org::allbinary::business::user::UserInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::data::tables::TableMappingInterface','org::allbinary::logic::control::validate::ValidationInterface';
-
-
-
-sub setUserName {
-    my ($self, $value) = @_;
-    die "abstract method setUserName";
+if {[info object isa class ::UserInterface]} {
+    oo::define ::UserInterface superclass ::JObject
+} else {
+oo::class create ::UserInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::UserInterface {
+    method initDefaults_UserInterface {} {
+    }
+    method initFields_UserInterface {} {
+        return
+    }
+    
 
-sub setPrefixName {
-    my ($self, $value) = @_;
-    die "abstract method setPrefixName";
+    method setUserName {value} {
+        ::error [jexception AbstractMethodError setUserName]
+    }
+    
+
+    method setPrefixName {value} {
+        ::error [jexception AbstractMethodError setPrefixName]
+    }
+    
+
+    method setFirstName {value} {
+        ::error [jexception AbstractMethodError setFirstName]
+    }
+    
+
+    method setLastName {value} {
+        ::error [jexception AbstractMethodError setLastName]
+    }
+    
+
+    method setMiddleName {value} {
+        ::error [jexception AbstractMethodError setMiddleName]
+    }
+    
+
+    method setSuffixName {value} {
+        ::error [jexception AbstractMethodError setSuffixName]
+    }
+    
+
+    method setCompany {value} {
+        ::error [jexception AbstractMethodError setCompany]
+    }
+    
+
+    method setPositionAtCompany {value} {
+        ::error [jexception AbstractMethodError setPositionAtCompany]
+    }
+    
+
+    method setMainEmail {value} {
+        ::error [jexception AbstractMethodError setMainEmail]
+    }
+    
+
+    method setSecondaryEmail {value} {
+        ::error [jexception AbstractMethodError setSecondaryEmail]
+    }
+    
+
+    method setHomePhone {value} {
+        ::error [jexception AbstractMethodError setHomePhone]
+    }
+    
+
+    method setCellPhone {value} {
+        ::error [jexception AbstractMethodError setCellPhone]
+    }
+    
+
+    method setWorkPhone {value} {
+        ::error [jexception AbstractMethodError setWorkPhone]
+    }
+    
+
+    method setOtherContact {value} {
+        ::error [jexception AbstractMethodError setOtherContact]
+    }
+    
+
+    method setElectronicContact {value} {
+        ::error [jexception AbstractMethodError setElectronicContact]
+    }
+    
+
+    method setFax {value} {
+        ::error [jexception AbstractMethodError setFax]
+    }
+    
+
+    method setRole {aRole} {
+        ::error [jexception AbstractMethodError setRole]
+    }
+    
+
+    method setEncryption {value} {
+        ::error [jexception AbstractMethodError setEncryption]
+    }
+    
+
+    method setSecret {value} {
+        ::error [jexception AbstractMethodError setSecret]
+    }
+    
+
+    method setPassword {value} {
+        ::error [jexception AbstractMethodError setPassword]
+    }
+    
+
+    method setPermissions {value} {
+        ::error [jexception AbstractMethodError setPermissions]
+    }
+    
+
+    method enable {} {
+        ::error [jexception AbstractMethodError enable]
+    }
+    
+
+    method setEnable {enable} {
+        ::error [jexception AbstractMethodError setEnable]
+    }
+    
+
+    method getUserName {} {
+        ::error [jexception AbstractMethodError getUserName]
+    }
+    
+
+    method getPrefixName {} {
+        ::error [jexception AbstractMethodError getPrefixName]
+    }
+    
+
+    method getFirstName {} {
+        ::error [jexception AbstractMethodError getFirstName]
+    }
+    
+
+    method getLastName {} {
+        ::error [jexception AbstractMethodError getLastName]
+    }
+    
+
+    method getMiddleName {} {
+        ::error [jexception AbstractMethodError getMiddleName]
+    }
+    
+
+    method getSuffixName {} {
+        ::error [jexception AbstractMethodError getSuffixName]
+    }
+    
+
+    method getCompany {} {
+        ::error [jexception AbstractMethodError getCompany]
+    }
+    
+
+    method getPositionAtCompany {} {
+        ::error [jexception AbstractMethodError getPositionAtCompany]
+    }
+    
+
+    method getMainEmail {} {
+        ::error [jexception AbstractMethodError getMainEmail]
+    }
+    
+
+    method getSecondaryEmail {} {
+        ::error [jexception AbstractMethodError getSecondaryEmail]
+    }
+    
+
+    method getHomePhone {} {
+        ::error [jexception AbstractMethodError getHomePhone]
+    }
+    
+
+    method getCellPhone {} {
+        ::error [jexception AbstractMethodError getCellPhone]
+    }
+    
+
+    method getWorkPhone {} {
+        ::error [jexception AbstractMethodError getWorkPhone]
+    }
+    
+
+    method getOtherContact {} {
+        ::error [jexception AbstractMethodError getOtherContact]
+    }
+    
+
+    method getElectronicContact {} {
+        ::error [jexception AbstractMethodError getElectronicContact]
+    }
+    
+
+    method getFax {} {
+        ::error [jexception AbstractMethodError getFax]
+    }
+    
+
+    method getRole {} {
+        ::error [jexception AbstractMethodError getRole]
+    }
+    
+
+    method getEncryption {} {
+        ::error [jexception AbstractMethodError getEncryption]
+    }
+    
+
+    method getSecret {} {
+        ::error [jexception AbstractMethodError getSecret]
+    }
+    
+
+    method getPassword {} {
+        ::error [jexception AbstractMethodError getPassword]
+    }
+    
+
+    method getPermissions {} {
+        ::error [jexception AbstractMethodError getPermissions]
+    }
+    
+
+    method getUserConfigurationInterface {} {
+        ::error [jexception AbstractMethodError getUserConfigurationInterface]
+    }
+    
+
+    method setUserConfigurationInterface {userConfigurationInterface} {
+        ::error [jexception AbstractMethodError setUserConfigurationInterface]
+    }
+    
+
+    method toPasswordHashMap {} {
+        ::error [jexception AbstractMethodError toPasswordHashMap]
+    }
+    
+
+    method validateSession {weblisketSession} {
+        ::error [jexception AbstractMethodError validateSession]
+    }
+    
+
+    method updateSession {weblisketSession} {
+        ::error [jexception AbstractMethodError updateSession]
+    }
+    
+
+    method isSessionValid {} {
+        ::error [jexception AbstractMethodError isSessionValid]
+    }
+}
+jregisterclass {org.allbinary.business.user.UserInterface} ::UserInterface {::TableMappingInterface ::ValidationInterface}
+
+namespace eval ::UserInterface {
 }
 
-
-sub setFirstName {
-    my ($self, $value) = @_;
-    die "abstract method setFirstName";
-}
-
-
-sub setLastName {
-    my ($self, $value) = @_;
-    die "abstract method setLastName";
-}
-
-
-sub setMiddleName {
-    my ($self, $value) = @_;
-    die "abstract method setMiddleName";
-}
-
-
-sub setSuffixName {
-    my ($self, $value) = @_;
-    die "abstract method setSuffixName";
-}
-
-
-sub setCompany {
-    my ($self, $value) = @_;
-    die "abstract method setCompany";
-}
-
-
-sub setPositionAtCompany {
-    my ($self, $value) = @_;
-    die "abstract method setPositionAtCompany";
-}
-
-
-sub setMainEmail {
-    my ($self, $value) = @_;
-    die "abstract method setMainEmail";
-}
-
-
-sub setSecondaryEmail {
-    my ($self, $value) = @_;
-    die "abstract method setSecondaryEmail";
-}
-
-
-sub setHomePhone {
-    my ($self, $value) = @_;
-    die "abstract method setHomePhone";
-}
-
-
-sub setCellPhone {
-    my ($self, $value) = @_;
-    die "abstract method setCellPhone";
-}
-
-
-sub setWorkPhone {
-    my ($self, $value) = @_;
-    die "abstract method setWorkPhone";
-}
-
-
-sub setOtherContact {
-    my ($self, $value) = @_;
-    die "abstract method setOtherContact";
-}
-
-
-sub setElectronicContact {
-    my ($self, $value) = @_;
-    die "abstract method setElectronicContact";
-}
-
-
-sub setFax {
-    my ($self, $value) = @_;
-    die "abstract method setFax";
-}
-
-
-sub setRole {
-    my ($self, $aRole) = @_;
-    die "abstract method setRole";
-}
-
-
-sub setEncryption {
-    my ($self, $value) = @_;
-    die "abstract method setEncryption";
-}
-
-
-sub setSecret {
-    my ($self, $value) = @_;
-    die "abstract method setSecret";
-}
-
-
-sub setPassword {
-    my ($self, $value) = @_;
-    die "abstract method setPassword";
-}
-
-
-sub setPermissions {
-    my ($self, $value) = @_;
-    die "abstract method setPermissions";
-}
-
-
-sub enable {
-    my ($self) = @_;
-    die "abstract method enable";
-}
-
-
-sub setEnable {
-    my ($self, $enable) = @_;
-    die "abstract method setEnable";
-}
-
-
-sub getUserName {
-    my ($self) = @_;
-    die "abstract method getUserName";
-}
-
-
-sub getPrefixName {
-    my ($self) = @_;
-    die "abstract method getPrefixName";
-}
-
-
-sub getFirstName {
-    my ($self) = @_;
-    die "abstract method getFirstName";
-}
-
-
-sub getLastName {
-    my ($self) = @_;
-    die "abstract method getLastName";
-}
-
-
-sub getMiddleName {
-    my ($self) = @_;
-    die "abstract method getMiddleName";
-}
-
-
-sub getSuffixName {
-    my ($self) = @_;
-    die "abstract method getSuffixName";
-}
-
-
-sub getCompany {
-    my ($self) = @_;
-    die "abstract method getCompany";
-}
-
-
-sub getPositionAtCompany {
-    my ($self) = @_;
-    die "abstract method getPositionAtCompany";
-}
-
-
-sub getMainEmail {
-    my ($self) = @_;
-    die "abstract method getMainEmail";
-}
-
-
-sub getSecondaryEmail {
-    my ($self) = @_;
-    die "abstract method getSecondaryEmail";
-}
-
-
-sub getHomePhone {
-    my ($self) = @_;
-    die "abstract method getHomePhone";
-}
-
-
-sub getCellPhone {
-    my ($self) = @_;
-    die "abstract method getCellPhone";
-}
-
-
-sub getWorkPhone {
-    my ($self) = @_;
-    die "abstract method getWorkPhone";
-}
-
-
-sub getOtherContact {
-    my ($self) = @_;
-    die "abstract method getOtherContact";
-}
-
-
-sub getElectronicContact {
-    my ($self) = @_;
-    die "abstract method getElectronicContact";
-}
-
-
-sub getFax {
-    my ($self) = @_;
-    die "abstract method getFax";
-}
-
-
-sub getRole {
-    my ($self) = @_;
-    die "abstract method getRole";
-}
-
-
-sub getEncryption {
-    my ($self) = @_;
-    die "abstract method getEncryption";
-}
-
-
-sub getSecret {
-    my ($self) = @_;
-    die "abstract method getSecret";
-}
-
-
-sub getPassword {
-    my ($self) = @_;
-    die "abstract method getPassword";
-}
-
-
-sub getPermissions {
-    my ($self) = @_;
-    die "abstract method getPermissions";
-}
-
-
-sub getUserConfigurationInterface {
-    my ($self) = @_;
-    die "abstract method getUserConfigurationInterface";
-}
-
-
-sub setUserConfigurationInterface {
-    my ($self, $userConfigurationInterface) = @_;
-    die "abstract method setUserConfigurationInterface";
-}
-
-
-sub toPasswordHashMap {
-    my ($self) = @_;
-    die "abstract method toPasswordHashMap";
-}
-
-
-sub validateSession {
-    my ($self, $weblisketSession) = @_;
-    die "abstract method validateSession";
-}
-
-
-sub updateSession {
-    my ($self, $weblisketSession) = @_;
-    die "abstract method updateSession";
-}
-
-
-sub isSessionValid {
-    my ($self) = @_;
-    die "abstract method isSessionValid";
-}
-
-use java::util::HashMap ();
-use org::allbinary::business::user::modules::configuration::UserConfigurationInterface ();
-use org::allbinary::business::user::role::UserRole ();
-use org::allbinary::data::tables::TableMappingInterface ();
-use org::allbinary::logic::communication::http::request::session::WeblisketSessionInterface ();
-use org::allbinary::logic::control::validate::ValidationInterface ();
-
-1;
 

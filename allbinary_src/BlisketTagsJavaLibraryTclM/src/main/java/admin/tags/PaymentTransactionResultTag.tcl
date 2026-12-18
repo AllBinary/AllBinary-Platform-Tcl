@@ -11,27 +11,33 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.tags
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TableTag}
 
-package admin::tags::PaymentTransactionResultTag;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'admin::tags::TableTag';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-        $self->setTagHelperFactory('admin::taghelpers::PaymentTransactionResultHelperFactory'->new());
-        $self->setTagRequestHelperFactory('admin::taghelpers::PaymentTransactionResultHelperFactory'->new());
-    return $self;
+if {[info object isa class ::PaymentTransactionResultTag]} {
+    oo::define ::PaymentTransactionResultTag superclass ::TableTag
+} else {
+oo::class create ::PaymentTransactionResultTag {
+    superclass ::TableTag
+}
 }
 
-use java::lang::Object ();
-use admin::taghelpers::PaymentTransactionResultHelperFactory ();
-use admin::tags::TableTag ();
+oo::define ::PaymentTransactionResultTag {
+    method initDefaults_PaymentTransactionResultTag {} {
+    }
+    method initFields_PaymentTransactionResultTag {} {
+        return
+    }
+    
+    constructor {} {
+        next
+        my setTagHelperFactory [::PaymentTransactionResultHelperFactory new]
+        my setTagRequestHelperFactory [::PaymentTransactionResultHelperFactory new]
+    }
+}
+jregisterclass {admin.tags.PaymentTransactionResultTag} ::PaymentTransactionResultTag
 
-1;
+namespace eval ::PaymentTransactionResultTag {
+}
+
 

@@ -29,9 +29,7 @@ oo::define ::NullPathFindingLayer {
     }
 
     constructor {} {
-        my initDefaults_NullPathFindingLayer
         next
-        my initFields_NullPathFindingLayer
     }
     
 

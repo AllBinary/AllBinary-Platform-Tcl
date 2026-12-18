@@ -11,32 +11,36 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.game
 
-# Java interface
-package org::allbinary::input::automation::module::game::BasicGameInputAutomationActionInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::input::automation::module::InputAutomationActionInterface';
-
-
-
-# throws Exception
-sub attack {
-    my ($self, $rectangle) = @_;
-    die "abstract method attack";
+if {[info object isa class ::BasicGameInputAutomationActionInterface]} {
+    oo::define ::BasicGameInputAutomationActionInterface superclass ::JObject
+} else {
+oo::class create ::BasicGameInputAutomationActionInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::BasicGameInputAutomationActionInterface {
+    method initDefaults_BasicGameInputAutomationActionInterface {} {
+    }
+    method initFields_BasicGameInputAutomationActionInterface {} {
+        return
+    }
+    
 
-# throws Exception
-sub target {
-    my ($self, $rectangle) = @_;
-    die "abstract method target";
+    method attack {rectangle} {
+        ::error [jexception AbstractMethodError attack]
+    }
+    
+
+    method target {rectangle} {
+        ::error [jexception AbstractMethodError target]
+    }
+}
+jregisterclass {org.allbinary.input.automation.module.game.BasicGameInputAutomationActionInterface} ::BasicGameInputAutomationActionInterface {::InputAutomationActionInterface}
+
+namespace eval ::BasicGameInputAutomationActionInterface {
 }
 
-# use java::awt ();
-use org::allbinary::input::automation::module::InputAutomationActionInterface ();
-
-1;
 

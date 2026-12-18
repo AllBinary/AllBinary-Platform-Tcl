@@ -23,8 +23,9 @@ oo::class create ::HighScoresHelperBase {
 
 oo::define ::HighScoresHelperBase {
     method initDefaults_HighScoresHelperBase {} {
-        my jset logUtil {}
-        my jset highScoresArrayP {}
+        my variable logUtil highScoresArrayP
+        set logUtil {}
+        set highScoresArrayP {}
     }
     method initFields_HighScoresHelperBase {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -40,12 +41,13 @@ oo::define ::HighScoresHelperBase {
     
 
     method setHighScoresArray {highScoresArrayP} {
+        my variable logUtil
         if {[expr {$highScoresArrayP ne {}}]} {
             set commonStrings [::CommonStrings::getInstance]
-            [my jget logUtil] putF [jstr [[[::StringMaker new] append [$commonStrings jget START]] appendint [$highScoresArrayP length]]] [self] "setHighScoresArray"
+            $logUtil putF [jstr [[[::StringMaker new] append [$commonStrings jget START]] appendint [$highScoresArrayP length]]] [self] "setHighScoresArray"
         } else {
             set commonStrings [::CommonStrings::getInstance]
-            [my jget logUtil] putF [$commonStrings jget START] [self] "setHighScoresArray"
+            $logUtil putF [$commonStrings jget START] [self] "setHighScoresArray"
         }
         my jset highScoresArrayP $highScoresArrayP
     }

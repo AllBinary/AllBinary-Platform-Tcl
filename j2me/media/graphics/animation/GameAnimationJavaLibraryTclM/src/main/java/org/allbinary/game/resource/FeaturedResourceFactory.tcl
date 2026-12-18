@@ -23,18 +23,19 @@ oo::class create ::FeaturedResourceFactory {
 
 oo::define ::FeaturedResourceFactory {
     method initDefaults_FeaturedResourceFactory {} {
-        my jset logUtil {}
-        my jset list {}
-        my jset commonStrings {}
-        my jset ANIMATION_FEATURES {}
-        my jset IMAGE_LABEL {}
-        my jset IMAGE_GRAPHICS_ARRAY {}
-        my jset IMAGE_GRAPHICS_ROTATION {}
-        my jset SPRITE_QUARTER {}
-        my jset SPRITE_FULL {}
-        my jset IS_LOADING_LEVEL_LABEL {}
-        my jset IS_FEATURE {}
-        my jset GAME_FEATURE_CONTROLLED {}
+        my variable logUtil list commonStrings ANIMATION_FEATURES IMAGE_LABEL IMAGE_GRAPHICS_ARRAY IMAGE_GRAPHICS_ROTATION SPRITE_QUARTER SPRITE_FULL IS_LOADING_LEVEL_LABEL IS_FEATURE GAME_FEATURE_CONTROLLED
+        set logUtil {}
+        set list {}
+        set commonStrings {}
+        set ANIMATION_FEATURES {}
+        set IMAGE_LABEL {}
+        set IMAGE_GRAPHICS_ARRAY {}
+        set IMAGE_GRAPHICS_ROTATION {}
+        set SPRITE_QUARTER {}
+        set SPRITE_FULL {}
+        set IS_LOADING_LEVEL_LABEL {}
+        set IS_FEATURE {}
+        set GAME_FEATURE_CONTROLLED {}
     }
     method initFields_FeaturedResourceFactory {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -60,12 +61,13 @@ oo::define ::FeaturedResourceFactory {
     
 
     method init {level} {
-        set size [[my jget list] size]
+        my variable logUtil list commonStrings
+        set size [$list size]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-            set featureInterface [[[my jget list] jget objectArray] get $index]
+            set featureInterface [[$list jget objectArray] get $index]
             set isLoadingLevel [$featureInterface isLoadingLevel $level]
             set isFeature [$featureInterface isFeature]
-            [my jget logUtil] putF [jstr [[[[[[[[[::StringMaker new] append [my jget GAME_FEATURE_CONTROLLED]] append [jstr $featureInterface]] append [my jget IS_LOADING_LEVEL_LABEL]] append [[::ResourceLoadingLevelFactory::getInstance] getLevelString $level]] append [[::CommonSeps::getInstance] jget COLON_SEP]] appendboolean $isLoadingLevel] append [my jget IS_FEATURE]] appendboolean $isFeature]] [self] [[my jget commonStrings] jget INIT]
+            $logUtil putF [jstr [[[[[[[[[::StringMaker new] append [my jget GAME_FEATURE_CONTROLLED]] append [jstr $featureInterface]] append [my jget IS_LOADING_LEVEL_LABEL]] append [[::ResourceLoadingLevelFactory::getInstance] getLevelString $level]] append [[::CommonSeps::getInstance] jget COLON_SEP]] appendboolean $isLoadingLevel] append [my jget IS_FEATURE]] appendboolean $isFeature]] [self] [$commonStrings jget INIT]
             if {[expr {$isLoadingLevel && $isFeature}]} {
                 $featureInterface init $level
             }
@@ -77,7 +79,7 @@ oo::define ::FeaturedResourceFactory {
         $stringBuffer appendboolean [$features isFeature [$graphicsFeatureFactory jget VECTOR_GRAPHICS]]
         $stringBuffer append [my jget IMAGE_LABEL]
         $stringBuffer appendboolean [$features isFeature [$graphicsFeatureFactory jget IMAGE_GRAPHICS]]
-        [my jget logUtil] putF [jstr $stringBuffer] [self] [[my jget commonStrings] jget INIT]
+        $logUtil putF [jstr $stringBuffer] [self] [$commonStrings jget INIT]
         if {[$features isFeature [$graphicsFeatureFactory jget IMAGE_GRAPHICS]]} {
             $stringBuffer delete 0 [$stringBuffer length]
             $stringBuffer append [my jget IMAGE_GRAPHICS_ARRAY]
@@ -88,7 +90,7 @@ oo::define ::FeaturedResourceFactory {
             $stringBuffer appendboolean [$features isFeature [$graphicsFeatureFactory jget SPRITE_QUARTER_ROTATION_GRAPHICS]]
             $stringBuffer append [my jget SPRITE_FULL]
             $stringBuffer appendboolean [$features isFeature [$graphicsFeatureFactory jget SPRITE_FULL_GRAPHICS]]
-            [my jget logUtil] putF [jstr $stringBuffer] [self] [[my jget commonStrings] jget INIT]
+            $logUtil putF [jstr $stringBuffer] [self] [$commonStrings jget INIT]
         }
     }
     

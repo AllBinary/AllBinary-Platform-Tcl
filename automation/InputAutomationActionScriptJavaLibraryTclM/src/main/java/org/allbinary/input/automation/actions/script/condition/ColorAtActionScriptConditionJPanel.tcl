@@ -11,302 +11,355 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.actions.script.condition
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::JPanel}
 
-package org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionJPanel;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{colorAtActionScriptConditionInterface} = undef;
-    $self->{blueJLabel} = undef;
-    $self->{colorAtActionJButton} = undef;
-    $self->{colorAtActionJDialog} = undef;
-    $self->{colorAtXJTextField} = undef;
-    $self->{colorAtYJTextField} = undef;
-    $self->{colorRangeJLabel} = undef;
-    $self->{greenJLabel} = undef;
-    $self->{jLabel1} = undef;
-    $self->{locationJLabel} = undef;
-    $self->{maxBlueJTextField} = undef;
-    $self->{maxGreenJTextField} = undef;
-    $self->{maxJLabel} = undef;
-    $self->{maxRedJTextField} = undef;
-    $self->{minBlueJTextField} = undef;
-    $self->{minGreenJTextField} = undef;
-    $self->{minJLabel} = undef;
-    $self->{minRedJTextField} = undef;
-    $self->{okJButton} = undef;
-    $self->{redJLabel} = undef;
-    $self->{titleJLabel} = undef;
-    $self->{xJLabel} = undef;
-    $self->{yJLabel} = undef;
+if {[info object isa class ::ColorAtActionScriptConditionJPanel]} {
+    oo::define ::ColorAtActionScriptConditionJPanel superclass ::JPanel
+} else {
+oo::class create ::ColorAtActionScriptConditionJPanel {
+    superclass ::JPanel
+}
 }
 
+oo::define ::ColorAtActionScriptConditionJPanel {
+    method initDefaults_ColorAtActionScriptConditionJPanel {} {
+        my variable logUtil commonStrings colorAtActionScriptConditionInterface blueJLabel colorAtActionJButton colorAtActionJDialog colorAtXJTextField colorAtYJTextField colorRangeJLabel greenJLabel jLabel1 locationJLabel maxBlueJTextField maxGreenJTextField maxJLabel maxRedJTextField minBlueJTextField minGreenJTextField minJLabel minRedJTextField okJButton redJLabel titleJLabel xJLabel yJLabel
+        set logUtil {}
+        set commonStrings {}
+        set colorAtActionScriptConditionInterface {}
+        set blueJLabel {}
+        set colorAtActionJButton {}
+        set colorAtActionJDialog {}
+        set colorAtXJTextField {}
+        set colorAtYJTextField {}
+        set colorRangeJLabel {}
+        set greenJLabel {}
+        set jLabel1 {}
+        set locationJLabel {}
+        set maxBlueJTextField {}
+        set maxGreenJTextField {}
+        set maxJLabel {}
+        set maxRedJTextField {}
+        set minBlueJTextField {}
+        set minGreenJTextField {}
+        set minJLabel {}
+        set minRedJTextField {}
+        set okJButton {}
+        set redJLabel {}
+        set titleJLabel {}
+        set xJLabel {}
+        set yJLabel {}
+    }
+    method initFields_ColorAtActionScriptConditionJPanel {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {colorAtActionScriptConditionInterface} {
+        my initDefaults_ColorAtActionScriptConditionJPanel
+        next
+        my initFields_ColorAtActionScriptConditionJPanel
+        [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget CONSTRUCTOR]
+        my initComponents
+        my jset colorAtActionScriptConditionInterface $colorAtActionScriptConditionInterface
+        my set
+    }
+    
 
-sub new {
-    my ($class, $colorAtActionScriptConditionInterface) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{CONSTRUCTOR});
-        $self->initComponents();
-        $self->{colorAtActionScriptConditionInterface} = $colorAtActionScriptConditionInterface;
-        $self->set();
-    return $self;
-}
+    method set {} {
+        my variable colorAtActionScriptConditionInterface
+        set colorRangeInterface [$colorAtActionScriptConditionInterface getColorRangeInterface]
+        [my getMinRedJTextField] setText [jstr [$colorRangeInterface getMinRed]]
+        [my getMaxRedJTextField] setText [jstr [$colorRangeInterface getMaxRed]]
+        [my getMinGreenJTextField] setText [jstr [$colorRangeInterface getMinGreen]]
+        [my getMaxGreenJTextField] setText [jstr [$colorRangeInterface getMaxGreen]]
+        [my getMinBlueJTextField] setText [jstr [$colorRangeInterface getMinBlue]]
+        [my getMaxBlueJTextField] setText [jstr [$colorRangeInterface getMaxBlue]]
+        [my getColorAtXJTextField] setText [jstr [[$colorAtActionScriptConditionInterface getPoint] jget x]]
+        [my getColorAtYJTextField] setText [jstr [[$colorAtActionScriptConditionInterface getPoint] jget y]]
+        $colorAtActionScriptConditionInterface log
+    }
+    
 
-
-sub set {
-    my ($self) = @_;
-        my $colorRangeInterface = $self->{colorAtActionScriptConditionInterface}->getColorRangeInterface();
-        $self->getMinRedJTextField()->setText(("" . ($colorRangeInterface->getMinRed())));
-        $self->getMaxRedJTextField()->setText(("" . ($colorRangeInterface->getMaxRed())));
-        $self->getMinGreenJTextField()->setText(("" . ($colorRangeInterface->getMinGreen())));
-        $self->getMaxGreenJTextField()->setText(("" . ($colorRangeInterface->getMaxGreen())));
-        $self->getMinBlueJTextField()->setText(("" . ($colorRangeInterface->getMinBlue())));
-        $self->getMaxBlueJTextField()->setText(("" . ($colorRangeInterface->getMaxBlue())));
-        $self->getColorAtXJTextField()->setText(("" . ($self->{colorAtActionScriptConditionInterface}->getPoint()->{x})));
-        $self->getColorAtYJTextField()->setText(("" . ($self->{colorAtActionScriptConditionInterface}->getPoint()->{y})));
-        $self->{colorAtActionScriptConditionInterface}->log();
-}
-
-
-sub update {
-    my ($self) = @_;
-        my $colorRangeInterface = $self->{colorAtActionScriptConditionInterface}->getColorRangeInterface();
-        $colorRangeInterface->setMinRed(int(("" . ($self->getMinRedJTextField()->getText()))));
-        $colorRangeInterface->setMaxRed(int(("" . ($self->getMaxRedJTextField()->getText()))));
-        $colorRangeInterface->setMinGreen(int(("" . ($self->getMinGreenJTextField()->getText()))));
-        $colorRangeInterface->setMaxGreen(int(("" . ($self->getMaxGreenJTextField()->getText()))));
-        $colorRangeInterface->setMinBlue(int(("" . ($self->getMinBlueJTextField()->getText()))));
-        $colorRangeInterface->setMaxBlue(int(("" . ($self->getMaxBlueJTextField()->getText()))));
-        my $xString = $self->getColorAtXJTextField()->getText();
-        if (!'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($xString) && 'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isNumber($xString)) {
-            $self->{colorAtActionScriptConditionInterface}->getPoint()->{x} = int($xString);
+    method update {} {
+        my variable colorAtActionScriptConditionInterface
+        set colorRangeInterface [$colorAtActionScriptConditionInterface getColorRangeInterface]
+        $colorRangeInterface setMinRed [junbox [jstr [[my getMinRedJTextField] getText]] intValue]
+        $colorRangeInterface setMaxRed [junbox [jstr [[my getMaxRedJTextField] getText]] intValue]
+        $colorRangeInterface setMinGreen [junbox [jstr [[my getMinGreenJTextField] getText]] intValue]
+        $colorRangeInterface setMaxGreen [junbox [jstr [[my getMaxGreenJTextField] getText]] intValue]
+        $colorRangeInterface setMinBlue [junbox [jstr [[my getMinBlueJTextField] getText]] intValue]
+        $colorRangeInterface setMaxBlue [junbox [jstr [[my getMaxBlueJTextField] getText]] intValue]
+        set xString [[my getColorAtXJTextField] getText]
+        if {[expr {[expr {![[::StringValidationUtil::getInstance] isEmpty $xString]}] && [[::StringValidationUtil::getInstance] isNumber $xString]}]} {
+            [$colorAtActionScriptConditionInterface getPoint] jset x [string trim $xString]
         }
-        my $yString = $self->getColorAtYJTextField()->getText();
-        if (!'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($yString) && 'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isNumber($yString)) {
-            $self->{colorAtActionScriptConditionInterface}->getPoint()->{y} = int($xString);
+        set yString [[my getColorAtYJTextField] getText]
+        if {[expr {[expr {![[::StringValidationUtil::getInstance] isEmpty $yString]}] && [[::StringValidationUtil::getInstance] isNumber $yString]}]} {
+            [$colorAtActionScriptConditionInterface getPoint] jset y [string trim $xString]
         }
-        $self->{colorAtActionScriptConditionInterface}->log();
+        $colorAtActionScriptConditionInterface log
+    }
+    
+
+    method getColorAtXJTextField {} {
+        return [my jget colorAtXJTextField]
+    }
+    
+
+    method setColorAtXJTextField {colorAtXJTextField} {
+        my jset colorAtXJTextField $colorAtXJTextField
+    }
+    
+
+    method getColorAtYJTextField {} {
+        return [my jget colorAtYJTextField]
+    }
+    
+
+    method setColorAtYJTextField {colorAtYJTextField} {
+        my jset colorAtYJTextField $colorAtYJTextField
+    }
+    
+
+    method getMaxBlueJTextField {} {
+        return [my jget maxBlueJTextField]
+    }
+    
+
+    method setMaxBlueJTextField {maxBlueJTextField} {
+        my jset maxBlueJTextField $maxBlueJTextField
+    }
+    
+
+    method getMaxGreenJTextField {} {
+        return [my jget maxGreenJTextField]
+    }
+    
+
+    method setMaxGreenJTextField {maxGreenJTextField} {
+        my jset maxGreenJTextField $maxGreenJTextField
+    }
+    
+
+    method getMaxRedJTextField {} {
+        return [my jget maxRedJTextField]
+    }
+    
+
+    method setMaxRedJTextField {maxRedJTextField} {
+        my jset maxRedJTextField $maxRedJTextField
+    }
+    
+
+    method getMinBlueJTextField {} {
+        return [my jget minBlueJTextField]
+    }
+    
+
+    method setMinBlueJTextField {minBlueJTextField} {
+        my jset minBlueJTextField $minBlueJTextField
+    }
+    
+
+    method getMinGreenJTextField {} {
+        return [my jget minGreenJTextField]
+    }
+    
+
+    method setMinGreenJTextField {minGreenJTextField} {
+        my jset minGreenJTextField $minGreenJTextField
+    }
+    
+
+    method getMinRedJTextField {} {
+        return [my jget minRedJTextField]
+    }
+    
+
+    method setMinRedJTextField {minRedJTextField} {
+        my jset minRedJTextField $minRedJTextField
+    }
+    
+
+    method getYJLabel {} {
+        return [my jget yJLabel]
+    }
+    
+
+    method setYJLabel {yJLabel} {
+        my jset yJLabel $yJLabel
+    }
+    
+
+    method getColorAtActionJDialog {} {
+        return [my jget colorAtActionJDialog]
+    }
+    
+
+    method setColorAtActionJDialog {colorAtActionJDialog} {
+        my jset colorAtActionJDialog $colorAtActionJDialog
+    }
+    
+
+    method initComponents {} {
+        my variable blueJLabel colorAtActionJButton colorAtActionJDialog colorAtXJTextField colorAtYJTextField colorRangeJLabel greenJLabel jLabel1 locationJLabel maxBlueJTextField maxGreenJTextField maxJLabel maxRedJTextField minBlueJTextField minGreenJTextField minJLabel minRedJTextField okJButton redJLabel titleJLabel xJLabel yJLabel
+        my jset colorAtActionJDialog [::JDialog new]
+        my jset titleJLabel [::JLabel new]
+        my jset locationJLabel [::JLabel new]
+        my jset colorAtXJTextField [::JTextField new]
+        my jset xJLabel [::JLabel new]
+        my jset yJLabel [::JLabel new]
+        my jset colorAtYJTextField [::JTextField new]
+        my jset colorRangeJLabel [::JLabel new]
+        my jset redJLabel [::JLabel new]
+        my jset minJLabel [::JLabel new]
+        my jset maxJLabel [::JLabel new]
+        my jset greenJLabel [::JLabel new]
+        my jset blueJLabel [::JLabel new]
+        my jset minRedJTextField [::JTextField new]
+        my jset maxRedJTextField [::JTextField new]
+        my jset maxGreenJTextField [::JTextField new]
+        my jset minBlueJTextField [::JTextField new]
+        my jset maxBlueJTextField [::JTextField new]
+        my jset okJButton [::JButton new]
+        my jset minGreenJTextField [::JTextField new]
+        my jset colorAtActionJButton [::JButton new]
+        my jset jLabel1 [::JLabel new]
+        $colorAtActionJDialog setMinimumSize [::Dimension new 350 250]
+        $titleJLabel setText "              Color At Action Options            "
+        $locationJLabel setText "Location:"
+        $xJLabel setText "X:"
+        $yJLabel setText "Y:"
+        $colorRangeJLabel setText "Color Range"
+        $redJLabel setText "Red:"
+        $minJLabel setText "Minimum"
+        $maxJLabel setText "Maximum"
+        $greenJLabel setText "Green:"
+        $blueJLabel setText "Blue:"
+        $okJButton setText "OK"
+        $okJButton addActionListener [::ColorAtActionScriptConditionJPanel_ColorAtActionScriptConditionJPanel_Anon_initComponents_1 new [self]]
+        set colorAtActionJDialogLayout [::GroupLayout new [$colorAtActionJDialog getContentPane]]
+        [$colorAtActionJDialog getContentPane] setLayout $colorAtActionJDialogLayout
+        $colorAtActionJDialogLayout setHorizontalGroup [[$colorAtActionJDialogLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGroup [[[$colorAtActionJDialogLayout createSequentialGroup] addContainerGap] addGroup [[[$colorAtActionJDialogLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGroup [[[[[[[$colorAtActionJDialogLayout createSequentialGroup] addGroup [[[$colorAtActionJDialogLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget TRAILING]] addComponent $okJButton] addGroup [[[[$colorAtActionJDialogLayout createSequentialGroup] addGroup [[[$colorAtActionJDialogLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING] false] addGroup [[[$colorAtActionJDialogLayout createSequentialGroup] addGroup [[[[[$colorAtActionJDialogLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addComponent $blueJLabel] addComponent $greenJLabel] addComponent $redJLabel] addComponent $colorRangeJLabel]] addGap 29 29 29]] addGroup [[::GroupLayout::staticGet_Alignment] jget TRAILING] [[[[[$colorAtActionJDialogLayout createSequentialGroup] addComponent $locationJLabel] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED] [::GroupLayout::staticGet_DEFAULT_SIZE] [::Short::staticGet_MAX_VALUE]] addComponent $xJLabel] addGap 18 18 18]]] addGroup [[[[[[$colorAtActionJDialogLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addComponent $minBlueJTextField [::GroupLayout::staticGet_DEFAULT_SIZE] 40 [::Short::staticGet_MAX_VALUE]] addComponent $minGreenJTextField [::GroupLayout::staticGet_DEFAULT_SIZE] 40 [::Short::staticGet_MAX_VALUE]] addComponent $minJLabel [[::GroupLayout::staticGet_Alignment] jget TRAILING] [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::Short::staticGet_MAX_VALUE]] addComponent $minRedJTextField [::GroupLayout::staticGet_DEFAULT_SIZE] 40 [::Short::staticGet_MAX_VALUE]] addComponent $colorAtXJTextField [::GroupLayout::staticGet_DEFAULT_SIZE] 40 [::Short::staticGet_MAX_VALUE]]] addGap 16 16 16]]] addGap 6 6 6] addComponent $yJLabel] addGap 24 24 24] addGroup [[[[$colorAtActionJDialogLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget TRAILING]] addComponent $maxJLabel [[::GroupLayout::staticGet_Alignment] jget LEADING] [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::Short::staticGet_MAX_VALUE]] addGroup [[::GroupLayout::staticGet_Alignment] jget LEADING] [[[$colorAtActionJDialogLayout createSequentialGroup] addGap 1 1 1] addGroup [[[[$colorAtActionJDialogLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING] false] addComponent $maxBlueJTextField [[::GroupLayout::staticGet_Alignment] jget TRAILING]] addComponent $maxRedJTextField [[::GroupLayout::staticGet_Alignment] jget TRAILING] [::GroupLayout::staticGet_DEFAULT_SIZE] 43 [::Short::staticGet_MAX_VALUE]] addComponent $maxGreenJTextField [[::GroupLayout::staticGet_Alignment] jget TRAILING] [::GroupLayout::staticGet_PREFERRED_SIZE] 43 [::GroupLayout::staticGet_PREFERRED_SIZE]]]] addComponent $colorAtYJTextField [[::GroupLayout::staticGet_Alignment] jget LEADING] [::GroupLayout::staticGet_DEFAULT_SIZE] 44 [::Short::staticGet_MAX_VALUE]]] addGap 22 22 22]] addGroup [[::GroupLayout::staticGet_Alignment] jget TRAILING] [[[$colorAtActionJDialogLayout createSequentialGroup] addComponent $titleJLabel] addGap 33 33 33]]]]
+        $colorAtActionJDialogLayout setVerticalGroup [[$colorAtActionJDialogLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGroup [[[[[[$colorAtActionJDialogLayout createSequentialGroup] addContainerGap] addComponent $titleJLabel] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED]] addGroup [[[$colorAtActionJDialogLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGroup [[[[[[[[[[[[[$colorAtActionJDialogLayout createSequentialGroup] addGap 15 15 15] addGroup [[[[[$colorAtActionJDialogLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget BASELINE]] addComponent $xJLabel] addComponent $locationJLabel] addComponent $colorAtXJTextField [::GroupLayout::staticGet_PREFERRED_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_PREFERRED_SIZE]] addComponent $yJLabel]] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED]] addGroup [[[$colorAtActionJDialogLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget BASELINE]] addComponent $minJLabel] addComponent $colorRangeJLabel]] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED]] addGroup [[[$colorAtActionJDialogLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget BASELINE]] addComponent $minRedJTextField [::GroupLayout::staticGet_PREFERRED_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_PREFERRED_SIZE]] addComponent $redJLabel]] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED]] addGroup [[[$colorAtActionJDialogLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget BASELINE]] addComponent $greenJLabel] addComponent $minGreenJTextField [::GroupLayout::staticGet_PREFERRED_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_PREFERRED_SIZE]]] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED]] addGroup [[[$colorAtActionJDialogLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget BASELINE]] addComponent $blueJLabel] addComponent $minBlueJTextField [::GroupLayout::staticGet_PREFERRED_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_PREFERRED_SIZE]]] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED] 17 [::Short::staticGet_MAX_VALUE]] addComponent $okJButton]] addGroup [[[[[[[[[[[$colorAtActionJDialogLayout createSequentialGroup] addGap 14 14 14] addComponent $colorAtYJTextField [::GroupLayout::staticGet_PREFERRED_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_PREFERRED_SIZE]] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED]] addComponent $maxJLabel] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED]] addComponent $maxRedJTextField [::GroupLayout::staticGet_PREFERRED_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_PREFERRED_SIZE]] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED]] addComponent $maxGreenJTextField [::GroupLayout::staticGet_PREFERRED_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_PREFERRED_SIZE]] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED]] addComponent $maxBlueJTextField [::GroupLayout::staticGet_PREFERRED_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_PREFERRED_SIZE]]]] addContainerGap]]
+        my setPreferredSize [::Dimension new 100 0]
+        $colorAtActionJButton setText "Edit"
+        $colorAtActionJButton addActionListener [::ColorAtActionScriptConditionJPanel_ColorAtActionScriptConditionJPanel_Anon_initComponents_2 new [self]]
+        $jLabel1 setText "Color At:"
+        set layout [::GroupLayout new [self]]
+        my setLayout $layout
+        $layout setHorizontalGroup [[$layout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGroup [[[[$layout createSequentialGroup] addComponent $jLabel1] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED] 15 [::Short::staticGet_MAX_VALUE]] addComponent $colorAtActionJButton]]
+        $layout setVerticalGroup [[$layout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGroup [[[$layout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget BASELINE]] addComponent $jLabel1] addComponent $colorAtActionJButton]]
+    }
+    
+
+    method okJButtonActionPerformed {evt} {
+        my update
+        [my getColorAtActionJDialog] setVisible false
+    }
+    
+
+    method colorAtActionJButtonActionPerformed {evt} {
+        [my getColorAtActionJDialog] setVisible true
+    }
+}
+jregisterclass {org.allbinary.input.automation.actions.script.condition.ColorAtActionScriptConditionJPanel} ::ColorAtActionScriptConditionJPanel
+
+namespace eval ::ColorAtActionScriptConditionJPanel {
 }
 
-
-sub getColorAtXJTextField {
-    my ($self) = @_;
-        return $self->{colorAtXJTextField};
+if {[info object isa class ::ColorAtActionScriptConditionJPanel_ColorAtActionScriptConditionJPanel_Anon_initComponents_1]} {
+    oo::define ::ColorAtActionScriptConditionJPanel_ColorAtActionScriptConditionJPanel_Anon_initComponents_1 superclass ::JObject
+} else {
+oo::class create ::ColorAtActionScriptConditionJPanel_ColorAtActionScriptConditionJPanel_Anon_initComponents_1 {
+    superclass ::JObject
+}
 }
 
-
-sub setColorAtXJTextField {
-    my ($self, $colorAtXJTextField) = @_;
-        $self->{colorAtXJTextField} = $colorAtXJTextField;
-}
-
-
-sub getColorAtYJTextField {
-    my ($self) = @_;
-        return $self->{colorAtYJTextField};
-}
-
-
-sub setColorAtYJTextField {
-    my ($self, $colorAtYJTextField) = @_;
-        $self->{colorAtYJTextField} = $colorAtYJTextField;
-}
-
-
-sub getMaxBlueJTextField {
-    my ($self) = @_;
-        return $self->{maxBlueJTextField};
-}
-
-
-sub setMaxBlueJTextField {
-    my ($self, $maxBlueJTextField) = @_;
-        $self->{maxBlueJTextField} = $maxBlueJTextField;
-}
-
-
-sub getMaxGreenJTextField {
-    my ($self) = @_;
-        return $self->{maxGreenJTextField};
-}
-
-
-sub setMaxGreenJTextField {
-    my ($self, $maxGreenJTextField) = @_;
-        $self->{maxGreenJTextField} = $maxGreenJTextField;
-}
-
-
-sub getMaxRedJTextField {
-    my ($self) = @_;
-        return $self->{maxRedJTextField};
-}
-
-
-sub setMaxRedJTextField {
-    my ($self, $maxRedJTextField) = @_;
-        $self->{maxRedJTextField} = $maxRedJTextField;
-}
-
-
-sub getMinBlueJTextField {
-    my ($self) = @_;
-        return $self->{minBlueJTextField};
-}
-
-
-sub setMinBlueJTextField {
-    my ($self, $minBlueJTextField) = @_;
-        $self->{minBlueJTextField} = $minBlueJTextField;
-}
-
-
-sub getMinGreenJTextField {
-    my ($self) = @_;
-        return $self->{minGreenJTextField};
-}
-
-
-sub setMinGreenJTextField {
-    my ($self, $minGreenJTextField) = @_;
-        $self->{minGreenJTextField} = $minGreenJTextField;
-}
-
-
-sub getMinRedJTextField {
-    my ($self) = @_;
-        return $self->{minRedJTextField};
-}
-
-
-sub setMinRedJTextField {
-    my ($self, $minRedJTextField) = @_;
-        $self->{minRedJTextField} = $minRedJTextField;
-}
-
-
-sub getYJLabel {
-    my ($self) = @_;
-        return $self->{yJLabel};
-}
-
-
-sub setYJLabel {
-    my ($self, $yJLabel) = @_;
-        $self->{yJLabel} = $yJLabel;
-}
-
-
-sub getColorAtActionJDialog {
-    my ($self) = @_;
-        return $self->{colorAtActionJDialog};
-}
-
-
-sub setColorAtActionJDialog {
-    my ($self, $colorAtActionJDialog) = @_;
-        $self->{colorAtActionJDialog} = $colorAtActionJDialog;
-}
-
-
-sub initComponents {
-    my ($self) = @_;
-        $self->{colorAtActionJDialog} = 'javax::swing::JDialog'->new();
-        $self->{titleJLabel} = 'javax::swing::JLabel'->new();
-        $self->{locationJLabel} = 'javax::swing::JLabel'->new();
-        $self->{colorAtXJTextField} = 'javax::swing::JTextField'->new();
-        $self->{xJLabel} = 'javax::swing::JLabel'->new();
-        $self->{yJLabel} = 'javax::swing::JLabel'->new();
-        $self->{colorAtYJTextField} = 'javax::swing::JTextField'->new();
-        $self->{colorRangeJLabel} = 'javax::swing::JLabel'->new();
-        $self->{redJLabel} = 'javax::swing::JLabel'->new();
-        $self->{minJLabel} = 'javax::swing::JLabel'->new();
-        $self->{maxJLabel} = 'javax::swing::JLabel'->new();
-        $self->{greenJLabel} = 'javax::swing::JLabel'->new();
-        $self->{blueJLabel} = 'javax::swing::JLabel'->new();
-        $self->{minRedJTextField} = 'javax::swing::JTextField'->new();
-        $self->{maxRedJTextField} = 'javax::swing::JTextField'->new();
-        $self->{maxGreenJTextField} = 'javax::swing::JTextField'->new();
-        $self->{minBlueJTextField} = 'javax::swing::JTextField'->new();
-        $self->{maxBlueJTextField} = 'javax::swing::JTextField'->new();
-        $self->{okJButton} = 'javax::swing::JButton'->new();
-        $self->{minGreenJTextField} = 'javax::swing::JTextField'->new();
-        $self->{colorAtActionJButton} = 'javax::swing::JButton'->new();
-        $self->{jLabel1} = 'javax::swing::JLabel'->new();
-        $self->{colorAtActionJDialog}->setMinimumSize('java::awt::Dimension'->new(350, 250));
-        $self->{titleJLabel}->setText("              Color At Action Options            ");
-        $self->{locationJLabel}->setText("Location:");
-        $self->{xJLabel}->setText("X:");
-        $self->{yJLabel}->setText("Y:");
-        $self->{colorRangeJLabel}->setText("Color Range");
-        $self->{redJLabel}->setText("Red:");
-        $self->{minJLabel}->setText("Minimum");
-        $self->{maxJLabel}->setText("Maximum");
-        $self->{greenJLabel}->setText("Green:");
-        $self->{blueJLabel}->setText("Blue:");
-        $self->{okJButton}->setText("OK");
-        $self->{okJButton}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN70549 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+oo::define ::ColorAtActionScriptConditionJPanel_ColorAtActionScriptConditionJPanel_Anon_initComponents_1 {
+    method initDefaults_ColorAtActionScriptConditionJPanel_ColorAtActionScriptConditionJPanel_Anon_initComponents_1 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_ColorAtActionScriptConditionJPanel_ColorAtActionScriptConditionJPanel_Anon_initComponents_1 {} {
             
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_ColorAtActionScriptConditionJPanel_ColorAtActionScriptConditionJPanel_Anon_initComponents_1
+        next
+            my jset jouter $jouter
+        }
+        
 
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->okJButtonActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN70549'->can('new') ? 'java::awt::event::ActionListener::AnonymousN70549'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN70549')
-        });
-        my $colorAtActionJDialogLayout = 'javax::swing::GroupLayout'->new($self->{colorAtActionJDialog}->getContentPane());
-        $self->{colorAtActionJDialog}->getContentPane()->setLayout($colorAtActionJDialogLayout);
-        $colorAtActionJDialogLayout->setHorizontalGroup($colorAtActionJDialogLayout->createParallelGroup($org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGroup($colorAtActionJDialogLayout->createSequentialGroup()->addContainerGap()->addGroup($colorAtActionJDialogLayout->createParallelGroup($org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGroup($colorAtActionJDialogLayout->createSequentialGroup()->addGroup($colorAtActionJDialogLayout->createParallelGroup($org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{Alignment}->{TRAILING})->addComponent($self->{okJButton})->addGroup($colorAtActionJDialogLayout->createSequentialGroup()->addGroup($colorAtActionJDialogLayout->createParallelGroup($org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{Alignment}->{LEADING}, 0)->addGroup($colorAtActionJDialogLayout->createSequentialGroup()->addGroup($colorAtActionJDialogLayout->createParallelGroup($org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addComponent($self->{blueJLabel})->addComponent($self->{greenJLabel})->addComponent($self->{redJLabel})->addComponent($self->{colorRangeJLabel}))->addGap(29, 29, 29))->addGroup($org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{Alignment}->{TRAILING}, $colorAtActionJDialogLayout->createSequentialGroup()->addComponent($self->{locationJLabel})->addPreferredGap($org::allbinary::input::automation::actions::script::condition::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED}, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, 32767)->addComponent($self->{xJLabel})->addGap(18, 18, 18)))->addGroup($colorAtActionJDialogLayout->createParallelGroup($org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addComponent($self->{minBlueJTextField}, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, 40, 32767)->addComponent($self->{minGreenJTextField}, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, 40, 32767)->addComponent($self->{minJLabel}, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{Alignment}->{TRAILING}, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, 32767)->addComponent($self->{minRedJTextField}, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, 40, 32767)->addComponent($self->{colorAtXJTextField}, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, 40, 32767))->addGap(16, 16, 16)))->addGap(6, 6, 6)->addComponent($self->{yJLabel})->addGap(24, 24, 24)->addGroup($colorAtActionJDialogLayout->createParallelGroup($org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{Alignment}->{TRAILING})->addComponent($self->{maxJLabel}, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{Alignment}->{LEADING}, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, 32767)->addGroup($org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{Alignment}->{LEADING}, $colorAtActionJDialogLayout->createSequentialGroup()->addGap(1, 1, 1)->addGroup($colorAtActionJDialogLayout->createParallelGroup($org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{Alignment}->{LEADING}, 0)->addComponent($self->{maxBlueJTextField}, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{Alignment}->{TRAILING})->addComponent($self->{maxRedJTextField}, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{Alignment}->{TRAILING}, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, 43, 32767)->addComponent($self->{maxGreenJTextField}, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{Alignment}->{TRAILING}, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, 43, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{PREFERRED_SIZE})))->addComponent($self->{colorAtYJTextField}, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{Alignment}->{LEADING}, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, 44, 32767))->addGap(22, 22, 22))->addGroup($org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{Alignment}->{TRAILING}, $colorAtActionJDialogLayout->createSequentialGroup()->addComponent($self->{titleJLabel})->addGap(33, 33, 33)))));
-        $colorAtActionJDialogLayout->setVerticalGroup($colorAtActionJDialogLayout->createParallelGroup($org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGroup($colorAtActionJDialogLayout->createSequentialGroup()->addContainerGap()->addComponent($self->{titleJLabel})->addPreferredGap($org::allbinary::input::automation::actions::script::condition::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED})->addGroup($colorAtActionJDialogLayout->createParallelGroup($org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGroup($colorAtActionJDialogLayout->createSequentialGroup()->addGap(15, 15, 15)->addGroup($colorAtActionJDialogLayout->createParallelGroup($org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{Alignment}->{BASELINE})->addComponent($self->{xJLabel})->addComponent($self->{locationJLabel})->addComponent($self->{colorAtXJTextField}, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{PREFERRED_SIZE})->addComponent($self->{yJLabel}))->addPreferredGap($org::allbinary::input::automation::actions::script::condition::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED})->addGroup($colorAtActionJDialogLayout->createParallelGroup($org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{Alignment}->{BASELINE})->addComponent($self->{minJLabel})->addComponent($self->{colorRangeJLabel}))->addPreferredGap($org::allbinary::input::automation::actions::script::condition::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED})->addGroup($colorAtActionJDialogLayout->createParallelGroup($org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{Alignment}->{BASELINE})->addComponent($self->{minRedJTextField}, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{PREFERRED_SIZE})->addComponent($self->{redJLabel}))->addPreferredGap($org::allbinary::input::automation::actions::script::condition::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED})->addGroup($colorAtActionJDialogLayout->createParallelGroup($org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{Alignment}->{BASELINE})->addComponent($self->{greenJLabel})->addComponent($self->{minGreenJTextField}, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{PREFERRED_SIZE}))->addPreferredGap($org::allbinary::input::automation::actions::script::condition::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED})->addGroup($colorAtActionJDialogLayout->createParallelGroup($org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{Alignment}->{BASELINE})->addComponent($self->{blueJLabel})->addComponent($self->{minBlueJTextField}, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{PREFERRED_SIZE}))->addPreferredGap($org::allbinary::input::automation::actions::script::condition::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED}, 17, 32767)->addComponent($self->{okJButton}))->addGroup($colorAtActionJDialogLayout->createSequentialGroup()->addGap(14, 14, 14)->addComponent($self->{colorAtYJTextField}, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{PREFERRED_SIZE})->addPreferredGap($org::allbinary::input::automation::actions::script::condition::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED})->addComponent($self->{maxJLabel})->addPreferredGap($org::allbinary::input::automation::actions::script::condition::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED})->addComponent($self->{maxRedJTextField}, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{PREFERRED_SIZE})->addPreferredGap($org::allbinary::input::automation::actions::script::condition::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED})->addComponent($self->{maxGreenJTextField}, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{PREFERRED_SIZE})->addPreferredGap($org::allbinary::input::automation::actions::script::condition::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED})->addComponent($self->{maxBlueJTextField}, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{PREFERRED_SIZE})))->addContainerGap()));
-        $self->setPreferredSize('java::awt::Dimension'->new(100, 0));
-        $self->{colorAtActionJButton}->setText("Edit");
-        $self->{colorAtActionJButton}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN75550 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+        method actionPerformed {evt} {
+            [my jget jouter] okJButtonActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.input.automation.actions.script.condition.ColorAtActionScriptConditionJPanel_ColorAtActionScriptConditionJPanel_Anon_initComponents_1} ::ColorAtActionScriptConditionJPanel_ColorAtActionScriptConditionJPanel_Anon_initComponents_1 {::ActionListener}
+
+namespace eval ::ColorAtActionScriptConditionJPanel_ColorAtActionScriptConditionJPanel_Anon_initComponents_1 {
+}
+
+if {[info object isa class ::ColorAtActionScriptConditionJPanel_ColorAtActionScriptConditionJPanel_Anon_initComponents_2]} {
+    oo::define ::ColorAtActionScriptConditionJPanel_ColorAtActionScriptConditionJPanel_Anon_initComponents_2 superclass ::JObject
+} else {
+oo::class create ::ColorAtActionScriptConditionJPanel_ColorAtActionScriptConditionJPanel_Anon_initComponents_2 {
+    superclass ::JObject
+}
+}
+
+oo::define ::ColorAtActionScriptConditionJPanel_ColorAtActionScriptConditionJPanel_Anon_initComponents_2 {
+    method initDefaults_ColorAtActionScriptConditionJPanel_ColorAtActionScriptConditionJPanel_Anon_initComponents_2 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_ColorAtActionScriptConditionJPanel_ColorAtActionScriptConditionJPanel_Anon_initComponents_2 {} {
             
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_ColorAtActionScriptConditionJPanel_ColorAtActionScriptConditionJPanel_Anon_initComponents_2
+        next
+            my jset jouter $jouter
+        }
+        
 
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->colorAtActionJButtonActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN75550'->can('new') ? 'java::awt::event::ActionListener::AnonymousN75550'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN75550')
-        });
-        $self->{jLabel1}->setText("Color At:");
-        my $layout = 'javax::swing::GroupLayout'->new($self);
-        $self->setLayout($layout);
-        $layout->setHorizontalGroup($layout->createParallelGroup($org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGroup($layout->createSequentialGroup()->addComponent($self->{jLabel1})->addPreferredGap($org::allbinary::input::automation::actions::script::condition::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED}, 15, 32767)->addComponent($self->{colorAtActionJButton})));
-        $layout->setVerticalGroup($layout->createParallelGroup($org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGroup($layout->createParallelGroup($org::allbinary::input::automation::actions::script::condition::javax::swing->{GroupLayout}->{Alignment}->{BASELINE})->addComponent($self->{jLabel1})->addComponent($self->{colorAtActionJButton})));
+        method actionPerformed {evt} {
+            [my jget jouter] colorAtActionJButtonActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.input.automation.actions.script.condition.ColorAtActionScriptConditionJPanel_ColorAtActionScriptConditionJPanel_Anon_initComponents_2} ::ColorAtActionScriptConditionJPanel_ColorAtActionScriptConditionJPanel_Anon_initComponents_2 {::ActionListener}
+
+namespace eval ::ColorAtActionScriptConditionJPanel_ColorAtActionScriptConditionJPanel_Anon_initComponents_2 {
 }
 
-
-sub okJButtonActionPerformed {
-    my ($self, $evt) = @_;
-        $self->update();
-        $self->getColorAtActionJDialog()->setVisible(0);
-}
-
-
-sub colorAtActionJButtonActionPerformed {
-    my ($self, $evt) = @_;
-        $self->getColorAtActionJDialog()->setVisible(1);
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::media::image::analysis::ColorRangeInterface ();
-use org::allbinary::string::CommonStrings ();
-
-1;
 

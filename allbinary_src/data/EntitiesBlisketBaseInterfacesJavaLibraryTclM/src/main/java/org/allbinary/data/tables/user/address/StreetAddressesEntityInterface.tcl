@@ -11,54 +11,56 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tables.user.address
 
-# Java interface
-package org::allbinary::data::tables::user::address::StreetAddressesEntityInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::data::tables::BasicDataTableInterface';
-
-
-
-sub remove {
-    my ($self, $index) = @_;
-    die "abstract method remove";
+if {[info object isa class ::StreetAddressesEntityInterface]} {
+    oo::define ::StreetAddressesEntityInterface superclass ::JObject
+} else {
+oo::class create ::StreetAddressesEntityInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::StreetAddressesEntityInterface {
+    method initDefaults_StreetAddressesEntityInterface {} {
+    }
+    method initFields_StreetAddressesEntityInterface {} {
+        return
+    }
+    
 
-sub add {
-    my ($self, $address) = @_;
-    die "abstract method add";
+    method remove {index} {
+        ::error [jexception AbstractMethodError remove]
+    }
+    
+
+    method add {address} {
+        ::error [jexception AbstractMethodError add]
+    }
+    
+
+    method update {address} {
+        ::error [jexception AbstractMethodError update]
+    }
+    
+
+    method getLastId {} {
+        ::error [jexception AbstractMethodError getLastId]
+    }
+    
+
+    method getDefault {} {
+        ::error [jexception AbstractMethodError getDefault]
+    }
+    
+
+    method setDefault {value} {
+        ::error [jexception AbstractMethodError setDefault]
+    }
+}
+jregisterclass {org.allbinary.data.tables.user.address.StreetAddressesEntityInterface} ::StreetAddressesEntityInterface {::BasicDataTableInterface}
+
+namespace eval ::StreetAddressesEntityInterface {
 }
 
-
-sub update {
-    my ($self, $address) = @_;
-    die "abstract method update";
-}
-
-
-sub getLastId {
-    my ($self) = @_;
-    die "abstract method getLastId";
-}
-
-
-sub getDefault {
-    my ($self) = @_;
-    die "abstract method getDefault";
-}
-
-
-sub setDefault {
-    my ($self, $value) = @_;
-    die "abstract method setDefault";
-}
-
-use org::allbinary::business::user::address::StreetAddress ();
-use org::allbinary::data::tables::BasicDataTableInterface ();
-
-1;
 

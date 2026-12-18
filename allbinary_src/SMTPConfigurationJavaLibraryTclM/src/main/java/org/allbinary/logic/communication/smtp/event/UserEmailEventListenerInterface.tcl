@@ -11,23 +11,31 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.smtp.event
 
-# Java interface
-package org::allbinary::logic::communication::smtp::event::UserEmailEventListenerInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-# throws Exception
-sub onEmailSendRequest {
-    my ($self, $userEmailInfoEvent) = @_;
-    die "abstract method onEmailSendRequest";
+if {[info object isa class ::UserEmailEventListenerInterface]} {
+    oo::define ::UserEmailEventListenerInterface superclass ::JObject
+} else {
+oo::class create ::UserEmailEventListenerInterface {
+    superclass ::JObject
+}
 }
 
-# use java::util::EventListener ();
+oo::define ::UserEmailEventListenerInterface {
+    method initDefaults_UserEmailEventListenerInterface {} {
+    }
+    method initFields_UserEmailEventListenerInterface {} {
+        return
+    }
+    
 
-1;
+    method onEmailSendRequest {userEmailInfoEvent} {
+        ::error [jexception AbstractMethodError onEmailSendRequest]
+    }
+}
+jregisterclass {org.allbinary.logic.communication.smtp.event.UserEmailEventListenerInterface} ::UserEmailEventListenerInterface {::EventListener}
+
+namespace eval ::UserEmailEventListenerInterface {
+}
+
 

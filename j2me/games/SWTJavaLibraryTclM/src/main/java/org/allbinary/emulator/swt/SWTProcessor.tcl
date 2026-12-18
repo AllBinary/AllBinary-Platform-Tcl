@@ -23,7 +23,8 @@ oo::class create ::SWTProcessor {
 
 oo::define ::SWTProcessor {
     method initDefaults_SWTProcessor {} {
-        my jset runnable {}
+        my variable runnable
+        set runnable {}
     }
     method initFields_SWTProcessor {} {
         my jset runnable [::NullRunnable::getInstance]

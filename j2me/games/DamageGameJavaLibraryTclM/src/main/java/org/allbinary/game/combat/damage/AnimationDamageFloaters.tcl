@@ -24,12 +24,13 @@ oo::class create ::AnimationDamageFloaters {
 
 oo::define ::AnimationDamageFloaters {
     method initDefaults_AnimationDamageFloaters {} {
-        my jset logUtil {}
-        my jset layerInterface {}
-        my jset animationInterfaceArray {}
-        my jset circularIndexUtil {}
-        my jset dx 0
-        my jset dy 0
+        my variable logUtil layerInterface animationInterfaceArray circularIndexUtil dx dy
+        set logUtil {}
+        set layerInterface {}
+        set animationInterfaceArray {}
+        set circularIndexUtil {}
+        set dx 0
+        set dy 0
     }
     method initFields_AnimationDamageFloaters {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -47,7 +48,7 @@ oo::define ::AnimationDamageFloaters {
         my initFields_AnimationDamageFloaters
         my jset animationInterfaceArray $animationInterfaceArray
         for {set index [jint [expr {[[my jget animationInterfaceArray] length] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
-            [[my jget animationInterfaceArray] get $index] setFrame [expr {[[[my jget animationInterfaceArray] get $index] getSize] - 1}]
+            [[my jget animationInterfaceArray] get $index] setFrame [jint [expr {[[[my jget animationInterfaceArray] get $index] getSize] - 1}]]
         }
         my jset layerInterface $layerInterface
         my jset circularIndexUtil [::CircularIndexUtil::createInstance [[my jget animationInterfaceArray] length]]
@@ -57,19 +58,21 @@ oo::define ::AnimationDamageFloaters {
     
 
     method add {damage} {
-        set i [[my jget circularIndexUtil] getIndex]
+        my variable circularIndexUtil
+        set i [$circularIndexUtil getIndex]
         [[my jget animationInterfaceArray] get $i] setFrame 0
-        [my jget circularIndexUtil] next
+        $circularIndexUtil next
     }
     
 
     method paint {graphics} {
+        my variable animationInterfaceArray
         try {
             set viewPosition [[my jget layerInterface] getViewPosition]
             set x [$viewPosition getX]
             set y [$viewPosition getY]
-            for {set index 0} {[expr {$index < [[my jget animationInterfaceArray] length]}]} {jpostincr index 1} {
-                set animationInterface [[my jget animationInterfaceArray] get $index]
+            for {set index 0} {[expr {$index < [$animationInterfaceArray length]}]} {jpostincr index 1} {
+                set animationInterface [$animationInterfaceArray get $index]
                 if {[expr {[$animationInterface getFrame] < [jint [expr {[$animationInterface getAnimationSize] - 1}]]}]} {
                     set delta [jint [expr {[$animationInterface getFrame] * 20}]]
                     $animationInterface paintXY $graphics [jint [expr {$x + [my jget dx]}]] [jint [expr {[jint [expr {$y - $delta}]] + [my jget dy]}]]

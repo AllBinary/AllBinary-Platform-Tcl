@@ -11,107 +11,102 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.admin.workflow
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::WorkFlowView}
 
-package views::admin::workflow::EditValidationView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'views::admin::workflow::WorkFlowView','org::allbinary::logic::control::validate::ValidationComponentInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{workFlowName} = undef;
+if {[info object isa class ::EditValidationView]} {
+    oo::define ::EditValidationView superclass ::WorkFlowView
+} else {
+oo::class create ::EditValidationView {
+    superclass ::WorkFlowView
+}
 }
 
+oo::define ::EditValidationView {
+    method initDefaults_EditValidationView {} {
+        my variable logUtil workFlowName
+        set logUtil {}
+        set workFlowName {}
+    }
+    method initFields_EditValidationView {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        return
+    }
+    
+    constructor {transformInfoInterface} {
+        my initDefaults_EditValidationView
+        next $transformInfoInterface
+        my initFields_EditValidationView
+        set httpTransformInfoInterface [my getTransformInfoInterface]
+        my jset workFlowName [[[$httpTransformInfoInterface getPageContext] getRequest] getParameter [[::WorkFlowData::getInstance] jget NAME]]
+    }
+    
 
-sub new {
-    my ($class, $transformInfoInterface) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface);
-    _init_fields($self);
-        # super(...) made $self above
-        my $httpTransformInfoInterface = $self->getTransformInfoInterface();
-        $self->{workFlowName} = $httpTransformInfoInterface->getPageContext()->getRequest()->getParameter('org::allbinary::logic::control::workflow::WorkFlowData'->getInstance()->{NAME});
-    return $self;
-}
-
-
-sub isValid {
-    my ($self) = @_;
+    method isValid {} {
+        my variable logUtil workFlowName
         try {
-            if (!defined($self->{workFlowName})) {
-                return 0;
+            if {[expr {$workFlowName eq {}}]} {
+                return false
             }
-            if (!defined('org::allbinary::data::tables::workflow::WorkFlowEntityFactory'->getInstance()->create2()->get($self->{workFlowName}, $self->getTransformInfoInterface()->getStoreName()))) {
-                if ($views::admin::workflow::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::admin::workflow::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                    $self->{logUtil}->putF("WorkFlow does not exist.", $self, $self->{commonStrings}->{IS_VALID});
+            if {[expr {[[[::WorkFlowEntityFactory::getInstance] create2] get $workFlowName [[my getTransformInfoInterface] getStoreName]] eq {}}]} {
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                    $logUtil putF "WorkFlow does not exist." [self] [[my jget commonStrings] jget IS_VALID]
                 }
-                return 0;
+                return false
             }
-            return 1;
-        } catch ($e) {
-            if ($views::admin::workflow::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::admin::workflow::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                $self->{logUtil}->put("Failed to validate form", $self, $self->{commonStrings}->{IS_VALID}, $e);
+            return true
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                $logUtil put "Failed to validate form" [self] [[my jget commonStrings] jget IS_VALID] $e
             }
-            return 0;
+            return false
         }
-}
+    }
+    
 
-
-sub validationInfo {
-    my ($self) = @_;
+    method validationInfo {} {
+        my variable logUtil workFlowName
         try {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            if (!defined($self->{workFlowName})) {
-                $stringBuffer->append("WorkFlow name is invalid<br />");
+            set stringBuffer [::StringMaker new]
+            if {[expr {$workFlowName eq {}}]} {
+                $stringBuffer append "WorkFlow name is invalid<br />"
             }
-            if (!defined('org::allbinary::data::tables::workflow::WorkFlowEntityFactory'->getInstance()->create2()->get($self->{workFlowName}, $self->getTransformInfoInterface()->getStoreName()))) {
-                if ($views::admin::workflow::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::admin::workflow::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                    $self->{logUtil}->putF("WorkFlow does not exist.", $self, "validationInfo()");
+            if {[expr {[[[::WorkFlowEntityFactory::getInstance] create2] get $workFlowName [[my getTransformInfoInterface] getStoreName]] eq {}}]} {
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                    $logUtil putF "WorkFlow does not exist." [self] "validationInfo()"
                 }
-                $stringBuffer->append("WorkFlow does not exist<br />");
+                $stringBuffer append "WorkFlow does not exist<br />"
             }
-            return $stringBuffer->toString();
-        } catch ($e) {
-            if ($views::admin::workflow::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::admin::workflow::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                $self->{logUtil}->put("Failed to generate validation error info", $self, "validationInfo()", $e);
+            return [jstr $stringBuffer]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                $logUtil put "Failed to generate validation error info" [self] "validationInfo()" $e
             }
-            return "Error Validating Form";
+            return "Error Validating Form"
         }
+    }
+    
+
+    method toValidationInfoDoc {} {
+        return {}
+    }
+    
+
+    method toValidationInfoNode {document} {
+        return {}
+    }
+    
+
+    method getTransformInfoInterface {} {
+        return [my [jsupermethod [self class] getTransformInfoInterface]]
+    }
+}
+jregisterclass {views.admin.workflow.EditValidationView} ::EditValidationView {::ValidationComponentInterface}
+
+namespace eval ::EditValidationView {
 }
 
-
-sub toValidationInfoDoc {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub toValidationInfoNode {
-    my ($self, $document) = @_;
-        return undef;
-}
-
-
-# throws Exception
-sub getTransformInfoInterface {
-    my ($self) = @_;
-        return $self->SUPER::getTransformInfoInterface();
-}
-
-use java::lang::Object ();
-use org::allbinary::data::tables::workflow::WorkFlowEntityFactory ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::control::validate::ValidationComponentInterface ();
-use org::allbinary::logic::control::workflow::WorkFlowData ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::visual::transform::info::TransformInfoHttpInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use views::admin::workflow::WorkFlowView ();
-
-1;
 

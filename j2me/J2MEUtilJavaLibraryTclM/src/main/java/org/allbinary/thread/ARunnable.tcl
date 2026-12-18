@@ -29,9 +29,7 @@ oo::define ::ARunnable {
     }
 
     constructor {} {
-        my initDefaults_ARunnable
         next
-        my initFields_ARunnable
     }
     
 

@@ -11,45 +11,47 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.java.anyType
 
-package org::allbinary::logic::java::anyType::MethodUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::MethodUtil]} {
+    oo::define ::MethodUtil superclass ::JObject
+} else {
+oo::class create ::MethodUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::MethodUtil {
+    method initDefaults_MethodUtil {} {
+    }
+    method initFields_MethodUtil {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.logic.java.anyType.MethodUtil} ::MethodUtil
 
-sub viewAll {
-    my ($class, $myClass, $lineBreak) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        my $method = $myClass->getMethods();
-        $stringBuffer->append("Methods: ");
-        $stringBuffer->append($lineBreak);
-        for (my $index = 0; $index < scalar(@{$method}); $index++) {
-            $stringBuffer->append($method->[$index]->getReturnType()->getName());
-            $stringBuffer->append(" ");
-            $stringBuffer->append($method->[$index]->getName());
-            $stringBuffer->append("(");
-            'org::allbinary::logic::java::anyType::ParamsUtil'->viewParams($method->[$index]->getParameterTypes());
-            $stringBuffer->append(")");
-            $stringBuffer->append($lineBreak);
+namespace eval ::MethodUtil {
+    proc viewAll {myClass lineBreak} {
+        set stringBuffer [::StringMaker new]
+        set method [$myClass getMethods]
+        $stringBuffer append "Methods: "
+        $stringBuffer append $lineBreak
+        for {set index 0} {[expr {$index < [$method length]}]} {jpostincr index 1} {
+            $stringBuffer append [[[$method get $index] getReturnType] getName]
+            $stringBuffer append " "
+            $stringBuffer append [[$method get $index] getName]
+            $stringBuffer append "("
+            ::ParamsUtil::viewParams [[$method get $index] getParameterTypes]
+            $stringBuffer append ")"
+            $stringBuffer append $lineBreak
         }
-        return $stringBuffer->toString();
+        return [jstr $stringBuffer]
+    }
 }
 
-use java::lang::Object ();
-# use java::lang::reflect::Method ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::java::anyType::ParamsUtil ();
-
-1;
 

@@ -17,9 +17,7 @@ oo::define ::PolygonRasterizer {
     }
 
     constructor {} {
-        my initDefaults_PolygonRasterizer
         next
-        my initFields_PolygonRasterizer
     }
     
     
@@ -27,9 +25,9 @@ oo::define ::PolygonRasterizer {
     method getPixelBuffer {svgPath pathX pathY pixelBuffer width height} {
         set pointCount [::PathParser::parsePath $svgPath $pathX $pathY [$pathX length]]
         for {set i 0} {[expr {$i < [$pixelBuffer length]}]} {jpostincr i 1} {
-            $pixelBuffer set $i 0xFFFFFFFF
+            $pixelBuffer set $i [jint 0xFFFFFFFF]
         }
-        [::PolygonRasterizer::getInstance] fillPolygon $pathX $pathY $pointCount $pixelBuffer $width $height 0xFFFF00FF
+        [::PolygonRasterizer::getInstance] fillPolygon $pathX $pathY $pointCount $pixelBuffer $width $height [jint 0xFFFF00FF]
         return $pixelBuffer
     }
     

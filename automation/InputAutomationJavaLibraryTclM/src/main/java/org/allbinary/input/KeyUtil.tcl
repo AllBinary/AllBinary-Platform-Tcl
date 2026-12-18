@@ -11,37 +11,39 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input
 
-package org::allbinary::input::KeyUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::KeyUtil]} {
+    oo::define ::KeyUtil superclass ::JObject
+} else {
+oo::class create ::KeyUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::KeyUtil {
+    method initDefaults_KeyUtil {} {
+    }
+    method initFields_KeyUtil {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.input.KeyUtil} ::KeyUtil
 
-sub isNormallyDisplayed {
-    my ($class, $keyCode) = @_;
-        for my $switch_value ($keyCode) {
-            if ($switch_value == $java::awt::event::KeyEvent::VK_SPACE || $switch_value == $java::awt::event::KeyEvent::VK_COMMA || $switch_value == $java::awt::event::KeyEvent::VK_MINUS || $switch_value == $java::awt::event::KeyEvent::VK_PERIOD || $switch_value == $java::awt::event::KeyEvent::VK_SLASH || $switch_value == $java::awt::event::KeyEvent::VK_0 || $switch_value == $java::awt::event::KeyEvent::VK_1 || $switch_value == $java::awt::event::KeyEvent::VK_2 || $switch_value == $java::awt::event::KeyEvent::VK_3 || $switch_value == $java::awt::event::KeyEvent::VK_4 || $switch_value == $java::awt::event::KeyEvent::VK_5 || $switch_value == $java::awt::event::KeyEvent::VK_6 || $switch_value == $java::awt::event::KeyEvent::VK_7 || $switch_value == $java::awt::event::KeyEvent::VK_8 || $switch_value == $java::awt::event::KeyEvent::VK_9 || $switch_value == $java::awt::event::KeyEvent::VK_SEMICOLON || $switch_value == $java::awt::event::KeyEvent::VK_EQUALS || $switch_value == $java::awt::event::KeyEvent::VK_A || $switch_value == $java::awt::event::KeyEvent::VK_B || $switch_value == $java::awt::event::KeyEvent::VK_C || $switch_value == $java::awt::event::KeyEvent::VK_D || $switch_value == $java::awt::event::KeyEvent::VK_E || $switch_value == $java::awt::event::KeyEvent::VK_F || $switch_value == $java::awt::event::KeyEvent::VK_G || $switch_value == $java::awt::event::KeyEvent::VK_H || $switch_value == $java::awt::event::KeyEvent::VK_I || $switch_value == $java::awt::event::KeyEvent::VK_J || $switch_value == $java::awt::event::KeyEvent::VK_K || $switch_value == $java::awt::event::KeyEvent::VK_L || $switch_value == $java::awt::event::KeyEvent::VK_M || $switch_value == $java::awt::event::KeyEvent::VK_N || $switch_value == $java::awt::event::KeyEvent::VK_O || $switch_value == $java::awt::event::KeyEvent::VK_P || $switch_value == $java::awt::event::KeyEvent::VK_Q || $switch_value == $java::awt::event::KeyEvent::VK_R || $switch_value == $java::awt::event::KeyEvent::VK_S || $switch_value == $java::awt::event::KeyEvent::VK_T || $switch_value == $java::awt::event::KeyEvent::VK_U || $switch_value == $java::awt::event::KeyEvent::VK_V || $switch_value == $java::awt::event::KeyEvent::VK_W || $switch_value == $java::awt::event::KeyEvent::VK_X || $switch_value == $java::awt::event::KeyEvent::VK_Y || $switch_value == $java::awt::event::KeyEvent::VK_Z || $switch_value == $java::awt::event::KeyEvent::VK_OPEN_BRACKET || $switch_value == $java::awt::event::KeyEvent::VK_BACK_SLASH || $switch_value == $java::awt::event::KeyEvent::VK_CLOSE_BRACKET || $switch_value == $java::awt::event::KeyEvent::VK_NUMPAD0 || $switch_value == $java::awt::event::KeyEvent::VK_NUMPAD1 || $switch_value == $java::awt::event::KeyEvent::VK_NUMPAD2 || $switch_value == $java::awt::event::KeyEvent::VK_NUMPAD3 || $switch_value == $java::awt::event::KeyEvent::VK_NUMPAD4 || $switch_value == $java::awt::event::KeyEvent::VK_NUMPAD5 || $switch_value == $java::awt::event::KeyEvent::VK_NUMPAD6 || $switch_value == $java::awt::event::KeyEvent::VK_NUMPAD7 || $switch_value == $java::awt::event::KeyEvent::VK_NUMPAD8 || $switch_value == $java::awt::event::KeyEvent::VK_NUMPAD9 || $switch_value == $java::awt::event::KeyEvent::VK_MULTIPLY || $switch_value == $java::awt::event::KeyEvent::VK_ADD || $switch_value == $java::awt::event::KeyEvent::VK_SEPARATER || $switch_value == $java::awt::event::KeyEvent::VK_SUBTRACT || $switch_value == $java::awt::event::KeyEvent::VK_DECIMAL || $switch_value == $java::awt::event::KeyEvent::VK_DIVIDE) {
-                return 1;
-            }
-            {
-                return 0;
-            }
+namespace eval ::KeyUtil {
+    proc isNormallyDisplayed {keyCode} {
+        set switchSelector $keyCode
+        if {$switchSelector == [::KeyEvent::staticGet_VK_SPACE] || $switchSelector == [::KeyEvent::staticGet_VK_COMMA] || $switchSelector == [::KeyEvent::staticGet_VK_MINUS] || $switchSelector == [::KeyEvent::staticGet_VK_PERIOD] || $switchSelector == [::KeyEvent::staticGet_VK_SLASH] || $switchSelector == [::KeyEvent::staticGet_VK_0] || $switchSelector == [::KeyEvent::staticGet_VK_1] || $switchSelector == [::KeyEvent::staticGet_VK_2] || $switchSelector == [::KeyEvent::staticGet_VK_3] || $switchSelector == [::KeyEvent::staticGet_VK_4] || $switchSelector == [::KeyEvent::staticGet_VK_5] || $switchSelector == [::KeyEvent::staticGet_VK_6] || $switchSelector == [::KeyEvent::staticGet_VK_7] || $switchSelector == [::KeyEvent::staticGet_VK_8] || $switchSelector == [::KeyEvent::staticGet_VK_9] || $switchSelector == [::KeyEvent::staticGet_VK_SEMICOLON] || $switchSelector == [::KeyEvent::staticGet_VK_EQUALS] || $switchSelector == [::KeyEvent::staticGet_VK_A] || $switchSelector == [::KeyEvent::staticGet_VK_B] || $switchSelector == [::KeyEvent::staticGet_VK_C] || $switchSelector == [::KeyEvent::staticGet_VK_D] || $switchSelector == [::KeyEvent::staticGet_VK_E] || $switchSelector == [::KeyEvent::staticGet_VK_F] || $switchSelector == [::KeyEvent::staticGet_VK_G] || $switchSelector == [::KeyEvent::staticGet_VK_H] || $switchSelector == [::KeyEvent::staticGet_VK_I] || $switchSelector == [::KeyEvent::staticGet_VK_J] || $switchSelector == [::KeyEvent::staticGet_VK_K] || $switchSelector == [::KeyEvent::staticGet_VK_L] || $switchSelector == [::KeyEvent::staticGet_VK_M] || $switchSelector == [::KeyEvent::staticGet_VK_N] || $switchSelector == [::KeyEvent::staticGet_VK_O] || $switchSelector == [::KeyEvent::staticGet_VK_P] || $switchSelector == [::KeyEvent::staticGet_VK_Q] || $switchSelector == [::KeyEvent::staticGet_VK_R] || $switchSelector == [::KeyEvent::staticGet_VK_S] || $switchSelector == [::KeyEvent::staticGet_VK_T] || $switchSelector == [::KeyEvent::staticGet_VK_U] || $switchSelector == [::KeyEvent::staticGet_VK_V] || $switchSelector == [::KeyEvent::staticGet_VK_W] || $switchSelector == [::KeyEvent::staticGet_VK_X] || $switchSelector == [::KeyEvent::staticGet_VK_Y] || $switchSelector == [::KeyEvent::staticGet_VK_Z] || $switchSelector == [::KeyEvent::staticGet_VK_OPEN_BRACKET] || $switchSelector == [::KeyEvent::staticGet_VK_BACK_SLASH] || $switchSelector == [::KeyEvent::staticGet_VK_CLOSE_BRACKET] || $switchSelector == [::KeyEvent::staticGet_VK_NUMPAD0] || $switchSelector == [::KeyEvent::staticGet_VK_NUMPAD1] || $switchSelector == [::KeyEvent::staticGet_VK_NUMPAD2] || $switchSelector == [::KeyEvent::staticGet_VK_NUMPAD3] || $switchSelector == [::KeyEvent::staticGet_VK_NUMPAD4] || $switchSelector == [::KeyEvent::staticGet_VK_NUMPAD5] || $switchSelector == [::KeyEvent::staticGet_VK_NUMPAD6] || $switchSelector == [::KeyEvent::staticGet_VK_NUMPAD7] || $switchSelector == [::KeyEvent::staticGet_VK_NUMPAD8] || $switchSelector == [::KeyEvent::staticGet_VK_NUMPAD9] || $switchSelector == [::KeyEvent::staticGet_VK_MULTIPLY] || $switchSelector == [::KeyEvent::staticGet_VK_ADD] || $switchSelector == [::KeyEvent::staticGet_VK_SEPARATER] || $switchSelector == [::KeyEvent::staticGet_VK_SUBTRACT] || $switchSelector == [::KeyEvent::staticGet_VK_DECIMAL] || $switchSelector == [::KeyEvent::staticGet_VK_DIVIDE]} {
+                return true
+        } else {
+                return false
         }
+    }
 }
 
-use java::lang::Object ();
-# use java::awt::event::KeyEvent ();
-
-1;
 

@@ -11,15 +11,26 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.osgi
 
-# Java interface
-package org::allbinary::osgi::OSGIServiceInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
+if {[info object isa class ::OSGIServiceInterface]} {
+    oo::define ::OSGIServiceInterface superclass ::JObject
+} else {
+oo::class create ::OSGIServiceInterface {
+    superclass ::JObject
+}
+}
 
+oo::define ::OSGIServiceInterface {
+    method initDefaults_OSGIServiceInterface {} {
+    }
+    method initFields_OSGIServiceInterface {} {
+        return
+    }
+}
+jregisterclass {org.allbinary.osgi.OSGIServiceInterface} ::OSGIServiceInterface
 
+namespace eval ::OSGIServiceInterface {
+}
 
-1;
 

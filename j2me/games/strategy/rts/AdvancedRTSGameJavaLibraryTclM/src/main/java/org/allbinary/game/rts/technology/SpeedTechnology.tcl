@@ -23,8 +23,9 @@ oo::class create ::SpeedTechnology {
 
 oo::define ::SpeedTechnology {
     method initDefaults_SpeedTechnology {} {
-        my jset level 0
-        my jset maxLevel 0
+        my variable level maxLevel
+        set level 0
+        set maxLevel 0
     }
     method initFields_SpeedTechnology {} {
         
@@ -35,7 +36,6 @@ oo::define ::SpeedTechnology {
     constructor {maxLevel} {
         my initDefaults_SpeedTechnology
         next
-        my initFields_SpeedTechnology
         my jset maxLevel $maxLevel
     }
     

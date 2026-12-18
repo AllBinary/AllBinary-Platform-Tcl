@@ -23,9 +23,10 @@ oo::class create ::UnitItemArrayFactory {
 
 oo::define ::UnitItemArrayFactory {
     method initDefaults_UnitItemArrayFactory {} {
-        my jset commonSeps {}
-        my jset basicColor {}
-        my jset resources {}
+        my variable commonSeps basicColor resources
+        set commonSeps {}
+        set basicColor {}
+        set resources {}
     }
     method initFields_UnitItemArrayFactory {} {
         my jset commonSeps [::CommonSeps::getInstance]
@@ -71,8 +72,9 @@ oo::define ::UnitItemArrayFactory {
     
 
     method indexOf {basicGameResources} {
-        for {set index [jint [expr {[[my jget resources] length] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
-            if {[expr {[[my jget resources] get $index] eq $basicGameResources}]} {
+        my variable resources
+        for {set index [jint [expr {[$resources length] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+            if {[expr {[$resources get $index] eq $basicGameResources}]} {
                 return $index
             }
         }

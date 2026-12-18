@@ -11,54 +11,47 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.animation.image
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BaseImageAnimationFactory}
 
-package org::allbinary::animation::image::AllBinaryScreenRelationalImageAnimationInterfaceFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::animation::image::BaseImageAnimationFactory';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{lastImage} = $javax::microedition::lcdui::NullImage::NULL_IMAGE;
+if {[info object isa class ::AllBinaryScreenRelationalImageAnimationInterfaceFactory]} {
+    oo::define ::AllBinaryScreenRelationalImageAnimationInterfaceFactory superclass ::BaseImageAnimationFactory
+} else {
+oo::class create ::AllBinaryScreenRelationalImageAnimationInterfaceFactory {
+    superclass ::BaseImageAnimationFactory
+}
 }
 
-
-sub new {
-    my ($class, $image, $animationBehaviorFactory) = @_;
-    my $self = $class->SUPER::new($image, 'org::allbinary::logic::math::PrimitiveIntUtil'->getArrayInstance(), 0, 0, 0, 0, $animationBehaviorFactory);
-    _init_fields($self);
-        # super(...) made $self above
-        if ($self->{lastImage} != $javax::microedition::lcdui::NullImage::NULL_IMAGE) {
-            my $androidImageInterface = $self->{lastImage};
-            $androidImageInterface->getBitmap()->recycle();
+oo::define ::AllBinaryScreenRelationalImageAnimationInterfaceFactory {
+    method initDefaults_AllBinaryScreenRelationalImageAnimationInterfaceFactory {} {
+        my variable lastImage
+        set lastImage {}
+    }
+    method initFields_AllBinaryScreenRelationalImageAnimationInterfaceFactory {} {
+        my jset lastImage [::NullImage::staticGet_NULL_IMAGE]
+        return
+    }
+    
+    constructor {image animationBehaviorFactory} {
+        my initDefaults_AllBinaryScreenRelationalImageAnimationInterfaceFactory
+        next $image [::PrimitiveIntUtil::getArrayInstance] 0 0 0 0 $animationBehaviorFactory
+        my initFields_AllBinaryScreenRelationalImageAnimationInterfaceFactory
+        if {[expr {[my jget lastImage] ne [::NullImage::staticGet_NULL_IMAGE]}]} {
+            set androidImageInterface [my jget lastImage]
+            [$androidImageInterface getBitmap] recycle
         }
-        my $scale = 'org::allbinary::graphics::displayable::ScreenRelationalUtil'->getInstance()->getScaleImage($image);
-        $self->{lastImage} = 'org::allbinary::media::image::ImageScaleUtil'->getInstance()->createImage('org::allbinary::image::GameFeatureImageCacheFactory'->getInstance(), $self->getImage(), $scale, $scale, 0);
-    return $self;
+        set scale [[::ScreenRelationalUtil::getInstance] getScaleImage $image]
+        my jset lastImage [[::ImageScaleUtil::getInstance] createImage [::GameFeatureImageCacheFactory::getInstance] [my getImage] $scale $scale false]
+    }
+    
+
+    method getInstance {instanceId} {
+        return [::ImageAnimation new [my jget lastImage] [[my jget animationBehaviorFactory] getOrCreateInstance]]
+    }
+}
+jregisterclass {org.allbinary.animation.image.AllBinaryScreenRelationalImageAnimationInterfaceFactory} ::AllBinaryScreenRelationalImageAnimationInterfaceFactory
+
+namespace eval ::AllBinaryScreenRelationalImageAnimationInterfaceFactory {
 }
 
-
-# throws Exception
-sub getInstance {
-    my ($self, $instanceId) = @_;
-        return 'org::allbinary::animation::image::ImageAnimation'->new($self->{lastImage}, $self->{animationBehaviorFactory}->getOrCreateInstance());
-}
-
-use java::lang::Object ();
-use javax::microedition::lcdui::Image ();
-use javax::microedition::lcdui::NullImage ();
-use org::allbinary::image::GameFeatureImageCacheFactory ();
-use org::allbinary::animation::Animation ();
-use org::allbinary::animation::AnimationBehaviorFactory ();
-use org::allbinary::graphics::displayable::ScreenRelationalUtil ();
-use org::allbinary::logic::math::PrimitiveIntUtil ();
-use org::allbinary::media::image::ImageScaleUtil ();
-use org::microemu::android::device::AndroidImageInterface ();
-use org::allbinary::animation::image::BaseImageAnimationFactory ();
-use org::allbinary::animation::image::ImageAnimation ();
-
-1;
 

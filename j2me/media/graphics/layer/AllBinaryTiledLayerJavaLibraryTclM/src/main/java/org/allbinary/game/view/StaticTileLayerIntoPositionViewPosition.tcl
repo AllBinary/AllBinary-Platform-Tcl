@@ -30,9 +30,7 @@ oo::define ::StaticTileLayerIntoPositionViewPosition {
     }
     
     constructor {} {
-        my initDefaults_StaticTileLayerIntoPositionViewPosition
         next 0 0 0
-        my initFields_StaticTileLayerIntoPositionViewPosition
     }
     
 

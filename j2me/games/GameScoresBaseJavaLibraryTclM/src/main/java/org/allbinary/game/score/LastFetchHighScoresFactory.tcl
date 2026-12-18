@@ -23,7 +23,8 @@ oo::class create ::LastFetchHighScoresFactory {
 
 oo::define ::LastFetchHighScoresFactory {
     method initDefaults_LastFetchHighScoresFactory {} {
-        my jset highScoresArray {}
+        my variable highScoresArray
+        set highScoresArray {}
     }
     method initFields_LastFetchHighScoresFactory {} {
         my jset highScoresArray [[::NoHighScoresFactory::getInstance] jget NO_HIGH_SCORES]

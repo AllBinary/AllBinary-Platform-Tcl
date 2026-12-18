@@ -23,21 +23,22 @@ oo::class create ::CommonLabels {
 
 oo::define ::CommonLabels {
     method initDefaults_CommonLabels {} {
-        my jset WIDTH_LABEL {}
-        my jset HEIGHT_LABEL {}
-        my jset END_LABEL {}
-        my jset TOTAL_LABEL {}
-        my jset INDEX_LABEL {}
-        my jset START_LABEL {}
-        my jset COMMAND_LABEL {}
-        my jset NAME_LABEL {}
-        my jset START {}
-        my jset ELAPSED {}
-        my jset CURRENT {}
-        my jset NEXT {}
-        my jset ITEM_LABEL {}
-        my jset RESULT_ {}
-        my jset COLON_SEP {}
+        my variable WIDTH_LABEL HEIGHT_LABEL END_LABEL TOTAL_LABEL INDEX_LABEL START_LABEL COMMAND_LABEL NAME_LABEL START ELAPSED CURRENT NEXT ITEM_LABEL RESULT_ COLON_SEP
+        set WIDTH_LABEL {}
+        set HEIGHT_LABEL {}
+        set END_LABEL {}
+        set TOTAL_LABEL {}
+        set INDEX_LABEL {}
+        set START_LABEL {}
+        set COMMAND_LABEL {}
+        set NAME_LABEL {}
+        set START {}
+        set ELAPSED {}
+        set CURRENT {}
+        set NEXT {}
+        set ITEM_LABEL {}
+        set RESULT_ {}
+        set COLON_SEP {}
     }
     method initFields_CommonLabels {} {
         my jset WIDTH_LABEL " Width: "

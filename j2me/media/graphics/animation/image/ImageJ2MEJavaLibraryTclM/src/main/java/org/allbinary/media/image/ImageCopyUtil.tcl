@@ -23,13 +23,14 @@ oo::class create ::ImageCopyUtil {
 
 oo::define ::ImageCopyUtil {
     method initDefaults_ImageCopyUtil {} {
-        my jset logUtil {}
-        my jset commonStrings {}
-        my jset imageCreationUtil {}
-        my jset anchor 0
-        my jset gameFeatureFactory {}
-        my jset features {}
-        my jset NO_COPY {}
+        my variable logUtil commonStrings imageCreationUtil anchor gameFeatureFactory features NO_COPY
+        set logUtil {}
+        set commonStrings {}
+        set imageCreationUtil {}
+        set anchor 0
+        set gameFeatureFactory {}
+        set features {}
+        set NO_COPY {}
     }
     method initFields_ImageCopyUtil {} {
         my jset logUtil [::LogUtil::getInstance]

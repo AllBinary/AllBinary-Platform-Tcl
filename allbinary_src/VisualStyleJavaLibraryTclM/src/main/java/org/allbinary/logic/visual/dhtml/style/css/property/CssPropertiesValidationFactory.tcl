@@ -11,55 +11,53 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.dhtml.style.css.property
 
-package org::allbinary::logic::visual::dhtml::style::css::property::CssPropertiesValidationFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::CssPropertiesValidationFactory]} {
+    oo::define ::CssPropertiesValidationFactory superclass ::JObject
+} else {
+oo::class create ::CssPropertiesValidationFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::CssPropertiesValidationFactory {
+    method initDefaults_CssPropertiesValidationFactory {} {
+    }
+    method initFields_CssPropertiesValidationFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+    
+}
+jregisterclass {org.allbinary.logic.visual.dhtml.style.css.property.CssPropertiesValidationFactory} ::CssPropertiesValidationFactory
 
-# throws Exception
-sub getInstance {
-    my ($class, $nodeList) = @_;
-        my $propertiesVector = 'org::allbinary::util::BasicArrayListD'->new();
-        for (my $index = 0; $index < $nodeList->getLength(); $index++) {
-            my $node = $nodeList->item($index);
-            if ($node->getNodeName()->compareTo('org::allbinary::logic::visual::dhtml::style::css::property::CssPropertyData'->getInstance()->{NAME}) == 0) {
-                my $cssPropertyValidationInterface = 'org::allbinary::logic::visual::dhtml::style::css::property::CssPropertyValidationFactory'->getInstance($node);
-                $propertiesVector->add($cssPropertyValidationInterface);
+namespace eval ::CssPropertiesValidationFactory {
+    proc getInstance {args} {
+        if {[llength $args] == 1 && [joverload $args {NodeList}]} {return [getInstance_overload0 {*}$args]}
+        if {[llength $args] == 1 && [joverload $args {HashMap}]} {return [getInstance_overload1 {*}$args]}
+        if {[llength $args] ni {1 1}} {::error [jexception NoSuchMethodError "getInstance with [llength $args] arguments"]}
+        ::error "No matching overload for getInstance"
+    }
+    proc getInstance_overload0 {nodeList} {
+        set propertiesVector [::BasicArrayListD new]
+        for {set index 0} {[expr {$index < [$nodeList getLength]}]} {jpostincr index 1} {
+            set node [$nodeList item $index]
+            if {[expr {[[$node getNodeName] compareTo [[::CssPropertyData::getInstance] jget NAME]] == 0}]} {
+                set cssPropertyValidationInterface [::CssPropertyValidationFactory::getInstance $node]
+                $propertiesVector add $cssPropertyValidationInterface
             }
         }
-        return $propertiesVector;
+        return $propertiesVector
+    }
+    proc getInstance_overload1 {hashMap} {
+        set styles [::BasicArrayListD new]
+        return $styles
+    }
 }
 
-
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($class, $hashMap) = @_;
-        my $styles = 'org::allbinary::util::BasicArrayListD'->new();
-        return $styles;
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::control::validate::ValidationInterface ();
-use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
-use org::allbinary::logic::visual::dhtml::style::css::property::CssPropertyData ();
-use org::allbinary::logic::visual::dhtml::style::css::property::CssPropertyValidationFactory ();
-
-1;
 

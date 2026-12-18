@@ -24,9 +24,10 @@ oo::class create ::MineWeaponResources {
 
 oo::define ::MineWeaponResources {
     method initDefaults_MineWeaponResources {} {
-        my jset DROP_TEXT_RESOURCE {}
-        my jset DROP_RESOURCE {}
-        my jset DROP_ICON_RESOURCE {}
+        my variable DROP_TEXT_RESOURCE DROP_RESOURCE DROP_ICON_RESOURCE
+        set DROP_TEXT_RESOURCE {}
+        set DROP_RESOURCE {}
+        set DROP_ICON_RESOURCE {}
     }
     method initFields_MineWeaponResources {} {
         my jset DROP_TEXT_RESOURCE "/mine_drop_text_20_by_20.png"

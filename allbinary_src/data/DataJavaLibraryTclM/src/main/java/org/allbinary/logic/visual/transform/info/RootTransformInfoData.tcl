@@ -11,24 +11,47 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.info
 
-package org::allbinary::logic::visual::transform::info::RootTransformInfoData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $NAME = "ROOT_TRANSFORM_INFO_NAME";
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::RootTransformInfoData]} {
+    oo::define ::RootTransformInfoData superclass ::JObject
+} else {
+oo::class create ::RootTransformInfoData {
+    superclass ::JObject
+}
 }
 
-use java::lang::Object ();
+oo::define ::RootTransformInfoData {
+    method initDefaults_RootTransformInfoData {} {
+    }
+    method initFields_RootTransformInfoData {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+}
+jregisterclass {org.allbinary.logic.visual.transform.info.RootTransformInfoData} ::RootTransformInfoData
 
-1;
+namespace eval ::RootTransformInfoData {
+    variable NAMEValue {}
+    variable NAMESet 0
+    proc staticGet_NAME {} {
+        variable NAMEValue
+        variable NAMESet
+        if {!$NAMESet} {
+            set NAMESet 1
+            set NAMEValue "ROOT_TRANSFORM_INFO_NAME"
+        }
+        return $NAMEValue
+    }
+    proc staticSet_NAME {value} {
+        variable NAMEValue
+        variable NAMESet
+        set NAMESet 1
+        set NAMEValue $value
+    }
+}
+
 

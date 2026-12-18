@@ -11,310 +11,316 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.admin.orderhistory
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::HttpStoreComponentView}
 
-package views::admin::orderhistory::DateRangeOrderHistoryView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'views::business::context::modules::storefront::HttpStoreComponentView','org::allbinary::logic::control::validate::ValidationComponentInterface','org::allbinary::data::tree::dom::DomNodeInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{VIEWALLORDERS} = "View All";
-    $self->{VIEWORDERSINLASTHOUR} = "Last Hour";
-    $self->{VIEWORDERSINLASTDAY} = "Last Day";
-    $self->{VIEWORDERSINLASTWEEK} = "Last Week";
-    $self->{VIEWORDERSINLAST30DAYS} = "30 Days";
-    $self->{request} = undef;
-    $self->{shipped} = undef;
-    $self->{partiallyShipped} = undef;
-    $self->{processing} = undef;
-    $self->{preprocessing} = undef;
-    $self->{cancelled} = undef;
-    $self->{dateType} = undef;
-    $self->{toDate} = undef;
-    $self->{fromDate} = undef;
-    $self->{fromYear} = undef;
-    $self->{fromMonth} = undef;
-    $self->{fromDay} = undef;
-    $self->{fromHour} = undef;
-    $self->{toYear} = undef;
-    $self->{toMonth} = undef;
-    $self->{toDay} = undef;
-    $self->{toHour} = undef;
-    $self->{command} = undef;
-    $self->{ON} = "on";
-    $self->{MAXLEN} = 15;
+if {[info object isa class ::DateRangeOrderHistoryView]} {
+    oo::define ::DateRangeOrderHistoryView superclass ::HttpStoreComponentView
+} else {
+oo::class create ::DateRangeOrderHistoryView {
+    superclass ::HttpStoreComponentView
+}
 }
 
+oo::define ::DateRangeOrderHistoryView {
+    method initDefaults_DateRangeOrderHistoryView {} {
+        my variable logUtil VIEWALLORDERS VIEWORDERSINLASTHOUR VIEWORDERSINLASTDAY VIEWORDERSINLASTWEEK VIEWORDERSINLAST30DAYS request shipped partiallyShipped processing preprocessing cancelled dateType toDate fromDate fromYear fromMonth fromDay fromHour toYear toMonth toDay toHour command ON MAXLEN
+        set logUtil {}
+        set VIEWALLORDERS {}
+        set VIEWORDERSINLASTHOUR {}
+        set VIEWORDERSINLASTDAY {}
+        set VIEWORDERSINLASTWEEK {}
+        set VIEWORDERSINLAST30DAYS {}
+        set request {}
+        set shipped {}
+        set partiallyShipped {}
+        set processing {}
+        set preprocessing {}
+        set cancelled {}
+        set dateType {}
+        set toDate {}
+        set fromDate {}
+        set fromYear {}
+        set fromMonth {}
+        set fromDay {}
+        set fromHour {}
+        set toYear {}
+        set toMonth {}
+        set toDay {}
+        set toHour {}
+        set command {}
+        set ON {}
+        set MAXLEN 0
+    }
+    method initFields_DateRangeOrderHistoryView {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset VIEWALLORDERS "View All"
+        my jset VIEWORDERSINLASTHOUR "Last Hour"
+        my jset VIEWORDERSINLASTDAY "Last Day"
+        my jset VIEWORDERSINLASTWEEK "Last Week"
+        my jset VIEWORDERSINLAST30DAYS "30 Days"
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        my jset ON "on"
+        my jset MAXLEN 15
+        return
+    }
+    
+    constructor {transformInfoInterface} {
+        my initDefaults_DateRangeOrderHistoryView
+        next $transformInfoInterface
+        my initFields_DateRangeOrderHistoryView
+        my jset request [[my getPageContext] getRequest]
+        my getFormData
+    }
+    
 
-sub new {
-    my ($class, $transformInfoInterface) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{request} = $self->getPageContext()->getRequest();
-        $self->getFormData();
-    return $self;
-}
+    method getFormData {} {
+        my variable request
+        my jset dateType [$request getParameter [::OrderHistoryData::staticGet_DATETYPE]]
+        my jset preprocessing [$request getParameter [::OrderHistoryData::staticGet_PREPROCESSINGNAME]]
+        my jset shipped [$request getParameter [::OrderHistoryData::staticGet_SHIPPEDNAME]]
+        my jset partiallyShipped [$request getParameter [::OrderHistoryData::staticGet_PARTIALLYSHIPPEDNAME]]
+        my jset processing [$request getParameter [::OrderHistoryData::staticGet_PROCESSINGNAME]]
+        my jset cancelled [$request getParameter [::OrderHistoryData::staticGet_CANCELLEDNAME]]
+        my jset fromYear [$request getParameter [::OrderHistoryData::staticGet_FROMYEAR]]
+        my jset fromMonth [$request getParameter [::OrderHistoryData::staticGet_FROMMONTH]]
+        my jset fromDay [$request getParameter [::OrderHistoryData::staticGet_FROMDAY]]
+        my jset fromHour [$request getParameter [::OrderHistoryData::staticGet_FROMHOUR]]
+        my jset toYear [$request getParameter [::OrderHistoryData::staticGet_TOYEAR]]
+        my jset toMonth [$request getParameter [::OrderHistoryData::staticGet_TOMONTH]]
+        my jset toDay [$request getParameter [::OrderHistoryData::staticGet_TODAY]]
+        my jset toHour [$request getParameter [::OrderHistoryData::staticGet_TOHOUR]]
+        my jset command [$request getParameter [::GLOBALS2::staticGet_ADMINCOMMAND]]
+    }
+    
 
+    method addDomNodeInterfaces {} {
+        my addDomNodeInterface [self]
+    }
+    
 
-sub getFormData {
-    my ($self) = @_;
-        $self->{dateType} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::DATETYPE);
-        $self->{preprocessing} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::PREPROCESSINGNAME);
-        $self->{shipped} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::SHIPPEDNAME);
-        $self->{partiallyShipped} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::PARTIALLYSHIPPEDNAME);
-        $self->{processing} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::PROCESSINGNAME);
-        $self->{cancelled} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::CANCELLEDNAME);
-        $self->{fromYear} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::FROMYEAR);
-        $self->{fromMonth} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::FROMMONTH);
-        $self->{fromDay} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::FROMDAY);
-        $self->{fromHour} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::FROMHOUR);
-        $self->{toYear} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::TOYEAR);
-        $self->{toMonth} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::TOMONTH);
-        $self->{toDay} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::TODAY);
-        $self->{toHour} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::TOHOUR);
-        $self->{command} = $self->{request}->getParameter($org::allbinary::globals::GLOBALS2::ADMINCOMMAND);
-}
-
-
-sub addDomNodeInterfaces {
-    my ($self) = @_;
-        $self->addDomNodeInterface($self);
-}
-
-
-# throws Exception
-sub view {
-    my ($self) = @_;
+    method view {} {
         try {
-            $self->addDomNodeInterfaces();
-            return $self->SUPER::view();
-        } catch ($e) {
-            if ($views::admin::orderhistory::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::admin::orderhistory::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "view()", $e);
+            my addDomNodeInterfaces
+            return [my [jsupermethod [self class] view]]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "view()" $e
             }
-            die $e;
+            ::error $e
         }
-}
+    }
+    
 
-
-sub toXmlNode {
-    my ($self, $document) = @_;
+    method toXmlNode {document} {
+        my variable logUtil shipped partiallyShipped processing preprocessing cancelled toDate fromDate ON
         try {
-            if ($views::admin::orderhistory::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::admin::orderhistory::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-                $stringBuffer->append("Attempt to View orders in (fromDate=");
-                $stringBuffer->append($self->{fromDate});
-                $stringBuffer->append(",toDate=");
-                $stringBuffer->append($self->{toDate});
-                $stringBuffer->append(") and status");
-                $self->{logUtil}->putF($stringBuffer->toString(), $self, "view");
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                set stringBuffer [::StringMaker new]
+                $stringBuffer append "Attempt to View orders in (fromDate="
+                $stringBuffer append $fromDate
+                $stringBuffer append ",toDate="
+                $stringBuffer append $toDate
+                $stringBuffer append ") and status"
+                $logUtil putF [jstr $stringBuffer] [self] "view"
             }
-            my $node = $document->createElement($org::allbinary::business::user::commerce::inventory::order::OrderData::ORDERS);
-            if (defined($self->{preprocessing}) && ($self->{preprocessing} cmp $self->{ON}) == 0) {
-                if ($views::admin::orderhistory::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::admin::orderhistory::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                    $self->{logUtil}->putF("Adding Preprocessing Orders", $self, "toXmlNode");
+            set node [$document createElement [::OrderData::staticGet_ORDERS]]
+            if {[expr {[expr {$preprocessing ne {}}] && [expr {[jcompareto $preprocessing $ON] == 0}]}]} {
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                    $logUtil putF "Adding Preprocessing Orders" [self] "toXmlNode"
                 }
-                my $orderHistoryVector = 'org::allbinary::data::tables::user::commerce::inventory::order::OrderHistoryEntityFactory'->getInstance()->getOrders($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::PREPROCESSING, $self->{fromDate}, $self->{toDate});
-                my $size = $orderHistoryVector->size();
-                for (my $index = 0; $index < $size; $index++) {
-                    my $orderHistory = $orderHistoryVector->get($index);
-                    $node->appendChild($orderHistory->toXmlNode($document));
-                }
-            }
-            if (defined($self->{shipped}) && ($self->{shipped} cmp $self->{ON}) == 0) {
-                if ($views::admin::orderhistory::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::admin::orderhistory::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                    $self->{logUtil}->putF("Adding Shipped Orders", $self, "toXmlNode");
-                }
-                my $orderHistoryVector = 'org::allbinary::data::tables::user::commerce::inventory::order::OrderHistoryEntityFactory'->getInstance()->getOrders($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::SHIPPED, $self->{fromDate}, $self->{toDate});
-                my $size = $orderHistoryVector->size();
-                for (my $index = 0; $index < $size; $index++) {
-                    my $orderHistory = $orderHistoryVector->get($index);
-                    $node->appendChild($orderHistory->toXmlNode($document));
+                set orderHistoryVector [[::OrderHistoryEntityFactory::getInstance] getOrders [::OrderHistoryData::staticGet_PREPROCESSING] $fromDate $toDate]
+                set size [$orderHistoryVector size]
+                for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                    set orderHistory [$orderHistoryVector get $index]
+                    $node appendChild [$orderHistory toXmlNode $document]
                 }
             }
-            if (defined($self->{partiallyShipped}) && ($self->{partiallyShipped} cmp $self->{ON}) == 0) {
-                if ($views::admin::orderhistory::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::admin::orderhistory::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                    $self->{logUtil}->putF("Adding Partially Shipped Orders", $self, "toDomNode");
+            if {[expr {[expr {$shipped ne {}}] && [expr {[jcompareto $shipped $ON] == 0}]}]} {
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                    $logUtil putF "Adding Shipped Orders" [self] "toXmlNode"
                 }
-                my $orderHistoryVector = 'org::allbinary::data::tables::user::commerce::inventory::order::OrderHistoryEntityFactory'->getInstance()->getOrders($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::PARTIALLYSHIPPED, $self->{fromDate}, $self->{toDate});
-                my $size = $orderHistoryVector->size();
-                for (my $index = 0; $index < $size; $index++) {
-                    my $orderHistory = $orderHistoryVector->get($index);
-                    $node->appendChild($orderHistory->toXmlNode($document));
-                }
-            }
-            if (defined($self->{processing}) && ($self->{processing} cmp $self->{ON}) == 0) {
-                if ($views::admin::orderhistory::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::admin::orderhistory::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                    $self->{logUtil}->putF("Adding Processing Orders", $self, "toXmlNode");
-                }
-                my $orderHistoryVector = 'org::allbinary::data::tables::user::commerce::inventory::order::OrderHistoryEntityFactory'->getInstance()->getOrders($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::PROCESSING, $self->{fromDate}, $self->{toDate});
-                my $size = $orderHistoryVector->size();
-                for (my $index = 0; $index < $size; $index++) {
-                    my $orderHistory = $orderHistoryVector->get($index);
-                    $node->appendChild($orderHistory->toXmlNode($document));
+                set orderHistoryVector [[::OrderHistoryEntityFactory::getInstance] getOrders [::OrderHistoryData::staticGet_SHIPPED] $fromDate $toDate]
+                set size [$orderHistoryVector size]
+                for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                    set orderHistory [$orderHistoryVector get $index]
+                    $node appendChild [$orderHistory toXmlNode $document]
                 }
             }
-            if (defined($self->{cancelled}) && ($self->{cancelled} cmp $self->{ON}) == 0) {
-                if ($views::admin::orderhistory::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::admin::orderhistory::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                    $self->{logUtil}->putF("Adding Cancelled Orders", $self, "view");
+            if {[expr {[expr {$partiallyShipped ne {}}] && [expr {[jcompareto $partiallyShipped $ON] == 0}]}]} {
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                    $logUtil putF "Adding Partially Shipped Orders" [self] "toDomNode"
                 }
-                my $orderHistoryVector = 'org::allbinary::data::tables::user::commerce::inventory::order::OrderHistoryEntityFactory'->getInstance()->getOrders($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::CANCELLED, $self->{fromDate}, $self->{toDate});
-                my $size = $orderHistoryVector->size();
-                for (my $index = 0; $index < $size; $index++) {
-                    my $orderHistory = $orderHistoryVector->get($index);
-                    $node->appendChild($orderHistory->toXmlNode($document));
+                set orderHistoryVector [[::OrderHistoryEntityFactory::getInstance] getOrders [::OrderHistoryData::staticGet_PARTIALLYSHIPPED] $fromDate $toDate]
+                set size [$orderHistoryVector size]
+                for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                    set orderHistory [$orderHistoryVector get $index]
+                    $node appendChild [$orderHistory toXmlNode $document]
                 }
             }
-            $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::PREPROCESSINGNAME, $org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::PREPROCESSING));
-            $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::PROCESSINGNAME, $org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::PROCESSING));
-            $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::CANCELLEDNAME, $org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::CANCELLED));
-            $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::PARTIALLYSHIPPEDNAME, $org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::PARTIALLYSHIPPED));
-            $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::SHIPPEDNAME, $org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::SHIPPED));
-            $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $org::allbinary::globals::GLOBALS2::VIEWNAME, $org::allbinary::globals::GLOBALS2::VIEW));
-            return $node;
-        } catch ($e) {
-            if ($views::admin::orderhistory::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::admin::orderhistory::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{XSLLOGGINGERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, "toXmlNode", $e);
+            if {[expr {[expr {$processing ne {}}] && [expr {[jcompareto $processing $ON] == 0}]}]} {
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                    $logUtil putF "Adding Processing Orders" [self] "toXmlNode"
+                }
+                set orderHistoryVector [[::OrderHistoryEntityFactory::getInstance] getOrders [::OrderHistoryData::staticGet_PROCESSING] $fromDate $toDate]
+                set size [$orderHistoryVector size]
+                for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                    set orderHistory [$orderHistoryVector get $index]
+                    $node appendChild [$orderHistory toXmlNode $document]
+                }
             }
-            return undef;
+            if {[expr {[expr {$cancelled ne {}}] && [expr {[jcompareto $cancelled $ON] == 0}]}]} {
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                    $logUtil putF "Adding Cancelled Orders" [self] "view"
+                }
+                set orderHistoryVector [[::OrderHistoryEntityFactory::getInstance] getOrders [::OrderHistoryData::staticGet_CANCELLED] $fromDate $toDate]
+                set size [$orderHistoryVector size]
+                for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                    set orderHistory [$orderHistoryVector get $index]
+                    $node appendChild [$orderHistory toXmlNode $document]
+                }
+            }
+            $node appendChild [::ModDomHelper::createNameValueNodes $document [::OrderHistoryData::staticGet_PREPROCESSINGNAME] [::OrderHistoryData::staticGet_PREPROCESSING]]
+            $node appendChild [::ModDomHelper::createNameValueNodes $document [::OrderHistoryData::staticGet_PROCESSINGNAME] [::OrderHistoryData::staticGet_PROCESSING]]
+            $node appendChild [::ModDomHelper::createNameValueNodes $document [::OrderHistoryData::staticGet_CANCELLEDNAME] [::OrderHistoryData::staticGet_CANCELLED]]
+            $node appendChild [::ModDomHelper::createNameValueNodes $document [::OrderHistoryData::staticGet_PARTIALLYSHIPPEDNAME] [::OrderHistoryData::staticGet_PARTIALLYSHIPPED]]
+            $node appendChild [::ModDomHelper::createNameValueNodes $document [::OrderHistoryData::staticGet_SHIPPEDNAME] [::OrderHistoryData::staticGet_SHIPPED]]
+            $node appendChild [::ModDomHelper::createNameValueNodes $document [::GLOBALS2::staticGet_VIEWNAME] [::GLOBALS2::staticGet_VIEW]]
+            return $node
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget XSLLOGGINGERROR]]} {
+                $logUtil put [[my jget commonStrings] jget FAILURE] [self] "toXmlNode" $e
+            }
+            return {}
         }
-}
+    }
+    
 
-
-sub isValid {
-    my ($self) = @_;
+    method isValid {} {
+        my variable logUtil dateType toDate fromDate command MAXLEN
         try {
-            my $isValid = 1;
-            if (!defined($self->{dateType}) || (($self->{dateType} cmp $org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::TYPELONG) != 0 && ($self->{dateType} cmp $org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::TYPECAESAR) != 0)) {
-                $isValid = 0;
+            set isValid true
+            if {[expr {[expr {$dateType eq {}}] || [expr {[expr {[jcompareto $dateType [::OrderHistoryData::staticGet_TYPELONG]] != 0}] && [expr {[jcompareto $dateType [::OrderHistoryData::staticGet_TYPECAESAR]] != 0}]}]}]} {
+                set isValid false
             }
-            if (defined($self->{dateType})) {
-                if (($self->{dateType} cmp $org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::TYPELONG) == 0) {
-                    my $calendar = 'java::util::Calendar'->getInstance();
-                    my $currentTime = $calendar->getTimeInMillis();
-                    my $rangeDate = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-                    if (($self->{command} cmp $self->{VIEWORDERSINLASTHOUR}) == 0) {
-                        my $oneHour = 60 * 60 * 1000;
-                        $rangeDate = $oneHour->toString();
-                    } elsif (($self->{command} cmp $self->{VIEWORDERSINLASTDAY}) == 0) {
-                        my $oneDay = 24 * 60 * 60 * 1000;
-                        $rangeDate = $oneDay->toString();
-                    } elsif (($self->{command} cmp $self->{VIEWORDERSINLASTWEEK}) == 0) {
-                        my $oneWeek = 7 * 24 * 60 * 60 * 1000;
-                        $rangeDate = $oneWeek->toString();
-                    } elsif (($self->{command} cmp $self->{VIEWORDERSINLAST30DAYS}) == 0) {
-                        my $thirtyDays = 30 * 24 * 60 * 60 * 1000;
-                        $rangeDate = $thirtyDays->toString();
-                    } elsif (($self->{command} cmp $self->{VIEWALLORDERS}) == 0) {
-                        $rangeDate = $currentTime->toString();
+            if {[expr {$dateType ne {}}]} {
+                if {[expr {[jcompareto $dateType [::OrderHistoryData::staticGet_TYPELONG]] == 0}]} {
+                    set calendar [::Calendar::getInstance]
+                    set currentTime [$calendar getTimeInMillis]
+                    set rangeDate [[::StringUtil::getInstance] jget EMPTY_STRING]
+                    if {[expr {[jcompareto $command [my jget VIEWORDERSINLASTHOUR]] == 0}]} {
+                        set oneHour [jlong [expr {[jlong [expr {60 * 60}]] * 1000}]]
+                        set rangeDate [jstr $oneHour]
+                    } elseif {[expr {[jcompareto $command [my jget VIEWORDERSINLASTDAY]] == 0}]} {
+                        set oneDay [jlong [expr {[jlong [expr {[jlong [expr {24 * 60}]] * 60}]] * 1000}]]
+                        set rangeDate [jstr $oneDay]
+                    } elseif {[expr {[jcompareto $command [my jget VIEWORDERSINLASTWEEK]] == 0}]} {
+                        set oneWeek [jlong [expr {[jlong [expr {[jlong [expr {[jlong [expr {7 * 24}]] * 60}]] * 60}]] * 1000}]]
+                        set rangeDate [jstr $oneWeek]
+                    } elseif {[expr {[jcompareto $command [my jget VIEWORDERSINLAST30DAYS]] == 0}]} {
+                        set thirtyDays [jlong [expr {[jlong [expr {[jlong [expr {[jlong [expr {30 * 24}]] * 60}]] * 60}]] * 1000}]]
+                        set rangeDate [jstr $thirtyDays]
+                    } elseif {[expr {[jcompareto $command [my jget VIEWALLORDERS]] == 0}]} {
+                        set rangeDate [jstr $currentTime]
                     }
-                    my $rangeDateLong = int($rangeDate);
-                    $self->{fromDate} = $currentTime - $rangeDateLong->toString();
-                    my $time = ("" . $currentTime->toString());
-                    $self->{toDate} = $time;
-                } elsif (($self->{dateType} cmp $org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::TYPECAESAR) == 0) {
-                    my $calendar = 'java::util::Calendar'->getInstance();
-                    'org::allbinary::time::TimeUtil'->getInstance()->setCalendar($calendar, $self->{fromYear}, $self->{fromMonth}, $self->{fromDay}, $self->{fromHour});
-                    $self->{fromDate} = $calendar->getTimeInMillis()->toString();
-                    'org::allbinary::time::TimeUtil'->getInstance()->setCalendar($calendar, $self->{toYear}, $self->{toMonth}, $self->{toDay}, $self->{toHour});
-                    $self->{toDate} = $calendar->getTimeInMillis()->toString();
+                    set rangeDateLong [junbox $rangeDate longValue]
+                    my jset fromDate [jstr [jlong [expr {$currentTime - $rangeDateLong}]]]
+                    set time [jstringfrom [jstr $currentTime]]
+                    my jset toDate $time
+                } elseif {[expr {[jcompareto $dateType [::OrderHistoryData::staticGet_TYPECAESAR]] == 0}]} {
+                    set calendar [::Calendar::getInstance]
+                    [::TimeUtil::getInstance] setCalendar $calendar [my jget fromYear] [my jget fromMonth] [my jget fromDay] [my jget fromHour]
+                    my jset fromDate [jstr [$calendar getTimeInMillis]]
+                    [::TimeUtil::getInstance] setCalendar $calendar [my jget toYear] [my jget toMonth] [my jget toDay] [my jget toHour]
+                    my jset toDate [jstr [$calendar getTimeInMillis]]
                 }
-                if ('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($self->{toDate}) || length($self->{toDate}) > $self->{MAXLEN}) {
-                    $isValid = 0;
+                if {[expr {[[::StringValidationUtil::getInstance] isEmpty $toDate] || [expr {[string length $toDate] > $MAXLEN}]}]} {
+                    set isValid false
                 }
-                if ('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($self->{fromDate}) || length($self->{fromDate}) > $self->{MAXLEN}) {
-                    $isValid = 0;
+                if {[expr {[[::StringValidationUtil::getInstance] isEmpty $fromDate] || [expr {[string length $fromDate] > $MAXLEN}]}]} {
+                    set isValid false
                 }
             }
-            if ($views::admin::orderhistory::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::admin::orderhistory::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-                $stringBuffer->append("Attempt to View orders in (fromDate=");
-                $stringBuffer->append($self->{fromDate});
-                $stringBuffer->append(",toDate=");
-                $stringBuffer->append($self->{toDate});
-                $stringBuffer->append(")");
-                $self->{logUtil}->putF($stringBuffer->toString(), $self, $self->{commonStrings}->{IS_VALID});
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                set stringBuffer [::StringMaker new]
+                $stringBuffer append "Attempt to View orders in (fromDate="
+                $stringBuffer append $fromDate
+                $stringBuffer append ",toDate="
+                $stringBuffer append $toDate
+                $stringBuffer append ")"
+                $logUtil putF [jstr $stringBuffer] [self] [[my jget commonStrings] jget IS_VALID]
             }
-            return $isValid;
-        } catch ($e) {
-            if ($views::admin::orderhistory::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::admin::orderhistory::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                $self->{logUtil}->put("Exception in validation", $self, $self->{commonStrings}->{IS_VALID}, $e);
+            return $isValid
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                $logUtil put "Exception in validation" [self] [[my jget commonStrings] jget IS_VALID] $e
             }
-            return 0;
+            return false
         }
-}
+    }
+    
 
+    method toValidationInfoDoc {} {
+        return {}
+    }
+    
 
-sub toValidationInfoDoc {
-    my ($self) = @_;
-        return undef;
-}
+    method toValidationInfoNode {document} {
+        return {}
+    }
+    
 
-
-sub toValidationInfoNode {
-    my ($self, $document) = @_;
-        return undef;
-}
-
-
-# throws Exception
-sub validationInfo {
-    my ($self) = @_;
+    method validationInfo {} {
+        my variable dateType toDate fromDate MAXLEN
         try {
-            my $result = 'org::allbinary::logic::string::StringMaker'->new();
-            if (!defined($self->{dateType}) || (($self->{dateType} cmp $org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::TYPELONG) != 0 && ($self->{dateType} cmp $org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::TYPECAESAR) != 0)) {
-                $result->append("DATETYPE not recognized");
+            set result [::StringMaker new]
+            if {[expr {[expr {$dateType eq {}}] || [expr {[expr {[jcompareto $dateType [::OrderHistoryData::staticGet_TYPELONG]] != 0}] && [expr {[jcompareto $dateType [::OrderHistoryData::staticGet_TYPECAESAR]] != 0}]}]}]} {
+                $result append "DATETYPE not recognized"
             }
-            if ('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($self->{toDate}) || length($self->{toDate}) > $self->{MAXLEN}) {
-                $result->append("Invalid To Date");
+            if {[expr {[[::StringValidationUtil::getInstance] isEmpty $toDate] || [expr {[string length $toDate] > $MAXLEN}]}]} {
+                $result append "Invalid To Date"
             }
-            if ('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($self->{fromDate}) || length($self->{fromDate}) > $self->{MAXLEN}) {
-                $result->append("Invalid From Date");
+            if {[expr {[[::StringValidationUtil::getInstance] isEmpty $fromDate] || [expr {[string length $fromDate] > $MAXLEN}]}]} {
+                $result append "Invalid From Date"
             }
-            return $result->toString();
-        } catch ($e) {
-            if ($views::admin::orderhistory::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::admin::orderhistory::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                $self->{logUtil}->put("Failed to generate validation error info", $self, "validationInfo()", $e);
+            return [jstr $result]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                [my jget logUtil] put "Failed to generate validation error info" [self] "validationInfo()" $e
             }
-            return "Error Getting Validation Info";
+            return "Error Getting Validation Info"
         }
+    }
+    
+
+    method getTransformInfoInterface {} {
+        return [my [jsupermethod [self class] getTransformInfoInterface]]
+    }
+}
+jregisterclass {views.admin.orderhistory.DateRangeOrderHistoryView} ::DateRangeOrderHistoryView {::ValidationComponentInterface ::DomNodeInterface}
+
+namespace eval ::DateRangeOrderHistoryView {
 }
 
-
-# throws Exception
-sub getTransformInfoInterface {
-    my ($self) = @_;
-        return $self->SUPER::getTransformInfoInterface();
-}
-
-use java::lang::Object ();
-use java::util::Calendar ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-# use javax::servlet::http::HttpServletRequest ();
-use org::allbinary::business::user::commerce::inventory::order::OrderData ();
-use org::allbinary::business::user::commerce::inventory::order::OrderHistory ();
-use org::allbinary::business::user::commerce::inventory::order::OrderHistoryData ();
-use org::allbinary::data::tables::user::commerce::inventory::order::OrderHistoryEntityFactory ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::globals::GLOBALS2 ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::control::validate::ValidationComponentInterface ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::allbinary::time::TimeUtil ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use views::business::context::modules::storefront::HttpStoreComponentView ();
-
-1;
 

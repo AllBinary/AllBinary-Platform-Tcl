@@ -29,9 +29,7 @@ oo::define ::NoCrypt {
     }
 
     constructor {} {
-        my initDefaults_NoCrypt
         next
-        my initFields_NoCrypt
     }
     
 

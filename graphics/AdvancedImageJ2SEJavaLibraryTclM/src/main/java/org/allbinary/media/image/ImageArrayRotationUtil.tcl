@@ -11,64 +11,80 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.media.image
 
-package org::allbinary::media::image::ImageArrayRotationUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::image::ImageArrayRotationUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{TOTAL_ANGLE} = "totalAngle: ";
+if {[info object isa class ::ImageArrayRotationUtil]} {
+    oo::define ::ImageArrayRotationUtil superclass ::JObject
+} else {
+oo::class create ::ImageArrayRotationUtil {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
+oo::define ::ImageArrayRotationUtil {
+    method initDefaults_ImageArrayRotationUtil {} {
+        my variable logUtil commonStrings TOTAL_ANGLE
+        set logUtil {}
+        set commonStrings {}
+        set TOTAL_ANGLE {}
+    }
+    method initFields_ImageArrayRotationUtil {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset TOTAL_ANGLE "totalAngle: "
+        return
+    }
 
+    constructor {} {
+        my initDefaults_ImageArrayRotationUtil
+        next
+        my initFields_ImageArrayRotationUtil
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::media::image::ImageArrayRotationUtil::instance;
-}
-
-
-# throws IOException
-sub process {
-    my ($self, $imageProcessorInput, $input, $visitor) = @_;
-        my $totalAngle = undef;
-        if ($input eq $self->{commonStrings}->{UP}) {
-            $totalAngle = ("" . (-90));
-        } elsif ($input eq $self->{commonStrings}->{DOWN}) {
-            $totalAngle = ("" . (90));
+    method process {imageProcessorInput input visitor} {
+        my variable commonStrings
+        set totalAngle {}
+        if {[expr {$input eq [$commonStrings jget UP]}]} {
+            set totalAngle [jstr [expr {-90}]]
+        } elseif {[expr {$input eq [$commonStrings jget DOWN]}]} {
+            set totalAngle [jstr 90]
         } else {
-            $totalAngle = ("" . ($input));
+            set totalAngle [jstr $input]
         }
-        my $generatedBufferedImage = undef;
-        my $bufferedImageArray = $imageProcessorInput->getBufferedImageArray();
-        for (my $index = 0; $index < scalar(@{$bufferedImageArray}); $index++) {
-            $self->{logUtil}->putF($self->{TOTAL_ANGLE} . $totalAngle, $self, $self->{commonStrings}->{RUN});
-            $generatedBufferedImage = 'org::allbinary::media::image::ImageJ2SERotationUtil'->getInstance()->getRotatedImage($bufferedImageArray->[$index], int($totalAngle));
-            $visitor->visit($generatedBufferedImage, $input, $index);
+        set generatedBufferedImage {}
+        set bufferedImageArray [$imageProcessorInput getBufferedImageArray]
+        for {set index 0} {[expr {$index < [$bufferedImageArray length]}]} {jpostincr index 1} {
+            [my jget logUtil] putF [string cat [my jget TOTAL_ANGLE] [jstr $totalAngle]] [self] [$commonStrings jget RUN]
+            set generatedBufferedImage [[::ImageJ2SERotationUtil::getInstance] getRotatedImage [$bufferedImageArray get $index] [junbox $totalAngle intValue]]
+            $visitor visit $generatedBufferedImage $input $index
         }
+    }
+}
+jregisterclass {org.allbinary.media.image.ImageArrayRotationUtil} ::ImageArrayRotationUtil
+
+namespace eval ::ImageArrayRotationUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::ImageArrayRotationUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::ImageArrayRotationUtil::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use java::awt::image::BufferedImage ();
-# use java::io::IOException ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::media::image::ImageJ2SERotationUtil ();
-
-1;
 

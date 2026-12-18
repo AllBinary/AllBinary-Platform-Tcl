@@ -24,7 +24,8 @@ oo::class create ::SimultaneousCompoundIndexedAnimation {
 
 oo::define ::SimultaneousCompoundIndexedAnimation {
     method initDefaults_SimultaneousCompoundIndexedAnimation {} {
-        my jset animationInterfaceArray {}
+        my variable animationInterfaceArray
+        set animationInterfaceArray {}
     }
     method initFields_SimultaneousCompoundIndexedAnimation {} {
         
@@ -34,15 +35,15 @@ oo::define ::SimultaneousCompoundIndexedAnimation {
     constructor {animationInterfaceArray animationBehavior} {
         my initDefaults_SimultaneousCompoundIndexedAnimation
         next $animationBehavior
-        my initFields_SimultaneousCompoundIndexedAnimation
         my jset animationInterfaceArray $animationInterfaceArray
     }
     
 
     method setFrame {frameIndex} {
+        my variable animationInterfaceArray
         set indexedAnimation {}
-        for {set index [[my jget animationInterfaceArray] length]} {[expr {[jpreincr index -1] >= 0}]} {} {
-            set indexedAnimation [[my jget animationInterfaceArray] get $index]
+        for {set index [$animationInterfaceArray length]} {[expr {[jpreincr index -1] >= 0}]} {} {
+            set indexedAnimation [$animationInterfaceArray get $index]
             $indexedAnimation setFrame $frameIndex
         }
     }
@@ -61,9 +62,10 @@ oo::define ::SimultaneousCompoundIndexedAnimation {
     
 
     method previousFrame {} {
+        my variable animationInterfaceArray
         set indexedAnimation {}
-        for {set index [[my jget animationInterfaceArray] length]} {[expr {[jpreincr index -1] >= 0}]} {} {
-            set indexedAnimation [[my jget animationInterfaceArray] get $index]
+        for {set index [$animationInterfaceArray length]} {[expr {[jpreincr index -1] >= 0}]} {} {
+            set indexedAnimation [$animationInterfaceArray get $index]
             $indexedAnimation previousFrame
         }
     }
@@ -79,24 +81,27 @@ oo::define ::SimultaneousCompoundIndexedAnimation {
     
 
     method nextFrame {} {
-        for {set index [[my jget animationInterfaceArray] length]} {[expr {[jpreincr index -1] >= 0}]} {} {
-            [[my jget animationInterfaceArray] get $index] nextFrame
+        my variable animationInterfaceArray
+        for {set index [$animationInterfaceArray length]} {[expr {[jpreincr index -1] >= 0}]} {} {
+            [$animationInterfaceArray get $index] nextFrame
         }
     }
     
 
     method paintXY {graphics x y} {
-        set size [[my jget animationInterfaceArray] length]
+        my variable animationInterfaceArray
+        set size [$animationInterfaceArray length]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-            [[my jget animationInterfaceArray] get $index] paintXY $graphics $x $y
+            [$animationInterfaceArray get $index] paintXY $graphics $x $y
         }
     }
     
 
     method paintThreedXYZ {graphics x y z} {
-        set size [[my jget animationInterfaceArray] length]
+        my variable animationInterfaceArray
+        set size [$animationInterfaceArray length]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-            [[my jget animationInterfaceArray] get $index] paintThreedXYZ $graphics $x $y $z
+            [$animationInterfaceArray get $index] paintThreedXYZ $graphics $x $y $z
         }
     }
     

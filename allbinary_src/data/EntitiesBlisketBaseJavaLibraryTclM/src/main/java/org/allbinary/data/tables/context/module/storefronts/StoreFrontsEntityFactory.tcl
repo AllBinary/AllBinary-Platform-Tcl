@@ -11,53 +11,70 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tables.context.module.storefronts
 
-package org::allbinary::data::tables::context::module::storefronts::StoreFrontsEntityFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::data::tables::context::module::storefronts::StoreFrontsEntityFactory'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::StoreFrontsEntityFactory]} {
+    oo::define ::StoreFrontsEntityFactory superclass ::JObject
+} else {
+oo::class create ::StoreFrontsEntityFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::StoreFrontsEntityFactory {
+    method initDefaults_StoreFrontsEntityFactory {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_StoreFrontsEntityFactory {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_StoreFrontsEntityFactory
+        next
+        my initFields_StoreFrontsEntityFactory
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::data::tables::context::module::storefronts::StoreFrontsEntityFactory::instance;
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-sub getStoreFrontsEntityInstance {
-    my ($self) = @_;
+    method getStoreFrontsEntityInstance {} {
         try {
-            return 'org::allbinary::data::tables::context::module::storefronts::StoreFrontsEntity'->new();
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            if ($org::allbinary::data::tables::context::module::storefronts::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::context::module::storefronts::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{ENTITYFACTORYERROR})) {
-                $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{GET_INSTANCE}, $e);
+            return [::StoreFrontsEntity new]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set commonStrings [::CommonStrings::getInstance]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget ENTITYFACTORYERROR]]} {
+                [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget GET_INSTANCE] $e
             }
-            return undef;
+            return {}
         }
+    }
+}
+jregisterclass {org.allbinary.data.tables.context.module.storefronts.StoreFrontsEntityFactory} ::StoreFrontsEntityFactory
+
+namespace eval ::StoreFrontsEntityFactory {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::StoreFrontsEntityFactory new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::StoreFrontsEntityFactory::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-
-1;
 

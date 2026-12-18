@@ -24,16 +24,17 @@ oo::class create ::HealthHudWidget {
 
 oo::define ::HealthHudWidget {
     method initDefaults_HealthHudWidget {} {
-        my jset healthScale 0
-        my jset animationInterface {}
-        my jset healthInterface {}
-        my jset max 0
-        my jset xArray {}
-        my jset gameTickTimeDelayHelper {}
-        my jset timeDelayHelper {}
-        my jset slowBeatTimeDelayHelper {}
-        my jset mediumBeatTimeDelayHelper {}
-        my jset fastBeatTimeDelayHelper {}
+        my variable healthScale animationInterface healthInterface max xArray gameTickTimeDelayHelper timeDelayHelper slowBeatTimeDelayHelper mediumBeatTimeDelayHelper fastBeatTimeDelayHelper
+        set healthScale 0
+        set animationInterface {}
+        set healthInterface {}
+        set max 0
+        set xArray {}
+        set gameTickTimeDelayHelper {}
+        set timeDelayHelper {}
+        set slowBeatTimeDelayHelper {}
+        set mediumBeatTimeDelayHelper {}
+        set fastBeatTimeDelayHelper {}
     }
     method initFields_HealthHudWidget {} {
         
@@ -66,9 +67,10 @@ oo::define ::HealthHudWidget {
     
     method update {args} {
         if {[llength $args] == 0} {
-        if {[expr {[my jget xArray] ne {}}]} {
-            for {set index 0} {[expr {$index < [[my jget xArray] length]}]} {jpostincr index 1} {
-                [my jget xArray] set $index [jint [expr {[my getX] + [jint [expr {$index * 16}]]}]]
+        my variable xArray
+        if {[expr {$xArray ne {}}]} {
+            for {set index 0} {[expr {$index < [$xArray length]}]} {jpostincr index 1} {
+                $xArray set $index [jint [expr {[my getX] + [jint [expr {$index * 16}]]}]]
             }
         }
             return
@@ -84,13 +86,14 @@ oo::define ::HealthHudWidget {
     
 
     method onHealthChange {} {
-        my jset max [jdiv [[my jget healthInterface] getHealth] [my jget healthScale]]
+        my variable healthScale healthInterface max timeDelayHelper
+        my jset max [jdiv [$healthInterface getHealth] $healthScale]
         my jset timeDelayHelper [::NoTimeDelayHelper::staticGet_SINGLETON]
-        if {[expr {[expr {[my jget max] <= 1}] && [[my jget healthInterface] isAlive]}]} {
+        if {[expr {[expr {$max <= 1}] && [$healthInterface isAlive]}]} {
             my jset max 1
-            if {[expr {[jint [expr {[my jget healthScale] - [[my jget healthInterface] getHealth]}]] > [jdiv [jint [expr {[my jget healthScale] * 2}]] 3]}]} {
+            if {[expr {[jint [expr {$healthScale - [$healthInterface getHealth]}]] > [jdiv [jint [expr {$healthScale * 2}]] 3]}]} {
                 my jset timeDelayHelper [my jget slowBeatTimeDelayHelper]
-            } elseif {[expr {[jint [expr {[my jget healthScale] - [[my jget healthInterface] getHealth]}]] > [jdiv [my jget healthScale] 3]}]} {
+            } elseif {[expr {[jint [expr {$healthScale - [$healthInterface getHealth]}]] > [jdiv $healthScale 3]}]} {
                 my jset timeDelayHelper [my jget mediumBeatTimeDelayHelper]
             } else {
                 my jset timeDelayHelper [my jget fastBeatTimeDelayHelper]

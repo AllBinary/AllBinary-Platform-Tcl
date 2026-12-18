@@ -11,28 +11,36 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.generic.configuration
 
-# Java interface
-package org::allbinary::input::automation::module::generic::configuration::GenericModuleConfigurationInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getSelectedGenericProfile {
-    my ($self) = @_;
-    die "abstract method getSelectedGenericProfile";
+if {[info object isa class ::GenericModuleConfigurationInterface]} {
+    oo::define ::GenericModuleConfigurationInterface superclass ::JObject
+} else {
+oo::class create ::GenericModuleConfigurationInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::GenericModuleConfigurationInterface {
+    method initDefaults_GenericModuleConfigurationInterface {} {
+    }
+    method initFields_GenericModuleConfigurationInterface {} {
+        return
+    }
+    
 
-sub setSelectedGenericProfile {
-    my ($self, $selectedGenericProfile) = @_;
-    die "abstract method setSelectedGenericProfile";
+    method getSelectedGenericProfile {} {
+        ::error [jexception AbstractMethodError getSelectedGenericProfile]
+    }
+    
+
+    method setSelectedGenericProfile {selectedGenericProfile} {
+        ::error [jexception AbstractMethodError setSelectedGenericProfile]
+    }
+}
+jregisterclass {org.allbinary.input.automation.module.generic.configuration.GenericModuleConfigurationInterface} ::GenericModuleConfigurationInterface
+
+namespace eval ::GenericModuleConfigurationInterface {
 }
 
-use org::allbinary::input::automation::module::generic::configuration::profile::GenericProfile ();
-
-1;
 

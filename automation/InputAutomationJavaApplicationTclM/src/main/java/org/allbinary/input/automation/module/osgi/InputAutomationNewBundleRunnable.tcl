@@ -11,224 +11,262 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.osgi
 
-package org::allbinary::input::automation::module::osgi::InputAutomationNewBundleRunnable;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::thread::RunnableInterface';
-
-our $FILE = "file:";
-our $JAR_DIR_PROP = "org.knopflerfish.gosg.jars";
-our $INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH = "ia/auto";
-our $MODULES_START_LEVEL = 8;
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{inputAutomationBundleActivator} = undef;
-    $self->{running} = 0;
-    $self->{fileBasicArrayList} = undef;
+if {[info object isa class ::InputAutomationNewBundleRunnable]} {
+    oo::define ::InputAutomationNewBundleRunnable superclass ::JObject
+} else {
+oo::class create ::InputAutomationNewBundleRunnable {
+    superclass ::JObject
+}
 }
 
+oo::define ::InputAutomationNewBundleRunnable {
+    method initDefaults_InputAutomationNewBundleRunnable {} {
+        my variable logUtil commonStrings inputAutomationBundleActivator running fileBasicArrayList
+        set logUtil {}
+        set commonStrings {}
+        set inputAutomationBundleActivator {}
+        set running false
+        set fileBasicArrayList {}
+    }
+    method initFields_InputAutomationNewBundleRunnable {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        
+        
+        
+        return
+    }
+    
+    constructor {inputAutomationBundleActivator} {
+        my initDefaults_InputAutomationNewBundleRunnable
+        next
+        my initFields_InputAutomationNewBundleRunnable
+        my jset inputAutomationBundleActivator $inputAutomationBundleActivator
+        my jset fileBasicArrayList [::BasicArrayListD new]
+    }
+    
 
-sub new {
-    my ($class, $inputAutomationBundleActivator) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{inputAutomationBundleActivator} = $inputAutomationBundleActivator;
-        $self->{fileBasicArrayList} = 'org::allbinary::util::BasicArrayListD'->new();
-    return $self;
-}
+    method setThread {thread} {
+    }
+    
 
+    method isRunning {} {
+        return [my jget running]
+    }
+    
 
-# throws Exception
-sub setThread {
-    my ($self, $thread) = @_;
-}
+    method setRunning {running} {
+        my jset running $running
+    }
+    
 
-
-sub isRunning {
-    my ($self) = @_;
-        return $self->{running};
-}
-
-
-sub setRunning {
-    my ($self, $running) = @_;
-        $self->{running} = $running;
-}
-
-
-# throws Exception
-sub updateModules {
-    my ($self) = @_;
-        $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "updateModules");
-        my $list = $self->findNewModules();
-        my $size = $list->size();
-        my $bundle = undef;
-        for (my $index = 0; $index < $size; $index++) {
-            $bundle = $self->install($list->get($index));
-            if (defined($bundle)) {
-                $bundle->start($org::allbinary::input::automation::module::osgi::InputAutomationNewBundleRunnable::MODULES_START_LEVEL);
+    method updateModules {} {
+        [my jget logUtil] putF [[my jget commonStrings] jget START] [self] "updateModules"
+        set list [my findNewModules]
+        set size [$list size]
+        set bundle {}
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set bundle [my install [$list get $index]]
+            if {[expr {$bundle ne {}}]} {
+                $bundle start [::InputAutomationNewBundleRunnable::staticGet_MODULES_START_LEVEL]
             }
         }
-}
+    }
+    
 
-
-# throws Exception
-sub getAllJarSymbolicNameHashMap {
-    my ($self) = @_;
-        $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "getAllJarSymbolicNameHashMap");
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        my $jarFileBasicArrayList = $self->getJarModuleFileBasicArrayList();
-        $self->{logUtil}->putF("Jar Module Files: " . $jarFileBasicArrayList, $self, "getAllJarSymbolicNameHashMap");
-        my $size = $jarFileBasicArrayList->size();
-        my $file = undef;
-        for (my $index = 0; $index < $size; $index++) {
-            $file = $jarFileBasicArrayList->get($index);
-            if (!$file->isDirectory()) {
-                my $fileInputStream = 'java::io::FileInputStream'->new($file);
-                my $jarInputStream = 'java::util::jar::JarInputStream'->new($fileInputStream);
-                my $manifest = $jarInputStream->getManifest();
-                if (!defined($manifest)) {
+    method getAllJarSymbolicNameHashMap {} {
+        my variable logUtil
+        $logUtil putF [[my jget commonStrings] jget START] [self] "getAllJarSymbolicNameHashMap"
+        set hashMap [[::StdUtil::getInstance] createHashMap]
+        set jarFileBasicArrayList [my getJarModuleFileBasicArrayList]
+        $logUtil putF [string cat "Jar Module Files: " [jstr $jarFileBasicArrayList]] [self] "getAllJarSymbolicNameHashMap"
+        set size [$jarFileBasicArrayList size]
+        set file {}
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set file [$jarFileBasicArrayList get $index]
+            if {[expr {![$file isDirectory]}]} {
+                set fileInputStream [::FileInputStream new $file]
+                set jarInputStream [::JarInputStream new $fileInputStream]
+                set manifest [$jarInputStream getManifest]
+                if {[expr {$manifest eq {}}]} {
                 } else {
-                    my $symbolicName = $manifest->getMainAttributes()->getValue($org::osgi::framework::Constants::BUNDLE_SYMBOLICNAME);
-                    if (defined($symbolicName)) {
-                        $hashMap->put($symbolicName, 'java::net::URL'->new($org::allbinary::input::automation::module::osgi::InputAutomationNewBundleRunnable::FILE + $file->getAbsolutePath()));
+                    set symbolicName [[$manifest getMainAttributes] getValue [::Constants::staticGet_BUNDLE_SYMBOLICNAME]]
+                    if {[expr {$symbolicName ne {}}]} {
+                        $hashMap put $symbolicName [::URL new [string cat [::InputAutomationNewBundleRunnable::staticGet_FILE] [$file getAbsolutePath]]]
                     }
                 }
             }
         }
-        return $hashMap;
-}
+        return $hashMap
+    }
+    
 
-
-sub getJarModuleFileBasicArrayList {
-    my ($self) = @_;
-        $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "getJarModuleFileBasicArrayList");
-        my $baseJarPath = 'java::lang::System'->getProperty($JAR_DIR_PROP);
-        if ((index($baseJarPath, $org::allbinary::input::automation::module::osgi::InputAutomationNewBundleRunnable::FILE) == 0)) {
-            $baseJarPath = substr($baseJarPath, $org::allbinary::input::automation::module::osgi::InputAutomationNewBundleRunnable::FILE->length());
+    method getJarModuleFileBasicArrayList {} {
+        my variable logUtil
+        $logUtil putF [[my jget commonStrings] jget START] [self] "getJarModuleFileBasicArrayList"
+        set baseJarPath [::System::getProperty [::InputAutomationNewBundleRunnable::staticGet_JAR_DIR_PROP]]
+        if {[jstartswith $baseJarPath [::InputAutomationNewBundleRunnable::staticGet_FILE]]} {
+            set baseJarPath [jsubstring $baseJarPath [[::InputAutomationNewBundleRunnable::staticGet_FILE] length]]
         }
-        my $jarFileFilter = 'org::allbinary::logic::io::file::filter::BasicFileFilterUtil'->getInstance(".jar");
-        my $path = $baseJarPath . $org::allbinary::input::automation::module::osgi::InputAutomationNewBundleRunnable::INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH;
-        $self->{logUtil}->putF("Path: " . $path, $self, "getJarModuleFileBasicArrayList");
-        my $file = 'java::io::File'->new($path);
-        $self->{logUtil}->putF("File: " . $file->getAbsolutePath() . " isDirectory: " . $file->isDirectory(), $self, "getJarModuleFileBasicArrayList");
-        return 'org::allbinary::logic::io::file::directory::SubDirectory'->getInstance()->search($jarFileFilter, 'org::allbinary::logic::io::file::FileWrapperUtil'->wrapFile($file));
-}
+        set jarFileFilter [::BasicFileFilterUtil::getInstance ".jar"]
+        set path [string cat $baseJarPath [::InputAutomationNewBundleRunnable::staticGet_INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH]]
+        $logUtil putF [string cat "Path: " $path] [self] "getJarModuleFileBasicArrayList"
+        set file [::File new $path]
+        $logUtil putF [string cat [string cat [string cat "File: " [$file getAbsolutePath]] " isDirectory: "] [jstr [$file isDirectory]]] [self] "getJarModuleFileBasicArrayList"
+        return [[::SubDirectory::getInstance] search $jarFileFilter [::FileWrapperUtil::wrapFile $file]]
+    }
+    
 
-
-# throws Exception
-sub getInstalledJarSymbolicNameBasicArrayList {
-    my ($self) = @_;
-        $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "getInstalledJarSymbolicNameBasicArrayList");
-        my $vector = 'org::allbinary::util::BasicArrayListD'->new();
-        my $bundleContext = 'bundle::input::automation::InputAutomationBundleActivator'->getBundleContext();
-        my $bundleArray = $bundleContext->getBundles();
-        if (defined($bundleArray)) {
-            $self->{logUtil}->putF("bundleArray: " . scalar(@{$bundleArray}), $self, "getInputAutomationModuleServices");
-            for (my $index = 0; $index < scalar(@{$bundleArray}); $index++) {
-                my $bundle = $bundleArray->[$index];
-                $vector->add($bundle->getSymbolicName());
+    method getInstalledJarSymbolicNameBasicArrayList {} {
+        my variable logUtil
+        $logUtil putF [[my jget commonStrings] jget START] [self] "getInstalledJarSymbolicNameBasicArrayList"
+        set vector [::BasicArrayListD new]
+        set bundleContext [::InputAutomationBundleActivator::getBundleContext]
+        set bundleArray [$bundleContext getBundles]
+        if {[expr {$bundleArray ne {}}]} {
+            $logUtil putF [string cat "bundleArray: " [jstr [$bundleArray length]]] [self] "getInputAutomationModuleServices"
+            for {set index 0} {[expr {$index < [$bundleArray length]}]} {jpostincr index 1} {
+                set bundle [$bundleArray get $index]
+                $vector add [$bundle getSymbolicName]
             }
         }
-        return $vector;
-}
+        return $vector
+    }
+    
 
-
-# throws Exception
-sub isInstalled {
-    my ($self, $symbolicName) = @_;
-        $self->{logUtil}->putF('org::allbinary::string::CommonLabels'->getInstance()->{START} . $symbolicName, $self, "isInstalled");
-        my $list = $self->getInstalledJarSymbolicNameBasicArrayList();
-        my $size = $list->size();
-        my $nextSymbolicName = undef;
-        for (my $index = 0; $index < $size; $index++) {
-            $nextSymbolicName = $list->get($index);
-            if (($nextSymbolicName cmp $symbolicName) == 0) {
-                return 1;
+    method isInstalled {symbolicName} {
+        [my jget logUtil] putF [string cat [[::CommonLabels::getInstance] jget START] $symbolicName] [self] "isInstalled"
+        set list [my getInstalledJarSymbolicNameBasicArrayList]
+        set size [$list size]
+        set nextSymbolicName {}
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set nextSymbolicName [$list get $index]
+            if {[expr {[jcompareto $nextSymbolicName $symbolicName] == 0}]} {
+                return true
             }
         }
-        return 0;
-}
+        return false
+    }
+    
 
-
-# throws Exception
-sub findNewModules {
-    my ($self) = @_;
-        $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "findNewModules");
-        my $vector = 'org::allbinary::util::BasicArrayListD'->new();
-        my $hashMap = $self->getAllJarSymbolicNameHashMap();
-        $self->{logUtil}->putF("All: " . $hashMap, $self, "findNewModules");
-        my $set = $hashMap->keySet();
-        my $symbolicNameArray = $set->toArray();
-        my $size = scalar(@{$symbolicNameArray});
-        for (my $index = 0; $index < $size; $index++) {
-            my $symbolicName = $symbolicNameArray->[$index];
-            if (!$self->isInstalled($symbolicName)) {
-                $vector->add($hashMap->get($symbolicName));
+    method findNewModules {} {
+        my variable logUtil
+        $logUtil putF [[my jget commonStrings] jget START] [self] "findNewModules"
+        set vector [::BasicArrayListD new]
+        set hashMap [my getAllJarSymbolicNameHashMap]
+        $logUtil putF [string cat "All: " [jstr $hashMap]] [self] "findNewModules"
+        set set [$hashMap keySet]
+        set symbolicNameArray [$set toArray]
+        set size [$symbolicNameArray length]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set symbolicName [$symbolicNameArray get $index]
+            if {[expr {![my isInstalled $symbolicName]}]} {
+                $vector add [$hashMap get $symbolicName]
             }
         }
-        return $vector;
-}
+        return $vector
+    }
+    
 
+    method install {url} {
+        [my jget logUtil] putF [string cat [[::CommonLabels::getInstance] jget START] [jstr $url]] [self] "install"
+        set bundleContext [::InputAutomationBundleActivator::getBundleContext]
+        return [$bundleContext installBundle [jstr $url]]
+    }
+    
 
-# throws Exception
-sub install {
-    my ($self, $url) = @_;
-        $self->{logUtil}->putF('org::allbinary::string::CommonLabels'->getInstance()->{START} + $url, $self, "install");
-        my $bundleContext = 'bundle::input::automation::InputAutomationBundleActivator'->getBundleContext();
-        return $bundleContext->installBundle($url->toString());
-}
-
-
-sub run {
-    my ($self) = @_;
+    method run {} {
+        my variable logUtil commonStrings
         try {
-            $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{RUN});
-            $self->setRunning(1);
-            my $timeHelper = 'org::allbinary::time::TimeDelayHelper'->new(1000);
-            while ($self->isRunning()) {
-                $timeHelper->setStartTimeTNT();
-                $self->{logUtil}->putF('org::allbinary::string::CommonLabels'->getInstance()->{ELAPSED} + $timeHelper->getElapsedTNT(), $self, $self->{commonStrings}->{RUN});
-                $self->updateModules();
-                last;
+            $logUtil putF [$commonStrings jget START] [self] [$commonStrings jget RUN]
+            my setRunning true
+            set timeHelper [::TimeDelayHelper new 1000]
+            while {[my isRunning]} {
+                $timeHelper setStartTimeTNT
+                $logUtil putF [string cat [[::CommonLabels::getInstance] jget ELAPSED] [jstr [$timeHelper getElapsedTNT]]] [self] [$commonStrings jget RUN]
+                my updateModules
+                break
             }
-            $self->{logUtil}->putF($self->{commonStrings}->{END}, $self, $self->{commonStrings}->{RUN});
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{RUN}, $e);
+            $logUtil putF [$commonStrings jget END] [self] [$commonStrings jget RUN]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget RUN] $e
         }
+    }
+}
+jregisterclass {org.allbinary.input.automation.module.osgi.InputAutomationNewBundleRunnable} ::InputAutomationNewBundleRunnable {::RunnableInterface}
+
+namespace eval ::InputAutomationNewBundleRunnable {
+    variable FILEValue {}
+    variable FILESet 0
+    proc staticGet_FILE {} {
+        variable FILEValue
+        variable FILESet
+        if {!$FILESet} {
+            set FILESet 1
+            set FILEValue "file:"
+        }
+        return $FILEValue
+    }
+    proc staticSet_FILE {value} {
+        variable FILEValue
+        variable FILESet
+        set FILESet 1
+        set FILEValue $value
+    }
+    variable JAR_DIR_PROPValue {}
+    variable JAR_DIR_PROPSet 0
+    proc staticGet_JAR_DIR_PROP {} {
+        variable JAR_DIR_PROPValue
+        variable JAR_DIR_PROPSet
+        if {!$JAR_DIR_PROPSet} {
+            set JAR_DIR_PROPSet 1
+            set JAR_DIR_PROPValue "org.knopflerfish.gosg.jars"
+        }
+        return $JAR_DIR_PROPValue
+    }
+    proc staticSet_JAR_DIR_PROP {value} {
+        variable JAR_DIR_PROPValue
+        variable JAR_DIR_PROPSet
+        set JAR_DIR_PROPSet 1
+        set JAR_DIR_PROPValue $value
+    }
+    variable INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATHValue {}
+    variable INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATHSet 0
+    proc staticGet_INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH {} {
+        variable INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATHValue
+        variable INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATHSet
+        if {!$INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATHSet} {
+            set INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATHSet 1
+            set INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATHValue "ia/auto"
+        }
+        return $INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATHValue
+    }
+    proc staticSet_INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH {value} {
+        variable INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATHValue
+        variable INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATHSet
+        set INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATHSet 1
+        set INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATHValue $value
+    }
+    variable MODULES_START_LEVELValue {}
+    variable MODULES_START_LEVELSet 0
+    proc staticGet_MODULES_START_LEVEL {} {
+        variable MODULES_START_LEVELValue
+        variable MODULES_START_LEVELSet
+        if {!$MODULES_START_LEVELSet} {
+            set MODULES_START_LEVELSet 1
+            set MODULES_START_LEVELValue 8
+        }
+        return $MODULES_START_LEVELValue
+    }
+    proc staticSet_MODULES_START_LEVEL {value} {
+        variable MODULES_START_LEVELValue
+        variable MODULES_START_LEVELSet
+        set MODULES_START_LEVELSet 1
+        set MODULES_START_LEVELValue $value
+    }
 }
 
-use java::lang::Object ();
-use java::io::File ();
-# use java::io::FileFilter ();
-# use java::io::FileInputStream ();
-# use java::net::URL ();
-use java::util::HashMap ();
-# use java::util::Set ();
-# use java::util::jar::JarInputStream ();
-# use java::util::jar::Manifest ();
-use org::osgi::framework::Bundle ();
-use org::osgi::framework::BundleContext ();
-use org::osgi::framework::Constants ();
-use bundle::input::automation::InputAutomationBundleActivator ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::file::FileWrapperUtil ();
-use org::allbinary::logic::io::file::directory::SubDirectory ();
-use org::allbinary::logic::io::file::filter::BasicFileFilterUtil ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::thread::RunnableInterface ();
-use org::allbinary::time::TimeDelayHelper ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use java::lang::System ();
-
-1;
 

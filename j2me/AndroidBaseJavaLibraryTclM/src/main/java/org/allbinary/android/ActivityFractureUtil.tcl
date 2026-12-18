@@ -11,34 +11,38 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.android
 
-package org::allbinary::android::ActivityFractureUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::ActivityFractureUtil]} {
+    oo::define ::ActivityFractureUtil superclass ::JObject
+} else {
+oo::class create ::ActivityFractureUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::ActivityFractureUtil {
+    method initDefaults_ActivityFractureUtil {} {
+    }
+    method initFields_ActivityFractureUtil {} {
+        return
+    }
 
-# throws Exception
-sub process {
-    my ($self, $activity) = @_;
+    constructor {} {
+        next
+    }
+    
+
+    method process {activity} {
+    }
+    
+
+    method setFullScreen {activity} {
+    }
+}
+jregisterclass {org.allbinary.android.ActivityFractureUtil} ::ActivityFractureUtil
+
+namespace eval ::ActivityFractureUtil {
 }
 
-
-sub setFullScreen {
-    my ($self, $activity) = @_;
-}
-
-use java::lang::Object ();
-# use android::app::Activity ();
-
-1;
 

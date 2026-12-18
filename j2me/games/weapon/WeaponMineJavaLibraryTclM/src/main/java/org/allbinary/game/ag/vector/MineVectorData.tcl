@@ -29,9 +29,7 @@ oo::define ::MineVectorData {
     }
     
     constructor {} {
-        my initDefaults_MineVectorData
         next
-        my initFields_MineVectorData
     }
 }
 jregisterclass {org.allbinary.game.ag.vector.MineVectorData} ::MineVectorData

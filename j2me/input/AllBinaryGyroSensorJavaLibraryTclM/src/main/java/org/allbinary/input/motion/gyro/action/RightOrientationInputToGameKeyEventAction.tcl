@@ -31,9 +31,7 @@ oo::define ::RightOrientationInputToGameKeyEventAction {
     
     
     constructor {} {
-        my initDefaults_RightOrientationInputToGameKeyEventAction
         next "Right Action" [[::OrientationMotionGestureFactory::getInstance] jget RIGHT] [[[::PlatformInputMappingFactory::getInstance] getPersistentInputMappingInstance] getInputMapping]
-        my initFields_RightOrientationInputToGameKeyEventAction
     }
 }
 jregisterclass {org.allbinary.input.motion.gyro.action.RightOrientationInputToGameKeyEventAction} ::RightOrientationInputToGameKeyEventAction

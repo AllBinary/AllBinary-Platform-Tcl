@@ -11,74 +11,71 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.inventory.basket
 
-# Java interface
-package org::allbinary::business::user::commerce::inventory::basket::BasketInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub addItem {
-    my ($self, $id, $num) = @_;
-    die "abstract method addItem";
+if {[info object isa class ::BasketInterface]} {
+    oo::define ::BasketInterface superclass ::JObject
+} else {
+oo::class create ::BasketInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::BasketInterface {
+    method initDefaults_BasketInterface {} {
+    }
+    method initFields_BasketInterface {} {
+        return
+    }
+    
 
-sub removeItem {
-    my ($self, $id) = @_;
-    die "abstract method removeItem";
+    method addItem {id num} {
+        ::error [jexception AbstractMethodError addItem]
+    }
+    
+
+    method removeItem {id} {
+        ::error [jexception AbstractMethodError removeItem]
+    }
+    
+
+    method adjustItem {id num} {
+        ::error [jexception AbstractMethodError adjustItem]
+    }
+    
+
+    method getTotalWeight {} {
+        ::error [jexception AbstractMethodError getTotalWeight]
+    }
+    
+
+    method getNumberOfItems {} {
+        ::error [jexception AbstractMethodError getNumberOfItems]
+    }
+    
+
+    method getIds {} {
+        ::error [jexception AbstractMethodError getIds]
+    }
+    
+
+    method getItems {} {
+        ::error [jexception AbstractMethodError getItems]
+    }
+    
+
+    method getNumberOf {product} {
+        ::error [jexception AbstractMethodError getNumberOf]
+    }
+    
+
+    method getSubTotal {} {
+        ::error [jexception AbstractMethodError getSubTotal]
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.inventory.basket.BasketInterface} ::BasketInterface
+
+namespace eval ::BasketInterface {
 }
 
-
-sub adjustItem {
-    my ($self, $id, $num) = @_;
-    die "abstract method adjustItem";
-}
-
-
-sub getTotalWeight {
-    my ($self) = @_;
-    die "abstract method getTotalWeight";
-}
-
-
-sub getNumberOfItems {
-    my ($self) = @_;
-    die "abstract method getNumberOfItems";
-}
-
-
-sub getIds {
-    my ($self) = @_;
-    die "abstract method getIds";
-}
-
-
-sub getItems {
-    my ($self) = @_;
-    die "abstract method getItems";
-}
-
-
-sub getNumberOf {
-    my ($self, $product) = @_;
-    die "abstract method getNumberOf";
-}
-
-
-# throws MoneyException
-sub getSubTotal {
-    my ($self) = @_;
-    die "abstract method getSubTotal";
-}
-
-use java::util::HashMap ();
-# use java::util::Set ();
-use org::allbinary::business::user::commerce::money::Money ();
-use org::allbinary::business::user::commerce::money::MoneyException ();
-
-1;
 

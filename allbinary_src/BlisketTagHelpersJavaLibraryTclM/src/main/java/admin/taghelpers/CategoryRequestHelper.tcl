@@ -11,258 +11,274 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.taghelpers
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ModifyTable}
 
-package admin::taghelpers::CategoryRequestHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'admin::taghelpers::ModifyTable';
-
-tie our $categoryRequest, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::string::StringMaker'->new()->append("<")->append('org::allbinary::business::category::CategoryData'->getInstance()->{REQUEST})->append(">")->toString() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{pageContext} = undef;
-    $self->{hashMap} = undef;
-    $self->{request} = undef;
-    $self->{categoryLoaderInterface} = undef;
-    $self->{categoryInterface} = undef;
-    $self->{childCategoryInterface} = undef;
-    $self->{transformInfoInterface} = undef;
+if {[info object isa class ::CategoryRequestHelper]} {
+    oo::define ::CategoryRequestHelper superclass ::ModifyTable
+} else {
+oo::class create ::CategoryRequestHelper {
+    superclass ::ModifyTable
+}
 }
 
-
-sub new {
-    my ($class, $hashMap, $pageContext) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
+oo::define ::CategoryRequestHelper {
+    method initDefaults_CategoryRequestHelper {} {
+        my variable logUtil pageContext hashMap request categoryLoaderInterface categoryInterface childCategoryInterface transformInfoInterface
+        set logUtil {}
+        set pageContext {}
+        set hashMap {}
+        set request {}
+        set categoryLoaderInterface {}
+        set categoryInterface {}
+        set childCategoryInterface {}
+        set transformInfoInterface {}
+    }
+    method initFields_CategoryRequestHelper {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {hashMap pageContext} {
+        my initDefaults_CategoryRequestHelper
+        next
+        my initFields_CategoryRequestHelper
         try {
-            $self->{request} = $pageContext->getRequest();
-            $self->{pageContext} = $pageContext;
-            $self->{hashMap} = $hashMap;
-            $self->getXmlData();
-        } catch ($e) {
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "CategoryRequestHelper()", $e);
+            my jset request [$pageContext getRequest]
+            my jset pageContext $pageContext
+            my jset hashMap $hashMap
+            my getXmlData
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "CategoryRequestHelper()" $e
             }
         }
-    return $self;
-}
+    }
+    
 
-
-sub getXmlData {
-    my ($self) = @_;
+    method getXmlData {} {
+        my variable logUtil categoryInterface childCategoryInterface transformInfoInterface
         try {
-            my $map = $self->{request}->getParameterMap();
-            my $categoryData = 'org::allbinary::business::category::CategoryData'->getInstance();
-            my $keys = $map->keySet();
-            my $keyArray = $keys->toArray();
-            my $size = scalar(@{$keyArray});
-            if ($size > 0) {
-                my $xmlRequest = $keyArray->[0];
-                my $index = 1;
-                while ($index < $size && !(index($xmlRequest, $admin::taghelpers::CategoryRequestHelper::categoryRequest) == 0)) {
-                    $xmlRequest = $keyArray->[$index];
-                    if ((index($xmlRequest, $admin::taghelpers::CategoryRequestHelper::categoryRequest) == 0)) {
-                        last;
+            set map [[my jget request] getParameterMap]
+            set categoryData [::CategoryData::getInstance]
+            set keys [$map keySet]
+            set keyArray [$keys toArray]
+            set size [$keyArray length]
+            if {[expr {$size > 0}]} {
+                set xmlRequest [$keyArray get 0]
+                set index 1
+                while {[expr {[expr {$index < $size}] && [expr {![jstartswith $xmlRequest [::CategoryRequestHelper::staticGet_categoryRequest]]}]}]} {
+                    set xmlRequest [$keyArray get $index]
+                    if {[jstartswith $xmlRequest [::CategoryRequestHelper::staticGet_categoryRequest]]} {
+                        break
                     }
                 }
-                if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPER})) {
-                    $self->{logUtil}->putF($xmlRequest, $self, "getXmlData()");
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPER]]} {
+                    $logUtil putF $xmlRequest [self] "getXmlData()"
                 }
-                my $document = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create($xmlRequest);
-                my $requestNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($categoryData->{REQUEST}, $document->getChildNodes());
-                if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPER})) {
-                    $self->{logUtil}->putF('org::allbinary::data::tree::dom::document::XmlDocumentHelper'->toString($document), $self, "getXmlData()");
+                set document [::DomDocumentHelper::create $xmlRequest]
+                set requestNode [::DomSearchHelper::getNode [$categoryData jget REQUEST] [$document getChildNodes]]
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPER]]} {
+                    $logUtil putF [::XmlDocumentHelper::toString1 $document] [self] "getXmlData()"
                 }
-                $self->setCategoryLoader($requestNode);
-                my $parentCategoryNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($categoryData->{PARENT}, $requestNode->getChildNodes());
-                my $categoryNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($categoryData->{NAME}, $parentCategoryNode->getChildNodes());
-                $self->{categoryInterface} = 'org::allbinary::business::category::store::StoreCategoryFactory'->new($self->{transformInfoInterface})->getRootInstanceFromNode($categoryNode);
-                $self->{categoryInterface} = $self->{categoryLoaderInterface}->get($self->{categoryInterface});
-                if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPER})) {
-                    $self->{categoryInterface}->log();
-                    $self->{logUtil}->putF("Loaded Parent Category", $self, "getXmlData()");
+                my setCategoryLoader $requestNode
+                set parentCategoryNode [::DomSearchHelper::getNode [$categoryData jget PARENT] [$requestNode getChildNodes]]
+                set categoryNode [::DomSearchHelper::getNode [$categoryData jget NAME] [$parentCategoryNode getChildNodes]]
+                my jset categoryInterface [[::StoreCategoryFactory new $transformInfoInterface] getRootInstanceFromNode $categoryNode]
+                my jset categoryInterface [[my jget categoryLoaderInterface] get $categoryInterface]
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPER]]} {
+                    $categoryInterface log
+                    $logUtil putF "Loaded Parent Category" [self] "getXmlData()"
                 }
-                my $childCategoryNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNodeNoThrow($categoryData->{NAME}, $requestNode->getChildNodes());
-                if (defined($childCategoryNode)) {
-                    if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPER})) {
-                        $self->{logUtil}->putF("Loading Child Category", $self, "getXmlData()");
+                set childCategoryNode [::DomSearchHelper::getNodeNoThrow [$categoryData jget NAME] [$requestNode getChildNodes]]
+                if {[expr {$childCategoryNode ne {}}]} {
+                    if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPER]]} {
+                        $logUtil putF "Loading Child Category" [self] "getXmlData()"
                     }
-                    $self->{childCategoryInterface} = 'org::allbinary::business::category::store::StoreCategoryFactory'->new($self->{transformInfoInterface})->getInstance($childCategoryNode);
-                    if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPER})) {
-                        $self->{childCategoryInterface}->log();
-                        $self->{logUtil}->putF("Loaded Child Category", $self, "getXmlData()");
+                    my jset childCategoryInterface [[::StoreCategoryFactory new $transformInfoInterface] getInstance $childCategoryNode]
+                    if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPER]]} {
+                        $childCategoryInterface log
+                        $logUtil putF "Loaded Child Category" [self] "getXmlData()"
                     }
                 } else {
-                    $self->{childCategoryInterface} = $self->{categoryInterface};
+                    my jset childCategoryInterface $categoryInterface
                 }
             }
-        } catch ($e) {
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "getXmlData()", $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "getXmlData()" $e
             }
         }
-}
+    }
+    
 
-
-# throws Exception
-sub setCategoryLoader {
-    my ($self, $requestNode) = @_;
-        my $storeNameNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}, $requestNode->getChildNodes());
-        if (defined($storeNameNode)) {
-            my $storeName = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($storeNameNode);
-            if (defined($storeName)) {
-                my $storeFrontInterface = 'org::allbinary::business::context::modules::storefront::StoreFrontFactory'->getInstance($storeName);
-                $self->{transformInfoInterface} = 'org::allbinary::logic::visual::transform::info::TransformInfoBasic'->new($storeFrontInterface, $self->{hashMap}, $self->{pageContext});
-                if (!defined($self->{transformInfoInterface})) {
-                    die ("TransformInfo null");
+    method setCategoryLoader {requestNode} {
+        my variable transformInfoInterface
+        set storeNameNode [::DomSearchHelper::getNode [[::StoreFrontData::getInstance] jget NAME] [$requestNode getChildNodes]]
+        if {[expr {$storeNameNode ne {}}]} {
+            set storeName [::DomNodeHelper::getTextNodeValue $storeNameNode]
+            if {[expr {$storeName ne {}}]} {
+                set storeFrontInterface [::StoreFrontFactory::getInstance $storeName]
+                my jset transformInfoInterface [::TransformInfoBasic new $storeFrontInterface [my jget hashMap] [my jget pageContext]]
+                if {[expr {$transformInfoInterface eq {}}]} {
+                    ::error [jexception Exception "TransformInfo null"]
                 }
-                my $storeCategoryFactory = 'org::allbinary::business::category::store::StoreCategoryFactory'->new($self->{transformInfoInterface});
-                $self->{categoryLoaderInterface} = 'org::allbinary::data::tree::category::CategoryLoaderFactory'->getInstance($storeCategoryFactory);
+                set storeCategoryFactory [::StoreCategoryFactory new $transformInfoInterface]
+                my jset categoryLoaderInterface [::CategoryLoaderFactory::getInstance $storeCategoryFactory]
             } else {
-                die ("Store Name Error: " . $storeName);
+                ::error [jexception Exception [string cat "Store Name Error: " $storeName]]
             }
         }
-}
-
-
-sub insert {
-    my ($self) = @_;
+    }
+    
+    method insert {args} {
+        if {[llength $args] == 0} {
+        my variable logUtil
         try {
-            my $success = "Successfully Added the following to the Category table";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF("inserting", $self, "insert()");
+            set success "Successfully Added the following to the Category table"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF "inserting" [self] "insert()"
             }
-            $self->{categoryLoaderInterface}->insert($self->{categoryInterface}, $self->{childCategoryInterface});
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "insert()");
+            [my jget categoryLoaderInterface] insert [my jget categoryInterface] [my jget childCategoryInterface]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "insert()"
             }
-            return $success;
-        } catch ($e) {
-            my $error = "Failed to add item to Category";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "insert()", $e);
+            return $success
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to add item to Category"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "insert()" $e
             }
-            return $error;
+            return $error
         }
-}
-
-
-sub delete {
-    my ($self) = @_;
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    method delete {args} {
+        if {[llength $args] == 0} {
+        my variable logUtil childCategoryInterface
         try {
-            my $success = "Successfully Removed " . 'org::allbinary::business::category::CategoryData'->getInstance()->{NAME} . "=" . $self->{childCategoryInterface}->getPath();
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF("Deleting", $self, "delete()");
+            set success [string cat [string cat [string cat "Successfully Removed " [[::CategoryData::getInstance] jget NAME]] "="] [jstr [$childCategoryInterface getPath]]]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF "Deleting" [self] "delete()"
             }
-            $self->{categoryLoaderInterface}->delete($self->{categoryInterface}, $self->{childCategoryInterface});
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "delete()");
+            [my jget categoryLoaderInterface] delete [my jget categoryInterface] $childCategoryInterface
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "delete()"
             }
-            return $success;
-        } catch ($e) {
+            return $success
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             try {
-                my $error = "Failed to remove category: " . $self->{childCategoryInterface}->getPath();
-                if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                    $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "delete()", $e);
+                set error [string cat "Failed to remove category: " [jstr [$childCategoryInterface getPath]]]
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                    $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "delete()" $e
                 }
-                return $error;
-            } catch ($e2) {
-                my $error = "Failed to remove category and show the path of the failed category";
-                if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                    $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "delete()", $e2);
+                return $error
+            } on error {e2 jcatchOptions} {
+            set e2 [jcaughtThrowable $e2 $jcatchOptions]
+                set error "Failed to remove category and show the path of the failed category"
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                    $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "delete()" $e2
                 }
-                return $error;
+                return $error
             }
         }
-}
+            return
+        }
+        return [next {*}$args]
+    }
+    
 
-
-sub viewCategory {
-    my ($self) = @_;
+    method viewCategory {} {
+        my variable logUtil
         try {
-            my $document = 'org::allbinary::business::category::CategoryComponent'->new($self->{childCategoryInterface})->toXmlDoc();
-            my $xmlString = 'org::allbinary::data::tree::dom::document::XmlDocumentHelper'->toString($document);
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($xmlString, $self, "viewCategory()");
+            set document [[::CategoryComponent new [my jget childCategoryInterface]] toXmlDoc]
+            set xmlString [::XmlDocumentHelper::toString1 $document]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $xmlString [self] "viewCategory()"
             }
-            return $xmlString;
-        } catch ($e) {
-            my $error = "Failed to get Category";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "viewCategory()", $e);
+            return $xmlString
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to get Category"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "viewCategory()" $e
             }
-            return $error;
+            return $error
         }
-}
+    }
+    
 
-
-sub viewCategories {
-    my ($self) = @_;
+    method viewCategories {} {
+        my variable logUtil
         try {
-            my $success = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "viewCategories()");
+            set success [[::StringUtil::getInstance] jget EMPTY_STRING]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "viewCategories()"
             }
-            return $success;
-        } catch ($e) {
-            my $error = "Failed to view Categories table";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "viewCategories()", $e);
+            return $success
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to view Categories table"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "viewCategories()" $e
             }
-            return $error;
+            return $error
         }
-}
+    }
+    
 
-
-sub update {
-    my ($self) = @_;
+    method update {} {
+        my variable logUtil
         try {
-            my $success = "New Item Successfully added";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "update()");
+            set success "New Item Successfully added"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "update()"
             }
-            return $success;
-        } catch ($e) {
-            my $error = "Failed to add Item";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "update()", $e);
+            return $success
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to add Item"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "update()" $e
             }
-            return $error;
+            return $error
         }
+    }
+}
+jregisterclass {admin.taghelpers.CategoryRequestHelper} ::CategoryRequestHelper
+
+namespace eval ::CategoryRequestHelper {
+    variable categoryRequestValue {}
+    variable categoryRequestSet 0
+    proc staticGet_categoryRequest {} {
+        variable categoryRequestValue
+        variable categoryRequestSet
+        if {!$categoryRequestSet} {
+            set categoryRequestSet 1
+            set categoryRequestValue [jstr [[[[::StringMaker new] append "<"] append [[::CategoryData::getInstance] jget REQUEST]] append ">"]]
+        }
+        return $categoryRequestValue
+    }
+    proc staticSet_categoryRequest {value} {
+        variable categoryRequestValue
+        variable categoryRequestSet
+        set categoryRequestSet 1
+        set categoryRequestValue $value
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use java::util::HashMap ();
-# use java::util::Map ();
-# use java::util::Set ();
-# use javax::servlet::http::HttpServletRequest ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::business::category::CategoryComponent ();
-use org::allbinary::business::category::CategoryData ();
-use org::allbinary::business::category::CategoryInterface ();
-use org::allbinary::business::category::store::StoreCategoryFactory ();
-use org::allbinary::business::context::modules::storefront::StoreFrontData ();
-use org::allbinary::business::context::modules::storefront::StoreFrontFactory ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::data::tree::category::CategoryLoaderFactory ();
-use org::allbinary::data::tree::category::CategoryLoaderInterface ();
-use org::allbinary::data::tree::dom::DomNodeHelper ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
-use org::allbinary::data::tree::dom::document::XmlDocumentHelper ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::visual::transform::info::TransformInfoBasic ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use admin::taghelpers::ModifyTable ();
-
-1;
 

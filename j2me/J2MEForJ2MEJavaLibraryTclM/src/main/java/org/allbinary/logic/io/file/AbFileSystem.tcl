@@ -24,8 +24,9 @@ oo::class create ::AbFileSystem {
 
 oo::define ::AbFileSystem {
     method initDefaults_AbFileSystem {} {
-        my jset logUtil {}
-        my jset commonStrings {}
+        my variable logUtil commonStrings
+        set logUtil {}
+        set commonStrings {}
     }
     method initFields_AbFileSystem {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -73,6 +74,7 @@ oo::define ::AbFileSystem {
     
 
     method close {closeable} {
+        my variable commonStrings
         try {
             if {[expr {$closeable ne {}}]} {
                 set inputStream $closeable
@@ -81,7 +83,7 @@ oo::define ::AbFileSystem {
             return true
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
-            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget CLOSE] $e
+            [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget CLOSE] $e
             return false
         }
     }

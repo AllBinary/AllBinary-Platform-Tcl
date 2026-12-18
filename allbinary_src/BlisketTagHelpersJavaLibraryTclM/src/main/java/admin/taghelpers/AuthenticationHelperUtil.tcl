@@ -11,73 +11,81 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.taghelpers
 
-package admin::taghelpers::AuthenticationHelperUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'admin::taghelpers::AuthenticationHelperUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::AuthenticationHelperUtil]} {
+    oo::define ::AuthenticationHelperUtil superclass ::JObject
+} else {
+oo::class create ::AuthenticationHelperUtil {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
+oo::define ::AuthenticationHelperUtil {
+    method initDefaults_AuthenticationHelperUtil {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_AuthenticationHelperUtil {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
 
+    constructor {} {
+        my initDefaults_AuthenticationHelperUtil
+        next
+        my initFields_AuthenticationHelperUtil
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $admin::taghelpers::AuthenticationHelperUtil::instance;
-}
-
-
-# throws Exception
-sub isAuthorized {
-    my ($self, $authenticationHelper, $filePath) = @_;
-        if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-            $self->{logUtil}->putF('org::allbinary::string::CommonLabels'->getInstance()->{START} . $filePath, $self, "isAuthorized()");
+    method isAuthorized {authenticationHelper filePath} {
+        my variable logUtil
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+            $logUtil putF [string cat [[::CommonLabels::getInstance] jget START] $filePath] [self] "isAuthorized()"
         }
-        my $endIndex = 'org::allbinary::logic::communication::http::request::HttpRequestUtil'->getInstance()->getLastSeparatorIndex($filePath);
-        my $fullPath = 'org::allbinary::logic::io::path::AbPath'->new('org::allbinary::globals::URLGLOBALS'->getWebappPath() . substr($filePath, 0, ($endIndex) - (0)), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-        my $downloadFilePermissions = 'org::allbinary::logic::communication::http::file::upload::HttpFilePermissions'->new($fullPath);
-        my $userRoles = $downloadFilePermissions->getUserRoles();
-        my $userRole = $authenticationHelper->getRole();
-        my $basicUserRole = $userRole->getBasicUserRole();
-        if ($userRoles->contains($basicUserRole)) {
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                $self->{logUtil}->putF("Authorized", $self, "isAuthorized()");
+        set endIndex [[::HttpRequestUtil::getInstance] getLastSeparatorIndex $filePath]
+        set fullPath [::AbPath new [string cat [::URLGLOBALS::getWebappPath] [jsubstring $filePath 0 $endIndex]] [[::StringUtil::getInstance] jget EMPTY_STRING]]
+        set downloadFilePermissions [::HttpFilePermissions new $fullPath]
+        set userRoles [$downloadFilePermissions getUserRoles]
+        set userRole [$authenticationHelper getRole]
+        set basicUserRole [$userRole getBasicUserRole]
+        if {[$userRoles contains $basicUserRole]} {
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                $logUtil putF "Authorized" [self] "isAuthorized()"
             }
-            return 1;
+            return true
         } else {
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                $self->{logUtil}->putF("Not Authorized: " . $basicUserRole->toString(), $self, "isAuthorized()");
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                $logUtil putF [string cat "Not Authorized: " [jstr $basicUserRole]] [self] "isAuthorized()"
             }
-            return 0;
+            return false
         }
+    }
+}
+jregisterclass {admin.taghelpers.AuthenticationHelperUtil} ::AuthenticationHelperUtil
+
+namespace eval ::AuthenticationHelperUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::AuthenticationHelperUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::AuthenticationHelperUtil::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::user::role::BasicUserRole ();
-use org::allbinary::business::user::role::UserRole ();
-use org::allbinary::globals::URLGLOBALS ();
-use org::allbinary::logic::communication::http::file::upload::HttpFilePermissions ();
-use org::allbinary::logic::communication::http::request::HttpRequestUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::string::CommonLabels ();
-
-1;
 

@@ -24,8 +24,9 @@ oo::class create ::SpriteIndexedAnimationFactory {
 
 oo::define ::SpriteIndexedAnimationFactory {
     method initDefaults_SpriteIndexedAnimationFactory {} {
-        my jset animationFactorySpriteScaleUtil {}
-        my jset basicColorArray {}
+        my variable animationFactorySpriteScaleUtil basicColorArray
+        set animationFactorySpriteScaleUtil {}
+        set basicColorArray {}
     }
     method initFields_SpriteIndexedAnimationFactory {} {
         my jset animationFactorySpriteScaleUtil [::AnimationFactorySpriteScaleUtil::getInstance]
@@ -54,11 +55,12 @@ oo::define ::SpriteIndexedAnimationFactory {
     
 
     method getInstance {instanceId} {
+        my variable basicColorArray
         set sprite [[my jget animationFactorySpriteScaleUtil] createImage [my getImage] [[my jget animationFactoryInitializationVisitor] jget width] [[my jget animationFactoryInitializationVisitor] jget height] [[my jget scaleProperties] jget scaleWidth] [[my jget scaleProperties] jget scaleHeight]]
         if {[expr {[expr {[[my jget animationFactoryInitializationVisitor] jget dx] != 0}] || [expr {[[my jget animationFactoryInitializationVisitor] jget dy] != 0}]}]} {
-            return [::AdjustedSpriteIndexedAnimation new $sprite [my getImage] [my jget basicColorArray] [[my jget animationFactoryInitializationVisitor] jget dx] [[my jget animationFactoryInitializationVisitor] jget dy] [[my jget animationBehaviorFactory] getOrCreateInstance]]
+            return [::AdjustedSpriteIndexedAnimation new $sprite [my getImage] $basicColorArray [[my jget animationFactoryInitializationVisitor] jget dx] [[my jget animationFactoryInitializationVisitor] jget dy] [[my jget animationBehaviorFactory] getOrCreateInstance]]
         } else {
-            return [::SpriteIndexedAnimation new $sprite [my getImage] [my jget basicColorArray] [[my jget animationBehaviorFactory] getOrCreateInstance]]
+            return [::SpriteIndexedAnimation new $sprite [my getImage] $basicColorArray [[my jget animationBehaviorFactory] getOrCreateInstance]]
         }
     }
     

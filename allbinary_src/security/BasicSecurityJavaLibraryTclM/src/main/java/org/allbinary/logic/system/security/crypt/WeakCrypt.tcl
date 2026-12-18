@@ -23,8 +23,9 @@ oo::class create ::WeakCrypt {
 
 oo::define ::WeakCrypt {
     method initDefaults_WeakCrypt {} {
-        my jset tsUtil {}
-        my jset abCrypt {}
+        my variable tsUtil abCrypt
+        set tsUtil {}
+        set abCrypt {}
     }
     method initFields_WeakCrypt {} {
         my jset tsUtil [::TsUtil::getInstance]
@@ -61,7 +62,7 @@ oo::define ::WeakCrypt {
     method decrypt {value} {
         try {
             set decrypted [[my jget abCrypt] decrypt [::DatabaseEncoder::decode $value]]
-            return $decrypted
+            return [jstringfrom $decrypted]
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
             ::PreLogUtil::putOE "decrypt Failed" [self] "decrypt" $e

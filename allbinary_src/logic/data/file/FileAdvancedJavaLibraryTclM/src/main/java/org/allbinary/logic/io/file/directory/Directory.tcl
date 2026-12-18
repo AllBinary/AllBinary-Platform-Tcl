@@ -11,223 +11,234 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.io.file.directory
 
-package org::allbinary::logic::io::file::directory::Directory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::io::file::directory::Directory'->new() };
-
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::io::file::directory::Directory::instance;
+if {[info object isa class ::Directory]} {
+    oo::define ::Directory superclass ::JObject
+} else {
+oo::class create ::Directory {
+    superclass ::JObject
+}
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
-}
-
-
-sub create {
-    my ($self, $directoryAbPath) = @_;
-        return $self->create($directoryAbPath->toFileSystemString());
-}
-
-
-# throws Exception
-sub remove {
-    my ($self, $existingDirectoryAbPath) = @_;
-        $self->remove($existingDirectoryAbPath->toFileSystemString());
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub create {
-    my ($self, $directory) = @_;
+oo::define ::Directory {
+    method initDefaults_Directory {} {
+    }
+    method initFields_Directory {} {
+        return
+    }
+    
+    
+    constructor {} {
+        next
+    }
+    
+    method create {args} {
+        if {[llength $args] == 1 && [joverload $args {AbPath}]} {
+            lassign $args directoryAbPath
+        return [my create [$directoryAbPath toFileSystemString]]
+            return
+        }
+        if {[llength $args] == 1 && [joverload $args {String}]} {
+            lassign $args directory
         try {
-            my $directoryFile = 'org::allbinary::logic::io::file::FileFactory'->getInstance()->getInstance($directory);
-            if (!$directoryFile->isDirectory()) {
-                'org::allbinary::logic::communication::log::PreLogUtil'->put("Creating Directories: " . $directory, $self, "create");
-                if (!$directoryFile->mkdirs()) {
-                    return 0;
+            set directoryFile [[::FileFactory::getInstance] getInstance $directory]
+            if {[expr {![$directoryFile isDirectory]}]} {
+                ::PreLogUtil::put [string cat "Creating Directories: " $directory] [self] "create"
+                if {[expr {![$directoryFile mkdirs]}]} {
+                    return false
                 }
             }
-            return 1;
-        } catch ($e) {
-            'org::allbinary::logic::communication::log::PreLogUtil'->putOE("Error Creating Directories: " . $directory, $self, "create", $e);
-            return 0;
+            return true
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::PreLogUtil::putOE [string cat "Error Creating Directories: " $directory] [self] "create" $e
+            return false
         }
-}
-
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub remove {
-    my ($self, $existingDirectory) = @_;
-        my $existingDirectoryFile = 'org::allbinary::logic::io::file::FileFactory'->getInstance()->getInstance($existingDirectory);
-        if ($existingDirectoryFile->isDirectory()) {
-            if (scalar(@{$existingDirectoryFile->list()}) > 0) {
-                die ("Did not remove category: " . $existingDirectory . " because files exist");
-            } elsif ($existingDirectoryFile->delete()) {
-                'org::allbinary::logic::communication::log::PreLogUtil'->put("Successfully Removed: " . $existingDirectory, "Directory", "remove");
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    method remove {args} {
+        if {[llength $args] == 1 && [joverload $args {AbPath}]} {
+            lassign $args existingDirectoryAbPath
+        my remove [$existingDirectoryAbPath toFileSystemString]
+            return
+        }
+        if {[llength $args] == 1 && [joverload $args {String}]} {
+            lassign $args existingDirectory
+        set existingDirectoryFile [[::FileFactory::getInstance] getInstance $existingDirectory]
+        if {[$existingDirectoryFile isDirectory]} {
+            if {[expr {[[$existingDirectoryFile list] length] > 0}]} {
+                ::error [jexception Exception [string cat [string cat "Did not remove category: " $existingDirectory] " because files exist"]]
+            } elseif {[$existingDirectoryFile delete]} {
+                ::PreLogUtil::put [string cat "Successfully Removed: " $existingDirectory] "Directory" "remove"
             }
         } else {
-            die ("Category Directory Is Missing:" . $existingDirectory);
+            ::error [jexception Exception [string cat "Category Directory Is Missing:" $existingDirectory]]
         }
-}
-
-
-sub search {
-    my ($self, $fileFilter, $file) = @_;
-        return $self->search($fileFilter, $file, 0);
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub search {
-    my ($self, $fileFilter, $file, $isRecursiveSearch) = @_;
-        my $fileList = 'org::allbinary::util::BasicArrayListD'->new();
-        my $recursiveFileList = undef;
-        if ($file->isDirectory()) {
-            my $fileArray = $file->listFilesFileFilter($fileFilter);
-            if (!defined($fileArray)) {
-                return $fileList;
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
+    
+    method search {args} {
+        if {[llength $args] == 2 && [joverload $args {FileFilter AbFile}]} {
+            lassign $args fileFilter file
+        return [my search $fileFilter $file false]
+            return
+        }
+        if {[llength $args] == 3 && [joverload $args {FileFilter AbFile BOOLEAN}]} {
+            lassign $args fileFilter file isRecursiveSearch
+        set fileList [::BasicArrayListD new]
+        set recursiveFileList {}
+        if {[$file isDirectory]} {
+            set fileArray [$file listFilesFileFilter $fileFilter]
+            if {[expr {$fileArray eq {}}]} {
+                return $fileList
             }
-            my $files = 'org::allbinary::logic::io::file::FileWrapperUtil'->wrapFiles($fileArray);
-            if (!defined($files)) {
-                return $fileList;
+            set files [::FileWrapperUtil::wrapFiles $fileArray]
+            if {[expr {$files eq {}}]} {
+                return $fileList
             }
-            my $size = scalar(@{$files});
-            for (my $index = 0; $index < $size; $index++) {
-                $fileList->add($files->[$index]);
-                if ($isRecursiveSearch) {
-                    $recursiveFileList = $self->search($fileFilter, $files->[$index], $isRecursiveSearch);
-                    $fileList->addAllList($recursiveFileList);
+            set size [$files length]
+            for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                $fileList add [$files get $index]
+                if {$isRecursiveSearch} {
+                    set recursiveFileList [my search $fileFilter [$files get $index] $isRecursiveSearch]
+                    $fileList addAllList $recursiveFileList
                 }
             }
         }
-        return $fileList;
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub search {
-    my ($self, $file) = @_;
-        return $self->search($file, 0);
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub search {
-    my ($self, $file, $isRecursiveSearch) = @_;
-        my $fileList = 'org::allbinary::util::BasicArrayListD'->new();
-        my $recursiveFileList = undef;
-        if ($file->isDirectory()) {
-            my $fileArray = $file->listFiles();
-            if (!defined($fileArray)) {
-                return $fileList;
+        return $fileList
+            return
+        }
+        if {[llength $args] == 1} {
+            lassign $args file
+        return [my search $file false]
+            return
+        }
+        if {[llength $args] == 2 && [joverload $args {AbFile BOOLEAN}]} {
+            lassign $args file isRecursiveSearch
+        set fileList [::BasicArrayListD new]
+        set recursiveFileList {}
+        if {[$file isDirectory]} {
+            set fileArray [$file listFiles]
+            if {[expr {$fileArray eq {}}]} {
+                return $fileList
             }
-            my $files = 'org::allbinary::logic::io::file::FileWrapperUtil'->wrapFiles($fileArray);
-            if (!defined($files)) {
-                return $fileList;
+            set files [::FileWrapperUtil::wrapFiles $fileArray]
+            if {[expr {$files eq {}}]} {
+                return $fileList
             }
-            for (my $index = 0; $index < scalar(@{$files}); $index++) {
-                $fileList->add($files->[$index]);
-                if ($isRecursiveSearch) {
-                    $recursiveFileList = $self->search($files->[$index], $isRecursiveSearch);
-                    $fileList->addAllList($recursiveFileList);
+            for {set index 0} {[expr {$index < [$files length]}]} {jpostincr index 1} {
+                $fileList add [$files get $index]
+                if {$isRecursiveSearch} {
+                    set recursiveFileList [my search [$files get $index] $isRecursiveSearch]
+                    $fileList addAllList $recursiveFileList
                 }
             }
         }
-        return $fileList;
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub search {
-    my ($self, $searchValue, $file) = @_;
-        return $self->search($searchValue, $file, 0);
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub search {
-    my ($self, $searchValue, $file, $isRecursiveSearch) = @_;
-        my $fileList = 'org::allbinary::util::BasicArrayListD'->new();
-        my $recursiveFileList = undef;
-        if ($file->isDirectory()) {
-            my $fileArray = $file->listFiles();
-            if (!defined($fileArray)) {
-                return $fileList;
+        return $fileList
+            return
+        }
+        if {[llength $args] == 2 && [joverload $args {String AbFile}]} {
+            lassign $args searchValue file
+        return [my search $searchValue $file false]
+            return
+        }
+        if {[llength $args] == 3 && [joverload $args {String AbFile BOOLEAN}]} {
+            lassign $args searchValue file isRecursiveSearch
+        set fileList [::BasicArrayListD new]
+        set recursiveFileList {}
+        if {[$file isDirectory]} {
+            set fileArray [$file listFiles]
+            if {[expr {$fileArray eq {}}]} {
+                return $fileList
             }
-            my $files = 'org::allbinary::logic::io::file::FileWrapperUtil'->wrapFiles($fileArray);
-            if (!defined($files)) {
-                return $fileList;
+            set files [::FileWrapperUtil::wrapFiles $fileArray]
+            if {[expr {$files eq {}}]} {
+                return $fileList
             }
-            for (my $index = 0; $index < scalar(@{$files}); $index++) {
-                if ($files->[$index]->getPath()->indexOf($searchValue) >= 0) {
-                    $fileList->add($files->[$index]);
+            for {set index 0} {[expr {$index < [$files length]}]} {jpostincr index 1} {
+                if {[expr {[[[$files get $index] getPath] indexOf $searchValue] >= 0}]} {
+                    $fileList add [$files get $index]
                 }
-                if ($isRecursiveSearch) {
-                    $recursiveFileList = $self->search($searchValue, $files->[$index], $isRecursiveSearch);
-                    $fileList->addAllList($recursiveFileList);
+                if {$isRecursiveSearch} {
+                    set recursiveFileList [my search $searchValue [$files get $index] $isRecursiveSearch]
+                    $fileList addAllList $recursiveFileList
                 }
             }
         }
-        return $fileList;
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub search {
-    my ($self, $level, $file) = @_;
-        return $self->search($level, $file, 0);
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub search {
-    my ($self, $level, $file, $isRecursiveSearch) = @_;
-        my $fileList = 'org::allbinary::util::BasicArrayListD'->new();
-        my $recursiveFileList = undef;
-        if ($file->isDirectory()) {
-            my $fileArray = $file->listFiles();
-            if (!defined($fileArray)) {
-                return $fileList;
+        return $fileList
+            return
+        }
+        if {[llength $args] == 2 && [joverload $args {INT AbFile}]} {
+            lassign $args level file
+        return [my search $level $file false]
+            return
+        }
+        if {[llength $args] == 3 && [joverload $args {INT AbFile BOOLEAN}]} {
+            lassign $args level file isRecursiveSearch
+        set fileList [::BasicArrayListD new]
+        set recursiveFileList {}
+        if {[$file isDirectory]} {
+            set fileArray [$file listFiles]
+            if {[expr {$fileArray eq {}}]} {
+                return $fileList
             }
-            my $files = 'org::allbinary::logic::io::file::FileWrapperUtil'->wrapFiles($fileArray);
-            if (!defined($files)) {
-                return $fileList;
+            set files [::FileWrapperUtil::wrapFiles $fileArray]
+            if {[expr {$files eq {}}]} {
+                return $fileList
             }
-            for (my $index = 0; $index < scalar(@{$files}); $index++) {
-                $fileList->add($files->[$index]);
-                if ($level <= 0) {
-                    return $fileList;
+            for {set index 0} {[expr {$index < [$files length]}]} {jpostincr index 1} {
+                $fileList add [$files get $index]
+                if {[expr {$level <= 0}]} {
+                    return $fileList
                 }
-                $recursiveFileList = $self->search($level - 1, $files->[$index], $isRecursiveSearch);
-                $fileList->addAllList($recursiveFileList);
+                set recursiveFileList [my search [jint [expr {$level - 1}]] [$files get $index] $isRecursiveSearch]
+                $fileList addAllList $recursiveFileList
             }
         }
-        return $fileList;
+        return $fileList
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
+    
+    
+    
+    
+    
+}
+jregisterclass {org.allbinary.logic.io.file.directory.Directory} ::Directory
+
+namespace eval ::Directory {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::Directory new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::Directory::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use java::io::FileFilter ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::file::FileFactory ();
-use org::allbinary::logic::io::file::FileWrapperUtil ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-
-1;
 

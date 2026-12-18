@@ -30,9 +30,7 @@ oo::define ::AllBinaryMediaManager {
     }
     
     constructor {} {
-        my initDefaults_AllBinaryMediaManager
         next
-        my initFields_AllBinaryMediaManager
     }
     
     
@@ -102,7 +100,7 @@ namespace eval ::AllBinaryMediaManager {
         [::TsUtil::getInstance] gc
     }
     proc createPlayer {resource} {
-        if {[jstartswith $resource [::Manager::staticGet_TONE_DEVICE_LOCATOR]]} {
+        if {[expr {[expr {[expr {$resource ne {}}] && [expr {[::Manager::staticGet_TONE_DEVICE_LOCATOR] ne {}}]}] && [jstartswith $resource [::Manager::staticGet_TONE_DEVICE_LOCATOR]]}]} {
             return [::AllBinaryMediaManager::createPlayerFromInputStream [::ByteArrayInputStream new [[::NullUtil::getInstance] jget NULL_BYTE_ARRAY]] [[[::AudioContentTypeDataFactory::getInstance] jget MIME_AUDIO_TONE] getName]]
         } elseif {[[::Features::getInstance] isFeature [[::GameFeatureFactory::getInstance] jget SOUND]]} {
             try {

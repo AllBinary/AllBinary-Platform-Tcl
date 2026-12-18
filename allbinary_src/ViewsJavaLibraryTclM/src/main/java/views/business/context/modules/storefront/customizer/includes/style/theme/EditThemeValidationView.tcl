@@ -11,109 +11,95 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.business.context.modules.storefront.customizer.includes.style.theme
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ThemeCustomizerView}
 
-package views::business::context::modules::storefront::customizer::includes::style::theme::EditThemeValidationView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'views::business::context::modules::storefront::customizer::includes::style::theme::ThemeCustomizerView','org::allbinary::logic::control::validate::ValidationComponentInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::EditThemeValidationView]} {
+    oo::define ::EditThemeValidationView superclass ::ThemeCustomizerView
+} else {
+oo::class create ::EditThemeValidationView {
+    superclass ::ThemeCustomizerView
+}
 }
 
+oo::define ::EditThemeValidationView {
+    method initDefaults_EditThemeValidationView {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_EditThemeValidationView {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    constructor {transformInfoInterface} {
+        my initDefaults_EditThemeValidationView
+        next $transformInfoInterface
+        my initFields_EditThemeValidationView
+    }
+    
 
-sub new {
-    my ($class, $transformInfoInterface) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface);
-    _init_fields($self);
-        # super(...) made $self above
-    return $self;
-}
-
-
-sub isValid {
-    my ($self) = @_;
+    method isValid {} {
+        my variable logUtil
         try {
-            my $isValid = 1;
-            my $categoryFactoryInterface = 'org::allbinary::business::category::store::theme::StoreThemeCategoryFactory'->new($self->getTransformInfoInterface());
-            my $categoryLoaderInterface = 'org::allbinary::data::tree::category::CategoryLoaderFactory'->getInstance($categoryFactoryInterface);
-            my $rootStoreThemeCategoryInterface = $categoryFactoryInterface->getRootInstance();
-            my $storeThemeCategoryInterface = $categoryLoaderInterface->getAll($rootStoreThemeCategoryInterface);
-            $self->{validationInterface} = 'org::allbinary::business::category::store::theme::StoreThemeCategoryPathValidationView'->new($storeThemeCategoryInterface);
-            $isValid = $self->{validationInterface}->isValid();
-            my $domNodeInterface = $self->{validationInterface};
-            my $document = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create();
-            $document->appendChild($domNodeInterface->toXmlNode($document));
-            my $documentString = 'org::allbinary::data::tree::dom::document::XmlDocumentHelper'->toString($document);
-            if ($views::business::context::modules::storefront::customizer::includes::style::theme::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::modules::storefront::customizer::includes::style::theme::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                $self->{logUtil}->putF("Setting Data: " . $documentString, $self, $self->{commonStrings}->{CONSTRUCTOR});
+            set isValid true
+            set categoryFactoryInterface [::StoreThemeCategoryFactory new [my getTransformInfoInterface]]
+            set categoryLoaderInterface [::CategoryLoaderFactory::getInstance $categoryFactoryInterface]
+            set rootStoreThemeCategoryInterface [$categoryFactoryInterface getRootInstance]
+            set storeThemeCategoryInterface [$categoryLoaderInterface getAll $rootStoreThemeCategoryInterface]
+            my jset validationInterface [::StoreThemeCategoryPathValidationView new $storeThemeCategoryInterface]
+            set isValid [[my jget validationInterface] isValid]
+            set domNodeInterface [my jget validationInterface]
+            set document [::DomDocumentHelper::create]
+            $document appendChild [$domNodeInterface toXmlNode $document]
+            set documentString [::XmlDocumentHelper::toString1 $document]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                $logUtil putF [string cat "Setting Data: " $documentString] [self] [[my jget commonStrings] jget CONSTRUCTOR]
             }
-            $self->getTransformInfoInterface()->setData($documentString);
-            return $isValid;
-        } catch ($e) {
-            if ($views::business::context::modules::storefront::customizer::includes::style::theme::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::modules::storefront::customizer::includes::style::theme::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                $self->{logUtil}->put("Failed to validate", $self, $self->{commonStrings}->{IS_VALID}, $e);
+            [my getTransformInfoInterface] setData $documentString
+            return $isValid
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                $logUtil put "Failed to validate" [self] [[my jget commonStrings] jget IS_VALID] $e
             }
-            return 0;
+            return false
         }
-}
+    }
+    
 
-
-sub validationInfo {
-    my ($self) = @_;
+    method validationInfo {} {
         try {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $stringBuffer->append($self->{validationInterface}->validationInfo());
-            return $stringBuffer->toString();
-        } catch ($e) {
-            if ($views::business::context::modules::storefront::customizer::includes::style::theme::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::modules::storefront::customizer::includes::style::theme::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                $self->{logUtil}->put("Failed to generate validation error info", $self, "validationInfo()", $e);
+            set stringBuffer [::StringMaker new]
+            $stringBuffer append [[my jget validationInterface] validationInfo]
+            return [jstr $stringBuffer]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                [my jget logUtil] put "Failed to generate validation error info" [self] "validationInfo()" $e
             }
-            return "Error Getting Validation Info";
+            return "Error Getting Validation Info"
         }
+    }
+    
+
+    method toValidationInfoDoc {} {
+        return {}
+    }
+    
+
+    method toValidationInfoNode {document} {
+        return {}
+    }
+    
+
+    method getTransformInfoInterface {} {
+        return [my [jsupermethod [self class] getTransformInfoInterface]]
+    }
+}
+jregisterclass {views.business.context.modules.storefront.customizer.includes.style.theme.EditThemeValidationView} ::EditThemeValidationView {::ValidationComponentInterface}
+
+namespace eval ::EditThemeValidationView {
 }
 
-
-sub toValidationInfoDoc {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub toValidationInfoNode {
-    my ($self, $document) = @_;
-        return undef;
-}
-
-
-# throws Exception
-sub getTransformInfoInterface {
-    my ($self) = @_;
-        return $self->SUPER::getTransformInfoInterface();
-}
-
-use java::lang::Object ();
-use org::allbinary::business::category::CategoryFactoryInterface ();
-use org::allbinary::business::category::CategoryInterface ();
-use org::allbinary::business::category::store::theme::StoreThemeCategoryFactory ();
-use org::allbinary::business::category::store::theme::StoreThemeCategoryInterface ();
-use org::allbinary::business::category::store::theme::StoreThemeCategoryPathValidationView ();
-use org::allbinary::data::tree::category::CategoryLoaderFactory ();
-use org::allbinary::data::tree::category::CategoryLoaderInterface ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
-use org::allbinary::data::tree::dom::document::XmlDocumentHelper ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::control::validate::ValidationComponentInterface ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use views::business::context::modules::storefront::customizer::includes::style::theme::ThemeCustomizerView ();
-
-1;
 

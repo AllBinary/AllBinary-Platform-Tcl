@@ -11,38 +11,58 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.dhtml.style
 
-package org::allbinary::logic::visual::dhtml::style::StyleData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::visual::dhtml::style::StyleData'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{NAME} = "STYLE_NAME";
-    $self->{NAMEMAXLEN} = 255;
+if {[info object isa class ::StyleData]} {
+    oo::define ::StyleData superclass ::JObject
+} else {
+oo::class create ::StyleData {
+    superclass ::JObject
+}
 }
 
+oo::define ::StyleData {
+    method initDefaults_StyleData {} {
+        my variable NAME NAMEMAXLEN
+        set NAME {}
+        set NAMEMAXLEN 0
+    }
+    method initFields_StyleData {} {
+        my jset NAME "STYLE_NAME"
+        my jset NAMEMAXLEN 255
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_StyleData
+        next
+        my initFields_StyleData
+    }
+}
+jregisterclass {org.allbinary.logic.visual.dhtml.style.StyleData} ::StyleData
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::visual::dhtml::style::StyleData::instance;
+namespace eval ::StyleData {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::StyleData new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::StyleData::staticGet_instance]
+    }
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-
-1;
 

@@ -11,171 +11,164 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.inventory.item
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicItem}
 
-package org::allbinary::business::user::commerce::inventory::item::Item;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::business::user::commerce::inventory::item::BasicItem','org::allbinary::business::user::commerce::inventory::item::OrderItemInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{group} = undef;
-    $self->{tax} = undef;
-    $self->{shippingType} = undef;
-    $self->{shippingCost} = undef;
-    $self->{shippedDate} = undef;
-    $self->{shippingAddress} = undef;
-    $self->{special} = undef;
+if {[info object isa class ::Item]} {
+    oo::define ::Item superclass ::BasicItem
+} else {
+oo::class create ::Item {
+    superclass ::BasicItem
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new0(@arguments) if scalar(@arguments) == 0;
-    die "No constructor of Item takes " . scalar(@arguments) . " arguments";
+oo::define ::Item {
+    method initDefaults_Item {} {
+        my variable group tax shippingType shippingCost shippedDate shippingAddress special
+        set group {}
+        set tax {}
+        set shippingType {}
+        set shippingCost {}
+        set shippedDate {}
+        set shippingAddress {}
+        set special {}
+    }
+    method initFields_Item {} {
+        
+        
+        
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_Item
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs itemHashMap
+                lappend jctorCalls [list jctor_Item_1 {*}$jctorArgs]
+                next $itemHashMap
+                break
+            }
+            if {[llength $jctorArgs] == 0} {
+                lappend jctorCalls [list jctor_Item_2 {*}$jctorArgs]
+                next 
+                break
+            }
+            ::error "No matching Item constructor for [llength $jctorArgs] arguments"
+        }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_Item_1 {itemHashMap} {
+        
+        my setData $itemHashMap
+    }
+    
+    method jctor_Item_2 {} {
+        set EMPTY [[::StringUtil::getInstance] jget EMPTY_STRING]
+        my jset group $EMPTY
+        my jset tax $EMPTY
+        my jset shippingType $EMPTY
+        my jset shippingCost $EMPTY
+        my jset shippingAddress [::StreetAddress new]
+    }
+    
+
+    method setData {itemHashMap} {
+        my jset group [$itemHashMap get [::ShippingMethodData::staticGet_GROUP]]
+        my jset tax [$itemHashMap get [::OrderHistoryData::staticGet_TAX]]
+        my jset shippingType [$itemHashMap get [::ShippingMethodData::staticGet_NAME]]
+        my jset shippingCost [$itemHashMap get [::ShippingMethodData::staticGet_COST]]
+        my jset shippedDate [$itemHashMap get [::OrderHistoryData::staticGet_SHIPPEDDATE]]
+        $itemHashMap put [::StreetAddressData::staticGet_NAME] [$itemHashMap get [::ShippingAddressData::staticGet_NAME]]
+        $itemHashMap put [::StreetAddressData::staticGet_STREET] [$itemHashMap get [::ShippingAddressData::staticGet_STREET]]
+        $itemHashMap put [::StreetAddressData::staticGet_CITY] [$itemHashMap get [::ShippingAddressData::staticGet_CITY]]
+        $itemHashMap put [::StreetAddressData::staticGet_STATE] [$itemHashMap get [::ShippingAddressData::staticGet_STATE]]
+        $itemHashMap put [::StreetAddressData::staticGet_CODE] [$itemHashMap get [::ShippingAddressData::staticGet_CODE]]
+        $itemHashMap put [::StreetAddressData::staticGet_COUNTRY] [$itemHashMap get [::ShippingAddressData::staticGet_COUNTRY]]
+        my jset shippingAddress [::StreetAddress new $itemHashMap]
+    }
+    
+
+    method setGroup {value} {
+        my jset group $value
+    }
+    
+
+    method setTax {value} {
+        my jset tax $value
+    }
+    
+
+    method setShippingType {value} {
+        my jset shippingType $value
+    }
+    
+
+    method setShippingCost {value} {
+        my jset shippingCost $value
+    }
+    
+
+    method setShippingAddress {value} {
+        my jset shippingAddress $value
+    }
+    
+
+    method setSpecial {value} {
+        my jset special $value
+    }
+    
+
+    method getGroup {} {
+        return [my jget group]
+    }
+    
+
+    method getTax {} {
+        return [my jget tax]
+    }
+    
+
+    method getShippingType {} {
+        return [my jget shippingType]
+    }
+    
+
+    method getShippingCost {} {
+        return [my jget shippingCost]
+    }
+    
+
+    method getShippingAddress {} {
+        return [my jget shippingAddress]
+    }
+    
+
+    method getSpecial {} {
+        return [my jget special]
+    }
+    
+
+    method toHashMap {} {
+        set hashMap [my [jsupermethod [self class] toHashMap]]
+        $hashMap put [::ShippingMethodData::staticGet_GROUP] [my jget group]
+        $hashMap put [::OrderHistoryData::staticGet_TAX] [my jget tax]
+        $hashMap put [::ShippingMethodData::staticGet_NAME] [my jget shippingType]
+        $hashMap put [::ShippingMethodData::staticGet_COST] [my jget shippingCost]
+        $hashMap put [::OrderHistoryData::staticGet_SHIPPEDDATE] [my jget shippedDate]
+        $hashMap put [[::EntryData::getInstance] jget SPECIAL] [my jget special]
+        return $hashMap
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.inventory.item.Item} ::Item {::OrderItemInterface}
+
+namespace eval ::Item {
 }
 
-
-sub _new1 {
-    my ($class, $itemHashMap) = @_;
-    my $self = $class->SUPER::new($itemHashMap);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->setData($itemHashMap);
-    return $self;
-}
-
-
-sub _new0 {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        my $EMPTY = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-        $self->{group} = $EMPTY;
-        $self->{tax} = $EMPTY;
-        $self->{shippingType} = $EMPTY;
-        $self->{shippingCost} = $EMPTY;
-        $self->{shippingAddress} = 'org::allbinary::business::user::address::StreetAddress'->new();
-    return $self;
-}
-
-
-sub setData {
-    my ($self, $itemHashMap) = @_;
-        $self->{group} = $itemHashMap->get($org::allbinary::business::user::commerce::shipping::ShippingMethodData::GROUP);
-        $self->{tax} = $itemHashMap->get($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::TAX);
-        $self->{shippingType} = $itemHashMap->get($org::allbinary::business::user::commerce::shipping::ShippingMethodData::NAME);
-        $self->{shippingCost} = $itemHashMap->get($org::allbinary::business::user::commerce::shipping::ShippingMethodData::COST);
-        $self->{shippedDate} = $itemHashMap->get($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::SHIPPEDDATE);
-        $itemHashMap->put($org::allbinary::business::user::address::StreetAddressData::NAME, $itemHashMap->get($org::allbinary::business::user::address::ShippingAddressData::NAME));
-        $itemHashMap->put($org::allbinary::business::user::address::StreetAddressData::STREET, $itemHashMap->get($org::allbinary::business::user::address::ShippingAddressData::STREET));
-        $itemHashMap->put($org::allbinary::business::user::address::StreetAddressData::CITY, $itemHashMap->get($org::allbinary::business::user::address::ShippingAddressData::CITY));
-        $itemHashMap->put($org::allbinary::business::user::address::StreetAddressData::STATE, $itemHashMap->get($org::allbinary::business::user::address::ShippingAddressData::STATE));
-        $itemHashMap->put($org::allbinary::business::user::address::StreetAddressData::CODE, $itemHashMap->get($org::allbinary::business::user::address::ShippingAddressData::CODE));
-        $itemHashMap->put($org::allbinary::business::user::address::StreetAddressData::COUNTRY, $itemHashMap->get($org::allbinary::business::user::address::ShippingAddressData::COUNTRY));
-        $self->{shippingAddress} = 'org::allbinary::business::user::address::StreetAddress'->new($itemHashMap);
-}
-
-
-sub setGroup {
-    my ($self, $value) = @_;
-        $self->{group} = $value;
-}
-
-
-sub setTax {
-    my ($self, $value) = @_;
-        $self->{tax} = $value;
-}
-
-
-sub setShippingType {
-    my ($self, $value) = @_;
-        $self->{shippingType} = $value;
-}
-
-
-sub setShippingCost {
-    my ($self, $value) = @_;
-        $self->{shippingCost} = $value;
-}
-
-
-sub setShippingAddress {
-    my ($self, $value) = @_;
-        $self->{shippingAddress} = $value;
-}
-
-
-sub setSpecial {
-    my ($self, $value) = @_;
-        $self->{special} = $value;
-}
-
-
-sub getGroup {
-    my ($self) = @_;
-        return $self->{group};
-}
-
-
-sub getTax {
-    my ($self) = @_;
-        return $self->{tax};
-}
-
-
-sub getShippingType {
-    my ($self) = @_;
-        return $self->{shippingType};
-}
-
-
-sub getShippingCost {
-    my ($self) = @_;
-        return $self->{shippingCost};
-}
-
-
-sub getShippingAddress {
-    my ($self) = @_;
-        return $self->{shippingAddress};
-}
-
-
-sub getSpecial {
-    my ($self) = @_;
-        return $self->{special};
-}
-
-
-sub toHashMap {
-    my ($self) = @_;
-        my $hashMap = $self->SUPER::toHashMap();
-        $hashMap->put($org::allbinary::business::user::commerce::shipping::ShippingMethodData::GROUP, $self->{group});
-        $hashMap->put($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::TAX, $self->{tax});
-        $hashMap->put($org::allbinary::business::user::commerce::shipping::ShippingMethodData::NAME, $self->{shippingType});
-        $hashMap->put($org::allbinary::business::user::commerce::shipping::ShippingMethodData::COST, $self->{shippingCost});
-        $hashMap->put($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::SHIPPEDDATE, $self->{shippedDate});
-        $hashMap->put('org::allbinary::business::entry::EntryData'->getInstance()->{SPECIAL}, $self->{special});
-        return $hashMap;
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::business::entry::EntryData ();
-use org::allbinary::business::user::address::ShippingAddressData ();
-use org::allbinary::business::user::address::StreetAddress ();
-use org::allbinary::business::user::address::StreetAddressData ();
-use org::allbinary::business::user::commerce::inventory::order::OrderHistoryData ();
-use org::allbinary::business::user::commerce::money::MoneyException ();
-use org::allbinary::business::user::commerce::shipping::ShippingMethodData ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::business::user::commerce::inventory::item::BasicItem ();
-use org::allbinary::business::user::commerce::inventory::item::OrderItemInterface ();
-
-1;
 

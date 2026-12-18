@@ -30,9 +30,7 @@ oo::define ::TouchFeature {
     }
     
     constructor {name} {
-        my initDefaults_TouchFeature
         next $name
-        my initFields_TouchFeature
     }
 }
 jregisterclass {org.allbinary.game.configuration.feature.TouchFeature} ::TouchFeature

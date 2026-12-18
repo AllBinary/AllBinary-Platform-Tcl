@@ -11,278 +11,285 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.data.tables.user.address
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AbSqlBean}
 
-package org::allbinary::data::tables::user::address::StreetAddressesEntity;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::communication::sql::AbSqlBean','org::allbinary::data::tables::user::address::StreetAddressesEntityInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{userName} = undef;
+if {[info object isa class ::StreetAddressesEntity]} {
+    oo::define ::StreetAddressesEntity superclass ::AbSqlBean
+} else {
+oo::class create ::StreetAddressesEntity {
+    superclass ::AbSqlBean
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new0(@arguments) if scalar(@arguments) == 0;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of StreetAddressesEntity takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new0 {
-    my ($class) = @_;
-    my $self = $class->SUPER::new('org::allbinary::business::init::db::UserDbInitInfo'->new());
-    _init_fields($self);
-        # super(...) made $self above
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $userName) = @_;
-    my $self = $class->SUPER::new('org::allbinary::business::init::db::UserDbInitInfo'->new());
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{userName} = $userName;
-    return $self;
-}
-
-
-sub remove {
-    my ($self, $index) = @_;
-        try {
-            my $whereHashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-            $whereHashMap->put($org::allbinary::business::user::UserData::USERNAME, $self->{userName});
-            $whereHashMap->put($org::allbinary::business::user::address::StreetAddressData::ID, ("" . ($index)));
-            $self->SUPER::deleteWhere($whereHashMap);
-            if ($org::allbinary::data::tables::user::address::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::user::address::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->putF($self->{commonStrings}->{SUCCESS}, $self, "remove");
+oo::define ::StreetAddressesEntity {
+    method initDefaults_StreetAddressesEntity {} {
+        my variable logUtil userName
+        set logUtil {}
+        set userName {}
+    }
+    method initFields_StreetAddressesEntity {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_StreetAddressesEntity
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 0} {
+                lappend jctorCalls [list jctor_StreetAddressesEntity_1 {*}$jctorArgs]
+                next [::UserDbInitInfo new]
+                my initFields_StreetAddressesEntity
+                break
             }
-        } catch ($e) {
-            if ($org::allbinary::data::tables::user::address::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::user::address::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, "remove", $e);
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs userName
+                lappend jctorCalls [list jctor_StreetAddressesEntity_2 {*}$jctorArgs]
+                next [::UserDbInitInfo new]
+                my initFields_StreetAddressesEntity
+                break
+            }
+            ::error "No matching StreetAddressesEntity constructor for [llength $jctorArgs] arguments"
+        }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_StreetAddressesEntity_1 {} {
+        
+    }
+    
+    method jctor_StreetAddressesEntity_2 {userName} {
+        
+        my jset userName $userName
+    }
+    
+
+    method remove {index} {
+        my variable logUtil
+        try {
+            set whereHashMap [[::StdUtil::getInstance] createHashMap]
+            $whereHashMap put [::UserData::staticGet_USERNAME] [my jget userName]
+            $whereHashMap put [::StreetAddressData::staticGet_ID] [jstr $index]
+            my [jsupermethod [self class] deleteWhere] $whereHashMap
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $logUtil putF [[my jget commonStrings] jget SUCCESS] [self] "remove"
+            }
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $logUtil put [[my jget commonStrings] jget FAILURE] [self] "remove" $e
             }
         }
-}
-
-
-sub add {
-    my ($self, $address) = @_;
-        $self->add($address, 'org::allbinary::data::tables::TableDataFactory'->getInstance()->{INTEGER_MAX_VALUE_STRING});
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub add {
-    my ($self, $address, $index) = @_;
+    }
+    
+    method add {args} {
+        if {[llength $args] == 1} {
+            lassign $args address
+        my add $address [[::TableDataFactory::getInstance] jget INTEGER_MAX_VALUE_STRING]
+            return
+        }
+        if {[llength $args] == 2} {
+            lassign $args address index
+        my variable logUtil
         try {
-            my $values = 'org::allbinary::util::BasicArrayListD'->new();
-            $values->add($index);
-            $values->add($self->{userName});
-            $values->add('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-            $values->add($address->getName());
-            $values->add($address->getStreet());
-            $values->add($address->getCity());
-            $values->add($address->getState());
-            $values->add($address->getCode());
-            $values->add($address->getCountry());
-            my $calendar = 'java::util::Calendar'->getInstance();
-            my $time = ("" . $calendar->getTimeInMillis()->toString());
-            $values->add($time);
-            $self->SUPER::insert($values);
-            $self->setDefault($self->getLastId());
-            if ($org::allbinary::data::tables::user::address::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::user::address::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->putF($self->{commonStrings}->{SUCCESS}, $self, "add");
+            set values [::BasicArrayListD new]
+            $values add $index
+            $values add [my jget userName]
+            $values add [[::StringUtil::getInstance] jget EMPTY_STRING]
+            $values add [$address getName]
+            $values add [$address getStreet]
+            $values add [$address getCity]
+            $values add [$address getState]
+            $values add [$address getCode]
+            $values add [$address getCountry]
+            set calendar [::Calendar::getInstance]
+            set time [jstringfrom [jstr [$calendar getTimeInMillis]]]
+            $values add $time
+            my [jsupermethod [self class] insert] $values
+            my setDefault [my getLastId]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $logUtil putF [[my jget commonStrings] jget SUCCESS] [self] "add"
             }
-        } catch ($e) {
-            if ($org::allbinary::data::tables::user::address::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::user::address::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, "add", $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $logUtil put [[my jget commonStrings] jget FAILURE] [self] "add" $e
             }
         }
-}
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
 
-
-sub update {
-    my ($self, $address) = @_;
+    method update {address} {
+        my variable logUtil
         try {
-            my $addressHashMap = $address->toHashMap();
-            my $whereKeyValuePairs = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-            $whereKeyValuePairs->put($org::allbinary::business::user::address::StreetAddressData::ID, $address->getId());
-            $whereKeyValuePairs->put($org::allbinary::business::user::UserData::USERNAME, $self->{userName});
-            $self->SUPER::updateWhere($whereKeyValuePairs, $addressHashMap);
-            $self->setDefault($address->getId());
-            if ($org::allbinary::data::tables::user::address::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::user::address::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->putF($self->{commonStrings}->{SUCCESS}, $self, "update");
+            set addressHashMap [$address toHashMap]
+            set whereKeyValuePairs [[::StdUtil::getInstance] createHashMap]
+            $whereKeyValuePairs put [::StreetAddressData::staticGet_ID] [$address getId]
+            $whereKeyValuePairs put [::UserData::staticGet_USERNAME] [my jget userName]
+            my [jsupermethod [self class] updateWhere] $whereKeyValuePairs $addressHashMap
+            my setDefault [$address getId]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $logUtil putF [[my jget commonStrings] jget SUCCESS] [self] "update"
             }
-        } catch ($e) {
-            if ($org::allbinary::data::tables::user::address::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::user::address::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, "add", $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $logUtil put [[my jget commonStrings] jget FAILURE] [self] "add" $e
             }
         }
-}
+    }
+    
 
-
-sub getLastId {
-    my ($self) = @_;
-        return $self->SUPER::getLargestIntegerInColumnWhere($org::allbinary::business::user::address::StreetAddressData::ID, $org::allbinary::business::user::UserData::USERNAME, $self->{userName});
-}
-
-
-sub get {
-    my ($self) = @_;
+    method getLastId {} {
+        return [my [jsupermethod [self class] getLargestIntegerInColumnWhere] [::StreetAddressData::staticGet_ID] [::UserData::staticGet_USERNAME] [my jget userName]]
+    }
+    
+    method get {args} {
+        if {[llength $args] == 0} {
         try {
-            my $streetAddressVector = 'org::allbinary::util::BasicArrayListD'->new();
-            my $keyAndValue = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-            $keyAndValue->put($org::allbinary::business::user::UserData::USERNAME, $self->{userName});
-            my $addressList = $self->SUPER::getRows($keyAndValue);
-            my $size = $addressList->size();
-            for (my $index = 0; $index < $size; $index++) {
-                my $addressHashMap = $addressList->get($index);
-                my $streetAddress = 'org::allbinary::business::user::address::StreetAddress'->new($addressHashMap);
-                if (defined($streetAddress)) {
-                    $streetAddressVector->add($streetAddress);
+            set streetAddressVector [::BasicArrayListD new]
+            set keyAndValue [[::StdUtil::getInstance] createHashMap]
+            $keyAndValue put [::UserData::staticGet_USERNAME] [my jget userName]
+            set addressList [my [jsupermethod [self class] getRows] $keyAndValue]
+            set size [$addressList size]
+            for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                set addressHashMap [$addressList get $index]
+                set streetAddress [::StreetAddress new $addressHashMap]
+                if {[expr {$streetAddress ne {}}]} {
+                    $streetAddressVector add $streetAddress
                 }
             }
-            return $streetAddressVector;
-        } catch ($e) {
-            if ($org::allbinary::data::tables::user::address::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::user::address::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, $self->{commonStrings}->{GET}, $e);
+            return $streetAddressVector
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget FAILURE] [self] [[my jget commonStrings] jget GET] $e
             }
-            return undef;
+            return {}
         }
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub get {
-    my ($self, $index) = @_;
+            return
+        }
+        if {[llength $args] == 1} {
+            lassign $args index
         try {
-            my $keyAndValue = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-            $keyAndValue->put($org::allbinary::business::user::UserData::USERNAME, $self->{userName});
-            $keyAndValue->put($org::allbinary::business::user::address::StreetAddressData::ID, ("" . ($index)));
-            my $addressHashMap = $self->SUPER::getRow($keyAndValue);
-            if (defined($addressHashMap)) {
-                return 'org::allbinary::business::user::address::StreetAddress'->new($addressHashMap);
+            set keyAndValue [[::StdUtil::getInstance] createHashMap]
+            $keyAndValue put [::UserData::staticGet_USERNAME] [my jget userName]
+            $keyAndValue put [::StreetAddressData::staticGet_ID] [jstr $index]
+            set addressHashMap [my [jsupermethod [self class] getRow] $keyAndValue]
+            if {[expr {$addressHashMap ne {}}]} {
+                return [::StreetAddress new $addressHashMap]
             } else {
-                return undef;
+                return {}
             }
-        } catch ($e) {
-            if ($org::allbinary::data::tables::user::address::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::user::address::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, $self->{commonStrings}->{GET}, $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget FAILURE] [self] [[my jget commonStrings] jget GET] $e
             }
-            return undef;
+            return {}
         }
-}
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
 
-
-sub getDefault {
-    my ($self) = @_;
+    method getDefault {} {
+        my variable logUtil
         try {
-            my $addressHashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-            my $updateKeyAndValue = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-            $updateKeyAndValue->put($org::allbinary::business::user::address::StreetAddressData::DEFAULT, $org::allbinary::business::user::address::StreetAddressData::DEFAULT);
-            $updateKeyAndValue->put($org::allbinary::business::user::UserData::USERNAME, $self->{userName});
-            $addressHashMap = $self->SUPER::getRow($updateKeyAndValue);
-            if (defined($addressHashMap)) {
-                my $streetAddress = 'org::allbinary::business::user::address::StreetAddress'->new($addressHashMap);
-                if ($org::allbinary::data::tables::user::address::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::user::address::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                    $self->{logUtil}->putF($self->{commonStrings}->{SUCCESS}, $self, "getDefault");
+            set addressHashMap [[::StdUtil::getInstance] createHashMap]
+            set updateKeyAndValue [[::StdUtil::getInstance] createHashMap]
+            $updateKeyAndValue put [::StreetAddressData::staticGet_DEFAULT] [::StreetAddressData::staticGet_DEFAULT]
+            $updateKeyAndValue put [::UserData::staticGet_USERNAME] [my jget userName]
+            set addressHashMap [my [jsupermethod [self class] getRow] $updateKeyAndValue]
+            if {[expr {$addressHashMap ne {}}]} {
+                set streetAddress [::StreetAddress new $addressHashMap]
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                    $logUtil putF [[my jget commonStrings] jget SUCCESS] [self] "getDefault"
                 }
-                return $streetAddress;
+                return $streetAddress
             } else {
-                if ($org::allbinary::data::tables::user::address::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::user::address::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                    $self->{logUtil}->putF("No Default Address Found", $self, "getDefault");
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                    $logUtil putF "No Default Address Found" [self] "getDefault"
                 }
-                return undef;
+                return {}
             }
-        } catch ($e) {
-            if ($org::allbinary::data::tables::user::address::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::user::address::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, "getDefault", $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $logUtil put [[my jget commonStrings] jget FAILURE] [self] "getDefault" $e
             }
-            return undef;
+            return {}
         }
-}
+    }
+    
 
-
-sub setDefault {
-    my ($self, $value) = @_;
+    method setDefault {value} {
+        my variable logUtil
         try {
-            my $updateKeyAndValue = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-            my $whereKeyAndValue = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-            $whereKeyAndValue->put($org::allbinary::business::user::UserData::USERNAME, $self->{userName});
-            my $streetAddress = $self->getDefault();
-            if (defined($streetAddress)) {
-                $updateKeyAndValue->put($org::allbinary::business::user::address::StreetAddressData::DEFAULT, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-                $whereKeyAndValue->put($org::allbinary::business::user::address::StreetAddressData::ID, $streetAddress->getId());
-                $self->SUPER::updateWhere($whereKeyAndValue, $updateKeyAndValue);
+            set updateKeyAndValue [[::StdUtil::getInstance] createHashMap]
+            set whereKeyAndValue [[::StdUtil::getInstance] createHashMap]
+            $whereKeyAndValue put [::UserData::staticGet_USERNAME] [my jget userName]
+            set streetAddress [my getDefault]
+            if {[expr {$streetAddress ne {}}]} {
+                $updateKeyAndValue put [::StreetAddressData::staticGet_DEFAULT] [[::StringUtil::getInstance] jget EMPTY_STRING]
+                $whereKeyAndValue put [::StreetAddressData::staticGet_ID] [$streetAddress getId]
+                my [jsupermethod [self class] updateWhere] $whereKeyAndValue $updateKeyAndValue
             }
-            $whereKeyAndValue->put($org::allbinary::business::user::address::StreetAddressData::ID, $value);
-            $updateKeyAndValue->put($org::allbinary::business::user::address::StreetAddressData::DEFAULT, $org::allbinary::business::user::address::StreetAddressData::DEFAULT);
-            $self->SUPER::updateWhere($whereKeyAndValue, $updateKeyAndValue);
-            if ($org::allbinary::data::tables::user::address::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::user::address::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->putF($self->{commonStrings}->{SUCCESS}, $self, "setDefault");
+            $whereKeyAndValue put [::StreetAddressData::staticGet_ID] $value
+            $updateKeyAndValue put [::StreetAddressData::staticGet_DEFAULT] [::StreetAddressData::staticGet_DEFAULT]
+            my [jsupermethod [self class] updateWhere] $whereKeyAndValue $updateKeyAndValue
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $logUtil putF [[my jget commonStrings] jget SUCCESS] [self] "setDefault"
             }
-        } catch ($e) {
-            if ($org::allbinary::data::tables::user::address::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::user::address::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, "setShippingAddress", $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $logUtil put [[my jget commonStrings] jget FAILURE] [self] "setShippingAddress" $e
             }
         }
+    }
+    
+
+    method getUserName {} {
+        return [my jget userName]
+    }
+    
+
+    method createTableStatement {} {
+        set stringBuffer [::StringMaker new]
+        [[[[[[[[[[[[[[[[[[[[[[[[[$stringBuffer append [[my jget sqlStrings] jget CREATE_TABLE]] append [my getTableName]] append [[my jget sqlStrings] jget START]] append [::StreetAddressData::staticGet_ID]] append [[my jget sqlTypeStrings] jget MAX_BIG_INT_UNSIGNED_AUTO_INCREMENT_NOT_NULL]] append [::UserData::staticGet_USERNAME]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [::StreetAddressData::staticGet_DEFAULT]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [::StreetAddressData::staticGet_NAME]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [::StreetAddressData::staticGet_STREET]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN]] append [::StreetAddressData::staticGet_CITY]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN]] append [::StreetAddressData::staticGet_STATE]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN]] append [::StreetAddressData::staticGet_CODE]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN]] append [::StreetAddressData::staticGet_COUNTRY]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN]] append [[::EntryData::getInstance] jget TIMECREATED]] append [[my jget sqlTypeStrings] jget MAX_BIG_INT_UNSIGNED_NOT_NULL]] append [[my jget sqlStrings] jget PRIMARY_KEY]] append [::StreetAddressData::staticGet_ID]] append [[my jget sqlStrings] jget END]
+        return [jstr $stringBuffer]
+    }
+    
+    method createTable {args} {
+        if {[llength $args] == 0} {
+        return [my [jsupermethod [self class] createTable] [my createTableStatement]]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+
+    method drop {} {
+        return [my [jsupermethod [self class] dropTable]]
+    }
+    
+
+    method dropTable {} {
+        return [my [jsupermethod [self class] dropTable]]
+    }
+}
+jregisterclass {org.allbinary.data.tables.user.address.StreetAddressesEntity} ::StreetAddressesEntity {::StreetAddressesEntityInterface}
+
+namespace eval ::StreetAddressesEntity {
 }
 
-
-sub getUserName {
-    my ($self) = @_;
-        return $self->{userName};
-}
-
-
-sub createTableStatement {
-    my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($self->{sqlStrings}->{CREATE_TABLE})->append($self->getTableName())->append($self->{sqlStrings}->{START})->append($org::allbinary::business::user::address::StreetAddressData::ID)->append($self->{sqlTypeStrings}->{MAX_BIG_INT_UNSIGNED_AUTO_INCREMENT_NOT_NULL})->append($org::allbinary::business::user::UserData::USERNAME)->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($org::allbinary::business::user::address::StreetAddressData::DEFAULT)->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($org::allbinary::business::user::address::StreetAddressData::NAME)->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($org::allbinary::business::user::address::StreetAddressData::STREET)->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN})->append($org::allbinary::business::user::address::StreetAddressData::CITY)->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN})->append($org::allbinary::business::user::address::StreetAddressData::STATE)->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN})->append($org::allbinary::business::user::address::StreetAddressData::CODE)->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN})->append($org::allbinary::business::user::address::StreetAddressData::COUNTRY)->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN})->append('org::allbinary::business::entry::EntryData'->getInstance()->{TIMECREATED})->append($self->{sqlTypeStrings}->{MAX_BIG_INT_UNSIGNED_NOT_NULL})->append($self->{sqlStrings}->{PRIMARY_KEY})->append($org::allbinary::business::user::address::StreetAddressData::ID)->append($self->{sqlStrings}->{END});
-        return $stringBuffer->toString();
-}
-
-
-sub createTable {
-    my ($self) = @_;
-        return $self->SUPER::createTable($self->createTableStatement());
-}
-
-
-sub drop {
-    my ($self) = @_;
-        return $self->SUPER::dropTable();
-}
-
-
-sub dropTable {
-    my ($self) = @_;
-        return $self->SUPER::dropTable();
-}
-
-use java::lang::Object ();
-use java::util::Calendar ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::entry::EntryData ();
-use org::allbinary::business::init::db::UserDbInitInfo ();
-use org::allbinary::business::user::UserData ();
-use org::allbinary::business::user::address::StreetAddress ();
-use org::allbinary::business::user::address::StreetAddressData ();
-use org::allbinary::data::tables::TableDataFactory ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::sql::AbSqlBean ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::data::tables::user::address::StreetAddressesEntityInterface ();
-
-1;
 

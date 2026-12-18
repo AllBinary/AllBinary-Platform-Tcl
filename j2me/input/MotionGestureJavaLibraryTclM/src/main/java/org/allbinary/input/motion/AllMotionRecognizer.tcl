@@ -24,13 +24,14 @@ oo::class create ::AllMotionRecognizer {
 
 oo::define ::AllMotionRecognizer {
     method initDefaults_AllMotionRecognizer {} {
-        my jset logUtil {}
-        my jset motionGestureRecognizer {}
-        my jset touchButtonProcessing false
-        my jset touchButtonRecognizer {}
-        my jset id 0
-        my jset lastX 0
-        my jset lastY 0
+        my variable logUtil motionGestureRecognizer touchButtonProcessing touchButtonRecognizer id lastX lastY
+        set logUtil {}
+        set motionGestureRecognizer {}
+        set touchButtonProcessing false
+        set touchButtonRecognizer {}
+        set id 0
+        set lastX 0
+        set lastY 0
     }
     method initFields_AllMotionRecognizer {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -54,10 +55,11 @@ oo::define ::AllMotionRecognizer {
     
 
     method processStartMotionEvent {x y deviceId modifiers} {
+        my variable touchButtonProcessing
         if {[[my jget touchButtonRecognizer] pressTouchButtonInput $x $y $deviceId]} {
             my jset touchButtonProcessing true
         }
-        if {[expr {![my jget touchButtonProcessing]}]} {
+        if {[expr {!$touchButtonProcessing}]} {
             set point [[::AllMotionRecognizer::staticGet_pointCircularPool] getNextInstance]
             $point setX $x
             $point setY $y
@@ -67,15 +69,16 @@ oo::define ::AllMotionRecognizer {
     
 
     method processEndMotionEvent {x y deviceId modifiers} {
+        my variable touchButtonProcessing
         if {[[my jget touchButtonRecognizer] releaseTouchButtonInput $x $y $deviceId]} {
         }
-        if {[expr {![my jget touchButtonProcessing]}]} {
+        if {[expr {!$touchButtonProcessing}]} {
             set point [[::AllMotionRecognizer::staticGet_pointCircularPool] getNextInstance]
             $point setX $x
             $point setY $y
             [my jget motionGestureRecognizer] processReleasedMotionEvent $point $deviceId $modifiers
         }
-        if {[my jget touchButtonProcessing]} {
+        if {$touchButtonProcessing} {
             my jset touchButtonProcessing false
         }
     }
@@ -83,10 +86,11 @@ oo::define ::AllMotionRecognizer {
     method processDraggedMotionEvent {args} {
         if {[llength $args] == 4} {
             lassign $args x y deviceId modifiers
-        if {[my jget touchButtonProcessing]} {
+        my variable touchButtonProcessing
+        if {$touchButtonProcessing} {
             [my jget touchButtonRecognizer] pressTouchButtonInput $x $y $deviceId
         }
-        if {[expr {![my jget touchButtonProcessing]}]} {
+        if {[expr {!$touchButtonProcessing}]} {
             set point [[::AllMotionRecognizer::staticGet_pointCircularPool] getNextInstance]
             $point setX $x
             $point setY $y
@@ -100,7 +104,8 @@ oo::define ::AllMotionRecognizer {
     method processMovedMotionEvent {args} {
         if {[llength $args] == 4} {
             lassign $args x y deviceId modifiers
-        if {[expr {[expr {$x != [my jget lastX]}] || [expr {$y != [my jget lastY]}]}]} {
+        my variable lastX lastY
+        if {[expr {[expr {$x != $lastX}] || [expr {$y != $lastY}]}]} {
             my jset lastX $x
             my jset lastY $y
             set point [[::AllMotionRecognizer::staticGet_pointCircularPool] getNextInstance]

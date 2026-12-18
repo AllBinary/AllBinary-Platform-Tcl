@@ -23,9 +23,10 @@ oo::class create ::CombatBaseBehavior {
 
 oo::define ::CombatBaseBehavior {
     method initDefaults_CombatBaseBehavior {} {
-        my jset damageableBaseBehavior {}
-        my jset destroyableBaseBehavior {}
-        my jset readyForExplosion false
+        my variable damageableBaseBehavior destroyableBaseBehavior readyForExplosion
+        set damageableBaseBehavior {}
+        set destroyableBaseBehavior {}
+        set readyForExplosion false
     }
     method initFields_CombatBaseBehavior {} {
         
@@ -37,7 +38,6 @@ oo::define ::CombatBaseBehavior {
     constructor {damageableBaseBehavior destroyableBaseBehavior} {
         my initDefaults_CombatBaseBehavior
         next
-        my initFields_CombatBaseBehavior
         my jset damageableBaseBehavior $damageableBaseBehavior
         my jset destroyableBaseBehavior $destroyableBaseBehavior
     }

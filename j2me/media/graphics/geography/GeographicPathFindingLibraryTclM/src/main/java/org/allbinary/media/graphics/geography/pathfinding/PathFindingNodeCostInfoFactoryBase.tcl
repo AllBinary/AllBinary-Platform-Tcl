@@ -29,9 +29,7 @@ oo::define ::PathFindingNodeCostInfoFactoryBase {
     }
 
     constructor {} {
-        my initDefaults_PathFindingNodeCostInfoFactoryBase
         next
-        my initFields_PathFindingNodeCostInfoFactoryBase
     }
     
 

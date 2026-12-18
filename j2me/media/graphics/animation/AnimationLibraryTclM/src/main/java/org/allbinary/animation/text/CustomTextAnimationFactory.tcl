@@ -23,15 +23,16 @@ oo::class create ::CustomTextAnimationFactory {
 
 oo::define ::CustomTextAnimationFactory {
     method initDefaults_CustomTextAnimationFactory {} {
-        my jset logUtil {}
-        my jset animationBehaviorFactory {}
-        my jset basicColor {}
-        my jset text {}
-        my jset initScaleHeight 0
-        my jset dx 0
-        my jset dy 0
-        my jset font {}
-        my jset scaleProperties {}
+        my variable logUtil animationBehaviorFactory basicColor text initScaleHeight dx dy font scaleProperties
+        set logUtil {}
+        set animationBehaviorFactory {}
+        set basicColor {}
+        set text {}
+        set initScaleHeight 0
+        set dx 0
+        set dy 0
+        set font {}
+        set scaleProperties {}
     }
     method initFields_CustomTextAnimationFactory {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -61,11 +62,12 @@ oo::define ::CustomTextAnimationFactory {
     
 
     method getInstance {instanceId} {
+        my variable animationBehaviorFactory text dx dy scaleProperties
         set customTextAnimation {}
-        if {[expr {[expr {[my jget dx] != 0}] || [expr {[my jget dy] != 0}]}]} {
-            set customTextAnimation [::AdjustCustomTextAnimation new [my jget text] [[my jget scaleProperties] jget scaleHeight] [my jget dx] [my jget dy] [[my jget animationBehaviorFactory] getOrCreateInstance]]
+        if {[expr {[expr {$dx != 0}] || [expr {$dy != 0}]}]} {
+            set customTextAnimation [::AdjustCustomTextAnimation new $text [$scaleProperties jget scaleHeight] $dx $dy [$animationBehaviorFactory getOrCreateInstance]]
         } else {
-            set customTextAnimation [::CustomTextAnimation new [my jget text] [[my jget scaleProperties] jget scaleHeight] [[my jget animationBehaviorFactory] getOrCreateInstance]]
+            set customTextAnimation [::CustomTextAnimation new $text [$scaleProperties jget scaleHeight] [$animationBehaviorFactory getOrCreateInstance]]
         }
         $customTextAnimation setBasicColorP [my jget basicColor]
         return $customTextAnimation

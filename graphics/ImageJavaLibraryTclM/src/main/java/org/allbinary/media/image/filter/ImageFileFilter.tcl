@@ -11,48 +11,53 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image.filter
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::FileFilter}
 
 #TWB - replace with file visitor version
-package org::allbinary::media::image::filter::ImageFileFilter;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    return $self;
+if {[info object isa class ::ImageFileFilter]} {
+    oo::define ::ImageFileFilter superclass ::FileFilter
+} else {
+oo::class create ::ImageFileFilter {
+    superclass ::FileFilter
+}
 }
 
+oo::define ::ImageFileFilter {
+    method initDefaults_ImageFileFilter {} {
+    }
+    method initFields_ImageFileFilter {} {
+        return
+    }
 
-sub accept {
-    my ($self, $f) = @_;
-        if ($f->isDirectory()) {
-            return 1;
+    constructor {} {
+        next
+    }
+    
+
+    method accept {f} {
+        if {[$f isDirectory]} {
+            return true
         }
-        my $s = $f->getName();
-        my $i = rindex($s, ".");
-        if ($i > 0 && $i < length($s) - 1) {
-            my $ext = lc(substr($s, $i + 1));
-            if (($ext eq "jpg") || ($ext eq "jpeg")) {
-                return 1;
+        set s [$f getName]
+        set i [jstringfind $s [jchar [scan "." %c]] last]
+        if {[expr {[expr {$i > 0}] && [expr {$i < [jint [expr {[string length $s] - 1}]]}]}]} {
+            set ext [string tolower [jsubstring $s [jint [expr {$i + 1}]]]]
+            if {[expr {[jequals $ext "jpg"] || [jequals $ext "jpeg"]}]} {
+                return true
             }
         }
-        return 0;
+        return false
+    }
+    
+
+    method getDescription {} {
+        return "Accepts .jpg and .jpeg files"
+    }
+}
+jregisterclass {org.allbinary.media.image.filter.ImageFileFilter} ::ImageFileFilter
+
+namespace eval ::ImageFileFilter {
 }
 
-
-sub getDescription {
-    my ($self) = @_;
-        return "Accepts .jpg and .jpeg files";
-}
-
-use java::lang::Object ();
-use java::io::File ();
-# use javax::swing::filechooser::FileFilter ();
-
-1;
 

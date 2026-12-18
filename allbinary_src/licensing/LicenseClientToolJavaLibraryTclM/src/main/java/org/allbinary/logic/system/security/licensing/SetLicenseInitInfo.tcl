@@ -11,92 +11,95 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.system.security.licensing
 
-package org::allbinary::logic::system::security::licensing::SetLicenseInitInfo;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $stdinput, 'java::lang::LazyStatic', sub { 'java::io::BufferedReader'->new('java::io::InputStreamReader'->new($java::lang::System::in)) };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{vector} = 'org::allbinary::logic::system::security::licensing::BasicArrayListD'->new();
+if {[info object isa class ::SetLicenseInitInfo]} {
+    oo::define ::SetLicenseInitInfo superclass ::JObject
+} else {
+oo::class create ::SetLicenseInitInfo {
+    superclass ::JObject
+}
 }
 
-
-sub new {
-    my ($class, $options) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        'org::allbinary::business::init::LicenseInitInfoUtil'->getInstance()->setFilePath($org::allbinary::logic::system::security::licensing::PrintLicenseInitInfo::PATH + 'org::allbinary::globals::PATH_GLOBALS'->getInstance()->{INIT_PATH});
-        for (my $index = 1; $index < scalar(@{$options}); $index++) {
-            $self->{vector}->add($options->[$index]);
+oo::define ::SetLicenseInitInfo {
+    method initDefaults_SetLicenseInitInfo {} {
+        my variable vector
+        set vector {}
+    }
+    method initFields_SetLicenseInitInfo {} {
+        my jset vector [::BasicArrayListD new]
+        return
+    }
+    
+    constructor {options} {
+        my initDefaults_SetLicenseInitInfo
+        next
+        my initFields_SetLicenseInitInfo
+        [::LicenseInitInfoUtil::getInstance] setFilePath [string cat [::PrintLicenseInitInfo::staticGet_PATH] [[::PATH_GLOBALS::getInstance] jget INIT_PATH]]
+        for {set index 1} {[expr {$index < [$options length]}]} {jpostincr index 1} {
+            [my jget vector] add [$options get $index]
         }
-    return $self;
-}
+    }
+    
 
-
-# throws Exception
-sub getLicenseInitInfo {
-    my ($self) = @_;
-        my $licenseInitInfoUtil = 'org::allbinary::business::init::LicenseInitInfoUtil'->getInstance();
-        if ('org::allbinary::logic::io::file::FileFactory'->getInstance()->isFile($licenseInitInfoUtil->{INITFILENAME})) {
-            return $licenseInitInfoUtil->read();
+    method getLicenseInitInfo {} {
+        set licenseInitInfoUtil [::LicenseInitInfoUtil::getInstance]
+        if {[[::FileFactory::getInstance] isFile [$licenseInitInfoUtil jget INITFILENAME]]} {
+            return [$licenseInitInfoUtil read]
         } else {
-            return 'org::allbinary::business::init::LicenseInitInfo'->new();
+            return [::LicenseInitInfo new]
         }
-}
+    }
+    
 
-
-sub createNewLicenseInitInfo {
-    my ($self, $licenceServerVector) = @_;
+    method createNewLicenseInitInfo {licenceServerVector} {
         try {
-            if (!defined($licenceServerVector)) {
-                die ("null BasicArrayList Passed - Just Make Empty if you want");
+            if {[expr {$licenceServerVector eq {}}]} {
+                ::error [jexception Exception "null BasicArrayList Passed - Just Make Empty if you want"]
             }
-            my $licenseInitInfo = $self->getLicenseInitInfo();
-            print("License Serv Example: http://www.dartstatistics.com/LicServ/serverssl.php", "\n");
-            $licenseInitInfo->clearServers();
-            my $file = 'java::io::File'->new($org::allbinary::logic::system::security::licensing::PrintLicenseInitInfo::PATH . "licenseservers.txt");
-            my $reader = 'java::io::FileReader'->new($file);
-            my $lineNumberReader = 'java::io::LineNumberReader'->new($reader);
-            while ($lineNumberReader->ready()) {
-                $licenseInitInfo->addServer($lineNumberReader->readLine());
+            set licenseInitInfo [my getLicenseInitInfo]
+            puts [jstr "License Serv Example: http://www.dartstatistics.com/LicServ/serverssl.php"]
+            $licenseInitInfo clearServers
+            set file [::File new [string cat [::PrintLicenseInitInfo::staticGet_PATH] "licenseservers.txt"]]
+            set reader [::FileReader new $file]
+            set lineNumberReader [::LineNumberReader new $reader]
+            while {[$lineNumberReader ready]} {
+                $licenseInitInfo addServer [$lineNumberReader readLine]
             }
-            'org::allbinary::business::init::LicenseInitInfoUtil'->getInstance()->write($licenseInitInfo);
-            'org::allbinary::business::init::LicenseInitInfoUtil'->getInstance()->read();
-        } catch ($e) {
-            print("Error: " . $e);
-            print(STDERR $e, "\n");
+            [::LicenseInitInfoUtil::getInstance] write $licenseInitInfo
+            [::LicenseInitInfoUtil::getInstance] read
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            puts [jstr [string cat "Error: " [jstr $e]]]
+            $e printStackTrace
         }
+    }
+    
+}
+jregisterclass {org.allbinary.logic.system.security.licensing.SetLicenseInitInfo} ::SetLicenseInitInfo
+
+namespace eval ::SetLicenseInitInfo {
+    variable stdinputValue {}
+    variable stdinputSet 0
+    proc staticGet_stdinput {} {
+        variable stdinputValue
+        variable stdinputSet
+        if {!$stdinputSet} {
+            set stdinputSet 1
+            set stdinputValue [::BufferedReader new [::InputStreamReader new [::System::staticGet_in]]]
+        }
+        return $stdinputValue
+    }
+    proc staticSet_stdinput {value} {
+        variable stdinputValue
+        variable stdinputSet
+        set stdinputSet 1
+        set stdinputValue $value
+    }
+    proc main {args} {
+        set initInfo [::SetLicenseInitInfo new $args]
+        $initInfo createNewLicenseInitInfo [::BasicArrayListD new]
+    }
 }
 
-
-# throws Exception
-sub main {
-    my ($class, $args) = @_;
-        my $initInfo = 'org::allbinary::logic::system::security::licensing::SetLicenseInitInfo'->new($args);
-        $initInfo->createNewLicenseInitInfo('org::allbinary::logic::system::security::licensing::BasicArrayListD'->new());
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use java::io::BufferedReader ();
-# use java::io::InputStreamReader ();
-use org::allbinary::business::init::LicenseInitInfo ();
-use org::allbinary::business::init::LicenseInitInfoUtil ();
-use org::allbinary::logic::io::file::FileFactory ();
-use org::allbinary::globals::PATH_GLOBALS ();
-use java::io::File ();
-# use java::io::FileReader ();
-# use java::io::LineNumberReader ();
-use org::allbinary::util::BasicArrayList ();
-use java::lang::System ();
-use org::allbinary::logic::system::security::licensing::BasicArrayListD ();
-use org::allbinary::logic::system::security::licensing::PrintLicenseInitInfo ();
-
-1;
 

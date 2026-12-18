@@ -11,179 +11,162 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.business.context.modules.storefront.customizer.generic.page
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::PageView}
 
-package views::business::context::modules::storefront::customizer::generic::page::PageValidationView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'views::business::context::modules::storefront::customizer::generic::page::PageView','org::allbinary::logic::control::validate::ValidationComponentInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::PageValidationView]} {
+    oo::define ::PageValidationView superclass ::PageView
+} else {
+oo::class create ::PageValidationView {
+    superclass ::PageView
+}
 }
 
-
-sub new {
-    my ($class, $transformInfoInterface) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface);
-    _init_fields($self);
-        # super(...) made $self above
-        if ($views::business::context::modules::storefront::customizer::generic::page::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::modules::storefront::customizer::generic::page::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("View Name: " . $transformInfoInterface->getName(), $self, "PageViewValidation()");
+oo::define ::PageValidationView {
+    method initDefaults_PageValidationView {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_PageValidationView {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    constructor {transformInfoInterface} {
+        my initDefaults_PageValidationView
+        next $transformInfoInterface
+        my initFields_PageValidationView
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            [my jget logUtil] putF [string cat "View Name: " [$transformInfoInterface getName]] [self] "PageViewValidation()"
         }
-    return $self;
-}
+    }
+    
 
-
-sub isValid {
-    my ($self) = @_;
+    method isValid {} {
+        my variable logUtil
         try {
-            my $isValid = 1;
-            if ($views::business::context::modules::storefront::customizer::generic::page::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::modules::storefront::customizer::generic::page::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{IS_VALID});
+            set isValid true
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                $logUtil putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget IS_VALID]
             }
-            my $transformInfoEntityInterface = 'org::allbinary::data::tables::transform::info::TransformInfoEntityBuilder'->getInstance();
-            my $pageObjectConfigInterface = $self->getTransformInfoInterface()->getObjectConfigInterface();
-            my $allViewsToBeModifiedVector = $pageObjectConfigInterface->getGroupTransforms();
-            if ($views::business::context::modules::storefront::customizer::generic::page::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::modules::storefront::customizer::generic::page::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                $self->{logUtil}->putF("Views To Be Modified: " . $allViewsToBeModifiedVector->size(), $self, "get(transformInfoInterface)");
+            set transformInfoEntityInterface [::TransformInfoEntityBuilder::getInstance]
+            set pageObjectConfigInterface [[my getTransformInfoInterface] getObjectConfigInterface]
+            set allViewsToBeModifiedVector [$pageObjectConfigInterface getGroupTransforms]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                $logUtil putF [string cat "Views To Be Modified: " [jstr [$allViewsToBeModifiedVector size]]] [self] "get(transformInfoInterface)"
             }
-            my $size = $allViewsToBeModifiedVector->size();
-            for (my $index = 0; $index < $size; $index++) {
-                my $transformInfoInterface = $allViewsToBeModifiedVector->get($index);
-                my $viewNameOfViewToBeModified = $transformInfoInterface->getName();
-                if ($views::business::context::modules::storefront::customizer::generic::page::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::modules::storefront::customizer::generic::page::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                    my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-                    $stringBuffer->append($self->getTransformInfoInterface()->getName());
-                    $stringBuffer->append(" is modifying view: ");
-                    $stringBuffer->append($viewNameOfViewToBeModified);
-                    $self->{logUtil}->putF($stringBuffer->toString(), $self, "insert()");
+            set size [$allViewsToBeModifiedVector size]
+            for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                set transformInfoInterface [$allViewsToBeModifiedVector get $index]
+                set viewNameOfViewToBeModified [$transformInfoInterface getName]
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                    set stringBuffer [::StringMaker new]
+                    $stringBuffer append [[my getTransformInfoInterface] getName]
+                    $stringBuffer append " is modifying view: "
+                    $stringBuffer append $viewNameOfViewToBeModified
+                    $logUtil putF [jstr $stringBuffer] [self] "insert()"
                 }
-                my $httpTransformInfoInterface = $self->getTransformInfoInterface();
-                my $specifiedTransformInfoInterface = $transformInfoEntityInterface->get($viewNameOfViewToBeModified, $httpTransformInfoInterface->getPropertiesHashMap(), $httpTransformInfoInterface->getPageContext());
-                if ($views::business::context::modules::storefront::customizer::generic::page::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::modules::storefront::customizer::generic::page::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                    my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-                    $stringBuffer->append($self->getTransformInfoInterface()->getName());
-                    $stringBuffer->append(" is adding data to view: ");
-                    $stringBuffer->append($viewNameOfViewToBeModified);
-                    $self->{logUtil}->putF($stringBuffer->toString(), $self, "insert()");
+                set httpTransformInfoInterface [my getTransformInfoInterface]
+                set specifiedTransformInfoInterface [$transformInfoEntityInterface get $viewNameOfViewToBeModified [$httpTransformInfoInterface getPropertiesHashMap] [$httpTransformInfoInterface getPageContext]]
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                    set stringBuffer [::StringMaker new]
+                    $stringBuffer append [[my getTransformInfoInterface] getName]
+                    $stringBuffer append " is adding data to view: "
+                    $stringBuffer append $viewNameOfViewToBeModified
+                    $logUtil putF [jstr $stringBuffer] [self] "insert()"
                 }
-                my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-                my $title = $specifiedTransformInfoInterface->getName()->substring($self->getTransformInfoInterface()->getStoreName()->length());
-                if (($title cmp "index") == 0) {
-                    $hashMap->put('org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleData'->getInstance()->{TEXT}, $self->getTransformInfoInterface()->getStoreName() . " - Home Page");
+                set hashMap [[::StdUtil::getInstance] createHashMap]
+                set title [[$specifiedTransformInfoInterface getName] substring [[[my getTransformInfoInterface] getStoreName] length]]
+                if {[expr {[jcompareto $title "index"] == 0}]} {
+                    $hashMap put [[::TitleData::getInstance] jget TEXT] [string cat [[my getTransformInfoInterface] getStoreName] " - Home Page"]
                 } else {
-                    $hashMap->put('org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleData'->getInstance()->{TEXT}, $self->getTransformInfoInterface()->getStoreName() . " -" . $title);
+                    $hashMap put [[::TitleData::getInstance] jget TEXT] [string cat [string cat [[my getTransformInfoInterface] getStoreName] " -"] $title]
                 }
-                my $pageValidation = 'org::allbinary::logic::visual::transform::template::customizer::page::PageValidation'->new($hashMap);
-                if ($pageValidation->isValid() == 0) {
-                    $isValid = 0;
+                set pageValidation [::PageValidation new $hashMap]
+                if {[expr {[$pageValidation isValid] == false}]} {
+                    set isValid false
                 }
-                if ($isValid == 1) {
-                    my $document = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create();
-                    $document->appendChild($pageValidation->toXmlNode($document));
-                    my $documentString = 'org::allbinary::data::tree::dom::document::XmlDocumentHelper'->toString($document);
-                    if ($views::business::context::modules::storefront::customizer::generic::page::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::modules::storefront::customizer::generic::page::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-                        $stringBuffer->append($viewNameOfViewToBeModified);
-                        $stringBuffer->append(" is changing data in ");
-                        $stringBuffer->append($specifiedTransformInfoInterface->getDataFilePath()->toString());
-                        $stringBuffer->append(" to the following data:\n");
-                        $stringBuffer->append($documentString);
-                        $self->{logUtil}->putF($stringBuffer->toString(), $self, $self->{commonStrings}->{IS_VALID});
+                if {[expr {$isValid eq true}]} {
+                    set document [::DomDocumentHelper::create]
+                    $document appendChild [$pageValidation toXmlNode $document]
+                    set documentString [::XmlDocumentHelper::toString1 $document]
+                    if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                        set stringBuffer [::StringMaker new]
+                        $stringBuffer append $viewNameOfViewToBeModified
+                        $stringBuffer append " is changing data in "
+                        $stringBuffer append [jstr [$specifiedTransformInfoInterface getDataFilePath]]
+                        $stringBuffer append " to the following data:\n"
+                        $stringBuffer append $documentString
+                        $logUtil putF [jstr $stringBuffer] [self] [[my jget commonStrings] jget IS_VALID]
                     }
-                    'views::business::context::modules::storefront::customizer::CustomizerUtil'->getInstance()->write($specifiedTransformInfoInterface, $documentString);
+                    [::CustomizerUtil::getInstance] write $specifiedTransformInfoInterface $documentString
                 }
             }
-            return $isValid;
-        } catch ($e) {
-            if ($views::business::context::modules::storefront::customizer::generic::page::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::modules::storefront::customizer::generic::page::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                $self->{logUtil}->put("Failed to validate", $self, $self->{commonStrings}->{IS_VALID}, $e);
+            return $isValid
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                $logUtil put "Failed to validate" [self] [[my jget commonStrings] jget IS_VALID] $e
             }
-            return 0;
+            return false
         }
-}
+    }
+    
 
-
-sub validationInfo {
-    my ($self) = @_;
+    method validationInfo {} {
         try {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            my $transformInfoEntityInterface = 'org::allbinary::data::tables::transform::info::TransformInfoEntityBuilder'->getInstance();
-            my $objectConfig = $self->getTransformInfoInterface()->getObjectConfigInterface();
-            my $httpTransformInfoInterface = $self->getTransformInfoInterface();
-            my $allViewsToBeModifiedVector = $objectConfig->getGroupTransforms();
-            my $size = $allViewsToBeModifiedVector->size();
-            for (my $index = 0; $index < $size; $index++) {
-                my $transformInfoInterface = $allViewsToBeModifiedVector->get($index);
-                my $viewNameOfViewToBeModified = $transformInfoInterface->getName();
-                my $specifiedTransformInfoInterface = $transformInfoEntityInterface->get($viewNameOfViewToBeModified, $httpTransformInfoInterface->getPropertiesHashMap(), $httpTransformInfoInterface->getPageContext());
-                my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-                my $title = $specifiedTransformInfoInterface->getName()->substring($self->getTransformInfoInterface()->getStoreName()->length());
-                if (($title cmp "index") == 0) {
-                    $hashMap->put('org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleData'->getInstance()->{TEXT}, $self->getTransformInfoInterface()->getStoreName() . " - Home Page");
+            set stringBuffer [::StringMaker new]
+            set transformInfoEntityInterface [::TransformInfoEntityBuilder::getInstance]
+            set objectConfig [[my getTransformInfoInterface] getObjectConfigInterface]
+            set httpTransformInfoInterface [my getTransformInfoInterface]
+            set allViewsToBeModifiedVector [$objectConfig getGroupTransforms]
+            set size [$allViewsToBeModifiedVector size]
+            for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                set transformInfoInterface [$allViewsToBeModifiedVector get $index]
+                set viewNameOfViewToBeModified [$transformInfoInterface getName]
+                set specifiedTransformInfoInterface [$transformInfoEntityInterface get $viewNameOfViewToBeModified [$httpTransformInfoInterface getPropertiesHashMap] [$httpTransformInfoInterface getPageContext]]
+                set hashMap [[::StdUtil::getInstance] createHashMap]
+                set title [[$specifiedTransformInfoInterface getName] substring [[[my getTransformInfoInterface] getStoreName] length]]
+                if {[expr {[jcompareto $title "index"] == 0}]} {
+                    $hashMap put [[::TitleData::getInstance] jget TEXT] [string cat [[my getTransformInfoInterface] getStoreName] " - Home Page"]
                 } else {
-                    $hashMap->put('org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleData'->getInstance()->{TEXT}, $self->getTransformInfoInterface()->getStoreName() . " -" . $title);
+                    $hashMap put [[::TitleData::getInstance] jget TEXT] [string cat [string cat [[my getTransformInfoInterface] getStoreName] " -"] $title]
                 }
-                my $pageValidation = 'org::allbinary::logic::visual::transform::template::customizer::page::PageValidation'->new($hashMap);
-                if ($pageValidation->isValid() == 0) {
-                    $stringBuffer->append("TransformInfo Name for PageValidation:" . $specifiedTransformInfoInterface->getName());
-                    $stringBuffer->append("PageValidation:" . $hashMap);
-                    $stringBuffer->append("PageValidation Info:" . $pageValidation->validationInfo());
+                set pageValidation [::PageValidation new $hashMap]
+                if {[expr {[$pageValidation isValid] == false}]} {
+                    $stringBuffer append [string cat "TransformInfo Name for PageValidation:" [$specifiedTransformInfoInterface getName]]
+                    $stringBuffer append [string cat "PageValidation:" [jstr $hashMap]]
+                    $stringBuffer append [string cat "PageValidation Info:" [jstr [$pageValidation validationInfo]]]
                 }
             }
-            return $stringBuffer->toString();
-        } catch ($e) {
-            if ($views::business::context::modules::storefront::customizer::generic::page::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::modules::storefront::customizer::generic::page::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                $self->{logUtil}->put("Failed to generate validation error info", $self, "validationInfo()", $e);
+            return [jstr $stringBuffer]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                [my jget logUtil] put "Failed to generate validation error info" [self] "validationInfo()" $e
             }
-            return "An auto generated page name was invalid.";
+            return "An auto generated page name was invalid."
         }
+    }
+    
+
+    method toValidationInfoDoc {} {
+        return {}
+    }
+    
+
+    method toValidationInfoNode {document} {
+        return {}
+    }
+    
+
+    method getTransformInfoInterface {} {
+        return [my [jsupermethod [self class] getTransformInfoInterface]]
+    }
+}
+jregisterclass {views.business.context.modules.storefront.customizer.generic.page.PageValidationView} ::PageValidationView {::ValidationComponentInterface}
+
+namespace eval ::PageValidationView {
 }
 
-
-sub toValidationInfoDoc {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub toValidationInfoNode {
-    my ($self, $document) = @_;
-        return undef;
-}
-
-
-# throws Exception
-sub getTransformInfoInterface {
-    my ($self) = @_;
-        return $self->SUPER::getTransformInfoInterface();
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::data::tables::transform::info::TransformInfoEntity ();
-use org::allbinary::data::tables::transform::info::TransformInfoEntityBuilder ();
-use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
-use org::allbinary::data::tree::dom::document::XmlDocumentHelper ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::control::validate::ValidationComponentInterface ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::visual::transform::info::TransformInfo ();
-use org::allbinary::logic::visual::transform::info::TransformInfoHttpInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigInterface ();
-use org::allbinary::logic::visual::transform::template::customizer::page::PageValidation ();
-use org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleData ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use views::business::context::modules::storefront::customizer::CustomizerUtil ();
-use views::business::context::modules::storefront::customizer::generic::page::PageView ();
-
-1;
 

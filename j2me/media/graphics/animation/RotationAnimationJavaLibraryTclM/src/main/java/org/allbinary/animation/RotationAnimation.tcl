@@ -24,10 +24,11 @@ oo::class create ::RotationAnimation {
 
 oo::define ::RotationAnimation {
     method initDefaults_RotationAnimation {} {
-        my jset frameUtil {}
-        my jset directionUtil {}
-        my jset angleInfo {}
-        my jset circularIndexUtil {}
+        my variable frameUtil directionUtil angleInfo circularIndexUtil
+        set frameUtil {}
+        set directionUtil {}
+        set angleInfo {}
+        set circularIndexUtil {}
     }
     method initFields_RotationAnimation {} {
         my jset frameUtil [::FrameUtil::getInstance]
@@ -73,8 +74,9 @@ oo::define ::RotationAnimation {
     
 
     method setFrame {index} {
-        [my jget circularIndexUtil] setIndex $index
-        set newFrame [[my jget circularIndexUtil] getIndex]
+        my variable circularIndexUtil
+        $circularIndexUtil setIndex $index
+        set newFrame [$circularIndexUtil getIndex]
         [my jget angleInfo] adjustAngle $newFrame
     }
     

@@ -18,9 +18,7 @@ oo::define ::SwtOpenGLESImageBridge {
     }
     
     constructor {} {
-        my initDefaults_SwtOpenGLESImageBridge
         next
-        my initFields_SwtOpenGLESImageBridge
     }
     
     

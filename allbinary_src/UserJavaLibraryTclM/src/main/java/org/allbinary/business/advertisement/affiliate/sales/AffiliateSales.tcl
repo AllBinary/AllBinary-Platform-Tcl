@@ -11,29 +11,35 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.advertisement.affiliate.sales
 
-package org::allbinary::business::advertisement::affiliate::sales::AffiliateSales;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::AffiliateSales]} {
+    oo::define ::AffiliateSales superclass ::JObject
+} else {
+oo::class create ::AffiliateSales {
+    superclass ::JObject
+}
 }
 
+oo::define ::AffiliateSales {
+    method initDefaults_AffiliateSales {} {
+    }
+    method initFields_AffiliateSales {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
 
-sub isValid {
-    my ($self) = @_;
-        return 1;
+    method isValid {} {
+        return true
+    }
+}
+jregisterclass {org.allbinary.business.advertisement.affiliate.sales.AffiliateSales} ::AffiliateSales
+
+namespace eval ::AffiliateSales {
 }
 
-use java::lang::Object ();
-
-1;
 

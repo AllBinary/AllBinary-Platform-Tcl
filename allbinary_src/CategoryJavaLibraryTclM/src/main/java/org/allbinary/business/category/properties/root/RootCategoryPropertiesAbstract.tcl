@@ -11,158 +11,131 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.category.properties.root
 
-package org::allbinary::business::category::properties::root::RootCategoryPropertiesAbstract;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::business::category::properties::root::RootCategoryPropertiesInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{category} = 'org::allbinary::business::category::CategoryData'->getInstance()->{ROOTCATEGORY};
-    $self->{fileName} = $self->{category} . 'org::allbinary::logic::io::path::AbPathData'->getInstance()->{EXTENSION_SEP} . 'org::allbinary::business::category::CategoryData'->getInstance()->{UNCRYPTED_EXTENSION};
+if {[info object isa class ::RootCategoryPropertiesAbstract]} {
+    oo::define ::RootCategoryPropertiesAbstract superclass ::JObject
+} else {
+oo::class create ::RootCategoryPropertiesAbstract {
+    superclass ::JObject
+}
 }
 
+oo::define ::RootCategoryPropertiesAbstract {
+    method initDefaults_RootCategoryPropertiesAbstract {} {
+        my variable category fileName
+        set category {}
+        set fileName {}
+    }
+    method initFields_RootCategoryPropertiesAbstract {} {
+        my jset category [[::CategoryData::getInstance] jget ROOTCATEGORY]
+        my jset fileName [string cat [string cat [my jget category] [[::AbPathData::getInstance] jget EXTENSION_SEP]] [[::CategoryData::getInstance] jget UNCRYPTED_EXTENSION]]
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_RootCategoryPropertiesAbstract
+        next
+        my initFields_RootCategoryPropertiesAbstract
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+    method getKey {} {
+        return [my getValue]
+    }
+    
+
+    method getValue {} {
+        return [my jget category]
+    }
+    
+
+    method setValue {value} {
+        ::error [jexception Exception "No Value Allowed"]
+    }
+    
+    method setRootFilePath {args} {
+        if {[llength $args] == 1 && [joverload $args {AbPath}]} {
+            lassign $args value
+        ::error [jexception RuntimeException {}]
+            return
+        }
+        if {[llength $args] == 1 && [joverload $args {String}]} {
+            lassign $args value
+        ::error [jexception Exception "No Value Allowed"]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
+
+    method getRootFilePath {} {
+        ::error [jexception Exception "No Value Allowed"]
+    }
+    
+
+    method isRealRoot {} {
+        ::error [jexception Exception "No A Real Root"]
+    }
+    
+
+    method isRoot {} {
+        ::error [jexception Exception "Root but not implemented"]
+    }
+    
+
+    method getWebAppPath {categoryHierarchyInterface} {
+        ::error [jexception Exception "Not Root"]
+    }
+    
+
+    method getPath {categoryHierarchyInterface} {
+        return [::AbPath::createAbPath]
+    }
+    
+
+    method getFileName {} {
+        return [my jget fileName]
+    }
+    
+
+    method isValid {} {
+        return true
+    }
+    
+
+    method toHashMap {} {
+        set categoryHashMap [[::StdUtil::getInstance] createHashMap]
+        $categoryHashMap put [[::CategoryData::getInstance] jget NAME] [my jget category]
+        return $categoryHashMap
+    }
+    
+
+    method toVector {} {
+        set categoryVector [::BasicArrayListD new]
+        $categoryVector add [my jget category]
+        return $categoryVector
+    }
+    
+
+    method toValidationInfoDoc {} {
+        return {}
+    }
+    
+
+    method toValidationInfoNode {document} {
+        return {}
+    }
+    
+
+    method validationInfo {} {
+        return {}
+    }
+}
+jregisterclass {org.allbinary.business.category.properties.root.RootCategoryPropertiesAbstract} ::RootCategoryPropertiesAbstract {::RootCategoryPropertiesInterface}
+
+namespace eval ::RootCategoryPropertiesAbstract {
 }
 
-
-sub getKey {
-    my ($self) = @_;
-        return $self->getValue();
-}
-
-
-sub getValue {
-    my ($self) = @_;
-        return $self->{category};
-}
-
-
-# throws Exception
-sub setValue {
-    my ($self, $value) = @_;
-        die ("No Value Allowed");
-}
-
-
-# throws Exception
-sub setRootFilePath {
-    my ($self, $value) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub setRootFilePath {
-    my ($self, $value) = @_;
-        die ("No Value Allowed");
-}
-
-
-# throws Exception
-sub getRootFilePath {
-    my ($self) = @_;
-        die ("No Value Allowed");
-}
-
-
-# throws Exception
-sub isRealRoot {
-    my ($self) = @_;
-        die ("No A Real Root");
-}
-
-
-# throws Exception
-sub isRoot {
-    my ($self) = @_;
-        die ("Root but not implemented");
-}
-
-
-# throws Exception
-sub getWebAppPath {
-    my ($self, $categoryHierarchyInterface) = @_;
-        die ("Not Root");
-}
-
-
-sub getPath {
-    my ($self, $categoryHierarchyInterface) = @_;
-        return 'org::allbinary::logic::io::path::AbPath'->createAbPath();
-}
-
-
-sub getFileName {
-    my ($self) = @_;
-        return $self->{fileName};
-}
-
-
-sub isValid {
-    my ($self) = @_;
-        return 1;
-}
-
-
-sub toHashMap {
-    my ($self) = @_;
-        my $categoryHashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $categoryHashMap->put('org::allbinary::business::category::CategoryData'->getInstance()->{NAME}, $self->{category});
-        return $categoryHashMap;
-}
-
-
-sub toVector {
-    my ($self) = @_;
-        my $categoryVector = 'org::allbinary::util::BasicArrayListD'->new();
-        $categoryVector->add($self->{category});
-        return $categoryVector;
-}
-
-
-# throws Exception
-sub toValidationInfoDoc {
-    my ($self) = @_;
-        return undef;
-}
-
-
-# throws Exception
-sub toValidationInfoNode {
-    my ($self, $document) = @_;
-        return undef;
-}
-
-
-# throws Exception
-sub validationInfo {
-    my ($self) = @_;
-        return undef;
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::category::CategoryData ();
-use org::allbinary::business::category::hierarchy::CategoryHierarchyInterface ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::logic::io::path::AbPathData ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::business::category::properties::root::RootCategoryPropertiesInterface ();
-
-1;
 

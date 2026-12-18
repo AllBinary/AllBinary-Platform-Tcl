@@ -11,23 +11,30 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image.search
 
-package org::allbinary::media::image::search::StatisticalMatchConstraints;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::StatisticalMatchConstraints]} {
+    oo::define ::StatisticalMatchConstraints superclass ::JObject
+} else {
+oo::class create ::StatisticalMatchConstraints {
+    superclass ::JObject
+}
 }
 
-use java::lang::Object ();
+oo::define ::StatisticalMatchConstraints {
+    method initDefaults_StatisticalMatchConstraints {} {
+    }
+    method initFields_StatisticalMatchConstraints {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+}
+jregisterclass {org.allbinary.media.image.search.StatisticalMatchConstraints} ::StatisticalMatchConstraints
 
-1;
+namespace eval ::StatisticalMatchConstraints {
+}
+
 

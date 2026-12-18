@@ -11,61 +11,60 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tables.user.commerce.inventory.item
 
-# Java interface
-package org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::data::tables::BasicDataTableInterface';
-
-
-
-# throws MoneyException
-sub getItem {
-    my ($self, $id) = @_;
-    die "abstract method getItem";
+if {[info object isa class ::InventoryEntityInterface]} {
+    oo::define ::InventoryEntityInterface superclass ::JObject
+} else {
+oo::class create ::InventoryEntityInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::InventoryEntityInterface {
+    method initDefaults_InventoryEntityInterface {} {
+    }
+    method initFields_InventoryEntityInterface {} {
+        return
+    }
+    
 
-# throws Exception
-sub getItems {
-    my ($self, $storeFrontInterface) = @_;
-    die "abstract method getItems";
+    method getItem {id} {
+        ::error [jexception AbstractMethodError getItem]
+    }
+    
+
+    method getItems {storeFrontInterface} {
+        ::error [jexception AbstractMethodError getItems]
+    }
+    
+    method getWeight {args} {
+        if {[llength $args] == 1} {
+            lassign $args id
+        ::error [jexception AbstractMethodError getWeight]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+
+    method deleteWhere {key value} {
+        ::error [jexception AbstractMethodError deleteWhere]
+    }
+    
+
+    method insert {values} {
+        ::error [jexception AbstractMethodError insert]
+    }
+    
+
+    method update {updatedValues} {
+        ::error [jexception AbstractMethodError update]
+    }
+}
+jregisterclass {org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityInterface} ::InventoryEntityInterface {::BasicDataTableInterface}
+
+namespace eval ::InventoryEntityInterface {
 }
 
-
-sub getWeight {
-    my ($self, $id) = @_;
-    die "abstract method getWeight";
-}
-
-
-sub deleteWhere {
-    my ($self, $key, $value) = @_;
-    die "abstract method deleteWhere";
-}
-
-
-sub insert {
-    my ($self, $values) = @_;
-    die "abstract method insert";
-}
-
-
-sub update {
-    my ($self, $updatedValues) = @_;
-    die "abstract method update";
-}
-
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::business::user::commerce::inventory::item::ItemInterface ();
-use org::allbinary::business::user::commerce::money::MoneyException ();
-use org::allbinary::data::tables::BasicDataTableInterface ();
-
-1;
 

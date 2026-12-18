@@ -11,7 +11,8 @@ oo::class create ::AnalogLocationInputFactory {
 
 oo::define ::AnalogLocationInputFactory {
     method initDefaults_AnalogLocationInputFactory {} {
-        my jset list {}
+        my variable list
+        set list {}
     }
     method initFields_AnalogLocationInputFactory {} {
         my jset list [::BasicArrayListD new]
@@ -27,13 +28,14 @@ oo::define ::AnalogLocationInputFactory {
     
 
     method addPlayer {playerInputId} {
+        my variable list
         set analogLocationInput [::AnalogLocationInput::staticGet_NULL_ANALOG_LOCATION_INPUT]
-        if {[expr {$playerInputId < [[my jget list] size]}]} {
-            set analogLocationInput [[my jget list] get $playerInputId]
+        if {[expr {$playerInputId < [$list size]}]} {
+            set analogLocationInput [$list get $playerInputId]
         }
         if {[expr {$analogLocationInput eq [::AnalogLocationInput::staticGet_NULL_ANALOG_LOCATION_INPUT]}]} {
             set analogLocationInput [::AnalogLocationInput new $playerInputId]
-            [my jget list] add $analogLocationInput
+            $list add $analogLocationInput
         }
     }
     

@@ -11,108 +11,112 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.system.security.licensing.registration
 
-package org::allbinary::logic::system::security::licensing::registration::RegistrationConfiguration;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $SINGLETON, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::system::security::licensing::registration::RegistrationConfiguration'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{registrationCode} = "No Registration Code";
-    $self->{NAME} = "registrationid";
-    $self->{FILE} = "Registration.dat";
+if {[info object isa class ::RegistrationConfiguration]} {
+    oo::define ::RegistrationConfiguration superclass ::JObject
+} else {
+oo::class create ::RegistrationConfiguration {
+    superclass ::JObject
+}
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
+oo::define ::RegistrationConfiguration {
+    method initDefaults_RegistrationConfiguration {} {
+        my variable logUtil registrationCode NAME FILE
+        set logUtil {}
+        set registrationCode {}
+        set NAME {}
+        set FILE {}
+    }
+    method initFields_RegistrationConfiguration {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset registrationCode "No Registration Code"
+        my jset NAME "registrationid"
+        my jset FILE "Registration.dat"
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_RegistrationConfiguration
+        next
+        my initFields_RegistrationConfiguration
         try {
-            if ('org::allbinary::logic::io::file::FileFactory'->getInstance()->isFile($self->{FILE})) {
-                $self->read();
+            if {[[::FileFactory::getInstance] isFile [my jget FILE]]} {
+                my read
             } else {
-                $self->write();
+                my write
             }
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{CONSTRUCTOR}, $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set commonStrings [::CommonStrings::getInstance]
+            [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget CONSTRUCTOR] $e
         }
-    return $self;
-}
+    }
+    
+    
 
+    method read {} {
+        set fileInputStreamFactory [::FileStreamFactory::getInstance]
+        set fileInputStream [$fileInputStreamFactory getFileInputStreamInstance [[::StringUtil::getInstance] jget EMPTY_STRING] [my jget FILE]]
+        set dataInputStream [::DataInputStream new $fileInputStream]
+        my setRegistrationCode [$dataInputStream readUTF]
+        ::PreLogUtil::put [jstr [[[::StringMaker new] append "Read Configuration: "] append [jstr [self]]]] [self] "read"
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::system::security::licensing::registration::RegistrationConfiguration::SINGLETON;
-}
-
-
-# throws Exception
-sub read {
-    my ($self) = @_;
-        my $fileInputStreamFactory = 'org::allbinary::logic::io::FileStreamFactory'->getInstance();
-        my $fileInputStream = $fileInputStreamFactory->getFileInputStreamInstance('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, $self->{FILE});
-        my $dataInputStream = 'java::io::DataInputStream'->new($fileInputStream);
-        $self->setRegistrationCode($dataInputStream->readUTF());
-        'org::allbinary::logic::communication::log::PreLogUtil'->put('org::allbinary::logic::string::StringMaker'->new()->append("Read Configuration: ")->append($self->toString())->toString(), $self, "read");
-}
-
-
-# throws Exception
-sub write {
-    my ($self) = @_;
-        my $dataOutputStream = undef;
+    method write {} {
+        set dataOutputStream {}
         try {
-            $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("Write Configuration: ")->append($self->toString())->toString(), $self, "write");
-            my $fileInputStreamFactory = 'org::allbinary::logic::io::FileStreamFactory'->getInstance();
-            my $fileOutputStream = $fileInputStreamFactory->getFileOutputStreamInstance('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, $self->{FILE});
-            $dataOutputStream = 'org::allbinary::logic::io::AbDataOutputStream'->new($fileOutputStream);
-            $dataOutputStream->writeUTF($self->getRegistrationCode());
-            $dataOutputStream->flush();
-        } catch ($exception) { die $exception; } finally {
-            'org::allbinary::logic::io::StreamUtil'->getInstance()->close($dataOutputStream);
+            [my jget logUtil] putF [jstr [[[::StringMaker new] append "Write Configuration: "] append [jstr [self]]]] [self] "write"
+            set fileInputStreamFactory [::FileStreamFactory::getInstance]
+            set fileOutputStream [$fileInputStreamFactory getFileOutputStreamInstance [[::StringUtil::getInstance] jget EMPTY_STRING] [my jget FILE]]
+            set dataOutputStream [::AbDataOutputStream new $fileOutputStream]
+            $dataOutputStream writeUTF [my getRegistrationCode]
+            $dataOutputStream flush
+        } finally {
+            [::StreamUtil::getInstance] close $dataOutputStream
         }
+    }
+    
+
+    method toString {} {
+        return [jstr [[[::StringMaker new] append "Registration Code: "] append [my getRegistrationCode]]]
+    }
+    
+
+    method setRegistrationCode {registrationCode} {
+        my jset registrationCode $registrationCode
+    }
+    
+
+    method getRegistrationCode {} {
+        return [my jget registrationCode]
+    }
+}
+jregisterclass {org.allbinary.logic.system.security.licensing.registration.RegistrationConfiguration} ::RegistrationConfiguration
+
+namespace eval ::RegistrationConfiguration {
+    variable SINGLETONValue {}
+    variable SINGLETONSet 0
+    proc staticGet_SINGLETON {} {
+        variable SINGLETONValue
+        variable SINGLETONSet
+        if {!$SINGLETONSet} {
+            set SINGLETONSet 1
+            set SINGLETONValue [::RegistrationConfiguration new]
+        }
+        return $SINGLETONValue
+    }
+    proc staticSet_SINGLETON {value} {
+        variable SINGLETONValue
+        variable SINGLETONSet
+        set SINGLETONSet 1
+        set SINGLETONValue $value
+    }
+    proc getInstance {} {
+        return [::RegistrationConfiguration::staticGet_SINGLETON]
+    }
 }
 
-
-sub toString {
-    my ($self) = @_;
-        return 'org::allbinary::logic::string::StringMaker'->new()->append("Registration Code: ")->append($self->getRegistrationCode())->toString();
-}
-
-
-sub setRegistrationCode {
-    my ($self, $registrationCode) = @_;
-        $self->{registrationCode} = $registrationCode;
-}
-
-
-sub getRegistrationCode {
-    my ($self) = @_;
-        return $self->{registrationCode};
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use java::io::DataInputStream ();
-# use java::io::InputStream ();
-# use java::io::OutputStream ();
-use org::allbinary::logic::io::AbDataOutputStream ();
-use org::allbinary::logic::io::FileStreamFactory ();
-use org::allbinary::logic::io::StreamUtil ();
-use org::allbinary::logic::io::file::FileFactory ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-
-1;
 

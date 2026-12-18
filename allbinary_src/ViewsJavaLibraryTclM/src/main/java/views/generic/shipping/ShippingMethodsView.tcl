@@ -11,121 +11,106 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.generic.shipping
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::HttpStoreComponentView}
 
-package views::generic::shipping::ShippingMethodsView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'views::business::context::modules::storefront::HttpStoreComponentView','org::allbinary::data::tree::dom::DomNodeInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{shippingMethods} = undef;
-    $self->{storeFrontInterface} = undef;
+if {[info object isa class ::ShippingMethodsView]} {
+    oo::define ::ShippingMethodsView superclass ::HttpStoreComponentView
+} else {
+oo::class create ::ShippingMethodsView {
+    superclass ::HttpStoreComponentView
+}
 }
 
+oo::define ::ShippingMethodsView {
+    method initDefaults_ShippingMethodsView {} {
+        my variable logUtil shippingMethods storeFrontInterface
+        set logUtil {}
+        set shippingMethods {}
+        set storeFrontInterface {}
+    }
+    method initFields_ShippingMethodsView {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        return
+    }
+    
+    constructor {transformInfoInterface} {
+        my initDefaults_ShippingMethodsView
+        next $transformInfoInterface
+        my initFields_ShippingMethodsView
+        my jset storeFrontInterface [::StoreFrontFactory::getInstance [[my getTransformInfoInterface] getStoreName]]
+        my jset shippingMethods [::ShippingMethods new [my jget abeClientInformation] [my jget storeFrontInterface]]
+    }
+    
 
-sub new {
-    my ($class, $transformInfoInterface) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{storeFrontInterface} = 'org::allbinary::business::context::modules::storefront::StoreFrontFactory'->getInstance($self->getTransformInfoInterface()->getStoreName());
-        $self->{shippingMethods} = 'org::allbinary::business::user::commerce::shipping::ShippingMethods'->new($self->{abeClientInformation}, $self->{storeFrontInterface});
-    return $self;
-}
-
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
+    method toXmlNode {document} {
+        my variable shippingMethods storeFrontInterface
         try {
-            my $shippingMethodsNode = $document->createElement($org::allbinary::business::user::commerce::shipping::ShippingMethodsData::SHIPPINGMETHODSORDERSUMMARIES);
-            my $order = $self->getWeblisketSession()->getOrder();
-            my $basket = $self->getWeblisketSession()->getOrder()->getBasket();
-            my $shippingAddressesEntityInterface = 'org::allbinary::data::tables::user::address::shipping::ShippingAddressesEntityFactory'->getInstance()->getInstance($self->getWeblisketSession()->getUserName());
-            my $streetAddress = $shippingAddressesEntityInterface->getDefault();
-            my $shippingVector = $self->{shippingMethods}->get();
-            my $size = $shippingVector->size();
-            for (my $index = 0; $index < $size; $index++) {
-                my $shippingMethodNode = $document->createElement($org::allbinary::business::user::commerce::shipping::ShippingMethodsData::SHIPPINGMETHODORDERSUMMARY);
-                my $shipping = $shippingVector->get($index);
-                my $shippingView = $shipping;
-                $shippingMethodNode->appendChild($shippingView->toXmlNode($document));
-                my $shippingCost = $shipping->getCost($order);
-                my $subTotal = $basket->getSubTotal();
-                my $taxRate = 'org::allbinary::business::user::commerce::money::tax::TaxFactory'->getInstance()->getInstance($self->{abeClientInformation}, $self->{storeFrontInterface})->getTaxRate($streetAddress, $self->{storeFrontInterface});
-                my $tax = 'org::allbinary::business::user::commerce::money::Money'->new();
-                my $total = 'org::allbinary::business::user::commerce::money::Money'->new();
-                $total->add($shippingCost->toString());
-                $total->add($subTotal->toString());
-                $tax->add($total->toString());
-                $tax->multiply($taxRate);
-                $total->add($tax->toString());
-                $shippingMethodNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $org::allbinary::business::user::commerce::shipping::ShippingMethodsData::SHIPPINGCOST, $shippingCost->toString()));
-                $shippingMethodNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $org::allbinary::business::user::commerce::shipping::ShippingMethodsData::TAXRATE, ("" . ($taxRate))));
-                $shippingMethodNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $org::allbinary::business::user::commerce::shipping::ShippingMethodsData::SUBTOTAL, $subTotal->toString()));
-                $shippingMethodNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $org::allbinary::business::user::commerce::shipping::ShippingMethodsData::TAX, $tax->toString()));
-                $shippingMethodNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $org::allbinary::business::user::commerce::shipping::ShippingMethodsData::TOTAL, $total->toString()));
-                $shippingMethodNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, 'org::allbinary::business::entry::EntryData'->getInstance()->{DEFAULT}, $self->{shippingMethods}->getDefault()->getName()));
-                $shippingMethodsNode->appendChild($shippingMethodNode);
+            set shippingMethodsNode [$document createElement [::ShippingMethodsData::staticGet_SHIPPINGMETHODSORDERSUMMARIES]]
+            set order [[my getWeblisketSession] getOrder]
+            set basket [[[my getWeblisketSession] getOrder] getBasket]
+            set shippingAddressesEntityInterface [[::ShippingAddressesEntityFactory::getInstance] getInstance [[my getWeblisketSession] getUserName]]
+            set streetAddress [$shippingAddressesEntityInterface getDefault]
+            set shippingVector [$shippingMethods get]
+            set size [$shippingVector size]
+            for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                set shippingMethodNode [$document createElement [::ShippingMethodsData::staticGet_SHIPPINGMETHODORDERSUMMARY]]
+                set shipping [$shippingVector get $index]
+                set shippingView $shipping
+                $shippingMethodNode appendChild [$shippingView toXmlNode $document]
+                set shippingCost [$shipping getCost $order]
+                set subTotal [$basket getSubTotal]
+                set taxRate [[[::TaxFactory::getInstance] getInstance [my jget abeClientInformation] $storeFrontInterface] getTaxRate $streetAddress $storeFrontInterface]
+                set tax [::Money new]
+                set total [::Money new]
+                $total add [jstr $shippingCost]
+                $total add [jstr $subTotal]
+                $tax add [jstr $total]
+                $tax multiply $taxRate
+                $total add [jstr $tax]
+                $shippingMethodNode appendChild [::ModDomHelper::createNameValueNodes $document [::ShippingMethodsData::staticGet_SHIPPINGCOST] [jstr $shippingCost]]
+                $shippingMethodNode appendChild [::ModDomHelper::createNameValueNodes $document [::ShippingMethodsData::staticGet_TAXRATE] [jstr $taxRate]]
+                $shippingMethodNode appendChild [::ModDomHelper::createNameValueNodes $document [::ShippingMethodsData::staticGet_SUBTOTAL] [jstr $subTotal]]
+                $shippingMethodNode appendChild [::ModDomHelper::createNameValueNodes $document [::ShippingMethodsData::staticGet_TAX] [jstr $tax]]
+                $shippingMethodNode appendChild [::ModDomHelper::createNameValueNodes $document [::ShippingMethodsData::staticGet_TOTAL] [jstr $total]]
+                $shippingMethodNode appendChild [::ModDomHelper::createNameValueNodes $document [[::EntryData::getInstance] jget DEFAULT] [[$shippingMethods getDefault] getName]]
+                $shippingMethodsNode appendChild $shippingMethodNode
             }
-            return $shippingMethodsNode;
-        } catch ($e) {
-            if ($views::generic::shipping::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::generic::shipping::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{XSLLOGGINGERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, "toXmlNode", $e);
+            return $shippingMethodsNode
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget XSLLOGGINGERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget FAILURE] [self] "toXmlNode" $e
             }
-            die $e;
+            ::error $e
         }
-}
+    }
+    
 
+    method addDomNodeInterfaces {} {
+        my addDomNodeInterface [self]
+    }
+    
 
-sub addDomNodeInterfaces {
-    my ($self) = @_;
-        $self->addDomNodeInterface($self);
-}
-
-
-sub view {
-    my ($self) = @_;
+    method view {} {
         try {
-            $self->addDomNodeInterfaces();
-            return $self->SUPER::view();
-        } catch ($e) {
-            my $error = "Failed to view ShippingMethods";
-            if ($views::generic::shipping::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::generic::shipping::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "view()", $e);
+            my addDomNodeInterfaces
+            return [my [jsupermethod [self class] view]]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to view ShippingMethods"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "view()" $e
             }
-            return $error;
+            return $error
         }
+    }
+}
+jregisterclass {views.generic.shipping.ShippingMethodsView} ::ShippingMethodsView {::DomNodeInterface}
+
+namespace eval ::ShippingMethodsView {
 }
 
-use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::context::modules::storefront::StoreFrontFactory ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::business::entry::EntryData ();
-use org::allbinary::business::user::address::StreetAddress ();
-use org::allbinary::business::user::commerce::inventory::basket::BasketInterface ();
-use org::allbinary::business::user::commerce::inventory::order::OrderInterface ();
-use org::allbinary::business::user::commerce::money::Money ();
-use org::allbinary::business::user::commerce::money::tax::TaxFactory ();
-use org::allbinary::business::user::commerce::shipping::ShippingMethods ();
-use org::allbinary::business::user::commerce::shipping::ShippingMethodsData ();
-use org::allbinary::business::user::commerce::shipping::modules::ShippingInterface ();
-use org::allbinary::data::tables::user::address::StreetAddressesEntityInterface ();
-use org::allbinary::data::tables::user::address::shipping::ShippingAddressesEntityFactory ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use views::business::context::modules::storefront::HttpStoreComponentView ();
-
-1;
 

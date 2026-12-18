@@ -11,83 +11,80 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package tags.generic.order.history
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::StoreValidationTransformTag}
 
-package tags::generic::order::history::OrderHistoryTag;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'tags::StoreValidationTransformTag';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{status} = undef;
+if {[info object isa class ::OrderHistoryTag]} {
+    oo::define ::OrderHistoryTag superclass ::StoreValidationTransformTag
+} else {
+oo::class create ::OrderHistoryTag {
+    superclass ::StoreValidationTransformTag
+}
 }
 
+oo::define ::OrderHistoryTag {
+    method initDefaults_OrderHistoryTag {} {
+        my variable logUtil status
+        set logUtil {}
+        set status {}
+    }
+    method initFields_OrderHistoryTag {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_OrderHistoryTag
+        next
+        my initFields_OrderHistoryTag
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
-}
+    method setStatus {value} {
+        my jset status $value
+    }
+    
 
-
-sub setStatus {
-    my ($self, $value) = @_;
-        $self->{status} = $value;
-}
-
-
-# throws LicensingException
-sub setOrderStatus {
-    my ($self) = @_;
+    method setOrderStatus {} {
         try {
-            my $anyType = 'taghelpers::OrderHistoryHelperFactory'->new()->getInstance($self->getPropertiesHashMap(), $self->{pageContext});
-            my $helperClass = ref($anyType);
-            my $method = $helperClass->getMethod("setOrderStatus", undef);
-            my $result = $method->invoke($anyType, undef);
-            return $result;
-        } catch ($e) {
-            die $e;
+            set anyType [[::OrderHistoryHelperFactory new] getInstance [my getPropertiesHashMap] [my jget pageContext]]
+            set helperClass [jclassname $anyType]
+            set method [$helperClass getMethod "setOrderStatus" {}]
+            set result [$method invoke $anyType {}]
+            return $result
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error $e
         }
-}
+    }
+    
 
-
-# throws JspTagException
-sub doStartTag {
-    my ($self) = @_;
+    method doStartTag {} {
         try {
-            $self->setName("Basic Order History View");
-            $self->setObjectFile("views.generic.order.history.ValidationView");
-            if (defined($self->getCommand())) {
-                if ($self->getCommand()->compareTo($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::SETSTATUS) == 0) {
-                    $self->getPropertiesHashMap()->put($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::STATUS, $self->{status});
-                    $self->{pageContext}->getOut()->print($self->setOrderStatus());
-                } elsif ($self->getCommand()->compareTo($tags::generic::order::history::org::allbinary->{globals}->{GLOBALS2}->{VIEW}) == 0) {
+            my setName "Basic Order History View"
+            my setObjectFile "views.generic.order.history.ValidationView"
+            if {[expr {[my getCommand] ne {}}]} {
+                if {[expr {[[my getCommand] compareTo [::OrderHistoryData::staticGet_SETSTATUS]] == 0}]} {
+                    [my getPropertiesHashMap] put [::OrderHistoryData::staticGet_STATUS] [my jget status]
+                    [[my jget pageContext] getOut] print [my setOrderStatus]
+                } elseif {[expr {[[my getCommand] compareTo [::GLOBALS2::staticGet_VIEW]] == 0}]} {
                 } else {
-                    die ("No Such View Command: " . $self->getCommand());
+                    ::error [jexception Exception [string cat "No Such View Command: " [jstr [my getCommand]]]]
                 }
-                return $self->SUPER::doStartTag();
+                return [my [jsupermethod [self class] doStartTag]]
             }
-            die ("Command Null");
-        } catch ($e) {
-            'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagLicensingRedirect($self->{pageContext}, $e);
-            return $self->{SKIP_BODY};
+            ::error [jexception Exception "Command Null"]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::AbResponseHandler::sendJspTagLicensingRedirect [my jget pageContext] $e
+            return [::StoreValidationTransformTag::staticGet_SKIP_BODY]
         }
+    }
+}
+jregisterclass {tags.generic.order.history.OrderHistoryTag} ::OrderHistoryTag
+
+namespace eval ::OrderHistoryTag {
 }
 
-use java::lang::Object ();
-# use java::lang::reflect::Method ();
-# use javax::servlet::jsp::JspTagException ();
-use org::allbinary::business::user::commerce::inventory::order::OrderHistoryData ();
-use org::allbinary::logic::communication::http::request::AbResponseHandler ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-use taghelpers::OrderHistoryHelperFactory ();
-use tags::StoreValidationTransformTag ();
-
-1;
 

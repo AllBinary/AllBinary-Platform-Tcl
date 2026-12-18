@@ -24,9 +24,10 @@ oo::class create ::PickupLayer {
 
 oo::define ::PickupLayer {
     method initDefaults_PickupLayer {} {
-        my jset pickedUpLayerInterfaceFactoryInterface {}
-        my jset destroyed false
-        my jset animationInterface {}
+        my variable pickedUpLayerInterfaceFactoryInterface destroyed animationInterface
+        set pickedUpLayerInterfaceFactoryInterface {}
+        set destroyed false
+        set animationInterface {}
     }
     method initFields_PickupLayer {} {
         my jset pickedUpLayerInterfaceFactoryInterface [::CountedPickedUpLayerInterfaceFactory::staticGet_NULL_COUNTED_PICKUP_LAYER_FACTORY]

@@ -23,10 +23,11 @@ oo::class create ::RelativeRelationship {
 
 oo::define ::RelativeRelationship {
     method initDefaults_RelativeRelationship {} {
-        my jset typesAllowedList {}
-        my jset x 0
-        my jset y 0
-        my jset z 0
+        my variable typesAllowedList x y z
+        set typesAllowedList {}
+        set x 0
+        set y 0
+        set z 0
     }
     method initFields_RelativeRelationship {} {
         
@@ -39,7 +40,6 @@ oo::define ::RelativeRelationship {
     constructor {point typesAllowedList} {
         my initDefaults_RelativeRelationship
         next
-        my initFields_RelativeRelationship
         my jset x [$point getX]
         my jset y [$point getY]
         my jset z [$point getZ]

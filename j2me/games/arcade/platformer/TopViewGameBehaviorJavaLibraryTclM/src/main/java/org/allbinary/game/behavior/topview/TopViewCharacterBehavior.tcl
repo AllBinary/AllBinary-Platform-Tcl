@@ -29,9 +29,7 @@ oo::define ::TopViewCharacterBehavior {
     }
 
     constructor {} {
-        my initDefaults_TopViewCharacterBehavior
         next
-        my initFields_TopViewCharacterBehavior
     }
     
 

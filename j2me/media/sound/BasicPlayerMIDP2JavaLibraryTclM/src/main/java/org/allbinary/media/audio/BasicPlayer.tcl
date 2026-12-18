@@ -24,10 +24,11 @@ oo::class create ::BasicPlayer {
 
 oo::define ::BasicPlayer {
     method initDefaults_BasicPlayer {} {
-        my jset listenersList {}
-        my jset timeBase {}
-        my jset stateP 0
-        my jset loopCountP 0
+        my variable listenersList timeBase stateP loopCountP
+        set listenersList {}
+        set timeBase {}
+        set stateP 0
+        set loopCountP 0
     }
     method initFields_BasicPlayer {} {
         my jset listenersList [::BasicArrayListD new]
@@ -66,8 +67,9 @@ oo::define ::BasicPlayer {
     
 
     method addPlayerListener {playerListener} {
-        if {[expr {![[my jget listenersList] contains $playerListener]}]} {
-            [my jget listenersList] add $playerListener
+        my variable listenersList
+        if {[expr {![$listenersList contains $playerListener]}]} {
+            $listenersList add $playerListener
         }
     }
     

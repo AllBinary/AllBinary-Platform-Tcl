@@ -24,7 +24,8 @@ oo::class create ::SetAndRemoveProcessor {
 
 oo::define ::SetAndRemoveProcessor {
     method initDefaults_SetAndRemoveProcessor {} {
-        my jset updateMeasurementProcessor {}
+        my variable updateMeasurementProcessor
+        set updateMeasurementProcessor {}
     }
     method initFields_SetAndRemoveProcessor {} {
         
@@ -34,7 +35,6 @@ oo::define ::SetAndRemoveProcessor {
     constructor {updateMeasurementProcessor} {
         my initDefaults_SetAndRemoveProcessor
         next
-        my initFields_SetAndRemoveProcessor
         my jset updateMeasurementProcessor $updateMeasurementProcessor
     }
     

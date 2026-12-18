@@ -23,7 +23,8 @@ oo::class create ::NullGameCanvasRunnable {
 
 oo::define ::NullGameCanvasRunnable {
     method initDefaults_NullGameCanvasRunnable {} {
-        my jset gameStateFactory {}
+        my variable gameStateFactory
+        set gameStateFactory {}
     }
     method initFields_NullGameCanvasRunnable {} {
         my jset gameStateFactory [::GameStateFactory::getInstance]

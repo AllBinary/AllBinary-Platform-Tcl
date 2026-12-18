@@ -24,21 +24,22 @@ oo::class create ::TechnologyRTSInterfaceImageItem {
 
 oo::define ::TechnologyRTSInterfaceImageItem {
     method initDefaults_TechnologyRTSInterfaceImageItem {} {
-        my jset rtsInterface {}
-        my jset primitiveLongUtil {}
-        my jset LEVEL {}
-        my jset COST {}
-        my jset DOLLAR {}
-        my jset myFontProcessor {}
-        my jset costString {}
-        my jset costLength 0
-        my jset levelString {}
-        my jset levelLength 0
-        my jset adjustedCostLabelY 0
-        my jset adjustedCostX 0
-        my jset adjustedCostY 0
-        my jset adjustedLevelX 0
-        my jset adjustedLevelY 0
+        my variable rtsInterface primitiveLongUtil LEVEL COST DOLLAR myFontProcessor costString costLength levelString levelLength adjustedCostLabelY adjustedCostX adjustedCostY adjustedLevelX adjustedLevelY
+        set rtsInterface {}
+        set primitiveLongUtil {}
+        set LEVEL {}
+        set COST {}
+        set DOLLAR {}
+        set myFontProcessor {}
+        set costString {}
+        set costLength 0
+        set levelString {}
+        set levelLength 0
+        set adjustedCostLabelY 0
+        set adjustedCostX 0
+        set adjustedCostY 0
+        set adjustedLevelX 0
+        set adjustedLevelY 0
     }
     method initFields_TechnologyRTSInterfaceImageItem {} {
         
@@ -91,20 +92,22 @@ oo::define ::TechnologyRTSInterfaceImageItem {
     
 
     method update {} {
-        my jset costString [[my jget primitiveLongUtil] getCharArray [[my getRtsInterface] getUpgradeCost]]
-        my jset levelString [[my jget primitiveLongUtil] getCharArray [[my getRtsInterface] getLevel]]
+        my variable primitiveLongUtil
+        my jset costString [$primitiveLongUtil getCharArray [[my getRtsInterface] getUpgradeCost]]
+        my jset levelString [$primitiveLongUtil getCharArray [[my getRtsInterface] getLevel]]
     }
     
 
     method paintXY {graphics x y} {
+        my variable adjustedCostY adjustedLevelY
         [my jget myFontProcessor] process $graphics
         my [jsupermethod [self class] paintXY] $graphics $x $y
         set xa [jint [expr {$x + 2}]]
         $graphics drawString [my jget COST] $xa [jint [expr {$y + [my jget adjustedCostLabelY]}]] 0
-        $graphics drawString [my jget DOLLAR] $xa [jint [expr {$y + [my jget adjustedCostY]}]] 0
-        $graphics drawChars [my jget costString] 0 [my jget costLength] [jint [expr {$x + [my jget adjustedCostX]}]] [jint [expr {$y + [my jget adjustedCostY]}]] 0
-        $graphics drawString [my jget LEVEL] $xa [jint [expr {$y + [my jget adjustedLevelY]}]] 0
-        $graphics drawChars [my jget levelString] 0 [my jget levelLength] [jint [expr {$x + [my jget adjustedLevelX]}]] [jint [expr {$y + [my jget adjustedLevelY]}]] 0
+        $graphics drawString [my jget DOLLAR] $xa [jint [expr {$y + $adjustedCostY}]] 0
+        $graphics drawChars [my jget costString] 0 [my jget costLength] [jint [expr {$x + [my jget adjustedCostX]}]] [jint [expr {$y + $adjustedCostY}]] 0
+        $graphics drawString [my jget LEVEL] $xa [jint [expr {$y + $adjustedLevelY}]] 0
+        $graphics drawChars [my jget levelString] 0 [my jget levelLength] [jint [expr {$x + [my jget adjustedLevelX]}]] [jint [expr {$y + $adjustedLevelY}]] 0
     }
 }
 jregisterclass {org.allbinary.game.layer.TechnologyRTSInterfaceImageItem} ::TechnologyRTSInterfaceImageItem {::UpdateMyFontInterface}

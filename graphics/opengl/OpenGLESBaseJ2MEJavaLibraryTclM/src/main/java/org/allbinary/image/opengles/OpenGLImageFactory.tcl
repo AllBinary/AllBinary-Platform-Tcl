@@ -29,9 +29,7 @@ oo::define ::OpenGLImageFactory {
     }
 
     constructor {} {
-        my initDefaults_OpenGLImageFactory
         next
-        my initFields_OpenGLImageFactory
     }
     
 

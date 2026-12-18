@@ -11,76 +11,67 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.category
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::CategoryView}
 
-package org::allbinary::business::category::CategoryComponent;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::business::category::CategoryView','org::allbinary::logic::visual::transform::TransformInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{NO_TYPE} = 0;
+if {[info object isa class ::CategoryComponent]} {
+    oo::define ::CategoryComponent superclass ::CategoryView
+} else {
+oo::class create ::CategoryComponent {
+    superclass ::CategoryView
+}
 }
 
+oo::define ::CategoryComponent {
+    method initDefaults_CategoryComponent {} {
+        my variable NO_TYPE
+        set NO_TYPE 0
+    }
+    method initFields_CategoryComponent {} {
+        my jset NO_TYPE 0
+        return
+    }
+    
+    constructor {categoryInterface} {
+        my initDefaults_CategoryComponent
+        next $categoryInterface
+        my initFields_CategoryComponent
+    }
+    
 
-sub new {
-    my ($class, $categoryInterface) = @_;
-    my $self = $class->SUPER::new($categoryInterface);
-    _init_fields($self);
-        # super(...) made $self above
-    return $self;
+    method getTypeId {} {
+        return [my jget NO_TYPE]
+    }
+    
+
+    method getTransformDocumentInterface {} {
+        return {}
+    }
+    
+
+    method getTransformInfoInterface {} {
+        return {}
+    }
+    
+
+    method setTransformDocumentInterface {viewDocumentInterface} {
+    }
+    
+
+    method toXmlDoc {} {
+        set document [::DomDocumentHelper::create]
+        $document appendChild [[::CategoryView new [my getCategoryInterface]] toXmlNode $document]
+        return $document
+    }
+    
+
+    method view {} {
+        return {}
+    }
+}
+jregisterclass {org.allbinary.business.category.CategoryComponent} ::CategoryComponent {::TransformInterface}
+
+namespace eval ::CategoryComponent {
 }
 
-
-sub getTypeId {
-    my ($self) = @_;
-        return $self->{NO_TYPE};
-}
-
-
-sub getTransformDocumentInterface {
-    my ($self) = @_;
-        return undef;
-}
-
-
-# throws Exception
-sub getTransformInfoInterface {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub setTransformDocumentInterface {
-    my ($self, $viewDocumentInterface) = @_;
-}
-
-
-# throws Exception
-sub toXmlDoc {
-    my ($self) = @_;
-        my $document = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create();
-        $document->appendChild('org::allbinary::business::category::CategoryView'->new($self->getCategoryInterface())->toXmlNode($document));
-        return $document;
-}
-
-
-# throws Exception
-sub view {
-    my ($self) = @_;
-        return undef;
-}
-
-use java::lang::Object ();
-use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
-use org::allbinary::logic::visual::transform::TransformInterface ();
-use org::allbinary::logic::visual::transform::data::TransformDocumentInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::w3c::dom::Document ();
-use org::allbinary::business::category::CategoryView ();
-
-1;
 

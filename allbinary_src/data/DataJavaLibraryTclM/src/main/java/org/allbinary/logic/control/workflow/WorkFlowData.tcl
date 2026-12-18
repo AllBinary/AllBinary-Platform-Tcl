@@ -11,40 +11,62 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.control.workflow
 
-package org::allbinary::logic::control::workflow::WorkFlowData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::control::workflow::WorkFlowData'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{WORKFLOWS} = "WORKFLOWS";
-    $self->{WORKFLOW} = "WORKFLOW";
-    $self->{NAME} = "WORKFLOW_NAME";
-    $self->{DATA} = "WORKFLOW_DATA";
+if {[info object isa class ::WorkFlowData]} {
+    oo::define ::WorkFlowData superclass ::JObject
+} else {
+oo::class create ::WorkFlowData {
+    superclass ::JObject
+}
 }
 
+oo::define ::WorkFlowData {
+    method initDefaults_WorkFlowData {} {
+        my variable WORKFLOWS WORKFLOW NAME DATA
+        set WORKFLOWS {}
+        set WORKFLOW {}
+        set NAME {}
+        set DATA {}
+    }
+    method initFields_WorkFlowData {} {
+        my jset WORKFLOWS "WORKFLOWS"
+        my jset WORKFLOW "WORKFLOW"
+        my jset NAME "WORKFLOW_NAME"
+        my jset DATA "WORKFLOW_DATA"
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_WorkFlowData
+        next
+        my initFields_WorkFlowData
+    }
+}
+jregisterclass {org.allbinary.logic.control.workflow.WorkFlowData} ::WorkFlowData
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::control::workflow::WorkFlowData::instance;
+namespace eval ::WorkFlowData {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::WorkFlowData new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::WorkFlowData::staticGet_instance]
+    }
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-
-1;
 

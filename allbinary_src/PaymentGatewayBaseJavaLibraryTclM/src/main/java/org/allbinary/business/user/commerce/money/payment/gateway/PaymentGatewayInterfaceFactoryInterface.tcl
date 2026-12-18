@@ -11,23 +11,31 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.money.payment.gateway
 
-# Java interface
-package org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayInterfaceFactoryInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-# throws Exception
-sub getInstance {
-    my ($self, $hashMap) = @_;
-    die "abstract method getInstance";
+if {[info object isa class ::PaymentGatewayInterfaceFactoryInterface]} {
+    oo::define ::PaymentGatewayInterfaceFactoryInterface superclass ::JObject
+} else {
+oo::class create ::PaymentGatewayInterfaceFactoryInterface {
+    superclass ::JObject
+}
 }
 
-use java::util::HashMap ();
+oo::define ::PaymentGatewayInterfaceFactoryInterface {
+    method initDefaults_PaymentGatewayInterfaceFactoryInterface {} {
+    }
+    method initFields_PaymentGatewayInterfaceFactoryInterface {} {
+        return
+    }
+    
 
-1;
+    method getInstance {hashMap} {
+        ::error [jexception AbstractMethodError getInstance]
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayInterfaceFactoryInterface} ::PaymentGatewayInterfaceFactoryInterface
+
+namespace eval ::PaymentGatewayInterfaceFactoryInterface {
+}
+
 

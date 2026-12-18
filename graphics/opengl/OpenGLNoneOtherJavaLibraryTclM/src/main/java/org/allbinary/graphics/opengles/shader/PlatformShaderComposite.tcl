@@ -30,9 +30,7 @@ oo::define ::PlatformShaderComposite {
     }
     
     constructor {requiresOpenGLVersion shaderArray compositeShaderUpdater shaderInitializer modelViewProjection colorOpenGLProcessor vertexOpenGLProcessor} {
-        my initDefaults_PlatformShaderComposite
         next $requiresOpenGLVersion $shaderArray $compositeShaderUpdater $shaderInitializer $modelViewProjection $colorOpenGLProcessor $vertexOpenGLProcessor [::NullOpenGLProcessorFactory::getInstance]
-        my initFields_PlatformShaderComposite
     }
 }
 jregisterclass {org.allbinary.graphics.opengles.shader.PlatformShaderComposite} ::PlatformShaderComposite

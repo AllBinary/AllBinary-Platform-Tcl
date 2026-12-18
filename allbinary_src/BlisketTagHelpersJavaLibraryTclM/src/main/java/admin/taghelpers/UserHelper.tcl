@@ -11,207 +11,217 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.taghelpers
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Table}
 
-package admin::taghelpers::UserHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'admin::taghelpers::Table';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{hashMap} = undef;
-    $self->{pageContext} = undef;
-    $self->{request} = undef;
-    $self->{path} = undef;
-    $self->{portion} = undef;
+if {[info object isa class ::UserHelper]} {
+    oo::define ::UserHelper superclass ::Table
+} else {
+oo::class create ::UserHelper {
+    superclass ::Table
+}
 }
 
-
-sub new {
-    my ($class, $hashMap, $pageContext) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{hashMap} = $hashMap;
-        $self->{pageContext} = $pageContext;
-        $self->{request} = $pageContext->getRequest();
-        $self->{path} = 'org::allbinary::globals::URLGLOBALS'->getMainPath() + 'org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{XSLPATH};
-        $self->{portion} = 'org::allbinary::business::installer::Portion'->new($hashMap);
-    return $self;
-}
-
-
-sub delete {
-    my ($self) = @_;
+oo::define ::UserHelper {
+    method initDefaults_UserHelper {} {
+        my variable logUtil hashMap pageContext request path portion
+        set logUtil {}
+        set hashMap {}
+        set pageContext {}
+        set request {}
+        set path {}
+        set portion {}
+    }
+    method initFields_UserHelper {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {hashMap pageContext} {
+        my initDefaults_UserHelper
+        next
+        my initFields_UserHelper
+        my jset hashMap $hashMap
+        my jset pageContext $pageContext
+        my jset request [$pageContext getRequest]
+        my jset path [string cat [::URLGLOBALS::getMainPath] [[::FREEBLISKET_PATH_GLOBALS::getInstance] jget XSLPATH]]
+        my jset portion [::Portion new $hashMap]
+    }
+    
+    method delete {args} {
+        if {[llength $args] == 0} {
+        my variable logUtil
         try {
-            my $requestHashMap = 'org::allbinary::logic::communication::http::request::RequestParams'->new($self->{request})->toHashMap();
-            my $userName = 'org::allbinary::business::user::username::UserName'->new($requestHashMap);
-            'org::allbinary::data::tables::user::UserEntityFactory'->getInstance()->deleteWhere($org::allbinary::business::user::UserData::USERNAME, $userName->get());
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $stringBuffer->append("Successfully Removed the user with ");
-            $stringBuffer->append($org::allbinary::business::user::UserData::USERNAME);
-            $stringBuffer->append("=");
-            $stringBuffer->append($userName->get());
-            $stringBuffer->append(" from to the user table");
-            my $success = $stringBuffer->toString();
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "delete()");
+            set requestHashMap [[::RequestParams new [my jget request]] toHashMap]
+            set userName [::UserName new $requestHashMap]
+            [::UserEntityFactory::getInstance] deleteWhere [::UserData::staticGet_USERNAME] [$userName get]
+            set stringBuffer [::StringMaker new]
+            $stringBuffer append "Successfully Removed the user with "
+            $stringBuffer append [::UserData::staticGet_USERNAME]
+            $stringBuffer append "="
+            $stringBuffer append [$userName get]
+            $stringBuffer append " from to the user table"
+            set success [jstr $stringBuffer]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "delete()"
             }
-            return $success;
-        } catch ($e) {
-            my $error = "Failed to remove user with " . $org::allbinary::business::user::UserData::USERNAME . " from User table";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "delete()", $e);
+            return $success
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error [string cat [string cat "Failed to remove user with " [::UserData::staticGet_USERNAME]] " from User table"]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "delete()" $e
             }
-            return $error;
+            return $error
         }
-}
-
-
-# throws Exception
-sub insert {
-    my ($self) = @_;
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    method insert {args} {
+        if {[llength $args] == 0} {
+        my variable logUtil hashMap
         try {
-            my $userInterface = 'org::allbinary::business::user::NewUserFactory'->getInstance($self->{request}, $self->{hashMap});
-            my $enable = $self->{hashMap}->get('org::allbinary::business::entry::EntryData'->getInstance()->{ENABLE});
-            if (!'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($enable)) {
-                $userInterface->setEnable($enable);
+            set userInterface [::NewUserFactory::getInstance [my jget request] $hashMap]
+            set enable [$hashMap get [[::EntryData::getInstance] jget ENABLE]]
+            if {[expr {![[::StringValidationUtil::getInstance] isEmpty $enable]}]} {
+                $userInterface setEnable $enable
             }
-            my $values = $userInterface->toVector();
-            'org::allbinary::data::tables::user::UserEntityFactory'->getInstance()->insert($values);
-            my $success = "New User Successfully added to the Users Table";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "add()");
+            set values [$userInterface toVector]
+            [::UserEntityFactory::getInstance] insert $values
+            set success "New User Successfully added to the Users Table"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "add()"
             }
-            return $success;
-        } catch ($e) {
-            my $error = "Failed to add User";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "add()", $e);
+            return $success
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to add User"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "add()" $e
             }
-            return $error;
+            return $error
         }
-}
-
-
-sub update {
-    my ($self) = @_;
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    method update {args} {
+        if {[llength $args] == 0} {
+        my variable logUtil
         try {
-            my $user = 'org::allbinary::business::user::NewUserFactory'->getInstance($self->{request}, $self->{hashMap});
-            my $values = $user->toHashMap();
-            'org::allbinary::data::tables::user::UserEntityFactory'->getInstance()->update($user->getUserName(), $values);
-            my $success = "New User Successfully added to the Users Table";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "update()");
+            set user [::NewUserFactory::getInstance [my jget request] [my jget hashMap]]
+            set values [$user toHashMap]
+            [::UserEntityFactory::getInstance] update [$user getUserName] $values
+            set success "New User Successfully added to the Users Table"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "update()"
             }
-            return $success;
-        } catch ($e) {
-            my $error = "Failed to add User";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "update()", $e);
+            return $success
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to add User"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "update()" $e
             }
-            return $error;
+            return $error
         }
-}
+            return
+        }
+        return [next {*}$args]
+    }
+    
 
-
-sub drop {
-    my ($self) = @_;
+    method drop {} {
+        my variable logUtil
         try {
-            my $success = 'org::allbinary::data::tables::user::UserEntityFactory'->getInstance()->dropTable();
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPER})) {
-                $self->{logUtil}->putF($success, $self, $self->{commonStrings}->{DROP});
+            set success [[::UserEntityFactory::getInstance] dropTable]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPER]]} {
+                $logUtil putF $success [self] [[my jget commonStrings] jget DROP]
             }
-            return $success;
-        } catch ($e) {
-            my $error = "Failed to drop user table";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{DROP}, $e);
+            return $success
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to drop user table"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget DROP] $e
             }
-            return $error;
+            return $error
         }
-}
-
-
-sub create {
-    my ($self) = @_;
+    }
+    
+    method create {args} {
+        if {[llength $args] == 0} {
+        my variable logUtil
         try {
-            my $success = 'org::allbinary::data::tables::user::UserEntityFactory'->getInstance()->createTable();
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPER})) {
-                $self->{logUtil}->putF($success, $self, "create()");
+            set success [[::UserEntityFactory::getInstance] createTable]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPER]]} {
+                $logUtil putF $success [self] "create()"
             }
-            return $success;
-        } catch ($e) {
-            my $error = "Failed to create user table";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "create()", $e);
+            return $success
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to create user table"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "create()" $e
             }
-            return $error;
+            return $error
         }
-}
+            return
+        }
+        return [next {*}$args]
+    }
+    
 
-
-sub restore {
-    my ($self) = @_;
+    method restore {} {
+        my variable logUtil
         try {
-            my $success = "Restore Successful";
-            my $result = 'org::allbinary::logic::communication::sql::AbSqlTableUtil'->getInstance()->restoreTable('org::allbinary::data::tables::user::UserEntityFactory'->getInstance(), $self->{portion});
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "restore()");
+            set success "Restore Successful"
+            set result [[::AbSqlTableUtil::getInstance] restoreTable [::UserEntityFactory::getInstance] [my jget portion]]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "restore()"
             }
-            return $result;
-        } catch ($e) {
-            my $error = "Failed to restore backup";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "restore()", $e);
+            return $result
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to restore backup"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "restore()" $e
             }
-            return $error;
+            return $error
         }
-}
+    }
+    
 
-
-sub backup {
-    my ($self) = @_;
+    method backup {} {
+        my variable logUtil
         try {
-            my $success = "Restore Successful";
-            my $result = 'org::allbinary::logic::communication::sql::AbSqlTableUtil'->getInstance()->backupTable('org::allbinary::data::tables::user::UserEntityFactory'->getInstance());
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPER})) {
-                $self->{logUtil}->putF($success, $self, "backup()");
+            set success "Restore Successful"
+            set result [[::AbSqlTableUtil::getInstance] backupTable [::UserEntityFactory::getInstance]]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPER]]} {
+                $logUtil putF $success [self] "backup()"
             }
-            return $result;
-        } catch ($e) {
-            my $error = "Failed to make backup";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "backup()", $e);
+            return $result
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to make backup"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "backup()" $e
             }
-            return $error;
+            return $error
         }
+    }
+}
+jregisterclass {admin.taghelpers.UserHelper} ::UserHelper
+
+namespace eval ::UserHelper {
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-# use javax::servlet::http::HttpServletRequest ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::business::entry::EntryData ();
-use org::allbinary::business::installer::Portion ();
-use org::allbinary::business::user::NewUserFactory ();
-use org::allbinary::business::user::UserData ();
-use org::allbinary::business::user::UserInterface ();
-use org::allbinary::business::user::username::UserName ();
-use org::allbinary::data::tables::user::UserEntityFactory ();
-use org::allbinary::globals::FREEBLISKET_PATH_GLOBALS ();
-use org::allbinary::globals::URLGLOBALS ();
-use org::allbinary::logic::communication::http::request::RequestParams ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::sql::AbSqlTableUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use admin::taghelpers::Table ();
-
-1;
 

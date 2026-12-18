@@ -30,9 +30,7 @@ oo::define ::NoGyroSensor {
     }
     
     constructor {} {
-        my initDefaults_NoGyroSensor
         next
-        my initFields_NoGyroSensor
         [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget CONSTRUCTOR]
     }
     

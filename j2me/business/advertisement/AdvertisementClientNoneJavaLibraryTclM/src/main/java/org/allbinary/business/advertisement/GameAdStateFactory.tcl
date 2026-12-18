@@ -11,8 +11,9 @@ oo::class create ::GameAdStateFactory {
 
 oo::define ::GameAdStateFactory {
     method initDefaults_GameAdStateFactory {} {
-        my jset gameAdStateArray {}
-        my jset gameAdState {}
+        my variable gameAdStateArray gameAdState
+        set gameAdStateArray {}
+        set gameAdState {}
     }
     method initFields_GameAdStateFactory {} {
         my jset gameAdStateArray [jarrayfrom [list [::GameAdState new [::AppNameLicensingAdConfiguration new]]] {ClassOrInterfaceType}]
@@ -34,8 +35,9 @@ oo::define ::GameAdStateFactory {
     
 
     method getInstanceForApp {softwareInformation} {
-        my jset gameAdState [[my jget gameAdStateArray] get 0]
-        return [[my jget gameAdStateArray] get 0]
+        my variable gameAdStateArray
+        my jset gameAdState [$gameAdStateArray get 0]
+        return [$gameAdStateArray get 0]
     }
     
 

@@ -11,41 +11,45 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.logic.control.crypt.jcehelper
 
-package org::allbinary::logic::control::crypt::jcehelper::AbCrypt;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class, $algorithm, $key) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::AbCrypt]} {
+    oo::define ::AbCrypt superclass ::JObject
+} else {
+oo::class create ::AbCrypt {
+    superclass ::JObject
+}
 }
 
+oo::define ::AbCrypt {
+    method initDefaults_AbCrypt {} {
+    }
+    method initFields_AbCrypt {} {
+        return
+    }
+    
+    constructor {algorithm key} {
+        next
+    }
+    
 
-sub encrypt {
-    my ($self, $array) = @_;
-        return undef;
+    method encrypt {array} {
+        return {}
+    }
+    
+
+    method decrypt {array} {
+        return {}
+    }
+    
+
+    method mutilate {array} {
+        return {}
+    }
+}
+jregisterclass {org.allbinary.logic.control.crypt.jcehelper.AbCrypt} ::AbCrypt
+
+namespace eval ::AbCrypt {
 }
 
-
-sub decrypt {
-    my ($self, $array) = @_;
-        return undef;
-}
-
-
-sub mutilate {
-    my ($self, $array) = @_;
-        return undef;
-}
-
-use java::lang::Object ();
-
-1;
 

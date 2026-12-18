@@ -11,99 +11,98 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.game
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::MeteredGameObject}
 
-package org::allbinary::input::automation::module::game::HitPointGameObject;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::input::automation::module::game::MeteredGameObject','org::allbinary::input::automation::module::game::HitPointGameObjectInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{damaged} = 0;
-    $self->{closeDeath} = 0;
-    $self->{HP_LABEL} = "HP: ";
-    $self->{IS_DAMAGED_LABEL} = "isDamaged: ";
-    $self->{IS_CLOSE_DEATH_LABEL} = "isCloseDeath: ";
+if {[info object isa class ::HitPointGameObject]} {
+    oo::define ::HitPointGameObject superclass ::MeteredGameObject
+} else {
+oo::class create ::HitPointGameObject {
+    superclass ::MeteredGameObject
+}
 }
 
-
-sub new {
-    my ($class, $bufferedImage, $minX, $maxX, $y) = @_;
-    my $self = $class->SUPER::new($bufferedImage, $minX, $maxX, $y);
-    _init_fields($self);
-        # super(...) made $self above
-        if ($self->getRatios()->[scalar(@{$bufferedImage}) - 1] < 1.0) {
-            $self->setDamaged(1);
+oo::define ::HitPointGameObject {
+    method initDefaults_HitPointGameObject {} {
+        my variable damaged closeDeath HP_LABEL IS_DAMAGED_LABEL IS_CLOSE_DEATH_LABEL
+        set damaged false
+        set closeDeath false
+        set HP_LABEL {}
+        set IS_DAMAGED_LABEL {}
+        set IS_CLOSE_DEATH_LABEL {}
+    }
+    method initFields_HitPointGameObject {} {
+        my jset damaged false
+        my jset closeDeath false
+        my jset HP_LABEL "HP: "
+        my jset IS_DAMAGED_LABEL "isDamaged: "
+        my jset IS_CLOSE_DEATH_LABEL "isCloseDeath: "
+        return
+    }
+    
+    constructor {bufferedImage minX maxX y} {
+        my initDefaults_HitPointGameObject
+        next $bufferedImage $minX $maxX $y
+        my initFields_HitPointGameObject
+        if {[expr {[junbox [[my getRatios] get [jint [expr {[$bufferedImage length] - 1}]]] doubleValue] < [expr {double(1.0)}]}]} {
+            my setDamaged true
         } else {
-            $self->setDamaged(0);
+            my setDamaged false
         }
-        if ($self->getRatios()->[scalar(@{$bufferedImage}) - 1] > 0.25) {
-            $self->{closeDeath} = 0;
+        if {[expr {[junbox [[my getRatios] get [jint [expr {[$bufferedImage length] - 1}]]] doubleValue] > [expr {double(0.25)}]}]} {
+            my jset closeDeath false
         } else {
-            $self->{closeDeath} = 1;
+            my jset closeDeath true
         }
-    return $self;
-}
+    }
+    
 
-
-sub isMoreThan {
-    my ($self, $aFloat) = @_;
-        if ($self->getRatios()->[scalar(@{$self->getRatios()}) - 1] > $aFloat) {
-            return 1;
+    method isMoreThan {aFloat} {
+        if {[expr {[junbox [[my getRatios] get [jint [expr {[[my getRatios] length] - 1}]]] doubleValue] > [expr {double($aFloat)}]}]} {
+            return true
         } else {
-            return 0;
+            return false
         }
+    }
+    
+
+    method isCloseDeath {} {
+        return [my jget closeDeath]
+    }
+    
+
+    method setCloseDeath {closeDeath} {
+        my jset closeDeath $closeDeath
+    }
+    
+
+    method isDamaged {} {
+        return [my jget damaged]
+    }
+    
+
+    method setDamaged {damaged} {
+        my jset damaged $damaged
+    }
+    
+
+    method toString {} {
+        set commonSeps [::CommonSeps::getInstance]
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [my jget HP_LABEL]
+        $stringBuffer append [my [jsupermethod [self class] toString]]
+        $stringBuffer append [$commonSeps jget NEW_LINE]
+        $stringBuffer append [my jget IS_DAMAGED_LABEL]
+        $stringBuffer appendboolean [my isDamaged]
+        $stringBuffer append [$commonSeps jget NEW_LINE]
+        $stringBuffer append [my jget IS_CLOSE_DEATH_LABEL]
+        $stringBuffer appendboolean [my isCloseDeath]
+        return [jstr $stringBuffer]
+    }
+}
+jregisterclass {org.allbinary.input.automation.module.game.HitPointGameObject} ::HitPointGameObject {::HitPointGameObjectInterface}
+
+namespace eval ::HitPointGameObject {
 }
 
-
-sub isCloseDeath {
-    my ($self) = @_;
-        return $self->{closeDeath};
-}
-
-
-sub setCloseDeath {
-    my ($self, $closeDeath) = @_;
-        $self->{closeDeath} = $closeDeath;
-}
-
-
-sub isDamaged {
-    my ($self) = @_;
-        return $self->{damaged};
-}
-
-
-sub setDamaged {
-    my ($self, $damaged) = @_;
-        $self->{damaged} = $damaged;
-}
-
-
-sub toString {
-    my ($self) = @_;
-        my $commonSeps = 'org::allbinary::string::CommonSeps'->getInstance();
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($self->{HP_LABEL});
-        $stringBuffer->append($self->SUPER::toString());
-        $stringBuffer->append($commonSeps->{NEW_LINE});
-        $stringBuffer->append($self->{IS_DAMAGED_LABEL});
-        $stringBuffer->appendboolean($self->isDamaged());
-        $stringBuffer->append($commonSeps->{NEW_LINE});
-        $stringBuffer->append($self->{IS_CLOSE_DEATH_LABEL});
-        $stringBuffer->appendboolean($self->isCloseDeath());
-        return $stringBuffer->toString();
-}
-
-use java::lang::Object ();
-# use java::awt::image::BufferedImage ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::input::automation::module::game::MeteredGameObject ();
-use org::allbinary::input::automation::module::game::HitPointGameObjectInterface ();
-
-1;
 

@@ -30,9 +30,7 @@ oo::define ::ArtificialIntelligenceLayerProcessor {
     }
     
     constructor {} {
-        my initDefaults_ArtificialIntelligenceLayerProcessor
         next [::ArtificialIntelligenceLayerManager new]
-        my initFields_ArtificialIntelligenceLayerProcessor
     }
     
 

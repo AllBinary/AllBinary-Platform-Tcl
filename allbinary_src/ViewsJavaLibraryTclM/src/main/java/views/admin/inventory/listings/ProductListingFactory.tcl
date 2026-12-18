@@ -11,41 +11,44 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.admin.inventory.listings
 
-package views::admin::inventory::listings::ProductListingFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::ProductListingFactory]} {
+    oo::define ::ProductListingFactory superclass ::JObject
+} else {
+oo::class create ::ProductListingFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::ProductListingFactory {
+    method initDefaults_ProductListingFactory {} {
+    }
+    method initFields_ProductListingFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {views.admin.inventory.listings.ProductListingFactory} ::ProductListingFactory
 
-sub getInstance {
-    my ($class, $searchRequest) = @_;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+namespace eval ::ProductListingFactory {
+    proc getInstance {searchRequest} {
+        set logUtil [::LogUtil::getInstance]
         try {
-            return 'views::admin::inventory::listings::ProductListing'->new($searchRequest);
-        } catch ($e) {
-            if ($views::admin::inventory::listings::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::admin::inventory::listings::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{FACTORYERROR})) {
-                my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-                $logUtil->put($commonStrings->{EXCEPTION}, "ProductListingFactory", $commonStrings->{GET_INSTANCE}, $e);
+            return [::ProductListing new $searchRequest]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget FACTORYERROR]]} {
+                set commonStrings [::CommonStrings::getInstance]
+                $logUtil put [$commonStrings jget EXCEPTION] "ProductListingFactory" [$commonStrings jget GET_INSTANCE] $e
             }
-            return undef;
+            return {}
         }
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::control::search::SearchRequest ();
-use org::allbinary::string::CommonStrings ();
-
-1;
 

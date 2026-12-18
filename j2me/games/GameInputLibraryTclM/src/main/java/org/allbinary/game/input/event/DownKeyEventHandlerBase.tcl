@@ -24,7 +24,8 @@ oo::class create ::DownKeyEventHandlerBase {
 
 oo::define ::DownKeyEventHandlerBase {
     method initDefaults_DownKeyEventHandlerBase {} {
-        my jset list {}
+        my variable list
+        set list {}
     }
     method initFields_DownKeyEventHandlerBase {} {
         my jset list [::BasicArrayListD new]
@@ -39,8 +40,9 @@ oo::define ::DownKeyEventHandlerBase {
     
 
     method addListener {playerGameInput} {
-        if {[expr {![[my jget list] contains $playerGameInput]}]} {
-            [my jget list] add $playerGameInput
+        my variable list
+        if {[expr {![$list contains $playerGameInput]}]} {
+            $list add $playerGameInput
         }
     }
     
@@ -64,9 +66,10 @@ oo::define ::DownKeyEventHandlerBase {
     
 
     method fireEventI {eventObject} {
-        for {set index [[my jget list] size]} {[expr {[jpreincr index -1] >= 0}]} {} {
+        my variable list
+        for {set index [$list size]} {[expr {[jpreincr index -1] >= 0}]} {} {
             try {
-                set playerGameInput [[[my jget list] jget objectArray] get $index]
+                set playerGameInput [[$list jget objectArray] get $index]
                 $playerGameInput onDownKey $eventObject
             } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
@@ -89,10 +92,11 @@ oo::define ::DownKeyEventHandlerBase {
     
 
     method fireEventForGameKeyEvent {eventObject} {
-        set size [[my jget list] size]
+        my variable list
+        set size [$list size]
         for {set index $size} {[expr {[jpreincr index -1] >= 0}]} {} {
             try {
-                set playerGameInput [[[my jget list] jget objectArray] get $index]
+                set playerGameInput [[$list jget objectArray] get $index]
                 $playerGameInput onDownKeyEvent $eventObject
             } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
@@ -127,14 +131,15 @@ oo::define ::DownKeyEventHandlerBase {
     
 
     method toString {} {
+        my variable list
         set stringBuffer [::StringMaker new]
         $stringBuffer append [my [jsupermethod [self class] toString]]
         $stringBuffer append [::DownKeyEventHandlerBase::staticGet_TOTAL_LISTENERS]
-        $stringBuffer appendint [[my jget list] size]
+        $stringBuffer appendint [$list size]
         set eventListenerInterface {}
-        for {set index 0} {[expr {$index < [[my jget list] size]}]} {jpostincr index 1} {
+        for {set index 0} {[expr {$index < [$list size]}]} {jpostincr index 1} {
             try {
-                set eventListenerInterface [[my jget list] get $index]
+                set eventListenerInterface [$list get $index]
                 $stringBuffer append [::DownKeyEventHandlerBase::staticGet_LISTENER_LABEL]
                 $stringBuffer append [jstr $eventListenerInterface]
             } on error {e jcatchOptions} {

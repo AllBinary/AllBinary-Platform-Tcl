@@ -11,42 +11,44 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.graphics.canvas.transition.progress
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ARunnable}
 
-package org::allbinary::graphics::canvas::transition::progress::ProgressRunnable;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::thread::ARunnable';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{midletActivity} = undef;
-    $self->{progressCanvas} = undef;
+if {[info object isa class ::ProgressRunnable]} {
+    oo::define ::ProgressRunnable superclass ::ARunnable
+} else {
+oo::class create ::ProgressRunnable {
+    superclass ::ARunnable
+}
 }
 
+oo::define ::ProgressRunnable {
+    method initDefaults_ProgressRunnable {} {
+        my variable midletActivity progressCanvas
+        set midletActivity {}
+        set progressCanvas {}
+    }
+    method initFields_ProgressRunnable {} {
+        
+        
+        return
+    }
+    
+    constructor {midletActivity progressCanvas} {
+        my initDefaults_ProgressRunnable
+        next
+        set midletActivity2 $midletActivity
+        my jset midletActivity $midletActivity2
+        my jset progressCanvas $progressCanvas
+    }
+    
 
-sub new {
-    my ($class, $midletActivity, $progressCanvas) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        my $midletActivity2 = $midletActivity;
-        $self->{midletActivity} = $midletActivity2;
-        $self->{progressCanvas} = $progressCanvas;
-    return $self;
+    method run {} {
+    }
+}
+jregisterclass {org.allbinary.graphics.canvas.transition.progress.ProgressRunnable} ::ProgressRunnable
+
+namespace eval ::ProgressRunnable {
 }
 
-
-sub run {
-    my ($self) = @_;
-}
-
-use java::lang::Object ();
-# use android::app::Activity ();
-use org::allbinary::android::activity::MidletActivityBase ();
-use org::allbinary::android::activity::SimpleProgressActivityInterface ();
-use org::allbinary::thread::ARunnable ();
-
-1;
 

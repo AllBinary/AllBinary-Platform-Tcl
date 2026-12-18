@@ -11,141 +11,139 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.taghelpers
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TagHelper}
 
-package admin::taghelpers::OrderHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'admin::taghelpers::TagHelper';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{weblisketSession} = undef;
-    $self->{storeFrontInterface} = undef;
-    $self->{propertiesHashMap} = undef;
-    $self->{pageContext} = undef;
-    $self->{request} = undef;
+if {[info object isa class ::OrderHelper]} {
+    oo::define ::OrderHelper superclass ::TagHelper
+} else {
+oo::class create ::OrderHelper {
+    superclass ::TagHelper
+}
 }
 
-
-sub new {
-    my ($class, $propertiesHashMap, $pageContext) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{propertiesHashMap} = $propertiesHashMap;
-        $self->{pageContext} = $pageContext;
-        $self->{request} = $pageContext->getRequest();
-        my $storeName = $propertiesHashMap->get('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME});
-        if (!'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($storeName)) {
-            $self->{storeFrontInterface} = 'org::allbinary::business::context::modules::storefront::StoreFrontFactory'->getInstance($storeName);
+oo::define ::OrderHelper {
+    method initDefaults_OrderHelper {} {
+        my variable logUtil weblisketSession storeFrontInterface propertiesHashMap pageContext request
+        set logUtil {}
+        set weblisketSession {}
+        set storeFrontInterface {}
+        set propertiesHashMap {}
+        set pageContext {}
+        set request {}
+    }
+    method initFields_OrderHelper {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {propertiesHashMap pageContext} {
+        my initDefaults_OrderHelper
+        next
+        my initFields_OrderHelper
+        my jset propertiesHashMap $propertiesHashMap
+        my jset pageContext $pageContext
+        my jset request [$pageContext getRequest]
+        set storeName [$propertiesHashMap get [[::StoreFrontData::getInstance] jget NAME]]
+        if {[expr {![[::StringValidationUtil::getInstance] isEmpty $storeName]}]} {
+            my jset storeFrontInterface [::StoreFrontFactory::getInstance $storeName]
         }
-        $self->{weblisketSession} = 'org::allbinary::logic::communication::http::request::session::WeblisketSession'->new($self->{propertiesHashMap}, $self->{pageContext});
-    return $self;
-}
+        my jset weblisketSession [::WeblisketSession new [my jget propertiesHashMap] [my jget pageContext]]
+    }
+    
 
-
-sub setPaymentGateway {
-    my ($self) = @_;
+    method setPaymentGateway {} {
+        my variable logUtil weblisketSession
         try {
-            my $paymentGatewayBoolean = 0;
-            my $orderInterface = $self->{weblisketSession}->getOrder();
-            my $requestPaymentGateway = $self->{request}->getParameter($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::NAME->toString());
-            if (!'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($requestPaymentGateway)) {
-                $self->{weblisketSession}->setPaymentMethod($requestPaymentGateway);
-                $orderInterface->setPaymentMethod($requestPaymentGateway);
-                $paymentGatewayBoolean = 1;
+            set paymentGatewayBoolean false
+            set orderInterface [$weblisketSession getOrder]
+            set requestPaymentGateway [[my jget request] getParameter [jstr [::PaymentGatewayData::staticGet_NAME]]]
+            if {[expr {![[::StringValidationUtil::getInstance] isEmpty $requestPaymentGateway]}]} {
+                $weblisketSession setPaymentMethod $requestPaymentGateway
+                $orderInterface setPaymentMethod $requestPaymentGateway
+                set paymentGatewayBoolean true
             }
-            my $paymentGatewayEntityInterface = 'org::allbinary::data::tables::user::commerce::money::payment::gateway::PaymentGatewayEntityFactory'->getInstance();
-            my $paymentTypeVector = $paymentGatewayEntityInterface->findPaymentTypeVectorByStore($self->{weblisketSession}->getStoreName());
-            if ($paymentTypeVector->size() == 1) {
-                my $paymentType = $paymentTypeVector->get(0);
-                my $paymentGatewayInterface = $paymentGatewayEntityInterface->getPaymentGatewayInterface($self->{weblisketSession}->getStoreName(), $paymentType);
-                my $paymentGateway = $paymentGatewayInterface->getName();
-                $self->{weblisketSession}->setPaymentMethod($paymentGateway);
-                $orderInterface->setPaymentMethod($paymentGateway);
-                $paymentGatewayBoolean = 1;
+            set paymentGatewayEntityInterface [::PaymentGatewayEntityFactory::getInstance]
+            set paymentTypeVector [$paymentGatewayEntityInterface findPaymentTypeVectorByStore [$weblisketSession getStoreName]]
+            if {[expr {[$paymentTypeVector size] == 1}]} {
+                set paymentType [$paymentTypeVector get 0]
+                set paymentGatewayInterface [$paymentGatewayEntityInterface getPaymentGatewayInterface [$weblisketSession getStoreName] $paymentType]
+                set paymentGateway [$paymentGatewayInterface getName]
+                $weblisketSession setPaymentMethod $paymentGateway
+                $orderInterface setPaymentMethod $paymentGateway
+                set paymentGatewayBoolean true
             }
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-                $stringBuffer->append("Successfully set PaymentGateway Order: ");
-                $stringBuffer->append($orderInterface->getId());
-                $stringBuffer->append(" to: ");
-                $stringBuffer->append($orderInterface->getPaymentMethod());
-                $self->{logUtil}->putF($stringBuffer->toString(), $self, "setPaymentGateway()");
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                set stringBuffer [::StringMaker new]
+                $stringBuffer append "Successfully set PaymentGateway Order: "
+                $stringBuffer append [$orderInterface getId]
+                $stringBuffer append " to: "
+                $stringBuffer append [$orderInterface getPaymentMethod]
+                $logUtil putF [jstr $stringBuffer] [self] "setPaymentGateway()"
             }
-            return $paymentGatewayBoolean;
-        } catch ($e) {
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-                $stringBuffer->append("Failed to set PaymentGateway for Order: ");
+            return $paymentGatewayBoolean
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                set stringBuffer [::StringMaker new]
+                $stringBuffer append "Failed to set PaymentGateway for Order: "
                 try {
-                    my $orderInterface = $self->{weblisketSession}->getOrder();
-                    if (defined($orderInterface)) {
-                        $stringBuffer->append($orderInterface->getId());
-                        $stringBuffer->append(" to: ");
-                        $stringBuffer->append($orderInterface->getPaymentMethod());
+                    set orderInterface [$weblisketSession getOrder]
+                    if {[expr {$orderInterface ne {}}]} {
+                        $stringBuffer append [$orderInterface getId]
+                        $stringBuffer append " to: "
+                        $stringBuffer append [$orderInterface getPaymentMethod]
                     }
-                } catch ($ex) {
-                    $stringBuffer->append(" Exception Getting");
+                } on error {ex jcatchOptions} {
+            set ex [jcaughtThrowable $ex $jcatchOptions]
+                    $stringBuffer append " Exception Getting"
                 }
-                $self->{logUtil}->put($stringBuffer->toString(), $self, "setPaymentGateway()", $e);
+                $logUtil put [jstr $stringBuffer] [self] "setPaymentGateway()" $e
             }
-            return 0;
+            return false
         }
-}
-
-
-sub process {
-    my ($self) = @_;
+    }
+    
+    method process {args} {
+        if {[llength $args] == 0} {
+        my variable logUtil weblisketSession
         try {
-            my $order = $self->{weblisketSession}->getOrder();
-            $order->setStoreName($self->{storeFrontInterface}->getName());
-            my $result = 'org::allbinary::business::user::commerce::inventory::order::OrderProcessorUtil'->getInstance()->process($self->{weblisketSession}->getUserName(), $order);
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF("Successfully Processed Order: " . $result, $self, "processOrder()");
+            set order [$weblisketSession getOrder]
+            $order setStoreName [[my jget storeFrontInterface] getName]
+            set result [[::OrderProcessorUtil::getInstance] process [$weblisketSession getUserName] $order]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF [string cat "Successfully Processed Order: " $result] [self] "processOrder()"
             }
-            return $result;
-        } catch ($e) {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $stringBuffer->append("Failed to Process Order: ");
+            return $result
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set stringBuffer [::StringMaker new]
+            $stringBuffer append "Failed to Process Order: "
             try {
-                $stringBuffer->append($self->{weblisketSession}->getOrder()->getId());
-            } catch ($ex) {
-                $stringBuffer->append(" Exception Getting Id");
+                $stringBuffer append [[$weblisketSession getOrder] getId]
+            } on error {ex jcatchOptions} {
+            set ex [jcaughtThrowable $ex $jcatchOptions]
+                $stringBuffer append " Exception Getting Id"
             }
-            my $error = $stringBuffer->toString();
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{PROCESS}, $e);
+            set error [jstr $stringBuffer]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget PROCESS] $e
             }
-            return $error;
+            return $error
         }
+            return
+        }
+        return [next {*}$args]
+    }
+}
+jregisterclass {admin.taghelpers.OrderHelper} ::OrderHelper
+
+namespace eval ::OrderHelper {
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-# use javax::servlet::http::HttpServletRequest ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::business::context::modules::storefront::StoreFrontData ();
-use org::allbinary::business::context::modules::storefront::StoreFrontFactory ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::business::user::commerce::inventory::order::Order ();
-use org::allbinary::business::user::commerce::inventory::order::OrderInterface ();
-use org::allbinary::business::user::commerce::inventory::order::OrderProcessorUtil ();
-use org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData ();
-use org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayInterface ();
-use org::allbinary::business::user::commerce::money::payment::types::BasicPaymentType ();
-use org::allbinary::data::tables::user::commerce::money::payment::gateway::PaymentGatewayEntity ();
-use org::allbinary::data::tables::user::commerce::money::payment::gateway::PaymentGatewayEntityFactory ();
-use org::allbinary::logic::communication::http::request::session::WeblisketSession ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use admin::taghelpers::TagHelper ();
-
-1;
 

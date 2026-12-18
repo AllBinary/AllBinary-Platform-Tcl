@@ -11,113 +11,105 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.inventory.order.status
 
-package org::allbinary::business::user::commerce::inventory::order::status::OrderStatusEmail;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{abeClientInformation} = undef;
-    $self->{orderHistory} = undef;
-    $self->{storeFrontInterface} = undef;
-    $self->{user} = undef;
+if {[info object isa class ::OrderStatusEmail]} {
+    oo::define ::OrderStatusEmail superclass ::JObject
+} else {
+oo::class create ::OrderStatusEmail {
+    superclass ::JObject
+}
 }
 
+oo::define ::OrderStatusEmail {
+    method initDefaults_OrderStatusEmail {} {
+        my variable logUtil commonStrings abeClientInformation orderHistory storeFrontInterface user
+        set logUtil {}
+        set commonStrings {}
+        set abeClientInformation {}
+        set orderHistory {}
+        set storeFrontInterface {}
+        set user {}
+    }
+    method initFields_OrderStatusEmail {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {abeClientInformation orderHistory} {
+        my initDefaults_OrderStatusEmail
+        next
+        my initFields_OrderStatusEmail
+        my jset abeClientInformation $abeClientInformation
+        my jset orderHistory $orderHistory
+        set storeName [$orderHistory getStoreName]
+        my jset storeFrontInterface [::StoreFrontFactory::getInstance $storeName]
+        my jset user [[::UserEntityFactory::getInstance] getUser [$orderHistory getUserName]]
+    }
+    
 
-sub new {
-    my ($class, $abeClientInformation, $orderHistory) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{abeClientInformation} = $abeClientInformation;
-        $self->{orderHistory} = $orderHistory;
-        my $storeName = $orderHistory->getStoreName();
-        $self->{storeFrontInterface} = 'org::allbinary::business::context::modules::storefront::StoreFrontFactory'->getInstance($storeName);
-        $self->{user} = 'org::allbinary::data::tables::user::UserEntityFactory'->getInstance()->getUser($orderHistory->getUserName());
-    return $self;
-}
+    method process {} {
+        my notifyStoreAdmin
+        my notifyUser
+    }
+    
 
-
-# throws Exception
-sub process {
-    my ($self) = @_;
-        $self->notifyStoreAdmin();
-        $self->notifyUser();
-}
-
-
-# throws Exception
-sub notifyStoreAdmin {
-    my ($self) = @_;
+    method notifyStoreAdmin {} {
+        my variable logUtil abeClientInformation orderHistory storeFrontInterface
         try {
-            if ($org::allbinary::business::user::commerce::inventory::order::status::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::user::commerce::inventory::order::status::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{EMAILLOGGING})) {
-                $self->{logUtil}->putF("Order Email", $self, "emailStoreAdmin");
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget EMAILLOGGING]]} {
+                $logUtil putF "Order Email" [self] "emailStoreAdmin"
             }
-            my $adminEmailSubject = "Order " . $self->{orderHistory}->getStatus() . " Attempt";
-            my $adminEmailTextBody = "Order attempt: " . $self->{orderHistory}->getId() . " Preprocessing by: " . $self->{user}->getUserName();
-            my $adminBasicEmailInfo = 'org::allbinary::logic::communication::smtp::info::AdminEmailInfo'->new($adminEmailSubject, $adminEmailTextBody);
-            my $storeAdminBasicEmailInfo = 'org::allbinary::logic::communication::smtp::info::StoreEmailInfo'->new($self->{storeFrontInterface}, $adminEmailSubject, $adminEmailTextBody);
-            my $storeAdminEmailInfo = 'org::allbinary::logic::communication::smtp::info::EmailInfo'->new($storeAdminBasicEmailInfo);
-            my $adminEmailInfo = 'org::allbinary::logic::communication::smtp::info::EmailInfo'->new($adminBasicEmailInfo);
-            my $userEmailEventNameData = 'org::allbinary::logic::communication::smtp::event::UserEmailEventNameData'->getInstance($self->{orderHistory}->getStatus());
-            my $adminUserEmailEventHandler = 'org::allbinary::logic::communication::smtp::event::handler::factory::AdminUserEmailEventHandlerSingletons'->getInstance()->getInstance($self->{abeClientInformation}, $userEmailEventNameData);
-            my $storeAdminUserEmailEventHandler = 'org::allbinary::logic::communication::smtp::event::handler::factory::StoreAdminUserEmailEventHandlerSingletons'->getInstance()->getInstance($userEmailEventNameData, $self->{abeClientInformation}, $self->{storeFrontInterface});
-            $storeAdminUserEmailEventHandler->receiveEmailInfo($userEmailEventNameData, $storeAdminEmailInfo);
-            $adminUserEmailEventHandler->receiveEmailInfo($userEmailEventNameData, $adminEmailInfo);
-        } catch ($e) {
-            if ($org::allbinary::business::user::commerce::inventory::order::status::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::user::commerce::inventory::order::status::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{EMAILLOGGINGERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "emailAdmin", $e);
+            set adminEmailSubject [string cat [string cat "Order " [$orderHistory getStatus]] " Attempt"]
+            set adminEmailTextBody [string cat [string cat [string cat "Order attempt: " [$orderHistory getId]] " Preprocessing by: "] [[my jget user] getUserName]]
+            set adminBasicEmailInfo [::AdminEmailInfo new $adminEmailSubject $adminEmailTextBody]
+            set storeAdminBasicEmailInfo [::StoreEmailInfo new $storeFrontInterface $adminEmailSubject $adminEmailTextBody]
+            set storeAdminEmailInfo [::EmailInfo new $storeAdminBasicEmailInfo]
+            set adminEmailInfo [::EmailInfo new $adminBasicEmailInfo]
+            set userEmailEventNameData [::UserEmailEventNameData::getInstance [$orderHistory getStatus]]
+            set adminUserEmailEventHandler [[::AdminUserEmailEventHandlerSingletons::getInstance] getInstance $abeClientInformation $userEmailEventNameData]
+            set storeAdminUserEmailEventHandler [[::StoreAdminUserEmailEventHandlerSingletons::getInstance] getInstance $userEmailEventNameData $abeClientInformation $storeFrontInterface]
+            $storeAdminUserEmailEventHandler receiveEmailInfo $userEmailEventNameData $storeAdminEmailInfo
+            $adminUserEmailEventHandler receiveEmailInfo $userEmailEventNameData $adminEmailInfo
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget EMAILLOGGINGERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "emailAdmin" $e
             }
         }
-}
+    }
+    
 
-
-# throws Exception
-sub notifyUser {
-    my ($self) = @_;
+    method notifyUser {} {
+        my variable logUtil orderHistory user
         try {
-            if ($org::allbinary::business::user::commerce::inventory::order::status::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::user::commerce::inventory::order::status::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{EMAILLOGGING})) {
-                $self->{logUtil}->putF("Email User", $self, "notifyUser()");
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget EMAILLOGGING]]} {
+                $logUtil putF "Email User" [self] "notifyUser()"
             }
-            my $subject = "Order " . $self->{orderHistory}->getStatus() . " Attempt";
-            my $textBody = "Order attempt: " . $self->{orderHistory}->getId() . " Preprocessing by: " . $self->{user}->getUserName();
-            my $basicEmailInfo = 'org::allbinary::logic::communication::smtp::info::StoreEmailInfo'->new($self->{storeFrontInterface}, $subject, $textBody);
-            my $emailInfo = 'org::allbinary::logic::communication::smtp::info::EmailInfo'->new($basicEmailInfo);
-            my $userEmailEventNameData = 'org::allbinary::logic::communication::smtp::event::UserEmailEventNameData'->getInstance($self->{orderHistory}->getStatus());
-            my $userEmailEventHandler = 'org::allbinary::logic::communication::smtp::event::handler::factory::UserEmailEventHandlerSingletons'->getInstance()->getInstance($self->{abeClientInformation}, $userEmailEventNameData, $self->{user});
-            $userEmailEventHandler->receiveEmailInfo($userEmailEventNameData, $emailInfo);
-        } catch ($e) {
-            if ($org::allbinary::business::user::commerce::inventory::order::status::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::user::commerce::inventory::order::status::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{EMAILLOGGINGERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "notifyUser", $e);
+            set subject [string cat [string cat "Order " [$orderHistory getStatus]] " Attempt"]
+            set textBody [string cat [string cat [string cat "Order attempt: " [$orderHistory getId]] " Preprocessing by: "] [$user getUserName]]
+            set basicEmailInfo [::StoreEmailInfo new [my jget storeFrontInterface] $subject $textBody]
+            set emailInfo [::EmailInfo new $basicEmailInfo]
+            set userEmailEventNameData [::UserEmailEventNameData::getInstance [$orderHistory getStatus]]
+            set userEmailEventHandler [[::UserEmailEventHandlerSingletons::getInstance] getInstance [my jget abeClientInformation] $userEmailEventNameData $user]
+            $userEmailEventHandler receiveEmailInfo $userEmailEventNameData $emailInfo
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget EMAILLOGGINGERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "notifyUser" $e
             }
-            die $e;
+            ::error $e
         }
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.inventory.order.status.OrderStatusEmail} ::OrderStatusEmail
+
+namespace eval ::OrderStatusEmail {
 }
 
-use java::lang::Object ();
-use org::allbinary::business::context::modules::storefront::StoreFrontFactory ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::business::user::UserInterface ();
-use org::allbinary::business::user::commerce::inventory::order::OrderHistory ();
-use org::allbinary::data::tables::user::UserEntityFactory ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::smtp::event::UserEmailEventNameData ();
-use org::allbinary::logic::communication::smtp::event::handler::UserEmailEventHandler ();
-use org::allbinary::logic::communication::smtp::event::handler::factory::AdminUserEmailEventHandlerSingletons ();
-use org::allbinary::logic::communication::smtp::event::handler::factory::StoreAdminUserEmailEventHandlerSingletons ();
-use org::allbinary::logic::communication::smtp::event::handler::factory::UserEmailEventHandlerSingletons ();
-use org::allbinary::logic::communication::smtp::info::AdminEmailInfo ();
-use org::allbinary::logic::communication::smtp::info::BasicEmailInfo ();
-use org::allbinary::logic::communication::smtp::info::EmailInfo ();
-use org::allbinary::logic::communication::smtp::info::StoreEmailInfo ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::string::CommonStrings ();
-
-1;
 

@@ -11,43 +11,45 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.robot.osgi
 
-package org::allbinary::input::automation::robot::osgi::InputAutomationRobotInterfaceWrapper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{inputRobotInterface} = undef;
+if {[info object isa class ::InputAutomationRobotInterfaceWrapper]} {
+    oo::define ::InputAutomationRobotInterfaceWrapper superclass ::JObject
+} else {
+oo::class create ::InputAutomationRobotInterfaceWrapper {
+    superclass ::JObject
+}
 }
 
+oo::define ::InputAutomationRobotInterfaceWrapper {
+    method initDefaults_InputAutomationRobotInterfaceWrapper {} {
+        my variable inputRobotInterface
+        set inputRobotInterface {}
+    }
+    method initFields_InputAutomationRobotInterfaceWrapper {} {
+        
+        return
+    }
+    
+    constructor {inputRobotInterface} {
+        my initDefaults_InputAutomationRobotInterfaceWrapper
+        next
+        my setInputRobotInterface $inputRobotInterface
+    }
+    
 
-sub new {
-    my ($class, $inputRobotInterface) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->setInputRobotInterface($inputRobotInterface);
-    return $self;
+    method getInputRobotInterface {} {
+        return [my jget inputRobotInterface]
+    }
+    
+
+    method setInputRobotInterface {inputRobotInterface} {
+        my jset inputRobotInterface $inputRobotInterface
+    }
+}
+jregisterclass {org.allbinary.input.automation.robot.osgi.InputAutomationRobotInterfaceWrapper} ::InputAutomationRobotInterfaceWrapper
+
+namespace eval ::InputAutomationRobotInterfaceWrapper {
 }
 
-
-sub getInputRobotInterface {
-    my ($self) = @_;
-        return $self->{inputRobotInterface};
-}
-
-
-sub setInputRobotInterface {
-    my ($self, $inputRobotInterface) = @_;
-        $self->{inputRobotInterface} = $inputRobotInterface;
-}
-
-use java::lang::Object ();
-use org::allbinary::input::automation::robot::InputRobotInterface ();
-
-1;
 

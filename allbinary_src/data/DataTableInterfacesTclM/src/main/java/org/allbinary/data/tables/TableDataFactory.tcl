@@ -11,38 +11,58 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tables
 
-package org::allbinary::data::tables::TableDataFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::data::tables::TableDataFactory'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{INTEGER_MAX_VALUE_STRING} = ("" . (2147483647));
-    $self->{ZERO_STRING} = 'org::allbinary::string::CommonPhoneStrings'->getInstance()->{ZERO};
+if {[info object isa class ::TableDataFactory]} {
+    oo::define ::TableDataFactory superclass ::JObject
+} else {
+oo::class create ::TableDataFactory {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+oo::define ::TableDataFactory {
+    method initDefaults_TableDataFactory {} {
+        my variable INTEGER_MAX_VALUE_STRING ZERO_STRING
+        set INTEGER_MAX_VALUE_STRING {}
+        set ZERO_STRING {}
+    }
+    method initFields_TableDataFactory {} {
+        my jset INTEGER_MAX_VALUE_STRING [jstr [::Integer::staticGet_MAX_VALUE]]
+        my jset ZERO_STRING [[::CommonPhoneStrings::getInstance] jget ZERO]
+        return
+    }
+
+    constructor {} {
+        my initDefaults_TableDataFactory
+        next
+        my initFields_TableDataFactory
+    }
+    
+}
+jregisterclass {org.allbinary.data.tables.TableDataFactory} ::TableDataFactory
+
+namespace eval ::TableDataFactory {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::TableDataFactory new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::TableDataFactory::staticGet_instance]
+    }
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::data::tables::TableDataFactory::instance;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::string::CommonPhoneStrings ();
-
-1;
 

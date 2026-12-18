@@ -29,9 +29,7 @@ oo::define ::FormUtil {
     }
 
     constructor {} {
-        my initDefaults_FormUtil
         next
-        my initFields_FormUtil
     }
     
     

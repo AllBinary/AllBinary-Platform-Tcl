@@ -24,8 +24,9 @@ oo::class create ::GameKeyCompleteMotionGestureInputEvent {
 
 oo::define ::GameKeyCompleteMotionGestureInputEvent {
     method initDefaults_GameKeyCompleteMotionGestureInputEvent {} {
-        my jset gameKey {}
-        my jset gameKeyEvent {}
+        my variable gameKey gameKeyEvent
+        set gameKey {}
+        set gameKeyEvent {}
     }
     method initFields_GameKeyCompleteMotionGestureInputEvent {} {
         my jset gameKey [::GameKey::staticGet_NULL_GAME_KEY]

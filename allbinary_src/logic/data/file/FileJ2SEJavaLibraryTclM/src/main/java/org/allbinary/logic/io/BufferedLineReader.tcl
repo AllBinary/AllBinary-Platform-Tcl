@@ -23,7 +23,8 @@ oo::class create ::BufferedLineReader {
 
 oo::define ::BufferedLineReader {
     method initDefaults_BufferedLineReader {} {
-        my jset tmpIn {}
+        my variable tmpIn
+        set tmpIn {}
     }
     method initFields_BufferedLineReader {} {
         
@@ -33,7 +34,6 @@ oo::define ::BufferedLineReader {
     constructor {file} {
         my initDefaults_BufferedLineReader
         next
-        my initFields_BufferedLineReader
         my jset tmpIn [::BufferedReader new [::FileReader new [::AbFileNativeUtil::get $file]]]
     }
     

@@ -29,9 +29,7 @@ oo::define ::GeologicalGeographicMapCellPositionFactoryInitVisitor {
     }
 
     constructor {} {
-        my initDefaults_GeologicalGeographicMapCellPositionFactoryInitVisitor
         next
-        my initFields_GeologicalGeographicMapCellPositionFactoryInitVisitor
     }
     
 

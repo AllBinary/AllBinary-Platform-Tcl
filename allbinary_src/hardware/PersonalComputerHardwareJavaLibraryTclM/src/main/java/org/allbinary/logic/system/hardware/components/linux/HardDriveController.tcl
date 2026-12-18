@@ -11,44 +11,45 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.system.hardware.components.linux
 
-package org::allbinary::logic::system::hardware::components::linux::HardDriveController;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::logic::system::hardware::components::interfaces::HardwareComponentInterface','org::allbinary::logic::system::hardware::components::interfaces::HardDriveControllerInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{data} = undef;
+if {[info object isa class ::HardDriveController]} {
+    oo::define ::HardDriveController superclass ::JObject
+} else {
+oo::class create ::HardDriveController {
+    superclass ::JObject
+}
 }
 
+oo::define ::HardDriveController {
+    method initDefaults_HardDriveController {} {
+        my variable data
+        set data {}
+    }
+    method initFields_HardDriveController {} {
+        
+        return
+    }
+    
+    constructor {data} {
+        my initDefaults_HardDriveController
+        next
+        my jset data $data
+    }
+    
 
-sub new {
-    my ($class, $data) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{data} = $data;
-    return $self;
+    method compareTo {componentInterface} {
+        return true
+    }
+    
+
+    method toString {} {
+        return [my jget data]
+    }
+}
+jregisterclass {org.allbinary.logic.system.hardware.components.linux.HardDriveController} ::HardDriveController {::HardwareComponentInterface ::HardDriveControllerInterface}
+
+namespace eval ::HardDriveController {
 }
 
-
-sub compareTo {
-    my ($self, $componentInterface) = @_;
-        return 1;
-}
-
-
-sub toString {
-    my ($self) = @_;
-        return $self->{data};
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::system::hardware::components::interfaces::HardDriveControllerInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::HardwareComponentInterface ();
-
-1;
 

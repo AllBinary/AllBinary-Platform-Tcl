@@ -23,13 +23,14 @@ oo::class create ::BasicGeographicMapCellPositionFactory {
 
 oo::define ::BasicGeographicMapCellPositionFactory {
     method initDefaults_BasicGeographicMapCellPositionFactory {} {
-        my jset logUtil {}
-        my jset geographicMapCellPositionArray {}
-        my jset geographicMapInterface {}
-        my jset geographicMapCellPositionFactoryInterface {}
-        my jset columns 0
-        my jset rows 0
-        my jset tiledLayer {}
+        my variable logUtil geographicMapCellPositionArray geographicMapInterface geographicMapCellPositionFactoryInterface columns rows tiledLayer
+        set logUtil {}
+        set geographicMapCellPositionArray {}
+        set geographicMapInterface {}
+        set geographicMapCellPositionFactoryInterface {}
+        set columns 0
+        set rows 0
+        set tiledLayer {}
     }
     method initFields_BasicGeographicMapCellPositionFactory {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -92,7 +93,7 @@ oo::define ::BasicGeographicMapCellPositionFactory {
     
 
     method getAt {i_column i_row} {
-        return [[[my jget geographicMapCellPositionArray] get $i_row] get $i_column]
+        return [{*}[[my jget geographicMapCellPositionArray] rowCommand $i_row] get $i_column]
     }
     
 
@@ -102,10 +103,11 @@ oo::define ::BasicGeographicMapCellPositionFactory {
     
 
     method createInstance {i_column i_row width height} {
-        set cellPositionCanBeNull [[[my jget geographicMapCellPositionArray] get $i_row] get $i_column]
+        my variable geographicMapCellPositionArray
+        set cellPositionCanBeNull [{*}[$geographicMapCellPositionArray rowCommand $i_row] get $i_column]
         if {[expr {$cellPositionCanBeNull eq {}}]} {
             set cellPositionCanBeNull [[my jget geographicMapCellPositionFactoryInterface] getInstance [my jget geographicMapInterface] $i_column $i_row [my jget columns] [my jget rows] $width $height]
-            [[my jget geographicMapCellPositionArray] get $i_row] set $i_column $cellPositionCanBeNull
+            {*}[$geographicMapCellPositionArray rowCommand $i_row] set $i_column $cellPositionCanBeNull
         }
         return $cellPositionCanBeNull
     }

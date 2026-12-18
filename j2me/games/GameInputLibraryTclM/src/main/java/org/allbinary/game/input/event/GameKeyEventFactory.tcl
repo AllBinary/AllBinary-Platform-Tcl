@@ -23,11 +23,12 @@ oo::class create ::GameKeyEventFactory {
 
 oo::define ::GameKeyEventFactory {
     method initDefaults_GameKeyEventFactory {} {
-        my jset logUtil {}
-        my jset TOUCH_BUTTON_SOURCE_ID 0
-        my jset MOTION_GESTURE_SOURCE_ID 0
-        my jset MAX_SOURCES 0
-        my jset ARRAY {}
+        my variable logUtil TOUCH_BUTTON_SOURCE_ID MOTION_GESTURE_SOURCE_ID MAX_SOURCES ARRAY
+        set logUtil {}
+        set TOUCH_BUTTON_SOURCE_ID 0
+        set MOTION_GESTURE_SOURCE_ID 0
+        set MAX_SOURCES 0
+        set ARRAY {}
     }
     method initFields_GameKeyEventFactory {} {
         my jset logUtil [::LogUtil::getInstance]

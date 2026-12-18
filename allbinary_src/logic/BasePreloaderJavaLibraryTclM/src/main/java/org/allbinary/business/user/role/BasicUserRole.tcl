@@ -23,11 +23,12 @@ oo::class create ::BasicUserRole {
 
 oo::define ::BasicUserRole {
     method initDefaults_BasicUserRole {} {
-        my jset m_int_RoleId 0
-        my jset role {}
-        my jset displayValue {}
-        my jset sessionTimeout 0
-        my jset sessionInactivityTimeout 0
+        my variable m_int_RoleId role displayValue sessionTimeout sessionInactivityTimeout
+        set m_int_RoleId 0
+        set role {}
+        set displayValue {}
+        set sessionTimeout 0
+        set sessionInactivityTimeout 0
     }
     method initFields_BasicUserRole {} {
         
@@ -53,7 +54,6 @@ oo::define ::BasicUserRole {
                 lassign $jctorArgs aRole aDisplayValue a_int_RoleId aSessionTimeout aSessionInactivityTimeout
                 lappend jctorCalls [list jctor_BasicUserRole_2 {*}$jctorArgs]
                 next 
-                my initFields_BasicUserRole
                 break
             }
             ::error "No matching BasicUserRole constructor for [llength $jctorArgs] arguments"

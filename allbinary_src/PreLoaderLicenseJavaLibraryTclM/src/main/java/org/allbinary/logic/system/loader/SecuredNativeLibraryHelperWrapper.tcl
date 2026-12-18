@@ -11,42 +11,42 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.system.loader
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::NativeLibraryHelperWrapper}
 
-package org::allbinary::logic::system::loader::SecuredNativeLibraryHelperWrapper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::system::loader::NativeLibraryHelperWrapper';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{securedNativeLibraryInterface} = undef;
+if {[info object isa class ::SecuredNativeLibraryHelperWrapper]} {
+    oo::define ::SecuredNativeLibraryHelperWrapper superclass ::NativeLibraryHelperWrapper
+} else {
+oo::class create ::SecuredNativeLibraryHelperWrapper {
+    superclass ::NativeLibraryHelperWrapper
+}
 }
 
+oo::define ::SecuredNativeLibraryHelperWrapper {
+    method initDefaults_SecuredNativeLibraryHelperWrapper {} {
+        my variable securedNativeLibraryInterface
+        set securedNativeLibraryInterface {}
+    }
+    method initFields_SecuredNativeLibraryHelperWrapper {} {
+        
+        return
+    }
+    
+    constructor {securedNativeLibraryInterface} {
+        my initDefaults_SecuredNativeLibraryHelperWrapper
+        next [$securedNativeLibraryInterface getLibraryName]
+        my jset securedNativeLibraryInterface $securedNativeLibraryInterface
+    }
+    
 
-sub new {
-    my ($class, $securedNativeLibraryInterface) = @_;
-    my $self = $class->SUPER::new($securedNativeLibraryInterface->getLibraryName());
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{securedNativeLibraryInterface} = $securedNativeLibraryInterface;
-    return $self;
+    method unlock {abeClientInformation} {
+        my variable securedNativeLibraryInterface
+        return [$securedNativeLibraryInterface unlock [[::AbKeys::getInstance] getKey $abeClientInformation [$securedNativeLibraryInterface getName]]]
+    }
+}
+jregisterclass {org.allbinary.logic.system.loader.SecuredNativeLibraryHelperWrapper} ::SecuredNativeLibraryHelperWrapper
+
+namespace eval ::SecuredNativeLibraryHelperWrapper {
 }
 
-
-# throws LicensingException
-sub unlock {
-    my ($self, $abeClientInformation) = @_;
-        return $self->{securedNativeLibraryInterface}->unlock('org::allbinary::logic::system::security::AbKeys'->getInstance()->getKey($abeClientInformation, $self->{securedNativeLibraryInterface}->getName()));
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::system::security::AbKeys ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-use org::allbinary::logic::system::loader::NativeLibraryHelperWrapper ();
-
-1;
 

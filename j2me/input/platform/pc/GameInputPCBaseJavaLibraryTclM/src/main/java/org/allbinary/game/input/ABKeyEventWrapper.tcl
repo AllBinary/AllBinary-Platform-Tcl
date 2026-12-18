@@ -23,195 +23,196 @@ oo::class create ::ABKeyEventWrapper {
 
 oo::define ::ABKeyEventWrapper {
     method initDefaults_ABKeyEventWrapper {} {
-        my jset VK_ENTER 0
-        my jset VK_BACK_SPACE 0
-        my jset VK_TAB 0
-        my jset VK_CANCEL 0
-        my jset VK_CLEAR 0
-        my jset VK_SHIFT 0
-        my jset VK_CONTROL 0
-        my jset VK_ALT 0
-        my jset VK_PAUSE 0
-        my jset VK_CAPS_LOCK 0
-        my jset VK_ESCAPE 0
-        my jset VK_SPACE 0
-        my jset VK_PAGE_UP 0
-        my jset VK_PAGE_DOWN 0
-        my jset VK_END 0
-        my jset VK_HOME 0
-        my jset VK_LEFT 0
-        my jset VK_UP 0
-        my jset VK_RIGHT 0
-        my jset VK_DOWN 0
-        my jset VK_COMMA 0
-        my jset VK_MINUS 0
-        my jset VK_PERIOD 0
-        my jset VK_SLASH 0
-        my jset VK_0 0
-        my jset VK_1 0
-        my jset VK_2 0
-        my jset VK_3 0
-        my jset VK_4 0
-        my jset VK_5 0
-        my jset VK_6 0
-        my jset VK_7 0
-        my jset VK_8 0
-        my jset VK_9 0
-        my jset VK_SEMICOLON 0
-        my jset VK_EQUALS 0
-        my jset VK_A 0
-        my jset VK_B 0
-        my jset VK_C 0
-        my jset VK_D 0
-        my jset VK_E 0
-        my jset VK_F 0
-        my jset VK_G 0
-        my jset VK_H 0
-        my jset VK_I 0
-        my jset VK_J 0
-        my jset VK_K 0
-        my jset VK_L 0
-        my jset VK_M 0
-        my jset VK_N 0
-        my jset VK_O 0
-        my jset VK_P 0
-        my jset VK_Q 0
-        my jset VK_R 0
-        my jset VK_S 0
-        my jset VK_T 0
-        my jset VK_U 0
-        my jset VK_V 0
-        my jset VK_W 0
-        my jset VK_X 0
-        my jset VK_Y 0
-        my jset VK_Z 0
-        my jset VK_OPEN_BRACKET 0
-        my jset VK_BACK_SLASH 0
-        my jset VK_CLOSE_BRACKET 0
-        my jset VK_NUMPAD0 0
-        my jset VK_NUMPAD1 0
-        my jset VK_NUMPAD2 0
-        my jset VK_NUMPAD3 0
-        my jset VK_NUMPAD4 0
-        my jset VK_NUMPAD5 0
-        my jset VK_NUMPAD6 0
-        my jset VK_NUMPAD7 0
-        my jset VK_NUMPAD8 0
-        my jset VK_NUMPAD9 0
-        my jset VK_MULTIPLY 0
-        my jset VK_ADD 0
-        my jset VK_SEPARATER 0
-        my jset VK_SEPARATOR 0
-        my jset VK_SUBTRACT 0
-        my jset VK_DECIMAL 0
-        my jset VK_DIVIDE 0
-        my jset VK_DELETE 0
-        my jset VK_NUM_LOCK 0
-        my jset VK_SCROLL_LOCK 0
-        my jset VK_F1 0
-        my jset VK_F2 0
-        my jset VK_F3 0
-        my jset VK_F4 0
-        my jset VK_F5 0
-        my jset VK_F6 0
-        my jset VK_F7 0
-        my jset VK_F8 0
-        my jset VK_F9 0
-        my jset VK_F10 0
-        my jset VK_F11 0
-        my jset VK_F12 0
-        my jset VK_F13 0
-        my jset VK_F14 0
-        my jset VK_F15 0
-        my jset VK_F16 0
-        my jset VK_F17 0
-        my jset VK_F18 0
-        my jset VK_F19 0
-        my jset VK_F20 0
-        my jset VK_F21 0
-        my jset VK_F22 0
-        my jset VK_F23 0
-        my jset VK_F24 0
-        my jset VK_PRINTSCREEN 0
-        my jset VK_INSERT 0
-        my jset VK_HELP 0
-        my jset VK_META 0
-        my jset VK_BACK_QUOTE 0
-        my jset VK_QUOTE 0
-        my jset VK_KP_UP 0
-        my jset VK_KP_DOWN 0
-        my jset VK_KP_LEFT 0
-        my jset VK_KP_RIGHT 0
-        my jset VK_DEAD_GRAVE 0
-        my jset VK_DEAD_ACUTE 0
-        my jset VK_DEAD_CIRCUMFLEX 0
-        my jset VK_DEAD_TILDE 0
-        my jset VK_DEAD_MACRON 0
-        my jset VK_DEAD_BREVE 0
-        my jset VK_DEAD_ABOVEDOT 0
-        my jset VK_DEAD_DIAERESIS 0
-        my jset VK_DEAD_ABOVERING 0
-        my jset VK_DEAD_DOUBLEACUTE 0
-        my jset VK_DEAD_CARON 0
-        my jset VK_DEAD_CEDILLA 0
-        my jset VK_DEAD_OGONEK 0
-        my jset VK_DEAD_IOTA 0
-        my jset VK_DEAD_VOICED_SOUND 0
-        my jset VK_DEAD_SEMIVOICED_SOUND 0
-        my jset VK_AMPERSAND 0
-        my jset VK_ASTERISK 0
-        my jset VK_QUOTEDBL 0
-        my jset VK_LESS 0
-        my jset VK_GREATER 0
-        my jset VK_BRACELEFT 0
-        my jset VK_BRACERIGHT 0
-        my jset VK_AT 0
-        my jset VK_COLON 0
-        my jset VK_CIRCUMFLEX 0
-        my jset VK_DOLLAR 0
-        my jset VK_EURO_SIGN 0
-        my jset VK_EXCLAMATION_MARK 0
-        my jset VK_INVERTED_EXCLAMATION_MARK 0
-        my jset VK_LEFT_PARENTHESIS 0
-        my jset VK_NUMBER_SIGN 0
-        my jset VK_PLUS 0
-        my jset VK_RIGHT_PARENTHESIS 0
-        my jset VK_UNDERSCORE 0
-        my jset VK_WINDOWS 0
-        my jset VK_CONTEXT_MENU 0
-        my jset VK_FINAL 0
-        my jset VK_CONVERT 0
-        my jset VK_NONCONVERT 0
-        my jset VK_ACCEPT 0
-        my jset VK_MODECHANGE 0
-        my jset VK_KANA 0
-        my jset VK_KANJI 0
-        my jset VK_ALPHANUMERIC 0
-        my jset VK_KATAKANA 0
-        my jset VK_HIRAGANA 0
-        my jset VK_FULL_WIDTH 0
-        my jset VK_HALF_WIDTH 0
-        my jset VK_ROMAN_CHARACTERS 0
-        my jset VK_ALL_CANDIDATES 0
-        my jset VK_PREVIOUS_CANDIDATE 0
-        my jset VK_CODE_INPUT 0
-        my jset VK_JAPANESE_KATAKANA 0
-        my jset VK_JAPANESE_HIRAGANA 0
-        my jset VK_JAPANESE_ROMAN 0
-        my jset VK_KANA_LOCK 0
-        my jset VK_INPUT_METHOD_ON_OFF 0
-        my jset VK_CUT 0
-        my jset VK_COPY 0
-        my jset VK_PASTE 0
-        my jset VK_UNDO 0
-        my jset VK_AGAIN 0
-        my jset VK_FIND 0
-        my jset VK_PROPS 0
-        my jset VK_STOP 0
-        my jset VK_COMPOSE 0
-        my jset VK_ALT_GRAPH 0
-        my jset VK_BEGIN 0
-        my jset VK_UNDEFINED 0
+        my variable VK_ENTER VK_BACK_SPACE VK_TAB VK_CANCEL VK_CLEAR VK_SHIFT VK_CONTROL VK_ALT VK_PAUSE VK_CAPS_LOCK VK_ESCAPE VK_SPACE VK_PAGE_UP VK_PAGE_DOWN VK_END VK_HOME VK_LEFT VK_UP VK_RIGHT VK_DOWN VK_COMMA VK_MINUS VK_PERIOD VK_SLASH VK_0 VK_1 VK_2 VK_3 VK_4 VK_5 VK_6 VK_7 VK_8 VK_9 VK_SEMICOLON VK_EQUALS VK_A VK_B VK_C VK_D VK_E VK_F VK_G VK_H VK_I VK_J VK_K VK_L VK_M VK_N VK_O VK_P VK_Q VK_R VK_S VK_T VK_U VK_V VK_W VK_X VK_Y VK_Z VK_OPEN_BRACKET VK_BACK_SLASH VK_CLOSE_BRACKET VK_NUMPAD0 VK_NUMPAD1 VK_NUMPAD2 VK_NUMPAD3 VK_NUMPAD4 VK_NUMPAD5 VK_NUMPAD6 VK_NUMPAD7 VK_NUMPAD8 VK_NUMPAD9 VK_MULTIPLY VK_ADD VK_SEPARATER VK_SEPARATOR VK_SUBTRACT VK_DECIMAL VK_DIVIDE VK_DELETE VK_NUM_LOCK VK_SCROLL_LOCK VK_F1 VK_F2 VK_F3 VK_F4 VK_F5 VK_F6 VK_F7 VK_F8 VK_F9 VK_F10 VK_F11 VK_F12 VK_F13 VK_F14 VK_F15 VK_F16 VK_F17 VK_F18 VK_F19 VK_F20 VK_F21 VK_F22 VK_F23 VK_F24 VK_PRINTSCREEN VK_INSERT VK_HELP VK_META VK_BACK_QUOTE VK_QUOTE VK_KP_UP VK_KP_DOWN VK_KP_LEFT VK_KP_RIGHT VK_DEAD_GRAVE VK_DEAD_ACUTE VK_DEAD_CIRCUMFLEX VK_DEAD_TILDE VK_DEAD_MACRON VK_DEAD_BREVE VK_DEAD_ABOVEDOT VK_DEAD_DIAERESIS VK_DEAD_ABOVERING VK_DEAD_DOUBLEACUTE VK_DEAD_CARON VK_DEAD_CEDILLA VK_DEAD_OGONEK VK_DEAD_IOTA VK_DEAD_VOICED_SOUND VK_DEAD_SEMIVOICED_SOUND VK_AMPERSAND VK_ASTERISK VK_QUOTEDBL VK_LESS VK_GREATER VK_BRACELEFT VK_BRACERIGHT VK_AT VK_COLON VK_CIRCUMFLEX VK_DOLLAR VK_EURO_SIGN VK_EXCLAMATION_MARK VK_INVERTED_EXCLAMATION_MARK VK_LEFT_PARENTHESIS VK_NUMBER_SIGN VK_PLUS VK_RIGHT_PARENTHESIS VK_UNDERSCORE VK_WINDOWS VK_CONTEXT_MENU VK_FINAL VK_CONVERT VK_NONCONVERT VK_ACCEPT VK_MODECHANGE VK_KANA VK_KANJI VK_ALPHANUMERIC VK_KATAKANA VK_HIRAGANA VK_FULL_WIDTH VK_HALF_WIDTH VK_ROMAN_CHARACTERS VK_ALL_CANDIDATES VK_PREVIOUS_CANDIDATE VK_CODE_INPUT VK_JAPANESE_KATAKANA VK_JAPANESE_HIRAGANA VK_JAPANESE_ROMAN VK_KANA_LOCK VK_INPUT_METHOD_ON_OFF VK_CUT VK_COPY VK_PASTE VK_UNDO VK_AGAIN VK_FIND VK_PROPS VK_STOP VK_COMPOSE VK_ALT_GRAPH VK_BEGIN VK_UNDEFINED
+        set VK_ENTER 0
+        set VK_BACK_SPACE 0
+        set VK_TAB 0
+        set VK_CANCEL 0
+        set VK_CLEAR 0
+        set VK_SHIFT 0
+        set VK_CONTROL 0
+        set VK_ALT 0
+        set VK_PAUSE 0
+        set VK_CAPS_LOCK 0
+        set VK_ESCAPE 0
+        set VK_SPACE 0
+        set VK_PAGE_UP 0
+        set VK_PAGE_DOWN 0
+        set VK_END 0
+        set VK_HOME 0
+        set VK_LEFT 0
+        set VK_UP 0
+        set VK_RIGHT 0
+        set VK_DOWN 0
+        set VK_COMMA 0
+        set VK_MINUS 0
+        set VK_PERIOD 0
+        set VK_SLASH 0
+        set VK_0 0
+        set VK_1 0
+        set VK_2 0
+        set VK_3 0
+        set VK_4 0
+        set VK_5 0
+        set VK_6 0
+        set VK_7 0
+        set VK_8 0
+        set VK_9 0
+        set VK_SEMICOLON 0
+        set VK_EQUALS 0
+        set VK_A 0
+        set VK_B 0
+        set VK_C 0
+        set VK_D 0
+        set VK_E 0
+        set VK_F 0
+        set VK_G 0
+        set VK_H 0
+        set VK_I 0
+        set VK_J 0
+        set VK_K 0
+        set VK_L 0
+        set VK_M 0
+        set VK_N 0
+        set VK_O 0
+        set VK_P 0
+        set VK_Q 0
+        set VK_R 0
+        set VK_S 0
+        set VK_T 0
+        set VK_U 0
+        set VK_V 0
+        set VK_W 0
+        set VK_X 0
+        set VK_Y 0
+        set VK_Z 0
+        set VK_OPEN_BRACKET 0
+        set VK_BACK_SLASH 0
+        set VK_CLOSE_BRACKET 0
+        set VK_NUMPAD0 0
+        set VK_NUMPAD1 0
+        set VK_NUMPAD2 0
+        set VK_NUMPAD3 0
+        set VK_NUMPAD4 0
+        set VK_NUMPAD5 0
+        set VK_NUMPAD6 0
+        set VK_NUMPAD7 0
+        set VK_NUMPAD8 0
+        set VK_NUMPAD9 0
+        set VK_MULTIPLY 0
+        set VK_ADD 0
+        set VK_SEPARATER 0
+        set VK_SEPARATOR 0
+        set VK_SUBTRACT 0
+        set VK_DECIMAL 0
+        set VK_DIVIDE 0
+        set VK_DELETE 0
+        set VK_NUM_LOCK 0
+        set VK_SCROLL_LOCK 0
+        set VK_F1 0
+        set VK_F2 0
+        set VK_F3 0
+        set VK_F4 0
+        set VK_F5 0
+        set VK_F6 0
+        set VK_F7 0
+        set VK_F8 0
+        set VK_F9 0
+        set VK_F10 0
+        set VK_F11 0
+        set VK_F12 0
+        set VK_F13 0
+        set VK_F14 0
+        set VK_F15 0
+        set VK_F16 0
+        set VK_F17 0
+        set VK_F18 0
+        set VK_F19 0
+        set VK_F20 0
+        set VK_F21 0
+        set VK_F22 0
+        set VK_F23 0
+        set VK_F24 0
+        set VK_PRINTSCREEN 0
+        set VK_INSERT 0
+        set VK_HELP 0
+        set VK_META 0
+        set VK_BACK_QUOTE 0
+        set VK_QUOTE 0
+        set VK_KP_UP 0
+        set VK_KP_DOWN 0
+        set VK_KP_LEFT 0
+        set VK_KP_RIGHT 0
+        set VK_DEAD_GRAVE 0
+        set VK_DEAD_ACUTE 0
+        set VK_DEAD_CIRCUMFLEX 0
+        set VK_DEAD_TILDE 0
+        set VK_DEAD_MACRON 0
+        set VK_DEAD_BREVE 0
+        set VK_DEAD_ABOVEDOT 0
+        set VK_DEAD_DIAERESIS 0
+        set VK_DEAD_ABOVERING 0
+        set VK_DEAD_DOUBLEACUTE 0
+        set VK_DEAD_CARON 0
+        set VK_DEAD_CEDILLA 0
+        set VK_DEAD_OGONEK 0
+        set VK_DEAD_IOTA 0
+        set VK_DEAD_VOICED_SOUND 0
+        set VK_DEAD_SEMIVOICED_SOUND 0
+        set VK_AMPERSAND 0
+        set VK_ASTERISK 0
+        set VK_QUOTEDBL 0
+        set VK_LESS 0
+        set VK_GREATER 0
+        set VK_BRACELEFT 0
+        set VK_BRACERIGHT 0
+        set VK_AT 0
+        set VK_COLON 0
+        set VK_CIRCUMFLEX 0
+        set VK_DOLLAR 0
+        set VK_EURO_SIGN 0
+        set VK_EXCLAMATION_MARK 0
+        set VK_INVERTED_EXCLAMATION_MARK 0
+        set VK_LEFT_PARENTHESIS 0
+        set VK_NUMBER_SIGN 0
+        set VK_PLUS 0
+        set VK_RIGHT_PARENTHESIS 0
+        set VK_UNDERSCORE 0
+        set VK_WINDOWS 0
+        set VK_CONTEXT_MENU 0
+        set VK_FINAL 0
+        set VK_CONVERT 0
+        set VK_NONCONVERT 0
+        set VK_ACCEPT 0
+        set VK_MODECHANGE 0
+        set VK_KANA 0
+        set VK_KANJI 0
+        set VK_ALPHANUMERIC 0
+        set VK_KATAKANA 0
+        set VK_HIRAGANA 0
+        set VK_FULL_WIDTH 0
+        set VK_HALF_WIDTH 0
+        set VK_ROMAN_CHARACTERS 0
+        set VK_ALL_CANDIDATES 0
+        set VK_PREVIOUS_CANDIDATE 0
+        set VK_CODE_INPUT 0
+        set VK_JAPANESE_KATAKANA 0
+        set VK_JAPANESE_HIRAGANA 0
+        set VK_JAPANESE_ROMAN 0
+        set VK_KANA_LOCK 0
+        set VK_INPUT_METHOD_ON_OFF 0
+        set VK_CUT 0
+        set VK_COPY 0
+        set VK_PASTE 0
+        set VK_UNDO 0
+        set VK_AGAIN 0
+        set VK_FIND 0
+        set VK_PROPS 0
+        set VK_STOP 0
+        set VK_COMPOSE 0
+        set VK_ALT_GRAPH 0
+        set VK_BEGIN 0
+        set VK_UNDEFINED 0
     }
     method initFields_ABKeyEventWrapper {} {
         my jset VK_ENTER [::KeyEvent::staticGet_VK_ENTER]

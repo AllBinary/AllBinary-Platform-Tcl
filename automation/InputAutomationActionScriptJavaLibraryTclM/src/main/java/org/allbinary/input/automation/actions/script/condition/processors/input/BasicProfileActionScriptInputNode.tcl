@@ -11,50 +11,58 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.actions.script.condition.processors.input
 
-package org::allbinary::input::automation::actions::script::condition::processors::input::BasicProfileActionScriptInputNode;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new0(@arguments) if scalar(@arguments) == 0;
-    die "No constructor of BasicProfileActionScriptInputNode takes " . scalar(@arguments) . " arguments";
+if {[info object isa class ::BasicProfileActionScriptInputNode]} {
+    oo::define ::BasicProfileActionScriptInputNode superclass ::JObject
+} else {
+oo::class create ::BasicProfileActionScriptInputNode {
+    superclass ::JObject
+}
 }
 
+oo::define ::BasicProfileActionScriptInputNode {
+    method initDefaults_BasicProfileActionScriptInputNode {} {
+    }
+    method initFields_BasicProfileActionScriptInputNode {} {
+        return
+    }
+    
+    constructor {args} {
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs node
+                lappend jctorCalls [list jctor_BasicProfileActionScriptInputNode_1 {*}$jctorArgs]
+                next 
+                break
+            }
+            if {[llength $jctorArgs] == 0} {
+                lappend jctorCalls [list jctor_BasicProfileActionScriptInputNode_2 {*}$jctorArgs]
+                next 
+                break
+            }
+            ::error "No matching BasicProfileActionScriptInputNode constructor for [llength $jctorArgs] arguments"
+        }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_BasicProfileActionScriptInputNode_1 {node} {
+        set actionNode [::DomSearchHelper::getNode [::GenericProfileActionScriptInputData::staticGet_NAME] [$node getChildNodes]]
+    }
+    
+    method jctor_BasicProfileActionScriptInputNode_2 {} {
+    }
+    
 
-sub _new1 {
-    my ($class, $node) = @_;
-    my $self = bless({}, $class);
-        my $actionNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($org::allbinary::input::automation::actions::script::condition::processors::input::GenericProfileActionScriptInputData::NAME, $node->getChildNodes());
-    return $self;
+    method toXmlNode {document} {
+        set node [$document createElement [::GenericProfileActionScriptInputData::staticGet_NAME]]
+        return $node
+    }
+}
+jregisterclass {org.allbinary.input.automation.actions.script.condition.processors.input.BasicProfileActionScriptInputNode} ::BasicProfileActionScriptInputNode
+
+namespace eval ::BasicProfileActionScriptInputNode {
 }
 
-
-sub _new0 {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
-}
-
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-        my $node = $document->createElement($org::allbinary::input::automation::actions::script::condition::processors::input::GenericProfileActionScriptInputData::NAME);
-        return $node;
-}
-
-use java::lang::Object ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::input::automation::actions::script::condition::processors::input::GenericProfileActionScriptInputData ();
-
-1;
 

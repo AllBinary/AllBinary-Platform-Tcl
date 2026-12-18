@@ -30,9 +30,7 @@ oo::define ::ThirdPartyStoreFactory {
     
     
     constructor {} {
-        my initDefaults_ThirdPartyStoreFactory
         next
-        my initFields_ThirdPartyStoreFactory
     }
 }
 jregisterclass {org.allbinary.thirdparty.store.ThirdPartyStoreFactory} ::ThirdPartyStoreFactory

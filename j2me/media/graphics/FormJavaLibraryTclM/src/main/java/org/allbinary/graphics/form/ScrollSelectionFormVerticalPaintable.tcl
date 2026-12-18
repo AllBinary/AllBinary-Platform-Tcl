@@ -24,7 +24,8 @@ oo::class create ::ScrollSelectionFormVerticalPaintable {
 
 oo::define ::ScrollSelectionFormVerticalPaintable {
     method initDefaults_ScrollSelectionFormVerticalPaintable {} {
-        my jset scrollSelectionForm {}
+        my variable scrollSelectionForm
+        set scrollSelectionForm {}
     }
     method initFields_ScrollSelectionFormVerticalPaintable {} {
         
@@ -34,7 +35,6 @@ oo::define ::ScrollSelectionFormVerticalPaintable {
     constructor {scrollSelectionForm} {
         my initDefaults_ScrollSelectionFormVerticalPaintable
         next
-        my initFields_ScrollSelectionFormVerticalPaintable
         my jset scrollSelectionForm $scrollSelectionForm
     }
     

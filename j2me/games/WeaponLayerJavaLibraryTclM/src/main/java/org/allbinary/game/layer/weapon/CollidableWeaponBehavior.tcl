@@ -24,8 +24,9 @@ oo::class create ::CollidableWeaponBehavior {
 
 oo::define ::CollidableWeaponBehavior {
     method initDefaults_CollidableWeaponBehavior {} {
-        my jset collided false
-        my jset collisionHelper {}
+        my variable collided collisionHelper
+        set collided false
+        set collisionHelper {}
     }
     method initFields_CollidableWeaponBehavior {} {
         
@@ -37,16 +38,19 @@ oo::define ::CollidableWeaponBehavior {
     constructor {collidable} {
         my initDefaults_CollidableWeaponBehavior
         next $collidable
-        my initFields_CollidableWeaponBehavior
         my setCollided false
         my setCollidable true
         my jset collisionHelper [::CollidableHelperFactory::getInstance]
     }
     
-
-    method init {sourceLayerInterface} {
+    method init {args} {
+        if {[llength $args] == 1} {
+            lassign $args sourceLayerInterface
         my setCollided false
         [my jget collisionHelper] setOwnerLayerInterface $sourceLayerInterface
+            return
+        }
+        return [next {*}$args]
     }
     
 

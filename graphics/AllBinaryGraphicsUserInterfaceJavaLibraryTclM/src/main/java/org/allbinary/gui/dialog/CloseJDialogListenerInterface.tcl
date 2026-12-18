@@ -11,21 +11,31 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.gui.dialog
 
-# Java interface
-package org::allbinary::gui::dialog::CloseJDialogListenerInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub onClose {
-    my ($self) = @_;
-    die "abstract method onClose";
+if {[info object isa class ::CloseJDialogListenerInterface]} {
+    oo::define ::CloseJDialogListenerInterface superclass ::JObject
+} else {
+oo::class create ::CloseJDialogListenerInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::CloseJDialogListenerInterface {
+    method initDefaults_CloseJDialogListenerInterface {} {
+    }
+    method initFields_CloseJDialogListenerInterface {} {
+        return
+    }
+    
 
-1;
+    method onClose {} {
+        ::error [jexception AbstractMethodError onClose]
+    }
+}
+jregisterclass {org.allbinary.gui.dialog.CloseJDialogListenerInterface} ::CloseJDialogListenerInterface
+
+namespace eval ::CloseJDialogListenerInterface {
+}
+
 

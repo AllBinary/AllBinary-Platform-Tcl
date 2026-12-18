@@ -30,9 +30,7 @@ oo::define ::GeographicMapTopViewLayerBehavior {
     }
     
     constructor {maxGravityActionIndex} {
-        my initDefaults_GeographicMapTopViewLayerBehavior
         next $maxGravityActionIndex
-        my initFields_GeographicMapTopViewLayerBehavior
     }
     
 

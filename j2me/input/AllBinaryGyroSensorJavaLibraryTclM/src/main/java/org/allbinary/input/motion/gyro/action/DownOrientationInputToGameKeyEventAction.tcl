@@ -31,9 +31,7 @@ oo::define ::DownOrientationInputToGameKeyEventAction {
     
     
     constructor {} {
-        my initDefaults_DownOrientationInputToGameKeyEventAction
         next "Down Action" [[::OrientationMotionGestureFactory::getInstance] jget DOWN] [[[::PlatformInputMappingFactory::getInstance] getPersistentInputMappingInstance] getInputMapping]
-        my initFields_DownOrientationInputToGameKeyEventAction
     }
 }
 jregisterclass {org.allbinary.input.motion.gyro.action.DownOrientationInputToGameKeyEventAction} ::DownOrientationInputToGameKeyEventAction

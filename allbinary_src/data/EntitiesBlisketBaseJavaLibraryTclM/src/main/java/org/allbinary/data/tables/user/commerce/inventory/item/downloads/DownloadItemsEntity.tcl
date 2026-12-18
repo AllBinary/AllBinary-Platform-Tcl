@@ -11,141 +11,143 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.data.tables.user.commerce.inventory.item.downloads
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AbSqlBean}
 
-package org::allbinary::data::tables::user::commerce::inventory::item::downloads::DownloadItemsEntity;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::communication::sql::AbSqlBean','org::allbinary::data::tables::user::commerce::inventory::item::downloads::DownloadItemsEntityInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{basicItemData} = 'org::allbinary::business::user::commerce::inventory::item::BasicItemData'->getInstance();
-    $self->{tableName} = "downloaditems";
+if {[info object isa class ::DownloadItemsEntity]} {
+    oo::define ::DownloadItemsEntity superclass ::AbSqlBean
+} else {
+oo::class create ::DownloadItemsEntity {
+    superclass ::AbSqlBean
+}
 }
 
+oo::define ::DownloadItemsEntity {
+    method initDefaults_DownloadItemsEntity {} {
+        my variable logUtil basicItemData tableName
+        set logUtil {}
+        set basicItemData {}
+        set tableName {}
+    }
+    method initFields_DownloadItemsEntity {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset basicItemData [::BasicItemData::getInstance]
+        my jset tableName "downloaditems"
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_DownloadItemsEntity
+        next [::InventoryDbInitInfo new]
+        my initFields_DownloadItemsEntity
+        my setTableName [my jget tableName]
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new('org::allbinary::business::init::db::InventoryDbInitInfo'->new());
-    _init_fields($self);
-        # super(...) made $self above
-        $self->setTableName($self->{tableName});
-    return $self;
-}
-
-
-sub insert {
-    my ($self, $values) = @_;
+    method insert {values} {
+        my variable logUtil
         try {
-            $self->SUPER::insert($values);
-            if ($org::allbinary::data::tables::user::commerce::inventory::item::downloads::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::user::commerce::inventory::item::downloads::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->putF($self->{commonStrings}->{SUCCESS}, $self, $self->{INSERT});
+            my [jsupermethod [self class] insert] $values
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $logUtil putF [[my jget commonStrings] jget SUCCESS] [self] [my jget INSERT]
             }
-        } catch ($e) {
-            if ($org::allbinary::data::tables::user::commerce::inventory::item::downloads::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::user::commerce::inventory::item::downloads::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, $self->{INSERT}, $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $logUtil put [[my jget commonStrings] jget FAILURE] [self] [my jget INSERT] $e
             }
         }
-}
-
-
-sub delete {
-    my ($self, $value) = @_;
+    }
+    
+    method delete {args} {
+        if {[llength $args] == 1} {
+            lassign $args value
+        my variable logUtil
         try {
-            $self->SUPER::deleteWhere($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::ID, $value);
-            if ($org::allbinary::data::tables::user::commerce::inventory::item::downloads::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::user::commerce::inventory::item::downloads::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->putF($self->{commonStrings}->{SUCCESS}, $self, $self->{commonStrings}->{delete});
+            my [jsupermethod [self class] deleteWhere] [::DownloadItemData::staticGet_ID] $value
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $logUtil putF [[my jget commonStrings] jget SUCCESS] [self] [[my jget commonStrings] jget delete]
             }
-        } catch ($e) {
-            if ($org::allbinary::data::tables::user::commerce::inventory::item::downloads::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::user::commerce::inventory::item::downloads::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, $self->{commonStrings}->{delete}, $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $logUtil put [[my jget commonStrings] jget FAILURE] [self] [[my jget commonStrings] jget delete] $e
             }
         }
-}
-
-
-sub update {
-    my ($self, $updatedValues) = @_;
-        $self->SUPER::updateWhere($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::ID, $updatedValues->get($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::ID), $updatedValues);
-}
-
-
-sub getForItem {
-    my ($self, $id) = @_;
-        my $returnVector = 'org::allbinary::util::BasicArrayListD'->new();
-        my $keysAndValues = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $keysAndValues->put($self->{basicItemData}->{ID}, $id);
-        my $vector = $self->SUPER::getRows($keysAndValues);
-        my $size = $vector->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $hashMap = $vector->get($index);
-            $returnVector->add('org::allbinary::business::user::commerce::inventory::item::download::DownloadableItem'->new($hashMap));
+            return
         }
-        if ($org::allbinary::data::tables::user::commerce::inventory::item::downloads::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::user::commerce::inventory::item::downloads::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-            $self->{logUtil}->putF("Found: " . $size, $self, "getForItem");
+        return [next {*}$args]
+    }
+    
+
+    method update {updatedValues} {
+        my [jsupermethod [self class] updateWhere] [::DownloadItemData::staticGet_ID] [$updatedValues get [::DownloadItemData::staticGet_ID]] $updatedValues
+    }
+    
+    method getForItem {args} {
+        if {[llength $args] == 1} {
+            lassign $args id
+        set returnVector [::BasicArrayListD new]
+        set keysAndValues [[::StdUtil::getInstance] createHashMap]
+        $keysAndValues put [[my jget basicItemData] jget ID] $id
+        set vector [my [jsupermethod [self class] getRows] $keysAndValues]
+        set size [$vector size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set hashMap [$vector get $index]
+            $returnVector add [::DownloadableItem new $hashMap]
         }
-        return $returnVector;
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub getForItem {
-    my ($self, $id, $downloadItemId) = @_;
-        my $returnVector = 'org::allbinary::util::BasicArrayListD'->new();
-        my $keysAndValues = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $keysAndValues->put($self->{basicItemData}->{ID}, $id);
-        $keysAndValues->put($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::ID, $downloadItemId);
-        my $vector = $self->SUPER::getRows($keysAndValues);
-        my $size = $vector->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $hashMap = $vector->get($index);
-            $returnVector->add('org::allbinary::business::user::commerce::inventory::item::download::DownloadableItem'->new($hashMap));
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+            [my jget logUtil] putF [string cat "Found: " [jstr $size]] [self] "getForItem"
         }
-        if ($org::allbinary::data::tables::user::commerce::inventory::item::downloads::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::user::commerce::inventory::item::downloads::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-            $self->{logUtil}->putF("Found: " . $size, $self, "getForItem");
+        return $returnVector
+            return
         }
-        return $returnVector;
+        if {[llength $args] == 2} {
+            lassign $args id downloadItemId
+        set returnVector [::BasicArrayListD new]
+        set keysAndValues [[::StdUtil::getInstance] createHashMap]
+        $keysAndValues put [[my jget basicItemData] jget ID] $id
+        $keysAndValues put [::DownloadItemData::staticGet_ID] $downloadItemId
+        set vector [my [jsupermethod [self class] getRows] $keysAndValues]
+        set size [$vector size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set hashMap [$vector get $index]
+            $returnVector add [::DownloadableItem new $hashMap]
+        }
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+            [my jget logUtil] putF [string cat "Found: " [jstr $size]] [self] "getForItem"
+        }
+        return $returnVector
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
+
+    method createTableStatement {} {
+        set stringBuffer [::StringMaker new]
+        [[[[[[[[[[[[[[[[[[[[$stringBuffer append [[my jget sqlStrings] jget CREATE_TABLE]] append [my jget tableName]] append [[my jget sqlStrings] jget START]] append [::DownloadItemData::staticGet_ID]] append [[my jget sqlTypeStrings] jget MAX_BIG_INT_UNSIGNED_NOT_NULL]] append [[my jget basicItemData] jget ID]] append [[my jget sqlTypeStrings] jget MAX_BIG_INT_UNSIGNED_NOT_NULL]] append [[::EntryData::getInstance] jget ENABLE]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [::DownloadItemData::staticGet_SPECIAL_NAME]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [::DownloadItemData::staticGet_VERSION]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [::DownloadItemData::staticGet_CHANGES]] append [[my jget sqlTypeStrings] jget BLOB_NOT_NULL]] append [::DownloadItemData::staticGet_SYSTEM]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [::DownloadItemData::staticGet_PLATFORM]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [::DownloadItemData::staticGet_LICENSE_FILE]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]
+        [[[[[[[[[[[[[[$stringBuffer append [::DownloadItemData::staticGet_FILE]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [::DownloadItemData::staticGet_SIZE]] append [[my jget sqlTypeStrings] jget MAX_BIG_INT_UNSIGNED_NOT_NULL]] append [::DownloadItemData::staticGet_VALID_TIME]] append [[my jget sqlTypeStrings] jget MAX_BIG_INT_UNSIGNED_NOT_NULL]] append [::DownloadItemData::staticGet_RETRIES]] append [[my jget sqlTypeStrings] jget MAX_BIG_INT_UNSIGNED_NOT_NULL]] append [[::EntryData::getInstance] jget TIMECREATED]] append [[my jget sqlTypeStrings] jget MAX_BIG_INT_UNSIGNED_NOT_NULL]] append [[::EntryData::getInstance] jget LASTMODIFIED]] append [[my jget sqlTypeStrings] jget MAX_BIG_INT_UNSIGNED_NOT_NULL]] append [[my jget sqlStrings] jget PRIMARY_KEY]] append [::DownloadItemData::staticGet_ID]] append [[my jget sqlStrings] jget END]
+        return [jstr $stringBuffer]
+    }
+    
+    method createTable {args} {
+        if {[llength $args] == 0} {
+        return [my [jsupermethod [self class] createTable] [my createTableStatement]]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+
+    method dropTable {} {
+        return [my [jsupermethod [self class] dropTable]]
+    }
+}
+jregisterclass {org.allbinary.data.tables.user.commerce.inventory.item.downloads.DownloadItemsEntity} ::DownloadItemsEntity {::DownloadItemsEntityInterface}
+
+namespace eval ::DownloadItemsEntity {
 }
 
-
-sub createTableStatement {
-    my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($self->{sqlStrings}->{CREATE_TABLE})->append($self->{tableName})->append($self->{sqlStrings}->{START})->append($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::ID)->append($self->{sqlTypeStrings}->{MAX_BIG_INT_UNSIGNED_NOT_NULL})->append($self->{basicItemData}->{ID})->append($self->{sqlTypeStrings}->{MAX_BIG_INT_UNSIGNED_NOT_NULL})->append('org::allbinary::business::entry::EntryData'->getInstance()->{ENABLE})->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::SPECIAL_NAME)->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::VERSION)->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::CHANGES)->append($self->{sqlTypeStrings}->{BLOB_NOT_NULL})->append($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::SYSTEM)->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::PLATFORM)->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::LICENSE_FILE)->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
-        $stringBuffer->append($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::FILE)->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::SIZE)->append($self->{sqlTypeStrings}->{MAX_BIG_INT_UNSIGNED_NOT_NULL})->append($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::VALID_TIME)->append($self->{sqlTypeStrings}->{MAX_BIG_INT_UNSIGNED_NOT_NULL})->append($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::RETRIES)->append($self->{sqlTypeStrings}->{MAX_BIG_INT_UNSIGNED_NOT_NULL})->append('org::allbinary::business::entry::EntryData'->getInstance()->{TIMECREATED})->append($self->{sqlTypeStrings}->{MAX_BIG_INT_UNSIGNED_NOT_NULL})->append('org::allbinary::business::entry::EntryData'->getInstance()->{LASTMODIFIED})->append($self->{sqlTypeStrings}->{MAX_BIG_INT_UNSIGNED_NOT_NULL})->append($self->{sqlStrings}->{PRIMARY_KEY})->append($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::ID)->append($self->{sqlStrings}->{END});
-        return $stringBuffer->toString();
-}
-
-
-sub createTable {
-    my ($self) = @_;
-        return $self->SUPER::createTable($self->createTableStatement());
-}
-
-
-sub dropTable {
-    my ($self) = @_;
-        return $self->SUPER::dropTable();
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::entry::EntryData ();
-use org::allbinary::business::init::db::InventoryDbInitInfo ();
-use org::allbinary::business::user::commerce::inventory::item::BasicItemData ();
-use org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData ();
-use org::allbinary::business::user::commerce::inventory::item::download::DownloadableItem ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::sql::AbSqlBean ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::data::tables::user::commerce::inventory::item::downloads::DownloadItemsEntityInterface ();
-
-1;
 

@@ -11,66 +11,60 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.advertisement.campaign
 
-package org::allbinary::business::advertisement::campaign::AdvertisementCampaign;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::business::advertisement::campaign::AdvertisementCampaignInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{hashMap} = undef;
+if {[info object isa class ::AdvertisementCampaign]} {
+    oo::define ::AdvertisementCampaign superclass ::JObject
+} else {
+oo::class create ::AdvertisementCampaign {
+    superclass ::JObject
+}
 }
 
+oo::define ::AdvertisementCampaign {
+    method initDefaults_AdvertisementCampaign {} {
+        my variable hashMap
+        set hashMap {}
+    }
+    method initFields_AdvertisementCampaign {} {
+        
+        return
+    }
+    
+    constructor {hashMap} {
+        my initDefaults_AdvertisementCampaign
+        next
+        my jset hashMap $hashMap
+    }
+    
 
-sub new {
-    my ($class, $hashMap) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{hashMap} = $hashMap;
-    return $self;
+    method getComponent {} {
+        return {}
+    }
+    
+
+    method getName {} {
+        return [[my jget hashMap] get [[::AdvertisementCampaignData::getInstance] jget NAME]]
+    }
+    
+
+    method setComponentName {name} {
+        [my jget hashMap] put [::DynamicObjectData::staticGet_NAME] $name
+    }
+    
+
+    method setName {name} {
+        [my jget hashMap] put [[::AdvertisementCampaignData::getInstance] jget NAME] $name
+    }
+    
+
+    method search {advertisementSearchInterface} {
+        return {}
+    }
+}
+jregisterclass {org.allbinary.business.advertisement.campaign.AdvertisementCampaign} ::AdvertisementCampaign {::AdvertisementCampaignInterface}
+
+namespace eval ::AdvertisementCampaign {
 }
 
-
-sub getComponent {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub getName {
-    my ($self) = @_;
-        return $self->{hashMap}->get('org::allbinary::business::advertisement::campaign::AdvertisementCampaignData'->getInstance()->{NAME});
-}
-
-
-sub setComponentName {
-    my ($self, $name) = @_;
-        $self->{hashMap}->put($org::allbinary::business::DynamicObjectData::NAME, $name);
-}
-
-
-sub setName {
-    my ($self, $name) = @_;
-        $self->{hashMap}->put('org::allbinary::business::advertisement::campaign::AdvertisementCampaignData'->getInstance()->{NAME}, $name);
-}
-
-
-sub search {
-    my ($self, $advertisementSearchInterface) = @_;
-        return undef;
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::business::DynamicObjectData ();
-use org::allbinary::business::advertisement::AdvertisementsInterface ();
-use org::allbinary::business::advertisement::search::AdvertisementSearchInterface ();
-use org::allbinary::business::advertisement::campaign::AdvertisementCampaignInterface ();
-use org::allbinary::business::advertisement::campaign::AdvertisementCampaignData ();
-
-1;
 

@@ -23,8 +23,9 @@ oo::class create ::UnitRTSFormInput {
 
 oo::define ::UnitRTSFormInput {
     method initDefaults_UnitRTSFormInput {} {
-        my jset noMoneyGameNotificationEvent {}
-        my jset newUnitGameNotificationEvent {}
+        my variable noMoneyGameNotificationEvent newUnitGameNotificationEvent
+        set noMoneyGameNotificationEvent {}
+        set newUnitGameNotificationEvent {}
     }
     method initFields_UnitRTSFormInput {} {
         
@@ -35,7 +36,6 @@ oo::define ::UnitRTSFormInput {
     constructor {groupInterface} {
         my initDefaults_UnitRTSFormInput
         next $groupInterface
-        my initFields_UnitRTSFormInput
         set smallIntegerSingletonFactory [::SmallIntegerSingletonFactory::getInstance]
         set basicColorFactory [::BasicColorFactory::getInstance]
         my jset noMoneyGameNotificationEvent [::GameNotificationEvent new [self] [[::RTSGameStrings::getInstance] jget NO_MONEY] [$smallIntegerSingletonFactory getAt 2] [$basicColorFactory jget WHITE] [[::BooleanFactory::getInstance] jget FALSE]]

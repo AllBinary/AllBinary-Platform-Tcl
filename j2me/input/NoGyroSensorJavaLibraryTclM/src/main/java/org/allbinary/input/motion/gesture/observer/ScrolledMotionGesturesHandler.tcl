@@ -31,9 +31,7 @@ oo::define ::ScrolledMotionGesturesHandler {
     
     
     constructor {} {
-        my initDefaults_ScrolledMotionGesturesHandler
         next
-        my initFields_ScrolledMotionGesturesHandler
     }
     
 

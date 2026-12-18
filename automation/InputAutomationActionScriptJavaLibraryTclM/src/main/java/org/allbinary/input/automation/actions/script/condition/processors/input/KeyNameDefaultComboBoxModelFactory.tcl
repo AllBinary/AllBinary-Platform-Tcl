@@ -11,39 +11,40 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.actions.script.condition.processors.input
 
-package org::allbinary::input::automation::actions::script::condition::processors::input::KeyNameDefaultComboBoxModelFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::KeyNameDefaultComboBoxModelFactory]} {
+    oo::define ::KeyNameDefaultComboBoxModelFactory superclass ::JObject
+} else {
+oo::class create ::KeyNameDefaultComboBoxModelFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::KeyNameDefaultComboBoxModelFactory {
+    method initDefaults_KeyNameDefaultComboBoxModelFactory {} {
+    }
+    method initFields_KeyNameDefaultComboBoxModelFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.input.automation.actions.script.condition.processors.input.KeyNameDefaultComboBoxModelFactory} ::KeyNameDefaultComboBoxModelFactory
 
-sub getInstance {
-    my ($class) = @_;
-        my $defaultComboBoxModel = 'org::allbinary::input::automation::actions::script::condition::processors::input::DefaultComboBoxModel'->new();
-        my $keyArray = 'org::allbinary::input::KeySingletonFactory'->getArray();
-        for (my $index = 0; $index < scalar(@{$keyArray}); $index++) {
-            my $keyAsString = 'java::awt::event::KeyEvent'->getKeyText($keyArray->[$index]);
-            $defaultComboBoxModel->addElement($keyAsString);
+namespace eval ::KeyNameDefaultComboBoxModelFactory {
+    proc getInstance {} {
+        set defaultComboBoxModel [::DefaultComboBoxModel new]
+        set keyArray [::KeySingletonFactory::getArray]
+        for {set index 0} {[expr {$index < [$keyArray length]}]} {jpostincr index 1} {
+            set keyAsString [::KeyEvent::getKeyText [$keyArray get $index]]
+            $defaultComboBoxModel addElement $keyAsString
         }
-        return $defaultComboBoxModel;
+        return $defaultComboBoxModel
+    }
 }
 
-use java::lang::Object ();
-# use java::awt::event::KeyEvent ();
-# use javax::swing ();
-use org::allbinary::input::KeySingletonFactory ();
-use org::allbinary::input::automation::actions::script::condition::processors::input::DefaultComboBoxModel ();
-
-1;
 

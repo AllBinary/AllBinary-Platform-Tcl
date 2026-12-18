@@ -23,7 +23,8 @@ oo::class create ::CountedPickedUpLayerInterfaceFactoryPool {
 
 oo::define ::CountedPickedUpLayerInterfaceFactoryPool {
     method initDefaults_CountedPickedUpLayerInterfaceFactoryPool {} {
-        my jset list {}
+        my variable list
+        set list {}
     }
     method initFields_CountedPickedUpLayerInterfaceFactoryPool {} {
         
@@ -33,7 +34,6 @@ oo::define ::CountedPickedUpLayerInterfaceFactoryPool {
     constructor {} {
         my initDefaults_CountedPickedUpLayerInterfaceFactoryPool
         next
-        my initFields_CountedPickedUpLayerInterfaceFactoryPool
         my jset list [::BasicArrayListD new]
     }
     

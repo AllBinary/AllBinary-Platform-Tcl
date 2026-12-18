@@ -23,7 +23,8 @@ oo::class create ::HashtableUtil {
 
 oo::define ::HashtableUtil {
     method initDefaults_HashtableUtil {} {
-        my jset enumerationUtil {}
+        my variable enumerationUtil
+        set enumerationUtil {}
     }
     method initFields_HashtableUtil {} {
         my jset enumerationUtil [::EnumerationUtil::getInstance]
@@ -39,11 +40,12 @@ oo::define ::HashtableUtil {
     
 
     method putAll {fromHashtable hashtable} {
+        my variable enumerationUtil
         set enumeration [$fromHashtable keys]
         set keyCanBeNull {}
         set valueCanBeNull {}
-        while {[[my jget enumerationUtil] hasMoreElements $enumeration]} {
-            set keyCanBeNull [[my jget enumerationUtil] nextElement $enumeration]
+        while {[$enumerationUtil hasMoreElements $enumeration]} {
+            set keyCanBeNull [$enumerationUtil nextElement $enumeration]
             set valueCanBeNull [$hashtable get $keyCanBeNull]
             if {[expr {$valueCanBeNull eq {}}]} {
             } else {
@@ -54,21 +56,23 @@ oo::define ::HashtableUtil {
     
 
     method getKeysAsArray {hashtable} {
+        my variable enumerationUtil
         set objectArray [jarray [$hashtable size] {} {ClassOrInterfaceType}]
         set index 0
         set enumeration [$hashtable keys]
-        while {[[my jget enumerationUtil] hasMoreElements $enumeration]} {
-            $objectArray set [jpostincr index 1] [[my jget enumerationUtil] nextElement $enumeration]
+        while {[$enumerationUtil hasMoreElements $enumeration]} {
+            $objectArray set [jpostincr index 1] [$enumerationUtil nextElement $enumeration]
         }
         return $objectArray
     }
     
 
     method getKeysAsList {hashtable} {
+        my variable enumerationUtil
         set list [::BasicArrayListS new [$hashtable size]]
         set enumeration [$hashtable keys]
-        while {[[my jget enumerationUtil] hasMoreElements $enumeration]} {
-            $list add [[my jget enumerationUtil] nextElement $enumeration]
+        while {[$enumerationUtil hasMoreElements $enumeration]} {
+            $list add [$enumerationUtil nextElement $enumeration]
         }
         return $list
     }

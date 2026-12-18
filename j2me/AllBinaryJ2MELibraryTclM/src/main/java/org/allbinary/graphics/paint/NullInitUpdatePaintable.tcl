@@ -30,9 +30,7 @@ oo::define ::NullInitUpdatePaintable {
     }
     
     constructor {} {
-        my initDefaults_NullInitUpdatePaintable
         next
-        my initFields_NullInitUpdatePaintable
     }
     
 }

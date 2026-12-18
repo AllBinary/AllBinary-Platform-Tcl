@@ -23,7 +23,8 @@ oo::class create ::AllBinaryRendererBase3 {
 
 oo::define ::AllBinaryRendererBase3 {
     method initDefaults_AllBinaryRendererBase3 {} {
-        my jset list {}
+        my variable list
+        set list {}
     }
     method initFields_AllBinaryRendererBase3 {} {
         my jset list [::BasicArrayListD new]
@@ -38,8 +39,9 @@ oo::define ::AllBinaryRendererBase3 {
     
 
     method update {gl} {
-        while {[expr {[[my jget list] size] > 0}]} {
-            set openGLESImage [[my jget list] removeAt 0]
+        my variable list
+        while {[expr {[$list size] > 0}]} {
+            set openGLESImage [$list removeAt 0]
             if {[expr {$openGLESImage ne {}}]} {
                 $openGLESImage set $gl
             }

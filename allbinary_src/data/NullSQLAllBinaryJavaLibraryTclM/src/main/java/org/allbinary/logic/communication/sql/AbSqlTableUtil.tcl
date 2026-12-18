@@ -11,64 +11,80 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.sql
 
-package org::allbinary::logic::communication::sql::AbSqlTableUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::communication::sql::AbSqlTableUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{TABLE_LABEL} = "Table: ";
-    $self->{stringUtil} = 'org::allbinary::logic::string::StringUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{commonSeps} = 'org::allbinary::string::CommonSeps'->getInstance();
-    $self->{sqlStrings} = 'org::allbinary::logic::communication::sql::SqlStrings'->getInstance();
+if {[info object isa class ::AbSqlTableUtil]} {
+    oo::define ::AbSqlTableUtil superclass ::JObject
+} else {
+oo::class create ::AbSqlTableUtil {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+oo::define ::AbSqlTableUtil {
+    method initDefaults_AbSqlTableUtil {} {
+        my variable TABLE_LABEL stringUtil commonStrings commonSeps sqlStrings
+        set TABLE_LABEL {}
+        set stringUtil {}
+        set commonStrings {}
+        set commonSeps {}
+        set sqlStrings {}
+    }
+    method initFields_AbSqlTableUtil {} {
+        my jset TABLE_LABEL "Table: "
+        my jset stringUtil [::StringUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset commonSeps [::CommonSeps::getInstance]
+        my jset sqlStrings [::SqlStrings::getInstance]
+        return
+    }
+
+    constructor {} {
+        my initDefaults_AbSqlTableUtil
+        next
+        my initFields_AbSqlTableUtil
+    }
+    
+    
+
+    method backupTable {abSqlTable} {
+        set tableName [$abSqlTable getTableName]
+        return [string cat [string cat [my jget TABLE_LABEL] $tableName] " Backup Failed"]
+    }
+    
+
+    method restoreTable {abSqlTable portion} {
+        set tableName [$abSqlTable getTableName]
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [my jget TABLE_LABEL]
+        $stringBuffer append $tableName
+        $stringBuffer append " Restoration Failed"
+        return [jstr $stringBuffer]
+    }
+}
+jregisterclass {org.allbinary.logic.communication.sql.AbSqlTableUtil} ::AbSqlTableUtil
+
+namespace eval ::AbSqlTableUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::AbSqlTableUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::AbSqlTableUtil::staticGet_instance]
+    }
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::communication::sql::AbSqlTableUtil::instance;
-}
-
-
-sub backupTable {
-    my ($self, $abSqlTable) = @_;
-        my $tableName = $abSqlTable->getTableName();
-        return $self->{TABLE_LABEL} . $tableName . " Backup Failed";
-}
-
-
-sub restoreTable {
-    my ($self, $abSqlTable, $portion) = @_;
-        my $tableName = $abSqlTable->getTableName();
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($self->{TABLE_LABEL});
-        $stringBuffer->append($tableName);
-        $stringBuffer->append(" Restoration Failed");
-        return $stringBuffer->toString();
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::business::installer::Portion ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::sql::SqlStrings ();
-
-1;
 

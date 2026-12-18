@@ -30,9 +30,7 @@ oo::define ::AbFilePath {
     }
     
     constructor {aPath} {
-        my initDefaults_AbFilePath
         next [[::StringUtil::getInstance] jget EMPTY_STRING] [[::StringUtil::getInstance] jget EMPTY_STRING]
-        my initFields_AbFilePath
         set pathData [::AbPathData::getInstance]
         set abPathUtil [::PathUtil::getInstance]
         my jset schema [my getSchema $aPath]

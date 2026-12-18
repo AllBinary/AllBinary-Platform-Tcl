@@ -25,15 +25,16 @@ oo::class create ::OwnershipPaintable {
 
 oo::define ::OwnershipPaintable {
     method initDefaults_OwnershipPaintable {} {
-        my jset logUtil {}
-        my jset displayInfo {}
-        my jset myFontProcessor {}
-        my jset COPYRIGHT {}
-        my jset basicColor {}
-        my jset color 0
-        my jset anchor 0
-        my jset COPYRIGHT_Y 0
-        my jset beginWidth 0
+        my variable logUtil displayInfo myFontProcessor COPYRIGHT basicColor color anchor COPYRIGHT_Y beginWidth
+        set logUtil {}
+        set displayInfo {}
+        set myFontProcessor {}
+        set COPYRIGHT {}
+        set basicColor {}
+        set color 0
+        set anchor 0
+        set COPYRIGHT_Y 0
+        set beginWidth 0
     }
     method initFields_OwnershipPaintable {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -76,10 +77,11 @@ oo::define ::OwnershipPaintable {
     
 
     method paint {graphics} {
+        my variable displayInfo
         [my jget myFontProcessor] process $graphics
         $graphics setColor [my jget color]
-        set halfWidth [[my jget displayInfo] getLastHalfWidth]
-        set height [[my jget displayInfo] getLastHeight]
+        set halfWidth [$displayInfo getLastHalfWidth]
+        set height [$displayInfo getLastHeight]
         $graphics drawString [my jget COPYRIGHT] [jint [expr {$halfWidth - [my jget beginWidth]}]] [jint [expr {$height - [my jget COPYRIGHT_Y]}]] [my jget anchor]
     }
 }

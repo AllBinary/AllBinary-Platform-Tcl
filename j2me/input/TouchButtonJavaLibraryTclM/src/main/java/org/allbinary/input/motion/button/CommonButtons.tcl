@@ -23,9 +23,10 @@ oo::class create ::CommonButtons {
 
 oo::define ::CommonButtons {
     method initDefaults_CommonButtons {} {
-        my jset STANDARD_BUTTON_SIZE 0
-        my jset NORMAL_BUTTON {}
-        my jset LARGE_BUTTON {}
+        my variable STANDARD_BUTTON_SIZE NORMAL_BUTTON LARGE_BUTTON
+        set STANDARD_BUTTON_SIZE 0
+        set NORMAL_BUTTON {}
+        set LARGE_BUTTON {}
     }
     method initFields_CommonButtons {} {
         
@@ -38,7 +39,6 @@ oo::define ::CommonButtons {
     constructor {} {
         my initDefaults_CommonButtons
         next
-        my initFields_CommonButtons
         set displayInfo [::DisplayInfoSingleton::getInstance]
         set commonButtonSize 128
         while {[expr {$commonButtonSize > 64}]} {

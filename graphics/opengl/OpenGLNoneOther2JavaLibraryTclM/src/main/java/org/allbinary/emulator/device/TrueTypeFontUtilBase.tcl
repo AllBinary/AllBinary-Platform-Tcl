@@ -29,9 +29,7 @@ oo::define ::TrueTypeFontUtilBase {
     }
     
     constructor {scale} {
-        my initDefaults_TrueTypeFontUtilBase
         next
-        my initFields_TrueTypeFontUtilBase
     }
     
 

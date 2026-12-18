@@ -23,9 +23,10 @@ oo::class create ::ResourceRelativeRelationshipFactory {
 
 oo::define ::ResourceRelativeRelationshipFactory {
     method initDefaults_ResourceRelativeRelationshipFactory {} {
-        my jset basicArrayListUtil {}
-        my jset hashtable {}
-        my jset initialized false
+        my variable basicArrayListUtil hashtable initialized
+        set basicArrayListUtil {}
+        set hashtable {}
+        set initialized false
     }
     method initFields_ResourceRelativeRelationshipFactory {} {
         my jset basicArrayListUtil [::BasicArrayListUtil::getInstance]

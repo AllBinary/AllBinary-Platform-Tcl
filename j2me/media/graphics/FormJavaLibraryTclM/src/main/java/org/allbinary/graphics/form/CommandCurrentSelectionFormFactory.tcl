@@ -29,9 +29,7 @@ oo::define ::CommandCurrentSelectionFormFactory {
     }
 
     constructor {} {
-        my initDefaults_CommandCurrentSelectionFormFactory
         next
-        my initFields_CommandCurrentSelectionFormFactory
     }
     
 }

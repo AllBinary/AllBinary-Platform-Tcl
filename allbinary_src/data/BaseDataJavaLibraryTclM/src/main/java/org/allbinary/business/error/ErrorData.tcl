@@ -23,8 +23,9 @@ oo::class create ::ErrorData {
 
 oo::define ::ErrorData {
     method initDefaults_ErrorData {} {
-        my jset NAME {}
-        my jset TEXT {}
+        my variable NAME TEXT
+        set NAME {}
+        set TEXT {}
     }
     method initFields_ErrorData {} {
         my jset NAME "ERROR_NAME"

@@ -11,38 +11,41 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.content
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::NotificationBuilder}
 
-package org::allbinary::content::NotificationBuilderAPI23;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use Time::HiRes ();
-use parent -norequire,'org::allbinary::content::NotificationBuilder';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    return $self;
+if {[info object isa class ::NotificationBuilderAPI23]} {
+    oo::define ::NotificationBuilderAPI23 superclass ::NotificationBuilder
+} else {
+oo::class create ::NotificationBuilderAPI23 {
+    superclass ::NotificationBuilder
+}
 }
 
+oo::define ::NotificationBuilderAPI23 {
+    method initDefaults_NotificationBuilderAPI23 {} {
+    }
+    method initFields_NotificationBuilderAPI23 {} {
+        return
+    }
 
-sub build {
-    my ($self, $context, $command, $message, $integer, $pendingIntent) = @_;
-        my $notification = 'android::app::Notification::Builder'->new($context)->setSmallIcon(int($integer))->setTicker($message)->setWhen(int(Time::HiRes::time() * 1000))->setContentTitle($command->getLabel())->setContentText($message)->setContentIntent($pendingIntent)->build();
-        return $notification;
+    constructor {} {
+        next
+    }
+    
+    method build {args} {
+        if {[llength $args] == 5} {
+            lassign $args context command message integer pendingIntent
+        set notification [[[[[[[[::Builder new $context] setSmallIcon [junbox $integer intValue]] setTicker $message] setWhen [clock milliseconds]] setContentTitle [$command getLabel]] setContentText $message] setContentIntent $pendingIntent] build]
+        return $notification
+            return
+        }
+        return [next {*}$args]
+    }
+}
+jregisterclass {org.allbinary.content.NotificationBuilderAPI23} ::NotificationBuilderAPI23
+
+namespace eval ::NotificationBuilderAPI23 {
 }
 
-use java::lang::Object ();
-use javax::microedition::lcdui::Command ();
-# use android::app::Notification ();
-# use android::app::Notification::Builder ();
-# use android::app::PendingIntent ();
-# use android::content::Context ();
-# use android::os::Parcelable ();
-use org::allbinary::content::NotificationBuilder ();
-use java::lang::System ();
-
-1;
 

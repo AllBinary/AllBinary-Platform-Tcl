@@ -24,11 +24,12 @@ oo::class create ::AdvancedRTSGameLayer {
 
 oo::define ::AdvancedRTSGameLayer {
     method initDefaults_AdvancedRTSGameLayer {} {
-        my jset shakeListener {}
-        my jset vibration {}
-        my jset duration 0
-        my jset parentLayer {}
-        my jset waypointBehaviorBase {}
+        my variable shakeListener vibration duration parentLayer waypointBehaviorBase
+        set shakeListener {}
+        set vibration {}
+        set duration 0
+        set parentLayer {}
+        set waypointBehaviorBase {}
     }
     method initFields_AdvancedRTSGameLayer {} {
         
@@ -123,8 +124,9 @@ oo::define ::AdvancedRTSGameLayer {
     
 
     method shouldAddWaypointFromBuilding {} {
-        if {[expr {[my jget parentLayer] ne [::NullPathFindingLayer::staticGet_NULL_PATH_FINDING_LAYER]}]} {
-            set parentAdvancedRTSGameLayer [my jget parentLayer]
+        my variable parentLayer
+        if {[expr {$parentLayer ne [::NullPathFindingLayer::staticGet_NULL_PATH_FINDING_LAYER]}]} {
+            set parentAdvancedRTSGameLayer $parentLayer
             if {[expr {[$parentAdvancedRTSGameLayer getType] != 1}]} {
                 return true
             }

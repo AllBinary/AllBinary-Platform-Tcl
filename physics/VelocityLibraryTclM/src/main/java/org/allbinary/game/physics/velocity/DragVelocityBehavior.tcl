@@ -30,9 +30,7 @@ oo::define ::DragVelocityBehavior {
     }
 
     constructor {} {
-        my initDefaults_DragVelocityBehavior
         next
-        my initFields_DragVelocityBehavior
     }
     
 

@@ -11,133 +11,128 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.data.tables.advertisement.campaign.internal
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AbSqlBean}
 
-package org::allbinary::data::tables::advertisement::campaign::internal::AdvertisementCampaignInternalEntity;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::communication::sql::AbSqlBean','org::allbinary::data::tables::advertisement::campaign::internal::AdvertisementCampaignInternalEntityInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{tableName} = "adCampaignInternal";
+if {[info object isa class ::AdvertisementCampaignInternalEntity]} {
+    oo::define ::AdvertisementCampaignInternalEntity superclass ::AbSqlBean
+} else {
+oo::class create ::AdvertisementCampaignInternalEntity {
+    superclass ::AbSqlBean
+}
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new('org::allbinary::business::init::db::UserDbInitInfo'->new());
-    _init_fields($self);
-        # super(...) made $self above
-        $self->setTableName($self->{tableName});
-    return $self;
-}
-
-
-sub delete {
-    my ($self, $value) = @_;
+oo::define ::AdvertisementCampaignInternalEntity {
+    method initDefaults_AdvertisementCampaignInternalEntity {} {
+        my variable logUtil tableName
+        set logUtil {}
+        set tableName {}
+    }
+    method initFields_AdvertisementCampaignInternalEntity {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset tableName "adCampaignInternal"
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_AdvertisementCampaignInternalEntity
+        next [::UserDbInitInfo new]
+        my initFields_AdvertisementCampaignInternalEntity
+        my setTableName [my jget tableName]
+    }
+    
+    method delete {args} {
+        if {[llength $args] == 1} {
+            lassign $args value
+        my variable logUtil
         try {
-            $self->SUPER::deleteWhere('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}, $value);
-            if ($org::allbinary::data::tables::advertisement::campaign::internal::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::advertisement::campaign::internal::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->putF($self->{commonStrings}->{SUCCESS}, $self, $self->{commonStrings}->{delete});
+            my [jsupermethod [self class] deleteWhere] [[::StoreFrontData::getInstance] jget NAME] $value
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $logUtil putF [[my jget commonStrings] jget SUCCESS] [self] [[my jget commonStrings] jget delete]
             }
-        } catch ($e) {
-            if ($org::allbinary::data::tables::advertisement::campaign::internal::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::advertisement::campaign::internal::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, $self->{commonStrings}->{delete}, $e);
-            }
-        }
-}
-
-
-sub getCampaignsInStore {
-    my ($self, $storeName) = @_;
-        my $keysAndValues = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $keysAndValues->put('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}, $storeName);
-        my $hashMapVector = $self->SUPER::getRows($keysAndValues);
-        my $vector = 'org::allbinary::util::BasicArrayListD'->new();
-        my $size = $hashMapVector->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $hashMap = $hashMapVector->get($index);
-            if (defined($hashMap)) {
-                $vector->add('org::allbinary::business::advertisement::campaign::AdvertisementCampaign'->new($hashMap));
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $logUtil put [[my jget commonStrings] jget FAILURE] [self] [[my jget commonStrings] jget delete] $e
             }
         }
-        return 'org::allbinary::business::advertisement::campaign::AdvertisementCampaigns'->new($vector);
-}
+            return
+        }
+        return [next {*}$args]
+    }
+    
 
-
-sub get {
-    my ($self, $storeName, $name) = @_;
-        my $keysAndValues = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $keysAndValues->put('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}, $storeName);
-        $keysAndValues->put('org::allbinary::business::advertisement::campaign::AdvertisementCampaignData'->getInstance()->{NAME}, $name);
-        my $hashMap = $self->SUPER::getRow($keysAndValues);
-        if (defined($hashMap)) {
-            return 'org::allbinary::business::advertisement::campaign::AdvertisementCampaign'->new($hashMap);
+    method getCampaignsInStore {storeName} {
+        set keysAndValues [[::StdUtil::getInstance] createHashMap]
+        $keysAndValues put [[::StoreFrontData::getInstance] jget NAME] $storeName
+        set hashMapVector [my [jsupermethod [self class] getRows] $keysAndValues]
+        set vector [::BasicArrayListD new]
+        set size [$hashMapVector size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set hashMap [$hashMapVector get $index]
+            if {[expr {$hashMap ne {}}]} {
+                $vector add [::AdvertisementCampaign new $hashMap]
+            }
+        }
+        return [::AdvertisementCampaigns new $vector]
+    }
+    
+    method get {args} {
+        if {[llength $args] == 2} {
+            lassign $args storeName name
+        set keysAndValues [[::StdUtil::getInstance] createHashMap]
+        $keysAndValues put [[::StoreFrontData::getInstance] jget NAME] $storeName
+        $keysAndValues put [[::AdvertisementCampaignData::getInstance] jget NAME] $name
+        set hashMap [my [jsupermethod [self class] getRow] $keysAndValues]
+        if {[expr {$hashMap ne {}}]} {
+            return [::AdvertisementCampaign new $hashMap]
         } else {
-            return undef;
+            return {}
         }
+            return
+        }
+        return [next {*}$args]
+    }
+    
+
+    method update {updatedValues} {
+        my [jsupermethod [self class] updateWhere] [[[::EntryData::getInstance] getInstance] jget ID] [$updatedValues get [[[::EntryData::getInstance] getInstance] jget ID]] $updatedValues
+    }
+    
+
+    method createTableStatement {} {
+        set entryData [[::EntryData::getInstance] getInstance]
+        set advertisementCampaignData [::AdvertisementCampaignData::getInstance]
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [[my jget sqlStrings] jget CREATE_TABLE]
+        $stringBuffer append [my getTableName]
+        $stringBuffer append [[my jget sqlStrings] jget START]
+        [[[[[[[[[[[[[[[[[[[[$stringBuffer append [$entryData jget ID]] append [[my jget sqlTypeStrings] jget MAX_BIG_INT_UNSIGNED_NOT_NULL]] append [[::StoreFrontData::getInstance] jget NAME]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [$advertisementCampaignData jget NAME]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [$advertisementCampaignData jget DESCRIPTION]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [$advertisementCampaignData jget CONFIG]] append [[my jget sqlTypeStrings] jget BLOB_NOT_NULL]] append [[::TimeData::getInstance] jget START]] append [[my jget sqlTypeStrings] jget MAX_BIG_INT_UNSIGNED_NOT_NULL]] append [[::TimeData::getInstance] jget END]] append [[my jget sqlTypeStrings] jget MAX_BIG_INT_UNSIGNED_NOT_NULL]] append [$entryData jget TIMECREATED]] append [[my jget sqlTypeStrings] jget MAX_BIG_INT_UNSIGNED_NOT_NULL]] append [$entryData jget LASTMODIFIED]] append [[my jget sqlTypeStrings] jget MAX_BIG_INT_UNSIGNED_NOT_NULL]] append [[my jget sqlStrings] jget PRIMARY_KEY]] append [$entryData jget ID]] append [[my jget sqlStrings] jget END]
+        return [jstr $stringBuffer]
+    }
+    
+    method createTable {args} {
+        if {[llength $args] == 0} {
+        set returnStr [my [jsupermethod [self class] createTable] [my createTableStatement]]
+        return $returnStr
+            return
+        }
+        return [next {*}$args]
+    }
+    
+
+    method dropTable {} {
+        return [my [jsupermethod [self class] dropTable]]
+    }
+    
+
+    method insert {values} {
+        my [jsupermethod [self class] insert] $values
+    }
+}
+jregisterclass {org.allbinary.data.tables.advertisement.campaign.internal.AdvertisementCampaignInternalEntity} ::AdvertisementCampaignInternalEntity {::AdvertisementCampaignInternalEntityInterface}
+
+namespace eval ::AdvertisementCampaignInternalEntity {
 }
 
-
-sub update {
-    my ($self, $updatedValues) = @_;
-        $self->SUPER::updateWhere('org::allbinary::business::entry::EntryData'->getInstance()->getInstance()->{ID}, $updatedValues->get('org::allbinary::business::entry::EntryData'->getInstance()->getInstance()->{ID}), $updatedValues);
-}
-
-
-sub createTableStatement {
-    my ($self) = @_;
-        my $entryData = 'org::allbinary::business::entry::EntryData'->getInstance()->getInstance();
-        my $advertisementCampaignData = 'org::allbinary::business::advertisement::campaign::AdvertisementCampaignData'->getInstance();
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($self->{sqlStrings}->{CREATE_TABLE});
-        $stringBuffer->append($self->getTableName());
-        $stringBuffer->append($self->{sqlStrings}->{START});
-        $stringBuffer->append($entryData->{ID})->append($self->{sqlTypeStrings}->{MAX_BIG_INT_UNSIGNED_NOT_NULL})->append('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME})->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($advertisementCampaignData->{NAME})->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($advertisementCampaignData->{DESCRIPTION})->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($advertisementCampaignData->{CONFIG})->append($self->{sqlTypeStrings}->{BLOB_NOT_NULL})->append('org::allbinary::business::time::TimeData'->getInstance()->{START})->append($self->{sqlTypeStrings}->{MAX_BIG_INT_UNSIGNED_NOT_NULL})->append('org::allbinary::business::time::TimeData'->getInstance()->{END})->append($self->{sqlTypeStrings}->{MAX_BIG_INT_UNSIGNED_NOT_NULL})->append($entryData->{TIMECREATED})->append($self->{sqlTypeStrings}->{MAX_BIG_INT_UNSIGNED_NOT_NULL})->append($entryData->{LASTMODIFIED})->append($self->{sqlTypeStrings}->{MAX_BIG_INT_UNSIGNED_NOT_NULL})->append($self->{sqlStrings}->{PRIMARY_KEY})->append($entryData->{ID})->append($self->{sqlStrings}->{END});
-        return $stringBuffer->toString();
-}
-
-
-sub createTable {
-    my ($self) = @_;
-        my $returnStr = $self->SUPER::createTable($self->createTableStatement());
-        return $returnStr;
-}
-
-
-sub dropTable {
-    my ($self) = @_;
-        return $self->SUPER::dropTable();
-}
-
-
-sub insert {
-    my ($self, $values) = @_;
-        $self->SUPER::insert($values);
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::advertisement::campaign::AdvertisementCampaign ();
-use org::allbinary::business::advertisement::campaign::AdvertisementCampaignData ();
-use org::allbinary::business::advertisement::campaign::AdvertisementCampaignInterface ();
-use org::allbinary::business::advertisement::campaign::AdvertisementCampaigns ();
-use org::allbinary::business::advertisement::campaign::AdvertisementCampaignsInterface ();
-use org::allbinary::business::context::modules::storefront::StoreFrontData ();
-use org::allbinary::business::entry::EntryData ();
-use org::allbinary::business::init::db::UserDbInitInfo ();
-use org::allbinary::business::time::TimeData ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::sql::AbSqlBean ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::data::tables::advertisement::campaign::internal::AdvertisementCampaignInternalEntityInterface ();
-
-1;
 

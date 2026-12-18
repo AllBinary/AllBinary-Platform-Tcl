@@ -24,7 +24,8 @@ oo::class create ::TouchButtonsListBuilder {
 
 oo::define ::TouchButtonsListBuilder {
     method initDefaults_TouchButtonsListBuilder {} {
-        my jset baseTouchInputList {}
+        my variable baseTouchInputList
+        set baseTouchInputList {}
     }
     method initFields_TouchButtonsListBuilder {} {
         my jset baseTouchInputList [::BasicArrayListD new]
@@ -39,10 +40,11 @@ oo::define ::TouchButtonsListBuilder {
     
 
     method addList {list} {
-        set size [[my jget baseTouchInputList] size]
+        my variable baseTouchInputList
+        set size [$baseTouchInputList size]
         set baseTouchInput {}
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-            set baseTouchInput [[my jget baseTouchInputList] get $index]
+            set baseTouchInput [$baseTouchInputList get $index]
             $list addAllList [$baseTouchInput getList]
         }
     }

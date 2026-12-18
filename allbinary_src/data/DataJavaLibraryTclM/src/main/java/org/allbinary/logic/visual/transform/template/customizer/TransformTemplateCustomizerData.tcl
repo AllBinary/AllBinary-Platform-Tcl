@@ -11,24 +11,47 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.template.customizer
 
-package org::allbinary::logic::visual::transform::template::customizer::TransformTemplateCustomizerData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $NAME = "TEMPLATE_CUSTOMIZER_NAME";
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::TransformTemplateCustomizerData]} {
+    oo::define ::TransformTemplateCustomizerData superclass ::JObject
+} else {
+oo::class create ::TransformTemplateCustomizerData {
+    superclass ::JObject
+}
 }
 
-use java::lang::Object ();
+oo::define ::TransformTemplateCustomizerData {
+    method initDefaults_TransformTemplateCustomizerData {} {
+    }
+    method initFields_TransformTemplateCustomizerData {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+}
+jregisterclass {org.allbinary.logic.visual.transform.template.customizer.TransformTemplateCustomizerData} ::TransformTemplateCustomizerData
 
-1;
+namespace eval ::TransformTemplateCustomizerData {
+    variable NAMEValue {}
+    variable NAMESet 0
+    proc staticGet_NAME {} {
+        variable NAMEValue
+        variable NAMESet
+        if {!$NAMESet} {
+            set NAMESet 1
+            set NAMEValue "TEMPLATE_CUSTOMIZER_NAME"
+        }
+        return $NAMEValue
+    }
+    proc staticSet_NAME {value} {
+        variable NAMEValue
+        variable NAMESet
+        set NAMESet 1
+        set NAMEValue $value
+    }
+}
+
 

@@ -11,27 +11,47 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.thread
 
-package org::allbinary::thread::NullThread;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $NULL_THREAD, 'java::lang::LazyStatic', sub { 'java::lang::Thread'->new('org::allbinary::thread::NullRunnable'->getInstance(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}) };
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::NullThread]} {
+    oo::define ::NullThread superclass ::JObject
+} else {
+oo::class create ::NullThread {
+    superclass ::JObject
+}
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::logic::string::StringUtil ();
-use java::lang::Thread ();
-use org::allbinary::thread::NullRunnable ();
+oo::define ::NullThread {
+    method initDefaults_NullThread {} {
+    }
+    method initFields_NullThread {} {
+        return
+    }
 
-1;
+    constructor {} {
+        next
+    }
+}
+jregisterclass {org.allbinary.thread.NullThread} ::NullThread
+
+namespace eval ::NullThread {
+    variable NULL_THREADValue {}
+    variable NULL_THREADSet 0
+    proc staticGet_NULL_THREAD {} {
+        variable NULL_THREADValue
+        variable NULL_THREADSet
+        if {!$NULL_THREADSet} {
+            set NULL_THREADSet 1
+            set NULL_THREADValue [::Thread new [::NullRunnable::getInstance] [[::StringUtil::getInstance] jget EMPTY_STRING]]
+        }
+        return $NULL_THREADValue
+    }
+    proc staticSet_NULL_THREAD {value} {
+        variable NULL_THREADValue
+        variable NULL_THREADSet
+        set NULL_THREADSet 1
+        set NULL_THREADValue $value
+    }
+}
+
 

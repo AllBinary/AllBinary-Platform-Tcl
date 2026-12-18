@@ -31,9 +31,7 @@ oo::define ::LeftTouchInputToGameKeyEventAction {
     
     
     constructor {} {
-        my initDefaults_LeftTouchInputToGameKeyEventAction
         next "Left Action" [[::TouchMotionGestureFactory::getInstance] jget LEFT] [[[::PlatformInputMappingFactory::getInstance] getPersistentInputMappingInstance] getInputMapping]
-        my initFields_LeftTouchInputToGameKeyEventAction
     }
 }
 jregisterclass {org.allbinary.input.motion.touch.action.LeftTouchInputToGameKeyEventAction} ::LeftTouchInputToGameKeyEventAction

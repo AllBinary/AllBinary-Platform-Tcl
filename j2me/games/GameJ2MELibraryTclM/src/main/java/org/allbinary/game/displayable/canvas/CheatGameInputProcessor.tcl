@@ -24,9 +24,10 @@ oo::class create ::CheatGameInputProcessor {
 
 oo::define ::CheatGameInputProcessor {
     method initDefaults_CheatGameInputProcessor {} {
-        my jset PROCESS_GAME {}
-        my jset gameCanvas {}
-        my jset gameKeyFactory {}
+        my variable PROCESS_GAME gameCanvas gameKeyFactory
+        set PROCESS_GAME {}
+        set gameCanvas {}
+        set gameKeyFactory {}
     }
     method initFields_CheatGameInputProcessor {} {
         my jset PROCESS_GAME "processGame"
@@ -44,6 +45,7 @@ oo::define ::CheatGameInputProcessor {
     
     method update {args} {
         if {[llength $args] == 0} {
+        my variable gameKeyFactory
         try {
             set gameLayerManager [[my jget gameCanvas] getLayerManager]
             set list [my getGameKeyEventList]
@@ -51,29 +53,29 @@ oo::define ::CheatGameInputProcessor {
             for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
                 set anyType [[$list jget objectArray] get $index]
                 set key [::GameKeyEventUtil::getKey $anyType]
-                if {[expr {$key == [[[my jget gameKeyFactory] jget LEVEL_DOWN] getId]}]} {
+                if {[expr {$key == [[$gameKeyFactory jget LEVEL_DOWN] getId]}]} {
                     [::CheatGameInputProcessor::staticGet_inputProcessor] strafeLeft
                     break
-                } elseif {[expr {$key == [[[my jget gameKeyFactory] jget LEVEL_UP] getId]}]} {
+                } elseif {[expr {$key == [[$gameKeyFactory jget LEVEL_UP] getId]}]} {
                     [::CheatGameInputProcessor::staticGet_inputProcessor] strafeRight
                     break
                 }
-                if {[expr {$key == [[[my jget gameKeyFactory] jget LEFT] getId]}]} {
+                if {[expr {$key == [[$gameKeyFactory jget LEFT] getId]}]} {
                     [::CheatGameInputProcessor::staticGet_inputProcessor] left
                     break
-                } elseif {[expr {$key == [[[my jget gameKeyFactory] jget RIGHT] getId]}]} {
+                } elseif {[expr {$key == [[$gameKeyFactory jget RIGHT] getId]}]} {
                     [::CheatGameInputProcessor::staticGet_inputProcessor] right
                     break
-                } elseif {[expr {$key == [[[my jget gameKeyFactory] jget UP] getId]}]} {
+                } elseif {[expr {$key == [[$gameKeyFactory jget UP] getId]}]} {
                     [::CheatGameInputProcessor::staticGet_inputProcessor] up
                     break
-                } elseif {[expr {$key == [[[my jget gameKeyFactory] jget DOWN] getId]}]} {
+                } elseif {[expr {$key == [[$gameKeyFactory jget DOWN] getId]}]} {
                     [::CheatGameInputProcessor::staticGet_inputProcessor] down
                     break
-                } elseif {[expr {$key == [[[my jget gameKeyFactory] jget KEY_NUM1] getId]}]} {
+                } elseif {[expr {$key == [[$gameKeyFactory jget KEY_NUM1] getId]}]} {
                     [::CheatGameInputProcessor::staticGet_inputProcessor] special1 $gameLayerManager [::GameKeyEvent::staticGet_NONE]
                     break
-                } elseif {[expr {$key == [[[my jget gameKeyFactory] jget KEY_NUM3] getId]}]} {
+                } elseif {[expr {$key == [[$gameKeyFactory jget KEY_NUM3] getId]}]} {
                     [::CheatGameInputProcessor::staticGet_inputProcessor] special2 $gameLayerManager [::GameKeyEvent::staticGet_NONE]
                     break
                 }

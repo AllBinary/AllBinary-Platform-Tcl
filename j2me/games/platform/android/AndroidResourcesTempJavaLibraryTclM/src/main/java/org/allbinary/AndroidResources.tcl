@@ -1,39 +1,62 @@
 # Generated Code Do Not Modify
+# package org.allbinary
 
-package org::allbinary::AndroidResources;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::AndroidResources'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{drawable} = 'R::drawable'->new();
-    $self->{id} = 'R::id'->new();
-    $self->{layout} = 'R::layout'->new();
-    $self->{raw} = 'R::raw'->new();
-    $self->{string} = 'R::string'->new();
+if {[info object isa class ::AndroidResources]} {
+    oo::define ::AndroidResources superclass ::JObject
+} else {
+oo::class create ::AndroidResources {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+oo::define ::AndroidResources {
+    method initDefaults_AndroidResources {} {
+        my variable drawable id layout raw string
+        set drawable {}
+        set id {}
+        set layout {}
+        set raw {}
+        set string {}
+    }
+    method initFields_AndroidResources {} {
+        my jset drawable [::R_drawable new]
+        my jset id [::R_id new]
+        my jset layout [::R_layout new]
+        my jset raw [::R_raw new]
+        my jset string [::R_string new]
+        return
+    }
+
+    constructor {} {
+        my initDefaults_AndroidResources
+        next
+        my initFields_AndroidResources
+    }
+    
+}
+jregisterclass {org.allbinary.AndroidResources} ::AndroidResources
+
+namespace eval ::AndroidResources {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::AndroidResources new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::AndroidResources::staticGet_instance]
+    }
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::AndroidResources::instance;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::game::testgamedemo::R ();
-
-1;
 

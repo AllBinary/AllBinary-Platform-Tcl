@@ -24,12 +24,13 @@ oo::class create ::CaptionAnimation {
 
 oo::define ::CaptionAnimation {
     method initDefaults_CaptionAnimation {} {
-        my jset animationInterface {}
-        my jset overlayAnimationInterface {}
-        my jset captionDx 0
-        my jset captionDy 0
-        my jset dx 0
-        my jset dy 0
+        my variable animationInterface overlayAnimationInterface captionDx captionDy dx dy
+        set animationInterface {}
+        set overlayAnimationInterface {}
+        set captionDx 0
+        set captionDy 0
+        set dx 0
+        set dy 0
     }
     method initFields_CaptionAnimation {} {
         
@@ -44,7 +45,6 @@ oo::define ::CaptionAnimation {
     constructor {animationInterface overlayAnimationInterface captionDx captionDy dx dy} {
         my initDefaults_CaptionAnimation
         next
-        my initFields_CaptionAnimation
         my jset animationInterface $animationInterface
         my jset overlayAnimationInterface $overlayAnimationInterface
         my jset captionDx $captionDx
@@ -59,14 +59,16 @@ oo::define ::CaptionAnimation {
     
 
     method paintXY {graphics x y} {
-        [my jget animationInterface] paintXY $graphics [jint [expr {$x + [my jget captionDx]}]] [jint [expr {$y + [my jget captionDy]}]]
-        [my jget overlayAnimationInterface] paintXY $graphics [jint [expr {[jint [expr {$x + [my jget captionDx]}]] + [my jget dx]}]] [jint [expr {[jint [expr {$y + [my jget captionDy]}]] + [my jget dy]}]]
+        my variable captionDx captionDy
+        [my jget animationInterface] paintXY $graphics [jint [expr {$x + $captionDx}]] [jint [expr {$y + $captionDy}]]
+        [my jget overlayAnimationInterface] paintXY $graphics [jint [expr {[jint [expr {$x + $captionDx}]] + [my jget dx]}]] [jint [expr {[jint [expr {$y + $captionDy}]] + [my jget dy]}]]
     }
     
 
     method paintThreedXYZ {graphics x y z} {
-        [my jget animationInterface] paintThreedXYZ $graphics [jint [expr {$x + [my jget captionDx]}]] [jint [expr {$y + [my jget captionDy]}]] $z
-        [my jget overlayAnimationInterface] paintThreedXYZ $graphics [jint [expr {[jint [expr {$x + [my jget captionDx]}]] + [my jget dx]}]] [jint [expr {[jint [expr {$y + [my jget captionDy]}]] + [my jget dy]}]] $z
+        my variable captionDx captionDy
+        [my jget animationInterface] paintThreedXYZ $graphics [jint [expr {$x + $captionDx}]] [jint [expr {$y + $captionDy}]] $z
+        [my jget overlayAnimationInterface] paintThreedXYZ $graphics [jint [expr {[jint [expr {$x + $captionDx}]] + [my jget dx]}]] [jint [expr {[jint [expr {$y + $captionDy}]] + [my jget dy]}]] $z
     }
 }
 jregisterclass {org.allbinary.animation.caption.CaptionAnimation} ::CaptionAnimation

@@ -11,147 +11,165 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.media.image
 
-package org::allbinary::media::image::SpriteSplitterUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::image::SpriteSplitterUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonSeps} = 'org::allbinary::string::CommonSeps'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{ANIMATIONS_LABELS} = ["Row Total:", "Column Total:", "Column Total:", "Row Total:", "Column Total:", "Row Total:"];
-    $self->{DIRECTIONAL_ANIMATIONS} = "Directional DLRU";
-    $self->{HORIZONTAL_ANIMATIONS} = "Horizontal Animations";
-    $self->{HORIZONTAL_SPRITE} = "Horizontal A=R=Y F=C=X";
-    $self->{ROW_NAME} = ["idle", "walk", "attack", "defeat"];
-    $self->{_ROW} = "_row";
+if {[info object isa class ::SpriteSplitterUtil]} {
+    oo::define ::SpriteSplitterUtil superclass ::JObject
+} else {
+oo::class create ::SpriteSplitterUtil {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
+oo::define ::SpriteSplitterUtil {
+    method initDefaults_SpriteSplitterUtil {} {
+        my variable logUtil commonSeps commonStrings ANIMATIONS_LABELS DIRECTIONAL_ANIMATIONS HORIZONTAL_ANIMATIONS HORIZONTAL_SPRITE ROW_NAME _ROW
+        set logUtil {}
+        set commonSeps {}
+        set commonStrings {}
+        set ANIMATIONS_LABELS {}
+        set DIRECTIONAL_ANIMATIONS {}
+        set HORIZONTAL_ANIMATIONS {}
+        set HORIZONTAL_SPRITE {}
+        set ROW_NAME {}
+        set _ROW {}
+    }
+    method initFields_SpriteSplitterUtil {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonSeps [::CommonSeps::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset ANIMATIONS_LABELS [jarrayfrom [list "Row Total:" "Column Total:" "Column Total:" "Row Total:" "Column Total:" "Row Total:"] {ClassOrInterfaceType}]
+        my jset DIRECTIONAL_ANIMATIONS "Directional DLRU"
+        my jset HORIZONTAL_ANIMATIONS "Horizontal Animations"
+        my jset HORIZONTAL_SPRITE "Horizontal A=R=Y F=C=X"
+        my jset ROW_NAME [jarrayfrom [list "idle" "walk" "attack" "defeat"] {ClassOrInterfaceType}]
+        my jset _ROW "_row"
+        return
+    }
 
+    constructor {} {
+        my initDefaults_SpriteSplitterUtil
+        next
+        my initFields_SpriteSplitterUtil
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::media::image::SpriteSplitterUtil::instance;
-}
-
-
-# throws Exception
-sub process {
-    my ($self, $imageProcessorInput, $totalFrames, $totalAnimations, $widthReduction, $heightReduction, $increaseWidth, $increaseHeight, $spriteType, $visitor) = @_;
-        my $bufferedImage = undef;
-        my $generatedBufferedImageArray = undef;
-        my $bufferedImageArray = $imageProcessorInput->getBufferedImageArray();
-        for (my $index = 0; $index < scalar(@{$bufferedImageArray}); $index++) {
-            $bufferedImage = $bufferedImageArray->[$index];
-            $self->{logUtil}->putF($spriteType, $self, $self->{commonStrings}->{RUN});
-            if ($spriteType eq $self->{HORIZONTAL_SPRITE}) {
-                my $cellHeight = $bufferedImage->getHeight() / $totalAnimations;
-                my $cellWidth = $bufferedImage->getWidth() / $totalFrames;
-                my $columns = $totalFrames;
-                my $rows = $totalAnimations;
-                $generatedBufferedImageArray = [map { [(undef) x ($columns)] } 1 .. ($rows)];
-                $self->{logUtil}->putF("Processing Individual Cells columns: " . $columns . " rows: " . $rows, $self, $self->{commonStrings}->{RUN});
-                $self->{logUtil}->putF("Processing Individual Cells cellHeight: " . $cellHeight . " cellWidth: " . $cellWidth, $self, $self->{commonStrings}->{RUN});
-                my $imageUtil = 'org::allbinary::media::image::ImageUtil'->getInstance();
-                my $nameEnding = undef;
-                my $x = 0;
-                my $y = 0;
-                for (my $index2 = 0; $index2 < $rows; $index2++) {
-                    $y = $cellHeight * $index2;
-                    for (my $index3 = 0; $index3 < $columns; $index3++) {
-                        $x = $cellWidth * $index3;
-                        $generatedBufferedImageArray->[$index2]->[$index3] = $bufferedImage->getSubimage($x + $widthReduction, $y + $heightReduction, $cellWidth - ($widthReduction * 2), $cellHeight - ($heightReduction * 2));
-                        if ($increaseWidth != 0 || $increaseHeight != 0) {
-                            $generatedBufferedImageArray->[$index2]->[$index3] = $imageUtil->createBufferedImageAllowTranslate($generatedBufferedImageArray->[$index2]->[$index3], $cellWidth + $increaseWidth, $cellHeight + $increaseHeight, 0, 1);
+    method process {imageProcessorInput totalFrames totalAnimations widthReduction heightReduction increaseWidth increaseHeight spriteType visitor} {
+        my variable logUtil commonSeps commonStrings _ROW
+        set bufferedImage {}
+        set generatedBufferedImageArray {}
+        set bufferedImageArray [$imageProcessorInput getBufferedImageArray]
+        for {set index 0} {[expr {$index < [$bufferedImageArray length]}]} {jpostincr index 1} {
+            set bufferedImage [$bufferedImageArray get $index]
+            $logUtil putF $spriteType [self] [$commonStrings jget RUN]
+            if {[expr {$spriteType eq [my jget HORIZONTAL_SPRITE]}]} {
+                set cellHeight [expr {[$bufferedImage getHeight] / $totalAnimations}]
+                set cellWidth [expr {[$bufferedImage getWidth] / $totalFrames}]
+                set columns $totalFrames
+                set rows $totalAnimations
+                set generatedBufferedImageArray [jarrayof $rows {jarray $columns {}}]
+                $logUtil putF [string cat [string cat [string cat "Processing Individual Cells columns: " [jstr $columns]] " rows: "] [jstr $rows]] [self] [$commonStrings jget RUN]
+                $logUtil putF [string cat [string cat [string cat "Processing Individual Cells cellHeight: " [jstr $cellHeight]] " cellWidth: "] [jstr $cellWidth]] [self] [$commonStrings jget RUN]
+                set imageUtil [::ImageUtil::getInstance]
+                set nameEnding {}
+                set x 0
+                set y 0
+                for {set index2 0} {[expr {$index2 < $rows}]} {jpostincr index2 1} {
+                    set y [jint [expr {$cellHeight * $index2}]]
+                    for {set index3 0} {[expr {$index3 < $columns}]} {jpostincr index3 1} {
+                        set x [jint [expr {$cellWidth * $index3}]]
+                        {*}[$generatedBufferedImageArray rowCommand $index2] set $index3 [$bufferedImage getSubimage [jint [expr {$x + $widthReduction}]] [jint [expr {$y + $heightReduction}]] [jint [expr {$cellWidth - [jint [expr {$widthReduction * 2}]]}]] [jint [expr {$cellHeight - [jint [expr {$heightReduction * 2}]]}]]]
+                        if {[expr {[expr {$increaseWidth != 0}] || [expr {$increaseHeight != 0}]}]} {
+                            {*}[$generatedBufferedImageArray rowCommand $index2] set $index3 [$imageUtil createBufferedImageAllowTranslate [{*}[$generatedBufferedImageArray rowCommand $index2] get $index3] [jint [expr {$cellWidth + $increaseWidth}]] [jint [expr {$cellHeight + $increaseHeight}]] false true]
                         }
-                        $nameEnding = 'org::allbinary::logic::string::StringMaker'->new()->appendint($index2)->append($self->{commonSeps}->{UNDERSCORE})->appendint($index3)->toString();
-                        $visitor->visit($generatedBufferedImageArray->[$index2]->[$index3], $nameEnding, $index);
+                        set nameEnding [jstr [[[[::StringMaker new] appendint $index2] append [$commonSeps jget UNDERSCORE]] appendint $index3]]
+                        $visitor visit [{*}[$generatedBufferedImageArray rowCommand $index2] get $index3] $nameEnding $index
                     }
                 }
-                $self->{logUtil}->putF("Processing Rows from Cells", $self, $self->{commonStrings}->{RUN});
-                my $imageUnifierProperties = 'org::allbinary::media::image::ImageUnifierProperties'->new();
-                $imageUnifierProperties->setRows(("" . (1)));
-                $imageUnifierProperties->setColumns(("" . ($columns)));
-                my $imageUnifierCell = 'org::allbinary::media::image::ImageUnifierCell'->new(("" . ($cellWidth - (2 * $widthReduction))), ("" . ($cellHeight - (2 * $heightReduction))));
-                $imageUnifierProperties->setImageUnifierCell($imageUnifierCell);
-                for (my $index2 = 0; $index2 < $rows; $index2++) {
-                    $y = $cellHeight * $index2;
-                    my $tempBufferedImageArray = [(undef) x ($columns)];
-                    for (my $index3 = 0; $index3 < $columns; $index3++) {
-                        $tempBufferedImageArray->[$index3] = $generatedBufferedImageArray->[$index2]->[$index3];
-                        $nameEnding = 'org::allbinary::logic::string::StringMaker'->new()->appendint($index2)->append($self->{commonSeps}->{UNDERSCORE})->appendint(1)->append($self->{_ROW})->toString();
+                $logUtil putF "Processing Rows from Cells" [self] [$commonStrings jget RUN]
+                set imageUnifierProperties [::ImageUnifierProperties new]
+                $imageUnifierProperties setRows [jstr 1]
+                $imageUnifierProperties setColumns [jstr $columns]
+                set imageUnifierCell [::ImageUnifierCell new [jstr [jint [expr {$cellWidth - [jint [expr {2 * $widthReduction}]]}]]] [jstr [jint [expr {$cellHeight - [jint [expr {2 * $heightReduction}]]}]]]]
+                $imageUnifierProperties setImageUnifierCell $imageUnifierCell
+                for {set index2 0} {[expr {$index2 < $rows}]} {jpostincr index2 1} {
+                    set y [jint [expr {$cellHeight * $index2}]]
+                    set tempBufferedImageArray [jarray $columns {} {ClassOrInterfaceType}]
+                    for {set index3 0} {[expr {$index3 < $columns}]} {jpostincr index3 1} {
+                        $tempBufferedImageArray set $index3 [{*}[$generatedBufferedImageArray rowCommand $index2] get $index3]
+                        set nameEnding [jstr [[[[[::StringMaker new] appendint $index2] append [$commonSeps jget UNDERSCORE]] appendint 1] append $_ROW]]
                     }
-                    my $generatedBufferedImage = 'org::allbinary::media::image::ImageUnifierUtil'->getInstance()->getImage($tempBufferedImageArray, $imageUnifierProperties);
-                    $visitor->visit($generatedBufferedImage, $nameEnding, $index);
+                    set generatedBufferedImage [[::ImageUnifierUtil::getInstance] getImage $tempBufferedImageArray $imageUnifierProperties]
+                    $visitor visit $generatedBufferedImage $nameEnding $index
                 }
-            } elsif ($spriteType eq $self->{HORIZONTAL_ANIMATIONS}) {
-            } elsif ($spriteType eq $self->{DIRECTIONAL_ANIMATIONS}) {
-                my $totalFrames2 = 4;
-                my $cellHeight = $bufferedImage->getHeight() / $totalFrames2;
-                my $cellWidth = $bufferedImage->getWidth() / $totalAnimations;
-                my $columns = $totalAnimations;
-                my $rows = $totalFrames2;
-                $generatedBufferedImageArray = [map { [(undef) x ($columns)] } 1 .. ($rows)];
-                $self->{logUtil}->putF("Processing Individual Cells for each Direction", $self, $self->{commonStrings}->{RUN});
-                my $nameEnding = undef;
-                my $x = 0;
-                my $y = 0;
-                for (my $index2 = 0; $index2 < $rows; $index2++) {
-                    $y = $cellHeight * $index2;
-                    for (my $index3 = 0; $index3 < $columns; $index3++) {
-                        $x = $cellWidth * $index3;
-                        $generatedBufferedImageArray->[$index2]->[$index3] = $bufferedImage->getSubimage($x + $widthReduction, $y + $heightReduction, $cellWidth - ($widthReduction * 2), $cellHeight - ($heightReduction * 2));
-                        if ($increaseWidth != 0 || $increaseHeight != 0) {
-                            $generatedBufferedImageArray->[$index2]->[$index3] = 'org::allbinary::media::image::ImageUtil'->getInstance()->createBufferedImageAllowTranslate($generatedBufferedImageArray->[$index2]->[$index3], $cellWidth + $increaseWidth, $cellHeight + $increaseHeight, 0, 1);
+            } elseif {[expr {$spriteType eq [my jget HORIZONTAL_ANIMATIONS]}]} {
+            } elseif {[expr {$spriteType eq [my jget DIRECTIONAL_ANIMATIONS]}]} {
+                set totalFrames2 4
+                set cellHeight [expr {[$bufferedImage getHeight] / $totalFrames2}]
+                set cellWidth [expr {[$bufferedImage getWidth] / $totalAnimations}]
+                set columns $totalAnimations
+                set rows $totalFrames2
+                set generatedBufferedImageArray [jarrayof $rows {jarray $columns {}}]
+                $logUtil putF "Processing Individual Cells for each Direction" [self] [$commonStrings jget RUN]
+                set nameEnding {}
+                set x 0
+                set y 0
+                for {set index2 0} {[expr {$index2 < $rows}]} {jpostincr index2 1} {
+                    set y [jint [expr {$cellHeight * $index2}]]
+                    for {set index3 0} {[expr {$index3 < $columns}]} {jpostincr index3 1} {
+                        set x [jint [expr {$cellWidth * $index3}]]
+                        {*}[$generatedBufferedImageArray rowCommand $index2] set $index3 [$bufferedImage getSubimage [jint [expr {$x + $widthReduction}]] [jint [expr {$y + $heightReduction}]] [jint [expr {$cellWidth - [jint [expr {$widthReduction * 2}]]}]] [jint [expr {$cellHeight - [jint [expr {$heightReduction * 2}]]}]]]
+                        if {[expr {[expr {$increaseWidth != 0}] || [expr {$increaseHeight != 0}]}]} {
+                            {*}[$generatedBufferedImageArray rowCommand $index2] set $index3 [[::ImageUtil::getInstance] createBufferedImageAllowTranslate [{*}[$generatedBufferedImageArray rowCommand $index2] get $index3] [jint [expr {$cellWidth + $increaseWidth}]] [jint [expr {$cellHeight + $increaseHeight}]] false true]
                         }
-                        $nameEnding = 'org::allbinary::logic::string::StringMaker'->new()->append($self->{commonStrings}->{DIRECTION_NAME}->[$index2])->append($self->{commonSeps}->{UNDERSCORE})->appendint($index3)->toString();
-                        $visitor->visit($generatedBufferedImageArray->[$index2]->[$index3], $nameEnding, $index);
+                        set nameEnding [jstr [[[[::StringMaker new] append [[$commonStrings jget DIRECTION_NAME] get $index2]] append [$commonSeps jget UNDERSCORE]] appendint $index3]]
+                        $visitor visit [{*}[$generatedBufferedImageArray rowCommand $index2] get $index3] $nameEnding $index
                     }
                 }
-                my $imageUnifierProperties = 'org::allbinary::media::image::ImageUnifierProperties'->new();
-                $imageUnifierProperties->setRows(("" . (1)));
-                $imageUnifierProperties->setColumns(("" . ($columns)));
-                my $imageUnifierCell = 'org::allbinary::media::image::ImageUnifierCell'->new(("" . ($cellWidth - (2 * $widthReduction))) + $increaseWidth, ("" . ($cellHeight - (2 * $heightReduction) + $increaseHeight)));
-                $imageUnifierProperties->setImageUnifierCell($imageUnifierCell);
-                $self->{logUtil}->putF("Processing Rows from Cells for each Direction", $self, $self->{commonStrings}->{RUN});
-                for (my $index2 = 0; $index2 < $rows; $index2++) {
-                    $y = $cellHeight * $index2;
-                    my $tempBufferedImageArray = [(undef) x ($columns)];
-                    for (my $index3 = 0; $index3 < $columns; $index3++) {
-                        $tempBufferedImageArray->[$index3] = $generatedBufferedImageArray->[$index2]->[$index3];
-                        $nameEnding = 'org::allbinary::logic::string::StringMaker'->new()->append($self->{commonStrings}->{DIRECTION_NAME}->[$index2])->append($self->{commonSeps}->{UNDERSCORE})->appendint(1)->append($self->{_ROW})->toString();
+                set imageUnifierProperties [::ImageUnifierProperties new]
+                $imageUnifierProperties setRows [jstr 1]
+                $imageUnifierProperties setColumns [jstr $columns]
+                set imageUnifierCell [::ImageUnifierCell new [expr {[jstr [jint [expr {$cellWidth - [jint [expr {2 * $widthReduction}]]}]]] + $increaseWidth}] [jstr [jint [expr {[jint [expr {$cellHeight - [jint [expr {2 * $heightReduction}]]}]] + $increaseHeight}]]]]
+                $imageUnifierProperties setImageUnifierCell $imageUnifierCell
+                $logUtil putF "Processing Rows from Cells for each Direction" [self] [$commonStrings jget RUN]
+                for {set index2 0} {[expr {$index2 < $rows}]} {jpostincr index2 1} {
+                    set y [jint [expr {$cellHeight * $index2}]]
+                    set tempBufferedImageArray [jarray $columns {} {ClassOrInterfaceType}]
+                    for {set index3 0} {[expr {$index3 < $columns}]} {jpostincr index3 1} {
+                        $tempBufferedImageArray set $index3 [{*}[$generatedBufferedImageArray rowCommand $index2] get $index3]
+                        set nameEnding [jstr [[[[[::StringMaker new] append [[$commonStrings jget DIRECTION_NAME] get $index2]] append [$commonSeps jget UNDERSCORE]] appendint 1] append $_ROW]]
                     }
-                    my $generatedBufferedImage = 'org::allbinary::media::image::ImageUnifierUtil'->getInstance()->getImage($tempBufferedImageArray, $imageUnifierProperties);
-                    $visitor->visit($generatedBufferedImage, $nameEnding, $index);
+                    set generatedBufferedImage [[::ImageUnifierUtil::getInstance] getImage $tempBufferedImageArray $imageUnifierProperties]
+                    $visitor visit $generatedBufferedImage $nameEnding $index
                 }
             }
         }
+    }
+}
+jregisterclass {org.allbinary.media.image.SpriteSplitterUtil} ::SpriteSplitterUtil
+
+namespace eval ::SpriteSplitterUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::SpriteSplitterUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::SpriteSplitterUtil::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use java::awt::image::BufferedImage ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::media::image::ImageUtil ();
-use org::allbinary::media::image::ImageUnifierProperties ();
-use org::allbinary::media::image::ImageUnifierCell ();
-use org::allbinary::media::image::ImageUnifierUtil ();
-
-1;
 

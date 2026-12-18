@@ -23,9 +23,10 @@ oo::class create ::LicenseServerInitFileUtil {
 
 oo::define ::LicenseServerInitFileUtil {
     method initDefaults_LicenseServerInitFileUtil {} {
-        my jset logUtil {}
-        my jset commonStrings {}
-        my jset NULL_OUTPUT_STREAM {}
+        my variable logUtil commonStrings NULL_OUTPUT_STREAM
+        set logUtil {}
+        set commonStrings {}
+        set NULL_OUTPUT_STREAM {}
     }
     method initFields_LicenseServerInitFileUtil {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -42,28 +43,30 @@ oo::define ::LicenseServerInitFileUtil {
     
 
     method init {} {
+        my variable logUtil commonStrings
         try {
             set filePath [[::LicenseInitInfoUtil::getInstance] jget INITFILENAME]
             [::LicenseInitInfoUtil::getInstance] setFilePath [[::StringUtil::getInstance] jget EMPTY_STRING]
             if {[[::FileFactory::getInstance] isFile $filePath]} {
-                [my jget logUtil] putF "Using Existing License File" [self] [[my jget commonStrings] jget INIT]
+                $logUtil putF "Using Existing License File" [self] [$commonStrings jget INIT]
             } else {
                 my write
             }
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
-            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget INIT] $e
+            $logUtil put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget INIT] $e
         }
     }
     
 
     method write {} {
+        my variable logUtil commonStrings
         set fileOutputStream [my jget NULL_OUTPUT_STREAM]
         try {
             set resourceUtil [::ResourceUtil::getInstance]
             set filePath [[::LicenseInitInfoUtil::getInstance] jget INITFILENAME]
             set inputStream [$resourceUtil getResourceAsStream $filePath]
-            [my jget logUtil] putF "Writing Default License File" [self] [[my jget commonStrings] jget INIT]
+            $logUtil putF "Writing Default License File" [self] [$commonStrings jget INIT]
             set fileStreamFactory [::FileStreamFactory::getInstance]
             set fileOutputStream [$fileStreamFactory getFileOutputStreamInstance [[::StringUtil::getInstance] jget EMPTY_STRING] $filePath]
             set b 0
@@ -76,11 +79,11 @@ oo::define ::LicenseServerInitFileUtil {
                 $fileOutputStream write $b
                 jpostincr index 1
             }
-            [my jget logUtil] putF [string cat "Wrote Bytes: " [jstr $index]] [self] [[my jget commonStrings] jget INIT]
+            $logUtil putF [string cat "Wrote Bytes: " [jstr $index]] [self] [$commonStrings jget INIT]
             $fileOutputStream flush
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
-            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget INIT] $e
+            $logUtil put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget INIT] $e
         } finally {
             [::StreamUtil::getInstance] close $fileOutputStream
         }

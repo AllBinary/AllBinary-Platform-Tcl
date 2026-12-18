@@ -1,37 +1,38 @@
 # Generated Code Do Not Modify
+# package org.allbinary.logic.control.crypt.file
 
-package org::allbinary::logic::control::crypt::file::CryptFileReader;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class, $decryptedExtension, $encryptedExtension) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::CryptFileReader]} {
+    oo::define ::CryptFileReader superclass ::JObject
+} else {
+oo::class create ::CryptFileReader {
+    superclass ::JObject
+}
 }
 
+oo::define ::CryptFileReader {
+    method initDefaults_CryptFileReader {} {
+    }
+    method initFields_CryptFileReader {} {
+        return
+    }
+    
+    constructor {decryptedExtension encryptedExtension} {
+        next
+    }
+    
 
-# throws Exception
-sub get {
-    my ($self, $fileAbPath) = @_;
-        return undef;
+    method get {fileAbPath} {
+        return {}
+    }
+    
+
+    method getInputStream {fileAbPath} {
+        return {}
+    }
+}
+jregisterclass {org.allbinary.logic.control.crypt.file.CryptFileReader} ::CryptFileReader
+
+namespace eval ::CryptFileReader {
 }
 
-
-# throws Exception
-sub getInputStream {
-    my ($self, $fileAbPath) = @_;
-        return undef;
-}
-
-use java::lang::Object ();
-# use java::io::InputStream ();
-use org::allbinary::logic::io::path::AbPath ();
-
-1;
 

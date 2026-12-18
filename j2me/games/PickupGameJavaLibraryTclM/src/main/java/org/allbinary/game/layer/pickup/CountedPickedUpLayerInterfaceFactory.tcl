@@ -24,7 +24,8 @@ oo::class create ::CountedPickedUpLayerInterfaceFactory {
 
 oo::define ::CountedPickedUpLayerInterfaceFactory {
     method initDefaults_CountedPickedUpLayerInterfaceFactory {} {
-        my jset id 0
+        my variable id
+        set id 0
     }
     method initFields_CountedPickedUpLayerInterfaceFactory {} {
         
@@ -34,7 +35,6 @@ oo::define ::CountedPickedUpLayerInterfaceFactory {
     constructor {pickeUpLayerType iconLayer animationInterface} {
         my initDefaults_CountedPickedUpLayerInterfaceFactory
         next $pickeUpLayerType $iconLayer $animationInterface
-        my initFields_CountedPickedUpLayerInterfaceFactory
         set list [[::CountedPickedUpLayerInterfaceFactoryPool::getInstance] getList]
         my jset id [$list size]
         $list add [self]

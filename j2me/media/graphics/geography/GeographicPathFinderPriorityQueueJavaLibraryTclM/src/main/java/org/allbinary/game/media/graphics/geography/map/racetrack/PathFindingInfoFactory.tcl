@@ -25,8 +25,9 @@ oo::class create ::PathFindingInfoFactory {
 
 oo::define ::PathFindingInfoFactory {
     method initDefaults_PathFindingInfoFactory {} {
-        my jset pathFindingInfo {}
-        my jset pathFinder {}
+        my variable pathFindingInfo pathFinder
+        set pathFindingInfo {}
+        set pathFinder {}
     }
     method initFields_PathFindingInfoFactory {} {
         
@@ -39,18 +40,18 @@ oo::define ::PathFindingInfoFactory {
     constructor {} {
         my initDefaults_PathFindingInfoFactory
         next
-        my initFields_PathFindingInfoFactory
         my jset pathFindingInfo [::PathFindingInfo new [::PathFindingNodeCostInfoFactory new [::PathFindingInfoFactory::staticGet_MAX]] [::BasicArrayListS new 1] [::BasicArrayListS new 1]]
         my jset pathFinder [::PathFinder new]
     }
     
 
     method getInstancePathFindingInfo {geographicMapInterface mapArray} {
+        my variable pathFinder
         set pathFindingInfo [::PathFindingInfo new [[my jget pathFindingInfo] getPathFindingNodeCostInfoFactoryInterface] [::BasicArrayListS new 1] [::BasicArrayListS new 1]]
         [::RaceTrackRoadsGeographicMapCellHistoryFactory::getInstance] init
         my init $geographicMapInterface $pathFindingInfo $mapArray
-        [my jget pathFinder] init $geographicMapInterface
-        $pathFindingInfo setPathFinder [my jget pathFinder]
+        $pathFinder init $geographicMapInterface
+        $pathFindingInfo setPathFinder $pathFinder
         return $pathFindingInfo
     }
     

@@ -11,82 +11,81 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.data
 
-package org::allbinary::logic::visual::transform::data::TransformDocument;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::logic::visual::transform::data::TransformDocumentInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{baseNode} = undef;
-    $self->{document} = undef;
+if {[info object isa class ::TransformDocument]} {
+    oo::define ::TransformDocument superclass ::JObject
+} else {
+oo::class create ::TransformDocument {
+    superclass ::JObject
+}
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
+oo::define ::TransformDocument {
+    method initDefaults_TransformDocument {} {
+        my variable logUtil commonStrings baseNode document
+        set logUtil {}
+        set commonStrings {}
+        set baseNode {}
+        set document {}
+    }
+    method initFields_TransformDocument {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_TransformDocument
+        next
+        my initFields_TransformDocument
         try {
-            $self->{document} = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create();
-            my $allbinaryNode = $self->{document}->createElement("allbinary");
-            $self->{baseNode} = $allbinaryNode;
-            $self->{document}->appendChild($self->{baseNode});
-            if ($org::allbinary::logic::visual::transform::data::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::data::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->putF($self->log(), $self, $self->{commonStrings}->{CONSTRUCTOR});
+            my jset document [::DomDocumentHelper::create]
+            set allbinaryNode [[my jget document] createElement "allbinary"]
+            my jset baseNode $allbinaryNode
+            [my jget document] appendChild [my jget baseNode]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                [my jget logUtil] putF [my log] [self] [[my jget commonStrings] jget CONSTRUCTOR]
             }
-        } catch ($e) {
-            if ($org::allbinary::logic::visual::transform::data::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::data::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{CONSTRUCTOR}, $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget CONSTRUCTOR] $e
             }
-            die $e;
+            ::error $e
         }
-    return $self;
-}
+    }
+    
 
+    method getBaseNode {} {
+        return [my jget baseNode]
+    }
+    
 
-sub getBaseNode {
-    my ($self) = @_;
-        return $self->{baseNode};
-}
+    method getDoc {} {
+        return [my jget document]
+    }
+    
 
-
-sub getDoc {
-    my ($self) = @_;
-        return $self->{document};
-}
-
-
-# throws Exception
-sub log {
-    my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        if (defined($self->{baseNode})) {
-            $stringBuffer->append("BaseNode: ");
-            $stringBuffer->append($self->{baseNode}->getNodeName());
+    method log {} {
+        my variable baseNode
+        set stringBuffer [::StringMaker new]
+        if {[expr {$baseNode ne {}}]} {
+            $stringBuffer append "BaseNode: "
+            $stringBuffer append [$baseNode getNodeName]
         } else {
-            $stringBuffer->append("Log-Error: BaseNode is Null");
+            $stringBuffer append "Log-Error: BaseNode is Null"
         }
-        $stringBuffer->append("\nDocument: ");
-        $stringBuffer->append('org::allbinary::data::tree::dom::document::XmlDocumentHelper'->toString($self->{document}));
-        return $stringBuffer->toString();
+        $stringBuffer append "\nDocument: "
+        $stringBuffer append [::XmlDocumentHelper::toString1 [my jget document]]
+        return [jstr $stringBuffer]
+    }
+}
+jregisterclass {org.allbinary.logic.visual.transform.data.TransformDocument} ::TransformDocument {::TransformDocumentInterface}
+
+namespace eval ::TransformDocument {
 }
 
-use java::lang::Object ();
-use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
-use org::allbinary::data::tree::dom::document::XmlDocumentHelper ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonStrings ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::logic::visual::transform::data::TransformDocumentInterface ();
-
-1;
 

@@ -11,67 +11,70 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package tags.admin.storefront
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::StoreValidationTransformTag}
 
-package tags::admin::storefront::StoreFrontTag;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'tags::StoreValidationTransformTag';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    return $self;
+if {[info object isa class ::StoreFrontTag]} {
+    oo::define ::StoreFrontTag superclass ::StoreValidationTransformTag
+} else {
+oo::class create ::StoreFrontTag {
+    superclass ::StoreValidationTransformTag
+}
 }
 
+oo::define ::StoreFrontTag {
+    method initDefaults_StoreFrontTag {} {
+    }
+    method initFields_StoreFrontTag {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
 
-# throws JspTagException
-sub doStartTag {
-    my ($self) = @_;
+    method doStartTag {} {
         try {
-            if (defined($self->getCommand())) {
-                if ($self->getCommand()->compareTo($self->{commonStrings}->{INSERT}) == 0) {
-                    $self->setName("Add Validation StoreFront View");
-                    $self->setObjectFile("views.admin.storefront.AddValidationStoreFrontView");
-                } elsif ($self->getCommand()->compareTo($tags::admin::storefront::org::allbinary->{globals}->{GLOBALS2}->{VIEW}) == 0) {
-                    die ("View not implemented");
-                } elsif ($self->getCommand()->compareTo($tags::admin::storefront::org::allbinary->{globals}->{GLOBALS2}->{EDIT}) == 0) {
-                    $self->setName("Edit Validation StoreFront View");
-                    $self->setObjectFile("views.admin.storefront.EditValidationStoreFrontView");
-                } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{UPDATE}) == 0) {
-                    $self->setName("Update Validation StoreFront View");
-                    $self->setObjectFile("views.admin.storefront.UpdateValidationStoreFrontView");
-                } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{DELETE}) == 0) {
-                    $self->setName("Delete Validation StoreFront View");
-                    $self->setObjectFile("views.admin.storefront.DeleteValidationStoreFrontView");
-                } elsif ($self->getCommand()->compareTo($tags::admin::storefront::org::allbinary->{globals}->{GLOBALS2}->{BACKUP}) == 0) {
-                    die ("View not implemented");
-                } elsif ($self->getCommand()->compareTo($tags::admin::storefront::org::allbinary->{globals}->{GLOBALS2}->{RESTORE}) == 0) {
-                    die ("View not implemented");
-                } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{DROP}) == 0) {
-                    die ("View not implemented");
-                } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{CREATE}) == 0) {
-                    die ("View not implemented");
+            if {[expr {[my getCommand] ne {}}]} {
+                if {[expr {[[my getCommand] compareTo [[my jget commonStrings] jget INSERT]] == 0}]} {
+                    my setName "Add Validation StoreFront View"
+                    my setObjectFile "views.admin.storefront.AddValidationStoreFrontView"
+                } elseif {[expr {[[my getCommand] compareTo [::GLOBALS2::staticGet_VIEW]] == 0}]} {
+                    ::error [jexception Exception "View not implemented"]
+                } elseif {[expr {[[my getCommand] compareTo [::GLOBALS2::staticGet_EDIT]] == 0}]} {
+                    my setName "Edit Validation StoreFront View"
+                    my setObjectFile "views.admin.storefront.EditValidationStoreFrontView"
+                } elseif {[expr {[[my getCommand] compareTo [[my jget commonStrings] jget UPDATE]] == 0}]} {
+                    my setName "Update Validation StoreFront View"
+                    my setObjectFile "views.admin.storefront.UpdateValidationStoreFrontView"
+                } elseif {[expr {[[my getCommand] compareTo [[my jget commonStrings] jget DELETE]] == 0}]} {
+                    my setName "Delete Validation StoreFront View"
+                    my setObjectFile "views.admin.storefront.DeleteValidationStoreFrontView"
+                } elseif {[expr {[[my getCommand] compareTo [::GLOBALS2::staticGet_BACKUP]] == 0}]} {
+                    ::error [jexception Exception "View not implemented"]
+                } elseif {[expr {[[my getCommand] compareTo [::GLOBALS2::staticGet_RESTORE]] == 0}]} {
+                    ::error [jexception Exception "View not implemented"]
+                } elseif {[expr {[[my getCommand] compareTo [[my jget commonStrings] jget DROP]] == 0}]} {
+                    ::error [jexception Exception "View not implemented"]
+                } elseif {[expr {[[my getCommand] compareTo [[my jget commonStrings] jget CREATE]] == 0}]} {
+                    ::error [jexception Exception "View not implemented"]
                 } else {
-                    die ("No Such View Command: " . $self->getCommand());
+                    ::error [jexception Exception [string cat "No Such View Command: " [jstr [my getCommand]]]]
                 }
-                return $self->SUPER::doStartTag();
+                return [my [jsupermethod [self class] doStartTag]]
             }
-            die ("Command Null");
-        } catch ($e) {
-            'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagLicensingRedirect($self->{pageContext}, $e);
-            return $self->{SKIP_BODY};
+            ::error [jexception Exception "Command Null"]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::AbResponseHandler::sendJspTagLicensingRedirect [my jget pageContext] $e
+            return [::StoreValidationTransformTag::staticGet_SKIP_BODY]
         }
+    }
+}
+jregisterclass {tags.admin.storefront.StoreFrontTag} ::StoreFrontTag
+
+namespace eval ::StoreFrontTag {
 }
 
-use java::lang::Object ();
-# use javax::servlet::jsp::JspTagException ();
-use org::allbinary::logic::communication::http::request::AbResponseHandler ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-use tags::StoreValidationTransformTag ();
-
-1;
 

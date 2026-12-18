@@ -23,9 +23,10 @@ oo::class create ::DropCellPositionHistory {
 
 oo::define ::DropCellPositionHistory {
     method initDefaults_DropCellPositionHistory {} {
-        my jset cellPositionFactory {}
-        my jset positionList {}
-        my jset layerList {}
+        my variable cellPositionFactory positionList layerList
+        set cellPositionFactory {}
+        set positionList {}
+        set layerList {}
     }
     method initFields_DropCellPositionHistory {} {
         my jset cellPositionFactory [::CellPositionFactory::getInstance]
@@ -56,21 +57,23 @@ oo::define ::DropCellPositionHistory {
     
 
     method remove {cellPosition} {
-        set index [[my jget positionList] indexOf $cellPosition]
+        my variable positionList
+        set index [$positionList indexOf $cellPosition]
         if {[expr {$index >= 0}]} {
-            [my jget positionList] removeAt $index
+            $positionList removeAt $index
             [my jget layerList] removeAt $index
         }
     }
     
 
     method removeAll {layerInterface} {
+        my variable layerList
         set index 0
         while {[expr {$index != [expr {-1}]}]} {
-            set index [[my jget layerList] indexOf $layerInterface]
+            set index [$layerList indexOf $layerInterface]
             if {[expr {$index >= 0}]} {
                 [my jget positionList] removeAt $index
-                [my jget layerList] removeAt $index
+                $layerList removeAt $index
             }
         }
     }

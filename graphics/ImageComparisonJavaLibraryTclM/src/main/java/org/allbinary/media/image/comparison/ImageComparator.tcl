@@ -11,96 +11,88 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image.comparison
 
-package org::allbinary::media::image::comparison::ImageComparator;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use POSIX ();
-use List::Util ();
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{imageComparatorConstraintsInterface} = undef;
+if {[info object isa class ::ImageComparator]} {
+    oo::define ::ImageComparator superclass ::JObject
+} else {
+oo::class create ::ImageComparator {
+    superclass ::JObject
+}
 }
 
+oo::define ::ImageComparator {
+    method initDefaults_ImageComparator {} {
+        my variable imageComparatorConstraintsInterface
+        set imageComparatorConstraintsInterface {}
+    }
+    method initFields_ImageComparator {} {
+        
+        return
+    }
+    
+    constructor {imageComparatorConstraintsInterface} {
+        my initDefaults_ImageComparator
+        next
+        my jset imageComparatorConstraintsInterface $imageComparatorConstraintsInterface
+    }
+    
 
-sub new {
-    my ($class, $imageComparatorConstraintsInterface) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{imageComparatorConstraintsInterface} = $imageComparatorConstraintsInterface;
-    return $self;
-}
-
-
-# throws Exception
-sub process {
-    my ($self, $imageComparisonInfo, $point) = @_;
-        my $isCollsionWithAvoidRectangles = $self->{imageComparatorConstraintsInterface}->isCollisionWithAvoidRectangles($point);
-        if (!$isCollsionWithAvoidRectangles) {
-            my $rgb1 = $imageComparisonInfo->getBufferedImages()->[0]->getRGB($point->getX(), $point->getY());
-            my $rgb2 = $imageComparisonInfo->getBufferedImages()->[1]->getRGB($point->getX(), $point->getY());
-            my $automaticCacheInterface = 'org::allbinary::graphics::color::ColorCacheFactory'->getInstance();
-            my $colorInteger = ("" . ($rgb1));
-            my $colorCacheable = $automaticCacheInterface->get($colorInteger);
-            my $color = $colorCacheable->getColor();
-            my $colorInteger2 = ("" . ($rgb2));
-            my $colorCacheable2 = $automaticCacheInterface->get($colorInteger);
-            my $color2 = $colorCacheable->getColor();
-            if ($self->{imageComparatorConstraintsInterface}->isColorAllowed(0, $point, $color) || $self->{imageComparatorConstraintsInterface}->isColorAllowed(1, $point, $color2)) {
-                if (abs($rgb1 - $rgb2) <= $imageComparisonInfo->getTolerance()) {
-                    $imageComparisonInfo->{pixelsThatMatch}++;
+    method process {imageComparisonInfo point} {
+        my variable imageComparatorConstraintsInterface
+        set isCollsionWithAvoidRectangles [$imageComparatorConstraintsInterface isCollisionWithAvoidRectangles $point]
+        if {[expr {!$isCollsionWithAvoidRectangles}]} {
+            set rgb1 [[[$imageComparisonInfo getBufferedImages] get 0] getRGB [$point getX] [$point getY]]
+            set rgb2 [[[$imageComparisonInfo getBufferedImages] get 1] getRGB [$point getX] [$point getY]]
+            set automaticCacheInterface [::ColorCacheFactory::getInstance]
+            set colorInteger [jstr $rgb1]
+            set colorCacheable [$automaticCacheInterface get $colorInteger]
+            set color [$colorCacheable getColor]
+            set colorInteger2 [jstr $rgb2]
+            set colorCacheable2 [$automaticCacheInterface get $colorInteger]
+            set color2 [$colorCacheable getColor]
+            if {[expr {[$imageComparatorConstraintsInterface isColorAllowed 0 $point $color] || [$imageComparatorConstraintsInterface isColorAllowed 1 $point $color2]}]} {
+                if {[expr {[expr {abs([jint [expr {$rgb1 - $rgb2}]])}] <= [$imageComparisonInfo getTolerance]}]} {
+                    $imageComparisonInfo jpostinc pixelsThatMatch 1
                 } else {
-                    $imageComparisonInfo->add('org::allbinary::media::image::comparison::pixel::PixelDeltaFactory'->getInstance($point->getX(), $point->getY(), $rgb1, $rgb2));
+                    $imageComparisonInfo add [::PixelDeltaFactory::getInstance [$point getX] [$point getY] $rgb1 $rgb2]
                 }
             }
         } else {
-            $imageComparisonInfo->{pixelsIgnored}++;
+            $imageComparisonInfo jpostinc pixelsIgnored 1
         }
-}
-
-
-# throws Exception
-sub compare {
-    my ($self, $bufferedImage1, $bufferedImage2, $frameOne, $frameTwo, $tolerance) = @_;
-        return $self->compare($bufferedImage1, $bufferedImage2, $frameOne, $frameTwo, $tolerance, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-}
-
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub compare {
-    my ($self, $bufferedImage1, $bufferedImage2, $frameOne, $frameTwo, $tolerance, $name) = @_;
-        if (!defined($bufferedImage1) || !defined($bufferedImage2)) {
-            die ("Input images must not be null.");
+    }
+    
+    method compare {args} {
+        if {[llength $args] == 5} {
+            lassign $args bufferedImage1 bufferedImage2 frameOne frameTwo tolerance
+        return [my compare $bufferedImage1 $bufferedImage2 $frameOne $frameTwo $tolerance [[::StringUtil::getInstance] jget EMPTY_STRING]]
+            return
         }
-        my $imageComparisonInfo = 'org::allbinary::media::image::comparison::ImageComparisonResult'->new($name, $bufferedImage1, $bufferedImage2, $frameOne, $frameTwo, $tolerance);
-        for (my $indexY = 0; $indexY < $imageComparisonInfo->{imageHeight}; $indexY++) {
-            for (my $indexX = 0; $indexX < $imageComparisonInfo->{imageWidth}; $indexX++) {
-                $self->process($imageComparisonInfo, 'org::allbinary::graphics::PointFactory'->getInstance()->createXY($indexX, $indexY));
-                if ($imageComparisonInfo->getNonMatchingPixelVector()->size() > $self->{imageComparatorConstraintsInterface}->getMaxNonMatchingPixelDeltas()) {
-                    last;
+        if {[llength $args] == 6} {
+            lassign $args bufferedImage1 bufferedImage2 frameOne frameTwo tolerance name
+        if {[expr {[expr {$bufferedImage1 eq {}}] || [expr {$bufferedImage2 eq {}}]}]} {
+            ::error [jexception Exception "Input images must not be null."]
+        }
+        set imageComparisonInfo [::ImageComparisonResult new $name $bufferedImage1 $bufferedImage2 $frameOne $frameTwo $tolerance]
+        for {set indexY 0} {[expr {$indexY < [$imageComparisonInfo jget imageHeight]}]} {jpostincr indexY 1} {
+            for {set indexX 0} {[expr {$indexX < [$imageComparisonInfo jget imageWidth]}]} {jpostincr indexX 1} {
+                my process $imageComparisonInfo [[::PointFactory::getInstance] createXY $indexX $indexY]
+                if {[expr {[[$imageComparisonInfo getNonMatchingPixelVector] size] > [[my jget imageComparatorConstraintsInterface] getMaxNonMatchingPixelDeltas]}]} {
+                    break
                 }
             }
         }
-        return $imageComparisonInfo;
+        return $imageComparisonInfo
+            return
+        }
+        return [next {*}$args]
+    }
+    
+}
+jregisterclass {org.allbinary.media.image.comparison.ImageComparator} ::ImageComparator
+
+namespace eval ::ImageComparator {
 }
 
-use java::lang::Object ();
-# use java::awt ();
-# use java::awt::image::BufferedImage ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::graphics::PointFactory ();
-use org::allbinary::graphics::color::ColorCacheFactory ();
-use org::allbinary::graphics::color::ColorCacheable ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::util::cache::AutomaticCacheInterface ();
-use org::allbinary::media::image::comparison::pixel::PixelDeltaFactory ();
-use org::allbinary::media::image::comparison::ImageComparisonResult ();
-
-1;
 

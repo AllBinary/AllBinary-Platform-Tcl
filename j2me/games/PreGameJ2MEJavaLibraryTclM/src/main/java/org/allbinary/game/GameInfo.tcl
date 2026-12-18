@@ -23,16 +23,17 @@ oo::class create ::GameInfo {
 
 oo::define ::GameInfo {
     method initDefaults_GameInfo {} {
-        my jset logUtil {}
-        my jset gameInfoData {}
-        my jset gameType {}
-        my jset gameMode {}
-        my jset playerType {}
-        my jset highestLevel 0
-        my jset currentLevel 0
-        my jset NEW_LEVEL {}
-        my jset SET_CURRENT_LEVEL {}
-        my jset NEXT_GAME_LEVEL {}
+        my variable logUtil gameInfoData gameType gameMode playerType highestLevel currentLevel NEW_LEVEL SET_CURRENT_LEVEL NEXT_GAME_LEVEL
+        set logUtil {}
+        set gameInfoData {}
+        set gameType {}
+        set gameMode {}
+        set playerType {}
+        set highestLevel 0
+        set currentLevel 0
+        set NEW_LEVEL {}
+        set SET_CURRENT_LEVEL {}
+        set NEXT_GAME_LEVEL {}
     }
     method initFields_GameInfo {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -121,36 +122,38 @@ oo::define ::GameInfo {
     
 
     method toHashtable {} {
+        my variable gameInfoData
         set hashtable [[::StdUtil::getInstance] createHashtable]
-        $hashtable put [[my jget gameInfoData] jget GAME_TYPE] [jstr [my getGameType]]
-        $hashtable put [[my jget gameInfoData] jget GAME_MODE] [jstr [my jget gameMode]]
-        $hashtable put [[my jget gameInfoData] jget PLAYER_TYPE] [jstr [my jget playerType]]
-        $hashtable put [[my jget gameInfoData] jget HIGHEST_LEVEL] [jstr [my getHighestLevel]]
-        $hashtable put [[my jget gameInfoData] jget CURRENT_LEVEL] [jstr [my jget currentLevel]]
+        $hashtable put [$gameInfoData jget GAME_TYPE] [jstr [my getGameType]]
+        $hashtable put [$gameInfoData jget GAME_MODE] [jstr [my jget gameMode]]
+        $hashtable put [$gameInfoData jget PLAYER_TYPE] [jstr [my jget playerType]]
+        $hashtable put [$gameInfoData jget HIGHEST_LEVEL] [jstr [my getHighestLevel]]
+        $hashtable put [$gameInfoData jget CURRENT_LEVEL] [jstr [my jget currentLevel]]
         return $hashtable
     }
     
 
     method toString {} {
+        my variable gameInfoData
         set stringBuffer [::StringMaker new]
         set commonSeps [::CommonSeps::getInstance]
-        $stringBuffer append [[my jget gameInfoData] jget GAME_TYPE]
+        $stringBuffer append [$gameInfoData jget GAME_TYPE]
         $stringBuffer append [$commonSeps jget EQUALS]
         $stringBuffer append [jstr [my getGameType]]
         $stringBuffer append [$commonSeps jget COMMA_SEP]
-        $stringBuffer append [[my jget gameInfoData] jget GAME_MODE]
+        $stringBuffer append [$gameInfoData jget GAME_MODE]
         $stringBuffer append [$commonSeps jget EQUALS]
         $stringBuffer append [jstr [my jget gameMode]]
         $stringBuffer append [$commonSeps jget COMMA_SEP]
-        $stringBuffer append [[my jget gameInfoData] jget PLAYER_TYPE]
+        $stringBuffer append [$gameInfoData jget PLAYER_TYPE]
         $stringBuffer append [$commonSeps jget EQUALS]
         $stringBuffer append [[::StringUtil::getInstance] toString1 [my jget playerType]]
         $stringBuffer append [$commonSeps jget COMMA_SEP]
-        $stringBuffer append [[my jget gameInfoData] jget HIGHEST_LEVEL]
+        $stringBuffer append [$gameInfoData jget HIGHEST_LEVEL]
         $stringBuffer append [$commonSeps jget EQUALS]
         $stringBuffer appendint [my getHighestLevel]
         $stringBuffer append [$commonSeps jget COMMA_SEP]
-        $stringBuffer append [[my jget gameInfoData] jget CURRENT_LEVEL]
+        $stringBuffer append [$gameInfoData jget CURRENT_LEVEL]
         $stringBuffer append [$commonSeps jget EQUALS]
         $stringBuffer appendint [my jget currentLevel]
         return [jstr $stringBuffer]

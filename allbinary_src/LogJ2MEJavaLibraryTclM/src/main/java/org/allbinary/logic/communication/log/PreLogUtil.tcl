@@ -30,9 +30,7 @@ oo::define ::PreLogUtil {
     }
     
     constructor {} {
-        my initDefaults_PreLogUtil
         next
-        my initFields_PreLogUtil
     }
     
     
@@ -66,7 +64,7 @@ namespace eval ::PreLogUtil {
     proc putOE {specialMessage anyType functionName exception} {
         set className [[::CommonStrings::getInstance] jget EMPTY]
         if {[expr {[jclassname $anyType] ne {}}]} {
-            set className [jclassname $anyType]
+            set className [jstringfrom [jclassname $anyType]]
         }
         set message [[::LogFormatUtil::getInstance] get $className $functionName $specialMessage $exception]
         puts [jstr [::PreLogUtil::staticGet_LOG_SUCCESS]]

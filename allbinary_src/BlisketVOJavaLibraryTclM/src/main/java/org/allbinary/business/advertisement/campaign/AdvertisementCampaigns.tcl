@@ -11,66 +11,60 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.advertisement.campaign
 
-package org::allbinary::business::advertisement::campaign::AdvertisementCampaigns;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::business::advertisement::campaign::AdvertisementCampaignsInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{advertisementsVector} = undef;
+if {[info object isa class ::AdvertisementCampaigns]} {
+    oo::define ::AdvertisementCampaigns superclass ::JObject
+} else {
+oo::class create ::AdvertisementCampaigns {
+    superclass ::JObject
+}
 }
 
+oo::define ::AdvertisementCampaigns {
+    method initDefaults_AdvertisementCampaigns {} {
+        my variable advertisementsVector
+        set advertisementsVector {}
+    }
+    method initFields_AdvertisementCampaigns {} {
+        
+        return
+    }
+    
+    constructor {vector} {
+        my initDefaults_AdvertisementCampaigns
+        next
+        my jset advertisementsVector [my jget advertisementsVector]
+    }
+    
 
-sub new {
-    my ($class, $vector) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{advertisementsVector} = $self->{advertisementsVector};
-    return $self;
+    method add {advertisementInterface} {
+        [my jget advertisementsVector] add $advertisementInterface
+    }
+    
+
+    method get {index} {
+        return [[my jget advertisementsVector] get $index]
+    }
+    
+
+    method size {} {
+        return [[my jget advertisementsVector] size]
+    }
+    
+
+    method isEnabled {} {
+        return true
+    }
+    
+
+    method search {advertisementSearchInterface} {
+        return {}
+    }
+}
+jregisterclass {org.allbinary.business.advertisement.campaign.AdvertisementCampaigns} ::AdvertisementCampaigns {::AdvertisementCampaignsInterface}
+
+namespace eval ::AdvertisementCampaigns {
 }
 
-
-sub add {
-    my ($self, $advertisementInterface) = @_;
-        $self->{advertisementsVector}->add($advertisementInterface);
-}
-
-
-sub get {
-    my ($self, $index) = @_;
-        return $self->{advertisementsVector}->get($index);
-}
-
-
-sub size {
-    my ($self) = @_;
-        return $self->{advertisementsVector}->size();
-}
-
-
-sub isEnabled {
-    my ($self) = @_;
-        return 1;
-}
-
-
-sub search {
-    my ($self, $advertisementSearchInterface) = @_;
-        return undef;
-}
-
-use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::advertisement::AdvertisementInterface ();
-use org::allbinary::business::advertisement::AdvertisementsInterface ();
-use org::allbinary::business::advertisement::search::AdvertisementSearchInterface ();
-use org::allbinary::business::advertisement::campaign::AdvertisementCampaignsInterface ();
-
-1;
 

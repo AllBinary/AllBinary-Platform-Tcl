@@ -11,74 +11,71 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.business.context.modules.storefront.customizer.includes.globals
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::HttpStoreComponentView}
 
-package views::business::context::modules::storefront::customizer::includes::globals::GlobalsView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'views::business::context::modules::storefront::HttpStoreComponentView','org::allbinary::data::tree::dom::DomNodeInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{globalsValidation} = undef;
+if {[info object isa class ::GlobalsView]} {
+    oo::define ::GlobalsView superclass ::HttpStoreComponentView
+} else {
+oo::class create ::GlobalsView {
+    superclass ::HttpStoreComponentView
+}
 }
 
+oo::define ::GlobalsView {
+    method initDefaults_GlobalsView {} {
+        my variable logUtil globalsValidation
+        set logUtil {}
+        set globalsValidation {}
+    }
+    method initFields_GlobalsView {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        return
+    }
+    
+    constructor {transformInfoInterface} {
+        my initDefaults_GlobalsView
+        next $transformInfoInterface
+        my initFields_GlobalsView
+        my jset globalsValidation [::GlobalsValidation new [[my getWeblisketSession] getStoreName]]
+    }
+    
 
-sub new {
-    my ($class, $transformInfoInterface) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{globalsValidation} = 'org::allbinary::logic::visual::transform::template::customizer::includes::globals::GlobalsValidation'->new($self->getWeblisketSession()->getStoreName());
-    return $self;
-}
+    method addDomNodeInterfaces {} {
+        my addDomNodeInterface [my jget globalsValidation]
+    }
+    
 
-
-sub addDomNodeInterfaces {
-    my ($self) = @_;
-        $self->addDomNodeInterface($self->{globalsValidation});
-}
-
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
+    method toXmlNode {document} {
         try {
-            return $self->{globalsValidation}->toXmlNode($document);
-        } catch ($e) {
-            if ($views::business::context::modules::storefront::customizer::includes::globals::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::modules::storefront::customizer::includes::globals::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{XSLLOGGINGERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, "toXmlNode", $e);
+            return [[my jget globalsValidation] toXmlNode $document]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget XSLLOGGINGERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget FAILURE] [self] "toXmlNode" $e
             }
-            die $e;
+            ::error $e
         }
-}
+    }
+    
 
-
-# throws Exception
-sub view {
-    my ($self) = @_;
+    method view {} {
         try {
-            $self->addDomNodeInterfaces();
-            return $self->SUPER::view();
-        } catch ($e) {
-            if ($views::business::context::modules::storefront::customizer::includes::globals::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::modules::storefront::customizer::includes::globals::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "view()", $e);
+            my addDomNodeInterfaces
+            return [my [jsupermethod [self class] view]]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "view()" $e
             }
-            die $e;
+            ::error $e
         }
+    }
+}
+jregisterclass {views.business.context.modules.storefront.customizer.includes.globals.GlobalsView} ::GlobalsView {::DomNodeInterface}
+
+namespace eval ::GlobalsView {
 }
 
-use java::lang::Object ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::allbinary::logic::visual::transform::template::customizer::includes::globals::GlobalsValidation ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use views::business::context::modules::storefront::HttpStoreComponentView ();
-
-1;
 

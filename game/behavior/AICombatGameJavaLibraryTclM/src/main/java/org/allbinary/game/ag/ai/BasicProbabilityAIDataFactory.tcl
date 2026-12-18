@@ -29,9 +29,7 @@ oo::define ::BasicProbabilityAIDataFactory {
     }
 
     constructor {} {
-        my initDefaults_BasicProbabilityAIDataFactory
         next
-        my initFields_BasicProbabilityAIDataFactory
     }
     
 

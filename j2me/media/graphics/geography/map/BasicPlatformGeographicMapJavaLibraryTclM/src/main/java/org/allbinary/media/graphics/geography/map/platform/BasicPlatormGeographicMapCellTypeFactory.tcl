@@ -24,11 +24,12 @@ oo::class create ::BasicPlatormGeographicMapCellTypeFactory {
 
 oo::define ::BasicPlatormGeographicMapCellTypeFactory {
     method initDefaults_BasicPlatormGeographicMapCellTypeFactory {} {
-        my jset enumerationUtil {}
-        my jset BLOCK_CELL_TYPE {}
-        my jset JUMP_THRU_CELL_TYPE {}
-        my jset LADDER_CELL_TYPE {}
-        my jset maxTileId 0
+        my variable enumerationUtil BLOCK_CELL_TYPE JUMP_THRU_CELL_TYPE LADDER_CELL_TYPE maxTileId
+        set enumerationUtil {}
+        set BLOCK_CELL_TYPE {}
+        set JUMP_THRU_CELL_TYPE {}
+        set LADDER_CELL_TYPE {}
+        set maxTileId 0
     }
     method initFields_BasicPlatormGeographicMapCellTypeFactory {} {
         my jset enumerationUtil [::EnumerationUtil::getInstance]

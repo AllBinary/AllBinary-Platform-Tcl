@@ -11,185 +11,199 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.taghelpers
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ModifyTable}
 
-package admin::taghelpers::BasicOptionItemsRequestHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'admin::taghelpers::ModifyTable';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{basicItemData} = 'org::allbinary::business::user::commerce::inventory::item::BasicItemData'->getInstance();
-    $self->{request} = undef;
-    $self->{id} = undef;
-    $self->{optionOneTitle} = undef;
-    $self->{defaultOptionItem} = undef;
-    $self->{defaultOptionValue} = undef;
-    $self->{optionItem} = undef;
-    $self->{optionValue} = undef;
-    $self->{timeEntered} = undef;
-    $self->{lastModified} = undef;
+if {[info object isa class ::BasicOptionItemsRequestHelper]} {
+    oo::define ::BasicOptionItemsRequestHelper superclass ::ModifyTable
+} else {
+oo::class create ::BasicOptionItemsRequestHelper {
+    superclass ::ModifyTable
+}
 }
 
+oo::define ::BasicOptionItemsRequestHelper {
+    method initDefaults_BasicOptionItemsRequestHelper {} {
+        my variable logUtil basicItemData request id optionOneTitle defaultOptionItem defaultOptionValue optionItem optionValue timeEntered lastModified
+        set logUtil {}
+        set basicItemData {}
+        set request {}
+        set id {}
+        set optionOneTitle {}
+        set defaultOptionItem {}
+        set defaultOptionValue {}
+        set optionItem {}
+        set optionValue {}
+        set timeEntered {}
+        set lastModified {}
+    }
+    method initFields_BasicOptionItemsRequestHelper {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset basicItemData [::BasicItemData::getInstance]
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {hashMap pageContext} {
+        my initDefaults_BasicOptionItemsRequestHelper
+        next
+        my initFields_BasicOptionItemsRequestHelper
+        my jset request [$pageContext getRequest]
+        my getFormData
+    }
+    
 
-sub new {
-    my ($class, $hashMap, $pageContext) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{request} = $pageContext->getRequest();
-        $self->getFormData();
-    return $self;
-}
+    method getFormData {} {
+        my variable request optionItem optionValue
+        my jset optionItem [::BasicArrayListD new]
+        my jset optionValue [::BasicArrayListD new]
+        my jset id [$request getParameter [[my jget basicItemData] jget ID]]
+        my jset optionOneTitle [$request getParameter [::BasicOptionItemData::staticGet_OPTION_ONE_TITLE]]
+        my jset defaultOptionItem [$request getParameter [::BasicOptionItemData::staticGet_DEFAULT_OPTION_ITEM]]
+        my jset defaultOptionValue [$request getParameter [::BasicOptionItemData::staticGet_DEFAULT_OPTION_VALUE]]
+        $optionItem add [$request getParameter [::BasicOptionItemData::staticGet_OPTION_ONE_ONE_ITEM]]
+        $optionValue add [$request getParameter [::BasicOptionItemData::staticGet_OPTION_ONE_ONE_VALUE]]
+        $optionItem add [$request getParameter [::BasicOptionItemData::staticGet_OPTION_ONE_TWO_ITEM]]
+        $optionValue add [$request getParameter [::BasicOptionItemData::staticGet_OPTION_ONE_TWO_VALUE]]
+        $optionItem add [$request getParameter [::BasicOptionItemData::staticGet_OPTION_ONE_THREE_ITEM]]
+        $optionValue add [$request getParameter [::BasicOptionItemData::staticGet_OPTION_ONE_THREE_VALUE]]
+        $optionItem add [$request getParameter [::BasicOptionItemData::staticGet_OPTION_ONE_FOUR_ITEM]]
+        $optionValue add [$request getParameter [::BasicOptionItemData::staticGet_OPTION_ONE_FOUR_VALUE]]
+        $optionItem add [$request getParameter [::BasicOptionItemData::staticGet_OPTION_ONE_FIVE_ITEM]]
+        $optionValue add [$request getParameter [::BasicOptionItemData::staticGet_OPTION_ONE_FIVE_VALUE]]
+        $optionItem add [$request getParameter [::BasicOptionItemData::staticGet_OPTION_ONE_SIX_ITEM]]
+        $optionValue add [$request getParameter [::BasicOptionItemData::staticGet_OPTION_ONE_SIX_VALUE]]
+        $optionItem add [$request getParameter [::BasicOptionItemData::staticGet_OPTION_ONE_SEVEN_ITEM]]
+        $optionValue add [$request getParameter [::BasicOptionItemData::staticGet_OPTION_ONE_SEVEN_VALUE]]
+        $optionItem add [$request getParameter [::BasicOptionItemData::staticGet_OPTION_ONE_EIGHT_ITEM]]
+        $optionValue add [$request getParameter [::BasicOptionItemData::staticGet_OPTION_ONE_EIGHT_VALUE]]
+        $optionItem add [$request getParameter [::BasicOptionItemData::staticGet_OPTION_ONE_NINE_ITEM]]
+        $optionValue add [$request getParameter [::BasicOptionItemData::staticGet_OPTION_ONE_NINE_VALUE]]
+        my jset timeEntered [$request getParameter [[::EntryData::getInstance] jget TIMECREATED]]
+        my jset lastModified [$request getParameter [[::EntryData::getInstance] jget LASTMODIFIED]]
+    }
+    
 
-
-sub getFormData {
-    my ($self) = @_;
-        $self->{optionItem} = 'org::allbinary::util::BasicArrayListD'->new();
-        $self->{optionValue} = 'org::allbinary::util::BasicArrayListD'->new();
-        $self->{id} = $self->{request}->getParameter($self->{basicItemData}->{ID});
-        $self->{optionOneTitle} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_TITLE);
-        $self->{defaultOptionItem} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::DEFAULT_OPTION_ITEM);
-        $self->{defaultOptionValue} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::DEFAULT_OPTION_VALUE);
-        $self->{optionItem}->add($self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_ONE_ITEM));
-        $self->{optionValue}->add($self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_ONE_VALUE));
-        $self->{optionItem}->add($self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_TWO_ITEM));
-        $self->{optionValue}->add($self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_TWO_VALUE));
-        $self->{optionItem}->add($self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_THREE_ITEM));
-        $self->{optionValue}->add($self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_THREE_VALUE));
-        $self->{optionItem}->add($self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_FOUR_ITEM));
-        $self->{optionValue}->add($self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_FOUR_VALUE));
-        $self->{optionItem}->add($self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_FIVE_ITEM));
-        $self->{optionValue}->add($self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_FIVE_VALUE));
-        $self->{optionItem}->add($self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_SIX_ITEM));
-        $self->{optionValue}->add($self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_SIX_VALUE));
-        $self->{optionItem}->add($self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_SEVEN_ITEM));
-        $self->{optionValue}->add($self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_SEVEN_VALUE));
-        $self->{optionItem}->add($self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_EIGHT_ITEM));
-        $self->{optionValue}->add($self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_EIGHT_VALUE));
-        $self->{optionItem}->add($self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_NINE_ITEM));
-        $self->{optionValue}->add($self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_NINE_VALUE));
-        $self->{timeEntered} = $self->{request}->getParameter('org::allbinary::business::entry::EntryData'->getInstance()->{TIMECREATED});
-        $self->{lastModified} = $self->{request}->getParameter('org::allbinary::business::entry::EntryData'->getInstance()->{LASTMODIFIED});
-}
-
-
-sub getHashMap {
-    my ($self) = @_;
-        my $values = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $values->put($self->{basicItemData}->{ID}, $self->{id});
-        $values->put($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_ONE_ITEM, $self->{optionItem}->get(0));
-        $values->put($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_ONE_VALUE, $self->{optionValue}->get(0));
-        $values->put($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_TWO_ITEM, $self->{optionItem}->get(1));
-        $values->put($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_TWO_VALUE, $self->{optionValue}->get(1));
-        $values->put($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_THREE_ITEM, $self->{optionItem}->get(2));
-        $values->put($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_THREE_VALUE, $self->{optionValue}->get(2));
-        $values->put($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_FOUR_ITEM, $self->{optionItem}->get(3));
-        $values->put($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_FOUR_VALUE, $self->{optionValue}->get(3));
-        $values->put($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_FIVE_ITEM, $self->{optionItem}->get(4));
-        $values->put($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_FIVE_VALUE, $self->{optionValue}->get(4));
-        $values->put($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_SIX_ITEM, $self->{optionItem}->get(5));
-        $values->put($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_SIX_VALUE, $self->{optionValue}->get(5));
-        $values->put($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_SEVEN_ITEM, $self->{optionItem}->get(6));
-        $values->put($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_SEVEN_VALUE, $self->{optionValue}->get(6));
-        $values->put($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_EIGHT_ITEM, $self->{optionItem}->get(7));
-        $values->put($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_EIGHT_VALUE, $self->{optionValue}->get(7));
-        $values->put($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_NINE_ITEM, $self->{optionItem}->get(8));
-        $values->put($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_NINE_VALUE, $self->{optionValue}->get(8));
-        my $calendar = 'java::util::Calendar'->getInstance();
-        my $time = ("" . $calendar->getTimeInMillis()->toString());
-        $values->put('org::allbinary::business::entry::EntryData'->getInstance()->{LASTMODIFIED}, $time);
-        return $values;
-}
-
-
-sub insert {
-    my ($self) = @_;
+    method getHashMap {} {
+        my variable optionItem optionValue
+        set values [[::StdUtil::getInstance] createHashMap]
+        $values put [[my jget basicItemData] jget ID] [my jget id]
+        $values put [::BasicOptionItemData::staticGet_OPTION_ONE_ONE_ITEM] [$optionItem get 0]
+        $values put [::BasicOptionItemData::staticGet_OPTION_ONE_ONE_VALUE] [$optionValue get 0]
+        $values put [::BasicOptionItemData::staticGet_OPTION_ONE_TWO_ITEM] [$optionItem get 1]
+        $values put [::BasicOptionItemData::staticGet_OPTION_ONE_TWO_VALUE] [$optionValue get 1]
+        $values put [::BasicOptionItemData::staticGet_OPTION_ONE_THREE_ITEM] [$optionItem get 2]
+        $values put [::BasicOptionItemData::staticGet_OPTION_ONE_THREE_VALUE] [$optionValue get 2]
+        $values put [::BasicOptionItemData::staticGet_OPTION_ONE_FOUR_ITEM] [$optionItem get 3]
+        $values put [::BasicOptionItemData::staticGet_OPTION_ONE_FOUR_VALUE] [$optionValue get 3]
+        $values put [::BasicOptionItemData::staticGet_OPTION_ONE_FIVE_ITEM] [$optionItem get 4]
+        $values put [::BasicOptionItemData::staticGet_OPTION_ONE_FIVE_VALUE] [$optionValue get 4]
+        $values put [::BasicOptionItemData::staticGet_OPTION_ONE_SIX_ITEM] [$optionItem get 5]
+        $values put [::BasicOptionItemData::staticGet_OPTION_ONE_SIX_VALUE] [$optionValue get 5]
+        $values put [::BasicOptionItemData::staticGet_OPTION_ONE_SEVEN_ITEM] [$optionItem get 6]
+        $values put [::BasicOptionItemData::staticGet_OPTION_ONE_SEVEN_VALUE] [$optionValue get 6]
+        $values put [::BasicOptionItemData::staticGet_OPTION_ONE_EIGHT_ITEM] [$optionItem get 7]
+        $values put [::BasicOptionItemData::staticGet_OPTION_ONE_EIGHT_VALUE] [$optionValue get 7]
+        $values put [::BasicOptionItemData::staticGet_OPTION_ONE_NINE_ITEM] [$optionItem get 8]
+        $values put [::BasicOptionItemData::staticGet_OPTION_ONE_NINE_VALUE] [$optionValue get 8]
+        set calendar [::Calendar::getInstance]
+        set time [jstringfrom [jstr [$calendar getTimeInMillis]]]
+        $values put [[::EntryData::getInstance] jget LASTMODIFIED] $time
+        return $values
+    }
+    
+    method insert {args} {
+        if {[llength $args] == 0} {
+        my variable logUtil id optionValue
         try {
-            my $calendar = 'java::util::Calendar'->getInstance();
-            my $time = ("" . $calendar->getTimeInMillis()->toString());
-            my $values = 'org::allbinary::util::BasicArrayListD'->new();
-            $values->add($self->{id});
-            my $size = $self->{optionValue}->size();
-            for (my $index = 0; $index < $size; $index++) {
-                $values->add($self->{optionValue}->get($index));
-                $values->add($self->{optionItem}->get($index));
+            set calendar [::Calendar::getInstance]
+            set time [jstringfrom [jstr [$calendar getTimeInMillis]]]
+            set values [::BasicArrayListD new]
+            $values add $id
+            set size [$optionValue size]
+            for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                $values add [$optionValue get $index]
+                $values add [[my jget optionItem] get $index]
             }
-            $values->add($time);
-            $values->add($time);
-            'org::allbinary::data::tables::user::commerce::inventory::item::options::BasicOptionItemsEntityFactory'->getInstance()->getBasicOptionItemsEntityInstance()->insert($values);
-            my $success = "Successfully inserted " . $self->{id} . " into items table";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "insert()");
+            $values add $time
+            $values add $time
+            [[::BasicOptionItemsEntityFactory::getInstance] getBasicOptionItemsEntityInstance] insert $values
+            set success [string cat [string cat "Successfully inserted " $id] " into items table"]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "insert()"
             }
-            return $success;
-        } catch ($e) {
-            my $error = "Failed to insert " . $self->{id} . " into items table";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "inserts()", $e);
+            return $success
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error [string cat [string cat "Failed to insert " $id] " into items table"]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "inserts()" $e
             }
-            return $error;
+            return $error
         }
-}
-
-
-sub delete {
-    my ($self) = @_;
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    method delete {args} {
+        if {[llength $args] == 0} {
+        my variable logUtil
         try {
-            'org::allbinary::data::tables::user::commerce::inventory::item::options::BasicOptionItemsEntityFactory'->getInstance()->getBasicOptionItemsEntityInstance()->delete($self->{id});
-            my $success = "Successfully deleted";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "delete()");
+            [[::BasicOptionItemsEntityFactory::getInstance] getBasicOptionItemsEntityInstance] delete [my jget id]
+            set success "Successfully deleted"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "delete()"
             }
-            return $success;
-        } catch ($e) {
-            my $error = "Failed to delete";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "delete()", $e);
+            return $success
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to delete"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "delete()" $e
             }
-            return $error;
+            return $error
         }
-}
-
-
-sub update {
-    my ($self) = @_;
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    method update {args} {
+        if {[llength $args] == 0} {
+        my variable logUtil id
         try {
-            my $success = "Update Pricing Successful";
-            my $values = $self->getHashMap();
-            'org::allbinary::data::tables::user::commerce::inventory::item::options::BasicOptionItemsEntityFactory'->getInstance()->getBasicOptionItemsEntityInstance()->update($values);
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($self->{id})->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE})->append($success)->toString(), $self, "update()");
+            set success "Update Pricing Successful"
+            set values [my getHashMap]
+            [[::BasicOptionItemsEntityFactory::getInstance] getBasicOptionItemsEntityInstance] update $values
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF [jstr [[[[::StringMaker new] append $id] append [[::CommonSeps::getInstance] jget SPACE]] append $success]] [self] "update()"
             }
-            return $success;
-        } catch ($e) {
-            my $error = "Failed to update: " . $self->{id};
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "update()", $e);
+            return $success
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error [string cat "Failed to update: " $id]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "update()" $e
             }
-            return $error;
+            return $error
         }
+            return
+        }
+        return [next {*}$args]
+    }
+}
+jregisterclass {admin.taghelpers.BasicOptionItemsRequestHelper} ::BasicOptionItemsRequestHelper
+
+namespace eval ::BasicOptionItemsRequestHelper {
 }
 
-use java::lang::Object ();
-use java::util::Calendar ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-# use javax::servlet::http::HttpServletRequest ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::business::entry::EntryData ();
-use org::allbinary::business::user::commerce::inventory::item::BasicItemData ();
-use org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData ();
-use org::allbinary::data::tables::user::commerce::inventory::item::options::BasicOptionItemsEntityFactory ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonSeps ();
-use admin::taghelpers::ModifyTable ();
-
-1;
 

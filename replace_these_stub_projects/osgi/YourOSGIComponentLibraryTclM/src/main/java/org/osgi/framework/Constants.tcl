@@ -1,16 +1,41 @@
 # Generated Code Do Not Modify
+# package org.osgi.framework
 
-# Java interface
-package org::osgi::framework::Constants;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
+if {[info object isa class ::Constants]} {
+    oo::define ::Constants superclass ::JObject
+} else {
+oo::class create ::Constants {
+    superclass ::JObject
+}
+}
 
-tie our $BUNDLE_SYMBOLICNAME, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING} };
+oo::define ::Constants {
+    method initDefaults_Constants {} {
+    }
+    method initFields_Constants {} {
+        return
+    }
+}
+jregisterclass {org.osgi.framework.Constants} ::Constants
 
-use java::lang::LazyStatic ();
-use org::allbinary::logic::string::StringUtil ();
+namespace eval ::Constants {
+    variable BUNDLE_SYMBOLICNAMEValue {}
+    variable BUNDLE_SYMBOLICNAMESet 0
+    proc staticGet_BUNDLE_SYMBOLICNAME {} {
+        variable BUNDLE_SYMBOLICNAMEValue
+        variable BUNDLE_SYMBOLICNAMESet
+        if {!$BUNDLE_SYMBOLICNAMESet} {
+            set BUNDLE_SYMBOLICNAMESet 1
+            set BUNDLE_SYMBOLICNAMEValue [[::StringUtil::getInstance] jget EMPTY_STRING]
+        }
+        return $BUNDLE_SYMBOLICNAMEValue
+    }
+    proc staticSet_BUNDLE_SYMBOLICNAME {value} {
+        variable BUNDLE_SYMBOLICNAMEValue
+        variable BUNDLE_SYMBOLICNAMESet
+        set BUNDLE_SYMBOLICNAMESet 1
+        set BUNDLE_SYMBOLICNAMEValue $value
+    }
+}
 
-1;
 

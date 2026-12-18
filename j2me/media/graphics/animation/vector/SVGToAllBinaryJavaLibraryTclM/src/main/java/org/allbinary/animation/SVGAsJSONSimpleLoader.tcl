@@ -23,25 +23,26 @@ oo::class create ::SVGAsJSONSimpleLoader {
 
 oo::define ::SVGAsJSONSimpleLoader {
     method initDefaults_SVGAsJSONSimpleLoader {} {
-        my jset graphicsStrings {}
-        my jset shapeTypeFactory {}
-        my jset KEY_SVG {}
-        my jset KEY_X1 {}
-        my jset KEY_Y1 {}
-        my jset KEY_X2 {}
-        my jset KEY_Y2 {}
-        my jset KEY_CX {}
-        my jset KEY_CY {}
-        my jset KEY_R {}
-        my jset KEY_X {}
-        my jset KEY_Y {}
-        my jset ERROR_PARSE_SVG_JSON {}
-        my jset ERROR_MISSING_KEY_PREFIX {}
-        my jset ERROR_INVALID_NUMBER_PREFIX {}
-        my jset ERROR_EXPECTED_OBJECT_PREFIX {}
-        my jset EMPTY_POINTS {}
-        my jset SHAPE_SEPARATOR {}
-        my jset CIRCLE_SEGMENTS 0
+        my variable graphicsStrings shapeTypeFactory KEY_SVG KEY_X1 KEY_Y1 KEY_X2 KEY_Y2 KEY_CX KEY_CY KEY_R KEY_X KEY_Y ERROR_PARSE_SVG_JSON ERROR_MISSING_KEY_PREFIX ERROR_INVALID_NUMBER_PREFIX ERROR_EXPECTED_OBJECT_PREFIX EMPTY_POINTS SHAPE_SEPARATOR CIRCLE_SEGMENTS
+        set graphicsStrings {}
+        set shapeTypeFactory {}
+        set KEY_SVG {}
+        set KEY_X1 {}
+        set KEY_Y1 {}
+        set KEY_X2 {}
+        set KEY_Y2 {}
+        set KEY_CX {}
+        set KEY_CY {}
+        set KEY_R {}
+        set KEY_X {}
+        set KEY_Y {}
+        set ERROR_PARSE_SVG_JSON {}
+        set ERROR_MISSING_KEY_PREFIX {}
+        set ERROR_INVALID_NUMBER_PREFIX {}
+        set ERROR_EXPECTED_OBJECT_PREFIX {}
+        set EMPTY_POINTS {}
+        set SHAPE_SEPARATOR {}
+        set CIRCLE_SEGMENTS 0
     }
     method initFields_SVGAsJSONSimpleLoader {} {
         my jset graphicsStrings [::GraphicsStrings::getInstance]
@@ -75,25 +76,26 @@ oo::define ::SVGAsJSONSimpleLoader {
     
 
     method load {svgAsJson} {
+        my variable shapeTypeFactory KEY_SVG
         if {[expr {$svgAsJson eq {}}]} {
             return [my jget EMPTY_POINTS]
         }
         try {
             set root [::JSONObject new $svgAsJson]
-            set svgValue [$root opt [my jget KEY_SVG]]
-            set svg [expr {[expr {$svgValue eq {}}] ? $root : [my asObject $svgValue [my jget KEY_SVG]]}]
+            set svgValue [$root opt $KEY_SVG]
+            set svg [expr {[expr {$svgValue eq {}}] ? $root : [my asObject $svgValue $KEY_SVG]}]
             set pointVector [::BasicArrayListD new]
             set objectArray [$svg keysAsArray]
             set size [$objectArray length]
             for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
                 set key [$objectArray get $index]
                 set value [$svg opt $key]
-                if {[jequals [[my jget shapeTypeFactory] jget KEY_LINE] $key]} {
-                    my addShapes $pointVector $value [[my jget shapeTypeFactory] jget LINE]
-                } elseif {[jequals [my jget shapeTypeFactory] $key]} {
-                    my addShapes $pointVector $value [[my jget shapeTypeFactory] jget CIRCLE]
-                } elseif {[expr {[jequals [[my jget shapeTypeFactory] jget KEY_RECT] $key] || [jequals [[my jget shapeTypeFactory] jget KEY_RECTANGLE] $key]}]} {
-                    my addShapes $pointVector $value [[my jget shapeTypeFactory] jget RECTANGLE]
+                if {[jequals [$shapeTypeFactory jget KEY_LINE] $key]} {
+                    my addShapes $pointVector $value [$shapeTypeFactory jget LINE]
+                } elseif {[jequals $shapeTypeFactory $key]} {
+                    my addShapes $pointVector $value [$shapeTypeFactory jget CIRCLE]
+                } elseif {[expr {[jequals [$shapeTypeFactory jget KEY_RECT] $key] || [jequals [$shapeTypeFactory jget KEY_RECTANGLE] $key]}]} {
+                    my addShapes $pointVector $value [$shapeTypeFactory jget RECTANGLE]
                 }
             }
             return [my toPoints $pointVector]
@@ -118,10 +120,11 @@ oo::define ::SVGAsJSONSimpleLoader {
     
 
     method addShape {pointVector value shapeType} {
+        my variable shapeTypeFactory
         set shape [my asObject $value [$shapeType getName]]
-        if {[expr {$shapeType eq [[my jget shapeTypeFactory] jget LINE]}]} {
+        if {[expr {$shapeType eq [$shapeTypeFactory jget LINE]}]} {
             my addLine $pointVector $shape
-        } elseif {[expr {$shapeType eq [[my jget shapeTypeFactory] jget CIRCLE]}]} {
+        } elseif {[expr {$shapeType eq [$shapeTypeFactory jget CIRCLE]}]} {
             my addCircle $pointVector $shape
         } else {
             my addRectangle $pointVector $shape
@@ -137,11 +140,12 @@ oo::define ::SVGAsJSONSimpleLoader {
     
 
     method addCircle {pointVector circle} {
+        my variable CIRCLE_SEGMENTS
         set cx [my readInt $circle [my jget KEY_CX]]
         set cy [my readInt $circle [my jget KEY_CY]]
         set radius [my readInt $circle [my jget KEY_R]]
-        for {set index 0} {[expr {$index <= [my jget CIRCLE_SEGMENTS]}]} {jpostincr index 1} {
-            set angle [expr {[expr {[expr {[::Math::staticGet_PI] * 2.0}] * [expr {double($index)}]}] / [expr {double([my jget CIRCLE_SEGMENTS])}]}]
+        for {set index 0} {[expr {$index <= $CIRCLE_SEGMENTS}]} {jpostincr index 1} {
+            set angle [expr {[expr {[expr {[::Math::staticGet_PI] * 2.0}] * [expr {double($index)}]}] / [expr {double($CIRCLE_SEGMENTS)}]}]
             set x [jint [expr {round([expr {[expr {double($cx)}] + [expr {[expr {cos($angle)}] * [expr {double($radius)}]}]}])}]]
             set y [jint [expr {round([expr {[expr {double($cy)}] + [expr {[expr {sin($angle)}] * [expr {double($radius)}]}]}])}]]
             my addPoint $pointVector $x $y
@@ -151,10 +155,11 @@ oo::define ::SVGAsJSONSimpleLoader {
     
 
     method addRectangle {pointVector rectangle} {
+        my variable graphicsStrings
         set x [my readInt $rectangle [my jget KEY_X] 0]
         set y [my readInt $rectangle [my jget KEY_Y] 0]
-        set width [my readInt $rectangle [[my jget graphicsStrings] jget WIDTH]]
-        set height [my readInt $rectangle [[my jget graphicsStrings] jget HEIGHT]]
+        set width [my readInt $rectangle [$graphicsStrings jget WIDTH]]
+        set height [my readInt $rectangle [$graphicsStrings jget HEIGHT]]
         my addPoint $pointVector $x $y
         my addPoint $pointVector [jint [expr {$x + $width}]] $y
         my addPoint $pointVector [jint [expr {$x + $width}]] [jint [expr {$y + $height}]]
@@ -170,7 +175,8 @@ oo::define ::SVGAsJSONSimpleLoader {
     
 
     method addSeparator {pointVector} {
-        $pointVector add [jarrayfrom [list [[my jget SHAPE_SEPARATOR] get 0] [[my jget SHAPE_SEPARATOR] get 1]] {INT}]
+        my variable SHAPE_SEPARATOR
+        $pointVector add [jarrayfrom [list [$SHAPE_SEPARATOR get 0] [$SHAPE_SEPARATOR get 1]] {INT}]
     }
     
     method readInt {args} {
@@ -225,7 +231,7 @@ oo::define ::SVGAsJSONSimpleLoader {
         if {[expr {[$pointVector size] == 0}]} {
             return [my jget EMPTY_POINTS]
         }
-        set points [jarrayof [$pointVector size] {jarray 2 0}]
+        set points [jmatrix 0 {INT} [$pointVector size] 2]
         for {set index 0} {[expr {$index < [$pointVector size]}]} {jpostincr index 1} {
             set point [$pointVector get $index]
             $points set $index $point
@@ -265,7 +271,7 @@ namespace eval ::SVGAsJSONSimpleLoader {
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
             set size2 [[$points get $index] length]
             for {set index2 0} {[expr {$index2 < $size2}]} {jpostincr index2 1} {
-                $stringBuilder appendint [jint [[$points get $index] get $index2]]
+                $stringBuilder appendint [jint [{*}[$points rowCommand $index] get $index2]]
                 $stringBuilder append [[::CommonSeps::getInstance] jget COMMA]
             }
         }

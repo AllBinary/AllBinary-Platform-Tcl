@@ -29,9 +29,7 @@ oo::define ::ImageCompleteUtil {
     }
 
     constructor {} {
-        my initDefaults_ImageCompleteUtil
         next
-        my initFields_ImageCompleteUtil
     }
     
     

@@ -11,95 +11,114 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package bundle.input.automation
 
-package bundle::input::automation::InputAutomationBundleActivator;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::osgi::framework::BundleActivator','bundle::input::automation::InputAutomationBundleActivatorListenerInterface';
-
-our $moduleManagementThread = undef;
-our $bundleContext = undef;
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+if {[info object isa class ::InputAutomationBundleActivator]} {
+    oo::define ::InputAutomationBundleActivator superclass ::JObject
+} else {
+oo::class create ::InputAutomationBundleActivator {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
+oo::define ::InputAutomationBundleActivator {
+    method initDefaults_InputAutomationBundleActivator {} {
+        my variable logUtil commonStrings
+        set logUtil {}
+        set commonStrings {}
+    }
+    method initFields_InputAutomationBundleActivator {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        return
+    }
 
+    constructor {} {
+        my initDefaults_InputAutomationBundleActivator
+        next
+        my initFields_InputAutomationBundleActivator
+    }
+    
+    
 
-sub getBundleContext {
-    my ($class) = @_;
-        return $bundle::input::automation::InputAutomationBundleActivator::bundleContext;
-}
-
-
-# throws Exception
-sub start {
-    my ($self, $bundleContext) = @_;
+    method start {bundleContext} {
+        my variable logUtil commonStrings
         try {
-            $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{START});
-            $bundleContext = $bundleContext;
-            $bundle::input::automation::InputAutomationBundleActivator::moduleManagementThread = 'java::lang::Thread'->new('org::allbinary::input::automation::module::osgi::InputAutomationNewBundleRunnable'->new($self));
-            $bundle::input::automation::InputAutomationBundleActivator::moduleManagementThread->start();
-            'org::allbinary::input::automation::InputAutomationJFrame'->create($self);
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{START}, $e);
-            die $e;
+            $logUtil putF [$commonStrings jget START] [self] [$commonStrings jget START]
+            my jset bundleContext $bundleContext
+            ::InputAutomationBundleActivator::staticSet_moduleManagementThread [::Thread new [::InputAutomationNewBundleRunnable new [self]]]
+            [::InputAutomationBundleActivator::staticGet_moduleManagementThread] start
+            ::InputAutomationJFrame::create [self]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget START] $e
+            ::error $e
         }
-}
+    }
+    
 
+    method registerAsService {} {
+        ::OSGIActivatorUtil::registerAsService [my getBundleContext] [::InputAutomationServiceFactory::getInstance] [{::InputAutomationConfigurationModuleChangeListener} getName]
+        ::OSGIActivatorUtil::registerAsService [my getBundleContext] [::InputAutomationServiceFactory::getInstance] [{::InputAutomationRobotChangeListener} getName]
+    }
+    
 
-# throws Exception
-sub registerAsService {
-    my ($self) = @_;
-        'org::allbinary::osgi::OSGIActivatorUtil'->registerAsService($self->getBundleContext(), 'org::allbinary::input::automation::osgi::InputAutomationServiceFactory'->getInstance(), 'bundle::input::automation::module::configuration::InputAutomationConfigurationModuleChangeListener'->getName());
-        'org::allbinary::osgi::OSGIActivatorUtil'->registerAsService($self->getBundleContext(), 'org::allbinary::input::automation::osgi::InputAutomationServiceFactory'->getInstance(), 'bundle::input::automation::robot::InputAutomationRobotChangeListener'->getName());
-}
+    method useServices {} {
+        [::InputAutomationRobotServiceConsumer new [my getBundleContext]] process
+        [::InputAutomationModuleServiceConsumer new [my getBundleContext]] process
+    }
+    
 
-
-# throws Exception
-sub useServices {
-    my ($self) = @_;
-        'org::allbinary::input::automation::robot::osgi::InputAutomationRobotServiceConsumer'->new($self->getBundleContext())->process();
-        'org::allbinary::input::automation::module::osgi::InputAutomationModuleServiceConsumer'->new($self->getBundleContext())->process();
-}
-
-
-# throws Exception
-sub stop {
-    my ($self, $context) = @_;
-        $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "stop");
-        if (defined('org::allbinary::input::automation::InputAutomationJFrame'->getInstance())) {
-            'org::allbinary::input::automation::InputAutomationJFrame'->destroy();
+    method stop {context} {
+        my variable logUtil
+        $logUtil putF [[my jget commonStrings] jget START] [self] "stop"
+        if {[expr {[::InputAutomationJFrame::getInstance] ne {}}]} {
+            ::InputAutomationJFrame::destroy
         } else {
-            $self->{logUtil}->putF("Nothing to stop", $self, "stop");
+            $logUtil putF "Nothing to stop" [self] "stop"
         }
+    }
+}
+jregisterclass {bundle.input.automation.InputAutomationBundleActivator} ::InputAutomationBundleActivator {::BundleActivator ::InputAutomationBundleActivatorListenerInterface}
+
+namespace eval ::InputAutomationBundleActivator {
+    variable moduleManagementThreadValue {}
+    variable moduleManagementThreadSet 0
+    proc staticGet_moduleManagementThread {} {
+        variable moduleManagementThreadValue
+        variable moduleManagementThreadSet
+        if {!$moduleManagementThreadSet} {
+            set moduleManagementThreadSet 1
+            set moduleManagementThreadValue {}
+        }
+        return $moduleManagementThreadValue
+    }
+    proc staticSet_moduleManagementThread {value} {
+        variable moduleManagementThreadValue
+        variable moduleManagementThreadSet
+        set moduleManagementThreadSet 1
+        set moduleManagementThreadValue $value
+    }
+    variable bundleContextValue {}
+    variable bundleContextSet 0
+    proc staticGet_bundleContext {} {
+        variable bundleContextValue
+        variable bundleContextSet
+        if {!$bundleContextSet} {
+            set bundleContextSet 1
+            set bundleContextValue {}
+        }
+        return $bundleContextValue
+    }
+    proc staticSet_bundleContext {value} {
+        variable bundleContextValue
+        variable bundleContextSet
+        set bundleContextSet 1
+        set bundleContextValue $value
+    }
+    proc getBundleContext {} {
+        return [::InputAutomationBundleActivator::staticGet_bundleContext]
+    }
 }
 
-use java::lang::Object ();
-use org::osgi::framework::BundleActivator ();
-use org::osgi::framework::BundleContext ();
-use bundle::input::automation::module::configuration::InputAutomationConfigurationModuleChangeListener ();
-use bundle::input::automation::robot::InputAutomationRobotChangeListener ();
-use org::allbinary::input::automation::InputAutomationJFrame ();
-use org::allbinary::input::automation::module::osgi::InputAutomationModuleServiceConsumer ();
-use org::allbinary::input::automation::module::osgi::InputAutomationNewBundleRunnable ();
-use org::allbinary::input::automation::osgi::InputAutomationServiceFactory ();
-use org::allbinary::input::automation::robot::osgi::InputAutomationRobotServiceConsumer ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::osgi::OSGIActivatorUtil ();
-use org::allbinary::string::CommonStrings ();
-use bundle::input::automation::InputAutomationBundleActivatorListenerInterface ();
-use java::lang::Thread ();
-
-1;
 

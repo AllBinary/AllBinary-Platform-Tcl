@@ -29,9 +29,7 @@ oo::define ::PostGameCommandFactory {
     }
 
     constructor {} {
-        my initDefaults_PostGameCommandFactory
         next
-        my initFields_PostGameCommandFactory
     }
     
     

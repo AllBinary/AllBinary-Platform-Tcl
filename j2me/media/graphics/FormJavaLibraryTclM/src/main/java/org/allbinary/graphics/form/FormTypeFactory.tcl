@@ -23,11 +23,12 @@ oo::class create ::FormTypeFactory {
 
 oo::define ::FormTypeFactory {
     method initDefaults_FormTypeFactory {} {
-        my jset UNK {}
-        my jset NULL_FORM_TYPE {}
-        my jset TEMP_HORIZONTAL_FORM {}
-        my jset HORIZONTAL_FORM {}
-        my jset VERTICAL_CENTER_FORM {}
+        my variable UNK NULL_FORM_TYPE TEMP_HORIZONTAL_FORM HORIZONTAL_FORM VERTICAL_CENTER_FORM
+        set UNK {}
+        set NULL_FORM_TYPE {}
+        set TEMP_HORIZONTAL_FORM {}
+        set HORIZONTAL_FORM {}
+        set VERTICAL_CENTER_FORM {}
     }
     method initFields_FormTypeFactory {} {
         my jset UNK "Unknown FormType"

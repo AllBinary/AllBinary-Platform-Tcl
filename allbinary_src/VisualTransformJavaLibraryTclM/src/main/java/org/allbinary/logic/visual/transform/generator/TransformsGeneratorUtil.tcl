@@ -11,96 +11,108 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.generator
 
-package org::allbinary::logic::visual::transform::generator::TransformsGeneratorUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::visual::transform::generator::TransformsGeneratorUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::TransformsGeneratorUtil]} {
+    oo::define ::TransformsGeneratorUtil superclass ::JObject
+} else {
+oo::class create ::TransformsGeneratorUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::TransformsGeneratorUtil {
+    method initDefaults_TransformsGeneratorUtil {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_TransformsGeneratorUtil {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_TransformsGeneratorUtil
+        next
+        my initFields_TransformsGeneratorUtil
+    }
+    
+    method generateComponentsFromObjectConfig {args} {
+        if {[llength $args] == 3} {
+            lassign $args abeClientInformation transformInfoInterface group
+        my variable logUtil
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            $logUtil putF [string cat "Started Group: " $group] [self] "generateComponentsFromObjectConfig(2)"
+        }
+        set transformInfoObjectConfigInterface [$transformInfoInterface getObjectConfigInterface]
+        set result [my generateComponentsFromObjectConfig $abeClientInformation $transformInfoObjectConfigInterface $transformInfoInterface $group]
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            $logUtil putF [string cat "End Group: " $group] [self] "generateComponentsFromObjectConfig(2)"
+        }
+        return $result
+            return
+        }
+        if {[llength $args] == 4} {
+            lassign $args abeClientInformation transformInfoObjectConfigInterface transformInfoInterface group
+        my variable logUtil
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            $logUtil putF [string cat "Started Group: " $group] [self] "generateComponentsFromObjectConfig()"
+        }
+        set transformInfoObjectConfigComponentVector [$transformInfoObjectConfigInterface getTransformsGroup $group]
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            set stringBuffer [::StringMaker new]
+            $stringBuffer append "Processing "
+            $stringBuffer appendint [$transformInfoObjectConfigComponentVector size]
+            $stringBuffer append " Components Group: "
+            $stringBuffer append $group
+            $logUtil putF [jstr $stringBuffer] [self] "generateComponentsFromObjectConfig()"
+        }
+        if {[expr {[$transformInfoObjectConfigComponentVector size] < 1}]} {
+            ::error [jexception Exception "No Pages Generated For Template."]
+        }
+        set size [$transformInfoObjectConfigComponentVector size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set transformInfoObjectConfigComponent [$transformInfoObjectConfigComponentVector get $index]
+            [::TransformGeneratorUtil::getInstance] generate $abeClientInformation $transformInfoObjectConfigComponent $transformInfoInterface
+        }
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            $logUtil putF [string cat "Done Group: " $group] [self] "generateComponentsFromObjectConfig()"
+        }
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append "<!-- Generated all template views successfully for View: "
+        $stringBuffer append [$transformInfoInterface getName]
+        $stringBuffer append "-->"
+        return [jstr $stringBuffer]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+}
+jregisterclass {org.allbinary.logic.visual.transform.generator.TransformsGeneratorUtil} ::TransformsGeneratorUtil
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::visual::transform::generator::TransformsGeneratorUtil::instance;
+namespace eval ::TransformsGeneratorUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::TransformsGeneratorUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::TransformsGeneratorUtil::staticGet_instance]
+    }
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-# throws Exception
-sub generateComponentsFromObjectConfig {
-    my ($self, $abeClientInformation, $transformInfoInterface, $group) = @_;
-        if ($org::allbinary::logic::visual::transform::generator::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::generator::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("Started Group: " . $group, $self, "generateComponentsFromObjectConfig(2)");
-        }
-        my $transformInfoObjectConfigInterface = $transformInfoInterface->getObjectConfigInterface();
-        my $result = $self->generateComponentsFromObjectConfig($abeClientInformation, $transformInfoObjectConfigInterface, $transformInfoInterface, $group);
-        if ($org::allbinary::logic::visual::transform::generator::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::generator::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("End Group: " . $group, $self, "generateComponentsFromObjectConfig(2)");
-        }
-        return $result;
-}
-
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub generateComponentsFromObjectConfig {
-    my ($self, $abeClientInformation, $transformInfoObjectConfigInterface, $transformInfoInterface, $group) = @_;
-        if ($org::allbinary::logic::visual::transform::generator::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::generator::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("Started Group: " . $group, $self, "generateComponentsFromObjectConfig()");
-        }
-        my $transformInfoObjectConfigComponentVector = $transformInfoObjectConfigInterface->getTransformsGroup($group);
-        if ($org::allbinary::logic::visual::transform::generator::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::generator::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $stringBuffer->append("Processing ");
-            $stringBuffer->appendint($transformInfoObjectConfigComponentVector->size());
-            $stringBuffer->append(" Components Group: ");
-            $stringBuffer->append($group);
-            $self->{logUtil}->putF($stringBuffer->toString(), $self, "generateComponentsFromObjectConfig()");
-        }
-        if ($transformInfoObjectConfigComponentVector->size() < 1) {
-            die ("No Pages Generated For Template.");
-        }
-        my $size = $transformInfoObjectConfigComponentVector->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $transformInfoObjectConfigComponent = $transformInfoObjectConfigComponentVector->get($index);
-            'org::allbinary::logic::visual::transform::generator::TransformGeneratorUtil'->getInstance()->generate($abeClientInformation, $transformInfoObjectConfigComponent, $transformInfoInterface);
-        }
-        if ($org::allbinary::logic::visual::transform::generator::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::generator::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("Done Group: " . $group, $self, "generateComponentsFromObjectConfig()");
-        }
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append("<!-- Generated all template views successfully for View: ");
-        $stringBuffer->append($transformInfoInterface->getName());
-        $stringBuffer->append("-->");
-        return $stringBuffer->toString();
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfoDomNode ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigInterface ();
-use org::allbinary::logic::visual::transform::generator::TransformGeneratorUtil ();
-
-1;
 

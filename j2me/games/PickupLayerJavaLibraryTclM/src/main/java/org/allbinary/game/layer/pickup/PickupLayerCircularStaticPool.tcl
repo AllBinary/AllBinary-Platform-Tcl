@@ -30,9 +30,7 @@ oo::define ::PickupLayerCircularStaticPool {
     }
     
     constructor {} {
-        my initDefaults_PickupLayerCircularStaticPool
         next
-        my initFields_PickupLayerCircularStaticPool
     }
     
     

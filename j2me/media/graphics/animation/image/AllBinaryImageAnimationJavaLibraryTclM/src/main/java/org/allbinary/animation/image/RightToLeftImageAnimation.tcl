@@ -24,9 +24,10 @@ oo::class create ::RightToLeftImageAnimation {
 
 oo::define ::RightToLeftImageAnimation {
     method initDefaults_RightToLeftImageAnimation {} {
-        my jset startWidth 0
-        my jset currentWidth 0
-        my jset anchor 0
+        my variable startWidth currentWidth anchor
+        set startWidth 0
+        set currentWidth 0
+        set anchor 0
     }
     method initFields_RightToLeftImageAnimation {} {
         
@@ -62,13 +63,15 @@ oo::define ::RightToLeftImageAnimation {
     
 
     method update {} {
+        my variable startWidth
         my jset startWidth [jdiv [jint [expr {[my getDrawWidth] * [my getFrame]}]] [my getSize]]
-        my jset currentWidth [jint [expr {[my getDrawWidth] - [my jget startWidth]}]]
+        my jset currentWidth [jint [expr {[my getDrawWidth] - $startWidth}]]
     }
     
 
     method paintXY {graphics x y} {
-        $graphics drawRegion [my getImage] [my jget startWidth] [my getStartY] [my jget currentWidth] [my getDrawHeight] [::Sprite::staticGet_TRANS_NONE] [jint [expr {$x + [my jget startWidth]}]] $y [my jget anchor]
+        my variable startWidth
+        $graphics drawRegion [my getImage] $startWidth [my getStartY] [my jget currentWidth] [my getDrawHeight] [::Sprite::staticGet_TRANS_NONE] [jint [expr {$x + $startWidth}]] $y [my jget anchor]
     }
 }
 jregisterclass {org.allbinary.animation.image.RightToLeftImageAnimation} ::RightToLeftImageAnimation

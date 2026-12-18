@@ -11,68 +11,69 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image.comparison.motion
 
-package org::allbinary::media::image::comparison::motion::MotionRectangles;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{name} = undef;
-    $self->{rectangleVector} = undef;
-    $self->{imageComparisonResult} = undef;
-    $self->{MAX_PIXEL_DISTANCE_THRESHOLD} = 2;
+if {[info object isa class ::MotionRectangles]} {
+    oo::define ::MotionRectangles superclass ::JObject
+} else {
+oo::class create ::MotionRectangles {
+    superclass ::JObject
+}
 }
 
+oo::define ::MotionRectangles {
+    method initDefaults_MotionRectangles {} {
+        my variable name rectangleVector imageComparisonResult MAX_PIXEL_DISTANCE_THRESHOLD
+        set name {}
+        set rectangleVector {}
+        set imageComparisonResult {}
+        set MAX_PIXEL_DISTANCE_THRESHOLD 0
+    }
+    method initFields_MotionRectangles {} {
+        
+        
+        
+        my jset MAX_PIXEL_DISTANCE_THRESHOLD 2
+        return
+    }
+    
+    constructor {name imageComparisonResult} {
+        my initDefaults_MotionRectangles
+        next
+        my initFields_MotionRectangles
+        my jset name $name
+        my setImageComparisonResult $imageComparisonResult
+        my setVector [::BasicArrayListD new]
+    }
+    
 
-sub new {
-    my ($class, $name, $imageComparisonResult) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{name} = $name;
-        $self->setImageComparisonResult($imageComparisonResult);
-        $self->setVector('org::allbinary::util::BasicArrayListD'->new());
-    return $self;
+    method getVector {} {
+        return [my jget rectangleVector]
+    }
+    
+
+    method setVector {rectangleVector} {
+        my jset rectangleVector $rectangleVector
+    }
+    
+
+    method getName {} {
+        return [my jget name]
+    }
+    
+
+    method getImageComparisonResult {} {
+        return [my jget imageComparisonResult]
+    }
+    
+
+    method setImageComparisonResult {imageComparisonResult} {
+        my jset imageComparisonResult $imageComparisonResult
+    }
+}
+jregisterclass {org.allbinary.media.image.comparison.motion.MotionRectangles} ::MotionRectangles
+
+namespace eval ::MotionRectangles {
 }
 
-
-sub getVector {
-    my ($self) = @_;
-        return $self->{rectangleVector};
-}
-
-
-sub setVector {
-    my ($self, $rectangleVector) = @_;
-        $self->{rectangleVector} = $rectangleVector;
-}
-
-
-sub getName {
-    my ($self) = @_;
-        return $self->{name};
-}
-
-
-sub getImageComparisonResult {
-    my ($self) = @_;
-        return $self->{imageComparisonResult};
-}
-
-
-sub setImageComparisonResult {
-    my ($self, $imageComparisonResult) = @_;
-        $self->{imageComparisonResult} = $imageComparisonResult;
-}
-
-use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::media::image::comparison::ImageComparisonResult ();
-
-1;
 

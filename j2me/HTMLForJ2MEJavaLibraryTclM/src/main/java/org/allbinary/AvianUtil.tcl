@@ -11,28 +11,34 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary
 
-package org::allbinary::AvianUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::AvianUtil]} {
+    oo::define ::AvianUtil superclass ::JObject
+} else {
+oo::class create ::AvianUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::AvianUtil {
+    method initDefaults_AvianUtil {} {
+    }
+    method initFields_AvianUtil {} {
+        return
+    }
 
-sub isAvian {
-    my ($class) = @_;
-        return 0;
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.AvianUtil} ::AvianUtil
+
+namespace eval ::AvianUtil {
+    proc isAvian {} {
+        return false
+    }
 }
 
-use java::lang::Object ();
-
-1;
 

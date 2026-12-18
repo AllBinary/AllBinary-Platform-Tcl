@@ -30,9 +30,7 @@ oo::define ::LinuxOS {
     }
     
     constructor {} {
-        my initDefaults_LinuxOS
         next
-        my initFields_LinuxOS
         my jset scalable true
     }
     

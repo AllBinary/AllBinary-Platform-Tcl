@@ -11,258 +11,338 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.actions.script.condition.processors.input
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::JPanel}
 
-package org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputJPanel;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{mouseActionScriptInputInterface} = undef;
-    $self->{button1JCheckBox} = undef;
-    $self->{button2JCheckBox} = undef;
-    $self->{inputAutomationTypeJComboBox} = undef;
-    $self->{inputTypeJLabel} = undef;
-    $self->{jLabel1} = undef;
-    $self->{jLabel2} = undef;
-    $self->{jLabel3} = undef;
-    $self->{jLabel4} = undef;
-    $self->{jLabel5} = undef;
-    $self->{jLabel6} = undef;
-    $self->{mouseActionJButton} = undef;
-    $self->{mouseActionJDialog} = undef;
-    $self->{mouseDelayJTextField} = undef;
-    $self->{mouseXJTextField} = undef;
-    $self->{mouseYJTextField} = undef;
-    $self->{okJButton} = undef;
-    $self->{titleJLabel} = undef;
+if {[info object isa class ::MouseActionScriptInputJPanel]} {
+    oo::define ::MouseActionScriptInputJPanel superclass ::JPanel
+} else {
+oo::class create ::MouseActionScriptInputJPanel {
+    superclass ::JPanel
+}
 }
 
+oo::define ::MouseActionScriptInputJPanel {
+    method initDefaults_MouseActionScriptInputJPanel {} {
+        my variable logUtil commonStrings mouseActionScriptInputInterface button1JCheckBox button2JCheckBox inputAutomationTypeJComboBox inputTypeJLabel jLabel1 jLabel2 jLabel3 jLabel4 jLabel5 jLabel6 mouseActionJButton mouseActionJDialog mouseDelayJTextField mouseXJTextField mouseYJTextField okJButton titleJLabel
+        set logUtil {}
+        set commonStrings {}
+        set mouseActionScriptInputInterface {}
+        set button1JCheckBox {}
+        set button2JCheckBox {}
+        set inputAutomationTypeJComboBox {}
+        set inputTypeJLabel {}
+        set jLabel1 {}
+        set jLabel2 {}
+        set jLabel3 {}
+        set jLabel4 {}
+        set jLabel5 {}
+        set jLabel6 {}
+        set mouseActionJButton {}
+        set mouseActionJDialog {}
+        set mouseDelayJTextField {}
+        set mouseXJTextField {}
+        set mouseYJTextField {}
+        set okJButton {}
+        set titleJLabel {}
+    }
+    method initFields_MouseActionScriptInputJPanel {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {mouseActionScriptInputInterface} {
+        my initDefaults_MouseActionScriptInputJPanel
+        next
+        my initFields_MouseActionScriptInputJPanel
+        [my jget logUtil] putF [string cat [[::CommonLabels::getInstance] jget START] [jstr $mouseActionScriptInputInterface]] [self] [[my jget commonStrings] jget CONSTRUCTOR]
+        my initComponents
+        my jset mouseActionScriptInputInterface $mouseActionScriptInputInterface
+        set defaultComboBoxModel [::DefaultComboBoxModel new]
+        $defaultComboBoxModel addElement [::TempInputRobotNames::staticGet_LOW_NAME]
+        $defaultComboBoxModel addElement [::TempInputRobotNames::staticGet_SYS_NAME]
+        $defaultComboBoxModel addElement [::InputRobot::staticGet_NAME]
+        [my jget inputAutomationTypeJComboBox] setModel $defaultComboBoxModel
+        my set
+    }
+    
 
-sub new {
-    my ($class, $mouseActionScriptInputInterface) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{logUtil}->putF('org::allbinary::string::CommonLabels'->getInstance()->{START} + $mouseActionScriptInputInterface, $self, $self->{commonStrings}->{CONSTRUCTOR});
-        $self->initComponents();
-        $self->{mouseActionScriptInputInterface} = $mouseActionScriptInputInterface;
-        my $defaultComboBoxModel = 'org::allbinary::input::automation::actions::script::condition::processors::input::DefaultComboBoxModel'->new();
-        $defaultComboBoxModel->addElement($org::allbinary::input::automation::robot::TempInputRobotNames::LOW_NAME);
-        $defaultComboBoxModel->addElement($org::allbinary::input::automation::robot::TempInputRobotNames::SYS_NAME);
-        $defaultComboBoxModel->addElement($org::allbinary::input::automation::robot::InputRobot::NAME);
-        $self->{inputAutomationTypeJComboBox}->setModel($defaultComboBoxModel);
-        $self->set();
-    return $self;
-}
-
-
-sub set {
-    my ($self) = @_;
-        my $inputTypeComboBoxModel = $self->{inputAutomationTypeJComboBox}->getModel();
-        $inputTypeComboBoxModel->setSelectedItem($self->{mouseActionScriptInputInterface}->getInputRobotInterface()->getName());
-        if (($self->{mouseActionScriptInputInterface}->getButtonClicks() & $java::awt::event::InputEvent::BUTTON1_MASK) != 0) {
-            $self->{button1JCheckBox}->setSelected(1);
+    method set {} {
+        my variable mouseActionScriptInputInterface button1JCheckBox button2JCheckBox
+        set inputTypeComboBoxModel [[my jget inputAutomationTypeJComboBox] getModel]
+        $inputTypeComboBoxModel setSelectedItem [[$mouseActionScriptInputInterface getInputRobotInterface] getName]
+        if {[expr {[expr {[$mouseActionScriptInputInterface getButtonClicks] & [::InputEvent::staticGet_BUTTON1_MASK]}] != 0}]} {
+            $button1JCheckBox setSelected true
         } else {
-            $self->{button1JCheckBox}->setSelected(0);
+            $button1JCheckBox setSelected false
         }
-        if (($self->{mouseActionScriptInputInterface}->getButtonClicks() & $java::awt::event::InputEvent::BUTTON2_MASK) != 0) {
-            $self->{button2JCheckBox}->setSelected(1);
+        if {[expr {[expr {[$mouseActionScriptInputInterface getButtonClicks] & [::InputEvent::staticGet_BUTTON2_MASK]}] != 0}]} {
+            $button2JCheckBox setSelected true
         } else {
-            $self->{button2JCheckBox}->setSelected(0);
+            $button2JCheckBox setSelected false
         }
-        $self->{mouseDelayJTextField}->setText(("" . ($self->{mouseActionScriptInputInterface}->getTime())));
-        $self->{mouseXJTextField}->setText(("" . ($self->{mouseActionScriptInputInterface}->getPoint()->{x})));
-        $self->{mouseYJTextField}->setText(("" . ($self->{mouseActionScriptInputInterface}->getPoint()->{y})));
-        $self->{mouseActionScriptInputInterface}->log();
-}
+        [my jget mouseDelayJTextField] setText [jstr [$mouseActionScriptInputInterface getTime]]
+        [my jget mouseXJTextField] setText [jstr [[$mouseActionScriptInputInterface getPoint] jget x]]
+        [my jget mouseYJTextField] setText [jstr [[$mouseActionScriptInputInterface getPoint] jget y]]
+        $mouseActionScriptInputInterface log
+    }
+    
 
-
-# throws Exception
-sub updateInputType {
-    my ($self) = @_;
-        my $comboBoxModel = $self->{inputAutomationTypeJComboBox}->getModel();
-        my $selectedItem = $comboBoxModel->getSelectedItem();
-        if (!'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($selectedItem)) {
-            $self->{mouseActionScriptInputInterface}->setInputRobotInterface('org::allbinary::input::automation::robot::InputRobotFactory'->getInstance()->get($selectedItem));
+    method updateInputType {} {
+        set comboBoxModel [[my jget inputAutomationTypeJComboBox] getModel]
+        set selectedItem [$comboBoxModel getSelectedItem]
+        if {[expr {![[::StringValidationUtil::getInstance] isEmpty $selectedItem]}]} {
+            [my jget mouseActionScriptInputInterface] setInputRobotInterface [[::InputRobotFactory::getInstance] get $selectedItem]
         }
-}
+    }
+    
 
-
-# throws Exception
-sub update {
-    my ($self) = @_;
-        $self->updateInputType();
-        $self->{mouseActionScriptInputInterface}->setTime(("" . ($self->{mouseDelayJTextField}->getText())));
-        $self->{logUtil}->putF("Button State: " . $self->{mouseActionScriptInputInterface}->getButtonClicks(), $self, "update");
-        if ($self->{button1JCheckBox}->isSelected()) {
-            if (($self->{mouseActionScriptInputInterface}->getButtonClicks() & $java::awt::event::InputEvent::BUTTON1_MASK) == 0) {
-                $self->{mouseActionScriptInputInterface}->setButtonClicks($self->{mouseActionScriptInputInterface}->getButtonClicks() | $java::awt::event::InputEvent::BUTTON1_MASK);
-                $self->{logUtil}->putF("Button 1 Selected: " . $self->{mouseActionScriptInputInterface}->getButtonClicks(), $self, "update");
+    method update {} {
+        my variable logUtil mouseActionScriptInputInterface
+        my updateInputType
+        $mouseActionScriptInputInterface setTime [jstr [[my jget mouseDelayJTextField] getText]]
+        $logUtil putF [string cat "Button State: " [jstr [$mouseActionScriptInputInterface getButtonClicks]]] [self] "update"
+        if {[[my jget button1JCheckBox] isSelected]} {
+            if {[expr {[expr {[$mouseActionScriptInputInterface getButtonClicks] & [::InputEvent::staticGet_BUTTON1_MASK]}] == 0}]} {
+                $mouseActionScriptInputInterface setButtonClicks [expr {[$mouseActionScriptInputInterface getButtonClicks] | [::InputEvent::staticGet_BUTTON1_MASK]}]
+                $logUtil putF [string cat "Button 1 Selected: " [jstr [$mouseActionScriptInputInterface getButtonClicks]]] [self] "update"
             }
         } else {
-            if (($self->{mouseActionScriptInputInterface}->getButtonClicks() & $java::awt::event::InputEvent::BUTTON1_MASK) != 0) {
-                $self->{mouseActionScriptInputInterface}->setButtonClicks($self->{mouseActionScriptInputInterface}->getButtonClicks() ^ $java::awt::event::InputEvent::BUTTON1_MASK);
-                $self->{logUtil}->putF("Button 1 Deselected: " . $self->{mouseActionScriptInputInterface}->getButtonClicks(), $self, "update");
+            if {[expr {[expr {[$mouseActionScriptInputInterface getButtonClicks] & [::InputEvent::staticGet_BUTTON1_MASK]}] != 0}]} {
+                $mouseActionScriptInputInterface setButtonClicks [expr {[$mouseActionScriptInputInterface getButtonClicks] ^ [::InputEvent::staticGet_BUTTON1_MASK]}]
+                $logUtil putF [string cat "Button 1 Deselected: " [jstr [$mouseActionScriptInputInterface getButtonClicks]]] [self] "update"
             }
         }
-        if ($self->{button2JCheckBox}->isSelected()) {
-            if (($self->{mouseActionScriptInputInterface}->getButtonClicks() & $java::awt::event::InputEvent::BUTTON2_MASK) == 0) {
-                $self->{mouseActionScriptInputInterface}->setButtonClicks($self->{mouseActionScriptInputInterface}->getButtonClicks() | $java::awt::event::InputEvent::BUTTON2_MASK);
-                $self->{logUtil}->putF("Button 2 Selected: " . $self->{mouseActionScriptInputInterface}->getButtonClicks(), $self, "update");
+        if {[[my jget button2JCheckBox] isSelected]} {
+            if {[expr {[expr {[$mouseActionScriptInputInterface getButtonClicks] & [::InputEvent::staticGet_BUTTON2_MASK]}] == 0}]} {
+                $mouseActionScriptInputInterface setButtonClicks [expr {[$mouseActionScriptInputInterface getButtonClicks] | [::InputEvent::staticGet_BUTTON2_MASK]}]
+                $logUtil putF [string cat "Button 2 Selected: " [jstr [$mouseActionScriptInputInterface getButtonClicks]]] [self] "update"
             }
         } else {
-            if (($self->{mouseActionScriptInputInterface}->getButtonClicks() & $java::awt::event::InputEvent::BUTTON2_MASK) != 0) {
-                $self->{mouseActionScriptInputInterface}->setButtonClicks($self->{mouseActionScriptInputInterface}->getButtonClicks() ^ $java::awt::event::InputEvent::BUTTON2_MASK);
-                $self->{logUtil}->putF("Button 2 Deselected: " . $self->{mouseActionScriptInputInterface}->getButtonClicks(), $self, "update");
+            if {[expr {[expr {[$mouseActionScriptInputInterface getButtonClicks] & [::InputEvent::staticGet_BUTTON2_MASK]}] != 0}]} {
+                $mouseActionScriptInputInterface setButtonClicks [expr {[$mouseActionScriptInputInterface getButtonClicks] ^ [::InputEvent::staticGet_BUTTON2_MASK]}]
+                $logUtil putF [string cat "Button 2 Deselected: " [jstr [$mouseActionScriptInputInterface getButtonClicks]]] [self] "update"
             }
         }
-        my $mouseXString = $self->{mouseXJTextField}->getText();
-        if (!'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($mouseXString) && 'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isNumber($mouseXString)) {
-            $self->{mouseActionScriptInputInterface}->getPoint()->{x} = int($mouseXString);
+        set mouseXString [[my jget mouseXJTextField] getText]
+        if {[expr {[expr {![[::StringValidationUtil::getInstance] isEmpty $mouseXString]}] && [[::StringValidationUtil::getInstance] isNumber $mouseXString]}]} {
+            [$mouseActionScriptInputInterface getPoint] jset x [string trim $mouseXString]
         }
-        my $mouseYString = $self->{mouseYJTextField}->getText();
-        if (!'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($mouseYString) && 'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isNumber($mouseYString)) {
-            $self->{mouseActionScriptInputInterface}->getPoint()->{y} = int($mouseYString);
+        set mouseYString [[my jget mouseYJTextField] getText]
+        if {[expr {[expr {![[::StringValidationUtil::getInstance] isEmpty $mouseYString]}] && [[::StringValidationUtil::getInstance] isNumber $mouseYString]}]} {
+            [$mouseActionScriptInputInterface getPoint] jset y [string trim $mouseYString]
         }
-        $self->{mouseActionScriptInputInterface}->log();
-}
+        $mouseActionScriptInputInterface log
+    }
+    
 
+    method getMouseActionJDialog {} {
+        return [my jget mouseActionJDialog]
+    }
+    
 
-sub getMouseActionJDialog {
-    my ($self) = @_;
-        return $self->{mouseActionJDialog};
-}
+    method setMouseActionJDialog {mouseActionJDialog} {
+        my jset mouseActionJDialog $mouseActionJDialog
+    }
+    
 
+    method initComponents {} {
+        my variable button1JCheckBox button2JCheckBox inputAutomationTypeJComboBox inputTypeJLabel jLabel1 jLabel2 jLabel3 jLabel4 jLabel5 jLabel6 mouseActionJButton mouseActionJDialog mouseDelayJTextField mouseXJTextField mouseYJTextField okJButton titleJLabel
+        my jset mouseActionJDialog [::JDialog new]
+        my jset titleJLabel [::JLabel new]
+        my jset okJButton [::JButton new]
+        my jset jLabel2 [::JLabel new]
+        my jset jLabel3 [::JLabel new]
+        my jset button1JCheckBox [::JCheckBox new]
+        my jset button2JCheckBox [::JCheckBox new]
+        my jset jLabel4 [::JLabel new]
+        my jset mouseXJTextField [::JTextField new]
+        my jset jLabel5 [::JLabel new]
+        my jset mouseYJTextField [::JTextField new]
+        my jset inputTypeJLabel [::JLabel new]
+        my jset inputAutomationTypeJComboBox [::JComboBox new]
+        my jset jLabel6 [::JLabel new]
+        my jset mouseDelayJTextField [::JTextField new]
+        my jset mouseActionJButton [::JButton new]
+        my jset jLabel1 [::JLabel new]
+        $mouseActionJDialog setMinimumSize [::Dimension new 275 185]
+        $titleJLabel setText "Mouse Input Options"
+        $okJButton setText "OK"
+        $okJButton addActionListener [::MouseActionScriptInputJPanel_MouseActionScriptInputJPanel_Anon_initComponents_1 new [self]]
+        $jLabel2 setText "Buttons:"
+        $jLabel3 setText "Move To:"
+        $button1JCheckBox setText [[::CommonPhoneStrings::getInstance] jget ONE]
+        $button1JCheckBox setBorder [::BorderFactory::createEmptyBorder 0 0 0 0]
+        $button1JCheckBox setMargin [::Insets new 0 0 0 0]
+        $button2JCheckBox setText [[::CommonPhoneStrings::getInstance] jget TWO]
+        $button2JCheckBox setBorder [::BorderFactory::createEmptyBorder 0 0 0 0]
+        $button2JCheckBox setMargin [::Insets new 0 0 0 0]
+        $button2JCheckBox addActionListener [::MouseActionScriptInputJPanel_MouseActionScriptInputJPanel_Anon_initComponents_2 new [self]]
+        $jLabel4 setText "x:"
+        $mouseXJTextField setText [[::CommonPhoneStrings::getInstance] jget ZERO]
+        $jLabel5 setText "y:"
+        $mouseYJTextField setText [[::CommonPhoneStrings::getInstance] jget ZERO]
+        $inputTypeJLabel setText "Input Type:"
+        $jLabel6 setText "Delay:"
+        $mouseDelayJTextField setText "100"
+        set mouseActionJDialogLayout [::GroupLayout new [$mouseActionJDialog getContentPane]]
+        [$mouseActionJDialog getContentPane] setLayout $mouseActionJDialogLayout
+        $mouseActionJDialogLayout setHorizontalGroup [[$mouseActionJDialogLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGroup [[[[$mouseActionJDialogLayout createSequentialGroup] addContainerGap] addGroup [[[$mouseActionJDialogLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addComponent $inputTypeJLabel] addGroup [[::GroupLayout::staticGet_Alignment] jget TRAILING] [[[$mouseActionJDialogLayout createSequentialGroup] addGroup [[[$mouseActionJDialogLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGroup [[::GroupLayout::staticGet_Alignment] jget TRAILING] [[[$mouseActionJDialogLayout createSequentialGroup] addComponent $jLabel2] addGap 25 25 25]] addGroup [[[$mouseActionJDialogLayout createSequentialGroup] addGroup [[[$mouseActionJDialogLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addComponent $jLabel3] addComponent $jLabel6]] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED]]]] addGroup [[[[[[$mouseActionJDialogLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addComponent $mouseDelayJTextField [[::GroupLayout::staticGet_Alignment] jget TRAILING] [::GroupLayout::staticGet_DEFAULT_SIZE] 154 [::Short::staticGet_MAX_VALUE]] addGroup [[[$mouseActionJDialogLayout createSequentialGroup] addComponent $titleJLabel] addGap 45 45 45]] addGroup [[::GroupLayout::staticGet_Alignment] jget TRAILING] [[[$mouseActionJDialogLayout createSequentialGroup] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED]] addComponent $inputAutomationTypeJComboBox 0 154 [::Short::staticGet_MAX_VALUE]]] addGroup [[[[$mouseActionJDialogLayout createSequentialGroup] addComponent $button1JCheckBox] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED]] addComponent $button2JCheckBox]] addGroup [[[[[[$mouseActionJDialogLayout createSequentialGroup] addGroup [[[$mouseActionJDialogLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget TRAILING]] addGroup [[[$mouseActionJDialogLayout createSequentialGroup] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED]] addComponent $okJButton]] addGroup [[[[$mouseActionJDialogLayout createSequentialGroup] addComponent $jLabel4] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED] 5 [::Short::staticGet_MAX_VALUE]] addComponent $mouseXJTextField [::GroupLayout::staticGet_PREFERRED_SIZE] 59 [::GroupLayout::staticGet_PREFERRED_SIZE]]]] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED]] addComponent $jLabel5] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED]] addComponent $mouseYJTextField [::GroupLayout::staticGet_DEFAULT_SIZE] 62 [::Short::staticGet_MAX_VALUE]]]]]] addContainerGap]]
+        $mouseActionJDialogLayout setVerticalGroup [[$mouseActionJDialogLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGroup [[[[[[[[[[[[[$mouseActionJDialogLayout createSequentialGroup] addComponent $titleJLabel] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED]] addGroup [[[$mouseActionJDialogLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget BASELINE]] addComponent $inputTypeJLabel] addComponent $inputAutomationTypeJComboBox [::GroupLayout::staticGet_PREFERRED_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_PREFERRED_SIZE]]] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED]] addGroup [[[$mouseActionJDialogLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addComponent $jLabel2 [::GroupLayout::staticGet_PREFERRED_SIZE] 15 [::GroupLayout::staticGet_PREFERRED_SIZE]] addGroup [[[$mouseActionJDialogLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget BASELINE]] addComponent $button1JCheckBox] addComponent $button2JCheckBox]]] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED]] addGroup [[[$mouseActionJDialogLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget BASELINE]] addComponent $jLabel6] addComponent $mouseDelayJTextField [::GroupLayout::staticGet_PREFERRED_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_PREFERRED_SIZE]]] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED]] addGroup [[[[[[$mouseActionJDialogLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget BASELINE]] addComponent $jLabel3] addComponent $jLabel4] addComponent $jLabel5] addComponent $mouseYJTextField [::GroupLayout::staticGet_PREFERRED_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_PREFERRED_SIZE]] addComponent $mouseXJTextField [::GroupLayout::staticGet_PREFERRED_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_PREFERRED_SIZE]]] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED] [::GroupLayout::staticGet_DEFAULT_SIZE] [::Short::staticGet_MAX_VALUE]] addComponent $okJButton] addContainerGap]]
+        my setMinimumSize [::Dimension new 100 0]
+        $mouseActionJButton setText "Edit"
+        $mouseActionJButton addActionListener [::MouseActionScriptInputJPanel_MouseActionScriptInputJPanel_Anon_initComponents_3 new [self]]
+        $jLabel1 setText "Mouse:"
+        set layout [::GroupLayout new [self]]
+        my setLayout $layout
+        $layout setHorizontalGroup [[$layout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGroup [[[[$layout createSequentialGroup] addComponent $jLabel1] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED] 36 [::Short::staticGet_MAX_VALUE]] addComponent $mouseActionJButton]]
+        $layout setVerticalGroup [[$layout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGroup [[[$layout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget BASELINE]] addComponent $jLabel1] addComponent $mouseActionJButton]]
+    }
+    
 
-sub setMouseActionJDialog {
-    my ($self, $mouseActionJDialog) = @_;
-        $self->{mouseActionJDialog} = $mouseActionJDialog;
-}
+    method button2JCheckBoxActionPerformed {evt} {
+    }
+    
 
-
-sub initComponents {
-    my ($self) = @_;
-        $self->{mouseActionJDialog} = 'javax::swing::JDialog'->new();
-        $self->{titleJLabel} = 'javax::swing::JLabel'->new();
-        $self->{okJButton} = 'javax::swing::JButton'->new();
-        $self->{jLabel2} = 'javax::swing::JLabel'->new();
-        $self->{jLabel3} = 'javax::swing::JLabel'->new();
-        $self->{button1JCheckBox} = 'javax::swing::JCheckBox'->new();
-        $self->{button2JCheckBox} = 'javax::swing::JCheckBox'->new();
-        $self->{jLabel4} = 'javax::swing::JLabel'->new();
-        $self->{mouseXJTextField} = 'javax::swing::JTextField'->new();
-        $self->{jLabel5} = 'javax::swing::JLabel'->new();
-        $self->{mouseYJTextField} = 'javax::swing::JTextField'->new();
-        $self->{inputTypeJLabel} = 'javax::swing::JLabel'->new();
-        $self->{inputAutomationTypeJComboBox} = 'javax::swing::JComboBox'->new();
-        $self->{jLabel6} = 'javax::swing::JLabel'->new();
-        $self->{mouseDelayJTextField} = 'javax::swing::JTextField'->new();
-        $self->{mouseActionJButton} = 'javax::swing::JButton'->new();
-        $self->{jLabel1} = 'javax::swing::JLabel'->new();
-        $self->{mouseActionJDialog}->setMinimumSize('java::awt::Dimension'->new(275, 185));
-        $self->{titleJLabel}->setText("Mouse Input Options");
-        $self->{okJButton}->setText("OK");
-        $self->{okJButton}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN69905 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
-            
-
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->okJButtonActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN69905'->can('new') ? 'java::awt::event::ActionListener::AnonymousN69905'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN69905')
-        });
-        $self->{jLabel2}->setText("Buttons:");
-        $self->{jLabel3}->setText("Move To:");
-        $self->{button1JCheckBox}->setText('org::allbinary::string::CommonPhoneStrings'->getInstance()->{ONE});
-        $self->{button1JCheckBox}->setBorder($org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{BorderFactory}->createEmptyBorder(0, 0, 0, 0));
-        $self->{button1JCheckBox}->setMargin('java::awt::Insets'->new(0, 0, 0, 0));
-        $self->{button2JCheckBox}->setText('org::allbinary::string::CommonPhoneStrings'->getInstance()->{TWO});
-        $self->{button2JCheckBox}->setBorder($org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{BorderFactory}->createEmptyBorder(0, 0, 0, 0));
-        $self->{button2JCheckBox}->setMargin('java::awt::Insets'->new(0, 0, 0, 0));
-        $self->{button2JCheckBox}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN70522 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
-            
-
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->button2JCheckBoxActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN70522'->can('new') ? 'java::awt::event::ActionListener::AnonymousN70522'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN70522')
-        });
-        $self->{jLabel4}->setText("x:");
-        $self->{mouseXJTextField}->setText('org::allbinary::string::CommonPhoneStrings'->getInstance()->{ZERO});
-        $self->{jLabel5}->setText("y:");
-        $self->{mouseYJTextField}->setText('org::allbinary::string::CommonPhoneStrings'->getInstance()->{ZERO});
-        $self->{inputTypeJLabel}->setText("Input Type:");
-        $self->{jLabel6}->setText("Delay:");
-        $self->{mouseDelayJTextField}->setText("100");
-        my $mouseActionJDialogLayout = 'javax::swing::GroupLayout'->new($self->{mouseActionJDialog}->getContentPane());
-        $self->{mouseActionJDialog}->getContentPane()->setLayout($mouseActionJDialogLayout);
-        $mouseActionJDialogLayout->setHorizontalGroup($mouseActionJDialogLayout->createParallelGroup($org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGroup($mouseActionJDialogLayout->createSequentialGroup()->addContainerGap()->addGroup($mouseActionJDialogLayout->createParallelGroup($org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addComponent($self->{inputTypeJLabel})->addGroup($org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{GroupLayout}->{Alignment}->{TRAILING}, $mouseActionJDialogLayout->createSequentialGroup()->addGroup($mouseActionJDialogLayout->createParallelGroup($org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGroup($org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{GroupLayout}->{Alignment}->{TRAILING}, $mouseActionJDialogLayout->createSequentialGroup()->addComponent($self->{jLabel2})->addGap(25, 25, 25))->addGroup($mouseActionJDialogLayout->createSequentialGroup()->addGroup($mouseActionJDialogLayout->createParallelGroup($org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addComponent($self->{jLabel3})->addComponent($self->{jLabel6}))->addPreferredGap($org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED})))->addGroup($mouseActionJDialogLayout->createParallelGroup($org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addComponent($self->{mouseDelayJTextField}, $org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{GroupLayout}->{Alignment}->{TRAILING}, $org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, 154, 32767)->addGroup($mouseActionJDialogLayout->createSequentialGroup()->addComponent($self->{titleJLabel})->addGap(45, 45, 45))->addGroup($org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{GroupLayout}->{Alignment}->{TRAILING}, $mouseActionJDialogLayout->createSequentialGroup()->addPreferredGap($org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED})->addComponent($self->{inputAutomationTypeJComboBox}, 0, 154, 32767))->addGroup($mouseActionJDialogLayout->createSequentialGroup()->addComponent($self->{button1JCheckBox})->addPreferredGap($org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED})->addComponent($self->{button2JCheckBox}))->addGroup($mouseActionJDialogLayout->createSequentialGroup()->addGroup($mouseActionJDialogLayout->createParallelGroup($org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{GroupLayout}->{Alignment}->{TRAILING})->addGroup($mouseActionJDialogLayout->createSequentialGroup()->addPreferredGap($org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED})->addComponent($self->{okJButton}))->addGroup($mouseActionJDialogLayout->createSequentialGroup()->addComponent($self->{jLabel4})->addPreferredGap($org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED}, 5, 32767)->addComponent($self->{mouseXJTextField}, $org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, 59, $org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{GroupLayout}->{PREFERRED_SIZE})))->addPreferredGap($org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED})->addComponent($self->{jLabel5})->addPreferredGap($org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED})->addComponent($self->{mouseYJTextField}, $org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, 62, 32767)))))->addContainerGap()));
-        $mouseActionJDialogLayout->setVerticalGroup($mouseActionJDialogLayout->createParallelGroup($org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGroup($mouseActionJDialogLayout->createSequentialGroup()->addComponent($self->{titleJLabel})->addPreferredGap($org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED})->addGroup($mouseActionJDialogLayout->createParallelGroup($org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{GroupLayout}->{Alignment}->{BASELINE})->addComponent($self->{inputTypeJLabel})->addComponent($self->{inputAutomationTypeJComboBox}, $org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, $org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{GroupLayout}->{PREFERRED_SIZE}))->addPreferredGap($org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED})->addGroup($mouseActionJDialogLayout->createParallelGroup($org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addComponent($self->{jLabel2}, $org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, 15, $org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{GroupLayout}->{PREFERRED_SIZE})->addGroup($mouseActionJDialogLayout->createParallelGroup($org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{GroupLayout}->{Alignment}->{BASELINE})->addComponent($self->{button1JCheckBox})->addComponent($self->{button2JCheckBox})))->addPreferredGap($org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED})->addGroup($mouseActionJDialogLayout->createParallelGroup($org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{GroupLayout}->{Alignment}->{BASELINE})->addComponent($self->{jLabel6})->addComponent($self->{mouseDelayJTextField}, $org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, $org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{GroupLayout}->{PREFERRED_SIZE}))->addPreferredGap($org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED})->addGroup($mouseActionJDialogLayout->createParallelGroup($org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{GroupLayout}->{Alignment}->{BASELINE})->addComponent($self->{jLabel3})->addComponent($self->{jLabel4})->addComponent($self->{jLabel5})->addComponent($self->{mouseYJTextField}, $org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, $org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{GroupLayout}->{PREFERRED_SIZE})->addComponent($self->{mouseXJTextField}, $org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, $org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{GroupLayout}->{PREFERRED_SIZE}))->addPreferredGap($org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED}, $org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, 32767)->addComponent($self->{okJButton})->addContainerGap()));
-        $self->setMinimumSize('java::awt::Dimension'->new(100, 0));
-        $self->{mouseActionJButton}->setText("Edit");
-        $self->{mouseActionJButton}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN74399 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
-            
-
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->mouseActionJButtonActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN74399'->can('new') ? 'java::awt::event::ActionListener::AnonymousN74399'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN74399')
-        });
-        $self->{jLabel1}->setText("Mouse:");
-        my $layout = 'javax::swing::GroupLayout'->new($self);
-        $self->setLayout($layout);
-        $layout->setHorizontalGroup($layout->createParallelGroup($org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGroup($layout->createSequentialGroup()->addComponent($self->{jLabel1})->addPreferredGap($org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED}, 36, 32767)->addComponent($self->{mouseActionJButton})));
-        $layout->setVerticalGroup($layout->createParallelGroup($org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGroup($layout->createParallelGroup($org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{GroupLayout}->{Alignment}->{BASELINE})->addComponent($self->{jLabel1})->addComponent($self->{mouseActionJButton})));
-}
-
-
-sub button2JCheckBoxActionPerformed {
-    my ($self, $evt) = @_;
-}
-
-
-sub okJButtonActionPerformed {
-    my ($self, $evt) = @_;
+    method okJButtonActionPerformed {evt} {
         try {
-            $self->update();
-            $self->getMouseActionJDialog()->setVisible(0);
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "okButtonActionPerformed", $e);
+            my update
+            [my getMouseActionJDialog] setVisible false
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "okButtonActionPerformed" $e
+        }
+    }
+    
+
+    method mouseActionJButtonActionPerformed {evt} {
+        [my getMouseActionJDialog] setVisible true
+    }
+}
+jregisterclass {org.allbinary.input.automation.actions.script.condition.processors.input.MouseActionScriptInputJPanel} ::MouseActionScriptInputJPanel
+
+namespace eval ::MouseActionScriptInputJPanel {
+}
+
+if {[info object isa class ::MouseActionScriptInputJPanel_MouseActionScriptInputJPanel_Anon_initComponents_1]} {
+    oo::define ::MouseActionScriptInputJPanel_MouseActionScriptInputJPanel_Anon_initComponents_1 superclass ::JObject
+} else {
+oo::class create ::MouseActionScriptInputJPanel_MouseActionScriptInputJPanel_Anon_initComponents_1 {
+    superclass ::JObject
+}
+}
+
+oo::define ::MouseActionScriptInputJPanel_MouseActionScriptInputJPanel_Anon_initComponents_1 {
+    method initDefaults_MouseActionScriptInputJPanel_MouseActionScriptInputJPanel_Anon_initComponents_1 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_MouseActionScriptInputJPanel_MouseActionScriptInputJPanel_Anon_initComponents_1 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_MouseActionScriptInputJPanel_MouseActionScriptInputJPanel_Anon_initComponents_1
+        next
+            my jset jouter $jouter
+        }
+        
+
+        method actionPerformed {evt} {
+            [my jget jouter] okJButtonActionPerformed $evt
         }
 }
+jregisterclass {org.allbinary.input.automation.actions.script.condition.processors.input.MouseActionScriptInputJPanel_MouseActionScriptInputJPanel_Anon_initComponents_1} ::MouseActionScriptInputJPanel_MouseActionScriptInputJPanel_Anon_initComponents_1 {::ActionListener}
 
-
-sub mouseActionJButtonActionPerformed {
-    my ($self, $evt) = @_;
-        $self->getMouseActionJDialog()->setVisible(1);
+namespace eval ::MouseActionScriptInputJPanel_MouseActionScriptInputJPanel_Anon_initComponents_1 {
 }
 
-use java::lang::Object ();
-# use java::awt::event::InputEvent ();
-# use javax::swing ();
-use org::allbinary::input::automation::robot::InputRobot ();
-use org::allbinary::input::automation::robot::InputRobotFactory ();
-use org::allbinary::input::automation::robot::TempInputRobotNames ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::string::CommonPhoneStrings ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::input::automation::actions::script::condition::processors::input::DefaultComboBoxModel ();
+if {[info object isa class ::MouseActionScriptInputJPanel_MouseActionScriptInputJPanel_Anon_initComponents_2]} {
+    oo::define ::MouseActionScriptInputJPanel_MouseActionScriptInputJPanel_Anon_initComponents_2 superclass ::JObject
+} else {
+oo::class create ::MouseActionScriptInputJPanel_MouseActionScriptInputJPanel_Anon_initComponents_2 {
+    superclass ::JObject
+}
+}
 
-1;
+oo::define ::MouseActionScriptInputJPanel_MouseActionScriptInputJPanel_Anon_initComponents_2 {
+    method initDefaults_MouseActionScriptInputJPanel_MouseActionScriptInputJPanel_Anon_initComponents_2 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_MouseActionScriptInputJPanel_MouseActionScriptInputJPanel_Anon_initComponents_2 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_MouseActionScriptInputJPanel_MouseActionScriptInputJPanel_Anon_initComponents_2
+        next
+            my jset jouter $jouter
+        }
+        
+
+        method actionPerformed {evt} {
+            [my jget jouter] button2JCheckBoxActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.input.automation.actions.script.condition.processors.input.MouseActionScriptInputJPanel_MouseActionScriptInputJPanel_Anon_initComponents_2} ::MouseActionScriptInputJPanel_MouseActionScriptInputJPanel_Anon_initComponents_2 {::ActionListener}
+
+namespace eval ::MouseActionScriptInputJPanel_MouseActionScriptInputJPanel_Anon_initComponents_2 {
+}
+
+if {[info object isa class ::MouseActionScriptInputJPanel_MouseActionScriptInputJPanel_Anon_initComponents_3]} {
+    oo::define ::MouseActionScriptInputJPanel_MouseActionScriptInputJPanel_Anon_initComponents_3 superclass ::JObject
+} else {
+oo::class create ::MouseActionScriptInputJPanel_MouseActionScriptInputJPanel_Anon_initComponents_3 {
+    superclass ::JObject
+}
+}
+
+oo::define ::MouseActionScriptInputJPanel_MouseActionScriptInputJPanel_Anon_initComponents_3 {
+    method initDefaults_MouseActionScriptInputJPanel_MouseActionScriptInputJPanel_Anon_initComponents_3 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_MouseActionScriptInputJPanel_MouseActionScriptInputJPanel_Anon_initComponents_3 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_MouseActionScriptInputJPanel_MouseActionScriptInputJPanel_Anon_initComponents_3
+        next
+            my jset jouter $jouter
+        }
+        
+
+        method actionPerformed {evt} {
+            [my jget jouter] mouseActionJButtonActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.input.automation.actions.script.condition.processors.input.MouseActionScriptInputJPanel_MouseActionScriptInputJPanel_Anon_initComponents_3} ::MouseActionScriptInputJPanel_MouseActionScriptInputJPanel_Anon_initComponents_3 {::ActionListener}
+
+namespace eval ::MouseActionScriptInputJPanel_MouseActionScriptInputJPanel_Anon_initComponents_3 {
+}
+
 

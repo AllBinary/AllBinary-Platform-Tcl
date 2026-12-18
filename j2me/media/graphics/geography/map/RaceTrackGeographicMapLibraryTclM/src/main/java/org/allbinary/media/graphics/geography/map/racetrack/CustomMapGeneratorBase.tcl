@@ -29,9 +29,7 @@ oo::define ::CustomMapGeneratorBase {
     }
 
     constructor {} {
-        my initDefaults_CustomMapGeneratorBase
         next
-        my initFields_CustomMapGeneratorBase
     }
     
 

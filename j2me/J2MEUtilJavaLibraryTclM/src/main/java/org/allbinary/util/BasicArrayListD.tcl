@@ -30,9 +30,7 @@ oo::define ::BasicArrayListD {
     }
     
     constructor {} {
-        my initDefaults_BasicArrayListD
         next 7
-        my initFields_BasicArrayListD
     }
 }
 jregisterclass {org.allbinary.util.BasicArrayListD} ::BasicArrayListD

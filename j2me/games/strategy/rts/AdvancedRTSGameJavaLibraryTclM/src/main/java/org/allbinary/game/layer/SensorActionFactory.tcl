@@ -23,8 +23,9 @@ oo::class create ::SensorActionFactory {
 
 oo::define ::SensorActionFactory {
     method initDefaults_SensorActionFactory {} {
-        my jset ATTACK {}
-        my jset EVADE {}
+        my variable ATTACK EVADE
+        set ATTACK {}
+        set EVADE {}
     }
     method initFields_SensorActionFactory {} {
         my jset ATTACK [::SensorAction new "Attack"]

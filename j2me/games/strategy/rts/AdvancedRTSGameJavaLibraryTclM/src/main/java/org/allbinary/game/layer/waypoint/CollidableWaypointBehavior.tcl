@@ -30,9 +30,7 @@ oo::define ::CollidableWaypointBehavior {
     }
     
     constructor {collidable} {
-        my initDefaults_CollidableWaypointBehavior
         next $collidable
-        my initFields_CollidableWaypointBehavior
     }
     
 

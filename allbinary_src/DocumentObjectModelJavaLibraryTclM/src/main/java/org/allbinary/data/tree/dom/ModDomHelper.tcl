@@ -11,186 +11,158 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tree.dom
 
-package org::allbinary::data::tree::dom::ModDomHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use Scalar::Util ();
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::ModDomHelper]} {
+    oo::define ::ModDomHelper superclass ::JObject
+} else {
+oo::class create ::ModDomHelper {
+    superclass ::JObject
+}
 }
 
-
-# throws Exception
-sub createTextNode {
-    my ($class, $document, $name, $text) = @_;
-        my $newValueNode = $document->createElement($name);
-        my $newValueTextNode = $document->createTextNode($text);
-        $newValueNode->appendChild($newValueTextNode);
-        return $newValueNode;
+oo::define ::ModDomHelper {
+    method initDefaults_ModDomHelper {} {
+    }
+    method initFields_ModDomHelper {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
 }
+jregisterclass {org.allbinary.data.tree.dom.ModDomHelper} ::ModDomHelper
 
-
-# throws Exception
-sub createValueNode {
-    my ($class, $document, $text) = @_;
-        return 'org::allbinary::data::tree::dom::ModDomHelper'->createTextNode($document, $org::allbinary::data::tree::dom::DomData::VALUE, $text);
-}
-
-
-# throws Exception
-sub createNameNode {
-    my ($class, $document, $text) = @_;
-        return 'org::allbinary::data::tree::dom::ModDomHelper'->createTextNode($document, $org::allbinary::data::tree::dom::DomData::NAME, $text);
-}
-
-
-# throws Exception
-sub createIndexNode {
-    my ($class, $document, $index) = @_;
-        return 'org::allbinary::data::tree::dom::ModDomHelper'->createTextNode($document, $org::allbinary::data::tree::dom::DomData::INDEX, $index->toString());
-}
-
-
-# throws Exception
-sub createNameValueNodes {
-    my ($class, $document, $elementName, $nameText, $valueText) = @_;
-        my $newNode = $document->createElement($elementName);
-        $newNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameNode($document, $nameText));
-        $newNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createValueNode($document, $valueText));
-        return $newNode;
-}
-
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub createNameValueNodes {
-    my ($class, $document, $elementNameAndNameText, $valueText) = @_;
-        my $newNode = 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $elementNameAndNameText, $elementNameAndNameText, $valueText);
-        return $newNode;
-}
-
-
-# throws Exception
-sub createNameValueIndexNodes {
-    my ($class, $document, $elementNameAndNameText, $index, $valueText) = @_;
-        my $newNode = 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $elementNameAndNameText, $valueText);
-        $newNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createIndexNode($document, $index));
-        return $newNode;
-}
-
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub createNameValueNodes {
-    my ($class, $document, $rootNode, $hashMap) = @_;
-        my $node = $document->createElement($rootNode);
-        return 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $node, $hashMap);
-}
-
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub createNameValueNodes {
-    my ($class, $document, $node, $hashMap) = @_;
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
-        my $keySet = $hashMap->keySet();
-        my $keyArray = $keySet->toArray();
-        my $size = scalar(@{$keyArray});
-        for (my $i = 0; $i < $size; $i++) {
-            my $objectKey = $keyArray->[$i];
-            my $name = $objectKey;
-            my $anyType = $hashMap->get($objectKey);
-            if (!defined($anyType)) {
-                my $value = $stringUtil->{EMPTY_STRING};
-                $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $name, $value));
-            } elsif ((Scalar::Util::blessed($anyType) && $anyType->isa('String'))) {
-                my $value = $stringUtil->getNonNull($anyType);
-                $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $name, $value));
-            } elsif ((Scalar::Util::blessed($anyType) && $anyType->isa('java::util::HashMap'))) {
-                $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $name, $hashMap));
+namespace eval ::ModDomHelper {
+    proc createTextNode {document name text} {
+        set newValueNode [$document createElement $name]
+        set newValueTextNode [$document createTextNode $text]
+        $newValueNode appendChild $newValueTextNode
+        return $newValueNode
+    }
+    proc createValueNode {document text} {
+        return [::ModDomHelper::createTextNode $document [::DomData::staticGet_VALUE] $text]
+    }
+    proc createNameNode {document text} {
+        return [::ModDomHelper::createTextNode $document [::DomData::staticGet_NAME] $text]
+    }
+    proc createIndexNode {document index} {
+        return [::ModDomHelper::createTextNode $document [::DomData::staticGet_INDEX] [jstr $index]]
+    }
+    proc createNameValueNodes {args} {
+        if {[llength $args] == 4 && [joverload $args {Document String String String}]} {return [createNameValueNodes_overload0 {*}$args]}
+        if {[llength $args] == 3 && [joverload $args {Document String String}]} {return [createNameValueNodes_overload1 {*}$args]}
+        if {[llength $args] == 3 && [joverload $args {Document String HashMap}]} {return [createNameValueNodes_overload2 {*}$args]}
+        if {[llength $args] == 3 && [joverload $args {Document Node HashMap}]} {return [createNameValueNodes_overload3 {*}$args]}
+        if {[llength $args] == 4 && [joverload $args {Document String String BasicArrayList}]} {return [createNameValueNodes_overload4 {*}$args]}
+        if {[llength $args] ni {4 3 3 3 4}} {::error [jexception NoSuchMethodError "createNameValueNodes with [llength $args] arguments"]}
+        ::error "No matching overload for createNameValueNodes"
+    }
+    proc createNameValueNodes_overload0 {document elementName nameText valueText} {
+        set newNode [$document createElement $elementName]
+        $newNode appendChild [::ModDomHelper::createNameNode $document $nameText]
+        $newNode appendChild [::ModDomHelper::createValueNode $document $valueText]
+        return $newNode
+    }
+    proc createNameValueNodes_overload1 {document elementNameAndNameText valueText} {
+        set newNode [::ModDomHelper::createNameValueNodes $document $elementNameAndNameText $elementNameAndNameText $valueText]
+        return $newNode
+    }
+    proc createNameValueIndexNodes {args} {
+        if {[llength $args] == 4 && [joverload $args {Document String INT String}]} {return [createNameValueIndexNodes_overload0 {*}$args]}
+        if {[llength $args] == 4 && [joverload $args {Document String String BasicArrayList}]} {return [createNameValueIndexNodes_overload1 {*}$args]}
+        if {[llength $args] ni {4 4}} {::error [jexception NoSuchMethodError "createNameValueIndexNodes with [llength $args] arguments"]}
+        ::error "No matching overload for createNameValueIndexNodes"
+    }
+    proc createNameValueIndexNodes_overload0 {document elementNameAndNameText index valueText} {
+        set newNode [::ModDomHelper::createNameValueNodes $document $elementNameAndNameText $valueText]
+        $newNode appendChild [::ModDomHelper::createIndexNode $document $index]
+        return $newNode
+    }
+    proc createNameValueNodes_overload2 {document rootNode hashMap} {
+        set node [$document createElement $rootNode]
+        return [::ModDomHelper::createNameValueNodes $document $node $hashMap]
+    }
+    proc createNameValueNodes_overload3 {document node hashMap} {
+        set stringUtil [::StringUtil::getInstance]
+        set keySet [$hashMap keySet]
+        set keyArray [$keySet toArray]
+        set size [$keyArray length]
+        for {set i 0} {[expr {$i < $size}]} {jpostincr i 1} {
+            set objectKey [$keyArray get $i]
+            set name $objectKey
+            set anyType [$hashMap get $objectKey]
+            if {[expr {$anyType eq {}}]} {
+                set value [$stringUtil jget EMPTY_STRING]
+                $node appendChild [::ModDomHelper::createNameValueNodes $document $name $value]
+            } elseif {[jinstanceof $anyType ::String]} {
+                set value [$stringUtil getNonNull $anyType]
+                $node appendChild [::ModDomHelper::createNameValueNodes $document $name $value]
+            } elseif {[jinstanceof $anyType ::HashMap]} {
+                $node appendChild [::ModDomHelper::createNameValueNodes $document $name $hashMap]
             } else {
-                die ("HashMap value is the wrong instance and is: " . 'org::allbinary::logic::java::anyType::clazz::ClassUtil'->viewAll($anyType, 'org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE}));
+                ::error [jexception Exception [string cat "HashMap value is the wrong instance and is: " [::ClassUtil::viewAll $anyType [[::CommonSeps::getInstance] jget NEW_LINE]]]]
             }
         }
-        return $node;
-}
-
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub createNameValueNodes {
-    my ($class, $document, $rootNodeName, $duplicateNodeName, $valueVector) = @_;
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
-        my $node = $document->createElement($rootNodeName);
-        my $size = $valueVector->size();
-        for (my $i = 0; $i < $size; $i++) {
-            my $value = $stringUtil->getNonNull($valueVector->get($i));
-            $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $duplicateNodeName, $value));
+        return $node
+    }
+    proc createNameValueNodes_overload4 {document rootNodeName duplicateNodeName valueVector} {
+        set stringUtil [::StringUtil::getInstance]
+        set node [$document createElement $rootNodeName]
+        set size [$valueVector size]
+        for {set i 0} {[expr {$i < $size}]} {jpostincr i 1} {
+            set value [$stringUtil getNonNull [$valueVector get $i]]
+            $node appendChild [::ModDomHelper::createNameValueNodes $document $duplicateNodeName $value]
         }
-        return $node;
-}
-
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub createNameValueIndexNodes {
-    my ($class, $document, $rootNodeName, $duplicateNodeName, $valueVector) = @_;
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
-        my $node = $document->createElement($rootNodeName);
-        my $size = $valueVector->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $value = $stringUtil->getNonNull($valueVector->get($index));
-            $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueIndexNodes($document, $duplicateNodeName, $index, $value));
+        return $node
+    }
+    proc createNameValueIndexNodes_overload1 {document rootNodeName duplicateNodeName valueVector} {
+        set stringUtil [::StringUtil::getInstance]
+        set node [$document createElement $rootNodeName]
+        set size [$valueVector size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set value [$stringUtil getNonNull [$valueVector get $index]]
+            $node appendChild [::ModDomHelper::createNameValueIndexNodes $document $duplicateNodeName $index $value]
         }
-        return $node;
-}
-
-
-# throws Exception
-sub createNodeWithValueNodes {
-    my ($class, $document, $rootNode, $hashMap) = @_;
-        my $node = $document->createElement($rootNode);
-        return 'org::allbinary::data::tree::dom::ModDomHelper'->createNodeWithValueNodes($document, $node, $hashMap);
-}
-
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub createNodeWithValueNodes {
-    my ($class, $document, $node, $hashMap) = @_;
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
-        my $keySet = $hashMap->keySet();
-        my $keyArray = $keySet->toArray();
-        my $size = scalar(@{$keyArray});
-        for (my $i = 0; $i < $size; $i++) {
-            my $name = $keyArray->[$i];
-            my $anyType = $hashMap->get($name);
-            my $value = $stringUtil->getNonNull($anyType);
-            $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createTextNode($document, $name, $value));
+        return $node
+    }
+    proc createNodeWithValueNodes {args} {
+        if {[llength $args] == 3 && [joverload $args {Document String HashMap}]} {return [createNodeWithValueNodes_overload0 {*}$args]}
+        if {[llength $args] == 3 && [joverload $args {Document Node HashMap}]} {return [createNodeWithValueNodes_overload1 {*}$args]}
+        if {[llength $args] ni {3 3}} {::error [jexception NoSuchMethodError "createNodeWithValueNodes with [llength $args] arguments"]}
+        ::error "No matching overload for createNodeWithValueNodes"
+    }
+    proc createNodeWithValueNodes_overload0 {document rootNode hashMap} {
+        set node [$document createElement $rootNode]
+        return [::ModDomHelper::createNodeWithValueNodes $document $node $hashMap]
+    }
+    proc createNodeWithValueNodes_overload1 {document node hashMap} {
+        set stringUtil [::StringUtil::getInstance]
+        set keySet [$hashMap keySet]
+        set keyArray [$keySet toArray]
+        set size [$keyArray length]
+        for {set i 0} {[expr {$i < $size}]} {jpostincr i 1} {
+            set name [$keyArray get $i]
+            set anyType [$hashMap get $name]
+            set value [$stringUtil getNonNull $anyType]
+            $node appendChild [::ModDomHelper::createTextNode $document $name $value]
         }
-        return $node;
+        return $node
+    }
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-# use java::util::Set ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::java::anyType::clazz::ClassUtil ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::string::CommonSeps ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::data::tree::dom::DomData ();
-
-1;
 

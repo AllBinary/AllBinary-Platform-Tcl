@@ -11,22 +11,31 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.gui.dialog
 
-# Java interface
-package org::allbinary::gui::dialog::FileJDialogListenerInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub onFiles {
-    my ($self, $files) = @_;
-    die "abstract method onFiles";
+if {[info object isa class ::FileJDialogListenerInterface]} {
+    oo::define ::FileJDialogListenerInterface superclass ::JObject
+} else {
+oo::class create ::FileJDialogListenerInterface {
+    superclass ::JObject
+}
 }
 
-use java::io::File ();
+oo::define ::FileJDialogListenerInterface {
+    method initDefaults_FileJDialogListenerInterface {} {
+    }
+    method initFields_FileJDialogListenerInterface {} {
+        return
+    }
+    
 
-1;
+    method onFiles {files} {
+        ::error [jexception AbstractMethodError onFiles]
+    }
+}
+jregisterclass {org.allbinary.gui.dialog.FileJDialogListenerInterface} ::FileJDialogListenerInterface
+
+namespace eval ::FileJDialogListenerInterface {
+}
+
 

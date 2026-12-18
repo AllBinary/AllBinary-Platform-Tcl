@@ -24,15 +24,16 @@ oo::class create ::GameInputMappingCanvas {
 
 oo::define ::GameInputMappingCanvas {
     method initDefaults_GameInputMappingCanvas {} {
-        my jset paintable {}
-        my jset helpPaintable {}
-        my jset colorFillPaintable {}
-        my jset inputMapping {}
-        my jset NONE {}
-        my jset abeClientInformation {}
-        my jset selectedGameKey {}
-        my jset selectedInput {}
-        my jset inputFactory {}
+        my variable paintable helpPaintable colorFillPaintable inputMapping NONE abeClientInformation selectedGameKey selectedInput inputFactory
+        set paintable {}
+        set helpPaintable {}
+        set colorFillPaintable {}
+        set inputMapping {}
+        set NONE {}
+        set abeClientInformation {}
+        set selectedGameKey {}
+        set selectedInput {}
+        set inputFactory {}
     }
     method initFields_GameInputMappingCanvas {} {
         
@@ -64,10 +65,11 @@ oo::define ::GameInputMappingCanvas {
     
 
     method close {} {
+        my variable NONE
         my [jsupermethod [self class] close]
         [my jget paintable] process
-        my jset selectedGameKey [my jget NONE]
-        my jset selectedInput [my jget NONE]
+        my jset selectedGameKey $NONE
+        my jset selectedInput $NONE
         my update
     }
     
@@ -131,33 +133,35 @@ oo::define ::GameInputMappingCanvas {
     
 
     method setSelectedAction {gameKey} {
+        my variable selectedGameKey selectedInput
         [my jget logUtil] putF [jstr [[[::StringMaker new] append "Selected GameKey: "] append [[my jget stringUtil] toString1 $gameKey]]] [self] "setSelectedAction"
         my jset selectedGameKey $gameKey
         my jset selectedInput [my jget NONE]
-        [my jget helpPaintable] update [my jget selectedGameKey] [my jget selectedInput]
+        [my jget helpPaintable] update $selectedGameKey $selectedInput
         [my jget repaintBehavior] onChangeRepaint [self]
     }
     
 
     method gameActionCrud {gameKey input} {
+        my variable inputMapping selectedGameKey selectedInput
         set stringBuffer [::StringMaker new]
         $stringBuffer append "Start GameKey: "
-        $stringBuffer append [[my jget stringUtil] toString1 [my jget selectedGameKey]]
+        $stringBuffer append [[my jget stringUtil] toString1 $selectedGameKey]
         $stringBuffer append " Input: "
-        $stringBuffer append [[my jget stringUtil] toString1 [my jget selectedInput]]
+        $stringBuffer append [[my jget stringUtil] toString1 $selectedInput]
         [my jget logUtil] putF [jstr $stringBuffer] [self] "gameActionCrud"
-        if {[expr {[my jget selectedInput] eq [my jget NONE]}]} {
-            set list [[[my jget inputMapping] getInputMapping] getMappedInput [my jget selectedGameKey]]
+        if {[expr {$selectedInput eq [my jget NONE]}]} {
+            set list [[$inputMapping getInputMapping] getMappedInput $selectedGameKey]
             set isInputAlreadyMappedToSelectedAction [$list contains $input]
             if {$isInputAlreadyMappedToSelectedAction} {
                 [my jget logUtil] putF [jstr [[[::StringMaker new] append "Already Mapped Input: "] append [[my jget stringUtil] toString1 $input]]] [self] "gameActionCrud"
                 my jset selectedInput $input
-                [my jget helpPaintable] update [my jget selectedGameKey] [my jget selectedInput]
+                [my jget helpPaintable] update $selectedGameKey $selectedInput
                 [my jget repaintBehavior] onChangeRepaint [self]
             } else {
                 my addNewMapping $gameKey $input
             }
-        } elseif {[[my jget inputMapping] isDelete $input]} {
+        } elseif {[$inputMapping isDelete $input]} {
             my deleteCurrentMapping
         } else {
             my setSelectedAction $gameKey
@@ -166,17 +170,18 @@ oo::define ::GameInputMappingCanvas {
     
 
     method addNewMapping {gameKey input} {
+        my variable inputMapping selectedGameKey selectedInput
         set METHOD_NAME "addNewMapping"
         [my jget logUtil] putF [[my jget commonStrings] jget START] [self] $METHOD_NAME
-        set isInputAlreadyMapped [[[my jget inputMapping] getInputMapping] isMapped $input]
-        if {[expr {[expr {!$isInputAlreadyMapped}] && [expr {![[my jget inputMapping] isSystemInput $input]}]}]} {
+        set isInputAlreadyMapped [[$inputMapping getInputMapping] isMapped $input]
+        if {[expr {[expr {!$isInputAlreadyMapped}] && [expr {![$inputMapping isSystemInput $input]}]}]} {
             set stringBuffer [::StringMaker new]
             $stringBuffer append "Add Key Mapping : GameKey: "
-            $stringBuffer append [[my jget stringUtil] toString1 [my jget selectedGameKey]]
+            $stringBuffer append [[my jget stringUtil] toString1 $selectedGameKey]
             $stringBuffer append " Input: "
-            $stringBuffer append [[my jget stringUtil] toString1 [my jget selectedInput]]
+            $stringBuffer append [[my jget stringUtil] toString1 $selectedInput]
             [my jget logUtil] putF [jstr $stringBuffer] [self] $METHOD_NAME
-            [[my jget inputMapping] getInputMapping] add [my jget selectedGameKey] $input
+            [$inputMapping getInputMapping] add $selectedGameKey $input
             my jset selectedInput $input
             my update
         } else {
@@ -187,17 +192,18 @@ oo::define ::GameInputMappingCanvas {
     
 
     method deleteCurrentMapping {} {
+        my variable inputMapping selectedGameKey selectedInput
         set METHOD_NAME "deleteCurrentMapping"
-        set list [[[my jget inputMapping] getInputMapping] getMappedInput [my jget selectedGameKey]]
+        set list [[$inputMapping getInputMapping] getMappedInput $selectedGameKey]
         if {[expr {[$list size] > 1}]} {
             set stringBuffer [::StringMaker new]
             $stringBuffer append "Start GameKey: "
             $stringBuffer append "Remove Key Mapping: GameKey: "
-            $stringBuffer append [[my jget stringUtil] toString1 [my jget selectedGameKey]]
+            $stringBuffer append [[my jget stringUtil] toString1 $selectedGameKey]
             $stringBuffer append " Input: "
-            $stringBuffer append [[my jget stringUtil] toString1 [my jget selectedInput]]
+            $stringBuffer append [[my jget stringUtil] toString1 $selectedInput]
             [my jget logUtil] putF [jstr $stringBuffer] [self] $METHOD_NAME
-            [[my jget inputMapping] getInputMapping] remove [my jget selectedGameKey] [my jget selectedInput]
+            [$inputMapping getInputMapping] remove $selectedGameKey $selectedInput
             my jset selectedInput [my jget NONE]
             my update
         } else {
@@ -207,8 +213,9 @@ oo::define ::GameInputMappingCanvas {
     
     method setDefault {args} {
         if {[llength $args] == 0} {
+        my variable NONE
         [my jget inputMapping] setDefault [my jget abeClientInformation]
-        [my jget helpPaintable] update [my jget NONE] [my jget NONE]
+        [my jget helpPaintable] update $NONE $NONE
         [my jget repaintBehavior] onChangeRepaint [self]
             return
         }

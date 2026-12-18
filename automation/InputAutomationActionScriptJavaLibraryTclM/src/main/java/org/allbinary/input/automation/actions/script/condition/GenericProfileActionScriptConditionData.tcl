@@ -11,24 +11,47 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.actions.script.condition
 
-package org::allbinary::input::automation::actions::script::condition::GenericProfileActionScriptConditionData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $NAME = "GENERIC_CONFIGURATION_PROFILE_ACTION_IF_NAME";
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::GenericProfileActionScriptConditionData]} {
+    oo::define ::GenericProfileActionScriptConditionData superclass ::JObject
+} else {
+oo::class create ::GenericProfileActionScriptConditionData {
+    superclass ::JObject
+}
 }
 
-use java::lang::Object ();
+oo::define ::GenericProfileActionScriptConditionData {
+    method initDefaults_GenericProfileActionScriptConditionData {} {
+    }
+    method initFields_GenericProfileActionScriptConditionData {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+}
+jregisterclass {org.allbinary.input.automation.actions.script.condition.GenericProfileActionScriptConditionData} ::GenericProfileActionScriptConditionData
 
-1;
+namespace eval ::GenericProfileActionScriptConditionData {
+    variable NAMEValue {}
+    variable NAMESet 0
+    proc staticGet_NAME {} {
+        variable NAMEValue
+        variable NAMESet
+        if {!$NAMESet} {
+            set NAMESet 1
+            set NAMEValue "GENERIC_CONFIGURATION_PROFILE_ACTION_IF_NAME"
+        }
+        return $NAMEValue
+    }
+    proc staticSet_NAME {value} {
+        variable NAMEValue
+        variable NAMESet
+        set NAMESet 1
+        set NAMEValue $value
+    }
+}
+
 

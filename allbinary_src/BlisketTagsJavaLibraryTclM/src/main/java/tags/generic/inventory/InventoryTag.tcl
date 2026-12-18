@@ -11,98 +11,96 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package tags.generic.inventory
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::StoreValidationTransformTag}
 
-package tags::generic::inventory::InventoryTag;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'tags::StoreValidationTransformTag';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::InventoryTag]} {
+    oo::define ::InventoryTag superclass ::StoreValidationTransformTag
+} else {
+oo::class create ::InventoryTag {
+    superclass ::StoreValidationTransformTag
+}
 }
 
+oo::define ::InventoryTag {
+    method initDefaults_InventoryTag {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_InventoryTag {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_InventoryTag
+        next
+        my initFields_InventoryTag
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        # super(...) made $self above
-    return $self;
-}
-
-
-# throws LicensingException
-sub search {
-    my ($self) = @_;
+    method search {} {
+        my variable logUtil
         try {
-            my $anyType = 'taghelpers::InventoryHelperFactory'->new()->getInstance($self->getPropertiesHashMap(), $self->{pageContext});
-            my $addressHelperClass = ref($anyType);
-            my $method = $addressHelperClass->getMethod("search", undef);
-            my $result = $method->invoke($anyType, undef);
-            $self->{pageContext}->getOut()->print($result);
-        } catch ($e) {
-            die $e;
+            set anyType [[::InventoryHelperFactory new] getInstance [my getPropertiesHashMap] [my jget pageContext]]
+            set addressHelperClass [jclassname $anyType]
+            set method [$addressHelperClass getMethod "search" {}]
+            set result [$method invoke $anyType {}]
+            [[my jget pageContext] getOut] print $result
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error $e
         }
-}
+    }
+    
 
-
-# throws LicensingException
-sub viewSummary {
-    my ($self) = @_;
+    method viewSummary {} {
+        my variable logUtil
         try {
-            my $anyType = 'taghelpers::InventoryHelperFactory'->new()->getInstance($self->getPropertiesHashMap(), $self->{pageContext});
-            my $helperClass = ref($anyType);
-            my $method = $helperClass->getMethod("viewSummary", undef);
-            my $result = $method->invoke($anyType, undef);
-            $self->{pageContext}->getOut()->print($result);
-        } catch ($e) {
-            die $e;
+            set anyType [[::InventoryHelperFactory new] getInstance [my getPropertiesHashMap] [my jget pageContext]]
+            set helperClass [jclassname $anyType]
+            set method [$helperClass getMethod "viewSummary" {}]
+            set result [$method invoke $anyType {}]
+            [[my jget pageContext] getOut] print $result
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error $e
         }
-}
+    }
+    
 
-
-# throws JspTagException
-sub doStartTag {
-    my ($self) = @_;
+    method doStartTag {} {
         try {
-            if (defined($self->getCommand())) {
-                if ($self->getCommand()->compareTo($tags::generic::inventory::org::allbinary->{globals}->{GLOBALS2}->{SEARCH}) == 0) {
-                    $self->setName("Basic Search Inventory View");
-                    $self->setObjectFile("views.generic.inventory.AutoSearchValidationInventoryView");
-                    $self->search();
-                    return $self->{EVAL_BODY_INCLUDE};
-                } elsif ($self->getCommand()->compareTo($tags::generic::inventory::org::allbinary->{globals}->{GLOBALS2}->{VIEWSUMMARY}) == 0) {
-                    $self->setName("Basic Inventory View");
-                    $self->setObjectFile("views.generic.inventory.AutoValidationInventoryView");
-                    $self->viewSummary();
-                    return $self->{EVAL_BODY_INCLUDE};
-                } elsif ($self->getCommand()->compareTo($tags::generic::inventory::org::allbinary->{globals}->{GLOBALS2}->{VIEW}) == 0) {
-                    $self->setName("Basic Inventory View");
-                    $self->setObjectFile("views.generic.inventory.AutoValidationInventoryView");
-                    return $self->SUPER::doStartTag();
+            if {[expr {[my getCommand] ne {}}]} {
+                if {[expr {[[my getCommand] compareTo [::GLOBALS2::staticGet_SEARCH]] == 0}]} {
+                    my setName "Basic Search Inventory View"
+                    my setObjectFile "views.generic.inventory.AutoSearchValidationInventoryView"
+                    my search
+                    return [::StoreValidationTransformTag::staticGet_EVAL_BODY_INCLUDE]
+                } elseif {[expr {[[my getCommand] compareTo [::GLOBALS2::staticGet_VIEWSUMMARY]] == 0}]} {
+                    my setName "Basic Inventory View"
+                    my setObjectFile "views.generic.inventory.AutoValidationInventoryView"
+                    my viewSummary
+                    return [::StoreValidationTransformTag::staticGet_EVAL_BODY_INCLUDE]
+                } elseif {[expr {[[my getCommand] compareTo [::GLOBALS2::staticGet_VIEW]] == 0}]} {
+                    my setName "Basic Inventory View"
+                    my setObjectFile "views.generic.inventory.AutoValidationInventoryView"
+                    return [my [jsupermethod [self class] doStartTag]]
                 } else {
-                    die ("No Such View Command: " . $self->getCommand());
+                    ::error [jexception Exception [string cat "No Such View Command: " [jstr [my getCommand]]]]
                 }
             }
-            die ("Command Null");
-        } catch ($e) {
-            'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagLicensingRedirect($self->{pageContext}, $e);
-            return $self->{SKIP_BODY};
+            ::error [jexception Exception "Command Null"]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::AbResponseHandler::sendJspTagLicensingRedirect [my jget pageContext] $e
+            return [::StoreValidationTransformTag::staticGet_SKIP_BODY]
         }
+    }
+}
+jregisterclass {tags.generic.inventory.InventoryTag} ::InventoryTag
+
+namespace eval ::InventoryTag {
 }
 
-use java::lang::Object ();
-# use java::lang::reflect::Method ();
-# use javax::servlet::jsp::JspTagException ();
-use org::allbinary::logic::communication::http::request::AbResponseHandler ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-use taghelpers::InventoryHelperFactory ();
-use tags::StoreValidationTransformTag ();
-
-1;
 

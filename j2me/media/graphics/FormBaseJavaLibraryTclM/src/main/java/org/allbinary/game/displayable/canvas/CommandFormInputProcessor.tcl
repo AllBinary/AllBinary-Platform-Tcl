@@ -25,16 +25,17 @@ oo::class create ::CommandFormInputProcessor {
 
 oo::define ::CommandFormInputProcessor {
     method initDefaults_CommandFormInputProcessor {} {
-        my jset MOTION_GESTURE_SOURCE_ID 0
-        my jset CLICK_DELAY 0
-        my jset clickTimeHelper {}
-        my jset DOUBLE_CLICK_DELAY 0
-        my jset doubleClickTimeHelper {}
-        my jset isSingleKeyProcessing false
-        my jset form {}
-        my jset hasPressed false
-        my jset PROCESS_COMMAND {}
-        my jset NAME_LABEL {}
+        my variable MOTION_GESTURE_SOURCE_ID CLICK_DELAY clickTimeHelper DOUBLE_CLICK_DELAY doubleClickTimeHelper isSingleKeyProcessing form hasPressed PROCESS_COMMAND NAME_LABEL
+        set MOTION_GESTURE_SOURCE_ID 0
+        set CLICK_DELAY 0
+        set clickTimeHelper {}
+        set DOUBLE_CLICK_DELAY 0
+        set doubleClickTimeHelper {}
+        set isSingleKeyProcessing false
+        set form {}
+        set hasPressed false
+        set PROCESS_COMMAND {}
+        set NAME_LABEL {}
     }
     method initFields_CommandFormInputProcessor {} {
         my jset MOTION_GESTURE_SOURCE_ID [[::GameKeyEventFactory::getInstance] jget MOTION_GESTURE_SOURCE_ID]
@@ -132,35 +133,36 @@ oo::define ::CommandFormInputProcessor {
     
 
     method processMotionInput {motionGestureEvent} {
+        my variable doubleClickTimeHelper form hasPressed
         set touchMotionGestureFactory [::TouchMotionGestureFactory::getInstance]
         set motionGestureInput [$motionGestureEvent getMotionGesture]
         if {[expr {$motionGestureInput eq [$touchMotionGestureFactory jget RELEASED]}]} {
             set point [$motionGestureEvent getCurrentPoint]
-            if {[[my jget form] isInForm $point]} {
-                set index [[my jget form] getSelectedIndexForPoint $point]
+            if {[$form isInForm $point]} {
+                set index [$form getSelectedIndexForPoint $point]
                 if {[expr {$index != [expr {-1}]}]} {
                     [::PrimaryPlayerQueueFactory::getInstance] add [::SelectSound::getInstance]
-                    if {[expr {$index == [[my jget form] getSelectedIndex]}]} {
+                    if {[expr {$index == [$form getSelectedIndex]}]} {
                         if {[[my jget clickTimeHelper] isTimeTNT]} {
                             my processCommand
                         }
                     } else {
-                        [my jget form] setSelectedIndex $index
+                        $form setSelectedIndex $index
                     }
                 } else {
                 }
             }
-            if {[my jget hasPressed]} {
-                if {[expr {![[my jget doubleClickTimeHelper] isTimeTNT]}]} {
+            if {$hasPressed} {
+                if {[expr {![$doubleClickTimeHelper isTimeTNT]}]} {
                     [my jget logUtil] putF "Double Press" [self] [[my jget gameInputStrings] jget PROCESS_MOTION_INPUT]
                     my processCommand
                 }
-                [my jget doubleClickTimeHelper] jset delay [my jget DOUBLE_CLICK_DELAY]
-                [my jget doubleClickTimeHelper] setStartTimeTNT
+                $doubleClickTimeHelper jset delay [my jget DOUBLE_CLICK_DELAY]
+                $doubleClickTimeHelper setStartTimeTNT
             }
             my jset hasPressed false
         } elseif {[expr {$motionGestureInput eq [$touchMotionGestureFactory jget PRESSED]}]} {
-            [my jget doubleClickTimeHelper] jset delay 0
+            $doubleClickTimeHelper jset delay 0
             my jset hasPressed true
         }
     }

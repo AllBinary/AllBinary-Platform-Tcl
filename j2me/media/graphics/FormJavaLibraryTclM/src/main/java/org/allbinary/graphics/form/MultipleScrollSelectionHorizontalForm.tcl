@@ -12,12 +12,13 @@ oo::class create ::MultipleScrollSelectionHorizontalForm {
 
 oo::define ::MultipleScrollSelectionHorizontalForm {
     method initDefaults_MultipleScrollSelectionHorizontalForm {} {
-        my jset rectPaintable {}
-        my jset multipleScrollSelectionHorizontalFormTypeItemIndexPaintable {}
-        my jset backgroundColor 0
-        my jset myFontProcessor {}
-        my jset logged false
-        my jset fontHeight 0
+        my variable rectPaintable multipleScrollSelectionHorizontalFormTypeItemIndexPaintable backgroundColor myFontProcessor logged fontHeight
+        set rectPaintable {}
+        set multipleScrollSelectionHorizontalFormTypeItemIndexPaintable {}
+        set backgroundColor 0
+        set myFontProcessor {}
+        set logged false
+        set fontHeight 0
     }
     method initFields_MultipleScrollSelectionHorizontalForm {} {
         my jset rectPaintable [::NullPaintable::getInstance]
@@ -53,6 +54,7 @@ oo::define ::MultipleScrollSelectionHorizontalForm {
     method init {args} {
         if {[llength $args] == 2} {
             lassign $args rectangle formType
+        my variable multipleScrollSelectionHorizontalFormTypeItemIndexPaintable
         my [jsupermethod [self class] init] $rectangle $formType
         set formTypeFactory [::FormTypeFactory::getInstance]
         if {[expr {$formType eq [$formTypeFactory jget HORIZONTAL_FORM]}]} {
@@ -98,6 +100,7 @@ oo::define ::MultipleScrollSelectionHorizontalForm {
     method paint {args} {
         if {[llength $args] == 1} {
             lassign $args graphics
+        my variable logged
         try {
             [my jget myFontProcessor] process $graphics
             set start [my getStartIndex]
@@ -110,7 +113,7 @@ oo::define ::MultipleScrollSelectionHorizontalForm {
             for {set index $start} {[expr {$index < $size}]} {jpostincr index 1} {
                 set item [my get $index]
                 if {[expr {$dx >= [[my jget rectangle] getMaxX]}]} {
-                    if {[my jget logged]} {
+                    if {$logged} {
                     } else {
                         my jset logged true
                         ::PreLogUtil::put [jstr [[[::StringMaker new] append "painting beyond maxx: "] appendint [[my jget rectangle] getMaxX]]] [self] [[my jget canvasStrings] jget PAINT]

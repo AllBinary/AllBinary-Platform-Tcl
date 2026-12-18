@@ -11,56 +11,71 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.media.image
 
-package org::allbinary::media::image::CanvasTrimUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::image::CanvasTrimUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{stringUtil} = 'org::allbinary::logic::string::StringUtil'->getInstance();
+if {[info object isa class ::CanvasTrimUtil]} {
+    oo::define ::CanvasTrimUtil superclass ::JObject
+} else {
+oo::class create ::CanvasTrimUtil {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
+oo::define ::CanvasTrimUtil {
+    method initDefaults_CanvasTrimUtil {} {
+        my variable logUtil stringUtil
+        set logUtil {}
+        set stringUtil {}
+    }
+    method initFields_CanvasTrimUtil {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset stringUtil [::StringUtil::getInstance]
+        return
+    }
 
+    constructor {} {
+        my initDefaults_CanvasTrimUtil
+        next
+        my initFields_CanvasTrimUtil
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::media::image::CanvasTrimUtil::instance;
-}
-
-
-# throws IOException
-sub process {
-    my ($self, $imageProcessorInput, $cutCanvasFromLeftReduction, $cutCanvasFromTopReduction, $cutCanvasFromRightReduction, $cutCanvasFromBottomReduction, $visitor) = @_;
-        my $bufferedImageArray = $imageProcessorInput->getBufferedImageArray();
-        my $subBufferedImageArray = [(undef) x (scalar(@{$bufferedImageArray}))];
-        my $size = scalar(@{$bufferedImageArray});
-        my $bufferedImage = undef;
-        for (my $index = 0; $index < $size; $index++) {
-            $bufferedImage = $bufferedImageArray->[$index];
-            $subBufferedImageArray->[$index] = $bufferedImage->getSubimage($cutCanvasFromLeftReduction, $cutCanvasFromTopReduction, $bufferedImage->getWidth() - $cutCanvasFromLeftReduction - $cutCanvasFromRightReduction, $bufferedImage->getHeight() - $cutCanvasFromTopReduction - $cutCanvasFromBottomReduction);
-            $visitor->visit($subBufferedImageArray->[$index], $self->{stringUtil}->{EMPTY_STRING}, $index);
+    method process {imageProcessorInput cutCanvasFromLeftReduction cutCanvasFromTopReduction cutCanvasFromRightReduction cutCanvasFromBottomReduction visitor} {
+        set bufferedImageArray [$imageProcessorInput getBufferedImageArray]
+        set subBufferedImageArray [jarray [$bufferedImageArray length] {} {ClassOrInterfaceType}]
+        set size [$bufferedImageArray length]
+        set bufferedImage {}
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set bufferedImage [$bufferedImageArray get $index]
+            $subBufferedImageArray set $index [$bufferedImage getSubimage $cutCanvasFromLeftReduction $cutCanvasFromTopReduction [expr {[expr {[$bufferedImage getWidth] - $cutCanvasFromLeftReduction}] - $cutCanvasFromRightReduction}] [expr {[expr {[$bufferedImage getHeight] - $cutCanvasFromTopReduction}] - $cutCanvasFromBottomReduction}]]
+            $visitor visit [$subBufferedImageArray get $index] [[my jget stringUtil] jget EMPTY_STRING] $index
         }
+    }
+}
+jregisterclass {org.allbinary.media.image.CanvasTrimUtil} ::CanvasTrimUtil
+
+namespace eval ::CanvasTrimUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::CanvasTrimUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::CanvasTrimUtil::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use java::awt::image::BufferedImage ();
-# use java::io::IOException ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringUtil ();
-
-1;
 

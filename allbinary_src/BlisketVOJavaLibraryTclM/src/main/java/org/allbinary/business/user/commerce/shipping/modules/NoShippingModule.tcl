@@ -11,53 +11,54 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.shipping.modules
 
-package org::allbinary::business::user::commerce::shipping::modules::NoShippingModule;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::business::user::commerce::shipping::modules::ShippingInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{name} = "No Shipping";
-    $self->{description} = "This shipping method is for items that are not shipped.";
+if {[info object isa class ::NoShippingModule]} {
+    oo::define ::NoShippingModule superclass ::JObject
+} else {
+oo::class create ::NoShippingModule {
+    superclass ::JObject
+}
 }
 
+oo::define ::NoShippingModule {
+    method initDefaults_NoShippingModule {} {
+        my variable commonStrings name description
+        set commonStrings {}
+        set name {}
+        set description {}
+    }
+    method initFields_NoShippingModule {} {
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset name "No Shipping"
+        my jset description "This shipping method is for items that are not shipped."
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_NoShippingModule
+        next
+        my initFields_NoShippingModule
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+    method getCost {order} {
+        return [::Money new]
+    }
+    
+
+    method getDescription {} {
+        return [my jget description]
+    }
+    
+
+    method getName {} {
+        return [my jget name]
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.shipping.modules.NoShippingModule} ::NoShippingModule {::ShippingInterface}
+
+namespace eval ::NoShippingModule {
 }
 
-
-sub getCost {
-    my ($self, $order) = @_;
-        return 'org::allbinary::business::user::commerce::money::Money'->new();
-}
-
-
-sub getDescription {
-    my ($self) = @_;
-        return $self->{description};
-}
-
-
-sub getName {
-    my ($self) = @_;
-        return $self->{name};
-}
-
-use java::lang::Object ();
-use org::allbinary::business::user::commerce::inventory::order::OrderInterface ();
-use org::allbinary::business::user::commerce::money::Money ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::business::user::commerce::shipping::modules::ShippingInterface ();
-
-1;
 

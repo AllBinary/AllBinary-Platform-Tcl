@@ -11,77 +11,87 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.category.properties
 
-package org::allbinary::business::category::properties::CategoryPropertiesFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::business::category::properties::CategoryPropertiesFactoryInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{categoryPropertiesInterface} = undef;
+if {[info object isa class ::CategoryPropertiesFactory]} {
+    oo::define ::CategoryPropertiesFactory superclass ::JObject
+} else {
+oo::class create ::CategoryPropertiesFactory {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of CategoryPropertiesFactory takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new1 {
-    my ($class, $name) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{categoryPropertiesInterface} = 'org::allbinary::business::category::properties::CategoryProperties'->new($name);
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $node) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{categoryPropertiesInterface} = 'org::allbinary::business::category::properties::CategoryProperties'->new($node);
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $categoryPropertiesHashMap) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{categoryPropertiesInterface} = 'org::allbinary::business::category::properties::CategoryProperties'->new($categoryPropertiesHashMap);
-    return $self;
-}
-
-
-sub getInstance {
-    my ($self) = @_;
-        try {
-            return $self->{categoryPropertiesInterface};
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            if ($org::allbinary::business::category::properties::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::category::properties::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{ENTITYFACTORYERROR})) {
-                $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{GET_INSTANCE}, $e);
+oo::define ::CategoryPropertiesFactory {
+    method initDefaults_CategoryPropertiesFactory {} {
+        my variable logUtil categoryPropertiesInterface
+        set logUtil {}
+        set categoryPropertiesInterface {}
+    }
+    method initFields_CategoryPropertiesFactory {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_CategoryPropertiesFactory
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {String}]} {
+                lassign $jctorArgs name
+                lappend jctorCalls [list jctor_CategoryPropertiesFactory_1 {*}$jctorArgs]
+                next 
+                my initFields_CategoryPropertiesFactory
+                break
             }
-            return undef;
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {Node}]} {
+                lassign $jctorArgs node
+                lappend jctorCalls [list jctor_CategoryPropertiesFactory_2 {*}$jctorArgs]
+                next 
+                my initFields_CategoryPropertiesFactory
+                break
+            }
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {HashMap}]} {
+                lassign $jctorArgs categoryPropertiesHashMap
+                lappend jctorCalls [list jctor_CategoryPropertiesFactory_3 {*}$jctorArgs]
+                next 
+                my initFields_CategoryPropertiesFactory
+                break
+            }
+            ::error "No matching CategoryPropertiesFactory constructor for [llength $jctorArgs] arguments"
         }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_CategoryPropertiesFactory_1 {name} {
+        my jset categoryPropertiesInterface [::CategoryProperties new $name]
+    }
+    
+    method jctor_CategoryPropertiesFactory_2 {node} {
+        my jset categoryPropertiesInterface [::CategoryProperties new $node]
+    }
+    
+    method jctor_CategoryPropertiesFactory_3 {categoryPropertiesHashMap} {
+        my jset categoryPropertiesInterface [::CategoryProperties new $categoryPropertiesHashMap]
+    }
+    
+
+    method getInstance {} {
+        try {
+            return [my jget categoryPropertiesInterface]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set commonStrings [::CommonStrings::getInstance]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget ENTITYFACTORYERROR]]} {
+                [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget GET_INSTANCE] $e
+            }
+            return {}
+        }
+    }
+}
+jregisterclass {org.allbinary.business.category.properties.CategoryPropertiesFactory} ::CategoryPropertiesFactory {::CategoryPropertiesFactoryInterface}
+
+namespace eval ::CategoryPropertiesFactory {
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::w3c::dom::Node ();
-use org::allbinary::business::category::properties::CategoryPropertiesFactoryInterface ();
-use org::allbinary::business::category::properties::CategoryProperties ();
-
-1;
 

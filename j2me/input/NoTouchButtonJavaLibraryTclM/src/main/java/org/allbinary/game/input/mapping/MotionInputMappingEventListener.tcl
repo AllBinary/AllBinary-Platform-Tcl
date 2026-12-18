@@ -29,9 +29,7 @@ oo::define ::MotionInputMappingEventListener {
     }
 
     constructor {} {
-        my initDefaults_MotionInputMappingEventListener
         next
-        my initFields_MotionInputMappingEventListener
     }
     
 

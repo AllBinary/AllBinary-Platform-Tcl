@@ -11,56 +11,70 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.osgi
 
-package org::allbinary::input::automation::osgi::DesktopBundle;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $DESKTOP_SYMBOLIC_NAME = "org.knopflerfish.bundle.desktop";
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{bundle} = undef;
+if {[info object isa class ::DesktopBundle]} {
+    oo::define ::DesktopBundle superclass ::JObject
+} else {
+oo::class create ::DesktopBundle {
+    superclass ::JObject
+}
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        my $bundleContext = 'bundle::input::automation::InputAutomationBundleActivator'->getBundleContext();
-        if (defined($bundleContext)) {
-            my $bundleArray = $bundleContext->getBundles();
-            for (my $index = 0; $index < scalar(@{$bundleArray}); $index++) {
-                my $bundle = $bundleArray->[$index];
-                my $symbolicName = $bundle->getSymbolicName();
-                if (($symbolicName cmp $org::allbinary::input::automation::osgi::DesktopBundle::DESKTOP_SYMBOLIC_NAME) == 0) {
-                    $self->{bundle} = $bundle;
+oo::define ::DesktopBundle {
+    method initDefaults_DesktopBundle {} {
+        my variable bundle
+        set bundle {}
+    }
+    method initFields_DesktopBundle {} {
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_DesktopBundle
+        next
+        set bundleContext [::InputAutomationBundleActivator::getBundleContext]
+        if {[expr {$bundleContext ne {}}]} {
+            set bundleArray [$bundleContext getBundles]
+            for {set index 0} {[expr {$index < [$bundleArray length]}]} {jpostincr index 1} {
+                set bundle [$bundleArray get $index]
+                set symbolicName [$bundle getSymbolicName]
+                if {[expr {[jcompareto $symbolicName [::DesktopBundle::staticGet_DESKTOP_SYMBOLIC_NAME]] == 0}]} {
+                    my jset bundle $bundle
                 }
             }
         } else {
-            my $textJDialog = 'org::allbinary::gui::dialog::BasicTextJDialog'->new("BundlContext is Null");
-            $textJDialog->setVisible(1);
+            set textJDialog [::BasicTextJDialog new "BundlContext is Null"]
+            $textJDialog setVisible true
         }
-    return $self;
+    }
+    
+
+    method start {} {
+        [my jget bundle] start
+    }
+}
+jregisterclass {org.allbinary.input.automation.osgi.DesktopBundle} ::DesktopBundle
+
+namespace eval ::DesktopBundle {
+    variable DESKTOP_SYMBOLIC_NAMEValue {}
+    variable DESKTOP_SYMBOLIC_NAMESet 0
+    proc staticGet_DESKTOP_SYMBOLIC_NAME {} {
+        variable DESKTOP_SYMBOLIC_NAMEValue
+        variable DESKTOP_SYMBOLIC_NAMESet
+        if {!$DESKTOP_SYMBOLIC_NAMESet} {
+            set DESKTOP_SYMBOLIC_NAMESet 1
+            set DESKTOP_SYMBOLIC_NAMEValue "org.knopflerfish.bundle.desktop"
+        }
+        return $DESKTOP_SYMBOLIC_NAMEValue
+    }
+    proc staticSet_DESKTOP_SYMBOLIC_NAME {value} {
+        variable DESKTOP_SYMBOLIC_NAMEValue
+        variable DESKTOP_SYMBOLIC_NAMESet
+        set DESKTOP_SYMBOLIC_NAMESet 1
+        set DESKTOP_SYMBOLIC_NAMEValue $value
+    }
 }
 
-
-# throws Exception
-sub start {
-    my ($self) = @_;
-        $self->{bundle}->start();
-}
-
-use java::lang::Object ();
-# use javax::swing ();
-use org::osgi::framework::Bundle ();
-use org::osgi::framework::BundleContext ();
-use bundle::input::automation::InputAutomationBundleActivator ();
-use org::allbinary::gui::dialog::BasicTextJDialog ();
-
-1;
 

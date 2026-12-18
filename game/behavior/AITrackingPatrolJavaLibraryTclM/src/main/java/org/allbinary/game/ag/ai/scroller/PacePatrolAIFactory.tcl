@@ -29,9 +29,7 @@ oo::define ::PacePatrolAIFactory {
     }
 
     constructor {} {
-        my initDefaults_PacePatrolAIFactory
         next
-        my initFields_PacePatrolAIFactory
     }
     
 

@@ -11,101 +11,86 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.io
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::OutputStream}
 
-package org::allbinary::logic::io::AbFileOutputStream;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{fileOutputStream} = undef;
+if {[info object isa class ::AbFileOutputStream]} {
+    oo::define ::AbFileOutputStream superclass ::OutputStream
+} else {
+oo::class create ::AbFileOutputStream {
+    superclass ::OutputStream
+}
 }
 
+oo::define ::AbFileOutputStream {
+    method initDefaults_AbFileOutputStream {} {
+        my variable fileOutputStream
+        set fileOutputStream {}
+    }
+    method initFields_AbFileOutputStream {} {
+        
+        return
+    }
+    
+    
+    
+    
+    
+    constructor {fileOutputStream} {
+        my initDefaults_AbFileOutputStream
+        next
+        my jset fileOutputStream $fileOutputStream
+    }
+    
+    method close {args} {
+        if {[llength $args] == 0} {
+        [my jget fileOutputStream] close
+            return
+        }
+        return [next {*}$args]
+    }
+    
 
-# throws FileNotFoundException
-sub createFromAbFile {
-    my ($class, $file) = @_;
-        return 'org::allbinary::logic::io::AbFileOutputStream'->new('java::io::FileOutputStream'->new('org::allbinary::logic::io::file::AbFileNativeUtil'->get($file)));
+    method getChannel {} {
+        return [[my jget fileOutputStream] getChannel]
+    }
+    
+    method write {args} {
+        if {[llength $args] == 1 && [joverload $args {array_BYTE}]} {
+            lassign $args buffer
+        [my jget fileOutputStream] write $buffer
+            return
+        }
+        if {[llength $args] == 3} {
+            lassign $args buffer offset count
+        [my jget fileOutputStream] write $buffer $offset $count
+            return
+        }
+        if {[llength $args] == 1 && [joverload $args {INT}]} {
+            lassign $args b
+        [my jget fileOutputStream] write $b
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
+}
+jregisterclass {org.allbinary.logic.io.AbFileOutputStream} ::AbFileOutputStream
+
+namespace eval ::AbFileOutputStream {
+    proc createFromAbFile {file} {
+        return [::AbFileOutputStream new [::FileOutputStream new [::AbFileNativeUtil::get $file]]]
+    }
+    proc createFromAbFileAppend {file append} {
+        return [::AbFileOutputStream new [::FileOutputStream new [$file getPath]]]
+    }
+    proc createFromFilePath {name} {
+        return [::AbFileOutputStream new [::FileOutputStream new $name]]
+    }
+    proc createFromFilePathAppend {name append} {
+        return [::AbFileOutputStream new [::FileOutputStream new $name]]
+    }
 }
 
-
-# throws FileNotFoundException
-sub createFromAbFileAppend {
-    my ($class, $file, $append) = @_;
-        return 'org::allbinary::logic::io::AbFileOutputStream'->new('java::io::FileOutputStream'->new($file->getPath()));
-}
-
-
-# throws FileNotFoundException
-sub createFromFilePath {
-    my ($class, $name) = @_;
-        return 'org::allbinary::logic::io::AbFileOutputStream'->new('java::io::FileOutputStream'->new($name));
-}
-
-
-# throws FileNotFoundException
-sub createFromFilePathAppend {
-    my ($class, $name, $append) = @_;
-        return 'org::allbinary::logic::io::AbFileOutputStream'->new('java::io::FileOutputStream'->new($name));
-}
-
-
-sub new {
-    my ($class, $fileOutputStream) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{fileOutputStream} = $fileOutputStream;
-    return $self;
-}
-
-
-# throws IOException
-sub close {
-    my ($self) = @_;
-        $self->{fileOutputStream}->close();
-}
-
-
-sub getChannel {
-    my ($self) = @_;
-        return $self->{fileOutputStream}->getChannel();
-}
-
-
-# throws IOException
-sub write {
-    my ($self, $buffer) = @_;
-        $self->{fileOutputStream}->write($buffer);
-}
-
-
-# throws IOException
-# Java overloaded method: Perl keeps the last definition
-sub write {
-    my ($self, $buffer, $offset, $count) = @_;
-        $self->{fileOutputStream}->write($buffer, $offset, $count);
-}
-
-
-# throws IOException
-# Java overloaded method: Perl keeps the last definition
-sub write {
-    my ($self, $b) = @_;
-        $self->{fileOutputStream}->write($b);
-}
-
-use java::lang::Object ();
-# use java::io::FileNotFoundException ();
-# use java::io::FileOutputStream ();
-# use java::io::IOException ();
-# use java::io::OutputStream ();
-# use java::nio::channels::FileChannel ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::file::AbFileNativeUtil ();
-
-1;
 

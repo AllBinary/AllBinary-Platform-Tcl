@@ -11,41 +11,64 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.dhtml.html.name
 
-package org::allbinary::logic::visual::dhtml::html::name::HtmlNameMathData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::visual::dhtml::html::name::HtmlNameMathData'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{EQUALS} = "_EQUALS_";
-    $self->{PLUS} = "_PLUS_";
-    $self->{MINUS} = "_MINUS_";
-    $self->{DIVIDE} = "_DIVIDE_";
-    $self->{MULTIPLY} = "_MULTIPLY_";
+if {[info object isa class ::HtmlNameMathData]} {
+    oo::define ::HtmlNameMathData superclass ::JObject
+} else {
+oo::class create ::HtmlNameMathData {
+    superclass ::JObject
+}
 }
 
+oo::define ::HtmlNameMathData {
+    method initDefaults_HtmlNameMathData {} {
+        my variable EQUALS PLUS MINUS DIVIDE MULTIPLY
+        set EQUALS {}
+        set PLUS {}
+        set MINUS {}
+        set DIVIDE {}
+        set MULTIPLY {}
+    }
+    method initFields_HtmlNameMathData {} {
+        my jset EQUALS "_EQUALS_"
+        my jset PLUS "_PLUS_"
+        my jset MINUS "_MINUS_"
+        my jset DIVIDE "_DIVIDE_"
+        my jset MULTIPLY "_MULTIPLY_"
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_HtmlNameMathData
+        next
+        my initFields_HtmlNameMathData
+    }
+}
+jregisterclass {org.allbinary.logic.visual.dhtml.html.name.HtmlNameMathData} ::HtmlNameMathData
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::visual::dhtml::html::name::HtmlNameMathData::instance;
+namespace eval ::HtmlNameMathData {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::HtmlNameMathData new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::HtmlNameMathData::staticGet_instance]
+    }
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-
-1;
 

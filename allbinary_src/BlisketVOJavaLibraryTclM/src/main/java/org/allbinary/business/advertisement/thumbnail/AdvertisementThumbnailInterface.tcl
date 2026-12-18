@@ -11,17 +11,26 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.advertisement.thumbnail
 
-# Java interface
-package org::allbinary::business::advertisement::thumbnail::AdvertisementThumbnailInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::business::advertisement::image::AdvertisementImageInterface';
+if {[info object isa class ::AdvertisementThumbnailInterface]} {
+    oo::define ::AdvertisementThumbnailInterface superclass ::JObject
+} else {
+oo::class create ::AdvertisementThumbnailInterface {
+    superclass ::JObject
+}
+}
 
+oo::define ::AdvertisementThumbnailInterface {
+    method initDefaults_AdvertisementThumbnailInterface {} {
+    }
+    method initFields_AdvertisementThumbnailInterface {} {
+        return
+    }
+}
+jregisterclass {org.allbinary.business.advertisement.thumbnail.AdvertisementThumbnailInterface} ::AdvertisementThumbnailInterface {::AdvertisementImageInterface}
 
-use org::allbinary::business::advertisement::image::AdvertisementImageInterface ();
+namespace eval ::AdvertisementThumbnailInterface {
+}
 
-1;
 

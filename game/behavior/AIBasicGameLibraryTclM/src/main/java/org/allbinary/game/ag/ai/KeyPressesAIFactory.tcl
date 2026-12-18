@@ -29,9 +29,7 @@ oo::define ::KeyPressesAIFactory {
     }
 
     constructor {} {
-        my initDefaults_KeyPressesAIFactory
         next
-        my initFields_KeyPressesAIFactory
     }
     
 

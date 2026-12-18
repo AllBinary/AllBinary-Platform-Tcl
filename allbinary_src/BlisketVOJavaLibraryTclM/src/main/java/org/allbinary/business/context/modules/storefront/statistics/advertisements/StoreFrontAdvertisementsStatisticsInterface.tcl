@@ -11,17 +11,26 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.context.modules.storefront.statistics.advertisements
 
-# Java interface
-package org::allbinary::business::context::modules::storefront::statistics::advertisements::StoreFrontAdvertisementsStatisticsInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::data::tables::TableMappingInterface';
+if {[info object isa class ::StoreFrontAdvertisementsStatisticsInterface]} {
+    oo::define ::StoreFrontAdvertisementsStatisticsInterface superclass ::JObject
+} else {
+oo::class create ::StoreFrontAdvertisementsStatisticsInterface {
+    superclass ::JObject
+}
+}
 
+oo::define ::StoreFrontAdvertisementsStatisticsInterface {
+    method initDefaults_StoreFrontAdvertisementsStatisticsInterface {} {
+    }
+    method initFields_StoreFrontAdvertisementsStatisticsInterface {} {
+        return
+    }
+}
+jregisterclass {org.allbinary.business.context.modules.storefront.statistics.advertisements.StoreFrontAdvertisementsStatisticsInterface} ::StoreFrontAdvertisementsStatisticsInterface {::TableMappingInterface}
 
-use org::allbinary::data::tables::TableMappingInterface ();
+namespace eval ::StoreFrontAdvertisementsStatisticsInterface {
+}
 
-1;
 

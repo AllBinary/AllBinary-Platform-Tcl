@@ -23,7 +23,8 @@ oo::class create ::NoMovementFactory {
 
 oo::define ::NoMovementFactory {
     method initDefaults_NoMovementFactory {} {
-        my jset movement {}
+        my variable movement
+        set movement {}
     }
     method initFields_NoMovementFactory {} {
         my jset movement [::Movement new]

@@ -24,10 +24,11 @@ oo::class create ::HealthIncludingLifeBar {
 
 oo::define ::HealthIncludingLifeBar {
     method initDefaults_HealthIncludingLifeBar {} {
-        my jset animationInterface {}
-        my jset life {}
-        my jset healthInterface {}
-        my jset allbinaryLayer {}
+        my variable animationInterface life healthInterface allbinaryLayer
+        set animationInterface {}
+        set life {}
+        set healthInterface {}
+        set allbinaryLayer {}
     }
     method initFields_HealthIncludingLifeBar {} {
         
@@ -41,7 +42,6 @@ oo::define ::HealthIncludingLifeBar {
     constructor {layerInterface life healthInterface animationInterface direction} {
         my initDefaults_HealthIncludingLifeBar
         next
-        my initFields_HealthIncludingLifeBar
         my jset allbinaryLayer $layerInterface
         my jset animationInterface $animationInterface
         my jset life $life
@@ -52,7 +52,8 @@ oo::define ::HealthIncludingLifeBar {
     
     method onHealthChange {args} {
         if {[llength $args] == 0} {
-        [my jget animationInterface] onHealthChange [jdiv [jint [expr {[jint [expr {[[my jget healthInterface] getHealth] + [jint [expr {[[my jget healthInterface] getMaxHealth] * [jint [[my jget life] get]]}]]}]] * [[my jget allbinaryLayer] getWidth]}]] [jint [expr {[[my jget healthInterface] getMaxHealth] + [jint [expr {[[my jget healthInterface] getMaxHealth] * [jint [[my jget life] getStartLives]]}]]}]]]
+        my variable life healthInterface
+        [my jget animationInterface] onHealthChange [jdiv [jint [expr {[jint [expr {[$healthInterface getHealth] + [jint [expr {[$healthInterface getMaxHealth] * [jint [$life get]]}]]}]] * [[my jget allbinaryLayer] getWidth]}]] [jint [expr {[$healthInterface getMaxHealth] + [jint [expr {[$healthInterface getMaxHealth] * [jint [$life getStartLives]]}]]}]]]
             return
         }
         return [next {*}$args]

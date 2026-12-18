@@ -29,9 +29,7 @@ oo::define ::TiledLayerFactory {
     }
 
     constructor {} {
-        my initDefaults_TiledLayerFactory
         next
-        my initFields_TiledLayerFactory
     }
     
 

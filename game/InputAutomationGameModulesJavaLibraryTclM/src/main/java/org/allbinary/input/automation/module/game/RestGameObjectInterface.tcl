@@ -11,27 +11,36 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.game
 
-# Java interface
-package org::allbinary::input::automation::module::game::RestGameObjectInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub isRestNeeded {
-    my ($self) = @_;
-    die "abstract method isRestNeeded";
+if {[info object isa class ::RestGameObjectInterface]} {
+    oo::define ::RestGameObjectInterface superclass ::JObject
+} else {
+oo::class create ::RestGameObjectInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::RestGameObjectInterface {
+    method initDefaults_RestGameObjectInterface {} {
+    }
+    method initFields_RestGameObjectInterface {} {
+        return
+    }
+    
 
-sub isAGoodTimeToRest {
-    my ($self) = @_;
-    die "abstract method isAGoodTimeToRest";
+    method isRestNeeded {} {
+        ::error [jexception AbstractMethodError isRestNeeded]
+    }
+    
+
+    method isAGoodTimeToRest {} {
+        ::error [jexception AbstractMethodError isAGoodTimeToRest]
+    }
+}
+jregisterclass {org.allbinary.input.automation.module.game.RestGameObjectInterface} ::RestGameObjectInterface
+
+namespace eval ::RestGameObjectInterface {
 }
 
-
-1;
 

@@ -23,10 +23,11 @@ oo::class create ::HttpData {
 
 oo::define ::HttpData {
     method initDefaults_HttpData {} {
-        my jset EQUALS {}
-        my jset PARAM_SEP {}
-        my jset URL_PARAM_SEP {}
-        my jset URL_LABEL {}
+        my variable EQUALS PARAM_SEP URL_PARAM_SEP URL_LABEL
+        set EQUALS {}
+        set PARAM_SEP {}
+        set URL_PARAM_SEP {}
+        set URL_LABEL {}
     }
     method initFields_HttpData {} {
         

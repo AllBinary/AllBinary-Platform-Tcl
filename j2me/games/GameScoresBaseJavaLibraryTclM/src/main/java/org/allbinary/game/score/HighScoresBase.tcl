@@ -23,7 +23,8 @@ oo::class create ::HighScoresBase {
 
 oo::define ::HighScoresBase {
     method initDefaults_HighScoresBase {} {
-        my jset commonStrings {}
+        my variable commonStrings
+        set commonStrings {}
     }
     method initFields_HighScoresBase {} {
         my jset commonStrings [::CommonStrings::getInstance]

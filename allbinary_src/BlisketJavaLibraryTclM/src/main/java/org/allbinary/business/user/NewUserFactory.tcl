@@ -11,66 +11,61 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user
 
-package org::allbinary::business::user::NewUserFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::NewUserFactory]} {
+    oo::define ::NewUserFactory superclass ::JObject
+} else {
+oo::class create ::NewUserFactory {
+    superclass ::JObject
+}
 }
 
-
-# throws Exception
-sub getInstance {
-    my ($class) = @_;
-        return 'org::allbinary::business::user::modules::User'->new();
+oo::define ::NewUserFactory {
+    method initDefaults_NewUserFactory {} {
+    }
+    method initFields_NewUserFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+    
+    
 }
+jregisterclass {org.allbinary.business.user.NewUserFactory} ::NewUserFactory
 
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($class, $transformInfoInterface) = @_;
-        my $httpTransformInfoInterface = $transformInfoInterface;
-        my $httpServletRequest = $httpTransformInfoInterface->getPageContext()->getRequest();
-        my $hashMap = 'org::allbinary::logic::communication::http::request::RequestParams'->new($httpServletRequest)->toHashMap();
-        my $role = $httpTransformInfoInterface->getPropertiesHashMap()->get($org::allbinary::business::user::role::UserRoleData::NAME->toString());
-        $hashMap->put($org::allbinary::business::user::role::UserRoleData::NAME->toString(), $role);
-        return 'org::allbinary::business::user::CreateUserFactory'->getInstance($hashMap);
-}
-
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($class, $httpServletRequest, $propertiesHashMap) = @_;
-        if (defined($propertiesHashMap)) {
-            my $requestHashMap = 'org::allbinary::logic::communication::http::request::RequestParams'->new($httpServletRequest)->toHashMap();
-            my $roleString = $propertiesHashMap->get($org::allbinary::business::user::role::UserRoleData::NAME->toString());
-            $requestHashMap->put($org::allbinary::business::user::role::UserRoleData::NAME->toString(), $roleString);
-            return 'org::allbinary::business::user::CreateUserFactory'->getInstance($requestHashMap);
+namespace eval ::NewUserFactory {
+    proc getInstance {args} {
+        if {[llength $args] == 0} {return [getInstance_overload0 {*}$args]}
+        if {[llength $args] == 1} {return [getInstance_overload1 {*}$args]}
+        if {[llength $args] == 2} {return [getInstance_overload2 {*}$args]}
+        if {[llength $args] ni {0 1 2}} {::error [jexception NoSuchMethodError "getInstance with [llength $args] arguments"]}
+        ::error "No matching overload for getInstance"
+    }
+    proc getInstance_overload0 {} {
+        return [::User new]
+    }
+    proc getInstance_overload1 {transformInfoInterface} {
+        set httpTransformInfoInterface $transformInfoInterface
+        set httpServletRequest [[$httpTransformInfoInterface getPageContext] getRequest]
+        set hashMap [[::RequestParams new $httpServletRequest] toHashMap]
+        set role [[$httpTransformInfoInterface getPropertiesHashMap] get [jstr [::UserRoleData::staticGet_NAME]]]
+        $hashMap put [jstr [::UserRoleData::staticGet_NAME]] $role
+        return [::CreateUserFactory::getInstance $hashMap]
+    }
+    proc getInstance_overload2 {httpServletRequest propertiesHashMap} {
+        if {[expr {$propertiesHashMap ne {}}]} {
+            set requestHashMap [[::RequestParams new $httpServletRequest] toHashMap]
+            set roleString [$propertiesHashMap get [jstr [::UserRoleData::staticGet_NAME]]]
+            $requestHashMap put [jstr [::UserRoleData::staticGet_NAME]] $roleString
+            return [::CreateUserFactory::getInstance $requestHashMap]
         } else {
-            die ("Null HashMap");
+            ::error [jexception Exception "Null HashMap"]
         }
+    }
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-# use javax::servlet::http::HttpServletRequest ();
-use org::allbinary::business::user::modules::User ();
-use org::allbinary::business::user::role::UserRoleData ();
-use org::allbinary::logic::communication::http::request::RequestParams ();
-use org::allbinary::logic::visual::transform::info::TransformInfoHttpInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::allbinary::business::user::CreateUserFactory ();
-
-1;
 

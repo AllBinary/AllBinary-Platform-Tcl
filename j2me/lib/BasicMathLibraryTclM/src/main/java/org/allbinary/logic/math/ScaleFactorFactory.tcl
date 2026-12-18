@@ -23,8 +23,9 @@ oo::class create ::ScaleFactorFactory {
 
 oo::define ::ScaleFactorFactory {
     method initDefaults_ScaleFactorFactory {} {
-        my jset DEFAULT_SCALE_FACTOR 0
-        my jset DEFAULT_SCALE_VALUE 0
+        my variable DEFAULT_SCALE_FACTOR DEFAULT_SCALE_VALUE
+        set DEFAULT_SCALE_FACTOR 0
+        set DEFAULT_SCALE_VALUE 0
     }
     method initFields_ScaleFactorFactory {} {
         my jset DEFAULT_SCALE_FACTOR 10

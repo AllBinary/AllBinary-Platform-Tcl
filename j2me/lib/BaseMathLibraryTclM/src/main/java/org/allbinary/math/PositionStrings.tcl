@@ -23,14 +23,15 @@ oo::class create ::PositionStrings {
 
 oo::define ::PositionStrings {
     method initDefaults_PositionStrings {} {
-        my jset X {}
-        my jset Y {}
-        my jset X_LABEL {}
-        my jset Y_LABEL {}
-        my jset Z_LABEL {}
-        my jset DX_LABEL {}
-        my jset DY_LABEL {}
-        my jset DZ_LABEL {}
+        my variable X Y X_LABEL Y_LABEL Z_LABEL DX_LABEL DY_LABEL DZ_LABEL
+        set X {}
+        set Y {}
+        set X_LABEL {}
+        set Y_LABEL {}
+        set Z_LABEL {}
+        set DX_LABEL {}
+        set DY_LABEL {}
+        set DZ_LABEL {}
     }
     method initFields_PositionStrings {} {
         my jset X "x"

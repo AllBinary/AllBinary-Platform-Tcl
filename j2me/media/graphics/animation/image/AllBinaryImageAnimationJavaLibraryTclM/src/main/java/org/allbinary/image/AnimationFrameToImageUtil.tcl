@@ -29,9 +29,7 @@ oo::define ::AnimationFrameToImageUtil {
     }
 
     constructor {} {
-        my initDefaults_AnimationFrameToImageUtil
         next
-        my initFields_AnimationFrameToImageUtil
     }
     
     

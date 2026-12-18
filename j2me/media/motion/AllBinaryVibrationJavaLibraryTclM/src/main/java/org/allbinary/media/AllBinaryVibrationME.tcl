@@ -29,9 +29,7 @@ oo::define ::AllBinaryVibrationME {
     }
 
     constructor {} {
-        my initDefaults_AllBinaryVibrationME
         next
-        my initFields_AllBinaryVibrationME
     }
     
 

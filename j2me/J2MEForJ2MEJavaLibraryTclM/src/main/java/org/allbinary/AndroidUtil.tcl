@@ -29,9 +29,7 @@ oo::define ::AndroidUtil {
     }
     
     constructor {} {
-        my initDefaults_AndroidUtil
         next
-        my initFields_AndroidUtil
     }
     
     

@@ -30,9 +30,7 @@ oo::define ::PopupCommandFormInputProcessor {
     }
     
     constructor {gameKeyEventList playerInputId gameCanvas form popupMenuInputProcessor} {
-        my initDefaults_PopupCommandFormInputProcessor
         next $gameKeyEventList $playerInputId $gameCanvas $form
-        my initFields_PopupCommandFormInputProcessor
     }
     
 

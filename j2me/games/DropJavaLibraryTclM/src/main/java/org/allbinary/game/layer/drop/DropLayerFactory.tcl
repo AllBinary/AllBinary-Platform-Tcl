@@ -23,8 +23,9 @@ oo::class create ::DropLayerFactory {
 
 oo::define ::DropLayerFactory {
     method initDefaults_DropLayerFactory {} {
-        my jset list {}
-        my jset basicArrayListUtil {}
+        my variable list basicArrayListUtil
+        set list {}
+        set basicArrayListUtil {}
     }
     method initFields_DropLayerFactory {} {
         my jset list [::BasicArrayListD new]

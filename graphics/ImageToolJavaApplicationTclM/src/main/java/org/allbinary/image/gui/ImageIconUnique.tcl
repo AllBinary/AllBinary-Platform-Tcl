@@ -11,46 +11,46 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.image.gui
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ImageIcon}
 
-package org::allbinary::image::gui::ImageIconUnique;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::image::gui::ImageIcon';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{id} = 0;
+if {[info object isa class ::ImageIconUnique]} {
+    oo::define ::ImageIconUnique superclass ::ImageIcon
+} else {
+oo::class create ::ImageIconUnique {
+    superclass ::ImageIcon
+}
 }
 
+oo::define ::ImageIconUnique {
+    method initDefaults_ImageIconUnique {} {
+        my variable id
+        set id 0
+    }
+    method initFields_ImageIconUnique {} {
+        
+        return
+    }
+    
+    constructor {bufferedImage index} {
+        my initDefaults_ImageIconUnique
+        next $bufferedImage
+        my setId $index
+    }
+    
 
-sub new {
-    my ($class, $bufferedImage, $index) = @_;
-    my $self = $class->SUPER::new($bufferedImage);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->setId($index);
-    return $self;
+    method getId {} {
+        return [my jget id]
+    }
+    
+
+    method setId {id} {
+        my jset id $id
+    }
+}
+jregisterclass {org.allbinary.image.gui.ImageIconUnique} ::ImageIconUnique
+
+namespace eval ::ImageIconUnique {
 }
 
-
-sub getId {
-    my ($self) = @_;
-        return $self->{id};
-}
-
-
-sub setId {
-    my ($self, $id) = @_;
-        $self->{id} = $id;
-}
-
-use java::lang::Object ();
-# use java::awt::image::BufferedImage ();
-# use javax::swing ();
-use org::allbinary::image::gui::ImageIcon ();
-
-1;
 

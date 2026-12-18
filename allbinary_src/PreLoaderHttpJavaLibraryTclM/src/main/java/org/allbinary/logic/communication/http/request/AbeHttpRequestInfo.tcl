@@ -11,116 +11,127 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.http.request
 
-package org::allbinary::logic::communication::http::request::AbeHttpRequestInfo;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{NAME} = "AbeHttpRequestInfo";
-    $self->{abeHttpRequestInfoData} = 'org::allbinary::logic::communication::http::request::AbeHttpRequestInfoData'->getInstance();
-    $self->{commonSeps} = 'org::allbinary::string::CommonSeps'->getInstance();
-    $self->{httpUserAgent} = undef;
-    $self->{remoteAddress} = undef;
-    $self->{remoteHost} = undef;
-    $self->{remoteHostByAddr} = undef;
-    $self->{remotePort} = undef;
-    $self->{requestedFilePath} = undef;
+if {[info object isa class ::AbeHttpRequestInfo]} {
+    oo::define ::AbeHttpRequestInfo superclass ::JObject
+} else {
+oo::class create ::AbeHttpRequestInfo {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of AbeHttpRequestInfo takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new1 {
-    my ($class, $hashMap) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
-        $self->{httpUserAgent} = $stringUtil->getNonNull($hashMap->get($self->{abeHttpRequestInfoData}->{HTTP_USER_AGENT}));
-        $self->{remoteAddress} = $stringUtil->getNonNull($hashMap->get($self->{abeHttpRequestInfoData}->{REMOTE_ADDRESS}));
-        $self->{remoteHost} = $stringUtil->getNonNull($hashMap->get($self->{abeHttpRequestInfoData}->{REMOTE_HOST}));
-        $self->{remoteHostByAddr} = $stringUtil->getNonNull($hashMap->get($self->{abeHttpRequestInfoData}->{REMOTE_HOST_BY_ADDRESS}));
-        $self->{remotePort} = $stringUtil->getNonNull($hashMap->get($self->{abeHttpRequestInfoData}->{REMOTE_PORT}));
-        $self->{requestedFilePath} = $stringUtil->getNonNull($hashMap->get($self->{abeHttpRequestInfoData}->{REQUEST_FILE_PATH}));
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $httpServletRequest) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
-        $self->{httpUserAgent} = $stringUtil->{EMPTY_STRING};
-        my $enumuration = $httpServletRequest->getHeaderNames();
-        while ($enumuration->hasMoreElements()) {
-            my $key = $enumuration->nextElement();
-            my $value = $httpServletRequest->getHeader($key);
-            if (index($key, "user") >= 0) {
-                $self->{httpUserAgent} = "key: " . $key . " value: " . $value;
+oo::define ::AbeHttpRequestInfo {
+    method initDefaults_AbeHttpRequestInfo {} {
+        my variable NAME abeHttpRequestInfoData commonSeps httpUserAgent remoteAddress remoteHost remoteHostByAddr remotePort requestedFilePath
+        set NAME {}
+        set abeHttpRequestInfoData {}
+        set commonSeps {}
+        set httpUserAgent {}
+        set remoteAddress {}
+        set remoteHost {}
+        set remoteHostByAddr {}
+        set remotePort {}
+        set requestedFilePath {}
+    }
+    method initFields_AbeHttpRequestInfo {} {
+        my jset NAME "AbeHttpRequestInfo"
+        my jset abeHttpRequestInfoData [::AbeHttpRequestInfoData::getInstance]
+        my jset commonSeps [::CommonSeps::getInstance]
+        
+        
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_AbeHttpRequestInfo
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {HashMap}]} {
+                lassign $jctorArgs hashMap
+                lappend jctorCalls [list jctor_AbeHttpRequestInfo_1 {*}$jctorArgs]
+                next 
+                my initFields_AbeHttpRequestInfo
+                break
+            }
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {HttpServletRequest}]} {
+                lassign $jctorArgs httpServletRequest
+                lappend jctorCalls [list jctor_AbeHttpRequestInfo_2 {*}$jctorArgs]
+                next 
+                my initFields_AbeHttpRequestInfo
+                break
+            }
+            ::error "No matching AbeHttpRequestInfo constructor for [llength $jctorArgs] arguments"
+        }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_AbeHttpRequestInfo_1 {hashMap} {
+        set stringUtil [::StringUtil::getInstance]
+        my jset httpUserAgent [$stringUtil getNonNull [$hashMap get [[my jget abeHttpRequestInfoData] jget HTTP_USER_AGENT]]]
+        my jset remoteAddress [$stringUtil getNonNull [$hashMap get [[my jget abeHttpRequestInfoData] jget REMOTE_ADDRESS]]]
+        my jset remoteHost [$stringUtil getNonNull [$hashMap get [[my jget abeHttpRequestInfoData] jget REMOTE_HOST]]]
+        my jset remoteHostByAddr [$stringUtil getNonNull [$hashMap get [[my jget abeHttpRequestInfoData] jget REMOTE_HOST_BY_ADDRESS]]]
+        my jset remotePort [$stringUtil getNonNull [$hashMap get [[my jget abeHttpRequestInfoData] jget REMOTE_PORT]]]
+        my jset requestedFilePath [$stringUtil getNonNull [$hashMap get [[my jget abeHttpRequestInfoData] jget REQUEST_FILE_PATH]]]
+    }
+    
+    method jctor_AbeHttpRequestInfo_2 {httpServletRequest} {
+        set stringUtil [::StringUtil::getInstance]
+        my jset httpUserAgent [$stringUtil jget EMPTY_STRING]
+        set enumuration [$httpServletRequest getHeaderNames]
+        while {[$enumuration hasMoreElements]} {
+            set key [$enumuration nextElement]
+            set value [$httpServletRequest getHeader $key]
+            if {[expr {[jstringfind $key "user" first] >= 0}]} {
+                my jset httpUserAgent [string cat [string cat [string cat "key: " $key] " value: "] $value]
             }
         }
-        $self->{remoteHostByAddr} = $stringUtil->{EMPTY_STRING};
-        $self->{remoteAddress} = $httpServletRequest->getRemoteAddr();
-        $self->{remoteHost} = $httpServletRequest->getRemoteHost();
-        $self->{requestedFilePath} = $httpServletRequest->getServletPath();
-        $self->{remotePort} = ("" . ($httpServletRequest->getRemotePort()));
-    return $self;
+        my jset remoteHostByAddr [$stringUtil jget EMPTY_STRING]
+        my jset remoteAddress [$httpServletRequest getRemoteAddr]
+        my jset remoteHost [$httpServletRequest getRemoteHost]
+        my jset requestedFilePath [$httpServletRequest getServletPath]
+        my jset remotePort [jstr [$httpServletRequest getRemotePort]]
+    }
+    
+
+    method toHashMap {} {
+        my variable abeHttpRequestInfoData
+        set hashMap [[::StdUtil::getInstance] createHashMap]
+        $hashMap put [$abeHttpRequestInfoData jget HTTP_USER_AGENT] [my jget httpUserAgent]
+        $hashMap put [$abeHttpRequestInfoData jget REMOTE_ADDRESS] [my jget remoteAddress]
+        $hashMap put [$abeHttpRequestInfoData jget REMOTE_HOST] [my jget remoteHost]
+        $hashMap put [$abeHttpRequestInfoData jget REMOTE_HOST_BY_ADDRESS] [my jget remoteHostByAddr]
+        $hashMap put [$abeHttpRequestInfoData jget REMOTE_PORT] [my jget remotePort]
+        $hashMap put [$abeHttpRequestInfoData jget REQUEST_FILE_PATH] [my jget requestedFilePath]
+        return $hashMap
+    }
+    
+
+    method toVector {} {
+        set vector [::BasicArrayListD new]
+        $vector add [my jget httpUserAgent]
+        $vector add [my jget remoteAddress]
+        $vector add [my jget remoteHost]
+        $vector add [my jget remoteHostByAddr]
+        $vector add [my jget remotePort]
+        $vector add [my jget requestedFilePath]
+        return $vector
+    }
+    
+
+    method toString {} {
+        my variable abeHttpRequestInfoData commonSeps
+        return [jstr [[[[[[[[[[[[[[[[[[[[[[[[[[::StringMaker new] append [my jget NAME]] append [$commonSeps jget COLON_SEP]] append [$abeHttpRequestInfoData jget HTTP_USER_AGENT]] append [$commonSeps jget COLON_SEP]] append [my jget httpUserAgent]] append [$commonSeps jget SPACE]] append [$abeHttpRequestInfoData jget REMOTE_ADDRESS]] append [$commonSeps jget COLON_SEP]] append [my jget remoteAddress]] append [$commonSeps jget SPACE]] append [$abeHttpRequestInfoData jget REMOTE_HOST]] append [$commonSeps jget COLON_SEP]] append [my jget remoteHost]] append [$commonSeps jget SPACE]] append [$abeHttpRequestInfoData jget REMOTE_HOST_BY_ADDRESS]] append [$commonSeps jget COLON_SEP]] append [my jget remoteHostByAddr]] append [$commonSeps jget SPACE]] append [$abeHttpRequestInfoData jget REMOTE_PORT]] append [$commonSeps jget COLON_SEP]] append [my jget remotePort]] append [$commonSeps jget SPACE]] append [$abeHttpRequestInfoData jget REQUEST_FILE_PATH]] append [$commonSeps jget COLON_SEP]] append [my jget requestedFilePath]]]
+    }
+}
+jregisterclass {org.allbinary.logic.communication.http.request.AbeHttpRequestInfo} ::AbeHttpRequestInfo
+
+namespace eval ::AbeHttpRequestInfo {
 }
 
-
-sub toHashMap {
-    my ($self) = @_;
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $hashMap->put($self->{abeHttpRequestInfoData}->{HTTP_USER_AGENT}, $self->{httpUserAgent});
-        $hashMap->put($self->{abeHttpRequestInfoData}->{REMOTE_ADDRESS}, $self->{remoteAddress});
-        $hashMap->put($self->{abeHttpRequestInfoData}->{REMOTE_HOST}, $self->{remoteHost});
-        $hashMap->put($self->{abeHttpRequestInfoData}->{REMOTE_HOST_BY_ADDRESS}, $self->{remoteHostByAddr});
-        $hashMap->put($self->{abeHttpRequestInfoData}->{REMOTE_PORT}, $self->{remotePort});
-        $hashMap->put($self->{abeHttpRequestInfoData}->{REQUEST_FILE_PATH}, $self->{requestedFilePath});
-        return $hashMap;
-}
-
-
-sub toVector {
-    my ($self) = @_;
-        my $vector = 'org::allbinary::util::BasicArrayListD'->new();
-        $vector->add($self->{httpUserAgent});
-        $vector->add($self->{remoteAddress});
-        $vector->add($self->{remoteHost});
-        $vector->add($self->{remoteHostByAddr});
-        $vector->add($self->{remotePort});
-        $vector->add($self->{requestedFilePath});
-        return $vector;
-}
-
-
-sub toString {
-    my ($self) = @_;
-        return 'org::allbinary::logic::string::StringMaker'->new()->append($self->{NAME})->append($self->{commonSeps}->{COLON_SEP})->append($self->{abeHttpRequestInfoData}->{HTTP_USER_AGENT})->append($self->{commonSeps}->{COLON_SEP})->append($self->{httpUserAgent})->append($self->{commonSeps}->{SPACE})->append($self->{abeHttpRequestInfoData}->{REMOTE_ADDRESS})->append($self->{commonSeps}->{COLON_SEP})->append($self->{remoteAddress})->append($self->{commonSeps}->{SPACE})->append($self->{abeHttpRequestInfoData}->{REMOTE_HOST})->append($self->{commonSeps}->{COLON_SEP})->append($self->{remoteHost})->append($self->{commonSeps}->{SPACE})->append($self->{abeHttpRequestInfoData}->{REMOTE_HOST_BY_ADDRESS})->append($self->{commonSeps}->{COLON_SEP})->append($self->{remoteHostByAddr})->append($self->{commonSeps}->{SPACE})->append($self->{abeHttpRequestInfoData}->{REMOTE_PORT})->append($self->{commonSeps}->{COLON_SEP})->append($self->{remotePort})->append($self->{commonSeps}->{SPACE})->append($self->{abeHttpRequestInfoData}->{REQUEST_FILE_PATH})->append($self->{commonSeps}->{COLON_SEP})->append($self->{requestedFilePath})->toString();
-}
-
-use java::lang::Object ();
-use java::util::Enumeration ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-# use javax::servlet::http::HttpServletRequest ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::logic::communication::http::request::AbeHttpRequestInfoData ();
-
-1;
 

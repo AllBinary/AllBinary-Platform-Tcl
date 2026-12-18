@@ -23,9 +23,10 @@ oo::class create ::PlayerQueue {
 
 oo::define ::PlayerQueue {
     method initDefaults_PlayerQueue {} {
-        my jset commonStrings {}
-        my jset list {}
-        my jset max 0
+        my variable commonStrings list max
+        set commonStrings {}
+        set list {}
+        set max 0
     }
     method initFields_PlayerQueue {} {
         my jset commonStrings [::CommonStrings::getInstance]
@@ -43,28 +44,30 @@ oo::define ::PlayerQueue {
     
 
     method add {sound} {
+        my variable commonStrings list
         try {
-            if {[expr {![[my jget list] contains $sound]}]} {
-                [my jget list] add $sound
+            if {[expr {![$list contains $sound]}]} {
+                $list add $sound
             }
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
-            ::PreLogUtil::put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget ADD]
+            ::PreLogUtil::put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget ADD]
         }
     }
     
 
     method process {} {
+        my variable commonStrings list
         set sound [::NoSound::getInstance]
         try {
             set played false
-            if {[expr {[[my jget list] size] > 0}]} {
-                set sound [[my jget list] removeAt 0]
+            if {[expr {[$list size] > 0}]} {
+                set sound [$list removeAt 0]
                 if {[expr {$sound ne {}}]} {
                     [$sound getPlayerP] start
                 }
-                while {[expr {[[my jget list] size] > [my jget max]}]} {
-                    [my jget list] removeAt 0
+                while {[expr {[$list size] > [my jget max]}]} {
+                    $list removeAt 0
                 }
                 set played true
             }
@@ -75,7 +78,7 @@ oo::define ::PlayerQueue {
             if {[expr {$sound ne {}}]} {
                 set resource [$sound getResource]
             }
-            ::PreLogUtil::put [jstr [[[::StringMaker new] append [[my jget commonStrings] jget EXCEPTION_LABEL]] append $resource]] [self] [[my jget commonStrings] jget PROCESS]
+            ::PreLogUtil::put [jstr [[[::StringMaker new] append [$commonStrings jget EXCEPTION_LABEL]] append $resource]] [self] [$commonStrings jget PROCESS]
             return false
         }
     }

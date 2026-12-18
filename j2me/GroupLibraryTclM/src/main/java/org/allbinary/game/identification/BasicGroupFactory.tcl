@@ -23,16 +23,17 @@ oo::class create ::BasicGroupFactory {
 
 oo::define ::BasicGroupFactory {
     method initDefaults_BasicGroupFactory {} {
-        my jset NAME {}
-        my jset NO_SUCH_GROUP {}
-        my jset GOOD {}
-        my jset ENEMY {}
-        my jset ENEMY_ON_LEVEL {}
-        my jset NONE {}
-        my jset GOOD_ARRAY {}
-        my jset ENEMY_ARRAY {}
-        my jset ENEMY_ON_LEVEL_ARRAY {}
-        my jset NONE_ARRAY {}
+        my variable NAME NO_SUCH_GROUP GOOD ENEMY ENEMY_ON_LEVEL NONE GOOD_ARRAY ENEMY_ARRAY ENEMY_ON_LEVEL_ARRAY NONE_ARRAY
+        set NAME {}
+        set NO_SUCH_GROUP {}
+        set GOOD {}
+        set ENEMY {}
+        set ENEMY_ON_LEVEL {}
+        set NONE {}
+        set GOOD_ARRAY {}
+        set ENEMY_ARRAY {}
+        set ENEMY_ON_LEVEL_ARRAY {}
+        set NONE_ARRAY {}
     }
     method initFields_BasicGroupFactory {} {
         my jset NAME "GROUP_NAME"

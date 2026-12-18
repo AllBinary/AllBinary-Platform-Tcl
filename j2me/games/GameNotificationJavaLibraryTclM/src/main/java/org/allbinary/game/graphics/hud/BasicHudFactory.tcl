@@ -23,16 +23,17 @@ oo::class create ::BasicHudFactory {
 
 oo::define ::BasicHudFactory {
     method initDefaults_BasicHudFactory {} {
-        my jset DIRECTION_EXCEPTION {}
-        my jset VERTICAL 0
-        my jset HORIZONTAL 0
-        my jset BOTTOMLEFT 0
-        my jset BOTTOMRIGHT 0
-        my jset TOPLEFT 0
-        my jset TOPRIGHT 0
-        my jset BOTTOMCENTER 0
-        my jset TOPCENTER 0
-        my jset ABSOLUTE 0
+        my variable DIRECTION_EXCEPTION VERTICAL HORIZONTAL BOTTOMLEFT BOTTOMRIGHT TOPLEFT TOPRIGHT BOTTOMCENTER TOPCENTER ABSOLUTE
+        set DIRECTION_EXCEPTION {}
+        set VERTICAL 0
+        set HORIZONTAL 0
+        set BOTTOMLEFT 0
+        set BOTTOMRIGHT 0
+        set TOPLEFT 0
+        set TOPRIGHT 0
+        set BOTTOMCENTER 0
+        set TOPCENTER 0
+        set ABSOLUTE 0
     }
     method initFields_BasicHudFactory {} {
         my jset DIRECTION_EXCEPTION "Only Horizontal Direction is Allowed Currently"

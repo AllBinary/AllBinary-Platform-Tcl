@@ -11,69 +11,83 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.android.input.motion
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::MotionEventProcessor}
 
-package org::allbinary::android::input::motion::TrackballGameInputMotionEventProcessor;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::android::input::motion::MotionEventProcessor';
-
-tie our $PROCESSOR, 'java::lang::LazyStatic', sub { 'org::allbinary::android::input::motion::TrackballGameInputMotionEventProcessor'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{listener} = 'org::allbinary::game::input::motion::action::SingleKeyPressGameKeyFromMotionGestureEventListener'->new();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+if {[info object isa class ::TrackballGameInputMotionEventProcessor]} {
+    oo::define ::TrackballGameInputMotionEventProcessor superclass ::MotionEventProcessor
+} else {
+oo::class create ::TrackballGameInputMotionEventProcessor {
+    superclass ::MotionEventProcessor
+}
 }
 
+oo::define ::TrackballGameInputMotionEventProcessor {
+    method initDefaults_TrackballGameInputMotionEventProcessor {} {
+        my variable logUtil listener commonStrings
+        set logUtil {}
+        set listener {}
+        set commonStrings {}
+    }
+    method initFields_TrackballGameInputMotionEventProcessor {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset listener [::SingleKeyPressGameKeyFromMotionGestureEventListener new]
+        my jset commonStrings [::CommonStrings::getInstance]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_TrackballGameInputMotionEventProcessor
+        next
+        my initFields_TrackballGameInputMotionEventProcessor
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::android::input::motion::TrackballGameInputMotionEventProcessor::PROCESSOR;
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
-}
-
-
-sub process {
-    my ($self, $motionEvent) = @_;
+    method process {motionEvent} {
+        my variable listener commonStrings
         try {
-            my $x = $motionEvent->getX();
-            my $y = $motionEvent->getY();
-            if ($x < 0.0) {
-                $self->{listener}->onCompleteMotionGestureInputEvent('org::allbinary::input::motion::trackball::action::LeftTrackballInputToGameKeyEventAction'->getInstance());
-            } elsif ($x > 0.0) {
-                $self->{listener}->onCompleteMotionGestureInputEvent('org::allbinary::input::motion::trackball::action::RightTrackballInputToGameKeyEventAction'->getInstance());
+            set x [$motionEvent getX]
+            set y [$motionEvent getY]
+            if {[expr {$x < 0.0}]} {
+                $listener onCompleteMotionGestureInputEvent [::LeftTrackballInputToGameKeyEventAction::getInstance]
+            } elseif {[expr {$x > 0.0}]} {
+                $listener onCompleteMotionGestureInputEvent [::RightTrackballInputToGameKeyEventAction::getInstance]
             }
-            if ($y < 0.0) {
-                $self->{listener}->onCompleteMotionGestureInputEvent('org::allbinary::input::motion::trackball::action::UpTrackballInputToGameKeyEventAction'->getInstance());
-            } elsif ($y > 0.0) {
-                $self->{listener}->onCompleteMotionGestureInputEvent('org::allbinary::input::motion::trackball::action::DownTrackballInputToGameKeyEventAction'->getInstance());
+            if {[expr {$y < 0.0}]} {
+                $listener onCompleteMotionGestureInputEvent [::UpTrackballInputToGameKeyEventAction::getInstance]
+            } elseif {[expr {$y > 0.0}]} {
+                $listener onCompleteMotionGestureInputEvent [::DownTrackballInputToGameKeyEventAction::getInstance]
             }
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{PROCESS}, $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget PROCESS] $e
         }
+    }
+}
+jregisterclass {org.allbinary.android.input.motion.TrackballGameInputMotionEventProcessor} ::TrackballGameInputMotionEventProcessor
+
+namespace eval ::TrackballGameInputMotionEventProcessor {
+    variable PROCESSORValue {}
+    variable PROCESSORSet 0
+    proc staticGet_PROCESSOR {} {
+        variable PROCESSORValue
+        variable PROCESSORSet
+        if {!$PROCESSORSet} {
+            set PROCESSORSet 1
+            set PROCESSORValue [::TrackballGameInputMotionEventProcessor new]
+        }
+        return $PROCESSORValue
+    }
+    proc staticSet_PROCESSOR {value} {
+        variable PROCESSORValue
+        variable PROCESSORSet
+        set PROCESSORSet 1
+        set PROCESSORValue $value
+    }
+    proc getInstance {} {
+        return [::TrackballGameInputMotionEventProcessor::staticGet_PROCESSOR]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use android::view::MotionEvent ();
-use org::allbinary::game::input::motion::action::SingleKeyPressGameKeyFromMotionGestureEventListener ();
-use org::allbinary::input::motion::trackball::action::DownTrackballInputToGameKeyEventAction ();
-use org::allbinary::input::motion::trackball::action::LeftTrackballInputToGameKeyEventAction ();
-use org::allbinary::input::motion::trackball::action::RightTrackballInputToGameKeyEventAction ();
-use org::allbinary::input::motion::trackball::action::UpTrackballInputToGameKeyEventAction ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::android::input::motion::MotionEventProcessor ();
-
-1;
 

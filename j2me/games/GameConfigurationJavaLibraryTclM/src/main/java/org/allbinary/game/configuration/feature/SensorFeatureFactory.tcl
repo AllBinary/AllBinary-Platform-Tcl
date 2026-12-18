@@ -23,14 +23,15 @@ oo::class create ::SensorFeatureFactory {
 
 oo::define ::SensorFeatureFactory {
     method initDefaults_SensorFeatureFactory {} {
-        my jset NO_ORIENTATION {}
-        my jset ORIENTATION_SENSORS {}
-        my jset SIMULATED_ORIENTATION_SENSORS {}
-        my jset YAW {}
-        my jset YAW_MINUS_RIGHT_PLUS_LEFT {}
-        my jset YAW_MINUS_LEFT_PLUS_RIGHT {}
-        my jset PITCH {}
-        my jset ROLL {}
+        my variable NO_ORIENTATION ORIENTATION_SENSORS SIMULATED_ORIENTATION_SENSORS YAW YAW_MINUS_RIGHT_PLUS_LEFT YAW_MINUS_LEFT_PLUS_RIGHT PITCH ROLL
+        set NO_ORIENTATION {}
+        set ORIENTATION_SENSORS {}
+        set SIMULATED_ORIENTATION_SENSORS {}
+        set YAW {}
+        set YAW_MINUS_RIGHT_PLUS_LEFT {}
+        set YAW_MINUS_LEFT_PLUS_RIGHT {}
+        set PITCH {}
+        set ROLL {}
     }
     method initFields_SensorFeatureFactory {} {
         my jset NO_ORIENTATION [::SensorFeature new "No Orientation"]

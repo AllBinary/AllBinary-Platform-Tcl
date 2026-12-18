@@ -11,47 +11,42 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tree.dom
 
-package org::allbinary::data::tree::dom::FileDomDataModel;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::data::tree::dom::DomNodeInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{file} = undef;
+if {[info object isa class ::FileDomDataModel]} {
+    oo::define ::FileDomDataModel superclass ::JObject
+} else {
+oo::class create ::FileDomDataModel {
+    superclass ::JObject
+}
 }
 
+oo::define ::FileDomDataModel {
+    method initDefaults_FileDomDataModel {} {
+        my variable file
+        set file {}
+    }
+    method initFields_FileDomDataModel {} {
+        
+        return
+    }
+    
+    constructor {file} {
+        my initDefaults_FileDomDataModel
+        next
+        my jset file $file
+    }
+    
 
-sub new {
-    my ($class, $file) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{file} = $file;
-    return $self;
+    method toXmlNode {document} {
+        set tableMappingInterface [::FileTableMapping new [my jget file]]
+        set hashMap [$tableMappingInterface toHashMap]
+        return [::ModDomHelper::createNodeWithValueNodes $document "file" $hashMap]
+    }
+}
+jregisterclass {org.allbinary.data.tree.dom.FileDomDataModel} ::FileDomDataModel {::DomNodeInterface}
+
+namespace eval ::FileDomDataModel {
 }
 
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-        my $tableMappingInterface = 'org::allbinary::data::tree::dom::FileTableMapping'->new($self->{file});
-        my $hashMap = $tableMappingInterface->toHashMap();
-        return 'org::allbinary::data::tree::dom::ModDomHelper'->createNodeWithValueNodes($document, "file", $hashMap);
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::data::tables::TableMappingInterface ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::data::tree::dom::FileTableMapping ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-
-1;
 

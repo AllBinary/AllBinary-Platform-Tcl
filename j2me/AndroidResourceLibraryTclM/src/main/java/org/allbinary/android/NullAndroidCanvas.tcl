@@ -11,27 +11,64 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.android
 
-package org::allbinary::android::NullAndroidCanvas;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $NULL_CANVAS, 'java::lang::LazyStatic', sub { 'android::graphics::Canvas'->new() };
-tie our $NULL_MEDIA_PLAYER, 'java::lang::LazyStatic', sub { 'android::media::MediaPlayer'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::NullAndroidCanvas]} {
+    oo::define ::NullAndroidCanvas superclass ::JObject
+} else {
+oo::class create ::NullAndroidCanvas {
+    superclass ::JObject
+}
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use android::graphics::Canvas ();
-# use android::media::MediaPlayer ();
+oo::define ::NullAndroidCanvas {
+    method initDefaults_NullAndroidCanvas {} {
+    }
+    method initFields_NullAndroidCanvas {} {
+        return
+    }
 
-1;
+    constructor {} {
+        next
+    }
+}
+jregisterclass {org.allbinary.android.NullAndroidCanvas} ::NullAndroidCanvas
+
+namespace eval ::NullAndroidCanvas {
+    variable NULL_CANVASValue {}
+    variable NULL_CANVASSet 0
+    proc staticGet_NULL_CANVAS {} {
+        variable NULL_CANVASValue
+        variable NULL_CANVASSet
+        if {!$NULL_CANVASSet} {
+            set NULL_CANVASSet 1
+            set NULL_CANVASValue [::Canvas new]
+        }
+        return $NULL_CANVASValue
+    }
+    proc staticSet_NULL_CANVAS {value} {
+        variable NULL_CANVASValue
+        variable NULL_CANVASSet
+        set NULL_CANVASSet 1
+        set NULL_CANVASValue $value
+    }
+    variable NULL_MEDIA_PLAYERValue {}
+    variable NULL_MEDIA_PLAYERSet 0
+    proc staticGet_NULL_MEDIA_PLAYER {} {
+        variable NULL_MEDIA_PLAYERValue
+        variable NULL_MEDIA_PLAYERSet
+        if {!$NULL_MEDIA_PLAYERSet} {
+            set NULL_MEDIA_PLAYERSet 1
+            set NULL_MEDIA_PLAYERValue [::MediaPlayer new]
+        }
+        return $NULL_MEDIA_PLAYERValue
+    }
+    proc staticSet_NULL_MEDIA_PLAYER {value} {
+        variable NULL_MEDIA_PLAYERValue
+        variable NULL_MEDIA_PLAYERSet
+        set NULL_MEDIA_PLAYERSet 1
+        set NULL_MEDIA_PLAYERValue $value
+    }
+}
+
 

@@ -23,9 +23,10 @@ oo::class create ::TextNotificationUtil {
 
 oo::define ::TextNotificationUtil {
     method initDefaults_TextNotificationUtil {} {
-        my jset TWO {}
-        my jset FALSE {}
-        my jset gameNotificationEventHandler {}
+        my variable TWO FALSE gameNotificationEventHandler
+        set TWO {}
+        set FALSE {}
+        set gameNotificationEventHandler {}
     }
     method initFields_TextNotificationUtil {} {
         my jset TWO [[::SmallIntegerSingletonFactory::getInstance] getAt 2]

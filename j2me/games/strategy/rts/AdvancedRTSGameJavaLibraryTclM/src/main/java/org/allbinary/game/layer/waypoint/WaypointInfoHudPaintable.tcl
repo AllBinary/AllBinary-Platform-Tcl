@@ -24,9 +24,10 @@ oo::class create ::WaypointInfoHudPaintable {
 
 oo::define ::WaypointInfoHudPaintable {
     method initDefaults_WaypointInfoHudPaintable {} {
-        my jset keyvalueDrawString {}
-        my jset rtsLayerP {}
-        my jset textLine2Y 0
+        my variable keyvalueDrawString rtsLayerP textLine2Y
+        set keyvalueDrawString {}
+        set rtsLayerP {}
+        set textLine2Y 0
     }
     method initFields_WaypointInfoHudPaintable {} {
         

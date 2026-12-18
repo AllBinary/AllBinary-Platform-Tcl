@@ -11,83 +11,81 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.smtp.event.handler
 
-package org::allbinary::logic::communication::smtp::event::handler::UserEmailEventHandler;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{emailVector} = undef;
-    $self->{emailInfo} = undef;
-    $self->{userEmailEventNameData} = undef;
+if {[info object isa class ::UserEmailEventHandler]} {
+    oo::define ::UserEmailEventHandler superclass ::JObject
+} else {
+oo::class create ::UserEmailEventHandler {
+    superclass ::JObject
+}
 }
 
+oo::define ::UserEmailEventHandler {
+    method initDefaults_UserEmailEventHandler {} {
+        my variable emailVector emailInfo userEmailEventNameData
+        set emailVector {}
+        set emailInfo {}
+        set userEmailEventNameData {}
+    }
+    method initFields_UserEmailEventHandler {} {
+        
+        
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_UserEmailEventHandler
+        next
+        my jset emailVector [::BasicArrayListD new]
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{emailVector} = 'org::allbinary::util::BasicArrayListD'->new();
-    return $self;
-}
-
-
-# throws Exception
-sub receiveEmailInfo {
-    my ($self, $userEmailEventNameData, $emailInfo) = @_;
-        $self->{userEmailEventNameData} = $userEmailEventNameData;
-        $self->{emailInfo} = $emailInfo;
-        $self->fireEmailEvent();
-}
-
-
-sub addListener {
-    my ($self, $vector) = @_;
-        my $size = $vector->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $userEmailEventListenerInterface = $vector->get($index);
-            $self->addListener($userEmailEventListenerInterface);
+    method receiveEmailInfo {userEmailEventNameData emailInfo} {
+        my jset userEmailEventNameData $userEmailEventNameData
+        my jset emailInfo $emailInfo
+        my fireEmailEvent
+    }
+    
+    method addListener {args} {
+        if {[llength $args] == 1 && [joverload $args {BasicArrayList}]} {
+            lassign $args vector
+        set size [$vector size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set userEmailEventListenerInterface [$vector get $index]
+            my addListener $userEmailEventListenerInterface
         }
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub addListener {
-    my ($self, $emailEventListenerInterface) = @_;
-        $self->{emailVector}->add($emailEventListenerInterface);
-}
-
-
-sub removeListener {
-    my ($self, $emailEventListenerInterface) = @_;
-        $self->{emailVector}->remove($emailEventListenerInterface);
-}
-
-
-# throws Exception
-sub fireEmailEvent {
-    my ($self) = @_;
-        my $emailEvent = 'org::allbinary::logic::communication::smtp::event::EmailEvent'->new($self, $self->{userEmailEventNameData}, $self->{emailInfo}, 0);
-        my $size = $self->{emailVector}->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $emailEventListenerInterface = $self->{emailVector}->get($index);
-            $emailEventListenerInterface->onEmailSendRequest($emailEvent);
+            return
         }
+        if {[llength $args] == 1 && [joverload $args {UserEmailEventListenerInterface}]} {
+            lassign $args emailEventListenerInterface
+        [my jget emailVector] add $emailEventListenerInterface
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
+
+    method removeListener {emailEventListenerInterface} {
+        [my jget emailVector] remove $emailEventListenerInterface
+    }
+    
+
+    method fireEmailEvent {} {
+        my variable emailVector
+        set emailEvent [::EmailEvent new [self] [my jget userEmailEventNameData] [my jget emailInfo] 0]
+        set size [$emailVector size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set emailEventListenerInterface [$emailVector get $index]
+            $emailEventListenerInterface onEmailSendRequest $emailEvent
+        }
+    }
+}
+jregisterclass {org.allbinary.logic.communication.smtp.event.handler.UserEmailEventHandler} ::UserEmailEventHandler
+
+namespace eval ::UserEmailEventHandler {
 }
 
-use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::smtp::event::EmailEvent ();
-use org::allbinary::logic::communication::smtp::event::UserEmailEventListenerInterface ();
-use org::allbinary::logic::communication::smtp::event::UserEmailEventNameData ();
-use org::allbinary::logic::communication::smtp::info::EmailInfo ();
-
-1;
 

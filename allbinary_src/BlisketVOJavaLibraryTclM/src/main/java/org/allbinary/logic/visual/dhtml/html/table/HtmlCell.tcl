@@ -11,79 +11,91 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.dhtml.html.table
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::HtmlTag}
 
-package org::allbinary::logic::visual::dhtml::html::table::HtmlCell;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::visual::dhtml::html::HtmlTag';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{END} = ">";
-    $self->{START} = "<td ";
-    $self->{ENDTAG} = "</td>";
-    $self->{HEIGHT} = "height";
-    $self->{WIDTH} = "width";
-    $self->{height} = undef;
-    $self->{width} = undef;
-    $self->{before} = undef;
-    $self->{body} = undef;
-    $self->{after} = undef;
+if {[info object isa class ::HtmlCell]} {
+    oo::define ::HtmlCell superclass ::HtmlTag
+} else {
+oo::class create ::HtmlCell {
+    superclass ::HtmlTag
+}
 }
 
+oo::define ::HtmlCell {
+    method initDefaults_HtmlCell {} {
+        my variable END START ENDTAG HEIGHT WIDTH height width before body after
+        set END {}
+        set START {}
+        set ENDTAG {}
+        set HEIGHT {}
+        set WIDTH {}
+        set height {}
+        set width {}
+        set before {}
+        set body {}
+        set after {}
+    }
+    method initFields_HtmlCell {} {
+        my jset END ">"
+        my jset START "<td "
+        my jset ENDTAG "</td>"
+        my jset HEIGHT "height"
+        my jset WIDTH "width"
+        
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {before width height after} {
+        my initDefaults_HtmlCell
+        next
+        my initFields_HtmlCell
+        my jset before [jstringfrom $before]
+        my jset after [jstringfrom $after]
+        my jset height [jstringfrom $height]
+        my jset width [jstringfrom $width]
+        my addAttribute [my jget HEIGHT] [my jget height]
+        my addAttribute [my jget WIDTH] [my jget width]
+    }
+    
 
-sub new {
-    my ($class, $before, $width, $height, $after) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{before} = ("" . $before);
-        $self->{after} = ("" . $after);
-        $self->{height} = ("" . $height);
-        $self->{width} = ("" . $width);
-        $self->addAttribute($self->{HEIGHT}, $self->{height});
-        $self->addAttribute($self->{WIDTH}, $self->{width});
-    return $self;
-}
+    method addText {body} {
+        my jset body $body
+    }
+    
 
-
-sub addText {
-    my ($self, $body) = @_;
-        $self->{body} = $body;
-}
-
-
-sub toString {
-    my ($self) = @_;
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
-        my $result = $stringUtil->{EMPTY_STRING};
-        my $attributeKeys = $self->{otherAttributes}->keySet()->toArray();
-        my $attributeSize = scalar(@{$attributeKeys});
-        $result = $self->{before};
-        $result .= $self->{START};
-        $result .= " ";
-        for (my $i = 0; $i < $attributeSize; $i++) {
-            my $key = $attributeKeys->[$i];
-            my $value = $self->{otherAttributes}->get($key);
-            if (defined($value) && ($value cmp $stringUtil->{EMPTY_STRING}) != 0) {
-                $result .= $key;
-                $result .= "=\"";
-                $result .= $value;
-                $result .= "\" ";
+    method toString {} {
+        set stringUtil [::StringUtil::getInstance]
+        set result [$stringUtil jget EMPTY_STRING]
+        set attributeKeys [[[my jget otherAttributes] keySet] toArray]
+        set attributeSize [$attributeKeys length]
+        set result [my jget before]
+        set result [string cat $result [jstr [my jget START]]]
+        set result [string cat $result [jstr " "]]
+        for {set i 0} {[expr {$i < $attributeSize}]} {jpostincr i 1} {
+            set key [$attributeKeys get $i]
+            set value [[my jget otherAttributes] get $key]
+            if {[expr {[expr {$value ne {}}] && [expr {[jcompareto $value [$stringUtil jget EMPTY_STRING]] != 0}]}]} {
+                set result [string cat $result [jstr $key]]
+                set result [string cat $result [jstr "=\""]]
+                set result [string cat $result [jstr $value]]
+                set result [string cat $result [jstr "\" "]]
             }
         }
-        $result .= $self->{END};
-        $result .= $self->{body};
-        $result .= $self->{ENDTAG};
-        $result .= $self->{after};
-        return $result;
+        set result [string cat $result [jstr [my jget END]]]
+        set result [string cat $result [jstr [my jget body]]]
+        set result [string cat $result [jstr [my jget ENDTAG]]]
+        set result [string cat $result [jstr [my jget after]]]
+        return $result
+    }
+}
+jregisterclass {org.allbinary.logic.visual.dhtml.html.table.HtmlCell} ::HtmlCell
+
+namespace eval ::HtmlCell {
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::visual::dhtml::html::HtmlTag ();
-
-1;
 

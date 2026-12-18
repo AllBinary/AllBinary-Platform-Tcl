@@ -24,11 +24,12 @@ oo::class create ::RTSLayerCompositePaintable {
 
 oo::define ::RTSLayerCompositePaintable {
     method initDefaults_RTSLayerCompositePaintable {} {
-        my jset upgradeCost {}
-        my jset downGradeCost {}
-        my jset UPGRADE {}
-        my jset DOWNGRADE {}
-        my jset upgradableRTSLayerHudPaintable {}
+        my variable upgradeCost downGradeCost UPGRADE DOWNGRADE upgradableRTSLayerHudPaintable
+        set upgradeCost {}
+        set downGradeCost {}
+        set UPGRADE {}
+        set DOWNGRADE {}
+        set upgradableRTSLayerHudPaintable {}
     }
     method initFields_RTSLayerCompositePaintable {} {
         my jset upgradeCost [[::StringUtil::getInstance] jget EMPTY_STRING]
@@ -67,8 +68,9 @@ oo::define ::RTSLayerCompositePaintable {
     method paint {args} {
         if {[llength $args] == 1} {
             lassign $args graphics
-        $graphics drawString [my getDownGradeCost] [[my jget upgradableRTSLayerHudPaintable] jget textX] [[my jget upgradableRTSLayerHudPaintable] jget costY1] 0
-        $graphics drawString [my getUpgradeCost] [[my jget upgradableRTSLayerHudPaintable] jget textX] [[my jget upgradableRTSLayerHudPaintable] jget costY] 0
+        my variable upgradableRTSLayerHudPaintable
+        $graphics drawString [my getDownGradeCost] [$upgradableRTSLayerHudPaintable jget textX] [$upgradableRTSLayerHudPaintable jget costY1] 0
+        $graphics drawString [my getUpgradeCost] [$upgradableRTSLayerHudPaintable jget textX] [$upgradableRTSLayerHudPaintable jget costY] 0
             return
         }
         return [next {*}$args]

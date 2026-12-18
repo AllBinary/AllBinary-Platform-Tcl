@@ -24,9 +24,10 @@ oo::class create ::EndGameProcessor {
 
 oo::define ::EndGameProcessor {
     method initDefaults_EndGameProcessor {} {
-        my jset gameStateFactory {}
-        my jset gameCanvas {}
-        my jset WAIT 0
+        my variable gameStateFactory gameCanvas WAIT
+        set gameStateFactory {}
+        set gameCanvas {}
+        set WAIT 0
     }
     method initFields_EndGameProcessor {} {
         my jset gameStateFactory [::GameStateFactory::getInstance]
@@ -44,20 +45,21 @@ oo::define ::EndGameProcessor {
     
     method process {args} {
         if {[llength $args] == 0} {
-        if {[[my jget gameCanvas] isHighScoreSubmitted]} {
-            if {[[[my jget gameCanvas] getGameStateTimeHelper] isElapsedTNT [my jget WAIT]]} {
-                if {[expr {[[my jget gameCanvas] getGameState] == [[my jget gameStateFactory] jget SHOW_END_RESULT_GAME_STATE]}]} {
-                    set highScoresBase [[my jget gameCanvas] jget highScoresHelper]
+        my variable gameStateFactory gameCanvas
+        if {[$gameCanvas isHighScoreSubmitted]} {
+            if {[[$gameCanvas getGameStateTimeHelper] isElapsedTNT [my jget WAIT]]} {
+                if {[expr {[$gameCanvas getGameState] == [$gameStateFactory jget SHOW_END_RESULT_GAME_STATE]}]} {
+                    set highScoresBase [$gameCanvas jget highScoresHelper]
                     set highScores [$highScoresBase getSelectedHighScores]
                     if {[expr {$highScores ne [::NullHighScoresSingletonFactory::getInstance]}]} {
                         $highScoresBase selectHighScores
-                        [[my jget gameCanvas] getRealHighScoresPaintable] setHighScores $highScores
-                        [my jget gameCanvas] setGameState [[my jget gameStateFactory] jget SHOW_HIGH_SCORE_GAME_STATE]
-                        [my jget gameCanvas] setHighScoresPaintable [[my jget gameCanvas] getRealHighScoresPaintable]
+                        [$gameCanvas getRealHighScoresPaintable] setHighScores $highScores
+                        $gameCanvas setGameState [$gameStateFactory jget SHOW_HIGH_SCORE_GAME_STATE]
+                        $gameCanvas setHighScoresPaintable [$gameCanvas getRealHighScoresPaintable]
                     }
-                } elseif {[expr {[[my jget gameCanvas] getGameState] == [[my jget gameStateFactory] jget SHOW_HIGH_SCORE_GAME_STATE]}]} {
-                    [my jget gameCanvas] setGameState [[my jget gameStateFactory] jget SHOW_END_RESULT_GAME_STATE]
-                    [my jget gameCanvas] setHighScoresPaintable [::NullPaintable::getInstance]
+                } elseif {[expr {[$gameCanvas getGameState] == [$gameStateFactory jget SHOW_HIGH_SCORE_GAME_STATE]}]} {
+                    $gameCanvas setGameState [$gameStateFactory jget SHOW_END_RESULT_GAME_STATE]
+                    $gameCanvas setHighScoresPaintable [::NullPaintable::getInstance]
                 }
             }
         }

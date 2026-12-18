@@ -23,10 +23,11 @@ oo::class create ::CollidableBaseBehavior {
 
 oo::define ::CollidableBaseBehavior {
     method initDefaults_CollidableBaseBehavior {} {
-        my jset logUtil {}
-        my jset commonStrings {}
-        my jset layerCollisionUtil {}
-        my jset collidable false
+        my variable logUtil commonStrings layerCollisionUtil collidable
+        set logUtil {}
+        set commonStrings {}
+        set layerCollisionUtil {}
+        set collidable false
     }
     method initFields_CollidableBaseBehavior {} {
         my jset logUtil [::LogUtil::getInstance]

@@ -30,9 +30,7 @@ oo::define ::ByteUtil {
     
     
     constructor {} {
-        my initDefaults_ByteUtil
         next
-        my initFields_ByteUtil
     }
     
 

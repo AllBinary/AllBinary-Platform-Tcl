@@ -23,12 +23,13 @@ oo::class create ::BasicVelocityProperties {
 
 oo::define ::BasicVelocityProperties {
     method initDefaults_BasicVelocityProperties {} {
-        my jset logUtil {}
-        my jset velocityXBasicDecimal {}
-        my jset velocityYBasicDecimal {}
-        my jset velocityZBasicDecimal {}
-        my jset axisMathVectorUtil {}
-        my jset directionUtil {}
+        my variable logUtil velocityXBasicDecimal velocityYBasicDecimal velocityZBasicDecimal axisMathVectorUtil directionUtil
+        set logUtil {}
+        set velocityXBasicDecimal {}
+        set velocityYBasicDecimal {}
+        set velocityZBasicDecimal {}
+        set axisMathVectorUtil {}
+        set directionUtil {}
     }
     method initFields_BasicVelocityProperties {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -73,29 +74,33 @@ oo::define ::BasicVelocityProperties {
     
 
     method setVelocityWithBigDecimalAndDirection {magnitudeBasicDecimal direction otherDirection} {
-        set angle [[my jget directionUtil] getAngle $direction]
-        set otherAngle [[my jget directionUtil] getAngle $otherDirection]
+        my variable directionUtil
+        set angle [$directionUtil getAngle $direction]
+        set otherAngle [$directionUtil getAngle $otherDirection]
         my setVelocityWithBigDecimal $magnitudeBasicDecimal $angle $otherAngle
     }
     
 
     method setVelocityWithDirection {magnitude direction otherDirection} {
-        set angle [[my jget directionUtil] getAngle $direction]
-        set otherAngle [[my jget directionUtil] getAngle $otherDirection]
+        my variable directionUtil
+        set angle [$directionUtil getAngle $direction]
+        set otherAngle [$directionUtil getAngle $otherDirection]
         my setVelocity $magnitude $angle $otherAngle
     }
     
 
     method addVelocityWithBigDecimalAndDirection {magnitudeBasicDecimal direction otherDirection} {
-        set angle [[my jget directionUtil] getAngle $direction]
-        set otherAngle [[my jget directionUtil] getAngle $otherDirection]
+        my variable directionUtil
+        set angle [$directionUtil getAngle $direction]
+        set otherAngle [$directionUtil getAngle $otherDirection]
         my addVelocityWithBigDecimal $magnitudeBasicDecimal $angle $otherAngle
     }
     
 
     method addVelocityWithDirection {magnitude direction otherDirection} {
-        set angle [[my jget directionUtil] getAngle $direction]
-        set otherAngle [[my jget directionUtil] getAngle $otherDirection]
+        my variable directionUtil
+        set angle [$directionUtil getAngle $direction]
+        set otherAngle [$directionUtil getAngle $otherDirection]
         my addVelocity $magnitude $angle $otherAngle
     }
     
@@ -123,22 +128,24 @@ oo::define ::BasicVelocityProperties {
     
 
     method setVelocityi {magnitude angle otherAngle} {
-        set xVector [jdiv [[my jget axisMathVectorUtil] calculateX $magnitude $angle] [[my jget velocityXBasicDecimal] getScaledFactorValue]]
-        set yVector [jdiv [[my jget axisMathVectorUtil] calculateY $magnitude $angle] [[my jget velocityYBasicDecimal] getScaledFactorValue]]
-        set zVector [jdiv [[my jget axisMathVectorUtil] calculateZ $magnitude $otherAngle] [[my jget velocityZBasicDecimal] getScaledFactorValue]]
-        [my jget velocityXBasicDecimal] setlong $xVector
-        [my jget velocityYBasicDecimal] setlong $yVector
-        [my jget velocityZBasicDecimal] setlong $zVector
+        my variable velocityXBasicDecimal velocityYBasicDecimal velocityZBasicDecimal axisMathVectorUtil
+        set xVector [jdiv [$axisMathVectorUtil calculateX $magnitude $angle] [$velocityXBasicDecimal getScaledFactorValue]]
+        set yVector [jdiv [$axisMathVectorUtil calculateY $magnitude $angle] [$velocityYBasicDecimal getScaledFactorValue]]
+        set zVector [jdiv [$axisMathVectorUtil calculateZ $magnitude $otherAngle] [$velocityZBasicDecimal getScaledFactorValue]]
+        $velocityXBasicDecimal setlong $xVector
+        $velocityYBasicDecimal setlong $yVector
+        $velocityZBasicDecimal setlong $zVector
     }
     
 
     method addVelocityi {magnitude angle otherAngle} {
-        set xVector [jdiv [[my jget axisMathVectorUtil] calculateX $magnitude $angle] [[my jget velocityXBasicDecimal] getScaledFactorValue]]
-        set yVector [jdiv [[my jget axisMathVectorUtil] calculateY $magnitude $angle] [[my jget velocityYBasicDecimal] getScaledFactorValue]]
-        set zVector [jdiv [[my jget axisMathVectorUtil] calculateZ $magnitude $otherAngle] [[my jget velocityZBasicDecimal] getScaledFactorValue]]
-        [my jget velocityXBasicDecimal] addlong $xVector
-        [my jget velocityYBasicDecimal] addlong $yVector
-        [my jget velocityZBasicDecimal] addlong $zVector
+        my variable velocityXBasicDecimal velocityYBasicDecimal velocityZBasicDecimal axisMathVectorUtil
+        set xVector [jdiv [$axisMathVectorUtil calculateX $magnitude $angle] [$velocityXBasicDecimal getScaledFactorValue]]
+        set yVector [jdiv [$axisMathVectorUtil calculateY $magnitude $angle] [$velocityYBasicDecimal getScaledFactorValue]]
+        set zVector [jdiv [$axisMathVectorUtil calculateZ $magnitude $otherAngle] [$velocityZBasicDecimal getScaledFactorValue]]
+        $velocityXBasicDecimal addlong $xVector
+        $velocityYBasicDecimal addlong $yVector
+        $velocityZBasicDecimal addlong $zVector
     }
     
 

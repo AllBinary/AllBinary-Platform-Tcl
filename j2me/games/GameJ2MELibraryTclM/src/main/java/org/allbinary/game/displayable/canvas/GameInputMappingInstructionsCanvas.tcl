@@ -24,11 +24,12 @@ oo::class create ::GameInputMappingInstructionsCanvas {
 
 oo::define ::GameInputMappingInstructionsCanvas {
     method initDefaults_GameInputMappingInstructionsCanvas {} {
-        my jset drawStringUtil {}
-        my jset TITLE {}
-        my jset instructions {}
-        my jset colorFillPaintable {}
-        my jset anchor 0
+        my variable drawStringUtil TITLE instructions colorFillPaintable anchor
+        set drawStringUtil {}
+        set TITLE {}
+        set instructions {}
+        set colorFillPaintable {}
+        set anchor 0
     }
     method initFields_GameInputMappingInstructionsCanvas {} {
         my jset drawStringUtil [::DrawStringUtil::getInstance]
@@ -57,12 +58,13 @@ oo::define ::GameInputMappingInstructionsCanvas {
     method paint {args} {
         if {[llength $args] == 1} {
             lassign $args graphics
+        my variable TITLE
         [my jget myFontProcessor] process $graphics
         [my jget colorFillPaintable] paint $graphics
         set halfWidth [[my jget displayInfo] getLastHalfWidth]
-        set beginWidth [expr {[[$graphics getFont] stringWidth [my jget TITLE]] >> 1}]
+        set beginWidth [expr {[[$graphics getFont] stringWidth $TITLE] >> 1}]
         $graphics setColor [my jget foregroundColor]
-        $graphics drawString [my jget TITLE] [jint [expr {$halfWidth - $beginWidth}]] [my jget fontHeight] [my jget anchor]
+        $graphics drawString $TITLE [jint [expr {$halfWidth - $beginWidth}]] [my jget fontHeight] [my jget anchor]
         [my jget drawStringUtil] drawCenterStrings $graphics [my jget instructions] [[my jget displayInfo] getLastWidth] [my jget fontHeight] $halfWidth [expr {3 * [my jget fontHeight]}]
         my [jsupermethod [self class] paint] $graphics
             return

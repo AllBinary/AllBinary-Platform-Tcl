@@ -23,10 +23,11 @@ oo::class create ::Features {
 
 oo::define ::Features {
     method initDefaults_Features {} {
-        my jset logUtil {}
-        my jset commonStrings {}
-        my jset list {}
-        my jset defaultList {}
+        my variable logUtil commonStrings list defaultList
+        set logUtil {}
+        set commonStrings {}
+        set list {}
+        set defaultList {}
     }
     method initFields_Features {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -48,17 +49,19 @@ oo::define ::Features {
     
 
     method addDefault {gameFeature} {
+        my variable defaultList
         my add $gameFeature
-        if {[expr {![[my jget defaultList] contains $gameFeature]}]} {
-            [my jget defaultList] add $gameFeature
+        if {[expr {![$defaultList contains $gameFeature]}]} {
+            $defaultList add $gameFeature
         }
     }
     
 
     method add {gameFeature} {
-        if {[expr {![[my jget list] contains $gameFeature]}]} {
+        my variable list
+        if {[expr {![$list contains $gameFeature]}]} {
             [my jget logUtil] putF [jstr [[[::StringMaker new] append [[::CommonLabels::getInstance] jget START_LABEL]] append [jstr $gameFeature]]] [self] [[my jget commonStrings] jget ADD]
-            [my jget list] add $gameFeature
+            $list add $gameFeature
             [::GameFeatureEventHandler::getInstance] fireEvent [::GameFeatureEvent new $gameFeature [jstr $gameFeature]]
         }
     }
@@ -72,15 +75,17 @@ oo::define ::Features {
     
 
     method remove {gameFeature} {
-        if {[[my jget list] contains $gameFeature]} {
-            [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget REMOVE]
-            [my jget list] remove $gameFeature
+        my variable commonStrings list
+        if {[$list contains $gameFeature]} {
+            [my jget logUtil] putF [$commonStrings jget START] [self] [$commonStrings jget REMOVE]
+            $list remove $gameFeature
             [::GameFeatureEventHandler::getInstance] fireEvent [::GameFeatureEvent new $gameFeature [jstr $gameFeature]]
         }
     }
     
 
     method init {} {
+        my variable commonStrings
         try {
             set gameFeatureFactory [::GameFeatureFactory::getInstance]
             set inputFeatureFactory [::InputFeatureFactory::getInstance]
@@ -107,7 +112,7 @@ oo::define ::Features {
             my addDefault [[::MainFeatureFactory::getInstance] jget LOAD_ONDEMAND]
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
-            ::PreLogUtil::putOE [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget INIT] $e
+            ::PreLogUtil::putOE [$commonStrings jget EXCEPTION] [self] [$commonStrings jget INIT] $e
         }
     }
     

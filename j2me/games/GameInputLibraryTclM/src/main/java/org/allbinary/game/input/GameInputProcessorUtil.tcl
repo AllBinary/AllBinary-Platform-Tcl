@@ -29,9 +29,7 @@ oo::define ::GameInputProcessorUtil {
     }
 
     constructor {} {
-        my initDefaults_GameInputProcessorUtil
         next
-        my initFields_GameInputProcessorUtil
     }
     
 }

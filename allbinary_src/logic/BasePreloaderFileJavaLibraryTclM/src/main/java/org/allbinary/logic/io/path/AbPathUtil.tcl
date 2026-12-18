@@ -23,7 +23,8 @@ oo::class create ::AbPathUtil {
 
 oo::define ::AbPathUtil {
     method initDefaults_AbPathUtil {} {
-        my jset NO_ABPATH {}
+        my variable NO_ABPATH
+        set NO_ABPATH {}
     }
     method initFields_AbPathUtil {} {
         my jset NO_ABPATH [::AbPath::createAbPath]

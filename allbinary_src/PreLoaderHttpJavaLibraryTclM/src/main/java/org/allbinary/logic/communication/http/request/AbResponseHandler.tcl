@@ -11,129 +11,115 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.http.request
 
-package org::allbinary::logic::communication::http::request::AbResponseHandler;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::AbResponseHandler]} {
+    oo::define ::AbResponseHandler superclass ::JObject
+} else {
+oo::class create ::AbResponseHandler {
+    superclass ::JObject
+}
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+oo::define ::AbResponseHandler {
+    method initDefaults_AbResponseHandler {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_AbResponseHandler {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_AbResponseHandler
+        next
+        my initFields_AbResponseHandler
+    }
+    
+    
+    
+    
+    
 }
+jregisterclass {org.allbinary.logic.communication.http.request.AbResponseHandler} ::AbResponseHandler
 
-
-# throws JspTagException
-sub sendJspTagRedirect {
-    my ($class, $pageContext, $e) = @_;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+namespace eval ::AbResponseHandler {
+    proc sendJspTagRedirect {pageContext e} {
+        set logUtil [::LogUtil::getInstance]
         try {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAGERROR})) {
-                $logUtil->put("Jsp Tag Exception", "AbResponseHandler", "sendJspRedirect()", $e);
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget JSPTAGERROR]]} {
+                $logUtil put "Jsp Tag Exception" "AbResponseHandler" "sendJspRedirect()" $e
             }
-            'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendRedirect($pageContext, 'org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{ERRORPAGE});
-        } catch ($e2) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{LICENSINGERROR})) {
-                $logUtil->put("Exception in Redirect Handling", "AbResponseHandler", "sendJspRedirect", $e);
+            ::AbResponseHandler::sendRedirect $pageContext [[::FREEBLISKET_PATH_GLOBALS::getInstance] jget ERRORPAGE]
+        } on error {e2 jcatchOptions} {
+            set e2 [jcaughtThrowable $e2 $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget LICENSINGERROR]]} {
+                $logUtil put "Exception in Redirect Handling" "AbResponseHandler" "sendJspRedirect" $e
             }
-            die ("JspTagException");
+            ::error [::JspTagException new]
         }
-}
-
-
-# throws ServletException
-sub sendServletRedirect {
-    my ($class, $pageContext, $e) = @_;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    }
+    proc sendServletRedirect {pageContext e} {
+        set logUtil [::LogUtil::getInstance]
         try {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAGERROR})) {
-                $logUtil->put("Jsp Tag Exception", "AbResponseHandler", "sendJspRedirect()", $e);
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget JSPTAGERROR]]} {
+                $logUtil put "Jsp Tag Exception" "AbResponseHandler" "sendJspRedirect()" $e
             }
-            'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendRedirect($pageContext, 'org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{ERRORPAGE});
-        } catch ($e2) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{LICENSINGERROR})) {
-                $logUtil->put("Exception in Redirect Handling", "AbResponseHandler", "sendJspRedirect", $e);
+            ::AbResponseHandler::sendRedirect $pageContext [[::FREEBLISKET_PATH_GLOBALS::getInstance] jget ERRORPAGE]
+        } on error {e2 jcatchOptions} {
+            set e2 [jcaughtThrowable $e2 $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget LICENSINGERROR]]} {
+                $logUtil put "Exception in Redirect Handling" "AbResponseHandler" "sendJspRedirect" $e
             }
-            die ("ServletException");
+            ::error [::ServletException new]
         }
-}
-
-
-# throws JspTagException
-sub sendJspTagLicensingRedirect {
-    my ($class, $pageContext, $e) = @_;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    }
+    proc sendJspTagLicensingRedirect {pageContext e} {
+        set logUtil [::LogUtil::getInstance]
         try {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAGERROR})) {
-                $logUtil->put("Licensing Exception", "AbResponseHandler", "sendJspTagLicensingRedirect()", $e);
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget JSPTAGERROR]]} {
+                $logUtil put "Licensing Exception" "AbResponseHandler" "sendJspTagLicensingRedirect()" $e
             }
-            'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendRedirect($pageContext, 'org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{LICENSEERRORPAGE});
-        } catch ($e2) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{LICENSINGERROR})) {
-                $logUtil->put("Exception in Redirect Handling", "AbResponseHandler", "sendJspTagLicensingRedirect", $e);
+            ::AbResponseHandler::sendRedirect $pageContext [[::FREEBLISKET_PATH_GLOBALS::getInstance] jget LICENSEERRORPAGE]
+        } on error {e2 jcatchOptions} {
+            set e2 [jcaughtThrowable $e2 $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget LICENSINGERROR]]} {
+                $logUtil put "Exception in Redirect Handling" "AbResponseHandler" "sendJspTagLicensingRedirect" $e
             }
-            die ("JspTagException");
+            ::error [::JspTagException new]
         }
-}
-
-
-# throws ServletException
-sub sendServletLicensingRedirect {
-    my ($class, $pageContext, $e) = @_;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    }
+    proc sendServletLicensingRedirect {pageContext e} {
+        set logUtil [::LogUtil::getInstance]
         try {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAGERROR})) {
-                $logUtil->put("Licensing Exception", "AbResponseHandler", "sendServletLicensingRedirect()", $e);
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget JSPTAGERROR]]} {
+                $logUtil put "Licensing Exception" "AbResponseHandler" "sendServletLicensingRedirect()" $e
             }
-            'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendRedirect($pageContext, 'org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{LICENSEERRORPAGE});
-        } catch ($e2) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{LICENSINGERROR})) {
-                $logUtil->put("Exception in Redirect Handling", "AbResponseHandler", "sendServletLicensingRedirect", $e);
+            ::AbResponseHandler::sendRedirect $pageContext [[::FREEBLISKET_PATH_GLOBALS::getInstance] jget LICENSEERRORPAGE]
+        } on error {e2 jcatchOptions} {
+            set e2 [jcaughtThrowable $e2 $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget LICENSINGERROR]]} {
+                $logUtil put "Exception in Redirect Handling" "AbResponseHandler" "sendServletLicensingRedirect" $e
             }
-            die ("ServletException");
+            ::error [::ServletException new]
         }
-}
-
-
-# throws Exception
-sub sendRedirect {
-    my ($class, $pageContext, $page) = @_;
-        my $request = $pageContext->getRequest();
-        my $response = $pageContext->getResponse();
-        my $requestDispatcher = $request->getRequestDispatcher($page);
-        if ($response->isCommitted()) {
-            $response->sendRedirect($page);
+    }
+    proc sendRedirect {pageContext page} {
+        set request [$pageContext getRequest]
+        set response [$pageContext getResponse]
+        set requestDispatcher [$request getRequestDispatcher $page]
+        if {[$response isCommitted]} {
+            $response sendRedirect $page
         } else {
             try {
-                $requestDispatcher->forward($request, $response);
-            } catch ($e) {
-                $pageContext->getOut()->print("Error: " . $page);
+                $requestDispatcher forward $request $response
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+                [$pageContext getOut] print [string cat "Error: " $page]
             }
         }
+    }
 }
 
-use java::lang::Object ();
-# use javax::servlet::RequestDispatcher ();
-# use javax::servlet::ServletException ();
-# use javax::servlet::http::HttpServletRequest ();
-# use javax::servlet::http::HttpServletResponse ();
-# use javax::servlet::jsp::JspTagException ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::globals::FREEBLISKET_PATH_GLOBALS ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
-
-1;
 

@@ -29,9 +29,7 @@ oo::define ::PaintableToImageUtil {
     }
 
     constructor {} {
-        my initDefaults_PaintableToImageUtil
         next
-        my initFields_PaintableToImageUtil
     }
     
 }

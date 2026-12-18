@@ -23,16 +23,17 @@ oo::class create ::ImageCacheBase {
 
 oo::define ::ImageCacheBase {
     method initDefaults_ImageCacheBase {} {
-        my jset logUtil {}
-        my jset imageFactory {}
-        my jset hashtable {}
-        my jset SIZE 0
-        my jset widths {}
-        my jset heights {}
-        my jset listOfList {}
-        my jset availableListOfList {}
-        my jset volume 0
-        my jset nextIndex 0
+        my variable logUtil imageFactory hashtable SIZE widths heights listOfList availableListOfList volume nextIndex
+        set logUtil {}
+        set imageFactory {}
+        set hashtable {}
+        set SIZE 0
+        set widths {}
+        set heights {}
+        set listOfList {}
+        set availableListOfList {}
+        set volume 0
+        set nextIndex 0
     }
     method initFields_ImageCacheBase {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -71,19 +72,21 @@ oo::define ::ImageCacheBase {
     
 
     method releaseAll {} {
-        for {set index [jint [expr {[[my jget listOfList] length] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
-            [[my jget availableListOfList] get $index] clear
-            [[my jget availableListOfList] get $index] addAllList [[my jget listOfList] get $index]
+        my variable listOfList availableListOfList
+        for {set index [jint [expr {[$listOfList length] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+            [$availableListOfList get $index] clear
+            [$availableListOfList get $index] addAllList [$listOfList get $index]
         }
         [my jget logUtil] putF [jstr [[[::StringMaker new] append "ImageCache: "] append [jstr [self]]]] [self] "releaseAll"
     }
     
 
     method getIndexWH {width height} {
+        my variable widths
         set foundIndex [expr {-1}]
-        set size [[my jget widths] length]
+        set size [$widths length]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-            if {[expr {[expr {[[my jget widths] get $index] == $width}] && [expr {[[my jget heights] get $index] == $height}]}]} {
+            if {[expr {[expr {[$widths get $index] == $width}] && [expr {[[my jget heights] get $index] == $height}]}]} {
                 set foundIndex $index
                 return $foundIndex
             }
@@ -93,9 +96,10 @@ oo::define ::ImageCacheBase {
     
 
     method getFromAvailable {foundIndex width height} {
+        my variable availableListOfList
         if {[expr {$foundIndex != [expr {-1}]}]} {
-            if {[expr {[[[my jget availableListOfList] get $foundIndex] size] > 0}]} {
-                set list [[my jget availableListOfList] get $foundIndex]
+            if {[expr {[[$availableListOfList get $foundIndex] size] > 0}]} {
+                set list [$availableListOfList get $foundIndex]
                 return [$list removeAt [jint [expr {[$list size] - 1}]]]
             }
         }

@@ -30,9 +30,7 @@ oo::define ::GPointCircularPool {
     }
     
     constructor {size} {
-        my initDefaults_GPointCircularPool
         next
-        my initFields_GPointCircularPool
         my jset circularIndexUtil [::CircularIndexUtil::createInstance $size]
         my jset OBJECT_ARRAY [jarray $size {} {ClassOrInterfaceType}]
         for {set index [jint [expr {$size - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {

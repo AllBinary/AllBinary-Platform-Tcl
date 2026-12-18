@@ -24,7 +24,8 @@ oo::class create ::DelayedConstantVelocityMovement {
 
 oo::define ::DelayedConstantVelocityMovement {
     method initDefaults_DelayedConstantVelocityMovement {} {
-        my jset timeDelayHelper {}
+        my variable timeDelayHelper
+        set timeDelayHelper {}
     }
     method initFields_DelayedConstantVelocityMovement {} {
         my jset timeDelayHelper [::TimeDelayHelper new 60]

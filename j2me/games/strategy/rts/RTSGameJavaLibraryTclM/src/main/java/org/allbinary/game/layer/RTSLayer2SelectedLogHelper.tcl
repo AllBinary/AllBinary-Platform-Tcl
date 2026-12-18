@@ -24,9 +24,10 @@ oo::class create ::RTSLayer2SelectedLogHelper {
 
 oo::define ::RTSLayer2SelectedLogHelper {
     method initDefaults_RTSLayer2SelectedLogHelper {} {
-        my jset logUtil {}
-        my jset TRACK_TO_FIRE_OR_MOVE {}
-        my jset BUILDING_CHASE {}
+        my variable logUtil TRACK_TO_FIRE_OR_MOVE BUILDING_CHASE
+        set logUtil {}
+        set TRACK_TO_FIRE_OR_MOVE {}
+        set BUILDING_CHASE {}
     }
     method initFields_RTSLayer2SelectedLogHelper {} {
         my jset logUtil [::LogUtil::getInstance]

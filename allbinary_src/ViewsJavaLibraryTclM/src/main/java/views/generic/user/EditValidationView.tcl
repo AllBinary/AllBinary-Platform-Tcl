@@ -11,122 +11,120 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.generic.user
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::UserView}
 
-package views::generic::user::EditValidationView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'views::generic::user::UserView','org::allbinary::logic::control::validate::ValidationComponentInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::EditValidationView]} {
+    oo::define ::EditValidationView superclass ::UserView
+} else {
+oo::class create ::EditValidationView {
+    superclass ::UserView
+}
 }
 
-
-sub new {
-    my ($class, $transformInfoInterface) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface);
-    _init_fields($self);
-        # super(...) made $self above
-    return $self;
-}
-
-
-sub isValid {
-    my ($self) = @_;
+oo::define ::EditValidationView {
+    method initDefaults_EditValidationView {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_EditValidationView {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    constructor {transformInfoInterface} {
+        my initDefaults_EditValidationView
+        next $transformInfoInterface
+        my initFields_EditValidationView
+    }
+    
+    method isValid {args} {
+        if {[llength $args] == 0} {
+        my variable logUtil
         try {
-            if ('org::allbinary::business::user::username::UserName'->getInstance()->isValid($self->getWeblisketSession()->getUserName()) == 0) {
-                if ($views::generic::user::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::generic::user::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                    $self->{logUtil}->putF("Failed to validate username", $self, $self->{commonStrings}->{IS_VALID});
+            if {[expr {[[::UserName::getInstance] isValid [[my getWeblisketSession] getUserName]] == false}]} {
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                    $logUtil putF "Failed to validate username" [self] [[my jget commonStrings] jget IS_VALID]
                 }
-                return 0;
+                return false
             }
-            $self->{user} = 'org::allbinary::data::tables::user::UserEntityFactory'->getInstance()->getUser($self->getWeblisketSession()->getUserName());
-            if (!defined($self->{user})) {
-                if ($views::generic::user::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::generic::user::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                    $self->{logUtil}->putF("User does not exist", $self, $self->{commonStrings}->{IS_VALID});
+            my jset user [[::UserEntityFactory::getInstance] getUser [[my getWeblisketSession] getUserName]]
+            if {[expr {[my jget user] eq {}}]} {
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                    $logUtil putF "User does not exist" [self] [[my jget commonStrings] jget IS_VALID]
                 }
-                return 0;
+                return false
             }
-            if ($self->{user}->isValid() == 0) {
-                if ($views::generic::user::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::generic::user::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                    $self->{logUtil}->putF("User exists but is invalid - Probably manually modified", $self, $self->{commonStrings}->{IS_VALID});
+            if {[expr {[[my jget user] isValid] == false}]} {
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                    $logUtil putF "User exists but is invalid - Probably manually modified" [self] [[my jget commonStrings] jget IS_VALID]
                 }
-                return 0;
+                return false
             }
-            return 1;
-        } catch ($e) {
-            if ($views::generic::user::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::generic::user::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                $self->{logUtil}->put("Failed to validate", $self, $self->{commonStrings}->{IS_VALID}, $e);
+            return true
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                $logUtil put "Failed to validate" [self] [[my jget commonStrings] jget IS_VALID] $e
             }
-            return 0;
+            return false
         }
-}
+            return
+        }
+        return [next {*}$args]
+    }
+    
 
-
-sub validationInfo {
-    my ($self) = @_;
+    method validationInfo {} {
+        my variable logUtil
         try {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            if ('org::allbinary::business::user::username::UserName'->getInstance()->isValid($self->getWeblisketSession()->getUserName()) == 0) {
-                if ($views::generic::user::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::generic::user::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                    $self->{logUtil}->putF("Failed to validate username", $self, "validationInfo()");
+            set stringBuffer [::StringMaker new]
+            if {[expr {[[::UserName::getInstance] isValid [[my getWeblisketSession] getUserName]] == false}]} {
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                    $logUtil putF "Failed to validate username" [self] "validationInfo()"
                 }
-                $stringBuffer->append("Session User Name is not valid - Your session data has been logged!");
+                $stringBuffer append "Session User Name is not valid - Your session data has been logged!"
             }
-            if (!defined($self->{user})) {
-                if ($views::generic::user::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::generic::user::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                    $self->{logUtil}->putF("User does not exist", $self, $self->{commonStrings}->{IS_VALID});
+            if {[expr {[my jget user] eq {}}]} {
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                    $logUtil putF "User does not exist" [self] [[my jget commonStrings] jget IS_VALID]
                 }
-                $stringBuffer->append("User profile does not exist - Your session data has been logged!");
+                $stringBuffer append "User profile does not exist - Your session data has been logged!"
             }
-            if ($self->{user}->isValid() == 0) {
-                if ($views::generic::user::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::generic::user::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                    $self->{logUtil}->putF("User exists but is invalid - Probably manually modified", $self, $self->{commonStrings}->{IS_VALID});
+            if {[expr {[[my jget user] isValid] == false}]} {
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                    $logUtil putF "User exists but is invalid - Probably manually modified" [self] [[my jget commonStrings] jget IS_VALID]
                 }
-                $stringBuffer->append($self->{user}->validationInfo());
+                $stringBuffer append [[my jget user] validationInfo]
             }
-            return $stringBuffer->toString();
-        } catch ($e) {
-            if ($views::generic::user::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::generic::user::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                $self->{logUtil}->put("Failed to generate validation error info", $self, "validationInfo()", $e);
+            return [jstr $stringBuffer]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                $logUtil put "Failed to generate validation error info" [self] "validationInfo()" $e
             }
-            return "Error Getting Validation Info";
+            return "Error Getting Validation Info"
         }
+    }
+    
+
+    method toValidationInfoDoc {} {
+        return {}
+    }
+    
+
+    method toValidationInfoNode {document} {
+        return {}
+    }
+    
+
+    method getTransformInfoInterface {} {
+        return [my [jsupermethod [self class] getTransformInfoInterface]]
+    }
+}
+jregisterclass {views.generic.user.EditValidationView} ::EditValidationView {::ValidationComponentInterface}
+
+namespace eval ::EditValidationView {
 }
 
-
-sub toValidationInfoDoc {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub toValidationInfoNode {
-    my ($self, $document) = @_;
-        return undef;
-}
-
-
-# throws Exception
-sub getTransformInfoInterface {
-    my ($self) = @_;
-        return $self->SUPER::getTransformInfoInterface();
-}
-
-use java::lang::Object ();
-use org::allbinary::business::user::username::UserName ();
-use org::allbinary::data::tables::user::UserEntityFactory ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::control::validate::ValidationComponentInterface ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use views::generic::user::UserView ();
-
-1;
 

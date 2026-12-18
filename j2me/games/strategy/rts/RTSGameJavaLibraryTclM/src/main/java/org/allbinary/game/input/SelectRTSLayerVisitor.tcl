@@ -30,9 +30,7 @@ oo::define ::SelectRTSLayerVisitor {
     }
     
     constructor {} {
-        my initDefaults_SelectRTSLayerVisitor
         next
-        my initFields_SelectRTSLayerVisitor
     }
 }
 jregisterclass {org.allbinary.game.input.SelectRTSLayerVisitor} ::SelectRTSLayerVisitor

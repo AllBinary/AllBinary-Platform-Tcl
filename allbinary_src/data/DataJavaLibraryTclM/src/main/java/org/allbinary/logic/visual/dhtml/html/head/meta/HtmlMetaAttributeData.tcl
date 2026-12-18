@@ -11,48 +11,52 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.dhtml.html.head.meta
 
-package org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{id} = undef;
-    $self->{name} = undef;
+if {[info object isa class ::HtmlMetaAttributeData]} {
+    oo::define ::HtmlMetaAttributeData superclass ::JObject
+} else {
+oo::class create ::HtmlMetaAttributeData {
+    superclass ::JObject
+}
 }
 
+oo::define ::HtmlMetaAttributeData {
+    method initDefaults_HtmlMetaAttributeData {} {
+        my variable id name
+        set id 0
+        set name {}
+    }
+    method initFields_HtmlMetaAttributeData {} {
+        
+        
+        return
+    }
+    
+    constructor {id value} {
+        my initDefaults_HtmlMetaAttributeData
+        next
+        my jset name $value
+        my jset id $id
+    }
+    
 
-sub new {
-    my ($class, $id, $value) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{name} = $value;
-        $self->{id} = $id;
-    return $self;
-}
-
-
-sub equals {
-    my ($self, $htmlMetaAttributeData) = @_;
-        if ($htmlMetaAttributeData->{id} == $self->{id}) {
-            return 1;
+    method equals {htmlMetaAttributeData} {
+        if {[expr {[$htmlMetaAttributeData jget id] == [my jget id]}]} {
+            return true
         } else {
-            return 0;
+            return false
         }
+    }
+    
+
+    method toString {} {
+        return [my jget name]
+    }
+}
+jregisterclass {org.allbinary.logic.visual.dhtml.html.head.meta.HtmlMetaAttributeData} ::HtmlMetaAttributeData
+
+namespace eval ::HtmlMetaAttributeData {
 }
 
-
-sub toString {
-    my ($self) = @_;
-        return $self->{name};
-}
-
-use java::lang::Object ();
-
-1;
 

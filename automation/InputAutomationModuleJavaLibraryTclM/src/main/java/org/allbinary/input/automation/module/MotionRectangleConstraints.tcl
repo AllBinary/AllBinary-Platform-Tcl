@@ -11,120 +11,112 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module
 
-package org::allbinary::input::automation::module::MotionRectangleConstraints;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::media::image::comparison::motion::MotionRectangleConstraintsInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{minDimension} = undef;
-    $self->{maxDimension} = undef;
-    $self->{maxMotionRectangles} = 0;
-    $self->{minArea} = 0;
+if {[info object isa class ::MotionRectangleConstraints]} {
+    oo::define ::MotionRectangleConstraints superclass ::JObject
+} else {
+oo::class create ::MotionRectangleConstraints {
+    superclass ::JObject
+}
 }
 
+oo::define ::MotionRectangleConstraints {
+    method initDefaults_MotionRectangleConstraints {} {
+        my variable minDimension maxDimension maxMotionRectangles minArea
+        set minDimension {}
+        set maxDimension {}
+        set maxMotionRectangles 0
+        set minArea 0
+    }
+    method initFields_MotionRectangleConstraints {} {
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_MotionRectangleConstraints
+        next
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
+    method getMinDimension {} {
+        return [my jget minDimension]
+    }
+    
 
+    method getMaxDimension {} {
+        return [my jget maxDimension]
+    }
+    
 
-sub getMinDimension {
-    my ($self) = @_;
-        return $self->{minDimension};
-}
-
-
-sub getMaxDimension {
-    my ($self) = @_;
-        return $self->{maxDimension};
-}
-
-
-sub isTooSmall {
-    my ($self, $rectangle) = @_;
-        if ($rectangle->{width} < $self->getMinDimension()->{width} || $rectangle->{height} < $self->getMinDimension()->{height}) {
-            return 1;
+    method isTooSmall {rectangle} {
+        if {[expr {[expr {[$rectangle jget width] < [[my getMinDimension] jget width]}] || [expr {[$rectangle jget height] < [[my getMinDimension] jget height]}]}]} {
+            return true
         } else {
-            return 0;
+            return false
         }
-}
+    }
+    
 
-
-sub isAreaTooSmall {
-    my ($self, $rectangle) = @_;
-        if ($rectangle->{width} * $rectangle->{height} < $self->getMinArea()) {
-            return 1;
+    method isAreaTooSmall {rectangle} {
+        if {[expr {[jint [expr {[$rectangle jget width] * [$rectangle jget height]}]] < [my getMinArea]}]} {
+            return true
         } else {
-            return 0;
+            return false
         }
-}
+    }
+    
 
-
-sub isTooBig {
-    my ($self, $rectangle) = @_;
-        if ($rectangle->{width} > $self->getMaxDimension()->{width} || $rectangle->{height} > $self->getMaxDimension()->{height}) {
-            return 1;
+    method isTooBig {rectangle} {
+        if {[expr {[expr {[$rectangle jget width] > [[my getMaxDimension] jget width]}] || [expr {[$rectangle jget height] > [[my getMaxDimension] jget height]}]}]} {
+            return true
         } else {
-            return 0;
+            return false
         }
+    }
+    
+
+    method isValid {frame bufferedImage rectangle} {
+        ::error [jexception RuntimeException {}]
+    }
+    
+
+    method setMinDimension {minDimension} {
+        my jset minDimension $minDimension
+    }
+    
+
+    method setMaxDimension {maxDimension} {
+        my jset maxDimension $maxDimension
+    }
+    
+
+    method getMaxMotionRectangles {} {
+        return [my jget maxMotionRectangles]
+    }
+    
+
+    method setMaxMotionRectangles {maxMotionRectangles} {
+        my jset maxMotionRectangles $maxMotionRectangles
+    }
+    
+
+    method getMinArea {} {
+        return [my jget minArea]
+    }
+    
+
+    method setMinArea {minArea} {
+        my jset minArea $minArea
+    }
+}
+jregisterclass {org.allbinary.input.automation.module.MotionRectangleConstraints} ::MotionRectangleConstraints {::MotionRectangleConstraintsInterface}
+
+namespace eval ::MotionRectangleConstraints {
 }
 
-
-# throws Exception
-sub isValid {
-    my ($self, $frame, $bufferedImage, $rectangle) = @_;
-        die ("RuntimeException");
-}
-
-
-sub setMinDimension {
-    my ($self, $minDimension) = @_;
-        $self->{minDimension} = $minDimension;
-}
-
-
-sub setMaxDimension {
-    my ($self, $maxDimension) = @_;
-        $self->{maxDimension} = $maxDimension;
-}
-
-
-sub getMaxMotionRectangles {
-    my ($self) = @_;
-        return $self->{maxMotionRectangles};
-}
-
-
-sub setMaxMotionRectangles {
-    my ($self, $maxMotionRectangles) = @_;
-        $self->{maxMotionRectangles} = $maxMotionRectangles;
-}
-
-
-sub getMinArea {
-    my ($self) = @_;
-        return $self->{minArea};
-}
-
-
-sub setMinArea {
-    my ($self, $minArea) = @_;
-        $self->{minArea} = $minArea;
-}
-
-use java::lang::Object ();
-# use java::awt ();
-# use java::awt::image::BufferedImage ();
-use org::allbinary::media::image::comparison::motion::MotionRectangleConstraintsInterface ();
-
-1;
 

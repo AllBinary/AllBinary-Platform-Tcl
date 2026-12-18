@@ -11,66 +11,66 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image.comparison.motion
 
-# Java interface
-package org::allbinary::media::image::comparison::motion::MotionRectangleConstraintsInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getMaxMotionRectangles {
-    my ($self) = @_;
-    die "abstract method getMaxMotionRectangles";
+if {[info object isa class ::MotionRectangleConstraintsInterface]} {
+    oo::define ::MotionRectangleConstraintsInterface superclass ::JObject
+} else {
+oo::class create ::MotionRectangleConstraintsInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::MotionRectangleConstraintsInterface {
+    method initDefaults_MotionRectangleConstraintsInterface {} {
+    }
+    method initFields_MotionRectangleConstraintsInterface {} {
+        return
+    }
+    
 
-sub getMinDimension {
-    my ($self) = @_;
-    die "abstract method getMinDimension";
+    method getMaxMotionRectangles {} {
+        ::error [jexception AbstractMethodError getMaxMotionRectangles]
+    }
+    
+
+    method getMinDimension {} {
+        ::error [jexception AbstractMethodError getMinDimension]
+    }
+    
+
+    method getMinArea {} {
+        ::error [jexception AbstractMethodError getMinArea]
+    }
+    
+
+    method getMaxDimension {} {
+        ::error [jexception AbstractMethodError getMaxDimension]
+    }
+    
+
+    method isTooSmall {rectangle} {
+        ::error [jexception AbstractMethodError isTooSmall]
+    }
+    
+
+    method isAreaTooSmall {rectangle} {
+        ::error [jexception AbstractMethodError isAreaTooSmall]
+    }
+    
+
+    method isTooBig {rectangle} {
+        ::error [jexception AbstractMethodError isTooBig]
+    }
+    
+
+    method isValid {frame bufferedImage rectangle} {
+        ::error [jexception AbstractMethodError isValid]
+    }
+}
+jregisterclass {org.allbinary.media.image.comparison.motion.MotionRectangleConstraintsInterface} ::MotionRectangleConstraintsInterface
+
+namespace eval ::MotionRectangleConstraintsInterface {
 }
 
-
-sub getMinArea {
-    my ($self) = @_;
-    die "abstract method getMinArea";
-}
-
-
-sub getMaxDimension {
-    my ($self) = @_;
-    die "abstract method getMaxDimension";
-}
-
-
-sub isTooSmall {
-    my ($self, $rectangle) = @_;
-    die "abstract method isTooSmall";
-}
-
-
-sub isAreaTooSmall {
-    my ($self, $rectangle) = @_;
-    die "abstract method isAreaTooSmall";
-}
-
-
-sub isTooBig {
-    my ($self, $rectangle) = @_;
-    die "abstract method isTooBig";
-}
-
-
-# throws Exception
-sub isValid {
-    my ($self, $frame, $bufferedImage, $rectangle) = @_;
-    die "abstract method isValid";
-}
-
-# use java::awt ();
-# use java::awt::image::BufferedImage ();
-
-1;
 

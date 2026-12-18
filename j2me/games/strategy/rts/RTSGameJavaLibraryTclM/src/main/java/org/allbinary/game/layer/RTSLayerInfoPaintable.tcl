@@ -24,7 +24,8 @@ oo::class create ::RTSLayerInfoPaintable {
 
 oo::define ::RTSLayerInfoPaintable {
     method initDefaults_RTSLayerInfoPaintable {} {
-        my jset initUpdatePaintable {}
+        my variable initUpdatePaintable
+        set initUpdatePaintable {}
     }
     method initFields_RTSLayerInfoPaintable {} {
         my jset initUpdatePaintable [::NullInitUpdatePaintable::getInstance]

@@ -30,9 +30,7 @@ oo::define ::ArtificialIntelligence {
     
     
     constructor {} {
-        my initDefaults_ArtificialIntelligence
         next
-        my initFields_ArtificialIntelligence
     }
     
 

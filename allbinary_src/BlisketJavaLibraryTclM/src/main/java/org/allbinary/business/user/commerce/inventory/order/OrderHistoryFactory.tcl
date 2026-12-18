@@ -11,49 +11,51 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.inventory.order
 
 #Retrieves a single order for a user
-package org::allbinary::business::user::commerce::inventory::order::OrderHistoryFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::OrderHistoryFactory]} {
+    oo::define ::OrderHistoryFactory superclass ::JObject
+} else {
+oo::class create ::OrderHistoryFactory {
+    superclass ::JObject
+}
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+oo::define ::OrderHistoryFactory {
+    method initDefaults_OrderHistoryFactory {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_OrderHistoryFactory {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_OrderHistoryFactory
+        next
+        my initFields_OrderHistoryFactory
+    }
+    
 }
+jregisterclass {org.allbinary.business.user.commerce.inventory.order.OrderHistoryFactory} ::OrderHistoryFactory
 
-
-sub getInstance {
-    my ($class, $id) = @_;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+namespace eval ::OrderHistoryFactory {
+    proc getInstance {id} {
+        set logUtil [::LogUtil::getInstance]
         try {
-            my $orderHistoryEntityInterface = 'org::allbinary::data::tables::user::commerce::inventory::order::OrderHistoryEntity'->new();
-            return $orderHistoryEntityInterface->getOrder($id);
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            if ($org::allbinary::business::user::commerce::inventory::order::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::user::commerce::inventory::order::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{FACTORYERROR})) {
-                $logUtil->put($commonStrings->{EXCEPTION}, "OrderHistoryFactory", $commonStrings->{GET_INSTANCE}, $e);
+            set orderHistoryEntityInterface [::OrderHistoryEntity new]
+            return [$orderHistoryEntityInterface getOrder $id]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set commonStrings [::CommonStrings::getInstance]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget FACTORYERROR]]} {
+                $logUtil put [$commonStrings jget EXCEPTION] "OrderHistoryFactory" [$commonStrings jget GET_INSTANCE] $e
             }
-            return undef;
+            return {}
         }
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::data::tables::user::commerce::inventory::order::OrderHistoryEntity ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-
-1;
 

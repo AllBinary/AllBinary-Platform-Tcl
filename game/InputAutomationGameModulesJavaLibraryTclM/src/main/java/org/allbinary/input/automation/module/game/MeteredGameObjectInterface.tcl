@@ -11,33 +11,41 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.game
 
-# Java interface
-package org::allbinary::input::automation::module::game::MeteredGameObjectInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getRatios {
-    my ($self) = @_;
-    die "abstract method getRatios";
+if {[info object isa class ::MeteredGameObjectInterface]} {
+    oo::define ::MeteredGameObjectInterface superclass ::JObject
+} else {
+oo::class create ::MeteredGameObjectInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::MeteredGameObjectInterface {
+    method initDefaults_MeteredGameObjectInterface {} {
+    }
+    method initFields_MeteredGameObjectInterface {} {
+        return
+    }
+    
 
-sub isGood {
-    my ($self) = @_;
-    die "abstract method isGood";
+    method getRatios {} {
+        ::error [jexception AbstractMethodError getRatios]
+    }
+    
+
+    method isGood {} {
+        ::error [jexception AbstractMethodError isGood]
+    }
+    
+
+    method isDropping {} {
+        ::error [jexception AbstractMethodError isDropping]
+    }
+}
+jregisterclass {org.allbinary.input.automation.module.game.MeteredGameObjectInterface} ::MeteredGameObjectInterface
+
+namespace eval ::MeteredGameObjectInterface {
 }
 
-
-sub isDropping {
-    my ($self) = @_;
-    die "abstract method isDropping";
-}
-
-
-1;
 

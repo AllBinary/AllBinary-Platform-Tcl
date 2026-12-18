@@ -30,9 +30,7 @@ oo::define ::MotionLaptopDefaultGameInputMapping {
     }
     
     constructor {} {
-        my initDefaults_MotionLaptopDefaultGameInputMapping
         next [[::GamePersistanceStrings::getInstance] jget DEFAULT_INPUT_MAPPING_RECORD_ID]
-        my initFields_MotionLaptopDefaultGameInputMapping
         set pcKeyFactory [::PCKeyFactory::getInstance]
         set inputToGameKeyMapping [my getInputMapping]
         set gameKeyFactory [::GameKeyFactory::getInstance]

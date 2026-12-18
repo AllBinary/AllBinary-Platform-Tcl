@@ -11,53 +11,53 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.graphics.color
 
-package org::allbinary::graphics::color::ColorCacheable;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::logic::util::cache::CacheableInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{key} = undef;
-    $self->{color} = undef;
+if {[info object isa class ::ColorCacheable]} {
+    oo::define ::ColorCacheable superclass ::JObject
+} else {
+oo::class create ::ColorCacheable {
+    superclass ::JObject
+}
 }
 
+oo::define ::ColorCacheable {
+    method initDefaults_ColorCacheable {} {
+        my variable key color
+        set key {}
+        set color {}
+    }
+    method initFields_ColorCacheable {} {
+        
+        
+        return
+    }
+    
+    constructor {key} {
+        my initDefaults_ColorCacheable
+        next
+        my jset key $key
+        my jset color [::Color new [junbox $key intValue]]
+    }
+    
 
-sub new {
-    my ($class, $key) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{key} = $key;
-        $self->{color} = 'org::allbinary::graphics::color::Color'->new(int(($key)));
-    return $self;
+    method getKey {} {
+        return [my jget key]
+    }
+    
+
+    method getColor {} {
+        return [my jget color]
+    }
+    
+
+    method setColor {color} {
+        my jset color $color
+    }
+}
+jregisterclass {org.allbinary.graphics.color.ColorCacheable} ::ColorCacheable {::CacheableInterface}
+
+namespace eval ::ColorCacheable {
 }
 
-
-sub getKey {
-    my ($self) = @_;
-        return $self->{key};
-}
-
-
-sub getColor {
-    my ($self) = @_;
-        return $self->{color};
-}
-
-
-sub setColor {
-    my ($self, $color) = @_;
-        $self->{color} = $color;
-}
-
-use java::lang::Object ();
-# use java::awt ();
-use org::allbinary::logic::util::cache::CacheableInterface ();
-use org::allbinary::graphics::color::Color ();
-
-1;
 

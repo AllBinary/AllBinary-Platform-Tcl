@@ -23,9 +23,10 @@ oo::class create ::VectorExplosionAnimationFactory {
 
 oo::define ::VectorExplosionAnimationFactory {
     method initDefaults_VectorExplosionAnimationFactory {} {
-        my jset vectorExplosionGenerator {}
-        my jset basicColor {}
-        my jset animationBehaviorFactory {}
+        my variable vectorExplosionGenerator basicColor animationBehaviorFactory
+        set vectorExplosionGenerator {}
+        set basicColor {}
+        set animationBehaviorFactory {}
     }
     method initFields_VectorExplosionAnimationFactory {} {
         my jset vectorExplosionGenerator [::VectorExplosionGenerator::getInstance]
@@ -44,10 +45,11 @@ oo::define ::VectorExplosionAnimationFactory {
     
 
     method getInstanceAnimation {animationInterface} {
+        my variable vectorExplosionGenerator
         set vectorRotationAnimationInterface $animationInterface
         set frame [$vectorRotationAnimationInterface getFrame]
         set framePoints [$vectorRotationAnimationInterface getPoints $frame]
-        set points [[my jget vectorExplosionGenerator] getInstance $framePoints 6 [[my jget vectorExplosionGenerator] jget ROTATION]]
+        set points [$vectorExplosionGenerator getInstance $framePoints 6 [$vectorExplosionGenerator jget ROTATION]]
         return [::VectorRotationAnimation new $points [my getBasicColorP] [[my jget animationBehaviorFactory] getOrCreateInstance]]
     }
     

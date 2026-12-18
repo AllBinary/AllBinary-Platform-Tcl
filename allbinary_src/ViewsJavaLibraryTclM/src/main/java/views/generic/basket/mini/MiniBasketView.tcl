@@ -11,88 +11,82 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.generic.basket.mini
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::HttpStoreComponentView}
 
-package views::generic::basket::mini::MiniBasketView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'views::business::context::modules::storefront::HttpStoreComponentView','org::allbinary::data::tree::dom::DomNodeInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::MiniBasketView]} {
+    oo::define ::MiniBasketView superclass ::HttpStoreComponentView
+} else {
+oo::class create ::MiniBasketView {
+    superclass ::HttpStoreComponentView
+}
 }
 
+oo::define ::MiniBasketView {
+    method initDefaults_MiniBasketView {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_MiniBasketView {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    constructor {transformInfoInterface} {
+        my initDefaults_MiniBasketView
+        next $transformInfoInterface
+        my initFields_MiniBasketView
+    }
+    
 
-sub new {
-    my ($class, $transformInfoInterface) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface);
-    _init_fields($self);
-        # super(...) made $self above
-    return $self;
-}
-
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
+    method toXmlNode {document} {
         try {
-            my $basketInterface = $self->getWeblisketSession()->getOrder()->getBasket();
-            my $basketNode = $document->createElement($org::allbinary::business::user::commerce::inventory::basket::BasketData::BASKET);
-            my $totalNumberNode = $document->createElement($org::allbinary::logic::control::search::SearchData::TOTAL_NUMBER_ITEMS);
-            my $totalNumberTextNode = $document->createTextNode($basketInterface->getNumberOfItems()->toString());
-            $totalNumberNode->appendChild($totalNumberTextNode);
-            my $totalWeightNode = $document->createElement($org::allbinary::business::user::commerce::inventory::basket::BasketData::TOTALWEIGHT);
-            my $totalWeightTextNode = $document->createTextNode($basketInterface->getTotalWeight()->toString());
-            $totalWeightNode->appendChild($totalWeightTextNode);
-            my $subTotalNode = $document->createElement($org::allbinary::business::user::commerce::inventory::basket::BasketData::SUBTOTAL);
-            my $subTotalTextNode = $document->createTextNode($basketInterface->getSubTotal()->toString());
-            $subTotalNode->appendChild($subTotalTextNode);
-            $basketNode->appendChild($totalNumberNode);
-            $basketNode->appendChild($totalWeightNode);
-            $basketNode->appendChild($subTotalNode);
-            return $basketNode;
-        } catch ($e) {
-            if ($views::generic::basket::mini::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::generic::basket::mini::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{XSLLOGGINGERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, "toXmlNode", $e);
+            set basketInterface [[[my getWeblisketSession] getOrder] getBasket]
+            set basketNode [$document createElement [::BasketData::staticGet_BASKET]]
+            set totalNumberNode [$document createElement [::SearchData::staticGet_TOTAL_NUMBER_ITEMS]]
+            set totalNumberTextNode [$document createTextNode [jstr [$basketInterface getNumberOfItems]]]
+            $totalNumberNode appendChild $totalNumberTextNode
+            set totalWeightNode [$document createElement [::BasketData::staticGet_TOTALWEIGHT]]
+            set totalWeightTextNode [$document createTextNode [jstr [$basketInterface getTotalWeight]]]
+            $totalWeightNode appendChild $totalWeightTextNode
+            set subTotalNode [$document createElement [::BasketData::staticGet_SUBTOTAL]]
+            set subTotalTextNode [$document createTextNode [jstr [$basketInterface getSubTotal]]]
+            $subTotalNode appendChild $subTotalTextNode
+            $basketNode appendChild $totalNumberNode
+            $basketNode appendChild $totalWeightNode
+            $basketNode appendChild $subTotalNode
+            return $basketNode
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget XSLLOGGINGERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget FAILURE] [self] "toXmlNode" $e
             }
-            die $e;
+            ::error $e
         }
-}
+    }
+    
 
+    method addDomNodeInterfaces {} {
+        my addDomNodeInterface [self]
+    }
+    
 
-sub addDomNodeInterfaces {
-    my ($self) = @_;
-        $self->addDomNodeInterface($self);
-}
-
-
-# throws Exception
-sub view {
-    my ($self) = @_;
+    method view {} {
         try {
-            $self->addDomNodeInterfaces();
-            return $self->SUPER::view();
-        } catch ($e) {
-            if ($views::generic::basket::mini::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::generic::basket::mini::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "view()", $e);
+            my addDomNodeInterfaces
+            return [my [jsupermethod [self class] view]]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "view()" $e
             }
-            die $e;
+            ::error $e
         }
+    }
+}
+jregisterclass {views.generic.basket.mini.MiniBasketView} ::MiniBasketView {::DomNodeInterface}
+
+namespace eval ::MiniBasketView {
 }
 
-use java::lang::Object ();
-use org::allbinary::business::user::commerce::inventory::basket::BasketData ();
-use org::allbinary::business::user::commerce::inventory::basket::BasketInterface ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::control::search::SearchData ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use views::business::context::modules::storefront::HttpStoreComponentView ();
-
-1;
 

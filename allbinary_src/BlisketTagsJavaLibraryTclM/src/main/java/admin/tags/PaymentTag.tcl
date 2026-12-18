@@ -11,92 +11,88 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.tags
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TableTag}
 
-package admin::tags::PaymentTag;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'admin::tags::TableTag';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{storeName} = undef;
-    $self->{propertiesHashMap} = undef;
+if {[info object isa class ::PaymentTag]} {
+    oo::define ::PaymentTag superclass ::TableTag
+} else {
+oo::class create ::PaymentTag {
+    superclass ::TableTag
+}
 }
 
+oo::define ::PaymentTag {
+    method initDefaults_PaymentTag {} {
+        my variable logUtil storeName propertiesHashMap
+        set logUtil {}
+        set storeName {}
+        set propertiesHashMap {}
+    }
+    method initFields_PaymentTag {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_PaymentTag
+        next
+        my initFields_PaymentTag
+        my setTagHelperFactory [::PaymentHelperFactory new]
+        my setTagRequestHelperFactory [::PaymentHelperFactory new]
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->setTagHelperFactory('admin::taghelpers::PaymentHelperFactory'->new());
-        $self->setTagRequestHelperFactory('admin::taghelpers::PaymentHelperFactory'->new());
-    return $self;
-}
+    method setStoreName {value} {
+        my jset storeName $value
+    }
+    
 
-
-sub setStoreName {
-    my ($self, $value) = @_;
-        $self->{storeName} = $value;
-}
-
-
-# throws LicensingException
-sub select {
-    my ($self) = @_;
+    method select {} {
         try {
-            my $anyType = 'admin::taghelpers::PaymentHelperFactory'->new()->getInstance($self->getPropertiesHashMap(), $self->{pageContext});
-            my $addressHelperClass = ref($anyType);
-            my $method = $addressHelperClass->getMethod("select", undef);
-            my $result = $method->invoke($anyType, undef);
-            return $result;
-        } catch ($e) {
-            die $e;
+            set anyType [[::PaymentHelperFactory new] getInstance [my getPropertiesHashMap] [my jget pageContext]]
+            set addressHelperClass [jclassname $anyType]
+            set method [$addressHelperClass getMethod "select" {}]
+            set result [$method invoke $anyType {}]
+            return $result
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error $e
         }
-}
+    }
+    
 
-
-# throws JspTagException
-sub doStartTag {
-    my ($self) = @_;
+    method doStartTag {} {
+        my variable propertiesHashMap
         try {
-            if ($self->isEnabled()) {
-                $self->{propertiesHashMap} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-                $self->{propertiesHashMap}->put('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}, $self->{storeName});
-                if (defined($self->getCommand())) {
-                    if ($self->getCommand()->compareTo($org::allbinary::business::user::commerce::money::payment::PaymentData::SELECT) == 0) {
-                        my $output = $self->select();
-                        if ($admin::tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{JSPTAGEXTRAOUTPUT})) {
-                            $self->{pageContext}->getOut()->print($output . "<br />");
+            if {[my isEnabled]} {
+                my jset propertiesHashMap [[::StdUtil::getInstance] createHashMap]
+                $propertiesHashMap put [[::StoreFrontData::getInstance] jget NAME] [my jget storeName]
+                if {[expr {[my getCommand] ne {}}]} {
+                    if {[expr {[[my getCommand] compareTo [::PaymentData::staticGet_SELECT]] == 0}]} {
+                        set output [my select]
+                        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget JSPTAGEXTRAOUTPUT]]} {
+                            [[my jget pageContext] getOut] print [string cat $output "<br />"]
                         }
-                        return $self->{EVAL_BODY_INCLUDE};
+                        return [my jget EVAL_BODY_INCLUDE]
                     } else {
-                        return $self->SUPER::doStartTag();
+                        return [my [jsupermethod [self class] doStartTag]]
                     }
                 }
             }
-            return $self->{SKIP_BODY};
-        } catch ($e) {
-            'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagLicensingRedirect($self->{pageContext}, $e);
-            return $self->{SKIP_BODY};
+            return [::TableTag::staticGet_SKIP_BODY]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::AbResponseHandler::sendJspTagLicensingRedirect [my jget pageContext] $e
+            return [::TableTag::staticGet_SKIP_BODY]
         }
+    }
+}
+jregisterclass {admin.tags.PaymentTag} ::PaymentTag
+
+namespace eval ::PaymentTag {
 }
 
-use java::lang::Object ();
-# use java::lang::reflect::Method ();
-use java::util::HashMap ();
-# use javax::servlet::jsp::JspTagException ();
-use admin::taghelpers::PaymentHelperFactory ();
-use org::allbinary::business::context::modules::storefront::StoreFrontData ();
-use org::allbinary::business::user::commerce::money::payment::PaymentData ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::http::request::AbResponseHandler ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-use admin::tags::TableTag ();
-
-1;
 

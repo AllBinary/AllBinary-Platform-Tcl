@@ -24,15 +24,16 @@ oo::class create ::GameCanvasInputProcessor {
 
 oo::define ::GameCanvasInputProcessor {
     method initDefaults_GameCanvasInputProcessor {} {
-        my jset logUtil {}
-        my jset allBinaryGameCanvas {}
-        my jset downGameKeyEventHandler {}
-        my jset upGameKeyEventHandler {}
-        my jset downKeyEventHandler {}
-        my jset smallIntegerSingletonFactory {}
-        my jset inputToGameKeyMapping {}
-        my jset NONE {}
-        my jset gameKeyEventFactory {}
+        my variable logUtil allBinaryGameCanvas downGameKeyEventHandler upGameKeyEventHandler downKeyEventHandler smallIntegerSingletonFactory inputToGameKeyMapping NONE gameKeyEventFactory
+        set logUtil {}
+        set allBinaryGameCanvas {}
+        set downGameKeyEventHandler {}
+        set upGameKeyEventHandler {}
+        set downKeyEventHandler {}
+        set smallIntegerSingletonFactory {}
+        set inputToGameKeyMapping {}
+        set NONE {}
+        set gameKeyEventFactory {}
     }
     method initFields_GameCanvasInputProcessor {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -57,21 +58,22 @@ oo::define ::GameCanvasInputProcessor {
     
 
     method keyPressedByDevice {keyCode deviceId} {
+        my variable logUtil allBinaryGameCanvas downGameKeyEventHandler downKeyEventHandler
         try {
-            set gameKey [[my jget inputToGameKeyMapping] getInstanceForCanvas [my jget allBinaryGameCanvas] $keyCode]
+            set gameKey [[my jget inputToGameKeyMapping] getInstanceForCanvas $allBinaryGameCanvas $keyCode]
             if {[expr {$gameKey ne [my jget NONE]}]} {
-                set gameKeyEvent [[my jget gameKeyEventFactory] getInstanceForInput [my jget allBinaryGameCanvas] $gameKey]
-                [my jget downGameKeyEventHandler] fireEvent $gameKeyEvent
-                [[my jget downGameKeyEventHandler] getInstanceForDevice $deviceId] fireEvent $gameKeyEvent
+                set gameKeyEvent [[my jget gameKeyEventFactory] getInstanceForInput $allBinaryGameCanvas $gameKey]
+                $downGameKeyEventHandler fireEvent $gameKeyEvent
+                [$downGameKeyEventHandler getInstanceForDevice $deviceId] fireEvent $gameKeyEvent
             } else {
-                [my jget logUtil] putF [jstr [[[::StringMaker new] append [[my jget gameInputStrings] jget NO_KEY]] appendint $keyCode]] [self] [[my jget gameInputStrings] jget ADD_KEY_EVENT]
+                $logUtil putF [jstr [[[::StringMaker new] append [[my jget gameInputStrings] jget NO_KEY]] appendint $keyCode]] [self] [[my jget gameInputStrings] jget ADD_KEY_EVENT]
             }
             set keyCodeAsInteger [[my jget smallIntegerSingletonFactory] getAtNoThrow $keyCode]
-            [my jget downKeyEventHandler] fireEventI $keyCodeAsInteger
-            [[my jget downKeyEventHandler] getInstanceForDevice $deviceId] fireEventI $keyCodeAsInteger
+            $downKeyEventHandler fireEventI $keyCodeAsInteger
+            [$downKeyEventHandler getInstanceForDevice $deviceId] fireEventI $keyCodeAsInteger
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
-            [my jget logUtil] put "Key Event Error" [self] [[my jget gameInputStrings] jget ADD_KEY_EVENT] $e
+            $logUtil put "Key Event Error" [self] [[my jget gameInputStrings] jget ADD_KEY_EVENT] $e
         }
     }
     
@@ -86,19 +88,20 @@ oo::define ::GameCanvasInputProcessor {
     
 
     method removeGameKeyEvent {canvas keyCode deviceId repeated} {
+        my variable logUtil upGameKeyEventHandler
         try {
             set gameKey [[my jget inputToGameKeyMapping] getInstanceForCanvas $canvas $keyCode]
             if {[expr {$gameKey ne [my jget NONE]}]} {
                 set gameKeyEventSourceInterface $canvas
                 set gameKeyEvent [[my jget gameKeyEventFactory] getInstanceForInput $gameKeyEventSourceInterface $gameKey]
-                [my jget upGameKeyEventHandler] fireEvent $gameKeyEvent
-                [[my jget upGameKeyEventHandler] getInstanceForDevice $deviceId] fireEvent $gameKeyEvent
+                $upGameKeyEventHandler fireEvent $gameKeyEvent
+                [$upGameKeyEventHandler getInstanceForDevice $deviceId] fireEvent $gameKeyEvent
             } else {
-                [my jget logUtil] putF [jstr [[[::StringMaker new] append [[my jget gameInputStrings] jget NO_KEY]] appendint $keyCode]] [self] [[my jget gameInputStrings] jget REMOVE_KEY_EVENT]
+                $logUtil putF [jstr [[[::StringMaker new] append [[my jget gameInputStrings] jget NO_KEY]] appendint $keyCode]] [self] [[my jget gameInputStrings] jget REMOVE_KEY_EVENT]
             }
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
-            [my jget logUtil] put "Key Event Error" [self] [[my jget gameInputStrings] jget REMOVE_KEY_EVENT] $e
+            $logUtil put "Key Event Error" [self] [[my jget gameInputStrings] jget REMOVE_KEY_EVENT] $e
         }
     }
 }

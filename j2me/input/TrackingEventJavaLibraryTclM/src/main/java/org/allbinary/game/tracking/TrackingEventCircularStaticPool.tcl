@@ -23,7 +23,8 @@ oo::class create ::TrackingEventCircularStaticPool {
 
 oo::define ::TrackingEventCircularStaticPool {
     method initDefaults_TrackingEventCircularStaticPool {} {
-        my jset EVENT_POOL {}
+        my variable EVENT_POOL
+        set EVENT_POOL {}
     }
     method initFields_TrackingEventCircularStaticPool {} {
         my jset EVENT_POOL [::AllBinaryEventCircularPool new 20]

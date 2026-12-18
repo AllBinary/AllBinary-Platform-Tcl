@@ -23,9 +23,10 @@ oo::class create ::VectorAnimationInterfaceFactory {
 
 oo::define ::VectorAnimationInterfaceFactory {
     method initDefaults_VectorAnimationInterfaceFactory {} {
-        my jset currentPoints {}
-        my jset basicColor {}
-        my jset animationBehaviorFactory {}
+        my variable currentPoints basicColor animationBehaviorFactory
+        set currentPoints {}
+        set basicColor {}
+        set animationBehaviorFactory {}
     }
     method initFields_VectorAnimationInterfaceFactory {} {
         

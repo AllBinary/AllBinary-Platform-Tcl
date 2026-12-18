@@ -29,9 +29,7 @@ oo::define ::AccelerometerSensorFactory {
     }
 
     constructor {} {
-        my initDefaults_AccelerometerSensorFactory
         next
-        my initFields_AccelerometerSensorFactory
     }
     
     

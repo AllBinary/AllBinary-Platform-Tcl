@@ -29,9 +29,7 @@ oo::define ::NullGL10 {
     }
 
     constructor {} {
-        my initDefaults_NullGL10
         next
-        my initFields_NullGL10
     }
     
 

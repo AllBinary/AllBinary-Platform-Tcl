@@ -30,9 +30,7 @@ oo::define ::CharacterSet {
     }
     
     constructor {} {
-        my initDefaults_CharacterSet
         next
-        my initFields_CharacterSet
     }
     
 

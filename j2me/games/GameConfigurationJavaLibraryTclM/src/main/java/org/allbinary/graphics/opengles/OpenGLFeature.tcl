@@ -30,9 +30,7 @@ oo::define ::OpenGLFeature {
     }
     
     constructor {name} {
-        my initDefaults_OpenGLFeature
         next $name
-        my initFields_OpenGLFeature
     }
 }
 jregisterclass {org.allbinary.graphics.opengles.OpenGLFeature} ::OpenGLFeature

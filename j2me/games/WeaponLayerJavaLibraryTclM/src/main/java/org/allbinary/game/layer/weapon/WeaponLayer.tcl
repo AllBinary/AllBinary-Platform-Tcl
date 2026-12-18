@@ -24,18 +24,19 @@ oo::class create ::WeaponLayer {
 
 oo::define ::WeaponLayer {
     method initDefaults_WeaponLayer {} {
-        my jset animationInterface {}
-        my jset initAnimationInterface {}
-        my jset destroyedAnimationInterface {}
-        my jset sourceLayerInterface {}
-        my jset totalDamage 0
-        my jset initDamage 0
-        my jset destroyed false
-        my jset scoreableInterface {}
-        my jset movement {}
-        my jset weaponProperties {}
-        my jset multiPlayerType 0
-        my jset collidableWeaponBehavior {}
+        my variable animationInterface initAnimationInterface destroyedAnimationInterface sourceLayerInterface totalDamage initDamage destroyed scoreableInterface movement weaponProperties multiPlayerType collidableWeaponBehavior
+        set animationInterface {}
+        set initAnimationInterface {}
+        set destroyedAnimationInterface {}
+        set sourceLayerInterface {}
+        set totalDamage 0
+        set initDamage 0
+        set destroyed false
+        set scoreableInterface {}
+        set movement {}
+        set weaponProperties {}
+        set multiPlayerType 0
+        set collidableWeaponBehavior {}
     }
     method initFields_WeaponLayer {} {
         my jset animationInterface [[::NullAnimationFactory::getFactoryInstance] getInstance 0]
@@ -100,11 +101,12 @@ oo::define ::WeaponLayer {
     
 
     method setGroupInterfaces {} {
+        my variable sourceLayerInterface
         set basicGroupFactory [::BasicGroupFactory::getInstance]
-        if {[expr {[[[my jget sourceLayerInterface] getGroupInterface] get 0] == [$basicGroupFactory jget ENEMY]}]} {
+        if {[expr {[[$sourceLayerInterface getGroupInterface] get 0] == [$basicGroupFactory jget ENEMY]}]} {
             my setGroupInterface [$basicGroupFactory jget ENEMY_ARRAY]
         } else {
-            my setGroupInterface [[my jget sourceLayerInterface] getGroupInterface]
+            my setGroupInterface [$sourceLayerInterface getGroupInterface]
         }
     }
     
@@ -151,7 +153,8 @@ oo::define ::WeaponLayer {
     
 
     method isExhausted {} {
-        if {[expr {[expr {[my jget totalDamage] > [my getInitDamage]}] || [expr {[my jget totalDamage] < 0}]}]} {
+        my variable totalDamage
+        if {[expr {[expr {$totalDamage > [my getInitDamage]}] || [expr {$totalDamage < 0}]}]} {
             return true
         } else {
             return false

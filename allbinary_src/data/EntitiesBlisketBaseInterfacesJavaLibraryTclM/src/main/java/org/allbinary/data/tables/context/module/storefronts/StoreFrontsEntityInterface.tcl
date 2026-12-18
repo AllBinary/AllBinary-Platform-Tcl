@@ -11,52 +11,51 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tables.context.module.storefronts
 
-# Java interface
-package org::allbinary::data::tables::context::module::storefronts::StoreFrontsEntityInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::data::tables::BasicDataTableInterface';
-
-
-
-# throws Exception
-sub getStoreFrontInterface {
-    my ($self, $name) = @_;
-    die "abstract method getStoreFrontInterface";
+if {[info object isa class ::StoreFrontsEntityInterface]} {
+    oo::define ::StoreFrontsEntityInterface superclass ::JObject
+} else {
+oo::class create ::StoreFrontsEntityInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::StoreFrontsEntityInterface {
+    method initDefaults_StoreFrontsEntityInterface {} {
+    }
+    method initFields_StoreFrontsEntityInterface {} {
+        return
+    }
+    
 
-sub getStoreFrontNames {
-    my ($self) = @_;
-    die "abstract method getStoreFrontNames";
+    method getStoreFrontInterface {name} {
+        ::error [jexception AbstractMethodError getStoreFrontInterface]
+    }
+    
+
+    method getStoreFrontNames {} {
+        ::error [jexception AbstractMethodError getStoreFrontNames]
+    }
+    
+
+    method delete {value} {
+        ::error [jexception AbstractMethodError delete]
+    }
+    
+
+    method insert {values} {
+        ::error [jexception AbstractMethodError insert]
+    }
+    
+
+    method update {updatedValues} {
+        ::error [jexception AbstractMethodError update]
+    }
+}
+jregisterclass {org.allbinary.data.tables.context.module.storefronts.StoreFrontsEntityInterface} ::StoreFrontsEntityInterface {::BasicDataTableInterface}
+
+namespace eval ::StoreFrontsEntityInterface {
 }
 
-
-sub delete {
-    my ($self, $value) = @_;
-    die "abstract method delete";
-}
-
-
-sub insert {
-    my ($self, $values) = @_;
-    die "abstract method insert";
-}
-
-
-sub update {
-    my ($self, $updatedValues) = @_;
-    die "abstract method update";
-}
-
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::data::tables::BasicDataTableInterface ();
-
-1;
 

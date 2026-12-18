@@ -11,7 +11,8 @@ oo::class create ::XmlRpcClient {
 
 oo::define ::XmlRpcClient {
     method initDefaults_XmlRpcClient {} {
-        my jset url {}
+        my variable url
+        set url {}
     }
     method initFields_XmlRpcClient {} {
         
@@ -21,7 +22,6 @@ oo::define ::XmlRpcClient {
     constructor {url} {
         my initDefaults_XmlRpcClient
         next
-        my initFields_XmlRpcClient
         my jset url [::URL new $url]
     }
     

@@ -11,27 +11,33 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.tags
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TableTag}
 
-package admin::tags::UpdateOrderTag;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'admin::tags::TableTag';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-        $self->setTagHelperFactory('admin::taghelpers::UpdateOrderHelperFactory'->new());
-        $self->setTagRequestHelperFactory('admin::taghelpers::UpdateOrderHelperFactory'->new());
-    return $self;
+if {[info object isa class ::UpdateOrderTag]} {
+    oo::define ::UpdateOrderTag superclass ::TableTag
+} else {
+oo::class create ::UpdateOrderTag {
+    superclass ::TableTag
+}
 }
 
-use java::lang::Object ();
-use admin::taghelpers::UpdateOrderHelperFactory ();
-use admin::tags::TableTag ();
+oo::define ::UpdateOrderTag {
+    method initDefaults_UpdateOrderTag {} {
+    }
+    method initFields_UpdateOrderTag {} {
+        return
+    }
+    
+    constructor {} {
+        next
+        my setTagHelperFactory [::UpdateOrderHelperFactory new]
+        my setTagRequestHelperFactory [::UpdateOrderHelperFactory new]
+    }
+}
+jregisterclass {admin.tags.UpdateOrderTag} ::UpdateOrderTag
 
-1;
+namespace eval ::UpdateOrderTag {
+}
+
 

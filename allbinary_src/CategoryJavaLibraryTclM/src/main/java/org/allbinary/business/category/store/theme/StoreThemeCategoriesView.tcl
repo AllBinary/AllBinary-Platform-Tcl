@@ -11,50 +11,49 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.category.store.theme
 
-package org::allbinary::business::category::store::theme::StoreThemeCategoriesView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::data::tree::dom::DomNodeInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{categoryInterface} = undef;
+if {[info object isa class ::StoreThemeCategoriesView]} {
+    oo::define ::StoreThemeCategoriesView superclass ::JObject
+} else {
+oo::class create ::StoreThemeCategoriesView {
+    superclass ::JObject
+}
 }
 
+oo::define ::StoreThemeCategoriesView {
+    method initDefaults_StoreThemeCategoriesView {} {
+        my variable categoryInterface
+        set categoryInterface {}
+    }
+    method initFields_StoreThemeCategoriesView {} {
+        
+        return
+    }
+    
+    constructor {categoryInterface} {
+        my initDefaults_StoreThemeCategoriesView
+        next
+        my jset categoryInterface $categoryInterface
+    }
+    
 
-sub new {
-    my ($class, $categoryInterface) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{categoryInterface} = $categoryInterface;
-    return $self;
-}
-
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-        my $node = 'org::allbinary::business::category::store::theme::StoreThemeCategoryView'->new($self->{categoryInterface})->toXmlNode($document);
-        my $childArray = $self->{categoryInterface}->getChildNodes()->toArray();
-        my $size = scalar(@{$childArray});
-        for (my $i = 0; $i < $size; $i++) {
-            my $childCategoryInterface = $childArray->[$i];
-            my $childCategoryNode = 'org::allbinary::business::category::store::theme::StoreThemeCategoriesView'->new($childCategoryInterface)->toXmlNode($document);
-            $node->appendChild($childCategoryNode);
+    method toXmlNode {document} {
+        my variable categoryInterface
+        set node [[::StoreThemeCategoryView new $categoryInterface] toXmlNode $document]
+        set childArray [[$categoryInterface getChildNodes] toArray]
+        set size [$childArray length]
+        for {set i 0} {[expr {$i < $size}]} {jpostincr i 1} {
+            set childCategoryInterface [$childArray get $i]
+            set childCategoryNode [[::StoreThemeCategoriesView new $childCategoryInterface] toXmlNode $document]
+            $node appendChild $childCategoryNode
         }
-        return $node;
+        return $node
+    }
+}
+jregisterclass {org.allbinary.business.category.store.theme.StoreThemeCategoriesView} ::StoreThemeCategoriesView {::DomNodeInterface}
+
+namespace eval ::StoreThemeCategoriesView {
 }
 
-use java::lang::Object ();
-use org::allbinary::business::category::CategoryInterface ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::business::category::store::theme::StoreThemeCategoryView ();
-
-1;
 

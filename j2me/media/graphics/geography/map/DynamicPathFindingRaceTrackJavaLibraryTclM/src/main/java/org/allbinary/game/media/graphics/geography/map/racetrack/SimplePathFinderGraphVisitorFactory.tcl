@@ -11,44 +11,51 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.game.media.graphics.geography.map.racetrack
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::PathFinderGraphVisitorFactoryBase}
 
-package org::allbinary::game::media::graphics::geography::map::racetrack::SimplePathFinderGraphVisitorFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::media::graphics::geography::pathfinding::PathFinderGraphVisitorFactoryBase';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{edgeMinimum} = undef;
-    $self->{minPathWeight} = undef;
-    $self->{maxPathWeight} = undef;
+if {[info object isa class ::SimplePathFinderGraphVisitorFactory]} {
+    oo::define ::SimplePathFinderGraphVisitorFactory superclass ::PathFinderGraphVisitorFactoryBase
+} else {
+oo::class create ::SimplePathFinderGraphVisitorFactory {
+    superclass ::PathFinderGraphVisitorFactoryBase
+}
 }
 
+oo::define ::SimplePathFinderGraphVisitorFactory {
+    method initDefaults_SimplePathFinderGraphVisitorFactory {} {
+        my variable edgeMinimum minPathWeight maxPathWeight
+        set edgeMinimum 0
+        set minPathWeight 0
+        set maxPathWeight 0
+    }
+    method initFields_SimplePathFinderGraphVisitorFactory {} {
+        
+        
+        
+        return
+    }
+    
+    constructor {edgeMinimum minPathWeight maxPathWeight} {
+        my initDefaults_SimplePathFinderGraphVisitorFactory
+        next
+        my jset edgeMinimum $edgeMinimum
+        my jset minPathWeight $minPathWeight
+        my jset maxPathWeight $maxPathWeight
+    }
+    
+    method getInstance {args} {
+        if {[llength $args] == 1} {
+            lassign $args geographicMapInterface
+        return [::BasePathFinderGraphVisitor new $geographicMapInterface [my jget edgeMinimum] [my jget minPathWeight] [my jget maxPathWeight]]
+            return
+        }
+        return [next {*}$args]
+    }
+}
+jregisterclass {org.allbinary.game.media.graphics.geography.map.racetrack.SimplePathFinderGraphVisitorFactory} ::SimplePathFinderGraphVisitorFactory
 
-sub new {
-    my ($class, $edgeMinimum, $minPathWeight, $maxPathWeight) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{edgeMinimum} = $edgeMinimum;
-        $self->{minPathWeight} = $minPathWeight;
-        $self->{maxPathWeight} = $maxPathWeight;
-    return $self;
+namespace eval ::SimplePathFinderGraphVisitorFactory {
 }
 
-
-sub getInstance {
-    my ($self, $geographicMapInterface) = @_;
-        return 'org::allbinary::game::media::graphics::geography::map::racetrack::BasePathFinderGraphVisitor'->new($geographicMapInterface, $self->{edgeMinimum}, $self->{minPathWeight}, $self->{maxPathWeight});
-}
-
-use java::lang::Object ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::pathfinding::PathFinderGraphVisitorFactoryBase ();
-use org::allbinary::media::graphics::geography::pathfinding::PathFinderGraphVisitorBase ();
-use org::allbinary::game::media::graphics::geography::map::racetrack::BasePathFinderGraphVisitor ();
-
-1;
 

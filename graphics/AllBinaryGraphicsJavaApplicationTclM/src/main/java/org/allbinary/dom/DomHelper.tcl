@@ -11,188 +11,187 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.dom
 
-package org::allbinary::dom::DomHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::dom::DomHelper'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::DomHelper]} {
+    oo::define ::DomHelper superclass ::JObject
+} else {
+oo::class create ::DomHelper {
+    superclass ::JObject
+}
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::dom::DomHelper::instance;
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-sub createDocument {
-    my ($self) = @_;
+oo::define ::DomHelper {
+    method initDefaults_DomHelper {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_DomHelper {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_DomHelper
+        next
+        my initFields_DomHelper
+    }
+    
+    method createDocument {args} {
+        if {[llength $args] == 0} {
         try {
-            my $factory = 'javax::xml::parsers::DocumentBuilderFactory'->newInstance();
-            my $builder = $factory->newDocumentBuilder();
-            my $document = $builder->newDocument();
-            return $document;
-        } catch ($e) {
-            return undef;
+            set factory [::DocumentBuilderFactory::newInstance]
+            set builder [$factory newDocumentBuilder]
+            set document [$builder newDocument]
+            return $document
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            return {}
         }
-}
-
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub createDocument {
-    my ($self, $xmlFile) = @_;
+            return
+        }
+        if {[llength $args] == 1} {
+            lassign $args xmlFile
         try {
-            my $factory = 'javax::xml::parsers::DocumentBuilderFactory'->newInstance();
-            my $builder = $factory->newDocumentBuilder();
-            my $document = $builder->parse($xmlFile);
-            return $document;
-        } catch ($e) {
-            die $e;
+            set factory [::DocumentBuilderFactory::newInstance]
+            set builder [$factory newDocumentBuilder]
+            set document [$builder parse $xmlFile]
+            return $document
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error $e
         }
-}
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
 
-
-# throws Exception
-sub toString {
-    my ($self, $document) = @_;
+    method toString1 {document} {
         try {
-            my $domSource = 'javax::xml::transform::dom::DOMSource'->new($document);
-            my $byteArrayOutputStream = 'java::io::ByteArrayOutputStream'->new();
-            my $streamResult = 'javax::xml::transform::stream::StreamResult'->new($byteArrayOutputStream);
-            my $copyTransformerFactory = 'javax::xml::transform::TransformerFactory'->newInstance();
-            my $copyTransformer = $copyTransformerFactory->newTransformer();
-            $copyTransformer->transform($domSource, $streamResult);
-            return $byteArrayOutputStream->toString();
-        } catch ($e) {
-            die $e;
+            set domSource [::DOMSource new $document]
+            set byteArrayOutputStream [::ByteArrayOutputStream new]
+            set streamResult [::StreamResult new $byteArrayOutputStream]
+            set copyTransformerFactory [::TransformerFactory::newInstance]
+            set copyTransformer [$copyTransformerFactory newTransformer]
+            $copyTransformer transform $domSource $streamResult
+            return [jstr $byteArrayOutputStream]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error $e
         }
-}
+    }
+    
 
-
-# throws Exception
-sub save {
-    my ($self, $file, $document) = @_;
+    method save {file document} {
         try {
-            my $copyTransformerFactory = 'javax::xml::transform::TransformerFactory'->newInstance();
-            my $copyTransformer = $copyTransformerFactory->newTransformer();
-            my $domSource = 'javax::xml::transform::dom::DOMSource'->new($document);
-            $file->createNewFile();
-            my $streamResult = 'javax::xml::transform::stream::StreamResult'->new($file);
-            $copyTransformer->transform($domSource, $streamResult);
-        } catch ($e) {
-            die $e;
+            set copyTransformerFactory [::TransformerFactory::newInstance]
+            set copyTransformer [$copyTransformerFactory newTransformer]
+            set domSource [::DOMSource new $document]
+            $file createNewFile
+            set streamResult [::StreamResult new $file]
+            $copyTransformer transform $domSource $streamResult
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error $e
         }
-}
+    }
+    
 
-
-# throws Exception
-sub getChildNodeList {
-    my ($self, $nodeName, $nodeList) = @_;
-        my $numberOfNodes = $nodeList->getLength();
-        for (my $index = 0; $index < $numberOfNodes; $index++) {
-            my $node = $nodeList->item($index);
-            if ($node->getNodeName()->compareTo($nodeName) == 0) {
-                return $node->getChildNodes();
+    method getChildNodeList {nodeName nodeList} {
+        set numberOfNodes [$nodeList getLength]
+        for {set index 0} {[expr {$index < $numberOfNodes}]} {jpostincr index 1} {
+            set node [$nodeList item $index]
+            if {[expr {[[$node getNodeName] compareTo $nodeName] == 0}]} {
+                return [$node getChildNodes]
             }
         }
-        die ($nodeName . " Node Not Found");
-}
+        ::error [jexception Exception [string cat $nodeName " Node Not Found"]]
+    }
+    
 
-
-# throws Exception
-sub getChildrenWithoutTextNodes {
-    my ($self, $nodeName, $nodeList) = @_;
-        my $list = 'org::allbinary::util::BasicArrayListD'->new();
-        my $childNodeList = $self->getChildNodeList($nodeName, $nodeList);
-        my $numberOfChildren = $childNodeList->getLength();
-        for (my $index = 0; $index < $numberOfChildren; $index++) {
-            my $node = $childNodeList->item($index);
-            if ($node->getNodeType() != $org::w3c::dom::Node::TEXT_NODE) {
-                $list->add($node);
+    method getChildrenWithoutTextNodes {nodeName nodeList} {
+        set list [::BasicArrayListD new]
+        set childNodeList [my getChildNodeList $nodeName $nodeList]
+        set numberOfChildren [$childNodeList getLength]
+        for {set index 0} {[expr {$index < $numberOfChildren}]} {jpostincr index 1} {
+            set node [$childNodeList item $index]
+            if {[expr {[$node getNodeType] != [::Node::staticGet_TEXT_NODE]}]} {
+                $list add $node
             }
         }
-        return $list;
-}
+        return $list
+    }
+    
 
-
-# throws Exception
-sub getWithoutTextNodes {
-    my ($self, $nodeList) = @_;
-        my $list = 'org::allbinary::util::BasicArrayListD'->new();
-        my $numberOfChildren = $nodeList->getLength();
-        for (my $index = 0; $index < $numberOfChildren; $index++) {
-            my $node = $nodeList->item($index);
-            if ($node->getNodeType() != $org::w3c::dom::Node::TEXT_NODE) {
-                $list->add($node);
+    method getWithoutTextNodes {nodeList} {
+        set list [::BasicArrayListD new]
+        set numberOfChildren [$nodeList getLength]
+        for {set index 0} {[expr {$index < $numberOfChildren}]} {jpostincr index 1} {
+            set node [$nodeList item $index]
+            if {[expr {[$node getNodeType] != [::Node::staticGet_TEXT_NODE]}]} {
+                $list add $node
             }
         }
-        return $list;
-}
-
-
-# throws Exception
-sub searchNodeList {
-    my ($self, $nodeName, $nodeList) = @_;
-        my $numberOfNodes = $nodeList->getLength();
-        for (my $index = 0; $index < $numberOfNodes; $index++) {
-            my $node = $nodeList->item($index);
-            $self->{logUtil}->putF("NodeName: " . $node->getNodeName(), $self, "searchNodeList");
-            if ($node->getNodeName()->compareTo($nodeName) == 0) {
-                return $node;
+        return $list
+    }
+    
+    method searchNodeList {args} {
+        if {[llength $args] == 2 && [joverload $args {String NodeList}]} {
+            lassign $args nodeName nodeList
+        set numberOfNodes [$nodeList getLength]
+        for {set index 0} {[expr {$index < $numberOfNodes}]} {jpostincr index 1} {
+            set node [$nodeList item $index]
+            [my jget logUtil] putF [string cat "NodeName: " [jstr [$node getNodeName]]] [self] "searchNodeList"
+            if {[expr {[[$node getNodeName] compareTo $nodeName] == 0}]} {
+                return $node
             }
         }
-        die ($nodeName . " Node Not Found in search");
-}
-
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub searchNodeList {
-    my ($self, $nodeName, $nodeList) = @_;
-        my $numberOfNodes = $nodeList->size();
-        for (my $index = 0; $index < $numberOfNodes; $index++) {
-            my $node = $nodeList->get($index);
-            $self->{logUtil}->putF("NodeName: " . $node->getNodeName(), $self, "searchNodeList");
-            if ($node->getNodeName()->compareTo($nodeName) == 0) {
-                return $node;
+        ::error [jexception Exception [string cat $nodeName " Node Not Found in search"]]
+            return
+        }
+        if {[llength $args] == 2 && [joverload $args {String BasicArrayList}]} {
+            lassign $args nodeName nodeList
+        set numberOfNodes [$nodeList size]
+        for {set index 0} {[expr {$index < $numberOfNodes}]} {jpostincr index 1} {
+            set node [$nodeList get $index]
+            [my jget logUtil] putF [string cat "NodeName: " [jstr [$node getNodeName]]] [self] "searchNodeList"
+            if {[expr {[[$node getNodeName] compareTo $nodeName] == 0}]} {
+                return $node
             }
         }
-        die ($nodeName . " Node Not Found in search");
+        ::error [jexception Exception [string cat $nodeName " Node Not Found in search"]]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+}
+jregisterclass {org.allbinary.dom.DomHelper} ::DomHelper
+
+namespace eval ::DomHelper {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::DomHelper new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::DomHelper::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use java::io::ByteArrayOutputStream ();
-use java::io::File ();
-# use javax::xml::parsers::DocumentBuilder ();
-# use javax::xml::parsers::DocumentBuilderFactory ();
-# use javax::xml::transform::Transformer ();
-# use javax::xml::transform::TransformerFactory ();
-# use javax::xml::transform::dom::DOMSource ();
-# use javax::xml::transform::stream::StreamResult ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
-
-1;
 

@@ -31,9 +31,7 @@ oo::define ::NullLayer {
     
     
     constructor {} {
-        my initDefaults_NullLayer
         next 0 0
-        my initFields_NullLayer
     }
     
 

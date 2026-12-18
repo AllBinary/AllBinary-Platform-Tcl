@@ -24,9 +24,10 @@ oo::class create ::BoundBounceAI {
 
 oo::define ::BoundBounceAI {
     method initDefaults_BoundBounceAI {} {
-        my jset currentRelativeAngle 0
-        my jset layerBounds {}
-        my jset boundsVisitorInterface {}
+        my variable currentRelativeAngle layerBounds boundsVisitorInterface
+        set currentRelativeAngle 0
+        set layerBounds {}
+        set boundsVisitorInterface {}
     }
     method initFields_BoundBounceAI {} {
         my jset currentRelativeAngle 0

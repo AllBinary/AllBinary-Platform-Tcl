@@ -1,58 +1,71 @@
 # Generated Code Do Not Modify
+# package org.allbinary.thread
 
-package org::allbinary::thread::ThreadObjectUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::thread::ThreadObjectUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{NULL_PRIORITY_RUNNABLE} = 'org::allbinary::thread::NullPriorityRunnable'->new();
+if {[info object isa class ::ThreadObjectUtil]} {
+    oo::define ::ThreadObjectUtil superclass ::JObject
+} else {
+oo::class create ::ThreadObjectUtil {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+oo::define ::ThreadObjectUtil {
+    method initDefaults_ThreadObjectUtil {} {
+        my variable NULL_PRIORITY_RUNNABLE
+        set NULL_PRIORITY_RUNNABLE {}
+    }
+    method initFields_ThreadObjectUtil {} {
+        my jset NULL_PRIORITY_RUNNABLE [::NullPriorityRunnable new]
+        return
+    }
+
+    constructor {} {
+        my initDefaults_ThreadObjectUtil
+        next
+        my initFields_ThreadObjectUtil
+    }
+    
+    
+
+    method notifyObject {anyType} {
+    }
+    
+
+    method waitObject {anyType} {
+    }
+    
+
+    method waitObjectFor {anyType delay} {
+    }
+    
+
+    method processThread {runnable} {
+        $runnable run
+    }
+}
+jregisterclass {org.allbinary.thread.ThreadObjectUtil} ::ThreadObjectUtil
+
+namespace eval ::ThreadObjectUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::ThreadObjectUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::ThreadObjectUtil::staticGet_instance]
+    }
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::thread::ThreadObjectUtil::instance;
-}
-
-
-sub notifyObject {
-    my ($self, $anyType) = @_;
-}
-
-
-# throws Exception
-sub waitObject {
-    my ($self, $anyType) = @_;
-}
-
-
-# throws Exception
-sub waitObjectFor {
-    my ($self, $anyType, $delay) = @_;
-}
-
-
-sub processThread {
-    my ($self, $runnable) = @_;
-        $runnable->run();
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::thread::NullPriorityRunnable ();
-
-1;
 

@@ -23,16 +23,17 @@ oo::class create ::OpenGLESImageProperties {
 
 oo::define ::OpenGLESImageProperties {
     method initDefaults_OpenGLESImageProperties {} {
-        my jset textureID 0
-        my jset scaleX 0.0
-        my jset scaleY 0.0
-        my jset scaleX2 0.0
-        my jset scaleY2 0.0
-        my jset angle 0
-        my jset redf 0.0
-        my jset greenf 0.0
-        my jset bluef 0.0
-        my jset alphaf 0.0
+        my variable textureID scaleX scaleY scaleX2 scaleY2 angle redf greenf bluef alphaf
+        set textureID 0
+        set scaleX 0.0
+        set scaleY 0.0
+        set scaleX2 0.0
+        set scaleY2 0.0
+        set angle 0
+        set redf 0.0
+        set greenf 0.0
+        set bluef 0.0
+        set alphaf 0.0
     }
     method initFields_OpenGLESImageProperties {} {
         my jset textureID [expr {-1}]

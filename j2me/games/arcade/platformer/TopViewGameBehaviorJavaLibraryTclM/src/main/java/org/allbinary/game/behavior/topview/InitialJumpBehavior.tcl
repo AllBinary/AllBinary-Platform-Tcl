@@ -29,9 +29,7 @@ oo::define ::InitialJumpBehavior {
     }
 
     constructor {} {
-        my initDefaults_InitialJumpBehavior
         next
-        my initFields_InitialJumpBehavior
     }
     
 

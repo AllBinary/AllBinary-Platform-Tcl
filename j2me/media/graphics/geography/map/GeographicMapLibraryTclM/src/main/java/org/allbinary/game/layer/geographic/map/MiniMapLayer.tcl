@@ -24,12 +24,13 @@ oo::class create ::MiniMapLayer {
 
 oo::define ::MiniMapLayer {
     method initDefaults_MiniMapLayer {} {
-        my jset allBinaryTiledLayer {}
-        my jset geographicMapCellPositionFactory {}
-        my jset list {}
-        my jset basicColorList {}
-        my jset positionList {}
-        my jset animationInterface {}
+        my variable allBinaryTiledLayer geographicMapCellPositionFactory list basicColorList positionList animationInterface
+        set allBinaryTiledLayer {}
+        set geographicMapCellPositionFactory {}
+        set list {}
+        set basicColorList {}
+        set positionList {}
+        set animationInterface {}
     }
     method initFields_MiniMapLayer {} {
         
@@ -44,7 +45,6 @@ oo::define ::MiniMapLayer {
     constructor {geographicMapInterface viewPosition} {
         my initDefaults_MiniMapLayer
         next [[::StringUtil::getInstance] jget EMPTY_STRING] [::Rectangle new [[::PointFactory::getInstance] createXY 0 [$viewPosition getY]] [[$geographicMapInterface getAllBinaryTiledLayer] getWidth] [[$geographicMapInterface getAllBinaryTiledLayer] getHeight]] $viewPosition
-        my initFields_MiniMapLayer
         my jset allBinaryTiledLayer [$geographicMapInterface getAllBinaryTiledLayer]
         my jset geographicMapCellPositionFactory [$geographicMapInterface getGeographicMapCellPositionFactory]
         my jset animationInterface [::CircleFilledAnimation new [[my jget allBinaryTiledLayer] getCellWidth] [[my jget allBinaryTiledLayer] getCellHeight] [[::BasicColorFactory::getInstance] jget WHITE]]
@@ -70,10 +70,11 @@ oo::define ::MiniMapLayer {
     
 
     method onRemoveGeographicMapCellPositionEvent {geographicMapCellPositionEvent} {
+        my variable list
         set colorCompositeInterface [$geographicMapCellPositionEvent getSource]
-        set index [[my jget list] indexOf $colorCompositeInterface]
+        set index [$list indexOf $colorCompositeInterface]
         if {[expr {$index >= 0}]} {
-            [my jget list] removeAt $index
+            $list removeAt $index
             [my jget basicColorList] removeAt $index
             [my jget positionList] removeAt $index
         }
@@ -81,12 +82,13 @@ oo::define ::MiniMapLayer {
     
 
     method onGeographicMapCellPositionEvent {geographicMapCellPositionEvent} {
+        my variable list basicColorList positionList
         set colorCompositeInterface [$geographicMapCellPositionEvent getSource]
         set layerIndex [expr {-1}]
-        set size [[my jget list] size]
+        set size [$list size]
         set nextColorCompositeInterface {}
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-            set nextColorCompositeInterface [[my jget list] get $index]
+            set nextColorCompositeInterface [$list get $index]
             if {[expr {$nextColorCompositeInterface eq $colorCompositeInterface}]} {
                 set layerIndex $index
                 break
@@ -95,18 +97,19 @@ oo::define ::MiniMapLayer {
         set geographicMapCellPosition [[my jget geographicMapCellPositionFactory] getInstance [$geographicMapCellPositionEvent getGeographicMapCellPosition]]
         set point [$geographicMapCellPosition getPoint]
         if {[expr {$layerIndex == [expr {-1}]}]} {
-            [my jget list] add $colorCompositeInterface
+            $list add $colorCompositeInterface
             set basicColor [$colorCompositeInterface getBasicColorP]
-            [my jget basicColorList] add $basicColor
-            [my jget positionList] add $point
-            set layerIndex [jint [expr {[[my jget basicColorList] size] - 1}]]
+            $basicColorList add $basicColor
+            $positionList add $point
+            set layerIndex [jint [expr {[$basicColorList size] - 1}]]
         } else {
-            [my jget positionList] set $layerIndex $point
+            $positionList set $layerIndex $point
         }
     }
     
 
     method paintDots {graphics} {
+        my variable animationInterface
         set localPositionList [my jget positionList]
         set localBasicColorList [my jget basicColorList]
         set length [$localPositionList size]
@@ -116,8 +119,8 @@ oo::define ::MiniMapLayer {
             set point [$localPositionList get $index]
             set basicColor [$localBasicColorList get $index]
             $graphics setColor [junbox $basicColor intValue]
-            [my jget animationInterface] setBasicColorP $basicColor
-            [my jget animationInterface] paintXY $graphics [expr {[$point getX] + [my jget x]}] [expr {[$point getY] + [my jget y]}]
+            $animationInterface setBasicColorP $basicColor
+            $animationInterface paintXY $graphics [expr {[$point getX] + [my jget x]}] [expr {[$point getY] + [my jget y]}]
         }
     }
     

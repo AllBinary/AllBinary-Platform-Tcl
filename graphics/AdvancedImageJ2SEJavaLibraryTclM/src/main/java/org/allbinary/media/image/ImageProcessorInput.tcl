@@ -11,47 +11,48 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image
 
-package org::allbinary::media::image::ImageProcessorInput;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{bufferedImageArray} = undef;
-    $self->{files} = undef;
+if {[info object isa class ::ImageProcessorInput]} {
+    oo::define ::ImageProcessorInput superclass ::JObject
+} else {
+oo::class create ::ImageProcessorInput {
+    superclass ::JObject
+}
 }
 
+oo::define ::ImageProcessorInput {
+    method initDefaults_ImageProcessorInput {} {
+        my variable bufferedImageArray files
+        set bufferedImageArray {}
+        set files {}
+    }
+    method initFields_ImageProcessorInput {} {
+        
+        
+        return
+    }
+    
+    constructor {files bufferedImageArray} {
+        my initDefaults_ImageProcessorInput
+        next
+        my jset bufferedImageArray $bufferedImageArray
+        my jset files $files
+    }
+    
 
-sub new {
-    my ($class, $files, $bufferedImageArray) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{bufferedImageArray} = $bufferedImageArray;
-        $self->{files} = $files;
-    return $self;
+    method getBufferedImageArray {} {
+        return [my jget bufferedImageArray]
+    }
+    
+
+    method getFiles {} {
+        return [my jget files]
+    }
+}
+jregisterclass {org.allbinary.media.image.ImageProcessorInput} ::ImageProcessorInput
+
+namespace eval ::ImageProcessorInput {
 }
 
-
-sub getBufferedImageArray {
-    my ($self) = @_;
-        return $self->{bufferedImageArray};
-}
-
-
-sub getFiles {
-    my ($self) = @_;
-        return $self->{files};
-}
-
-use java::lang::Object ();
-# use java::awt::image::BufferedImage ();
-use java::io::File ();
-
-1;
 

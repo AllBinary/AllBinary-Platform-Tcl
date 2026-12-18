@@ -23,7 +23,8 @@ oo::class create ::AllMotionRecognizer {
 
 oo::define ::AllMotionRecognizer {
     method initDefaults_AllMotionRecognizer {} {
-        my jset id 0
+        my variable id
+        set id 0
     }
     method initFields_AllMotionRecognizer {} {
         
@@ -33,7 +34,6 @@ oo::define ::AllMotionRecognizer {
     constructor {} {
         my initDefaults_AllMotionRecognizer
         next
-        my initFields_AllMotionRecognizer
         my jset id [jstaticinc ::AllMotionRecognizer index 1 true]
     }
     

@@ -24,21 +24,22 @@ oo::class create ::PlayerGameNotificationHud {
 
 oo::define ::PlayerGameNotificationHud {
     method initDefaults_PlayerGameNotificationHud {} {
-        my jset gameTickTimeDelayHelper {}
-        my jset EMPTY_STRING {}
-        my jset displayInfo {}
-        my jset timeDelayHelper {}
-        my jset circularIndexUtil {}
-        my jset gameNotification {}
-        my jset permanentGameNotification {}
-        my jset setAndRemoveProcessor {}
-        my jset nextUnremoveableProcessor {}
-        my jset processor {}
-        my jset PERMANENT_GAME_NOTIFICATION {}
-        my jset lastString {}
-        my jset string {}
-        my jset point {}
-        my jset width 0
+        my variable gameTickTimeDelayHelper EMPTY_STRING displayInfo timeDelayHelper circularIndexUtil gameNotification permanentGameNotification setAndRemoveProcessor nextUnremoveableProcessor processor PERMANENT_GAME_NOTIFICATION lastString string point width
+        set gameTickTimeDelayHelper {}
+        set EMPTY_STRING {}
+        set displayInfo {}
+        set timeDelayHelper {}
+        set circularIndexUtil {}
+        set gameNotification {}
+        set permanentGameNotification {}
+        set setAndRemoveProcessor {}
+        set nextUnremoveableProcessor {}
+        set processor {}
+        set PERMANENT_GAME_NOTIFICATION {}
+        set lastString {}
+        set string {}
+        set point {}
+        set width 0
     }
     method initFields_PlayerGameNotificationHud {} {
         my jset gameTickTimeDelayHelper [::GameTickTimeDelayHelperFactory::getInstance]
@@ -71,11 +72,12 @@ oo::define ::PlayerGameNotificationHud {
     
 
     method updateMeasurement {graphics} {
+        my variable processor
         try {
             my [jsupermethod [self class] updateMeasurement] $graphics
             set font [$graphics getFont]
             my jset width [$font stringWidth [my jget string]]
-            [my jget processor] process
+            $processor process
             my jset processor [::Processor::getInstance]
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
@@ -88,10 +90,11 @@ oo::define ::PlayerGameNotificationHud {
     method getPoint {args} {
         if {[llength $args] == 2} {
             lassign $args x y
+        my variable point
         my jset point [::CustomGPoint::getInstance3 0 0]
-        [my jget point] setX $x
-        [my jget point] setY $y
-        return [my jget point]
+        $point setX $x
+        $point setY $y
+        return $point
             return
         }
         return [next {*}$args]
@@ -100,13 +103,14 @@ oo::define ::PlayerGameNotificationHud {
     method add {args} {
         if {[llength $args] == 4} {
             lassign $args string seconds basicColor permanent
+        my variable permanentGameNotification lastString
         if {[junbox $permanent booleanValue]} {
-            if {[expr {[my jget lastString] ne $string}]} {
+            if {[expr {$lastString ne $string}]} {
                 my jset lastString $string
                 [my jget logUtil] putF [jstr [[[::StringMaker new] append [my jget PERMANENT_GAME_NOTIFICATION]] append $string]] [self] [[my jget commonStrings] jget ADD]
             }
-            [my jget permanentGameNotification] add $string $seconds $basicColor
-            [my jget circularIndexUtil] setSize [[my jget permanentGameNotification] getSize]
+            $permanentGameNotification add $string $seconds $basicColor
+            [my jget circularIndexUtil] setSize [$permanentGameNotification getSize]
         } else {
             [my jget gameNotification] add $string $seconds $basicColor
         }
@@ -142,16 +146,17 @@ oo::define ::PlayerGameNotificationHud {
     
 
     method setAndRemoveProcess {} {
+        my variable gameNotification point
         my setX [expr {[jint [expr {[[my jget displayInfo] getLastWidth] - [my jget width]}]] >> 1}]
-        [my jget point] setX [my getX]
-        [my jget point] setY [my getY]
-        set time [[[my jget gameNotification] jget timeList] removeAt 0]
+        $point setX [my getX]
+        $point setY [my getY]
+        set time [[$gameNotification jget timeList] removeAt 0]
         set iTime [jint [expr {[junbox $time intValue] * 1000}]]
         if {[expr {$iTime == 0}]} {
             set iTime 500
         }
         [my jget timeDelayHelper] jset delay $iTime
-        my setBasicColorP [[[my jget gameNotification] jget colorList] removeAt 0]
+        my setBasicColorP [[$gameNotification jget colorList] removeAt 0]
     }
     
 
@@ -163,14 +168,15 @@ oo::define ::PlayerGameNotificationHud {
     
 
     method setNextUnremoveableProcess {} {
-        set index [[my jget circularIndexUtil] getIndex]
+        my variable circularIndexUtil permanentGameNotification point
+        set index [$circularIndexUtil getIndex]
         my setX [expr {[jint [expr {[[my jget displayInfo] getLastWidth] - [my jget width]}]] >> 1}]
-        [my jget point] setX [my getX]
-        [my jget point] setY [my getY]
-        set time [[[[my jget permanentGameNotification] jget timeList] jget objectArray] get $index]
+        $point setX [my getX]
+        $point setY [my getY]
+        set time [[[$permanentGameNotification jget timeList] jget objectArray] get $index]
         [my jget timeDelayHelper] jset delay [jint [expr {[junbox $time intValue] * 1000}]]
-        my setBasicColorP [[[[my jget permanentGameNotification] jget colorList] jget objectArray] get $index]
-        [my jget circularIndexUtil] next
+        my setBasicColorP [[[$permanentGameNotification jget colorList] jget objectArray] get $index]
+        $circularIndexUtil next
     }
     
 

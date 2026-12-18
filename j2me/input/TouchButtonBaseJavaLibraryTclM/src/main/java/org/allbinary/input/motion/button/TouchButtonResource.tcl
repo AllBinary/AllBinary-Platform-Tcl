@@ -15,8 +15,9 @@ oo::class create ::TouchButtonResource {
 
 oo::define ::TouchButtonResource {
     method initDefaults_TouchButtonResource {} {
-        my jset RESOURCE {}
-        my jset HINT {}
+        my variable RESOURCE HINT
+        set RESOURCE {}
+        set HINT {}
     }
     method initFields_TouchButtonResource {} {
         
@@ -27,7 +28,6 @@ oo::define ::TouchButtonResource {
     constructor {resource hint} {
         my initDefaults_TouchButtonResource
         next
-        my initFields_TouchButtonResource
         my jset RESOURCE $resource
         my jset HINT $hint
     }

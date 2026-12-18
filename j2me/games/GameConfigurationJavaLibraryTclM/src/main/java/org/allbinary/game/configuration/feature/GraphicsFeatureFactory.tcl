@@ -23,15 +23,16 @@ oo::class create ::GraphicsFeatureFactory {
 
 oo::define ::GraphicsFeatureFactory {
     method initDefaults_GraphicsFeatureFactory {} {
-        my jset NONE {}
-        my jset TRANSPARENT_IMAGE_CREATION {}
-        my jset IMAGE_GRAPHICS {}
-        my jset IMAGE_ROTATION_ON_THE_FLY {}
-        my jset IMAGE_TO_ARRAY_GRAPHICS {}
-        my jset SPRITE_QUARTER_ROTATION_GRAPHICS {}
-        my jset SPRITE_FULL_GRAPHICS {}
-        my jset VECTOR_GRAPHICS {}
-        my jset VECTOR_TO_IMAGE_GRAPHICS {}
+        my variable NONE TRANSPARENT_IMAGE_CREATION IMAGE_GRAPHICS IMAGE_ROTATION_ON_THE_FLY IMAGE_TO_ARRAY_GRAPHICS SPRITE_QUARTER_ROTATION_GRAPHICS SPRITE_FULL_GRAPHICS VECTOR_GRAPHICS VECTOR_TO_IMAGE_GRAPHICS
+        set NONE {}
+        set TRANSPARENT_IMAGE_CREATION {}
+        set IMAGE_GRAPHICS {}
+        set IMAGE_ROTATION_ON_THE_FLY {}
+        set IMAGE_TO_ARRAY_GRAPHICS {}
+        set SPRITE_QUARTER_ROTATION_GRAPHICS {}
+        set SPRITE_FULL_GRAPHICS {}
+        set VECTOR_GRAPHICS {}
+        set VECTOR_TO_IMAGE_GRAPHICS {}
     }
     method initFields_GraphicsFeatureFactory {} {
         my jset NONE [::GraphicsFeature new [[::StringUtil::getInstance] jget NULL_STRING]]

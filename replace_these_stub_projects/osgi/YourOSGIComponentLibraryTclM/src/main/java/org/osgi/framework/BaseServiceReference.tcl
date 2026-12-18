@@ -11,41 +11,45 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.osgi.framework
 
-package org::osgi::framework::BaseServiceReference;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::osgi::framework::ServiceReference';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::BaseServiceReference]} {
+    oo::define ::BaseServiceReference superclass ::JObject
+} else {
+oo::class create ::BaseServiceReference {
+    superclass ::JObject
+}
 }
 
+oo::define ::BaseServiceReference {
+    method initDefaults_BaseServiceReference {} {
+    }
+    method initFields_BaseServiceReference {} {
+        return
+    }
 
-sub getProperty {
-    my ($self, $key) = @_;
-        die ("RuntimeException");
+    constructor {} {
+        next
+    }
+    
+
+    method getProperty {key} {
+        ::error [jexception RuntimeException {}]
+    }
+    
+
+    method getPropertyKeys {} {
+        ::error [jexception RuntimeException {}]
+    }
+    
+
+    method compareTo {o} {
+        ::error [jexception RuntimeException {}]
+    }
+}
+jregisterclass {org.osgi.framework.BaseServiceReference} ::BaseServiceReference {::ServiceReference}
+
+namespace eval ::BaseServiceReference {
 }
 
-
-sub getPropertyKeys {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub compareTo {
-    my ($self, $o) = @_;
-        die ("RuntimeException");
-}
-
-use java::lang::Object ();
-use org::osgi::framework::ServiceReference ();
-
-1;
 

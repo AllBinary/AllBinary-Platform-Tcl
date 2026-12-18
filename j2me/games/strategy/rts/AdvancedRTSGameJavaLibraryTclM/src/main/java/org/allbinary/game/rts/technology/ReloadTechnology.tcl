@@ -23,8 +23,9 @@ oo::class create ::ReloadTechnology {
 
 oo::define ::ReloadTechnology {
     method initDefaults_ReloadTechnology {} {
-        my jset level 0
-        my jset maxLevel 0
+        my variable level maxLevel
+        set level 0
+        set maxLevel 0
     }
     method initFields_ReloadTechnology {} {
         
@@ -35,7 +36,6 @@ oo::define ::ReloadTechnology {
     constructor {maxLevel} {
         my initDefaults_ReloadTechnology
         next
-        my initFields_ReloadTechnology
         my jset maxLevel $maxLevel
     }
     

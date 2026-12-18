@@ -11,24 +11,47 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.http.request
 
-package org::allbinary::logic::communication::http::request::MultipartRequestParamsData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $HASHMAP = "MULTIPART_REQUEST_HASHMAP";
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::MultipartRequestParamsData]} {
+    oo::define ::MultipartRequestParamsData superclass ::JObject
+} else {
+oo::class create ::MultipartRequestParamsData {
+    superclass ::JObject
+}
 }
 
-use java::lang::Object ();
+oo::define ::MultipartRequestParamsData {
+    method initDefaults_MultipartRequestParamsData {} {
+    }
+    method initFields_MultipartRequestParamsData {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+}
+jregisterclass {org.allbinary.logic.communication.http.request.MultipartRequestParamsData} ::MultipartRequestParamsData
 
-1;
+namespace eval ::MultipartRequestParamsData {
+    variable HASHMAPValue {}
+    variable HASHMAPSet 0
+    proc staticGet_HASHMAP {} {
+        variable HASHMAPValue
+        variable HASHMAPSet
+        if {!$HASHMAPSet} {
+            set HASHMAPSet 1
+            set HASHMAPValue "MULTIPART_REQUEST_HASHMAP"
+        }
+        return $HASHMAPValue
+    }
+    proc staticSet_HASHMAP {value} {
+        variable HASHMAPValue
+        variable HASHMAPSet
+        set HASHMAPSet 1
+        set HASHMAPValue $value
+    }
+}
+
 

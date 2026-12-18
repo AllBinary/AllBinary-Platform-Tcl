@@ -23,9 +23,10 @@ oo::class create ::AllBinarySensorManager {
 
 oo::define ::AllBinarySensorManager {
     method initDefaults_AllBinarySensorManager {} {
-        my jset ORIENTATION_SENSOR_INPUT {}
-        my jset ORIENTATION_TYPE {}
-        my jset list {}
+        my variable ORIENTATION_SENSOR_INPUT ORIENTATION_TYPE list
+        set ORIENTATION_SENSOR_INPUT {}
+        set ORIENTATION_TYPE {}
+        set list {}
     }
     method initFields_AllBinarySensorManager {} {
         my jset ORIENTATION_SENSOR_INPUT "Orientation Sensor Input"

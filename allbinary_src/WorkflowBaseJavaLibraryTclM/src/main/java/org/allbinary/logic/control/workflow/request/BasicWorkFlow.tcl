@@ -11,219 +11,207 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.control.workflow.request
 
-package org::allbinary::logic::control::workflow::request::BasicWorkFlow;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{workFlowDoc} = undef;
-    $self->{workFlowName} = undef;
-    $self->{storeName} = undef;
+if {[info object isa class ::BasicWorkFlow]} {
+    oo::define ::BasicWorkFlow superclass ::JObject
+} else {
+oo::class create ::BasicWorkFlow {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new0(@arguments) if scalar(@arguments) == 0;
-    return $class->_new2(@arguments) if scalar(@arguments) == 2;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of BasicWorkFlow takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new0 {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{workFlowName} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-        $self->{workFlowDoc} = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create();
-        my $workFlowNode = $self->{workFlowDoc}->createElement('org::allbinary::logic::control::workflow::WorkFlowData'->getInstance()->{WORKFLOW});
-        $self->{workFlowDoc}->appendChild($workFlowNode);
-    return $self;
-}
-
-
-sub _new2 {
-    my ($class, $hashMap, $pageContext) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        my $weblisketSession = 'org::allbinary::logic::communication::http::request::session::WeblisketSession'->new($hashMap, $pageContext);
-        $self->{storeName} = $weblisketSession->getStoreName();
-        my $requestHashMap = 'org::allbinary::logic::communication::http::request::RequestParams'->new($pageContext)->toHashMap();
-        $self->{workFlowName} = $requestHashMap->get('org::allbinary::logic::control::workflow::WorkFlowData'->getInstance()->{NAME});
-        $self->{workFlowDoc} = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create($requestHashMap->get('org::allbinary::logic::control::workflow::WorkFlowData'->getInstance()->{DATA}));
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $hashMap) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{workFlowName} = $hashMap->get('org::allbinary::logic::control::workflow::WorkFlowData'->getInstance()->{NAME});
-        $self->{storeName} = $hashMap->get('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME});
-        $self->{workFlowDoc} = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create($hashMap->get('org::allbinary::logic::control::workflow::WorkFlowData'->getInstance()->{DATA}));
-    return $self;
-}
-
-
-sub getName {
-    my ($self) = @_;
-        return $self->{workFlowName};
-}
-
-
-sub getStoreName {
-    my ($self) = @_;
-        return $self->{storeName};
-}
-
-
-sub getKey {
-    my ($self) = @_;
-        return $self->getName();
-}
-
-
-# throws Exception
-sub toVector {
-    my ($self) = @_;
-        my $values = 'org::allbinary::util::BasicArrayListD'->new();
-        $values->add($self->{workFlowName});
-        $values->add($self->{storeName});
-        $values->add('org::allbinary::data::tree::dom::document::XmlDocumentHelper'->toString($self->{workFlowDoc}));
-        my $calendar = 'java::util::Calendar'->getInstance();
-        my $time = ("" . $calendar->getTimeInMillis()->toString());
-        $values->add($time);
-        $values->add($time);
-        return $values;
-}
-
-
-# throws Exception
-sub toHashMap {
-    my ($self) = @_;
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $hashMap->put('org::allbinary::logic::control::workflow::WorkFlowData'->getInstance()->{NAME}, $self->{workFlowName});
-        $hashMap->put('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}, $self->{storeName});
-        $hashMap->put('org::allbinary::logic::control::workflow::WorkFlowData'->getInstance()->{DATA}, 'org::allbinary::data::tree::dom::document::XmlDocumentHelper'->toString($self->{workFlowDoc}));
-        my $calendar = 'java::util::Calendar'->getInstance();
-        my $time = ("" . $calendar->getTimeInMillis()->toString());
-        $hashMap->put('org::allbinary::business::entry::EntryData'->getInstance()->{LASTMODIFIED}, $time);
-        return $hashMap;
-}
-
-
-sub toXmlNode {
-    my ($self, $document) = @_;
-        try {
-            my $hashMap = $self->toHashMap();
-            my $keySet = $hashMap->keySet();
-            my $node = $document->createElement('org::allbinary::logic::control::workflow::WorkFlowData'->getInstance()->{WORKFLOW});
-            my $nameArray = $keySet->toArray();
-            my $size = scalar(@{$nameArray});
-            for (my $index = 0; $index < $size; $index++) {
-                my $name = $nameArray->[$index];
-                my $value = $hashMap->get($name);
-                $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $name, $value));
+oo::define ::BasicWorkFlow {
+    method initDefaults_BasicWorkFlow {} {
+        my variable logUtil commonStrings workFlowDoc workFlowName storeName
+        set logUtil {}
+        set commonStrings {}
+        set workFlowDoc {}
+        set workFlowName {}
+        set storeName {}
+    }
+    method initFields_BasicWorkFlow {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        
+        
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_BasicWorkFlow
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 0} {
+                lappend jctorCalls [list jctor_BasicWorkFlow_1 {*}$jctorArgs]
+                next 
+                my initFields_BasicWorkFlow
+                break
             }
-            return $node;
-        } catch ($e) {
-            if ($org::allbinary::logic::control::workflow::request::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::control::workflow::request::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "toXmlNode()", $e);
+            if {[llength $jctorArgs] == 2} {
+                lassign $jctorArgs hashMap pageContext
+                lappend jctorCalls [list jctor_BasicWorkFlow_2 {*}$jctorArgs]
+                next 
+                my initFields_BasicWorkFlow
+                break
             }
-            return undef;
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs hashMap
+                lappend jctorCalls [list jctor_BasicWorkFlow_3 {*}$jctorArgs]
+                next 
+                my initFields_BasicWorkFlow
+                break
+            }
+            ::error "No matching BasicWorkFlow constructor for [llength $jctorArgs] arguments"
         }
-}
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_BasicWorkFlow_1 {} {
+        my jset workFlowName [[::StringUtil::getInstance] jget EMPTY_STRING]
+        my jset workFlowDoc [::DomDocumentHelper::create]
+        set workFlowNode [[my jget workFlowDoc] createElement [[::WorkFlowData::getInstance] jget WORKFLOW]]
+        [my jget workFlowDoc] appendChild $workFlowNode
+    }
+    
+    method jctor_BasicWorkFlow_2 {hashMap pageContext} {
+        set weblisketSession [::WeblisketSession new $hashMap $pageContext]
+        my jset storeName [$weblisketSession getStoreName]
+        set requestHashMap [[::RequestParams new $pageContext] toHashMap]
+        my jset workFlowName [$requestHashMap get [[::WorkFlowData::getInstance] jget NAME]]
+        my jset workFlowDoc [::DomDocumentHelper::create [$requestHashMap get [[::WorkFlowData::getInstance] jget DATA]]]
+    }
+    
+    method jctor_BasicWorkFlow_3 {hashMap} {
+        my jset workFlowName [$hashMap get [[::WorkFlowData::getInstance] jget NAME]]
+        my jset storeName [$hashMap get [[::StoreFrontData::getInstance] jget NAME]]
+        my jset workFlowDoc [::DomDocumentHelper::create [$hashMap get [[::WorkFlowData::getInstance] jget DATA]]]
+    }
+    
 
+    method getName {} {
+        return [my jget workFlowName]
+    }
+    
 
-sub toXmlDoc {
-    my ($self) = @_;
+    method getStoreName {} {
+        return [my jget storeName]
+    }
+    
+
+    method getKey {} {
+        return [my getName]
+    }
+    
+
+    method toVector {} {
+        set values [::BasicArrayListD new]
+        $values add [my jget workFlowName]
+        $values add [my jget storeName]
+        $values add [::XmlDocumentHelper::toString1 [my jget workFlowDoc]]
+        set calendar [::Calendar::getInstance]
+        set time [jstringfrom [jstr [$calendar getTimeInMillis]]]
+        $values add $time
+        $values add $time
+        return $values
+    }
+    
+
+    method toHashMap {} {
+        set hashMap [[::StdUtil::getInstance] createHashMap]
+        $hashMap put [[::WorkFlowData::getInstance] jget NAME] [my jget workFlowName]
+        $hashMap put [[::StoreFrontData::getInstance] jget NAME] [my jget storeName]
+        $hashMap put [[::WorkFlowData::getInstance] jget DATA] [::XmlDocumentHelper::toString1 [my jget workFlowDoc]]
+        set calendar [::Calendar::getInstance]
+        set time [jstringfrom [jstr [$calendar getTimeInMillis]]]
+        $hashMap put [[::EntryData::getInstance] jget LASTMODIFIED] $time
+        return $hashMap
+    }
+    
+
+    method toXmlNode {document} {
         try {
-            return $self->{workFlowDoc};
-        } catch ($e) {
-            if ($org::allbinary::logic::control::workflow::request::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::control::workflow::request::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "toXmlDoc()", $e);
+            set hashMap [my toHashMap]
+            set keySet [$hashMap keySet]
+            set node [$document createElement [[::WorkFlowData::getInstance] jget WORKFLOW]]
+            set nameArray [$keySet toArray]
+            set size [$nameArray length]
+            for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                set name [$nameArray get $index]
+                set value [$hashMap get $name]
+                $node appendChild [::ModDomHelper::createNameValueNodes $document $name $value]
             }
-            return undef;
+            return $node
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "toXmlNode()" $e
+            }
+            return {}
         }
-}
+    }
+    
 
-
-sub isValid {
-    my ($self) = @_;
+    method toXmlDoc {} {
         try {
-            my $returnBoolean = 1;
-            if (!defined($self->{workFlowName})) {
-                $returnBoolean = 0;
+            return [my jget workFlowDoc]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "toXmlDoc()" $e
             }
-            return $returnBoolean;
-        } catch ($e) {
-            if ($org::allbinary::logic::control::workflow::request::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::control::workflow::request::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put("Failed to validate", $self, $self->{commonStrings}->{IS_VALID}, $e);
-            }
-            return 0;
+            return {}
         }
-}
+    }
+    
 
-
-sub validationInfo {
-    my ($self) = @_;
+    method isValid {} {
         try {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            if (!defined($self->{workFlowName})) {
-                $stringBuffer->append("No WorkFlow name specified.");
+            set returnBoolean true
+            if {[expr {[my jget workFlowName] eq {}}]} {
+                set returnBoolean false
             }
-            return $stringBuffer->toString();
-        } catch ($e) {
-            if ($org::allbinary::logic::control::workflow::request::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::control::workflow::request::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                $self->{logUtil}->put("Failed to generate validation error info", $self, "validationInfo()", $e);
+            return $returnBoolean
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                [my jget logUtil] put "Failed to validate" [self] [[my jget commonStrings] jget IS_VALID] $e
             }
-            return "Error Getting Validation Info";
+            return false
         }
+    }
+    
+
+    method validationInfo {} {
+        try {
+            set stringBuffer [::StringMaker new]
+            if {[expr {[my jget workFlowName] eq {}}]} {
+                $stringBuffer append "No WorkFlow name specified."
+            }
+            return [jstr $stringBuffer]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                [my jget logUtil] put "Failed to generate validation error info" [self] "validationInfo()" $e
+            }
+            return "Error Getting Validation Info"
+        }
+    }
+    
+
+    method toValidationInfoDoc {} {
+        return {}
+    }
+    
+
+    method toValidationInfoNode {document} {
+        return {}
+    }
+}
+jregisterclass {org.allbinary.logic.control.workflow.request.BasicWorkFlow} ::BasicWorkFlow
+
+namespace eval ::BasicWorkFlow {
 }
 
-
-sub toValidationInfoDoc {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub toValidationInfoNode {
-    my ($self, $document) = @_;
-        return undef;
-}
-
-use java::lang::Object ();
-use java::util::Calendar ();
-use java::util::HashMap ();
-# use java::util::Set ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::business::context::modules::storefront::StoreFrontData ();
-use org::allbinary::business::entry::EntryData ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
-use org::allbinary::data::tree::dom::document::XmlDocumentHelper ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::http::request::RequestParams ();
-use org::allbinary::logic::communication::http::request::session::WeblisketSession ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::control::workflow::WorkFlowData ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-
-1;
 

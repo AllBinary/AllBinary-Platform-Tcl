@@ -24,7 +24,8 @@ oo::class create ::RaceTrackGeographicMap {
 
 oo::define ::RaceTrackGeographicMap {
     method initDefaults_RaceTrackGeographicMap {} {
-        my jset customMapGenerator {}
+        my variable customMapGenerator
+        set customMapGenerator {}
     }
     method initFields_RaceTrackGeographicMap {} {
         
@@ -34,7 +35,6 @@ oo::define ::RaceTrackGeographicMap {
     constructor {raceTrackInfo raceTrackData tiledLayerFactoryInterface geographicMapCellPositionFactoryInterface geographicMapCellPositionBaseFactory geographicMapCellTypeFactory customMapGeneratorBaseFactory} {
         my initDefaults_RaceTrackGeographicMap
         next $raceTrackInfo $raceTrackData [$tiledLayerFactoryInterface getInstance $raceTrackInfo $raceTrackData] [[::BasicGeographicMapFactory new] getInstance $raceTrackInfo $raceTrackData $tiledLayerFactoryInterface $geographicMapCellPositionFactoryInterface $geographicMapCellTypeFactory] $geographicMapCellPositionFactoryInterface $geographicMapCellPositionBaseFactory $geographicMapCellTypeFactory
-        my initFields_RaceTrackGeographicMap
         my jset customMapGenerator [$customMapGeneratorBaseFactory create [self]]
     }
     

@@ -24,8 +24,9 @@ oo::class create ::VectorToImageArrayRotationAnimationFactory {
 
 oo::define ::VectorToImageArrayRotationAnimationFactory {
     method initDefaults_VectorToImageArrayRotationAnimationFactory {} {
-        my jset imageArray {}
-        my jset angleIncrement 0
+        my variable imageArray angleIncrement
+        set imageArray {}
+        set angleIncrement 0
     }
     method initFields_VectorToImageArrayRotationAnimationFactory {} {
         my jset imageArray [::NullImage::staticGet_NULL_IMAGE_ARRAY]
@@ -52,10 +53,11 @@ oo::define ::VectorToImageArrayRotationAnimationFactory {
     
 
     method getInstance {instanceId} {
+        my variable imageArray
         if {[expr {[expr {[[my jget animationFactoryInitializationVisitor] jget dx] != 0}] || [expr {[[my jget animationFactoryInitializationVisitor] jget dy] != 0}]}]} {
-            return [::AdjustedImageArrayRotationAnimation new [my jget imageArray] [::AngleInfo::getInstance [jshort [my getAngleIncrement]]] [jint [[::AngleFactory::getInstance] jget TOTAL_ANGLE]] [[my jget animationFactoryInitializationVisitor] jget dx] [[my jget animationFactoryInitializationVisitor] jget dy] [[my jget animationBehaviorFactory] getOrCreateInstance]]
+            return [::AdjustedImageArrayRotationAnimation new $imageArray [::AngleInfo::getInstance [jshort [my getAngleIncrement]]] [jint [[::AngleFactory::getInstance] jget TOTAL_ANGLE]] [[my jget animationFactoryInitializationVisitor] jget dx] [[my jget animationFactoryInitializationVisitor] jget dy] [[my jget animationBehaviorFactory] getOrCreateInstance]]
         } else {
-            return [::AdjustedImageArrayRotationAnimation::createAnimation [my jget imageArray] [::AngleInfo::getInstance [jshort [my jget angleIncrement]]] [jint [[::AngleFactory::getInstance] jget TOTAL_ANGLE]] [[my jget animationBehaviorFactory] getOrCreateInstance]]
+            return [::AdjustedImageArrayRotationAnimation::createAnimation $imageArray [::AngleInfo::getInstance [jshort [my jget angleIncrement]]] [jint [[::AngleFactory::getInstance] jget TOTAL_ANGLE]] [[my jget animationBehaviorFactory] getOrCreateInstance]]
         }
     }
     

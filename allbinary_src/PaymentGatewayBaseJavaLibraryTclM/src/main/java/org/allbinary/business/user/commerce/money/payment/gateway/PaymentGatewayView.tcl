@@ -11,76 +11,71 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.money.payment.gateway
 
-package org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::data::tree::dom::DomNodeInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{paymentGatewayInterface} = undef;
+if {[info object isa class ::PaymentGatewayView]} {
+    oo::define ::PaymentGatewayView superclass ::JObject
+} else {
+oo::class create ::PaymentGatewayView {
+    superclass ::JObject
+}
 }
 
+oo::define ::PaymentGatewayView {
+    method initDefaults_PaymentGatewayView {} {
+        my variable logUtil commonStrings paymentGatewayInterface
+        set logUtil {}
+        set commonStrings {}
+        set paymentGatewayInterface {}
+    }
+    method initFields_PaymentGatewayView {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        
+        return
+    }
+    
+    constructor {paymentGatewayInterface} {
+        my initDefaults_PaymentGatewayView
+        next
+        my initFields_PaymentGatewayView
+        my jset paymentGatewayInterface $paymentGatewayInterface
+    }
+    
 
-sub new {
-    my ($class, $paymentGatewayInterface) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{paymentGatewayInterface} = $paymentGatewayInterface;
-    return $self;
-}
+    method getPaymentGatewayInterface {} {
+        return [my jget paymentGatewayInterface]
+    }
+    
 
+    method toHashMap {} {
+        set hashMap [[::StdUtil::getInstance] createHashMap]
+        return $hashMap
+    }
+    
 
-sub getPaymentGatewayInterface {
-    my ($self) = @_;
-        return $self->{paymentGatewayInterface};
-}
-
-
-# throws Exception
-sub toHashMap {
-    my ($self) = @_;
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        return $hashMap;
-}
-
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
+    method toXmlNode {document} {
+        my variable logUtil commonStrings
         try {
-            if ($org::allbinary::business::user::commerce::money::payment::gateway::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::user::commerce::money::payment::gateway::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "toXmlNode");
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                $logUtil putF [$commonStrings jget START] [self] "toXmlNode"
             }
-            my $hashMap = 'org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayMapping'->new($self->{paymentGatewayInterface})->toHashMap();
-            $hashMap->putAll($self->toHashMap());
-            my $paymentGatewayNode = 'org::allbinary::data::tree::dom::ModDomHelper'->createNodeWithValueNodes($document, $org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::NAME->toString(), $hashMap);
-            return $paymentGatewayNode;
-        } catch ($e) {
-            if ($org::allbinary::business::user::commerce::money::payment::gateway::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::user::commerce::money::payment::gateway::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{XSLLOGGINGERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "toXmlNode", $e);
+            set hashMap [[::PaymentGatewayMapping new [my jget paymentGatewayInterface]] toHashMap]
+            $hashMap putAll [my toHashMap]
+            set paymentGatewayNode [::ModDomHelper::createNodeWithValueNodes $document [jstr [::PaymentGatewayData::staticGet_NAME]] $hashMap]
+            return $paymentGatewayNode
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget XSLLOGGINGERROR]]} {
+                $logUtil put [$commonStrings jget EXCEPTION] [self] "toXmlNode" $e
             }
-            die $e;
+            ::error $e
         }
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayView} ::PaymentGatewayView {::DomNodeInterface}
+
+namespace eval ::PaymentGatewayView {
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayMapping ();
-use org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData ();
-
-1;
 

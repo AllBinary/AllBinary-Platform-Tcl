@@ -11,39 +11,60 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.money.payment.types
 
-package org::allbinary::business::user::commerce::money::payment::types::TenderTypeFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::business::user::commerce::money::payment::types::TenderTypeFactory'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{CREDITCARD} = 'org::allbinary::business::user::commerce::money::payment::types::TenderType'->new("Credit Card");
-    $self->{CHECK} = 'org::allbinary::business::user::commerce::money::payment::types::TenderType'->new("Check");
-    $self->{ACH} = 'org::allbinary::business::user::commerce::money::payment::types::TenderType'->new("Ach");
+if {[info object isa class ::TenderTypeFactory]} {
+    oo::define ::TenderTypeFactory superclass ::JObject
+} else {
+oo::class create ::TenderTypeFactory {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+oo::define ::TenderTypeFactory {
+    method initDefaults_TenderTypeFactory {} {
+        my variable CREDITCARD CHECK ACH
+        set CREDITCARD {}
+        set CHECK {}
+        set ACH {}
+    }
+    method initFields_TenderTypeFactory {} {
+        my jset CREDITCARD [::TenderType new "Credit Card"]
+        my jset CHECK [::TenderType new "Check"]
+        my jset ACH [::TenderType new "Ach"]
+        return
+    }
+
+    constructor {} {
+        my initDefaults_TenderTypeFactory
+        next
+        my initFields_TenderTypeFactory
+    }
+    
+}
+jregisterclass {org.allbinary.business.user.commerce.money.payment.types.TenderTypeFactory} ::TenderTypeFactory
+
+namespace eval ::TenderTypeFactory {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::TenderTypeFactory new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::TenderTypeFactory::staticGet_instance]
+    }
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::business::user::commerce::money::payment::types::TenderTypeFactory::instance;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::business::user::commerce::money::payment::types::TenderType ();
-
-1;
 

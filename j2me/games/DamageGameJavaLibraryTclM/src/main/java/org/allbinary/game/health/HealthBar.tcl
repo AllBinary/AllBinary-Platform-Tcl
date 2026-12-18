@@ -24,9 +24,10 @@ oo::class create ::HealthBar {
 
 oo::define ::HealthBar {
     method initDefaults_HealthBar {} {
-        my jset animationInterface {}
-        my jset healthInterface {}
-        my jset allbinaryLayer {}
+        my variable animationInterface healthInterface allbinaryLayer
+        set animationInterface {}
+        set healthInterface {}
+        set allbinaryLayer {}
     }
     method initFields_HealthBar {} {
         
@@ -38,7 +39,6 @@ oo::define ::HealthBar {
     constructor {layerInterface healthInterface animationInterface direction} {
         my initDefaults_HealthBar
         next
-        my initFields_HealthBar
         my jset allbinaryLayer $layerInterface
         my jset animationInterface $animationInterface
         my jset healthInterface $healthInterface
@@ -48,7 +48,8 @@ oo::define ::HealthBar {
     
     method onHealthChange {args} {
         if {[llength $args] == 0} {
-        [my jget animationInterface] onHealthChange [jdiv [jint [expr {[[my jget healthInterface] getHealth] * [[my jget allbinaryLayer] getWidth]}]] [[my jget healthInterface] getMaxHealth]]
+        my variable healthInterface
+        [my jget animationInterface] onHealthChange [jdiv [jint [expr {[$healthInterface getHealth] * [[my jget allbinaryLayer] getWidth]}]] [$healthInterface getMaxHealth]]
             return
         }
         return [next {*}$args]

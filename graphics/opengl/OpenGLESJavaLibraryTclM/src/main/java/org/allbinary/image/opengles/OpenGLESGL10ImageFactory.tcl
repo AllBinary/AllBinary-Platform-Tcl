@@ -30,9 +30,7 @@ oo::define ::OpenGLESGL10ImageFactory {
     }
 
     constructor {} {
-        my initDefaults_OpenGLESGL10ImageFactory
         next
-        my initFields_OpenGLESGL10ImageFactory
     }
     
 

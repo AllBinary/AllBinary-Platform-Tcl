@@ -11,84 +11,82 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.tags
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::CustomTagSupport}
 
-package admin::tags::BasicTextEmailTag;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'tags::CustomTagSupport';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{subject} = undef;
-    $self->{body} = undef;
+if {[info object isa class ::BasicTextEmailTag]} {
+    oo::define ::BasicTextEmailTag superclass ::CustomTagSupport
+} else {
+oo::class create ::BasicTextEmailTag {
+    superclass ::CustomTagSupport
+}
 }
 
+oo::define ::BasicTextEmailTag {
+    method initDefaults_BasicTextEmailTag {} {
+        my variable logUtil subject body
+        set logUtil {}
+        set subject {}
+        set body {}
+    }
+    method initFields_BasicTextEmailTag {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_BasicTextEmailTag
+        next
+        my initFields_BasicTextEmailTag
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
-}
+    method setSubject {value} {
+        my jset subject $value
+    }
+    
 
+    method setBody {value} {
+        my jset body $value
+    }
+    
 
-sub setSubject {
-    my ($self, $value) = @_;
-        $self->{subject} = $value;
-}
-
-
-sub setBody {
-    my ($self, $value) = @_;
-        $self->{body} = $value;
-}
-
-
-sub send {
-    my ($self) = @_;
+    method send {} {
         try {
-            my $propertiesHashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-            $propertiesHashMap->put("Subject", $self->{subject});
-            $propertiesHashMap->put("Body", $self->{body});
-            my $anyType = 'admin::taghelpers::BasicTextEmailHelperFactory'->new()->getInstance($propertiesHashMap, $self->{pageContext});
-            my $method = ref($anyType)->getMethod("send", undef);
-            $method->invoke($anyType, undef);
-            return "Email Sent";
-        } catch ($e) {
-            my $error = "Failed to Send Email.";
-            if ($admin::tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "send()", $e);
+            set propertiesHashMap [[::StdUtil::getInstance] createHashMap]
+            $propertiesHashMap put "Subject" [my jget subject]
+            $propertiesHashMap put "Body" [my jget body]
+            set anyType [[::BasicTextEmailHelperFactory new] getInstance $propertiesHashMap [my jget pageContext]]
+            set method [[jclassname $anyType] getMethod "send" {}]
+            $method invoke $anyType {}
+            return "Email Sent"
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to Send Email."
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "send()" $e
             }
-            return $error;
+            return $error
         }
-}
+    }
+    
 
-
-# throws JspTagException
-sub doStartTag {
-    my ($self) = @_;
+    method doStartTag {} {
         try {
-            $self->{pageContext}->getOut()->print($self->send());
-            return $self->{SKIP_BODY};
-        } catch ($e) {
-            'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagRedirect($self->{pageContext}, $e);
-            return $self->{SKIP_BODY};
+            [[my jget pageContext] getOut] print [my send]
+            return [::CustomTagSupport::staticGet_SKIP_BODY]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::AbResponseHandler::sendJspTagRedirect [my jget pageContext] $e
+            return [::CustomTagSupport::staticGet_SKIP_BODY]
         }
+    }
+}
+jregisterclass {admin.tags.BasicTextEmailTag} ::BasicTextEmailTag
+
+namespace eval ::BasicTextEmailTag {
 }
 
-use java::lang::Object ();
-# use java::lang::reflect::Method ();
-use java::util::HashMap ();
-# use javax::servlet::jsp::JspTagException ();
-use admin::taghelpers::BasicTextEmailHelperFactory ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::http::request::AbResponseHandler ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use tags::CustomTagSupport ();
-
-1;
 

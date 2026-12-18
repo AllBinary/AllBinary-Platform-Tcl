@@ -29,9 +29,7 @@ oo::define ::NullRecordFilter {
     }
 
     constructor {} {
-        my initDefaults_NullRecordFilter
         next
-        my initFields_NullRecordFilter
     }
     
 

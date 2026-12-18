@@ -24,7 +24,8 @@ oo::class create ::VerticalFormProcessor {
 
 oo::define ::VerticalFormProcessor {
     method initDefaults_VerticalFormProcessor {} {
-        my jset scrollCurrentSelectionForm {}
+        my variable scrollCurrentSelectionForm
+        set scrollCurrentSelectionForm {}
     }
     method initFields_VerticalFormProcessor {} {
         
@@ -34,14 +35,14 @@ oo::define ::VerticalFormProcessor {
     constructor {scrollCurrentSelectionForm} {
         my initDefaults_VerticalFormProcessor
         next
-        my initFields_VerticalFormProcessor
         my jset scrollCurrentSelectionForm $scrollCurrentSelectionForm
     }
     
     method process {args} {
         if {[llength $args] == 0} {
-        [my jget scrollCurrentSelectionForm] processVerticalForm
-        [my jget scrollCurrentSelectionForm] jset processor [::Processor::getInstance]
+        my variable scrollCurrentSelectionForm
+        $scrollCurrentSelectionForm processVerticalForm
+        $scrollCurrentSelectionForm jset processor [::Processor::getInstance]
             return
         }
         return [next {*}$args]

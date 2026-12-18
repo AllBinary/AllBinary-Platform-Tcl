@@ -11,38 +11,41 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.smtp
 
-# Java interface
-package org::allbinary::logic::communication::smtp::EmailInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::data::tree::dom::DomNodeInterface','org::allbinary::data::tree::dom::document::mapping::DomDocumentMappingInterface';
-
-
-
-sub getDebugInfo {
-    my ($self) = @_;
-    die "abstract method getDebugInfo";
+if {[info object isa class ::EmailInterface]} {
+    oo::define ::EmailInterface superclass ::JObject
+} else {
+oo::class create ::EmailInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::EmailInterface {
+    method initDefaults_EmailInterface {} {
+    }
+    method initFields_EmailInterface {} {
+        return
+    }
+    
 
-sub getMimeMessage {
-    my ($self) = @_;
-    die "abstract method getMimeMessage";
+    method getDebugInfo {} {
+        ::error [jexception AbstractMethodError getDebugInfo]
+    }
+    
+
+    method getMimeMessage {} {
+        ::error [jexception AbstractMethodError getMimeMessage]
+    }
+    
+
+    method log {} {
+        ::error [jexception AbstractMethodError log]
+    }
+}
+jregisterclass {org.allbinary.logic.communication.smtp.EmailInterface} ::EmailInterface {::DomNodeInterface ::DomDocumentMappingInterface}
+
+namespace eval ::EmailInterface {
 }
 
-
-# throws Exception
-sub log {
-    my ($self) = @_;
-    die "abstract method log";
-}
-
-# use javax::mail::internet::MimeMessage ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::data::tree::dom::document::mapping::DomDocumentMappingInterface ();
-
-1;
 

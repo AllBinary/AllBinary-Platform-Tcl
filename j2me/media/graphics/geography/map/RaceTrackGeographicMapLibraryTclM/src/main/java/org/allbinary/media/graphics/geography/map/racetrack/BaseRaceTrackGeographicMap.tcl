@@ -24,10 +24,11 @@ oo::class create ::BaseRaceTrackGeographicMap {
 
 oo::define ::BaseRaceTrackGeographicMap {
     method initDefaults_BaseRaceTrackGeographicMap {} {
-        my jset logUtil {}
-        my jset raceTrackInfo {}
-        my jset raceTrackData {}
-        my jset miniGeographicMap {}
+        my variable logUtil raceTrackInfo raceTrackData miniGeographicMap
+        set logUtil {}
+        set raceTrackInfo {}
+        set raceTrackData {}
+        set miniGeographicMap {}
     }
     method initFields_BaseRaceTrackGeographicMap {} {
         my jset logUtil [::LogUtil::getInstance]

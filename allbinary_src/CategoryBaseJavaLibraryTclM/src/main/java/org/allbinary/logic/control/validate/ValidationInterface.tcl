@@ -11,45 +11,46 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.control.validate
 
-# Java interface
-package org::allbinary::logic::control::validate::ValidationInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-# throws Exception
-sub isValid {
-    my ($self) = @_;
-    die "abstract method isValid";
+if {[info object isa class ::ValidationInterface]} {
+    oo::define ::ValidationInterface superclass ::JObject
+} else {
+oo::class create ::ValidationInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::ValidationInterface {
+    method initDefaults_ValidationInterface {} {
+    }
+    method initFields_ValidationInterface {} {
+        return
+    }
+    
 
-# throws Exception
-sub toValidationInfoNode {
-    my ($self, $document) = @_;
-    die "abstract method toValidationInfoNode";
+    method isValid {} {
+        ::error [jexception AbstractMethodError isValid]
+    }
+    
+
+    method toValidationInfoNode {document} {
+        ::error [jexception AbstractMethodError toValidationInfoNode]
+    }
+    
+
+    method toValidationInfoDoc {} {
+        ::error [jexception AbstractMethodError toValidationInfoDoc]
+    }
+    
+
+    method validationInfo {} {
+        ::error [jexception AbstractMethodError validationInfo]
+    }
+}
+jregisterclass {org.allbinary.logic.control.validate.ValidationInterface} ::ValidationInterface
+
+namespace eval ::ValidationInterface {
 }
 
-
-# throws Exception
-sub toValidationInfoDoc {
-    my ($self) = @_;
-    die "abstract method toValidationInfoDoc";
-}
-
-
-# throws Exception
-sub validationInfo {
-    my ($self) = @_;
-    die "abstract method validationInfo";
-}
-
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-
-1;
 

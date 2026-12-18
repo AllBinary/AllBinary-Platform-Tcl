@@ -11,43 +11,45 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.system.hardware.components.android
 
-package org::allbinary::logic::system::hardware::components::android::UnknownHardware;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::logic::system::hardware::components::interfaces::HardwareComponentInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{data} = undef;
+if {[info object isa class ::UnknownHardware]} {
+    oo::define ::UnknownHardware superclass ::JObject
+} else {
+oo::class create ::UnknownHardware {
+    superclass ::JObject
+}
 }
 
+oo::define ::UnknownHardware {
+    method initDefaults_UnknownHardware {} {
+        my variable data
+        set data {}
+    }
+    method initFields_UnknownHardware {} {
+        
+        return
+    }
+    
+    constructor {data} {
+        my initDefaults_UnknownHardware
+        next
+        my jset data $data
+    }
+    
 
-sub new {
-    my ($class, $data) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{data} = $data;
-    return $self;
+    method compareTo {componentInterface} {
+        return true
+    }
+    
+
+    method toString {} {
+        return [my jget data]
+    }
+}
+jregisterclass {org.allbinary.logic.system.hardware.components.android.UnknownHardware} ::UnknownHardware {::HardwareComponentInterface}
+
+namespace eval ::UnknownHardware {
 }
 
-
-sub compareTo {
-    my ($self, $componentInterface) = @_;
-        return 1;
-}
-
-
-sub toString {
-    my ($self) = @_;
-        return $self->{data};
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::system::hardware::components::interfaces::HardwareComponentInterface ();
-
-1;
 

@@ -23,11 +23,12 @@ oo::class create ::InputFeatureFactory {
 
 oo::define ::InputFeatureFactory {
     method initDefaults_InputFeatureFactory {} {
-        my jset REMOVE_DUPLICATE_KEY_PRESSES {}
-        my jset INPUT_MAPPING {}
-        my jset MULTI_KEY_PRESS {}
-        my jset SINGLE_KEY_REPEAT_PRESS {}
-        my jset SINGLE_KEY_PRESS {}
+        my variable REMOVE_DUPLICATE_KEY_PRESSES INPUT_MAPPING MULTI_KEY_PRESS SINGLE_KEY_REPEAT_PRESS SINGLE_KEY_PRESS
+        set REMOVE_DUPLICATE_KEY_PRESSES {}
+        set INPUT_MAPPING {}
+        set MULTI_KEY_PRESS {}
+        set SINGLE_KEY_REPEAT_PRESS {}
+        set SINGLE_KEY_PRESS {}
     }
     method initFields_InputFeatureFactory {} {
         my jset REMOVE_DUPLICATE_KEY_PRESSES [::InputFeature new "Remove Duplicate Key Presses"]

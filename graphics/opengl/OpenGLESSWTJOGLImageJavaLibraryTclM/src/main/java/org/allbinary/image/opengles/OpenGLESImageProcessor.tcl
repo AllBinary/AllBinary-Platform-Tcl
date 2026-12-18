@@ -11,54 +11,70 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.image.opengles
 
-package org::allbinary::image::opengles::OpenGLESImageProcessor;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::image::opengles::OpenGLESImageProcessor'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::OpenGLESImageProcessor]} {
+    oo::define ::OpenGLESImageProcessor superclass ::JObject
+} else {
+oo::class create ::OpenGLESImageProcessor {
+    superclass ::JObject
+}
 }
 
+oo::define ::OpenGLESImageProcessor {
+    method initDefaults_OpenGLESImageProcessor {} {
+    }
+    method initFields_OpenGLESImageProcessor {} {
+        return
+    }
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::image::opengles::OpenGLESImageProcessor::instance;
+    constructor {} {
+        next
+    }
+    
+    
+
+    method translate {gl translateX translateY} {
+        $gl glTranslatef $translateX $translateY 0
+    }
+    
+
+    method rotate {gl angle} {
+        $gl glRotatef [expr {-$angle}] 0 0 1
+    }
+    
+
+    method scale {gl scaleX scaleY} {
+        $gl glScalef $scaleX $scaleY 1
+    }
+    
+
+    method colorMask {gl red green blue alpha} {
+    }
+}
+jregisterclass {org.allbinary.image.opengles.OpenGLESImageProcessor} ::OpenGLESImageProcessor
+
+namespace eval ::OpenGLESImageProcessor {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::OpenGLESImageProcessor new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::OpenGLESImageProcessor::staticGet_instance]
+    }
 }
 
-
-sub translate {
-    my ($self, $gl, $translateX, $translateY) = @_;
-        $gl->glTranslatef($translateX, $translateY, 0);
-}
-
-
-sub rotate {
-    my ($self, $gl, $angle) = @_;
-        $gl->glRotatef(-$angle, 0, 0, 1);
-}
-
-
-sub scale {
-    my ($self, $gl, $scaleX, $scaleY) = @_;
-        $gl->glScalef($scaleX, $scaleY, 1);
-}
-
-
-sub colorMask {
-    my ($self, $gl, $red, $green, $blue, $alpha) = @_;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use javax::microedition::khronos::opengles::GL10 ();
-
-1;
 

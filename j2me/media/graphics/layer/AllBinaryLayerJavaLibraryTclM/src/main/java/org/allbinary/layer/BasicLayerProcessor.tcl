@@ -23,8 +23,9 @@ oo::class create ::BasicLayerProcessor {
 
 oo::define ::BasicLayerProcessor {
     method initDefaults_BasicLayerProcessor {} {
-        my jset logUtil {}
-        my jset list {}
+        my variable logUtil list
+        set logUtil {}
+        set list {}
     }
     method initFields_BasicLayerProcessor {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -40,8 +41,9 @@ oo::define ::BasicLayerProcessor {
     
 
     method add {layerInterface} {
-        if {[expr {![[my jget list] contains $layerInterface]}]} {
-            [my jget list] add $layerInterface
+        my variable list
+        if {[expr {![$list contains $layerInterface]}]} {
+            $list add $layerInterface
         }
     }
     

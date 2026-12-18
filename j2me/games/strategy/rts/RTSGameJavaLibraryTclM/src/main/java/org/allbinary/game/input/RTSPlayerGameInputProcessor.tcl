@@ -24,7 +24,8 @@ oo::class create ::RTSPlayerGameInputProcessor {
 
 oo::define ::RTSPlayerGameInputProcessor {
     method initDefaults_RTSPlayerGameInputProcessor {} {
-        my jset rtsPlayerGameInput {}
+        my variable rtsPlayerGameInput
+        set rtsPlayerGameInput {}
     }
     method initFields_RTSPlayerGameInputProcessor {} {
         
@@ -34,7 +35,6 @@ oo::define ::RTSPlayerGameInputProcessor {
     constructor {rtsPlayerGameInput} {
         my initDefaults_RTSPlayerGameInputProcessor
         next
-        my initFields_RTSPlayerGameInputProcessor
         my jset rtsPlayerGameInput $rtsPlayerGameInput
     }
 }

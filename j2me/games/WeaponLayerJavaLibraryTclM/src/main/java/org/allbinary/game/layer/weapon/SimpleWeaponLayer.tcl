@@ -31,9 +31,7 @@ oo::define ::SimpleWeaponLayer {
     
     
     constructor {name remoteInfo multiPlayerType movement animationInterface destroyedAnimationInterface rectangle viewPosition} {
-        my initDefaults_SimpleWeaponLayer
         next $name $remoteInfo $multiPlayerType $movement $animationInterface $destroyedAnimationInterface $rectangle $viewPosition
-        my initFields_SimpleWeaponLayer
         my setCollidableInferface [::CollidableWeaponBehavior new true]
     }
 }

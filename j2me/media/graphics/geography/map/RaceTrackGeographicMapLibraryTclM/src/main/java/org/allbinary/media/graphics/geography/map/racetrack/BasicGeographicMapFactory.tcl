@@ -29,9 +29,7 @@ oo::define ::BasicGeographicMapFactory {
     }
 
     constructor {} {
-        my initDefaults_BasicGeographicMapFactory
         next
-        my initFields_BasicGeographicMapFactory
     }
     
 

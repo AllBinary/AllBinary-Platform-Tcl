@@ -11,42 +11,54 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.dhtml.style.css.property.font
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::CssPropertyView}
 
-package org::allbinary::logic::visual::dhtml::style::css::property::font::FontFamilyView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::visual::dhtml::style::css::property::CssPropertyView';
-
-
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new0(@arguments) if scalar(@arguments) == 0;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of FontFamilyView takes " . scalar(@arguments) . " arguments";
+if {[info object isa class ::FontFamilyView]} {
+    oo::define ::FontFamilyView superclass ::CssPropertyView
+} else {
+oo::class create ::FontFamilyView {
+    superclass ::CssPropertyView
+}
 }
 
+oo::define ::FontFamilyView {
+    method initDefaults_FontFamilyView {} {
+    }
+    method initFields_FontFamilyView {} {
+        return
+    }
+    
+    constructor {args} {
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 0} {
+                lappend jctorCalls [list jctor_FontFamilyView_1 {*}$jctorArgs]
+                next [::CssProperty new [[::FontFamilyData::getInstance] jget VALUE]]
+                break
+            }
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs node
+                lappend jctorCalls [list jctor_FontFamilyView_2 {*}$jctorArgs]
+                next [::CssProperty new $node]
+                break
+            }
+            ::error "No matching FontFamilyView constructor for [llength $jctorArgs] arguments"
+        }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_FontFamilyView_1 {} {
+        
+    }
+    
+    method jctor_FontFamilyView_2 {node} {
+        
+    }
+}
+jregisterclass {org.allbinary.logic.visual.dhtml.style.css.property.font.FontFamilyView} ::FontFamilyView
 
-sub _new0 {
-    my ($class) = @_;
-    my $self = $class->SUPER::new('org::allbinary::logic::visual::dhtml::style::css::property::font::FontFamilyData'->getInstance()->{VALUE});
-        # super(...) made $self above
-    return $self;
+namespace eval ::FontFamilyView {
 }
 
-
-sub _new1 {
-    my ($class, $node) = @_;
-    my $self = $class->SUPER::new($node);
-        # super(...) made $self above
-    return $self;
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::visual::dhtml::style::css::property::CssPropertyView ();
-use org::w3c::dom::Node ();
-use org::allbinary::logic::visual::dhtml::style::css::property::font::FontFamilyData ();
-
-1;
 

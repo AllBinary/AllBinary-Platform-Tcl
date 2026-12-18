@@ -24,8 +24,9 @@ oo::class create ::BasicInputMappingHelpPaintable {
 
 oo::define ::BasicInputMappingHelpPaintable {
     method initDefaults_BasicInputMappingHelpPaintable {} {
-        my jset gameInputMappingArray {}
-        my jset NONE {}
+        my variable gameInputMappingArray NONE
+        set gameInputMappingArray {}
+        set NONE {}
     }
     method initFields_BasicInputMappingHelpPaintable {} {
         
@@ -44,16 +45,17 @@ oo::define ::BasicInputMappingHelpPaintable {
     method update {args} {
         if {[llength $args] == 2} {
             lassign $args selectedGameKey selectedInput
+        my variable gameInputMappingArray
         set gameKeyMapping [[::PlatformInputMappingFactory::getInstance] getPersistentInputMappingInstance]
         set EQUAL " = "
         set stringMaker [::StringMaker new]
-        set size [[my jget gameInputMappingArray] length]
+        set size [$gameInputMappingArray length]
         set keyInfo [jarray $size {} {ClassOrInterfaceType}]
         set gameInputMapping {}
         set gameKey {}
         set list {}
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-            set gameInputMapping [[my jget gameInputMappingArray] get $index]
+            set gameInputMapping [$gameInputMappingArray get $index]
             set gameKey [$gameInputMapping getGameKey]
             set list [[$gameKeyMapping getInputMapping] getMappedInput $gameKey]
             $stringMaker delete 0 [$stringMaker length]

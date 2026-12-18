@@ -11,57 +11,74 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image.cache
 
-package org::allbinary::media::image::cache::BufferedImagePoolSingleton;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
+if {[info object isa class ::BufferedImagePoolSingleton]} {
+    oo::define ::BufferedImagePoolSingleton superclass ::JObject
+} else {
+oo::class create ::BufferedImagePoolSingleton {
+    superclass ::JObject
+}
+}
 
-tie our $poolInterface, 'java::lang::LazyStatic', sub { undef }, sub { __PACKAGE__->_static_initializer1(); };
+oo::define ::BufferedImagePoolSingleton {
+    method initDefaults_BufferedImagePoolSingleton {} {
+    }
+    method initFields_BufferedImagePoolSingleton {} {
+        return
+    }
+    
+    
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.media.image.cache.BufferedImagePoolSingleton} ::BufferedImagePoolSingleton
 
-
-# Java static initializer
-sub _static_initializer1 {
-    our $_static_initialized1;
-    return if $_static_initialized1;
-    $_static_initialized1 = 1;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        my $STATIC_BLOCK = "Static Block";
-        my $instance = "BufferedImagePoolSingleton";
-        try {
-            $logUtil->putF($commonStrings->{START}, $instance, $STATIC_BLOCK);
-            $org::allbinary::media::image::cache::BufferedImagePoolSingleton::poolInterface = 'org::allbinary::logic::util::cache::PoolInterfaceFactory'->getInstance('org::allbinary::media::image::cache::BufferedImageCacheableFactory'->new(), 'org::allbinary::logic::util::cache::PoolTypeFactory'->getInstance()->{VECTOR_POOL}, 'org::allbinary::logic::util::cache::CachePolicyFactory'->getInstance()->{MAX_TIME_THOUSAND_MAX});
-            $logUtil->putF($commonStrings->{END}, $instance, $STATIC_BLOCK);
-        } catch ($e) {
-            $logUtil->put($commonStrings->{EXCEPTION}, $instance, $STATIC_BLOCK, $e);
+namespace eval ::BufferedImagePoolSingleton {
+    variable poolInterfaceValue {}
+    variable poolInterfaceSet 0
+    proc staticGet_poolInterface {} {
+        jclinit
+        variable poolInterfaceValue
+        variable poolInterfaceSet
+        if {!$poolInterfaceSet} {
+            set poolInterfaceSet 1
+            set poolInterfaceValue {}
         }
+        return $poolInterfaceValue
+    }
+    proc staticSet_poolInterface {value} {
+        jclinit
+        variable poolInterfaceValue
+        variable poolInterfaceSet
+        set poolInterfaceSet 1
+        set poolInterfaceValue $value
+    }
+    variable jclinitDone 0
+    proc jclinit {} {
+        variable jclinitDone
+        if {$jclinitDone} {return}
+        set jclinitDone 1
+        # Java static initializer
+        set logUtil [::LogUtil::getInstance]
+        set commonStrings [::CommonStrings::getInstance]
+        set STATIC_BLOCK "Static Block"
+        set instance "BufferedImagePoolSingleton"
+        try {
+            $logUtil putF [$commonStrings jget START] $instance $STATIC_BLOCK
+            ::BufferedImagePoolSingleton::staticSet_poolInterface [::PoolInterfaceFactory::getInstance [::BufferedImageCacheableFactory new] [[::PoolTypeFactory::getInstance] jget VECTOR_POOL] [[::CachePolicyFactory::getInstance] jget MAX_TIME_THOUSAND_MAX]]
+            $logUtil putF [$commonStrings jget END] $instance $STATIC_BLOCK
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put [$commonStrings jget EXCEPTION] $instance $STATIC_BLOCK $e
+        }
+        return
+    }
+    proc getInstance {} {
+        return [::BufferedImagePoolSingleton::staticGet_poolInterface]
+    }
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
-}
-
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::media::image::cache::BufferedImagePoolSingleton::poolInterface;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::util::cache::CachePolicyFactory ();
-use org::allbinary::logic::util::cache::PoolInterface ();
-use org::allbinary::logic::util::cache::PoolInterfaceFactory ();
-use org::allbinary::logic::util::cache::PoolTypeFactory ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::media::image::cache::BufferedImageCacheableFactory ();
-
-1;
 

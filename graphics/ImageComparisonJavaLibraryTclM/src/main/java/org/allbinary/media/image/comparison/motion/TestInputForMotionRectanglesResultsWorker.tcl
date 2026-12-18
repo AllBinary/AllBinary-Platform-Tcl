@@ -11,138 +11,127 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image.comparison.motion
 
-package org::allbinary::media::image::comparison::motion::TestInputForMotionRectanglesResultsWorker;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use Time::HiRes ();
-use parent -norequire,'java::lang::Object','org::allbinary::media::image::comparison::motion::MotionRectanglesResultsListener';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{index} = 0;
-    $self->{running} = 0;
-    $self->{motionRectanglesVector} = undef;
+if {[info object isa class ::TestInputForMotionRectanglesResultsWorker]} {
+    oo::define ::TestInputForMotionRectanglesResultsWorker superclass ::JObject
+} else {
+oo::class create ::TestInputForMotionRectanglesResultsWorker {
+    superclass ::JObject
+}
 }
 
+oo::define ::TestInputForMotionRectanglesResultsWorker {
+    method initDefaults_TestInputForMotionRectanglesResultsWorker {} {
+        my variable logUtil commonStrings index running motionRectanglesVector
+        set logUtil {}
+        set commonStrings {}
+        set index 0
+        set running false
+        set motionRectanglesVector {}
+    }
+    method initFields_TestInputForMotionRectanglesResultsWorker {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        
+        
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_TestInputForMotionRectanglesResultsWorker
+        next
+        my initFields_TestInputForMotionRectanglesResultsWorker
+        my jset motionRectanglesVector [::BasicArrayListD new]
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{motionRectanglesVector} = 'org::allbinary::util::BasicArrayListD'->new();
-    return $self;
-}
+    method getMotionRectanglesVector {} {
+        return [my jget motionRectanglesVector]
+    }
+    
 
+    method onMotionRectanglesImageComparisonResultsEvent {motionRectanglesImageComparisonResultsEvent} {
+        [my getMotionRectanglesVector] add [$motionRectanglesImageComparisonResultsEvent getMotionRectangles]
+        my run
+    }
+    
 
-sub getMotionRectanglesVector {
-    my ($self) = @_;
-        return $self->{motionRectanglesVector};
-}
+    method onEvent {allBinaryEventObject} {
+        my onMotionRectanglesImageComparisonResultsEvent $allBinaryEventObject
+    }
+    
 
+    method isRunning {} {
+        return [my jget running]
+    }
+    
 
-sub onMotionRectanglesImageComparisonResultsEvent {
-    my ($self, $motionRectanglesImageComparisonResultsEvent) = @_;
-        $self->getMotionRectanglesVector()->add($motionRectanglesImageComparisonResultsEvent->getMotionRectangles());
-        $self->run();
-}
+    method setRunning {running} {
+        my jset running $running
+    }
+    
 
-
-sub onEvent {
-    my ($self, $allBinaryEventObject) = @_;
-        $self->onMotionRectanglesImageComparisonResultsEvent($allBinaryEventObject);
-}
-
-
-sub isRunning {
-    my ($self) = @_;
-        return $self->{running};
-}
-
-
-sub setRunning {
-    my ($self, $running) = @_;
-        $self->{running} = $running;
-}
-
-
-sub run {
-    my ($self) = @_;
+    method run {} {
+        my variable logUtil commonStrings
         try {
-            $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{RUN});
-            $self->setRunning(1);
-            my $timeHelper = 'org::allbinary::time::TimeDelayHelper'->new(1000);
-            $timeHelper->setStartTimeTNT();
-            my $motionRectangles = $self->getMotionRectanglesVector()->get(0);
-            my $motionRectangleVector = $motionRectangles->getVector();
-            if ($motionRectangleVector->size() > 0) {
-                my $rectangle = $motionRectangleVector->get(0);
-                my $robotHashtable = 'org::allbinary::input::automation::robot::InputRobotFactory'->getInstance()->get();
-                my $inputTypeNameArray = $robotHashtable->keySet()->toArray();
-                my $size = scalar(@{$inputTypeNameArray});
-                for (my $index = 0; $index < $size; $index++) {
-                    my $inputTypeNameString = $inputTypeNameArray->[$index];
-                    my $inputRobotInterface = $robotHashtable->get($inputTypeNameString);
-                    $inputRobotInterface->mouseMoveToTarget($rectangle);
-                    if ($inputRobotInterface->getName()->compareTo($org::allbinary::input::automation::robot::TempInputRobotNames::DX_NAME) == 0) {
-                        $inputRobotInterface->mousePress($java::awt::event::InputEvent::BUTTON1_MASK);
-                        Time::HiRes::sleep((300) / 1000);
-                        $inputRobotInterface->mouseRelease($java::awt::event::InputEvent::BUTTON1_MASK);
-                        $inputRobotInterface->mousePress($java::awt::event::InputEvent::BUTTON2_MASK);
-                        Time::HiRes::sleep((300) / 1000);
-                        $inputRobotInterface->mouseRelease($java::awt::event::InputEvent::BUTTON2_MASK);
-                        $inputRobotInterface->mousePress($java::awt::event::InputEvent::BUTTON3_MASK);
-                        Time::HiRes::sleep((300) / 1000);
-                        $inputRobotInterface->mouseRelease($java::awt::event::InputEvent::BUTTON3_MASK);
-                        $inputRobotInterface->keyPress($java::awt::event::KeyEvent::VK_1);
-                        Time::HiRes::sleep((300) / 1000);
-                        $inputRobotInterface->keyRelease($java::awt::event::KeyEvent::VK_1);
-                        $inputRobotInterface->keyPress($java::awt::event::KeyEvent::VK_2);
-                        Time::HiRes::sleep((300) / 1000);
-                        $inputRobotInterface->keyRelease($java::awt::event::KeyEvent::VK_2);
-                        $inputRobotInterface->keyPress($java::awt::event::KeyEvent::VK_3);
-                        Time::HiRes::sleep((300) / 1000);
-                        $inputRobotInterface->keyRelease($java::awt::event::KeyEvent::VK_3);
-                        $inputRobotInterface->keyPress($java::awt::event::KeyEvent::VK_4);
-                        Time::HiRes::sleep((300) / 1000);
-                        $inputRobotInterface->keyRelease($java::awt::event::KeyEvent::VK_4);
-                        $inputRobotInterface->keyPress($java::awt::event::KeyEvent::VK_F1);
-                        Time::HiRes::sleep((300) / 1000);
-                        $inputRobotInterface->keyRelease($java::awt::event::KeyEvent::VK_F1);
+            $logUtil putF [$commonStrings jget START] [self] [$commonStrings jget RUN]
+            my setRunning true
+            set timeHelper [::TimeDelayHelper new 1000]
+            $timeHelper setStartTimeTNT
+            set motionRectangles [[my getMotionRectanglesVector] get 0]
+            set motionRectangleVector [$motionRectangles getVector]
+            if {[expr {[$motionRectangleVector size] > 0}]} {
+                set rectangle [$motionRectangleVector get 0]
+                set robotHashtable [[::InputRobotFactory::getInstance] get]
+                set inputTypeNameArray [[$robotHashtable keySet] toArray]
+                set size [$inputTypeNameArray length]
+                for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                    set inputTypeNameString [$inputTypeNameArray get $index]
+                    set inputRobotInterface [$robotHashtable get $inputTypeNameString]
+                    $inputRobotInterface mouseMoveToTarget $rectangle
+                    if {[expr {[[$inputRobotInterface getName] compareTo [::TempInputRobotNames::staticGet_DX_NAME]] == 0}]} {
+                        $inputRobotInterface mousePress [::InputEvent::staticGet_BUTTON1_MASK]
+                        ::Thread::sleep 300
+                        $inputRobotInterface mouseRelease [::InputEvent::staticGet_BUTTON1_MASK]
+                        $inputRobotInterface mousePress [::InputEvent::staticGet_BUTTON2_MASK]
+                        ::Thread::sleep 300
+                        $inputRobotInterface mouseRelease [::InputEvent::staticGet_BUTTON2_MASK]
+                        $inputRobotInterface mousePress [::InputEvent::staticGet_BUTTON3_MASK]
+                        ::Thread::sleep 300
+                        $inputRobotInterface mouseRelease [::InputEvent::staticGet_BUTTON3_MASK]
+                        $inputRobotInterface keyPress [::KeyEvent::staticGet_VK_1]
+                        ::Thread::sleep 300
+                        $inputRobotInterface keyRelease [::KeyEvent::staticGet_VK_1]
+                        $inputRobotInterface keyPress [::KeyEvent::staticGet_VK_2]
+                        ::Thread::sleep 300
+                        $inputRobotInterface keyRelease [::KeyEvent::staticGet_VK_2]
+                        $inputRobotInterface keyPress [::KeyEvent::staticGet_VK_3]
+                        ::Thread::sleep 300
+                        $inputRobotInterface keyRelease [::KeyEvent::staticGet_VK_3]
+                        $inputRobotInterface keyPress [::KeyEvent::staticGet_VK_4]
+                        ::Thread::sleep 300
+                        $inputRobotInterface keyRelease [::KeyEvent::staticGet_VK_4]
+                        $inputRobotInterface keyPress [::KeyEvent::staticGet_VK_F1]
+                        ::Thread::sleep 300
+                        $inputRobotInterface keyRelease [::KeyEvent::staticGet_VK_F1]
                     }
                 }
             }
-            $self->{index}++;
-            $self->getMotionRectanglesVector()->remove($motionRectangles);
-            $self->{logUtil}->putF('org::allbinary::string::CommonLabels'->getInstance()->{ELAPSED} + $timeHelper->getElapsedTNT(), $self, $self->{commonStrings}->{RUN});
-            $self->{logUtil}->putF($self->{commonStrings}->{END}, $self, $self->{commonStrings}->{RUN});
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{RUN}, $e);
+            my jpostinc index 1
+            [my getMotionRectanglesVector] remove $motionRectangles
+            $logUtil putF [string cat [[::CommonLabels::getInstance] jget ELAPSED] [jstr [$timeHelper getElapsedTNT]]] [self] [$commonStrings jget RUN]
+            $logUtil putF [$commonStrings jget END] [self] [$commonStrings jget RUN]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget RUN] $e
         }
+    }
+}
+jregisterclass {org.allbinary.media.image.comparison.motion.TestInputForMotionRectanglesResultsWorker} ::TestInputForMotionRectanglesResultsWorker {::MotionRectanglesResultsListener}
+
+namespace eval ::TestInputForMotionRectanglesResultsWorker {
 }
 
-use java::lang::Object ();
-# use java::awt::Rectangle ();
-# use java::awt::event::InputEvent ();
-# use java::awt::event::KeyEvent ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::input::automation::robot::InputRobotFactory ();
-use org::allbinary::input::automation::robot::InputRobotInterface ();
-use org::allbinary::input::automation::robot::TempInputRobotNames ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::time::TimeDelayHelper ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::media::image::comparison::motion::MotionRectanglesResultsListener ();
-use java::lang::Thread ();
-
-1;
 

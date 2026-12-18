@@ -11,39 +11,46 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.control.contraints
 
-# Java interface
-package org::allbinary::logic::control::contraints::MinMaxIntConstraintInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getMax {
-    my ($self) = @_;
-    die "abstract method getMax";
+if {[info object isa class ::MinMaxIntConstraintInterface]} {
+    oo::define ::MinMaxIntConstraintInterface superclass ::JObject
+} else {
+oo::class create ::MinMaxIntConstraintInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::MinMaxIntConstraintInterface {
+    method initDefaults_MinMaxIntConstraintInterface {} {
+    }
+    method initFields_MinMaxIntConstraintInterface {} {
+        return
+    }
+    
 
-sub getMin {
-    my ($self) = @_;
-    die "abstract method getMin";
+    method getMax {} {
+        ::error [jexception AbstractMethodError getMax]
+    }
+    
+
+    method getMin {} {
+        ::error [jexception AbstractMethodError getMin]
+    }
+    
+
+    method setMax {max} {
+        ::error [jexception AbstractMethodError setMax]
+    }
+    
+
+    method setMin {min} {
+        ::error [jexception AbstractMethodError setMin]
+    }
+}
+jregisterclass {org.allbinary.logic.control.contraints.MinMaxIntConstraintInterface} ::MinMaxIntConstraintInterface
+
+namespace eval ::MinMaxIntConstraintInterface {
 }
 
-
-sub setMax {
-    my ($self, $max) = @_;
-    die "abstract method setMax";
-}
-
-
-sub setMin {
-    my ($self, $min) = @_;
-    die "abstract method setMin";
-}
-
-
-1;
 

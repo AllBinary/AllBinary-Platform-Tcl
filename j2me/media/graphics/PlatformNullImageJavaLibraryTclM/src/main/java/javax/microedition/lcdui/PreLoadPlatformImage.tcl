@@ -31,9 +31,7 @@ oo::define ::PreLoadPlatformImage {
     }
 
     constructor {} {
-        my initDefaults_PreLoadPlatformImage
         next
-        my initFields_PreLoadPlatformImage
     }
     
 }

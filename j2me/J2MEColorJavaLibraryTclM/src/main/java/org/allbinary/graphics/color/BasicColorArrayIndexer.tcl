@@ -23,8 +23,9 @@ oo::class create ::BasicColorArrayIndexer {
 
 oo::define ::BasicColorArrayIndexer {
     method initDefaults_BasicColorArrayIndexer {} {
-        my jset basicColorArray {}
-        my jset circularIndexUtil {}
+        my variable basicColorArray circularIndexUtil
+        set basicColorArray {}
+        set circularIndexUtil {}
     }
     method initFields_BasicColorArrayIndexer {} {
         
@@ -35,7 +36,6 @@ oo::define ::BasicColorArrayIndexer {
     constructor {basicColorArray} {
         my initDefaults_BasicColorArrayIndexer
         next
-        my initFields_BasicColorArrayIndexer
         my jset basicColorArray $basicColorArray
         my jset circularIndexUtil [::CircularIndexUtil::createInstance [[my jget basicColorArray] length]]
     }

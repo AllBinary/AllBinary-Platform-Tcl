@@ -11,24 +11,47 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.money.payment.gateway
 
-package org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewaysData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $NAME = "PAYMENTGATEWAYS_NAME";
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::PaymentGatewaysData]} {
+    oo::define ::PaymentGatewaysData superclass ::JObject
+} else {
+oo::class create ::PaymentGatewaysData {
+    superclass ::JObject
+}
 }
 
-use java::lang::Object ();
+oo::define ::PaymentGatewaysData {
+    method initDefaults_PaymentGatewaysData {} {
+    }
+    method initFields_PaymentGatewaysData {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewaysData} ::PaymentGatewaysData
 
-1;
+namespace eval ::PaymentGatewaysData {
+    variable NAMEValue {}
+    variable NAMESet 0
+    proc staticGet_NAME {} {
+        variable NAMEValue
+        variable NAMESet
+        if {!$NAMESet} {
+            set NAMESet 1
+            set NAMEValue "PAYMENTGATEWAYS_NAME"
+        }
+        return $NAMEValue
+    }
+    proc staticSet_NAME {value} {
+        variable NAMEValue
+        variable NAMESet
+        set NAMESet 1
+        set NAMEValue $value
+    }
+}
+
 

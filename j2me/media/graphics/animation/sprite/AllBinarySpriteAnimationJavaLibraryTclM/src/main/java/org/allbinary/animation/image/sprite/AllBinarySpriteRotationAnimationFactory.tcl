@@ -24,7 +24,8 @@ oo::class create ::AllBinarySpriteRotationAnimationFactory {
 
 oo::define ::AllBinarySpriteRotationAnimationFactory {
     method initDefaults_AllBinarySpriteRotationAnimationFactory {} {
-        my jset animationFactorySpriteScaleUtil {}
+        my variable animationFactorySpriteScaleUtil
+        set animationFactorySpriteScaleUtil {}
     }
     method initFields_AllBinarySpriteRotationAnimationFactory {} {
         my jset animationFactorySpriteScaleUtil [::AnimationFactorySpriteScaleUtil::getInstance]

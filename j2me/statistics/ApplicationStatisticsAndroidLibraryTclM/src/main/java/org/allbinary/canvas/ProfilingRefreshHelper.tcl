@@ -11,77 +11,93 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.canvas
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AndroidGameStatistics}
 
-package org::allbinary::canvas::ProfilingRefreshHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use Time::HiRes ();
-use parent -norequire,'org::allbinary::canvas::AndroidGameStatistics';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::canvas::ProfilingRefreshHelper'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{firstTime} = 1;
-    $self->{bestFrameProcessingTime} = 0;
-    $self->{worstFrameProcessingTime} = 0;
-    $self->{frameProcessingTimeElapsed} = 0;
+if {[info object isa class ::ProfilingRefreshHelper]} {
+    oo::define ::ProfilingRefreshHelper superclass ::AndroidGameStatistics
+} else {
+oo::class create ::ProfilingRefreshHelper {
+    superclass ::AndroidGameStatistics
+}
 }
 
+oo::define ::ProfilingRefreshHelper {
+    method initDefaults_ProfilingRefreshHelper {} {
+        my variable firstTime bestFrameProcessingTime worstFrameProcessingTime frameProcessingTimeElapsed
+        set firstTime false
+        set bestFrameProcessingTime 0
+        set worstFrameProcessingTime 0
+        set frameProcessingTimeElapsed 0
+    }
+    method initFields_ProfilingRefreshHelper {} {
+        my jset firstTime true
+        
+        
+        
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_ProfilingRefreshHelper
+        next
+        my initFields_ProfilingRefreshHelper
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::canvas::ProfilingRefreshHelper::instance;
-}
+    method initView {view} {
+        my [jsupermethod [self class] initView] $view
+        my jset frameProcessingTimeElapsed [[my getTimeDelayHelper] getStartTime]
+        my jset bestFrameProcessingTime [::Integer::staticGet_MAX_VALUE]
+        my jset worstFrameProcessingTime 0
+    }
+    
 
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
-}
-
-
-sub initView {
-    my ($self, $view) = @_;
-        $self->SUPER::initView($view);
-        $self->{frameProcessingTimeElapsed} = $self->getTimeDelayHelper()->getStartTime();
-        $self->{bestFrameProcessingTime} = 2147483647;
-        $self->{worstFrameProcessingTime} = 0;
-}
-
-
-sub nextFrame {
-    my ($self) = @_;
-        $self->{frameProcessingTimeElapsed} = int(Time::HiRes::time() * 1000) - $self->{frameProcessingTimeElapsed};
-        if ($self->{firstTime} != 1) {
-            if ($self->{frameProcessingTimeElapsed} > $self->{worstFrameProcessingTime}) {
-                $self->{worstFrameProcessingTime} = $self->{frameProcessingTimeElapsed};
+    method nextFrame {} {
+        my variable firstTime bestFrameProcessingTime worstFrameProcessingTime frameProcessingTimeElapsed
+        my jset frameProcessingTimeElapsed [jlong [expr {[clock milliseconds] - $frameProcessingTimeElapsed}]]
+        if {[expr {$firstTime != true}]} {
+            if {[expr {$frameProcessingTimeElapsed > $worstFrameProcessingTime}]} {
+                my jset worstFrameProcessingTime [jint $frameProcessingTimeElapsed]
             }
-            if ($self->{frameProcessingTimeElapsed} < $self->{bestFrameProcessingTime}) {
-                $self->{bestFrameProcessingTime} = $self->{frameProcessingTimeElapsed};
+            if {[expr {$frameProcessingTimeElapsed < $bestFrameProcessingTime}]} {
+                my jset bestFrameProcessingTime [jint $frameProcessingTimeElapsed]
             }
         } else {
-            $self->{firstTime} = 0;
+            my jset firstTime false
         }
-        $self->SUPER::nextFrame();
+        my [jsupermethod [self class] nextFrame]
+    }
+    
+
+    method toString {} {
+        return [jstr [[[[[[::StringMaker new] append [my [jsupermethod [self class] toString]]] append " Worst: "] appendint [my jget worstFrameProcessingTime]] append " Best: "] appendint [my jget bestFrameProcessingTime]]]
+    }
+}
+jregisterclass {org.allbinary.canvas.ProfilingRefreshHelper} ::ProfilingRefreshHelper
+
+namespace eval ::ProfilingRefreshHelper {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::ProfilingRefreshHelper new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::ProfilingRefreshHelper::staticGet_instance]
+    }
 }
 
-
-sub toString {
-    my ($self) = @_;
-        return 'org::allbinary::logic::string::StringMaker'->new()->append($self->SUPER::toString())->append(" Worst: ")->appendint($self->{worstFrameProcessingTime})->append(" Best: ")->appendint($self->{bestFrameProcessingTime})->toString();
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use android::view::View ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::canvas::AndroidGameStatistics ();
-use java::lang::System ();
-
-1;
 

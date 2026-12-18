@@ -30,9 +30,7 @@ oo::define ::ImageAnimationSingletonInterfaceFactory {
     }
     
     constructor {animationInterface width height} {
-        my initDefaults_ImageAnimationSingletonInterfaceFactory
         next [::ImageAnimation new [[::AnimationFrameToImageUtil::getInstance] getInstanceWH $width $height $animationInterface] [::AnimationBehavior::getInstance]]
-        my initFields_ImageAnimationSingletonInterfaceFactory
     }
 }
 jregisterclass {org.allbinary.animation.image.ImageAnimationSingletonInterfaceFactory} ::ImageAnimationSingletonInterfaceFactory

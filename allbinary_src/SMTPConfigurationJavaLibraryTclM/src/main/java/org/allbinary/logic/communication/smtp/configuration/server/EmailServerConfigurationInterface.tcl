@@ -11,63 +11,66 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.smtp.configuration.server
 
-# Java interface
-package org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub setSmtpServer {
-    my ($self, $value) = @_;
-    die "abstract method setSmtpServer";
+if {[info object isa class ::EmailServerConfigurationInterface]} {
+    oo::define ::EmailServerConfigurationInterface superclass ::JObject
+} else {
+oo::class create ::EmailServerConfigurationInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::EmailServerConfigurationInterface {
+    method initDefaults_EmailServerConfigurationInterface {} {
+    }
+    method initFields_EmailServerConfigurationInterface {} {
+        return
+    }
+    
 
-sub getSmtpServer {
-    my ($self) = @_;
-    die "abstract method getSmtpServer";
+    method setSmtpServer {value} {
+        ::error [jexception AbstractMethodError setSmtpServer]
+    }
+    
+
+    method getSmtpServer {} {
+        ::error [jexception AbstractMethodError getSmtpServer]
+    }
+    
+
+    method getAccountName {} {
+        ::error [jexception AbstractMethodError getAccountName]
+    }
+    
+
+    method setAccountName {accountName} {
+        ::error [jexception AbstractMethodError setAccountName]
+    }
+    
+
+    method getPassword {} {
+        ::error [jexception AbstractMethodError getPassword]
+    }
+    
+
+    method setPassword {password} {
+        ::error [jexception AbstractMethodError setPassword]
+    }
+    
+
+    method log {} {
+        ::error [jexception AbstractMethodError log]
+    }
+    
+
+    method toString {} {
+        ::error [jexception AbstractMethodError toString]
+    }
+}
+jregisterclass {org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfigurationInterface} ::EmailServerConfigurationInterface
+
+namespace eval ::EmailServerConfigurationInterface {
 }
 
-
-sub getAccountName {
-    my ($self) = @_;
-    die "abstract method getAccountName";
-}
-
-
-sub setAccountName {
-    my ($self, $accountName) = @_;
-    die "abstract method setAccountName";
-}
-
-
-sub getPassword {
-    my ($self) = @_;
-    die "abstract method getPassword";
-}
-
-
-sub setPassword {
-    my ($self, $password) = @_;
-    die "abstract method setPassword";
-}
-
-
-sub log {
-    my ($self) = @_;
-    die "abstract method log";
-}
-
-
-sub toString {
-    my ($self) = @_;
-    die "abstract method toString";
-}
-
-
-1;
 

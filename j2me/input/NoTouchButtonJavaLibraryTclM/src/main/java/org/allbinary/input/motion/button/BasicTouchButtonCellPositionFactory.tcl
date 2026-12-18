@@ -29,9 +29,7 @@ oo::define ::BasicTouchButtonCellPositionFactory {
     }
     
     constructor {} {
-        my initDefaults_BasicTouchButtonCellPositionFactory
         next
-        my initFields_BasicTouchButtonCellPositionFactory
     }
     
 }

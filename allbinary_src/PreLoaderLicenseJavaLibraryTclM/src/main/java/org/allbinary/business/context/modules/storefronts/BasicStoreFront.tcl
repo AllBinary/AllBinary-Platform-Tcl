@@ -11,332 +11,329 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.context.modules.storefronts
 
-package org::allbinary::business::context::modules::storefronts::BasicStoreFront;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::business::context::modules::storefronts::BasicStoreFrontInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{name} = undef;
-    $self->{userName} = undef;
-    $self->{basketName} = undef;
-    $self->{homeHostName} = undef;
-    $self->{homeHostNamePath} = undef;
-    $self->{hostName} = undef;
-    $self->{hostNamePath} = undef;
-    $self->{testHomeHostName} = undef;
-    $self->{testHomeHostNamePath} = undef;
-    $self->{testHostName} = undef;
-    $self->{testHostNamePath} = undef;
-    $self->{imagePath} = undef;
-    $self->{staticPath} = undef;
-    $self->{categoryPath} = undef;
-    $self->{inventoryControl} = undef;
-    $self->{subStores} = undef;
-    $self->{tagLocation} = undef;
-    $self->{packageLocation} = undef;
-    $self->{ftp} = undef;
-    $self->{ftpPath} = undef;
-    $self->{ftpUserName} = undef;
-    $self->{ftpPassword} = undef;
-    $self->{testFtp} = undef;
-    $self->{testFtpPath} = undef;
-    $self->{testFtpUserName} = undef;
-    $self->{testFtpPassword} = undef;
-    $self->{timeCreated} = undef;
-    $self->{lastModified} = undef;
+if {[info object isa class ::BasicStoreFront]} {
+    oo::define ::BasicStoreFront superclass ::JObject
+} else {
+oo::class create ::BasicStoreFront {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new0(@arguments) if scalar(@arguments) == 0;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of BasicStoreFront takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new0 {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $storeHashMap) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        my $storeFrontData = 'org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance();
-        $self->{name} = $storeHashMap->get($storeFrontData->{NAME});
-        $self->{userName} = $storeHashMap->get($org::allbinary::business::user::UserData::USERNAME);
-        $self->{basketName} = $storeHashMap->get($storeFrontData->{NAME});
-        $self->{homeHostName} = $storeHashMap->get($storeFrontData->{HOMEHOSTNAME});
-        $self->{homeHostNamePath} = $storeHashMap->get($storeFrontData->{HOMEHOSTNAMEPATH});
-        $self->{hostName} = $storeHashMap->get($storeFrontData->{HOSTNAME});
-        $self->{hostNamePath} = $storeHashMap->get($storeFrontData->{HOSTNAMEPATH});
-        $self->{testHomeHostName} = $storeHashMap->get($storeFrontData->{TESTHOMEHOSTNAME});
-        $self->{testHomeHostNamePath} = $storeHashMap->get($storeFrontData->{TESTHOMEHOSTNAMEPATH});
-        $self->{testHostName} = $storeHashMap->get($storeFrontData->{TESTHOSTNAME});
-        $self->{testHostNamePath} = $storeHashMap->get($storeFrontData->{TESTHOSTNAMEPATH});
-        $self->{imagePath} = $storeHashMap->get($storeFrontData->{IMAGEPATH});
-        $self->{staticPath} = $storeHashMap->get($storeFrontData->{STATICPATH});
-        $self->{categoryPath} = $storeHashMap->get($storeFrontData->{CATEGORYPATH});
-        $self->{inventoryControl} = $storeHashMap->get($storeFrontData->{INVENTORYCONTROL});
-        $self->{subStores} = $storeHashMap->get($storeFrontData->{SUBSTORES});
-        $self->{tagLocation} = $storeHashMap->get($storeFrontData->{TAGLOCATION});
-        $self->{packageLocation} = $storeHashMap->get($storeFrontData->{PACKAGELOCATION});
-        $self->{ftp} = $storeHashMap->get($storeFrontData->{FTP});
-        $self->{ftpPath} = $storeHashMap->get($storeFrontData->{FTPPATH});
-        $self->{ftpUserName} = $storeHashMap->get($storeFrontData->{FTPUSERNAME});
-        $self->{ftpPassword} = $storeHashMap->get($storeFrontData->{FTPPASSWORD});
-        $self->{testFtp} = $storeHashMap->get($storeFrontData->{TESTFTP});
-        $self->{testFtpPath} = $storeHashMap->get($storeFrontData->{TESTFTPPATH});
-        $self->{testFtpUserName} = $storeHashMap->get($storeFrontData->{TESTFTPUSERNAME});
-        $self->{testFtpPassword} = $storeHashMap->get($storeFrontData->{TESTFTPPASSWORD});
-        $self->{timeCreated} = $storeHashMap->get('org::allbinary::business::entry::EntryData'->getInstance()->{TIMECREATED});
-        $self->{lastModified} = $storeHashMap->get('org::allbinary::business::entry::EntryData'->getInstance()->{LASTMODIFIED});
-    return $self;
-}
-
-
-sub getTestHtmlPath {
-    my ($self) = @_;
-        return $org::allbinary::business::context::modules::storefronts::org::allbinary->{globals}->{URLGLOBALS}->getTestHtmlPath() + $self->getCurrentHostNamePath();
-}
-
-
-sub getCurrentHostName {
-    my ($self) = @_;
-        my $location = undef;
-        if ($org::allbinary::business::context::modules::storefronts::org::allbinary->{globals}->{URLGLOBALS}->isTestingMode()) {
-            $location = $self->getTestHostName();
-        } else {
-            $location = $self->getHostName();
+oo::define ::BasicStoreFront {
+    method initDefaults_BasicStoreFront {} {
+        my variable name userName basketName homeHostName homeHostNamePath hostName hostNamePath testHomeHostName testHomeHostNamePath testHostName testHostNamePath imagePath staticPath categoryPath inventoryControl subStores tagLocation packageLocation ftp ftpPath ftpUserName ftpPassword testFtp testFtpPath testFtpUserName testFtpPassword timeCreated lastModified
+        set name {}
+        set userName {}
+        set basketName {}
+        set homeHostName {}
+        set homeHostNamePath {}
+        set hostName {}
+        set hostNamePath {}
+        set testHomeHostName {}
+        set testHomeHostNamePath {}
+        set testHostName {}
+        set testHostNamePath {}
+        set imagePath {}
+        set staticPath {}
+        set categoryPath {}
+        set inventoryControl {}
+        set subStores {}
+        set tagLocation {}
+        set packageLocation {}
+        set ftp {}
+        set ftpPath {}
+        set ftpUserName {}
+        set ftpPassword {}
+        set testFtp {}
+        set testFtpPath {}
+        set testFtpUserName {}
+        set testFtpPassword {}
+        set timeCreated {}
+        set lastModified {}
+    }
+    method initFields_BasicStoreFront {} {
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_BasicStoreFront
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 0} {
+                lappend jctorCalls [list jctor_BasicStoreFront_1 {*}$jctorArgs]
+                next 
+                break
+            }
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs storeHashMap
+                lappend jctorCalls [list jctor_BasicStoreFront_2 {*}$jctorArgs]
+                next 
+                break
+            }
+            ::error "No matching BasicStoreFront constructor for [llength $jctorArgs] arguments"
         }
-        return $location;
-}
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_BasicStoreFront_1 {} {
+    }
+    
+    method jctor_BasicStoreFront_2 {storeHashMap} {
+        set storeFrontData [::StoreFrontData::getInstance]
+        my jset name [$storeHashMap get [$storeFrontData jget NAME]]
+        my jset userName [$storeHashMap get [::UserData::staticGet_USERNAME]]
+        my jset basketName [$storeHashMap get [$storeFrontData jget NAME]]
+        my jset homeHostName [$storeHashMap get [$storeFrontData jget HOMEHOSTNAME]]
+        my jset homeHostNamePath [$storeHashMap get [$storeFrontData jget HOMEHOSTNAMEPATH]]
+        my jset hostName [$storeHashMap get [$storeFrontData jget HOSTNAME]]
+        my jset hostNamePath [$storeHashMap get [$storeFrontData jget HOSTNAMEPATH]]
+        my jset testHomeHostName [$storeHashMap get [$storeFrontData jget TESTHOMEHOSTNAME]]
+        my jset testHomeHostNamePath [$storeHashMap get [$storeFrontData jget TESTHOMEHOSTNAMEPATH]]
+        my jset testHostName [$storeHashMap get [$storeFrontData jget TESTHOSTNAME]]
+        my jset testHostNamePath [$storeHashMap get [$storeFrontData jget TESTHOSTNAMEPATH]]
+        my jset imagePath [$storeHashMap get [$storeFrontData jget IMAGEPATH]]
+        my jset staticPath [$storeHashMap get [$storeFrontData jget STATICPATH]]
+        my jset categoryPath [$storeHashMap get [$storeFrontData jget CATEGORYPATH]]
+        my jset inventoryControl [$storeHashMap get [$storeFrontData jget INVENTORYCONTROL]]
+        my jset subStores [$storeHashMap get [$storeFrontData jget SUBSTORES]]
+        my jset tagLocation [$storeHashMap get [$storeFrontData jget TAGLOCATION]]
+        my jset packageLocation [$storeHashMap get [$storeFrontData jget PACKAGELOCATION]]
+        my jset ftp [$storeHashMap get [$storeFrontData jget FTP]]
+        my jset ftpPath [$storeHashMap get [$storeFrontData jget FTPPATH]]
+        my jset ftpUserName [$storeHashMap get [$storeFrontData jget FTPUSERNAME]]
+        my jset ftpPassword [$storeHashMap get [$storeFrontData jget FTPPASSWORD]]
+        my jset testFtp [$storeHashMap get [$storeFrontData jget TESTFTP]]
+        my jset testFtpPath [$storeHashMap get [$storeFrontData jget TESTFTPPATH]]
+        my jset testFtpUserName [$storeHashMap get [$storeFrontData jget TESTFTPUSERNAME]]
+        my jset testFtpPassword [$storeHashMap get [$storeFrontData jget TESTFTPPASSWORD]]
+        my jset timeCreated [$storeHashMap get [[::EntryData::getInstance] jget TIMECREATED]]
+        my jset lastModified [$storeHashMap get [[::EntryData::getInstance] jget LASTMODIFIED]]
+    }
+    
 
+    method getTestHtmlPath {} {
+        return [expr {[::URLGLOBALS::getTestHtmlPath] + [my getCurrentHostNamePath]}]
+    }
+    
 
-sub getCurrentHostNamePath {
-    my ($self) = @_;
-        my $location = undef;
-        if ($org::allbinary::business::context::modules::storefronts::org::allbinary->{globals}->{URLGLOBALS}->isTestingMode()) {
-            $location = $self->getTestHostNamePath();
+    method getCurrentHostName {} {
+        set location {}
+        if {[::URLGLOBALS::isTestingMode]} {
+            set location [my getTestHostName]
         } else {
-            $location = $self->getHostNamePath();
+            set location [my getHostName]
         }
-        return $location;
-}
+        return $location
+    }
+    
 
-
-sub getCurrentHomeHostName {
-    my ($self) = @_;
-        my $location = undef;
-        if ($org::allbinary::business::context::modules::storefronts::org::allbinary->{globals}->{URLGLOBALS}->isTestingMode()) {
-            $location = $self->getTestHomeHostName();
+    method getCurrentHostNamePath {} {
+        set location {}
+        if {[::URLGLOBALS::isTestingMode]} {
+            set location [my getTestHostNamePath]
         } else {
-            $location = $self->getHomeHostName();
+            set location [my getHostNamePath]
         }
-        return $location;
-}
+        return $location
+    }
+    
 
-
-sub getCurrentHomeHostNamePath {
-    my ($self) = @_;
-        my $location = undef;
-        if ($org::allbinary::business::context::modules::storefronts::org::allbinary->{globals}->{URLGLOBALS}->isTestingMode()) {
-            $location = $self->getTestHomeHostNamePath();
+    method getCurrentHomeHostName {} {
+        set location {}
+        if {[::URLGLOBALS::isTestingMode]} {
+            set location [my getTestHomeHostName]
         } else {
-            $location = $self->getHomeHostNamePath();
+            set location [my getHomeHostName]
         }
-        return $location;
-}
+        return $location
+    }
+    
 
+    method getCurrentHomeHostNamePath {} {
+        set location {}
+        if {[::URLGLOBALS::isTestingMode]} {
+            set location [my getTestHomeHostNamePath]
+        } else {
+            set location [my getHomeHostNamePath]
+        }
+        return $location
+    }
+    
 
-sub getName {
-    my ($self) = @_;
-        return $self->{name};
-}
+    method getName {} {
+        return [my jget name]
+    }
+    
 
+    method getUserName {} {
+        return [my jget userName]
+    }
+    
 
-sub getUserName {
-    my ($self) = @_;
-        return $self->{userName};
-}
+    method getBasketName {} {
+        return [my jget basketName]
+    }
+    
 
+    method getHomeHostName {} {
+        return [my jget homeHostName]
+    }
+    
 
-sub getBasketName {
-    my ($self) = @_;
-        return $self->{basketName};
-}
+    method getHomeHostNamePath {} {
+        return [my jget homeHostNamePath]
+    }
+    
 
+    method getHostName {} {
+        return [my jget hostName]
+    }
+    
 
-sub getHomeHostName {
-    my ($self) = @_;
-        return $self->{homeHostName};
-}
+    method getHostNamePath {} {
+        return [my jget hostNamePath]
+    }
+    
 
+    method getTestHomeHostName {} {
+        return [my jget testHomeHostName]
+    }
+    
 
-sub getHomeHostNamePath {
-    my ($self) = @_;
-        return $self->{homeHostNamePath};
-}
+    method getTestHomeHostNamePath {} {
+        return [my jget testHomeHostNamePath]
+    }
+    
 
+    method getTestHostName {} {
+        return [my jget testHostName]
+    }
+    
 
-sub getHostName {
-    my ($self) = @_;
-        return $self->{hostName};
-}
+    method getTestHostNamePath {} {
+        return [my jget testHostNamePath]
+    }
+    
 
+    method getStaticPath {} {
+        return [my jget staticPath]
+    }
+    
 
-sub getHostNamePath {
-    my ($self) = @_;
-        return $self->{hostNamePath};
-}
+    method getCategoryPath {} {
+        return [my jget categoryPath]
+    }
+    
 
+    method getInventoryControl {} {
+        return [my jget inventoryControl]
+    }
+    
 
-sub getTestHomeHostName {
-    my ($self) = @_;
-        return $self->{testHomeHostName};
-}
-
-
-sub getTestHomeHostNamePath {
-    my ($self) = @_;
-        return $self->{testHomeHostNamePath};
-}
-
-
-sub getTestHostName {
-    my ($self) = @_;
-        return $self->{testHostName};
-}
-
-
-sub getTestHostNamePath {
-    my ($self) = @_;
-        return $self->{testHostNamePath};
-}
-
-
-sub getStaticPath {
-    my ($self) = @_;
-        return $self->{staticPath};
-}
-
-
-sub getCategoryPath {
-    my ($self) = @_;
-        return $self->{categoryPath};
-}
-
-
-sub getInventoryControl {
-    my ($self) = @_;
-        return $self->{inventoryControl};
-}
-
-
-# throws Exception
-sub getSubStores {
-    my ($self) = @_;
+    method getSubStores {} {
         try {
-            my $tokenizer = 'org::allbinary::logic::string::tokens::Tokenizer'->new('org::allbinary::string::CommonSeps'->getInstance()->{SEMICOLON});
-            my $subStoreVector = $tokenizer->getTokensFromString($self->{subStores}, 'org::allbinary::util::BasicArrayListD'->new());
-            return $subStoreVector;
-        } catch ($e) {
-            die $e;
+            set tokenizer [::Tokenizer new [[::CommonSeps::getInstance] jget SEMICOLON]]
+            set subStoreVector [$tokenizer getTokensFromString [my jget subStores] [::BasicArrayListD new]]
+            return $subStoreVector
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error $e
         }
+    }
+    
+
+    method getTagLocation {} {
+        return [my jget tagLocation]
+    }
+    
+
+    method getPackageLocation {} {
+        return [my jget packageLocation]
+    }
+    
+
+    method getFtp {} {
+        return [my jget ftp]
+    }
+    
+
+    method getFtpUserName {} {
+        return [my jget ftpUserName]
+    }
+    
+
+    method getFtpPassword {} {
+        return [my jget ftpPassword]
+    }
+    
+
+    method getTestFtp {} {
+        return [my jget testFtp]
+    }
+    
+
+    method getTestFtpUserName {} {
+        return [my jget testFtpUserName]
+    }
+    
+
+    method getTestFtpPassword {} {
+        return [my jget testFtpPassword]
+    }
+    
+
+    method getFtpPath {} {
+        return [my jget ftpPath]
+    }
+    
+
+    method getTestFtpPath {} {
+        return [my jget testFtpPath]
+    }
+    
+
+    method getTimeCreated {} {
+        return [my jget timeCreated]
+    }
+    
+
+    method getLastModified {} {
+        return [my jget lastModified]
+    }
+}
+jregisterclass {org.allbinary.business.context.modules.storefronts.BasicStoreFront} ::BasicStoreFront {::BasicStoreFrontInterface}
+
+namespace eval ::BasicStoreFront {
 }
 
-
-sub getTagLocation {
-    my ($self) = @_;
-        return $self->{tagLocation};
-}
-
-
-sub getPackageLocation {
-    my ($self) = @_;
-        return $self->{packageLocation};
-}
-
-
-sub getFtp {
-    my ($self) = @_;
-        return $self->{ftp};
-}
-
-
-sub getFtpUserName {
-    my ($self) = @_;
-        return $self->{ftpUserName};
-}
-
-
-sub getFtpPassword {
-    my ($self) = @_;
-        return $self->{ftpPassword};
-}
-
-
-sub getTestFtp {
-    my ($self) = @_;
-        return $self->{testFtp};
-}
-
-
-sub getTestFtpUserName {
-    my ($self) = @_;
-        return $self->{testFtpUserName};
-}
-
-
-sub getTestFtpPassword {
-    my ($self) = @_;
-        return $self->{testFtpPassword};
-}
-
-
-sub getFtpPath {
-    my ($self) = @_;
-        return $self->{ftpPath};
-}
-
-
-sub getTestFtpPath {
-    my ($self) = @_;
-        return $self->{testFtpPath};
-}
-
-
-sub getTimeCreated {
-    my ($self) = @_;
-        return $self->{timeCreated};
-}
-
-
-sub getLastModified {
-    my ($self) = @_;
-        return $self->{lastModified};
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::business::context::modules::storefront::StoreFrontData ();
-use org::allbinary::business::entry::EntryData ();
-use org::allbinary::business::user::UserData ();
-use org::allbinary::logic::string::tokens::Tokenizer ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::context::modules::storefronts::BasicStoreFrontInterface ();
-
-1;
 

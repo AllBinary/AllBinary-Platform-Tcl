@@ -11,77 +11,71 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.generic.address.shipping
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ShippingAddressesView}
 
-package views::generic::address::shipping::ValidationView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'views::generic::address::shipping::ShippingAddressesView','org::allbinary::logic::control::validate::ValidationComponentInterface';
-
-
-
-sub new {
-    my ($class, $transformInfoInterface) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface);
-        # super(...) made $self above
-    return $self;
+if {[info object isa class ::ValidationView]} {
+    oo::define ::ValidationView superclass ::ShippingAddressesView
+} else {
+oo::class create ::ValidationView {
+    superclass ::ShippingAddressesView
+}
 }
 
+oo::define ::ValidationView {
+    method initDefaults_ValidationView {} {
+    }
+    method initFields_ValidationView {} {
+        return
+    }
+    
+    constructor {transformInfoInterface} {
+        next $transformInfoInterface
+    }
+    
 
-sub isValid {
-    my ($self) = @_;
-        my $billingAddressesEntity = 'org::allbinary::data::tables::user::address::shipping::ShippingAddressesEntity'->new($self->getWeblisketSession()->getUserName());
-        $self->{streetAddressList} = $billingAddressesEntity->get();
-        if (!defined($self->{streetAddressList})) {
-            return 0;
+    method isValid {} {
+        set billingAddressesEntity [::ShippingAddressesEntity new [[my getWeblisketSession] getUserName]]
+        my jset streetAddressList [$billingAddressesEntity get]
+        if {[expr {[my jget streetAddressList] eq {}}]} {
+            return false
         }
-        my $size = $self->{streetAddressList}->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $streetAddress = $self->{streetAddressList}->get($index);
-            if ($streetAddress->isValid() == 0) {
-                $self->{streetAddressList}->remove($streetAddress);
+        set size [[my jget streetAddressList] size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set streetAddress [[my jget streetAddressList] get $index]
+            if {[expr {[$streetAddress isValid] == false}]} {
+                [my jget streetAddressList] remove $streetAddress
             }
         }
-        if ($self->{streetAddressList}->size() < 1) {
-            return 0;
+        if {[expr {[[my jget streetAddressList] size] < 1}]} {
+            return false
         }
-        return 1;
+        return true
+    }
+    
+
+    method validationInfo {} {
+        return "No Shipping Addresses to display.<br />"
+    }
+    
+
+    method toValidationInfoDoc {} {
+        return {}
+    }
+    
+
+    method toValidationInfoNode {document} {
+        return {}
+    }
+    
+
+    method getTransformInfoInterface {} {
+        return [my [jsupermethod [self class] getTransformInfoInterface]]
+    }
+}
+jregisterclass {views.generic.address.shipping.ValidationView} ::ValidationView {::ValidationComponentInterface}
+
+namespace eval ::ValidationView {
 }
 
-
-sub validationInfo {
-    my ($self) = @_;
-        return "No Shipping Addresses to display.<br />";
-}
-
-
-sub toValidationInfoDoc {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub toValidationInfoNode {
-    my ($self, $document) = @_;
-        return undef;
-}
-
-
-# throws Exception
-sub getTransformInfoInterface {
-    my ($self) = @_;
-        return $self->SUPER::getTransformInfoInterface();
-}
-
-use java::lang::Object ();
-use org::allbinary::business::user::address::StreetAddress ();
-use org::allbinary::data::tables::user::address::shipping::ShippingAddressesEntity ();
-use org::allbinary::logic::control::validate::ValidationComponentInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use views::generic::address::shipping::ShippingAddressesView ();
-
-1;
 

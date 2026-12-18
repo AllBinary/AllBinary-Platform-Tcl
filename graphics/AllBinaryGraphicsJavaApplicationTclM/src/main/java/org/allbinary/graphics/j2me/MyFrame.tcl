@@ -11,811 +11,1453 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.graphics.j2me
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::JFrame ::WindowAdapter ::MouseAdapter ::MouseAdapter ::MouseAdapter ::MouseAdapter ::MouseAdapter ::MouseAdapter ::MouseAdapter ::MouseAdapter}
 
-package org::allbinary::graphics::j2me::MyFrame;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::gui::dialog::FileJDialogListenerInterface','org::allbinary::gui::dialog::HashMapJDialogListenerInterface';
-
-our $MAXWORKAREAS = 10;
-our $numberOfWorkAreas = 0;
-our $PATH = "G:/mnt/bc/mydev/work/graphics/AllBinaryGraphicsJavaApplication";
-tie our $SAVE_PATH, 'java::lang::LazyStatic', sub { $org::allbinary::graphics::j2me::MyFrame::PATH . "/save" };
-tie our $TEMPLATE_EXPORT_PATH, 'java::lang::LazyStatic', sub { $org::allbinary::graphics::j2me::MyFrame::PATH . "/templates/export" };
-our $statusJLabel = undef;
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{guiLog} = 'org::allbinary::logic::communication::log::GuiLog'->getInstance();
-    $self->{xslHelper} = 'org::allbinary::data::tree::dom::XslHelper'->getInstance();
-    $self->{JAVA_TEMPLATE} = "svgExport.xsl";
-    $self->{SAVEEXTENSION} = ".gxml";
-    $self->{JAVAEXTENSION} = ".javax";
-    $self->{fileJDialog} = undef;
-    $self->{rotateJDialog} = undef;
-    $self->{animateJButton} = undef;
-    $self->{autoDamageJMenuItem} = undef;
-    $self->{autoExplodeJMenuItem} = undef;
-    $self->{autoGrowJMenuItem} = undef;
-    $self->{autoRotateGenerationJMenuItem} = undef;
-    $self->{autoSheildMenuItem} = undef;
-    $self->{autoShrinkJMenuItem} = undef;
-    $self->{centerJMenuItem} = undef;
-    $self->{copyJMenuItem1} = undef;
-    $self->{exitJMenuItem} = undef;
-    $self->{explodeAllJMenuItem} = undef;
-    $self->{exportJMenuItem1} = undef;
-    $self->{fileJMenu} = undef;
-    $self->{frameJMenu} = undef;
-    $self->{generateJMenu} = undef;
-    $self->{insertAfterJMenuItem} = undef;
-    $self->{insertBeforeJMenuItem} = undef;
-    $self->{jButton1} = undef;
-    $self->{jButton2} = undef;
-    $self->{jButton3} = undef;
-    $self->{jButton4} = undef;
-    $self->{jButton41} = undef;
-    $self->{jButton5} = undef;
-    $self->{jMenu1} = undef;
-    $self->{jMenuItem1} = undef;
-    $self->{jPanel1} = undef;
-    $self->{jTabbedPane} = undef;
-    $self->{jToolBar1} = undef;
-    $self->{mainJPanel} = undef;
-    $self->{menuJMenuBar} = undef;
-    $self->{newJMenuItem} = undef;
-    $self->{nextFrameJMenuItem} = undef;
-    $self->{objectJMenu} = undef;
-    $self->{openJButton} = undef;
-    $self->{openJMenuItem} = undef;
-    $self->{playJButton} = undef;
-    $self->{previousFrameJMenuItem} = undef;
-    $self->{removeJMenuItem} = undef;
-    $self->{saveAsJMenuItem} = undef;
-    $self->{saveJButton} = undef;
-    $self->{saveJMenuItem} = undef;
-    $self->{statusJPanel} = undef;
-    $self->{stopJjButton} = undef;
-    $self->{viewJMenu} = undef;
-    $self->{zoomInJMenuItem} = undef;
-    $self->{zoomOutJMenuItem} = undef;
+if {[info object isa class ::MyFrame]} {
+    oo::define ::MyFrame superclass ::JFrame
+} else {
+oo::class create ::MyFrame {
+    superclass ::JFrame
+}
 }
 
+oo::define ::MyFrame {
+    method initDefaults_MyFrame {} {
+        my variable logUtil commonStrings guiLog xslHelper JAVA_TEMPLATE SAVEEXTENSION JAVAEXTENSION fileJDialog rotateJDialog animateJButton autoDamageJMenuItem autoExplodeJMenuItem autoGrowJMenuItem autoRotateGenerationJMenuItem autoSheildMenuItem autoShrinkJMenuItem centerJMenuItem copyJMenuItem1 exitJMenuItem explodeAllJMenuItem exportJMenuItem1 fileJMenu frameJMenu generateJMenu insertAfterJMenuItem insertBeforeJMenuItem jButton1 jButton2 jButton3 jButton4 jButton41 jButton5 jMenu1 jMenuItem1 jPanel1 jTabbedPane jToolBar1 mainJPanel menuJMenuBar newJMenuItem nextFrameJMenuItem objectJMenu openJButton openJMenuItem playJButton previousFrameJMenuItem removeJMenuItem saveAsJMenuItem saveJButton saveJMenuItem statusJPanel stopJjButton viewJMenu zoomInJMenuItem zoomOutJMenuItem
+        set logUtil {}
+        set commonStrings {}
+        set guiLog {}
+        set xslHelper {}
+        set JAVA_TEMPLATE {}
+        set SAVEEXTENSION {}
+        set JAVAEXTENSION {}
+        set fileJDialog {}
+        set rotateJDialog {}
+        set animateJButton {}
+        set autoDamageJMenuItem {}
+        set autoExplodeJMenuItem {}
+        set autoGrowJMenuItem {}
+        set autoRotateGenerationJMenuItem {}
+        set autoSheildMenuItem {}
+        set autoShrinkJMenuItem {}
+        set centerJMenuItem {}
+        set copyJMenuItem1 {}
+        set exitJMenuItem {}
+        set explodeAllJMenuItem {}
+        set exportJMenuItem1 {}
+        set fileJMenu {}
+        set frameJMenu {}
+        set generateJMenu {}
+        set insertAfterJMenuItem {}
+        set insertBeforeJMenuItem {}
+        set jButton1 {}
+        set jButton2 {}
+        set jButton3 {}
+        set jButton4 {}
+        set jButton41 {}
+        set jButton5 {}
+        set jMenu1 {}
+        set jMenuItem1 {}
+        set jPanel1 {}
+        set jTabbedPane {}
+        set jToolBar1 {}
+        set mainJPanel {}
+        set menuJMenuBar {}
+        set newJMenuItem {}
+        set nextFrameJMenuItem {}
+        set objectJMenu {}
+        set openJButton {}
+        set openJMenuItem {}
+        set playJButton {}
+        set previousFrameJMenuItem {}
+        set removeJMenuItem {}
+        set saveAsJMenuItem {}
+        set saveJButton {}
+        set saveJMenuItem {}
+        set statusJPanel {}
+        set stopJjButton {}
+        set viewJMenu {}
+        set zoomInJMenuItem {}
+        set zoomOutJMenuItem {}
+    }
+    method initFields_MyFrame {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset guiLog [::GuiLog::getInstance]
+        my jset xslHelper [::XslHelper::getInstance]
+        my jset JAVA_TEMPLATE "svgExport.xsl"
+        my jset SAVEEXTENSION ".gxml"
+        my jset JAVAEXTENSION ".javax"
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_MyFrame
+        next
+        my initFields_MyFrame
+        my initComponents
+        my setSize [::Dimension new 550 400]
+        [my jget mainJPanel] setSize [::Dimension new 550 400]
+        [my jget jTabbedPane] setSize [::Dimension new 550 400]
+        my jset fileJDialog [::FileJDialog new]
+        [my jget fileJDialog] addFinishedListener [self]
+        my jset rotateJDialog [::RotateJDialog new [self] false]
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->initComponents();
-        $self->setSize('org::allbinary::graphics::j2me::Dimension'->new(550, 400));
-        $self->{mainJPanel}->setSize('org::allbinary::graphics::j2me::Dimension'->new(550, 400));
-        $self->{jTabbedPane}->setSize('org::allbinary::graphics::j2me::Dimension'->new(550, 400));
-        $self->{fileJDialog} = 'org::allbinary::gui::dialog::FileJDialog'->new();
-        $self->{fileJDialog}->addFinishedListener($self);
-        $self->{rotateJDialog} = 'org::allbinary::graphics::j2me::dialog::RotateJDialog'->new($self, 0);
-    return $self;
-}
+    method initComponents {} {
+        my variable animateJButton autoDamageJMenuItem autoExplodeJMenuItem autoGrowJMenuItem autoRotateGenerationJMenuItem autoSheildMenuItem autoShrinkJMenuItem centerJMenuItem copyJMenuItem1 exitJMenuItem explodeAllJMenuItem exportJMenuItem1 fileJMenu frameJMenu generateJMenu insertAfterJMenuItem insertBeforeJMenuItem jButton1 jButton2 jButton3 jButton4 jButton41 jButton5 jMenu1 jMenuItem1 jPanel1 jTabbedPane jToolBar1 mainJPanel menuJMenuBar newJMenuItem nextFrameJMenuItem objectJMenu openJButton openJMenuItem playJButton previousFrameJMenuItem removeJMenuItem saveAsJMenuItem saveJButton saveJMenuItem statusJPanel stopJjButton viewJMenu zoomInJMenuItem zoomOutJMenuItem
+        my jset jToolBar1 [::JToolBar new]
+        my jset jButton2 [::JButton new]
+        my jset saveJButton [::JButton new]
+        my jset jButton1 [::JButton new]
+        my jset openJButton [::JButton new]
+        my jset jButton3 [::JButton new]
+        my jset jButton4 [::JButton new]
+        my jset jButton41 [::JButton new]
+        my jset jButton5 [::JButton new]
+        my jset animateJButton [::JButton new]
+        my jset playJButton [::JButton new]
+        my jset stopJjButton [::JButton new]
+        my jset jPanel1 [::JPanel new]
+        my jset mainJPanel [::JPanel new]
+        my jset jTabbedPane [::JTabbedPane new]
+        my jset statusJPanel [::JPanel new]
+        ::MyFrame::staticSet_statusJLabel [::JLabel new]
+        my jset menuJMenuBar [::JMenuBar new]
+        my jset fileJMenu [::JMenu new]
+        my jset newJMenuItem [::JMenuItem new]
+        my jset openJMenuItem [::JMenuItem new]
+        my jset saveJMenuItem [::JMenuItem new]
+        my jset saveAsJMenuItem [::JMenuItem new]
+        my jset exportJMenuItem1 [::JMenuItem new]
+        my jset exitJMenuItem [::JMenuItem new]
+        my jset viewJMenu [::JMenu new]
+        my jset zoomInJMenuItem [::JMenuItem new]
+        my jset zoomOutJMenuItem [::JMenuItem new]
+        my jset objectJMenu [::JMenu new]
+        my jset explodeAllJMenuItem [::JMenuItem new]
+        my jset frameJMenu [::JMenu new]
+        my jset previousFrameJMenuItem [::JMenuItem new]
+        my jset nextFrameJMenuItem [::JMenuItem new]
+        my jset removeJMenuItem [::JMenuItem new]
+        my jset copyJMenuItem1 [::JMenuItem new]
+        my jset insertAfterJMenuItem [::JMenuItem new]
+        my jset insertBeforeJMenuItem [::JMenuItem new]
+        my jset generateJMenu [::JMenu new]
+        my jset centerJMenuItem [::JMenuItem new]
+        my jset autoDamageJMenuItem [::JMenuItem new]
+        my jset autoExplodeJMenuItem [::JMenuItem new]
+        my jset autoGrowJMenuItem [::JMenuItem new]
+        my jset jMenuItem1 [::JMenuItem new]
+        my jset autoRotateGenerationJMenuItem [::JMenuItem new]
+        my jset autoSheildMenuItem [::JMenuItem new]
+        my jset autoShrinkJMenuItem [::JMenuItem new]
+        my jset jMenu1 [::JMenu new]
+        my addWindowListener [::MyFrame_MyFrame_Anon_initComponents_1 new [self]]
+        $jButton2 setText "New"
+        $jButton2 addActionListener [::MyFrame_MyFrame_Anon_initComponents_2 new [self]]
+        $jToolBar1 add $jButton2
+        $saveJButton setText "Save"
+        $saveJButton addActionListener [::MyFrame_MyFrame_Anon_initComponents_3 new [self]]
+        $jToolBar1 add $saveJButton
+        $jButton1 setText "Export"
+        $jButton1 addActionListener [::MyFrame_MyFrame_Anon_initComponents_4 new [self]]
+        $jToolBar1 add $jButton1
+        $openJButton setText "Open"
+        $openJButton addActionListener [::MyFrame_MyFrame_Anon_initComponents_5 new [self]]
+        $jToolBar1 add $openJButton
+        $jButton3 setText "Copy"
+        $jToolBar1 add $jButton3
+        $jButton4 setText "Insert Before"
+        $jToolBar1 add $jButton4
+        $jButton41 setText "Insert After"
+        $jToolBar1 add $jButton41
+        $jButton5 setText "Delete"
+        $jToolBar1 add $jButton5
+        $animateJButton setText "AnimateEdit"
+        $jToolBar1 add $animateJButton
+        $playJButton setText "Play"
+        $playJButton addMouseListener [::MyFrame_MyFrame_Anon_initComponents_6 new [self]]
+        $jToolBar1 add $playJButton
+        $stopJjButton setText "Stop"
+        $stopJjButton addMouseListener [::MyFrame_MyFrame_Anon_initComponents_7 new [self]]
+        $jToolBar1 add $stopJjButton
+        [my getContentPane] add $jToolBar1 [::BorderLayout::staticGet_NORTH]
+        $jPanel1 setLayout [::GridLayout new 1 0]
+        $mainJPanel setLayout [::GridLayout new 1 0]
+        $jTabbedPane setMinimumSize [::Dimension new 550 400]
+        $jTabbedPane addChangeListener [::MyFrame_MyFrame_Anon_initComponents_8 new [self]]
+        $mainJPanel add $jTabbedPane
+        $jPanel1 add $mainJPanel
+        [my getContentPane] add $jPanel1 [::BorderLayout::staticGet_CENTER]
+        $statusJPanel setLayout [::GridLayout new 1 0]
+        [::MyFrame::staticGet_statusJLabel] setText "Status Bar"
+        $statusJPanel add [::MyFrame::staticGet_statusJLabel]
+        [my getContentPane] add $statusJPanel [::BorderLayout::staticGet_SOUTH]
+        $fileJMenu setText "File"
+        $fileJMenu addActionListener [::MyFrame_MyFrame_Anon_initComponents_9 new [self]]
+        $newJMenuItem setText "New"
+        $newJMenuItem addActionListener [::MyFrame_MyFrame_Anon_initComponents_10 new [self]]
+        $fileJMenu add $newJMenuItem
+        $openJMenuItem setText "Open"
+        $openJMenuItem addActionListener [::MyFrame_MyFrame_Anon_initComponents_11 new [self]]
+        $fileJMenu add $openJMenuItem
+        $saveJMenuItem setText "Save"
+        $saveJMenuItem addMouseListener [::MyFrame_MyFrame_Anon_initComponents_12 new [self]]
+        $fileJMenu add $saveJMenuItem
+        $saveAsJMenuItem setText "SaveAs"
+        $fileJMenu add $saveAsJMenuItem
+        $exportJMenuItem1 setText "Export"
+        $exportJMenuItem1 addActionListener [::MyFrame_MyFrame_Anon_initComponents_13 new [self]]
+        $fileJMenu add $exportJMenuItem1
+        $exitJMenuItem setText "Exit"
+        $exitJMenuItem addActionListener [::MyFrame_MyFrame_Anon_initComponents_14 new [self]]
+        $fileJMenu add $exitJMenuItem
+        $menuJMenuBar add $fileJMenu
+        $viewJMenu setText "View"
+        $zoomInJMenuItem setText "Zoom In"
+        $zoomInJMenuItem addMouseListener [::MyFrame_MyFrame_Anon_initComponents_15 new [self]]
+        $viewJMenu add $zoomInJMenuItem
+        $zoomOutJMenuItem setText "Zoom Out"
+        $zoomOutJMenuItem addMouseListener [::MyFrame_MyFrame_Anon_initComponents_16 new [self]]
+        $viewJMenu add $zoomOutJMenuItem
+        $menuJMenuBar add $viewJMenu
+        $objectJMenu setText "Objects"
+        $explodeAllJMenuItem setText "Explode All"
+        $explodeAllJMenuItem addMouseListener [::MyFrame_MyFrame_Anon_initComponents_17 new [self]]
+        $objectJMenu add $explodeAllJMenuItem
+        $menuJMenuBar add $objectJMenu
+        $frameJMenu setText "Frame"
+        $frameJMenu addActionListener [::MyFrame_MyFrame_Anon_initComponents_18 new [self]]
+        $previousFrameJMenuItem setText "Previous"
+        $frameJMenu add $previousFrameJMenuItem
+        $nextFrameJMenuItem setText [[::CommonLabels::getInstance] jget NEXT]
+        $frameJMenu add $nextFrameJMenuItem
+        $removeJMenuItem setText "Remove"
+        $frameJMenu add $removeJMenuItem
+        $copyJMenuItem1 setText "Copy"
+        $frameJMenu add $copyJMenuItem1
+        $insertAfterJMenuItem setText "Ins After"
+        $frameJMenu add $insertAfterJMenuItem
+        $insertBeforeJMenuItem setText "Ins Before"
+        $frameJMenu add $insertBeforeJMenuItem
+        $menuJMenuBar add $frameJMenu
+        $generateJMenu setText "Generate"
+        $centerJMenuItem setText "Center"
+        $centerJMenuItem addActionListener [::MyFrame_MyFrame_Anon_initComponents_19 new [self]]
+        $generateJMenu add $centerJMenuItem
+        $autoDamageJMenuItem setText "Damage"
+        $generateJMenu add $autoDamageJMenuItem
+        $autoExplodeJMenuItem setText "Explode"
+        $autoExplodeJMenuItem addMouseListener [::MyFrame_MyFrame_Anon_initComponents_20 new [self]]
+        $generateJMenu add $autoExplodeJMenuItem
+        $autoGrowJMenuItem setText "Grow"
+        $generateJMenu add $autoGrowJMenuItem
+        $jMenuItem1 setText "Mirror"
+        $jMenuItem1 addActionListener [::MyFrame_MyFrame_Anon_initComponents_21 new [self]]
+        $generateJMenu add $jMenuItem1
+        $autoRotateGenerationJMenuItem setText "Rotate"
+        $autoRotateGenerationJMenuItem addMouseListener [::MyFrame_MyFrame_Anon_initComponents_22 new [self]]
+        $generateJMenu add $autoRotateGenerationJMenuItem
+        $autoSheildMenuItem setText "Shield"
+        $generateJMenu add $autoSheildMenuItem
+        $autoShrinkJMenuItem setText "Shrink"
+        $generateJMenu add $autoShrinkJMenuItem
+        $menuJMenuBar add $generateJMenu
+        $jMenu1 setText "Help"
+        $menuJMenuBar add $jMenu1
+        my setJMenuBar $menuJMenuBar
+        my pack
+    }
+    
 
-
-sub initComponents {
-    my ($self) = @_;
-        $self->{jToolBar1} = 'javax::swing::JToolBar'->new();
-        $self->{jButton2} = 'javax::swing::JButton'->new();
-        $self->{saveJButton} = 'javax::swing::JButton'->new();
-        $self->{jButton1} = 'javax::swing::JButton'->new();
-        $self->{openJButton} = 'javax::swing::JButton'->new();
-        $self->{jButton3} = 'javax::swing::JButton'->new();
-        $self->{jButton4} = 'javax::swing::JButton'->new();
-        $self->{jButton41} = 'javax::swing::JButton'->new();
-        $self->{jButton5} = 'javax::swing::JButton'->new();
-        $self->{animateJButton} = 'javax::swing::JButton'->new();
-        $self->{playJButton} = 'javax::swing::JButton'->new();
-        $self->{stopJjButton} = 'javax::swing::JButton'->new();
-        $self->{jPanel1} = 'javax::swing::JPanel'->new();
-        $self->{mainJPanel} = 'javax::swing::JPanel'->new();
-        $self->{jTabbedPane} = 'javax::swing::JTabbedPane'->new();
-        $self->{statusJPanel} = 'javax::swing::JPanel'->new();
-        $org::allbinary::graphics::j2me::MyFrame::statusJLabel = 'javax::swing::JLabel'->new();
-        $self->{menuJMenuBar} = 'javax::swing::JMenuBar'->new();
-        $self->{fileJMenu} = 'javax::swing::JMenu'->new();
-        $self->{newJMenuItem} = 'javax::swing::JMenuItem'->new();
-        $self->{openJMenuItem} = 'javax::swing::JMenuItem'->new();
-        $self->{saveJMenuItem} = 'javax::swing::JMenuItem'->new();
-        $self->{saveAsJMenuItem} = 'javax::swing::JMenuItem'->new();
-        $self->{exportJMenuItem1} = 'javax::swing::JMenuItem'->new();
-        $self->{exitJMenuItem} = 'javax::swing::JMenuItem'->new();
-        $self->{viewJMenu} = 'javax::swing::JMenu'->new();
-        $self->{zoomInJMenuItem} = 'javax::swing::JMenuItem'->new();
-        $self->{zoomOutJMenuItem} = 'javax::swing::JMenuItem'->new();
-        $self->{objectJMenu} = 'javax::swing::JMenu'->new();
-        $self->{explodeAllJMenuItem} = 'javax::swing::JMenuItem'->new();
-        $self->{frameJMenu} = 'javax::swing::JMenu'->new();
-        $self->{previousFrameJMenuItem} = 'javax::swing::JMenuItem'->new();
-        $self->{nextFrameJMenuItem} = 'javax::swing::JMenuItem'->new();
-        $self->{removeJMenuItem} = 'javax::swing::JMenuItem'->new();
-        $self->{copyJMenuItem1} = 'javax::swing::JMenuItem'->new();
-        $self->{insertAfterJMenuItem} = 'javax::swing::JMenuItem'->new();
-        $self->{insertBeforeJMenuItem} = 'javax::swing::JMenuItem'->new();
-        $self->{generateJMenu} = 'javax::swing::JMenu'->new();
-        $self->{centerJMenuItem} = 'javax::swing::JMenuItem'->new();
-        $self->{autoDamageJMenuItem} = 'javax::swing::JMenuItem'->new();
-        $self->{autoExplodeJMenuItem} = 'javax::swing::JMenuItem'->new();
-        $self->{autoGrowJMenuItem} = 'javax::swing::JMenuItem'->new();
-        $self->{jMenuItem1} = 'javax::swing::JMenuItem'->new();
-        $self->{autoRotateGenerationJMenuItem} = 'javax::swing::JMenuItem'->new();
-        $self->{autoSheildMenuItem} = 'javax::swing::JMenuItem'->new();
-        $self->{autoShrinkJMenuItem} = 'javax::swing::JMenuItem'->new();
-        $self->{jMenu1} = 'javax::swing::JMenu'->new();
-        $self->addWindowListener(do {
-            package java::awt::event::WindowAdapter::AnonymousN69591 { our @ISA = ('java::awt::event::WindowAdapter', 'java::lang::Object');
-            
-
-            sub windowClosing {
-                my ($self, $evt) = @_;
-                $self->exitForm($evt);
-            }
-            }
-            'java::awt::event::WindowAdapter::AnonymousN69591'->can('new') ? 'java::awt::event::WindowAdapter::AnonymousN69591'->new() : bless({}, 'java::awt::event::WindowAdapter::AnonymousN69591')
-        });
-        $self->{jButton2}->setText("New");
-        $self->{jButton2}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN69778 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
-            
-
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->jButton2ActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN69778'->can('new') ? 'java::awt::event::ActionListener::AnonymousN69778'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN69778')
-        });
-        $self->{jToolBar1}->add($self->{jButton2});
-        $self->{saveJButton}->setText("Save");
-        $self->{saveJButton}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN70002 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
-            
-
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->saveJButtonActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN70002'->can('new') ? 'java::awt::event::ActionListener::AnonymousN70002'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN70002')
-        });
-        $self->{jToolBar1}->add($self->{saveJButton});
-        $self->{jButton1}->setText("Export");
-        $self->{jButton1}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN70226 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
-            
-
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->jButton1ActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN70226'->can('new') ? 'java::awt::event::ActionListener::AnonymousN70226'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN70226')
-        });
-        $self->{jToolBar1}->add($self->{jButton1});
-        $self->{openJButton}->setText("Open");
-        $self->{openJButton}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN70450 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
-            
-
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->openJButtonActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN70450'->can('new') ? 'java::awt::event::ActionListener::AnonymousN70450'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN70450')
-        });
-        $self->{jToolBar1}->add($self->{openJButton});
-        $self->{jButton3}->setText("Copy");
-        $self->{jToolBar1}->add($self->{jButton3});
-        $self->{jButton4}->setText("Insert Before");
-        $self->{jToolBar1}->add($self->{jButton4});
-        $self->{jButton41}->setText("Insert After");
-        $self->{jToolBar1}->add($self->{jButton41});
-        $self->{jButton5}->setText("Delete");
-        $self->{jToolBar1}->add($self->{jButton5});
-        $self->{animateJButton}->setText("AnimateEdit");
-        $self->{jToolBar1}->add($self->{animateJButton});
-        $self->{playJButton}->setText("Play");
-        $self->{playJButton}->addMouseListener(do {
-            package java::awt::event::MouseAdapter::AnonymousN71009 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
-            
-
-            sub mousePressed {
-                my ($self, $evt) = @_;
-                $self->playJButtonMousePressed($evt);
-            }
-            }
-            'java::awt::event::MouseAdapter::AnonymousN71009'->can('new') ? 'java::awt::event::MouseAdapter::AnonymousN71009'->new() : bless({}, 'java::awt::event::MouseAdapter::AnonymousN71009')
-        });
-        $self->{jToolBar1}->add($self->{playJButton});
-        $self->{stopJjButton}->setText("Stop");
-        $self->{stopJjButton}->addMouseListener(do {
-            package java::awt::event::MouseAdapter::AnonymousN71233 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
-            
-
-            sub mousePressed {
-                my ($self, $evt) = @_;
-                $self->stopJjButtonMousePressed($evt);
-            }
-            }
-            'java::awt::event::MouseAdapter::AnonymousN71233'->can('new') ? 'java::awt::event::MouseAdapter::AnonymousN71233'->new() : bless({}, 'java::awt::event::MouseAdapter::AnonymousN71233')
-        });
-        $self->{jToolBar1}->add($self->{stopJjButton});
-        $self->getContentPane()->add($self->{jToolBar1}, $org::allbinary::graphics::j2me::java::awt->{BorderLayout}->{NORTH});
-        $self->{jPanel1}->setLayout('java::awt::GridLayout'->new(1, 0));
-        $self->{mainJPanel}->setLayout('java::awt::GridLayout'->new(1, 0));
-        $self->{jTabbedPane}->setMinimumSize('java::awt::Dimension'->new(550, 400));
-        $self->{jTabbedPane}->addChangeListener(do {
-            package javax::swing::event::ChangeListener::AnonymousN71688 { our @ISA = ('javax::swing::event::ChangeListener', 'java::lang::Object');
-            
-
-            sub stateChanged {
-                my ($self, $evt) = @_;
-                $self->jTabbedPaneStateChanged($evt);
-            }
-            }
-            'javax::swing::event::ChangeListener::AnonymousN71688'->can('new') ? 'javax::swing::event::ChangeListener::AnonymousN71688'->new() : bless({}, 'javax::swing::event::ChangeListener::AnonymousN71688')
-        });
-        $self->{mainJPanel}->add($self->{jTabbedPane});
-        $self->{jPanel1}->add($self->{mainJPanel});
-        $self->getContentPane()->add($self->{jPanel1}, $org::allbinary::graphics::j2me::java::awt->{BorderLayout}->{CENTER});
-        $self->{statusJPanel}->setLayout('java::awt::GridLayout'->new(1, 0));
-        $org::allbinary::graphics::j2me::MyFrame::statusJLabel->setText("Status Bar");
-        $self->{statusJPanel}->add($org::allbinary::graphics::j2me::MyFrame::statusJLabel);
-        $self->getContentPane()->add($self->{statusJPanel}, $org::allbinary::graphics::j2me::java::awt->{BorderLayout}->{SOUTH});
-        $self->{fileJMenu}->setText("File");
-        $self->{fileJMenu}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN72223 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
-            
-
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->fileJMenuActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN72223'->can('new') ? 'java::awt::event::ActionListener::AnonymousN72223'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN72223')
-        });
-        $self->{newJMenuItem}->setText("New");
-        $self->{newJMenuItem}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN72410 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
-            
-
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->newJMenuItemActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN72410'->can('new') ? 'java::awt::event::ActionListener::AnonymousN72410'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN72410')
-        });
-        $self->{fileJMenu}->add($self->{newJMenuItem});
-        $self->{openJMenuItem}->setText("Open");
-        $self->{openJMenuItem}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN72634 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
-            
-
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->openJMenuItemActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN72634'->can('new') ? 'java::awt::event::ActionListener::AnonymousN72634'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN72634')
-        });
-        $self->{fileJMenu}->add($self->{openJMenuItem});
-        $self->{saveJMenuItem}->setText("Save");
-        $self->{saveJMenuItem}->addMouseListener(do {
-            package java::awt::event::MouseAdapter::AnonymousN72858 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
-            
-
-            sub mousePressed {
-                my ($self, $evt) = @_;
-                $self->saveJMenuItemMousePressed($evt);
-            }
-            }
-            'java::awt::event::MouseAdapter::AnonymousN72858'->can('new') ? 'java::awt::event::MouseAdapter::AnonymousN72858'->new() : bless({}, 'java::awt::event::MouseAdapter::AnonymousN72858')
-        });
-        $self->{fileJMenu}->add($self->{saveJMenuItem});
-        $self->{saveAsJMenuItem}->setText("SaveAs");
-        $self->{fileJMenu}->add($self->{saveAsJMenuItem});
-        $self->{exportJMenuItem1}->setText("Export");
-        $self->{exportJMenuItem1}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN73149 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
-            
-
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->exportJMenuItem1ActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN73149'->can('new') ? 'java::awt::event::ActionListener::AnonymousN73149'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN73149')
-        });
-        $self->{fileJMenu}->add($self->{exportJMenuItem1});
-        $self->{exitJMenuItem}->setText("Exit");
-        $self->{exitJMenuItem}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN73373 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
-            
-
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->exitJMenuItemActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN73373'->can('new') ? 'java::awt::event::ActionListener::AnonymousN73373'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN73373')
-        });
-        $self->{fileJMenu}->add($self->{exitJMenuItem});
-        $self->{menuJMenuBar}->add($self->{fileJMenu});
-        $self->{viewJMenu}->setText("View");
-        $self->{zoomInJMenuItem}->setText("Zoom In");
-        $self->{zoomInJMenuItem}->addMouseListener(do {
-            package java::awt::event::MouseAdapter::AnonymousN73664 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
-            
-
-            sub mousePressed {
-                my ($self, $evt) = @_;
-                $self->zoomInJMenuItemMousePressed($evt);
-            }
-            }
-            'java::awt::event::MouseAdapter::AnonymousN73664'->can('new') ? 'java::awt::event::MouseAdapter::AnonymousN73664'->new() : bless({}, 'java::awt::event::MouseAdapter::AnonymousN73664')
-        });
-        $self->{viewJMenu}->add($self->{zoomInJMenuItem});
-        $self->{zoomOutJMenuItem}->setText("Zoom Out");
-        $self->{zoomOutJMenuItem}->addMouseListener(do {
-            package java::awt::event::MouseAdapter::AnonymousN73888 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
-            
-
-            sub mousePressed {
-                my ($self, $evt) = @_;
-                $self->zoomOutJMenuItemMousePressed($evt);
-            }
-            }
-            'java::awt::event::MouseAdapter::AnonymousN73888'->can('new') ? 'java::awt::event::MouseAdapter::AnonymousN73888'->new() : bless({}, 'java::awt::event::MouseAdapter::AnonymousN73888')
-        });
-        $self->{viewJMenu}->add($self->{zoomOutJMenuItem});
-        $self->{menuJMenuBar}->add($self->{viewJMenu});
-        $self->{objectJMenu}->setText("Objects");
-        $self->{explodeAllJMenuItem}->setText("Explode All");
-        $self->{explodeAllJMenuItem}->addMouseListener(do {
-            package java::awt::event::MouseAdapter::AnonymousN74179 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
-            
-
-            sub mousePressed {
-                my ($self, $evt) = @_;
-                $self->explodeAllJMenuItemMousePressed($evt);
-            }
-            }
-            'java::awt::event::MouseAdapter::AnonymousN74179'->can('new') ? 'java::awt::event::MouseAdapter::AnonymousN74179'->new() : bless({}, 'java::awt::event::MouseAdapter::AnonymousN74179')
-        });
-        $self->{objectJMenu}->add($self->{explodeAllJMenuItem});
-        $self->{menuJMenuBar}->add($self->{objectJMenu});
-        $self->{frameJMenu}->setText("Frame");
-        $self->{frameJMenu}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN74440 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
-            
-
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->frameJMenuActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN74440'->can('new') ? 'java::awt::event::ActionListener::AnonymousN74440'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN74440')
-        });
-        $self->{previousFrameJMenuItem}->setText("Previous");
-        $self->{frameJMenu}->add($self->{previousFrameJMenuItem});
-        $self->{nextFrameJMenuItem}->setText('org::allbinary::string::CommonLabels'->getInstance()->{NEXT});
-        $self->{frameJMenu}->add($self->{nextFrameJMenuItem});
-        $self->{removeJMenuItem}->setText("Remove");
-        $self->{frameJMenu}->add($self->{removeJMenuItem});
-        $self->{copyJMenuItem1}->setText("Copy");
-        $self->{frameJMenu}->add($self->{copyJMenuItem1});
-        $self->{insertAfterJMenuItem}->setText("Ins After");
-        $self->{frameJMenu}->add($self->{insertAfterJMenuItem});
-        $self->{insertBeforeJMenuItem}->setText("Ins Before");
-        $self->{frameJMenu}->add($self->{insertBeforeJMenuItem});
-        $self->{menuJMenuBar}->add($self->{frameJMenu});
-        $self->{generateJMenu}->setText("Generate");
-        $self->{centerJMenuItem}->setText("Center");
-        $self->{centerJMenuItem}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN75116 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
-            
-
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->centerJMenuItemActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN75116'->can('new') ? 'java::awt::event::ActionListener::AnonymousN75116'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN75116')
-        });
-        $self->{generateJMenu}->add($self->{centerJMenuItem});
-        $self->{autoDamageJMenuItem}->setText("Damage");
-        $self->{generateJMenu}->add($self->{autoDamageJMenuItem});
-        $self->{autoExplodeJMenuItem}->setText("Explode");
-        $self->{autoExplodeJMenuItem}->addMouseListener(do {
-            package java::awt::event::MouseAdapter::AnonymousN75407 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
-            
-
-            sub mousePressed {
-                my ($self, $evt) = @_;
-                $self->autoExplodeJMenuItemMousePressed($evt);
-            }
-            }
-            'java::awt::event::MouseAdapter::AnonymousN75407'->can('new') ? 'java::awt::event::MouseAdapter::AnonymousN75407'->new() : bless({}, 'java::awt::event::MouseAdapter::AnonymousN75407')
-        });
-        $self->{generateJMenu}->add($self->{autoExplodeJMenuItem});
-        $self->{autoGrowJMenuItem}->setText("Grow");
-        $self->{generateJMenu}->add($self->{autoGrowJMenuItem});
-        $self->{jMenuItem1}->setText("Mirror");
-        $self->{jMenuItem1}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN75698 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
-            
-
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->jMenuItem1ActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN75698'->can('new') ? 'java::awt::event::ActionListener::AnonymousN75698'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN75698')
-        });
-        $self->{generateJMenu}->add($self->{jMenuItem1});
-        $self->{autoRotateGenerationJMenuItem}->setText("Rotate");
-        $self->{autoRotateGenerationJMenuItem}->addMouseListener(do {
-            package java::awt::event::MouseAdapter::AnonymousN75922 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
-            
-
-            sub mousePressed {
-                my ($self, $evt) = @_;
-                $self->autoRotateGenerationJMenuItemMousePressed($evt);
-            }
-            }
-            'java::awt::event::MouseAdapter::AnonymousN75922'->can('new') ? 'java::awt::event::MouseAdapter::AnonymousN75922'->new() : bless({}, 'java::awt::event::MouseAdapter::AnonymousN75922')
-        });
-        $self->{generateJMenu}->add($self->{autoRotateGenerationJMenuItem});
-        $self->{autoSheildMenuItem}->setText("Shield");
-        $self->{generateJMenu}->add($self->{autoSheildMenuItem});
-        $self->{autoShrinkJMenuItem}->setText("Shrink");
-        $self->{generateJMenu}->add($self->{autoShrinkJMenuItem});
-        $self->{menuJMenuBar}->add($self->{generateJMenu});
-        $self->{jMenu1}->setText("Help");
-        $self->{menuJMenuBar}->add($self->{jMenu1});
-        $self->setJMenuBar($self->{menuJMenuBar});
-        $self->pack();
-}
-
-
-sub explodeAllJMenuItemMousePressed {
-    my ($self, $evt) = @_;
+    method explodeAllJMenuItemMousePressed {evt} {
         try {
-            'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService'->fire('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEvent'->new('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventSource'->new($org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService::EXPLODE, undef)));
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "explodeAllJMenuItemMousePressed", $e);
+            ::MyCanvasEventService::fire [::MyCanvasEvent new [::MyCanvasEventSource new [::MyCanvasEventService::staticGet_EXPLODE] {}]]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "explodeAllJMenuItemMousePressed" $e
         }
-}
+    }
+    
 
-
-sub autoExplodeJMenuItemMousePressed {
-    my ($self, $evt) = @_;
+    method autoExplodeJMenuItemMousePressed {evt} {
         try {
-            'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService'->fire('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEvent'->new('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventSource'->new($org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService::AUTOEXPLODE, undef)));
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "autoExplodeJMenuItemMousePressed", $e);
+            ::MyCanvasEventService::fire [::MyCanvasEvent new [::MyCanvasEventSource new [::MyCanvasEventService::staticGet_AUTOEXPLODE] {}]]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "autoExplodeJMenuItemMousePressed" $e
         }
-}
+    }
+    
 
+    method stopJjButtonMousePressed {evt} {
+        [my getSelectedWorkArea] stop
+    }
+    
 
-sub stopJjButtonMousePressed {
-    my ($self, $evt) = @_;
-        $self->getSelectedWorkArea()->stop();
-}
+    method playJButtonMousePressed {evt} {
+        [my getSelectedWorkArea] play
+    }
+    
 
+    method autoRotateGenerationJMenuItemMousePressed {evt} {
+        [my jget rotateJDialog] setVisible true
+    }
+    
 
-sub playJButtonMousePressed {
-    my ($self, $evt) = @_;
-        $self->getSelectedWorkArea()->play();
-}
+    method zoomOutJMenuItemMousePressed {evt} {
+        [my getSelectedWorkArea] changeZoom [expr {-1}]
+    }
+    
 
+    method zoomInJMenuItemMousePressed {evt} {
+        [my getSelectedWorkArea] changeZoom 1
+    }
+    
 
-sub autoRotateGenerationJMenuItemMousePressed {
-    my ($self, $evt) = @_;
-        $self->{rotateJDialog}->setVisible(1);
-}
+    method openJMenuItemActionPerformed {evt} {
+        my openGraphics
+    }
+    
 
+    method exportJMenuItem1ActionPerformed {evt} {
+        my export
+    }
+    
 
-sub zoomOutJMenuItemMousePressed {
-    my ($self, $evt) = @_;
-        $self->getSelectedWorkArea()->changeZoom(-1);
-}
+    method saveJMenuItemMousePressed {evt} {
+        my save
+    }
+    
 
+    method jTabbedPaneStateChanged {evt} {
+        my updateSelectedWorkArea
+    }
+    
 
-sub zoomInJMenuItemMousePressed {
-    my ($self, $evt) = @_;
-        $self->getSelectedWorkArea()->changeZoom(1);
-}
+    method frameJMenuActionPerformed {evt} {
+    }
+    
 
+    method exitJMenuItemActionPerformed {evt} {
+        ::System::exit 0
+    }
+    
 
-sub openJMenuItemActionPerformed {
-    my ($self, $evt) = @_;
-        $self->openGraphics();
-}
+    method newJMenuItemActionPerformed {evt} {
+        my newGraphics
+    }
+    
 
+    method fileJMenuActionPerformed {evt} {
+    }
+    
 
-sub exportJMenuItem1ActionPerformed {
-    my ($self, $evt) = @_;
-        $self->export();
-}
+    method exitForm {evt} {
+        ::System::exit 0
+    }
+    
 
+    method openJButtonActionPerformed {evt} {
+        my openGraphics
+    }
+    
 
-sub saveJMenuItemMousePressed {
-    my ($self, $evt) = @_;
-        $self->save();
-}
+    method jButton2ActionPerformed {evt} {
+        my newGraphics
+    }
+    
 
-
-sub jTabbedPaneStateChanged {
-    my ($self, $evt) = @_;
-        $self->updateSelectedWorkArea();
-}
-
-
-sub frameJMenuActionPerformed {
-    my ($self, $evt) = @_;
-}
-
-
-sub exitJMenuItemActionPerformed {
-    my ($self, $evt) = @_;
-        exit(0);
-}
-
-
-sub newJMenuItemActionPerformed {
-    my ($self, $evt) = @_;
-        $self->newGraphics();
-}
-
-
-sub fileJMenuActionPerformed {
-    my ($self, $evt) = @_;
-}
-
-
-sub exitForm {
-    my ($self, $evt) = @_;
-        exit(0);
-}
-
-
-sub openJButtonActionPerformed {
-    my ($self, $evt) = @_;
-        $self->openGraphics();
-}
-
-
-sub jButton2ActionPerformed {
-    my ($self, $evt) = @_;
-        $self->newGraphics();
-}
-
-
-sub centerJMenuItemActionPerformed {
-    my ($self, $evt) = @_;
+    method centerJMenuItemActionPerformed {evt} {
         try {
-            'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService'->fire('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEvent'->new('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventSource'->new($org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService::CENTER, undef)));
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "centerJMenuItemActionPerformed", $e);
+            ::MyCanvasEventService::fire [::MyCanvasEvent new [::MyCanvasEventSource new [::MyCanvasEventService::staticGet_CENTER] {}]]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "centerJMenuItemActionPerformed" $e
         }
-}
+    }
+    
 
+    method saveJButtonActionPerformed {evt} {
+        my save
+    }
+    
 
-sub saveJButtonActionPerformed {
-    my ($self, $evt) = @_;
-        $self->save();
-}
+    method jButton1ActionPerformed {evt} {
+        my export
+    }
+    
 
-
-sub jButton1ActionPerformed {
-    my ($self, $evt) = @_;
-        $self->export();
-}
-
-
-sub jMenuItem1ActionPerformed {
-    my ($self, $evt) = @_;
+    method jMenuItem1ActionPerformed {evt} {
         try {
-            $self->getSelectedWorkArea()->autoMirror();
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "centerJMenuItemActionPerformed", $e);
+            [my getSelectedWorkArea] autoMirror
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "centerJMenuItemActionPerformed" $e
         }
-}
+    }
+    
 
-
-sub onFiles {
-    my ($self, $files) = @_;
+    method onFiles {files} {
+        my variable logUtil
         try {
-            $self->{logUtil}->putF("Reading: " . $files, $self, "onFiles");
-            for (my $index = 0; $index < scalar(@{$files}); $index++) {
-                my $document = 'org::allbinary::dom::DomHelper'->getInstance()->createDocument($files->[$index]);
-                my $workAreaJPanel = 'org::allbinary::graphics::j2me::workarea::WorkAreaJPanel'->new('org::allbinary::graphics::j2me::workarea::WorkAreaDom'->new($document), $self->getSize());
-                $workAreaJPanel->setLayout('org::allbinary::graphics::j2me::GridLayout'->new(1, 1));
-                $self->add($workAreaJPanel);
+            $logUtil putF [string cat "Reading: " [jstr $files]] [self] "onFiles"
+            for {set index 0} {[expr {$index < [$files length]}]} {jpostincr index 1} {
+                set document [[::DomHelper::getInstance] createDocument [$files get $index]]
+                set workAreaJPanel [::WorkAreaJPanel new [::WorkAreaDom new $document] [my getSize]]
+                $workAreaJPanel setLayout [::GridLayout new 1 1]
+                my add $workAreaJPanel
             }
-            $self->{fileJDialog}->setVisible(0);
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "onFiles", $e);
+            [my jget fileJDialog] setVisible false
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "onFiles" $e
         }
-}
+    }
+    
 
-
-sub newGraphics {
-    my ($self) = @_;
+    method newGraphics {} {
         try {
-            my $newName = "graphic" . $org::allbinary::graphics::j2me::MyFrame::numberOfWorkAreas;
-            my $dim = $self->getSize();
-            my $newDialog = 'org::allbinary::graphics::j2me::dialog::NewWorkAreaJDialog'->new($self, 0, $dim, $newName);
-        } catch ($e) {
-            if ('org::allbinary::log::LOGGING'->contains($org::allbinary::log::LOGGING::MENUEVENT)) {
-                $self->{guiLog}->put($self->{commonStrings}->{EXCEPTION}, $self, "newJMenuItemActionPerformed", $e);
+            set newName [string cat "graphic" [jstr [::MyFrame::staticGet_numberOfWorkAreas]]]
+            set dim [my getSize]
+            set newDialog [::NewWorkAreaJDialog new [self] false $dim $newName]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[::LOGGING::contains [::LOGGING::staticGet_MENUEVENT]]} {
+                [my jget guiLog] put [[my jget commonStrings] jget EXCEPTION] [self] "newJMenuItemActionPerformed" $e
             }
         }
-}
+    }
+    
 
-
-sub openGraphics {
-    my ($self) = @_;
+    method openGraphics {} {
         try {
-            $self->{logUtil}->putF("Starting", $self, "openImageJMenuItemActionPerformed");
-            $self->{fileJDialog}->setVisible(1);
-        } catch ($e) {
-            if ('org::allbinary::log::LOGGING'->contains($org::allbinary::log::LOGGING::MENUEVENT)) {
-                $self->{guiLog}->put($self->{commonStrings}->{EXCEPTION}, $self, "open", $e);
+            [my jget logUtil] putF "Starting" [self] "openImageJMenuItemActionPerformed"
+            [my jget fileJDialog] setVisible true
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[::LOGGING::contains [::LOGGING::staticGet_MENUEVENT]]} {
+                [my jget guiLog] put [[my jget commonStrings] jget EXCEPTION] [self] "open" $e
             }
         }
-}
-
-
-sub export {
-    my ($self) = @_;
+    }
+    
+    method export {args} {
+        if {[llength $args] == 0} {
         try {
-            my $workAreaJPanel = $self->{jTabbedPane}->getSelectedComponent();
-            my $file = 'java::io::File'->new($SAVE_PATH . "/" . $workAreaJPanel->getName() . $self->{JAVAEXTENSION});
-            my $document = $workAreaJPanel->toDocument();
-            $self->{logUtil}->putF("Export: " . 'org::allbinary::dom::DomHelper'->getInstance()->toString($document), $self, "exportJMenuItem1ActionPerformed");
-            $self->{xslHelper}->export($file, $org::allbinary::graphics::j2me::MyFrame::TEMPLATE_EXPORT_PATH . "/" . $self->{JAVA_TEMPLATE}, $document);
-        } catch ($e) {
-            if ('org::allbinary::log::LOGGING'->contains($org::allbinary::log::LOGGING::MENUEVENT)) {
-                $self->{guiLog}->put($self->{commonStrings}->{EXCEPTION}, $self, "export", $e);
+            set workAreaJPanel [[my jget jTabbedPane] getSelectedComponent]
+            set file [::File new [string cat [string cat [string cat [::MyFrame::staticGet_SAVE_PATH] "/"] [$workAreaJPanel getName]] [my jget JAVAEXTENSION]]]
+            set document [$workAreaJPanel toDocument]
+            [my jget logUtil] putF [string cat "Export: " [[::DomHelper::getInstance] toString1 $document]] [self] "exportJMenuItem1ActionPerformed"
+            [my jget xslHelper] export $file [string cat [string cat [::MyFrame::staticGet_TEMPLATE_EXPORT_PATH] "/"] [my jget JAVA_TEMPLATE]] $document
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[::LOGGING::contains [::LOGGING::staticGet_MENUEVENT]]} {
+                [my jget guiLog] put [[my jget commonStrings] jget EXCEPTION] [self] "export" $e
             }
         }
-}
-
-
-sub save {
-    my ($self) = @_;
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    method save {args} {
+        if {[llength $args] == 0} {
+        my variable commonStrings
         try {
-            my $workAreaJPanel = $self->{jTabbedPane}->getSelectedComponent();
-            'org::allbinary::dom::DomHelper'->getInstance()->save('java::io::File'->new($SAVE_PATH . "/" . $workAreaJPanel->getName() . $self->{SAVEEXTENSION}), $workAreaJPanel->toDocument());
-        } catch ($e) {
-            if ('org::allbinary::log::LOGGING'->contains($org::allbinary::log::LOGGING::MENUEVENT)) {
-                $self->{guiLog}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{SAVE}, $e);
+            set workAreaJPanel [[my jget jTabbedPane] getSelectedComponent]
+            [::DomHelper::getInstance] save [::File new [string cat [string cat [string cat [::MyFrame::staticGet_SAVE_PATH] "/"] [$workAreaJPanel getName]] [my jget SAVEEXTENSION]]] [$workAreaJPanel toDocument]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[::LOGGING::contains [::LOGGING::staticGet_MENUEVENT]]} {
+                [my jget guiLog] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget SAVE] $e
             }
         }
-}
-
-
-# throws Exception
-sub onHashMap {
-    my ($self, $hashMap) = @_;
-        my $angleIncrementInteger = $hashMap->get(("" . (0)));
-        my $totalRotationInteger = $hashMap->get(("" . (1)));
-        $self->getSelectedWorkArea()->autoRotate(int($angleIncrementInteger), int($totalRotationInteger));
-}
-
-
-sub getSelectedWorkArea {
-    my ($self) = @_;
-        return $self->{jTabbedPane}->getSelectedComponent();
-}
-
-
-sub updateSelectedWorkArea {
-    my ($self) = @_;
-        my $numberOfTabs = $self->{jTabbedPane}->getTabCount();
-        for (my $index = 0; $index < $numberOfTabs; $index++) {
-            my $workAreaJPanel = $self->{jTabbedPane}->getComponentAt($index);
-            $workAreaJPanel->deselect();
+            return
         }
-        my $workAreaJPanel = $self->{jTabbedPane}->getSelectedComponent();
-        if (defined($workAreaJPanel)) {
-            $workAreaJPanel->select();
+        return [next {*}$args]
+    }
+    
+
+    method onHashMap {hashMap} {
+        set angleIncrementInteger [$hashMap get [jstr 0]]
+        set totalRotationInteger [$hashMap get [jstr 1]]
+        [my getSelectedWorkArea] autoRotate [junbox $angleIncrementInteger intValue] [junbox $totalRotationInteger intValue]
+    }
+    
+
+    method getSelectedWorkArea {} {
+        return [[my jget jTabbedPane] getSelectedComponent]
+    }
+    
+
+    method updateSelectedWorkArea {} {
+        my variable jTabbedPane
+        set numberOfTabs [$jTabbedPane getTabCount]
+        for {set index 0} {[expr {$index < $numberOfTabs}]} {jpostincr index 1} {
+            set workAreaJPanel [$jTabbedPane getComponentAt $index]
+            $workAreaJPanel deselect
         }
-}
-
-
-# throws Exception
-sub add {
-    my ($self, $newCanvasInterface) = @_;
+        set workAreaJPanel [$jTabbedPane getSelectedComponent]
+        if {[expr {$workAreaJPanel ne {}}]} {
+            $workAreaJPanel select
+        }
+    }
+    
+    method add {args} {
+        if {[llength $args] == 1} {
+            lassign $args newCanvasInterface
+        my variable jTabbedPane
         try {
-            $numberOfWorkAreas++;
-            if ($numberOfWorkAreas == $org::allbinary::graphics::j2me::MyFrame::MAXWORKAREAS) {
-                die ("Exception");
+            my jpostinc numberOfWorkAreas 1
+            if {[expr {[::MyFrame::staticGet_numberOfWorkAreas] == [::MyFrame::staticGet_MAXWORKAREAS]}]} {
+                ::error [jexception Exception {}]
             }
-            $self->{jTabbedPane}->addTab($newCanvasInterface->getName(), $newCanvasInterface);
-            $self->{jTabbedPane}->setSelectedComponent($newCanvasInterface);
-            my $animationThread = 'java::lang::Thread'->new($newCanvasInterface);
-            $animationThread->start();
-            $self->updateSelectedWorkArea();
-        } catch ($e) {
-            if ('org::allbinary::log::LOGGING'->contains($org::allbinary::log::LOGGING::GRAPHICSCREATION)) {
-                $self->{guiLog}->put($self->{commonStrings}->{EXCEPTION}, $self, "addNewCanvas", $e);
+            $jTabbedPane addTab [$newCanvasInterface getName] $newCanvasInterface
+            $jTabbedPane setSelectedComponent $newCanvasInterface
+            set animationThread [::Thread new $newCanvasInterface]
+            $animationThread start
+            my updateSelectedWorkArea
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[::LOGGING::contains [::LOGGING::staticGet_GRAPHICSCREATION]]} {
+                [my jget guiLog] put [[my jget commonStrings] jget EXCEPTION] [self] "addNewCanvas" $e
             }
         }
+            return
+        }
+        return [next {*}$args]
+    }
+    
+
+    method keyPressed {keyEvent} {
+        [my getSelectedWorkArea] keyPressed $keyEvent
+    }
+    
+
+    method keyReleased {keyEvent} {
+    }
+    
+
+    method keyTyped {keyEvent} {
+    }
+    
 }
+jregisterclass {org.allbinary.graphics.j2me.MyFrame} ::MyFrame {::FileJDialogListenerInterface ::HashMapJDialogListenerInterface ::KeyListener}
 
-
-sub keyPressed {
-    my ($self, $keyEvent) = @_;
-        $self->getSelectedWorkArea()->keyPressed($keyEvent);
-}
-
-
-sub keyReleased {
-    my ($self, $keyEvent) = @_;
-}
-
-
-sub keyTyped {
-    my ($self, $keyEvent) = @_;
-}
-
-
-sub main {
-    my ($class, $args) = @_;
+namespace eval ::MyFrame {
+    variable MAXWORKAREASValue {}
+    variable MAXWORKAREASSet 0
+    proc staticGet_MAXWORKAREAS {} {
+        variable MAXWORKAREASValue
+        variable MAXWORKAREASSet
+        if {!$MAXWORKAREASSet} {
+            set MAXWORKAREASSet 1
+            set MAXWORKAREASValue 10
+        }
+        return $MAXWORKAREASValue
+    }
+    proc staticSet_MAXWORKAREAS {value} {
+        variable MAXWORKAREASValue
+        variable MAXWORKAREASSet
+        set MAXWORKAREASSet 1
+        set MAXWORKAREASValue $value
+    }
+    variable numberOfWorkAreasValue {}
+    variable numberOfWorkAreasSet 0
+    proc staticGet_numberOfWorkAreas {} {
+        variable numberOfWorkAreasValue
+        variable numberOfWorkAreasSet
+        if {!$numberOfWorkAreasSet} {
+            set numberOfWorkAreasSet 1
+            set numberOfWorkAreasValue 0
+        }
+        return $numberOfWorkAreasValue
+    }
+    proc staticSet_numberOfWorkAreas {value} {
+        variable numberOfWorkAreasValue
+        variable numberOfWorkAreasSet
+        set numberOfWorkAreasSet 1
+        set numberOfWorkAreasValue $value
+    }
+    variable PATHValue {}
+    variable PATHSet 0
+    proc staticGet_PATH {} {
+        variable PATHValue
+        variable PATHSet
+        if {!$PATHSet} {
+            set PATHSet 1
+            set PATHValue "G:/mnt/bc/mydev/work/graphics/AllBinaryGraphicsJavaApplication"
+        }
+        return $PATHValue
+    }
+    proc staticSet_PATH {value} {
+        variable PATHValue
+        variable PATHSet
+        set PATHSet 1
+        set PATHValue $value
+    }
+    variable SAVE_PATHValue {}
+    variable SAVE_PATHSet 0
+    proc staticGet_SAVE_PATH {} {
+        variable SAVE_PATHValue
+        variable SAVE_PATHSet
+        if {!$SAVE_PATHSet} {
+            set SAVE_PATHSet 1
+            set SAVE_PATHValue [string cat [::MyFrame::staticGet_PATH] "/save"]
+        }
+        return $SAVE_PATHValue
+    }
+    proc staticSet_SAVE_PATH {value} {
+        variable SAVE_PATHValue
+        variable SAVE_PATHSet
+        set SAVE_PATHSet 1
+        set SAVE_PATHValue $value
+    }
+    variable TEMPLATE_EXPORT_PATHValue {}
+    variable TEMPLATE_EXPORT_PATHSet 0
+    proc staticGet_TEMPLATE_EXPORT_PATH {} {
+        variable TEMPLATE_EXPORT_PATHValue
+        variable TEMPLATE_EXPORT_PATHSet
+        if {!$TEMPLATE_EXPORT_PATHSet} {
+            set TEMPLATE_EXPORT_PATHSet 1
+            set TEMPLATE_EXPORT_PATHValue [string cat [::MyFrame::staticGet_PATH] "/templates/export"]
+        }
+        return $TEMPLATE_EXPORT_PATHValue
+    }
+    proc staticSet_TEMPLATE_EXPORT_PATH {value} {
+        variable TEMPLATE_EXPORT_PATHValue
+        variable TEMPLATE_EXPORT_PATHSet
+        set TEMPLATE_EXPORT_PATHSet 1
+        set TEMPLATE_EXPORT_PATHValue $value
+    }
+    variable statusJLabelValue {}
+    variable statusJLabelSet 0
+    proc staticGet_statusJLabel {} {
+        variable statusJLabelValue
+        variable statusJLabelSet
+        if {!$statusJLabelSet} {
+            set statusJLabelSet 1
+            set statusJLabelValue {}
+        }
+        return $statusJLabelValue
+    }
+    proc staticSet_statusJLabel {value} {
+        variable statusJLabelValue
+        variable statusJLabelSet
+        set statusJLabelSet 1
+        set statusJLabelValue $value
+    }
+    proc main {args} {
         try {
-            'org::allbinary::math::AngleFactory'->getInstance();
-            'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->init();
-            'org::allbinary::graphics::j2me::MyFrame'->new()->show();
-        } catch ($e) {
-            my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-            $logUtil->put('org::allbinary::string::CommonStrings'->getInstance()->{EXCEPTION}, undef, "main", $e);
+            ::AngleFactory::getInstance
+            [::SmallIntegerSingletonFactory::getInstance] init
+            [::MyFrame new] show
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set logUtil [::LogUtil::getInstance]
+            $logUtil put [[::CommonStrings::getInstance] jget EXCEPTION] {} "main" $e
         }
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use java::awt ();
-use java::io::File ();
-use java::util::HashMap ();
-# use javax::swing ();
-use org::allbinary::data::tree::dom::XslHelper ();
-use org::allbinary::dom::DomHelper ();
-use org::allbinary::graphics::j2me::dialog::NewWorkAreaJDialog ();
-use org::allbinary::graphics::j2me::dialog::RotateJDialog ();
-use org::allbinary::graphics::j2me::workarea::WorkAreaDom ();
-use org::allbinary::graphics::j2me::workarea::WorkAreaJPanel ();
-use org::allbinary::graphics::j2me::workarea::WorkAreaJPanelInterface ();
-use org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEvent ();
-use org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService ();
-use org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventSource ();
-use org::allbinary::gui::dialog::FileJDialog ();
-use org::allbinary::gui::dialog::FileJDialogListenerInterface ();
-use org::allbinary::gui::dialog::HashMapJDialogListenerInterface ();
-use org::allbinary::log::LOGGING ();
-use org::allbinary::logic::communication::log::GuiLog ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
-use org::allbinary::math::AngleFactory ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::string::CommonStrings ();
-use org::w3c::dom::Document ();
-use org::allbinary::graphics::j2me::Dimension ();
-use java::lang::System ();
-use org::allbinary::graphics::j2me::GridLayout ();
-use java::lang::Thread ();
+if {[info object isa class ::MyFrame_MyFrame_Anon_initComponents_1]} {
+    oo::define ::MyFrame_MyFrame_Anon_initComponents_1 superclass ::WindowAdapter
+} else {
+oo::class create ::MyFrame_MyFrame_Anon_initComponents_1 {
+    superclass ::WindowAdapter
+}
+}
 
-1;
+oo::define ::MyFrame_MyFrame_Anon_initComponents_1 {
+    method initDefaults_MyFrame_MyFrame_Anon_initComponents_1 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_MyFrame_MyFrame_Anon_initComponents_1 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_MyFrame_MyFrame_Anon_initComponents_1
+            next
+            my jset jouter $jouter
+        }
+        
+
+        method windowClosing {evt} {
+            [my jget jouter] exitForm $evt
+        }
+}
+jregisterclass {org.allbinary.graphics.j2me.MyFrame_MyFrame_Anon_initComponents_1} ::MyFrame_MyFrame_Anon_initComponents_1
+
+namespace eval ::MyFrame_MyFrame_Anon_initComponents_1 {
+}
+
+if {[info object isa class ::MyFrame_MyFrame_Anon_initComponents_2]} {
+    oo::define ::MyFrame_MyFrame_Anon_initComponents_2 superclass ::JObject
+} else {
+oo::class create ::MyFrame_MyFrame_Anon_initComponents_2 {
+    superclass ::JObject
+}
+}
+
+oo::define ::MyFrame_MyFrame_Anon_initComponents_2 {
+    method initDefaults_MyFrame_MyFrame_Anon_initComponents_2 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_MyFrame_MyFrame_Anon_initComponents_2 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_MyFrame_MyFrame_Anon_initComponents_2
+        next
+            my jset jouter $jouter
+        }
+        
+
+        method actionPerformed {evt} {
+            [my jget jouter] jButton2ActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.graphics.j2me.MyFrame_MyFrame_Anon_initComponents_2} ::MyFrame_MyFrame_Anon_initComponents_2 {::ActionListener}
+
+namespace eval ::MyFrame_MyFrame_Anon_initComponents_2 {
+}
+
+if {[info object isa class ::MyFrame_MyFrame_Anon_initComponents_3]} {
+    oo::define ::MyFrame_MyFrame_Anon_initComponents_3 superclass ::JObject
+} else {
+oo::class create ::MyFrame_MyFrame_Anon_initComponents_3 {
+    superclass ::JObject
+}
+}
+
+oo::define ::MyFrame_MyFrame_Anon_initComponents_3 {
+    method initDefaults_MyFrame_MyFrame_Anon_initComponents_3 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_MyFrame_MyFrame_Anon_initComponents_3 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_MyFrame_MyFrame_Anon_initComponents_3
+        next
+            my jset jouter $jouter
+        }
+        
+
+        method actionPerformed {evt} {
+            [my jget jouter] saveJButtonActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.graphics.j2me.MyFrame_MyFrame_Anon_initComponents_3} ::MyFrame_MyFrame_Anon_initComponents_3 {::ActionListener}
+
+namespace eval ::MyFrame_MyFrame_Anon_initComponents_3 {
+}
+
+if {[info object isa class ::MyFrame_MyFrame_Anon_initComponents_4]} {
+    oo::define ::MyFrame_MyFrame_Anon_initComponents_4 superclass ::JObject
+} else {
+oo::class create ::MyFrame_MyFrame_Anon_initComponents_4 {
+    superclass ::JObject
+}
+}
+
+oo::define ::MyFrame_MyFrame_Anon_initComponents_4 {
+    method initDefaults_MyFrame_MyFrame_Anon_initComponents_4 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_MyFrame_MyFrame_Anon_initComponents_4 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_MyFrame_MyFrame_Anon_initComponents_4
+        next
+            my jset jouter $jouter
+        }
+        
+
+        method actionPerformed {evt} {
+            [my jget jouter] jButton1ActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.graphics.j2me.MyFrame_MyFrame_Anon_initComponents_4} ::MyFrame_MyFrame_Anon_initComponents_4 {::ActionListener}
+
+namespace eval ::MyFrame_MyFrame_Anon_initComponents_4 {
+}
+
+if {[info object isa class ::MyFrame_MyFrame_Anon_initComponents_5]} {
+    oo::define ::MyFrame_MyFrame_Anon_initComponents_5 superclass ::JObject
+} else {
+oo::class create ::MyFrame_MyFrame_Anon_initComponents_5 {
+    superclass ::JObject
+}
+}
+
+oo::define ::MyFrame_MyFrame_Anon_initComponents_5 {
+    method initDefaults_MyFrame_MyFrame_Anon_initComponents_5 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_MyFrame_MyFrame_Anon_initComponents_5 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_MyFrame_MyFrame_Anon_initComponents_5
+        next
+            my jset jouter $jouter
+        }
+        
+
+        method actionPerformed {evt} {
+            [my jget jouter] openJButtonActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.graphics.j2me.MyFrame_MyFrame_Anon_initComponents_5} ::MyFrame_MyFrame_Anon_initComponents_5 {::ActionListener}
+
+namespace eval ::MyFrame_MyFrame_Anon_initComponents_5 {
+}
+
+if {[info object isa class ::MyFrame_MyFrame_Anon_initComponents_6]} {
+    oo::define ::MyFrame_MyFrame_Anon_initComponents_6 superclass ::MouseAdapter
+} else {
+oo::class create ::MyFrame_MyFrame_Anon_initComponents_6 {
+    superclass ::MouseAdapter
+}
+}
+
+oo::define ::MyFrame_MyFrame_Anon_initComponents_6 {
+    method initDefaults_MyFrame_MyFrame_Anon_initComponents_6 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_MyFrame_MyFrame_Anon_initComponents_6 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_MyFrame_MyFrame_Anon_initComponents_6
+            next
+            my jset jouter $jouter
+        }
+        
+
+        method mousePressed {evt} {
+            [my jget jouter] playJButtonMousePressed $evt
+        }
+}
+jregisterclass {org.allbinary.graphics.j2me.MyFrame_MyFrame_Anon_initComponents_6} ::MyFrame_MyFrame_Anon_initComponents_6
+
+namespace eval ::MyFrame_MyFrame_Anon_initComponents_6 {
+}
+
+if {[info object isa class ::MyFrame_MyFrame_Anon_initComponents_7]} {
+    oo::define ::MyFrame_MyFrame_Anon_initComponents_7 superclass ::MouseAdapter
+} else {
+oo::class create ::MyFrame_MyFrame_Anon_initComponents_7 {
+    superclass ::MouseAdapter
+}
+}
+
+oo::define ::MyFrame_MyFrame_Anon_initComponents_7 {
+    method initDefaults_MyFrame_MyFrame_Anon_initComponents_7 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_MyFrame_MyFrame_Anon_initComponents_7 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_MyFrame_MyFrame_Anon_initComponents_7
+            next
+            my jset jouter $jouter
+        }
+        
+
+        method mousePressed {evt} {
+            [my jget jouter] stopJjButtonMousePressed $evt
+        }
+}
+jregisterclass {org.allbinary.graphics.j2me.MyFrame_MyFrame_Anon_initComponents_7} ::MyFrame_MyFrame_Anon_initComponents_7
+
+namespace eval ::MyFrame_MyFrame_Anon_initComponents_7 {
+}
+
+if {[info object isa class ::MyFrame_MyFrame_Anon_initComponents_8]} {
+    oo::define ::MyFrame_MyFrame_Anon_initComponents_8 superclass ::JObject
+} else {
+oo::class create ::MyFrame_MyFrame_Anon_initComponents_8 {
+    superclass ::JObject
+}
+}
+
+oo::define ::MyFrame_MyFrame_Anon_initComponents_8 {
+    method initDefaults_MyFrame_MyFrame_Anon_initComponents_8 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_MyFrame_MyFrame_Anon_initComponents_8 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_MyFrame_MyFrame_Anon_initComponents_8
+        next
+            my jset jouter $jouter
+        }
+        
+
+        method stateChanged {evt} {
+            [my jget jouter] jTabbedPaneStateChanged $evt
+        }
+}
+jregisterclass {org.allbinary.graphics.j2me.MyFrame_MyFrame_Anon_initComponents_8} ::MyFrame_MyFrame_Anon_initComponents_8 {::ChangeListener}
+
+namespace eval ::MyFrame_MyFrame_Anon_initComponents_8 {
+}
+
+if {[info object isa class ::MyFrame_MyFrame_Anon_initComponents_9]} {
+    oo::define ::MyFrame_MyFrame_Anon_initComponents_9 superclass ::JObject
+} else {
+oo::class create ::MyFrame_MyFrame_Anon_initComponents_9 {
+    superclass ::JObject
+}
+}
+
+oo::define ::MyFrame_MyFrame_Anon_initComponents_9 {
+    method initDefaults_MyFrame_MyFrame_Anon_initComponents_9 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_MyFrame_MyFrame_Anon_initComponents_9 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_MyFrame_MyFrame_Anon_initComponents_9
+        next
+            my jset jouter $jouter
+        }
+        
+
+        method actionPerformed {evt} {
+            [my jget jouter] fileJMenuActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.graphics.j2me.MyFrame_MyFrame_Anon_initComponents_9} ::MyFrame_MyFrame_Anon_initComponents_9 {::ActionListener}
+
+namespace eval ::MyFrame_MyFrame_Anon_initComponents_9 {
+}
+
+if {[info object isa class ::MyFrame_MyFrame_Anon_initComponents_10]} {
+    oo::define ::MyFrame_MyFrame_Anon_initComponents_10 superclass ::JObject
+} else {
+oo::class create ::MyFrame_MyFrame_Anon_initComponents_10 {
+    superclass ::JObject
+}
+}
+
+oo::define ::MyFrame_MyFrame_Anon_initComponents_10 {
+    method initDefaults_MyFrame_MyFrame_Anon_initComponents_10 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_MyFrame_MyFrame_Anon_initComponents_10 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_MyFrame_MyFrame_Anon_initComponents_10
+        next
+            my jset jouter $jouter
+        }
+        
+
+        method actionPerformed {evt} {
+            [my jget jouter] newJMenuItemActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.graphics.j2me.MyFrame_MyFrame_Anon_initComponents_10} ::MyFrame_MyFrame_Anon_initComponents_10 {::ActionListener}
+
+namespace eval ::MyFrame_MyFrame_Anon_initComponents_10 {
+}
+
+if {[info object isa class ::MyFrame_MyFrame_Anon_initComponents_11]} {
+    oo::define ::MyFrame_MyFrame_Anon_initComponents_11 superclass ::JObject
+} else {
+oo::class create ::MyFrame_MyFrame_Anon_initComponents_11 {
+    superclass ::JObject
+}
+}
+
+oo::define ::MyFrame_MyFrame_Anon_initComponents_11 {
+    method initDefaults_MyFrame_MyFrame_Anon_initComponents_11 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_MyFrame_MyFrame_Anon_initComponents_11 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_MyFrame_MyFrame_Anon_initComponents_11
+        next
+            my jset jouter $jouter
+        }
+        
+
+        method actionPerformed {evt} {
+            [my jget jouter] openJMenuItemActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.graphics.j2me.MyFrame_MyFrame_Anon_initComponents_11} ::MyFrame_MyFrame_Anon_initComponents_11 {::ActionListener}
+
+namespace eval ::MyFrame_MyFrame_Anon_initComponents_11 {
+}
+
+if {[info object isa class ::MyFrame_MyFrame_Anon_initComponents_12]} {
+    oo::define ::MyFrame_MyFrame_Anon_initComponents_12 superclass ::MouseAdapter
+} else {
+oo::class create ::MyFrame_MyFrame_Anon_initComponents_12 {
+    superclass ::MouseAdapter
+}
+}
+
+oo::define ::MyFrame_MyFrame_Anon_initComponents_12 {
+    method initDefaults_MyFrame_MyFrame_Anon_initComponents_12 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_MyFrame_MyFrame_Anon_initComponents_12 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_MyFrame_MyFrame_Anon_initComponents_12
+            next
+            my jset jouter $jouter
+        }
+        
+
+        method mousePressed {evt} {
+            [my jget jouter] saveJMenuItemMousePressed $evt
+        }
+}
+jregisterclass {org.allbinary.graphics.j2me.MyFrame_MyFrame_Anon_initComponents_12} ::MyFrame_MyFrame_Anon_initComponents_12
+
+namespace eval ::MyFrame_MyFrame_Anon_initComponents_12 {
+}
+
+if {[info object isa class ::MyFrame_MyFrame_Anon_initComponents_13]} {
+    oo::define ::MyFrame_MyFrame_Anon_initComponents_13 superclass ::JObject
+} else {
+oo::class create ::MyFrame_MyFrame_Anon_initComponents_13 {
+    superclass ::JObject
+}
+}
+
+oo::define ::MyFrame_MyFrame_Anon_initComponents_13 {
+    method initDefaults_MyFrame_MyFrame_Anon_initComponents_13 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_MyFrame_MyFrame_Anon_initComponents_13 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_MyFrame_MyFrame_Anon_initComponents_13
+        next
+            my jset jouter $jouter
+        }
+        
+
+        method actionPerformed {evt} {
+            [my jget jouter] exportJMenuItem1ActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.graphics.j2me.MyFrame_MyFrame_Anon_initComponents_13} ::MyFrame_MyFrame_Anon_initComponents_13 {::ActionListener}
+
+namespace eval ::MyFrame_MyFrame_Anon_initComponents_13 {
+}
+
+if {[info object isa class ::MyFrame_MyFrame_Anon_initComponents_14]} {
+    oo::define ::MyFrame_MyFrame_Anon_initComponents_14 superclass ::JObject
+} else {
+oo::class create ::MyFrame_MyFrame_Anon_initComponents_14 {
+    superclass ::JObject
+}
+}
+
+oo::define ::MyFrame_MyFrame_Anon_initComponents_14 {
+    method initDefaults_MyFrame_MyFrame_Anon_initComponents_14 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_MyFrame_MyFrame_Anon_initComponents_14 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_MyFrame_MyFrame_Anon_initComponents_14
+        next
+            my jset jouter $jouter
+        }
+        
+
+        method actionPerformed {evt} {
+            [my jget jouter] exitJMenuItemActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.graphics.j2me.MyFrame_MyFrame_Anon_initComponents_14} ::MyFrame_MyFrame_Anon_initComponents_14 {::ActionListener}
+
+namespace eval ::MyFrame_MyFrame_Anon_initComponents_14 {
+}
+
+if {[info object isa class ::MyFrame_MyFrame_Anon_initComponents_15]} {
+    oo::define ::MyFrame_MyFrame_Anon_initComponents_15 superclass ::MouseAdapter
+} else {
+oo::class create ::MyFrame_MyFrame_Anon_initComponents_15 {
+    superclass ::MouseAdapter
+}
+}
+
+oo::define ::MyFrame_MyFrame_Anon_initComponents_15 {
+    method initDefaults_MyFrame_MyFrame_Anon_initComponents_15 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_MyFrame_MyFrame_Anon_initComponents_15 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_MyFrame_MyFrame_Anon_initComponents_15
+            next
+            my jset jouter $jouter
+        }
+        
+
+        method mousePressed {evt} {
+            [my jget jouter] zoomInJMenuItemMousePressed $evt
+        }
+}
+jregisterclass {org.allbinary.graphics.j2me.MyFrame_MyFrame_Anon_initComponents_15} ::MyFrame_MyFrame_Anon_initComponents_15
+
+namespace eval ::MyFrame_MyFrame_Anon_initComponents_15 {
+}
+
+if {[info object isa class ::MyFrame_MyFrame_Anon_initComponents_16]} {
+    oo::define ::MyFrame_MyFrame_Anon_initComponents_16 superclass ::MouseAdapter
+} else {
+oo::class create ::MyFrame_MyFrame_Anon_initComponents_16 {
+    superclass ::MouseAdapter
+}
+}
+
+oo::define ::MyFrame_MyFrame_Anon_initComponents_16 {
+    method initDefaults_MyFrame_MyFrame_Anon_initComponents_16 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_MyFrame_MyFrame_Anon_initComponents_16 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_MyFrame_MyFrame_Anon_initComponents_16
+            next
+            my jset jouter $jouter
+        }
+        
+
+        method mousePressed {evt} {
+            [my jget jouter] zoomOutJMenuItemMousePressed $evt
+        }
+}
+jregisterclass {org.allbinary.graphics.j2me.MyFrame_MyFrame_Anon_initComponents_16} ::MyFrame_MyFrame_Anon_initComponents_16
+
+namespace eval ::MyFrame_MyFrame_Anon_initComponents_16 {
+}
+
+if {[info object isa class ::MyFrame_MyFrame_Anon_initComponents_17]} {
+    oo::define ::MyFrame_MyFrame_Anon_initComponents_17 superclass ::MouseAdapter
+} else {
+oo::class create ::MyFrame_MyFrame_Anon_initComponents_17 {
+    superclass ::MouseAdapter
+}
+}
+
+oo::define ::MyFrame_MyFrame_Anon_initComponents_17 {
+    method initDefaults_MyFrame_MyFrame_Anon_initComponents_17 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_MyFrame_MyFrame_Anon_initComponents_17 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_MyFrame_MyFrame_Anon_initComponents_17
+            next
+            my jset jouter $jouter
+        }
+        
+
+        method mousePressed {evt} {
+            [my jget jouter] explodeAllJMenuItemMousePressed $evt
+        }
+}
+jregisterclass {org.allbinary.graphics.j2me.MyFrame_MyFrame_Anon_initComponents_17} ::MyFrame_MyFrame_Anon_initComponents_17
+
+namespace eval ::MyFrame_MyFrame_Anon_initComponents_17 {
+}
+
+if {[info object isa class ::MyFrame_MyFrame_Anon_initComponents_18]} {
+    oo::define ::MyFrame_MyFrame_Anon_initComponents_18 superclass ::JObject
+} else {
+oo::class create ::MyFrame_MyFrame_Anon_initComponents_18 {
+    superclass ::JObject
+}
+}
+
+oo::define ::MyFrame_MyFrame_Anon_initComponents_18 {
+    method initDefaults_MyFrame_MyFrame_Anon_initComponents_18 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_MyFrame_MyFrame_Anon_initComponents_18 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_MyFrame_MyFrame_Anon_initComponents_18
+        next
+            my jset jouter $jouter
+        }
+        
+
+        method actionPerformed {evt} {
+            [my jget jouter] frameJMenuActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.graphics.j2me.MyFrame_MyFrame_Anon_initComponents_18} ::MyFrame_MyFrame_Anon_initComponents_18 {::ActionListener}
+
+namespace eval ::MyFrame_MyFrame_Anon_initComponents_18 {
+}
+
+if {[info object isa class ::MyFrame_MyFrame_Anon_initComponents_19]} {
+    oo::define ::MyFrame_MyFrame_Anon_initComponents_19 superclass ::JObject
+} else {
+oo::class create ::MyFrame_MyFrame_Anon_initComponents_19 {
+    superclass ::JObject
+}
+}
+
+oo::define ::MyFrame_MyFrame_Anon_initComponents_19 {
+    method initDefaults_MyFrame_MyFrame_Anon_initComponents_19 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_MyFrame_MyFrame_Anon_initComponents_19 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_MyFrame_MyFrame_Anon_initComponents_19
+        next
+            my jset jouter $jouter
+        }
+        
+
+        method actionPerformed {evt} {
+            [my jget jouter] centerJMenuItemActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.graphics.j2me.MyFrame_MyFrame_Anon_initComponents_19} ::MyFrame_MyFrame_Anon_initComponents_19 {::ActionListener}
+
+namespace eval ::MyFrame_MyFrame_Anon_initComponents_19 {
+}
+
+if {[info object isa class ::MyFrame_MyFrame_Anon_initComponents_20]} {
+    oo::define ::MyFrame_MyFrame_Anon_initComponents_20 superclass ::MouseAdapter
+} else {
+oo::class create ::MyFrame_MyFrame_Anon_initComponents_20 {
+    superclass ::MouseAdapter
+}
+}
+
+oo::define ::MyFrame_MyFrame_Anon_initComponents_20 {
+    method initDefaults_MyFrame_MyFrame_Anon_initComponents_20 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_MyFrame_MyFrame_Anon_initComponents_20 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_MyFrame_MyFrame_Anon_initComponents_20
+            next
+            my jset jouter $jouter
+        }
+        
+
+        method mousePressed {evt} {
+            [my jget jouter] autoExplodeJMenuItemMousePressed $evt
+        }
+}
+jregisterclass {org.allbinary.graphics.j2me.MyFrame_MyFrame_Anon_initComponents_20} ::MyFrame_MyFrame_Anon_initComponents_20
+
+namespace eval ::MyFrame_MyFrame_Anon_initComponents_20 {
+}
+
+if {[info object isa class ::MyFrame_MyFrame_Anon_initComponents_21]} {
+    oo::define ::MyFrame_MyFrame_Anon_initComponents_21 superclass ::JObject
+} else {
+oo::class create ::MyFrame_MyFrame_Anon_initComponents_21 {
+    superclass ::JObject
+}
+}
+
+oo::define ::MyFrame_MyFrame_Anon_initComponents_21 {
+    method initDefaults_MyFrame_MyFrame_Anon_initComponents_21 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_MyFrame_MyFrame_Anon_initComponents_21 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_MyFrame_MyFrame_Anon_initComponents_21
+        next
+            my jset jouter $jouter
+        }
+        
+
+        method actionPerformed {evt} {
+            [my jget jouter] jMenuItem1ActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.graphics.j2me.MyFrame_MyFrame_Anon_initComponents_21} ::MyFrame_MyFrame_Anon_initComponents_21 {::ActionListener}
+
+namespace eval ::MyFrame_MyFrame_Anon_initComponents_21 {
+}
+
+if {[info object isa class ::MyFrame_MyFrame_Anon_initComponents_22]} {
+    oo::define ::MyFrame_MyFrame_Anon_initComponents_22 superclass ::MouseAdapter
+} else {
+oo::class create ::MyFrame_MyFrame_Anon_initComponents_22 {
+    superclass ::MouseAdapter
+}
+}
+
+oo::define ::MyFrame_MyFrame_Anon_initComponents_22 {
+    method initDefaults_MyFrame_MyFrame_Anon_initComponents_22 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_MyFrame_MyFrame_Anon_initComponents_22 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_MyFrame_MyFrame_Anon_initComponents_22
+            next
+            my jset jouter $jouter
+        }
+        
+
+        method mousePressed {evt} {
+            [my jget jouter] autoRotateGenerationJMenuItemMousePressed $evt
+        }
+}
+jregisterclass {org.allbinary.graphics.j2me.MyFrame_MyFrame_Anon_initComponents_22} ::MyFrame_MyFrame_Anon_initComponents_22
+
+namespace eval ::MyFrame_MyFrame_Anon_initComponents_22 {
+}
+
 

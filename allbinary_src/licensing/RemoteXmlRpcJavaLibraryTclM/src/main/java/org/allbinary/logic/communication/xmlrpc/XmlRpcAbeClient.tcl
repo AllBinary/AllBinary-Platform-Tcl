@@ -11,177 +11,192 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.xmlrpc
 
-package org::allbinary::logic::communication::xmlrpc::XmlRpcAbeClient;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $isOnline = 1;
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{remoteMethod} = undef;
-    $self->{clientInfo} = undef;
-    $self->{client} = $org::apache::xmlrpc::NullXmlRpcHandler::NULL_XML_RPC_HANDLER;
-    $self->{server} = undef;
-    $self->{start} = 0;
-    $self->{maxServers} = 0;
-    $self->{isDone} = undef;
-    $self->{START_SERVER} = "Start With Server #";
-    $self->{TRYING} = "Trying Server #";
-    $self->{SEP} = 'org::allbinary::string::CommonLabels'->getInstance()->{COLON_SEP};
-    $self->{CLIENT_INFO} = "Client Info: \n";
-    $self->{RESULT} = 'org::allbinary::string::CommonLabels'->getInstance()->{RESULT_} + 'org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE};
-    $self->{INVALID} = "License data is Invalid Trying Other Servers";
-    $self->{EXCEPTION_IN_CLIENT} = "Exception in client";
-    $self->{SERVER_REPORTED_ERROR} = "Server reported error";
-    $self->{UNKNOWN_ERROR} = "Unknown License Retrieval Failure";
-    $self->{TRYING_OTHER_SERVERS} = "IOException Trying Other Servers";
-    $self->{HOST_NOT_RESOLVED_MSG} = "Not Trying Again Since Host Unresolved";
-    $self->{HOST_NOT_RESOLVED} = "Host is unresolved";
-    $self->{myRandomFactory} = 'org::allbinary::game::rand::MyRandomFactory'->getInstance();
+if {[info object isa class ::XmlRpcAbeClient]} {
+    oo::define ::XmlRpcAbeClient superclass ::JObject
+} else {
+oo::class create ::XmlRpcAbeClient {
+    superclass ::JObject
+}
 }
 
-
-sub new {
-    my ($class, $clientInfo, $remoteMethod) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{remoteMethod} = $remoteMethod;
-        $self->{clientInfo} = $clientInfo;
-        if ($clientInfo->getNumberOfLicenseServers() > 1) {
-            $self->{maxServers} = $clientInfo->getNumberOfLicenseServers() - 2;
-            $self->{start} = $self->{myRandomFactory}->getAbsoluteNextInt($self->{maxServers}) + 1;
-        } elsif ($clientInfo->getNumberOfLicenseServers() == 1) {
-            $self->{maxServers} = 0;
-            $self->{start} = 0;
+oo::define ::XmlRpcAbeClient {
+    method initDefaults_XmlRpcAbeClient {} {
+        my variable logUtil commonStrings remoteMethod clientInfo client server start maxServers isDone START_SERVER TRYING SEP CLIENT_INFO RESULT INVALID EXCEPTION_IN_CLIENT SERVER_REPORTED_ERROR UNKNOWN_ERROR TRYING_OTHER_SERVERS HOST_NOT_RESOLVED_MSG HOST_NOT_RESOLVED myRandomFactory
+        set logUtil {}
+        set commonStrings {}
+        set remoteMethod {}
+        set clientInfo {}
+        set client {}
+        set server 0
+        set start 0
+        set maxServers 0
+        set isDone false
+        set START_SERVER {}
+        set TRYING {}
+        set SEP {}
+        set CLIENT_INFO {}
+        set RESULT {}
+        set INVALID {}
+        set EXCEPTION_IN_CLIENT {}
+        set SERVER_REPORTED_ERROR {}
+        set UNKNOWN_ERROR {}
+        set TRYING_OTHER_SERVERS {}
+        set HOST_NOT_RESOLVED_MSG {}
+        set HOST_NOT_RESOLVED {}
+        set myRandomFactory {}
+    }
+    method initFields_XmlRpcAbeClient {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        
+        
+        my jset client [::NullXmlRpcHandler::staticGet_NULL_XML_RPC_HANDLER]
+        
+        
+        
+        
+        my jset START_SERVER "Start With Server #"
+        my jset TRYING "Trying Server #"
+        my jset SEP [[::CommonLabels::getInstance] jget COLON_SEP]
+        my jset CLIENT_INFO "Client Info: \n"
+        my jset RESULT [string cat [[::CommonLabels::getInstance] jget RESULT_] [[::CommonSeps::getInstance] jget NEW_LINE]]
+        my jset INVALID "License data is Invalid Trying Other Servers"
+        my jset EXCEPTION_IN_CLIENT "Exception in client"
+        my jset SERVER_REPORTED_ERROR "Server reported error"
+        my jset UNKNOWN_ERROR "Unknown License Retrieval Failure"
+        my jset TRYING_OTHER_SERVERS "IOException Trying Other Servers"
+        my jset HOST_NOT_RESOLVED_MSG "Not Trying Again Since Host Unresolved"
+        my jset HOST_NOT_RESOLVED "Host is unresolved"
+        my jset myRandomFactory [::MyRandomFactory::getInstance]
+        return
+    }
+    
+    constructor {clientInfo remoteMethod} {
+        my initDefaults_XmlRpcAbeClient
+        next
+        my initFields_XmlRpcAbeClient
+        my jset remoteMethod $remoteMethod
+        my jset clientInfo $clientInfo
+        if {[expr {[$clientInfo getNumberOfLicenseServers] > 1}]} {
+            my jset maxServers [jint [expr {[$clientInfo getNumberOfLicenseServers] - 2}]]
+            my jset start [jint [expr {[[my jget myRandomFactory] getAbsoluteNextInt [my jget maxServers]] + 1}]]
+        } elseif {[expr {[$clientInfo getNumberOfLicenseServers] == 1}]} {
+            my jset maxServers 0
+            my jset start 0
         }
-        $self->{isDone} = 0;
-        $self->{server} = $self->{start};
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($self->{START_SERVER});
-        $stringBuffer->appendint($self->getServer());
-        $stringBuffer->append($self->{SEP});
-        $stringBuffer->append($clientInfo->getLicenseServer($self->getServer()));
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, $self->{commonStrings}->{CONSTRUCTOR});
-    return $self;
-}
+        my jset isDone false
+        my jset server [my jget start]
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [my jget START_SERVER]
+        $stringBuffer appendint [my getServer]
+        $stringBuffer append [my jget SEP]
+        $stringBuffer append [$clientInfo getLicenseServer [my getServer]]
+        [my jget logUtil] putF [jstr $stringBuffer] [self] [[my jget commonStrings] jget CONSTRUCTOR]
+    }
+    
 
+    method get {anyType} {
+        ::ForcedLogUtil::log [[my jget commonStrings] jget NOT_IMPLEMENTED] [self]
+        return [[::NullUtil::getInstance] jget NULL_OBJECT]
+    }
+    
 
-# throws Exception
-sub get {
-    my ($self, $anyType) = @_;
-        'org::allbinary::logic::communication::log::ForcedLogUtil'->log($self->{commonStrings}->{NOT_IMPLEMENTED}, $self);
-        return 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT};
-}
-
-
-# throws Exception
-sub tryAnother {
-    my ($self, $anyType) = @_;
-        if ($self->getServer() < $self->getMaxServers()) {
-            $self->setServer($self->getServer() + 1);
+    method tryAnother {anyType} {
+        if {[expr {[my getServer] < [my getMaxServers]}]} {
+            my setServer [jint [expr {[my getServer] + 1}]]
         } else {
-            $self->setServer(0);
+            my setServer 0
         }
-        if ($self->getServer() != $self->getStart() && !$self->isIsDone()) {
-            return $self->get($anyType);
+        if {[expr {[expr {[my getServer] != [my getStart]}] && [expr {![my isIsDone]}]}]} {
+            return [my get $anyType]
         } else {
-            $self->setIsDone(1);
+            my setIsDone true
         }
-        die ("Tried All Servers But Still Failed");
+        ::error [jexception Exception "Tried All Servers But Still Failed"]
+    }
+    
+
+    method getClientInfo {} {
+        return [my jget clientInfo]
+    }
+    
+
+    method getClient {} {
+        return [my jget client]
+    }
+    
+
+    method setClient {client} {
+        my jset client $client
+    }
+    
+
+    method getServer {} {
+        return [my jget server]
+    }
+    
+
+    method setServer {server} {
+        my jset server $server
+    }
+    
+
+    method getStart {} {
+        return [my jget start]
+    }
+    
+
+    method setStart {start} {
+        my jset start $start
+    }
+    
+
+    method getMaxServers {} {
+        return [my jget maxServers]
+    }
+    
+
+    method setMaxServers {maxServers} {
+        my jset maxServers $maxServers
+    }
+    
+
+    method isIsDone {} {
+        return [my jget isDone]
+    }
+    
+
+    method setIsDone {isDone} {
+        my jset isDone $isDone
+    }
+    
+
+    method getRemoteMethod {} {
+        return [my jget remoteMethod]
+    }
+}
+jregisterclass {org.allbinary.logic.communication.xmlrpc.XmlRpcAbeClient} ::XmlRpcAbeClient
+
+namespace eval ::XmlRpcAbeClient {
+    variable isOnlineValue {}
+    variable isOnlineSet 0
+    proc staticGet_isOnline {} {
+        variable isOnlineValue
+        variable isOnlineSet
+        if {!$isOnlineSet} {
+            set isOnlineSet 1
+            set isOnlineValue true
+        }
+        return $isOnlineValue
+    }
+    proc staticSet_isOnline {value} {
+        variable isOnlineValue
+        variable isOnlineSet
+        set isOnlineSet 1
+        set isOnlineValue $value
+    }
 }
 
-
-sub getClientInfo {
-    my ($self) = @_;
-        return $self->{clientInfo};
-}
-
-
-sub getClient {
-    my ($self) = @_;
-        return $self->{client};
-}
-
-
-sub setClient {
-    my ($self, $client) = @_;
-        $self->{client} = $client;
-}
-
-
-sub getServer {
-    my ($self) = @_;
-        return $self->{server};
-}
-
-
-sub setServer {
-    my ($self, $server) = @_;
-        $self->{server} = $server;
-}
-
-
-sub getStart {
-    my ($self) = @_;
-        return $self->{start};
-}
-
-
-sub setStart {
-    my ($self, $start) = @_;
-        $self->{start} = $start;
-}
-
-
-sub getMaxServers {
-    my ($self) = @_;
-        return $self->{maxServers};
-}
-
-
-sub setMaxServers {
-    my ($self, $maxServers) = @_;
-        $self->{maxServers} = $maxServers;
-}
-
-
-sub isIsDone {
-    my ($self) = @_;
-        return $self->{isDone};
-}
-
-
-sub setIsDone {
-    my ($self, $isDone) = @_;
-        $self->{isDone} = $isDone;
-}
-
-
-sub getRemoteMethod {
-    my ($self) = @_;
-        return $self->{remoteMethod};
-}
-
-use java::lang::Object ();
-use org::allbinary::game::rand::MyRandomFactory ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::communication::log::ForcedLogUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::string::CommonStrings ();
-use org::apache::xmlrpc::NullXmlRpcHandler ();
-use org::apache::xmlrpc::XmlRpcClient ();
-use org::apache::xmlrpc::XmlRpcHandler ();
-
-1;
 

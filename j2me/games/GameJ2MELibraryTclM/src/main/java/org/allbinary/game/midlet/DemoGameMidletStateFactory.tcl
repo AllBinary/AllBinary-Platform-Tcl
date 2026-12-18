@@ -23,10 +23,11 @@ oo::class create ::DemoGameMidletStateFactory {
 
 oo::define ::DemoGameMidletStateFactory {
     method initDefaults_DemoGameMidletStateFactory {} {
-        my jset NONE {}
-        my jset START_DEMO {}
-        my jset START_GAME {}
-        my jset START_INPUT_MAPPING {}
+        my variable NONE START_DEMO START_GAME START_INPUT_MAPPING
+        set NONE {}
+        set START_DEMO {}
+        set START_GAME {}
+        set START_INPUT_MAPPING {}
     }
     method initFields_DemoGameMidletStateFactory {} {
         my jset NONE [::DemoGameMidletState new]

@@ -23,8 +23,9 @@ oo::class create ::BuildingAdvancedRTSFormInput {
 
 oo::define ::BuildingAdvancedRTSFormInput {
     method initDefaults_BuildingAdvancedRTSFormInput {} {
-        my jset atLeastOneHouseGameNotificationEvent {}
-        my jset BUILD_BUILDING_RTS_LAYER_EVENT {}
+        my variable atLeastOneHouseGameNotificationEvent BUILD_BUILDING_RTS_LAYER_EVENT
+        set atLeastOneHouseGameNotificationEvent {}
+        set BUILD_BUILDING_RTS_LAYER_EVENT {}
     }
     method initFields_BuildingAdvancedRTSFormInput {} {
         
@@ -75,10 +76,11 @@ oo::define ::BuildingAdvancedRTSFormInput {
     method add {args} {
         if {[llength $args] == 3} {
             lassign $args rtsPlayerLayerInterface layerManager layerInterface
-        [my jget BUILD_BUILDING_RTS_LAYER_EVENT] setRtsLayer $layerInterface
-        [::BuildingEventHandler::getInstance] fireEvent [my jget BUILD_BUILDING_RTS_LAYER_EVENT]
+        my variable BUILD_BUILDING_RTS_LAYER_EVENT
+        $BUILD_BUILDING_RTS_LAYER_EVENT setRtsLayer $layerInterface
+        [::BuildingEventHandler::getInstance] fireEvent $BUILD_BUILDING_RTS_LAYER_EVENT
         if {[$rtsPlayerLayerInterface isLocalPlayer]} {
-            [::LocalPlayerBuildingEventHandler::getInstance] fireEvent [my jget BUILD_BUILDING_RTS_LAYER_EVENT]
+            [::LocalPlayerBuildingEventHandler::getInstance] fireEvent $BUILD_BUILDING_RTS_LAYER_EVENT
         }
         my [jsupermethod [self class] add] $rtsPlayerLayerInterface $layerManager $layerInterface
             return

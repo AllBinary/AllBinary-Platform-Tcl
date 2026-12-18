@@ -11,55 +11,52 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.media.image.capture
 
-package org::allbinary::input::media::image::capture::ScreenScavangerRobot;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+if {[info object isa class ::ScreenScavangerRobot]} {
+    oo::define ::ScreenScavangerRobot superclass ::JObject
+} else {
+oo::class create ::ScreenScavangerRobot {
+    superclass ::JObject
+}
 }
 
+oo::define ::ScreenScavangerRobot {
+    method initDefaults_ScreenScavangerRobot {} {
+        my variable logUtil commonStrings
+        set logUtil {}
+        set commonStrings {}
+    }
+    method initFields_ScreenScavangerRobot {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_ScreenScavangerRobot
+        next
+        my initFields_ScreenScavangerRobot
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+    method getScreenAsBufferedImages {} {
+        my variable logUtil
+        $logUtil putF [[my jget commonStrings] jget START] [self] "getScreenAsBufferedImages"
+        set dimScreenSize [[::Toolkit::getDefaultToolkit] getScreenSize]
+        set rectScreenSize [::Rectangle new $dimScreenSize]
+        set robotHashtable [[::InputRobotFactory::getInstance] get]
+        set bufferedImageArray [jarray 1 {} {ClassOrInterfaceType}]
+        set index 0
+        set inputRobotInterface [$robotHashtable get "Java Robot"]
+        $bufferedImageArray set $index [$inputRobotInterface createScreenCapture $rectScreenSize]
+        $logUtil putF "Finish" [self] "getScreenAsBufferedImages"
+        return $bufferedImageArray
+    }
+}
+jregisterclass {org.allbinary.input.media.image.capture.ScreenScavangerRobot} ::ScreenScavangerRobot
+
+namespace eval ::ScreenScavangerRobot {
 }
 
-
-# throws Exception
-sub getScreenAsBufferedImages {
-    my ($self) = @_;
-        $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "getScreenAsBufferedImages");
-        my $dimScreenSize = 'java::awt::Toolkit'->getDefaultToolkit()->getScreenSize();
-        my $rectScreenSize = 'java::awt::Rectangle'->new($dimScreenSize);
-        my $robotHashtable = 'org::allbinary::input::automation::robot::InputRobotFactory'->getInstance()->get();
-        my $bufferedImageArray = [(undef) x (1)];
-        my $index = 0;
-        my $inputRobotInterface = $robotHashtable->get("Java Robot");
-        $bufferedImageArray->[$index] = $inputRobotInterface->createScreenCapture($rectScreenSize);
-        $self->{logUtil}->putF("Finish", $self, "getScreenAsBufferedImages");
-        return $bufferedImageArray;
-}
-
-use java::lang::Object ();
-# use java::awt::Dimension ();
-# use java::awt::Rectangle ();
-# use java::awt::Toolkit ();
-# use java::awt::image::BufferedImage ();
-use org::allbinary::input::automation::robot::InputRobotFactory ();
-use org::allbinary::input::automation::robot::InputRobotInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::ABHashtable ();
-
-1;
 

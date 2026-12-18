@@ -11,118 +11,109 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.system.hardware.android
 
-package org::allbinary::logic::system::hardware::android::AndroidHardware;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::logic::system::hardware::HardwareInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{componentInterfaceVector} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{PROC_BUS_INPUT_DIRECTORY} = "/proc/bus/input/";
-    $self->{DEVICES} = $self->{PROC_BUS_INPUT_DIRECTORY} . "devices/";
-    $self->{MINHARDWARE} = 3;
+if {[info object isa class ::AndroidHardware]} {
+    oo::define ::AndroidHardware superclass ::JObject
+} else {
+oo::class create ::AndroidHardware {
+    superclass ::JObject
+}
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->init($self->{DEVICES});
-        my $size = $self->{componentInterfaceVector}->size();
-        if ($size < $self->{MINHARDWARE}) {
-            die ("Not Enough Data For A Valid License On Linux");
+oo::define ::AndroidHardware {
+    method initDefaults_AndroidHardware {} {
+        my variable logUtil commonStrings componentInterfaceVector PROC_BUS_INPUT_DIRECTORY DEVICES MINHARDWARE
+        set logUtil {}
+        set commonStrings {}
+        set componentInterfaceVector {}
+        set PROC_BUS_INPUT_DIRECTORY {}
+        set DEVICES {}
+        set MINHARDWARE 0
+    }
+    method initFields_AndroidHardware {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset componentInterfaceVector [::BasicArrayListD new]
+        my jset PROC_BUS_INPUT_DIRECTORY "/proc/bus/input/"
+        my jset DEVICES [string cat [my jget PROC_BUS_INPUT_DIRECTORY] "devices/"]
+        my jset MINHARDWARE 3
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_AndroidHardware
+        next
+        my initFields_AndroidHardware
+        my init [my jget DEVICES]
+        set size [[my jget componentInterfaceVector] size]
+        if {[expr {$size < [my jget MINHARDWARE]}]} {
+            ::error [jexception Exception "Not Enough Data For A Valid License On Linux"]
         }
-    return $self;
-}
+    }
+    
 
-
-# throws Exception
-sub init {
-    my ($self, $filePath) = @_;
-        my $lineNumberReader = $org::allbinary::logic::io::NullCloseable::NULL_CLOSEABLE;
+    method init {filePath} {
+        set lineNumberReader [::NullCloseable::staticGet_NULL_CLOSEABLE]
         try {
-            $lineNumberReader = $self->get($filePath);
-        } catch ($e) {
-            $self->{logUtil}->put("Hardware Data: " . $self->toString(), $self, $self->{commonStrings}->{INIT}, $e);
-            die $e;
+            set lineNumberReader [my get $filePath]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            [my jget logUtil] put [string cat "Hardware Data: " [jstr [self]]] [self] [[my jget commonStrings] jget INIT] $e
+            ::error $e
         } finally {
-            if (defined($lineNumberReader)) {
-                $lineNumberReader->close();
+            if {[expr {$lineNumberReader ne {}}]} {
+                $lineNumberReader close
             }
         }
-}
+    }
+    
 
-
-# throws Exception
-sub get {
-    my ($self, $filePath) = @_;
-        $self->{componentInterfaceVector} = 'org::allbinary::util::BasicArrayListD'->new();
-        my $pciFile = 'java::io::FileReader'->new($filePath);
-        my $lineNumberReader = 'java::io::LineNumberReader'->new($pciFile);
-        $self->{logUtil}->putF("File Found", $self, $self->{commonStrings}->{CONSTRUCTOR});
-        my $nextLine = $lineNumberReader->readLine();
-        while (defined($nextLine)) {
-            $nextLine = $lineNumberReader->readLine();
-            $self->{componentInterfaceVector}->add('org::allbinary::logic::system::hardware::components::android::UnknownHardware'->new($nextLine));
+    method get {filePath} {
+        my variable componentInterfaceVector
+        my jset componentInterfaceVector [::BasicArrayListD new]
+        set pciFile [::FileReader new $filePath]
+        set lineNumberReader [::LineNumberReader new $pciFile]
+        [my jget logUtil] putF "File Found" [self] [[my jget commonStrings] jget CONSTRUCTOR]
+        set nextLine [$lineNumberReader readLine]
+        while {[expr {$nextLine ne {}}]} {
+            set nextLine [$lineNumberReader readLine]
+            $componentInterfaceVector add [::UnknownHardware new $nextLine]
         }
-        return $lineNumberReader;
-}
+        return $lineNumberReader
+    }
+    
 
+    method getComponent {index} {
+        return [[my jget componentInterfaceVector] get $index]
+    }
+    
 
-sub getComponent {
-    my ($self, $index) = @_;
-        return $self->{componentInterfaceVector}->get($index);
-}
-
-
-sub toString {
-    my ($self) = @_;
-        my $stringBuilder = 'org::allbinary::logic::string::StringMaker'->new();
-        my $size = $self->{componentInterfaceVector}->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $componentInterface = $self->{componentInterfaceVector}->get($index);
-            $stringBuilder->append($componentInterface->toString());
-            $stringBuilder->append('org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE});
+    method toString {} {
+        my variable componentInterfaceVector
+        set stringBuilder [::StringMaker new]
+        set size [$componentInterfaceVector size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set componentInterface [$componentInterfaceVector get $index]
+            $stringBuilder append [jstr $componentInterface]
+            $stringBuilder append [[::CommonSeps::getInstance] jget NEW_LINE]
         }
-        return $stringBuilder->toString();
+        return [jstr $stringBuilder]
+    }
+    
+
+    method compareTo {hardwareInterface} {
+        return true
+    }
+    
+
+    method difference {hardwareInterface} {
+        return [[::StdUtil::getInstance] jget NULL_TABLE]
+    }
+}
+jregisterclass {org.allbinary.logic.system.hardware.android.AndroidHardware} ::AndroidHardware {::HardwareInterface}
+
+namespace eval ::AndroidHardware {
 }
 
-
-sub compareTo {
-    my ($self, $hardwareInterface) = @_;
-        return 1;
-}
-
-
-sub difference {
-    my ($self, $hardwareInterface) = @_;
-        return 'org::allbinary::logic::StdUtil'->getInstance()->{NULL_TABLE};
-}
-
-use java::lang::Object ();
-# use java::io::Closeable ();
-# use java::io::FileReader ();
-# use java::io::LineNumberReader ();
-use org::allbinary::logic::io::NullCloseable ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::system::hardware::HardwareInterface ();
-use org::allbinary::logic::system::hardware::components::android::UnknownHardware ();
-use org::allbinary::logic::system::hardware::components::interfaces::HardwareComponentInterface ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-
-1;
 

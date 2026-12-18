@@ -17,9 +17,7 @@ oo::define ::Resource {
     }
 
     constructor {} {
-        my initDefaults_Resource
         next
-        my initFields_Resource
     }
     
 

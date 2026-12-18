@@ -24,7 +24,8 @@ oo::class create ::ExceptionUtil {
 
 oo::define ::ExceptionUtil {
     method initDefaults_ExceptionUtil {} {
-        my jset NONE {}
+        my variable NONE
+        set NONE {}
     }
     method initFields_ExceptionUtil {} {
         my jset NONE "No Stack Trace"

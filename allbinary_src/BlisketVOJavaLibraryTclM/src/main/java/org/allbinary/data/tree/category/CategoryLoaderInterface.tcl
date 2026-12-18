@@ -11,37 +11,41 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tree.category
 
-# Java interface
-package org::allbinary::data::tree::category::CategoryLoaderInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::data::tree::category::CategoryModifierTreeInterface';
-
-
-
-sub getDoc {
-    my ($self, $categoryInterface) = @_;
-    die "abstract method getDoc";
+if {[info object isa class ::CategoryLoaderInterface]} {
+    oo::define ::CategoryLoaderInterface superclass ::JObject
+} else {
+oo::class create ::CategoryLoaderInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::CategoryLoaderInterface {
+    method initDefaults_CategoryLoaderInterface {} {
+    }
+    method initFields_CategoryLoaderInterface {} {
+        return
+    }
+    
 
-sub get {
-    my ($self, $categoryInterface) = @_;
-    die "abstract method get";
+    method getDoc {categoryInterface} {
+        ::error [jexception AbstractMethodError getDoc]
+    }
+    
+
+    method get {categoryInterface} {
+        ::error [jexception AbstractMethodError get]
+    }
+    
+
+    method getAll {categoryInterface} {
+        ::error [jexception AbstractMethodError getAll]
+    }
+}
+jregisterclass {org.allbinary.data.tree.category.CategoryLoaderInterface} ::CategoryLoaderInterface {::CategoryModifierTreeInterface}
+
+namespace eval ::CategoryLoaderInterface {
 }
 
-
-sub getAll {
-    my ($self, $categoryInterface) = @_;
-    die "abstract method getAll";
-}
-
-use org::allbinary::business::category::CategoryInterface ();
-use org::w3c::dom::Document ();
-use org::allbinary::data::tree::category::CategoryModifierTreeInterface ();
-
-1;
 

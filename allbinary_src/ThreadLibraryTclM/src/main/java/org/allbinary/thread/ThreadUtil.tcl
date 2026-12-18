@@ -23,8 +23,9 @@ oo::class create ::ThreadUtil {
 
 oo::define ::ThreadUtil {
     method initDefaults_ThreadUtil {} {
-        my jset logUtil {}
-        my jset JOIN {}
+        my variable logUtil JOIN
+        set logUtil {}
+        set JOIN {}
     }
     method initFields_ThreadUtil {} {
         my jset logUtil [::LogUtil::getInstance]

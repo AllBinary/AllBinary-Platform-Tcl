@@ -23,9 +23,10 @@ oo::class create ::CompositeGroup {
 
 oo::define ::CompositeGroup {
     method initDefaults_CompositeGroup {} {
-        my jset logUtil {}
-        my jset groupInterface {}
-        my jset list {}
+        my variable logUtil groupInterface list
+        set logUtil {}
+        set groupInterface {}
+        set list {}
     }
     method initFields_CompositeGroup {} {
         my jset logUtil [::LogUtil::getInstance]

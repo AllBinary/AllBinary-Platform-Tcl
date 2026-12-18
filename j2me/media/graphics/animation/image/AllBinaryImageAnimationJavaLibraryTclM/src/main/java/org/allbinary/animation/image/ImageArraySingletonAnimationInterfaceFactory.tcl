@@ -30,9 +30,7 @@ oo::define ::ImageArraySingletonAnimationInterfaceFactory {
     }
     
     constructor {imageArray} {
-        my initDefaults_ImageArraySingletonAnimationInterfaceFactory
         next [::ImageArrayAnimation new $imageArray [::AnimationBehavior::getInstance]]
-        my initFields_ImageArraySingletonAnimationInterfaceFactory
     }
 }
 jregisterclass {org.allbinary.animation.image.ImageArraySingletonAnimationInterfaceFactory} ::ImageArraySingletonAnimationInterfaceFactory

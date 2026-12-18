@@ -11,38 +11,40 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.system.hardware.components.linux
 
-package org::allbinary::logic::system::hardware::components::linux::MachineAccessControlAddress;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::logic::system::hardware::components::interfaces::HardwareComponentInterface','org::allbinary::logic::system::hardware::components::interfaces::MachineAccessControlAddressInterface';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::MachineAccessControlAddress]} {
+    oo::define ::MachineAccessControlAddress superclass ::JObject
+} else {
+oo::class create ::MachineAccessControlAddress {
+    superclass ::JObject
+}
 }
 
+oo::define ::MachineAccessControlAddress {
+    method initDefaults_MachineAccessControlAddress {} {
+    }
+    method initFields_MachineAccessControlAddress {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
 
-sub compareTo {
-    my ($self, $componentInterface) = @_;
-        return 1;
+    method compareTo {componentInterface} {
+        return true
+    }
+    
+
+    method toString {} {
+        return [[::StringUtil::getInstance] jget EMPTY_STRING]
+    }
+}
+jregisterclass {org.allbinary.logic.system.hardware.components.linux.MachineAccessControlAddress} ::MachineAccessControlAddress {::HardwareComponentInterface ::MachineAccessControlAddressInterface}
+
+namespace eval ::MachineAccessControlAddress {
 }
 
-
-sub toString {
-    my ($self) = @_;
-        return 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::system::hardware::components::interfaces::HardwareComponentInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::MachineAccessControlAddressInterface ();
-
-1;
 

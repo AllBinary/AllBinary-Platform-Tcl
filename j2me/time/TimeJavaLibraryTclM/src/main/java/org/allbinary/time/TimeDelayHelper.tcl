@@ -23,9 +23,10 @@ oo::class create ::TimeDelayHelper {
 
 oo::define ::TimeDelayHelper {
     method initDefaults_TimeDelayHelper {} {
-        my jset startTime 0
-        my jset elapsedTimeAtPause 0
-        my jset delay 0
+        my variable startTime elapsedTimeAtPause delay
+        set startTime 0
+        set elapsedTimeAtPause 0
+        set delay 0
     }
     method initFields_TimeDelayHelper {} {
         my jset startTime [expr {-1}]
@@ -44,8 +45,9 @@ oo::define ::TimeDelayHelper {
     
 
     method isTimeTNT {} {
+        my variable startTime
         set currentTime [clock milliseconds]
-        if {[expr {[jlong [expr {$currentTime - [my jget startTime]}]] > [my jget delay]}]} {
+        if {[expr {[jlong [expr {$currentTime - $startTime}]] > [my jget delay]}]} {
             my jset startTime $currentTime
             return true
         }
@@ -54,8 +56,9 @@ oo::define ::TimeDelayHelper {
     
 
     method isTimeSinceTNT {delay} {
+        my variable startTime
         set currentTime [clock milliseconds]
-        if {[expr {[jlong [expr {$currentTime - [my jget startTime]}]] > $delay}]} {
+        if {[expr {[jlong [expr {$currentTime - $startTime}]] > $delay}]} {
             my jset startTime $currentTime
             return true
         }
@@ -64,7 +67,8 @@ oo::define ::TimeDelayHelper {
     
 
     method isTime {currentTime} {
-        if {[expr {[jlong [expr {$currentTime - [my jget startTime]}]] > [my jget delay]}]} {
+        my variable startTime
+        if {[expr {[jlong [expr {$currentTime - $startTime}]] > [my jget delay]}]} {
             my jset startTime $currentTime
             return true
         }
@@ -81,7 +85,8 @@ oo::define ::TimeDelayHelper {
     
 
     method isTimeSince {delay currentTime} {
-        if {[expr {[jlong [expr {$currentTime - [my jget startTime]}]] > [my jget delay]}]} {
+        my variable startTime
+        if {[expr {[jlong [expr {$currentTime - $startTime}]] > [my jget delay]}]} {
             my jset startTime $currentTime
             return true
         }
@@ -139,8 +144,9 @@ oo::define ::TimeDelayHelper {
     
 
     method resume {} {
-        if {[expr {[my jget elapsedTimeAtPause] != [::Long::staticGet_MIN_VALUE]}]} {
-            my jset startTime [jlong [expr {[clock milliseconds] + [my jget elapsedTimeAtPause]}]]
+        my variable elapsedTimeAtPause
+        if {[expr {$elapsedTimeAtPause != [::Long::staticGet_MIN_VALUE]}]} {
+            my jset startTime [jlong [expr {[clock milliseconds] + $elapsedTimeAtPause}]]
             my jset elapsedTimeAtPause [::Long::staticGet_MIN_VALUE]
             my setStartTimeTNT
             return true

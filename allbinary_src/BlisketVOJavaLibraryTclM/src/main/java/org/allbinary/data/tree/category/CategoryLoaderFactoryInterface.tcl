@@ -11,15 +11,26 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tree.category
 
-# Java interface
-package org::allbinary::data::tree::category::CategoryLoaderFactoryInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
+if {[info object isa class ::CategoryLoaderFactoryInterface]} {
+    oo::define ::CategoryLoaderFactoryInterface superclass ::JObject
+} else {
+oo::class create ::CategoryLoaderFactoryInterface {
+    superclass ::JObject
+}
+}
 
+oo::define ::CategoryLoaderFactoryInterface {
+    method initDefaults_CategoryLoaderFactoryInterface {} {
+    }
+    method initFields_CategoryLoaderFactoryInterface {} {
+        return
+    }
+}
+jregisterclass {org.allbinary.data.tree.category.CategoryLoaderFactoryInterface} ::CategoryLoaderFactoryInterface
 
+namespace eval ::CategoryLoaderFactoryInterface {
+}
 
-1;
 

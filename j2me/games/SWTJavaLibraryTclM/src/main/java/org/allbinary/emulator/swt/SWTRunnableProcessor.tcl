@@ -31,9 +31,7 @@ oo::define ::SWTRunnableProcessor {
     
     
     constructor {} {
-        my initDefaults_SWTRunnableProcessor
         next
-        my initFields_SWTRunnableProcessor
     }
     
     method process {args} {

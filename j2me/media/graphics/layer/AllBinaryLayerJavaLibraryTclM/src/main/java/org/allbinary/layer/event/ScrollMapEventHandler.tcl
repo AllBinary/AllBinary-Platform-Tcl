@@ -30,9 +30,7 @@ oo::define ::ScrollMapEventHandler {
     }
     
     constructor {} {
-        my initDefaults_ScrollMapEventHandler
         next
-        my initFields_ScrollMapEventHandler
     }
     
     

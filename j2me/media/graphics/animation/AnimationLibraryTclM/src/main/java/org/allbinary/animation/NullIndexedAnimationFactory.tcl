@@ -23,7 +23,8 @@ oo::class create ::NullIndexedAnimationFactory {
 
 oo::define ::NullIndexedAnimationFactory {
     method initDefaults_NullIndexedAnimationFactory {} {
-        my jset NULL_ANIMATION {}
+        my variable NULL_ANIMATION
+        set NULL_ANIMATION {}
     }
     method initFields_NullIndexedAnimationFactory {} {
         my jset NULL_ANIMATION [::NullIndexedAnimationInner new]

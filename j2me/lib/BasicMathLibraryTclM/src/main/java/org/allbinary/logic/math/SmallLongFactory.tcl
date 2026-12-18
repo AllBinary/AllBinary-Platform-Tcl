@@ -23,13 +23,14 @@ oo::class create ::SmallLongFactory {
 
 oo::define ::SmallLongFactory {
     method initDefaults_SmallLongFactory {} {
-        my jset NEGATIVE_MAX 0
-        my jset POSITIVE_MAX 0
-        my jset INTEGER_ARRAY {}
-        my jset STRING_ARRAY {}
-        my jset MIN 0
-        my jset lastMin 0
-        my jset lastNegativeMin 0
+        my variable NEGATIVE_MAX POSITIVE_MAX INTEGER_ARRAY STRING_ARRAY MIN lastMin lastNegativeMin
+        set NEGATIVE_MAX 0
+        set POSITIVE_MAX 0
+        set INTEGER_ARRAY {}
+        set STRING_ARRAY {}
+        set MIN 0
+        set lastMin 0
+        set lastNegativeMin 0
     }
     method initFields_SmallLongFactory {} {
         my jset NEGATIVE_MAX 500
@@ -45,33 +46,35 @@ oo::define ::SmallLongFactory {
     
 
     method initWithRange {value negativeValue} {
-        for {set index [jint [expr {$value - 1}]]} {[expr {$index >= [my jget lastMin]}]} {jpostincr index -1} {
-            [my jget INTEGER_ARRAY] set [jint [expr {$index + [my jget NEGATIVE_MAX]}]] $index
+        my variable INTEGER_ARRAY lastMin lastNegativeMin
+        for {set index [jint [expr {$value - 1}]]} {[expr {$index >= $lastMin}]} {jpostincr index -1} {
+            $INTEGER_ARRAY set [jint [expr {$index + [my jget NEGATIVE_MAX]}]] $index
         }
-        for {set index [jint [expr {$negativeValue - 1}]]} {[expr {$index >= [my jget lastNegativeMin]}]} {jpostincr index -1} {
-            [my jget INTEGER_ARRAY] set $index [expr {-$index}]
+        for {set index [jint [expr {$negativeValue - 1}]]} {[expr {$index >= $lastNegativeMin}]} {jpostincr index -1} {
+            $INTEGER_ARRAY set $index [expr {-$index}]
         }
-        if {[expr {[my jget lastMin] < $value}]} {
+        if {[expr {$lastMin < $value}]} {
             my jset lastMin $value
             my jset MIN $value
         }
-        if {[expr {[my jget lastNegativeMin] < $negativeValue}]} {
+        if {[expr {$lastNegativeMin < $negativeValue}]} {
             my jset lastNegativeMin $negativeValue
         }
     }
     
 
     method init {} {
-        if {[expr {[[my jget INTEGER_ARRAY] get 0] eq {}}]} {
-            if {[expr {[expr {[my jget lastMin] < [my jget POSITIVE_MAX]}] || [expr {[my jget lastNegativeMin] < [my jget NEGATIVE_MAX]}]}]} {
-                for {set index [jint [expr {[my jget POSITIVE_MAX] - 1}]]} {[expr {$index >= [my jget lastMin]}]} {jpostincr index -1} {
-                    [my jget INTEGER_ARRAY] set [jint [expr {$index + [my jget NEGATIVE_MAX]}]] $index
+        my variable NEGATIVE_MAX POSITIVE_MAX INTEGER_ARRAY lastMin lastNegativeMin
+        if {[expr {[$INTEGER_ARRAY get 0] eq {}}]} {
+            if {[expr {[expr {$lastMin < $POSITIVE_MAX}] || [expr {$lastNegativeMin < $NEGATIVE_MAX}]}]} {
+                for {set index [jint [expr {$POSITIVE_MAX - 1}]]} {[expr {$index >= $lastMin}]} {jpostincr index -1} {
+                    $INTEGER_ARRAY set [jint [expr {$index + $NEGATIVE_MAX}]] $index
                 }
-                for {set index [jint [expr {[my jget NEGATIVE_MAX] - 1}]]} {[expr {$index >= [my jget lastNegativeMin]}]} {jpostincr index -1} {
-                    [my jget INTEGER_ARRAY] set $index [expr {-$index}]
+                for {set index [jint [expr {$NEGATIVE_MAX - 1}]]} {[expr {$index >= $lastNegativeMin}]} {jpostincr index -1} {
+                    $INTEGER_ARRAY set $index [expr {-$index}]
                 }
-                my jset lastMin [my jget POSITIVE_MAX]
-                my jset lastNegativeMin [my jget NEGATIVE_MAX]
+                my jset lastMin $POSITIVE_MAX
+                my jset lastNegativeMin $NEGATIVE_MAX
             }
         }
     }
@@ -84,19 +87,21 @@ oo::define ::SmallLongFactory {
     
 
     method getInstanceNoThrow {index} {
-        if {[expr {[jlong [expr {$index + [my jget NEGATIVE_MAX]}]] > [jint [expr {[[my jget INTEGER_ARRAY] length] - 1}]]}]} {
-            return [[my jget INTEGER_ARRAY] get [jint [expr {[expr {-1}] + [my jget NEGATIVE_MAX]}]]]
+        my variable NEGATIVE_MAX INTEGER_ARRAY
+        if {[expr {[jlong [expr {$index + $NEGATIVE_MAX}]] > [jint [expr {[$INTEGER_ARRAY length] - 1}]]}]} {
+            return [$INTEGER_ARRAY get [jint [expr {[expr {-1}] + $NEGATIVE_MAX}]]]
         }
-        return [[my jget INTEGER_ARRAY] get [jint [expr {[jint $index] + [my jget NEGATIVE_MAX]}]]]
+        return [$INTEGER_ARRAY get [jint [expr {[jint $index] + $NEGATIVE_MAX}]]]
     }
     
 
     method getString {index} {
+        my variable STRING_ARRAY
         set i [jint [expr {$index + [my jget NEGATIVE_MAX]}]]
-        if {[expr {[[my jget STRING_ARRAY] get $i] eq {}}]} {
-            [my jget STRING_ARRAY] set $i [jstr [[my jget INTEGER_ARRAY] get $i]]
+        if {[expr {[$STRING_ARRAY get $i] eq {}}]} {
+            $STRING_ARRAY set $i [jstr [[my jget INTEGER_ARRAY] get $i]]
         }
-        return [[my jget STRING_ARRAY] get $i]
+        return [$STRING_ARRAY get $i]
     }
 }
 jregisterclass {org.allbinary.logic.math.SmallLongFactory} ::SmallLongFactory

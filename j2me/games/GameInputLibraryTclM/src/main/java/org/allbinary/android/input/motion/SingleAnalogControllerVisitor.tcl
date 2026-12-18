@@ -24,7 +24,8 @@ oo::class create ::SingleAnalogControllerVisitor {
 
 oo::define ::SingleAnalogControllerVisitor {
     method initDefaults_SingleAnalogControllerVisitor {} {
-        my jset playerInputId 0
+        my variable playerInputId
+        set playerInputId 0
     }
     method initFields_SingleAnalogControllerVisitor {} {
         
@@ -34,7 +35,6 @@ oo::define ::SingleAnalogControllerVisitor {
     constructor {playerInputId} {
         my initDefaults_SingleAnalogControllerVisitor
         next
-        my initFields_SingleAnalogControllerVisitor
         my jset playerInputId $playerInputId
     }
     

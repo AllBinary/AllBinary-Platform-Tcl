@@ -30,9 +30,7 @@ oo::define ::RightToLeftImageAnimationFactory {
     }
     
     constructor {image dx dy animationBehaviorFactory} {
-        my initDefaults_RightToLeftImageAnimationFactory
         next $image [::PrimitiveIntUtil::getArrayInstance] [$image getWidth] [$image getHeight] $dx $dy $animationBehaviorFactory
-        my initFields_RightToLeftImageAnimationFactory
     }
     
 

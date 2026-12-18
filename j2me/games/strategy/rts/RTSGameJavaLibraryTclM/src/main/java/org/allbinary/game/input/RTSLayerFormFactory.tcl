@@ -29,9 +29,7 @@ oo::define ::RTSLayerFormFactory {
     }
 
     constructor {} {
-        my initDefaults_RTSLayerFormFactory
         next
-        my initFields_RTSLayerFormFactory
     }
     
 

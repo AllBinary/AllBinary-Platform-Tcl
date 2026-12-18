@@ -23,17 +23,18 @@ oo::class create ::ImageCopyUtil {
 
 oo::define ::ImageCopyUtil {
     method initDefaults_ImageCopyUtil {} {
-        my jset logUtil {}
-        my jset commonStrings {}
-        my jset gameFeatureFactory {}
-        my jset features {}
-        my jset openGLFeatureFactory {}
-        my jset openGLUtil {}
-        my jset openGLESImageExclusionUtil {}
-        my jset NO_COPY {}
-        my jset UNABLE {}
-        my jset INFORMATION {}
-        my jset LEADERBOARD {}
+        my variable logUtil commonStrings gameFeatureFactory features openGLFeatureFactory openGLUtil openGLESImageExclusionUtil NO_COPY UNABLE INFORMATION LEADERBOARD
+        set logUtil {}
+        set commonStrings {}
+        set gameFeatureFactory {}
+        set features {}
+        set openGLFeatureFactory {}
+        set openGLUtil {}
+        set openGLESImageExclusionUtil {}
+        set NO_COPY {}
+        set UNABLE {}
+        set INFORMATION {}
+        set LEADERBOARD {}
     }
     method initFields_ImageCopyUtil {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -70,12 +71,13 @@ oo::define ::ImageCopyUtil {
     
 
     method createImage {originalImage} {
-        if {[expr {![[my jget features] isFeature [[my jget gameFeatureFactory] jget POST_IMAGE_LOADING_MODIFICATION]]}]} {
+        my variable features
+        if {[expr {![$features isFeature [[my jget gameFeatureFactory] jget POST_IMAGE_LOADING_MODIFICATION]]}]} {
             [my jget logUtil] putF [my jget NO_COPY] [self] [[my jget commonStrings] jget CONSTRUCTOR]
             return $originalImage
         }
         set originalImage2 $originalImage
-        if {[[my jget features] isFeature [[my jget openGLFeatureFactory] jget OPENGL]]} {
+        if {[$features isFeature [[my jget openGLFeatureFactory] jget OPENGL]]} {
             if {[expr {[$originalImage getType] >= [::OpenGLESImage::staticGet_TYPE]}]} {
                 set openGLESImage [::SwtOpenGLESImageBridge::getOpenGLESImage $originalImage]
                 set originalImage2 [::SwtOpenGLESImageBridge::getBitmapImage $openGLESImage]
@@ -95,12 +97,13 @@ oo::define ::ImageCopyUtil {
     
 
     method createImageWH {originalImage width height mutable} {
+        my variable logUtil commonStrings features
         set originalImage2 $originalImage
-        if {[expr {![[my jget features] isFeature [[my jget gameFeatureFactory] jget POST_IMAGE_LOADING_MODIFICATION]]}]} {
-            [my jget logUtil] putF [my jget NO_COPY] [self] [[my jget commonStrings] jget CONSTRUCTOR]
+        if {[expr {![$features isFeature [[my jget gameFeatureFactory] jget POST_IMAGE_LOADING_MODIFICATION]]}]} {
+            $logUtil putF [my jget NO_COPY] [self] [$commonStrings jget CONSTRUCTOR]
             return $originalImage
         }
-        if {[[my jget features] isFeature [[my jget openGLFeatureFactory] jget OPENGL]]} {
+        if {[$features isFeature [[my jget openGLFeatureFactory] jget OPENGL]]} {
             if {[::SwtOpenGLESImageBridge::isCustomScaling [my jget openGLESImageExclusionUtil] $originalImage]} {
                 return [my createImage2 $originalImage $width $height $mutable]
             }
@@ -127,7 +130,7 @@ oo::define ::ImageCopyUtil {
                     set imageData [$imageData2 scaledTo $width $height]
                     set image [::SwtImmutableImage new [$originalImage getName] [::SwtDeviceComponent::createImage $imageData]]
                 } else {
-                    [my jget logUtil] putF [my jget UNABLE] [self] [[my jget commonStrings] jget CONSTRUCTOR]
+                    $logUtil putF [my jget UNABLE] [self] [$commonStrings jget CONSTRUCTOR]
                     set image [::SwtImmutableImage new [$originalImmutableImage getName] [::PostLoadSwtImmutableImageProcessor new $originalImmutableImage]]
                 }
             } else {
@@ -140,13 +143,14 @@ oo::define ::ImageCopyUtil {
     
 
     method createImage2 {originalImage width height mutable} {
+        my variable features openGLUtil LEADERBOARD
         set originalImage2 $originalImage
-        if {[expr {![[my jget features] isFeature [[my jget gameFeatureFactory] jget POST_IMAGE_LOADING_MODIFICATION]]}]} {
+        if {[expr {![$features isFeature [[my jget gameFeatureFactory] jget POST_IMAGE_LOADING_MODIFICATION]]}]} {
             [my jget logUtil] putF [my jget NO_COPY] [self] [[my jget commonStrings] jget CONSTRUCTOR]
             return $originalImage
         }
         set image {}
-        if {[[my jget features] isFeature [[my jget openGLFeatureFactory] jget OPENGL]]} {
+        if {[$features isFeature [[my jget openGLFeatureFactory] jget OPENGL]]} {
             set displayInfoSingleton [::DisplayInfoSingleton::getInstance]
             if {[expr {[$originalImage getType] >= [::OpenGLESImage::staticGet_TYPE]}]} {
                 set openGLESImage [::SwtOpenGLESImageBridge::getOpenGLESImage $originalImage]
@@ -166,7 +170,7 @@ oo::define ::ImageCopyUtil {
                 set image [::SwtOpenGLESImageBridge::asImage $openGLESImage]
             } else {
                 set image $originalImage
-                set openGLESImage [::SwtOpenGLESImageBridge::getOpenGLESImage [::SwtOpenGLESImageBridge::addImage [my jget openGLUtil] $image]]
+                set openGLESImage [::SwtOpenGLESImageBridge::getOpenGLESImage [::SwtOpenGLESImageBridge::addImage $openGLUtil $image]]
                 set openGLESImageProperties [$openGLESImage jget openGLESImageProperties]
                 $openGLESImageProperties jset scaleX2 [expr {[expr {double($width)}] / [expr {double([$openGLESImage getWidth])}]}]
                 $openGLESImageProperties jset scaleX [$openGLESImageProperties jget scaleX2]
@@ -182,12 +186,12 @@ oo::define ::ImageCopyUtil {
                 } else {
                     $openGLESImageProperties jset scaleX [expr {[$openGLESImageProperties jget scaleX] * 0.75}]
                     $openGLESImageProperties jset scaleY [expr {[$openGLESImageProperties jget scaleY] * 0.75}]
-                    if {[[$image getName] startsWith [my jget LEADERBOARD]]} {
+                    if {[[$image getName] startsWith $LEADERBOARD]} {
                         $openGLESImage jset openGLESImageTranslate [::OpenGLESDeviceImageTranslate new]
                         set openGLESDeviceImageTranslate [$openGLESImage jget openGLESImageTranslate]
                         $openGLESDeviceImageTranslate jset translateX [expr {[expr {double([jdiv [expr {-[$displayInfoSingleton getLastWidth]}] 40])}] / [$openGLESImageProperties jget scaleX]}]
                     }
-                    if {[[$image getName] startsWith [my jget LEADERBOARD]]} {
+                    if {[[$image getName] startsWith $LEADERBOARD]} {
                     } else {
                         $openGLESImageProperties jset scaleX 1.0
                         $openGLESImageProperties jset scaleY 1.0
@@ -215,7 +219,7 @@ oo::define ::ImageCopyUtil {
                     set image [::SwtImmutableImage new [$originalImmutableImage getName] [::PostLoadSwtImmutableImageProcessor new $originalImmutableImage]]
                 }
             }
-            set image [::SwtOpenGLESImageBridge::addImage [my jget openGLUtil] $image]
+            set image [::SwtOpenGLESImageBridge::addImage $openGLUtil $image]
         }
         return $image
     }

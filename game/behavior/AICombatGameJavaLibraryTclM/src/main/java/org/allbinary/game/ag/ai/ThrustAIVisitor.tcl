@@ -24,8 +24,9 @@ oo::class create ::ThrustAIVisitor {
 
 oo::define ::ThrustAIVisitor {
     method initDefaults_ThrustAIVisitor {} {
-        my jset logUtil {}
-        my jset TRUE {}
+        my variable logUtil TRUE
+        set logUtil {}
+        set TRUE {}
     }
     method initFields_ThrustAIVisitor {} {
         my jset logUtil [::LogUtil::getInstance]

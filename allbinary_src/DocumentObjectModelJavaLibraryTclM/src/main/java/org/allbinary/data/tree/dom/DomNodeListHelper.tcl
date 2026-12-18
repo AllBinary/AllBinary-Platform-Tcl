@@ -11,38 +11,39 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tree.dom
 
-package org::allbinary::data::tree::dom::DomNodeListHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::DomNodeListHelper]} {
+    oo::define ::DomNodeListHelper superclass ::JObject
+} else {
+oo::class create ::DomNodeListHelper {
+    superclass ::JObject
+}
 }
 
+oo::define ::DomNodeListHelper {
+    method initDefaults_DomNodeListHelper {} {
+    }
+    method initFields_DomNodeListHelper {} {
+        return
+    }
 
-sub getVector {
-    my ($class, $nodeList) = @_;
-        my $vector = 'org::allbinary::util::BasicArrayListD'->new();
-        my $size = $nodeList->getLength();
-        for (my $index = 0; $index < $size; $index++) {
-            $vector->add('org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($nodeList->item($index)));
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.data.tree.dom.DomNodeListHelper} ::DomNodeListHelper
+
+namespace eval ::DomNodeListHelper {
+    proc getVector {nodeList} {
+        set vector [::BasicArrayListD new]
+        set size [$nodeList getLength]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            $vector add [::DomNodeHelper::getTextNodeValue [$nodeList item $index]]
         }
-        return $vector;
+        return $vector
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::StdUtil ();
-use org::w3c::dom::NodeList ();
-use org::allbinary::data::tree::dom::DomNodeHelper ();
-
-1;
 

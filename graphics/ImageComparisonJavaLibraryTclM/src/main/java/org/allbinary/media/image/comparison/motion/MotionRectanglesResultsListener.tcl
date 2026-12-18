@@ -11,23 +11,31 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image.comparison.motion
 
-# Java interface
-package org::allbinary::media::image::comparison::motion::MotionRectanglesResultsListener;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::util::event::BasicEventListenerInterface';
-
-
-
-sub onMotionRectanglesImageComparisonResultsEvent {
-    my ($self, $motionRectanglesImageComparisonResultsEvent) = @_;
-    die "abstract method onMotionRectanglesImageComparisonResultsEvent";
+if {[info object isa class ::MotionRectanglesResultsListener]} {
+    oo::define ::MotionRectanglesResultsListener superclass ::JObject
+} else {
+oo::class create ::MotionRectanglesResultsListener {
+    superclass ::JObject
+}
 }
 
-use org::allbinary::logic::util::event::BasicEventListenerInterface ();
+oo::define ::MotionRectanglesResultsListener {
+    method initDefaults_MotionRectanglesResultsListener {} {
+    }
+    method initFields_MotionRectanglesResultsListener {} {
+        return
+    }
+    
 
-1;
+    method onMotionRectanglesImageComparisonResultsEvent {motionRectanglesImageComparisonResultsEvent} {
+        ::error [jexception AbstractMethodError onMotionRectanglesImageComparisonResultsEvent]
+    }
+}
+jregisterclass {org.allbinary.media.image.comparison.motion.MotionRectanglesResultsListener} ::MotionRectanglesResultsListener {::BasicEventListenerInterface}
+
+namespace eval ::MotionRectanglesResultsListener {
+}
+
 

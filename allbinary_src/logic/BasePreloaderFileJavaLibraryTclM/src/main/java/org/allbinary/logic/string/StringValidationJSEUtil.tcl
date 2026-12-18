@@ -29,9 +29,7 @@ oo::define ::StringValidationJSEUtil {
     }
     
     constructor {} {
-        my initDefaults_StringValidationJSEUtil
         next
-        my initFields_StringValidationJSEUtil
     }
     
 }

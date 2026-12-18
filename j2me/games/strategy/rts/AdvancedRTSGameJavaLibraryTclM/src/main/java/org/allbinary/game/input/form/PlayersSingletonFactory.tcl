@@ -29,9 +29,7 @@ oo::define ::PlayersSingletonFactory {
     }
 
     constructor {} {
-        my initDefaults_PlayersSingletonFactory
         next
-        my initFields_PlayersSingletonFactory
     }
 }
 jregisterclass {org.allbinary.game.input.form.PlayersSingletonFactory} ::PlayersSingletonFactory

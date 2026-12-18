@@ -12,8 +12,9 @@ oo::class create ::ABCustomForm {
 
 oo::define ::ABCustomForm {
     method initDefaults_ABCustomForm {} {
-        my jset logUtil {}
-        my jset commonStrings {}
+        my variable logUtil commonStrings
+        set logUtil {}
+        set commonStrings {}
     }
     method initFields_ABCustomForm {} {
         my jset logUtil [::LogUtil::getInstance]

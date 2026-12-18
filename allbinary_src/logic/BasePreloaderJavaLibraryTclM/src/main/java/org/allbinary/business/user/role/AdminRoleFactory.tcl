@@ -23,17 +23,18 @@ oo::class create ::AdminRoleFactory {
 
 oo::define ::AdminRoleFactory {
     method initDefaults_AdminRoleFactory {} {
-        my jset adminRoles {}
-        my jset storeAdminRoles {}
-        my jset storeManagementRoles {}
-        my jset productManagementRoles {}
-        my jset reviewManagementRoles {}
-        my jset customerManagementRoles {}
-        my jset workflowManagementRoles {}
-        my jset orderManagementRoles {}
-        my jset adjusterManagementRoles {}
-        my jset shippingManagementRoles {}
-        my jset webManagementRoles {}
+        my variable adminRoles storeAdminRoles storeManagementRoles productManagementRoles reviewManagementRoles customerManagementRoles workflowManagementRoles orderManagementRoles adjusterManagementRoles shippingManagementRoles webManagementRoles
+        set adminRoles {}
+        set storeAdminRoles {}
+        set storeManagementRoles {}
+        set productManagementRoles {}
+        set reviewManagementRoles {}
+        set customerManagementRoles {}
+        set workflowManagementRoles {}
+        set orderManagementRoles {}
+        set adjusterManagementRoles {}
+        set shippingManagementRoles {}
+        set webManagementRoles {}
     }
     method initFields_AdminRoleFactory {} {
         my jset adminRoles [::BasicArrayListD new]

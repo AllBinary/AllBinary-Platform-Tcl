@@ -11,94 +11,80 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.animation.image
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BaseImageAnimationFactory}
 
-package org::allbinary::animation::image::AllBinaryJ2SEImageRotationAnimationFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::animation::image::BaseImageAnimationFactory';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{angleIncrementP} = undef;
-    $self->{resizeCanvasForRotation} = undef;
+if {[info object isa class ::AllBinaryJ2SEImageRotationAnimationFactory]} {
+    oo::define ::AllBinaryJ2SEImageRotationAnimationFactory superclass ::BaseImageAnimationFactory
+} else {
+oo::class create ::AllBinaryJ2SEImageRotationAnimationFactory {
+    superclass ::BaseImageAnimationFactory
+}
 }
 
+oo::define ::AllBinaryJ2SEImageRotationAnimationFactory {
+    method initDefaults_AllBinaryJ2SEImageRotationAnimationFactory {} {
+        my variable angleIncrementP resizeCanvasForRotation
+        set angleIncrementP 0
+        set resizeCanvasForRotation false
+    }
+    method initFields_AllBinaryJ2SEImageRotationAnimationFactory {} {
+        
+        
+        return
+    }
+    
+    
+    constructor {image width height angleIncrement animationBehaviorFactory resizeCanvasForRotation} {
+        my initDefaults_AllBinaryJ2SEImageRotationAnimationFactory
+        next $image [::PrimitiveIntUtil::getArrayInstance] $width $height 0 0 $animationBehaviorFactory
+        my jset angleIncrementP $angleIncrement
+        my jset resizeCanvasForRotation $resizeCanvasForRotation
+    }
+    
 
-# throws Exception
-sub createDXY {
-    my ($class, $image, $width, $height, $dx, $dy, $angleIncrement, $animationBehaviorFactory, $resizeCanvasForRotation) = @_;
-        my $imageRotationAnimationFactory = 'org::allbinary::animation::image::AllBinaryJ2SEImageRotationAnimationFactory'->new($image, $width, $height, $angleIncrement, $animationBehaviorFactory, $resizeCanvasForRotation);
-        $imageRotationAnimationFactory->{animationFactoryInitializationVisitor}->{dx} = $dx;
-        $imageRotationAnimationFactory->{animationFactoryInitializationVisitor}->{dy} = $dy;
-        $imageRotationAnimationFactory->{animationFactoryInitializationVisitor}->{originalDx} = $dx;
-        $imageRotationAnimationFactory->{animationFactoryInitializationVisitor}->{originalDy} = $dy;
-        return $imageRotationAnimationFactory;
-}
-
-
-sub new {
-    my ($class, $image, $width, $height, $angleIncrement, $animationBehaviorFactory, $resizeCanvasForRotation) = @_;
-    my $self = $class->SUPER::new($image, 'org::allbinary::logic::math::PrimitiveIntUtil'->getArrayInstance(), $width, $height, 0, 0, $animationBehaviorFactory);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{angleIncrementP} = $angleIncrement;
-        $self->{resizeCanvasForRotation} = $resizeCanvasForRotation;
-    return $self;
-}
-
-
-# throws Exception
-sub getCanvasImage {
-    my ($self) = @_;
-        my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
-        if ($self->{resizeCanvasForRotation} && !$features->isDefault('org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance()->{OPENGL})) {
-            return 'org::allbinary::media::image::ImageCopyUtil'->getInstance()->createImageScale($self->getImage(), 1.44, 0);
+    method getCanvasImage {} {
+        set features [::Features::getInstance]
+        if {[expr {[my jget resizeCanvasForRotation] && [expr {![$features isDefault [[::OpenGLFeatureFactory::getInstance] jget OPENGL]]}]}]} {
+            return [[::ImageCopyUtil::getInstance] createImageScale [my getImage] 1.44 false]
         } else {
-            return $self->getImage();
+            return [my getImage]
         }
-}
+    }
+    
 
-
-# throws Exception
-sub getInstance {
-    my ($self, $instanceId) = @_;
-        my $imageCopyUtil = 'org::allbinary::media::image::ImageCopyUtil'->getInstance();
-        my $canvasImage = $self->getCanvasImage();
-        my $scaledImage = $self->{animationFactoryImageScaleUtil}->createImage($canvasImage, $self->{animationFactoryInitializationVisitor}->{width}, $self->{animationFactoryInitializationVisitor}->{height}, $self->{scaleProperties}->{scaleWidth}, $self->{scaleProperties}->{scaleHeight});
-        my $openGLUtil = 'org::allbinary::graphics::opengles::OpenGLUtil'->getInstance();
-        $scaledImage = $openGLUtil->addImage($scaledImage);
-        my $copyOfScaledImage = $imageCopyUtil->createImageForRotation($scaledImage);
-        if ($self->{animationFactoryInitializationVisitor}->{dx} != 0 || $self->{animationFactoryInitializationVisitor}->{dy} != 0) {
-            $self->{animationFactoryImageScaleUtil}->processAdjust($self);
-            return 'org::allbinary::animation::image::AllBinaryAdjustedJ2SEImageRotationAnimation'->new($scaledImage, $copyOfScaledImage, 'org::allbinary::math::AngleInfo'->getInstance($self->{angleIncrementP}), 'org::allbinary::math::AngleFactory'->getInstance()->{TOTAL_ANGLE}, $self->{animationFactoryInitializationVisitor}->{dx}, $self->{animationFactoryInitializationVisitor}->{dy}, $self->{animationBehaviorFactory}->getOrCreateInstance());
+    method getInstance {instanceId} {
+        my variable angleIncrementP
+        set imageCopyUtil [::ImageCopyUtil::getInstance]
+        set canvasImage [my getCanvasImage]
+        set scaledImage [[my jget animationFactoryImageScaleUtil] createImage $canvasImage [[my jget animationFactoryInitializationVisitor] jget width] [[my jget animationFactoryInitializationVisitor] jget height] [[my jget scaleProperties] jget scaleWidth] [[my jget scaleProperties] jget scaleHeight]]
+        set openGLUtil [::OpenGLUtil::getInstance]
+        set scaledImage [$openGLUtil addImage $scaledImage]
+        set copyOfScaledImage [$imageCopyUtil createImageForRotation $scaledImage]
+        if {[expr {[expr {[[my jget animationFactoryInitializationVisitor] jget dx] != 0}] || [expr {[[my jget animationFactoryInitializationVisitor] jget dy] != 0}]}]} {
+            [my jget animationFactoryImageScaleUtil] processAdjust [self]
+            return [::AllBinaryAdjustedJ2SEImageRotationAnimation new $scaledImage $copyOfScaledImage [::AngleInfo::getInstance $angleIncrementP] [[::AngleFactory::getInstance] jget TOTAL_ANGLE] [[my jget animationFactoryInitializationVisitor] jget dx] [[my jget animationFactoryInitializationVisitor] jget dy] [[my jget animationBehaviorFactory] getOrCreateInstance]]
         } else {
-            return 'org::allbinary::animation::image::AllBinaryJ2SEImageRotationAnimation'->new($scaledImage, $copyOfScaledImage, 'org::allbinary::math::AngleInfo'->getInstance($self->{angleIncrementP}), 'org::allbinary::math::AngleFactory'->getInstance()->{TOTAL_ANGLE}, $self->{animationBehaviorFactory}->getOrCreateInstance());
+            return [::AllBinaryJ2SEImageRotationAnimation new $scaledImage $copyOfScaledImage [::AngleInfo::getInstance $angleIncrementP] [[::AngleFactory::getInstance] jget TOTAL_ANGLE] [[my jget animationBehaviorFactory] getOrCreateInstance]]
         }
+    }
+    
+
+    method getAngleIncrement {} {
+        return [my jget angleIncrementP]
+    }
+}
+jregisterclass {org.allbinary.animation.image.AllBinaryJ2SEImageRotationAnimationFactory} ::AllBinaryJ2SEImageRotationAnimationFactory
+
+namespace eval ::AllBinaryJ2SEImageRotationAnimationFactory {
+    proc createDXY {image width height dx dy angleIncrement animationBehaviorFactory resizeCanvasForRotation} {
+        set imageRotationAnimationFactory [::AllBinaryJ2SEImageRotationAnimationFactory new $image $width $height $angleIncrement $animationBehaviorFactory $resizeCanvasForRotation]
+        [$imageRotationAnimationFactory jget animationFactoryInitializationVisitor] jset dx $dx
+        [$imageRotationAnimationFactory jget animationFactoryInitializationVisitor] jset dy $dy
+        [$imageRotationAnimationFactory jget animationFactoryInitializationVisitor] jset originalDx $dx
+        [$imageRotationAnimationFactory jget animationFactoryInitializationVisitor] jset originalDy $dy
+        return $imageRotationAnimationFactory
+    }
 }
 
-
-sub getAngleIncrement {
-    my ($self) = @_;
-        return $self->{angleIncrementP};
-}
-
-use java::lang::Object ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::animation::Animation ();
-use org::allbinary::animation::AnimationBehaviorFactory ();
-use org::allbinary::game::configuration::feature::Features ();
-use org::allbinary::graphics::opengles::OpenGLFeatureFactory ();
-use org::allbinary::graphics::opengles::OpenGLUtil ();
-use org::allbinary::logic::math::PrimitiveIntUtil ();
-use org::allbinary::math::AngleFactory ();
-use org::allbinary::math::AngleInfo ();
-use org::allbinary::media::image::ImageCopyUtil ();
-use org::allbinary::animation::image::BaseImageAnimationFactory ();
-use org::allbinary::animation::image::AllBinaryJ2SEImageRotationAnimation ();
-use org::allbinary::animation::image::AllBinaryAdjustedJ2SEImageRotationAnimation ();
-
-1;
 

@@ -11,65 +11,63 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.admin.payment.gateway
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::HttpStoreComponentView}
 
-package views::admin::payment::gateway::PaymentGatewayComponent;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'views::business::context::modules::storefront::HttpStoreComponentView';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{paymentGatewayInterface} = undef;
+if {[info object isa class ::PaymentGatewayComponent]} {
+    oo::define ::PaymentGatewayComponent superclass ::HttpStoreComponentView
+} else {
+oo::class create ::PaymentGatewayComponent {
+    superclass ::HttpStoreComponentView
+}
 }
 
+oo::define ::PaymentGatewayComponent {
+    method initDefaults_PaymentGatewayComponent {} {
+        my variable logUtil paymentGatewayInterface
+        set logUtil {}
+        set paymentGatewayInterface {}
+    }
+    method initFields_PaymentGatewayComponent {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        return
+    }
+    
+    constructor {transformInfoInterface paymentGatewayInterface} {
+        my initDefaults_PaymentGatewayComponent
+        next $transformInfoInterface
+        my initFields_PaymentGatewayComponent
+        my jset paymentGatewayInterface $paymentGatewayInterface
+    }
+    
 
-sub new {
-    my ($class, $transformInfoInterface, $paymentGatewayInterface) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{paymentGatewayInterface} = $paymentGatewayInterface;
-    return $self;
-}
+    method addDomNodeInterfaces {} {
+        my variable paymentGatewayInterface
+        set paymentType [[::BasicPaymentTypeUtil::getInstance] get [$paymentGatewayInterface getName]]
+        set paymentGatewayDomNodeFactoryInterface [$paymentType getPaymentGatewayDomNodeFactoryInterface]
+        set domNodeInterface [$paymentGatewayDomNodeFactoryInterface getInstance $paymentGatewayInterface]
+        my addDomNodeInterface $domNodeInterface
+    }
+    
 
-
-# throws Exception
-sub addDomNodeInterfaces {
-    my ($self) = @_;
-        my $paymentType = 'org::allbinary::business::user::commerce::money::payment::types::BasicPaymentTypeUtil'->getInstance()->get($self->{paymentGatewayInterface}->getName());
-        my $paymentGatewayDomNodeFactoryInterface = $paymentType->getPaymentGatewayDomNodeFactoryInterface();
-        my $domNodeInterface = $paymentGatewayDomNodeFactoryInterface->getInstance($self->{paymentGatewayInterface});
-        $self->addDomNodeInterface($domNodeInterface);
-}
-
-
-sub view {
-    my ($self) = @_;
+    method view {} {
         try {
-            $self->addDomNodeInterfaces();
-            return $self->SUPER::view();
-        } catch ($e) {
-            my $error = "Failed to view payment gateway";
-            if ($views::admin::payment::gateway::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::admin::payment::gateway::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "view()", $e);
+            my addDomNodeInterfaces
+            return [my [jsupermethod [self class] view]]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to view payment gateway"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "view()" $e
             }
-            return $error;
+            return $error
         }
+    }
+}
+jregisterclass {views.admin.payment.gateway.PaymentGatewayComponent} ::PaymentGatewayComponent
+
+namespace eval ::PaymentGatewayComponent {
 }
 
-use java::lang::Object ();
-use org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayInterface ();
-use org::allbinary::business::user::commerce::money::payment::gateway::modules::gateway::PaymentGatewayDomNodeFactoryInterface ();
-use org::allbinary::business::user::commerce::money::payment::types::BasicPaymentType ();
-use org::allbinary::business::user::commerce::money::payment::types::BasicPaymentTypeUtil ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use views::business::context::modules::storefront::HttpStoreComponentView ();
-
-1;
 

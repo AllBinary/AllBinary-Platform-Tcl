@@ -11,53 +11,48 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.context.configuration
 
-package org::allbinary::business::context::configuration::ContextConfigurationDomDocumentMapping;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::data::tree::dom::document::mapping::DomDocumentMappingInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{contextConfigurationInterface} = undef;
+if {[info object isa class ::ContextConfigurationDomDocumentMapping]} {
+    oo::define ::ContextConfigurationDomDocumentMapping superclass ::JObject
+} else {
+oo::class create ::ContextConfigurationDomDocumentMapping {
+    superclass ::JObject
+}
 }
 
+oo::define ::ContextConfigurationDomDocumentMapping {
+    method initDefaults_ContextConfigurationDomDocumentMapping {} {
+        my variable contextConfigurationInterface
+        set contextConfigurationInterface {}
+    }
+    method initFields_ContextConfigurationDomDocumentMapping {} {
+        
+        return
+    }
+    
+    constructor {contextConfigurationInterface} {
+        my initDefaults_ContextConfigurationDomDocumentMapping
+        next
+        my jset contextConfigurationInterface $contextConfigurationInterface
+    }
+    
 
-sub new {
-    my ($class, $contextConfigurationInterface) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{contextConfigurationInterface} = $contextConfigurationInterface;
-    return $self;
+    method toXmlDoc {} {
+        set document [::DomDocumentHelper::create]
+        set node [[::ContextConfigurationView new [my jget contextConfigurationInterface]] toXmlNode $document]
+        $document appendChild $node
+        return $document
+    }
+    
+
+    method toDomDocumentString {} {
+        return [::XmlDocumentHelper::toString1 [my toXmlDoc]]
+    }
+}
+jregisterclass {org.allbinary.business.context.configuration.ContextConfigurationDomDocumentMapping} ::ContextConfigurationDomDocumentMapping {::DomDocumentMappingInterface}
+
+namespace eval ::ContextConfigurationDomDocumentMapping {
 }
 
-
-# throws Exception
-sub toXmlDoc {
-    my ($self) = @_;
-        my $document = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create();
-        my $node = 'org::allbinary::business::context::configuration::ContextConfigurationView'->new($self->{contextConfigurationInterface})->toXmlNode($document);
-        $document->appendChild($node);
-        return $document;
-}
-
-
-# throws Exception
-sub toDomDocumentString {
-    my ($self) = @_;
-        return 'org::allbinary::data::tree::dom::document::XmlDocumentHelper'->toString($self->toXmlDoc());
-}
-
-use java::lang::Object ();
-use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
-use org::allbinary::data::tree::dom::document::XmlDocumentHelper ();
-use org::allbinary::data::tree::dom::document::mapping::DomDocumentMappingInterface ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::business::context::configuration::ContextConfigurationView ();
-
-1;
 

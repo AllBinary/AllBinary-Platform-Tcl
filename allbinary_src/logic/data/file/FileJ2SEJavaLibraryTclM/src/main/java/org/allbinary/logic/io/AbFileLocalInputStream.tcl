@@ -30,9 +30,7 @@ oo::define ::AbFileLocalInputStream {
     }
     
     constructor {file} {
-        my initDefaults_AbFileLocalInputStream
         next [[::AbFileNativeUtil::get $file] getPath]
-        my initFields_AbFileLocalInputStream
     }
 }
 jregisterclass {org.allbinary.logic.io.AbFileLocalInputStream} ::AbFileLocalInputStream

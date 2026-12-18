@@ -24,8 +24,9 @@ oo::class create ::DemoGameStartupRunnable {
 
 oo::define ::DemoGameStartupRunnable {
     method initDefaults_DemoGameStartupRunnable {} {
-        my jset logUtil {}
-        my jset demoCanvas {}
+        my variable logUtil demoCanvas
+        set logUtil {}
+        set demoCanvas {}
     }
     method initFields_DemoGameStartupRunnable {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -42,11 +43,12 @@ oo::define ::DemoGameStartupRunnable {
     
 
     method run {} {
+        my variable demoCanvas
         try {
             my setRunning true
-            [my jget demoCanvas] stopGameDemo
-            [my jget demoCanvas] create
-            [my jget demoCanvas] start
+            $demoCanvas stopGameDemo
+            $demoCanvas create
+            $demoCanvas start
             my setRunning false
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]

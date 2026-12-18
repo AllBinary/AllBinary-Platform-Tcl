@@ -23,20 +23,21 @@ oo::class create ::ImageCaptionIndexedAnimationFactory {
 
 oo::define ::ImageCaptionIndexedAnimationFactory {
     method initDefaults_ImageCaptionIndexedAnimationFactory {} {
-        my jset animationFactoryImageScaleUtil {}
-        my jset animationFactorySpriteScaleUtil {}
-        my jset captionImage {}
-        my jset spriteMovieImage {}
-        my jset frameWidth 0
-        my jset frameHeight 0
-        my jset captionDx 0
-        my jset captionDy 0
-        my jset dx 0
-        my jset dy 0
-        my jset time 0
-        my jset soundInterface {}
-        my jset scaleProperties {}
-        my jset animationBehaviorFactory {}
+        my variable animationFactoryImageScaleUtil animationFactorySpriteScaleUtil captionImage spriteMovieImage frameWidth frameHeight captionDx captionDy dx dy time soundInterface scaleProperties animationBehaviorFactory
+        set animationFactoryImageScaleUtil {}
+        set animationFactorySpriteScaleUtil {}
+        set captionImage {}
+        set spriteMovieImage {}
+        set frameWidth 0
+        set frameHeight 0
+        set captionDx 0
+        set captionDy 0
+        set dx 0
+        set dy 0
+        set time 0
+        set soundInterface {}
+        set scaleProperties {}
+        set animationBehaviorFactory {}
     }
     method initFields_ImageCaptionIndexedAnimationFactory {} {
         my jset animationFactoryImageScaleUtil [::AnimationFactoryImageScaleUtil::getInstance]
@@ -78,15 +79,16 @@ oo::define ::ImageCaptionIndexedAnimationFactory {
     
 
     method getInstance {instanceId} {
-        set scaledImage [[my jget animationFactoryImageScaleUtil] createImage [my jget captionImage] [[my jget captionImage] getWidth] [[my jget captionImage] getHeight] [[my jget scaleProperties] jget scaleWidth] [[my jget scaleProperties] jget scaleHeight]]
-        set animationInterface [::ImageAnimation new $scaledImage [[my jget animationBehaviorFactory] getOrCreateInstance]]
-        set sprite [[my jget animationFactorySpriteScaleUtil] createImage [my jget spriteMovieImage] [my jget frameWidth] [my jget frameHeight] [[my jget scaleProperties] jget scaleWidth] [[my jget scaleProperties] jget scaleHeight]]
-        set movieIndexedAnimationInterface [::SpriteIndexedAnimation new $sprite [my jget spriteMovieImage] [[::BasicColorUtil::getInstance] jget ZERO_ARRAY] [[my jget animationBehaviorFactory] getOrCreateInstance]]
+        my variable captionImage spriteMovieImage scaleProperties animationBehaviorFactory
+        set scaledImage [[my jget animationFactoryImageScaleUtil] createImage $captionImage [$captionImage getWidth] [$captionImage getHeight] [$scaleProperties jget scaleWidth] [$scaleProperties jget scaleHeight]]
+        set animationInterface [::ImageAnimation new $scaledImage [$animationBehaviorFactory getOrCreateInstance]]
+        set sprite [[my jget animationFactorySpriteScaleUtil] createImage $spriteMovieImage [my jget frameWidth] [my jget frameHeight] [$scaleProperties jget scaleWidth] [$scaleProperties jget scaleHeight]]
+        set movieIndexedAnimationInterface [::SpriteIndexedAnimation new $sprite $spriteMovieImage [[::BasicColorUtil::getInstance] jget ZERO_ARRAY] [$animationBehaviorFactory getOrCreateInstance]]
         set player [[my jget soundInterface] getPlayerP]
         if {[expr {$player eq {}}]} {
             ::error [jexception Exception "Sound Was not Initialized"]
         }
-        return [::CaptionIndexedAnimation new $animationInterface $movieIndexedAnimationInterface $player [my jget captionDx] [my jget captionDy] [my jget dx] [my jget dy] [my jget time] [[my jget animationBehaviorFactory] getOrCreateInstance]]
+        return [::CaptionIndexedAnimation new $animationInterface $movieIndexedAnimationInterface $player [my jget captionDx] [my jget captionDy] [my jget dx] [my jget dy] [my jget time] [$animationBehaviorFactory getOrCreateInstance]]
     }
     
 

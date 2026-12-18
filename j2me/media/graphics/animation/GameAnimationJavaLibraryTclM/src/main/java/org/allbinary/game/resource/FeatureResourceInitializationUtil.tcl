@@ -23,7 +23,8 @@ oo::class create ::FeatureResourceInitializationUtil {
 
 oo::define ::FeatureResourceInitializationUtil {
     method initDefaults_FeatureResourceInitializationUtil {} {
-        my jset logUtil {}
+        my variable logUtil
+        set logUtil {}
     }
     method initFields_FeatureResourceInitializationUtil {} {
         my jset logUtil [::LogUtil::getInstance]

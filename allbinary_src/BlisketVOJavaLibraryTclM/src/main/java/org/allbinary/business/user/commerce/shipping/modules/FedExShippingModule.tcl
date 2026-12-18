@@ -11,51 +11,52 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.shipping.modules
 
-package org::allbinary::business::user::commerce::shipping::modules::FedExShippingModule;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::business::user::commerce::shipping::modules::ShippingInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{name} = "FedEx";
-    $self->{description} = "Fast Mail";
+if {[info object isa class ::FedExShippingModule]} {
+    oo::define ::FedExShippingModule superclass ::JObject
+} else {
+oo::class create ::FedExShippingModule {
+    superclass ::JObject
+}
 }
 
+oo::define ::FedExShippingModule {
+    method initDefaults_FedExShippingModule {} {
+        my variable name description
+        set name {}
+        set description {}
+    }
+    method initFields_FedExShippingModule {} {
+        my jset name "FedEx"
+        my jset description "Fast Mail"
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_FedExShippingModule
+        next
+        my initFields_FedExShippingModule
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+    method getCost {order} {
+        return [::Money new]
+    }
+    
+
+    method getDescription {} {
+        return [my jget description]
+    }
+    
+
+    method getName {} {
+        return [my jget name]
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.shipping.modules.FedExShippingModule} ::FedExShippingModule {::ShippingInterface}
+
+namespace eval ::FedExShippingModule {
 }
 
-
-sub getCost {
-    my ($self, $order) = @_;
-        return 'org::allbinary::business::user::commerce::money::Money'->new();
-}
-
-
-sub getDescription {
-    my ($self) = @_;
-        return $self->{description};
-}
-
-
-sub getName {
-    my ($self) = @_;
-        return $self->{name};
-}
-
-use java::lang::Object ();
-use org::allbinary::business::user::commerce::inventory::order::OrderInterface ();
-use org::allbinary::business::user::commerce::money::Money ();
-use org::allbinary::business::user::commerce::shipping::modules::ShippingInterface ();
-
-1;
 

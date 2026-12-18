@@ -11,23 +11,31 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image.comparison
 
-# Java interface
-package org::allbinary::media::image::comparison::ImageComparisonResultsListener;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::util::event::BasicEventListenerInterface';
-
-
-
-sub onImageComparisonResultsEvent {
-    my ($self, $imageComparisonResultsEvent) = @_;
-    die "abstract method onImageComparisonResultsEvent";
+if {[info object isa class ::ImageComparisonResultsListener]} {
+    oo::define ::ImageComparisonResultsListener superclass ::JObject
+} else {
+oo::class create ::ImageComparisonResultsListener {
+    superclass ::JObject
+}
 }
 
-use org::allbinary::logic::util::event::BasicEventListenerInterface ();
+oo::define ::ImageComparisonResultsListener {
+    method initDefaults_ImageComparisonResultsListener {} {
+    }
+    method initFields_ImageComparisonResultsListener {} {
+        return
+    }
+    
 
-1;
+    method onImageComparisonResultsEvent {imageComparisonResultsEvent} {
+        ::error [jexception AbstractMethodError onImageComparisonResultsEvent]
+    }
+}
+jregisterclass {org.allbinary.media.image.comparison.ImageComparisonResultsListener} ::ImageComparisonResultsListener {::BasicEventListenerInterface}
+
+namespace eval ::ImageComparisonResultsListener {
+}
+
 

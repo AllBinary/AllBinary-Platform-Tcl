@@ -29,9 +29,7 @@ oo::define ::CenterStaticViewPositionFactory {
     }
     
     constructor {} {
-        my initDefaults_CenterStaticViewPositionFactory
         next
-        my initFields_CenterStaticViewPositionFactory
     }
     
 

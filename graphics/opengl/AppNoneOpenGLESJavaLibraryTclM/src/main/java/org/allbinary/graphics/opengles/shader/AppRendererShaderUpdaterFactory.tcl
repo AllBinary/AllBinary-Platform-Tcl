@@ -11,50 +11,70 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.graphics.opengles.shader
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ShaderUpdater}
 
-package org::allbinary::graphics::opengles::shader::AppRendererShaderUpdaterFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::graphics::opengles::shader::ShaderUpdater';
-
-tie our $instanceC, 'java::lang::LazyStatic', sub { 'org::allbinary::graphics::opengles::shader::AppRendererShaderUpdaterFactory'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{NULL_SHADER_COMPOSITE_ARRAY} = [(undef) x (0)];
-    $self->{shaderCompositeArray} = $self->{NULL_SHADER_COMPOSITE_ARRAY};
-    $self->{shaderOpenGLProcessorArray} = [(undef) x (0)];
+if {[info object isa class ::AppRendererShaderUpdaterFactory]} {
+    oo::define ::AppRendererShaderUpdaterFactory superclass ::ShaderUpdater
+} else {
+oo::class create ::AppRendererShaderUpdaterFactory {
+    superclass ::ShaderUpdater
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
+oo::define ::AppRendererShaderUpdaterFactory {
+    method initDefaults_AppRendererShaderUpdaterFactory {} {
+        my variable NULL_SHADER_COMPOSITE_ARRAY shaderCompositeArray shaderOpenGLProcessorArray
+        set NULL_SHADER_COMPOSITE_ARRAY {}
+        set shaderCompositeArray {}
+        set shaderOpenGLProcessorArray {}
+    }
+    method initFields_AppRendererShaderUpdaterFactory {} {
+        my jset NULL_SHADER_COMPOSITE_ARRAY [jarray 0 {} {ClassOrInterfaceType}]
+        my jset shaderCompositeArray [my jget NULL_SHADER_COMPOSITE_ARRAY]
+        my jset shaderOpenGLProcessorArray [jarray 0 {} {ClassOrInterfaceType}]
+        return
+    }
+
+    constructor {} {
+        my initDefaults_AppRendererShaderUpdaterFactory
+        next
+        my initFields_AppRendererShaderUpdaterFactory
+    }
+    
+    
+
+    method getTestShaders {} {
+        return [my jget shaderOpenGLProcessorArray]
+    }
+    
+
+    method setShaderComposite {object3d} {
+    }
+}
+jregisterclass {org.allbinary.graphics.opengles.shader.AppRendererShaderUpdaterFactory} ::AppRendererShaderUpdaterFactory
+
+namespace eval ::AppRendererShaderUpdaterFactory {
+    variable instanceCValue {}
+    variable instanceCSet 0
+    proc staticGet_instanceC {} {
+        variable instanceCValue
+        variable instanceCSet
+        if {!$instanceCSet} {
+            set instanceCSet 1
+            set instanceCValue [::AppRendererShaderUpdaterFactory new]
+        }
+        return $instanceCValue
+    }
+    proc staticSet_instanceC {value} {
+        variable instanceCValue
+        variable instanceCSet
+        set instanceCSet 1
+        set instanceCValue $value
+    }
+    proc getInstance {} {
+        return [::AppRendererShaderUpdaterFactory::staticGet_instanceC]
+    }
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::graphics::opengles::shader::AppRendererShaderUpdaterFactory::instanceC;
-}
-
-
-sub getTestShaders {
-    my ($self) = @_;
-        return $self->{shaderOpenGLProcessorArray};
-}
-
-
-sub setShaderComposite {
-    my ($self, $object3d) = @_;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::graphics::opengles::shader::ShaderUpdater ();
-
-1;
 

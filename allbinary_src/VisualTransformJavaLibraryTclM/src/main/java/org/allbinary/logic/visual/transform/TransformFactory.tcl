@@ -11,136 +11,146 @@
 # Created By: Travis Berthelot
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform
 
-package org::allbinary::logic::visual::transform::TransformFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::visual::transform::TransformFactory'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+if {[info object isa class ::TransformFactory]} {
+    oo::define ::TransformFactory superclass ::JObject
+} else {
+oo::class create ::TransformFactory {
+    superclass ::JObject
+}
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::visual::transform::TransformFactory::instance;
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($self, $abeClientInformation, $viewName, $ownerTransformInfoInterface) = @_;
+oo::define ::TransformFactory {
+    method initDefaults_TransformFactory {} {
+        my variable logUtil commonStrings
+        set logUtil {}
+        set commonStrings {}
+    }
+    method initFields_TransformFactory {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_TransformFactory
+        next
+        my initFields_TransformFactory
+    }
+    
+    method getInstance {args} {
+        if {[llength $args] == 3 && [joverload $args {AbeClientInformationInterface String TransformInfoInterface}]} {
+            lassign $args abeClientInformation viewName ownerTransformInfoInterface
+        my variable logUtil commonStrings
         try {
-            if ($org::allbinary::logic::visual::transform::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERFACTORY})) {
-                $self->{logUtil}->putF("Creating Transform: " . $viewName, $self, $self->{commonStrings}->{GET_INSTANCE});
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERFACTORY]]} {
+                $logUtil putF [string cat "Creating Transform: " $viewName] [self] [$commonStrings jget GET_INSTANCE]
             }
-            my $ownerTransformInfoHttpInterface = $ownerTransformInfoInterface;
-            my $transformInfoEntity = 'org::allbinary::data::tables::transform::info::TransformInfoEntityBuilder'->getInstance();
-            my $transformInfoInterface = $transformInfoEntity->get($viewName, $ownerTransformInfoHttpInterface->getPropertiesHashMap(), $ownerTransformInfoHttpInterface->getPageContext());
-            if (!defined($transformInfoInterface)) {
-                die ("No Such View In DB: " . $viewName);
+            set ownerTransformInfoHttpInterface $ownerTransformInfoInterface
+            set transformInfoEntity [::TransformInfoEntityBuilder::getInstance]
+            set transformInfoInterface [$transformInfoEntity get $viewName [$ownerTransformInfoHttpInterface getPropertiesHashMap] [$ownerTransformInfoHttpInterface getPageContext]]
+            if {[expr {$transformInfoInterface eq {}}]} {
+                ::error [jexception Exception [string cat "No Such View In DB: " $viewName]]
             }
-            $transformInfoInterface->setChild();
-            my $anyType = 'org::allbinary::logic::visual::transform::info::TransformInfoObjectFactory'->getInstance()->getInstance($abeClientInformation, $transformInfoInterface);
-            if ($org::allbinary::logic::visual::transform::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERFACTORY})) {
-                $self->{logUtil}->putF("Created Transform: " . $viewName, $self, $self->{commonStrings}->{GET_INSTANCE});
+            $transformInfoInterface setChild
+            set anyType [[::TransformInfoObjectFactory::getInstance] getInstance $abeClientInformation $transformInfoInterface]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERFACTORY]]} {
+                $logUtil putF [string cat "Created Transform: " $viewName] [self] [$commonStrings jget GET_INSTANCE]
             }
-            return $anyType;
-        } catch ($e) {
-            if ($org::allbinary::logic::visual::transform::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERFACTORYERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{GET_INSTANCE}, $e);
+            return $anyType
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERFACTORYERROR]]} {
+                $logUtil put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget GET_INSTANCE] $e
             }
-            die $e;
+            ::error $e
         }
-}
-
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($self, $abeClientInformation, $propertiesHashMap, $pageContext) = @_;
+            return
+        }
+        if {[llength $args] == 3 && [joverload $args {AbeClientInformationInterface HashMap PageContext}]} {
+            lassign $args abeClientInformation propertiesHashMap pageContext
+        my variable logUtil commonStrings
         try {
-            my $transformInfoData = 'org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance();
-            if ($org::allbinary::logic::visual::transform::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERFACTORY})) {
-                $self->{logUtil}->putF("Creating Transform: " . $propertiesHashMap->get($transformInfoData->{NAME}), $self, $self->{commonStrings}->{GET_INSTANCE});
+            set transformInfoData [::TransformInfoData::getInstance]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERFACTORY]]} {
+                $logUtil putF [string cat "Creating Transform: " [jstr [$propertiesHashMap get [$transformInfoData jget NAME]]]] [self] [$commonStrings jget GET_INSTANCE]
             }
-            my $transformInfoEntity = 'org::allbinary::data::tables::transform::info::TransformInfoEntityBuilder'->getInstance();
-            my $transformInfoInterface = $transformInfoEntity->get($propertiesHashMap->get($transformInfoData->{NAME}), $propertiesHashMap, $pageContext);
-            if (defined($transformInfoInterface)) {
-                $transformInfoInterface->override($propertiesHashMap);
+            set transformInfoEntity [::TransformInfoEntityBuilder::getInstance]
+            set transformInfoInterface [$transformInfoEntity get [$propertiesHashMap get [$transformInfoData jget NAME]] $propertiesHashMap $pageContext]
+            if {[expr {$transformInfoInterface ne {}}]} {
+                $transformInfoInterface override $propertiesHashMap
             } else {
-                $transformInfoInterface = 'org::allbinary::logic::visual::transform::info::TransformInfoHttpFactory'->getInstance($propertiesHashMap, $pageContext);
+                set transformInfoInterface [::TransformInfoHttpFactory::getInstance $propertiesHashMap $pageContext]
             }
-            my $anyType = 'org::allbinary::logic::visual::transform::info::TransformInfoObjectFactory'->getInstance()->getInstance($abeClientInformation, $transformInfoInterface);
-            if ($org::allbinary::logic::visual::transform::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERFACTORY})) {
-                $self->{logUtil}->putF("Created Transform: " . $propertiesHashMap->get($transformInfoData->{NAME}), $self, $self->{commonStrings}->{GET_INSTANCE});
+            set anyType [[::TransformInfoObjectFactory::getInstance] getInstance $abeClientInformation $transformInfoInterface]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERFACTORY]]} {
+                $logUtil putF [string cat "Created Transform: " [jstr [$propertiesHashMap get [$transformInfoData jget NAME]]]] [self] [$commonStrings jget GET_INSTANCE]
             }
-            return $anyType;
-        } catch ($e) {
-            if ($org::allbinary::logic::visual::transform::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERFACTORYERROR})) {
-                my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-                $stringBuffer->append("Failed To Get Instance: ");
-                $stringBuffer->append($propertiesHashMap->get('org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance()->{NAME}));
-                $stringBuffer->append("->TransformFactory");
-                $self->{logUtil}->put($stringBuffer->toString(), $self, $self->{commonStrings}->{GET_INSTANCE}, $e);
+            return $anyType
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERFACTORYERROR]]} {
+                set stringBuffer [::StringMaker new]
+                $stringBuffer append "Failed To Get Instance: "
+                $stringBuffer append [$propertiesHashMap get [[::TransformInfoData::getInstance] jget NAME]]
+                $stringBuffer append "->TransformFactory"
+                $logUtil put [jstr $stringBuffer] [self] [$commonStrings jget GET_INSTANCE] $e
             }
-            die $e;
+            ::error $e
         }
-}
-
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($self, $abeClientInformation, $transformInfoInterface) = @_;
+            return
+        }
+        if {[llength $args] == 2} {
+            lassign $args abeClientInformation transformInfoInterface
+        my variable logUtil
         try {
-            if ($org::allbinary::logic::visual::transform::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERFACTORY})) {
-                $self->{logUtil}->putF("Creating Transform: " . $transformInfoInterface->getName(), $self, "getInstance(TransformInfoInterface)");
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERFACTORY]]} {
+                $logUtil putF [string cat "Creating Transform: " [$transformInfoInterface getName]] [self] "getInstance(TransformInfoInterface)"
             }
-            my $anyType = 'org::allbinary::logic::visual::transform::info::TransformInfoObjectFactory'->getInstance()->getInstance($abeClientInformation, $transformInfoInterface);
-            if ($org::allbinary::logic::visual::transform::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERFACTORY})) {
-                $self->{logUtil}->putF("Created Transform: " . $transformInfoInterface->getName(), $self, "getInstance(TransformInfoInterface)");
+            set anyType [[::TransformInfoObjectFactory::getInstance] getInstance $abeClientInformation $transformInfoInterface]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERFACTORY]]} {
+                $logUtil putF [string cat "Created Transform: " [$transformInfoInterface getName]] [self] "getInstance(TransformInfoInterface)"
             }
-            return $anyType;
-        } catch ($e) {
-            if ($org::allbinary::logic::visual::transform::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERFACTORYERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "getInstance(TransformInfoInterface)", $e);
+            return $anyType
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERFACTORYERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "getInstance(TransformInfoInterface)" $e
             }
-            die $e;
+            ::error $e
         }
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
+}
+jregisterclass {org.allbinary.logic.visual.transform.TransformFactory} ::TransformFactory
+
+namespace eval ::TransformFactory {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::TransformFactory new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::TransformFactory::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use java::util::HashMap ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::data::tables::transform::info::TransformInfoEntity ();
-use org::allbinary::data::tables::transform::info::TransformInfoEntityBuilder ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfoData ();
-use org::allbinary::logic::visual::transform::info::TransformInfoHttpFactory ();
-use org::allbinary::logic::visual::transform::info::TransformInfoHttpInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfoObjectFactory ();
-use org::allbinary::string::CommonStrings ();
-
-1;
 

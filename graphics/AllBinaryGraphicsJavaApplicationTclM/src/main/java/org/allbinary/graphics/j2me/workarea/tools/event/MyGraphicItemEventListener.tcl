@@ -11,46 +11,51 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.graphics.j2me.workarea.tools.event
 
-# Java interface
-package org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventListener;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub delete {
-    my ($self, $evt) = @_;
-    die "abstract method delete";
+if {[info object isa class ::MyGraphicItemEventListener]} {
+    oo::define ::MyGraphicItemEventListener superclass ::JObject
+} else {
+oo::class create ::MyGraphicItemEventListener {
+    superclass ::JObject
+}
 }
 
+oo::define ::MyGraphicItemEventListener {
+    method initDefaults_MyGraphicItemEventListener {} {
+    }
+    method initFields_MyGraphicItemEventListener {} {
+        return
+    }
+    
 
-# throws Exception
-sub duplicate {
-    my ($self, $evt) = @_;
-    die "abstract method duplicate";
+    method delete {evt} {
+        ::error [jexception AbstractMethodError delete]
+    }
+    
+
+    method duplicate {evt} {
+        ::error [jexception AbstractMethodError duplicate]
+    }
+    
+
+    method rotate {evt} {
+        ::error [jexception AbstractMethodError rotate]
+    }
+    
+
+    method highlight {evt} {
+        ::error [jexception AbstractMethodError highlight]
+    }
+    
+
+    method deselect {evt} {
+        ::error [jexception AbstractMethodError deselect]
+    }
+}
+jregisterclass {org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEventListener} ::MyGraphicItemEventListener
+
+namespace eval ::MyGraphicItemEventListener {
 }
 
-
-sub rotate {
-    my ($self, $evt) = @_;
-    die "abstract method rotate";
-}
-
-
-sub highlight {
-    my ($self, $evt) = @_;
-    die "abstract method highlight";
-}
-
-
-sub deselect {
-    my ($self, $evt) = @_;
-    die "abstract method deselect";
-}
-
-
-1;
 

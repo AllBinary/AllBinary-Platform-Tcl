@@ -24,17 +24,18 @@ oo::class create ::TouchButton {
 
 oo::define ::TouchButton {
     method initDefaults_TouchButton {} {
-        my jset logUtil {}
-        my jset commonStrings {}
-        my jset touchButtonInput {}
-        my jset animationInterface {}
-        my jset rawRectangle {}
-        my jset xBorder 0
-        my jset yBorder 0
-        my jset rectangle {}
-        my jset cellPosition {}
-        my jset animationX 0
-        my jset animationY 0
+        my variable logUtil commonStrings touchButtonInput animationInterface rawRectangle xBorder yBorder rectangle cellPosition animationX animationY
+        set logUtil {}
+        set commonStrings {}
+        set touchButtonInput {}
+        set animationInterface {}
+        set rawRectangle {}
+        set xBorder 0
+        set yBorder 0
+        set rectangle {}
+        set cellPosition {}
+        set animationX 0
+        set animationY 0
     }
     method initFields_TouchButton {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -72,12 +73,13 @@ oo::define ::TouchButton {
     
 
     method updateRectangle {} {
+        my variable rawRectangle rectangle cellPosition
         try {
-            set x [jint [expr {[[my jget rawRectangle] getWidth] * [[my jget cellPosition] getColumn]}]]
-            set y [jint [expr {[[my jget rawRectangle] getHeight] * [[my jget cellPosition] getRow]}]]
+            set x [jint [expr {[$rawRectangle getWidth] * [$cellPosition getColumn]}]]
+            set y [jint [expr {[$rawRectangle getHeight] * [$cellPosition getRow]}]]
             set pointFactory [::PointFactory::getInstance]
-            my jset rectangle [::Rectangle new [$pointFactory createXY [jint [expr {$x + [my jget xBorder]}]] [jint [expr {$y + [my jget yBorder]}]]] [[my jget rawRectangle] getWidth] [[my jget rawRectangle] getHeight]]
-            set point [[my jget rectangle] getPoint]
+            my jset rectangle [::Rectangle new [$pointFactory createXY [jint [expr {$x + [my jget xBorder]}]] [jint [expr {$y + [my jget yBorder]}]]] [$rawRectangle getWidth] [$rawRectangle getHeight]]
+            set point [$rectangle getPoint]
             my jset animationX [$point getX]
             my jset animationY [$point getY]
         } on error {e jcatchOptions} {

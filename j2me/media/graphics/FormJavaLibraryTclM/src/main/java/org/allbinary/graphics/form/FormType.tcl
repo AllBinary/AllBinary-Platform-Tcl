@@ -23,7 +23,8 @@ oo::class create ::FormType {
 
 oo::define ::FormType {
     method initDefaults_FormType {} {
-        my jset name {}
+        my variable name
+        set name {}
     }
     method initFields_FormType {} {
         
@@ -33,7 +34,6 @@ oo::define ::FormType {
     constructor {name} {
         my initDefaults_FormType
         next
-        my initFields_FormType
         my jset name $name
     }
     

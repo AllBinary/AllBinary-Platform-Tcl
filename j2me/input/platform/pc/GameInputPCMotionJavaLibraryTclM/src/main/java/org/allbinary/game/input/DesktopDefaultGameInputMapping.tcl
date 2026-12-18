@@ -30,9 +30,7 @@ oo::define ::DesktopDefaultGameInputMapping {
     }
     
     constructor {} {
-        my initDefaults_DesktopDefaultGameInputMapping
         next [[::GamePersistanceStrings::getInstance] jget DEFAULT_INPUT_MAPPING_RECORD_ID]
-        my initFields_DesktopDefaultGameInputMapping
         set pcKeyFactory [::PCKeyFactory::getInstance]
         set inputToGameKeyMapping [my getInputMapping]
         set gameKeyFactory [::GameKeyFactory::getInstance]

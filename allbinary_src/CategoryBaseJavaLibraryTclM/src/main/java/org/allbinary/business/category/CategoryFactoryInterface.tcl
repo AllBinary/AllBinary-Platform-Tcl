@@ -11,57 +11,66 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.category
 
-# Java interface
-package org::allbinary::business::category::CategoryFactoryInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getRootInstance {
-    my ($self) = @_;
-    die "abstract method getRootInstance";
+if {[info object isa class ::CategoryFactoryInterface]} {
+    oo::define ::CategoryFactoryInterface superclass ::JObject
+} else {
+oo::class create ::CategoryFactoryInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::CategoryFactoryInterface {
+    method initDefaults_CategoryFactoryInterface {} {
+    }
+    method initFields_CategoryFactoryInterface {} {
+        return
+    }
+    
+    method getRootInstance {args} {
+        if {[llength $args] == 0} {
+        ::error [jexception AbstractMethodError getRootInstance]
+            return
+        }
+        if {[llength $args] == 1} {
+            lassign $args categoryPath
+        ::error [jexception AbstractMethodError getRootInstance]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
 
-# Java overloaded method: Perl keeps the last definition
-sub getRootInstance {
-    my ($self, $categoryPath) = @_;
-    die "abstract method getRootInstance";
+    method getRootInstanceFromNode {node} {
+        ::error [jexception AbstractMethodError getRootInstanceFromNode]
+    }
+    
+    method getInstance {args} {
+        if {[llength $args] == 3 && [joverload $args {CategoryInterface CategoryInterface String}]} {
+            lassign $args rootCategoryInterface parentCategoryInterface name
+        ::error [jexception AbstractMethodError getInstance]
+            return
+        }
+        if {[llength $args] == 3 && [joverload $args {CategoryInterface CategoryInterface Node}]} {
+            lassign $args rootCategoryInterface parentCategoryInterface node
+        ::error [jexception AbstractMethodError getInstance]
+            return
+        }
+        if {[llength $args] == 3 && [joverload $args {CategoryInterface CategoryInterface HashMap}]} {
+            lassign $args rootCategoryInterface parentCategoryInterface categoryPropertiesHashMap
+        ::error [jexception AbstractMethodError getInstance]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
+}
+jregisterclass {org.allbinary.business.category.CategoryFactoryInterface} ::CategoryFactoryInterface
+
+namespace eval ::CategoryFactoryInterface {
 }
 
-
-sub getRootInstanceFromNode {
-    my ($self, $node) = @_;
-    die "abstract method getRootInstanceFromNode";
-}
-
-
-sub getInstance {
-    my ($self, $rootCategoryInterface, $parentCategoryInterface, $name) = @_;
-    die "abstract method getInstance";
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($self, $rootCategoryInterface, $parentCategoryInterface, $node) = @_;
-    die "abstract method getInstance";
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($self, $rootCategoryInterface, $parentCategoryInterface, $categoryPropertiesHashMap) = @_;
-    die "abstract method getInstance";
-}
-
-use java::util::HashMap ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::w3c::dom::Node ();
-
-1;
 

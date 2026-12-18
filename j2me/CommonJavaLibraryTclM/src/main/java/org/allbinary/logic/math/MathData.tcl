@@ -23,12 +23,13 @@ oo::class create ::MathData {
 
 oo::define ::MathData {
     method initDefaults_MathData {} {
-        my jset EQUALS {}
-        my jset PLUS {}
-        my jset GREATER_THAN {}
-        my jset MINUS {}
-        my jset DIVIDE {}
-        my jset MULTIPLY {}
+        my variable EQUALS PLUS GREATER_THAN MINUS DIVIDE MULTIPLY
+        set EQUALS {}
+        set PLUS {}
+        set GREATER_THAN {}
+        set MINUS {}
+        set DIVIDE {}
+        set MULTIPLY {}
     }
     method initFields_MathData {} {
         

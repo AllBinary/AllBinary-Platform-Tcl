@@ -23,9 +23,10 @@ oo::class create ::BasicGameResources {
 
 oo::define ::BasicGameResources {
     method initDefaults_BasicGameResources {} {
-        my jset logUtil {}
-        my jset RESOURCE {}
-        my jset RESOURCE_DESTROY {}
+        my variable logUtil RESOURCE RESOURCE_DESTROY
+        set logUtil {}
+        set RESOURCE {}
+        set RESOURCE_DESTROY {}
     }
     method initFields_BasicGameResources {} {
         my jset logUtil [::LogUtil::getInstance]

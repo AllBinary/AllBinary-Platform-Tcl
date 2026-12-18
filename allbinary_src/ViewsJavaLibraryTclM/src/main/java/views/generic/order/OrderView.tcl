@@ -11,98 +11,94 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.generic.order
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::HttpStoreComponentView}
 
-package views::generic::order::OrderView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'views::business::context::modules::storefront::HttpStoreComponentView','org::allbinary::data::tree::dom::DomNodeInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{request} = undef;
-    $self->{order} = undef;
-    $self->{orderHistory} = undef;
-    $self->{basketReview} = undef;
+if {[info object isa class ::OrderView]} {
+    oo::define ::OrderView superclass ::HttpStoreComponentView
+} else {
+oo::class create ::OrderView {
+    superclass ::HttpStoreComponentView
+}
 }
 
+oo::define ::OrderView {
+    method initDefaults_OrderView {} {
+        my variable logUtil request order orderHistory basketReview
+        set logUtil {}
+        set request {}
+        set order {}
+        set orderHistory {}
+        set basketReview {}
+    }
+    method initFields_OrderView {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {transformInfoInterface} {
+        my initDefaults_OrderView
+        next $transformInfoInterface
+        my initFields_OrderView
+        my jset request [[my getPageContext] getRequest]
+        my getFormData
+    }
+    
 
-sub new {
-    my ($class, $transformInfoInterface) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{request} = $self->getPageContext()->getRequest();
-        $self->getFormData();
-    return $self;
-}
-
-
-# throws Exception
-sub getFormData {
-    my ($self) = @_;
-        my $id = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::order::OrderData::ID);
-        if (!defined($id)) {
-            $id = $self->getWeblisketSession()->getOrder()->getId();
+    method getFormData {} {
+        my variable order
+        set id [[my jget request] getParameter [::OrderData::staticGet_ID]]
+        if {[expr {$id eq {}}]} {
+            set id [[[my getWeblisketSession] getOrder] getId]
         }
-        $self->{order} = 'org::allbinary::business::user::commerce::inventory::order::Order'->new('org::allbinary::business::user::commerce::inventory::basket::Basket'->new());
-        $self->{order}->setId($id);
-}
+        my jset order [::Order new [::Basket new]]
+        $order setId $id
+    }
+    
 
-
-sub toXmlNode {
-    my ($self, $document) = @_;
+    method toXmlNode {document} {
+        my variable orderHistory
         try {
-            my $orderHistoryNode = $self->{orderHistory}->toXmlNode($document);
-            my $node = $document->createElement($self->{orderHistory}->getPaymentMethod());
-            $orderHistoryNode->appendChild($self->{basketReview}->toXmlNode($document));
-            $node->appendChild($orderHistoryNode);
-            return $node;
-        } catch ($e) {
-            if ($views::generic::order::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::generic::order::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{XSLLOGGINGERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, "toXmlNode", $e);
+            set orderHistoryNode [$orderHistory toXmlNode $document]
+            set node [$document createElement [$orderHistory getPaymentMethod]]
+            $orderHistoryNode appendChild [[my jget basketReview] toXmlNode $document]
+            $node appendChild $orderHistoryNode
+            return $node
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget XSLLOGGINGERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget FAILURE] [self] "toXmlNode" $e
             }
-            return undef;
+            return {}
         }
-}
+    }
+    
 
+    method addDomNodeInterfaces {} {
+        my addDomNodeInterface [self]
+    }
+    
 
-sub addDomNodeInterfaces {
-    my ($self) = @_;
-        $self->addDomNodeInterface($self);
-}
-
-
-# throws Exception
-sub view {
-    my ($self) = @_;
+    method view {} {
         try {
-            $self->addDomNodeInterfaces();
-            return $self->SUPER::view();
-        } catch ($e) {
-            if ($views::generic::order::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::generic::order::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "view()", $e);
+            my addDomNodeInterfaces
+            return [my [jsupermethod [self class] view]]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "view()" $e
             }
-            die $e;
+            ::error $e
         }
+    }
+}
+jregisterclass {views.generic.order.OrderView} ::OrderView {::DomNodeInterface}
+
+namespace eval ::OrderView {
 }
 
-use java::lang::Object ();
-# use javax::servlet::http::HttpServletRequest ();
-use org::allbinary::business::user::commerce::inventory::basket::Basket ();
-use org::allbinary::business::user::commerce::inventory::basket::BasketReview ();
-use org::allbinary::business::user::commerce::inventory::order::Order ();
-use org::allbinary::business::user::commerce::inventory::order::OrderData ();
-use org::allbinary::business::user::commerce::inventory::order::OrderHistory ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use views::business::context::modules::storefront::HttpStoreComponentView ();
-
-1;
 

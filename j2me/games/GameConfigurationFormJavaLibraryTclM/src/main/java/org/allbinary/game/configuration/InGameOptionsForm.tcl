@@ -30,9 +30,7 @@ oo::define ::InGameOptionsForm {
     }
     
     constructor {commandListener title backgrounBasicColor foregroundBasicColor} {
-        my initDefaults_InGameOptionsForm
         next $commandListener $title $backgrounBasicColor $foregroundBasicColor
-        my initFields_InGameOptionsForm
         [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget CONSTRUCTOR]
         set gameFeatureFormUtil [::GameFeatureFormUtil::getInstance]
         $gameFeatureFormUtil addChoiceGroup [self] [[::InGameFeatureChoiceGroups::getExclusiveInstance] get] [::Choice::staticGet_EXCLUSIVE]

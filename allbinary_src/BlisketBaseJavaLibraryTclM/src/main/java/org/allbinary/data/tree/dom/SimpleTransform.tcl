@@ -11,51 +11,46 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tree.dom
 
-package org::allbinary::data::tree::dom::SimpleTransform;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{xsltFilePath} = undef;
-    $self->{dataFilePath} = undef;
+if {[info object isa class ::SimpleTransform]} {
+    oo::define ::SimpleTransform superclass ::JObject
+} else {
+oo::class create ::SimpleTransform {
+    superclass ::JObject
+}
 }
 
+oo::define ::SimpleTransform {
+    method initDefaults_SimpleTransform {} {
+        my variable xsltFilePath dataFilePath
+        set xsltFilePath {}
+        set dataFilePath {}
+    }
+    method initFields_SimpleTransform {} {
+        
+        
+        return
+    }
+    
+    constructor {xsltFilePath dataFilePath} {
+        my initDefaults_SimpleTransform
+        next
+        my jset xsltFilePath $xsltFilePath
+        my jset dataFilePath $dataFilePath
+    }
+    
 
-sub new {
-    my ($class, $xsltFilePath, $dataFilePath) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{xsltFilePath} = $xsltFilePath;
-        $self->{dataFilePath} = $dataFilePath;
-    return $self;
+    method transform {} {
+        set inputStream [::AbFileLocalInputStream new [::AbFile::createAbFileFromAbPath [my jget xsltFilePath]]]
+        set document [::DomDocumentHelper::create [::AbFileLocalInputStream new [::AbFile::createAbFileFromAbPath [my jget dataFilePath]]]]
+        set result [[::XslHelper::getInstance] translate [::StreamSource new $inputStream] [::StreamSource new [::StringBufferInputStream new [::XmlDocumentHelper::toString1 $document]]]]
+        return $result
+    }
+}
+jregisterclass {org.allbinary.data.tree.dom.SimpleTransform} ::SimpleTransform
+
+namespace eval ::SimpleTransform {
 }
 
-
-# throws Exception
-sub transform {
-    my ($self) = @_;
-        my $inputStream = 'org::allbinary::logic::io::AbFileLocalInputStream'->new('org::allbinary::logic::io::file::AbFile'->createAbFileFromAbPath($self->{xsltFilePath}));
-        my $document = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create('org::allbinary::logic::io::AbFileLocalInputStream'->new('org::allbinary::logic::io::file::AbFile'->createAbFileFromAbPath($self->{dataFilePath})));
-        my $result = 'org::allbinary::data::tree::dom::XslHelper'->getInstance()->translate('javax::xml::transform::stream::StreamSource'->new($inputStream), 'javax::xml::transform::stream::StreamSource'->new('java::io::StringBufferInputStream'->new('org::allbinary::data::tree::dom::document::XmlDocumentHelper'->toString($document))));
-        return $result;
-}
-
-use java::lang::Object ();
-# use java::io::StringBufferInputStream ();
-# use javax::xml::transform::stream::StreamSource ();
-use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
-use org::allbinary::data::tree::dom::document::XmlDocumentHelper ();
-use org::allbinary::logic::io::AbFileLocalInputStream ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::w3c::dom::Document ();
-use org::allbinary::data::tree::dom::XslHelper ();
-
-1;
 

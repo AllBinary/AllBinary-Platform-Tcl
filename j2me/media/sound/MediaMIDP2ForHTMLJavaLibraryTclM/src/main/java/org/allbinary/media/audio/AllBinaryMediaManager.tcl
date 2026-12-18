@@ -30,9 +30,7 @@ oo::define ::AllBinaryMediaManager {
     }
     
     constructor {} {
-        my initDefaults_AllBinaryMediaManager
         next
-        my initFields_AllBinaryMediaManager
     }
     
     

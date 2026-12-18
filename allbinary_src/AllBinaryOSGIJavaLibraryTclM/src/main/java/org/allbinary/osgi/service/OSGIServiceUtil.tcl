@@ -11,66 +11,76 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.osgi.service
 
-package org::allbinary::osgi::service::OSGIServiceUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::osgi::service::OSGIServiceUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::OSGIServiceUtil]} {
+    oo::define ::OSGIServiceUtil superclass ::JObject
+} else {
+oo::class create ::OSGIServiceUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::OSGIServiceUtil {
+    method initDefaults_OSGIServiceUtil {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_OSGIServiceUtil {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_OSGIServiceUtil
+        next
+        my initFields_OSGIServiceUtil
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::osgi::service::OSGIServiceUtil::instance;
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-# throws Exception
-sub getServicesObjectVector {
-    my ($self, $bundleContext, $serviceReferences) = @_;
-        my $vector = 'org::allbinary::util::BasicArrayListD'->new();
-        if (defined($serviceReferences)) {
-            my $size = scalar(@{$serviceReferences});
-            $self->{logUtil}->putF("Service References: " . $size, $self, "getServicesObjectVector");
-            for (my $index = 0; $index < $size; $index++) {
-                my $serviceReference = $serviceReferences->[$index];
-                if (defined($serviceReference)) {
-                    my $osgiServiceInterface = $bundleContext->getService($serviceReference);
-                    if (!defined($osgiServiceInterface)) {
-                        die ("No Service For Reference");
+    method getServicesObjectVector {bundleContext serviceReferences} {
+        set vector [::BasicArrayListD new]
+        if {[expr {$serviceReferences ne {}}]} {
+            set size [$serviceReferences length]
+            [my jget logUtil] putF [string cat "Service References: " [jstr $size]] [self] "getServicesObjectVector"
+            for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                set serviceReference [$serviceReferences get $index]
+                if {[expr {$serviceReference ne {}}]} {
+                    set osgiServiceInterface [$bundleContext getService $serviceReference]
+                    if {[expr {$osgiServiceInterface eq {}}]} {
+                        ::error [jexception Exception "No Service For Reference"]
                     }
-                    $vector->add($osgiServiceInterface);
+                    $vector add $osgiServiceInterface
                 }
             }
         }
-        return $vector;
+        return $vector
+    }
+}
+jregisterclass {org.allbinary.osgi.service.OSGIServiceUtil} ::OSGIServiceUtil
+
+namespace eval ::OSGIServiceUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::OSGIServiceUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::OSGIServiceUtil::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::StdUtil ();
-use org::osgi::framework::BundleContext ();
-use org::osgi::framework::ServiceReference ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::osgi::OSGIServiceInterface ();
-
-1;
 

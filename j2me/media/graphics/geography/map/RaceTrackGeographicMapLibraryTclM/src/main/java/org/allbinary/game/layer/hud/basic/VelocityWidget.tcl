@@ -24,16 +24,17 @@ oo::class create ::VelocityWidget {
 
 oo::define ::VelocityWidget {
     method initDefaults_VelocityWidget {} {
-        my jset KILOMETERS_PER_HOUR_STR {}
-        my jset totalChars 0
-        my jset velocity 0
-        my jset maxVelocity 0
-        my jset string {}
-        my jset totalDigits 0
-        my jset powerOfTenVelocity 0
-        my jset primitiveLongUtil {}
-        my jset offset 0
-        my jset offset2 0
+        my variable KILOMETERS_PER_HOUR_STR totalChars velocity maxVelocity string totalDigits powerOfTenVelocity primitiveLongUtil offset offset2
+        set KILOMETERS_PER_HOUR_STR {}
+        set totalChars 0
+        set velocity 0
+        set maxVelocity 0
+        set string {}
+        set totalDigits 0
+        set powerOfTenVelocity 0
+        set primitiveLongUtil {}
+        set offset 0
+        set offset2 0
     }
     method initFields_VelocityWidget {} {
         my jset KILOMETERS_PER_HOUR_STR [jarrayfrom [list [scan " " %c] [scan "k" %c] [scan "m" %c] [scan "/" %c] [scan "h" %c]] {CHAR}]
@@ -62,11 +63,12 @@ oo::define ::VelocityWidget {
     
 
     method updateMeasurement {graphics} {
+        my variable offset
         set font [$graphics getFont]
         my jset updateMaxWidth [jint [expr {[$font getSize] * [jint [expr {[jint [expr {5 + [[::MathUtil::getInstance] getTotalDigits [my jget powerOfTenVelocity]]}]] + 1}]]}]]
         my [jsupermethod [self class] updateMeasurement] $graphics
         my jset offset [jint [expr {[::MyFontProcessor::defaultStringWidth $font [[my jget primitiveLongUtil] getMaxDigits]] + [::MyFontProcessor::defaultStringWidth $font 2]}]]
-        my jset offset2 [jint [expr {[jint [expr {[my jget offset] - [::MyFontProcessor::defaultStringWidth $font [my jget totalDigits]]}]] - [::MyFontProcessor::defaultStringWidth $font 2]}]]
+        my jset offset2 [jint [expr {[jint [expr {$offset - [::MyFontProcessor::defaultStringWidth $font [my jget totalDigits]]}]] - [::MyFontProcessor::defaultStringWidth $font 2]}]]
     }
     
     method get {args} {
@@ -84,17 +86,18 @@ oo::define ::VelocityWidget {
     
 
     method set {value} {
-        set lastVelocity [my jget velocity]
+        my variable velocity totalDigits primitiveLongUtil
+        set lastVelocity $velocity
         my jset velocity $value
-        if {[expr {[my jget velocity] > [my jget maxVelocity]}]} {
+        if {[expr {$velocity > [my jget maxVelocity]}]} {
             my jset velocity 0
         }
-        if {[expr {$lastVelocity != [my jget velocity]}]} {
-            my jset string [[my jget primitiveLongUtil] getCharArray [jint [expr {[my jget velocity] * 18}]]]
+        if {[expr {$lastVelocity != $velocity}]} {
+            my jset string [$primitiveLongUtil getCharArray [jint [expr {$velocity * 18}]]]
             if {[[::OpenGLFeatureUtil::getInstance] isAnyThreed]} {
-                my jset totalDigits [jint [expr {[[my jget primitiveLongUtil] getCurrentTotalDigits] + 1}]]
+                my jset totalDigits [jint [expr {[$primitiveLongUtil getCurrentTotalDigits] + 1}]]
             } else {
-                my jset totalDigits [[my jget primitiveLongUtil] getCurrentTotalDigits]
+                my jset totalDigits [$primitiveLongUtil getCurrentTotalDigits]
             }
             my jset myFontProcessor [my jget updateMyFontProcessor]
         }

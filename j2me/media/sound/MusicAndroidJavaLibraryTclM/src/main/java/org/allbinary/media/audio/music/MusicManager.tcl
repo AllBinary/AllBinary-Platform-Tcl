@@ -1,166 +1,164 @@
 # Generated Code Do Not Modify
+# package org.allbinary.media.audio.music
 
-package org::allbinary::media::audio::music::MusicManager;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{PLAY} = "Play ";
-    $self->{FOR} = " for: ";
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{musicStrings} = 'org::allbinary::media::audio::music::MusicStrings'->getInstance();
-    $self->{commonStateStrings} = 'org::allbinary::string::CommonStateStrings'->getInstance();
-    $self->{basicArrayListUtil} = 'org::allbinary::util::BasicArrayListUtil'->getInstance();
-    $self->{resourceUtil} = 'org::allbinary::data::resource::ResourceUtil'->getInstance();
-    $self->{androidServicesUtil} = 'org::allbinary::android::AndroidServicesUtil'->getInstance();
-    $self->{gameTickTimeDelayHelper} = 'org::allbinary::time::GameTickTimeDelayHelperFactory'->getInstance();
-    $self->{timeDelayHelper} = 'org::allbinary::time::TimeDelayHelper'->new(0);
-    $self->{timeDelayHelper2} = 'org::allbinary::time::TimeDelayHelper'->new(1200);
-    $self->{songList} = undef;
-    $self->{currentSongSound} = 'org::allbinary::media::audio::NoSound'->getInstance();
-    $self->{nextSongSound} = 'org::allbinary::media::audio::NoSound'->getInstance();
-    $self->{leftVolume} = 100;
-    $self->{rightVolume} = 100;
-    $self->{musicServiceClass} = undef;
-    $self->{currentIntent} = undef;
+if {[info object isa class ::MusicManager]} {
+    oo::define ::MusicManager superclass ::JObject
+} else {
+oo::class create ::MusicManager {
+    superclass ::JObject
+}
 }
 
+oo::define ::MusicManager {
+    method initDefaults_MusicManager {} {
+        my variable PLAY FOR commonStrings musicStrings commonStateStrings basicArrayListUtil resourceUtil androidServicesUtil gameTickTimeDelayHelper timeDelayHelper timeDelayHelper2 songList currentSongSound nextSongSound leftVolume rightVolume musicServiceClass currentIntent
+        set PLAY {}
+        set FOR {}
+        set commonStrings {}
+        set musicStrings {}
+        set commonStateStrings {}
+        set basicArrayListUtil {}
+        set resourceUtil {}
+        set androidServicesUtil {}
+        set gameTickTimeDelayHelper {}
+        set timeDelayHelper {}
+        set timeDelayHelper2 {}
+        set songList {}
+        set currentSongSound {}
+        set nextSongSound {}
+        set leftVolume 0
+        set rightVolume 0
+        set musicServiceClass {}
+        set currentIntent {}
+    }
+    method initFields_MusicManager {} {
+        my jset PLAY "Play "
+        my jset FOR " for: "
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset musicStrings [::MusicStrings::getInstance]
+        my jset commonStateStrings [::CommonStateStrings::getInstance]
+        my jset basicArrayListUtil [::BasicArrayListUtil::getInstance]
+        my jset resourceUtil [::ResourceUtil::getInstance]
+        my jset androidServicesUtil [::AndroidServicesUtil::getInstance]
+        my jset gameTickTimeDelayHelper [::GameTickTimeDelayHelperFactory::getInstance]
+        my jset timeDelayHelper [::TimeDelayHelper new 0]
+        my jset timeDelayHelper2 [::TimeDelayHelper new 1200]
+        
+        my jset currentSongSound [::NoSound::getInstance]
+        my jset nextSongSound [::NoSound::getInstance]
+        my jset leftVolume 100
+        my jset rightVolume 100
+        
+        
+        return
+    }
+    
+    constructor {musicServiceClass songList} {
+        my initDefaults_MusicManager
+        next
+        my initFields_MusicManager
+        ::PreLogUtil::put [string cat [[my jget commonStateStrings] jget CONTEXT] [jstr [[my jget resourceUtil] getContext]]] [self] [[my jget commonStrings] jget CONSTRUCTOR]
+        my jset musicServiceClass $musicServiceClass
+        my jset currentIntent [::Intent new [[my jget resourceUtil] getContext] $musicServiceClass]
+        my jset songList $songList
+    }
+    
 
-sub new {
-    my ($class, $musicServiceClass, $songList) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        'org::allbinary::logic::communication::log::PreLogUtil'->put($self->{commonStateStrings}->{CONTEXT} + $self->{resourceUtil}->getContext(), $self, $self->{commonStrings}->{CONSTRUCTOR});
-        $self->{musicServiceClass} = $musicServiceClass;
-        $self->{currentIntent} = 'android::content::Intent'->new($self->{resourceUtil}->getContext(), $musicServiceClass);
-        $self->{songList} = $songList;
-    return $self;
-}
-
-
-sub nextSong {
-    my ($self, $nextSongSound, $leftVolume, $rightVolume) = @_;
-        if (!defined($nextSongSound)) {
-            $nextSongSound = 'org::allbinary::media::audio::NoSound'->getInstance();
+    method nextSong {nextSongSound leftVolume rightVolume} {
+        if {[expr {$nextSongSound eq {}}]} {
+            set nextSongSound [::NoSound::getInstance]
         }
-        $self->{nextSongSound} = $nextSongSound;
-        $self->{leftVolume} = $leftVolume;
-        $self->{rightVolume} = $rightVolume;
-        $self->reset();
-}
+        my jset nextSongSound $nextSongSound
+        my jset leftVolume $leftVolume
+        my jset rightVolume $rightVolume
+        my reset
+    }
+    
 
+    method reset {} {
+        [my jget timeDelayHelper] jset delay 0
+    }
+    
 
-sub reset {
-    my ($self) = @_;
-        $self->{timeDelayHelper}->{delay} = 0;
-}
-
-
-sub process {
-    my ($self) = @_;
-        if ($self->{songList}->size() == 0) {
-            return;
+    method process {} {
+        my variable gameTickTimeDelayHelper
+        if {[expr {[[my jget songList] size] == 0}]} {
+            return
         }
-        if ($self->{timeDelayHelper}->isTime($self->{gameTickTimeDelayHelper}->{startTime})) {
-            $self->startNewSong();
-            return;
+        if {[[my jget timeDelayHelper] isTime [$gameTickTimeDelayHelper jget startTime]]} {
+            my startNewSong
+            return
         }
-        if ($self->{timeDelayHelper2}->isTime($self->{gameTickTimeDelayHelper}->{startTime})) {
-            if ($self->{androidServicesUtil}->isServiceRunning($self->{musicServiceClass}->getName())) {
+        if {[[my jget timeDelayHelper2] isTime [$gameTickTimeDelayHelper jget startTime]]} {
+            if {[[my jget androidServicesUtil] isServiceRunning [[my jget musicServiceClass] getName]]} {
             } else {
-                $self->startNewSong();
+                my startNewSong
             }
         }
-}
+    }
+    
 
-
-sub show {
-    my ($self) = @_;
-        for (my $index = $self->{songList}->size(); --$index >= 0; ) {
-            my $sound = $self->{songList}->get($index);
-            my $duration = int($sound->getDuration());
-            'org::allbinary::logic::communication::log::PreLogUtil'->put('org::allbinary::logic::string::StringMaker'->new()->append($self->{PLAY})->append($sound->getResource())->append($self->{FOR})->appendlong($duration)->toString(), $self, $self->{commonStrings}->{PROCESS});
+    method show {} {
+        my variable songList
+        for {set index [$songList size]} {[expr {[jpreincr index -1] >= 0}]} {} {
+            set sound [$songList get $index]
+            set duration [$sound getDuration]
+            ::PreLogUtil::put [jstr [[[[[::StringMaker new] append [my jget PLAY]] append [$sound getResource]] append [my jget FOR]] appendlong $duration]] [self] [[my jget commonStrings] jget PROCESS]
         }
-}
+    }
+    
 
-
-sub startNewSong {
-    my ($self) = @_;
+    method startNewSong {} {
+        my variable commonStrings musicStrings resourceUtil currentSongSound nextSongSound currentIntent
         try {
-            $self->{resourceUtil}->getContext()->stopService($self->{currentIntent});
-            if ($self->{nextSongSound} == 'org::allbinary::media::audio::NoSound'->getInstance()) {
-                $self->{currentSongSound} = $self->{basicArrayListUtil}->getRandom($self->{songList});
+            [$resourceUtil getContext] stopService $currentIntent
+            if {[expr {$nextSongSound eq [::NoSound::getInstance]}]} {
+                my jset currentSongSound [[my jget basicArrayListUtil] getRandom [my jget songList]]
             } else {
-                $self->{currentSongSound} = $self->{nextSongSound};
-                $self->{nextSongSound} = 'org::allbinary::media::audio::NoSound'->getInstance();
+                my jset currentSongSound $nextSongSound
+                my jset nextSongSound [::NoSound::getInstance]
             }
-            my $duration = int($self->{currentSongSound}->getDuration());
-            'org::allbinary::logic::communication::log::PreLogUtil'->put('org::allbinary::logic::string::StringMaker'->new()->append($self->{PLAY})->append($self->{currentSongSound}->getResource())->append($self->{FOR})->appendlong($duration)->toString(), $self, $self->{commonStrings}->{PROCESS});
-            $self->{timeDelayHelper}->{delay} = $duration;
-            $self->{currentIntent}->putExtra($self->{musicStrings}->{SONG_EXTRA}, int($self->{resourceUtil}->getResourceId($self->{currentSongSound}->getResource())));
-            $self->{currentIntent}->putExtra($self->{musicStrings}->{LEFT_VOLUME}, $self->{leftVolume});
-            $self->{currentIntent}->putExtra($self->{musicStrings}->{RIGHT_VOLUME}, $self->{rightVolume});
-            $self->{resourceUtil}->getContext()->startService($self->{currentIntent});
-        } catch ($e) {
-            my $resource = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-            if (defined($self->{currentSongSound})) {
-                $resource = $self->{currentSongSound}->getResource();
+            set duration [$currentSongSound getDuration]
+            ::PreLogUtil::put [jstr [[[[[::StringMaker new] append [my jget PLAY]] append [$currentSongSound getResource]] append [my jget FOR]] appendlong $duration]] [self] [$commonStrings jget PROCESS]
+            [my jget timeDelayHelper] jset delay [jint $duration]
+            $currentIntent putExtra [$musicStrings jget SONG_EXTRA] [junbox [$resourceUtil getResourceId [$currentSongSound getResource]] intValue]
+            $currentIntent putExtra [$musicStrings jget LEFT_VOLUME] [my jget leftVolume]
+            $currentIntent putExtra [$musicStrings jget RIGHT_VOLUME] [my jget rightVolume]
+            [$resourceUtil getContext] startService $currentIntent
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set resource [[::StringUtil::getInstance] jget EMPTY_STRING]
+            if {[expr {$currentSongSound ne {}}]} {
+                set resource [$currentSongSound getResource]
             }
-            'org::allbinary::logic::communication::log::PreLogUtil'->putOE($self->{commonStrings}->{EXCEPTION_LABEL} . $resource, $self, $self->{commonStrings}->{PROCESS}, $e);
+            ::PreLogUtil::putOE [string cat [$commonStrings jget EXCEPTION_LABEL] $resource] [self] [$commonStrings jget PROCESS] $e
         }
+    }
+    
+
+    method stop {} {
+        [[my jget resourceUtil] getContext] stopService [my jget currentIntent]
+    }
+    
+    
 }
+jregisterclass {org.allbinary.media.audio.music.MusicManager} ::MusicManager
 
-
-# throws Exception
-sub stop {
-    my ($self) = @_;
-        $self->{resourceUtil}->getContext()->stopService($self->{currentIntent});
-}
-
-
-sub pause {
-    my ($class, $activity, $musicServiceClass) = @_;
-        my $commonStateStrings = 'org::allbinary::string::CommonStateStrings'->getInstance();
-        my $musicPauseIntent = 'android::content::Intent'->new($activity, $musicServiceClass);
-        $musicPauseIntent->putExtra($commonStateStrings->{ON_START_COMMAND}, 1);
-        $activity->startService($musicPauseIntent);
-}
-
-
-sub resume {
-    my ($class, $activity, $musicServiceClass) = @_;
-        if ('org::allbinary::android::AndroidServicesUtil'->getInstance()->isServiceRunning($musicServiceClass->getName())) {
-            my $commonStateStrings = 'org::allbinary::string::CommonStateStrings'->getInstance();
-            my $musicResumeIntent = 'android::content::Intent'->new($activity, $musicServiceClass);
-            $musicResumeIntent->putExtra($commonStateStrings->{ON_START_COMMAND}, 2);
-            $activity->startService($musicResumeIntent);
+namespace eval ::MusicManager {
+    proc pause {activity musicServiceClass} {
+        set commonStateStrings [::CommonStateStrings::getInstance]
+        set musicPauseIntent [::Intent new $activity $musicServiceClass]
+        $musicPauseIntent putExtra [$commonStateStrings jget ON_START_COMMAND] 1
+        $activity startService $musicPauseIntent
+    }
+    proc resume {activity musicServiceClass} {
+        if {[[::AndroidServicesUtil::getInstance] isServiceRunning [$musicServiceClass getName]]} {
+            set commonStateStrings [::CommonStateStrings::getInstance]
+            set musicResumeIntent [::Intent new $activity $musicServiceClass]
+            $musicResumeIntent putExtra [$commonStateStrings jget ON_START_COMMAND] 2
+            $activity startService $musicResumeIntent
         }
+    }
 }
 
-use java::lang::Object ();
-# use android::app::Activity ();
-# use android::content::Context ();
-# use android::content::Intent ();
-use org::allbinary::android::AndroidServicesUtil ();
-use org::allbinary::data::resource::ResourceUtil ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::media::audio::NoSound ();
-use org::allbinary::media::audio::Sound ();
-use org::allbinary::string::CommonStateStrings ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::time::GameTickTimeDelayHelper ();
-use org::allbinary::time::GameTickTimeDelayHelperFactory ();
-use org::allbinary::time::TimeDelayHelper ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListUtil ();
-use org::allbinary::media::audio::music::MusicStrings ();
-
-1;
 

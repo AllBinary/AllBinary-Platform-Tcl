@@ -29,9 +29,7 @@ oo::define ::NullSpecialAnimationFactory {
     }
     
     constructor {} {
-        my initDefaults_NullSpecialAnimationFactory
         next
-        my initFields_NullSpecialAnimationFactory
     }
     
     

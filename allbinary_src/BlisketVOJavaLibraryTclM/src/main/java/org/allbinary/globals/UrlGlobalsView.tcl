@@ -11,40 +11,38 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.globals
 
-package org::allbinary::globals::UrlGlobalsView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::data::tree::dom::DomNodeInterface';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::UrlGlobalsView]} {
+    oo::define ::UrlGlobalsView superclass ::JObject
+} else {
+oo::class create ::UrlGlobalsView {
+    superclass ::JObject
+}
 }
 
+oo::define ::UrlGlobalsView {
+    method initDefaults_UrlGlobalsView {} {
+    }
+    method initFields_UrlGlobalsView {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
 
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $hashMap->put($org::allbinary::globals::UrlGlobalsData::WEBAPPPATH, $org::allbinary::globals::org::allbinary->{globals}->{URLGLOBALS}->getWebappPath());
-        my $node = 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $org::allbinary::globals::UrlGlobalsData::NAME, $hashMap);
-        return $node;
+    method toXmlNode {document} {
+        set hashMap [[::StdUtil::getInstance] createHashMap]
+        $hashMap put [::UrlGlobalsData::staticGet_WEBAPPPATH] [[::::staticGet_URLGLOBALS] getWebappPath]
+        set node [::ModDomHelper::createNameValueNodes $document [::UrlGlobalsData::staticGet_NAME] $hashMap]
+        return $node
+    }
+}
+jregisterclass {org.allbinary.globals.UrlGlobalsView} ::UrlGlobalsView {::DomNodeInterface}
+
+namespace eval ::UrlGlobalsView {
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::logic::StdUtil ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::globals::UrlGlobalsData ();
-
-1;
 

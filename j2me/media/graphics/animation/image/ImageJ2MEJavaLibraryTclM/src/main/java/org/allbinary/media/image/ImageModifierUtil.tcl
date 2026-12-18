@@ -29,9 +29,7 @@ oo::define ::ImageModifierUtil {
     }
 
     constructor {} {
-        my initDefaults_ImageModifierUtil
         next
-        my initFields_ImageModifierUtil
     }
     
     

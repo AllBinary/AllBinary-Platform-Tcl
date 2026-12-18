@@ -11,77 +11,83 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.generic.inventory
 
-package views::generic::inventory::InventorySearchProductUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'views::generic::inventory::InventorySearchProductUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{ITEM_NOT_FOUND} = "Item Not Found.";
+if {[info object isa class ::InventorySearchProductUtil]} {
+    oo::define ::InventorySearchProductUtil superclass ::JObject
+} else {
+oo::class create ::InventorySearchProductUtil {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
+oo::define ::InventorySearchProductUtil {
+    method initDefaults_InventorySearchProductUtil {} {
+        my variable logUtil commonStrings ITEM_NOT_FOUND
+        set logUtil {}
+        set commonStrings {}
+        set ITEM_NOT_FOUND {}
+    }
+    method initFields_InventorySearchProductUtil {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset ITEM_NOT_FOUND "Item Not Found."
+        return
+    }
 
+    constructor {} {
+        my initDefaults_InventorySearchProductUtil
+        next
+        my initFields_InventorySearchProductUtil
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $views::generic::inventory::InventorySearchProductUtil::instance;
-}
-
-
-# throws Exception
-sub getProduct {
-    my ($self, $abeClientInformation, $searchRequest, $product) = @_;
+    method getProduct {abeClientInformation searchRequest product} {
         try {
-            my $inventoryEntityInterface = 'org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory'->getInstance()->getInventoryEntityInstance();
-            my $itemInterface = $inventoryEntityInterface->getItem($product);
-            if (defined($itemInterface)) {
-                my $viewDocumentInterface = 'org::allbinary::logic::visual::transform::data::TransformStoreDocumentFactory'->getInstance($searchRequest);
-                $viewDocumentInterface->getBaseNode()->appendChild('org::allbinary::business::user::commerce::inventory::item::BasicItemView'->new($itemInterface, 'org::allbinary::util::BasicArrayListD'->new())->toXmlNode($viewDocumentInterface->getDoc()));
-                my $success = 'org::allbinary::data::tree::dom::document::XmlDocumentHelper'->toString($viewDocumentInterface->getDoc());
-                my $outputStr = 'org::allbinary::logic::visual::transform::StoreTransformer'->new($abeClientInformation, 'org::allbinary::logic::visual::transform::info::TransformInfoHttpSearch'->new($searchRequest))->translate($success);
-                return $outputStr;
+            set inventoryEntityInterface [[::InventoryEntityFactory::getInstance] getInventoryEntityInstance]
+            set itemInterface [$inventoryEntityInterface getItem $product]
+            if {[expr {$itemInterface ne {}}]} {
+                set viewDocumentInterface [::TransformStoreDocumentFactory::getInstance $searchRequest]
+                [$viewDocumentInterface getBaseNode] appendChild [[::BasicItemView new $itemInterface [::BasicArrayListD new]] toXmlNode [$viewDocumentInterface getDoc]]
+                set success [::XmlDocumentHelper::toString1 [$viewDocumentInterface getDoc]]
+                set outputStr [[::StoreTransformer new $abeClientInformation [::TransformInfoHttpSearch new $searchRequest]] translate $success]
+                return $outputStr
             } else {
-                return $self->{ITEM_NOT_FOUND};
+                return [my jget ITEM_NOT_FOUND]
             }
-        } catch ($e) {
-            if ($views::generic::inventory::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::generic::inventory::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{PRODUCTSEARCHLOGGINGERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, "getProduct", $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget PRODUCTSEARCHLOGGINGERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget FAILURE] [self] "getProduct" $e
             }
-            die ("Failed to getProduct");
+            ::error [jexception Exception "Failed to getProduct"]
         }
+    }
+}
+jregisterclass {views.generic.inventory.InventorySearchProductUtil} ::InventorySearchProductUtil
+
+namespace eval ::InventorySearchProductUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::InventorySearchProductUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::InventorySearchProductUtil::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::user::commerce::inventory::item::BasicItemView ();
-use org::allbinary::business::user::commerce::inventory::item::ItemInterface ();
-use org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntity ();
-use org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory ();
-use org::allbinary::data::tree::dom::document::XmlDocumentHelper ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::control::search::SearchRequest ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::visual::transform::StoreTransformer ();
-use org::allbinary::logic::visual::transform::data::TransformDocumentInterface ();
-use org::allbinary::logic::visual::transform::data::TransformStoreDocumentFactory ();
-use org::allbinary::logic::visual::transform::info::TransformInfoHttpSearch ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::allbinary::string::CommonStrings ();
-
-1;
 

@@ -11,90 +11,87 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.modules.configuration
 
-package org::allbinary::business::user::modules::configuration::UserConfigurationView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::data::tree::dom::DomNodeInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{userConfigurationInterface} = undef;
+if {[info object isa class ::UserConfigurationView]} {
+    oo::define ::UserConfigurationView superclass ::JObject
+} else {
+oo::class create ::UserConfigurationView {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of UserConfigurationView takes " . scalar(@arguments) . " arguments";
+oo::define ::UserConfigurationView {
+    method initDefaults_UserConfigurationView {} {
+        my variable userConfigurationInterface
+        set userConfigurationInterface {}
+    }
+    method initFields_UserConfigurationView {} {
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_UserConfigurationView
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {Node}]} {
+                lassign $jctorArgs node
+                lappend jctorCalls [list jctor_UserConfigurationView_1 {*}$jctorArgs]
+                next 
+                break
+            }
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {UserConfigurationInterface}]} {
+                lassign $jctorArgs userConfigurationInterface
+                lappend jctorCalls [list jctor_UserConfigurationView_2 {*}$jctorArgs]
+                next 
+                break
+            }
+            ::error "No matching UserConfigurationView constructor for [llength $jctorArgs] arguments"
+        }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_UserConfigurationView_1 {node} {
+        my jset userConfigurationInterface [::UserConfiguration new]
+        set childNodeList [$node getChildNodes]
+        set emailConfigurationNode [::DomSearchHelper::getNode [::UserEmailConfigurationData::staticGet_NAME] $childNodeList]
+        set userEmailConfigurationView [::UserEmailConfigurationView new $emailConfigurationNode]
+        set userEmailConfigurationInterface [$userEmailConfigurationView getEmailConfigurationInterface]
+        [my jget userConfigurationInterface] setUserEmailConfigurationInterface $userEmailConfigurationInterface
+        set timeCreatedNode [::DomSearchHelper::getNode [[::EntryData::getInstance] jget TIMECREATED] $childNodeList]
+        set timeCreatedView [::TimeCreatedView new $timeCreatedNode]
+        [my jget userConfigurationInterface] setTimeCreated [$timeCreatedView getTimeCreated]
+        set timeLastModifiedNode [::DomSearchHelper::getNode [[::EntryData::getInstance] jget LASTMODIFIED] $childNodeList]
+        set timeLastModifiedView [::TimeLastModifiedView new $timeLastModifiedNode]
+        [my jget userConfigurationInterface] setTimeLastModified [$timeLastModifiedView getTimeLastModified]
+    }
+    
+    method jctor_UserConfigurationView_2 {userConfigurationInterface} {
+        my jset userConfigurationInterface $userConfigurationInterface
+    }
+    
+
+    method getUserConfigurationInterface {} {
+        return [my jget userConfigurationInterface]
+    }
+    
+
+    method toXmlNode {document} {
+        my variable userConfigurationInterface
+        set node [$document createElement [::UserConfigurationData::staticGet_NAME]]
+        set userEmailConfigurationView [::UserEmailConfigurationView new [$userConfigurationInterface getUserEmailConfigurationInterface]]
+        $node appendChild [$userEmailConfigurationView toXmlNode $document]
+        set timeCreatedView [::TimeCreatedView new [$userConfigurationInterface getTimeCreated]]
+        $node appendChild [$timeCreatedView toXmlNode $document]
+        set timeLastModifiedView [::TimeLastModifiedView new [$userConfigurationInterface getTimeLastModified]]
+        $node appendChild [$timeLastModifiedView toXmlNode $document]
+        return $node
+    }
+}
+jregisterclass {org.allbinary.business.user.modules.configuration.UserConfigurationView} ::UserConfigurationView {::DomNodeInterface}
+
+namespace eval ::UserConfigurationView {
 }
 
-
-sub _new1 {
-    my ($class, $node) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{userConfigurationInterface} = 'org::allbinary::business::user::modules::configuration::UserConfiguration'->new();
-        my $childNodeList = $node->getChildNodes();
-        my $emailConfigurationNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfigurationData::NAME, $childNodeList);
-        my $userEmailConfigurationView = 'org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfigurationView'->new($emailConfigurationNode);
-        my $userEmailConfigurationInterface = $userEmailConfigurationView->getEmailConfigurationInterface();
-        $self->{userConfigurationInterface}->setUserEmailConfigurationInterface($userEmailConfigurationInterface);
-        my $timeCreatedNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode('org::allbinary::business::entry::EntryData'->getInstance()->{TIMECREATED}, $childNodeList);
-        my $timeCreatedView = 'org::allbinary::business::time::created::TimeCreatedView'->new($timeCreatedNode);
-        $self->{userConfigurationInterface}->setTimeCreated($timeCreatedView->getTimeCreated());
-        my $timeLastModifiedNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode('org::allbinary::business::entry::EntryData'->getInstance()->{LASTMODIFIED}, $childNodeList);
-        my $timeLastModifiedView = 'org::allbinary::business::time::modified::TimeLastModifiedView'->new($timeLastModifiedNode);
-        $self->{userConfigurationInterface}->setTimeLastModified($timeLastModifiedView->getTimeLastModified());
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $userConfigurationInterface) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{userConfigurationInterface} = $userConfigurationInterface;
-    return $self;
-}
-
-
-sub getUserConfigurationInterface {
-    my ($self) = @_;
-        return $self->{userConfigurationInterface};
-}
-
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-        my $node = $document->createElement($org::allbinary::business::user::modules::configuration::UserConfigurationData::NAME);
-        my $userEmailConfigurationView = 'org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfigurationView'->new($self->{userConfigurationInterface}->getUserEmailConfigurationInterface());
-        $node->appendChild($userEmailConfigurationView->toXmlNode($document));
-        my $timeCreatedView = 'org::allbinary::business::time::created::TimeCreatedView'->new($self->{userConfigurationInterface}->getTimeCreated());
-        $node->appendChild($timeCreatedView->toXmlNode($document));
-        my $timeLastModifiedView = 'org::allbinary::business::time::modified::TimeLastModifiedView'->new($self->{userConfigurationInterface}->getTimeLastModified());
-        $node->appendChild($timeLastModifiedView->toXmlNode($document));
-        return $node;
-}
-
-use java::lang::Object ();
-use org::allbinary::business::entry::EntryData ();
-use org::allbinary::business::time::created::TimeCreatedView ();
-use org::allbinary::business::time::modified::TimeLastModifiedView ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfigurationData ();
-use org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfigurationInterface ();
-use org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfigurationView ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
-use org::allbinary::business::user::modules::configuration::UserConfiguration ();
-use org::allbinary::business::user::modules::configuration::UserConfigurationData ();
-
-1;
 

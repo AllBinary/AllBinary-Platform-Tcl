@@ -24,15 +24,16 @@ oo::class create ::GeographicMapCellPositionArea {
 
 oo::define ::GeographicMapCellPositionArea {
     method initDefaults_GeographicMapCellPositionArea {} {
-        my jset cellPositionsUtil {}
-        my jset layerCoveringCellPositionsUtil {}
-        my jset reusableOccupyingGeographicMapCellPositionList {}
-        my jset reusableSurroundingGeographicMapCellPositionList {}
-        my jset surroundingCircularIndexUtil {}
-        my jset layerInterface {}
-        my jset LIST {}
-        my jset occupyingGeographicMapCellPositionList {}
-        my jset surroundingGeographicMapCellPositionList {}
+        my variable cellPositionsUtil layerCoveringCellPositionsUtil reusableOccupyingGeographicMapCellPositionList reusableSurroundingGeographicMapCellPositionList surroundingCircularIndexUtil layerInterface LIST occupyingGeographicMapCellPositionList surroundingGeographicMapCellPositionList
+        set cellPositionsUtil {}
+        set layerCoveringCellPositionsUtil {}
+        set reusableOccupyingGeographicMapCellPositionList {}
+        set reusableSurroundingGeographicMapCellPositionList {}
+        set surroundingCircularIndexUtil {}
+        set layerInterface {}
+        set LIST {}
+        set occupyingGeographicMapCellPositionList {}
+        set surroundingGeographicMapCellPositionList {}
     }
     method initFields_GeographicMapCellPositionArea {} {
         my jset cellPositionsUtil [::CellPositionsUtil::getInstance]
@@ -56,9 +57,10 @@ oo::define ::GeographicMapCellPositionArea {
     
 
     method update {geographicMapInterface} {
-        my jset occupyingGeographicMapCellPositionList [[my jget layerCoveringCellPositionsUtil] getAllXY $geographicMapInterface [my jget layerInterface] [[my jget layerInterface] getXP] [[my jget layerInterface] getYP] [my jget reusableOccupyingGeographicMapCellPositionList]]
-        my jset surroundingGeographicMapCellPositionList [[my jget cellPositionsUtil] getAllSurrounding $geographicMapInterface [my jget occupyingGeographicMapCellPositionList] [my jget reusableSurroundingGeographicMapCellPositionList]]
-        [my jget surroundingCircularIndexUtil] setSize [[my jget surroundingGeographicMapCellPositionList] size]
+        my variable layerInterface occupyingGeographicMapCellPositionList surroundingGeographicMapCellPositionList
+        my jset occupyingGeographicMapCellPositionList [[my jget layerCoveringCellPositionsUtil] getAllXY $geographicMapInterface $layerInterface [$layerInterface getXP] [$layerInterface getYP] [my jget reusableOccupyingGeographicMapCellPositionList]]
+        my jset surroundingGeographicMapCellPositionList [[my jget cellPositionsUtil] getAllSurrounding $geographicMapInterface $occupyingGeographicMapCellPositionList [my jget reusableSurroundingGeographicMapCellPositionList]]
+        [my jget surroundingCircularIndexUtil] setSize [$surroundingGeographicMapCellPositionList size]
     }
     
 
@@ -73,8 +75,9 @@ oo::define ::GeographicMapCellPositionArea {
     
 
     method getNextSurroundingGeographicMapCellPosition {} {
-        set geographicMapCellPosition [[my jget surroundingGeographicMapCellPositionList] get [[my jget surroundingCircularIndexUtil] getIndex]]
-        [my jget surroundingCircularIndexUtil] next
+        my variable surroundingCircularIndexUtil
+        set geographicMapCellPosition [[my jget surroundingGeographicMapCellPositionList] get [$surroundingCircularIndexUtil getIndex]]
+        $surroundingCircularIndexUtil next
         return $geographicMapCellPosition
     }
 }

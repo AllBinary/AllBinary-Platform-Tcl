@@ -24,11 +24,12 @@ oo::class create ::TopViewGameLayerBehavior {
 
 oo::define ::TopViewGameLayerBehavior {
     method initDefaults_TopViewGameLayerBehavior {} {
-        my jset maxGravityActionIndex 0
-        my jset isJumpAction false
-        my jset isJumpOver false
-        my jset isFallingWithoutJumpAttempt false
-        my jset gravityActionIndex 0
+        my variable maxGravityActionIndex isJumpAction isJumpOver isFallingWithoutJumpAttempt gravityActionIndex
+        set maxGravityActionIndex 0
+        set isJumpAction false
+        set isJumpOver false
+        set isFallingWithoutJumpAttempt false
+        set gravityActionIndex 0
     }
     method initFields_TopViewGameLayerBehavior {} {
         
@@ -48,7 +49,8 @@ oo::define ::TopViewGameLayerBehavior {
     
 
     method gravity {} {
-        if {[expr {[my jget gravityActionIndex] == 0}]} {
+        my variable gravityActionIndex
+        if {[expr {$gravityActionIndex == 0}]} {
             my jpostinc gravityActionIndex 1
             my jset isFallingWithoutJumpAttempt true
         }
@@ -70,8 +72,9 @@ oo::define ::TopViewGameLayerBehavior {
     
 
     method up {velocityProperties acceleration jumpBehavior accelerationMultiplier} {
+        my variable isJumpAction gravityActionIndex
         if {[expr {![my jget isJumpOver]}]} {
-            if {[expr {[my jget gravityActionIndex] < [my jget maxGravityActionIndex]}]} {
+            if {[expr {$gravityActionIndex < [my jget maxGravityActionIndex]}]} {
                 set acceleration2 [jint [expr {[expr {-[$acceleration getForward]}] * $accelerationMultiplier}]]
                 [$velocityProperties getVelocityYBasicDecimalP] addint $acceleration2
                 $velocityProperties limitXYToForwardAndReverseMaxVelocity
@@ -80,7 +83,7 @@ oo::define ::TopViewGameLayerBehavior {
             }
         } else {
         }
-        if {[my jget isJumpAction]} {
+        if {$isJumpAction} {
             $jumpBehavior process
             my jset isJumpAction false
         }

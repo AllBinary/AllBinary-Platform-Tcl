@@ -29,9 +29,7 @@ oo::define ::MidletExitProcessorFactory {
     }
 
     constructor {} {
-        my initDefaults_MidletExitProcessorFactory
         next
-        my initFields_MidletExitProcessorFactory
     }
     
     

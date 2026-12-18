@@ -24,16 +24,17 @@ oo::class create ::LayerManagerLogging {
 
 oo::define ::LayerManagerLogging {
     method initDefaults_LayerManagerLogging {} {
-        my jset logUtil {}
-        my jset stringBuilder {}
-        my jset APPEND {}
-        my jset APPEND_ {}
-        my jset _AT_ {}
-        my jset ATTEMPT_REMOVE_ {}
-        my jset REMOVE_ {}
-        my jset REMOVE {}
-        my jset DID_NOT_REMOVE {}
-        my jset CLEAR {}
+        my variable logUtil stringBuilder APPEND APPEND_ _AT_ ATTEMPT_REMOVE_ REMOVE_ REMOVE DID_NOT_REMOVE CLEAR
+        set logUtil {}
+        set stringBuilder {}
+        set APPEND {}
+        set APPEND_ {}
+        set _AT_ {}
+        set ATTEMPT_REMOVE_ {}
+        set REMOVE_ {}
+        set REMOVE {}
+        set DID_NOT_REMOVE {}
+        set CLEAR {}
     }
     method initFields_LayerManagerLogging {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -58,63 +59,69 @@ oo::define ::LayerManagerLogging {
     
 
     method append {layerInterface} {
-        [my jget stringBuilder] delete 0 [[my jget stringBuilder] length]
-        [my jget logUtil] putF [jstr [[[[my jget stringBuilder] appendint [[::TsUtil::getInstance] hashCode1 [self]]] append [my jget APPEND_]] append [$layerInterface getName]]] [self] [my jget APPEND]
+        my variable stringBuilder
+        $stringBuilder delete 0 [$stringBuilder length]
+        [my jget logUtil] putF [jstr [[[$stringBuilder appendint [[::TsUtil::getInstance] hashCode1 [self]]] append [my jget APPEND_]] append [$layerInterface getName]]] [self] [my jget APPEND]
     }
     
 
     method appendAt {layerInterface index} {
-        [my jget stringBuilder] delete 0 [[my jget stringBuilder] length]
-        [my jget logUtil] putF [jstr [[[[[[my jget stringBuilder] appendint [[::TsUtil::getInstance] hashCode1 [self]]] append [my jget APPEND_]] append [$layerInterface getName]] append [my jget _AT_]] appendint $index]] [self] [my jget APPEND]
+        my variable stringBuilder
+        $stringBuilder delete 0 [$stringBuilder length]
+        [my jget logUtil] putF [jstr [[[[[$stringBuilder appendint [[::TsUtil::getInstance] hashCode1 [self]]] append [my jget APPEND_]] append [$layerInterface getName]] append [my jget _AT_]] appendint $index]] [self] [my jget APPEND]
     }
     
 
     method remove {layerInterface} {
+        my variable logUtil stringBuilder ATTEMPT_REMOVE_ REMOVE
         if {[expr {$layerInterface eq {}}]} {
-            [my jget stringBuilder] delete 0 [[my jget stringBuilder] length]
-            [my jget logUtil] putF [jstr [[[[my jget stringBuilder] appendint [[::TsUtil::getInstance] hashCode1 [self]]] append [my jget ATTEMPT_REMOVE_]] append [[::StringUtil::getInstance] toString1 $layerInterface]]] [self] [my jget REMOVE]
+            $stringBuilder delete 0 [$stringBuilder length]
+            $logUtil putF [jstr [[[$stringBuilder appendint [[::TsUtil::getInstance] hashCode1 [self]]] append $ATTEMPT_REMOVE_] append [[::StringUtil::getInstance] toString1 $layerInterface]]] [self] $REMOVE
         } else {
-            [my jget stringBuilder] delete 0 [[my jget stringBuilder] length]
-            [my jget logUtil] putF [jstr [[[[my jget stringBuilder] appendint [[::TsUtil::getInstance] hashCode1 [self]]] append [my jget ATTEMPT_REMOVE_]] append [$layerInterface getName]]] [self] [my jget REMOVE]
+            $stringBuilder delete 0 [$stringBuilder length]
+            $logUtil putF [jstr [[[$stringBuilder appendint [[::TsUtil::getInstance] hashCode1 [self]]] append $ATTEMPT_REMOVE_] append [$layerInterface getName]]] [self] $REMOVE
         }
     }
     
 
     method removeResult {layerManager layerInterface result} {
+        my variable logUtil stringBuilder REMOVE_ REMOVE
         if {[expr {$layerInterface eq {}}]} {
-            [my jget stringBuilder] delete 0 [[my jget stringBuilder] length]
-            [my jget logUtil] putF [jstr [[[[my jget stringBuilder] appendint [[::TsUtil::getInstance] hashCode1 [self]]] append [my jget REMOVE_]] append [[::StringUtil::getInstance] toString1 $layerInterface]]] [self] [my jget REMOVE]
+            $stringBuilder delete 0 [$stringBuilder length]
+            $logUtil putF [jstr [[[$stringBuilder appendint [[::TsUtil::getInstance] hashCode1 [self]]] append $REMOVE_] append [[::StringUtil::getInstance] toString1 $layerInterface]]] [self] $REMOVE
         } elseif {$result} {
             if {[::LayerManagerLogging::staticGet_removeFailed]} {
-                [my jget stringBuilder] delete 0 [[my jget stringBuilder] length]
-                [my jget logUtil] putF [jstr [[[[my jget stringBuilder] appendint [[::TsUtil::getInstance] hashCode1 [self]]] append [my jget REMOVE_]] append [$layerInterface getName]]] [self] [my jget REMOVE]
+                $stringBuilder delete 0 [$stringBuilder length]
+                $logUtil putF [jstr [[[$stringBuilder appendint [[::TsUtil::getInstance] hashCode1 [self]]] append $REMOVE_] append [$layerInterface getName]]] [self] $REMOVE
             }
         } else {
-            [my jget stringBuilder] delete 0 [[my jget stringBuilder] length]
-            [my jget logUtil] putF [jstr [[[[my jget stringBuilder] appendint [[::TsUtil::getInstance] hashCode1 [self]]] append [my jget DID_NOT_REMOVE]] append [$layerInterface getName]]] [self] [my jget REMOVE]
+            $stringBuilder delete 0 [$stringBuilder length]
+            $logUtil putF [jstr [[[$stringBuilder appendint [[::TsUtil::getInstance] hashCode1 [self]]] append [my jget DID_NOT_REMOVE]] append [$layerInterface getName]]] [self] $REMOVE
             ::LayerManagerLogging::staticSet_removeFailed true
         }
     }
     
 
     method log {layerManager} {
-        [my jget stringBuilder] delete 0 [[my jget stringBuilder] length]
+        my variable stringBuilder
+        $stringBuilder delete 0 [$stringBuilder length]
         set size [$layerManager getSize]
         set commonSeps [::CommonSeps::getInstance]
-        [[my jget stringBuilder] append [::Integer::toHexString [[::TsUtil::getInstance] hashCode1 $layerManager]]] append [$commonSeps jget COLON_SEP]
-        [[my jget stringBuilder] appendint $size] append [$commonSeps jget COLON_SEP]
+        [$stringBuilder append [::Integer::toHexString [[::TsUtil::getInstance] hashCode1 $layerManager]]] append [$commonSeps jget COLON_SEP]
+        [$stringBuilder appendint $size] append [$commonSeps jget COLON_SEP]
         set allBinaryLayer {}
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
             set allBinaryLayer [$layerManager getLayerAt $index]
-            [[my jget stringBuilder] append [$allBinaryLayer getName]] append [$commonSeps jget COMMA]
+            [$stringBuilder append [$allBinaryLayer getName]] append [$commonSeps jget COMMA]
         }
-        [my jget logUtil] putF [jstr [my jget stringBuilder]] [self] [my jget REMOVE]
+        [my jget logUtil] putF [jstr $stringBuilder] [self] [my jget REMOVE]
     }
     
 
     method clear {} {
-        [my jget stringBuilder] delete 0 [[my jget stringBuilder] length]
-        [my jget logUtil] putF [jstr [[[my jget stringBuilder] appendint [[::TsUtil::getInstance] hashCode1 [self]]] append [my jget CLEAR]]] [self] [my jget CLEAR]
+        my variable stringBuilder CLEAR
+        $stringBuilder delete 0 [$stringBuilder length]
+        [my jget logUtil] putF [jstr [[$stringBuilder appendint [[::TsUtil::getInstance] hashCode1 [self]]] append $CLEAR]] [self] $CLEAR
     }
 }
 jregisterclass {org.allbinary.layer.LayerManagerLogging} ::LayerManagerLogging

@@ -30,9 +30,7 @@ oo::define ::ImageFactory {
     }
 
     constructor {} {
-        my initDefaults_ImageFactory
         next
-        my initFields_ImageFactory
     }
     
     

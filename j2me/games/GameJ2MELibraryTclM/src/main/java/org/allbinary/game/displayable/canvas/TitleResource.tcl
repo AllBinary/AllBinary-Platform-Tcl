@@ -29,9 +29,7 @@ oo::define ::TitleResource {
     }
 
     constructor {} {
-        my initDefaults_TitleResource
         next
-        my initFields_TitleResource
     }
 }
 jregisterclass {org.allbinary.game.displayable.canvas.TitleResource} ::TitleResource

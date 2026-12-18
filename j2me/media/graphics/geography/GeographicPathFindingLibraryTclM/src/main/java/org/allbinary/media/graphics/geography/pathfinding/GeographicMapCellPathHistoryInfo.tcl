@@ -23,11 +23,12 @@ oo::class create ::GeographicMapCellPathHistoryInfo {
 
 oo::define ::GeographicMapCellPathHistoryInfo {
     method initDefaults_GeographicMapCellPathHistoryInfo {} {
-        my jset previousGeographicMapCellPosition {}
-        my jset previousOnPathGeographicMapCellPosition {}
-        my jset nextUnvisitedOnPathGeographicMapCellPosition {}
-        my jset nextOnPathGeographicMapCellPosition {}
-        my jset nextChosenOnPathGeographicMapCellPosition {}
+        my variable previousGeographicMapCellPosition previousOnPathGeographicMapCellPosition nextUnvisitedOnPathGeographicMapCellPosition nextOnPathGeographicMapCellPosition nextChosenOnPathGeographicMapCellPosition
+        set previousGeographicMapCellPosition {}
+        set previousOnPathGeographicMapCellPosition {}
+        set nextUnvisitedOnPathGeographicMapCellPosition {}
+        set nextOnPathGeographicMapCellPosition {}
+        set nextChosenOnPathGeographicMapCellPosition {}
     }
     method initFields_GeographicMapCellPathHistoryInfo {} {
         my jset previousGeographicMapCellPosition [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]

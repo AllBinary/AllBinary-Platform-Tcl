@@ -24,7 +24,8 @@ oo::class create ::GameCanvasNonBotPaintable {
 
 oo::define ::GameCanvasNonBotPaintable {
     method initDefaults_GameCanvasNonBotPaintable {} {
-        my jset gameCanvas {}
+        my variable gameCanvas
+        set gameCanvas {}
     }
     method initFields_GameCanvasNonBotPaintable {} {
         
@@ -34,7 +35,6 @@ oo::define ::GameCanvasNonBotPaintable {
     constructor {gameCanvas} {
         my initDefaults_GameCanvasNonBotPaintable
         next
-        my initFields_GameCanvasNonBotPaintable
         my jset gameCanvas $gameCanvas
     }
     

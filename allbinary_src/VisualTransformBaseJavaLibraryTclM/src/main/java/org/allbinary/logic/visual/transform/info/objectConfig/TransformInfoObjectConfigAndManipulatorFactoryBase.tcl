@@ -11,57 +11,56 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.info.objectConfig
 
-package org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigAndManipulatorFactoryBase;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigAndManipulatorFactoryInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+if {[info object isa class ::TransformInfoObjectConfigAndManipulatorFactoryBase]} {
+    oo::define ::TransformInfoObjectConfigAndManipulatorFactoryBase superclass ::JObject
+} else {
+oo::class create ::TransformInfoObjectConfigAndManipulatorFactoryBase {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+oo::define ::TransformInfoObjectConfigAndManipulatorFactoryBase {
+    method initDefaults_TransformInfoObjectConfigAndManipulatorFactoryBase {} {
+        my variable commonStrings
+        set commonStrings {}
+    }
+    method initFields_TransformInfoObjectConfigAndManipulatorFactoryBase {} {
+        my jset commonStrings [::CommonStrings::getInstance]
+        return
+    }
+
+    constructor {} {
+        my initDefaults_TransformInfoObjectConfigAndManipulatorFactoryBase
+        next
+        my initFields_TransformInfoObjectConfigAndManipulatorFactoryBase
+    }
+    
+    method getInstance {args} {
+        if {[llength $args] == 3 && [joverload $args {AbeClientInformationInterface TransformInfoInterface AbPath}]} {
+            lassign $args abeClientInformation transformInfoInterface objectConfigFileAbPath
+        ::error [jexception RuntimeException {}]
+            return
+        }
+        if {[llength $args] == 2} {
+            lassign $args abeClientInformation transformInfoInterface
+        ::error [jexception RuntimeException {}]
+            return
+        }
+        if {[llength $args] == 3 && [joverload $args {AbeClientInformationInterface TransformInfoInterface Document}]} {
+            lassign $args abeClientInformation transformInfoInterface document
+        ::error [jexception RuntimeException {}]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
+}
+jregisterclass {org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactoryBase} ::TransformInfoObjectConfigAndManipulatorFactoryBase {::TransformInfoObjectConfigAndManipulatorFactoryInterface}
+
+namespace eval ::TransformInfoObjectConfigAndManipulatorFactoryBase {
 }
 
-
-# throws Exception
-sub getInstance {
-    my ($self, $abeClientInformation, $transformInfoInterface, $objectConfigFileAbPath) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($self, $abeClientInformation, $transformInfoInterface) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($self, $abeClientInformation, $transformInfoInterface, $document) = @_;
-        die ("RuntimeException");
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::allbinary::string::CommonStrings ();
-use org::w3c::dom::Document ();
-use org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigAndManipulatorFactoryInterface ();
-
-1;
 

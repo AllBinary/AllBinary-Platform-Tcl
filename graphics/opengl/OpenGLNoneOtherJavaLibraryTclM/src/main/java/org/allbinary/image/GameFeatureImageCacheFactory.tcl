@@ -29,9 +29,7 @@ oo::define ::GameFeatureImageCacheFactory {
     }
 
     constructor {} {
-        my initDefaults_GameFeatureImageCacheFactory
         next
-        my initFields_GameFeatureImageCacheFactory
     }
     
     

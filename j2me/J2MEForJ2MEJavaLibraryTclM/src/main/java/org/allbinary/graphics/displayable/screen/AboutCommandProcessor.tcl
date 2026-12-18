@@ -29,9 +29,7 @@ oo::define ::AboutCommandProcessor {
     }
 
     constructor {} {
-        my initDefaults_AboutCommandProcessor
         next
-        my initFields_AboutCommandProcessor
     }
     
     

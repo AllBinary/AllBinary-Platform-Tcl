@@ -11,38 +11,58 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.template
 
-package org::allbinary::logic::visual::transform::template::XslData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::visual::transform::template::XslData'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{NAME} = "XSL_NAME";
-    $self->{ROOT_IMPORT_URI} = "ROOT_IMPORT_URI";
+if {[info object isa class ::XslData]} {
+    oo::define ::XslData superclass ::JObject
+} else {
+oo::class create ::XslData {
+    superclass ::JObject
+}
 }
 
+oo::define ::XslData {
+    method initDefaults_XslData {} {
+        my variable NAME ROOT_IMPORT_URI
+        set NAME {}
+        set ROOT_IMPORT_URI {}
+    }
+    method initFields_XslData {} {
+        my jset NAME "XSL_NAME"
+        my jset ROOT_IMPORT_URI "ROOT_IMPORT_URI"
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_XslData
+        next
+        my initFields_XslData
+    }
+}
+jregisterclass {org.allbinary.logic.visual.transform.template.XslData} ::XslData
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::visual::transform::template::XslData::instance;
+namespace eval ::XslData {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::XslData new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::XslData::staticGet_instance]
+    }
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-
-1;
 

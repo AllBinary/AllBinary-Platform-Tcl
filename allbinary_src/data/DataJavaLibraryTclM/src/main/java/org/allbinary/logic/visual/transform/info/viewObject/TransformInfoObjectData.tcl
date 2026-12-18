@@ -11,38 +11,58 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.info.viewObject
 
-package org::allbinary::logic::visual::transform::info::viewObject::TransformInfoObjectData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::visual::transform::info::viewObject::TransformInfoObjectData'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{UNCRYPTED_EXTENSION} = "class";
-    $self->{ENCRYPTED_EXTENSION} = "abw";
+if {[info object isa class ::TransformInfoObjectData]} {
+    oo::define ::TransformInfoObjectData superclass ::JObject
+} else {
+oo::class create ::TransformInfoObjectData {
+    superclass ::JObject
+}
 }
 
+oo::define ::TransformInfoObjectData {
+    method initDefaults_TransformInfoObjectData {} {
+        my variable UNCRYPTED_EXTENSION ENCRYPTED_EXTENSION
+        set UNCRYPTED_EXTENSION {}
+        set ENCRYPTED_EXTENSION {}
+    }
+    method initFields_TransformInfoObjectData {} {
+        my jset UNCRYPTED_EXTENSION "class"
+        my jset ENCRYPTED_EXTENSION "abw"
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_TransformInfoObjectData
+        next
+        my initFields_TransformInfoObjectData
+    }
+}
+jregisterclass {org.allbinary.logic.visual.transform.info.viewObject.TransformInfoObjectData} ::TransformInfoObjectData
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::visual::transform::info::viewObject::TransformInfoObjectData::instance;
+namespace eval ::TransformInfoObjectData {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::TransformInfoObjectData new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::TransformInfoObjectData::staticGet_instance]
+    }
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-
-1;
 

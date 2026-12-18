@@ -30,9 +30,7 @@ oo::define ::SpecialAnalogRightTriggerGameInputProcessor {
     }
     
     constructor {collidableDestroyableDamageableLayer} {
-        my initDefaults_SpecialAnalogRightTriggerGameInputProcessor
         next $collidableDestroyableDamageableLayer
-        my initFields_SpecialAnalogRightTriggerGameInputProcessor
     }
     
 

@@ -24,8 +24,9 @@ oo::class create ::MainGameDemoStatePaintable {
 
 oo::define ::MainGameDemoStatePaintable {
     method initDefaults_MainGameDemoStatePaintable {} {
-        my jset ownershipPaintableInterface {}
-        my jset menuPaintableInterface {}
+        my variable ownershipPaintableInterface menuPaintableInterface
+        set ownershipPaintableInterface {}
+        set menuPaintableInterface {}
     }
     method initFields_MainGameDemoStatePaintable {} {
         
@@ -36,7 +37,6 @@ oo::define ::MainGameDemoStatePaintable {
     constructor {ownershipPaintableInterface menuPaintableInterface} {
         my initDefaults_MainGameDemoStatePaintable
         next
-        my initFields_MainGameDemoStatePaintable
         my jset ownershipPaintableInterface $ownershipPaintableInterface
         my jset menuPaintableInterface $menuPaintableInterface
     }

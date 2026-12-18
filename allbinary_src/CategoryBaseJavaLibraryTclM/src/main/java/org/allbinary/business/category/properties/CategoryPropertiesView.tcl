@@ -11,45 +11,43 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.category.properties
 
-package org::allbinary::business::category::properties::CategoryPropertiesView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::data::tree::dom::DomNodeInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{categoryPropertiesInterface} = undef;
+if {[info object isa class ::CategoryPropertiesView]} {
+    oo::define ::CategoryPropertiesView superclass ::JObject
+} else {
+oo::class create ::CategoryPropertiesView {
+    superclass ::JObject
+}
 }
 
+oo::define ::CategoryPropertiesView {
+    method initDefaults_CategoryPropertiesView {} {
+        my variable categoryPropertiesInterface
+        set categoryPropertiesInterface {}
+    }
+    method initFields_CategoryPropertiesView {} {
+        
+        return
+    }
+    
+    constructor {categoryPropertiesInterface} {
+        my initDefaults_CategoryPropertiesView
+        next
+        my jset categoryPropertiesInterface $categoryPropertiesInterface
+    }
+    
 
-sub new {
-    my ($class, $categoryPropertiesInterface) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{categoryPropertiesInterface} = $categoryPropertiesInterface;
-    return $self;
+    method toXmlNode {document} {
+        set categoryNode [$document createElement [[::CategoryData::getInstance] jget NAME]]
+        set newCategoryNode $categoryNode
+        $newCategoryNode setAttribute [[::CategoryData::getInstance] jget LABEL] [[my jget categoryPropertiesInterface] getValue]
+        return $categoryNode
+    }
+}
+jregisterclass {org.allbinary.business.category.properties.CategoryPropertiesView} ::CategoryPropertiesView {::DomNodeInterface}
+
+namespace eval ::CategoryPropertiesView {
 }
 
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-        my $categoryNode = $document->createElement('org::allbinary::business::category::CategoryData'->getInstance()->{NAME});
-        my $newCategoryNode = $categoryNode;
-        $newCategoryNode->setAttribute('org::allbinary::business::category::CategoryData'->getInstance()->{LABEL}, $self->{categoryPropertiesInterface}->getValue());
-        return $categoryNode;
-}
-
-use java::lang::Object ();
-use org::allbinary::business::category::CategoryData ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Element ();
-use org::w3c::dom::Node ();
-
-1;
 

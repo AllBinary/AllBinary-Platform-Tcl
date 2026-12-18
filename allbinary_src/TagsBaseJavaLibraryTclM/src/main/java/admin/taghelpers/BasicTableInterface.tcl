@@ -11,43 +11,46 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.taghelpers
 
-# Java interface
-package admin::taghelpers::BasicTableInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-# throws Exception
-sub drop {
-    my ($self) = @_;
-    die "abstract method drop";
+if {[info object isa class ::BasicTableInterface]} {
+    oo::define ::BasicTableInterface superclass ::JObject
+} else {
+oo::class create ::BasicTableInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::BasicTableInterface {
+    method initDefaults_BasicTableInterface {} {
+    }
+    method initFields_BasicTableInterface {} {
+        return
+    }
+    
 
-# throws Exception
-sub create {
-    my ($self) = @_;
-    die "abstract method create";
+    method drop {} {
+        ::error [jexception AbstractMethodError drop]
+    }
+    
+
+    method create {} {
+        ::error [jexception AbstractMethodError create]
+    }
+    
+
+    method restore {} {
+        ::error [jexception AbstractMethodError restore]
+    }
+    
+
+    method backup {} {
+        ::error [jexception AbstractMethodError backup]
+    }
+}
+jregisterclass {admin.taghelpers.BasicTableInterface} ::BasicTableInterface
+
+namespace eval ::BasicTableInterface {
 }
 
-
-# throws Exception
-sub restore {
-    my ($self) = @_;
-    die "abstract method restore";
-}
-
-
-# throws Exception
-sub backup {
-    my ($self) = @_;
-    die "abstract method backup";
-}
-
-
-1;
 

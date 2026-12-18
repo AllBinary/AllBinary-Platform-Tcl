@@ -23,10 +23,11 @@ oo::class create ::EventStrings {
 
 oo::define ::EventStrings {
     method initDefaults_EventStrings {} {
-        my jset PERFORMANCE_MESSAGE {}
-        my jset TOTAL_LISTENERS {}
-        my jset LISTENER_LABEL {}
-        my jset FIRE_EVENT {}
+        my variable PERFORMANCE_MESSAGE TOTAL_LISTENERS LISTENER_LABEL FIRE_EVENT
+        set PERFORMANCE_MESSAGE {}
+        set TOTAL_LISTENERS {}
+        set LISTENER_LABEL {}
+        set FIRE_EVENT {}
     }
     method initFields_EventStrings {} {
         my jset PERFORMANCE_MESSAGE "Use Custom onEvent Methods for needed optimization"

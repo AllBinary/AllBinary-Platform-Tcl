@@ -11,58 +11,57 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.generic.user
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::HttpStoreComponentView}
 
-package views::generic::user::UserView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'views::business::context::modules::storefront::HttpStoreComponentView';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{user} = undef;
+if {[info object isa class ::UserView]} {
+    oo::define ::UserView superclass ::HttpStoreComponentView
+} else {
+oo::class create ::UserView {
+    superclass ::HttpStoreComponentView
+}
 }
 
+oo::define ::UserView {
+    method initDefaults_UserView {} {
+        my variable logUtil user
+        set logUtil {}
+        set user {}
+    }
+    method initFields_UserView {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        return
+    }
+    
+    constructor {transformInfoInterface} {
+        my initDefaults_UserView
+        next $transformInfoInterface
+        my initFields_UserView
+    }
+    
 
-sub new {
-    my ($class, $transformInfoInterface) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface);
-    _init_fields($self);
-        # super(...) made $self above
-    return $self;
-}
+    method addDomNodeInterfaces {} {
+        my addDomNodeInterface [::UserDomNode new [my jget user]]
+    }
+    
 
-
-sub addDomNodeInterfaces {
-    my ($self) = @_;
-        $self->addDomNodeInterface('org::allbinary::business::user::UserDomNode'->new($self->{user}));
-}
-
-
-# throws Exception
-sub view {
-    my ($self) = @_;
+    method view {} {
         try {
-            $self->addDomNodeInterfaces();
-            return $self->SUPER::view();
-        } catch ($e) {
-            if ($views::generic::user::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::generic::user::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "view()", $e);
+            my addDomNodeInterfaces
+            return [my [jsupermethod [self class] view]]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "view()" $e
             }
-            die $e;
+            ::error $e
         }
+    }
+}
+jregisterclass {views.generic.user.UserView} ::UserView
+
+namespace eval ::UserView {
 }
 
-use java::lang::Object ();
-use org::allbinary::business::user::UserDomNode ();
-use org::allbinary::business::user::UserInterface ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use views::business::context::modules::storefront::HttpStoreComponentView ();
-
-1;
 

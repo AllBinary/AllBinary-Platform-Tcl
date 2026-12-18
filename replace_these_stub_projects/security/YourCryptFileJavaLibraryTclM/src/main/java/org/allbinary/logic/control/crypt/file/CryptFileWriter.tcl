@@ -1,29 +1,32 @@
 # Generated Code Do Not Modify
+# package org.allbinary.logic.control.crypt.file
 
-package org::allbinary::logic::control::crypt::file::CryptFileWriter;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class, $decryptedExtension, $encryptedExtension) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::CryptFileWriter]} {
+    oo::define ::CryptFileWriter superclass ::JObject
+} else {
+oo::class create ::CryptFileWriter {
+    superclass ::JObject
+}
 }
 
+oo::define ::CryptFileWriter {
+    method initDefaults_CryptFileWriter {} {
+    }
+    method initFields_CryptFileWriter {} {
+        return
+    }
+    
+    constructor {decryptedExtension encryptedExtension} {
+        next
+    }
+    
 
-# throws Exception
-sub write {
-    my ($self, $fileAbPath, $document) = @_;
+    method write {fileAbPath document} {
+    }
+}
+jregisterclass {org.allbinary.logic.control.crypt.file.CryptFileWriter} ::CryptFileWriter
+
+namespace eval ::CryptFileWriter {
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::w3c::dom::Document ();
-
-1;
 

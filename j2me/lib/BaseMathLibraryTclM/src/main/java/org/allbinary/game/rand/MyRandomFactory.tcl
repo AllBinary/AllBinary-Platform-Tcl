@@ -24,8 +24,9 @@ oo::class create ::MyRandomFactory {
 
 oo::define ::MyRandomFactory {
     method initDefaults_MyRandomFactory {} {
-        my jset mathUtil {}
-        my jset rand {}
+        my variable mathUtil rand
+        set mathUtil {}
+        set rand {}
     }
     method initFields_MyRandomFactory {} {
         my jset mathUtil [::MathUtil::getInstance]

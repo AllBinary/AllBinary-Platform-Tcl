@@ -11,37 +11,56 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.dhtml.style.color
 
-package org::allbinary::logic::visual::dhtml::style::color::ColorData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::visual::dhtml::style::color::ColorData'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{NAME} = "COLOR_NAME";
+if {[info object isa class ::ColorData]} {
+    oo::define ::ColorData superclass ::JObject
+} else {
+oo::class create ::ColorData {
+    superclass ::JObject
+}
 }
 
+oo::define ::ColorData {
+    method initDefaults_ColorData {} {
+        my variable NAME
+        set NAME {}
+    }
+    method initFields_ColorData {} {
+        my jset NAME "COLOR_NAME"
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_ColorData
+        next
+        my initFields_ColorData
+    }
+}
+jregisterclass {org.allbinary.logic.visual.dhtml.style.color.ColorData} ::ColorData
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::visual::dhtml::style::color::ColorData::instance;
+namespace eval ::ColorData {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::ColorData new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::ColorData::staticGet_instance]
+    }
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-
-1;
 

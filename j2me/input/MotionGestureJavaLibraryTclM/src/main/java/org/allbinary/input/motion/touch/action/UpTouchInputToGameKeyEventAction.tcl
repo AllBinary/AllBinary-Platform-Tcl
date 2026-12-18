@@ -31,9 +31,7 @@ oo::define ::UpTouchInputToGameKeyEventAction {
     
     
     constructor {} {
-        my initDefaults_UpTouchInputToGameKeyEventAction
         next "Up Action" [[::TouchMotionGestureFactory::getInstance] jget UP] [[[::PlatformInputMappingFactory::getInstance] getPersistentInputMappingInstance] getInputMapping]
-        my initFields_UpTouchInputToGameKeyEventAction
     }
 }
 jregisterclass {org.allbinary.input.motion.touch.action.UpTouchInputToGameKeyEventAction} ::UpTouchInputToGameKeyEventAction

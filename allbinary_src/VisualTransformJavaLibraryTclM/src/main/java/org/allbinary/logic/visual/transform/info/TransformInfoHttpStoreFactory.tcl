@@ -11,43 +11,56 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.info
 
-package org::allbinary::logic::visual::transform::info::TransformInfoHttpStoreFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::logic::visual::transform::info::TransformInfoFactoryInterface';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::visual::transform::info::TransformInfoHttpStoreFactory'->new() };
-
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::visual::transform::info::TransformInfoHttpStoreFactory::instance;
+if {[info object isa class ::TransformInfoHttpStoreFactory]} {
+    oo::define ::TransformInfoHttpStoreFactory superclass ::JObject
+} else {
+oo::class create ::TransformInfoHttpStoreFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::TransformInfoHttpStoreFactory {
+    method initDefaults_TransformInfoHttpStoreFactory {} {
+    }
+    method initFields_TransformInfoHttpStoreFactory {} {
+        return
+    }
+    
+    
+    constructor {} {
+        next
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+    method getInstance {databaseHashMap propertiesHashMap pageContext} {
+        return [::TransformInfoHttpStore new $databaseHashMap $propertiesHashMap $pageContext]
+    }
+}
+jregisterclass {org.allbinary.logic.visual.transform.info.TransformInfoHttpStoreFactory} ::TransformInfoHttpStoreFactory {::TransformInfoFactoryInterface}
+
+namespace eval ::TransformInfoHttpStoreFactory {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::TransformInfoHttpStoreFactory new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::TransformInfoHttpStoreFactory::staticGet_instance]
+    }
 }
 
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($self, $databaseHashMap, $propertiesHashMap, $pageContext) = @_;
-        return 'org::allbinary::logic::visual::transform::info::TransformInfoHttpStore'->new($databaseHashMap, $propertiesHashMap, $pageContext);
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use java::util::HashMap ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::logic::visual::transform::info::TransformInfoFactoryInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfoHttpStore ();
-
-1;
 

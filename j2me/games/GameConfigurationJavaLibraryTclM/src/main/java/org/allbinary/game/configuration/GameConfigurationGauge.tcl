@@ -30,9 +30,7 @@ oo::define ::GameConfigurationGauge {
     }
     
     constructor {gameConfiguration} {
-        my initDefaults_GameConfigurationGauge
         next [$gameConfiguration getName] [junbox [$gameConfiguration isModifiable] booleanValue] [jint [expr {[junbox [$gameConfiguration getMaxValue] intValue] - [junbox [$gameConfiguration getMinValue] intValue]}]] [jint [expr {[junbox [$gameConfiguration getValue] intValue] - [junbox [$gameConfiguration getMinValue] intValue]}]]
-        my initFields_GameConfigurationGauge
     }
 }
 jregisterclass {org.allbinary.game.configuration.GameConfigurationGauge} ::GameConfigurationGauge

@@ -12,8 +12,9 @@ oo::class create ::ARectangleFilledAnimation {
 
 oo::define ::ARectangleFilledAnimation {
     method initDefaults_ARectangleFilledAnimation {} {
-        my jset x 0
-        my jset y 0
+        my variable x y
+        set x 0
+        set y 0
     }
     method initFields_ARectangleFilledAnimation {} {
         
@@ -24,7 +25,6 @@ oo::define ::ARectangleFilledAnimation {
     constructor {} {
         my initDefaults_ARectangleFilledAnimation
         next 0 0 [[::BasicColorFactory::getInstance] jget BLACK]
-        my initFields_ARectangleFilledAnimation
     }
     
 

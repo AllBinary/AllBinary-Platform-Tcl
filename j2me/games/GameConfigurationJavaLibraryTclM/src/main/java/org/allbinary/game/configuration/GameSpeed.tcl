@@ -29,9 +29,7 @@ oo::define ::GameSpeed {
     }
 
     constructor {} {
-        my initDefaults_GameSpeed
         next
-        my initFields_GameSpeed
     }
     
 

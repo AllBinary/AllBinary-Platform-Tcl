@@ -24,15 +24,16 @@ oo::class create ::WaypointRTSFormInput {
 
 oo::define ::WaypointRTSFormInput {
     method initDefaults_WaypointRTSFormInput {} {
-        my jset WAYPOINT_EVENT {}
-        my jset dragToSpotGameNotificationEvent {}
-        my jset spotTakenGameNotificationEvent {}
-        my jset buildingCollisionGameNotificationEvent {}
-        my jset roadCollisionGameNotificationEvent {}
-        my jset newWaypointGameNotificationEvent {}
-        my jset noMoneyGameNotificationEvent {}
-        my jset isPrimaryWaypointCreator false
-        my jset stickyAssociatedRtsLayer {}
+        my variable WAYPOINT_EVENT dragToSpotGameNotificationEvent spotTakenGameNotificationEvent buildingCollisionGameNotificationEvent roadCollisionGameNotificationEvent newWaypointGameNotificationEvent noMoneyGameNotificationEvent isPrimaryWaypointCreator stickyAssociatedRtsLayer
+        set WAYPOINT_EVENT {}
+        set dragToSpotGameNotificationEvent {}
+        set spotTakenGameNotificationEvent {}
+        set buildingCollisionGameNotificationEvent {}
+        set roadCollisionGameNotificationEvent {}
+        set newWaypointGameNotificationEvent {}
+        set noMoneyGameNotificationEvent {}
+        set isPrimaryWaypointCreator false
+        set stickyAssociatedRtsLayer {}
     }
     method initFields_WaypointRTSFormInput {} {
         my jset WAYPOINT_EVENT [::RTSLayerEvent new [::NullRTSLayer::staticGet_NULL_RTS_LAYER]]
@@ -195,6 +196,7 @@ oo::define ::WaypointRTSFormInput {
     
 
     method addWayPoint {layerInterface} {
+        my variable WAYPOINT_EVENT
         set stickyAssociatedAdvandedRtsLayer [my jget stickyAssociatedRtsLayer]
         set list [[$stickyAssociatedAdvandedRtsLayer getWaypointBehavior] getOwnedWaypointList]
         [::RTSLayerUtil::getInstance] destroyAndClear $list
@@ -202,8 +204,8 @@ oo::define ::WaypointRTSFormInput {
         if {[my jget isPrimaryWaypointCreator]} {
             [::PrimaryWaypointHelper::getInstance] setWaypointLayer $layerInterface
         }
-        [my jget WAYPOINT_EVENT] setRtsLayer $layerInterface
-        [::WaypointEventHandlerFactory::getInstance [[$layerInterface getGroupInterface] get 0]] fireEvent [my jget WAYPOINT_EVENT]
+        $WAYPOINT_EVENT setRtsLayer $layerInterface
+        [::WaypointEventHandlerFactory::getInstance [[$layerInterface getGroupInterface] get 0]] fireEvent $WAYPOINT_EVENT
     }
 }
 jregisterclass {org.allbinary.game.input.form.WaypointRTSFormInput} ::WaypointRTSFormInput

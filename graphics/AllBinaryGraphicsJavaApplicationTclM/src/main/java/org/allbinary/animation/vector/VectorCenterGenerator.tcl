@@ -11,156 +11,151 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.animation.vector
 
-package org::allbinary::animation::vector::VectorCenterGenerator;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{minX} = 2147483647;
-    $self->{minY} = 2147483647;
-    $self->{maxX} = (-2147483648);
-    $self->{maxY} = (-2147483648);
-    $self->{dx} = 0;
-    $self->{dy} = 0;
-    $self->{width} = 0;
-    $self->{height} = 0;
+if {[info object isa class ::VectorCenterGenerator]} {
+    oo::define ::VectorCenterGenerator superclass ::JObject
+} else {
+oo::class create ::VectorCenterGenerator {
+    superclass ::JObject
+}
 }
 
+oo::define ::VectorCenterGenerator {
+    method initDefaults_VectorCenterGenerator {} {
+        my variable logUtil commonStrings minX minY maxX maxY dx dy width height
+        set logUtil {}
+        set commonStrings {}
+        set minX 0
+        set minY 0
+        set maxX 0
+        set maxY 0
+        set dx 0
+        set dy 0
+        set width 0
+        set height 0
+    }
+    method initFields_VectorCenterGenerator {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset minX [::Integer::staticGet_MAX_VALUE]
+        my jset minY [::Integer::staticGet_MAX_VALUE]
+        my jset maxX [::Integer::staticGet_MIN_VALUE]
+        my jset maxY [::Integer::staticGet_MIN_VALUE]
+        my jset dx 0
+        my jset dy 0
+        
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_VectorCenterGenerator
+        next
+        my initFields_VectorCenterGenerator
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-# throws Exception
-sub calculate {
-    my ($self, $hashMap) = @_;
-        my $graphicItemArray = $hashMap->keySet()->toArray();
-        my $size = scalar(@{$graphicItemArray});
-        for (my $index = 0; $index < $size; $index++) {
-            my $item = $hashMap->get($graphicItemArray->[$index]);
-            if ($item->getName() eq 'org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem'->getStaticName()) {
-                $self->getInstance($item->getPointsInterface()->getPoints());
+    method calculate {hashMap} {
+        my variable logUtil commonStrings minX minY maxX maxY
+        set graphicItemArray [[$hashMap keySet] toArray]
+        set size [$graphicItemArray length]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set item [$hashMap get [$graphicItemArray get $index]]
+            if {[expr {[$item getName] eq [::LinesGraphicItem::getStaticName]}]} {
+                my getInstance [[$item getPointsInterface] getPoints]
             }
         }
-        $self->{logUtil}->putF("minX: " . $self->{minX} . " minY: " . $self->{minY} . " maxX: " . $self->{maxX} . " maxY: " . $self->{maxY}, $self, $self->{commonStrings}->{GET_INSTANCE});
-        $self->setWidth($self->{maxX} - $self->{minX});
-        $self->setHeight($self->{maxY} - $self->{minY});
-        my $max = $self->getWidth();
-        if ($self->getHeight() > $max) {
-            $max = $self->getHeight();
+        $logUtil putF [string cat [string cat [string cat [string cat [string cat [string cat [string cat "minX: " [jstr $minX]] " minY: "] [jstr $minY]] " maxX: "] [jstr $maxX]] " maxY: "] [jstr $maxY]] [self] [$commonStrings jget GET_INSTANCE]
+        my setWidth [jint [expr {$maxX - $minX}]]
+        my setHeight [jint [expr {$maxY - $minY}]]
+        set max [my getWidth]
+        if {[expr {[my getHeight] > $max}]} {
+            set max [my getHeight]
         }
-        my $middle = int($max / 2);
-        my $commonLabels = 'org::allbinary::string::CommonLabels'->getInstance();
-        my $s = 'org::allbinary::logic::string::StringMaker'->new()->append($commonLabels->{WIDTH_LABEL})->appendint($self->getWidth())->append($commonLabels->{HEIGHT_LABEL})->appendint($self->getHeight())->append(" max: ")->appendint($max)->append(" middle: ")->appendint($middle)->toString();
-        $self->{logUtil}->putF($s, $self, $self->{commonStrings}->{GET_INSTANCE});
-        my $currentMiddleX = $self->{minX} + int($self->getWidth() / 2);
-        my $currentMiddleY = $self->{minY} + int($self->getHeight() / 2);
-        $self->{dx} = $middle - $currentMiddleX;
-        $self->{dy} = $middle - $currentMiddleY;
-}
+        set middle [jdiv $max 2]
+        set commonLabels [::CommonLabels::getInstance]
+        set s [jstr [[[[[[[[[::StringMaker new] append [$commonLabels jget WIDTH_LABEL]] appendint [my getWidth]] append [$commonLabels jget HEIGHT_LABEL]] appendint [my getHeight]] append " max: "] appendint $max] append " middle: "] appendint $middle]]
+        $logUtil putF $s [self] [$commonStrings jget GET_INSTANCE]
+        set currentMiddleX [jint [expr {$minX + [jdiv [my getWidth] 2]}]]
+        set currentMiddleY [jint [expr {$minY + [jdiv [my getHeight] 2]}]]
+        my jset dx [jint [expr {$middle - $currentMiddleX}]]
+        my jset dy [jint [expr {$middle - $currentMiddleY}]]
+    }
+    
 
-
-# throws Exception
-sub transform {
-    my ($self, $hashMap) = @_;
-        $self->calculate($hashMap);
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append(" dx: ")->appendint($self->{dx})->append(" dy: ")->appendint($self->{dy})->toString(), $self, $self->{commonStrings}->{GET_INSTANCE});
-        my $graphicItemArray = $hashMap->keySet()->toArray();
-        my $size = scalar(@{$graphicItemArray});
-        for (my $index = 0; $index < $size; $index++) {
-            my $item = $hashMap->get($graphicItemArray->[$index]);
-            my $list = 'org::allbinary::animation::vector::VectorCenterGenerator'->translate($item->getPointsInterface()->getPoints(), $self->{dx}, $self->{dy});
-            my $newPoints = 'org::allbinary::graphics::j2me::workarea::tools::Points'->new();
-            $newPoints->addPoints($list);
-            $item->setPointsInterface($newPoints);
+    method transform {hashMap} {
+        my variable dx dy
+        my calculate $hashMap
+        [my jget logUtil] putF [jstr [[[[[::StringMaker new] append " dx: "] appendint $dx] append " dy: "] appendint $dy]] [self] [[my jget commonStrings] jget GET_INSTANCE]
+        set graphicItemArray [[$hashMap keySet] toArray]
+        set size [$graphicItemArray length]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set item [$hashMap get [$graphicItemArray get $index]]
+            set list [::VectorCenterGenerator::translate [[$item getPointsInterface] getPoints] $dx $dy]
+            set newPoints [::Points new]
+            $newPoints addPoints $list
+            $item setPointsInterface $newPoints
         }
-}
+    }
+    
 
-
-# throws Exception
-sub getInstance {
-    my ($self, $pointVector) = @_;
+    method getInstance {pointVector} {
+        my variable commonStrings minX minY maxX maxY
         try {
-            my $size = $pointVector->size();
-            for (my $index = 0; $index < $size; $index++) {
-                my $point = $pointVector->get($index);
-                if ($point->getX() < $self->{minX}) {
-                    $self->{minX} = $point->getX();
+            set size [$pointVector size]
+            for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                set point [$pointVector get $index]
+                if {[expr {[$point getX] < $minX}]} {
+                    my jset minX [$point getX]
                 }
-                if ($point->getX() > $self->{maxX}) {
-                    $self->{maxX} = $point->getX();
+                if {[expr {[$point getX] > $maxX}]} {
+                    my jset maxX [$point getX]
                 }
-                if ($point->getY() < $self->{minY}) {
-                    $self->{minY} = $point->getY();
+                if {[expr {[$point getY] < $minY}]} {
+                    my jset minY [$point getY]
                 }
-                if ($point->getY() > $self->{maxY}) {
-                    $self->{maxY} = $point->getY();
+                if {[expr {[$point getY] > $maxY}]} {
+                    my jset maxY [$point getY]
                 }
             }
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{GET_INSTANCE}, $e);
-            die $e;
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget GET_INSTANCE] $e
+            ::error $e
         }
+    }
+    
+    
+
+    method getWidth {} {
+        return [my jget width]
+    }
+    
+
+    method setWidth {width} {
+        my jset width $width
+    }
+    
+
+    method getHeight {} {
+        return [my jget height]
+    }
+    
+
+    method setHeight {height} {
+        my jset height $height
+    }
+}
+jregisterclass {org.allbinary.animation.vector.VectorCenterGenerator} ::VectorCenterGenerator
+
+namespace eval ::VectorCenterGenerator {
+    proc translate {list x y} {
+        set graphicsPipe [::BasicGraphicsPipeline new $list]
+        $graphicsPipe createMatrix
+        $graphicsPipe translate $x $y
+        return [$graphicsPipe getMatrix]
+    }
 }
 
-
-# throws Exception
-sub translate {
-    my ($class, $list, $x, $y) = @_;
-        my $graphicsPipe = 'org::allbinary::graphics::pipeline::BasicGraphicsPipeline'->new($list);
-        $graphicsPipe->createMatrix();
-        $graphicsPipe->translate($x, $y);
-        return $graphicsPipe->getMatrix();
-}
-
-
-sub getWidth {
-    my ($self) = @_;
-        return $self->{width};
-}
-
-
-sub setWidth {
-    my ($self, $width) = @_;
-        $self->{width} = $width;
-}
-
-
-sub getHeight {
-    my ($self) = @_;
-        return $self->{height};
-}
-
-
-sub setHeight {
-    my ($self, $height) = @_;
-        $self->{height} = $height;
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::graphics::j2me::workarea::tools::GraphicItemInterface ();
-use org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem ();
-use org::allbinary::graphics::j2me::workarea::tools::Points ();
-use org::allbinary::graphics::pipeline::BasicGraphicsPipeline ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::BasicArrayList ();
-
-1;
 

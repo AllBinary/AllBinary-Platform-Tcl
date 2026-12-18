@@ -11,116 +11,119 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.money.payment.types
 
-package org::allbinary::business::user::commerce::money::payment::types::PaymentType;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{basicPaymentType} = undef;
-    $self->{paymentTransactionInterfaceFactoryInterface} = undef;
-    $self->{paymentProcessorInterfaceFactoryInterface} = undef;
+if {[info object isa class ::PaymentType]} {
+    oo::define ::PaymentType superclass ::JObject
+} else {
+oo::class create ::PaymentType {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new3(@arguments) if scalar(@arguments) == 3;
-    die "No constructor of PaymentType takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new1 {
-    my ($class, $basicPaymentType) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{basicPaymentType} = $basicPaymentType;
-        $self->{paymentTransactionInterfaceFactoryInterface} = undef;
-        $self->{paymentProcessorInterfaceFactoryInterface} = undef;
-        'org::allbinary::business::user::commerce::money::payment::types::PaymentTypeUtil'->getInstance()->add($self);
-    return $self;
-}
-
-
-sub _new3 {
-    my ($class, $basicPaymentType, $paymentTransactionInterfaceFactoryInterface, $paymentProcessorInterfaceFactoryInterface) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{basicPaymentType} = $basicPaymentType;
-        $self->{paymentTransactionInterfaceFactoryInterface} = $paymentTransactionInterfaceFactoryInterface;
-        $self->{paymentProcessorInterfaceFactoryInterface} = $paymentProcessorInterfaceFactoryInterface;
-        'org::allbinary::business::user::commerce::money::payment::types::PaymentTypeUtil'->getInstance()->add($self);
-    return $self;
-}
-
-
-# throws Exception
-sub getPaymentTransactionInterfaceFactoryInterface {
-    my ($self) = @_;
-        if (!defined($self->{paymentTransactionInterfaceFactoryInterface})) {
-            die ("PaymentTransactionInterfaceFactoryInterface is Null");
+oo::define ::PaymentType {
+    method initDefaults_PaymentType {} {
+        my variable basicPaymentType paymentTransactionInterfaceFactoryInterface paymentProcessorInterfaceFactoryInterface
+        set basicPaymentType {}
+        set paymentTransactionInterfaceFactoryInterface {}
+        set paymentProcessorInterfaceFactoryInterface {}
+    }
+    method initFields_PaymentType {} {
+        
+        
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_PaymentType
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs basicPaymentType
+                lappend jctorCalls [list jctor_PaymentType_1 {*}$jctorArgs]
+                next 
+                break
+            }
+            if {[llength $jctorArgs] == 3} {
+                lassign $jctorArgs basicPaymentType paymentTransactionInterfaceFactoryInterface paymentProcessorInterfaceFactoryInterface
+                lappend jctorCalls [list jctor_PaymentType_2 {*}$jctorArgs]
+                next 
+                break
+            }
+            ::error "No matching PaymentType constructor for [llength $jctorArgs] arguments"
         }
-        return $self->{paymentTransactionInterfaceFactoryInterface};
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_PaymentType_1 {basicPaymentType} {
+        my jset basicPaymentType $basicPaymentType
+        my jset paymentTransactionInterfaceFactoryInterface {}
+        my jset paymentProcessorInterfaceFactoryInterface {}
+        [::PaymentTypeUtil::getInstance] add [self]
+    }
+    
+    method jctor_PaymentType_2 {basicPaymentType paymentTransactionInterfaceFactoryInterface paymentProcessorInterfaceFactoryInterface} {
+        my jset basicPaymentType $basicPaymentType
+        my jset paymentTransactionInterfaceFactoryInterface $paymentTransactionInterfaceFactoryInterface
+        my jset paymentProcessorInterfaceFactoryInterface $paymentProcessorInterfaceFactoryInterface
+        [::PaymentTypeUtil::getInstance] add [self]
+    }
+    
+
+    method getPaymentTransactionInterfaceFactoryInterface {} {
+        my variable paymentTransactionInterfaceFactoryInterface
+        if {[expr {$paymentTransactionInterfaceFactoryInterface eq {}}]} {
+            ::error [jexception Exception "PaymentTransactionInterfaceFactoryInterface is Null"]
+        }
+        return $paymentTransactionInterfaceFactoryInterface
+    }
+    
+
+    method getPaymentProcessorInterfaceFactoryInterface {} {
+        my variable paymentProcessorInterfaceFactoryInterface
+        if {[expr {$paymentProcessorInterfaceFactoryInterface eq {}}]} {
+            ::error [jexception Exception "PaymentProcessorInterfaceFactoryInterface is Null"]
+        }
+        return $paymentProcessorInterfaceFactoryInterface
+    }
+    
+
+    method toVector {} {
+        my variable paymentTransactionInterfaceFactoryInterface paymentProcessorInterfaceFactoryInterface
+        set vector [::BasicArrayListD new]
+        $vector addAllList [[my getBasicPaymentType] toVector]
+        if {[expr {$paymentTransactionInterfaceFactoryInterface ne {}}]} {
+            $vector add [jclassname $paymentTransactionInterfaceFactoryInterface]
+        }
+        if {[expr {$paymentProcessorInterfaceFactoryInterface ne {}}]} {
+            $vector add [jclassname $paymentProcessorInterfaceFactoryInterface]
+        }
+        return $vector
+    }
+    
+
+    method toHashMap {} {
+        my variable paymentTransactionInterfaceFactoryInterface paymentProcessorInterfaceFactoryInterface
+        set hashMap [[::StdUtil::getInstance] createHashMap]
+        $hashMap putAll [[my getBasicPaymentType] toHashMap]
+        if {[expr {$paymentTransactionInterfaceFactoryInterface ne {}}]} {
+            $hashMap put [jstr [::PaymentGatewayData::staticGet_PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE]] [jclassname $paymentTransactionInterfaceFactoryInterface]
+        }
+        if {[expr {$paymentProcessorInterfaceFactoryInterface ne {}}]} {
+            $hashMap put [jstr [::PaymentGatewayData::staticGet_PAYMENTPROCESSORINTERFACEFACTORYINTERFACE]] [jclassname $paymentProcessorInterfaceFactoryInterface]
+        }
+        return $hashMap
+    }
+    
+
+    method getBasicPaymentType {} {
+        return [my jget basicPaymentType]
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.money.payment.types.PaymentType} ::PaymentType
+
+namespace eval ::PaymentType {
 }
 
-
-# throws Exception
-sub getPaymentProcessorInterfaceFactoryInterface {
-    my ($self) = @_;
-        if (!defined($self->{paymentProcessorInterfaceFactoryInterface})) {
-            die ("PaymentProcessorInterfaceFactoryInterface is Null");
-        }
-        return $self->{paymentProcessorInterfaceFactoryInterface};
-}
-
-
-sub toVector {
-    my ($self) = @_;
-        my $vector = 'org::allbinary::util::BasicArrayListD'->new();
-        $vector->addAllList($self->getBasicPaymentType()->toVector());
-        if (defined($self->{paymentTransactionInterfaceFactoryInterface})) {
-            $vector->add(ref($self->{paymentTransactionInterfaceFactoryInterface}));
-        }
-        if (defined($self->{paymentProcessorInterfaceFactoryInterface})) {
-            $vector->add(ref($self->{paymentProcessorInterfaceFactoryInterface}));
-        }
-        return $vector;
-}
-
-
-sub toHashMap {
-    my ($self) = @_;
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $hashMap->putAll($self->getBasicPaymentType()->toHashMap());
-        if (defined($self->{paymentTransactionInterfaceFactoryInterface})) {
-            $hashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE->toString(), ref($self->{paymentTransactionInterfaceFactoryInterface}));
-        }
-        if (defined($self->{paymentProcessorInterfaceFactoryInterface})) {
-            $hashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PAYMENTPROCESSORINTERFACEFACTORYINTERFACE->toString(), ref($self->{paymentProcessorInterfaceFactoryInterface}));
-        }
-        return $hashMap;
-}
-
-
-sub getBasicPaymentType {
-    my ($self) = @_;
-        return $self->{basicPaymentType};
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData ();
-use org::allbinary::business::user::commerce::money::payment::gateway::processor::PaymentProcessorInterfaceFactoryInterface ();
-use org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionInterfaceFactoryInterface ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::business::user::commerce::money::payment::types::PaymentTypeUtil ();
-
-1;
 

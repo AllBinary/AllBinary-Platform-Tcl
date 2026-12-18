@@ -11,81 +11,78 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.system.loader
 
-package org::allbinary::logic::system::loader::NativeLibraryHelperWrapper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{libraryName} = undef;
-    $self->{loader} = undef;
-    $self->{anyType} = undef;
+if {[info object isa class ::NativeLibraryHelperWrapper]} {
+    oo::define ::NativeLibraryHelperWrapper superclass ::JObject
+} else {
+oo::class create ::NativeLibraryHelperWrapper {
+    superclass ::JObject
+}
 }
 
+oo::define ::NativeLibraryHelperWrapper {
+    method initDefaults_NativeLibraryHelperWrapper {} {
+        my variable libraryName loader anyType
+        set libraryName {}
+        set loader {}
+        set anyType {}
+    }
+    method initFields_NativeLibraryHelperWrapper {} {
+        
+        
+        
+        return
+    }
+    
+    constructor {libraryName} {
+        my initDefaults_NativeLibraryHelperWrapper
+        next
+        my setLibraryName $libraryName
+    }
+    
 
-sub new {
-    my ($class, $libraryName) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->setLibraryName($libraryName);
-    return $self;
+    method load {} {
+        my variable loader anyType
+        set params [jarray 1 {} {ClassOrInterfaceType}]
+        $params set 0 [my getLibraryName]
+        set classes [jarray 1 {} {ClassOrInterfaceType}]
+        $classes set 0 [jclassname [my getLibraryName]]
+        my jset loader [::NativeLibraryClassLoader new [::ClassLoader::getSystemClassLoader]]
+        set myClass [$loader loadClass "dynamic.NativeLibraryHelper"]
+        set constructor [$myClass getConstructor $classes]
+        my jset anyType [$constructor newInstance $params]
+        set commonStrings [::CommonStrings::getInstance]
+        set method [[jclassname $anyType] getMethod [$commonStrings jget LOAD] {}]
+        $method invoke $anyType {}
+    }
+    
+
+    method unload {} {
+        my jset anyType {}
+        my jset loader {}
+        ::System::gc
+        ::System::gc
+    }
+    
+
+    method toString {} {
+        return [string cat "Library: " [jstr [my getLibraryName]]]
+    }
+    
+
+    method getLibraryName {} {
+        return [my jget libraryName]
+    }
+    
+
+    method setLibraryName {libraryName} {
+        my jset libraryName $libraryName
+    }
+}
+jregisterclass {org.allbinary.logic.system.loader.NativeLibraryHelperWrapper} ::NativeLibraryHelperWrapper
+
+namespace eval ::NativeLibraryHelperWrapper {
 }
 
-
-# throws Exception
-sub load {
-    my ($self) = @_;
-        my $params = [(undef) x (1)];
-        $params->[0] = $self->getLibraryName();
-        my $classes = [(undef) x (1)];
-        $classes->[0] = ref($self->getLibraryName());
-        $self->{loader} = 'org::allbinary::logic::system::loader::NativeLibraryClassLoader'->new(ref($self)->getClassLoader());
-        my $myClass = $self->{loader}->loadClass("dynamic.NativeLibraryHelper");
-        my $constructor = $myClass->getConstructor($classes);
-        $self->{anyType} = $constructor->newInstance($params);
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        my $method = ref($self->{anyType})->getMethod($commonStrings->{LOAD}, undef);
-        $method->invoke($self->{anyType}, undef);
-}
-
-
-sub unload {
-    my ($self) = @_;
-        $self->{anyType} = undef;
-        $self->{loader} = undef;
-        1;
-        1;
-}
-
-
-sub toString {
-    my ($self) = @_;
-        return "Library: " . $self->getLibraryName();
-}
-
-
-sub getLibraryName {
-    my ($self) = @_;
-        return $self->{libraryName};
-}
-
-
-sub setLibraryName {
-    my ($self, $libraryName) = @_;
-        $self->{libraryName} = $libraryName;
-}
-
-use java::lang::Object ();
-# use java::lang::reflect::Constructor ();
-# use java::lang::reflect::Method ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::system::loader::NativeLibraryClassLoader ();
-use java::lang::System ();
-
-1;
 

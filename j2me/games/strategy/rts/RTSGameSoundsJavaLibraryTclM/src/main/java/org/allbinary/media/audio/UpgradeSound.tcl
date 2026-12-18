@@ -29,9 +29,7 @@ oo::define ::UpgradeSound {
     }
     
     constructor {} {
-        my initDefaults_UpgradeSound
         next "resource:/wav/upgrade.wav"
-        my initFields_UpgradeSound
     }
     
 }

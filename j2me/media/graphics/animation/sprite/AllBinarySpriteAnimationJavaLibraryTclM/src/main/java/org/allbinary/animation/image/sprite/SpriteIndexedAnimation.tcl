@@ -24,9 +24,10 @@ oo::class create ::SpriteIndexedAnimation {
 
 oo::define ::SpriteIndexedAnimation {
     method initDefaults_SpriteIndexedAnimation {} {
-        my jset sprite {}
-        my jset image {}
-        my jset basicColorArray {}
+        my variable sprite image basicColorArray
+        set sprite {}
+        set image {}
+        set basicColorArray {}
     }
     method initFields_SpriteIndexedAnimation {} {
         
@@ -38,7 +39,6 @@ oo::define ::SpriteIndexedAnimation {
     constructor {sprite image basicColorArray animationBehavior} {
         my initDefaults_SpriteIndexedAnimation
         next $animationBehavior
-        my initFields_SpriteIndexedAnimation
         my jset sprite $sprite
         my jset image $image
         my jset basicColorArray $basicColorArray
@@ -55,8 +55,9 @@ oo::define ::SpriteIndexedAnimation {
     method setBasicColorP {args} {
         if {[llength $args] == 1} {
             lassign $args basicColor
-        for {set index 0} {[expr {$index < [[my jget basicColorArray] length]}]} {jpostincr index 1} {
-            if {[expr {$basicColor eq [[my jget basicColorArray] get $index]}]} {
+        my variable basicColorArray
+        for {set index 0} {[expr {$index < [$basicColorArray length]}]} {jpostincr index 1} {
+            if {[expr {$basicColor eq [$basicColorArray get $index]}]} {
                 my setFrame $index
                 break
             }
@@ -68,8 +69,9 @@ oo::define ::SpriteIndexedAnimation {
     
 
     method getBasicColorP {} {
-        if {[expr {[[my jget basicColorArray] length] < [my getFrame]}]} {
-            return [[my jget basicColorArray] get [my getFrame]]
+        my variable basicColorArray
+        if {[expr {[$basicColorArray length] < [my getFrame]}]} {
+            return [$basicColorArray get [my getFrame]]
         } else {
             return [[::BasicColorFactory::getInstance] jget WHITE]
         }
@@ -77,15 +79,17 @@ oo::define ::SpriteIndexedAnimation {
     
 
     method paintFrame {graphics frame x y} {
+        my variable sprite
         my setFrame $frame
-        [my jget sprite] setPosition $x $y
-        [my jget sprite] paint $graphics
+        $sprite setPosition $x $y
+        $sprite paint $graphics
     }
     
 
     method paintXY {graphics x y} {
-        [my jget sprite] setPosition $x $y
-        [my jget sprite] paint $graphics
+        my variable sprite
+        $sprite setPosition $x $y
+        $sprite paint $graphics
     }
     
 

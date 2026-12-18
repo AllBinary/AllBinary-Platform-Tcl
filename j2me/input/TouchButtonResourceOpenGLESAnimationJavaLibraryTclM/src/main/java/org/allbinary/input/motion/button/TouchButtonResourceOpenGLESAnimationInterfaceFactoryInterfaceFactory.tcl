@@ -30,9 +30,7 @@ oo::define ::TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactor
     }
     
     constructor {} {
-        my initDefaults_TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory
         next "OpenGL TouchButton Animations"
-        my initFields_TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory
     }
     
     method init {args} {

@@ -11,81 +11,75 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image.comparison.color
 
-package org::allbinary::media::image::comparison::color::ColorDelta;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::logic::util::cache::CacheableInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{rgb1} = 0;
-    $self->{rgb2} = 0;
-    $self->{key} = undef;
+if {[info object isa class ::ColorDelta]} {
+    oo::define ::ColorDelta superclass ::JObject
+} else {
+oo::class create ::ColorDelta {
+    superclass ::JObject
+}
 }
 
+oo::define ::ColorDelta {
+    method initDefaults_ColorDelta {} {
+        my variable rgb1 rgb2 key
+        set rgb1 0
+        set rgb2 0
+        set key {}
+    }
+    method initFields_ColorDelta {} {
+        
+        
+        
+        return
+    }
+    
+    constructor {rgb1 rgb2} {
+        my initDefaults_ColorDelta
+        next
+        my setRgb1 $rgb1
+        my setRgb2 $rgb2
+        my jset key [::ColorDelta::getKey $rgb1 $rgb2]
+    }
+    
 
-sub new {
-    my ($class, $rgb1, $rgb2) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->setRgb1($rgb1);
-        $self->setRgb2($rgb2);
-        $self->{key} = 'org::allbinary::media::image::comparison::color::ColorDelta'->getKey($rgb1, $rgb2);
-    return $self;
+    method getKey {} {
+        return [my jget key]
+    }
+    
+    
+
+    method getRgb1 {} {
+        return [my jget rgb1]
+    }
+    
+
+    method setRgb1 {rgb1} {
+        my jset rgb1 $rgb1
+    }
+    
+
+    method getRgb2 {} {
+        return [my jget rgb2]
+    }
+    
+
+    method setRgb2 {rgb2} {
+        my jset rgb2 $rgb2
+    }
+    
+
+    method toString {} {
+        return [jstr [[[[[[[::StringMaker new] append "ColorDelta: "] append [[::StringUtil::getInstance] toString1 [my getKey]]] append " RGB1: "] appendint [my getRgb1]] append " RGB2: "] appendint [my getRgb2]]]
+    }
+}
+jregisterclass {org.allbinary.media.image.comparison.color.ColorDelta} ::ColorDelta {::CacheableInterface}
+
+namespace eval ::ColorDelta {
+    proc getKey {rgb1 rgb2} {
+        return [jstr [[[[::StringMaker new] append [jstr $rgb1]] append [[::CommonSeps::getInstance] jget UNDERSCORE]] append [jstr $rgb2]]]
+    }
 }
 
-
-sub getKey {
-    my ($self) = @_;
-        return $self->{key};
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub getKey {
-    my ($class, $rgb1, $rgb2) = @_;
-        return 'org::allbinary::logic::string::StringMaker'->new()->append(("" . ($rgb1)))->append('org::allbinary::string::CommonSeps'->getInstance()->{UNDERSCORE})->append(("" . ($rgb2)))->toString();
-}
-
-
-sub getRgb1 {
-    my ($self) = @_;
-        return $self->{rgb1};
-}
-
-
-sub setRgb1 {
-    my ($self, $rgb1) = @_;
-        $self->{rgb1} = $rgb1;
-}
-
-
-sub getRgb2 {
-    my ($self) = @_;
-        return $self->{rgb2};
-}
-
-
-sub setRgb2 {
-    my ($self, $rgb2) = @_;
-        $self->{rgb2} = $rgb2;
-}
-
-
-sub toString {
-    my ($self) = @_;
-        return 'org::allbinary::logic::string::StringMaker'->new()->append("ColorDelta: ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($self->getKey()))->append(" RGB1: ")->appendint($self->getRgb1())->append(" RGB2: ")->appendint($self->getRgb2())->toString();
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::util::cache::CacheableInterface ();
-use org::allbinary::string::CommonSeps ();
-
-1;
 

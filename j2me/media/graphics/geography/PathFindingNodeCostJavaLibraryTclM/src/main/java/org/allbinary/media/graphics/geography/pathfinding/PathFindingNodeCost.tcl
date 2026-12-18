@@ -24,8 +24,9 @@ oo::class create ::PathFindingNodeCost {
 
 oo::define ::PathFindingNodeCost {
     method initDefaults_PathFindingNodeCost {} {
-        my jset commonSeps {}
-        my jset pathFindingNodeCostInfoP {}
+        my variable commonSeps pathFindingNodeCostInfoP
+        set commonSeps {}
+        set pathFindingNodeCostInfoP {}
     }
     method initFields_PathFindingNodeCost {} {
         my jset commonSeps [::CommonSeps::getInstance]

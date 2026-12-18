@@ -23,7 +23,8 @@ oo::class create ::AllBinaryLayerFactory {
 
 oo::define ::AllBinaryLayerFactory {
     method initDefaults_AllBinaryLayerFactory {} {
-        my jset rectangle {}
+        my variable rectangle
+        set rectangle {}
     }
     method initFields_AllBinaryLayerFactory {} {
         
@@ -33,7 +34,6 @@ oo::define ::AllBinaryLayerFactory {
     constructor {rectangle} {
         my initDefaults_AllBinaryLayerFactory
         next
-        my initFields_AllBinaryLayerFactory
         my jset rectangle $rectangle
     }
     

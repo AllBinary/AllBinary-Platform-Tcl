@@ -1,34 +1,55 @@
 # Generated Code Do Not Modify
+# package org.allbinary.logic.control.crypt
 
-package org::allbinary::logic::control::crypt::SuperCrypt;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $KEYMAX = 0;
-
-
-sub new {
-    my ($class, $key) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::SuperCrypt]} {
+    oo::define ::SuperCrypt superclass ::JObject
+} else {
+oo::class create ::SuperCrypt {
+    superclass ::JObject
+}
 }
 
+oo::define ::SuperCrypt {
+    method initDefaults_SuperCrypt {} {
+    }
+    method initFields_SuperCrypt {} {
+        return
+    }
+    
+    constructor {key} {
+        next
+    }
+    
 
-sub encrypt {
-    my ($self, $value) = @_;
-        return undef;
+    method encrypt {value} {
+        return {}
+    }
+    
+
+    method decrypt {value} {
+        return {}
+    }
+}
+jregisterclass {org.allbinary.logic.control.crypt.SuperCrypt} ::SuperCrypt
+
+namespace eval ::SuperCrypt {
+    variable KEYMAXValue {}
+    variable KEYMAXSet 0
+    proc staticGet_KEYMAX {} {
+        variable KEYMAXValue
+        variable KEYMAXSet
+        if {!$KEYMAXSet} {
+            set KEYMAXSet 1
+            set KEYMAXValue 0
+        }
+        return $KEYMAXValue
+    }
+    proc staticSet_KEYMAX {value} {
+        variable KEYMAXValue
+        variable KEYMAXSet
+        set KEYMAXSet 1
+        set KEYMAXValue $value
+    }
 }
 
-
-sub decrypt {
-    my ($self, $value) = @_;
-        return undef;
-}
-
-use java::lang::Object ();
-
-1;
 

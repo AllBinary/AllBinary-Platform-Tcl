@@ -24,9 +24,10 @@ oo::class create ::CollidableVehicleBehavior {
 
 oo::define ::CollidableVehicleBehavior {
     method initDefaults_CollidableVehicleBehavior {} {
-        my jset totalImpactVelocity 0
-        my jset halfImpactVelocityX 0
-        my jset halfImpactVelocityY 0
+        my variable totalImpactVelocity halfImpactVelocityX halfImpactVelocityY
+        set totalImpactVelocity 0
+        set halfImpactVelocityX 0
+        set halfImpactVelocityY 0
     }
     method initFields_CollidableVehicleBehavior {} {
         my jset totalImpactVelocity 0
@@ -62,6 +63,7 @@ oo::define ::CollidableVehicleBehavior {
     
 
     method collideVehicle {ownerLayer vehiclePropertiesCompositeInterface} {
+        my variable halfImpactVelocityX halfImpactVelocityY
         set ownerVehicleLayerInterface $ownerLayer
         set ownerVehicleProperties [$ownerVehicleLayerInterface getVehicleProperties]
         set vehicleProperties [$vehiclePropertiesCompositeInterface getVehicleProperties]
@@ -69,14 +71,14 @@ oo::define ::CollidableVehicleBehavior {
         set impactVelocityY [expr {[[[$ownerVehicleProperties getVelocityProperties] getVelocityYBasicDecimalP] getUnscaled] - [[[$vehicleProperties getVelocityProperties] getVelocityYBasicDecimalP] getUnscaled]}]
         if {[expr {$impactVelocityX != 0}]} {
             my jset halfImpactVelocityX [expr {$impactVelocityX >> 1}]
-            [[$ownerVehicleProperties getVelocityProperties] getVelocityXBasicDecimalP] addlong [my jget halfImpactVelocityX]
-            [[$vehicleProperties getVelocityProperties] getVelocityXBasicDecimalP] addlong [my jget halfImpactVelocityX]
+            [[$ownerVehicleProperties getVelocityProperties] getVelocityXBasicDecimalP] addlong $halfImpactVelocityX
+            [[$vehicleProperties getVelocityProperties] getVelocityXBasicDecimalP] addlong $halfImpactVelocityX
         } else {
         }
         if {[expr {$impactVelocityY != 0}]} {
             my jset halfImpactVelocityY [expr {$impactVelocityY >> 1}]
-            [[$ownerVehicleProperties getVelocityProperties] getVelocityYBasicDecimalP] addlong [my jget halfImpactVelocityY]
-            [[$vehicleProperties getVelocityProperties] getVelocityXBasicDecimalP] addlong [my jget halfImpactVelocityY]
+            [[$ownerVehicleProperties getVelocityProperties] getVelocityYBasicDecimalP] addlong $halfImpactVelocityY
+            [[$vehicleProperties getVelocityProperties] getVelocityXBasicDecimalP] addlong $halfImpactVelocityY
         } else {
         }
         my collideFriction $ownerVehicleLayerInterface

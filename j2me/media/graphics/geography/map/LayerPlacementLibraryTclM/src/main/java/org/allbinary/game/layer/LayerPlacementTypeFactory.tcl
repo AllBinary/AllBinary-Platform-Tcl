@@ -23,11 +23,12 @@ oo::class create ::LayerPlacementTypeFactory {
 
 oo::define ::LayerPlacementTypeFactory {
     method initDefaults_LayerPlacementTypeFactory {} {
-        my jset MAP {}
-        my jset LEFT {}
-        my jset DOWN {}
-        my jset UP {}
-        my jset RIGHT {}
+        my variable MAP LEFT DOWN UP RIGHT
+        set MAP {}
+        set LEFT {}
+        set DOWN {}
+        set UP {}
+        set RIGHT {}
     }
     method initFields_LayerPlacementTypeFactory {} {
         my jset MAP [::LayerPlacementType new [::Integer::staticGet_MAX_VALUE]]

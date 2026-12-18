@@ -23,12 +23,13 @@ oo::class create ::GameConfiguration {
 
 oo::define ::GameConfiguration {
     method initDefaults_GameConfiguration {} {
-        my jset name {}
-        my jset defaultValue {}
-        my jset value {}
-        my jset minValue {}
-        my jset maxValue {}
-        my jset modifiable {}
+        my variable name defaultValue value minValue maxValue modifiable
+        set name {}
+        set defaultValue {}
+        set value {}
+        set minValue {}
+        set maxValue {}
+        set modifiable {}
     }
     method initFields_GameConfiguration {} {
         my jset name [[::StringUtil::getInstance] jget EMPTY_STRING]

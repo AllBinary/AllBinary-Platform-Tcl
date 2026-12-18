@@ -23,24 +23,25 @@ oo::class create ::CanvasStrings {
 
 oo::define ::CanvasStrings {
     method initDefaults_CanvasStrings {} {
-        my jset CONSTRUCTOR {}
-        my jset PAUSE {}
-        my jset UN_PAUSE {}
-        my jset SET_FULL_SCREEN_MODE {}
-        my jset SIZE_CHANGED {}
-        my jset SCALED_IMAGES {}
-        my jset PAINT {}
-        my jset ON_DISPLAY_CHANGE_EVENT {}
-        my jset UPDATE_MEASUREMENT {}
-        my jset FD_WIDTH {}
-        my jset FD_HEIGHT {}
-        my jset EMPTY_CHILD_NAME_LIST {}
-        my jset ABOUT {}
-        my jset OPTIONS {}
-        my jset FONT_ATLAS {}
-        my jset OBJ_MODEL {}
-        my jset MD2_MODEL {}
-        my jset _PNG {}
+        my variable CONSTRUCTOR PAUSE UN_PAUSE SET_FULL_SCREEN_MODE SIZE_CHANGED SCALED_IMAGES PAINT ON_DISPLAY_CHANGE_EVENT UPDATE_MEASUREMENT FD_WIDTH FD_HEIGHT EMPTY_CHILD_NAME_LIST ABOUT OPTIONS FONT_ATLAS OBJ_MODEL MD2_MODEL _PNG
+        set CONSTRUCTOR {}
+        set PAUSE {}
+        set UN_PAUSE {}
+        set SET_FULL_SCREEN_MODE {}
+        set SIZE_CHANGED {}
+        set SCALED_IMAGES {}
+        set PAINT {}
+        set ON_DISPLAY_CHANGE_EVENT {}
+        set UPDATE_MEASUREMENT {}
+        set FD_WIDTH {}
+        set FD_HEIGHT {}
+        set EMPTY_CHILD_NAME_LIST {}
+        set ABOUT {}
+        set OPTIONS {}
+        set FONT_ATLAS {}
+        set OBJ_MODEL {}
+        set MD2_MODEL {}
+        set _PNG {}
     }
     method initFields_CanvasStrings {} {
         my jset CONSTRUCTOR "MyCanvas::MyCanvas"

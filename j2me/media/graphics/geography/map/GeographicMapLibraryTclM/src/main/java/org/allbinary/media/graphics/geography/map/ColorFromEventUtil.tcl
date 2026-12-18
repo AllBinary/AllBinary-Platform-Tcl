@@ -23,8 +23,9 @@ oo::class create ::ColorFromEventUtil {
 
 oo::define ::ColorFromEventUtil {
     method initDefaults_ColorFromEventUtil {} {
-        my jset YELLOW {}
-        my jset COLOR_INT 0
+        my variable YELLOW COLOR_INT
+        set YELLOW {}
+        set COLOR_INT 0
     }
     method initFields_ColorFromEventUtil {} {
         my jset YELLOW [[::BasicColorFactory::getInstance] jget YELLOW]

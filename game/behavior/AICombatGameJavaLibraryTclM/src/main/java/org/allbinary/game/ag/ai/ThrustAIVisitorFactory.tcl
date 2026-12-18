@@ -29,9 +29,7 @@ oo::define ::ThrustAIVisitorFactory {
     }
 
     constructor {} {
-        my initDefaults_ThrustAIVisitorFactory
         next
-        my initFields_ThrustAIVisitorFactory
     }
     
 }

@@ -11,65 +11,83 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.dhtml.style.css.property
 
-package org::allbinary::logic::visual::dhtml::style::css::property::CssPropertyView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::data::tree::dom::DomNodeInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{cssProperty} = undef;
+if {[info object isa class ::CssPropertyView]} {
+    oo::define ::CssPropertyView superclass ::JObject
+} else {
+oo::class create ::CssPropertyView {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of CssPropertyView takes " . scalar(@arguments) . " arguments";
+oo::define ::CssPropertyView {
+    method initDefaults_CssPropertyView {} {
+        my variable commonStrings cssProperty
+        set commonStrings {}
+        set cssProperty {}
+    }
+    method initFields_CssPropertyView {} {
+        my jset commonStrings [::CommonStrings::getInstance]
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_CssPropertyView
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {String}]} {
+                lassign $jctorArgs name
+                lappend jctorCalls [list jctor_CssPropertyView_1 {*}$jctorArgs]
+                next 
+                my initFields_CssPropertyView
+                break
+            }
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {Node}]} {
+                lassign $jctorArgs node
+                lappend jctorCalls [list jctor_CssPropertyView_2 {*}$jctorArgs]
+                next 
+                my initFields_CssPropertyView
+                break
+            }
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {CssProperty}]} {
+                lassign $jctorArgs cssProperty
+                lappend jctorCalls [list jctor_CssPropertyView_3 {*}$jctorArgs]
+                next 
+                my initFields_CssPropertyView
+                break
+            }
+            ::error "No matching CssPropertyView constructor for [llength $jctorArgs] arguments"
+        }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_CssPropertyView_1 {name} {
+        my jset cssProperty [::CssProperty new $name]
+    }
+    
+    method jctor_CssPropertyView_2 {node} {
+        my jset cssProperty [::CssProperty new $node]
+    }
+    
+    method jctor_CssPropertyView_3 {cssProperty} {
+        my jset cssProperty $cssProperty
+    }
+    
+
+    method getProperty {} {
+        return [my jget cssProperty]
+    }
+    
+
+    method toXmlNode {document} {
+        return [[my jget cssProperty] toXmlNode $document]
+    }
+}
+jregisterclass {org.allbinary.logic.visual.dhtml.style.css.property.CssPropertyView} ::CssPropertyView {::DomNodeInterface}
+
+namespace eval ::CssPropertyView {
 }
 
-
-sub _new1 {
-    my ($class, $name) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{cssProperty} = 'org::allbinary::logic::visual::dhtml::style::css::property::CssProperty'->new($name);
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $node) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{cssProperty} = 'org::allbinary::logic::visual::dhtml::style::css::property::CssProperty'->new($node);
-    return $self;
-}
-
-
-sub getProperty {
-    my ($self) = @_;
-        return $self->{cssProperty};
-}
-
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-        return $self->{cssProperty}->toXmlNode($document);
-}
-
-use java::lang::Object ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::string::CommonStrings ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::logic::visual::dhtml::style::css::property::CssProperty ();
-
-1;
 

@@ -30,9 +30,7 @@ oo::define ::GameInitializedEventHandler {
     }
     
     constructor {} {
-        my initDefaults_GameInitializedEventHandler
         next
-        my initFields_GameInitializedEventHandler
     }
     
     

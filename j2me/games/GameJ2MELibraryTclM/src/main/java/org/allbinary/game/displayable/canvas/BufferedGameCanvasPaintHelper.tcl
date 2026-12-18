@@ -24,12 +24,13 @@ oo::class create ::BufferedGameCanvasPaintHelper {
 
 oo::define ::BufferedGameCanvasPaintHelper {
     method initDefaults_BufferedGameCanvasPaintHelper {} {
-        my jset gameCanvas {}
-        my jset offScreenImage {}
-        my jset previousImage {}
-        my jset circularIndexUtil {}
-        my jset drawCircularIndexUtil {}
-        my jset anchor 0
+        my variable gameCanvas offScreenImage previousImage circularIndexUtil drawCircularIndexUtil anchor
+        set gameCanvas {}
+        set offScreenImage {}
+        set previousImage {}
+        set circularIndexUtil {}
+        set drawCircularIndexUtil {}
+        set anchor 0
     }
     method initFields_BufferedGameCanvasPaintHelper {} {
         my jset gameCanvas [::NullCanvas::staticGet_NULL_CANVAS]
@@ -50,9 +51,10 @@ oo::define ::BufferedGameCanvasPaintHelper {
     
     method process {args} {
         if {[llength $args] == 0} {
+        my variable circularIndexUtil
         set myCanvas [my jget gameCanvas]
-        $myCanvas draw [[[my jget offScreenImage] get [[my jget circularIndexUtil] getIndex]] getGraphics]
-        [my jget circularIndexUtil] next
+        $myCanvas draw [[[my jget offScreenImage] get [$circularIndexUtil getIndex]] getGraphics]
+        $circularIndexUtil next
         [my jget drawCircularIndexUtil] next
             return
         }
@@ -62,8 +64,9 @@ oo::define ::BufferedGameCanvasPaintHelper {
     method paint {args} {
         if {[llength $args] == 1} {
             lassign $args graphics
+        my variable previousImage
         my jset previousImage [[my jget offScreenImage] get [[my jget drawCircularIndexUtil] getIndex]]
-        $graphics drawImage [my jget previousImage] 0 0 [my jget anchor]
+        $graphics drawImage $previousImage 0 0 [my jget anchor]
             return
         }
         return [next {*}$args]

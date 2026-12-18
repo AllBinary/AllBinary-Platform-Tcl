@@ -11,25 +11,64 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.actions.script.condition
 
-package org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $NAME = "ALWAYS_ACTION_CONDITION_NAME";
-our $IS_ON = "ALWAYS_ACTION_CONDITION_IS_ON";
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::AlwaysActionScriptConditionData]} {
+    oo::define ::AlwaysActionScriptConditionData superclass ::JObject
+} else {
+oo::class create ::AlwaysActionScriptConditionData {
+    superclass ::JObject
+}
 }
 
-use java::lang::Object ();
+oo::define ::AlwaysActionScriptConditionData {
+    method initDefaults_AlwaysActionScriptConditionData {} {
+    }
+    method initFields_AlwaysActionScriptConditionData {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+}
+jregisterclass {org.allbinary.input.automation.actions.script.condition.AlwaysActionScriptConditionData} ::AlwaysActionScriptConditionData
 
-1;
+namespace eval ::AlwaysActionScriptConditionData {
+    variable NAMEValue {}
+    variable NAMESet 0
+    proc staticGet_NAME {} {
+        variable NAMEValue
+        variable NAMESet
+        if {!$NAMESet} {
+            set NAMESet 1
+            set NAMEValue "ALWAYS_ACTION_CONDITION_NAME"
+        }
+        return $NAMEValue
+    }
+    proc staticSet_NAME {value} {
+        variable NAMEValue
+        variable NAMESet
+        set NAMESet 1
+        set NAMEValue $value
+    }
+    variable IS_ONValue {}
+    variable IS_ONSet 0
+    proc staticGet_IS_ON {} {
+        variable IS_ONValue
+        variable IS_ONSet
+        if {!$IS_ONSet} {
+            set IS_ONSet 1
+            set IS_ONValue "ALWAYS_ACTION_CONDITION_IS_ON"
+        }
+        return $IS_ONValue
+    }
+    proc staticSet_IS_ON {value} {
+        variable IS_ONValue
+        variable IS_ONSet
+        set IS_ONSet 1
+        set IS_ONValue $value
+    }
+}
+
 

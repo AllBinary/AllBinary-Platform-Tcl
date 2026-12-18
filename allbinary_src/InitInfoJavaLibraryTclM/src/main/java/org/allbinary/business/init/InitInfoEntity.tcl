@@ -11,152 +11,166 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.init
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::InitSql}
 
-package org::allbinary::business::init::InitInfoEntity;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::business::init::InitSql';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{NAME} = "InitInfoEntity";
-    $self->{NOTHING} = "NOTHING";
-    $self->{tableName} = "initdata";
-    $self->{tableData} = undef;
-    $self->{NOT_IN_DB} = "Not In DB";
-    $self->{METHOD_GET} = "get()";
-    $self->{METHOD_IS} = "is()";
-    $self->{METHOD_ADD} = "add()";
-    $self->{CREATED_SUCCESS} = " Created Successfully";
-    $self->{FAILED_TO_CREATE} = "Failed to create ";
+if {[info object isa class ::InitInfoEntity]} {
+    oo::define ::InitInfoEntity superclass ::InitSql
+} else {
+oo::class create ::InitInfoEntity {
+    superclass ::InitSql
+}
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new('org::allbinary::business::init::db::UserDbInitInfo'->new());
-    _init_fields($self);
-        # super(...) made $self above
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($self->{sqlStrings}->{CREATE_TABLE});
-        $stringBuffer->append($self->{tableName});
-        $stringBuffer->append($self->{sqlStrings}->{START});
-        $stringBuffer->append($self->{NOTHING});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
-        $stringBuffer->append('org::allbinary::business::init::InitInfo'->getInstance()->{TESTING});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
-        $stringBuffer->append('org::allbinary::business::init::InitInfo'->getInstance()->{TESTHTMLPATH});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
-        $stringBuffer->append('org::allbinary::business::init::InitInfo'->getInstance()->{MAINPATH});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
-        $stringBuffer->append($self->{sqlStrings}->{PRIMARY_KEY});
-        $stringBuffer->append($self->{NOTHING});
-        $stringBuffer->append($self->{sqlStrings}->{END});
-        $self->{tableData} = $stringBuffer->toString();
-        $self->setTable($self->{tableName});
-    return $self;
-}
-
-
-sub get {
-    my ($self) = @_;
+oo::define ::InitInfoEntity {
+    method initDefaults_InitInfoEntity {} {
+        my variable NAME NOTHING tableName tableData NOT_IN_DB METHOD_GET METHOD_IS METHOD_ADD CREATED_SUCCESS FAILED_TO_CREATE
+        set NAME {}
+        set NOTHING {}
+        set tableName {}
+        set tableData {}
+        set NOT_IN_DB {}
+        set METHOD_GET {}
+        set METHOD_IS {}
+        set METHOD_ADD {}
+        set CREATED_SUCCESS {}
+        set FAILED_TO_CREATE {}
+    }
+    method initFields_InitInfoEntity {} {
+        my jset NAME "InitInfoEntity"
+        my jset NOTHING "NOTHING"
+        my jset tableName "initdata"
+        
+        my jset NOT_IN_DB "Not In DB"
+        my jset METHOD_GET "get()"
+        my jset METHOD_IS "is()"
+        my jset METHOD_ADD "add()"
+        my jset CREATED_SUCCESS " Created Successfully"
+        my jset FAILED_TO_CREATE "Failed to create "
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_InitInfoEntity
+        next [::UserDbInitInfo new]
+        my initFields_InitInfoEntity
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [[my jget sqlStrings] jget CREATE_TABLE]
+        $stringBuffer append [my jget tableName]
+        $stringBuffer append [[my jget sqlStrings] jget START]
+        $stringBuffer append [my jget NOTHING]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]
+        $stringBuffer append [[::InitInfo::getInstance] jget TESTING]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]
+        $stringBuffer append [[::InitInfo::getInstance] jget TESTHTMLPATH]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]
+        $stringBuffer append [[::InitInfo::getInstance] jget MAINPATH]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]
+        $stringBuffer append [[my jget sqlStrings] jget PRIMARY_KEY]
+        $stringBuffer append [my jget NOTHING]
+        $stringBuffer append [[my jget sqlStrings] jget END]
+        my jset tableData [jstr $stringBuffer]
+        my setTable [my jget tableName]
+    }
+    
+    method get {args} {
+        if {[llength $args] == 0} {
+        my variable NAME NOTHING METHOD_GET
         try {
-            my $keyAndValue = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-            $keyAndValue->put($self->{NOTHING}, $self->{NOTHING});
-            my $hashMap = $self->getRow($keyAndValue);
-            if (defined($hashMap)) {
-                'org::allbinary::business::init::InitInfo'->getInstance()->set($hashMap);
-                return 1;
+            set keyAndValue [[::StdUtil::getInstance] createHashMap]
+            $keyAndValue put $NOTHING $NOTHING
+            set hashMap [my getRow $keyAndValue]
+            if {[expr {$hashMap ne {}}]} {
+                [::InitInfo::getInstance] set $hashMap
+                return true
             } else {
-                if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADER})) {
-                    'org::allbinary::logic::communication::log::PreLogUtil'->put($self->{NOT_IN_DB}, $self->{NAME}, $self->{METHOD_GET});
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget PRELOADER]]} {
+                    ::PreLogUtil::put [my jget NOT_IN_DB] $NAME $METHOD_GET
                 }
-                return 0;
+                return false
             }
-        } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADERERROR})) {
-                'org::allbinary::logic::communication::log::PreLogUtil'->putOE($self->{commonStrings}->{EXCEPTION}, $self->{NAME}, $self->{METHOD_GET}, $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget PRELOADERERROR]]} {
+                ::PreLogUtil::putOE [[my jget commonStrings] jget EXCEPTION] $NAME $METHOD_GET $e
             }
-            return 0;
+            return false
         }
-}
+            return
+        }
+        return [next {*}$args]
+    }
+    
 
-
-sub is {
-    my ($self) = @_;
+    method is {} {
+        my variable NAME NOTHING METHOD_IS
         try {
-            my $keyAndValue = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-            $keyAndValue->put($self->{NOTHING}, $self->{NOTHING});
-            my $hashMap = $self->getRow($keyAndValue);
-            if (defined($hashMap)) {
-                return 1;
+            set keyAndValue [[::StdUtil::getInstance] createHashMap]
+            $keyAndValue put $NOTHING $NOTHING
+            set hashMap [my getRow $keyAndValue]
+            if {[expr {$hashMap ne {}}]} {
+                return true
             } else {
-                if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADER})) {
-                    'org::allbinary::logic::communication::log::PreLogUtil'->put($self->{NOT_IN_DB}, $self->{NAME}, $self->{METHOD_IS});
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget PRELOADER]]} {
+                    ::PreLogUtil::put [my jget NOT_IN_DB] $NAME $METHOD_IS
                 }
-                return 0;
+                return false
             }
-        } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADERERROR})) {
-                'org::allbinary::logic::communication::log::PreLogUtil'->putOE($self->{commonStrings}->{EXCEPTION}, $self->{NAME}, $self->{METHOD_IS}, $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget PRELOADERERROR]]} {
+                ::PreLogUtil::putOE [[my jget commonStrings] jget EXCEPTION] $NAME $METHOD_IS $e
             }
-            return 0;
+            return false
         }
-}
+    }
+    
 
-
-sub update {
-    my ($self) = @_;
-        $self->updateWhere($self->{NOTHING}, $self->{NOTHING}, 'org::allbinary::business::init::InitInfo'->getInstance()->toHashMap());
-}
-
-
-sub add {
-    my ($self) = @_;
+    method update {} {
+        my variable NOTHING
+        my updateWhere $NOTHING $NOTHING [[::InitInfo::getInstance] toHashMap]
+    }
+    
+    method add {args} {
+        if {[llength $args] == 0} {
         try {
-            my $values = 'org::allbinary::util::BasicArrayListD'->new();
-            $values->add($self->{NOTHING});
-            $values->add('org::allbinary::business::init::InitInfo'->getInstance()->getTesting());
-            $values->add('org::allbinary::business::init::InitInfo'->getInstance()->getTestHtmlPath());
-            $values->add('org::allbinary::business::init::InitInfo'->getInstance()->getMainPath());
-            $self->insert($values);
-        } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADERERROR})) {
-                'org::allbinary::logic::communication::log::PreLogUtil'->putOE($self->{commonStrings}->{EXCEPTION}, $self->{NAME}, $self->{METHOD_ADD}, $e);
+            set values [::BasicArrayListD new]
+            $values add [my jget NOTHING]
+            $values add [[::InitInfo::getInstance] getTesting]
+            $values add [[::InitInfo::getInstance] getTestHtmlPath]
+            $values add [[::InitInfo::getInstance] getMainPath]
+            my insert $values
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget PRELOADERERROR]]} {
+                ::PreLogUtil::putOE [[my jget commonStrings] jget EXCEPTION] [my jget NAME] [my jget METHOD_ADD] $e
             }
         }
-}
-
-
-sub createTable {
-    my ($self) = @_;
-        if ($self->SUPER::createTable($self->{tableData})) {
-            return $self->{tableName} . $self->{CREATED_SUCCESS};
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    method createTable {args} {
+        if {[llength $args] == 0} {
+        my variable tableData
+        if {[my [jsupermethod [self class] createTable] $tableData]} {
+            return [string cat [my jget tableName] [my jget CREATED_SUCCESS]]
         } else {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $stringBuffer->append($self->{FAILED_TO_CREATE});
-            $stringBuffer->append($self->{tableData});
-            $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{EXTENSION_SEP});
-            return $stringBuffer->toString();
+            set stringBuffer [::StringMaker new]
+            $stringBuffer append [my jget FAILED_TO_CREATE]
+            $stringBuffer append $tableData
+            $stringBuffer append [[::AbPathData::getInstance] jget EXTENSION_SEP]
+            return [jstr $stringBuffer]
         }
+            return
+        }
+        return [next {*}$args]
+    }
+}
+jregisterclass {org.allbinary.business.init.InitInfoEntity} ::InitInfoEntity
+
+namespace eval ::InitInfoEntity {
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::init::db::UserDbInitInfo ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
-use org::allbinary::logic::io::path::AbPathData ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::business::init::InitSql ();
-use org::allbinary::business::init::InitInfo ();
-
-1;
 

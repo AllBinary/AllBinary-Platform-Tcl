@@ -30,9 +30,7 @@ oo::define ::AllBinaryNoVibration {
     }
 
     constructor {} {
-        my initDefaults_AllBinaryNoVibration
         next
-        my initFields_AllBinaryNoVibration
     }
     
 

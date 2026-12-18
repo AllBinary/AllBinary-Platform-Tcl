@@ -23,17 +23,18 @@ oo::class create ::AngleFactory {
 
 oo::define ::AngleFactory {
     method initDefaults_AngleFactory {} {
-        my jset logUtil {}
-        my jset TOTAL_ANGLE 0
-        my jset QUARTER_TOTAL_ANGLE 0
-        my jset angleArray {}
-        my jset NEGATIVE_ONE 0
-        my jset NOT_ANGLE {}
-        my jset DOWN {}
-        my jset UP {}
-        my jset LEFT {}
-        my jset RIGHT {}
-        my jset frameUtil {}
+        my variable logUtil TOTAL_ANGLE QUARTER_TOTAL_ANGLE angleArray NEGATIVE_ONE NOT_ANGLE DOWN UP LEFT RIGHT frameUtil
+        set logUtil {}
+        set TOTAL_ANGLE 0
+        set QUARTER_TOTAL_ANGLE 0
+        set angleArray {}
+        set NEGATIVE_ONE 0
+        set NOT_ANGLE {}
+        set DOWN {}
+        set UP {}
+        set LEFT {}
+        set RIGHT {}
+        set frameUtil {}
     }
     method initFields_AngleFactory {} {
         my jset logUtil [::LogUtil::getInstance]

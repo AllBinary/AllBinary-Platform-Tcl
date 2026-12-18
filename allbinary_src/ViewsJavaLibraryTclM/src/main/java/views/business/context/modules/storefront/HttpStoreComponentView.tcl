@@ -11,62 +11,62 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.business.context.modules.storefront
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::HttpComponentView}
 
-package views::business::context::modules::storefront::HttpStoreComponentView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'views::HttpComponentView';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+if {[info object isa class ::HttpStoreComponentView]} {
+    oo::define ::HttpStoreComponentView superclass ::HttpComponentView
+} else {
+oo::class create ::HttpStoreComponentView {
+    superclass ::HttpComponentView
+}
 }
 
-
-sub new {
-    my ($class, $transformInfoInterface) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface);
-    _init_fields($self);
-        # super(...) made $self above
-        if ($views::business::context::modules::storefront::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::modules::storefront::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("View Name: " . $transformInfoInterface->getName(), $self, $self->{commonStrings}->{CONSTRUCTOR});
+oo::define ::HttpStoreComponentView {
+    method initDefaults_HttpStoreComponentView {} {
+        my variable logUtil commonStrings
+        set logUtil {}
+        set commonStrings {}
+    }
+    method initFields_HttpStoreComponentView {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        return
+    }
+    
+    constructor {transformInfoInterface} {
+        my initDefaults_HttpStoreComponentView
+        next $transformInfoInterface
+        my initFields_HttpStoreComponentView
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            [my jget logUtil] putF [string cat "View Name: " [$transformInfoInterface getName]] [self] [[my jget commonStrings] jget CONSTRUCTOR]
         }
-        $self->setTransformDocumentInterface('org::allbinary::logic::visual::transform::data::TransformStoreDocumentFactory'->getInstance($self->getPageContext(), $self->getWeblisketSession()));
-    return $self;
-}
+        my setTransformDocumentInterface [::TransformStoreDocumentFactory::getInstance [my getPageContext] [my getWeblisketSession]]
+    }
+    
 
-
-# throws Exception
-sub view {
-    my ($self) = @_;
+    method view {} {
+        my variable logUtil commonStrings
         try {
-            if ($views::business::context::modules::storefront::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::modules::storefront::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "view");
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                $logUtil putF [$commonStrings jget START] [self] "view"
             }
-            $self->toXmlDoc();
-            my $success = 'org::allbinary::data::tree::dom::document::XmlDocumentHelper'->toString($self->getDoc());
-            my $result = 'org::allbinary::logic::visual::transform::StoreTransformer'->new($self->{abeClientInformation}, $self->getTransformInfoInterface())->translate($success);
-            return $result;
-        } catch ($e) {
-            if ($views::business::context::modules::storefront::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::modules::storefront::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "view", $e);
+            my toXmlDoc
+            set success [::XmlDocumentHelper::toString1 [my getDoc]]
+            set result [[::StoreTransformer new [my jget abeClientInformation] [my getTransformInfoInterface]] translate $success]
+            return $result
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                $logUtil put [$commonStrings jget EXCEPTION] [self] "view" $e
             }
-            die $e;
+            ::error $e
         }
+    }
+}
+jregisterclass {views.business.context.modules.storefront.HttpStoreComponentView} ::HttpStoreComponentView
+
+namespace eval ::HttpStoreComponentView {
 }
 
-use java::lang::Object ();
-use org::allbinary::data::tree::dom::document::XmlDocumentHelper ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::visual::transform::StoreTransformer ();
-use org::allbinary::logic::visual::transform::data::TransformStoreDocumentFactory ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::allbinary::string::CommonStrings ();
-use views::HttpComponentView ();
-
-1;
 

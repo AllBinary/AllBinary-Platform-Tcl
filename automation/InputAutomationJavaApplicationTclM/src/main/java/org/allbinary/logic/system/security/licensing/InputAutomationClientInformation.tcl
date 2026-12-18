@@ -11,25 +11,31 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.system.security.licensing
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AbeClientInformation}
 
-package org::allbinary::logic::system::security::licensing::InputAutomationClientInformation;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::system::security::licensing::AbeClientInformation';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new("InputAutomationTool", "0.0.1", "InputAutomationTool 0.0.1", "IA");
-        # super(...) made $self above
-    return $self;
+if {[info object isa class ::InputAutomationClientInformation]} {
+    oo::define ::InputAutomationClientInformation superclass ::AbeClientInformation
+} else {
+oo::class create ::InputAutomationClientInformation {
+    superclass ::AbeClientInformation
+}
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformation ();
+oo::define ::InputAutomationClientInformation {
+    method initDefaults_InputAutomationClientInformation {} {
+    }
+    method initFields_InputAutomationClientInformation {} {
+        return
+    }
+    
+    constructor {} {
+        next "InputAutomationTool" "0.0.1" "InputAutomationTool 0.0.1" "IA"
+    }
+}
+jregisterclass {org.allbinary.logic.system.security.licensing.InputAutomationClientInformation} ::InputAutomationClientInformation
 
-1;
+namespace eval ::InputAutomationClientInformation {
+}
+
 

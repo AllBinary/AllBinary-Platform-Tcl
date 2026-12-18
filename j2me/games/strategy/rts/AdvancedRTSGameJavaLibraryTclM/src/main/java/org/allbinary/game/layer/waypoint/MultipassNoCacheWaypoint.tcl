@@ -24,8 +24,9 @@ oo::class create ::MultipassNoCacheWaypoint {
 
 oo::define ::MultipassNoCacheWaypoint {
     method initDefaults_MultipassNoCacheWaypoint {} {
-        my jset logUtil {}
-        my jset ownerLayer {}
+        my variable logUtil ownerLayer
+        set logUtil {}
+        set ownerLayer {}
     }
     method initFields_MultipassNoCacheWaypoint {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -70,17 +71,18 @@ oo::define ::MultipassNoCacheWaypoint {
         set customMapGenerator [$raceTrackGeographicMap getCustomMapGenerator]
         $customMapGenerator copyMapIntoCustomMap
         set customMapArray [$customMapGenerator getCustomMapArray]
-        [$customMapArray get [$startGeographicMapCellPosition getRow]] set [$startGeographicMapCellPosition getColumn] [$raceTrackGeographicMapCellTypeFactory getStartType]
-        [$customMapArray get [$endGeographicMapCellPosition getRow]] set [$endGeographicMapCellPosition getColumn] [$raceTrackGeographicMapCellTypeFactory getEndType]
+        {*}[$customMapArray rowCommand [$startGeographicMapCellPosition getRow]] set [$startGeographicMapCellPosition getColumn] [$raceTrackGeographicMapCellTypeFactory getStartType]
+        {*}[$customMapArray rowCommand [$endGeographicMapCellPosition getRow]] set [$endGeographicMapCellPosition getColumn] [$raceTrackGeographicMapCellTypeFactory getEndType]
         set pathFindingInfo [[::PathFindingInfoFactory::getInstance] getInstancePathFindingInfo $raceTrackGeographicMap $customMapArray]
         return $pathFindingInfo
     }
     
 
     method getPathsList {geographicMapCellPosition pathFindingInfo multipassState} {
+        my variable logUtil
         try {
             if {[expr {$pathFindingInfo eq {}}]} {
-                [my jget logUtil] putF [string cat "pathFindingInfo: " [jstr $pathFindingInfo]] [self] "getPathsList"
+                $logUtil putF [string cat "pathFindingInfo: " [jstr $pathFindingInfo]] [self] "getPathsList"
                 return [[::BasicArrayListUtil::getInstance] getImmutableInstance]
             }
             set geographicMapCompositeInterface [my jget allBinaryGameLayerManagerP]
@@ -96,7 +98,7 @@ oo::define ::MultipassNoCacheWaypoint {
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
-            [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] "getPathsList" $e
+            $logUtil put [$commonStrings jget EXCEPTION] [self] "getPathsList" $e
             return [[::BasicArrayListUtil::getInstance] getImmutableInstance]
         }
     }
@@ -132,7 +134,8 @@ oo::define ::MultipassNoCacheWaypoint {
     
 
     method visit {unitLayer} {
-        if {[expr {[[$unitLayer getGroupInterface] get 0] != [[[my jget ownerLayer] getGroupInterface] get 0]}]} {
+        my variable ownerLayer
+        if {[expr {[[$unitLayer getGroupInterface] get 0] != [[$ownerLayer getGroupInterface] get 0]}]} {
             return
         }
         set size [[my getConnectedWaypointList] size]
@@ -143,7 +146,7 @@ oo::define ::MultipassNoCacheWaypoint {
                 if {[$rtsLayer isDestroyed]} {
                     [my getConnectedWaypointList] remove $rtsLayer
                 } else {
-                    $unitLayer handleCost [my jget ownerLayer]
+                    $unitLayer handleCost $ownerLayer
                     $unitWaypointBehavior insertWaypoint 0 $rtsLayer
                     break
                 }

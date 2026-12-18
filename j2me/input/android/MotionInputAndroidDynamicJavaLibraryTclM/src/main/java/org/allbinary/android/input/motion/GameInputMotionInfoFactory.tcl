@@ -11,36 +11,39 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.android.input.motion
 
-package org::allbinary::android::input::motion::GameInputMotionInfoFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::GameInputMotionInfoFactory]} {
+    oo::define ::GameInputMotionInfoFactory superclass ::JObject
+} else {
+oo::class create ::GameInputMotionInfoFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::GameInputMotionInfoFactory {
+    method initDefaults_GameInputMotionInfoFactory {} {
+    }
+    method initFields_GameInputMotionInfoFactory {} {
+        return
+    }
 
-sub getInstance {
-    my ($class) = @_;
-        my $SDK_VERSION = 'org::allbinary::android::AndroidInfoFactory'->getInstance()->getVersion();
-        if ($SDK_VERSION <= 4) {
-            return 'org::allbinary::android::input::motion::api1::GameInputMotionInfoAPI1'->getInstance();
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.android.input.motion.GameInputMotionInfoFactory} ::GameInputMotionInfoFactory
+
+namespace eval ::GameInputMotionInfoFactory {
+    proc getInstance {} {
+        set SDK_VERSION [[::AndroidInfoFactory::getInstance] getVersion]
+        if {[expr {$SDK_VERSION <= 4}]} {
+            return [::GameInputMotionInfoAPI1::getInstance]
         } else {
-            return 'org::allbinary::android::input::motion::api5::GameInputMotionInfoAPI5'->getInstance();
+            return [::GameInputMotionInfoAPI5::getInstance]
         }
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::android::AndroidInfoFactory ();
-use org::allbinary::android::input::motion::api1::GameInputMotionInfoAPI1 ();
-use org::allbinary::android::input::motion::api5::GameInputMotionInfoAPI5 ();
-
-1;
 

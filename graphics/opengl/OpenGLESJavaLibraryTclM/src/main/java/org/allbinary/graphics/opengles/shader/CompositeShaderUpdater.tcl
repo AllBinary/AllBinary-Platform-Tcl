@@ -24,14 +24,15 @@ oo::class create ::CompositeShaderUpdater {
 
 oo::define ::CompositeShaderUpdater {
     method initDefaults_CompositeShaderUpdater {} {
-        my jset commonSeps {}
-        my jset shaderStrings {}
-        my jset uniformBlockHandleArray {}
-        my jset uniformBlockArray {}
-        my jset uniformHandleArray {}
-        my jset uniformArray {}
-        my jset attributeHandleArray {}
-        my jset attributeArray {}
+        my variable commonSeps shaderStrings uniformBlockHandleArray uniformBlockArray uniformHandleArray uniformArray attributeHandleArray attributeArray
+        set commonSeps {}
+        set shaderStrings {}
+        set uniformBlockHandleArray {}
+        set uniformBlockArray {}
+        set uniformHandleArray {}
+        set uniformArray {}
+        set attributeHandleArray {}
+        set attributeArray {}
     }
     method initFields_CompositeShaderUpdater {} {
         my jset commonSeps [::CommonSeps::getInstance]

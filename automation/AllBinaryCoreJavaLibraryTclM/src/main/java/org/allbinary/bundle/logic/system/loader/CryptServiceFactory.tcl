@@ -11,49 +11,49 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.bundle.logic.system.loader
 
-package org::allbinary::bundle::logic::system::loader::CryptServiceFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::osgi::framework::ServiceFactory';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{cryptService} = 'org::allbinary::bundle::logic::system::loader::CryptService'->new();
+if {[info object isa class ::CryptServiceFactory]} {
+    oo::define ::CryptServiceFactory superclass ::JObject
+} else {
+oo::class create ::CryptServiceFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::CryptServiceFactory {
+    method initDefaults_CryptServiceFactory {} {
+        my variable logUtil commonStrings cryptService
+        set logUtil {}
+        set commonStrings {}
+        set cryptService {}
+    }
+    method initFields_CryptServiceFactory {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset cryptService [::CryptService new]
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_CryptServiceFactory
+        next
+        my initFields_CryptServiceFactory
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+    method getService {bundle registration} {
+        [my jget logUtil] putF [[my jget commonStrings] jget START] [self] "getService"
+        return [my jget cryptService]
+    }
+    
+
+    method ungetService {bundle registration service} {
+    }
+}
+jregisterclass {org.allbinary.bundle.logic.system.loader.CryptServiceFactory} ::CryptServiceFactory {::ServiceFactory}
+
+namespace eval ::CryptServiceFactory {
 }
 
-
-sub getService {
-    my ($self, $bundle, $registration) = @_;
-        $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "getService");
-        return $self->{cryptService};
-}
-
-
-sub ungetService {
-    my ($self, $bundle, $registration, $service) = @_;
-}
-
-use java::lang::Object ();
-use org::osgi::framework::Bundle ();
-use org::osgi::framework::ServiceFactory ();
-use org::osgi::framework::ServiceRegistration ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::bundle::logic::system::loader::CryptService ();
-
-1;
 

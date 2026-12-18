@@ -11,131 +11,126 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.taghelpers
 
-package admin::taghelpers::HelperFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::HelperFactory]} {
+    oo::define ::HelperFactory superclass ::JObject
+} else {
+oo::class create ::HelperFactory {
+    superclass ::JObject
+}
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+oo::define ::HelperFactory {
+    method initDefaults_HelperFactory {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_HelperFactory {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_HelperFactory
+        next
+        my initFields_HelperFactory
+    }
+    
+    
+    
+    
 }
+jregisterclass {admin.taghelpers.HelperFactory} ::HelperFactory
 
-
-# throws LicensingException
-sub getInstance {
-    my ($class, $abeClientInformation, $factoryName, $className, $hashMap, $httpServletRequest) = @_;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+namespace eval ::HelperFactory {
+    proc getInstance {args} {
+        if {[llength $args] == 5 && [joverload $args {AbeClientInformationInterface String String HashMap HttpServletRequest}]} {return [getInstance_overload0 {*}$args]}
+        if {[llength $args] == 5 && [joverload $args {AbeClientInformationInterface String String HashMap PageContext}]} {return [getInstance_overload1 {*}$args]}
+        if {[llength $args] == 6} {return [getInstance_overload2 {*}$args]}
+        if {[llength $args] == 3} {return [getInstance_overload3 {*}$args]}
+        if {[llength $args] ni {5 5 6 3}} {::error [jexception NoSuchMethodError "getInstance with [llength $args] arguments"]}
+        ::error "No matching overload for getInstance"
+    }
+    proc getInstance_overload0 {abeClientInformation factoryName className hashMap httpServletRequest} {
+        set logUtil [::LogUtil::getInstance]
         try {
-            my $params = [(undef) x (2)];
-            my $classes = [(undef) x (2)];
-            my $abeFactory = 'org::allbinary::logic::system::loader::AbeFactory'->getInstance();
-            $classes->[0] = ref($hashMap);
-            $classes->[1] = $abeFactory->getClass($abeClientInformation, "javax.servlet.http.HttpServletRequest");
-            $params->[0] = $hashMap;
-            $params->[1] = $httpServletRequest;
-            my $anyType = $abeFactory->getInstance($abeClientInformation, $className, $classes, $params);
-            return $anyType;
-        } catch ($e) {
-            my $error = "Failed To Get Instance Args: HashMap=" . $hashMap->toString() . " HttpServletRequest=" . $httpServletRequest;
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERFACTORYERROR})) {
-                $logUtil->put($error, $factoryName . "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", $e);
+            set params [jarray 2 {} {ClassOrInterfaceType}]
+            set classes [jarray 2 {} {ClassOrInterfaceType}]
+            set abeFactory [::AbeFactory::getInstance]
+            $classes set 0 [jclassname $hashMap]
+            $classes set 1 [$abeFactory getClass $abeClientInformation "javax.servlet.http.HttpServletRequest"]
+            $params set 0 $hashMap
+            $params set 1 $httpServletRequest
+            set anyType [$abeFactory getInstance $abeClientInformation $className $classes $params]
+            return $anyType
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error [string cat [string cat [string cat "Failed To Get Instance Args: HashMap=" [jstr $hashMap]] " HttpServletRequest="] [jstr $httpServletRequest]]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERFACTORYERROR]]} {
+                $logUtil put $error [string cat $factoryName "->HelperFactory"] "getInstance(String, String, HashMap, PageContext)" $e
             }
-            die $e;
+            ::error $e
         }
-}
-
-
-# throws LicensingException
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($class, $abeClientInformation, $factoryName, $className, $hashMap, $pageContext) = @_;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    }
+    proc getInstance_overload1 {abeClientInformation factoryName className hashMap pageContext} {
+        set logUtil [::LogUtil::getInstance]
         try {
-            my $params = [(undef) x (2)];
-            my $classes = [(undef) x (2)];
-            my $abeFactory = 'org::allbinary::logic::system::loader::AbeFactory'->getInstance();
-            $classes->[0] = ref($hashMap);
-            $classes->[1] = $abeFactory->getClass($abeClientInformation, "javax.servlet.jsp.PageContext");
-            $params->[0] = $hashMap;
-            $params->[1] = $pageContext;
-            my $anyType = $abeFactory->getInstance($abeClientInformation, $className, $classes, $params);
-            return $anyType;
-        } catch ($e) {
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERFACTORYERROR})) {
-                my $error = "Failed To Get Instance Args: HashMap=" . $hashMap->toString() . " PageContext=" . $pageContext;
-                $logUtil->put($error, $factoryName . "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", $e);
+            set params [jarray 2 {} {ClassOrInterfaceType}]
+            set classes [jarray 2 {} {ClassOrInterfaceType}]
+            set abeFactory [::AbeFactory::getInstance]
+            $classes set 0 [jclassname $hashMap]
+            $classes set 1 [$abeFactory getClass $abeClientInformation "javax.servlet.jsp.PageContext"]
+            $params set 0 $hashMap
+            $params set 1 $pageContext
+            set anyType [$abeFactory getInstance $abeClientInformation $className $classes $params]
+            return $anyType
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERFACTORYERROR]]} {
+                set error [string cat [string cat [string cat "Failed To Get Instance Args: HashMap=" [jstr $hashMap]] " PageContext="] [jstr $pageContext]]
+                $logUtil put $error [string cat $factoryName "->HelperFactory"] "getInstance(String, String, HashMap, PageContext)" $e
             }
-            die $e;
+            ::error $e
         }
-}
-
-
-# throws LicensingException
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($class, $abeClientInformation, $factoryName, $className, $hashMap, $specialhashMap, $pageContext) = @_;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    }
+    proc getInstance_overload2 {abeClientInformation factoryName className hashMap specialhashMap pageContext} {
+        set logUtil [::LogUtil::getInstance]
         try {
-            my $params = [(undef) x (3)];
-            my $classes = [(undef) x (3)];
-            my $abeFactory = 'org::allbinary::logic::system::loader::AbeFactory'->getInstance();
-            $classes->[0] = ref($hashMap);
-            $classes->[1] = ref($specialhashMap);
-            $classes->[2] = $abeFactory->getClass($abeClientInformation, "javax.servlet.jsp.PageContext");
-            $params->[0] = $hashMap;
-            $params->[1] = $specialhashMap;
-            $params->[2] = $pageContext;
-            my $anyType = $abeFactory->getInstance($abeClientInformation, $className, $classes, $params);
-            return $anyType;
-        } catch ($e) {
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERFACTORYERROR})) {
-                my $error = "Failed To Get Instance Args: HashMap=" . $hashMap->toString() . " PageContext=" . $pageContext;
-                $logUtil->put($error, $factoryName . "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", $e);
+            set params [jarray 3 {} {ClassOrInterfaceType}]
+            set classes [jarray 3 {} {ClassOrInterfaceType}]
+            set abeFactory [::AbeFactory::getInstance]
+            $classes set 0 [jclassname $hashMap]
+            $classes set 1 [jclassname $specialhashMap]
+            $classes set 2 [$abeFactory getClass $abeClientInformation "javax.servlet.jsp.PageContext"]
+            $params set 0 $hashMap
+            $params set 1 $specialhashMap
+            $params set 2 $pageContext
+            set anyType [$abeFactory getInstance $abeClientInformation $className $classes $params]
+            return $anyType
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERFACTORYERROR]]} {
+                set error [string cat [string cat [string cat "Failed To Get Instance Args: HashMap=" [jstr $hashMap]] " PageContext="] [jstr $pageContext]]
+                $logUtil put $error [string cat $factoryName "->HelperFactory"] "getInstance(String, String, HashMap, PageContext)" $e
             }
-            die $e;
+            ::error $e
         }
-}
-
-
-# throws LicensingException
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($class, $abeClientInformation, $factoryName, $className) = @_;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    }
+    proc getInstance_overload3 {abeClientInformation factoryName className} {
+        set logUtil [::LogUtil::getInstance]
         try {
-            my $anyType = 'org::allbinary::logic::system::loader::AbeFactory'->getInstance()->getInstance($abeClientInformation, $className);
-            return $anyType;
-        } catch ($e) {
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERFACTORYERROR})) {
-                my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-                $logUtil->put($commonStrings->{EXCEPTION}, $factoryName . "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", $e);
+            set anyType [[::AbeFactory::getInstance] getInstance $abeClientInformation $className]
+            return $anyType
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERFACTORYERROR]]} {
+                set commonStrings [::CommonStrings::getInstance]
+                $logUtil put [$commonStrings jget EXCEPTION] [string cat $factoryName "->HelperFactory"] "getInstance(String, String, HashMap, PageContext)" $e
             }
-            die $e;
+            ::error $e
         }
+    }
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-# use javax::servlet::http::HttpServletRequest ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::system::loader::AbeFactory ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-use org::allbinary::string::CommonStrings ();
-
-1;
 

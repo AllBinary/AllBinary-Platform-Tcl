@@ -24,7 +24,8 @@ oo::class create ::LurchRotationAI {
 
 oo::define ::LurchRotationAI {
     method initDefaults_LurchRotationAI {} {
-        my jset rotationAnimationInterface {}
+        my variable rotationAnimationInterface
+        set rotationAnimationInterface {}
     }
     method initFields_LurchRotationAI {} {
         
@@ -34,7 +35,6 @@ oo::define ::LurchRotationAI {
     constructor {ownerLayerInterface gameInput} {
         my initDefaults_LurchRotationAI
         next $ownerLayerInterface $gameInput
-        my initFields_LurchRotationAI
         set rotationAnimationInterfaceCompositeInterface [my getOwnerLayerInterface]
         my jset rotationAnimationInterface [$rotationAnimationInterfaceCompositeInterface getRotationAnimationInterface]
         my update

@@ -23,10 +23,11 @@ oo::class create ::InputProbability {
 
 oo::define ::InputProbability {
     method initDefaults_InputProbability {} {
-        my jset likelyhoodIntegerArray {}
-        my jset repeatLikelyhoodIntegerArray {}
-        my jset max 0
-        my jset timeDelayHelper {}
+        my variable likelyhoodIntegerArray repeatLikelyhoodIntegerArray max timeDelayHelper
+        set likelyhoodIntegerArray {}
+        set repeatLikelyhoodIntegerArray {}
+        set max 0
+        set timeDelayHelper {}
     }
     method initFields_InputProbability {} {
         
@@ -39,7 +40,6 @@ oo::define ::InputProbability {
     constructor {likelyhoodIntegerArray repeatLikelyhoodIntegerArray max timeDelayHelper} {
         my initDefaults_InputProbability
         next
-        my initFields_InputProbability
         my jset likelyhoodIntegerArray $likelyhoodIntegerArray
         my jset repeatLikelyhoodIntegerArray $repeatLikelyhoodIntegerArray
         my jset max $max

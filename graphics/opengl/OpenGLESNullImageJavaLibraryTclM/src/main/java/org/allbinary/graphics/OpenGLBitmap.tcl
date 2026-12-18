@@ -12,7 +12,8 @@ oo::class create ::OpenGLBitmap {
 
 oo::define ::OpenGLBitmap {
     method initDefaults_OpenGLBitmap {} {
-        my jset bitmap {}
+        my variable bitmap
+        set bitmap {}
     }
     method initFields_OpenGLBitmap {} {
         
@@ -22,7 +23,6 @@ oo::define ::OpenGLBitmap {
     constructor {bitmap} {
         my initDefaults_OpenGLBitmap
         next
-        my initFields_OpenGLBitmap
         my jset bitmap $bitmap
     }
     

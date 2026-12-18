@@ -23,8 +23,9 @@ oo::class create ::RaceTrackFrictionProperties {
 
 oo::define ::RaceTrackFrictionProperties {
     method initDefaults_RaceTrackFrictionProperties {} {
-        my jset ROAD_FRICTION_NOMINATOR 0
-        my jset GROUND_FRICTION_NOMINATOR 0
+        my variable ROAD_FRICTION_NOMINATOR GROUND_FRICTION_NOMINATOR
+        set ROAD_FRICTION_NOMINATOR 0
+        set GROUND_FRICTION_NOMINATOR 0
     }
     method initFields_RaceTrackFrictionProperties {} {
         
@@ -35,7 +36,6 @@ oo::define ::RaceTrackFrictionProperties {
     constructor {roadFriction groundFriction} {
         my initDefaults_RaceTrackFrictionProperties
         next
-        my initFields_RaceTrackFrictionProperties
         my jset ROAD_FRICTION_NOMINATOR [jint [expr {[::FrictionData::getFrictionDenominator] - $roadFriction}]]
         my jset GROUND_FRICTION_NOMINATOR [jint [expr {[::FrictionData::getFrictionDenominator] - $groundFriction}]]
     }

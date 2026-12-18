@@ -23,7 +23,8 @@ oo::class create ::Init {
 
 oo::define ::Init {
     method initDefaults_Init {} {
-        my jset commonStrings {}
+        my variable commonStrings
+        set commonStrings {}
     }
     method initFields_Init {} {
         my jset commonStrings [::CommonStrings::getInstance]

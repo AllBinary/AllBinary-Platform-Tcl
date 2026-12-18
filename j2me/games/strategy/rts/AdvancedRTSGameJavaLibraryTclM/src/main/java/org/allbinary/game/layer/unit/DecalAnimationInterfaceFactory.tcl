@@ -29,9 +29,7 @@ oo::define ::DecalAnimationInterfaceFactory {
     }
 
     constructor {} {
-        my initDefaults_DecalAnimationInterfaceFactory
         next
-        my initFields_DecalAnimationInterfaceFactory
     }
     
     

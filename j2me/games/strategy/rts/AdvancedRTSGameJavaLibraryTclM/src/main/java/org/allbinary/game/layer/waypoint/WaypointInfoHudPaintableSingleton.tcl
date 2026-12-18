@@ -29,9 +29,7 @@ oo::define ::WaypointInfoHudPaintableSingleton {
     }
 
     constructor {} {
-        my initDefaults_WaypointInfoHudPaintableSingleton
         next
-        my initFields_WaypointInfoHudPaintableSingleton
     }
     
 }

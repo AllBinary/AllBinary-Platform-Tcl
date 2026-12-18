@@ -30,9 +30,7 @@ oo::define ::RectangleCollisionUtil {
     
     
     constructor {} {
-        my initDefaults_RectangleCollisionUtil
         next
-        my initFields_RectangleCollisionUtil
     }
     
 

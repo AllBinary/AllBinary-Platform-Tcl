@@ -30,9 +30,7 @@ oo::define ::FileStreamFactory {
     
     
     constructor {} {
-        my initDefaults_FileStreamFactory
         next
-        my initFields_FileStreamFactory
     }
     
 

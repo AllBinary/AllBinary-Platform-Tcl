@@ -17,9 +17,7 @@ oo::define ::PathParser {
     }
 
     constructor {} {
-        my initDefaults_PathParser
         next
-        my initFields_PathParser
     }
     
     

@@ -29,9 +29,7 @@ oo::define ::NoCompleteMotionGestureInputEventListener {
     }
     
     constructor {} {
-        my initDefaults_NoCompleteMotionGestureInputEventListener
         next
-        my initFields_NoCompleteMotionGestureInputEventListener
     }
     
 

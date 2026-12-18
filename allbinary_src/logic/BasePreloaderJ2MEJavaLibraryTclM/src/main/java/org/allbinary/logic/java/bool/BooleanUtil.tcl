@@ -23,7 +23,8 @@ oo::class create ::BooleanUtil {
 
 oo::define ::BooleanUtil {
     method initDefaults_BooleanUtil {} {
-        my jset tsUtil {}
+        my variable tsUtil
+        set tsUtil {}
     }
     method initFields_BooleanUtil {} {
         my jset tsUtil [::TsUtil::getInstance]
@@ -39,15 +40,16 @@ oo::define ::BooleanUtil {
     
 
     method getFromString {booleanString} {
+        my variable tsUtil
         set stringValidationUtil [::StringValidationUtil::getInstance]
         set booleanFactory [::BooleanFactory::getInstance]
         if {[$stringValidationUtil isEmpty $booleanString]} {
             return false
         }
         set booleanStringLowerCase [string tolower $booleanString]
-        if {[expr {[[my jget tsUtil] compareTo $booleanStringLowerCase [$booleanFactory jget TRUE_STRING]] == 0}]} {
+        if {[expr {[$tsUtil compareTo $booleanStringLowerCase [$booleanFactory jget TRUE_STRING]] == 0}]} {
             return true
-        } elseif {[expr {[[my jget tsUtil] compareTo $booleanStringLowerCase [$booleanFactory jget FALSE_STRING]] == 0}]} {
+        } elseif {[expr {[$tsUtil compareTo $booleanStringLowerCase [$booleanFactory jget FALSE_STRING]] == 0}]} {
             return false
         } else {
             ::error [jexception Exception "Invalid booleanString - Must be true or false"]

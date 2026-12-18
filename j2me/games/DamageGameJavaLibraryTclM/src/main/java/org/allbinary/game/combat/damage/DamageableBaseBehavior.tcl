@@ -29,9 +29,7 @@ oo::define ::DamageableBaseBehavior {
     }
 
     constructor {} {
-        my initDefaults_DamageableBaseBehavior
         next
-        my initFields_DamageableBaseBehavior
     }
     
     

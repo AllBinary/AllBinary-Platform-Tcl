@@ -11,66 +11,82 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.android.input.motion.api1
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BaseGameInputMotionEventProcessor}
 
-package org::allbinary::android::input::motion::api1::GameInputMotionEventProcessorAPI1;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::android::input::motion::BaseGameInputMotionEventProcessor';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT} };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{motionRecognizer} = 'org::allbinary::input::motion::AllMotionRecognizer'->new();
+if {[info object isa class ::GameInputMotionEventProcessorAPI1]} {
+    oo::define ::GameInputMotionEventProcessorAPI1 superclass ::BaseGameInputMotionEventProcessor
+} else {
+oo::class create ::GameInputMotionEventProcessorAPI1 {
+    superclass ::BaseGameInputMotionEventProcessor
+}
 }
 
+oo::define ::GameInputMotionEventProcessorAPI1 {
+    method initDefaults_GameInputMotionEventProcessorAPI1 {} {
+        my variable logUtil motionRecognizer
+        set logUtil {}
+        set motionRecognizer {}
+    }
+    method initFields_GameInputMotionEventProcessorAPI1 {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset motionRecognizer [::AllMotionRecognizer new]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_GameInputMotionEventProcessorAPI1
+        next
+        my initFields_GameInputMotionEventProcessorAPI1
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        if ($org::allbinary::android::input::motion::api1::GameInputMotionEventProcessorAPI1::instance == 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}) {
-            $org::allbinary::android::input::motion::api1::GameInputMotionEventProcessorAPI1::instance = 'org::allbinary::android::input::motion::api1::GameInputMotionEventProcessorAPI1'->new();
-        }
-        return $org::allbinary::android::input::motion::api1::GameInputMotionEventProcessorAPI1::instance;
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
-}
-
-
-sub process {
-    my ($self, $motionEvent) = @_;
+    method process {motionEvent} {
+        my variable motionRecognizer
         try {
-            my $x = int($motionEvent->getX());
-            my $y = int($motionEvent->getY());
-            my $action = $motionEvent->getAction();
-            if ($action == $android::view::MotionEvent::ACTION_DOWN) {
-                $self->{motionRecognizer}->processStartMotionEvent($x, $y, $motionEvent->getDeviceId(), 0);
-            } elsif ($action == $android::view::MotionEvent::ACTION_UP || $action == $android::view::MotionEvent::ACTION_CANCEL) {
-                $self->{motionRecognizer}->processEndMotionEvent($x, $y, $motionEvent->getDeviceId(), 0);
-            } elsif ($action == $android::view::MotionEvent::ACTION_MOVE) {
-                $self->{motionRecognizer}->processDraggedMotionEvent($x, $y, $motionEvent->getDeviceId(), 0);
+            set x [jint [$motionEvent getX]]
+            set y [jint [$motionEvent getY]]
+            set action [$motionEvent getAction]
+            if {[expr {$action == [::MotionEvent::staticGet_ACTION_DOWN]}]} {
+                $motionRecognizer processStartMotionEvent $x $y [$motionEvent getDeviceId] 0
+            } elseif {[expr {[expr {$action == [::MotionEvent::staticGet_ACTION_UP]}] || [expr {$action == [::MotionEvent::staticGet_ACTION_CANCEL]}]}]} {
+                $motionRecognizer processEndMotionEvent $x $y [$motionEvent getDeviceId] 0
+            } elseif {[expr {$action == [::MotionEvent::staticGet_ACTION_MOVE]}]} {
+                $motionRecognizer processDraggedMotionEvent $x $y [$motionEvent getDeviceId] 0
             }
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{PROCESS}, $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget PROCESS] $e
         }
+    }
+}
+jregisterclass {org.allbinary.android.input.motion.api1.GameInputMotionEventProcessorAPI1} ::GameInputMotionEventProcessorAPI1
+
+namespace eval ::GameInputMotionEventProcessorAPI1 {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [[::NullUtil::getInstance] jget NULL_OBJECT]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        if {[expr {[::GameInputMotionEventProcessorAPI1::staticGet_instance] eq [[::NullUtil::getInstance] jget NULL_OBJECT]}]} {
+            ::GameInputMotionEventProcessorAPI1::staticSet_instance [::GameInputMotionEventProcessorAPI1 new]
+        }
+        return [::GameInputMotionEventProcessorAPI1::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use android::view::MotionEvent ();
-use org::allbinary::android::input::motion::BaseGameInputMotionEventProcessor ();
-use org::allbinary::input::motion::AllMotionRecognizer ();
-use org::allbinary::input::motion::MotionRecognizer ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-
-1;
 

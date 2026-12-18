@@ -31,9 +31,7 @@ oo::define ::NullRunnable {
     
     
     constructor {} {
-        my initDefaults_NullRunnable
         next
-        my initFields_NullRunnable
     }
 }
 jregisterclass {org.allbinary.thread.NullRunnable} ::NullRunnable

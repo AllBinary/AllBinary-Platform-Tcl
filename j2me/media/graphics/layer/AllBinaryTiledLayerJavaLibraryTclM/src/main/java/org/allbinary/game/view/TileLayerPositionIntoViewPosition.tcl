@@ -24,7 +24,8 @@ oo::class create ::TileLayerPositionIntoViewPosition {
 
 oo::define ::TileLayerPositionIntoViewPosition {
     method initDefaults_TileLayerPositionIntoViewPosition {} {
-        my jset tiledLayer {}
+        my variable tiledLayer
+        set tiledLayer {}
     }
     method initFields_TileLayerPositionIntoViewPosition {} {
         my jset tiledLayer [::NullLayer::getInstance]

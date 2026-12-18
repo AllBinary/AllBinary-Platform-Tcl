@@ -11,38 +11,58 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.media
 
-package org::allbinary::logic::visual::media::MediaTypeData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::visual::media::MediaTypeData'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{RESIZABLE_MEDIA} = "RESIZABLE_MEDIA";
-    $self->{NOT_RESIZABLE_MEDIA} = "NOT_RESIZABLE_MEDIA";
+if {[info object isa class ::MediaTypeData]} {
+    oo::define ::MediaTypeData superclass ::JObject
+} else {
+oo::class create ::MediaTypeData {
+    superclass ::JObject
+}
 }
 
+oo::define ::MediaTypeData {
+    method initDefaults_MediaTypeData {} {
+        my variable RESIZABLE_MEDIA NOT_RESIZABLE_MEDIA
+        set RESIZABLE_MEDIA {}
+        set NOT_RESIZABLE_MEDIA {}
+    }
+    method initFields_MediaTypeData {} {
+        my jset RESIZABLE_MEDIA "RESIZABLE_MEDIA"
+        my jset NOT_RESIZABLE_MEDIA "NOT_RESIZABLE_MEDIA"
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_MediaTypeData
+        next
+        my initFields_MediaTypeData
+    }
+}
+jregisterclass {org.allbinary.logic.visual.media.MediaTypeData} ::MediaTypeData
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::visual::media::MediaTypeData::instance;
+namespace eval ::MediaTypeData {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::MediaTypeData new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::MediaTypeData::staticGet_instance]
+    }
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-
-1;
 

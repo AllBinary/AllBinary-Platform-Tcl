@@ -11,76 +11,89 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image
 
-package org::allbinary::media::image::ImageUnifierUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::image::ImageUnifierUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{imageUtil} = 'org::allbinary::media::image::ImageUtil'->getInstance();
+if {[info object isa class ::ImageUnifierUtil]} {
+    oo::define ::ImageUnifierUtil superclass ::JObject
+} else {
+oo::class create ::ImageUnifierUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::ImageUnifierUtil {
+    method initDefaults_ImageUnifierUtil {} {
+        my variable logUtil imageUtil
+        set logUtil {}
+        set imageUtil {}
+    }
+    method initFields_ImageUnifierUtil {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset imageUtil [::ImageUtil::getInstance]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_ImageUnifierUtil
+        next
+        my initFields_ImageUnifierUtil
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::media::image::ImageUnifierUtil::instance;
-}
+    method getDefaultConfiguration {} {
+        set ge [::GraphicsEnvironment::getLocalGraphicsEnvironment]
+        set gd [$ge getDefaultScreenDevice]
+        return [$gd getDefaultConfiguration]
+    }
+    
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-sub getDefaultConfiguration {
-    my ($self) = @_;
-        my $ge = 'org::allbinary::media::image::GraphicsEnvironment'->getLocalGraphicsEnvironment();
-        my $gd = $ge->getDefaultScreenDevice();
-        return $gd->getDefaultConfiguration();
-}
-
-
-sub getImage {
-    my ($self, $bufferedImageArray, $imageUnifierProperties) = @_;
-        my $newBufferedImage = $self->{imageUtil}->create($imageUnifierProperties->getWidth(), $imageUnifierProperties->getHeight());
-        my $commonLabels = 'org::allbinary::string::CommonLabels'->getInstance();
-        $self->{logUtil}->putF("Setting Image - " . $commonLabels->{WIDTH_LABEL} . $newBufferedImage->getWidth() . $commonLabels->{HEIGHT_LABEL} . $newBufferedImage->getHeight(), $self, "getImage");
-        my $g = $newBufferedImage->createGraphics();
-        my $columnIndex = 0;
-        my $rowIndex = 0;
-        for (my $index = 0; $index < scalar(@{$bufferedImageArray}); $index++) {
-            my $x = int($imageUnifierProperties->getImageUnifierCell()->getWidth()) * $columnIndex++;
-            my $y = int($imageUnifierProperties->getImageUnifierCell()->getHeight()) * $rowIndex;
-            $self->{logUtil}->putF("Adding Image: " . $index . " x: " . $x . " y: " . $y, $self, "getImage");
-            $g->drawImage($bufferedImageArray->[$index], $x, $y, int($imageUnifierProperties->getImageUnifierCell()->getWidth()), int($imageUnifierProperties->getImageUnifierCell()->getHeight()), undef);
-            my $totalColumnsMinusOne = (int($imageUnifierProperties->getColumns()) - 1);
-            if ($columnIndex > $totalColumnsMinusOne) {
-                $rowIndex++;
-                $columnIndex = 0;
+    method getImage {bufferedImageArray imageUnifierProperties} {
+        my variable logUtil
+        set newBufferedImage [[my jget imageUtil] create [$imageUnifierProperties getWidth] [$imageUnifierProperties getHeight]]
+        set commonLabels [::CommonLabels::getInstance]
+        $logUtil putF [string cat [string cat [string cat [string cat "Setting Image - " [$commonLabels jget WIDTH_LABEL]] [jstr [$newBufferedImage getWidth]]] [$commonLabels jget HEIGHT_LABEL]] [jstr [$newBufferedImage getHeight]]] [self] "getImage"
+        set g [$newBufferedImage createGraphics]
+        set columnIndex 0
+        set rowIndex 0
+        for {set index 0} {[expr {$index < [$bufferedImageArray length]}]} {jpostincr index 1} {
+            set x [jint [expr {[junbox [[$imageUnifierProperties getImageUnifierCell] getWidth] intValue] * [jpostincr columnIndex 1]}]]
+            set y [jint [expr {[junbox [[$imageUnifierProperties getImageUnifierCell] getHeight] intValue] * $rowIndex}]]
+            $logUtil putF [string cat [string cat [string cat [string cat [string cat "Adding Image: " [jstr $index]] " x: "] [jstr $x]] " y: "] [jstr $y]] [self] "getImage"
+            $g drawImage [$bufferedImageArray get $index] $x $y [junbox [[$imageUnifierProperties getImageUnifierCell] getWidth] intValue] [junbox [[$imageUnifierProperties getImageUnifierCell] getHeight] intValue] {}
+            set totalColumnsMinusOne [jint [expr {[junbox [$imageUnifierProperties getColumns] intValue] - 1}]]
+            if {[expr {$columnIndex > $totalColumnsMinusOne}]} {
+                jpostincr rowIndex 1
+                set columnIndex 0
             }
         }
-        $g->dispose();
-        return $newBufferedImage;
+        $g dispose
+        return $newBufferedImage
+    }
+}
+jregisterclass {org.allbinary.media.image.ImageUnifierUtil} ::ImageUnifierUtil
+
+namespace eval ::ImageUnifierUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::ImageUnifierUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::ImageUnifierUtil::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use java::awt ();
-# use java::awt::image::BufferedImage ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::media::image::ImageUtil ();
-use org::allbinary::media::image::GraphicsEnvironment ();
-
-1;
 

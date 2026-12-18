@@ -29,9 +29,7 @@ oo::define ::RaceTrackStartPointUtil {
     }
 
     constructor {} {
-        my initDefaults_RaceTrackStartPointUtil
         next
-        my initFields_RaceTrackStartPointUtil
     }
     
 }

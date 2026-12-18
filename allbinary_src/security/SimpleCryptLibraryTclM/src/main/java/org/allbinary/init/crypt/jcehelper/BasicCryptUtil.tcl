@@ -23,9 +23,10 @@ oo::class create ::BasicCryptUtil {
 
 oo::define ::BasicCryptUtil {
     method initDefaults_BasicCryptUtil {} {
-        my jset logUtil {}
-        my jset tsUtil {}
-        my jset XML_START {}
+        my variable logUtil tsUtil XML_START
+        set logUtil {}
+        set tsUtil {}
+        set XML_START {}
     }
     method initFields_BasicCryptUtil {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -53,7 +54,7 @@ oo::define ::BasicCryptUtil {
             $buffer write $ch
         }
         set decrypted [$cryptInterface decrypt [$buffer toByteArray]]
-        set decryptedString $decrypted
+        set decryptedString [jstringfrom $decrypted]
         set index [jstringfind $decryptedString [my jget XML_START] first]
         if {[expr {$index > 0}]} {
             set decryptedString [jsubstring $decryptedString $index]

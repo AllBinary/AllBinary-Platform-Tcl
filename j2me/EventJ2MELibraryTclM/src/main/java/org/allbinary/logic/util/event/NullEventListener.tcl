@@ -29,9 +29,7 @@ oo::define ::NullEventListener {
     }
 
     constructor {} {
-        my initDefaults_NullEventListener
         next
-        my initFields_NullEventListener
     }
     
 

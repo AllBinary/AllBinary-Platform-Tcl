@@ -23,15 +23,16 @@ oo::class create ::AbPath {
 
 oo::define ::AbPath {
     method initDefaults_AbPath {} {
-        my jset commonSeps {}
-        my jset abPathData {}
-        my jset abPathUtil {}
-        my jset EMPTY_STRING {}
-        my jset schema {}
-        my jset path {}
-        my jset nameP {}
-        my jset hasSchemaP false
-        my jset numberOfSeps 0
+        my variable commonSeps abPathData abPathUtil EMPTY_STRING schema path nameP hasSchemaP numberOfSeps
+        set commonSeps {}
+        set abPathData {}
+        set abPathUtil {}
+        set EMPTY_STRING {}
+        set schema {}
+        set path {}
+        set nameP {}
+        set hasSchemaP false
+        set numberOfSeps 0
     }
     method initFields_AbPath {} {
         my jset commonSeps [::CommonSeps::getInstance]
@@ -66,13 +67,15 @@ oo::define ::AbPath {
     
 
     method init {} {
-        my jset schema [my jget EMPTY_STRING]
+        my variable EMPTY_STRING
+        my jset schema $EMPTY_STRING
         my setPath [[my jget abPathData] jget SEPARATOR]
-        my jset nameP [my jget EMPTY_STRING]
+        my jset nameP $EMPTY_STRING
     }
     
 
     method getSchema {aPath} {
+        my variable hasSchemaP
         set beginIndex [jstringfind $aPath [[my jget commonSeps] jget COLON] first]
         if {[expr {$beginIndex >= 0}]} {
             my jset hasSchemaP true
@@ -89,6 +92,7 @@ oo::define ::AbPath {
     
 
     method getPathFromPath {aPath} {
+        my variable numberOfSeps
         set filePathData [::FilePathData::getInstance]
         set tempPath $aPath
         if {[expr {![my hasSchema]}]} {
@@ -100,7 +104,7 @@ oo::define ::AbPath {
                 while {[expr {[expr {[scan [string index $tempPath $beginIndex] %c] == [[my jget abPathData] jget SEPARATORCHAR]}] || [expr {[scan [string index $tempPath $beginIndex] %c] == [$filePathData jget SEPARATORCHAR]}]}]} {
                     jpostincr beginIndex 1
                     my jpostinc numberOfSeps 1
-                    if {[expr {[my jget numberOfSeps] > 2}]} {
+                    if {[expr {$numberOfSeps > 2}]} {
                         ::error [jexception Exception "Should Not Have More Than Two Seps"]
                     }
                 }
@@ -134,6 +138,7 @@ oo::define ::AbPath {
     
 
     method toFileSystemString {} {
+        my variable nameP
         if {[my hasSchema]} {
             set filePathData [::FilePathData::getInstance]
             set stringBuffer [::StringMaker new]
@@ -141,10 +146,10 @@ oo::define ::AbPath {
             $stringBuffer append [[my jget commonSeps] jget COLON]
             $stringBuffer append [$filePathData jget PATH_START]
             $stringBuffer append [::FilePathUtil::adjust [my getPath]]
-            $stringBuffer append [my jget nameP]
+            $stringBuffer append $nameP
             return [jstr $stringBuffer]
         } else {
-            return [string cat [::FilePathUtil::adjust [my getPath]] [my jget nameP]]
+            return [string cat [::FilePathUtil::adjust [my getPath]] $nameP]
         }
     }
     

@@ -24,11 +24,12 @@ oo::class create ::HealthBarAnimation {
 
 oo::define ::HealthBarAnimation {
     method initDefaults_HealthBarAnimation {} {
-        my jset basicColorFactory {}
-        my jset x2 0
-        my jset thickness 0
-        my jset location 0
-        my jset allbinaryLayer {}
+        my variable basicColorFactory x2 thickness location allbinaryLayer
+        set basicColorFactory {}
+        set x2 0
+        set thickness 0
+        set location 0
+        set allbinaryLayer {}
     }
     method initFields_HealthBarAnimation {} {
         my jset basicColorFactory [::BasicColorFactory::getInstance]
@@ -60,30 +61,32 @@ oo::define ::HealthBarAnimation {
     
 
     method onHealthChange {newX2} {
+        my variable basicColorFactory x2
         my jset x2 $newX2
         set quarter [expr {[[my jget allbinaryLayer] getWidth] >> 2}]
-        if {[expr {[my jget x2] > [jint [expr {$quarter * 3}]]}]} {
-            my jset basicColor [[my jget basicColorFactory] jget GREEN]
+        if {[expr {$x2 > [jint [expr {$quarter * 3}]]}]} {
+            my jset basicColor [$basicColorFactory jget GREEN]
             my jset colorP [junbox [my jget basicColor] intValue]
-        } elseif {[expr {[my jget x2] > [jint [expr {$quarter * 2}]]}]} {
-            my jset basicColor [[my jget basicColorFactory] jget YELLOW]
+        } elseif {[expr {$x2 > [jint [expr {$quarter * 2}]]}]} {
+            my jset basicColor [$basicColorFactory jget YELLOW]
             my jset colorP [junbox [my jget basicColor] intValue]
-        } elseif {[expr {[my jget x2] > $quarter}]} {
-            my jset basicColor [[my jget basicColorFactory] jget ORANGE]
+        } elseif {[expr {$x2 > $quarter}]} {
+            my jset basicColor [$basicColorFactory jget ORANGE]
             my jset colorP [junbox [my jget basicColor] intValue]
         } else {
-            my jset basicColor [[my jget basicColorFactory] jget RED]
+            my jset basicColor [$basicColorFactory jget RED]
             my jset colorP [junbox [my jget basicColor] intValue]
         }
     }
     
 
     method getY {} {
+        my variable location allbinaryLayer
         set basicHudFactory [::BasicHudFactory::getInstance]
-        if {[expr {[my jget location] == [$basicHudFactory jget TOPLEFT]}]} {
-            return [expr {[[[my jget allbinaryLayer] getViewPosition] getY] - 4}]
-        } elseif {[expr {[my jget location] == [$basicHudFactory jget BOTTOMLEFT]}]} {
-            return [jint [expr {[[[my jget allbinaryLayer] getViewPosition] getY2] + 4}]]
+        if {[expr {$location == [$basicHudFactory jget TOPLEFT]}]} {
+            return [expr {[[$allbinaryLayer getViewPosition] getY] - 4}]
+        } elseif {[expr {$location == [$basicHudFactory jget BOTTOMLEFT]}]} {
+            return [jint [expr {[[$allbinaryLayer getViewPosition] getY2] + 4}]]
         }
         return [expr {-1}]
     }

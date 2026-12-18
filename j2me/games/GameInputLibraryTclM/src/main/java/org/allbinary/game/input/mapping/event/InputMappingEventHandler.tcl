@@ -30,9 +30,7 @@ oo::define ::InputMappingEventHandler {
     }
     
     constructor {} {
-        my initDefaults_InputMappingEventHandler
         next
-        my initFields_InputMappingEventHandler
     }
     
     

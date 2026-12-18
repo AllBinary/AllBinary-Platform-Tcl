@@ -11,89 +11,94 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.http.file.upload
 
-package org::allbinary::logic::communication::http::file::upload::AbFileUploadFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::communication::http::file::upload::AbFileUploadFactory'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::AbFileUploadFactory]} {
+    oo::define ::AbFileUploadFactory superclass ::JObject
+} else {
+oo::class create ::AbFileUploadFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::AbFileUploadFactory {
+    method initDefaults_AbFileUploadFactory {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_AbFileUploadFactory {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_AbFileUploadFactory
+        next
+        my initFields_AbFileUploadFactory
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::communication::http::file::upload::AbFileUploadFactory::instance;
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-# throws Exception
-sub getFileItemStreamList {
-    my ($self, $httpServletRequest) = @_;
+    method getFileItemStreamList {httpServletRequest} {
         try {
-            my $fileUpload = 'org::allbinary::logic::communication::http::file::upload::AbFileUpload'->new('org::allbinary::logic::communication::http::AbFileItemFactory'->new());
-            my $iterator = $fileUpload->getItemIterator($httpServletRequest);
-            my $items = 'java::util::ArrayList'->new();
-            while ($iterator->hasNext()) {
-                my $fileItemStream = $iterator->next();
-                'org::allbinary::logic::communication::http::file::upload::HttpFileUploadUtil'->log($fileItemStream);
-                my $fileItem = 'org::allbinary::logic::communication::http::file::upload::AbFileItem'->new($fileItemStream->getName(), $fileItemStream->getFieldName(), 'org::apache::commons::fileupload::FileItemUtil'->getInstance()->getBytes($fileItemStream));
-                $items->add($fileItem);
+            set fileUpload [::AbFileUpload new [::AbFileItemFactory new]]
+            set iterator [$fileUpload getItemIterator $httpServletRequest]
+            set items [::ArrayList new]
+            while {[$iterator hasNext]} {
+                set fileItemStream [$iterator next]
+                ::HttpFileUploadUtil::log $fileItemStream
+                set fileItem [::AbFileItem new [$fileItemStream getName] [$fileItemStream getFieldName] [[::FileItemUtil::getInstance] getBytes $fileItemStream]]
+                $items add $fileItem
             }
-            return $items;
-        } catch ($e) {
-            if ($org::allbinary::logic::communication::http::file::upload::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::http::file::upload::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{HTTPERROR})) {
-                my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-                $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, "get()", $e);
+            return $items
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget HTTPERROR]]} {
+                set commonStrings [::CommonStrings::getInstance]
+                [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] "get()" $e
             }
-            die $e;
+            ::error $e
         }
-}
+    }
+    
 
-
-# throws Exception
-sub getFileItemList {
-    my ($self, $httpServletRequest) = @_;
+    method getFileItemList {httpServletRequest} {
         try {
-            my $abFileUpload = 'org::allbinary::logic::communication::http::file::upload::AbFileUpload'->new('org::allbinary::logic::communication::http::AbFileItemFactory'->new());
-            return $abFileUpload->parseRequest($httpServletRequest);
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            if ($org::allbinary::logic::communication::http::file::upload::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::http::file::upload::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{HTTPERROR})) {
-                $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, "get()", $e);
+            set abFileUpload [::AbFileUpload new [::AbFileItemFactory new]]
+            return [$abFileUpload parseRequest $httpServletRequest]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set commonStrings [::CommonStrings::getInstance]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget HTTPERROR]]} {
+                [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] "get()" $e
             }
-            die $e;
+            ::error $e
         }
+    }
+}
+jregisterclass {org.allbinary.logic.communication.http.file.upload.AbFileUploadFactory} ::AbFileUploadFactory
+
+namespace eval ::AbFileUploadFactory {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::AbFileUploadFactory new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::AbFileUploadFactory::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use java::util::ArrayList ();
-# use java::util::List ();
-# use javax::servlet::http::HttpServletRequest ();
-use org::allbinary::logic::communication::http::AbFileItemFactory ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::apache::commons::fileupload::FileItemIterator ();
-use org::apache::commons::fileupload::FileItemStream ();
-use org::apache::commons::fileupload::FileItemUtil ();
-use org::allbinary::logic::communication::http::file::upload::AbFileUpload ();
-use org::allbinary::logic::communication::http::file::upload::HttpFileUploadUtil ();
-use org::allbinary::logic::communication::http::file::upload::AbFileItem ();
-
-1;
 

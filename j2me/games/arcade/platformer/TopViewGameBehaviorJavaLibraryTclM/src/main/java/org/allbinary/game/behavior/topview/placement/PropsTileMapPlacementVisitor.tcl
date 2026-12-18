@@ -24,8 +24,9 @@ oo::class create ::PropsTileMapPlacementVisitor {
 
 oo::define ::PropsTileMapPlacementVisitor {
     method initDefaults_PropsTileMapPlacementVisitor {} {
-        my jset logUtil {}
-        my jset randomFactory {}
+        my variable logUtil randomFactory
+        set logUtil {}
+        set randomFactory {}
     }
     method initFields_PropsTileMapPlacementVisitor {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -41,6 +42,7 @@ oo::define ::PropsTileMapPlacementVisitor {
     
 
     method visit {lastMap mapData} {
+        my variable randomFactory
         set layerIndex 0
         set tileLayer [$lastMap getLayer $layerIndex]
         set mapArray [$tileLayer getMapArray]
@@ -48,42 +50,42 @@ oo::define ::PropsTileMapPlacementVisitor {
         set size2 [[$mapData get 0] length]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
             for {set index2 0} {[expr {$index2 < $size2}]} {jpostincr index2 1} {
-                if {[expr {[[$mapArray get $index] get $index2] == 14}]} {
+                if {[expr {[{*}[$mapArray rowCommand $index] get $index2] == 14}]} {
                 } else {
                     my visit2 $mapArray $mapData $index $index2
                 }
                 if {[expr {[jrem $index 7] == 0}]} {
-                    if {[expr {[[$mapArray get $index] get $index2] == 19}]} {
-                        set randomInt [[my jget randomFactory] getAbsoluteNextIntAllowZero 3]
+                    if {[expr {[{*}[$mapArray rowCommand $index] get $index2] == 19}]} {
+                        set randomInt [$randomFactory getAbsoluteNextIntAllowZero 3]
                         if {[expr {$randomInt == 0}]} {
-                            [$mapData get $index] set $index2 1
+                            {*}[$mapData rowCommand $index] set $index2 1
                         } elseif {[expr {$randomInt == 1}]} {
-                            [$mapData get $index] set $index2 81
+                            {*}[$mapData rowCommand $index] set $index2 81
                         } elseif {[expr {$randomInt == 2}]} {
-                            [$mapData get $index] set $index2 97
+                            {*}[$mapData rowCommand $index] set $index2 97
                         }
-                    } elseif {[expr {[[$mapArray get $index] get $index2] == 17}]} {
-                        set randomInt [[my jget randomFactory] getAbsoluteNextIntAllowZero 3]
+                    } elseif {[expr {[{*}[$mapArray rowCommand $index] get $index2] == 17}]} {
+                        set randomInt [$randomFactory getAbsoluteNextIntAllowZero 3]
                         if {[expr {$randomInt == 0}]} {
-                            [$mapData get $index] set $index2 17
+                            {*}[$mapData rowCommand $index] set $index2 17
                         } elseif {[expr {$randomInt == 1}]} {
-                            [$mapData get $index] set $index2 81
+                            {*}[$mapData rowCommand $index] set $index2 81
                         } elseif {[expr {$randomInt == 2}]} {
-                            [$mapData get $index] set $index2 97
+                            {*}[$mapData rowCommand $index] set $index2 97
                         }
                     }
                 }
                 if {[expr {[jrem $index2 7] == 0}]} {
-                    if {[expr {[[$mapArray get $index] get $index2] == 34}]} {
-                        set randomInt [[my jget randomFactory] getAbsoluteNextIntAllowZero 4]
+                    if {[expr {[{*}[$mapArray rowCommand $index] get $index2] == 34}]} {
+                        set randomInt [$randomFactory getAbsoluteNextIntAllowZero 4]
                         if {[expr {$randomInt == 0}]} {
-                            [$mapData get $index] set $index2 33
+                            {*}[$mapData rowCommand $index] set $index2 33
                         } elseif {[expr {$randomInt == 1}]} {
-                            [$mapData get $index] set $index2 65
+                            {*}[$mapData rowCommand $index] set $index2 65
                         } elseif {[expr {$randomInt == 2}]} {
-                            [$mapData get $index] set $index2 81
+                            {*}[$mapData rowCommand $index] set $index2 81
                         } elseif {[expr {$randomInt == 3}]} {
-                            [$mapData get $index] set $index2 97
+                            {*}[$mapData rowCommand $index] set $index2 97
                         }
                     }
                 }
@@ -102,11 +104,11 @@ oo::define ::PropsTileMapPlacementVisitor {
             if {[expr {[expr {$index3 < 0}] || [expr {$index4 < 0}]}]} {
                 return
             }
-            if {[expr {[expr {[[$mapArray get $index3] get $index4] != 14}] || [expr {[[$mapData get $index3] get $index4] != 0}]}]} {
+            if {[expr {[expr {[{*}[$mapArray rowCommand $index3] get $index4] != 14}] || [expr {[{*}[$mapData rowCommand $index3] get $index4] != 0}]}]} {
                 if {[expr {[expr {$countX > 10}] && [expr {$countY > 10}]}]} {
                     for {set index5 [jint [expr {$index3 + 1}]]} {[expr {$index5 < [jint [expr {$index - 1}]]}]} {jpostincr index5 1} {
                         for {set index6 [jint [expr {$index4 + 1}]]} {[expr {$index6 < [jint [expr {$index2 - 1}]]}]} {jpostincr index6 1} {
-                            if {[expr {[expr {[[$mapArray get $index5] get $index6] != 14}] || [expr {[[$mapData get $index5] get $index6] != 0}]}]} {
+                            if {[expr {[expr {[{*}[$mapArray rowCommand $index5] get $index6] != 14}] || [expr {[{*}[$mapData rowCommand $index5] get $index6] != 0}]}]} {
                                 return
                             }
                         }

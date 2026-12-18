@@ -11,104 +11,99 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.shipping.modules
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicWeightShippingModule}
 
-package org::allbinary::business::user::commerce::shipping::modules::BasicWeightShippingModuleView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::business::user::commerce::shipping::modules::BasicWeightShippingModule','org::allbinary::data::tree::dom::DomNodeInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::BasicWeightShippingModuleView]} {
+    oo::define ::BasicWeightShippingModuleView superclass ::BasicWeightShippingModule
+} else {
+oo::class create ::BasicWeightShippingModuleView {
+    superclass ::BasicWeightShippingModule
+}
 }
 
+oo::define ::BasicWeightShippingModuleView {
+    method initDefaults_BasicWeightShippingModuleView {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_BasicWeightShippingModuleView {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_BasicWeightShippingModuleView
+        next
+        my initFields_BasicWeightShippingModuleView
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
-}
+    method isValid {} {
+        return {}
+    }
+    
 
+    method toValidationInfoDoc {} {
+        return {}
+    }
+    
 
-sub isValid {
-    my ($self) = @_;
-        return undef;
-}
+    method toValidationInfoNode {document} {
+        return {}
+    }
+    
 
+    method validationInfo {} {
+        return {}
+    }
+    
 
-sub toValidationInfoDoc {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub toValidationInfoNode {
-    my ($self, $document) = @_;
-        return undef;
-}
-
-
-sub validationInfo {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub toXmlNode {
-    my ($self, $document) = @_;
+    method toXmlNode {document} {
         try {
-            my $shippingMethodNode = $document->createElement($org::allbinary::business::user::commerce::shipping::ShippingMethodData::NAME);
-            $shippingMethodNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $org::allbinary::business::user::commerce::shipping::ShippingMethodData::NAME, $self->getName()));
-            $shippingMethodNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $org::allbinary::business::user::commerce::shipping::ShippingMethodData::DESCRIPTION, $self->getDescription()));
-            return $shippingMethodNode;
-        } catch ($e) {
-            if ($org::allbinary::business::user::commerce::shipping::modules::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::user::commerce::shipping::modules::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "toXmlNode", $e);
+            set shippingMethodNode [$document createElement [::ShippingMethodData::staticGet_NAME]]
+            $shippingMethodNode appendChild [::ModDomHelper::createNameValueNodes $document [::ShippingMethodData::staticGet_NAME] [my getName]]
+            $shippingMethodNode appendChild [::ModDomHelper::createNameValueNodes $document [::ShippingMethodData::staticGet_DESCRIPTION] [my getDescription]]
+            return $shippingMethodNode
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "toXmlNode" $e
             }
-            return undef;
+            return {}
         }
-}
+    }
+    
 
-
-sub toXmlDoc {
-    my ($self) = @_;
+    method toXmlDoc {} {
         try {
-            my $document = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create();
-            return $document;
-        } catch ($e) {
-            if ($org::allbinary::business::user::commerce::shipping::modules::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::user::commerce::shipping::modules::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "toXmlDoc", $e);
+            set document [::DomDocumentHelper::create]
+            return $document
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "toXmlDoc" $e
             }
-            return undef;
+            return {}
         }
-}
+    }
+    
 
-
-sub view {
-    my ($self) = @_;
+    method view {} {
         try {
-            return $self->{commonStrings}->{NOT_IMPLEMENTED};
-        } catch ($e) {
-            if ($org::allbinary::business::user::commerce::shipping::modules::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::user::commerce::shipping::modules::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "view", $e);
+            return [[my jget commonStrings] jget NOT_IMPLEMENTED]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "view" $e
             }
-            return undef;
+            return {}
         }
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.shipping.modules.BasicWeightShippingModuleView} ::BasicWeightShippingModuleView {::DomNodeInterface}
+
+namespace eval ::BasicWeightShippingModuleView {
 }
 
-use java::lang::Object ();
-use org::allbinary::business::user::commerce::shipping::ShippingMethodData ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::business::user::commerce::shipping::modules::BasicWeightShippingModule ();
-
-1;
 

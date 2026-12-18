@@ -11,105 +11,94 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.context.modules.storefront.statistics.users
 
-package org::allbinary::business::context::modules::storefront::statistics::users::StoreFrontUsersStatistics;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::business::context::modules::storefront::statistics::users::StoreFrontUsersStatisticsInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{totalNumberOfUsers} = undef;
-    $self->{totalUsersByRoleHashMap} = undef;
+if {[info object isa class ::StoreFrontUsersStatistics]} {
+    oo::define ::StoreFrontUsersStatistics superclass ::JObject
+} else {
+oo::class create ::StoreFrontUsersStatistics {
+    superclass ::JObject
+}
 }
 
-
-sub new {
-    my ($class, $storeFrontInterface) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{totalUsersByRoleHashMap} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        my $userEntityInterface = 'org::allbinary::data::tables::user::UserEntityFactory'->getInstance();
-        my $userVector = $userEntityInterface->getCustomers();
-        $self->{totalNumberOfUsers} = $userVector->size();
-        my $size = $userVector->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $userInterface = $userVector->get($index);
-            my $nextUserRole = $userInterface->getRole();
-            my $currentNumberOfUsersForRole = $self->getNewTotal($nextUserRole);
-            $self->{totalUsersByRoleHashMap}->put($nextUserRole, $currentNumberOfUsersForRole);
+oo::define ::StoreFrontUsersStatistics {
+    method initDefaults_StoreFrontUsersStatistics {} {
+        my variable totalNumberOfUsers totalUsersByRoleHashMap
+        set totalNumberOfUsers {}
+        set totalUsersByRoleHashMap {}
+    }
+    method initFields_StoreFrontUsersStatistics {} {
+        
+        
+        return
+    }
+    
+    constructor {storeFrontInterface} {
+        my initDefaults_StoreFrontUsersStatistics
+        next
+        my jset totalUsersByRoleHashMap [[::StdUtil::getInstance] createHashMap]
+        set userEntityInterface [::UserEntityFactory::getInstance]
+        set userVector [$userEntityInterface getCustomers]
+        my jset totalNumberOfUsers [$userVector size]
+        set size [$userVector size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set userInterface [$userVector get $index]
+            set nextUserRole [$userInterface getRole]
+            set currentNumberOfUsersForRole [my getNewTotal $nextUserRole]
+            [my jget totalUsersByRoleHashMap] put $nextUserRole $currentNumberOfUsersForRole
         }
-    return $self;
-}
+    }
+    
 
-
-sub getNewTotal {
-    my ($self, $userRole) = @_;
-        my $numberOfUsersForRoleLong = $self->{totalUsersByRoleHashMap}->get($userRole);
-        if (!defined($numberOfUsersForRoleLong)) {
-            $numberOfUsersForRoleLong = 0;
+    method getNewTotal {userRole} {
+        set numberOfUsersForRoleLong [[my jget totalUsersByRoleHashMap] get $userRole]
+        if {[expr {$numberOfUsersForRoleLong eq {}}]} {
+            set numberOfUsersForRoleLong 0
         }
-        return int($numberOfUsersForRoleLong) + 1;
-}
+        return [jlong [expr {[junbox $numberOfUsersForRoleLong longValue] + 1}]]
+    }
+    
 
+    method getNumberOfUsers {} {
+        return [my jget totalNumberOfUsers]
+    }
+    
 
-sub getNumberOfUsers {
-    my ($self) = @_;
-        return $self->{totalNumberOfUsers};
-}
+    method getNumberOfUsersByRole {role} {
+        set totalForRole [[my jget totalUsersByRoleHashMap] get $role]
+        return $totalForRole
+    }
+    
 
-
-sub getNumberOfUsersByRole {
-    my ($self, $role) = @_;
-        my $totalForRole = $self->{totalUsersByRoleHashMap}->get($role);
-        return $totalForRole;
-}
-
-
-sub toHashMap {
-    my ($self) = @_;
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $hashMap->put('org::allbinary::business::context::modules::storefront::statistics::users::StoreFrontUsersStatisticsData'->getInstance()->{NUMBEROFUSERS}, $self->getNumberOfUsers()->toString());
-        my $setOfUserRoles = $self->{totalUsersByRoleHashMap}->keySet();
-        my $nextUserRole = undef;
-        my $userRoleArray = $setOfUserRoles->toArray();
-        my $size = scalar(@{$userRoleArray});
-        for (my $index = 0; $index < $size; $index++) {
-            $nextUserRole = $userRoleArray->[$index];
-            my $totalForRole = $self->{totalUsersByRoleHashMap}->get($nextUserRole);
-            $hashMap->put($nextUserRole->toString(), ("" . ($totalForRole)));
+    method toHashMap {} {
+        my variable totalUsersByRoleHashMap
+        set hashMap [[::StdUtil::getInstance] createHashMap]
+        $hashMap put [[::StoreFrontUsersStatisticsData::getInstance] jget NUMBEROFUSERS] [jstr [my getNumberOfUsers]]
+        set setOfUserRoles [$totalUsersByRoleHashMap keySet]
+        set nextUserRole {}
+        set userRoleArray [$setOfUserRoles toArray]
+        set size [$userRoleArray length]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set nextUserRole [$userRoleArray get $index]
+            set totalForRole [$totalUsersByRoleHashMap get $nextUserRole]
+            $hashMap put [jstr $nextUserRole] [jstr $totalForRole]
         }
-        return $hashMap;
+        return $hashMap
+    }
+    
+
+    method toVector {} {
+        return {}
+    }
+    
+
+    method getKey {} {
+        return {}
+    }
+}
+jregisterclass {org.allbinary.business.context.modules.storefront.statistics.users.StoreFrontUsersStatistics} ::StoreFrontUsersStatistics {::StoreFrontUsersStatisticsInterface}
+
+namespace eval ::StoreFrontUsersStatistics {
 }
 
-
-sub toVector {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub getKey {
-    my ($self) = @_;
-        return undef;
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-# use java::util::Set ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::business::user::UserInterface ();
-use org::allbinary::business::user::role::UserRole ();
-use org::allbinary::data::tables::user::UserEntityFactory ();
-use org::allbinary::data::tables::user::UserEntityInterface ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::business::context::modules::storefront::statistics::users::StoreFrontUsersStatisticsInterface ();
-use org::allbinary::business::context::modules::storefront::statistics::users::StoreFrontUsersStatisticsData ();
-
-1;
 

@@ -11,107 +11,101 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.system.security.licensing
 
-package org::allbinary::logic::system::security::licensing::LicenseClientAndServerTest;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{vector} = 'org::allbinary::logic::system::security::licensing::BasicArrayListD'->new();
+if {[info object isa class ::LicenseClientAndServerTest]} {
+    oo::define ::LicenseClientAndServerTest superclass ::JObject
+} else {
+oo::class create ::LicenseClientAndServerTest {
+    superclass ::JObject
+}
 }
 
-
-sub new {
-    my ($class, $options) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        'org::allbinary::business::init::LicenseInitInfoUtil'->getInstance()->setFilePath($org::allbinary::logic::system::security::licensing::PrintLicenseInitInfo::PATH + 'org::allbinary::globals::PATH_GLOBALS'->getInstance()->{INIT_PATH});
-        for (my $index = 1; $index < scalar(@{$options}); $index++) {
-            $self->{vector}->add($options->[$index]);
+oo::define ::LicenseClientAndServerTest {
+    method initDefaults_LicenseClientAndServerTest {} {
+        my variable logUtil vector
+        set logUtil {}
+        set vector {}
+    }
+    method initFields_LicenseClientAndServerTest {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset vector [::BasicArrayListD new]
+        return
+    }
+    
+    constructor {options} {
+        my initDefaults_LicenseClientAndServerTest
+        next
+        my initFields_LicenseClientAndServerTest
+        [::LicenseInitInfoUtil::getInstance] setFilePath [string cat [::PrintLicenseInitInfo::staticGet_PATH] [[::PATH_GLOBALS::getInstance] jget INIT_PATH]]
+        for {set index 1} {[expr {$index < [$options length]}]} {jpostincr index 1} {
+            [my jget vector] add [$options get $index]
         }
-        if (scalar(@{$options}) < 2) {
-            my $file = 'java::io::File'->new($org::allbinary::logic::system::security::licensing::PrintLicenseInitInfo::PATH . "testlicenseservers.txt");
-            my $reader = 'java::io::FileReader'->new($file);
-            my $lineNumberReader = 'java::io::LineNumberReader'->new($reader);
-            while ($lineNumberReader->ready()) {
-                $self->{vector}->add($lineNumberReader->readLine());
+        if {[expr {[$options length] < 2}]} {
+            set file [::File new [string cat [::PrintLicenseInitInfo::staticGet_PATH] "testlicenseservers.txt"]]
+            set reader [::FileReader new $file]
+            set lineNumberReader [::LineNumberReader new $reader]
+            while {[$lineNumberReader ready]} {
+                [my jget vector] add [$lineNumberReader readLine]
             }
         }
-    return $self;
-}
+    }
+    
 
-
-sub test {
-    my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+    method test {} {
+        my variable logUtil vector
+        set stringBuffer [::StringMaker new]
         try {
-            my $list = 'org::allbinary::logic::system::security::licensing::BasicArrayListD'->new();
-            my $TESTING = "Testing with new licence:<br/>";
-            my $PROCESSING = "Processing: <br/>";
-            my $END = "<br/>End<br/>";
-            my $RESULT = "Test Result: ";
-            my $size = $self->{vector}->size();
-            for (my $index = 0; $index < $size; $index++) {
-                $stringBuffer->append($TESTING);
-                my $serverName = $self->{vector}->get($index);
+            set list [::BasicArrayListD new]
+            set TESTING "Testing with new licence:<br/>"
+            set PROCESSING "Processing: <br/>"
+            set END "<br/>End<br/>"
+            set RESULT "Test Result: "
+            set size [$vector size]
+            for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                $stringBuffer append $TESTING
+                set serverName [$vector get $index]
                 try {
-                    my $licenseInitInfo = 'org::allbinary::business::init::LicenseInitInfo'->new();
-                    $licenseInitInfo->addServer($serverName);
-                    'org::allbinary::business::init::LicenseInitInfoUtil'->getInstance()->write($licenseInitInfo);
-                    my $abeClientInformation = 'org::allbinary::logic::system::security::licensing::AbeClientInformationInterfaceFactory'->getInstance();
-                    my $xmlRpcAbeLicenseClient = 'org::allbinary::logic::system::security::licensing::client::XmlRpcAbeLicenseRetrievalClient'->new($abeClientInformation);
-                    my $abeLicenseInterface = $xmlRpcAbeLicenseClient->get(undef);
-                    if (defined($abeLicenseInterface)) {
-                        $stringBuffer->append($PROCESSING);
-                        $stringBuffer->append($abeLicenseInterface->toString());
+                    set licenseInitInfo [::LicenseInitInfo new]
+                    $licenseInitInfo addServer $serverName
+                    [::LicenseInitInfoUtil::getInstance] write $licenseInitInfo
+                    set abeClientInformation [::AbeClientInformationInterfaceFactory::getInstance]
+                    set xmlRpcAbeLicenseClient [::XmlRpcAbeLicenseRetrievalClient new $abeClientInformation]
+                    set abeLicenseInterface [$xmlRpcAbeLicenseClient get {}]
+                    if {[expr {$abeLicenseInterface ne {}}]} {
+                        $stringBuffer append $PROCESSING
+                        $stringBuffer append [jstr $abeLicenseInterface]
                     }
-                    $stringBuffer->append($END);
-                    $self->{logUtil}->putF($RESULT . $stringBuffer->toString(), $self, "test");
-                    $stringBuffer->delete(0, $stringBuffer->length());
-                } catch ($e) {
-                    $list->add($serverName);
-                    $self->{logUtil}->put("Test Error: " . $stringBuffer->toString(), $self, "test", $e);
+                    $stringBuffer append $END
+                    $logUtil putF [string cat $RESULT [jstr $stringBuffer]] [self] "test"
+                    $stringBuffer delete 0 [$stringBuffer length]
+                } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+                    $list add $serverName
+                    $logUtil put [string cat "Test Error: " [jstr $stringBuffer]] [self] "test" $e
                 }
             }
-            $self->{logUtil}->putF("Total Servers Failed: " . $list->size() . " Failed Servers: " . $list->toString(), $self, "test");
-        } catch ($e) {
-            $self->{logUtil}->put("Test Error: " . $stringBuffer->toString(), $self, "test", $e);
+            $logUtil putF [string cat [string cat [string cat "Total Servers Failed: " [jstr [$list size]]] " Failed Servers: "] [jstr $list]] [self] "test"
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put [string cat "Test Error: " [jstr $stringBuffer]] [self] "test" $e
         }
+    }
+    
 }
+jregisterclass {org.allbinary.logic.system.security.licensing.LicenseClientAndServerTest} ::LicenseClientAndServerTest
 
-
-sub main {
-    my ($class, $args) = @_;
+namespace eval ::LicenseClientAndServerTest {
+    proc main {args} {
         try {
-            my $licensingTest = 'org::allbinary::logic::system::security::licensing::LicenseClientAndServerTest'->new($args);
-            $licensingTest->test();
-        } catch ($e) {
-            my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-            $logUtil->put('org::allbinary::string::CommonStrings'->getInstance()->{EXCEPTION}, "main()", "main()", $e);
+            set licensingTest [::LicenseClientAndServerTest new $args]
+            $licensingTest test
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set logUtil [::LogUtil::getInstance]
+            $logUtil put [[::CommonStrings::getInstance] jget EXCEPTION] "main()" "main()" $e
         }
+    }
 }
 
-use java::lang::Object ();
-use java::io::File ();
-# use java::io::FileReader ();
-# use java::io::LineNumberReader ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::business::init::LicenseInitInfo ();
-use org::allbinary::business::init::LicenseInitInfoUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::system::security::licensing::client::XmlRpcAbeLicenseRetrievalClient ();
-use org::allbinary::globals::PATH_GLOBALS ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::system::security::licensing::BasicArrayListD ();
-use org::allbinary::logic::system::security::licensing::PrintLicenseInitInfo ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterfaceFactory ();
-
-1;
 

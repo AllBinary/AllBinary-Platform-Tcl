@@ -11,37 +11,56 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.context.modules.storefront.statistics.orders
 
-package org::allbinary::business::context::modules::storefront::statistics::orders::StoreFrontOrdersStatisticsData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::business::context::modules::storefront::statistics::orders::StoreFrontOrdersStatisticsData'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{NAME} = "STOREFRONT_ORDERS_STATISTICS_NAME";
+if {[info object isa class ::StoreFrontOrdersStatisticsData]} {
+    oo::define ::StoreFrontOrdersStatisticsData superclass ::JObject
+} else {
+oo::class create ::StoreFrontOrdersStatisticsData {
+    superclass ::JObject
+}
 }
 
+oo::define ::StoreFrontOrdersStatisticsData {
+    method initDefaults_StoreFrontOrdersStatisticsData {} {
+        my variable NAME
+        set NAME {}
+    }
+    method initFields_StoreFrontOrdersStatisticsData {} {
+        my jset NAME "STOREFRONT_ORDERS_STATISTICS_NAME"
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_StoreFrontOrdersStatisticsData
+        next
+        my initFields_StoreFrontOrdersStatisticsData
+    }
+}
+jregisterclass {org.allbinary.business.context.modules.storefront.statistics.orders.StoreFrontOrdersStatisticsData} ::StoreFrontOrdersStatisticsData
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::business::context::modules::storefront::statistics::orders::StoreFrontOrdersStatisticsData::instance;
+namespace eval ::StoreFrontOrdersStatisticsData {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::StoreFrontOrdersStatisticsData new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::StoreFrontOrdersStatisticsData::staticGet_instance]
+    }
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-
-1;
 

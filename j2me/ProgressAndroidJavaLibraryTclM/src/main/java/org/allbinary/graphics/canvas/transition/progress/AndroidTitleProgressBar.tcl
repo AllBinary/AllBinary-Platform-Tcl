@@ -11,274 +11,317 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.graphics.canvas.transition.progress
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ProgressCanvas}
 
-package org::allbinary::graphics::canvas::transition::progress::AndroidTitleProgressBar;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::graphics::canvas::transition::progress::ProgressCanvas';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{showTitleProgressBarRunnable} = 'org::allbinary::graphics::canvas::transition::progress::ShowTitleProgressBarRunnable'->new($self);
-    $self->{dismissTitleProgressBarRunnable} = 'org::allbinary::graphics::canvas::transition::progress::DismissTitleProgressBarRunnable'->new($self);
-    $self->{progressDialogPortionSetProgressRunnable} = 'org::allbinary::graphics::canvas::transition::progress::TitleProgressBarPortionSetProgressRunnable'->new($self);
-    $self->{progressDialogSetProgressRunnable} = 'org::allbinary::graphics::canvas::transition::progress::TitleProgressBarSetProgressRunnable'->new($self);
-    $self->{progressActivity} = $org::allbinary::android::activity::NullProgressActivity::NULL_PROGRESS_ACTIVITY;
-    $self->{portion} = 0;
+if {[info object isa class ::AndroidTitleProgressBar]} {
+    oo::define ::AndroidTitleProgressBar superclass ::ProgressCanvas
+} else {
+oo::class create ::AndroidTitleProgressBar {
+    superclass ::ProgressCanvas
+}
 }
 
+oo::define ::AndroidTitleProgressBar {
+    method initDefaults_AndroidTitleProgressBar {} {
+        my variable showTitleProgressBarRunnable dismissTitleProgressBarRunnable progressDialogPortionSetProgressRunnable progressDialogSetProgressRunnable progressActivity portion
+        set showTitleProgressBarRunnable {}
+        set dismissTitleProgressBarRunnable {}
+        set progressDialogPortionSetProgressRunnable {}
+        set progressDialogSetProgressRunnable {}
+        set progressActivity {}
+        set portion 0
+    }
+    method initFields_AndroidTitleProgressBar {} {
+        my jset showTitleProgressBarRunnable [::AndroidTitleProgressBar_ShowTitleProgressBarRunnable new [self] [self]]
+        my jset dismissTitleProgressBarRunnable [::AndroidTitleProgressBar_DismissTitleProgressBarRunnable new [self] [self]]
+        my jset progressDialogPortionSetProgressRunnable [::AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable new [self] [self]]
+        my jset progressDialogSetProgressRunnable [::AndroidTitleProgressBar_TitleProgressBarSetProgressRunnable new [self] [self]]
+        my jset progressActivity [::NullProgressActivity::staticGet_NULL_PROGRESS_ACTIVITY]
+        my jset portion 0
+        return
+    }
+    
+    constructor {title backgroundBasicColor foregroundBasicColor} {
+        my initDefaults_AndroidTitleProgressBar
+        next $title $backgroundBasicColor $foregroundBasicColor
+        my initFields_AndroidTitleProgressBar
+    }
+    
+    method init {args} {
+        if {[llength $args] == 1 && [joverload $args {ProgressActivityInterface}]} {
+            lassign $args activity
+        my jset progressActivity $activity
+            return
+        }
+        return [next {*}$args]
+    }
+    
 
-sub new {
-    my ($class, $title, $backgroundBasicColor, $foregroundBasicColor) = @_;
-    my $self = $class->SUPER::new($title, $backgroundBasicColor, $foregroundBasicColor);
-    _init_fields($self);
-        # super(...) made $self above
-    return $self;
-}
-
-
-sub init {
-    my ($self, $activity) = @_;
-        $self->{progressActivity} = $activity;
-}
-
-
-sub isInitialized {
-    my ($self) = @_;
-        if ($self->{progressActivity} != $org::allbinary::android::activity::NullProgressActivity::NULL_PROGRESS_ACTIVITY) {
-            return 1;
+    method isInitialized {} {
+        if {[expr {[my jget progressActivity] ne [::NullProgressActivity::staticGet_NULL_PROGRESS_ACTIVITY]}]} {
+            return true
         } else {
-            return 0;
+            return false
         }
-}
-
-
-sub start {
-    my ($self) = @_;
-        try {
-            $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{START_METHOD_NAME});
-            $self->SUPER::start();
-            $self->{progressActivity}->runOnUiThread($self->{showTitleProgressBarRunnable});
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{START_METHOD_NAME}, $e);
-        }
-}
-
-
-sub end {
-    my ($self) = @_;
-        try {
-            $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{END_METHOD_NAME});
-            $self->{progressActivity}->runOnUiThread($self->{dismissTitleProgressBarRunnable});
-            $self->SUPER::end();
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{END_METHOD_NAME}, $e);
-        }
-}
-
-
-sub addPortion {
-    my ($self, $value, $text, $index) = @_;
-        try {
-            $self->SUPER::addPortion($value, $text, $index);
-            $self->{portion} = $value;
-            $self->{progressActivity}->runOnUiThread($self->{progressDialogPortionSetProgressRunnable});
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{ADD_PORTION}, $e);
-        }
-}
-
-
-sub addNormalPortion {
-    my ($self, $value, $text) = @_;
-        try {
-            $self->SUPER::addNormalPortion($value, $text);
-            $self->{portion} = $value;
-            $self->{progressActivity}->runOnUiThread($self->{progressDialogPortionSetProgressRunnable});
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{ADD_PORTION}, $e);
-        }
-}
-
-
-sub setValue {
-    my ($self, $value) = @_;
-        try {
-            $self->SUPER::setValue($value);
-            $self->{progressActivity}->runOnUiThread($self->{progressDialogSetProgressRunnable});
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "setValue", $e);
-        }
-}
-
-
-sub waitUntilDisplayed {
-    my ($self) = @_;
-}
-
-
-sub paint {
-    my ($self, $graphics) = @_;
-}
-{
-    package org::allbinary::graphics::canvas::transition::progress::TitleProgressBarSetProgressRunnable;
-    use strict;
-    use warnings;
-    use feature 'try';
-    no warnings 'experimental::try';
-    use parent -norequire,'java::lang::Object';
-    
-
-    sub _init_fields {
-        my ($self) = @_;
-        $self->{androidTitleProgressBar} = undef;
     }
     
 
-    sub new {
-        my ($class, $androidTitleProgressBar) = @_;
-        my $self = bless({}, $class);
-        _init_fields($self);
-            $self->{androidTitleProgressBar} = $androidTitleProgressBar;
-        return $self;
+    method start {} {
+        try {
+            [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget START_METHOD_NAME]
+            my [jsupermethod [self class] start]
+            [my jget progressActivity] runOnUiThread [my jget showTitleProgressBarRunnable]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget START_METHOD_NAME] $e
+        }
     }
     
 
-    sub run {
-        my ($self) = @_;
-            my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+    method end {} {
+        try {
+            [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget END_METHOD_NAME]
+            [my jget progressActivity] runOnUiThread [my jget dismissTitleProgressBarRunnable]
+            my [jsupermethod [self class] end]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget END_METHOD_NAME] $e
+        }
+    }
+    
+
+    method addPortion {value text index} {
+        try {
+            my [jsupermethod [self class] addPortion] $value $text $index
+            my jset portion $value
+            [my jget progressActivity] runOnUiThread [my jget progressDialogPortionSetProgressRunnable]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [my jget ADD_PORTION] $e
+        }
+    }
+    
+
+    method addNormalPortion {value text} {
+        try {
+            my [jsupermethod [self class] addNormalPortion] $value $text
+            my jset portion $value
+            [my jget progressActivity] runOnUiThread [my jget progressDialogPortionSetProgressRunnable]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [my jget ADD_PORTION] $e
+        }
+    }
+    
+
+    method setValue {value} {
+        try {
+            my [jsupermethod [self class] setValue] $value
+            [my jget progressActivity] runOnUiThread [my jget progressDialogSetProgressRunnable]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "setValue" $e
+        }
+    }
+    
+
+    method waitUntilDisplayed {} {
+    }
+    
+    method paint {args} {
+        if {[llength $args] == 1} {
+            lassign $args graphics
+            return
+        }
+        return [next {*}$args]
+    }
+}
+jregisterclass {org.allbinary.graphics.canvas.transition.progress.AndroidTitleProgressBar} ::AndroidTitleProgressBar
+
+namespace eval ::AndroidTitleProgressBar {
+}
+
+if {[info object isa class ::AndroidTitleProgressBar_TitleProgressBarSetProgressRunnable]} {
+    oo::define ::AndroidTitleProgressBar_TitleProgressBarSetProgressRunnable superclass ::JObject
+} else {
+oo::class create ::AndroidTitleProgressBar_TitleProgressBarSetProgressRunnable {
+    superclass ::JObject
+}
+}
+
+oo::define ::AndroidTitleProgressBar_TitleProgressBarSetProgressRunnable {
+    method initDefaults_AndroidTitleProgressBar_TitleProgressBarSetProgressRunnable {} {
+        my variable jouter androidTitleProgressBar
+        set jouter {}
+        set androidTitleProgressBar {}
+    }
+    method initFields_AndroidTitleProgressBar_TitleProgressBarSetProgressRunnable {} {
+            
+            
+        return
+    }
+        
+    constructor {jouter androidTitleProgressBar} {
+        my initDefaults_AndroidTitleProgressBar_TitleProgressBarSetProgressRunnable
+        next
+            my jset jouter $jouter
+            my jset androidTitleProgressBar $androidTitleProgressBar
+        }
+        
+
+        method run {} {
+        my variable androidTitleProgressBar
+            set logUtil [::LogUtil::getInstance]
+            set commonStrings [::CommonStrings::getInstance]
             try {
-                my $value = int($self->{androidTitleProgressBar}->getValue());
-                $self->{androidTitleProgressBar}->{progressActivity}->onTitleProgressBarSetProgress($value);
-            } catch ($e) {
-                $logUtil->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{RUN}, $e);
+                set value [jint [jd2i [$androidTitleProgressBar getValue]]]
+                [$androidTitleProgressBar jget progressActivity] onTitleProgressBarSetProgress $value
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+                $logUtil put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget RUN] $e
             }
-    }
-    }
+        }
+}
+jregisterclass {org.allbinary.graphics.canvas.transition.progress.AndroidTitleProgressBar_TitleProgressBarSetProgressRunnable} ::AndroidTitleProgressBar_TitleProgressBarSetProgressRunnable {::Runnable}
 
-{
-    package org::allbinary::graphics::canvas::transition::progress::TitleProgressBarPortionSetProgressRunnable;
-    use strict;
-    use warnings;
-    use feature 'try';
-    no warnings 'experimental::try';
-    use parent -norequire,'java::lang::Object';
-    
+namespace eval ::AndroidTitleProgressBar_TitleProgressBarSetProgressRunnable {
+}
 
-    sub _init_fields {
-        my ($self) = @_;
-        $self->{androidTitleProgressBar} = undef;
+if {[info object isa class ::AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable]} {
+    oo::define ::AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable superclass ::JObject
+} else {
+oo::class create ::AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable {
+    superclass ::JObject
+}
+}
+
+oo::define ::AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable {
+    method initDefaults_AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable {} {
+        my variable jouter androidTitleProgressBar
+        set jouter {}
+        set androidTitleProgressBar {}
     }
-    
-
-    sub new {
-        my ($class, $androidTitleProgressBar) = @_;
-        my $self = bless({}, $class);
-        _init_fields($self);
-            $self->{androidTitleProgressBar} = $androidTitleProgressBar;
-        return $self;
+    method initFields_AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable {} {
+            
+            
+        return
     }
-    
+        
+    constructor {jouter androidTitleProgressBar} {
+        my initDefaults_AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable
+        next
+            my jset jouter $jouter
+            my jset androidTitleProgressBar $androidTitleProgressBar
+        }
+        
 
-    sub run {
-        my ($self) = @_;
-            my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+        method run {} {
+        my variable androidTitleProgressBar
+            set logUtil [::LogUtil::getInstance]
+            set commonStrings [::CommonStrings::getInstance]
             try {
-                my $value = int(($self->{androidTitleProgressBar}->getValue() + $self->{androidTitleProgressBar}->getMaxValue() / $self->{androidTitleProgressBar}->{portion}));
-                $self->{androidTitleProgressBar}->{progressActivity}->onTitleProgressBarSetProgress($value);
-            } catch ($e) {
-                $logUtil->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{RUN}, $e);
+                set value [jint [expr {[$androidTitleProgressBar getValue] + [expr {[$androidTitleProgressBar getMaxValue] / [$androidTitleProgressBar jget portion]}]}]]
+                [$androidTitleProgressBar jget progressActivity] onTitleProgressBarSetProgress $value
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+                $logUtil put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget RUN] $e
             }
-    }
-    }
+        }
+}
+jregisterclass {org.allbinary.graphics.canvas.transition.progress.AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable} ::AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable {::Runnable}
 
-{
-    package org::allbinary::graphics::canvas::transition::progress::ShowTitleProgressBarRunnable;
-    use strict;
-    use warnings;
-    use feature 'try';
-    no warnings 'experimental::try';
-    use parent -norequire,'java::lang::Object';
-    
+namespace eval ::AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable {
+}
 
-    sub _init_fields {
-        my ($self) = @_;
-        $self->{androidTitleProgressBar} = undef;
+if {[info object isa class ::AndroidTitleProgressBar_ShowTitleProgressBarRunnable]} {
+    oo::define ::AndroidTitleProgressBar_ShowTitleProgressBarRunnable superclass ::JObject
+} else {
+oo::class create ::AndroidTitleProgressBar_ShowTitleProgressBarRunnable {
+    superclass ::JObject
+}
+}
+
+oo::define ::AndroidTitleProgressBar_ShowTitleProgressBarRunnable {
+    method initDefaults_AndroidTitleProgressBar_ShowTitleProgressBarRunnable {} {
+        my variable jouter androidTitleProgressBar
+        set jouter {}
+        set androidTitleProgressBar {}
     }
-    
-
-    sub new {
-        my ($class, $androidTitleProgressBar) = @_;
-        my $self = bless({}, $class);
-        _init_fields($self);
-            $self->{androidTitleProgressBar} = $androidTitleProgressBar;
-        return $self;
+    method initFields_AndroidTitleProgressBar_ShowTitleProgressBarRunnable {} {
+            
+            
+        return
     }
-    
+        
+    constructor {jouter androidTitleProgressBar} {
+        my initDefaults_AndroidTitleProgressBar_ShowTitleProgressBarRunnable
+        next
+            my jset jouter $jouter
+            my jset androidTitleProgressBar $androidTitleProgressBar
+        }
+        
 
-    sub run {
-        my ($self) = @_;
-            my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+        method run {} {
+        my variable androidTitleProgressBar
+            set logUtil [::LogUtil::getInstance]
+            set commonStrings [::CommonStrings::getInstance]
             try {
-                my $maxValue = int($self->{androidTitleProgressBar}->getMaxValue());
-                $self->{androidTitleProgressBar}->{progressActivity}->onShowTitleProgressBar($maxValue, 0);
-            } catch ($e) {
-                $logUtil->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{RUN}, $e);
+                set maxValue [jint [jd2i [$androidTitleProgressBar getMaxValue]]]
+                [$androidTitleProgressBar jget progressActivity] onShowTitleProgressBar $maxValue false
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+                $logUtil put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget RUN] $e
             }
-    }
-    }
+        }
+}
+jregisterclass {org.allbinary.graphics.canvas.transition.progress.AndroidTitleProgressBar_ShowTitleProgressBarRunnable} ::AndroidTitleProgressBar_ShowTitleProgressBarRunnable {::Runnable}
 
-{
-    package org::allbinary::graphics::canvas::transition::progress::DismissTitleProgressBarRunnable;
-    use strict;
-    use warnings;
-    use feature 'try';
-    no warnings 'experimental::try';
-    use parent -norequire,'java::lang::Object';
-    
+namespace eval ::AndroidTitleProgressBar_ShowTitleProgressBarRunnable {
+}
 
-    sub _init_fields {
-        my ($self) = @_;
-        $self->{androidTitleProgressBar} = undef;
+if {[info object isa class ::AndroidTitleProgressBar_DismissTitleProgressBarRunnable]} {
+    oo::define ::AndroidTitleProgressBar_DismissTitleProgressBarRunnable superclass ::JObject
+} else {
+oo::class create ::AndroidTitleProgressBar_DismissTitleProgressBarRunnable {
+    superclass ::JObject
+}
+}
+
+oo::define ::AndroidTitleProgressBar_DismissTitleProgressBarRunnable {
+    method initDefaults_AndroidTitleProgressBar_DismissTitleProgressBarRunnable {} {
+        my variable jouter androidTitleProgressBar
+        set jouter {}
+        set androidTitleProgressBar {}
     }
-    
-
-    sub new {
-        my ($class, $androidTitleProgressBar) = @_;
-        my $self = bless({}, $class);
-        _init_fields($self);
-            $self->{androidTitleProgressBar} = $androidTitleProgressBar;
-        return $self;
+    method initFields_AndroidTitleProgressBar_DismissTitleProgressBarRunnable {} {
+            
+            
+        return
     }
-    
+        
+    constructor {jouter androidTitleProgressBar} {
+        my initDefaults_AndroidTitleProgressBar_DismissTitleProgressBarRunnable
+        next
+            my jset jouter $jouter
+            my jset androidTitleProgressBar $androidTitleProgressBar
+        }
+        
 
-    sub run {
-        my ($self) = @_;
-            my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+        method run {} {
+            set logUtil [::LogUtil::getInstance]
+            set commonStrings [::CommonStrings::getInstance]
             try {
-                $self->{androidTitleProgressBar}->{progressActivity}->onDismissTitleProgressBar();
-            } catch ($e) {
-                $logUtil->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{RUN}, $e);
+                [[my jget androidTitleProgressBar] jget progressActivity] onDismissTitleProgressBar
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+                $logUtil put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget RUN] $e
             }
-    }
-    }
+        }
+}
+jregisterclass {org.allbinary.graphics.canvas.transition.progress.AndroidTitleProgressBar_DismissTitleProgressBarRunnable} ::AndroidTitleProgressBar_DismissTitleProgressBarRunnable {::Runnable}
 
+namespace eval ::AndroidTitleProgressBar_DismissTitleProgressBarRunnable {
+}
 
-use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::android::activity::NullProgressActivity ();
-use org::allbinary::android::activity::ProgressActivityInterface ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::graphics::canvas::transition::progress::ProgressCanvas ();
-
-1;
 

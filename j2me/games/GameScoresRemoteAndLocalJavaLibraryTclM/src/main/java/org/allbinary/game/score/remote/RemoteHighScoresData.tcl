@@ -11,41 +11,66 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.game.score.remote
 
-package org::allbinary::game::score::remote::RemoteHighScoresData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $SINGLETON, 'java::lang::LazyStatic', sub { 'org::allbinary::game::score::remote::RemoteHighScoresData'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{HIGH_SCORES} = "HIGH_SCORES";
-    $self->{CUSTOMER_USER_NAME} = "CUSTOMER_USER_NAME";
-    $self->{DISPLAY_NAME} = "DISPLAY_NAME";
-    $self->{SCORE} = "SCORE";
-    $self->{GAME_INFO} = "GAME_INFO";
-    $self->{GAME_CONFIGURATION} = "GAME_CONFIGURATION";
+if {[info object isa class ::RemoteHighScoresData]} {
+    oo::define ::RemoteHighScoresData superclass ::JObject
+} else {
+oo::class create ::RemoteHighScoresData {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+oo::define ::RemoteHighScoresData {
+    method initDefaults_RemoteHighScoresData {} {
+        my variable HIGH_SCORES CUSTOMER_USER_NAME DISPLAY_NAME SCORE GAME_INFO GAME_CONFIGURATION
+        set HIGH_SCORES {}
+        set CUSTOMER_USER_NAME {}
+        set DISPLAY_NAME {}
+        set SCORE {}
+        set GAME_INFO {}
+        set GAME_CONFIGURATION {}
+    }
+    method initFields_RemoteHighScoresData {} {
+        my jset HIGH_SCORES "HIGH_SCORES"
+        my jset CUSTOMER_USER_NAME "CUSTOMER_USER_NAME"
+        my jset DISPLAY_NAME "DISPLAY_NAME"
+        my jset SCORE "SCORE"
+        my jset GAME_INFO "GAME_INFO"
+        my jset GAME_CONFIGURATION "GAME_CONFIGURATION"
+        return
+    }
+
+    constructor {} {
+        my initDefaults_RemoteHighScoresData
+        next
+        my initFields_RemoteHighScoresData
+    }
+    
+}
+jregisterclass {org.allbinary.game.score.remote.RemoteHighScoresData} ::RemoteHighScoresData
+
+namespace eval ::RemoteHighScoresData {
+    variable SINGLETONValue {}
+    variable SINGLETONSet 0
+    proc staticGet_SINGLETON {} {
+        variable SINGLETONValue
+        variable SINGLETONSet
+        if {!$SINGLETONSet} {
+            set SINGLETONSet 1
+            set SINGLETONValue [::RemoteHighScoresData new]
+        }
+        return $SINGLETONValue
+    }
+    proc staticSet_SINGLETON {value} {
+        variable SINGLETONValue
+        variable SINGLETONSet
+        set SINGLETONSet 1
+        set SINGLETONValue $value
+    }
+    proc getInstance {} {
+        return [::RemoteHighScoresData::staticGet_SINGLETON]
+    }
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::game::score::remote::RemoteHighScoresData::SINGLETON;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-
-1;
 

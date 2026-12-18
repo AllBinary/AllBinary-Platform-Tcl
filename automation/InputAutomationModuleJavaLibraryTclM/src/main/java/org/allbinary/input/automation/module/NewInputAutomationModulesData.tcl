@@ -11,24 +11,47 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module
 
-package org::allbinary::input::automation::module::NewInputAutomationModulesData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $NAME = "NEW_INPUT_AUTOMATION_MODULES";
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::NewInputAutomationModulesData]} {
+    oo::define ::NewInputAutomationModulesData superclass ::JObject
+} else {
+oo::class create ::NewInputAutomationModulesData {
+    superclass ::JObject
+}
 }
 
-use java::lang::Object ();
+oo::define ::NewInputAutomationModulesData {
+    method initDefaults_NewInputAutomationModulesData {} {
+    }
+    method initFields_NewInputAutomationModulesData {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+}
+jregisterclass {org.allbinary.input.automation.module.NewInputAutomationModulesData} ::NewInputAutomationModulesData
 
-1;
+namespace eval ::NewInputAutomationModulesData {
+    variable NAMEValue {}
+    variable NAMESet 0
+    proc staticGet_NAME {} {
+        variable NAMEValue
+        variable NAMESet
+        if {!$NAMESet} {
+            set NAMESet 1
+            set NAMEValue "NEW_INPUT_AUTOMATION_MODULES"
+        }
+        return $NAMEValue
+    }
+    proc staticSet_NAME {value} {
+        variable NAMEValue
+        variable NAMESet
+        set NAMESet 1
+        set NAMEValue $value
+    }
+}
+
 

@@ -24,8 +24,9 @@ oo::class create ::RunnableCanvasSingleThreadStartRunnable {
 
 oo::define ::RunnableCanvasSingleThreadStartRunnable {
     method initDefaults_RunnableCanvasSingleThreadStartRunnable {} {
-        my jset logUtil {}
-        my jset runnableCanvas {}
+        my variable logUtil runnableCanvas
+        set logUtil {}
+        set runnableCanvas {}
     }
     method initFields_RunnableCanvasSingleThreadStartRunnable {} {
         my jset logUtil [::LogUtil::getInstance]

@@ -11,35 +11,36 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.configuration
 
-package org::allbinary::input::automation::configuration::InputAutomationConfigurationUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::InputAutomationConfigurationUtil]} {
+    oo::define ::InputAutomationConfigurationUtil superclass ::JObject
+} else {
+oo::class create ::InputAutomationConfigurationUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::InputAutomationConfigurationUtil {
+    method initDefaults_InputAutomationConfigurationUtil {} {
+    }
+    method initFields_InputAutomationConfigurationUtil {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.input.automation.configuration.InputAutomationConfigurationUtil} ::InputAutomationConfigurationUtil
 
-# throws Exception
-sub getChangeEvent {
-    my ($class, $inputAutomationModuleInterface) = @_;
-        my $inputAutomationModuleConfiguration = 'org::allbinary::input::automation::module::configuration::InputAutomationModuleConfiguration'->new($inputAutomationModuleInterface);
-        my $inputAutomationConfigurationModuleChangeEvent = 'org::allbinary::input::automation::configuration::InputAutomationConfigurationModuleChangeEvent'->new($inputAutomationModuleConfiguration);
-        return $inputAutomationConfigurationModuleChangeEvent;
+namespace eval ::InputAutomationConfigurationUtil {
+    proc getChangeEvent {inputAutomationModuleInterface} {
+        set inputAutomationModuleConfiguration [::InputAutomationModuleConfiguration new $inputAutomationModuleInterface]
+        set inputAutomationConfigurationModuleChangeEvent [::InputAutomationConfigurationModuleChangeEvent new $inputAutomationModuleConfiguration]
+        return $inputAutomationConfigurationModuleChangeEvent
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::input::automation::module::InputAutomationModuleFactoryInterface ();
-use org::allbinary::input::automation::module::configuration::InputAutomationModuleConfiguration ();
-use org::allbinary::input::automation::configuration::InputAutomationConfigurationModuleChangeEvent ();
-
-1;
 

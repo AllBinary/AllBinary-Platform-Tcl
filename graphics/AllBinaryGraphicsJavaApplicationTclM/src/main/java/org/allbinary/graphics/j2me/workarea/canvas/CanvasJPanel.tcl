@@ -11,689 +11,729 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.graphics.j2me.workarea.canvas
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::JPanel}
 
-package org::allbinary::graphics::j2me::workarea::canvas::CanvasJPanel;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventListener';
-
-our $frame = 0;
-tie our $gridColor, 'java::lang::LazyStatic', sub { 'org::allbinary::graphics::j2me::workarea::canvas::Color'->new(int('org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{WHITE})) };
-tie our $backgroundColor, 'java::lang::LazyStatic', sub { 'org::allbinary::graphics::j2me::workarea::canvas::Color'->new(int('org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{CLEAR_COLOR})) };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{guiLog} = 'org::allbinary::logic::communication::log::GuiLog'->getInstance();
-    $self->{gameInputStrings} = 'org::allbinary::game::input::GameInputStrings'->getInstance();
-    $self->{selectedTool} = undef;
-    $self->{graphicItemHashMap} = undef;
-    $self->{canvasDimension} = undef;
-    $self->{angle} = 0.0;
-    $self->{canvasTreeNode} = undef;
-    $self->{frameLabel} = undef;
-    $self->{workAreaJTreeJPanel} = undef;
-    $self->{grid} = undef;
+if {[info object isa class ::CanvasJPanel]} {
+    oo::define ::CanvasJPanel superclass ::JPanel
+} else {
+oo::class create ::CanvasJPanel {
+    superclass ::JPanel
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new4(@arguments) if scalar(@arguments) == 4;
-    return $class->_new3(@arguments) if scalar(@arguments) == 3;
-    die "No constructor of CanvasJPanel takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new4 {
-    my ($class, $workAreaJTreeJPanel, $dimension, $x, $y) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{grid} = 'org::allbinary::graphics::j2me::workarea::canvas::Grid'->new();
+oo::define ::CanvasJPanel {
+    method initDefaults_CanvasJPanel {} {
+        my variable logUtil guiLog gameInputStrings selectedTool graphicItemHashMap canvasDimension angle canvasTreeNode frameLabel workAreaJTreeJPanel grid
+        set logUtil {}
+        set guiLog {}
+        set gameInputStrings {}
+        set selectedTool {}
+        set graphicItemHashMap {}
+        set canvasDimension {}
+        set angle 0.0
+        set canvasTreeNode {}
+        set frameLabel {}
+        set workAreaJTreeJPanel {}
+        set grid {}
+    }
+    method initFields_CanvasJPanel {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset guiLog [::GuiLog::getInstance]
+        my jset gameInputStrings [::GameInputStrings::getInstance]
+        my jset selectedTool {}
+        
+        
+        my jset angle 0.0
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_CanvasJPanel
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 4} {
+                lassign $jctorArgs workAreaJTreeJPanel dimension x y
+                lappend jctorCalls [list jctor_CanvasJPanel_1 {*}$jctorArgs]
+                next 
+                my initFields_CanvasJPanel
+                break
+            }
+            if {[llength $jctorArgs] == 3} {
+                lassign $jctorArgs workAreaJTreeJPanel dimension canvasDom
+                lappend jctorCalls [list jctor_CanvasJPanel_2 {*}$jctorArgs]
+                next 
+                my initFields_CanvasJPanel
+                break
+            }
+            ::error "No matching CanvasJPanel constructor for [llength $jctorArgs] arguments"
+        }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_CanvasJPanel_1 {workAreaJTreeJPanel dimension x y} {
+        my jset grid [::Grid new]
         try {
-            $self->{workAreaJTreeJPanel} = $workAreaJTreeJPanel;
-            $self->initComponents();
-            $self->initMyComponents();
-            $self->setSize($dimension);
-            $self->setCanvasSize($x, $y);
-        } catch ($e) {
-            if ('org::allbinary::log::LOGGING'->contains($org::allbinary::log::LOGGING::GRAPHICSCREATION)) {
-                $self->{guiLog}->put("Constructor Error", $self, "contructor", $e);
+            my jset workAreaJTreeJPanel $workAreaJTreeJPanel
+            my initComponents
+            my initMyComponents
+            my setSize $dimension
+            my setCanvasSize $x $y
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[::LOGGING::contains [::LOGGING::staticGet_GRAPHICSCREATION]]} {
+                [my jget guiLog] put "Constructor Error" [self] "contructor" $e
             }
         }
-    return $self;
-}
-
-
-sub _new3 {
-    my ($class, $workAreaJTreeJPanel, $dimension, $canvasDom) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{grid} = 'org::allbinary::graphics::j2me::workarea::canvas::Grid'->new($canvasDom->getGrid());
+    }
+    
+    method jctor_CanvasJPanel_2 {workAreaJTreeJPanel dimension canvasDom} {
+        my jset grid [::Grid new [$canvasDom getGrid]]
         try {
-            $self->{workAreaJTreeJPanel} = $workAreaJTreeJPanel;
-            $self->initComponents();
-            $self->initMyComponents();
-            $self->setSize($dimension);
-            $self->setCanvasSize($canvasDom->getDimension()->getWidth(), $canvasDom->getDimension()->getHeight());
-            $self->{graphicItemHashMap} = $canvasDom->getGraphicItemHashMap();
-            my $graphicItemArray = $self->{graphicItemHashMap}->keySet()->toArray();
-            my $size = scalar(@{$graphicItemArray});
-            for (my $index = 0; $index < $size; $index++) {
-                my $graphicItemTreeNode = $graphicItemArray->[$index];
-                $self->{canvasTreeNode}->add($graphicItemTreeNode);
+            my jset workAreaJTreeJPanel $workAreaJTreeJPanel
+            my initComponents
+            my initMyComponents
+            my setSize $dimension
+            my setCanvasSize [[$canvasDom getDimension] getWidth] [[$canvasDom getDimension] getHeight]
+            my jset graphicItemHashMap [$canvasDom getGraphicItemHashMap]
+            set graphicItemArray [[[my jget graphicItemHashMap] keySet] toArray]
+            set size [$graphicItemArray length]
+            for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                set graphicItemTreeNode [$graphicItemArray get $index]
+                [my jget canvasTreeNode] add $graphicItemTreeNode
             }
-            $self->repaint();
-            $self->setAngle($canvasDom->getAngle());
-            $self->{workAreaJTreeJPanel}->updateTree();
-            $self->{workAreaJTreeJPanel}->expand();
-            $self->{workAreaJTreeJPanel}->repaint();
-        } catch ($e) {
-            if ('org::allbinary::log::LOGGING'->contains($org::allbinary::log::LOGGING::GRAPHICSCREATION)) {
-                $self->{guiLog}->put("Constructor Error", $self, "contructor", $e);
+            my repaint
+            my setAngle [$canvasDom getAngle]
+            [my jget workAreaJTreeJPanel] updateTree
+            [my jget workAreaJTreeJPanel] expand
+            [my jget workAreaJTreeJPanel] repaint
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[::LOGGING::contains [::LOGGING::staticGet_GRAPHICSCREATION]]} {
+                [my jget guiLog] put "Constructor Error" [self] "contructor" $e
             }
         }
-    return $self;
-}
+    }
+    
 
+    method initMyComponents {} {
+        my variable frameLabel
+        my jset frameLabel [::CanvasTreeLabel new [string cat "FrameLabel" [jstr [::CanvasJPanel::staticGet_frame]]]]
+        my jset canvasTreeNode [::DefaultMutableTreeNode new $frameLabel]
+        jstaticinc ::CanvasJPanel frame 1 true
+        [my jget workAreaJTreeJPanel] add [my getTreeNode]
+        my jset graphicItemHashMap [[::StdUtil::getInstance] createHashMap]
+        [my jget grid] jset grid [[::PointFactory::getInstance] createXY 0 0]
+        my setCanvasDimension [::IntegerDimension new 0 0]
+        my jset selectedTool {}
+        my addKeyListener [self]
+        my addMouseListener [self]
+        my addMouseMotionListener [self]
+        ::MyGraphicItemEventService::addListener [self]
+    }
+    
 
-# throws Exception
-sub initMyComponents {
-    my ($self) = @_;
-        $self->{frameLabel} = 'org::allbinary::graphics::j2me::workarea::canvas::CanvasTreeLabel'->new("FrameLabel" . $org::allbinary::graphics::j2me::workarea::canvas::CanvasJPanel::frame->toString());
-        $self->{canvasTreeNode} = 'javax::swing::tree::DefaultMutableTreeNode'->new($self->{frameLabel});
-        $org::allbinary::graphics::j2me::workarea::canvas::CanvasJPanel::frame++;
-        $self->{workAreaJTreeJPanel}->add($self->getTreeNode());
-        $self->{graphicItemHashMap} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $self->{grid}->{grid} = 'org::allbinary::graphics::PointFactory'->getInstance()->createXY(0, 0);
-        $self->setCanvasDimension('org::allbinary::graphics::j2me::workarea::canvas::IntegerDimension'->new(0, 0));
-        $self->{selectedTool} = undef;
-        $self->addKeyListener($self);
-        $self->addMouseListener($self);
-        $self->addMouseMotionListener($self);
-        'org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService'->addListener($self);
-}
+    method getTreeNode {} {
+        return [my jget canvasTreeNode]
+    }
+    
 
+    method initComponents {} {
+        my setLayout [::GridLayout new 1 1]
+    }
+    
 
-sub getTreeNode {
-    my ($self) = @_;
-        return $self->{canvasTreeNode};
-}
-
-
-sub initComponents {
-    my ($self) = @_;
-        $self->setLayout('java::awt::GridLayout'->new(1, 1));
-}
-
-
-# throws Exception
-sub setCanvasSize {
-    my ($self, $x, $y) = @_;
-        $self->{grid}->{isGridPossible} = 1;
-        if ($x <= 0) {
-            $self->{grid}->{isGridPossible} = 0;
-            die ("X Size Error: " . $x, $self, "setWorkAreaSize");
+    method setCanvasSize {x y} {
+        my variable grid
+        $grid jset isGridPossible true
+        if {[expr {$x <= 0}]} {
+            $grid jset isGridPossible false
+            ::error [::GraphicsException new [string cat "X Size Error: " [jstr $x]] [self] "setWorkAreaSize"]
         }
-        if ($y <= 0) {
-            $self->{grid}->{isGridPossible} = 0;
-            die ("Y Size Error: " . $y, $self, "setWorkAreaSize");
+        if {[expr {$y <= 0}]} {
+            $grid jset isGridPossible false
+            ::error [::GraphicsException new [string cat "Y Size Error: " [jstr $y]] [self] "setWorkAreaSize"]
         }
-        if ($x > $self->getWidth()) {
-            $self->{grid}->{isGridPossible} = 0;
+        if {[expr {$x > [my getWidth]}]} {
+            $grid jset isGridPossible false
         }
-        if ($y > $self->getHeight()) {
-            $self->{grid}->{isGridPossible} = 0;
+        if {[expr {$y > [my getHeight]}]} {
+            $grid jset isGridPossible false
         }
-        $self->setCanvasDimension('org::allbinary::graphics::j2me::workarea::canvas::IntegerDimension'->new($x, $y));
-        $self->{grid}->{isChanged} = 1;
-}
-
-
-sub setGrid {
-    my ($self, $point) = @_;
-        $self->setGrid($point->getX(), $point->getY());
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub setGrid {
-    my ($self, $xSize, $ySize) = @_;
+        my setCanvasDimension [::IntegerDimension new $x $y]
+        $grid jset isChanged true
+    }
+    
+    method setGrid {args} {
+        if {[llength $args] == 1} {
+            lassign $args point
+        my setGrid [$point getX] [$point getY]
+            return
+        }
+        if {[llength $args] == 2} {
+            lassign $args xSize ySize
+        my variable grid
         try {
-            if ($xSize >= $self->getCanvasDimension()->getWidth() / 2 || $xSize < 1) {
-                die ("X Size Error: " . $xSize . " WorkArea X: " . $self->getCanvasDimension()->getWidth(), $self, "setGrid");
+            if {[expr {[expr {$xSize >= [jdiv [[my getCanvasDimension] getWidth] 2]}] || [expr {$xSize < 1}]}]} {
+                ::error [::GraphicsException new [string cat [string cat [string cat "X Size Error: " [jstr $xSize]] " WorkArea X: "] [jstr [[my getCanvasDimension] getWidth]]] [self] "setGrid"]
             }
-            if ($ySize >= $self->getCanvasDimension()->getHeight() / 2 || $ySize < 1) {
-                die ("Y Size Error" . $ySize . " WorkArea Y: " . $self->getCanvasDimension()->getHeight(), $self, "setGrid");
+            if {[expr {[expr {$ySize >= [jdiv [[my getCanvasDimension] getHeight] 2]}] || [expr {$ySize < 1}]}]} {
+                ::error [::GraphicsException new [string cat [string cat [string cat "Y Size Error" [jstr $ySize]] " WorkArea Y: "] [jstr [[my getCanvasDimension] getHeight]]] [self] "setGrid"]
             }
-            $self->{grid}->{grid} = 'org::allbinary::graphics::PointFactory'->getInstance()->createXY($xSize, $ySize);
-            $self->{grid}->{isChanged} = 1;
-        } catch ($e) {
+            $grid jset grid [[::PointFactory::getInstance] createXY $xSize $ySize]
+            $grid jset isChanged true
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
         }
-}
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
 
+    method setDefaultGrid {} {
+        set xPixelsPerWorkAreaPixel [expr {[my getWidth] / [[my getCanvasDimension] getWidth]}]
+        set yPixelsPerWorkAreaPixel [expr {[my getHeight] / [[my getCanvasDimension] getHeight]}]
+        my setGrid 1 1
+        [my jget grid] jset isChanged true
+    }
+    
 
-# throws Exception
-sub setDefaultGrid {
-    my ($self) = @_;
-        my $xPixelsPerWorkAreaPixel = $self->getWidth() / $self->getCanvasDimension()->getWidth();
-        my $yPixelsPerWorkAreaPixel = $self->getHeight() / $self->getCanvasDimension()->getHeight();
-        $self->setGrid(1, 1);
-        $self->{grid}->{isChanged} = 1;
-}
+    method getAngle {} {
+        return [my jget angle]
+    }
+    
 
+    method setAngle {angle} {
+        my jset angle $angle
+    }
+    
 
-sub getAngle {
-    my ($self) = @_;
-        return $self->{angle};
-}
+    method addAngle {angle} {
+        my setAngle [expr {[my jget angle] + $angle}]
+    }
+    
 
-
-sub setAngle {
-    my ($self, $angle) = @_;
-        $self->{angle} = $angle;
-}
-
-
-sub addAngle {
-    my ($self, $angle) = @_;
-        $self->setAngle($self->{angle} + $angle);
-}
-
-
-sub explodeAll {
-    my ($self) = @_;
-        my $newPoints = 'org::allbinary::util::BasicArrayListD'->new();
-        my $graphicItemArray = $self->getGraphicItemHashMap()->keySet()->toArray();
-        my $size = scalar(@{$graphicItemArray});
-        for (my $index = 0; $index < $size; $index++) {
-            my $graphicItemNode = $graphicItemArray->[$index];
-            my $graphicItem = $self->getGraphicItemHashMap()->get($graphicItemNode);
-            if ($graphicItem->getName() eq 'org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem'->getStaticName()) {
-                while ($graphicItem->getPointsInterface()->getSize() > 2) {
-                    my $newGraphicItem = 'org::allbinary::graphics::j2me::workarea::tools::GraphicItemFactory'->getInstance()->getInstance($graphicItem->getName())->getInstance($self);
-                    my $pointOne = 'org::allbinary::graphics::GPoint'->getInstance($graphicItem->removePoint());
-                    my $pointTwo = 'org::allbinary::graphics::GPoint'->getInstance($graphicItem->removePoint());
-                    if (defined($pointOne) && defined($pointTwo)) {
-                        $newGraphicItem->addPoint($pointOne);
-                        $newGraphicItem->addPoint($pointTwo);
+    method explodeAll {} {
+        my variable workAreaJTreeJPanel
+        set newPoints [::BasicArrayListD new]
+        set graphicItemArray [[[my getGraphicItemHashMap] keySet] toArray]
+        set size [$graphicItemArray length]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set graphicItemNode [$graphicItemArray get $index]
+            set graphicItem [[my getGraphicItemHashMap] get $graphicItemNode]
+            if {[expr {[$graphicItem getName] eq [::LinesGraphicItem::getStaticName]}]} {
+                while {[expr {[[$graphicItem getPointsInterface] getSize] > 2}]} {
+                    set newGraphicItem [[[::GraphicItemFactory::getInstance] getInstance [$graphicItem getName]] getInstance [self]]
+                    set pointOne [::GPoint::getInstance [$graphicItem removePoint]]
+                    set pointTwo [::GPoint::getInstance [$graphicItem removePoint]]
+                    if {[expr {[expr {$pointOne ne {}}] && [expr {$pointTwo ne {}}]}]} {
+                        $newGraphicItem addPoint $pointOne
+                        $newGraphicItem addPoint $pointTwo
                     }
-                    $newPoints->add($newGraphicItem);
+                    $newPoints add $newGraphicItem
                 }
             }
         }
-        my $size2 = $newPoints->size();
-        for (my $index = 0; $index < $size2; $index++) {
-            my $newGraphicItem = $newPoints->get($index);
-            $self->{canvasTreeNode}->add($newGraphicItem->getTreeNode());
-            $self->getGraphicItemHashMap()->put($newGraphicItem->getTreeNode(), $newGraphicItem);
+        set size2 [$newPoints size]
+        for {set index 0} {[expr {$index < $size2}]} {jpostincr index 1} {
+            set newGraphicItem [$newPoints get $index]
+            [my jget canvasTreeNode] add [$newGraphicItem getTreeNode]
+            [my getGraphicItemHashMap] put [$newGraphicItem getTreeNode] $newGraphicItem
         }
-        $self->{workAreaJTreeJPanel}->updateTree();
-        $self->{workAreaJTreeJPanel}->expand();
-        $self->{workAreaJTreeJPanel}->repaint();
-}
+        $workAreaJTreeJPanel updateTree
+        $workAreaJTreeJPanel expand
+        $workAreaJTreeJPanel repaint
+    }
+    
 
-
-# throws Exception
-sub explode {
-    my ($self, $howMuch, $explosionType) = @_;
-        my $graphicItemArray = $self->getGraphicItemHashMap()->keySet()->toArray();
-        my $size = scalar(@{$graphicItemArray});
-        for (my $index = 0; $index < $size; $index++) {
-            my $item = $self->getGraphicItemHashMap()->get($graphicItemArray->[$index]);
-            my $basicArrayList = 'org::allbinary::animation::VectorExplosionGenerator'->getInstance()->createList($item->getPointsInterface()->getPoints(), $howMuch, 'org::allbinary::animation::VectorExplosionGenerator'->getInstance()->{RANDOM});
-            my $newPoints = 'org::allbinary::graphics::j2me::workarea::tools::Points'->new();
-            $newPoints->addPoints($basicArrayList);
-            $item->setPointsInterface($newPoints);
-            my $angleDelta = 'org::allbinary::graphics::pipeline::RandomRotationFactory'->getInstance()->getNextRandomAngle($howMuch);
-            $item->setAngle($angleDelta);
+    method explode {howMuch explosionType} {
+        set graphicItemArray [[[my getGraphicItemHashMap] keySet] toArray]
+        set size [$graphicItemArray length]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set item [[my getGraphicItemHashMap] get [$graphicItemArray get $index]]
+            set basicArrayList [[::VectorExplosionGenerator::getInstance] createList [[$item getPointsInterface] getPoints] $howMuch [[::VectorExplosionGenerator::getInstance] jget RANDOM]]
+            set newPoints [::Points new]
+            $newPoints addPoints $basicArrayList
+            $item setPointsInterface $newPoints
+            set angleDelta [[::RandomRotationFactory::getInstance] getNextRandomAngle $howMuch]
+            $item setAngle $angleDelta
         }
-        $self->repaint();
-}
+        my repaint
+    }
+    
 
-
-# throws Exception
-sub mirror {
-    my ($self) = @_;
-        my $width = $self->getCanvasDimension()->getWidth();
-        my $graphicItemArray = $self->getGraphicItemHashMap()->keySet()->toArray();
-        my $size = scalar(@{$graphicItemArray});
-        for (my $index = 0; $index < $size; $index++) {
-            my $item = $self->getGraphicItemHashMap()->get($graphicItemArray->[$index]);
-            my $basicArrayList = 'org::allbinary::animation::VectorMirrorGenerator'->getInstance()->getInstance($item->getPointsInterface()->getPoints(), $width);
-            my $newPoints = 'org::allbinary::graphics::j2me::workarea::tools::Points'->new();
-            $newPoints->addPoints($basicArrayList);
-            $item->setPointsInterface($newPoints);
+    method mirror {} {
+        set width [[my getCanvasDimension] getWidth]
+        set graphicItemArray [[[my getGraphicItemHashMap] keySet] toArray]
+        set size [$graphicItemArray length]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set item [[my getGraphicItemHashMap] get [$graphicItemArray get $index]]
+            set basicArrayList [[::VectorMirrorGenerator::getInstance] getInstance [[$item getPointsInterface] getPoints] $width]
+            set newPoints [::Points new]
+            $newPoints addPoints $basicArrayList
+            $item setPointsInterface $newPoints
         }
-        $self->repaint();
-}
+        my repaint
+    }
+    
 
+    method center {} {
+        [::VectorCenterGenerator new] transform [my getGraphicItemHashMap]
+        my repaint
+    }
+    
 
-# throws Exception
-sub center {
-    my ($self) = @_;
-        'org::allbinary::animation::vector::VectorCenterGenerator'->new()->transform($self->getGraphicItemHashMap());
-        $self->repaint();
-}
-
-
-sub setNewTool {
-    my ($self) = @_;
+    method setNewTool {} {
+        my variable selectedTool
         try {
-            'org::allbinary::graphics::j2me::StatusFactory'->getInstance()->setStatus("Tool Selected");
-            $self->{selectedTool} = 'org::allbinary::graphics::j2me::workarea::tools::ToolFactory'->getInstance()->getSelectedToolFactory()->getInstance($self);
-            my $newNode = $self->{selectedTool}->getTreeNode();
-            $self->getGraphicItemHashMap()->put($newNode, $self->{selectedTool});
-            $self->{canvasTreeNode}->add($newNode);
-            if (!defined($self->getSelectedTool())) {
-                die ("No Tool Selected", $self, "setSelectedTool");
+            [::StatusFactory::getInstance] setStatus "Tool Selected"
+            my jset selectedTool [[[::ToolFactory::getInstance] getSelectedToolFactory] getInstance [self]]
+            set newNode [$selectedTool getTreeNode]
+            [my getGraphicItemHashMap] put $newNode $selectedTool
+            [my jget canvasTreeNode] add $newNode
+            if {[expr {[my getSelectedTool] eq {}}]} {
+                ::error [::GraphicsException new "No Tool Selected" [self] "setSelectedTool"]
             }
-        } catch ($e) {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
         }
-}
+    }
+    
 
+    method duplicateGraphicItem {graphicItem} {
+        set graphicItemClone [$graphicItem duplicate]
+        [my getGraphicItemHashMap] put [$graphicItemClone getTreeNode] $graphicItemClone
+        [my jget canvasTreeNode] add [$graphicItemClone getTreeNode]
+    }
+    
 
-# throws Exception
-sub duplicateGraphicItem {
-    my ($self, $graphicItem) = @_;
-        my $graphicItemClone = $graphicItem->duplicate();
-        $self->getGraphicItemHashMap()->put($graphicItemClone->getTreeNode(), $graphicItemClone);
-        $self->{canvasTreeNode}->add($graphicItemClone->getTreeNode());
-}
-
-
-# throws Exception
-sub duplicateGraphicItemHashMap {
-    my ($self, $hashMap) = @_;
-        my $mutableTreeNodeArray = $hashMap->keySet()->toArray();
-        my $size = scalar(@{$mutableTreeNodeArray});
-        for (my $index = 0; $index < $size; $index++) {
-            my $treeNode = $mutableTreeNodeArray->[$index];
-            my $graphicItem = $hashMap->get($treeNode);
-            $self->duplicateGraphicItem($graphicItem);
+    method duplicateGraphicItemHashMap {hashMap} {
+        set mutableTreeNodeArray [[$hashMap keySet] toArray]
+        set size [$mutableTreeNodeArray length]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set treeNode [$mutableTreeNodeArray get $index]
+            set graphicItem [$hashMap get $treeNode]
+            my duplicateGraphicItem $graphicItem
         }
-}
+    }
+    
 
+    method getGraphicItemHashMap {} {
+        return [my jget graphicItemHashMap]
+    }
+    
 
-sub getGraphicItemHashMap {
-    my ($self) = @_;
-        return $self->{graphicItemHashMap};
-}
-
-
-sub getXPixelsPerWorkAreaPixel {
-    my ($self) = @_;
-        my $x = $self->getGrid()->{grid}->getX() * ($self->getWidth() - 10) / $self->getCanvasDimension()->getWidth();
-        if ($self->getGrid()->getZoom() == 1) {
-            return 1;
+    method getXPixelsPerWorkAreaPixel {} {
+        set x [expr {[expr {[[[my getGrid] jget grid] getX] * [expr {[my getWidth] - 10}]}] / [[my getCanvasDimension] getWidth]}]
+        if {[expr {[[my getGrid] getZoom] == 1}]} {
+            return 1
         } else {
-            return $x;
+            return $x
         }
-}
+    }
+    
 
-
-sub getYPixelsPerWorkAreaPixel {
-    my ($self) = @_;
-        my $y = $self->getGrid()->{grid}->getY() * ($self->getHeight() - 10) / $self->getCanvasDimension()->getHeight();
-        if ($self->getGrid()->getZoom() == 1) {
-            return 1;
+    method getYPixelsPerWorkAreaPixel {} {
+        set y [expr {[expr {[[[my getGrid] jget grid] getY] * [expr {[my getHeight] - 10}]}] / [[my getCanvasDimension] getHeight]}]
+        if {[expr {[[my getGrid] getZoom] == 1}]} {
+            return 1
         } else {
-            return $y;
+            return $y
         }
-}
+    }
+    
 
+    method getSelectedTool {} {
+        return [my jget selectedTool]
+    }
+    
 
-sub getSelectedTool {
-    my ($self) = @_;
-        return $self->{selectedTool};
-}
-
-
-sub drawItems {
-    my ($self, $graphics) = @_;
-        my $angleDouble = $self->{angle};
-        my $graphicItemArray = $self->getGraphicItemHashMap()->keySet()->toArray();
-        my $size = scalar(@{$graphicItemArray});
-        for (my $index = 0; $index < $size; $index++) {
-            my $item = $self->getGraphicItemHashMap()->get($graphicItemArray->[$index]);
-            $item->paint($graphics, $angleDouble, $self->getCanvasDimension(), $self->getXPixelsPerWorkAreaPixel(), $self->getYPixelsPerWorkAreaPixel());
+    method drawItems {graphics} {
+        set angleDouble [my jget angle]
+        set graphicItemArray [[[my getGraphicItemHashMap] keySet] toArray]
+        set size [$graphicItemArray length]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set item [[my getGraphicItemHashMap] get [$graphicItemArray get $index]]
+            $item paint $graphics $angleDouble [my getCanvasDimension] [my getXPixelsPerWorkAreaPixel] [my getYPixelsPerWorkAreaPixel]
         }
-}
+    }
+    
 
-
-sub drawGrid {
-    my ($self, $graphics) = @_;
-        my $xAdjust = ($self->getWidth() % $self->getXPixelsPerWorkAreaPixel()) / 2;
-        my $yAdjust = ($self->getHeight() % $self->getYPixelsPerWorkAreaPixel()) / 2;
-        my $xLeft = $xAdjust;
-        my $yUpper = $yAdjust;
-        my $xRight = $self->getWidth() - $xAdjust;
-        my $yLower = $self->getHeight() - $yAdjust;
-        $graphics->setColor($org::allbinary::graphics::j2me::workarea::canvas::CanvasJPanel::gridColor);
-        for (my $value = $yAdjust; $value <= $self->getHeight() - $yAdjust; $value += $self->getYPixelsPerWorkAreaPixel()) {
-            $graphics->drawLine($xLeft, $value, $xRight, $value);
+    method drawGrid {graphics} {
+        set xAdjust [expr {[expr {[my getWidth] % [my getXPixelsPerWorkAreaPixel]}] / 2}]
+        set yAdjust [expr {[expr {[my getHeight] % [my getYPixelsPerWorkAreaPixel]}] / 2}]
+        set xLeft $xAdjust
+        set yUpper $yAdjust
+        set xRight [expr {[my getWidth] - $xAdjust}]
+        set yLower [expr {[my getHeight] - $yAdjust}]
+        $graphics setColor [::CanvasJPanel::staticGet_gridColor]
+        for {set value $yAdjust} {[expr {$value <= [expr {[my getHeight] - $yAdjust}]}]} {set value [jint [expr {$value + [my getYPixelsPerWorkAreaPixel]}]]} {
+            $graphics drawLine $xLeft $value $xRight $value
         }
-        for (my $value = $xAdjust; $value <= $self->getWidth() - $xAdjust; $value += $self->getYPixelsPerWorkAreaPixel()) {
-            $graphics->drawLine($value, $yUpper, $value, $yLower);
+        for {set value $xAdjust} {[expr {$value <= [expr {[my getWidth] - $xAdjust}]}]} {set value [jint [expr {$value + [my getYPixelsPerWorkAreaPixel]}]]} {
+            $graphics drawLine $value $yUpper $value $yLower
         }
-}
-
-
-sub paint {
-    my ($self, $graphics) = @_;
+    }
+    
+    method paint {args} {
+        if {[llength $args] == 1} {
+            lassign $args graphics
         try {
-            if ($self->getGrid()->{isChanged}) {
-                $graphics->setColor($org::allbinary::graphics::j2me::workarea::canvas::CanvasJPanel::backgroundColor);
-                $graphics->fillRect(0, 0, $self->getWidth(), $self->getHeight());
-                if ($self->getGrid()->getZoom() > 2 && $self->getGrid()->{isGridOn} && $self->getGrid()->{isGridPossible}) {
-                    $self->setDefaultGrid();
-                    $self->drawGrid($graphics);
+            if {[[my getGrid] jget isChanged]} {
+                $graphics setColor [::CanvasJPanel::staticGet_backgroundColor]
+                $graphics fillRect 0 0 [my getWidth] [my getHeight]
+                if {[expr {[expr {[expr {[[my getGrid] getZoom] > 2}] && [[my getGrid] jget isGridOn]}] && [[my getGrid] jget isGridPossible]}]} {
+                    my setDefaultGrid
+                    my drawGrid $graphics
                 }
-                $self->drawItems($graphics);
-                $graphics->drawString($self->getAngle()->toString(), $self->getWidth() - 75, $self->getHeight() - 15);
-                $self->{grid}->{isChanged} = 0;
+                my drawItems $graphics
+                $graphics drawString [jstr [my getAngle]] [expr {[my getWidth] - 75}] [expr {[my getHeight] - 15}]
+                [my jget grid] jset isChanged false
             }
-        } catch ($e) {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
         }
-}
-
-
-sub repaint {
-    my ($self) = @_;
-        if (defined($self->{grid})) {
-            $self->{grid}->{isChanged} = 1;
+            return
         }
-        $self->SUPER::repaint();
-}
+        return [next {*}$args]
+    }
+    
+    method repaint {args} {
+        if {[llength $args] == 0} {
+        my variable grid
+        if {[expr {$grid ne {}}]} {
+            $grid jset isChanged true
+        }
+        my [jsupermethod [self class] repaint]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    method toDom {args} {
+        if {[llength $args] == 0} {
+        return [[::CanvasDom new [self]] toDom]
+            return
+        }
+        return [next {*}$args]
+    }
+    
 
-
-# throws Exception
-sub toDom {
-    my ($self) = @_;
-        return 'org::allbinary::graphics::j2me::workarea::canvas::CanvasDom'->new($self)->toDom();
-}
-
-
-sub changed {
-    my ($self) = @_;
-        $self->{grid}->{isChanged} = 1;
-}
-
-
-sub mouseClicked {
-    my ($self, $mouseEvent) = @_;
-        'org::allbinary::graphics::j2me::StatusFactory'->getInstance()->setStatusNoLog('org::allbinary::graphics::j2me::workarea::tools::MouseStrings'->getInstance()->{MOUSE_CLICKED_LABEL} + $self->logMouseEvent($mouseEvent));
-        if (defined($self->getSelectedTool()) && $self->getSelectedTool()->isActive()) {
-            my $graphicItem = $self->getSelectedTool();
-            $graphicItem->mouseClicked($mouseEvent, $self->getXPixelsPerWorkAreaPixel(), $self->getYPixelsPerWorkAreaPixel());
+    method changed {} {
+        [my jget grid] jset isChanged true
+    }
+    
+    method mouseClicked {args} {
+        if {[llength $args] == 1} {
+            lassign $args mouseEvent
+        my variable workAreaJTreeJPanel
+        [::StatusFactory::getInstance] setStatusNoLog [string cat [[::MouseStrings::getInstance] jget MOUSE_CLICKED_LABEL] [jstr [my logMouseEvent $mouseEvent]]]
+        if {[expr {[expr {[my getSelectedTool] ne {}}] && [[my getSelectedTool] isActive]}]} {
+            set graphicItem [my getSelectedTool]
+            $graphicItem mouseClicked $mouseEvent [my getXPixelsPerWorkAreaPixel] [my getYPixelsPerWorkAreaPixel]
         } else {
-            $self->setNewTool();
-            my $graphicItem = $self->getSelectedTool();
-            if (defined($graphicItem)) {
-                $graphicItem->mouseClicked($mouseEvent, $self->getXPixelsPerWorkAreaPixel(), $self->getYPixelsPerWorkAreaPixel());
+            my setNewTool
+            set graphicItem [my getSelectedTool]
+            if {[expr {$graphicItem ne {}}]} {
+                $graphicItem mouseClicked $mouseEvent [my getXPixelsPerWorkAreaPixel] [my getYPixelsPerWorkAreaPixel]
             }
         }
-        $self->{grid}->{isChanged} = 1;
-        $self->repaint();
-        $self->{workAreaJTreeJPanel}->updateTree();
-        $self->{workAreaJTreeJPanel}->expand();
-        $self->{workAreaJTreeJPanel}->repaint();
-}
-
-
-sub mouseEntered {
-    my ($self, $mouseEvent) = @_;
-        'org::allbinary::graphics::j2me::StatusFactory'->getInstance()->setStatusNoLog($self->logMouseEvent($mouseEvent));
-}
-
-
-sub mouseExited {
-    my ($self, $mouseEvent) = @_;
-        'org::allbinary::graphics::j2me::StatusFactory'->getInstance()->setStatusNoLog($self->logMouseEvent($mouseEvent));
-}
-
-
-sub mousePressed {
-    my ($self, $mouseEvent) = @_;
-        'org::allbinary::graphics::j2me::StatusFactory'->getInstance()->setStatusNoLog('org::allbinary::graphics::j2me::workarea::tools::MouseStrings'->getInstance()->{MOUSE_PRESSED_LABEL} + $self->logMouseEvent($mouseEvent));
-        if (defined($self->getSelectedTool())) {
-            my $graphicItem = $self->getSelectedTool();
-            $graphicItem->mousePressed($mouseEvent, $self->getXPixelsPerWorkAreaPixel(), $self->getYPixelsPerWorkAreaPixel());
+        [my jget grid] jset isChanged true
+        my repaint
+        $workAreaJTreeJPanel updateTree
+        $workAreaJTreeJPanel expand
+        $workAreaJTreeJPanel repaint
+            return
         }
-        $self->requestFocus();
-        $self->{grid}->{isChanged} = 1;
-        $self->repaint();
-}
+        return [next {*}$args]
+    }
+    
 
+    method mouseEntered {mouseEvent} {
+        [::StatusFactory::getInstance] setStatusNoLog [my logMouseEvent $mouseEvent]
+    }
+    
 
-sub mouseReleased {
-    my ($self, $mouseEvent) = @_;
-        'org::allbinary::graphics::j2me::StatusFactory'->getInstance()->setStatusNoLog('org::allbinary::graphics::j2me::workarea::tools::MouseStrings'->getInstance()->{MOUSE_RELEASED_LABEL} + $self->logMouseEvent($mouseEvent));
-        my $graphicItem = $self->getSelectedTool();
-        if (defined($graphicItem)) {
-            $graphicItem->mouseReleased($mouseEvent, $self->getXPixelsPerWorkAreaPixel(), $self->getYPixelsPerWorkAreaPixel());
+    method mouseExited {mouseEvent} {
+        [::StatusFactory::getInstance] setStatusNoLog [my logMouseEvent $mouseEvent]
+    }
+    
+    method mousePressed {args} {
+        if {[llength $args] == 1} {
+            lassign $args mouseEvent
+        [::StatusFactory::getInstance] setStatusNoLog [string cat [[::MouseStrings::getInstance] jget MOUSE_PRESSED_LABEL] [jstr [my logMouseEvent $mouseEvent]]]
+        if {[expr {[my getSelectedTool] ne {}}]} {
+            set graphicItem [my getSelectedTool]
+            $graphicItem mousePressed $mouseEvent [my getXPixelsPerWorkAreaPixel] [my getYPixelsPerWorkAreaPixel]
         }
-        $self->requestFocus();
-        $self->{grid}->{isChanged} = 1;
-        $self->repaint();
-}
-
-
-sub mouseDragged {
-    my ($self, $mouseEvent) = @_;
-        'org::allbinary::graphics::j2me::StatusFactory'->getInstance()->setStatusNoLog('org::allbinary::graphics::j2me::workarea::tools::MouseStrings'->getInstance()->{MOUSE_DRAGGED_LABEL} + $self->logMouseEvent($mouseEvent));
-        my $graphicItem = $self->getSelectedTool();
-        if (defined($graphicItem)) {
-            $graphicItem->mouseDragged($mouseEvent, $self->getXPixelsPerWorkAreaPixel(), $self->getYPixelsPerWorkAreaPixel());
+        my requestFocus
+        [my jget grid] jset isChanged true
+        my repaint
+            return
         }
-        $self->requestFocus();
-        $self->{grid}->{isChanged} = 1;
-        $self->repaint();
-}
-
-
-sub mouseMoved {
-    my ($self, $mouseEvent) = @_;
-        'org::allbinary::graphics::j2me::StatusFactory'->getInstance()->setStatusNoLog('org::allbinary::graphics::j2me::workarea::tools::MouseStrings'->getInstance()->{MOUSE_MOVED_LABEL} + $self->logMouseEvent($mouseEvent));
-        if (defined($self->getSelectedTool()) && $self->getSelectedTool()->isActive()) {
-            my $graphicItem = $self->getSelectedTool();
-            $graphicItem->mouseMoved($mouseEvent, $self->getXPixelsPerWorkAreaPixel(), $self->getYPixelsPerWorkAreaPixel());
+        return [next {*}$args]
+    }
+    
+    method mouseReleased {args} {
+        if {[llength $args] == 1} {
+            lassign $args mouseEvent
+        [::StatusFactory::getInstance] setStatusNoLog [string cat [[::MouseStrings::getInstance] jget MOUSE_RELEASED_LABEL] [jstr [my logMouseEvent $mouseEvent]]]
+        set graphicItem [my getSelectedTool]
+        if {[expr {$graphicItem ne {}}]} {
+            $graphicItem mouseReleased $mouseEvent [my getXPixelsPerWorkAreaPixel] [my getYPixelsPerWorkAreaPixel]
         }
-        $self->requestFocus();
-        $self->{grid}->{isChanged} = 1;
-        $self->repaint();
-}
+        my requestFocus
+        [my jget grid] jset isChanged true
+        my repaint
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    method mouseDragged {args} {
+        if {[llength $args] == 1} {
+            lassign $args mouseEvent
+        [::StatusFactory::getInstance] setStatusNoLog [string cat [[::MouseStrings::getInstance] jget MOUSE_DRAGGED_LABEL] [jstr [my logMouseEvent $mouseEvent]]]
+        set graphicItem [my getSelectedTool]
+        if {[expr {$graphicItem ne {}}]} {
+            $graphicItem mouseDragged $mouseEvent [my getXPixelsPerWorkAreaPixel] [my getYPixelsPerWorkAreaPixel]
+        }
+        my requestFocus
+        [my jget grid] jset isChanged true
+        my repaint
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    method mouseMoved {args} {
+        if {[llength $args] == 1} {
+            lassign $args mouseEvent
+        [::StatusFactory::getInstance] setStatusNoLog [string cat [[::MouseStrings::getInstance] jget MOUSE_MOVED_LABEL] [jstr [my logMouseEvent $mouseEvent]]]
+        if {[expr {[expr {[my getSelectedTool] ne {}}] && [[my getSelectedTool] isActive]}]} {
+            set graphicItem [my getSelectedTool]
+            $graphicItem mouseMoved $mouseEvent [my getXPixelsPerWorkAreaPixel] [my getYPixelsPerWorkAreaPixel]
+        }
+        my requestFocus
+        [my jget grid] jset isChanged true
+        my repaint
+            return
+        }
+        return [next {*}$args]
+    }
+    
 
+    method logMouseEvent {mouseEvent} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [[::PositionStrings::getInstance] jget X_LABEL]
+        $stringBuffer appendint [jdiv [$mouseEvent getX] [my getXPixelsPerWorkAreaPixel]]
+        $stringBuffer append [[::CommonSeps::getInstance] jget SPACE]
+        $stringBuffer append [[::PositionStrings::getInstance] jget Y_LABEL]
+        $stringBuffer appendint [jdiv [$mouseEvent getY] [my getYPixelsPerWorkAreaPixel]]
+        return [jstr $stringBuffer]
+    }
+    
 
-sub logMouseEvent {
-    my ($self, $mouseEvent) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append('org::allbinary::math::PositionStrings'->getInstance()->{X_LABEL});
-        $stringBuffer->appendint(int($mouseEvent->getX() / $self->getXPixelsPerWorkAreaPixel()));
-        $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE});
-        $stringBuffer->append('org::allbinary::math::PositionStrings'->getInstance()->{Y_LABEL});
-        $stringBuffer->appendint(int($mouseEvent->getY() / $self->getYPixelsPerWorkAreaPixel()));
-        return $stringBuffer->toString();
-}
-
-
-sub keyPressed {
-    my ($self, $keyEvent) = @_;
-        'org::allbinary::graphics::j2me::StatusFactory'->getInstance()->setStatus("Key Pressed");
+    method keyPressed {keyEvent} {
+        my variable graphicItemHashMap
+        [::StatusFactory::getInstance] setStatus "Key Pressed"
         try {
-            my $graphicItemArray = $self->{graphicItemHashMap}->keySet()->toArray();
-            my $size = scalar(@{$graphicItemArray});
-            for (my $index = 0; $index < $size; $index++) {
-                my $graphicItemInterface = $self->{graphicItemHashMap}->get($graphicItemArray->[$index]);
-                my $keyCode = $keyEvent->getKeyCode();
-                if ($graphicItemInterface->isActive()) {
-                    if ($keyCode == $keyEvent->{VK_UP}) {
-                        $graphicItemInterface->translate(0, -1);
-                    } elsif ($keyCode == $keyEvent->{VK_DOWN}) {
-                        $graphicItemInterface->translate(0, 1);
-                    } elsif ($keyCode == $keyEvent->{VK_LEFT}) {
-                        $graphicItemInterface->translate(-1, 0);
-                    } elsif ($keyCode == $keyEvent->{VK_RIGHT}) {
-                        $graphicItemInterface->translate(1, 0);
+            set graphicItemArray [[$graphicItemHashMap keySet] toArray]
+            set size [$graphicItemArray length]
+            for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                set graphicItemInterface [$graphicItemHashMap get [$graphicItemArray get $index]]
+                set keyCode [$keyEvent getKeyCode]
+                if {[$graphicItemInterface isActive]} {
+                    if {[expr {$keyCode == [$keyEvent jget VK_UP]}]} {
+                        $graphicItemInterface translate 0 [expr {-1}]
+                    } elseif {[expr {$keyCode == [$keyEvent jget VK_DOWN]}]} {
+                        $graphicItemInterface translate 0 1
+                    } elseif {[expr {$keyCode == [$keyEvent jget VK_LEFT]}]} {
+                        $graphicItemInterface translate [expr {-1}] 0
+                    } elseif {[expr {$keyCode == [$keyEvent jget VK_RIGHT]}]} {
+                        $graphicItemInterface translate 1 0
                     }
                 }
             }
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $self->{gameInputStrings}->{KEY_PRESSED}, $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set commonStrings [::CommonStrings::getInstance]
+            [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [[my jget gameInputStrings] jget KEY_PRESSED] $e
         }
-        if (defined($self->getSelectedTool()) && $self->getSelectedTool()->isActive()) {
-            'org::allbinary::graphics::j2me::StatusFactory'->getInstance()->setStatus("Key Pressed for Tool");
-            my $graphicItem = $self->getSelectedTool();
-            $graphicItem->keyPressed($keyEvent);
+        if {[expr {[expr {[my getSelectedTool] ne {}}] && [[my getSelectedTool] isActive]}]} {
+            [::StatusFactory::getInstance] setStatus "Key Pressed for Tool"
+            set graphicItem [my getSelectedTool]
+            $graphicItem keyPressed $keyEvent
         } else {
-            $self->setNewTool();
+            my setNewTool
         }
-        $self->{grid}->{isChanged} = 1;
-        $self->repaint();
-}
+        [my jget grid] jset isChanged true
+        my repaint
+    }
+    
 
+    method keyReleased {keyEvent} {
+    }
+    
 
-sub keyReleased {
-    my ($self, $keyEvent) = @_;
-}
-
-
-sub keyTyped {
-    my ($self, $keyEvent) = @_;
-}
-
-
-sub delete {
-    my ($self, $evt) = @_;
-        $self->getGraphicItemHashMap()->remove($evt->getTreeNode());
-        $self->{workAreaJTreeJPanel}->updateTree();
-        $self->{workAreaJTreeJPanel}->expand();
-        $self->{workAreaJTreeJPanel}->repaint();
-}
-
-
-sub deselect {
-    my ($self, $evt) = @_;
-        my $graphicItemInterface = $self->getGraphicItemHashMap()->get($evt->getTreeNode());
-        if (defined($graphicItemInterface)) {
-            $graphicItemInterface->setColor($org::allbinary::graphics::j2me::workarea::canvas::Color::WHITE);
-            $graphicItemInterface->deactivate();
-            $self->{workAreaJTreeJPanel}->repaint();
+    method keyTyped {keyEvent} {
+    }
+    
+    method delete {args} {
+        if {[llength $args] == 1} {
+            lassign $args evt
+        my variable workAreaJTreeJPanel
+        [my getGraphicItemHashMap] remove [$evt getTreeNode]
+        $workAreaJTreeJPanel updateTree
+        $workAreaJTreeJPanel expand
+        $workAreaJTreeJPanel repaint
+            return
         }
-}
-
-
-sub highlight {
-    my ($self, $evt) = @_;
-        my $graphicItemInterface = $self->getGraphicItemHashMap()->get($evt->getTreeNode());
-        if (defined($graphicItemInterface)) {
-            $graphicItemInterface->setColor($org::allbinary::graphics::j2me::workarea::canvas::Color::YELLOW);
-            $graphicItemInterface->activate();
-            $self->{workAreaJTreeJPanel}->repaint();
+        return [next {*}$args]
+    }
+    
+    method deselect {args} {
+        if {[llength $args] == 1} {
+            lassign $args evt
+        set graphicItemInterface [[my getGraphicItemHashMap] get [$evt getTreeNode]]
+        if {[expr {$graphicItemInterface ne {}}]} {
+            $graphicItemInterface setColor [::Color::staticGet_WHITE]
+            $graphicItemInterface deactivate
+            [my jget workAreaJTreeJPanel] repaint
         }
-}
-
-
-# throws Exception
-sub duplicate {
-    my ($self) = @_;
-        my $newCanvasJPanel = 'org::allbinary::graphics::j2me::workarea::canvas::CanvasJPanel'->new($self->{workAreaJTreeJPanel}, $self->getSize(), $self->getCanvasDimension()->getWidth(), $self->getCanvasDimension()->getHeight());
-        $newCanvasJPanel->setGrid($self->getGrid()->getGrid());
-        $newCanvasJPanel->setAngle($self->getAngle());
-        $newCanvasJPanel->duplicateGraphicItemHashMap($self->getGraphicItemHashMap());
-        $self->{workAreaJTreeJPanel}->updateTree();
-        $self->{workAreaJTreeJPanel}->expand();
-        $self->{workAreaJTreeJPanel}->repaint();
-        return $newCanvasJPanel;
-}
-
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub duplicate {
-    my ($self, $event) = @_;
-        my $treeNode = $event->getTreeNode();
-        my $graphicItem = $self->getGraphicItemHashMap()->get($treeNode);
-        if (defined($graphicItem)) {
-            $self->duplicateGraphicItem($graphicItem);
-            $self->{workAreaJTreeJPanel}->updateTree();
-            $self->{workAreaJTreeJPanel}->expand();
-            $self->{workAreaJTreeJPanel}->repaint();
+            return
         }
-}
+        return [next {*}$args]
+    }
+    
 
-
-sub rotate {
-    my ($self, $event) = @_;
-        my $treeNode = $event->getTreeNode();
-        my $graphicItem = $self->getGraphicItemHashMap()->get($treeNode);
-        if (defined($graphicItem)) {
-            $graphicItem->addAngle($event->getAngle());
+    method highlight {evt} {
+        set graphicItemInterface [[my getGraphicItemHashMap] get [$evt getTreeNode]]
+        if {[expr {$graphicItemInterface ne {}}]} {
+            $graphicItemInterface setColor [::Color::staticGet_YELLOW]
+            $graphicItemInterface activate
+            [my jget workAreaJTreeJPanel] repaint
         }
+    }
+    
+    method duplicate {args} {
+        if {[llength $args] == 0} {
+        my variable workAreaJTreeJPanel
+        set newCanvasJPanel [::CanvasJPanel new $workAreaJTreeJPanel [my getSize] [[my getCanvasDimension] getWidth] [[my getCanvasDimension] getHeight]]
+        $newCanvasJPanel setGrid [[my getGrid] getGrid]
+        $newCanvasJPanel setAngle [my getAngle]
+        $newCanvasJPanel duplicateGraphicItemHashMap [my getGraphicItemHashMap]
+        $workAreaJTreeJPanel updateTree
+        $workAreaJTreeJPanel expand
+        $workAreaJTreeJPanel repaint
+        return $newCanvasJPanel
+            return
+        }
+        if {[llength $args] == 1} {
+            lassign $args event
+        my variable workAreaJTreeJPanel
+        set treeNode [$event getTreeNode]
+        set graphicItem [[my getGraphicItemHashMap] get $treeNode]
+        if {[expr {$graphicItem ne {}}]} {
+            my duplicateGraphicItem $graphicItem
+            $workAreaJTreeJPanel updateTree
+            $workAreaJTreeJPanel expand
+            $workAreaJTreeJPanel repaint
+        }
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
+    method rotate {args} {
+        if {[llength $args] == 1} {
+            lassign $args event
+        set treeNode [$event getTreeNode]
+        set graphicItem [[my getGraphicItemHashMap] get $treeNode]
+        if {[expr {$graphicItem ne {}}]} {
+            $graphicItem addAngle [$event getAngle]
+        }
+            return
+        }
+        return [next {*}$args]
+    }
+    
+
+    method getCanvasDimension {} {
+        return [my jget canvasDimension]
+    }
+    
+
+    method setCanvasDimension {canvasDimension} {
+        my jset canvasDimension $canvasDimension
+    }
+    
+
+    method getGrid {} {
+        return [my jget grid]
+    }
+}
+jregisterclass {org.allbinary.graphics.j2me.workarea.canvas.CanvasJPanel} ::CanvasJPanel {::MouseListener ::MouseMotionListener ::KeyListener ::MyGraphicItemEventListener}
+
+namespace eval ::CanvasJPanel {
+    variable frameValue {}
+    variable frameSet 0
+    proc staticGet_frame {} {
+        variable frameValue
+        variable frameSet
+        if {!$frameSet} {
+            set frameSet 1
+            set frameValue 0
+        }
+        return $frameValue
+    }
+    proc staticSet_frame {value} {
+        variable frameValue
+        variable frameSet
+        set frameSet 1
+        set frameValue $value
+    }
+    variable gridColorValue {}
+    variable gridColorSet 0
+    proc staticGet_gridColor {} {
+        variable gridColorValue
+        variable gridColorSet
+        if {!$gridColorSet} {
+            set gridColorSet 1
+            set gridColorValue [::Color new [junbox [[::BasicColorFactory::getInstance] jget WHITE] intValue]]
+        }
+        return $gridColorValue
+    }
+    proc staticSet_gridColor {value} {
+        variable gridColorValue
+        variable gridColorSet
+        set gridColorSet 1
+        set gridColorValue $value
+    }
+    variable backgroundColorValue {}
+    variable backgroundColorSet 0
+    proc staticGet_backgroundColor {} {
+        variable backgroundColorValue
+        variable backgroundColorSet
+        if {!$backgroundColorSet} {
+            set backgroundColorSet 1
+            set backgroundColorValue [::Color new [junbox [[::BasicColorFactory::getInstance] jget CLEAR_COLOR] intValue]]
+        }
+        return $backgroundColorValue
+    }
+    proc staticSet_backgroundColor {value} {
+        variable backgroundColorValue
+        variable backgroundColorSet
+        set backgroundColorSet 1
+        set backgroundColorValue $value
+    }
 }
 
-
-sub getCanvasDimension {
-    my ($self) = @_;
-        return $self->{canvasDimension};
-}
-
-
-sub setCanvasDimension {
-    my ($self, $canvasDimension) = @_;
-        $self->{canvasDimension} = $canvasDimension;
-}
-
-
-sub getGrid {
-    my ($self) = @_;
-        return $self->{grid};
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use java::awt ();
-use java::util::HashMap ();
-# use javax::swing::tree::DefaultMutableTreeNode ();
-# use javax::swing::tree::MutableTreeNode ();
-use org::allbinary::animation::VectorExplosionGenerator ();
-use org::allbinary::animation::VectorMirrorGenerator ();
-use org::allbinary::animation::vector::VectorCenterGenerator ();
-use org::allbinary::game::input::GameInputStrings ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::graphics::PointFactory ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::graphics::j2me::GraphicsException ();
-use org::allbinary::graphics::j2me::StatusFactory ();
-use org::allbinary::graphics::j2me::workarea::WorkAreaJTreeJPanel ();
-use org::allbinary::graphics::j2me::workarea::tools::GraphicItemFactory ();
-use org::allbinary::graphics::j2me::workarea::tools::GraphicItemInterface ();
-use org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem ();
-use org::allbinary::graphics::j2me::workarea::tools::MouseStrings ();
-use org::allbinary::graphics::j2me::workarea::tools::Points ();
-use org::allbinary::graphics::j2me::workarea::tools::ToolFactory ();
-use org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEvent ();
-use org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventListener ();
-use org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService ();
-use org::allbinary::graphics::pipeline::RandomRotationFactory ();
-use org::allbinary::log::LOGGING ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::GuiLog ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::math::PositionStrings ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::w3c::dom::Node ();
-use org::allbinary::graphics::j2me::workarea::canvas::Color ();
-use org::allbinary::graphics::j2me::workarea::canvas::Grid ();
-use org::allbinary::graphics::j2me::workarea::canvas::CanvasTreeLabel ();
-use org::allbinary::graphics::j2me::workarea::canvas::IntegerDimension ();
-use org::allbinary::graphics::j2me::workarea::canvas::CanvasDom ();
-
-1;
 

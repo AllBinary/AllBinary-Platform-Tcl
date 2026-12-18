@@ -23,7 +23,8 @@ oo::class create ::LevelLayersFinder {
 
 oo::define ::LevelLayersFinder {
     method initDefaults_LevelLayersFinder {} {
-        my jset enumerationUtil {}
+        my variable enumerationUtil
+        set enumerationUtil {}
     }
     method initFields_LevelLayersFinder {} {
         my jset enumerationUtil [::EnumerationUtil::getInstance]
@@ -39,14 +40,15 @@ oo::define ::LevelLayersFinder {
     
 
     method get {hashtable} {
+        my variable enumerationUtil
         set smallIntegerSingletonFactory [::SmallIntegerSingletonFactory::getInstance]
         set list [::BasicArrayListD new]
         set enumeration [$hashtable keys]
         set layerHashtableCanBeNull {}
         set integerCanBeNull {}
         set cachedIntegerCanBeNull {}
-        while {[[my jget enumerationUtil] hasMoreElements $enumeration]} {
-            set layerHashtableCanBeNull [$hashtable get [[my jget enumerationUtil] nextElement $enumeration]]
+        while {[$enumerationUtil hasMoreElements $enumeration]} {
+            set layerHashtableCanBeNull [$hashtable get [$enumerationUtil nextElement $enumeration]]
             set integerCanBeNull [$layerHashtableCanBeNull get [::Layer::staticGet_ID]]
             set cachedIntegerCanBeNull [$smallIntegerSingletonFactory getAt [junbox $integerCanBeNull intValue]]
             if {[expr {![$list contains $cachedIntegerCanBeNull]}]} {

@@ -29,9 +29,7 @@ oo::define ::Paintable {
     }
 
     constructor {} {
-        my initDefaults_Paintable
         next
-        my initFields_Paintable
     }
     
 

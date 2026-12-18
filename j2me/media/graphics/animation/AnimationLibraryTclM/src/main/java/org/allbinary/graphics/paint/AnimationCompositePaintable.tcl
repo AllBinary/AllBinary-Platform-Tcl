@@ -24,7 +24,8 @@ oo::class create ::AnimationCompositePaintable {
 
 oo::define ::AnimationCompositePaintable {
     method initDefaults_AnimationCompositePaintable {} {
-        my jset animationInterface {}
+        my variable animationInterface
+        set animationInterface {}
     }
     method initFields_AnimationCompositePaintable {} {
         
@@ -34,7 +35,6 @@ oo::define ::AnimationCompositePaintable {
     constructor {animationInterface} {
         my initDefaults_AnimationCompositePaintable
         next
-        my initFields_AnimationCompositePaintable
         my jset animationInterface $animationInterface
     }
     

@@ -23,7 +23,8 @@ oo::class create ::OpenGLESImageExclusionUtil {
 
 oo::define ::OpenGLESImageExclusionUtil {
     method initDefaults_OpenGLESImageExclusionUtil {} {
-        my jset list {}
+        my variable list
+        set list {}
     }
     method initFields_OpenGLESImageExclusionUtil {} {
         my jset list [::BasicArrayListD new]

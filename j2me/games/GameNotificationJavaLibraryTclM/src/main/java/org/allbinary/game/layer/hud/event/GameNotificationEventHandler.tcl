@@ -24,7 +24,8 @@ oo::class create ::GameNotificationEventHandler {
 
 oo::define ::GameNotificationEventHandler {
     method initDefaults_GameNotificationEventHandler {} {
-        my jset enabled false
+        my variable enabled
+        set enabled false
     }
     method initFields_GameNotificationEventHandler {} {
         my jset enabled true

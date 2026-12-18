@@ -32,9 +32,7 @@ oo::define ::SecondaryThreadPool {
     
     
     constructor {poolName numThreads priority} {
-        my initDefaults_SecondaryThreadPool
         next $poolName $numThreads $priority
-        my initFields_SecondaryThreadPool
     }
     
 

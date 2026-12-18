@@ -11,34 +11,38 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.java.anyType.clazz.loader
 
-package org::allbinary::logic::java::anyType::clazz::loader::ClassLoaderUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::ClassLoaderUtil]} {
+    oo::define ::ClassLoaderUtil superclass ::JObject
+} else {
+oo::class create ::ClassLoaderUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::ClassLoaderUtil {
+    method initDefaults_ClassLoaderUtil {} {
+    }
+    method initFields_ClassLoaderUtil {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.logic.java.anyType.clazz.loader.ClassLoaderUtil} ::ClassLoaderUtil
 
-# throws Exception
-sub getName {
-    my ($class, $anyType) = @_;
-        my $classLoader = ref($anyType)->getClassLoader();
-        if (defined($classLoader)) {
-            return "ClassLoader: " . ref($classLoader);
+namespace eval ::ClassLoaderUtil {
+    proc getName {anyType} {
+        set classLoader [::ClassLoader::getSystemClassLoader]
+        if {[expr {$classLoader ne {}}]} {
+            return [string cat "ClassLoader: " [jclassname $classLoader]]
         }
-        die ("Unable to get ClassLoader");
+        ::error [jexception Exception "Unable to get ClassLoader"]
+    }
 }
 
-use java::lang::Object ();
-
-1;
 

@@ -30,9 +30,7 @@ oo::define ::SpecialAnalogLeftGameInputProcessor {
     }
     
     constructor {collidableDestroyableDamageableLayer} {
-        my initDefaults_SpecialAnalogLeftGameInputProcessor
         next $collidableDestroyableDamageableLayer
-        my initFields_SpecialAnalogLeftGameInputProcessor
     }
     
 

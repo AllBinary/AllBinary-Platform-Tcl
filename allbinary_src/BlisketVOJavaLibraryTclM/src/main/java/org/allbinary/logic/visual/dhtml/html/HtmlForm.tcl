@@ -11,94 +11,99 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.dhtml.html
 
-package org::allbinary::logic::visual::dhtml::html::HtmlForm;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{FORMBEGIN} = "<form ";
-    $self->{END} = ">";
-    $self->{FORMEND} = "</form>";
-    $self->{ACTION} = "ACTION=\"";
-    $self->{GET} = "GET\"";
-    $self->{POST} = "POST\"";
-    $self->{METHODS} = [$self->{GET}, $self->{POST}];
-    $self->{METHOD} = "METHOD=\"";
-    $self->{method} = undef;
-    $self->{action} = undef;
-    $self->{inputs} = undef;
+if {[info object isa class ::HtmlForm]} {
+    oo::define ::HtmlForm superclass ::JObject
+} else {
+oo::class create ::HtmlForm {
+    superclass ::JObject
+}
 }
 
+oo::define ::HtmlForm {
+    method initDefaults_HtmlForm {} {
+        my variable FORMBEGIN END FORMEND ACTION GET POST METHODS METHOD method action inputs
+        set FORMBEGIN {}
+        set END {}
+        set FORMEND {}
+        set ACTION {}
+        set GET {}
+        set POST {}
+        set METHODS {}
+        set METHOD {}
+        set method {}
+        set action {}
+        set inputs {}
+    }
+    method initFields_HtmlForm {} {
+        my jset FORMBEGIN "<form "
+        my jset END ">"
+        my jset FORMEND "</form>"
+        my jset ACTION "ACTION=\""
+        my jset GET "GET\""
+        my jset POST "POST\""
+        my jset METHODS [jarrayfrom [list [my jget GET] [my jget POST]] {ClassOrInterfaceType}]
+        my jset METHOD "METHOD=\""
+        
+        
+        
+        return
+    }
+    
+    constructor {action} {
+        my initDefaults_HtmlForm
+        next
+        my initFields_HtmlForm
+        my jset action $action
+        my jset inputs [::BasicArrayListD new]
+    }
+    
 
-sub new {
-    my ($class, $action) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{action} = $action;
-        $self->{inputs} = 'org::allbinary::util::BasicArrayListD'->new();
-    return $self;
-}
+    method setPost {} {
+        my jset method [my jget POST]
+    }
+    
 
+    method setGet {} {
+        my jset method [my jget GET]
+    }
+    
 
-sub setPost {
-    my ($self) = @_;
-        $self->{method} = $self->{POST};
-}
+    method addInput {htmlInput} {
+        [my jget inputs] add $htmlInput
+    }
+    
 
+    method addTable {htmlTable} {
+        [my jget inputs] add $htmlTable
+    }
+    
 
-sub setGet {
-    my ($self) = @_;
-        $self->{method} = $self->{GET};
-}
-
-
-sub addInput {
-    my ($self, $htmlInput) = @_;
-        $self->{inputs}->add($htmlInput);
-}
-
-
-sub addTable {
-    my ($self, $htmlTable) = @_;
-        $self->{inputs}->add($htmlTable);
-}
-
-
-sub toString {
-    my ($self) = @_;
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
-        my $result = $stringUtil->{EMPTY_STRING};
-        my $inputArray = $self->{inputs}->toArray();
-        my $inputSize = scalar(@{$inputArray});
-        $result = $self->{FORMBEGIN};
-        $result .= $self->{METHOD};
-        $result .= $self->{method};
-        $result .= "\" ";
-        $result .= $self->{ACTION};
-        $result .= $self->{action};
-        $result .= "\" ";
-        $result .= $self->{END};
-        for (my $i = 0; $i < $inputSize; $i++) {
-            $result .= $inputArray->[$i]->toString();
-            $result .= " ";
+    method toString {} {
+        set stringUtil [::StringUtil::getInstance]
+        set result [$stringUtil jget EMPTY_STRING]
+        set inputArray [[my jget inputs] toArray]
+        set inputSize [$inputArray length]
+        set result [my jget FORMBEGIN]
+        set result [string cat $result [jstr [my jget METHOD]]]
+        set result [string cat $result [jstr [my jget method]]]
+        set result [string cat $result [jstr "\" "]]
+        set result [string cat $result [jstr [my jget ACTION]]]
+        set result [string cat $result [jstr [my jget action]]]
+        set result [string cat $result [jstr "\" "]]
+        set result [string cat $result [jstr [my jget END]]]
+        for {set i 0} {[expr {$i < $inputSize}]} {jpostincr i 1} {
+            set result [string cat $result [jstr [jstr [$inputArray get $i]]]]
+            set result [string cat $result [jstr " "]]
         }
-        $result .= $self->{FORMEND};
-        return $result;
+        set result [string cat $result [jstr [my jget FORMEND]]]
+        return $result
+    }
+}
+jregisterclass {org.allbinary.logic.visual.dhtml.html.HtmlForm} ::HtmlForm
+
+namespace eval ::HtmlForm {
 }
 
-use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::visual::dhtml::html::input::HtmlInput ();
-use org::allbinary::logic::visual::dhtml::html::table::HtmlTable ();
-
-1;
 

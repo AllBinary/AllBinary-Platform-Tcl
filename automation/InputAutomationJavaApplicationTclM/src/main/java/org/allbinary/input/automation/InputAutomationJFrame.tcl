@@ -11,612 +11,934 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::JFrame ::FocusAdapter ::ARunnable}
 
-package org::allbinary::input::automation::InputAutomationJFrame;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','bundle::input::automation::module::configuration::InputAutomationConfigurationModuleChangeListener','bundle::input::automation::robot::InputAutomationRobotChangeListener';
-
-our $INPUTAUTOMATION_JFRAME = undef;
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{inputAutomationModuleConfigurations} = 'org::allbinary::input::automation::module::configuration::InputAutomationModuleConfigurations'->new();
-    $self->{inputAutomationModuleFactory} = undef;
-    $self->{inputAutomationModuleInterface} = undef;
-    $self->{runnableInterface} = undef;
-    $self->{thread} = undef;
-    $self->{helpSet} = undef;
-    $self->{uri} = 'java::net::URI'->new("http://geocities.com/allbinary/");
-    $self->{aboutJMenuItem} = undef;
-    $self->{automationModuleConfigurationJPanel} = undef;
-    $self->{gameRobotJTabbedPane} = undef;
-    $self->{helpJMenuItem} = undef;
-    $self->{inputAutomationModuleJList} = undef;
-    $self->{inputAutomationModuleJPanel} = undef;
-    $self->{jScrollPane1} = undef;
-    $self->{mainJMenuBar} = undef;
-    $self->{modulesJMenuItem} = undef;
-    $self->{noModuleSelectedJDialog} = undef;
-    $self->{noModuleSelectedJLabel} = undef;
-    $self->{optionsJMenu} = undef;
-    $self->{processingJMenu} = undef;
-    $self->{startJMenuItem} = undef;
-    $self->{stopJMenuItem} = undef;
-    $self->{stopOnFocusJCheckBoxMenuItem} = undef;
-    $self->{subscriptionJMenuItem} = undef;
-    $self->{toolsJMenu} = undef;
-    $self->{updatesJMenuItem} = undef;
+if {[info object isa class ::InputAutomationJFrame]} {
+    oo::define ::InputAutomationJFrame superclass ::JFrame
+} else {
+oo::class create ::InputAutomationJFrame {
+    superclass ::JFrame
+}
 }
 
+oo::define ::InputAutomationJFrame {
+    method initDefaults_InputAutomationJFrame {} {
+        my variable logUtil commonStrings inputAutomationModuleConfigurations inputAutomationModuleFactory inputAutomationModuleInterface runnableInterface thread helpSet uri aboutJMenuItem automationModuleConfigurationJPanel gameRobotJTabbedPane helpJMenuItem inputAutomationModuleJList inputAutomationModuleJPanel jScrollPane1 mainJMenuBar modulesJMenuItem noModuleSelectedJDialog noModuleSelectedJLabel optionsJMenu processingJMenu startJMenuItem stopJMenuItem stopOnFocusJCheckBoxMenuItem subscriptionJMenuItem toolsJMenu updatesJMenuItem
+        set logUtil {}
+        set commonStrings {}
+        set inputAutomationModuleConfigurations {}
+        set inputAutomationModuleFactory {}
+        set inputAutomationModuleInterface {}
+        set runnableInterface {}
+        set thread {}
+        set helpSet {}
+        set uri {}
+        set aboutJMenuItem {}
+        set automationModuleConfigurationJPanel {}
+        set gameRobotJTabbedPane {}
+        set helpJMenuItem {}
+        set inputAutomationModuleJList {}
+        set inputAutomationModuleJPanel {}
+        set jScrollPane1 {}
+        set mainJMenuBar {}
+        set modulesJMenuItem {}
+        set noModuleSelectedJDialog {}
+        set noModuleSelectedJLabel {}
+        set optionsJMenu {}
+        set processingJMenu {}
+        set startJMenuItem {}
+        set stopJMenuItem {}
+        set stopOnFocusJCheckBoxMenuItem {}
+        set subscriptionJMenuItem {}
+        set toolsJMenu {}
+        set updatesJMenuItem {}
+    }
+    method initFields_InputAutomationJFrame {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset inputAutomationModuleConfigurations [::InputAutomationModuleConfigurations new]
+        
+        
+        
+        
+        
+        my jset uri [::URI new "http://geocities.com/allbinary/"]
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_InputAutomationJFrame
+        next
+        my initFields_InputAutomationJFrame
+        my initComponents
+        set url [[jclassname [self]] getResource "/help/Help.hs"]
+        [my jget logUtil] putF [string cat "URL: " [jstr $url]] [self] [[my jget commonStrings] jget CONSTRUCTOR]
+        my jset helpSet [[::JavaHelpUtil::getInstance] getHelpSet $url]
+        set url [[jclassname [self]] getResource "/resources/allbinaryicon8bit.jpg"]
+        set imageIcon [::ImageIcon new $url]
+        my setIconImage [$imageIcon getImage]
+        my init
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->initComponents();
-        my $url = ref($self)->getResource("/help/Help.hs");
-        $self->{logUtil}->putF("URL: " . $url, $self, $self->{commonStrings}->{CONSTRUCTOR});
-        $self->{helpSet} = 'org::allbinary::logic::java::help::JavaHelpUtil'->getInstance()->getHelpSet($url);
-        $url = ref($self)->getResource("/resources/allbinaryicon8bit.jpg");
-        my $imageIcon = 'javax::swing::ImageIcon'->new($url);
-        $self->setIconImage($imageIcon->getImage());
-        $self->init();
-    return $self;
-}
+    method helpSetAdded {helpSetEvent} {
+        [my jget helpSet] add [$helpSetEvent getHelpSet]
+    }
+    
 
-
-sub helpSetAdded {
-    my ($self, $helpSetEvent) = @_;
-        $self->{helpSet}->add($helpSetEvent->getHelpSet());
-}
-
-
-sub helpSetRemoved {
-    my ($self, $helpSetEvent) = @_;
-        $self->{helpSet}->remove($helpSetEvent->getHelpSet());
-}
-
-
-# throws Exception
-sub init {
-    my ($self) = @_;
-        my $inputAutomationConfigurationFactory = 'org::allbinary::input::automation::configuration::InputAutomationConfigurationFactory'->getInstance();
-        $inputAutomationConfigurationFactory->init('org::allbinary::logic::system::security::licensing::InputAutomationClientInformationFactory'->getInstance());
-        my $inputAutomationModuleConfigurationList = $inputAutomationConfigurationFactory->{inputAutomationConfiguration}->getInputAutomationModuleConfigurationList();
-        if (!defined($inputAutomationModuleConfigurationList)) {
+    method helpSetRemoved {helpSetEvent} {
+        [my jget helpSet] remove [$helpSetEvent getHelpSet]
+    }
+    
+    method init {args} {
+        if {[llength $args] == 0} {
+        my variable inputAutomationModuleConfigurations inputAutomationModuleFactory gameRobotJTabbedPane
+        set inputAutomationConfigurationFactory [::InputAutomationConfigurationFactory::getInstance]
+        $inputAutomationConfigurationFactory init [::InputAutomationClientInformationFactory::getInstance]
+        set inputAutomationModuleConfigurationList [[$inputAutomationConfigurationFactory jget inputAutomationConfiguration] getInputAutomationModuleConfigurationList]
+        if {[expr {$inputAutomationModuleConfigurationList eq {}}]} {
         } else {
-            $self->{inputAutomationModuleConfigurations} = 'org::allbinary::input::automation::module::configuration::InputAutomationModuleConfigurations'->new($inputAutomationModuleConfigurationList);
+            my jset inputAutomationModuleConfigurations [::InputAutomationModuleConfigurations new $inputAutomationModuleConfigurationList]
         }
-        $self->{inputAutomationModuleFactory} = 'org::allbinary::input::automation::module::InputAutomationModuleFactoryFactory'->new($self->{inputAutomationModuleConfigurations}, $self);
-        ('org::allbinary::gui::swing::workers::JListSwingWorker'->new($self->{inputAutomationModuleJList}, $self->{inputAutomationModuleFactory}->getListModel()))->execute();
-        $self->{gameRobotJTabbedPane}->setEnabledAt(1, 0);
-        $self->{gameRobotJTabbedPane}->setSelectedIndex(0);
-}
+        my jset inputAutomationModuleFactory [::InputAutomationModuleFactoryFactory new $inputAutomationModuleConfigurations [self]]
+        [::JListSwingWorker new [my jget inputAutomationModuleJList] [$inputAutomationModuleFactory getListModel]] execute
+        $gameRobotJTabbedPane setEnabledAt 1 false
+        $gameRobotJTabbedPane setSelectedIndex 0
+            return
+        }
+        return [next {*}$args]
+    }
+    
 
+    method initComponents {} {
+        my variable aboutJMenuItem automationModuleConfigurationJPanel gameRobotJTabbedPane helpJMenuItem inputAutomationModuleJList inputAutomationModuleJPanel jScrollPane1 mainJMenuBar modulesJMenuItem noModuleSelectedJDialog noModuleSelectedJLabel optionsJMenu processingJMenu startJMenuItem stopJMenuItem stopOnFocusJCheckBoxMenuItem subscriptionJMenuItem toolsJMenu updatesJMenuItem
+        my jset noModuleSelectedJDialog [::JDialog new]
+        my jset noModuleSelectedJLabel [::JLabel new]
+        my jset gameRobotJTabbedPane [::JTabbedPane new]
+        my jset inputAutomationModuleJPanel [::JPanel new]
+        my jset jScrollPane1 [::JScrollPane new]
+        my jset inputAutomationModuleJList [::JList new]
+        my jset automationModuleConfigurationJPanel [::JPanel new]
+        my jset mainJMenuBar [::JMenuBar new]
+        my jset processingJMenu [::JMenu new]
+        my jset startJMenuItem [::JMenuItem new]
+        my jset stopJMenuItem [::JMenuItem new]
+        my jset optionsJMenu [::JMenu new]
+        my jset stopOnFocusJCheckBoxMenuItem [::JCheckBoxMenuItem new]
+        my jset toolsJMenu [::JMenu new]
+        my jset helpJMenuItem [::JMenuItem new]
+        my jset updatesJMenuItem [::JMenuItem new]
+        my jset subscriptionJMenuItem [::JMenuItem new]
+        my jset modulesJMenuItem [::JMenuItem new]
+        my jset aboutJMenuItem [::JMenuItem new]
+        $noModuleSelectedJDialog setMinimumSize [::Dimension new 200 100]
+        $noModuleSelectedJLabel setText "Please Select A Module"
+        set noModuleSelectedJDialogLayout [::GroupLayout new [$noModuleSelectedJDialog getContentPane]]
+        [$noModuleSelectedJDialog getContentPane] setLayout $noModuleSelectedJDialogLayout
+        $noModuleSelectedJDialogLayout setHorizontalGroup [[$noModuleSelectedJDialogLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGroup [[[[$noModuleSelectedJDialogLayout createSequentialGroup] addContainerGap] addComponent $noModuleSelectedJLabel] addContainerGap [::GroupLayout::staticGet_DEFAULT_SIZE] [::Short::staticGet_MAX_VALUE]]]
+        $noModuleSelectedJDialogLayout setVerticalGroup [[$noModuleSelectedJDialogLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addComponent $noModuleSelectedJLabel [[::GroupLayout::staticGet_Alignment] jget TRAILING] [::GroupLayout::staticGet_DEFAULT_SIZE] 48 [::Short::staticGet_MAX_VALUE]]
+        my setDefaultCloseOperation [::WindowConstants::staticGet_EXIT_ON_CLOSE]
+        my setMinimumSize [::Dimension new 325 215]
+        my setResizable false
+        my addWindowFocusListener [::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_1 new [self]]
+        my addFocusListener [::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_2 new [self]]
+        $gameRobotJTabbedPane setMinimumSize [::Dimension new 320 200]
+        $inputAutomationModuleJList setMinimumSize [::Dimension new 200 0]
+        $inputAutomationModuleJList addListSelectionListener [::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_3 new [self]]
+        $jScrollPane1 setViewportView $inputAutomationModuleJList
+        set inputAutomationModuleJPanelLayout [::GroupLayout new $inputAutomationModuleJPanel]
+        $inputAutomationModuleJPanel setLayout $inputAutomationModuleJPanelLayout
+        $inputAutomationModuleJPanelLayout setHorizontalGroup [[$inputAutomationModuleJPanelLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGroup [[[$inputAutomationModuleJPanelLayout createSequentialGroup] addComponent $jScrollPane1 [::GroupLayout::staticGet_PREFERRED_SIZE] 199 [::GroupLayout::staticGet_PREFERRED_SIZE]] addContainerGap 367 [::Short::staticGet_MAX_VALUE]]]
+        $inputAutomationModuleJPanelLayout setVerticalGroup [[$inputAutomationModuleJPanelLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGroup [[[$inputAutomationModuleJPanelLayout createSequentialGroup] addComponent $jScrollPane1 [::GroupLayout::staticGet_PREFERRED_SIZE] 330 [::GroupLayout::staticGet_PREFERRED_SIZE]] addContainerGap [::GroupLayout::staticGet_DEFAULT_SIZE] [::Short::staticGet_MAX_VALUE]]]
+        $gameRobotJTabbedPane addTab "Modules" $inputAutomationModuleJPanel
+        set automationModuleConfigurationJPanelLayout [::GroupLayout new $automationModuleConfigurationJPanel]
+        $automationModuleConfigurationJPanel setLayout $automationModuleConfigurationJPanelLayout
+        $automationModuleConfigurationJPanelLayout setHorizontalGroup [[$automationModuleConfigurationJPanelLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGap 0 566 [::Short::staticGet_MAX_VALUE]]
+        $automationModuleConfigurationJPanelLayout setVerticalGroup [[$automationModuleConfigurationJPanelLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGap 0 334 [::Short::staticGet_MAX_VALUE]]
+        $gameRobotJTabbedPane addTab "Configuration" $automationModuleConfigurationJPanel
+        $processingJMenu setText "Processing"
+        $processingJMenu setToolTipText "Set module processing state"
+        $startJMenuItem setText [[my jget commonStrings] jget START]
+        $startJMenuItem addActionListener [::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_4 new [self]]
+        $processingJMenu add $startJMenuItem
+        $stopJMenuItem setText "Stop"
+        $stopJMenuItem addActionListener [::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_5 new [self]]
+        $processingJMenu add $stopJMenuItem
+        $mainJMenuBar add $processingJMenu
+        $optionsJMenu setText "Options"
+        $optionsJMenu addActionListener [::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_6 new [self]]
+        $stopOnFocusJCheckBoxMenuItem setSelected true
+        $stopOnFocusJCheckBoxMenuItem setEnabled false
+        $stopOnFocusJCheckBoxMenuItem setLabel "Stop Module On Focus"
+        $stopOnFocusJCheckBoxMenuItem addActionListener [::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_7 new [self]]
+        $optionsJMenu add $stopOnFocusJCheckBoxMenuItem
+        $mainJMenuBar add $optionsJMenu
+        $toolsJMenu setText "Help"
+        $helpJMenuItem setText "Help"
+        $helpJMenuItem addActionListener [::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_8 new [self]]
+        $toolsJMenu add $helpJMenuItem
+        $updatesJMenuItem setText "Updates"
+        $updatesJMenuItem addActionListener [::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_9 new [self]]
+        $toolsJMenu add $updatesJMenuItem
+        $subscriptionJMenuItem setText "Subscription"
+        $subscriptionJMenuItem addActionListener [::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_10 new [self]]
+        $toolsJMenu add $subscriptionJMenuItem
+        $modulesJMenuItem setText "Module Manager"
+        $modulesJMenuItem addActionListener [::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_11 new [self]]
+        $toolsJMenu add $modulesJMenuItem
+        $aboutJMenuItem setText "About"
+        $aboutJMenuItem addActionListener [::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_12 new [self]]
+        $toolsJMenu add $aboutJMenuItem
+        $mainJMenuBar add $toolsJMenu
+        my setJMenuBar $mainJMenuBar
+        set layout [::GroupLayout new [my getContentPane]]
+        [my getContentPane] setLayout $layout
+        $layout setHorizontalGroup [[$layout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addComponent $gameRobotJTabbedPane [[::GroupLayout::staticGet_Alignment] jget TRAILING] [::GroupLayout::staticGet_DEFAULT_SIZE] 571 [::Short::staticGet_MAX_VALUE]]
+        $layout setVerticalGroup [[$layout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addComponent $gameRobotJTabbedPane [[::GroupLayout::staticGet_Alignment] jget TRAILING] [::GroupLayout::staticGet_DEFAULT_SIZE] 359 [::Short::staticGet_MAX_VALUE]]
+        my pack
+    }
+    
 
-sub initComponents {
-    my ($self) = @_;
-        $self->{noModuleSelectedJDialog} = 'javax::swing::JDialog'->new();
-        $self->{noModuleSelectedJLabel} = 'javax::swing::JLabel'->new();
-        $self->{gameRobotJTabbedPane} = 'javax::swing::JTabbedPane'->new();
-        $self->{inputAutomationModuleJPanel} = 'javax::swing::JPanel'->new();
-        $self->{jScrollPane1} = 'javax::swing::JScrollPane'->new();
-        $self->{inputAutomationModuleJList} = 'javax::swing::JList'->new();
-        $self->{automationModuleConfigurationJPanel} = 'javax::swing::JPanel'->new();
-        $self->{mainJMenuBar} = 'javax::swing::JMenuBar'->new();
-        $self->{processingJMenu} = 'javax::swing::JMenu'->new();
-        $self->{startJMenuItem} = 'javax::swing::JMenuItem'->new();
-        $self->{stopJMenuItem} = 'javax::swing::JMenuItem'->new();
-        $self->{optionsJMenu} = 'javax::swing::JMenu'->new();
-        $self->{stopOnFocusJCheckBoxMenuItem} = 'javax::swing::JCheckBoxMenuItem'->new();
-        $self->{toolsJMenu} = 'javax::swing::JMenu'->new();
-        $self->{helpJMenuItem} = 'javax::swing::JMenuItem'->new();
-        $self->{updatesJMenuItem} = 'javax::swing::JMenuItem'->new();
-        $self->{subscriptionJMenuItem} = 'javax::swing::JMenuItem'->new();
-        $self->{modulesJMenuItem} = 'javax::swing::JMenuItem'->new();
-        $self->{aboutJMenuItem} = 'javax::swing::JMenuItem'->new();
-        $self->{noModuleSelectedJDialog}->setMinimumSize('java::awt::Dimension'->new(200, 100));
-        $self->{noModuleSelectedJLabel}->setText("Please Select A Module");
-        my $noModuleSelectedJDialogLayout = 'javax::swing::GroupLayout'->new($self->{noModuleSelectedJDialog}->getContentPane());
-        $self->{noModuleSelectedJDialog}->getContentPane()->setLayout($noModuleSelectedJDialogLayout);
-        $noModuleSelectedJDialogLayout->setHorizontalGroup($noModuleSelectedJDialogLayout->createParallelGroup($org::allbinary::input::automation::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGroup($noModuleSelectedJDialogLayout->createSequentialGroup()->addContainerGap()->addComponent($self->{noModuleSelectedJLabel})->addContainerGap($org::allbinary::input::automation::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, 32767)));
-        $noModuleSelectedJDialogLayout->setVerticalGroup($noModuleSelectedJDialogLayout->createParallelGroup($org::allbinary::input::automation::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addComponent($self->{noModuleSelectedJLabel}, $org::allbinary::input::automation::javax::swing->{GroupLayout}->{Alignment}->{TRAILING}, $org::allbinary::input::automation::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, 48, 32767));
-        $self->setDefaultCloseOperation($org::allbinary::input::automation::javax::swing->{WindowConstants}->{EXIT_ON_CLOSE});
-        $self->setMinimumSize('java::awt::Dimension'->new(325, 215));
-        $self->setResizable(0);
-        $self->addWindowFocusListener(do {
-            package java::awt::event::WindowFocusListener::AnonymousN69680 { our @ISA = ('java::awt::event::WindowFocusListener', 'java::lang::Object');
-            
-
-            sub windowGainedFocus {
-                my ($self, $evt) = @_;
-                $self->formWindowGainedFocus($evt);
-            }
-            
-
-            sub windowLostFocus {
-                my ($self, $evt) = @_;
-                $self->formWindowLostFocus($evt);
-            }
-            }
-            'java::awt::event::WindowFocusListener::AnonymousN69680'->can('new') ? 'java::awt::event::WindowFocusListener::AnonymousN69680'->new() : bless({}, 'java::awt::event::WindowFocusListener::AnonymousN69680')
-        });
-        $self->addFocusListener(do {
-            package java::awt::event::FocusAdapter::AnonymousN69918 { our @ISA = ('java::awt::event::FocusAdapter', 'java::lang::Object');
-            
-
-            sub focusGained {
-                my ($self, $evt) = @_;
-                $self->formFocusGained($evt);
-            }
-            
-
-            sub focusLost {
-                my ($self, $evt) = @_;
-                $self->formFocusLost($evt);
-            }
-            }
-            'java::awt::event::FocusAdapter::AnonymousN69918'->can('new') ? 'java::awt::event::FocusAdapter::AnonymousN69918'->new() : bless({}, 'java::awt::event::FocusAdapter::AnonymousN69918')
-        });
-        $self->{gameRobotJTabbedPane}->setMinimumSize('java::awt::Dimension'->new(320, 200));
-        $self->{inputAutomationModuleJList}->setMinimumSize('java::awt::Dimension'->new(200, 0));
-        $self->{inputAutomationModuleJList}->addListSelectionListener(do {
-            package javax::swing::event::ListSelectionListener::AnonymousN70297 { our @ISA = ('javax::swing::event::ListSelectionListener', 'java::lang::Object');
-            
-
-            sub valueChanged {
-                my ($self, $evt) = @_;
-                $self->inputAutomationModuleJListValueChanged($evt);
-            }
-            }
-            'javax::swing::event::ListSelectionListener::AnonymousN70297'->can('new') ? 'javax::swing::event::ListSelectionListener::AnonymousN70297'->new() : bless({}, 'javax::swing::event::ListSelectionListener::AnonymousN70297')
-        });
-        $self->{jScrollPane1}->setViewportView($self->{inputAutomationModuleJList});
-        my $inputAutomationModuleJPanelLayout = 'javax::swing::GroupLayout'->new($self->{inputAutomationModuleJPanel});
-        $self->{inputAutomationModuleJPanel}->setLayout($inputAutomationModuleJPanelLayout);
-        $inputAutomationModuleJPanelLayout->setHorizontalGroup($inputAutomationModuleJPanelLayout->createParallelGroup($org::allbinary::input::automation::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGroup($inputAutomationModuleJPanelLayout->createSequentialGroup()->addComponent($self->{jScrollPane1}, $org::allbinary::input::automation::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, 199, $org::allbinary::input::automation::javax::swing->{GroupLayout}->{PREFERRED_SIZE})->addContainerGap(367, 32767)));
-        $inputAutomationModuleJPanelLayout->setVerticalGroup($inputAutomationModuleJPanelLayout->createParallelGroup($org::allbinary::input::automation::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGroup($inputAutomationModuleJPanelLayout->createSequentialGroup()->addComponent($self->{jScrollPane1}, $org::allbinary::input::automation::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, 330, $org::allbinary::input::automation::javax::swing->{GroupLayout}->{PREFERRED_SIZE})->addContainerGap($org::allbinary::input::automation::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, 32767)));
-        $self->{gameRobotJTabbedPane}->addTab("Modules", $self->{inputAutomationModuleJPanel});
-        my $automationModuleConfigurationJPanelLayout = 'javax::swing::GroupLayout'->new($self->{automationModuleConfigurationJPanel});
-        $self->{automationModuleConfigurationJPanel}->setLayout($automationModuleConfigurationJPanelLayout);
-        $automationModuleConfigurationJPanelLayout->setHorizontalGroup($automationModuleConfigurationJPanelLayout->createParallelGroup($org::allbinary::input::automation::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGap(0, 566, 32767));
-        $automationModuleConfigurationJPanelLayout->setVerticalGroup($automationModuleConfigurationJPanelLayout->createParallelGroup($org::allbinary::input::automation::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGap(0, 334, 32767));
-        $self->{gameRobotJTabbedPane}->addTab("Configuration", $self->{automationModuleConfigurationJPanel});
-        $self->{processingJMenu}->setText("Processing");
-        $self->{processingJMenu}->setToolTipText("Set module processing state");
-        $self->{startJMenuItem}->setText($self->{commonStrings}->{START});
-        $self->{startJMenuItem}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN71626 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
-            
-
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->startJMenuItemActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN71626'->can('new') ? 'java::awt::event::ActionListener::AnonymousN71626'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN71626')
-        });
-        $self->{processingJMenu}->add($self->{startJMenuItem});
-        $self->{stopJMenuItem}->setText("Stop");
-        $self->{stopJMenuItem}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN71850 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
-            
-
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->stopJMenuItemActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN71850'->can('new') ? 'java::awt::event::ActionListener::AnonymousN71850'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN71850')
-        });
-        $self->{processingJMenu}->add($self->{stopJMenuItem});
-        $self->{mainJMenuBar}->add($self->{processingJMenu});
-        $self->{optionsJMenu}->setText("Options");
-        $self->{optionsJMenu}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN72111 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
-            
-
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->optionsJMenuActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN72111'->can('new') ? 'java::awt::event::ActionListener::AnonymousN72111'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN72111')
-        });
-        $self->{stopOnFocusJCheckBoxMenuItem}->setSelected(1);
-        $self->{stopOnFocusJCheckBoxMenuItem}->setEnabled(0);
-        $self->{stopOnFocusJCheckBoxMenuItem}->setLabel("Stop Module On Focus");
-        $self->{stopOnFocusJCheckBoxMenuItem}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN72358 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
-            
-
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->stopOnFocusJCheckBoxMenuItemActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN72358'->can('new') ? 'java::awt::event::ActionListener::AnonymousN72358'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN72358')
-        });
-        $self->{optionsJMenu}->add($self->{stopOnFocusJCheckBoxMenuItem});
-        $self->{mainJMenuBar}->add($self->{optionsJMenu});
-        $self->{toolsJMenu}->setText("Help");
-        $self->{helpJMenuItem}->setText("Help");
-        $self->{helpJMenuItem}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN72649 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
-            
-
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->helpJMenuItemActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN72649'->can('new') ? 'java::awt::event::ActionListener::AnonymousN72649'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN72649')
-        });
-        $self->{toolsJMenu}->add($self->{helpJMenuItem});
-        $self->{updatesJMenuItem}->setText("Updates");
-        $self->{updatesJMenuItem}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN72873 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
-            
-
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->updatesJMenuItemActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN72873'->can('new') ? 'java::awt::event::ActionListener::AnonymousN72873'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN72873')
-        });
-        $self->{toolsJMenu}->add($self->{updatesJMenuItem});
-        $self->{subscriptionJMenuItem}->setText("Subscription");
-        $self->{subscriptionJMenuItem}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN73097 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
-            
-
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->subscriptionJMenuItemActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN73097'->can('new') ? 'java::awt::event::ActionListener::AnonymousN73097'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN73097')
-        });
-        $self->{toolsJMenu}->add($self->{subscriptionJMenuItem});
-        $self->{modulesJMenuItem}->setText("Module Manager");
-        $self->{modulesJMenuItem}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN73321 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
-            
-
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->modulesJMenuItemActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN73321'->can('new') ? 'java::awt::event::ActionListener::AnonymousN73321'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN73321')
-        });
-        $self->{toolsJMenu}->add($self->{modulesJMenuItem});
-        $self->{aboutJMenuItem}->setText("About");
-        $self->{aboutJMenuItem}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN73545 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
-            
-
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->aboutJMenuItemActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN73545'->can('new') ? 'java::awt::event::ActionListener::AnonymousN73545'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN73545')
-        });
-        $self->{toolsJMenu}->add($self->{aboutJMenuItem});
-        $self->{mainJMenuBar}->add($self->{toolsJMenu});
-        $self->setJMenuBar($self->{mainJMenuBar});
-        my $layout = 'javax::swing::GroupLayout'->new($self->getContentPane());
-        $self->getContentPane()->setLayout($layout);
-        $layout->setHorizontalGroup($layout->createParallelGroup($org::allbinary::input::automation::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addComponent($self->{gameRobotJTabbedPane}, $org::allbinary::input::automation::javax::swing->{GroupLayout}->{Alignment}->{TRAILING}, $org::allbinary::input::automation::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, 571, 32767));
-        $layout->setVerticalGroup($layout->createParallelGroup($org::allbinary::input::automation::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addComponent($self->{gameRobotJTabbedPane}, $org::allbinary::input::automation::javax::swing->{GroupLayout}->{Alignment}->{TRAILING}, $org::allbinary::input::automation::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, 359, 32767));
-        $self->pack();
-}
-
-
-sub subscriptionJMenuItemActionPerformed {
-    my ($self, $evt) = @_;
+    method subscriptionJMenuItemActionPerformed {evt} {
         try {
-            'java::awt::Desktop'->getDesktop()->browse($self->{uri});
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "subscriptionJMenuItemActionPerformed", $e);
+            [::Desktop::getDesktop] browse [my jget uri]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "subscriptionJMenuItemActionPerformed" $e
         }
-}
+    }
+    
 
-
-sub updatesJMenuItemActionPerformed {
-    my ($self, $evt) = @_;
+    method updatesJMenuItemActionPerformed {evt} {
         try {
-            'java::awt::Desktop'->getDesktop()->browse($self->{uri});
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "updatesJMenuItemActionPerformed", $e);
+            [::Desktop::getDesktop] browse [my jget uri]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "updatesJMenuItemActionPerformed" $e
         }
-}
+    }
+    
 
+    method aboutJMenuItemActionPerformed {evt} {
+        set textJDialog [::BasicTextJDialog new "Copyright (c) 2002-2007 AllBinary"]
+        $textJDialog setVisible true
+        $textJDialog setLocationRelativeTo [self]
+    }
+    
 
-sub aboutJMenuItemActionPerformed {
-    my ($self, $evt) = @_;
-        my $textJDialog = 'org::allbinary::gui::dialog::BasicTextJDialog'->new("Copyright (c) 2002-2007 AllBinary");
-        $textJDialog->setVisible(1);
-        $textJDialog->setLocationRelativeTo($self);
-}
-
-
-sub modulesJMenuItemActionPerformed {
-    my ($self, $evt) = @_;
+    method modulesJMenuItemActionPerformed {evt} {
         try {
-            'org::allbinary::input::automation::osgi::DesktopBundle'->new()->start();
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "modulesJMenuItemActionPerformed", $e);
+            [::DesktopBundle new] start
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "modulesJMenuItemActionPerformed" $e
         }
-}
+    }
+    
 
+    method helpJMenuItemActionPerformed {evt} {
+        [::JavaHelpUtil::getInstance] show [my jget helpSet]
+    }
+    
 
-sub helpJMenuItemActionPerformed {
-    my ($self, $evt) = @_;
-        'org::allbinary::logic::java::help::JavaHelpUtil'->getInstance()->show($self->{helpSet});
-}
+    method stopOnFocusJCheckBoxMenuItemActionPerformed {evt} {
+    }
+    
 
+    method optionsJMenuActionPerformed {evt} {
+    }
+    
 
-sub stopOnFocusJCheckBoxMenuItemActionPerformed {
-    my ($self, $evt) = @_;
-}
+    method formWindowLostFocus {evt} {
+        [my jget logUtil] putF "Nothing" [self] "focusLost"
+    }
+    
 
-
-sub optionsJMenuActionPerformed {
-    my ($self, $evt) = @_;
-}
-
-
-sub formWindowLostFocus {
-    my ($self, $evt) = @_;
-        $self->{logUtil}->putF("Nothing", $self, "focusLost");
-}
-
-
-sub formWindowGainedFocus {
-    my ($self, $evt) = @_;
-        if ($self->{stopOnFocusJCheckBoxMenuItem}->isSelected()) {
-            $self->{logUtil}->putF("Stopping", $self, "focusGained");
-            if (defined($self->{runnableInterface})) {
-                $self->{runnableInterface}->setRunning(0);
+    method formWindowGainedFocus {evt} {
+        my variable runnableInterface
+        if {[[my jget stopOnFocusJCheckBoxMenuItem] isSelected]} {
+            [my jget logUtil] putF "Stopping" [self] "focusGained"
+            if {[expr {$runnableInterface ne {}}]} {
+                $runnableInterface setRunning false
             }
         }
-}
+    }
+    
 
+    method formFocusLost {evt} {
+    }
+    
 
-sub formFocusLost {
-    my ($self, $evt) = @_;
-}
+    method formFocusGained {evt} {
+    }
+    
 
-
-sub formFocusGained {
-    my ($self, $evt) = @_;
-}
-
-
-sub inputAutomationModuleJListValueChanged {
-    my ($self, $evt) = @_;
+    method inputAutomationModuleJListValueChanged {evt} {
+        my variable logUtil inputAutomationModuleInterface gameRobotJTabbedPane
         try {
-            my $gameAutomationRobotModuleNameString = $self->{inputAutomationModuleJList}->getSelectedValue();
-            if (defined($gameAutomationRobotModuleNameString)) {
-                $self->{inputAutomationModuleInterface} = $self->{inputAutomationModuleFactory}->getInstance($gameAutomationRobotModuleNameString);
-                $self->getAutomationModuleConfigurationJPanel()->removeAll();
-                my $layout = $self->getAutomationModuleConfigurationJPanel()->getLayout();
-                $layout->setHorizontalGroup($layout->createParallelGroup($org::allbinary::input::automation::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGap(0, 395, 32767)->addComponent($self->{inputAutomationModuleInterface}->getConfigurationJPanel(), $org::allbinary::input::automation::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, $org::allbinary::input::automation::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::input::automation::javax::swing->{GroupLayout}->{PREFERRED_SIZE}));
-                $layout->setVerticalGroup($layout->createParallelGroup($org::allbinary::input::automation::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGap(0, 256, 32767)->addComponent($self->{inputAutomationModuleInterface}->getConfigurationJPanel(), $org::allbinary::input::automation::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, $org::allbinary::input::automation::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::input::automation::javax::swing->{GroupLayout}->{PREFERRED_SIZE}));
-                $self->{gameRobotJTabbedPane}->setEnabledAt(1, 1);
-                $self->{logUtil}->putF("Setting Module: " . $gameAutomationRobotModuleNameString . " and Configuration JPanel", $self, "gameAutomationRobotModuleJListValueChanged");
+            set gameAutomationRobotModuleNameString [[my jget inputAutomationModuleJList] getSelectedValue]
+            if {[expr {$gameAutomationRobotModuleNameString ne {}}]} {
+                my jset inputAutomationModuleInterface [[my jget inputAutomationModuleFactory] getInstance $gameAutomationRobotModuleNameString]
+                [my getAutomationModuleConfigurationJPanel] removeAll
+                set layout [[my getAutomationModuleConfigurationJPanel] getLayout]
+                $layout setHorizontalGroup [[[$layout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGap 0 395 [::Short::staticGet_MAX_VALUE]] addComponent [$inputAutomationModuleInterface getConfigurationJPanel] [::GroupLayout::staticGet_PREFERRED_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_PREFERRED_SIZE]]
+                $layout setVerticalGroup [[[$layout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGap 0 256 [::Short::staticGet_MAX_VALUE]] addComponent [$inputAutomationModuleInterface getConfigurationJPanel] [::GroupLayout::staticGet_PREFERRED_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_PREFERRED_SIZE]]
+                $gameRobotJTabbedPane setEnabledAt 1 true
+                $logUtil putF [string cat [string cat "Setting Module: " $gameAutomationRobotModuleNameString] " and Configuration JPanel"] [self] "gameAutomationRobotModuleJListValueChanged"
             } else {
-                $self->{logUtil}->putF("Module name was null", $self, "gameAutomationRobotModuleJListValueChanged");
-                $self->{gameRobotJTabbedPane}->setEnabledAt(1, 0);
+                $logUtil putF "Module name was null" [self] "gameAutomationRobotModuleJListValueChanged"
+                $gameRobotJTabbedPane setEnabledAt 1 false
             }
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "gameAutomationRobotModuleJListValueChanged", $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "gameAutomationRobotModuleJListValueChanged" $e
         }
-}
+    }
+    
 
-
-sub stopJMenuItemActionPerformed {
-    my ($self, $evt) = @_;
-        if (defined($self->{runnableInterface})) {
-            $self->{runnableInterface}->setRunning(0);
+    method stopJMenuItemActionPerformed {evt} {
+        my variable runnableInterface noModuleSelectedJDialog
+        if {[expr {$runnableInterface ne {}}]} {
+            $runnableInterface setRunning false
         } else {
-            $self->{noModuleSelectedJDialog}->setVisible(1);
-            $self->{noModuleSelectedJDialog}->setLocationRelativeTo($self);
+            $noModuleSelectedJDialog setVisible true
+            $noModuleSelectedJDialog setLocationRelativeTo [self]
         }
-}
+    }
+    
 
-
-sub startJMenuItemActionPerformed {
-    my ($self, $evt) = @_;
+    method startJMenuItemActionPerformed {evt} {
+        my variable logUtil inputAutomationModuleInterface runnableInterface thread noModuleSelectedJDialog
         try {
-            $self->{logUtil}->putF("Starting", $self, "startJMenuItemActionPerformed");
-            if (defined($self->{inputAutomationModuleInterface})) {
-                $self->{runnableInterface} = $self->{inputAutomationModuleInterface}->getInstance();
-                if (defined($self->{runnableInterface})) {
-                    $self->{thread} = 'java::lang::Thread'->new($self->{runnableInterface});
-                    $self->{thread}->setPriority($java::lang::Thread::MIN_PRIORITY + 1);
-                    $self->{thread}->start();
+            $logUtil putF "Starting" [self] "startJMenuItemActionPerformed"
+            if {[expr {$inputAutomationModuleInterface ne {}}]} {
+                my jset runnableInterface [$inputAutomationModuleInterface getInstance]
+                if {[expr {$runnableInterface ne {}}]} {
+                    my jset thread [::Thread new $runnableInterface]
+                    $thread setPriority [jint [expr {[::Thread::staticGet_MIN_PRIORITY] + 1}]]
+                    $thread start
                 } else {
-                    $self->{logUtil}->putF("Runnnable was null", $self, "startJMenuItemActionPerformed");
-                    $self->{noModuleSelectedJDialog}->setVisible(1);
-                    $self->{noModuleSelectedJDialog}->setLocationRelativeTo($self);
+                    $logUtil putF "Runnnable was null" [self] "startJMenuItemActionPerformed"
+                    $noModuleSelectedJDialog setVisible true
+                    $noModuleSelectedJDialog setLocationRelativeTo [self]
                 }
             } else {
-                $self->{logUtil}->putF("InputAutomationModuleInterface was null", $self, "startJMenuItemActionPerformed");
-                $self->{noModuleSelectedJDialog}->setVisible(1);
-                $self->{noModuleSelectedJDialog}->setLocationRelativeTo($self);
+                $logUtil putF "InputAutomationModuleInterface was null" [self] "startJMenuItemActionPerformed"
+                $noModuleSelectedJDialog setVisible true
+                $noModuleSelectedJDialog setLocationRelativeTo [self]
             }
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "startJMenuItemActionPerformed", $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "startJMenuItemActionPerformed" $e
         }
+    }
+    
+    
+    
+    
+    
+
+    method getAutomationModuleConfigurationJPanel {} {
+        return [my jget automationModuleConfigurationJPanel]
+    }
+    
+
+    method setAutomationModuleConfigurationJPanel {automationModuleConfigurationJPanel} {
+        my jset automationModuleConfigurationJPanel $automationModuleConfigurationJPanel
+    }
+    
+    method onAdd {args} {
+        if {[llength $args] == 1 && [joverload $args {InputAutomationRobotChangeEvent}]} {
+            lassign $args inputAutomationRobotChangeEvent
+        my variable logUtil commonStrings
+        try {
+            $logUtil putF [$commonStrings jget START] [self] "onAdd"
+            [::InputRobotFactory::getInstance] add [[$inputAutomationRobotChangeEvent getInputAutomationRobotInterfaceWrapper] getInputRobotInterface]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put [$commonStrings jget EXCEPTION] [self] "onAdd" $e
+        }
+            return
+        }
+        if {[llength $args] == 1 && [joverload $args {InputAutomationConfigurationModuleChangeEvent}]} {
+            lassign $args inputAutomationConfigurationChangeEvent
+        my variable logUtil commonStrings
+        try {
+            $logUtil putF [$commonStrings jget START] [self] "onAdd"
+            [my jget inputAutomationModuleConfigurations] add [$inputAutomationConfigurationChangeEvent getInputAutomationModuleConfiguration]
+            my init
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put [$commonStrings jget EXCEPTION] [self] "onAdd" $e
+        }
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    method onRemove {args} {
+        if {[llength $args] == 1 && [joverload $args {InputAutomationRobotChangeEvent}]} {
+            lassign $args inputAutomationRobotChangeEvent
+        my variable logUtil commonStrings
+        try {
+            $logUtil putF [$commonStrings jget START] [self] "onRemove"
+            [::InputRobotFactory::getInstance] add [[$inputAutomationRobotChangeEvent getInputAutomationRobotInterfaceWrapper] getInputRobotInterface]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put [$commonStrings jget EXCEPTION] [self] "onRemove" $e
+        }
+            return
+        }
+        if {[llength $args] == 1 && [joverload $args {InputAutomationConfigurationModuleChangeEvent}]} {
+            lassign $args inputAutomationConfigurationChangeEvent
+        try {
+            [my jget logUtil] putF [[my jget commonStrings] jget START] [self] "onRemove"
+            set inputAutomationConfiguration [[::InputAutomationConfigurationFactory::getInstance] jget inputAutomationConfiguration]
+            set inputAutomationModuleConfigurationList [$inputAutomationConfiguration getInputAutomationModuleConfigurationList]
+            if {[expr {$inputAutomationModuleConfigurationList eq {}}]} {
+                set logUtil [::LogUtil::getInstance]
+                set commonStrings [::CommonStrings::getInstance]
+                $logUtil putF [string cat "inputAutomationModuleConfigurationList: " [jstr $inputAutomationModuleConfigurationList]] [self] [$commonStrings jget INIT]
+                ::error [jexception Exception {}]
+            }
+            set inputAutomationModuleConfigurations [::InputAutomationModuleConfigurations new [$inputAutomationConfiguration getInputAutomationModuleConfigurationList]]
+            $inputAutomationModuleConfigurations remove [$inputAutomationConfigurationChangeEvent getInputAutomationModuleConfiguration]
+            my init
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "onRemove" $e
+        }
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
+}
+jregisterclass {org.allbinary.input.automation.InputAutomationJFrame} ::InputAutomationJFrame {::InputAutomationConfigurationModuleChangeListener ::InputAutomationRobotChangeListener ::HelpSetListener}
+
+namespace eval ::InputAutomationJFrame {
+    variable INPUTAUTOMATION_JFRAMEValue {}
+    variable INPUTAUTOMATION_JFRAMESet 0
+    proc staticGet_INPUTAUTOMATION_JFRAME {} {
+        variable INPUTAUTOMATION_JFRAMEValue
+        variable INPUTAUTOMATION_JFRAMESet
+        if {!$INPUTAUTOMATION_JFRAMESet} {
+            set INPUTAUTOMATION_JFRAMESet 1
+            set INPUTAUTOMATION_JFRAMEValue {}
+        }
+        return $INPUTAUTOMATION_JFRAMEValue
+    }
+    proc staticSet_INPUTAUTOMATION_JFRAME {value} {
+        variable INPUTAUTOMATION_JFRAMEValue
+        variable INPUTAUTOMATION_JFRAMESet
+        set INPUTAUTOMATION_JFRAMESet 1
+        set INPUTAUTOMATION_JFRAMEValue $value
+    }
+    proc getInstance {} {
+        return [::InputAutomationJFrame::staticGet_INPUTAUTOMATION_JFRAME]
+    }
+    proc destroy {} {
+        [::InputAutomationJFrame::staticGet_INPUTAUTOMATION_JFRAME] setVisible false
+    }
+    proc create {inputAutomationBundleActivatorListenerInterface} {
+        ::LogConfigTypeFactory::getInstance
+        set appUrlGlobals [::AppUrlGlobals new]
+        $appUrlGlobals setWebappPath "G:/mnt/bc/mydev/work_automation/automation/run/"
+        ::URLGLOBALS::init $appUrlGlobals
+        ::WebappClassLoaderInfo::setLoader [::ClassLoader::getSystemClassLoader]
+        ::EventQueue::invokeLater [::InputAutomationJFrame_InputAutomationJFrame_Anon_create_1 new $inputAutomationBundleActivatorListenerInterface]
+    }
+    proc main {args} {
+        ::InputAutomationJFrame::create {}
+    }
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::input::automation::InputAutomationJFrame::INPUTAUTOMATION_JFRAME;
+if {[info object isa class ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_1]} {
+    oo::define ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_1 superclass ::JObject
+} else {
+oo::class create ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_1 {
+    superclass ::JObject
+}
 }
 
-
-sub destroy {
-    my ($class) = @_;
-        $org::allbinary::input::automation::InputAutomationJFrame::INPUTAUTOMATION_JFRAME->setVisible(0);
-}
-
-
-sub create {
-    my ($class, $inputAutomationBundleActivatorListenerInterface) = @_;
-        'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance();
-        my $appUrlGlobals = 'org::allbinary::globals::AppUrlGlobals'->new();
-        $appUrlGlobals->setWebappPath("G:/mnt/bc/mydev/work_automation/automation/run/");
-        'org::allbinary::globals::URLGLOBALS'->init($appUrlGlobals);
-        'org::allbinary::logic::system::loader::WebappClassLoaderInfo'->setLoader(ref($appUrlGlobals)->getClassLoader());
-        $org::allbinary::input::automation::java::awt->{EventQueue}->invokeLater(do {
-            package org::allbinary::thread::ARunnable::AnonymousN78340 { our @ISA = ('org::allbinary::thread::ARunnable', 'java::lang::Object');
+oo::define ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_1 {
+    method initDefaults_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_1 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_1 {} {
             
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_1
+        next
+            my jset jouter $jouter
+        }
+        
 
-            sub run {
-                my ($self) = @_;
-                my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-                my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-                try {
-                    $logUtil->putF("Running", $self, $commonStrings->{RUN});
-                    $INPUTAUTOMATION_JFRAME = 'org::allbinary::input::automation::InputAutomationJFrame'->new();
-                    'org::allbinary::input::automation::robot::InputRobotFactory'->getInstance()->addListener('org::allbinary::input::automation::InputAutomationJFrame'->getInstance());
-                    if (defined($inputAutomationBundleActivatorListenerInterface)) {
-                        $inputAutomationBundleActivatorListenerInterface->registerAsService();
-                        $inputAutomationBundleActivatorListenerInterface->useServices();
-                    }
-                    $INPUTAUTOMATION_JFRAME->setVisible(1);
-                } catch ($e) {
-                    $logUtil->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{RUN}, $e);
+        method windowGainedFocus {evt} {
+            [my jget jouter] formWindowGainedFocus $evt
+        }
+        
+
+        method windowLostFocus {evt} {
+            [my jget jouter] formWindowLostFocus $evt
+        }
+}
+jregisterclass {org.allbinary.input.automation.InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_1} ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_1 {::WindowFocusListener}
+
+namespace eval ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_1 {
+}
+
+if {[info object isa class ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_2]} {
+    oo::define ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_2 superclass ::FocusAdapter
+} else {
+oo::class create ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_2 {
+    superclass ::FocusAdapter
+}
+}
+
+oo::define ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_2 {
+    method initDefaults_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_2 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_2 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_2
+            next
+            my jset jouter $jouter
+        }
+        
+
+        method focusGained {evt} {
+            [my jget jouter] formFocusGained $evt
+        }
+        
+
+        method focusLost {evt} {
+            [my jget jouter] formFocusLost $evt
+        }
+}
+jregisterclass {org.allbinary.input.automation.InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_2} ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_2
+
+namespace eval ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_2 {
+}
+
+if {[info object isa class ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_3]} {
+    oo::define ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_3 superclass ::JObject
+} else {
+oo::class create ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_3 {
+    superclass ::JObject
+}
+}
+
+oo::define ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_3 {
+    method initDefaults_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_3 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_3 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_3
+        next
+            my jset jouter $jouter
+        }
+        
+
+        method valueChanged {evt} {
+            [my jget jouter] inputAutomationModuleJListValueChanged $evt
+        }
+}
+jregisterclass {org.allbinary.input.automation.InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_3} ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_3 {::ListSelectionListener}
+
+namespace eval ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_3 {
+}
+
+if {[info object isa class ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_4]} {
+    oo::define ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_4 superclass ::JObject
+} else {
+oo::class create ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_4 {
+    superclass ::JObject
+}
+}
+
+oo::define ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_4 {
+    method initDefaults_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_4 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_4 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_4
+        next
+            my jset jouter $jouter
+        }
+        
+
+        method actionPerformed {evt} {
+            [my jget jouter] startJMenuItemActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.input.automation.InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_4} ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_4 {::ActionListener}
+
+namespace eval ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_4 {
+}
+
+if {[info object isa class ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_5]} {
+    oo::define ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_5 superclass ::JObject
+} else {
+oo::class create ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_5 {
+    superclass ::JObject
+}
+}
+
+oo::define ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_5 {
+    method initDefaults_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_5 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_5 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_5
+        next
+            my jset jouter $jouter
+        }
+        
+
+        method actionPerformed {evt} {
+            [my jget jouter] stopJMenuItemActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.input.automation.InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_5} ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_5 {::ActionListener}
+
+namespace eval ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_5 {
+}
+
+if {[info object isa class ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_6]} {
+    oo::define ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_6 superclass ::JObject
+} else {
+oo::class create ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_6 {
+    superclass ::JObject
+}
+}
+
+oo::define ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_6 {
+    method initDefaults_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_6 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_6 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_6
+        next
+            my jset jouter $jouter
+        }
+        
+
+        method actionPerformed {evt} {
+            [my jget jouter] optionsJMenuActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.input.automation.InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_6} ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_6 {::ActionListener}
+
+namespace eval ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_6 {
+}
+
+if {[info object isa class ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_7]} {
+    oo::define ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_7 superclass ::JObject
+} else {
+oo::class create ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_7 {
+    superclass ::JObject
+}
+}
+
+oo::define ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_7 {
+    method initDefaults_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_7 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_7 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_7
+        next
+            my jset jouter $jouter
+        }
+        
+
+        method actionPerformed {evt} {
+            [my jget jouter] stopOnFocusJCheckBoxMenuItemActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.input.automation.InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_7} ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_7 {::ActionListener}
+
+namespace eval ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_7 {
+}
+
+if {[info object isa class ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_8]} {
+    oo::define ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_8 superclass ::JObject
+} else {
+oo::class create ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_8 {
+    superclass ::JObject
+}
+}
+
+oo::define ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_8 {
+    method initDefaults_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_8 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_8 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_8
+        next
+            my jset jouter $jouter
+        }
+        
+
+        method actionPerformed {evt} {
+            [my jget jouter] helpJMenuItemActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.input.automation.InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_8} ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_8 {::ActionListener}
+
+namespace eval ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_8 {
+}
+
+if {[info object isa class ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_9]} {
+    oo::define ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_9 superclass ::JObject
+} else {
+oo::class create ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_9 {
+    superclass ::JObject
+}
+}
+
+oo::define ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_9 {
+    method initDefaults_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_9 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_9 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_9
+        next
+            my jset jouter $jouter
+        }
+        
+
+        method actionPerformed {evt} {
+            [my jget jouter] updatesJMenuItemActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.input.automation.InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_9} ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_9 {::ActionListener}
+
+namespace eval ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_9 {
+}
+
+if {[info object isa class ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_10]} {
+    oo::define ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_10 superclass ::JObject
+} else {
+oo::class create ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_10 {
+    superclass ::JObject
+}
+}
+
+oo::define ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_10 {
+    method initDefaults_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_10 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_10 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_10
+        next
+            my jset jouter $jouter
+        }
+        
+
+        method actionPerformed {evt} {
+            [my jget jouter] subscriptionJMenuItemActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.input.automation.InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_10} ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_10 {::ActionListener}
+
+namespace eval ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_10 {
+}
+
+if {[info object isa class ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_11]} {
+    oo::define ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_11 superclass ::JObject
+} else {
+oo::class create ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_11 {
+    superclass ::JObject
+}
+}
+
+oo::define ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_11 {
+    method initDefaults_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_11 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_11 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_11
+        next
+            my jset jouter $jouter
+        }
+        
+
+        method actionPerformed {evt} {
+            [my jget jouter] modulesJMenuItemActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.input.automation.InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_11} ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_11 {::ActionListener}
+
+namespace eval ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_11 {
+}
+
+if {[info object isa class ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_12]} {
+    oo::define ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_12 superclass ::JObject
+} else {
+oo::class create ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_12 {
+    superclass ::JObject
+}
+}
+
+oo::define ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_12 {
+    method initDefaults_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_12 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_12 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_12
+        next
+            my jset jouter $jouter
+        }
+        
+
+        method actionPerformed {evt} {
+            [my jget jouter] aboutJMenuItemActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.input.automation.InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_12} ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_12 {::ActionListener}
+
+namespace eval ::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_12 {
+}
+
+if {[info object isa class ::InputAutomationJFrame_InputAutomationJFrame_Anon_create_1]} {
+    oo::define ::InputAutomationJFrame_InputAutomationJFrame_Anon_create_1 superclass ::ARunnable
+} else {
+oo::class create ::InputAutomationJFrame_InputAutomationJFrame_Anon_create_1 {
+    superclass ::ARunnable
+}
+}
+
+oo::define ::InputAutomationJFrame_InputAutomationJFrame_Anon_create_1 {
+    method initDefaults_InputAutomationJFrame_InputAutomationJFrame_Anon_create_1 {} {
+        my variable inputAutomationBundleActivatorListenerInterface
+        set inputAutomationBundleActivatorListenerInterface {}
+    }
+    method initFields_InputAutomationJFrame_InputAutomationJFrame_Anon_create_1 {} {
+            
+        return
+    }
+        
+    constructor {inputAutomationBundleActivatorListenerInterface} {
+        my initDefaults_InputAutomationJFrame_InputAutomationJFrame_Anon_create_1
+            next
+            my jset inputAutomationBundleActivatorListenerInterface $inputAutomationBundleActivatorListenerInterface
+        }
+        
+
+        method run {} {
+        my variable inputAutomationBundleActivatorListenerInterface
+            set logUtil [::LogUtil::getInstance]
+            set commonStrings [::CommonStrings::getInstance]
+            try {
+                $logUtil putF "Running" [self] [$commonStrings jget RUN]
+                ::InputAutomationJFrame::staticSet_INPUTAUTOMATION_JFRAME [::InputAutomationJFrame new]
+                [::InputRobotFactory::getInstance] addListener [::InputAutomationJFrame::getInstance]
+                if {[expr {$inputAutomationBundleActivatorListenerInterface ne {}}]} {
+                    $inputAutomationBundleActivatorListenerInterface registerAsService
+                    $inputAutomationBundleActivatorListenerInterface useServices
                 }
+                [::InputAutomationJFrame::staticGet_INPUTAUTOMATION_JFRAME] setVisible true
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+                $logUtil put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget RUN] $e
             }
-            }
-            'org::allbinary::thread::ARunnable::AnonymousN78340'->can('new') ? 'org::allbinary::thread::ARunnable::AnonymousN78340'->new() : bless({}, 'org::allbinary::thread::ARunnable::AnonymousN78340')
-        });
-}
-
-
-# throws Exception
-sub main {
-    my ($class, $args) = @_;
-        'org::allbinary::input::automation::InputAutomationJFrame'->create(undef);
-}
-
-
-sub getAutomationModuleConfigurationJPanel {
-    my ($self) = @_;
-        return $self->{automationModuleConfigurationJPanel};
-}
-
-
-sub setAutomationModuleConfigurationJPanel {
-    my ($self, $automationModuleConfigurationJPanel) = @_;
-        $self->{automationModuleConfigurationJPanel} = $automationModuleConfigurationJPanel;
-}
-
-
-sub onAdd {
-    my ($self, $inputAutomationRobotChangeEvent) = @_;
-        try {
-            $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "onAdd");
-            'org::allbinary::input::automation::robot::InputRobotFactory'->getInstance()->add($inputAutomationRobotChangeEvent->getInputAutomationRobotInterfaceWrapper()->getInputRobotInterface());
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "onAdd", $e);
         }
 }
+jregisterclass {org.allbinary.input.automation.InputAutomationJFrame_InputAutomationJFrame_Anon_create_1} ::InputAutomationJFrame_InputAutomationJFrame_Anon_create_1
 
-
-sub onRemove {
-    my ($self, $inputAutomationRobotChangeEvent) = @_;
-        try {
-            $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "onRemove");
-            'org::allbinary::input::automation::robot::InputRobotFactory'->getInstance()->add($inputAutomationRobotChangeEvent->getInputAutomationRobotInterfaceWrapper()->getInputRobotInterface());
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "onRemove", $e);
-        }
+namespace eval ::InputAutomationJFrame_InputAutomationJFrame_Anon_create_1 {
 }
 
-
-# Java overloaded method: Perl keeps the last definition
-sub onAdd {
-    my ($self, $inputAutomationConfigurationChangeEvent) = @_;
-        try {
-            $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "onAdd");
-            $self->{inputAutomationModuleConfigurations}->add($inputAutomationConfigurationChangeEvent->getInputAutomationModuleConfiguration());
-            $self->init();
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "onAdd", $e);
-        }
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub onRemove {
-    my ($self, $inputAutomationConfigurationChangeEvent) = @_;
-        try {
-            $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "onRemove");
-            my $inputAutomationConfiguration = 'org::allbinary::input::automation::configuration::InputAutomationConfigurationFactory'->getInstance()->{inputAutomationConfiguration};
-            my $inputAutomationModuleConfigurationList = $inputAutomationConfiguration->getInputAutomationModuleConfigurationList();
-            if (!defined($inputAutomationModuleConfigurationList)) {
-                my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-                my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-                $logUtil->putF("inputAutomationModuleConfigurationList: " . $inputAutomationModuleConfigurationList, $self, $commonStrings->{INIT});
-                die ("Exception");
-            }
-            my $inputAutomationModuleConfigurations = 'org::allbinary::input::automation::module::configuration::InputAutomationModuleConfigurations'->new($inputAutomationConfiguration->getInputAutomationModuleConfigurationList());
-            $inputAutomationModuleConfigurations->remove($inputAutomationConfigurationChangeEvent->getInputAutomationModuleConfiguration());
-            $self->init();
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "onRemove", $e);
-        }
-}
-
-use java::lang::Object ();
-use org::allbinary::thread::ARunnable ();
-# use java::net::URI ();
-# use java::net::URL ();
-# use java::awt::Desktop ();
-# use java::util::List ();
-# use javax::swing::ImageIcon ();
-# use javax::swing::JDialog ();
-# use javax::help::HelpSet ();
-# use javax::help::event::HelpSetEvent ();
-# use javax::help::event::HelpSetListener ();
-use bundle::input::automation::InputAutomationBundleActivatorListenerInterface ();
-use bundle::input::automation::module::configuration::InputAutomationConfigurationModuleChangeListener ();
-use bundle::input::automation::robot::InputAutomationRobotChangeListener ();
-use org::allbinary::globals::AppUrlGlobals ();
-use org::allbinary::globals::URLGLOBALS ();
-use org::allbinary::gui::dialog::BasicTextJDialog ();
-use org::allbinary::gui::swing::workers::JListSwingWorker ();
-use org::allbinary::input::automation::configuration::InputAutomationConfiguration ();
-use org::allbinary::input::automation::configuration::InputAutomationConfigurationFactory ();
-use org::allbinary::input::automation::configuration::InputAutomationConfigurationModuleChangeEvent ();
-use org::allbinary::input::automation::module::InputAutomationModuleFactoryFactory ();
-use org::allbinary::input::automation::module::InputAutomationModuleFactoryInterface ();
-use org::allbinary::input::automation::module::configuration::InputAutomationModuleConfiguration ();
-use org::allbinary::input::automation::module::configuration::InputAutomationModuleConfigurations ();
-use org::allbinary::input::automation::osgi::DesktopBundle ();
-use org::allbinary::input::automation::robot::InputRobotFactory ();
-use org::allbinary::input::automation::robot::osgi::InputAutomationRobotChangeEvent ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
-use org::allbinary::logic::java::help::JavaHelpUtil ();
-use org::allbinary::logic::system::loader::WebappClassLoaderInfo ();
-use org::allbinary::logic::system::security::licensing::InputAutomationClientInformationFactory ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::thread::RunnableInterface ();
-use java::lang::Thread ();
-
-1;
 

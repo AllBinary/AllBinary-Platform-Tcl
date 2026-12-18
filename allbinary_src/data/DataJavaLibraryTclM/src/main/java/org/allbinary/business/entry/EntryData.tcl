@@ -11,45 +11,72 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.entry
 
-package org::allbinary::business::entry::EntryData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::business::entry::EntryData'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{ID} = "ENTRY_ID";
-    $self->{ENCRYPTION} = "ENTRY_ENCRYPTION";
-    $self->{TIMECREATED} = "ENTRY_TIMECREATED";
-    $self->{LASTMODIFIED} = "ENTRY_LASTMODIFIED";
-    $self->{DEFAULT} = "ENTRY_DEFAULT";
-    $self->{SPECIAL} = "ENTRY_SPECIAL";
-    $self->{ENABLE} = "ENTRY_ENABLE";
-    $self->{YES} = "Yes";
-    $self->{NO} = "No";
+if {[info object isa class ::EntryData]} {
+    oo::define ::EntryData superclass ::JObject
+} else {
+oo::class create ::EntryData {
+    superclass ::JObject
+}
 }
 
+oo::define ::EntryData {
+    method initDefaults_EntryData {} {
+        my variable ID ENCRYPTION TIMECREATED LASTMODIFIED DEFAULT SPECIAL ENABLE YES NO
+        set ID {}
+        set ENCRYPTION {}
+        set TIMECREATED {}
+        set LASTMODIFIED {}
+        set DEFAULT {}
+        set SPECIAL {}
+        set ENABLE {}
+        set YES {}
+        set NO {}
+    }
+    method initFields_EntryData {} {
+        my jset ID "ENTRY_ID"
+        my jset ENCRYPTION "ENTRY_ENCRYPTION"
+        my jset TIMECREATED "ENTRY_TIMECREATED"
+        my jset LASTMODIFIED "ENTRY_LASTMODIFIED"
+        my jset DEFAULT "ENTRY_DEFAULT"
+        my jset SPECIAL "ENTRY_SPECIAL"
+        my jset ENABLE "ENTRY_ENABLE"
+        my jset YES "Yes"
+        my jset NO "No"
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_EntryData
+        next
+        my initFields_EntryData
+    }
+}
+jregisterclass {org.allbinary.business.entry.EntryData} ::EntryData
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::business::entry::EntryData::instance;
+namespace eval ::EntryData {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::EntryData new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::EntryData::staticGet_instance]
+    }
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-
-1;
 

@@ -12,9 +12,10 @@ oo::class create ::BasicArrayList {
 
 oo::define ::BasicArrayList {
     method initDefaults_BasicArrayList {} {
-        my jset arrayUtil {}
-        my jset objectArray {}
-        my jset currentIndex 0
+        my variable arrayUtil objectArray currentIndex
+        set arrayUtil {}
+        set objectArray {}
+        set currentIndex 0
     }
     method initFields_BasicArrayList {} {
         my jset arrayUtil [::ArrayUtil::getInstance]
@@ -32,67 +33,71 @@ oo::define ::BasicArrayList {
     
 
     method addAt {index element} {
-        if {[expr {[expr {$index > [my jget currentIndex]}] || [expr {$index < 0}]}]} {
+        my variable objectArray currentIndex
+        if {[expr {[expr {$index > $currentIndex}] || [expr {$index < 0}]}]} {
             set stringBuffer [::StringMaker new]
             $stringBuffer append [[::CommonLabels::getInstance] jget INDEX_LABEL]
             $stringBuffer appendint $index
             $stringBuffer append [::BasicArrayList::staticGet_SIZE]
-            $stringBuffer appendint [my jget currentIndex]
+            $stringBuffer appendint $currentIndex
             ::error [jexception IndexOutOfBoundsException [jstr $stringBuffer]]
         }
-        my ensureCapacity [jint [expr {[my jget currentIndex] + 1}]]
-        jarraycopy [my jget objectArray] $index [my jget objectArray] [jint [expr {$index + 1}]] [jint [expr {[my jget currentIndex] - $index}]]
-        [my jget objectArray] set $index $element
+        my ensureCapacity [jint [expr {$currentIndex + 1}]]
+        jarraycopy $objectArray $index $objectArray [jint [expr {$index + 1}]] [jint [expr {$currentIndex - $index}]]
+        $objectArray set $index $element
         my jpostinc currentIndex 1
     }
     
 
     method add {anyType} {
-        my ensureCapacity [jint [expr {[my jget currentIndex] + 1}]]
+        my variable currentIndex
+        my ensureCapacity [jint [expr {$currentIndex + 1}]]
         [my jget objectArray] set [my jpostinc currentIndex 1] $anyType
         return true
     }
     
 
     method removeAt {index} {
-        if {[expr {$index >= [my jget currentIndex]}]} {
+        my variable objectArray currentIndex
+        if {[expr {$index >= $currentIndex}]} {
             set stringBuffer [::StringMaker new]
             $stringBuffer append [[::CommonLabels::getInstance] jget INDEX_LABEL]
             $stringBuffer appendint $index
             $stringBuffer append [::BasicArrayList::staticGet_SIZE]
-            $stringBuffer appendint [my jget currentIndex]
+            $stringBuffer appendint $currentIndex
             ::error [jexception IndexOutOfBoundsException [jstr $stringBuffer]]
         }
-        set oldValue [[my jget objectArray] get $index]
-        set numMoved [jint [expr {[jint [expr {[my jget currentIndex] - $index}]] - 1}]]
+        set oldValue [$objectArray get $index]
+        set numMoved [jint [expr {[jint [expr {$currentIndex - $index}]] - 1}]]
         if {[expr {$numMoved > 0}]} {
-            jarraycopy [my jget objectArray] [jint [expr {$index + 1}]] [my jget objectArray] $index $numMoved
+            jarraycopy $objectArray [jint [expr {$index + 1}]] $objectArray $index $numMoved
         }
-        [my jget objectArray] set [my jpreinc currentIndex -1] {}
+        $objectArray set [my jpreinc currentIndex -1] {}
         return $oldValue
     }
     
 
     method remove {anyType} {
+        my variable objectArray currentIndex
         if {[expr {$anyType eq {}}]} {
-            for {set index 0} {[expr {$index < [my jget currentIndex]}]} {jpostincr index 1} {
-                if {[expr {[[my jget objectArray] get $index] eq {}}]} {
-                    set numMoved [jint [expr {[jint [expr {[my jget currentIndex] - $index}]] - 1}]]
+            for {set index 0} {[expr {$index < $currentIndex}]} {jpostincr index 1} {
+                if {[expr {[$objectArray get $index] eq {}}]} {
+                    set numMoved [jint [expr {[jint [expr {$currentIndex - $index}]] - 1}]]
                     if {[expr {$numMoved > 0}]} {
-                        jarraycopy [my jget objectArray] [jint [expr {$index + 1}]] [my jget objectArray] $index $numMoved
+                        jarraycopy $objectArray [jint [expr {$index + 1}]] $objectArray $index $numMoved
                     }
-                    [my jget objectArray] set [my jpreinc currentIndex -1] {}
+                    $objectArray set [my jpreinc currentIndex -1] {}
                     return true
                 }
             }
         } else {
-            for {set index 0} {[expr {$index < [my jget currentIndex]}]} {jpostincr index 1} {
-                if {[expr {[expr {$anyType eq [[my jget objectArray] get $index]}] || [jequals $anyType [[my jget objectArray] get $index]]}]} {
-                    set numMoved [jint [expr {[jint [expr {[my jget currentIndex] - $index}]] - 1}]]
+            for {set index 0} {[expr {$index < $currentIndex}]} {jpostincr index 1} {
+                if {[expr {[expr {$anyType eq [$objectArray get $index]}] || [jequals $anyType [$objectArray get $index]]}]} {
+                    set numMoved [jint [expr {[jint [expr {$currentIndex - $index}]] - 1}]]
                     if {[expr {$numMoved > 0}]} {
-                        jarraycopy [my jget objectArray] [jint [expr {$index + 1}]] [my jget objectArray] $index $numMoved
+                        jarraycopy $objectArray [jint [expr {$index + 1}]] $objectArray $index $numMoved
                     }
-                    [my jget objectArray] set [my jpreinc currentIndex -1] {}
+                    $objectArray set [my jpreinc currentIndex -1] {}
                     return true
                 }
             }
@@ -115,7 +120,8 @@ oo::define ::BasicArrayList {
     
 
     method addAll2 {list} {
-        my ensureCapacity [expr {[my jget currentIndex] + [$list jget currentIndex]}]
+        my variable currentIndex
+        my ensureCapacity [expr {$currentIndex + [$list jget currentIndex]}]
         set listSize [$list jget currentIndex]
         for {set index 0} {[expr {$index < $listSize}]} {jpostincr index 1} {
             [my jget objectArray] set [my jpostinc currentIndex 1] [[$list jget objectArray] get $index]
@@ -131,44 +137,48 @@ oo::define ::BasicArrayList {
     
 
     method addAll {newObjectArray} {
+        my variable currentIndex
         set numSize [$newObjectArray length]
-        my ensureCapacity [jint [expr {[my jget currentIndex] + $numSize}]]
-        jarraycopy $newObjectArray 0 [my jget objectArray] [my jget currentIndex] $numSize
-        my jset currentIndex [jint [expr {[my jget currentIndex] + $numSize}]]
+        my ensureCapacity [jint [expr {$currentIndex + $numSize}]]
+        jarraycopy $newObjectArray 0 [my jget objectArray] $currentIndex $numSize
+        my jset currentIndex [jint [expr {$currentIndex + $numSize}]]
         return [expr {$numSize != 0}]
     }
     
 
     method ensureCapacity {minSize} {
-        set oldCapacity [[my jget objectArray] length]
+        my variable objectArray
+        set oldCapacity [$objectArray length]
         if {[expr {$minSize > $oldCapacity}]} {
             set newCapacity [jint [expr {[expr {[jint [expr {$oldCapacity * 3}]] >> 1}] + 1}]]
             if {[expr {$newCapacity < $minSize}]} {
                 set newCapacity $minSize
             }
-            my jset objectArray [[my jget arrayUtil] copyOf [my jget objectArray] $newCapacity]
+            my jset objectArray [[my jget arrayUtil] copyOf $objectArray $newCapacity]
         }
     }
     
 
     method trimToSize {} {
-        set oldCapacity [[my jget objectArray] length]
-        if {[expr {[my jget currentIndex] < $oldCapacity}]} {
-            my jset objectArray [[my jget arrayUtil] copyOf [my jget objectArray] [my jget currentIndex]]
+        my variable objectArray currentIndex
+        set oldCapacity [$objectArray length]
+        if {[expr {$currentIndex < $oldCapacity}]} {
+            my jset objectArray [[my jget arrayUtil] copyOf $objectArray $currentIndex]
         }
     }
     
 
     method indexOf {anyType} {
+        my variable objectArray currentIndex
         if {[expr {$anyType eq {}}]} {
-            for {set i 0} {[expr {$i < [my jget currentIndex]}]} {jpostincr i 1} {
-                if {[expr {[[my jget objectArray] get $i] eq {}}]} {
+            for {set i 0} {[expr {$i < $currentIndex}]} {jpostincr i 1} {
+                if {[expr {[$objectArray get $i] eq {}}]} {
                     return $i
                 }
             }
         } else {
-            for {set i 0} {[expr {$i < [my jget currentIndex]}]} {jpostincr i 1} {
-                if {[jequals $anyType [[my jget objectArray] get $i]]} {
+            for {set i 0} {[expr {$i < $currentIndex}]} {jpostincr i 1} {
+                if {[jequals $anyType [$objectArray get $i]]} {
                     return $i
                 }
             }
@@ -178,15 +188,16 @@ oo::define ::BasicArrayList {
     
 
     method lastIndexOf {anyType} {
+        my variable objectArray currentIndex
         if {[expr {$anyType eq {}}]} {
-            for {set i [jint [expr {[my jget currentIndex] - 1}]]} {[expr {$i >= 0}]} {jpostincr i -1} {
-                if {[expr {[[my jget objectArray] get $i] eq {}}]} {
+            for {set i [jint [expr {$currentIndex - 1}]]} {[expr {$i >= 0}]} {jpostincr i -1} {
+                if {[expr {[$objectArray get $i] eq {}}]} {
                     return $i
                 }
             }
         } else {
-            for {set i [jint [expr {[my jget currentIndex] - 1}]]} {[expr {$i >= 0}]} {jpostincr i -1} {
-                if {[jequals $anyType [[my jget objectArray] get $i]]} {
+            for {set i [jint [expr {$currentIndex - 1}]]} {[expr {$i >= 0}]} {jpostincr i -1} {
+                if {[jequals $anyType [$objectArray get $i]]} {
                     return $i
                 }
             }
@@ -196,12 +207,13 @@ oo::define ::BasicArrayList {
     
 
     method get {index} {
-        if {[expr {$index >= [my jget currentIndex]}]} {
+        my variable currentIndex
+        if {[expr {$index >= $currentIndex}]} {
             set stringBuffer [::StringMaker new]
             $stringBuffer append [[::CommonLabels::getInstance] jget INDEX_LABEL]
             $stringBuffer appendint $index
             $stringBuffer append [::BasicArrayList::staticGet_SIZE]
-            $stringBuffer appendint [my jget currentIndex]
+            $stringBuffer appendint $currentIndex
             ::error [jexception IndexOutOfBoundsException [jstr $stringBuffer]]
         }
         return [[my jget objectArray] get $index]
@@ -209,22 +221,24 @@ oo::define ::BasicArrayList {
     
 
     method set {index element} {
-        if {[expr {$index >= [my jget currentIndex]}]} {
+        my variable objectArray currentIndex
+        if {[expr {$index >= $currentIndex}]} {
             set stringBuffer [::StringMaker new]
             $stringBuffer append [[::CommonLabels::getInstance] jget INDEX_LABEL]
             $stringBuffer appendint $index
             $stringBuffer append [::BasicArrayList::staticGet_SIZE]
-            $stringBuffer appendint [my jget currentIndex]
+            $stringBuffer appendint $currentIndex
             ::error [jexception IndexOutOfBoundsException [jstr $stringBuffer]]
         }
-        set oldValue [[my jget objectArray] get $index]
-        [my jget objectArray] set $index $element
+        set oldValue [$objectArray get $index]
+        $objectArray set $index $element
         return $oldValue
     }
     
 
     method clear {} {
-        for {set i 0} {[expr {$i < [my jget currentIndex]}]} {jpostincr i 1} {
+        my variable currentIndex
+        for {set i 0} {[expr {$i < $currentIndex}]} {jpostincr i 1} {
             [my jget objectArray] set $i {}
         }
         my jset currentIndex 0
@@ -252,12 +266,13 @@ oo::define ::BasicArrayList {
     
 
     method toArrayType {objectArray} {
-        if {[expr {[$objectArray length] < [my jget currentIndex]}]} {
-            return [[my jget arrayUtil] copyOfType [my jget objectArray] [my jget currentIndex] [jclassname $objectArray]]
+        my variable currentIndex
+        if {[expr {[$objectArray length] < $currentIndex}]} {
+            return [[my jget arrayUtil] copyOfType [my jget objectArray] $currentIndex [jclassname $objectArray]]
         }
-        jarraycopy [my jget objectArray] 0 $objectArray 0 [my jget currentIndex]
-        if {[expr {[$objectArray length] > [my jget currentIndex]}]} {
-            $objectArray set [my jget currentIndex] {}
+        jarraycopy [my jget objectArray] 0 $objectArray 0 $currentIndex
+        if {[expr {[$objectArray length] > $currentIndex}]} {
+            $objectArray set $currentIndex {}
         }
         return $objectArray
     }

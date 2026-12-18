@@ -29,9 +29,7 @@ oo::define ::LifeLayerFactory {
     }
 
     constructor {} {
-        my initDefaults_LifeLayerFactory
         next
-        my initFields_LifeLayerFactory
     }
     
 

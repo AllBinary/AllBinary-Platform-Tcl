@@ -11,26 +11,31 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.media.image
 
-# Java interface
-package org::allbinary::media::image::ImageProcessedVisitor;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::media::image::ImageProcessorInputCompositeInterface';
-
-
-
-# throws IOException
-sub visit {
-    my ($self, $generatedBufferedImage, $nameEnding, $index) = @_;
-    die "abstract method visit";
+if {[info object isa class ::ImageProcessedVisitor]} {
+    oo::define ::ImageProcessedVisitor superclass ::JObject
+} else {
+oo::class create ::ImageProcessedVisitor {
+    superclass ::JObject
+}
 }
 
-# use java::awt::image::BufferedImage ();
-# use java::io::IOException ();
-use org::allbinary::media::image::ImageProcessorInputCompositeInterface ();
+oo::define ::ImageProcessedVisitor {
+    method initDefaults_ImageProcessedVisitor {} {
+    }
+    method initFields_ImageProcessedVisitor {} {
+        return
+    }
+    
 
-1;
+    method visit {generatedBufferedImage nameEnding index} {
+        ::error [jexception AbstractMethodError visit]
+    }
+}
+jregisterclass {org.allbinary.media.image.ImageProcessedVisitor} ::ImageProcessedVisitor {::ImageProcessorInputCompositeInterface}
+
+namespace eval ::ImageProcessedVisitor {
+}
+
 

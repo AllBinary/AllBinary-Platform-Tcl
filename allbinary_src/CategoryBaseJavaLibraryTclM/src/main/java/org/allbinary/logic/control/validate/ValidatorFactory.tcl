@@ -11,23 +11,30 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.control.validate
 
-package org::allbinary::logic::control::validate::ValidatorFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::ValidatorFactory]} {
+    oo::define ::ValidatorFactory superclass ::JObject
+} else {
+oo::class create ::ValidatorFactory {
+    superclass ::JObject
+}
 }
 
-use java::lang::Object ();
+oo::define ::ValidatorFactory {
+    method initDefaults_ValidatorFactory {} {
+    }
+    method initFields_ValidatorFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+}
+jregisterclass {org.allbinary.logic.control.validate.ValidatorFactory} ::ValidatorFactory
 
-1;
+namespace eval ::ValidatorFactory {
+}
+
 

@@ -23,8 +23,9 @@ oo::class create ::AllBinarySensor {
 
 oo::define ::AllBinarySensor {
     method initDefaults_AllBinarySensor {} {
-        my jset logUtil {}
-        my jset commonStrings {}
+        my variable logUtil commonStrings
+        set logUtil {}
+        set commonStrings {}
     }
     method initFields_AllBinarySensor {} {
         my jset logUtil [::LogUtil::getInstance]

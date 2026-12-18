@@ -11,46 +11,61 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.game
 
-package org::allbinary::input::automation::module::game::GraphicsAnalysisUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $MAX = 122;
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::GraphicsAnalysisUtil]} {
+    oo::define ::GraphicsAnalysisUtil superclass ::JObject
+} else {
+oo::class create ::GraphicsAnalysisUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::GraphicsAnalysisUtil {
+    method initDefaults_GraphicsAnalysisUtil {} {
+    }
+    method initFields_GraphicsAnalysisUtil {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.input.automation.module.game.GraphicsAnalysisUtil} ::GraphicsAnalysisUtil
 
-# throws Exception
-sub getNominator {
-    my ($class, $bufferedImage, $min_x, $max_x, $y) = @_;
-        for (my $index = int($max_x); $index > int($min_x); $index -= 1) {
-            my $colorInteger = ("" . ($bufferedImage->getRGB($index, int($y))));
-            my $automaticCacheInterface = 'org::allbinary::graphics::color::ColorCacheFactory'->getInstance();
-            my $colorCacheable = $automaticCacheInterface->get($colorInteger);
-            my $color = $colorCacheable->getColor();
-            if ($color->getRed() < $org::allbinary::input::automation::module::game::GraphicsAnalysisUtil::MAX && $color->getGreen() < $org::allbinary::input::automation::module::game::GraphicsAnalysisUtil::MAX && $color->getBlue() < $org::allbinary::input::automation::module::game::GraphicsAnalysisUtil::MAX) {
+namespace eval ::GraphicsAnalysisUtil {
+    variable MAXValue {}
+    variable MAXSet 0
+    proc staticGet_MAX {} {
+        variable MAXValue
+        variable MAXSet
+        if {!$MAXSet} {
+            set MAXSet 1
+            set MAXValue 122
+        }
+        return $MAXValue
+    }
+    proc staticSet_MAX {value} {
+        variable MAXValue
+        variable MAXSet
+        set MAXSet 1
+        set MAXValue $value
+    }
+    proc getNominator {bufferedImage min_x max_x y} {
+        for {set index [junbox $max_x intValue]} {[expr {$index > [junbox $min_x intValue]}]} {set index [jint [expr {$index - 1}]]} {
+            set colorInteger [jstr [$bufferedImage getRGB $index [junbox $y intValue]]]
+            set automaticCacheInterface [::ColorCacheFactory::getInstance]
+            set colorCacheable [$automaticCacheInterface get $colorInteger]
+            set color [$colorCacheable getColor]
+            if {[expr {[expr {[expr {[$color getRed] < [::GraphicsAnalysisUtil::staticGet_MAX]}] && [expr {[$color getGreen] < [::GraphicsAnalysisUtil::staticGet_MAX]}]}] && [expr {[$color getBlue] < [::GraphicsAnalysisUtil::staticGet_MAX]}]}]} {
             } else {
-                return $index - int($min_x);
+                return [expr {double([jint [expr {$index - [junbox $min_x intValue]}]])}]
             }
         }
-        return 0.0;
+        return 0.0
+    }
 }
 
-use java::lang::Object ();
-# use java::awt ();
-# use java::awt::image::BufferedImage ();
-use org::allbinary::graphics::color::ColorCacheFactory ();
-use org::allbinary::graphics::color::ColorCacheable ();
-use org::allbinary::logic::util::cache::AutomaticCacheInterface ();
-
-1;
 

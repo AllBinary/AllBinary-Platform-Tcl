@@ -11,58 +11,52 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.control.workflow
 
-package org::allbinary::logic::control::workflow::RequestWorkFlowFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::RequestWorkFlowFactory]} {
+    oo::define ::RequestWorkFlowFactory superclass ::JObject
+} else {
+oo::class create ::RequestWorkFlowFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::RequestWorkFlowFactory {
+    method initDefaults_RequestWorkFlowFactory {} {
+    }
+    method initFields_RequestWorkFlowFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+    
+}
+jregisterclass {org.allbinary.logic.control.workflow.RequestWorkFlowFactory} ::RequestWorkFlowFactory
 
-# throws Exception, LicensingException
-sub getInstance {
-    my ($class, $request, $response, $servletConfig, $servletContext) = @_;
-        my $httpRequest = $request;
-        my $requestCommand = $httpRequest->getPathInfo();
-        my $index = index($requestCommand, 'org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
-        my $storeName = substr($requestCommand, 0, ($index) - (0));
-        my $requestName = substr($requestCommand, $index, (length($requestCommand)) - ($index));
-        return 'org::allbinary::data::tables::workflow::WorkFlowEntityFactory'->getInstance()->create2()->get($requestName, $storeName);
+namespace eval ::RequestWorkFlowFactory {
+    proc getInstance {args} {
+        if {[llength $args] == 4} {return [getInstance_overload0 {*}$args]}
+        if {[llength $args] == 2} {return [getInstance_overload1 {*}$args]}
+        if {[llength $args] ni {4 2}} {::error [jexception NoSuchMethodError "getInstance with [llength $args] arguments"]}
+        ::error "No matching overload for getInstance"
+    }
+    proc getInstance_overload0 {request response servletConfig servletContext} {
+        set httpRequest $request
+        set requestCommand [$httpRequest getPathInfo]
+        set index [jstringfind $requestCommand [[::AbPathData::getInstance] jget SEPARATOR] first]
+        set storeName [jsubstring $requestCommand 0 $index]
+        set requestName [jsubstring $requestCommand $index [string length $requestCommand]]
+        return [[[::WorkFlowEntityFactory::getInstance] create2] get $requestName $storeName]
+    }
+    proc getInstance_overload1 {hashMap pageContext} {
+        set workFlowName [[$pageContext getRequest] getParameter [[::WorkFlowData::getInstance] jget NAME]]
+        set weblisketSession [::WeblisketSession new $hashMap $pageContext]
+        set storeName [$weblisketSession getStoreName]
+        return [[[::WorkFlowEntityFactory::getInstance] create2] get $workFlowName $storeName]
+    }
 }
 
-
-# throws Exception, LicensingException
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($class, $hashMap, $pageContext) = @_;
-        my $workFlowName = $pageContext->getRequest()->getParameter('org::allbinary::logic::control::workflow::WorkFlowData'->getInstance()->{NAME});
-        my $weblisketSession = 'org::allbinary::logic::communication::http::request::session::WeblisketSession'->new($hashMap, $pageContext);
-        my $storeName = $weblisketSession->getStoreName();
-        return 'org::allbinary::data::tables::workflow::WorkFlowEntityFactory'->getInstance()->create2()->get($workFlowName, $storeName);
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-# use javax::servlet::ServletConfig ();
-# use javax::servlet::ServletContext ();
-# use javax::servlet::ServletRequest ();
-# use javax::servlet::ServletResponse ();
-# use javax::servlet::http::HttpServletRequest ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::data::tables::workflow::WorkFlowEntityFactory ();
-use org::allbinary::logic::communication::http::request::session::WeblisketSession ();
-use org::allbinary::logic::io::path::AbPathData ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-use org::allbinary::logic::control::workflow::WorkFlowData ();
-
-1;
 

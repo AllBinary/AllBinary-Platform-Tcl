@@ -11,53 +11,72 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.animation.image
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ScaleBaseProcessor}
 
-package org::allbinary::animation::image::ScaleProcessor;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::animation::image::ScaleBaseProcessor';
-
-tie our $instanceC, 'java::lang::LazyStatic', sub { 'org::allbinary::animation::image::ScaleProcessor'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{imageScaleUtil} = 'org::allbinary::media::image::ImageScaleUtil'->getInstance();
+if {[info object isa class ::ScaleProcessor]} {
+    oo::define ::ScaleProcessor superclass ::ScaleBaseProcessor
+} else {
+oo::class create ::ScaleProcessor {
+    superclass ::ScaleBaseProcessor
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
-}
+oo::define ::ScaleProcessor {
+    method initDefaults_ScaleProcessor {} {
+        my variable logUtil commonStrings imageScaleUtil
+        set logUtil {}
+        set commonStrings {}
+        set imageScaleUtil {}
+    }
+    method initFields_ScaleProcessor {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset imageScaleUtil [::ImageScaleUtil::getInstance]
+        return
+    }
 
+    constructor {} {
+        my initDefaults_ScaleProcessor
+        next
+        my initFields_ScaleProcessor
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::animation::image::ScaleProcessor::instanceC;
-}
-
-
-sub update {
-    my ($self, $originalImage, $originalImageArray, $ximageToShowArray, $unused, $scaleX, $scaleY, $maxScaleX, $maxScaleY) = @_;
+    method update {originalImage originalImageArray ximageToShowArray unused scaleX scaleY maxScaleX maxScaleY} {
+        my variable commonStrings
         try {
-            $self->{imageScaleUtil}->scale2($originalImage, $originalImageArray, $ximageToShowArray, $unused, $scaleX, $scaleY, $maxScaleX, $maxScaleY);
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{UPDATE}, $e);
+            [my jget imageScaleUtil] scale2 $originalImage $originalImageArray $ximageToShowArray $unused $scaleX $scaleY $maxScaleX $maxScaleY
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget UPDATE] $e
         }
+    }
+}
+jregisterclass {org.allbinary.animation.image.ScaleProcessor} ::ScaleProcessor
+
+namespace eval ::ScaleProcessor {
+    variable instanceCValue {}
+    variable instanceCSet 0
+    proc staticGet_instanceC {} {
+        variable instanceCValue
+        variable instanceCSet
+        if {!$instanceCSet} {
+            set instanceCSet 1
+            set instanceCValue [::ScaleProcessor new]
+        }
+        return $instanceCValue
+    }
+    proc staticSet_instanceC {value} {
+        variable instanceCValue
+        variable instanceCSet
+        set instanceCSet 1
+        set instanceCValue $value
+    }
+    proc getInstance {} {
+        return [::ScaleProcessor::staticGet_instanceC]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::media::image::ImageScaleUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::animation::image::ScaleBaseProcessor ();
-
-1;
 

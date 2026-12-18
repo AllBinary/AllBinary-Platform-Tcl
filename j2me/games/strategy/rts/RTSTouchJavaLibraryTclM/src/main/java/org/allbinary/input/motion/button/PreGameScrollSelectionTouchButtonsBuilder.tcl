@@ -24,7 +24,8 @@ oo::class create ::PreGameScrollSelectionTouchButtonsBuilder {
 
 oo::define ::PreGameScrollSelectionTouchButtonsBuilder {
     method initDefaults_PreGameScrollSelectionTouchButtonsBuilder {} {
-        my jset logUtil {}
+        my variable logUtil
+        set logUtil {}
     }
     method initFields_PreGameScrollSelectionTouchButtonsBuilder {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -39,8 +40,9 @@ oo::define ::PreGameScrollSelectionTouchButtonsBuilder {
     
 
     method getList {} {
+        my variable logUtil
         try {
-            [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget GET_LIST]
+            $logUtil putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget GET_LIST]
             set list [::BasicArrayListD new]
             set touchButtonLocationHelper [::TouchButtonLocationHelper new]
             set commonButtons [::CommonButtons::getInstance]
@@ -54,7 +56,7 @@ oo::define ::PreGameScrollSelectionTouchButtonsBuilder {
             return $list
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
-            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget GET_LIST] $e
+            $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget GET_LIST] $e
             return [[::BasicArrayListUtil::getInstance] getImmutableInstance]
         }
     }

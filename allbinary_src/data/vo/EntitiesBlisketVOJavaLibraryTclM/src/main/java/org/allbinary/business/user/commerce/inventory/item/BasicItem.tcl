@@ -11,619 +11,585 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.inventory.item
 
-package org::allbinary::business::user::commerce::inventory::item::BasicItem;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::business::user::commerce::inventory::item::ItemInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{basicItemData} = 'org::allbinary::business::user::commerce::inventory::item::BasicItemData'->getInstance();
-    $self->{itemId} = undef;
-    $self->{number} = undef;
-    $self->{inBaskets} = undef;
-    $self->{weight} = undef;
-    $self->{enabled} = undef;
-    $self->{newOrUsed} = undef;
-    $self->{summary} = undef;
-    $self->{distributor} = undef;
-    $self->{idUsedByDistributor} = undef;
-    $self->{producedBy} = undef;
-    $self->{productionDate} = undef;
-    $self->{startProductionDate} = undef;
-    $self->{description} = undef;
-    $self->{keywords} = undef;
-    $self->{category} = undef;
-    $self->{type} = undef;
-    $self->{smallImage} = undef;
-    $self->{mediumImage} = undef;
-    $self->{largeImage} = undef;
-    $self->{price} = undef;
-    $self->{comment} = undef;
-    $self->{customs} = undef;
-    $self->{downloads} = undef;
-    $self->{groups} = undef;
-    $self->{options} = undef;
-    $self->{permissions} = undef;
-    $self->{specials} = undef;
-    $self->{downloadable} = 0;
-    $self->{timeEntered} = undef;
-    $self->{lastModified} = undef;
+if {[info object isa class ::BasicItem]} {
+    oo::define ::BasicItem superclass ::JObject
+} else {
+oo::class create ::BasicItem {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new0(@arguments) if scalar(@arguments) == 0;
-    die "No constructor of BasicItem takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new1 {
-    my ($class, $itemHashMap) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        if ($org::allbinary::business::user::commerce::inventory::item::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::user::commerce::inventory::item::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{PRODUCTSEARCHLOGGING})) {
-            $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "Constructor(HashMap)");
+oo::define ::BasicItem {
+    method initDefaults_BasicItem {} {
+        my variable logUtil commonStrings basicItemData itemId number inBaskets weight enabled newOrUsed summary distributor idUsedByDistributor producedBy productionDate startProductionDate description keywords category type smallImage mediumImage largeImage price comment customs downloads groups options permissions specials downloadable timeEntered lastModified
+        set logUtil {}
+        set commonStrings {}
+        set basicItemData {}
+        set itemId {}
+        set number {}
+        set inBaskets {}
+        set weight {}
+        set enabled {}
+        set newOrUsed {}
+        set summary {}
+        set distributor {}
+        set idUsedByDistributor {}
+        set producedBy {}
+        set productionDate {}
+        set startProductionDate {}
+        set description {}
+        set keywords {}
+        set category {}
+        set type {}
+        set smallImage {}
+        set mediumImage {}
+        set largeImage {}
+        set price {}
+        set comment {}
+        set customs {}
+        set downloads {}
+        set groups {}
+        set options {}
+        set permissions {}
+        set specials {}
+        set downloadable false
+        set timeEntered {}
+        set lastModified {}
+    }
+    method initFields_BasicItem {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset basicItemData [::BasicItemData::getInstance]
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_BasicItem
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs itemHashMap
+                lappend jctorCalls [list jctor_BasicItem_1 {*}$jctorArgs]
+                next 
+                my initFields_BasicItem
+                break
+            }
+            if {[llength $jctorArgs] == 0} {
+                lappend jctorCalls [list jctor_BasicItem_2 {*}$jctorArgs]
+                next 
+                my initFields_BasicItem
+                break
+            }
+            ::error "No matching BasicItem constructor for [llength $jctorArgs] arguments"
         }
-        $self->{itemId} = $itemHashMap->get($self->{basicItemData}->{ID});
-        $self->{number} = $itemHashMap->get($self->{basicItemData}->{NUMBER});
-        $self->{inBaskets} = $itemHashMap->get($self->{basicItemData}->{INBASKETS});
-        $self->{weight} = $itemHashMap->get($self->{basicItemData}->{WEIGHT});
-        $self->{enabled} = $itemHashMap->get('org::allbinary::business::entry::EntryData'->getInstance()->{ENABLE});
-        $self->{newOrUsed} = $itemHashMap->get($self->{basicItemData}->{NEWORUSED});
-        $self->{summary} = $itemHashMap->get($self->{basicItemData}->{SUMMARY});
-        $self->{distributor} = $itemHashMap->get($self->{basicItemData}->{DISTRIBUTOR});
-        $self->{idUsedByDistributor} = $itemHashMap->get($self->{basicItemData}->{IDUSEDBYDISTRIBUTOR});
-        $self->{producedBy} = $itemHashMap->get($self->{basicItemData}->{PRODUCEDBY});
-        $self->{productionDate} = $itemHashMap->get($self->{basicItemData}->{PRODUCTIONDATE});
-        $self->{startProductionDate} = $itemHashMap->get($self->{basicItemData}->{STARTPRODUCTIONDATE});
-        $self->{description} = $itemHashMap->get($self->{basicItemData}->{DESCRIPTION});
-        $self->{keywords} = $itemHashMap->get($self->{basicItemData}->{KEYWORDS});
-        $self->{category} = $itemHashMap->get($self->{basicItemData}->{CATEGORY});
-        $self->{type} = $itemHashMap->get($self->{basicItemData}->{TYPE});
-        $self->{smallImage} = $itemHashMap->get($self->{basicItemData}->{SMALLIMAGE});
-        $self->{mediumImage} = $itemHashMap->get($self->{basicItemData}->{MEDIUMIMAGE});
-        $self->{largeImage} = $itemHashMap->get($self->{basicItemData}->{LARGEIMAGE});
-        $self->{timeEntered} = $itemHashMap->get('org::allbinary::business::entry::EntryData'->getInstance()->{TIMECREATED});
-        $self->{lastModified} = $itemHashMap->get('org::allbinary::business::entry::EntryData'->getInstance()->{LASTMODIFIED});
-        $self->{price} = 'org::allbinary::business::user::commerce::money::Money'->new($itemHashMap->get($self->{basicItemData}->{PRICE}));
-        $self->{comment} = $itemHashMap->get($self->{basicItemData}->{COMMENT});
-        $self->{customs} = $itemHashMap->get($self->{basicItemData}->{CUSTOMS});
-        $self->setDownloads($itemHashMap->get($self->{basicItemData}->{DOWNLOADS}));
-        $self->{groups} = $itemHashMap->get($self->{basicItemData}->{GROUPS});
-        $self->{options} = $itemHashMap->get($self->{basicItemData}->{OPTIONS});
-        $self->{permissions} = $itemHashMap->get($self->{basicItemData}->{PERMISSIONS});
-        $self->{specials} = $itemHashMap->get($self->{basicItemData}->{SPECIALS});
-    return $self;
-}
-
-
-sub _new0 {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        if ($org::allbinary::business::user::commerce::inventory::item::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::user::commerce::inventory::item::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{PRODUCTSEARCHLOGGING})) {
-            $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{CONSTRUCTOR});
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_BasicItem_1 {itemHashMap} {
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget PRODUCTSEARCHLOGGING]]} {
+            [my jget logUtil] putF [[my jget commonStrings] jget START] [self] "Constructor(HashMap)"
         }
-        my $EMPTY = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-        $self->{itemId} = 'org::allbinary::data::generator::ProductIdGenerator'->new()->getNext();
-        $self->{number} = 'org::allbinary::string::CommonPhoneStrings'->getInstance()->{ZERO};
-        $self->{inBaskets} = $EMPTY;
-        $self->{weight} = $EMPTY;
-        $self->{enabled} = $EMPTY;
-        $self->{newOrUsed} = $EMPTY;
-        $self->{summary} = $EMPTY;
-        $self->{distributor} = $EMPTY;
-        $self->{idUsedByDistributor} = $EMPTY;
-        $self->{producedBy} = $EMPTY;
-        $self->{productionDate} = $EMPTY;
-        $self->{startProductionDate} = $EMPTY;
-        $self->{description} = $EMPTY;
-        $self->{keywords} = $EMPTY;
-        $self->{category} = $EMPTY;
-        $self->{type} = $EMPTY;
-        $self->{smallImage} = $EMPTY;
-        $self->{mediumImage} = $EMPTY;
-        $self->{largeImage} = $EMPTY;
-        $self->{timeEntered} = $EMPTY;
-        $self->{lastModified} = $EMPTY;
-        $self->{price} = 'org::allbinary::business::user::commerce::money::Money'->new();
-        $self->{comment} = $EMPTY;
-        $self->{customs} = $EMPTY;
-        $self->setDownloads($EMPTY);
-        $self->{groups} = $EMPTY;
-        $self->{options} = $EMPTY;
-        $self->{permissions} = $EMPTY;
-        $self->{specials} = $EMPTY;
-    return $self;
-}
+        my jset itemId [$itemHashMap get [[my jget basicItemData] jget ID]]
+        my jset number [$itemHashMap get [[my jget basicItemData] jget NUMBER]]
+        my jset inBaskets [$itemHashMap get [[my jget basicItemData] jget INBASKETS]]
+        my jset weight [$itemHashMap get [[my jget basicItemData] jget WEIGHT]]
+        my jset enabled [$itemHashMap get [[::EntryData::getInstance] jget ENABLE]]
+        my jset newOrUsed [$itemHashMap get [[my jget basicItemData] jget NEWORUSED]]
+        my jset summary [$itemHashMap get [[my jget basicItemData] jget SUMMARY]]
+        my jset distributor [$itemHashMap get [[my jget basicItemData] jget DISTRIBUTOR]]
+        my jset idUsedByDistributor [$itemHashMap get [[my jget basicItemData] jget IDUSEDBYDISTRIBUTOR]]
+        my jset producedBy [$itemHashMap get [[my jget basicItemData] jget PRODUCEDBY]]
+        my jset productionDate [$itemHashMap get [[my jget basicItemData] jget PRODUCTIONDATE]]
+        my jset startProductionDate [$itemHashMap get [[my jget basicItemData] jget STARTPRODUCTIONDATE]]
+        my jset description [$itemHashMap get [[my jget basicItemData] jget DESCRIPTION]]
+        my jset keywords [$itemHashMap get [[my jget basicItemData] jget KEYWORDS]]
+        my jset category [$itemHashMap get [[my jget basicItemData] jget CATEGORY]]
+        my jset type [$itemHashMap get [[my jget basicItemData] jget TYPE]]
+        my jset smallImage [$itemHashMap get [[my jget basicItemData] jget SMALLIMAGE]]
+        my jset mediumImage [$itemHashMap get [[my jget basicItemData] jget MEDIUMIMAGE]]
+        my jset largeImage [$itemHashMap get [[my jget basicItemData] jget LARGEIMAGE]]
+        my jset timeEntered [$itemHashMap get [[::EntryData::getInstance] jget TIMECREATED]]
+        my jset lastModified [$itemHashMap get [[::EntryData::getInstance] jget LASTMODIFIED]]
+        my jset price [::Money new [$itemHashMap get [[my jget basicItemData] jget PRICE]]]
+        my jset comment [$itemHashMap get [[my jget basicItemData] jget COMMENT]]
+        my jset customs [$itemHashMap get [[my jget basicItemData] jget CUSTOMS]]
+        my setDownloads [$itemHashMap get [[my jget basicItemData] jget DOWNLOADS]]
+        my jset groups [$itemHashMap get [[my jget basicItemData] jget GROUPS]]
+        my jset options [$itemHashMap get [[my jget basicItemData] jget OPTIONS]]
+        my jset permissions [$itemHashMap get [[my jget basicItemData] jget PERMISSIONS]]
+        my jset specials [$itemHashMap get [[my jget basicItemData] jget SPECIALS]]
+    }
+    
+    method jctor_BasicItem_2 {} {
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget PRODUCTSEARCHLOGGING]]} {
+            [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget CONSTRUCTOR]
+        }
+        set EMPTY [[::StringUtil::getInstance] jget EMPTY_STRING]
+        my jset itemId [[::ProductIdGenerator new] getNext]
+        my jset number [[::CommonPhoneStrings::getInstance] jget ZERO]
+        my jset inBaskets $EMPTY
+        my jset weight $EMPTY
+        my jset enabled $EMPTY
+        my jset newOrUsed $EMPTY
+        my jset summary $EMPTY
+        my jset distributor $EMPTY
+        my jset idUsedByDistributor $EMPTY
+        my jset producedBy $EMPTY
+        my jset productionDate $EMPTY
+        my jset startProductionDate $EMPTY
+        my jset description $EMPTY
+        my jset keywords $EMPTY
+        my jset category $EMPTY
+        my jset type $EMPTY
+        my jset smallImage $EMPTY
+        my jset mediumImage $EMPTY
+        my jset largeImage $EMPTY
+        my jset timeEntered $EMPTY
+        my jset lastModified $EMPTY
+        my jset price [::Money new]
+        my jset comment $EMPTY
+        my jset customs $EMPTY
+        my setDownloads $EMPTY
+        my jset groups $EMPTY
+        my jset options $EMPTY
+        my jset permissions $EMPTY
+        my jset specials $EMPTY
+    }
+    
 
+    method setId {itemId} {
+        my jset itemId $itemId
+    }
+    
 
-sub setId {
-    my ($self, $itemId) = @_;
-        $self->{itemId} = $itemId;
-}
+    method setNumber {number} {
+        my jset number $number
+    }
+    
 
+    method setInBaskets {value} {
+        my jset inBaskets $value
+    }
+    
 
-sub setNumber {
-    my ($self, $number) = @_;
-        $self->{number} = $number;
-}
+    method setWeight {value} {
+        my jset weight $value
+    }
+    
 
+    method setNewOrUsed {value} {
+        my jset newOrUsed $value
+    }
+    
 
-sub setInBaskets {
-    my ($self, $value) = @_;
-        $self->{inBaskets} = $value;
-}
+    method setSummary {value} {
+        my jset summary $value
+    }
+    
 
+    method setDistributor {value} {
+        my jset distributor $value
+    }
+    
 
-sub setWeight {
-    my ($self, $value) = @_;
-        $self->{weight} = $value;
-}
+    method setIdUsedByDistributor {value} {
+        my jset idUsedByDistributor $value
+    }
+    
 
+    method setProducedBy {value} {
+        my jset producedBy $value
+    }
+    
 
-sub setNewOrUsed {
-    my ($self, $value) = @_;
-        $self->{newOrUsed} = $value;
-}
+    method setProductionDate {value} {
+        my jset productionDate $value
+    }
+    
 
+    method setStartProductionDate {value} {
+        my jset startProductionDate $value
+    }
+    
 
-sub setSummary {
-    my ($self, $value) = @_;
-        $self->{summary} = $value;
-}
+    method setDescription {value} {
+        my jset description $value
+    }
+    
 
+    method setKeywords {value} {
+        my jset keywords $value
+    }
+    
 
-sub setDistributor {
-    my ($self, $value) = @_;
-        $self->{distributor} = $value;
-}
+    method setCategory {value} {
+        my jset category $value
+    }
+    
 
+    method setType {value} {
+        my jset type $value
+    }
+    
 
-sub setIdUsedByDistributor {
-    my ($self, $value) = @_;
-        $self->{idUsedByDistributor} = $value;
-}
+    method setSmallImage {value} {
+        my jset smallImage $value
+    }
+    
 
+    method setMediumImage {value} {
+        my jset mediumImage $value
+    }
+    
 
-sub setProducedBy {
-    my ($self, $value) = @_;
-        $self->{producedBy} = $value;
-}
+    method setLargeImage {value} {
+        my jset largeImage $value
+    }
+    
 
+    method setTimeEntered {value} {
+        my jset timeEntered $value
+    }
+    
 
-sub setProductionDate {
-    my ($self, $value) = @_;
-        $self->{productionDate} = $value;
-}
+    method setLastModified {value} {
+        my jset lastModified $value
+    }
+    
 
+    method setPrice {value} {
+        my jset price $value
+    }
+    
 
-sub setStartProductionDate {
-    my ($self, $value) = @_;
-        $self->{startProductionDate} = $value;
-}
+    method setComment {value} {
+        my jset comment $value
+    }
+    
 
+    method setCustoms {value} {
+        my jset customs $value
+    }
+    
 
-sub setDescription {
-    my ($self, $value) = @_;
-        $self->{description} = $value;
-}
-
-
-sub setKeywords {
-    my ($self, $value) = @_;
-        $self->{keywords} = $value;
-}
-
-
-sub setCategory {
-    my ($self, $value) = @_;
-        $self->{category} = $value;
-}
-
-
-sub setType {
-    my ($self, $value) = @_;
-        $self->{type} = $value;
-}
-
-
-sub setSmallImage {
-    my ($self, $value) = @_;
-        $self->{smallImage} = $value;
-}
-
-
-sub setMediumImage {
-    my ($self, $value) = @_;
-        $self->{mediumImage} = $value;
-}
-
-
-sub setLargeImage {
-    my ($self, $value) = @_;
-        $self->{largeImage} = $value;
-}
-
-
-sub setTimeEntered {
-    my ($self, $value) = @_;
-        $self->{timeEntered} = $value;
-}
-
-
-sub setLastModified {
-    my ($self, $value) = @_;
-        $self->{lastModified} = $value;
-}
-
-
-sub setPrice {
-    my ($self, $value) = @_;
-        $self->{price} = $value;
-}
-
-
-sub setComment {
-    my ($self, $value) = @_;
-        $self->{comment} = $value;
-}
-
-
-sub setCustoms {
-    my ($self, $value) = @_;
-        $self->{customs} = $value;
-}
-
-
-sub setDownloads {
-    my ($self, $value) = @_;
-        $self->{downloads} = $value;
-        if (!'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($self->{downloads})) {
-            my $downloadInteger = ("" . ($self->{downloads}));
-            if (int($downloadInteger) != 0) {
-                $self->setDownloadable(1);
+    method setDownloads {value} {
+        my variable downloads
+        my jset downloads $value
+        if {[expr {![[::StringValidationUtil::getInstance] isEmpty $downloads]}]} {
+            set downloadInteger [jstr $downloads]
+            if {[expr {[junbox $downloadInteger intValue] != 0}]} {
+                my setDownloadable true
             }
         }
-}
-
-
-sub setGroups {
-    my ($self, $value) = @_;
-        $self->{groups} = $value;
-}
-
-
-sub setOptions {
-    my ($self, $value) = @_;
-        $self->{options} = $value;
-}
-
-
-sub setPermissions {
-    my ($self, $value) = @_;
-        $self->{permissions} = $value;
-}
-
-
-sub setSpecials {
-    my ($self, $value) = @_;
-        $self->{specials} = $value;
-}
-
-
-sub setEnabled {
-    my ($self, $value) = @_;
-        $self->{enabled} = $value;
-}
-
-
-sub getId {
-    my ($self) = @_;
-        return $self->{itemId};
-}
-
-
-sub getNumber {
-    my ($self) = @_;
-        return $self->{number};
-}
-
-
-sub getInBaskets {
-    my ($self) = @_;
-        return $self->{inBaskets};
-}
-
-
-sub getWeight {
-    my ($self) = @_;
-        return $self->{weight};
-}
-
-
-sub getNewOrUsed {
-    my ($self) = @_;
-        return $self->{newOrUsed};
-}
-
-
-sub getSummary {
-    my ($self) = @_;
-        return $self->{summary};
-}
-
-
-sub getDistributor {
-    my ($self) = @_;
-        return $self->{distributor};
-}
-
-
-sub getIdUsedByDistributor {
-    my ($self) = @_;
-        return $self->{idUsedByDistributor};
-}
-
-
-sub getProducedBy {
-    my ($self) = @_;
-        return $self->{producedBy};
-}
-
-
-sub getProductionDate {
-    my ($self) = @_;
-        return $self->{productionDate};
-}
-
-
-sub getStartProductionDate {
-    my ($self) = @_;
-        return $self->{startProductionDate};
-}
-
-
-sub getDescription {
-    my ($self) = @_;
-        return $self->{description};
-}
-
-
-sub getKeywords {
-    my ($self) = @_;
-        return $self->{keywords};
-}
-
-
-sub getCategory {
-    my ($self) = @_;
-        return $self->{category};
-}
-
-
-sub getType {
-    my ($self) = @_;
-        return $self->{type};
-}
-
-
-sub getSmallImage {
-    my ($self) = @_;
-        return $self->{smallImage};
-}
-
-
-sub getMediumImage {
-    my ($self) = @_;
-        return $self->{mediumImage};
-}
-
-
-sub getLargeImage {
-    my ($self) = @_;
-        return $self->{largeImage};
-}
-
-
-sub getTimeEntered {
-    my ($self) = @_;
-        return $self->{timeEntered};
-}
-
-
-sub getLastModified {
-    my ($self) = @_;
-        return $self->{lastModified};
-}
-
-
-sub getPrice {
-    my ($self) = @_;
-        return $self->{price};
-}
-
-
-sub getComment {
-    my ($self) = @_;
-        return $self->{comment};
-}
-
-
-sub getCustoms {
-    my ($self) = @_;
-        return $self->{customs};
-}
-
-
-sub getDownloads {
-    my ($self) = @_;
-        return $self->{downloads};
-}
-
-
-sub getGroups {
-    my ($self) = @_;
-        return $self->{groups};
-}
-
-
-sub getOptions {
-    my ($self) = @_;
-        return $self->{options};
-}
-
-
-sub getPermissions {
-    my ($self) = @_;
-        return $self->{permissions};
-}
-
-
-sub getSpecials {
-    my ($self) = @_;
-        return $self->{specials};
-}
-
-
-sub setDownloadable {
-    my ($self, $downloadable) = @_;
-        $self->{downloadable} = $downloadable;
-}
-
-
-sub isDownloadable {
-    my ($self) = @_;
-        return $self->{downloadable};
-}
-
-
-sub getEnabled {
-    my ($self) = @_;
-        return $self->{enabled};
-}
-
-
-sub getTotal {
-    my ($self) = @_;
-        my $itemTotal = 'org::allbinary::business::user::commerce::money::Money'->new($self->{price});
-        $itemTotal->multiply(int($self->{number}));
-        return $itemTotal;
-}
-
-
-sub toHashMap {
-    my ($self) = @_;
-        if ($org::allbinary::business::user::commerce::inventory::item::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::user::commerce::inventory::item::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{PRODUCTSEARCHLOGGING})) {
-            $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "toHashMap");
+    }
+    
+
+    method setGroups {value} {
+        my jset groups $value
+    }
+    
+
+    method setOptions {value} {
+        my jset options $value
+    }
+    
+
+    method setPermissions {value} {
+        my jset permissions $value
+    }
+    
+
+    method setSpecials {value} {
+        my jset specials $value
+    }
+    
+
+    method setEnabled {value} {
+        my jset enabled $value
+    }
+    
+
+    method getId {} {
+        return [my jget itemId]
+    }
+    
+
+    method getNumber {} {
+        return [my jget number]
+    }
+    
+
+    method getInBaskets {} {
+        return [my jget inBaskets]
+    }
+    
+
+    method getWeight {} {
+        return [my jget weight]
+    }
+    
+
+    method getNewOrUsed {} {
+        return [my jget newOrUsed]
+    }
+    
+
+    method getSummary {} {
+        return [my jget summary]
+    }
+    
+
+    method getDistributor {} {
+        return [my jget distributor]
+    }
+    
+
+    method getIdUsedByDistributor {} {
+        return [my jget idUsedByDistributor]
+    }
+    
+
+    method getProducedBy {} {
+        return [my jget producedBy]
+    }
+    
+
+    method getProductionDate {} {
+        return [my jget productionDate]
+    }
+    
+
+    method getStartProductionDate {} {
+        return [my jget startProductionDate]
+    }
+    
+
+    method getDescription {} {
+        return [my jget description]
+    }
+    
+
+    method getKeywords {} {
+        return [my jget keywords]
+    }
+    
+
+    method getCategory {} {
+        return [my jget category]
+    }
+    
+
+    method getType {} {
+        return [my jget type]
+    }
+    
+
+    method getSmallImage {} {
+        return [my jget smallImage]
+    }
+    
+
+    method getMediumImage {} {
+        return [my jget mediumImage]
+    }
+    
+
+    method getLargeImage {} {
+        return [my jget largeImage]
+    }
+    
+
+    method getTimeEntered {} {
+        return [my jget timeEntered]
+    }
+    
+
+    method getLastModified {} {
+        return [my jget lastModified]
+    }
+    
+
+    method getPrice {} {
+        return [my jget price]
+    }
+    
+
+    method getComment {} {
+        return [my jget comment]
+    }
+    
+
+    method getCustoms {} {
+        return [my jget customs]
+    }
+    
+
+    method getDownloads {} {
+        return [my jget downloads]
+    }
+    
+
+    method getGroups {} {
+        return [my jget groups]
+    }
+    
+
+    method getOptions {} {
+        return [my jget options]
+    }
+    
+
+    method getPermissions {} {
+        return [my jget permissions]
+    }
+    
+
+    method getSpecials {} {
+        return [my jget specials]
+    }
+    
+
+    method setDownloadable {downloadable} {
+        my jset downloadable $downloadable
+    }
+    
+
+    method isDownloadable {} {
+        return [my jget downloadable]
+    }
+    
+
+    method getEnabled {} {
+        return [my jget enabled]
+    }
+    
+
+    method getTotal {} {
+        set itemTotal [::Money new [my jget price]]
+        $itemTotal multiply [junbox [my jget number] intValue]
+        return $itemTotal
+    }
+    
+
+    method toHashMap {} {
+        my variable basicItemData
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget PRODUCTSEARCHLOGGING]]} {
+            [my jget logUtil] putF [[my jget commonStrings] jget START] [self] "toHashMap"
         }
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $hashMap->put($self->{basicItemData}->{ID}, $self->{itemId});
-        $hashMap->put($self->{basicItemData}->{NUMBER}, $self->{number});
-        $hashMap->put($self->{basicItemData}->{INBASKETS}, $self->{inBaskets});
-        $hashMap->put($self->{basicItemData}->{WEIGHT}, $self->{weight});
-        $hashMap->put('org::allbinary::business::entry::EntryData'->getInstance()->{ENABLE}, $self->{enabled});
-        $hashMap->put($self->{basicItemData}->{NEWORUSED}, $self->{newOrUsed});
-        $hashMap->put($self->{basicItemData}->{SUMMARY}, $self->{summary});
-        $hashMap->put($self->{basicItemData}->{DISTRIBUTOR}, $self->{distributor});
-        $hashMap->put($self->{basicItemData}->{IDUSEDBYDISTRIBUTOR}, $self->{idUsedByDistributor});
-        $hashMap->put($self->{basicItemData}->{PRODUCEDBY}, $self->{producedBy});
-        $hashMap->put($self->{basicItemData}->{PRODUCTIONDATE}, $self->{productionDate});
-        $hashMap->put($self->{basicItemData}->{STARTPRODUCTIONDATE}, $self->{startProductionDate});
-        $hashMap->put($self->{basicItemData}->{DESCRIPTION}, $self->{description});
-        $hashMap->put($self->{basicItemData}->{KEYWORDS}, $self->{keywords});
-        $hashMap->put($self->{basicItemData}->{CATEGORY}, $self->{category});
-        $hashMap->put($self->{basicItemData}->{TYPE}, $self->{type});
-        $hashMap->put($self->{basicItemData}->{SMALLIMAGE}, $self->{smallImage});
-        $hashMap->put($self->{basicItemData}->{MEDIUMIMAGE}, $self->{mediumImage});
-        $hashMap->put($self->{basicItemData}->{LARGEIMAGE}, $self->{largeImage});
-        my $calendar = 'java::util::Calendar'->getInstance();
-        my $time = $calendar->getTimeInMillis()->toString();
-        $hashMap->put('org::allbinary::business::entry::EntryData'->getInstance()->{LASTMODIFIED}, $time);
-        $hashMap->put($self->{basicItemData}->{PRICE}, $self->{price}->toString());
-        $hashMap->put($self->{basicItemData}->{COMMENT}, $self->{comment});
-        $hashMap->put($self->{basicItemData}->{CUSTOMS}, $self->{customs});
-        $hashMap->put($self->{basicItemData}->{DOWNLOADS}, $self->getDownloads());
-        $hashMap->put($self->{basicItemData}->{GROUPS}, $self->{groups});
-        $hashMap->put($self->{basicItemData}->{OPTIONS}, $self->{options});
-        $hashMap->put($self->{basicItemData}->{PERMISSIONS}, $self->{permissions});
-        $hashMap->put($self->{basicItemData}->{SPECIALS}, $self->{specials});
-        return $hashMap;
-}
+        set hashMap [[::StdUtil::getInstance] createHashMap]
+        $hashMap put [$basicItemData jget ID] [my jget itemId]
+        $hashMap put [$basicItemData jget NUMBER] [my jget number]
+        $hashMap put [$basicItemData jget INBASKETS] [my jget inBaskets]
+        $hashMap put [$basicItemData jget WEIGHT] [my jget weight]
+        $hashMap put [[::EntryData::getInstance] jget ENABLE] [my jget enabled]
+        $hashMap put [$basicItemData jget NEWORUSED] [my jget newOrUsed]
+        $hashMap put [$basicItemData jget SUMMARY] [my jget summary]
+        $hashMap put [$basicItemData jget DISTRIBUTOR] [my jget distributor]
+        $hashMap put [$basicItemData jget IDUSEDBYDISTRIBUTOR] [my jget idUsedByDistributor]
+        $hashMap put [$basicItemData jget PRODUCEDBY] [my jget producedBy]
+        $hashMap put [$basicItemData jget PRODUCTIONDATE] [my jget productionDate]
+        $hashMap put [$basicItemData jget STARTPRODUCTIONDATE] [my jget startProductionDate]
+        $hashMap put [$basicItemData jget DESCRIPTION] [my jget description]
+        $hashMap put [$basicItemData jget KEYWORDS] [my jget keywords]
+        $hashMap put [$basicItemData jget CATEGORY] [my jget category]
+        $hashMap put [$basicItemData jget TYPE] [my jget type]
+        $hashMap put [$basicItemData jget SMALLIMAGE] [my jget smallImage]
+        $hashMap put [$basicItemData jget MEDIUMIMAGE] [my jget mediumImage]
+        $hashMap put [$basicItemData jget LARGEIMAGE] [my jget largeImage]
+        set calendar [::Calendar::getInstance]
+        set time [jstr [$calendar getTimeInMillis]]
+        $hashMap put [[::EntryData::getInstance] jget LASTMODIFIED] $time
+        $hashMap put [$basicItemData jget PRICE] [jstr [my jget price]]
+        $hashMap put [$basicItemData jget COMMENT] [my jget comment]
+        $hashMap put [$basicItemData jget CUSTOMS] [my jget customs]
+        $hashMap put [$basicItemData jget DOWNLOADS] [my getDownloads]
+        $hashMap put [$basicItemData jget GROUPS] [my jget groups]
+        $hashMap put [$basicItemData jget OPTIONS] [my jget options]
+        $hashMap put [$basicItemData jget PERMISSIONS] [my jget permissions]
+        $hashMap put [$basicItemData jget SPECIALS] [my jget specials]
+        return $hashMap
+    }
+    
 
-
-sub toVector {
-    my ($self) = @_;
-        if ($org::allbinary::business::user::commerce::inventory::item::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::user::commerce::inventory::item::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{PRODUCTSEARCHLOGGING})) {
-            $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "toVector");
+    method toVector {} {
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget PRODUCTSEARCHLOGGING]]} {
+            [my jget logUtil] putF [[my jget commonStrings] jget START] [self] "toVector"
         }
-        my $values = 'org::allbinary::util::BasicArrayListD'->new();
-        $values->add($self->{itemId});
-        $values->add($self->{number});
-        $values->add($self->{inBaskets});
-        $values->add($self->{weight});
-        $values->add($self->{enabled});
-        $values->add($self->{newOrUsed});
-        $values->add($self->{summary});
-        $values->add($self->{distributor});
-        $values->add($self->{idUsedByDistributor});
-        $values->add($self->{producedBy});
-        $values->add($self->{productionDate});
-        $values->add($self->{startProductionDate});
-        $values->add($self->{description});
-        $values->add($self->{keywords});
-        $values->add($self->{category});
-        $values->add($self->{type});
-        $values->add($self->getSmallImage());
-        $values->add($self->getMediumImage());
-        $values->add($self->getLargeImage());
-        my $calendar = 'java::util::Calendar'->getInstance();
-        my $time = $calendar->getTimeInMillis()->toString();
-        $values->add($time);
-        $values->add($time);
-        $values->add($self->{price}->toString());
-        $values->add($self->{comment});
-        $values->add($self->{customs});
-        $values->add($self->getDownloads());
-        $values->add($self->{groups});
-        $values->add($self->{options});
-        $values->add($self->{permissions});
-        $values->add($self->{specials});
-        return $values;
+        set values [::BasicArrayListD new]
+        $values add [my jget itemId]
+        $values add [my jget number]
+        $values add [my jget inBaskets]
+        $values add [my jget weight]
+        $values add [my jget enabled]
+        $values add [my jget newOrUsed]
+        $values add [my jget summary]
+        $values add [my jget distributor]
+        $values add [my jget idUsedByDistributor]
+        $values add [my jget producedBy]
+        $values add [my jget productionDate]
+        $values add [my jget startProductionDate]
+        $values add [my jget description]
+        $values add [my jget keywords]
+        $values add [my jget category]
+        $values add [my jget type]
+        $values add [my getSmallImage]
+        $values add [my getMediumImage]
+        $values add [my getLargeImage]
+        set calendar [::Calendar::getInstance]
+        set time [jstr [$calendar getTimeInMillis]]
+        $values add $time
+        $values add $time
+        $values add [jstr [my jget price]]
+        $values add [my jget comment]
+        $values add [my jget customs]
+        $values add [my getDownloads]
+        $values add [my jget groups]
+        $values add [my jget options]
+        $values add [my jget permissions]
+        $values add [my jget specials]
+        return $values
+    }
+    
+
+    method getKey {} {
+        return [my getId]
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.inventory.item.BasicItem} ::BasicItem {::ItemInterface}
+
+namespace eval ::BasicItem {
 }
 
-
-# throws Exception
-sub getKey {
-    my ($self) = @_;
-        return $self->getId();
-}
-
-use java::lang::Object ();
-use java::util::Calendar ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::entry::EntryData ();
-use org::allbinary::business::user::commerce::money::Money ();
-use org::allbinary::business::user::commerce::money::MoneyException ();
-use org::allbinary::data::generator::ProductIdGenerator ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::string::CommonPhoneStrings ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::business::user::commerce::inventory::item::ItemInterface ();
-use org::allbinary::business::user::commerce::inventory::item::BasicItemData ();
-
-1;
 

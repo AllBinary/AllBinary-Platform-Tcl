@@ -25,12 +25,13 @@ oo::class create ::FullScreenPaintable {
 
 oo::define ::FullScreenPaintable {
     method initDefaults_FullScreenPaintable {} {
-        my jset displayInfo {}
-        my jset myFontProcessor {}
-        my jset FULLSCREEN_TEXT {}
-        my jset anchor 0
-        my jset Y 0
-        my jset beginWidth 0
+        my variable displayInfo myFontProcessor FULLSCREEN_TEXT anchor Y beginWidth
+        set displayInfo {}
+        set myFontProcessor {}
+        set FULLSCREEN_TEXT {}
+        set anchor 0
+        set Y 0
+        set beginWidth 0
     }
     method initFields_FullScreenPaintable {} {
         my jset displayInfo [::DisplayInfoSingleton::getInstance]
@@ -59,9 +60,10 @@ oo::define ::FullScreenPaintable {
     
 
     method paint {graphics} {
+        my variable displayInfo
         [my jget myFontProcessor] process $graphics
-        set halfWidth [[my jget displayInfo] getLastHalfWidth]
-        set height [[my jget displayInfo] getLastHeight]
+        set halfWidth [$displayInfo getLastHalfWidth]
+        set height [$displayInfo getLastHeight]
         $graphics drawString [my jget FULLSCREEN_TEXT] [jint [expr {$halfWidth - [my jget beginWidth]}]] [jint [expr {$height - [my jget Y]}]] [my jget anchor]
     }
 }

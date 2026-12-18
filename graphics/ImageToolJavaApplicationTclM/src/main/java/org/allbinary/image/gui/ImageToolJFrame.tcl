@@ -11,651 +11,1034 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.image.gui
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::JFrame}
 
-package org::allbinary::image::gui::ImageToolJFrame;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::gui::dialog::FileJDialogListenerInterface';
-
-our $imageProcessorInputCompositeInterface = undef;
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{fileJDialog} = undef;
-    $self->{imageProcessorInput} = undef;
-    $self->{analysisActionJDialog} = undef;
-    $self->{analyzeJMenuItem} = undef;
-    $self->{blueJLabel} = undef;
-    $self->{colorRangeJLabel} = undef;
-    $self->{createStripImageJMenuItem} = undef;
-    $self->{fileJMenu} = undef;
-    $self->{generateSpriteSplitterMenuItem} = undef;
-    $self->{generateRotationMenuItem} = undef;
-    $self->{generateMirrorSpriteMenuItem} = undef;
-    $self->{generateRotationSpriteJMenuItem} = undef;
-    $self->{greenJLabel} = undef;
-    $self->{jPanel1} = undef;
-    $self->{mainJMenuBar} = undef;
-    $self->{maxBlueJTextField} = undef;
-    $self->{maxGreenJTextField} = undef;
-    $self->{maxJLabel} = undef;
-    $self->{maxRedJTextField} = undef;
-    $self->{minBlueJTextField} = undef;
-    $self->{minGreenJTextField} = undef;
-    $self->{minJLabel} = undef;
-    $self->{minRedJTextField} = undef;
-    $self->{mirrorJMenuItem} = undef;
-    $self->{okJButton} = undef;
-    $self->{openImageJMenuItem} = undef;
-    $self->{processingJMenu} = undef;
-    $self->{redJLabel} = undef;
-    $self->{scaleImagesJMenuItem} = undef;
-    $self->{canvasImagesJMenuItem} = undef;
-    $self->{createIconImagesJMenuItem} = undef;
-    $self->{titleJLabel} = undef;
+if {[info object isa class ::ImageToolJFrame]} {
+    oo::define ::ImageToolJFrame superclass ::JFrame
+} else {
+oo::class create ::ImageToolJFrame {
+    superclass ::JFrame
+}
 }
 
+oo::define ::ImageToolJFrame {
+    method initDefaults_ImageToolJFrame {} {
+        my variable logUtil commonStrings fileJDialog imageProcessorInput analysisActionJDialog analyzeJMenuItem blueJLabel colorRangeJLabel createStripImageJMenuItem fileJMenu generateSpriteSplitterMenuItem generateRotationMenuItem generateMirrorSpriteMenuItem generateRotationSpriteJMenuItem greenJLabel jPanel1 mainJMenuBar maxBlueJTextField maxGreenJTextField maxJLabel maxRedJTextField minBlueJTextField minGreenJTextField minJLabel minRedJTextField mirrorJMenuItem okJButton openImageJMenuItem processingJMenu redJLabel scaleImagesJMenuItem canvasImagesJMenuItem createIconImagesJMenuItem titleJLabel
+        set logUtil {}
+        set commonStrings {}
+        set fileJDialog {}
+        set imageProcessorInput {}
+        set analysisActionJDialog {}
+        set analyzeJMenuItem {}
+        set blueJLabel {}
+        set colorRangeJLabel {}
+        set createStripImageJMenuItem {}
+        set fileJMenu {}
+        set generateSpriteSplitterMenuItem {}
+        set generateRotationMenuItem {}
+        set generateMirrorSpriteMenuItem {}
+        set generateRotationSpriteJMenuItem {}
+        set greenJLabel {}
+        set jPanel1 {}
+        set mainJMenuBar {}
+        set maxBlueJTextField {}
+        set maxGreenJTextField {}
+        set maxJLabel {}
+        set maxRedJTextField {}
+        set minBlueJTextField {}
+        set minGreenJTextField {}
+        set minJLabel {}
+        set minRedJTextField {}
+        set mirrorJMenuItem {}
+        set okJButton {}
+        set openImageJMenuItem {}
+        set processingJMenu {}
+        set redJLabel {}
+        set scaleImagesJMenuItem {}
+        set canvasImagesJMenuItem {}
+        set createIconImagesJMenuItem {}
+        set titleJLabel {}
+    }
+    method initFields_ImageToolJFrame {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_ImageToolJFrame
+        next
+        my initFields_ImageToolJFrame
+        my initComponents
+        set commonPhoneStrings [::CommonPhoneStrings::getInstance]
+        my setSize 640 480
+        [my getMaxRedJTextField] setText "255"
+        [my getMaxGreenJTextField] setText "255"
+        [my getMaxBlueJTextField] setText "255"
+        [my getMinRedJTextField] setText [$commonPhoneStrings jget ZERO]
+        [my getMinGreenJTextField] setText [$commonPhoneStrings jget ZERO]
+        [my getMinBlueJTextField] setText [$commonPhoneStrings jget ZERO]
+        my jset fileJDialog [::FileJDialog new]
+        [my jget fileJDialog] addFinishedListener [self]
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->initComponents();
-        my $commonPhoneStrings = 'org::allbinary::string::CommonPhoneStrings'->getInstance();
-        $self->setSize(640, 480);
-        $self->getMaxRedJTextField()->setText("255");
-        $self->getMaxGreenJTextField()->setText("255");
-        $self->getMaxBlueJTextField()->setText("255");
-        $self->getMinRedJTextField()->setText($commonPhoneStrings->{ZERO});
-        $self->getMinGreenJTextField()->setText($commonPhoneStrings->{ZERO});
-        $self->getMinBlueJTextField()->setText($commonPhoneStrings->{ZERO});
-        $self->{fileJDialog} = 'org::allbinary::gui::dialog::FileJDialog'->new();
-        $self->{fileJDialog}->addFinishedListener($self);
-    return $self;
-}
+    method initComponents {} {
+        my variable analysisActionJDialog analyzeJMenuItem blueJLabel colorRangeJLabel createStripImageJMenuItem fileJMenu generateSpriteSplitterMenuItem generateRotationMenuItem generateMirrorSpriteMenuItem generateRotationSpriteJMenuItem greenJLabel jPanel1 mainJMenuBar maxBlueJTextField maxGreenJTextField maxJLabel maxRedJTextField minBlueJTextField minGreenJTextField minJLabel minRedJTextField mirrorJMenuItem okJButton openImageJMenuItem processingJMenu redJLabel scaleImagesJMenuItem canvasImagesJMenuItem createIconImagesJMenuItem titleJLabel
+        my jset analysisActionJDialog [::JDialog new]
+        my jset titleJLabel [::JLabel new]
+        my jset colorRangeJLabel [::JLabel new]
+        my jset redJLabel [::JLabel new]
+        my jset minJLabel [::JLabel new]
+        my jset maxJLabel [::JLabel new]
+        my jset greenJLabel [::JLabel new]
+        my jset blueJLabel [::JLabel new]
+        my jset minRedJTextField [::JTextField new]
+        my jset maxRedJTextField [::JTextField new]
+        my jset maxGreenJTextField [::JTextField new]
+        my jset minBlueJTextField [::JTextField new]
+        my jset maxBlueJTextField [::JTextField new]
+        my jset okJButton [::JButton new]
+        my jset minGreenJTextField [::JTextField new]
+        my jset jPanel1 [::JPanel new]
+        my jset mainJMenuBar [::JMenuBar new]
+        my jset fileJMenu [::JMenu new]
+        my jset openImageJMenuItem [::JMenuItem new]
+        my jset processingJMenu [::JMenu new]
+        my jset analyzeJMenuItem [::JMenuItem new]
+        my jset generateSpriteSplitterMenuItem [::JMenuItem new]
+        my jset generateRotationMenuItem [::JMenuItem new]
+        my jset generateMirrorSpriteMenuItem [::JMenuItem new]
+        my jset generateRotationSpriteJMenuItem [::JMenuItem new]
+        my jset createStripImageJMenuItem [::JMenuItem new]
+        my jset mirrorJMenuItem [::JMenuItem new]
+        my jset scaleImagesJMenuItem [::JMenuItem new]
+        my jset canvasImagesJMenuItem [::JMenuItem new]
+        my jset createIconImagesJMenuItem [::JMenuItem new]
+        $analysisActionJDialog setMinimumSize [::Dimension new 350 250]
+        $titleJLabel setText "              Color At Action Options            "
+        $colorRangeJLabel setText "Color Range"
+        $redJLabel setText "Red:"
+        $minJLabel setText "Minimum"
+        $maxJLabel setText "Maximum"
+        $greenJLabel setText "Green:"
+        $blueJLabel setText "Blue:"
+        $okJButton setText "OK"
+        $okJButton addActionListener [::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_1 new [self]]
+        set analysisActionJDialogLayout [::GroupLayout new [$analysisActionJDialog getContentPane]]
+        [$analysisActionJDialog getContentPane] setLayout $analysisActionJDialogLayout
+        $analysisActionJDialogLayout setHorizontalGroup [[$analysisActionJDialogLayout createParallelGroup [::GroupLayout::staticGet_LEADING]] add [[[$analysisActionJDialogLayout createSequentialGroup] addContainerGap] add [[[$analysisActionJDialogLayout createParallelGroup [::GroupLayout::staticGet_LEADING]] add [[[[[[[$analysisActionJDialogLayout createSequentialGroup] add [[[[[$analysisActionJDialogLayout createParallelGroup [::GroupLayout::staticGet_LEADING]] add $blueJLabel] add $greenJLabel] add $redJLabel] add $colorRangeJLabel]] add 29 29 29] add [[[$analysisActionJDialogLayout createParallelGroup [::GroupLayout::staticGet_LEADING]] add [::GroupLayout::staticGet_TRAILING] $minJLabel [::GroupLayout::staticGet_DEFAULT_SIZE] 58 [::Short::staticGet_MAX_VALUE]] add [[[[[$analysisActionJDialogLayout createParallelGroup [::GroupLayout::staticGet_TRAILING] false] add [::GroupLayout::staticGet_LEADING] $minBlueJTextField] add [::GroupLayout::staticGet_LEADING] $minGreenJTextField] add [::GroupLayout::staticGet_LEADING] $minRedJTextField [::GroupLayout::staticGet_DEFAULT_SIZE] 42 [::Short::staticGet_MAX_VALUE]] add [::GroupLayout::staticGet_LEADING] $okJButton]]] addPreferredGap [::LayoutStyle::staticGet_RELATED]] add [[[$analysisActionJDialogLayout createParallelGroup [::GroupLayout::staticGet_TRAILING]] add [::GroupLayout::staticGet_LEADING] [[[$analysisActionJDialogLayout createSequentialGroup] add [[[$analysisActionJDialogLayout createParallelGroup [::GroupLayout::staticGet_TRAILING] false] add [::GroupLayout::staticGet_LEADING] $maxRedJTextField] add [::GroupLayout::staticGet_LEADING] [[[$analysisActionJDialogLayout createSequentialGroup] add 1 1 1] add [[[$analysisActionJDialogLayout createParallelGroup [::GroupLayout::staticGet_LEADING]] add $maxBlueJTextField] add $maxGreenJTextField [::GroupLayout::staticGet_PREFERRED_SIZE] 43 [::GroupLayout::staticGet_PREFERRED_SIZE]]]]] addPreferredGap [::LayoutStyle::staticGet_RELATED] 17 [::Short::staticGet_MAX_VALUE]]] add [::GroupLayout::staticGet_LEADING] $maxJLabel [::GroupLayout::staticGet_DEFAULT_SIZE] 61 [::Short::staticGet_MAX_VALUE]]] addContainerGap]] add [::GroupLayout::staticGet_TRAILING] [[[$analysisActionJDialogLayout createSequentialGroup] add $titleJLabel] add 25 25 25]]]]
+        $analysisActionJDialogLayout setVerticalGroup [[$analysisActionJDialogLayout createParallelGroup [::GroupLayout::staticGet_LEADING]] add [[[[[[[[[[[[[$analysisActionJDialogLayout createSequentialGroup] add $titleJLabel] addPreferredGap [::LayoutStyle::staticGet_RELATED]] add [[[[$analysisActionJDialogLayout createParallelGroup [::GroupLayout::staticGet_BASELINE]] add $minJLabel] add $colorRangeJLabel] add $maxJLabel]] addPreferredGap [::LayoutStyle::staticGet_RELATED]] add [[[$analysisActionJDialogLayout createParallelGroup [::GroupLayout::staticGet_TRAILING]] add $redJLabel] add [[[$analysisActionJDialogLayout createParallelGroup [::GroupLayout::staticGet_BASELINE]] add $minRedJTextField [::GroupLayout::staticGet_PREFERRED_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_PREFERRED_SIZE]] add $maxRedJTextField [::GroupLayout::staticGet_PREFERRED_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_PREFERRED_SIZE]]]] addPreferredGap [::LayoutStyle::staticGet_RELATED]] add [[[$analysisActionJDialogLayout createParallelGroup [::GroupLayout::staticGet_TRAILING]] add $greenJLabel] add [[[$analysisActionJDialogLayout createParallelGroup [::GroupLayout::staticGet_BASELINE]] add $minGreenJTextField [::GroupLayout::staticGet_PREFERRED_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_PREFERRED_SIZE]] add $maxGreenJTextField [::GroupLayout::staticGet_PREFERRED_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_PREFERRED_SIZE]]]] addPreferredGap [::LayoutStyle::staticGet_RELATED]] add [[[$analysisActionJDialogLayout createParallelGroup [::GroupLayout::staticGet_TRAILING]] add $blueJLabel] add [[[$analysisActionJDialogLayout createParallelGroup [::GroupLayout::staticGet_BASELINE]] add $minBlueJTextField [::GroupLayout::staticGet_PREFERRED_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_PREFERRED_SIZE]] add $maxBlueJTextField [::GroupLayout::staticGet_PREFERRED_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_PREFERRED_SIZE]]]] add 16 16 16] add $okJButton] addContainerGap [::GroupLayout::staticGet_DEFAULT_SIZE] [::Short::staticGet_MAX_VALUE]]]
+        my setDefaultCloseOperation [::WindowConstants::staticGet_EXIT_ON_CLOSE]
+        [my getContentPane] setLayout [::GridLayout new 1 0]
+        $jPanel1 setLayout [::GridLayout new 1 0]
+        [my getContentPane] add $jPanel1
+        $fileJMenu setText "File"
+        $fileJMenu addActionListener [::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_2 new [self]]
+        $openImageJMenuItem setText "Open"
+        $openImageJMenuItem addActionListener [::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_3 new [self]]
+        $fileJMenu add $openImageJMenuItem
+        $mainJMenuBar add $fileJMenu
+        $processingJMenu setText "Processing"
+        $processingJMenu addActionListener [::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_4 new [self]]
+        $analyzeJMenuItem setText "Image Analyze"
+        $analyzeJMenuItem addActionListener [::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_5 new [self]]
+        $processingJMenu add $analyzeJMenuItem
+        $generateMirrorSpriteMenuItem setText "Mirror Sprite Generator"
+        $generateMirrorSpriteMenuItem addActionListener [::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_6 new [self]]
+        $processingJMenu add $generateMirrorSpriteMenuItem
+        $generateRotationSpriteJMenuItem setText "Rotation Sprite Generator"
+        $generateRotationSpriteJMenuItem addActionListener [::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_7 new [self]]
+        $processingJMenu add $generateRotationSpriteJMenuItem
+        $generateSpriteSplitterMenuItem setText "Sprite Splitter Generator"
+        $generateSpriteSplitterMenuItem addActionListener [::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_8 new [self]]
+        $processingJMenu add $generateSpriteSplitterMenuItem
+        $generateRotationMenuItem setText "Rotate Image Generator"
+        $generateRotationMenuItem addActionListener [::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_9 new [self]]
+        $processingJMenu add $generateRotationMenuItem
+        $createStripImageJMenuItem setText "Multi Image Unifier"
+        $createStripImageJMenuItem addActionListener [::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_10 new [self]]
+        $processingJMenu add $createStripImageJMenuItem
+        $mirrorJMenuItem setText "Mirror Image(s)"
+        $mirrorJMenuItem addActionListener [::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_11 new [self]]
+        $processingJMenu add $mirrorJMenuItem
+        $scaleImagesJMenuItem setText "Scale Image(s)"
+        $scaleImagesJMenuItem addActionListener [::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_12 new [self]]
+        $processingJMenu add $scaleImagesJMenuItem
+        $canvasImagesJMenuItem setText "Canvas Image(s)"
+        $canvasImagesJMenuItem addActionListener [::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_13 new [self]]
+        $processingJMenu add $canvasImagesJMenuItem
+        $createIconImagesJMenuItem setText "Create Icon Image(s)"
+        $createIconImagesJMenuItem addActionListener [::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_14 new [self]]
+        $processingJMenu add $createIconImagesJMenuItem
+        $mainJMenuBar add $processingJMenu
+        my setJMenuBar $mainJMenuBar
+        my pack
+    }
+    
 
-
-sub initComponents {
-    my ($self) = @_;
-        $self->{analysisActionJDialog} = 'javax::swing::JDialog'->new();
-        $self->{titleJLabel} = 'javax::swing::JLabel'->new();
-        $self->{colorRangeJLabel} = 'javax::swing::JLabel'->new();
-        $self->{redJLabel} = 'javax::swing::JLabel'->new();
-        $self->{minJLabel} = 'javax::swing::JLabel'->new();
-        $self->{maxJLabel} = 'javax::swing::JLabel'->new();
-        $self->{greenJLabel} = 'javax::swing::JLabel'->new();
-        $self->{blueJLabel} = 'javax::swing::JLabel'->new();
-        $self->{minRedJTextField} = 'javax::swing::JTextField'->new();
-        $self->{maxRedJTextField} = 'javax::swing::JTextField'->new();
-        $self->{maxGreenJTextField} = 'javax::swing::JTextField'->new();
-        $self->{minBlueJTextField} = 'javax::swing::JTextField'->new();
-        $self->{maxBlueJTextField} = 'javax::swing::JTextField'->new();
-        $self->{okJButton} = 'javax::swing::JButton'->new();
-        $self->{minGreenJTextField} = 'javax::swing::JTextField'->new();
-        $self->{jPanel1} = 'javax::swing::JPanel'->new();
-        $self->{mainJMenuBar} = 'javax::swing::JMenuBar'->new();
-        $self->{fileJMenu} = 'javax::swing::JMenu'->new();
-        $self->{openImageJMenuItem} = 'javax::swing::JMenuItem'->new();
-        $self->{processingJMenu} = 'javax::swing::JMenu'->new();
-        $self->{analyzeJMenuItem} = 'javax::swing::JMenuItem'->new();
-        $self->{generateSpriteSplitterMenuItem} = 'javax::swing::JMenuItem'->new();
-        $self->{generateRotationMenuItem} = 'javax::swing::JMenuItem'->new();
-        $self->{generateMirrorSpriteMenuItem} = 'javax::swing::JMenuItem'->new();
-        $self->{generateRotationSpriteJMenuItem} = 'javax::swing::JMenuItem'->new();
-        $self->{createStripImageJMenuItem} = 'javax::swing::JMenuItem'->new();
-        $self->{mirrorJMenuItem} = 'javax::swing::JMenuItem'->new();
-        $self->{scaleImagesJMenuItem} = 'javax::swing::JMenuItem'->new();
-        $self->{canvasImagesJMenuItem} = 'javax::swing::JMenuItem'->new();
-        $self->{createIconImagesJMenuItem} = 'javax::swing::JMenuItem'->new();
-        $self->{analysisActionJDialog}->setMinimumSize('java::awt::Dimension'->new(350, 250));
-        $self->{titleJLabel}->setText("              Color At Action Options            ");
-        $self->{colorRangeJLabel}->setText("Color Range");
-        $self->{redJLabel}->setText("Red:");
-        $self->{minJLabel}->setText("Minimum");
-        $self->{maxJLabel}->setText("Maximum");
-        $self->{greenJLabel}->setText("Green:");
-        $self->{blueJLabel}->setText("Blue:");
-        $self->{okJButton}->setText("OK");
-        $self->{okJButton}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN68443 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
-            
-
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->okJButtonActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN68443'->can('new') ? 'java::awt::event::ActionListener::AnonymousN68443'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN68443')
-        });
-        my $analysisActionJDialogLayout = 'org::jdesktop::layout::GroupLayout'->new($self->{analysisActionJDialog}->getContentPane());
-        $self->{analysisActionJDialog}->getContentPane()->setLayout($analysisActionJDialogLayout);
-        $analysisActionJDialogLayout->setHorizontalGroup($analysisActionJDialogLayout->createParallelGroup($org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{LEADING})->add($analysisActionJDialogLayout->createSequentialGroup()->addContainerGap()->add($analysisActionJDialogLayout->createParallelGroup($org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{LEADING})->add($analysisActionJDialogLayout->createSequentialGroup()->add($analysisActionJDialogLayout->createParallelGroup($org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{LEADING})->add($self->{blueJLabel})->add($self->{greenJLabel})->add($self->{redJLabel})->add($self->{colorRangeJLabel}))->add(29, 29, 29)->add($analysisActionJDialogLayout->createParallelGroup($org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{LEADING})->add($org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{TRAILING}, $self->{minJLabel}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{DEFAULT_SIZE}, 58, 32767)->add($analysisActionJDialogLayout->createParallelGroup($org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{TRAILING}, 0)->add($org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{LEADING}, $self->{minBlueJTextField})->add($org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{LEADING}, $self->{minGreenJTextField})->add($org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{LEADING}, $self->{minRedJTextField}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{DEFAULT_SIZE}, 42, 32767)->add($org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{LEADING}, $self->{okJButton})))->addPreferredGap($org::allbinary::image::gui::org::jdesktop->{layout}->{LayoutStyle}->{RELATED})->add($analysisActionJDialogLayout->createParallelGroup($org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{TRAILING})->add($org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{LEADING}, $analysisActionJDialogLayout->createSequentialGroup()->add($analysisActionJDialogLayout->createParallelGroup($org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{TRAILING}, 0)->add($org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{LEADING}, $self->{maxRedJTextField})->add($org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{LEADING}, $analysisActionJDialogLayout->createSequentialGroup()->add(1, 1, 1)->add($analysisActionJDialogLayout->createParallelGroup($org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{LEADING})->add($self->{maxBlueJTextField})->add($self->{maxGreenJTextField}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{PREFERRED_SIZE}, 43, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{PREFERRED_SIZE}))))->addPreferredGap($org::allbinary::image::gui::org::jdesktop->{layout}->{LayoutStyle}->{RELATED}, 17, 32767))->add($org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{LEADING}, $self->{maxJLabel}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{DEFAULT_SIZE}, 61, 32767))->addContainerGap())->add($org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{TRAILING}, $analysisActionJDialogLayout->createSequentialGroup()->add($self->{titleJLabel})->add(25, 25, 25)))));
-        $analysisActionJDialogLayout->setVerticalGroup($analysisActionJDialogLayout->createParallelGroup($org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{LEADING})->add($analysisActionJDialogLayout->createSequentialGroup()->add($self->{titleJLabel})->addPreferredGap($org::allbinary::image::gui::org::jdesktop->{layout}->{LayoutStyle}->{RELATED})->add($analysisActionJDialogLayout->createParallelGroup($org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{BASELINE})->add($self->{minJLabel})->add($self->{colorRangeJLabel})->add($self->{maxJLabel}))->addPreferredGap($org::allbinary::image::gui::org::jdesktop->{layout}->{LayoutStyle}->{RELATED})->add($analysisActionJDialogLayout->createParallelGroup($org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{TRAILING})->add($self->{redJLabel})->add($analysisActionJDialogLayout->createParallelGroup($org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{BASELINE})->add($self->{minRedJTextField}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{PREFERRED_SIZE}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{PREFERRED_SIZE})->add($self->{maxRedJTextField}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{PREFERRED_SIZE}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{PREFERRED_SIZE})))->addPreferredGap($org::allbinary::image::gui::org::jdesktop->{layout}->{LayoutStyle}->{RELATED})->add($analysisActionJDialogLayout->createParallelGroup($org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{TRAILING})->add($self->{greenJLabel})->add($analysisActionJDialogLayout->createParallelGroup($org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{BASELINE})->add($self->{minGreenJTextField}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{PREFERRED_SIZE}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{PREFERRED_SIZE})->add($self->{maxGreenJTextField}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{PREFERRED_SIZE}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{PREFERRED_SIZE})))->addPreferredGap($org::allbinary::image::gui::org::jdesktop->{layout}->{LayoutStyle}->{RELATED})->add($analysisActionJDialogLayout->createParallelGroup($org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{TRAILING})->add($self->{blueJLabel})->add($analysisActionJDialogLayout->createParallelGroup($org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{BASELINE})->add($self->{minBlueJTextField}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{PREFERRED_SIZE}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{PREFERRED_SIZE})->add($self->{maxBlueJTextField}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{PREFERRED_SIZE}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{PREFERRED_SIZE})))->add(16, 16, 16)->add($self->{okJButton})->addContainerGap($org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{DEFAULT_SIZE}, 32767)));
-        $self->setDefaultCloseOperation($org::allbinary::image::gui::javax::swing->{WindowConstants}->{EXIT_ON_CLOSE});
-        $self->getContentPane()->setLayout('java::awt::GridLayout'->new(1, 0));
-        $self->{jPanel1}->setLayout('java::awt::GridLayout'->new(1, 0));
-        $self->getContentPane()->add($self->{jPanel1});
-        $self->{fileJMenu}->setText("File");
-        $self->{fileJMenu}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN72720 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
-            
-
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->fileJMenuActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN72720'->can('new') ? 'java::awt::event::ActionListener::AnonymousN72720'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN72720')
-        });
-        $self->{openImageJMenuItem}->setText("Open");
-        $self->{openImageJMenuItem}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN72907 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
-            
-
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->openImageJMenuItemActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN72907'->can('new') ? 'java::awt::event::ActionListener::AnonymousN72907'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN72907')
-        });
-        $self->{fileJMenu}->add($self->{openImageJMenuItem});
-        $self->{mainJMenuBar}->add($self->{fileJMenu});
-        $self->{processingJMenu}->setText("Processing");
-        $self->{processingJMenu}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN73168 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
-            
-
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->processingJMenuActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN73168'->can('new') ? 'java::awt::event::ActionListener::AnonymousN73168'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN73168')
-        });
-        $self->{analyzeJMenuItem}->setText("Image Analyze");
-        $self->{analyzeJMenuItem}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN73355 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
-            
-
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->analyzeJMenuItemActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN73355'->can('new') ? 'java::awt::event::ActionListener::AnonymousN73355'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN73355')
-        });
-        $self->{processingJMenu}->add($self->{analyzeJMenuItem});
-        $self->{generateMirrorSpriteMenuItem}->setText("Mirror Sprite Generator");
-        $self->{generateMirrorSpriteMenuItem}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN73579 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
-            
-
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->generateMirrorSpriteMenuItemActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN73579'->can('new') ? 'java::awt::event::ActionListener::AnonymousN73579'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN73579')
-        });
-        $self->{processingJMenu}->add($self->{generateMirrorSpriteMenuItem});
-        $self->{generateRotationSpriteJMenuItem}->setText("Rotation Sprite Generator");
-        $self->{generateRotationSpriteJMenuItem}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN73803 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
-            
-
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->generateRotationSpriteJMenuItemActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN73803'->can('new') ? 'java::awt::event::ActionListener::AnonymousN73803'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN73803')
-        });
-        $self->{processingJMenu}->add($self->{generateRotationSpriteJMenuItem});
-        $self->{generateSpriteSplitterMenuItem}->setText("Sprite Splitter Generator");
-        $self->{generateSpriteSplitterMenuItem}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN74027 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
-            
-
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->generateSpriteSplitterMenuItemActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN74027'->can('new') ? 'java::awt::event::ActionListener::AnonymousN74027'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN74027')
-        });
-        $self->{processingJMenu}->add($self->{generateSpriteSplitterMenuItem});
-        $self->{generateRotationMenuItem}->setText("Rotate Image Generator");
-        $self->{generateRotationMenuItem}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN74251 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
-            
-
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->generateRotationMenuItemActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN74251'->can('new') ? 'java::awt::event::ActionListener::AnonymousN74251'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN74251')
-        });
-        $self->{processingJMenu}->add($self->{generateRotationMenuItem});
-        $self->{createStripImageJMenuItem}->setText("Multi Image Unifier");
-        $self->{createStripImageJMenuItem}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN74475 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
-            
-
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->createStripImageJMenuItemActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN74475'->can('new') ? 'java::awt::event::ActionListener::AnonymousN74475'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN74475')
-        });
-        $self->{processingJMenu}->add($self->{createStripImageJMenuItem});
-        $self->{mirrorJMenuItem}->setText("Mirror Image(s)");
-        $self->{mirrorJMenuItem}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN74699 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
-            
-
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->mirrorJMenuItemActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN74699'->can('new') ? 'java::awt::event::ActionListener::AnonymousN74699'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN74699')
-        });
-        $self->{processingJMenu}->add($self->{mirrorJMenuItem});
-        $self->{scaleImagesJMenuItem}->setText("Scale Image(s)");
-        $self->{scaleImagesJMenuItem}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN74923 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
-            
-
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->scaleImagesJMenuItemActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN74923'->can('new') ? 'java::awt::event::ActionListener::AnonymousN74923'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN74923')
-        });
-        $self->{processingJMenu}->add($self->{scaleImagesJMenuItem});
-        $self->{canvasImagesJMenuItem}->setText("Canvas Image(s)");
-        $self->{canvasImagesJMenuItem}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN75147 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
-            
-
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->canvasImagesJMenuItemActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN75147'->can('new') ? 'java::awt::event::ActionListener::AnonymousN75147'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN75147')
-        });
-        $self->{processingJMenu}->add($self->{canvasImagesJMenuItem});
-        $self->{createIconImagesJMenuItem}->setText("Create Icon Image(s)");
-        $self->{createIconImagesJMenuItem}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN75371 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
-            
-
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->createIconsJMenuItemActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN75371'->can('new') ? 'java::awt::event::ActionListener::AnonymousN75371'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN75371')
-        });
-        $self->{processingJMenu}->add($self->{createIconImagesJMenuItem});
-        $self->{mainJMenuBar}->add($self->{processingJMenu});
-        $self->setJMenuBar($self->{mainJMenuBar});
-        $self->pack();
-}
-
-
-sub createStripImageJMenuItemActionPerformed {
-    my ($self, $evt) = @_;
+    method createStripImageJMenuItemActionPerformed {evt} {
+        my variable jPanel1
         try {
-            my $imageUnifierJPanel = 'org::allbinary::image::gui::ImageUnifierJPanel'->new($self->{imageProcessorInput});
-            $self->{jPanel1}->removeAll();
-            $self->{jPanel1}->add($imageUnifierJPanel);
-            $self->{jPanel1}->updateUI();
-            $org::allbinary::image::gui::ImageToolJFrame::imageProcessorInputCompositeInterface = $imageUnifierJPanel;
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "createStripImageJMenuItemActionPerformed", $e);
+            set imageUnifierJPanel [::ImageUnifierJPanel new [my jget imageProcessorInput]]
+            $jPanel1 removeAll
+            $jPanel1 add $imageUnifierJPanel
+            $jPanel1 updateUI
+            ::ImageToolJFrame::staticSet_imageProcessorInputCompositeInterface $imageUnifierJPanel
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "createStripImageJMenuItemActionPerformed" $e
         }
-}
+    }
+    
 
-
-sub okJButtonActionPerformed {
-    my ($self, $evt) = @_;
+    method okJButtonActionPerformed {evt} {
+        my variable logUtil jPanel1
         try {
-            $self->{logUtil}->putF("Starting", $self, "okJButtonActionPerformed");
-            my $imageAnalysisResultsArray = 'org::allbinary::media::image::analysis::ImageAnalysis'->getInstance()->process($self->{imageProcessorInput}->getBufferedImageArray(), $self->getColorRangeInterface());
-            $self->{jPanel1}->removeAll();
-            $self->{jPanel1}->add('org::allbinary::image::gui::ImageAnalysisResultsJPanel'->new($imageAnalysisResultsArray));
-            $self->{jPanel1}->updateUI();
-            $self->{analysisActionJDialog}->setVisible(0);
-            $org::allbinary::image::gui::ImageToolJFrame::imageProcessorInputCompositeInterface = undef;
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "okJButtonActionPerformed", $e);
+            $logUtil putF "Starting" [self] "okJButtonActionPerformed"
+            set imageAnalysisResultsArray [[::ImageAnalysis::getInstance] process [[my jget imageProcessorInput] getBufferedImageArray] [my getColorRangeInterface]]
+            $jPanel1 removeAll
+            $jPanel1 add [::ImageAnalysisResultsJPanel new $imageAnalysisResultsArray]
+            $jPanel1 updateUI
+            [my jget analysisActionJDialog] setVisible false
+            ::ImageToolJFrame::staticSet_imageProcessorInputCompositeInterface {}
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "okJButtonActionPerformed" $e
         }
-}
+    }
+    
 
+    method processingJMenuActionPerformed {evt} {
+    }
+    
 
-sub processingJMenuActionPerformed {
-    my ($self, $evt) = @_;
-}
-
-
-sub openImageJMenuItemActionPerformed {
-    my ($self, $evt) = @_;
+    method openImageJMenuItemActionPerformed {evt} {
+        my variable logUtil
         try {
-            $self->{logUtil}->putF("Starting", $self, "openImageJMenuItemActionPerformed");
-            $self->{fileJDialog}->setVisible(1);
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "openImageJMenuItemActionPerformed", $e);
+            $logUtil putF "Starting" [self] "openImageJMenuItemActionPerformed"
+            [my jget fileJDialog] setVisible true
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "openImageJMenuItemActionPerformed" $e
         }
-}
+    }
+    
 
-
-sub onFiles {
-    my ($self, $files) = @_;
+    method onFiles {files} {
+        my variable logUtil imageProcessorInput
         try {
-            $self->{logUtil}->putF("Reading " . scalar(@{$files}) . " files.", $self, "onFiles");
-            'java::util::Arrays'->sort($files, do {
-                package java::util::Comparator::AnonymousN76930 { our @ISA = ('java::util::Comparator', 'java::lang::Object');
-                
-
-                sub compare {
-                    my ($self, $file1, $file2) = @_;
-                    my $fileNameIndexValue1 = $self->extractIndexNumberIfAnyFromFileName($file1->getName());
-                    my $fileNameIndexValue2 = $self->extractIndexNumberIfAnyFromFileName($file2->getName());
-                    return $fileNameIndexValue1 - $fileNameIndexValue2;
-                }
-                
-
-                sub extractIndexNumberIfAnyFromFileName {
-                    my ($self, $name) = @_;
-                    my $i = 0;
-                    try {
-                        my $start = rindex($name, "_") + 1;
-                        my $end = rindex($name, ".");
-                        my $number = substr($name, $start, ($end) - ($start));
-                        $i = int($number);
-                    } catch ($e) {
-                        $i = 0;
-                    }
-                    return $i;
-                }
-                }
-                'java::util::Comparator::AnonymousN76930'->can('new') ? 'java::util::Comparator::AnonymousN76930'->new() : bless({}, 'java::util::Comparator::AnonymousN76930')
-            });
-            my $bufferedImageArray = [(undef) x (scalar(@{$files}))];
-            for (my $index = 0; $index < scalar(@{$files}); $index++) {
-                $bufferedImageArray->[$index] = 'javax::imageio::ImageIO'->read($files->[$index]);
-                if (!defined($bufferedImageArray->[$index])) {
-                    die ("Unable to read file: " . $files->[$index]->getPath());
+            $logUtil putF [string cat [string cat "Reading " [jstr [$files length]]] " files."] [self] "onFiles"
+            ::Arrays::sort $files [::ImageToolJFrame_ImageToolJFrame_Anon_onFiles_1 new]
+            set bufferedImageArray [jarray [$files length] {} {ClassOrInterfaceType}]
+            for {set index 0} {[expr {$index < [$files length]}]} {jpostincr index 1} {
+                $bufferedImageArray set $index [::ImageIO::read [$files get $index]]
+                if {[expr {[$bufferedImageArray get $index] eq {}}]} {
+                    ::error [jexception Exception [string cat "Unable to read file: " [jstr [[$files get $index] getPath]]]]
                 }
             }
-            $self->{imageProcessorInput} = 'org::allbinary::media::image::ImageProcessorInput'->new($files, $bufferedImageArray);
-            $self->{fileJDialog}->setVisible(0);
-            if (defined($org::allbinary::image::gui::ImageToolJFrame::imageProcessorInputCompositeInterface)) {
-                $org::allbinary::image::gui::ImageToolJFrame::imageProcessorInputCompositeInterface->setImageProcessorInput($self->{imageProcessorInput});
+            my jset imageProcessorInput [::ImageProcessorInput new $files $bufferedImageArray]
+            [my jget fileJDialog] setVisible false
+            if {[expr {[::ImageToolJFrame::staticGet_imageProcessorInputCompositeInterface] ne {}}]} {
+                [::ImageToolJFrame::staticGet_imageProcessorInputCompositeInterface] setImageProcessorInput $imageProcessorInput
             }
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "onFiles", $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "onFiles" $e
         }
-}
+    }
+    
 
+    method fileJMenuActionPerformed {evt} {
+    }
+    
 
-sub fileJMenuActionPerformed {
-    my ($self, $evt) = @_;
-}
-
-
-sub analyzeJMenuItemActionPerformed {
-    my ($self, $evt) = @_;
+    method analyzeJMenuItemActionPerformed {evt} {
+        my variable logUtil
         try {
-            $self->{logUtil}->putF("Starting", $self, "analyzeJMenuItemActionPerformed");
-            $self->{analysisActionJDialog}->setVisible(1);
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "analyzeJMenuItemActionPerformed", $e);
+            $logUtil putF "Starting" [self] "analyzeJMenuItemActionPerformed"
+            [my jget analysisActionJDialog] setVisible true
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "analyzeJMenuItemActionPerformed" $e
         }
-}
+    }
+    
 
-
-sub generateRotationSpriteJMenuItemActionPerformed {
-    my ($self, $evt) = @_;
+    method generateRotationSpriteJMenuItemActionPerformed {evt} {
+        my variable logUtil jPanel1
         try {
-            $self->{logUtil}->putF("Starting", $self, "generateRotationSpriteJMenuItemActionPerformed");
-            my $spriteImageJPanel = 'org::allbinary::image::gui::RotationSpriteImageJPanel'->new($self->{imageProcessorInput});
-            $self->{jPanel1}->removeAll();
-            $self->{jPanel1}->add($spriteImageJPanel);
-            $self->{jPanel1}->updateUI();
-            $org::allbinary::image::gui::ImageToolJFrame::imageProcessorInputCompositeInterface = $spriteImageJPanel;
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "generateRotationSpriteJMenuItemActionPerformed", $e);
+            $logUtil putF "Starting" [self] "generateRotationSpriteJMenuItemActionPerformed"
+            set spriteImageJPanel [::RotationSpriteImageJPanel new [my jget imageProcessorInput]]
+            $jPanel1 removeAll
+            $jPanel1 add $spriteImageJPanel
+            $jPanel1 updateUI
+            ::ImageToolJFrame::staticSet_imageProcessorInputCompositeInterface $spriteImageJPanel
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "generateRotationSpriteJMenuItemActionPerformed" $e
         }
-}
+    }
+    
 
-
-sub generateSpriteSplitterMenuItemActionPerformed {
-    my ($self, $evt) = @_;
+    method generateSpriteSplitterMenuItemActionPerformed {evt} {
+        my variable logUtil jPanel1
         try {
-            $self->{logUtil}->putF("Starting", $self, "generateRotationSpriteJMenuItemActionPerformed");
-            my $imageJPanel = 'org::allbinary::image::gui::SpriteSplitterImageJPanel'->new($self->{imageProcessorInput});
-            $self->{jPanel1}->removeAll();
-            $self->{jPanel1}->add($imageJPanel);
-            $self->{jPanel1}->updateUI();
-            $org::allbinary::image::gui::ImageToolJFrame::imageProcessorInputCompositeInterface = $imageJPanel;
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "generateRotationMenuItemActionPerformed", $e);
+            $logUtil putF "Starting" [self] "generateRotationSpriteJMenuItemActionPerformed"
+            set imageJPanel [::SpriteSplitterImageJPanel new [my jget imageProcessorInput]]
+            $jPanel1 removeAll
+            $jPanel1 add $imageJPanel
+            $jPanel1 updateUI
+            ::ImageToolJFrame::staticSet_imageProcessorInputCompositeInterface $imageJPanel
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "generateRotationMenuItemActionPerformed" $e
         }
-}
+    }
+    
 
-
-sub generateRotationMenuItemActionPerformed {
-    my ($self, $evt) = @_;
+    method generateRotationMenuItemActionPerformed {evt} {
+        my variable logUtil jPanel1
         try {
-            $self->{logUtil}->putF("Starting", $self, "generateRotationSpriteJMenuItemActionPerformed");
-            my $rotationImageJPanel = 'org::allbinary::image::gui::RotationImageJPanel'->new($self->{imageProcessorInput});
-            $self->{jPanel1}->removeAll();
-            $self->{jPanel1}->add($rotationImageJPanel);
-            $self->{jPanel1}->updateUI();
-            $org::allbinary::image::gui::ImageToolJFrame::imageProcessorInputCompositeInterface = $rotationImageJPanel;
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "generateRotationMenuItemActionPerformed", $e);
+            $logUtil putF "Starting" [self] "generateRotationSpriteJMenuItemActionPerformed"
+            set rotationImageJPanel [::RotationImageJPanel new [my jget imageProcessorInput]]
+            $jPanel1 removeAll
+            $jPanel1 add $rotationImageJPanel
+            $jPanel1 updateUI
+            ::ImageToolJFrame::staticSet_imageProcessorInputCompositeInterface $rotationImageJPanel
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "generateRotationMenuItemActionPerformed" $e
         }
-}
+    }
+    
 
-
-sub scaleImagesJMenuItemActionPerformed {
-    my ($self, $evt) = @_;
+    method scaleImagesJMenuItemActionPerformed {evt} {
+        my variable logUtil commonStrings jPanel1
         try {
-            $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "scaleImagesJMenuItemActionPerformed");
-            my $resizeImageJPanel = 'org::allbinary::image::gui::ResizeImageJPanel'->new($self->{imageProcessorInput});
-            $self->{jPanel1}->removeAll();
-            $self->{jPanel1}->add($resizeImageJPanel);
-            $self->{jPanel1}->updateUI();
-            $org::allbinary::image::gui::ImageToolJFrame::imageProcessorInputCompositeInterface = $resizeImageJPanel;
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "scaleImagesJMenuItemActionPerformed", $e);
+            $logUtil putF [$commonStrings jget START] [self] "scaleImagesJMenuItemActionPerformed"
+            set resizeImageJPanel [::ResizeImageJPanel new [my jget imageProcessorInput]]
+            $jPanel1 removeAll
+            $jPanel1 add $resizeImageJPanel
+            $jPanel1 updateUI
+            ::ImageToolJFrame::staticSet_imageProcessorInputCompositeInterface $resizeImageJPanel
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put [$commonStrings jget EXCEPTION] [self] "scaleImagesJMenuItemActionPerformed" $e
         }
-}
+    }
+    
 
-
-sub createIconsJMenuItemActionPerformed {
-    my ($self, $evt) = @_;
+    method createIconsJMenuItemActionPerformed {evt} {
+        my variable logUtil commonStrings jPanel1
         try {
-            $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "createIconsJMenuItemActionPerformed");
-            my $createIconImagesJPanel = 'org::allbinary::image::gui::CreateIconImagesJPanel'->new($self->{imageProcessorInput});
-            $self->{jPanel1}->removeAll();
-            $self->{jPanel1}->add($createIconImagesJPanel);
-            $self->{jPanel1}->updateUI();
-            $org::allbinary::image::gui::ImageToolJFrame::imageProcessorInputCompositeInterface = $createIconImagesJPanel;
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "scaleImagesJMenuItemActionPerformed", $e);
+            $logUtil putF [$commonStrings jget START] [self] "createIconsJMenuItemActionPerformed"
+            set createIconImagesJPanel [::CreateIconImagesJPanel new [my jget imageProcessorInput]]
+            $jPanel1 removeAll
+            $jPanel1 add $createIconImagesJPanel
+            $jPanel1 updateUI
+            ::ImageToolJFrame::staticSet_imageProcessorInputCompositeInterface $createIconImagesJPanel
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put [$commonStrings jget EXCEPTION] [self] "scaleImagesJMenuItemActionPerformed" $e
         }
-}
+    }
+    
 
-
-sub canvasImagesJMenuItemActionPerformed {
-    my ($self, $evt) = @_;
+    method canvasImagesJMenuItemActionPerformed {evt} {
+        my variable logUtil commonStrings jPanel1
         try {
-            $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "canvasImagesJMenuItemActionPerformed");
-            my $resizeImageJPanel = 'org::allbinary::image::gui::CanvasImageJPanel'->new($self->{imageProcessorInput});
-            $self->{jPanel1}->removeAll();
-            $self->{jPanel1}->add($resizeImageJPanel);
-            $self->{jPanel1}->updateUI();
-            $org::allbinary::image::gui::ImageToolJFrame::imageProcessorInputCompositeInterface = $resizeImageJPanel;
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "scaleImagesJMenuItemActionPerformed", $e);
+            $logUtil putF [$commonStrings jget START] [self] "canvasImagesJMenuItemActionPerformed"
+            set resizeImageJPanel [::CanvasImageJPanel new [my jget imageProcessorInput]]
+            $jPanel1 removeAll
+            $jPanel1 add $resizeImageJPanel
+            $jPanel1 updateUI
+            ::ImageToolJFrame::staticSet_imageProcessorInputCompositeInterface $resizeImageJPanel
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put [$commonStrings jget EXCEPTION] [self] "scaleImagesJMenuItemActionPerformed" $e
         }
-}
+    }
+    
 
-
-sub generateMirrorSpriteMenuItemActionPerformed {
-    my ($self, $evt) = @_;
+    method generateMirrorSpriteMenuItemActionPerformed {evt} {
+        my variable logUtil jPanel1
         try {
-            $self->{logUtil}->putF("Starting", $self, "generateMirrorSpriteJMenuItemActionPerformed");
-            my $spriteImageJPanel = 'org::allbinary::image::gui::MirrorSpriteImageJPanel'->new($self->{imageProcessorInput});
-            $self->{jPanel1}->removeAll();
-            $self->{jPanel1}->add($spriteImageJPanel);
-            $self->{jPanel1}->updateUI();
-            $org::allbinary::image::gui::ImageToolJFrame::imageProcessorInputCompositeInterface = $spriteImageJPanel;
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "generateMirrorSpriteJMenuItemActionPerformed", $e);
+            $logUtil putF "Starting" [self] "generateMirrorSpriteJMenuItemActionPerformed"
+            set spriteImageJPanel [::MirrorSpriteImageJPanel new [my jget imageProcessorInput]]
+            $jPanel1 removeAll
+            $jPanel1 add $spriteImageJPanel
+            $jPanel1 updateUI
+            ::ImageToolJFrame::staticSet_imageProcessorInputCompositeInterface $spriteImageJPanel
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "generateMirrorSpriteJMenuItemActionPerformed" $e
         }
-}
+    }
+    
 
-
-sub mirrorJMenuItemActionPerformed {
-    my ($self, $evt) = @_;
+    method mirrorJMenuItemActionPerformed {evt} {
+        my variable logUtil jPanel1
         try {
-            $self->{logUtil}->putF("Starting", $self, "generateMirrorJMenuItemActionPerformed");
-            my $mirrorImageJPanel = 'org::allbinary::image::gui::MirrorImageJPanel'->new($self->{imageProcessorInput});
-            $self->{jPanel1}->removeAll();
-            $self->{jPanel1}->add($mirrorImageJPanel);
-            $self->{jPanel1}->updateUI();
-            $org::allbinary::image::gui::ImageToolJFrame::imageProcessorInputCompositeInterface = $mirrorImageJPanel;
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "generateMirrorJMenuItemActionPerformed", $e);
+            $logUtil putF "Starting" [self] "generateMirrorJMenuItemActionPerformed"
+            set mirrorImageJPanel [::MirrorImageJPanel new [my jget imageProcessorInput]]
+            $jPanel1 removeAll
+            $jPanel1 add $mirrorImageJPanel
+            $jPanel1 updateUI
+            ::ImageToolJFrame::staticSet_imageProcessorInputCompositeInterface $mirrorImageJPanel
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "generateMirrorJMenuItemActionPerformed" $e
+        }
+    }
+    
+
+    method getColorRangeInterface {} {
+        set colorRangeInterface [::ColorRange new]
+        $colorRangeInterface setMinRed [junbox [[my getMinRedJTextField] getText] intValue]
+        $colorRangeInterface setMaxRed [junbox [[my getMaxRedJTextField] getText] intValue]
+        $colorRangeInterface setMinGreen [junbox [[my getMinGreenJTextField] getText] intValue]
+        $colorRangeInterface setMaxGreen [junbox [[my getMaxGreenJTextField] getText] intValue]
+        $colorRangeInterface setMinBlue [junbox [[my getMinBlueJTextField] getText] intValue]
+        $colorRangeInterface setMaxBlue [junbox [[my getMaxBlueJTextField] getText] intValue]
+        return $colorRangeInterface
+    }
+    
+
+    method getMaxBlueJTextField {} {
+        return [my jget maxBlueJTextField]
+    }
+    
+
+    method setMaxBlueJTextField {maxBlueJTextField} {
+        my jset maxBlueJTextField [my jget maxBlueJTextField]
+    }
+    
+
+    method getMaxGreenJTextField {} {
+        return [my jget maxGreenJTextField]
+    }
+    
+
+    method setMaxGreenJTextField {maxGreenJTextField} {
+        my jset maxGreenJTextField [my jget maxGreenJTextField]
+    }
+    
+
+    method getMaxRedJTextField {} {
+        return [my jget maxRedJTextField]
+    }
+    
+
+    method setMaxRedJTextField {maxRedJTextField} {
+        my jset maxRedJTextField [my jget maxRedJTextField]
+    }
+    
+
+    method getMinBlueJTextField {} {
+        return [my jget minBlueJTextField]
+    }
+    
+
+    method setMinBlueJTextField {minBlueJTextField} {
+        my jset minBlueJTextField [my jget minBlueJTextField]
+    }
+    
+
+    method getMinGreenJTextField {} {
+        return [my jget minGreenJTextField]
+    }
+    
+
+    method setMinGreenJTextField {minGreenJTextField} {
+        my jset minGreenJTextField [my jget minGreenJTextField]
+    }
+    
+
+    method getMinRedJTextField {} {
+        return [my jget minRedJTextField]
+    }
+    
+
+    method setMinRedJTextField {minRedJTextField} {
+        my jset minRedJTextField [my jget minRedJTextField]
+    }
+}
+jregisterclass {org.allbinary.image.gui.ImageToolJFrame} ::ImageToolJFrame {::FileJDialogListenerInterface}
+
+namespace eval ::ImageToolJFrame {
+    variable imageProcessorInputCompositeInterfaceValue {}
+    variable imageProcessorInputCompositeInterfaceSet 0
+    proc staticGet_imageProcessorInputCompositeInterface {} {
+        variable imageProcessorInputCompositeInterfaceValue
+        variable imageProcessorInputCompositeInterfaceSet
+        if {!$imageProcessorInputCompositeInterfaceSet} {
+            set imageProcessorInputCompositeInterfaceSet 1
+            set imageProcessorInputCompositeInterfaceValue {}
+        }
+        return $imageProcessorInputCompositeInterfaceValue
+    }
+    proc staticSet_imageProcessorInputCompositeInterface {value} {
+        variable imageProcessorInputCompositeInterfaceValue
+        variable imageProcessorInputCompositeInterfaceSet
+        set imageProcessorInputCompositeInterfaceSet 1
+        set imageProcessorInputCompositeInterfaceValue $value
+    }
+}
+
+if {[info object isa class ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_1]} {
+    oo::define ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_1 superclass ::JObject
+} else {
+oo::class create ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_1 {
+    superclass ::JObject
+}
+}
+
+oo::define ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_1 {
+    method initDefaults_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_1 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_1 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_1
+        next
+            my jset jouter $jouter
+        }
+        
+
+        method actionPerformed {evt} {
+            [my jget jouter] okJButtonActionPerformed $evt
         }
 }
+jregisterclass {org.allbinary.image.gui.ImageToolJFrame_ImageToolJFrame_Anon_initComponents_1} ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_1 {::ActionListener}
 
-
-sub getColorRangeInterface {
-    my ($self) = @_;
-        my $colorRangeInterface = 'org::allbinary::media::image::analysis::ColorRange'->new();
-        $colorRangeInterface->setMinRed(int($self->getMinRedJTextField()->getText()));
-        $colorRangeInterface->setMaxRed(int($self->getMaxRedJTextField()->getText()));
-        $colorRangeInterface->setMinGreen(int($self->getMinGreenJTextField()->getText()));
-        $colorRangeInterface->setMaxGreen(int($self->getMaxGreenJTextField()->getText()));
-        $colorRangeInterface->setMinBlue(int($self->getMinBlueJTextField()->getText()));
-        $colorRangeInterface->setMaxBlue(int($self->getMaxBlueJTextField()->getText()));
-        return $colorRangeInterface;
+namespace eval ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_1 {
 }
 
-
-sub getMaxBlueJTextField {
-    my ($self) = @_;
-        return $self->{maxBlueJTextField};
+if {[info object isa class ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_2]} {
+    oo::define ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_2 superclass ::JObject
+} else {
+oo::class create ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_2 {
+    superclass ::JObject
+}
 }
 
+oo::define ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_2 {
+    method initDefaults_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_2 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_2 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_2
+        next
+            my jset jouter $jouter
+        }
+        
 
-sub setMaxBlueJTextField {
-    my ($self, $maxBlueJTextField) = @_;
-        $self->{maxBlueJTextField} = $self->{maxBlueJTextField};
+        method actionPerformed {evt} {
+            [my jget jouter] fileJMenuActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.image.gui.ImageToolJFrame_ImageToolJFrame_Anon_initComponents_2} ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_2 {::ActionListener}
+
+namespace eval ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_2 {
 }
 
-
-sub getMaxGreenJTextField {
-    my ($self) = @_;
-        return $self->{maxGreenJTextField};
+if {[info object isa class ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_3]} {
+    oo::define ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_3 superclass ::JObject
+} else {
+oo::class create ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_3 {
+    superclass ::JObject
+}
 }
 
+oo::define ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_3 {
+    method initDefaults_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_3 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_3 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_3
+        next
+            my jset jouter $jouter
+        }
+        
 
-sub setMaxGreenJTextField {
-    my ($self, $maxGreenJTextField) = @_;
-        $self->{maxGreenJTextField} = $self->{maxGreenJTextField};
+        method actionPerformed {evt} {
+            [my jget jouter] openImageJMenuItemActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.image.gui.ImageToolJFrame_ImageToolJFrame_Anon_initComponents_3} ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_3 {::ActionListener}
+
+namespace eval ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_3 {
 }
 
-
-sub getMaxRedJTextField {
-    my ($self) = @_;
-        return $self->{maxRedJTextField};
+if {[info object isa class ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_4]} {
+    oo::define ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_4 superclass ::JObject
+} else {
+oo::class create ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_4 {
+    superclass ::JObject
+}
 }
 
+oo::define ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_4 {
+    method initDefaults_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_4 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_4 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_4
+        next
+            my jset jouter $jouter
+        }
+        
 
-sub setMaxRedJTextField {
-    my ($self, $maxRedJTextField) = @_;
-        $self->{maxRedJTextField} = $self->{maxRedJTextField};
+        method actionPerformed {evt} {
+            [my jget jouter] processingJMenuActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.image.gui.ImageToolJFrame_ImageToolJFrame_Anon_initComponents_4} ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_4 {::ActionListener}
+
+namespace eval ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_4 {
 }
 
-
-sub getMinBlueJTextField {
-    my ($self) = @_;
-        return $self->{minBlueJTextField};
+if {[info object isa class ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_5]} {
+    oo::define ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_5 superclass ::JObject
+} else {
+oo::class create ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_5 {
+    superclass ::JObject
+}
 }
 
+oo::define ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_5 {
+    method initDefaults_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_5 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_5 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_5
+        next
+            my jset jouter $jouter
+        }
+        
 
-sub setMinBlueJTextField {
-    my ($self, $minBlueJTextField) = @_;
-        $self->{minBlueJTextField} = $self->{minBlueJTextField};
+        method actionPerformed {evt} {
+            [my jget jouter] analyzeJMenuItemActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.image.gui.ImageToolJFrame_ImageToolJFrame_Anon_initComponents_5} ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_5 {::ActionListener}
+
+namespace eval ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_5 {
 }
 
-
-sub getMinGreenJTextField {
-    my ($self) = @_;
-        return $self->{minGreenJTextField};
+if {[info object isa class ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_6]} {
+    oo::define ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_6 superclass ::JObject
+} else {
+oo::class create ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_6 {
+    superclass ::JObject
+}
 }
 
+oo::define ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_6 {
+    method initDefaults_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_6 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_6 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_6
+        next
+            my jset jouter $jouter
+        }
+        
 
-sub setMinGreenJTextField {
-    my ($self, $minGreenJTextField) = @_;
-        $self->{minGreenJTextField} = $self->{minGreenJTextField};
+        method actionPerformed {evt} {
+            [my jget jouter] generateMirrorSpriteMenuItemActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.image.gui.ImageToolJFrame_ImageToolJFrame_Anon_initComponents_6} ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_6 {::ActionListener}
+
+namespace eval ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_6 {
 }
 
-
-sub getMinRedJTextField {
-    my ($self) = @_;
-        return $self->{minRedJTextField};
+if {[info object isa class ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_7]} {
+    oo::define ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_7 superclass ::JObject
+} else {
+oo::class create ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_7 {
+    superclass ::JObject
+}
 }
 
+oo::define ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_7 {
+    method initDefaults_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_7 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_7 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_7
+        next
+            my jset jouter $jouter
+        }
+        
 
-sub setMinRedJTextField {
-    my ($self, $minRedJTextField) = @_;
-        $self->{minRedJTextField} = $self->{minRedJTextField};
+        method actionPerformed {evt} {
+            [my jget jouter] generateRotationSpriteJMenuItemActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.image.gui.ImageToolJFrame_ImageToolJFrame_Anon_initComponents_7} ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_7 {::ActionListener}
+
+namespace eval ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_7 {
 }
 
-use java::lang::Object ();
-# use java::awt::image::BufferedImage ();
-use java::io::File ();
-# use java::util::Arrays ();
-# use java::util::Comparator ();
-# use javax::imageio::ImageIO ();
-use org::allbinary::gui::dialog::FileJDialog ();
-use org::allbinary::gui::dialog::FileJDialogListenerInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::media::image::ImageProcessorInput ();
-use org::allbinary::media::image::ImageProcessorInputCompositeInterface ();
-use org::allbinary::media::image::analysis::ColorRange ();
-use org::allbinary::media::image::analysis::ColorRangeInterface ();
-use org::allbinary::media::image::analysis::ImageAnalysis ();
-use org::allbinary::media::image::analysis::ImageAnalysisResults ();
-use org::allbinary::string::CommonPhoneStrings ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::image::gui::ImageUnifierJPanel ();
-use org::allbinary::image::gui::ImageAnalysisResultsJPanel ();
-use org::allbinary::image::gui::RotationSpriteImageJPanel ();
-use org::allbinary::image::gui::SpriteSplitterImageJPanel ();
-use org::allbinary::image::gui::RotationImageJPanel ();
-use org::allbinary::image::gui::ResizeImageJPanel ();
-use org::allbinary::image::gui::CreateIconImagesJPanel ();
-use org::allbinary::image::gui::CanvasImageJPanel ();
-use org::allbinary::image::gui::MirrorSpriteImageJPanel ();
-use org::allbinary::image::gui::MirrorImageJPanel ();
+if {[info object isa class ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_8]} {
+    oo::define ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_8 superclass ::JObject
+} else {
+oo::class create ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_8 {
+    superclass ::JObject
+}
+}
 
-1;
+oo::define ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_8 {
+    method initDefaults_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_8 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_8 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_8
+        next
+            my jset jouter $jouter
+        }
+        
+
+        method actionPerformed {evt} {
+            [my jget jouter] generateSpriteSplitterMenuItemActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.image.gui.ImageToolJFrame_ImageToolJFrame_Anon_initComponents_8} ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_8 {::ActionListener}
+
+namespace eval ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_8 {
+}
+
+if {[info object isa class ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_9]} {
+    oo::define ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_9 superclass ::JObject
+} else {
+oo::class create ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_9 {
+    superclass ::JObject
+}
+}
+
+oo::define ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_9 {
+    method initDefaults_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_9 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_9 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_9
+        next
+            my jset jouter $jouter
+        }
+        
+
+        method actionPerformed {evt} {
+            [my jget jouter] generateRotationMenuItemActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.image.gui.ImageToolJFrame_ImageToolJFrame_Anon_initComponents_9} ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_9 {::ActionListener}
+
+namespace eval ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_9 {
+}
+
+if {[info object isa class ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_10]} {
+    oo::define ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_10 superclass ::JObject
+} else {
+oo::class create ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_10 {
+    superclass ::JObject
+}
+}
+
+oo::define ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_10 {
+    method initDefaults_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_10 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_10 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_10
+        next
+            my jset jouter $jouter
+        }
+        
+
+        method actionPerformed {evt} {
+            [my jget jouter] createStripImageJMenuItemActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.image.gui.ImageToolJFrame_ImageToolJFrame_Anon_initComponents_10} ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_10 {::ActionListener}
+
+namespace eval ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_10 {
+}
+
+if {[info object isa class ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_11]} {
+    oo::define ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_11 superclass ::JObject
+} else {
+oo::class create ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_11 {
+    superclass ::JObject
+}
+}
+
+oo::define ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_11 {
+    method initDefaults_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_11 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_11 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_11
+        next
+            my jset jouter $jouter
+        }
+        
+
+        method actionPerformed {evt} {
+            [my jget jouter] mirrorJMenuItemActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.image.gui.ImageToolJFrame_ImageToolJFrame_Anon_initComponents_11} ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_11 {::ActionListener}
+
+namespace eval ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_11 {
+}
+
+if {[info object isa class ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_12]} {
+    oo::define ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_12 superclass ::JObject
+} else {
+oo::class create ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_12 {
+    superclass ::JObject
+}
+}
+
+oo::define ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_12 {
+    method initDefaults_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_12 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_12 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_12
+        next
+            my jset jouter $jouter
+        }
+        
+
+        method actionPerformed {evt} {
+            [my jget jouter] scaleImagesJMenuItemActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.image.gui.ImageToolJFrame_ImageToolJFrame_Anon_initComponents_12} ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_12 {::ActionListener}
+
+namespace eval ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_12 {
+}
+
+if {[info object isa class ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_13]} {
+    oo::define ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_13 superclass ::JObject
+} else {
+oo::class create ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_13 {
+    superclass ::JObject
+}
+}
+
+oo::define ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_13 {
+    method initDefaults_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_13 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_13 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_13
+        next
+            my jset jouter $jouter
+        }
+        
+
+        method actionPerformed {evt} {
+            [my jget jouter] canvasImagesJMenuItemActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.image.gui.ImageToolJFrame_ImageToolJFrame_Anon_initComponents_13} ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_13 {::ActionListener}
+
+namespace eval ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_13 {
+}
+
+if {[info object isa class ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_14]} {
+    oo::define ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_14 superclass ::JObject
+} else {
+oo::class create ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_14 {
+    superclass ::JObject
+}
+}
+
+oo::define ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_14 {
+    method initDefaults_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_14 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_14 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_14
+        next
+            my jset jouter $jouter
+        }
+        
+
+        method actionPerformed {evt} {
+            [my jget jouter] createIconsJMenuItemActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.image.gui.ImageToolJFrame_ImageToolJFrame_Anon_initComponents_14} ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_14 {::ActionListener}
+
+namespace eval ::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_14 {
+}
+
+if {[info object isa class ::ImageToolJFrame_ImageToolJFrame_Anon_onFiles_1]} {
+    oo::define ::ImageToolJFrame_ImageToolJFrame_Anon_onFiles_1 superclass ::JObject
+} else {
+oo::class create ::ImageToolJFrame_ImageToolJFrame_Anon_onFiles_1 {
+    superclass ::JObject
+}
+}
+
+oo::define ::ImageToolJFrame_ImageToolJFrame_Anon_onFiles_1 {
+    method initDefaults_ImageToolJFrame_ImageToolJFrame_Anon_onFiles_1 {} {
+    }
+    method initFields_ImageToolJFrame_ImageToolJFrame_Anon_onFiles_1 {} {
+        return
+    }
+        
+    constructor {} {
+        next
+        }
+        
+
+        method compare {file1 file2} {
+            set fileNameIndexValue1 [my extractIndexNumberIfAnyFromFileName [$file1 getName]]
+            set fileNameIndexValue2 [my extractIndexNumberIfAnyFromFileName [$file2 getName]]
+            return [jint [expr {$fileNameIndexValue1 - $fileNameIndexValue2}]]
+        }
+        
+
+        method extractIndexNumberIfAnyFromFileName {name} {
+            set i 0
+            try {
+                set start [jint [expr {[jstringfind $name [jchar [scan "_" %c]] last] + 1}]]
+                set end [jstringfind $name [jchar [scan "." %c]] last]
+                set number [jsubstring $name $start $end]
+                set i [string trim $number]
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+                set i 0
+            }
+            return $i
+        }
+}
+jregisterclass {org.allbinary.image.gui.ImageToolJFrame_ImageToolJFrame_Anon_onFiles_1} ::ImageToolJFrame_ImageToolJFrame_Anon_onFiles_1 {::Comparator}
+
+namespace eval ::ImageToolJFrame_ImageToolJFrame_Anon_onFiles_1 {
+}
+
 

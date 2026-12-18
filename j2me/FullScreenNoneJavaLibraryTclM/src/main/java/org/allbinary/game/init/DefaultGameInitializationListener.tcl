@@ -23,9 +23,10 @@ oo::class create ::DefaultGameInitializationListener {
 
 oo::define ::DefaultGameInitializationListener {
     method initDefaults_DefaultGameInitializationListener {} {
-        my jset logUtil {}
-        my jset swtJOGLProcessor {}
-        my jset firstTime false
+        my variable logUtil swtJOGLProcessor firstTime
+        set logUtil {}
+        set swtJOGLProcessor {}
+        set firstTime false
     }
     method initFields_DefaultGameInitializationListener {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -50,23 +51,24 @@ oo::define ::DefaultGameInitializationListener {
     
 
     method onGameInitialized {gameInitializedEvent} {
+        my variable logUtil swtJOGLProcessor firstTime
         set ON_GAME_INITIALIZED "onGameInitialized"
         set commonStrings [::CommonStrings::getInstance]
         try {
-            [my jget logUtil] putF [$commonStrings jget START] [self] $ON_GAME_INITIALIZED
-            while {[expr {![[my jget swtJOGLProcessor] isHolderCreated]}]} {
-                [my jget logUtil] putF [$commonStrings jget UPDATE] [self] $ON_GAME_INITIALIZED
+            $logUtil putF [$commonStrings jget START] [self] $ON_GAME_INITIALIZED
+            while {[expr {![$swtJOGLProcessor isHolderCreated]}]} {
+                $logUtil putF [$commonStrings jget UPDATE] [self] $ON_GAME_INITIALIZED
                 ::Thread::sleep 20
             }
             [::FeatureResourceInitializationUtil::getInstance] init [$gameInitializedEvent getLevel]
-            if {[my jget firstTime]} {
+            if {$firstTime} {
                 my jset firstTime false
             } else {
-                [my jget swtJOGLProcessor] onSurfaceChanged
+                $swtJOGLProcessor onSurfaceChanged
             }
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
-            [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] $ON_GAME_INITIALIZED $e
+            $logUtil put [$commonStrings jget EXCEPTION] [self] $ON_GAME_INITIALIZED $e
         }
     }
 }

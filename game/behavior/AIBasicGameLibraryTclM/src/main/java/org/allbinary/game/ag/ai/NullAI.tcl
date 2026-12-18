@@ -30,9 +30,7 @@ oo::define ::NullAI {
     }
     
     constructor {} {
-        my initDefaults_NullAI
         next
-        my initFields_NullAI
     }
     
 

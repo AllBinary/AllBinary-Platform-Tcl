@@ -23,11 +23,12 @@ oo::class create ::NoDecimalTrigTable {
 
 oo::define ::NoDecimalTrigTable {
     method initDefaults_NoDecimalTrigTable {} {
-        my jset mathUtil {}
-        my jset noDecimalSin {}
-        my jset noDecimalCos {}
-        my jset noDecimalTan {}
-        my jset SCALE 0
+        my variable mathUtil noDecimalSin noDecimalCos noDecimalTan SCALE
+        set mathUtil {}
+        set noDecimalSin {}
+        set noDecimalCos {}
+        set noDecimalTan {}
+        set SCALE 0
     }
     method initFields_NoDecimalTrigTable {} {
         my jset mathUtil [::MathUtil::getInstance]
@@ -1148,6 +1149,7 @@ oo::define ::NoDecimalTrigTable {
     
 
     method antiTan {dx dy} {
+        my variable noDecimalTan
         set MAX_VALUE [::Integer::staticGet_MAX_VALUE]
         set MIN_VALUE [::Integer::staticGet_MIN_VALUE]
         set ratio [jlong [expr {$MAX_VALUE - 1}]]
@@ -1160,33 +1162,33 @@ oo::define ::NoDecimalTrigTable {
         }
         if {[expr {[expr {$dx >= 0}] && [expr {$dy < 0}]}]} {
             for {set index 180} {[expr {$index > 90}]} {jpostincr index -1} {
-                if {[expr {$ratio <= [[my jget noDecimalTan] get $index]}]} {
-                    if {[expr {$ratio > [[my jget noDecimalTan] get [jint [expr {$index - 1}]]]}]} {
+                if {[expr {$ratio <= [$noDecimalTan get $index]}]} {
+                    if {[expr {$ratio > [$noDecimalTan get [jint [expr {$index - 1}]]]}]} {
                         return [jshort $index]
-                    } elseif {[expr {[expr {[[my jget noDecimalTan] get [jint [expr {$index - 1}]]] == $MAX_VALUE}] && [expr {$ratio > $MIN_VALUE}]}]} {
+                    } elseif {[expr {[expr {[$noDecimalTan get [jint [expr {$index - 1}]]] == $MAX_VALUE}] && [expr {$ratio > $MIN_VALUE}]}]} {
                         return [jshort $index]
                     }
                 }
             }
         } elseif {[expr {[expr {$dx < 0}] && [expr {$dy <= 0}]}]} {
             for {set index 270} {[expr {$index > 180}]} {jpostincr index -1} {
-                if {[expr {[expr {$ratio < [[my jget noDecimalTan] get $index]}] && [expr {$ratio >= [[my jget noDecimalTan] get [jint [expr {$index - 1}]]]}]}]} {
+                if {[expr {[expr {$ratio < [$noDecimalTan get $index]}] && [expr {$ratio >= [$noDecimalTan get [jint [expr {$index - 1}]]]}]}]} {
                     return [jshort $index]
                 }
             }
         } elseif {[expr {[expr {$dx < 0}] && [expr {$dy > 0}]}]} {
-            for {set index [jint [expr {[[my jget noDecimalTan] length] - 1}]]} {[expr {$index > 270}]} {jpostincr index -1} {
-                if {[expr {$ratio < [[my jget noDecimalTan] get $index]}]} {
-                    if {[expr {$ratio >= [[my jget noDecimalTan] get [jint [expr {$index - 1}]]]}]} {
+            for {set index [jint [expr {[$noDecimalTan length] - 1}]]} {[expr {$index > 270}]} {jpostincr index -1} {
+                if {[expr {$ratio < [$noDecimalTan get $index]}]} {
+                    if {[expr {$ratio >= [$noDecimalTan get [jint [expr {$index - 1}]]]}]} {
                         return [jshort $index]
-                    } elseif {[expr {[expr {[[my jget noDecimalTan] get [jint [expr {$index - 1}]]] == $MAX_VALUE}] && [expr {$ratio >= $MIN_VALUE}]}]} {
+                    } elseif {[expr {[expr {[$noDecimalTan get [jint [expr {$index - 1}]]] == $MAX_VALUE}] && [expr {$ratio >= $MIN_VALUE}]}]} {
                         return [jshort $index]
                     }
                 }
             }
         } elseif {[expr {[expr {$dx >= 0}] && [expr {$dy >= 0}]}]} {
             for {set index 90} {[expr {$index > 0}]} {jpostincr index -1} {
-                if {[expr {[expr {$ratio < [[my jget noDecimalTan] get $index]}] && [expr {$ratio >= [[my jget noDecimalTan] get [jint [expr {$index - 1}]]]}]}]} {
+                if {[expr {[expr {$ratio < [$noDecimalTan get $index]}] && [expr {$ratio >= [$noDecimalTan get [jint [expr {$index - 1}]]]}]}]} {
                     return [jshort $index]
                 }
             }

@@ -11,62 +11,78 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::GeographicMapCellPositionBaseFactory}
 
-package org::allbinary::media::graphics::geography::map::GeographicMapCellPositionFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::media::graphics::geography::map::GeographicMapCellPositionBaseFactory';
-
-tie our $hashtable, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::StdUtil'->getInstance()->createHashtable() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::GeographicMapCellPositionFactory]} {
+    oo::define ::GeographicMapCellPositionFactory superclass ::GeographicMapCellPositionBaseFactory
+} else {
+oo::class create ::GeographicMapCellPositionFactory {
+    superclass ::GeographicMapCellPositionBaseFactory
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
-}
+oo::define ::GeographicMapCellPositionFactory {
+    method initDefaults_GeographicMapCellPositionFactory {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_GeographicMapCellPositionFactory {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
 
-
-# throws Exception
-sub getInstance {
-    my ($self, $geographicMapInterface) = @_;
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        my $allBinaryTiledLayer = $geographicMapInterface->getAllBinaryTiledLayer();
-        my $geographicMapCellPositionFactoryCanBeNull = $org::allbinary::media::graphics::geography::map::GeographicMapCellPositionFactory::hashtable->get($allBinaryTiledLayer->getDataId());
-        if (!defined($geographicMapCellPositionFactoryCanBeNull)) {
-            $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("Creating GeographicMapCellPositionFactory for TileLayer: ")->appendint(int(int($allBinaryTiledLayer->getDataId())))->toString(), $self, $commonStrings->{GET_INSTANCE});
-            $geographicMapCellPositionFactoryCanBeNull = 'org::allbinary::media::graphics::geography::map::BasicGeographicMapCellPositionFactory'->new($geographicMapInterface);
-            $org::allbinary::media::graphics::geography::map::GeographicMapCellPositionFactory::hashtable->put($allBinaryTiledLayer->getDataId(), $geographicMapCellPositionFactoryCanBeNull);
-            return $geographicMapCellPositionFactoryCanBeNull;
+    constructor {} {
+        my initDefaults_GeographicMapCellPositionFactory
+        next
+        my initFields_GeographicMapCellPositionFactory
+    }
+    
+    method getInstance {args} {
+        if {[llength $args] == 1} {
+            lassign $args geographicMapInterface
+        my variable logUtil
+        set commonStrings [::CommonStrings::getInstance]
+        set allBinaryTiledLayer [$geographicMapInterface getAllBinaryTiledLayer]
+        set geographicMapCellPositionFactoryCanBeNull [[::GeographicMapCellPositionFactory::staticGet_hashtable] get [$allBinaryTiledLayer getDataId]]
+        if {[expr {$geographicMapCellPositionFactoryCanBeNull eq {}}]} {
+            $logUtil putF [jstr [[[::StringMaker new] append "Creating GeographicMapCellPositionFactory for TileLayer: "] appendint [junbox [$allBinaryTiledLayer getDataId] intValue]]] [self] [$commonStrings jget GET_INSTANCE]
+            set geographicMapCellPositionFactoryCanBeNull [::BasicGeographicMapCellPositionFactory new $geographicMapInterface]
+            [::GeographicMapCellPositionFactory::staticGet_hashtable] put [$allBinaryTiledLayer getDataId] $geographicMapCellPositionFactoryCanBeNull
+            return $geographicMapCellPositionFactoryCanBeNull
         } else {
-            $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("Reusing GeographicMapCellPositionFactory for TileLayer: ")->appendint(int(int($allBinaryTiledLayer->getDataId())))->toString(), $self, $commonStrings->{GET_INSTANCE});
-            return $geographicMapCellPositionFactoryCanBeNull;
+            $logUtil putF [jstr [[[::StringMaker new] append "Reusing GeographicMapCellPositionFactory for TileLayer: "] appendint [junbox [$allBinaryTiledLayer getDataId] intValue]]] [self] [$commonStrings jget GET_INSTANCE]
+            return $geographicMapCellPositionFactoryCanBeNull
         }
+            return
+        }
+        return [next {*}$args]
+    }
+    
+}
+jregisterclass {org.allbinary.media.graphics.geography.map.GeographicMapCellPositionFactory} ::GeographicMapCellPositionFactory
+
+namespace eval ::GeographicMapCellPositionFactory {
+    variable hashtableValue {}
+    variable hashtableSet 0
+    proc staticGet_hashtable {} {
+        variable hashtableValue
+        variable hashtableSet
+        if {!$hashtableSet} {
+            set hashtableSet 1
+            set hashtableValue [[::StdUtil::getInstance] createHashtable]
+        }
+        return $hashtableValue
+    }
+    proc staticSet_hashtable {value} {
+        variable hashtableValue
+        variable hashtableSet
+        set hashtableSet 1
+        set hashtableValue $value
+    }
+    proc getHashtable {} {
+        return [::GeographicMapCellPositionFactory::staticGet_hashtable]
+    }
 }
 
-
-sub getHashtable {
-    my ($class) = @_;
-        return $org::allbinary::media::graphics::geography::map::GeographicMapCellPositionFactory::hashtable;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::game::layer::AllBinaryTiledLayer ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPositionBaseFactory ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMapCellPositionFactory ();
-
-1;
 

@@ -11,75 +11,70 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.media.image
 
-package org::allbinary::media::image::ImageModifierUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{paint} = 'android::graphics::Paint'->new($android::graphics::Paint::ANTI_ALIAS_FLAG);
+if {[info object isa class ::ImageModifierUtil]} {
+    oo::define ::ImageModifierUtil superclass ::JObject
+} else {
+oo::class create ::ImageModifierUtil {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
+oo::define ::ImageModifierUtil {
+    method initDefaults_ImageModifierUtil {} {
+        my variable paint
+        set paint {}
+    }
+    method initFields_ImageModifierUtil {} {
+        my jset paint [::Paint new [::Paint::staticGet_ANTI_ALIAS_FLAG]]
+        return
+    }
 
+    constructor {} {
+        my initDefaults_ImageModifierUtil
+        next
+        my initFields_ImageModifierUtil
+    }
+    
+    
 
-sub getInstanceOrCreate {
-    my ($class) = @_;
-        return 'org::allbinary::media::image::ImageModifierUtil'->new();
-}
+    method setColor {unusedOriginalImage image imageIndex basicColor} {
+        [my jget paint] setColorFilter [::PorterDuffColorFilter new [junbox $basicColor intValue] [[::PorterDuff::staticGet_Mode] jget SRC_IN]]
+    }
+    
 
+    method changeColor {unusedOriginalImage image imageIndex basicColor} {
+        [my jget paint] setColorFilter [::PorterDuffColorFilter new [junbox $basicColor intValue] [[::PorterDuff::staticGet_Mode] jget SRC_IN]]
+    }
+    
 
-sub setColor {
-    my ($self, $unusedOriginalImage, $image, $imageIndex, $basicColor) = @_;
-        $self->{paint}->setColorFilter('android::graphics::PorterDuffColorFilter'->new(int($basicColor), $android::graphics::PorterDuff::Mode->{SRC_IN}));
-}
-
-
-sub changeColor {
-    my ($self, $unusedOriginalImage, $image, $imageIndex, $basicColor) = @_;
-        $self->{paint}->setColorFilter('android::graphics::PorterDuffColorFilter'->new(int($basicColor), $android::graphics::PorterDuff::Mode->{SRC_IN}));
-}
-
-
-sub setAlpha {
-    my ($self, $originalImage, $image, $imageIndex, $alphaInt) = @_;
-        if ($alphaInt != $self->{paint}->getAlpha()) {
-            $self->{paint}->setAlpha($alphaInt);
+    method setAlpha {originalImage image imageIndex alphaInt} {
+        my variable paint
+        if {[expr {$alphaInt != [$paint getAlpha]}]} {
+            $paint setAlpha $alphaInt
         }
+    }
+    
+
+    method getImageArray {originalImageArray} {
+        return $originalImageArray
+    }
+    
+
+    method handleImage {imageArray index image} {
+    }
+    
+
+    method reset {} {
+    }
+}
+jregisterclass {org.allbinary.media.image.ImageModifierUtil} ::ImageModifierUtil
+
+namespace eval ::ImageModifierUtil {
+    proc getInstanceOrCreate {} {
+        return [::ImageModifierUtil new]
+    }
 }
 
-
-sub getImageArray {
-    my ($self, $originalImageArray) = @_;
-        return $originalImageArray;
-}
-
-
-sub handleImage {
-    my ($self, $imageArray, $index, $image) = @_;
-}
-
-
-sub reset {
-    my ($self) = @_;
-}
-
-use java::lang::Object ();
-# use android::graphics::Paint ();
-# use android::graphics::PorterDuff ();
-# use android::graphics::PorterDuffColorFilter ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::graphics::color::BasicColor ();
-
-1;
 

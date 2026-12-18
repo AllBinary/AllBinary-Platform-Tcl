@@ -23,10 +23,11 @@ oo::class create ::SmallBasicColorCacheFactory {
 
 oo::define ::SmallBasicColorCacheFactory {
     method initDefaults_SmallBasicColorCacheFactory {} {
-        my jset SIZE 0
-        my jset INDEX_TO_COLOR {}
-        my jset BASIC_COLOR_ARRAY {}
-        my jset colorIndex 0
+        my variable SIZE INDEX_TO_COLOR BASIC_COLOR_ARRAY colorIndex
+        set SIZE 0
+        set INDEX_TO_COLOR {}
+        set BASIC_COLOR_ARRAY {}
+        set colorIndex 0
     }
     method initFields_SmallBasicColorCacheFactory {} {
         my jset SIZE 255
@@ -45,8 +46,9 @@ oo::define ::SmallBasicColorCacheFactory {
     
 
     method add {basicDefaultColor} {
-        [my jget BASIC_COLOR_ARRAY] set [my jget colorIndex] $basicDefaultColor
-        [my jget INDEX_TO_COLOR] set [my jget colorIndex] [junbox $basicDefaultColor intValue]
+        my variable colorIndex
+        [my jget BASIC_COLOR_ARRAY] set $colorIndex $basicDefaultColor
+        [my jget INDEX_TO_COLOR] set $colorIndex [junbox $basicDefaultColor intValue]
         my jpostinc colorIndex 1
     }
     
@@ -58,8 +60,8 @@ oo::define ::SmallBasicColorCacheFactory {
                 return [[my jget BASIC_COLOR_ARRAY] get $index]
             }
         }
-        set ALPHA_MASK 0xFF000000
-        set basicColor [[::BasicColorFactory::getInstance] createInstanceAN [expr {$colorAsInt & $ALPHA_MASK}] [expr {$colorAsInt & 0x00FFFFFF}] [[::StringUtil::getInstance] jget EMPTY_STRING]]
+        set ALPHA_MASK [jint 0xFF000000]
+        set basicColor [[::BasicColorFactory::getInstance] createInstanceAN [expr {$colorAsInt & $ALPHA_MASK}] [expr {$colorAsInt & [jint 0x00FFFFFF]}] [[::StringUtil::getInstance] jget EMPTY_STRING]]
         my add $basicColor
         return $basicColor
     }

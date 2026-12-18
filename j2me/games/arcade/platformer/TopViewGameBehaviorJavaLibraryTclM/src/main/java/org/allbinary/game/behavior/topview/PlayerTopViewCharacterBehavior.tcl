@@ -24,7 +24,8 @@ oo::class create ::PlayerTopViewCharacterBehavior {
 
 oo::define ::PlayerTopViewCharacterBehavior {
     method initDefaults_PlayerTopViewCharacterBehavior {} {
-        my jset logUtil {}
+        my variable logUtil
+        set logUtil {}
     }
     method initFields_PlayerTopViewCharacterBehavior {} {
         my jset logUtil [::LogUtil::getInstance]

@@ -24,7 +24,8 @@ oo::class create ::BasicTouchButtonsBuilder {
 
 oo::define ::BasicTouchButtonsBuilder {
     method initDefaults_BasicTouchButtonsBuilder {} {
-        my jset logUtil {}
+        my variable logUtil
+        set logUtil {}
     }
     method initFields_BasicTouchButtonsBuilder {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -40,13 +41,14 @@ oo::define ::BasicTouchButtonsBuilder {
     
 
     method getList {} {
+        my variable logUtil
         try {
-            [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget GET_LIST]
+            $logUtil putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget GET_LIST]
             set list [::BasicArrayListD new]
             return $list
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
-            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget GET_LIST] $e
+            $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget GET_LIST] $e
             return [[::BasicArrayListUtil::getInstance] getImmutableInstance]
         }
     }

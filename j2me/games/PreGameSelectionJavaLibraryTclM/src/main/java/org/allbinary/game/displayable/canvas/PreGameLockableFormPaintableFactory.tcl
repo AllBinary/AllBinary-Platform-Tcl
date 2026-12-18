@@ -24,7 +24,8 @@ oo::class create ::PreGameLockableFormPaintableFactory {
 
 oo::define ::PreGameLockableFormPaintableFactory {
     method initDefaults_PreGameLockableFormPaintableFactory {} {
-        my jset lockedIndex 0
+        my variable lockedIndex
+        set lockedIndex 0
     }
     method initFields_PreGameLockableFormPaintableFactory {} {
         
@@ -34,7 +35,6 @@ oo::define ::PreGameLockableFormPaintableFactory {
     constructor {lockedIndex} {
         my initDefaults_PreGameLockableFormPaintableFactory
         next
-        my initFields_PreGameLockableFormPaintableFactory
         my jset lockedIndex $lockedIndex
     }
     

@@ -11,519 +11,475 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.info
 
-package org::allbinary::logic::visual::transform::info::TransformInfo;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::logic::visual::transform::info::TransformInfoInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{abeClientInformation} = 'org::allbinary::logic::system::security::licensing::ServiceClientInformationInterfaceFactory'->getInstance();
-    $self->{isChild} = 0;
-    $self->{name} = undef;
-    $self->{storeName} = undef;
-    $self->{objectFileName} = undef;
-    $self->{anyType} = undef;
-    $self->{objectConfigFileName} = undef;
-    $self->{objectConfigInterface} = undef;
-    $self->{template} = undef;
-    $self->{templateFileName} = undef;
-    $self->{dataFileName} = undef;
-    $self->{data} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+if {[info object isa class ::TransformInfo]} {
+    oo::define ::TransformInfo superclass ::JObject
+} else {
+oo::class create ::TransformInfo {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new0(@arguments) if scalar(@arguments) == 0;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new5(@arguments) if scalar(@arguments) == 5;
-    die "No constructor of TransformInfo takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new0 {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $name) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->setName($name);
-    return $self;
-}
-
-
-sub _new5 {
-    my ($class, $name, $objectFileName, $objectConfigFileName, $templateFileName, $dataFileName) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->setName($name);
-        $self->setObjectFile($objectFileName);
-        $self->setObjectConfigFile($objectConfigFileName);
-        $self->setTemplateFile($templateFileName);
-        $self->setDataFile($dataFileName);
-    return $self;
-}
-
-
-# throws Exception
-sub override {
-    my ($self, $hashMap) = @_;
-        my $transformInfoData = 'org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance();
-        my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
-        my $aName = $hashMap->get($transformInfoData->{NAME});
-        if (!$stringValidationUtil->isEmpty($aName)) {
-            $self->{name} = $aName;
-        }
-        if ($org::allbinary::logic::visual::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $stringBuffer->append("TransformInfo properties overridden for: ");
-            $stringBuffer->append($self->getName());
-            $stringBuffer->append("\n properties: ");
-            $stringBuffer->append($hashMap->toString());
-            $self->{logUtil}->putF($stringBuffer->toString(), $self, "override(HashMap hashMap)");
-        }
-        my $aStoreName = $hashMap->get('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME});
-        if (!$stringValidationUtil->isEmpty($aStoreName)) {
-            $self->{storeName} = $aStoreName;
-        }
-        my $aObjectFileName = $hashMap->get($transformInfoData->{OBJECTFILENAME});
-        if (!$stringValidationUtil->isEmpty($aObjectFileName)) {
-            $self->{objectFileName} = $aObjectFileName;
-        }
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append('org::allbinary::globals::URLGLOBALS'->getMainPath());
-        $stringBuffer->append('org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{XSLPATH});
-        $stringBuffer->append($self->{storeName});
-        $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
-        my $fileAbPath = 'org::allbinary::logic::io::path::AbPath'->new($stringBuffer->toString(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-        my $aObject = $hashMap->get($transformInfoData->{OBJECT});
-        if (!$stringValidationUtil->isEmpty($aObject)) {
-            if ($org::allbinary::logic::visual::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                $self->{logUtil}->putF("TransformInfo override view Object for: " . $self->getName(), $self, "override(HashMap hashMap)");
+oo::define ::TransformInfo {
+    method initDefaults_TransformInfo {} {
+        my variable logUtil commonStrings abeClientInformation isChild name storeName objectFileName anyType objectConfigFileName objectConfigInterface template templateFileName dataFileName data
+        set logUtil {}
+        set commonStrings {}
+        set abeClientInformation {}
+        set isChild false
+        set name {}
+        set storeName {}
+        set objectFileName {}
+        set anyType {}
+        set objectConfigFileName {}
+        set objectConfigInterface {}
+        set template {}
+        set templateFileName {}
+        set dataFileName {}
+        set data {}
+    }
+    method initFields_TransformInfo {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset abeClientInformation [::ServiceClientInformationInterfaceFactory::getInstance]
+        my jset isChild false
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        my jset data [[::StringUtil::getInstance] jget EMPTY_STRING]
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_TransformInfo
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 0} {
+                lappend jctorCalls [list jctor_TransformInfo_1 {*}$jctorArgs]
+                next 
+                my initFields_TransformInfo
+                break
             }
-            my $fileDataString = 'org::allbinary::logic::control::crypt::file::CryptFileReader'->new('org::allbinary::logic::visual::transform::info::viewObject::TransformInfoObjectData'->getInstance()->{UNCRYPTED_EXTENSION}, 'org::allbinary::logic::visual::transform::info::viewObject::TransformInfoObjectData'->getInstance()->{ENCRYPTED_EXTENSION})->get('org::allbinary::logic::io::path::AbPath'->new($fileAbPath->toString(), $aObject));
-            if (defined($fileDataString)) {
-                $self->{anyType} = $fileDataString;
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs name
+                lappend jctorCalls [list jctor_TransformInfo_2 {*}$jctorArgs]
+                next 
+                my initFields_TransformInfo
+                break
             }
-        }
-        if (!$stringValidationUtil->isEmpty($hashMap->get($transformInfoData->{OBJECTCONFIG}))) {
-            if ($org::allbinary::logic::visual::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                $self->{logUtil}->putF("TransformInfo override ObjectConfig for: " . $self->getName(), $self, "override(HashMap hashMap)");
+            if {[llength $jctorArgs] == 5} {
+                lassign $jctorArgs name objectFileName objectConfigFileName templateFileName dataFileName
+                lappend jctorCalls [list jctor_TransformInfo_3 {*}$jctorArgs]
+                next 
+                my initFields_TransformInfo
+                break
             }
-            $self->setObjectConfig($hashMap->get($transformInfoData->{OBJECTCONFIG}));
+            ::error "No matching TransformInfo constructor for [llength $jctorArgs] arguments"
         }
-        my $objectConfigFileName = $hashMap->get($transformInfoData->{OBJECTCONFIGFILENAME});
-        if (!$stringValidationUtil->isEmpty($objectConfigFileName)) {
-            if ($org::allbinary::logic::visual::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                $self->{logUtil}->putF("TransformInfo override ObjectConfig File for: " . $self->getName(), $self, "override(HashMap hashMap)");
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_TransformInfo_1 {} {
+    }
+    
+    method jctor_TransformInfo_2 {name} {
+        my setName $name
+    }
+    
+    method jctor_TransformInfo_3 {name objectFileName objectConfigFileName templateFileName dataFileName} {
+        my setName $name
+        my setObjectFile $objectFileName
+        my setObjectConfigFile $objectConfigFileName
+        my setTemplateFile $templateFileName
+        my setDataFile $dataFileName
+    }
+    
+
+    method override {hashMap} {
+        my variable logUtil storeName
+        set transformInfoData [::TransformInfoData::getInstance]
+        set stringValidationUtil [::StringValidationUtil::getInstance]
+        set aName [$hashMap get [$transformInfoData jget NAME]]
+        if {[expr {![$stringValidationUtil isEmpty $aName]}]} {
+            my jset name $aName
+        }
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            set stringBuffer [::StringMaker new]
+            $stringBuffer append "TransformInfo properties overridden for: "
+            $stringBuffer append [my getName]
+            $stringBuffer append "\n properties: "
+            $stringBuffer append [jstr $hashMap]
+            $logUtil putF [jstr $stringBuffer] [self] "override(HashMap hashMap)"
+        }
+        set aStoreName [$hashMap get [[::StoreFrontData::getInstance] jget NAME]]
+        if {[expr {![$stringValidationUtil isEmpty $aStoreName]}]} {
+            my jset storeName $aStoreName
+        }
+        set aObjectFileName [$hashMap get [$transformInfoData jget OBJECTFILENAME]]
+        if {[expr {![$stringValidationUtil isEmpty $aObjectFileName]}]} {
+            my jset objectFileName $aObjectFileName
+        }
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [::URLGLOBALS::getMainPath]
+        $stringBuffer append [[::FREEBLISKET_PATH_GLOBALS::getInstance] jget XSLPATH]
+        $stringBuffer append $storeName
+        $stringBuffer append [[::AbPathData::getInstance] jget SEPARATOR]
+        set fileAbPath [::AbPath new [jstr $stringBuffer] [[::StringUtil::getInstance] jget EMPTY_STRING]]
+        set aObject [$hashMap get [$transformInfoData jget OBJECT]]
+        if {[expr {![$stringValidationUtil isEmpty $aObject]}]} {
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                $logUtil putF [string cat "TransformInfo override view Object for: " [my getName]] [self] "override(HashMap hashMap)"
             }
-            $self->setObjectConfigFile($objectConfigFileName);
-        }
-        my $type = $hashMap->get('org::allbinary::logic::io::OutputTypeData'->getInstance()->{NAME});
-        if (!$stringValidationUtil->isEmpty($type)) {
-            if (!defined($self->getObjectConfigInterface())) {
-                $self->setObjectConfigInterface('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfig'->new($self));
-            }
-            $self->getObjectConfigInterface()->setOutputTypeName($type);
-        }
-        my $aTemplateFileName = $hashMap->get($transformInfoData->{TEMPLATEFILENAME});
-        if (!$stringValidationUtil->isEmpty($aTemplateFileName)) {
-            $self->{templateFileName} = $aTemplateFileName;
-        }
-        my $aTemplate = $hashMap->get($transformInfoData->{TEMPLATE});
-        if (!$stringValidationUtil->isEmpty($aTemplate)) {
-            if ($org::allbinary::logic::visual::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                $self->{logUtil}->putF("TransformInfo override Template for: " . $self->getName(), $self, "override(HashMap hashMap)");
-            }
-            my $fileDataString = 'org::allbinary::logic::control::crypt::file::CryptFileReader'->new('org::allbinary::logic::visual::transform::info::template::TransformInfoTemplateData'->getInstance()->{UNCRYPTED_EXTENSION}, 'org::allbinary::logic::visual::transform::info::template::TransformInfoTemplateData'->getInstance()->{ENCRYPTED_EXTENSION})->get('org::allbinary::logic::io::path::AbPath'->new($fileAbPath->toString(), $aTemplate));
-            if (!$stringValidationUtil->isEmpty($fileDataString)) {
-                $self->{template} = $fileDataString;
+            set fileDataString [[::CryptFileReader new [[::TransformInfoObjectData::getInstance] jget UNCRYPTED_EXTENSION] [[::TransformInfoObjectData::getInstance] jget ENCRYPTED_EXTENSION]] get [::AbPath new [jstr $fileAbPath] $aObject]]
+            if {[expr {$fileDataString ne {}}]} {
+                my jset anyType $fileDataString
             }
         }
-        my $aDataFileName = $hashMap->get($transformInfoData->{DATAFILENAME});
-        if (!$stringValidationUtil->isEmpty($aDataFileName)) {
-            $self->{dataFileName} = $aDataFileName;
-        }
-        my $aData = $hashMap->get($transformInfoData->{DATA});
-        if (!$stringValidationUtil->isEmpty($aData)) {
-            if ($org::allbinary::logic::visual::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                $self->{logUtil}->putF("TransformInfo override Data for: " . $self->getName(), $self, "override(HashMap hashMap)");
+        if {[expr {![$stringValidationUtil isEmpty [$hashMap get [$transformInfoData jget OBJECTCONFIG]]]}]} {
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                $logUtil putF [string cat "TransformInfo override ObjectConfig for: " [my getName]] [self] "override(HashMap hashMap)"
             }
-            my $fileDataString = 'org::allbinary::logic::control::crypt::file::CryptFileReader'->new('org::allbinary::logic::visual::transform::info::data::TransformInfoDataData'->getInstance()->{UNCRYPTED_EXTENSION}, 'org::allbinary::logic::visual::transform::info::data::TransformInfoDataData'->getInstance()->{ENCRYPTED_EXTENSION})->get('org::allbinary::logic::io::path::AbPath'->new($fileAbPath->toString(), $aData));
-            if (!$stringValidationUtil->isEmpty($fileDataString)) {
-                $self->{data} = $fileDataString;
+            my setObjectConfig [$hashMap get [$transformInfoData jget OBJECTCONFIG]]
+        }
+        set objectConfigFileName [$hashMap get [$transformInfoData jget OBJECTCONFIGFILENAME]]
+        if {[expr {![$stringValidationUtil isEmpty $objectConfigFileName]}]} {
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                $logUtil putF [string cat "TransformInfo override ObjectConfig File for: " [my getName]] [self] "override(HashMap hashMap)"
+            }
+            my setObjectConfigFile $objectConfigFileName
+        }
+        set type [$hashMap get [[::OutputTypeData::getInstance] jget NAME]]
+        if {[expr {![$stringValidationUtil isEmpty $type]}]} {
+            if {[expr {[my getObjectConfigInterface] eq {}}]} {
+                my setObjectConfigInterface [::TransformInfoObjectConfig new [self]]
+            }
+            [my getObjectConfigInterface] setOutputTypeName $type
+        }
+        set aTemplateFileName [$hashMap get [$transformInfoData jget TEMPLATEFILENAME]]
+        if {[expr {![$stringValidationUtil isEmpty $aTemplateFileName]}]} {
+            my jset templateFileName $aTemplateFileName
+        }
+        set aTemplate [$hashMap get [$transformInfoData jget TEMPLATE]]
+        if {[expr {![$stringValidationUtil isEmpty $aTemplate]}]} {
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                $logUtil putF [string cat "TransformInfo override Template for: " [my getName]] [self] "override(HashMap hashMap)"
+            }
+            set fileDataString [[::CryptFileReader new [[::TransformInfoTemplateData::getInstance] jget UNCRYPTED_EXTENSION] [[::TransformInfoTemplateData::getInstance] jget ENCRYPTED_EXTENSION]] get [::AbPath new [jstr $fileAbPath] $aTemplate]]
+            if {[expr {![$stringValidationUtil isEmpty $fileDataString]}]} {
+                my jset template $fileDataString
             }
         }
-        if ($org::allbinary::logic::visual::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $stringBuffer->append("Name: ");
-            $stringBuffer->append($aName);
-            $stringBuffer->append("\nTemp Object File: ");
-            $stringBuffer->append($aObject);
-            $stringBuffer->append("\nTemp Object Config File: ");
-            $stringBuffer->append($self->getObjectConfigFilePath()->toString());
-            $stringBuffer->append("\nTemp Template File: ");
-            $stringBuffer->append($aTemplate);
-            $stringBuffer->append("\nTemp Data File: ");
-            $stringBuffer->append($aData);
-            $stringBuffer->append("\nStore Name: ");
-            $stringBuffer->append($aStoreName);
-            $stringBuffer->append("\nObjectFile: ");
-            $stringBuffer->append($self->getObjectFile());
-            $stringBuffer->append("->TransformInfo");
-            $self->{logUtil}->putF($stringBuffer->toString(), $self, "TransformInfoInterface(HashMap)");
+        set aDataFileName [$hashMap get [$transformInfoData jget DATAFILENAME]]
+        if {[expr {![$stringValidationUtil isEmpty $aDataFileName]}]} {
+            my jset dataFileName $aDataFileName
         }
-        if ($org::allbinary::logic::visual::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERFACTORY})) {
-            $self->{logUtil}->putF($self->log(), $self, "override");
+        set aData [$hashMap get [$transformInfoData jget DATA]]
+        if {[expr {![$stringValidationUtil isEmpty $aData]}]} {
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                $logUtil putF [string cat "TransformInfo override Data for: " [my getName]] [self] "override(HashMap hashMap)"
+            }
+            set fileDataString [[::CryptFileReader new [[::TransformInfoDataData::getInstance] jget UNCRYPTED_EXTENSION] [[::TransformInfoDataData::getInstance] jget ENCRYPTED_EXTENSION]] get [::AbPath new [jstr $fileAbPath] $aData]]
+            if {[expr {![$stringValidationUtil isEmpty $fileDataString]}]} {
+                my jset data $fileDataString
+            }
         }
-}
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            set stringBuffer [::StringMaker new]
+            $stringBuffer append "Name: "
+            $stringBuffer append $aName
+            $stringBuffer append "\nTemp Object File: "
+            $stringBuffer append $aObject
+            $stringBuffer append "\nTemp Object Config File: "
+            $stringBuffer append [jstr [my getObjectConfigFilePath]]
+            $stringBuffer append "\nTemp Template File: "
+            $stringBuffer append $aTemplate
+            $stringBuffer append "\nTemp Data File: "
+            $stringBuffer append $aData
+            $stringBuffer append "\nStore Name: "
+            $stringBuffer append $aStoreName
+            $stringBuffer append "\nObjectFile: "
+            $stringBuffer append [my getObjectFile]
+            $stringBuffer append "->TransformInfo"
+            $logUtil putF [jstr $stringBuffer] [self] "TransformInfoInterface(HashMap)"
+        }
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERFACTORY]]} {
+            $logUtil putF [my log] [self] "override"
+        }
+    }
+    
 
+    method log {} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append "Name: "
+        $stringBuffer append [my jget name]
+        $stringBuffer append "\nObject File: "
+        $stringBuffer append [my jget objectFileName]
+        $stringBuffer append "\nObject Config File Path: "
+        $stringBuffer append [my getObjectConfigFile]
+        $stringBuffer append "\nTemplate File: "
+        $stringBuffer append [my jget templateFileName]
+        $stringBuffer append "\nData File: "
+        $stringBuffer append [my jget dataFileName]
+        $stringBuffer append "\nStore Name: "
+        $stringBuffer append [my jget storeName]
+        $stringBuffer append [[::CommonSeps::getInstance] jget NEW_LINE]
+        $stringBuffer append [my getObjectFile]
+        $stringBuffer append "->TransformInfo"
+        $stringBuffer append "TransformInfoInterface(HashMap)"
+        return [jstr $stringBuffer]
+    }
+    
 
-sub log {
-    my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append("Name: ");
-        $stringBuffer->append($self->{name});
-        $stringBuffer->append("\nObject File: ");
-        $stringBuffer->append($self->{objectFileName});
-        $stringBuffer->append("\nObject Config File Path: ");
-        $stringBuffer->append($self->getObjectConfigFile());
-        $stringBuffer->append("\nTemplate File: ");
-        $stringBuffer->append($self->{templateFileName});
-        $stringBuffer->append("\nData File: ");
-        $stringBuffer->append($self->{dataFileName});
-        $stringBuffer->append("\nStore Name: ");
-        $stringBuffer->append($self->{storeName});
-        $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE});
-        $stringBuffer->append($self->getObjectFile());
-        $stringBuffer->append("->TransformInfo");
-        $stringBuffer->append("TransformInfoInterface(HashMap)");
-        return $stringBuffer->toString();
-}
+    method setName {value} {
+        my jset name $value
+    }
+    
 
+    method setStoreName {value} {
+        my jset storeName $value
+    }
+    
 
-sub setName {
-    my ($self, $value) = @_;
-        $self->{name} = $value;
-}
+    method getStoreName {} {
+        return [my jget storeName]
+    }
+    
 
+    method setObject {anyType} {
+        my jset anyType $anyType
+    }
+    
 
-sub setStoreName {
-    my ($self, $value) = @_;
-        $self->{storeName} = $value;
-}
+    method setObjectFile {value} {
+        my jset objectFileName $value
+    }
+    
 
+    method setTemplate {value} {
+        my jset template $value
+    }
+    
 
-sub getStoreName {
-    my ($self) = @_;
-        return $self->{storeName};
-}
+    method setTemplateFile {value} {
+        my jset templateFileName $value
+    }
+    
 
+    method setObjectConfigFileName {value} {
+        my jset objectConfigFileName $value
+    }
+    
 
-sub setObject {
-    my ($self, $anyType) = @_;
-        $self->{anyType} = $anyType;
-}
+    method setObjectConfigFile {value} {
+        my jset objectConfigFileName $value
+        my setObjectConfigInterface [[::TransformInfoObjectConfigAndManipulatorFactory::getInstance] getInstance [my jget abeClientInformation] [self] [my getObjectConfigFilePath]]
+    }
+    
 
+    method setObjectConfig {value} {
+        set document [::DomDocumentHelper::create $value]
+        my setObjectConfigInterface [[::TransformInfoObjectConfigAndManipulatorFactory::getInstance] getInstance [my jget abeClientInformation] [self] $document]
+    }
+    
 
-sub setObjectFile {
-    my ($self, $value) = @_;
-        $self->{objectFileName} = $value;
-}
+    method setDataFile {value} {
+        my jset dataFileName $value
+    }
+    
 
+    method setData {value} {
+        my jset data $value
+    }
+    
 
-sub setTemplate {
-    my ($self, $value) = @_;
-        $self->{template} = $value;
-}
+    method getName {} {
+        return [my jget name]
+    }
+    
 
+    method getObject {} {
+        return [my jget anyType]
+    }
+    
 
-sub setTemplateFile {
-    my ($self, $value) = @_;
-        $self->{templateFileName} = $value;
-}
+    method getObjectFile {} {
+        return [my jget objectFileName]
+    }
+    
 
+    method getTemplate {} {
+        return [my jget template]
+    }
+    
 
-# throws Exception
-sub setObjectConfigFileName {
-    my ($self, $value) = @_;
-        $self->{objectConfigFileName} = $value;
-}
+    method getTemplateFile {} {
+        return [my jget templateFileName]
+    }
+    
 
+    method getTemplateFilePath {} {
+        return [::AbFilePath new [my getTemplateFile]]
+    }
+    
 
-# throws Exception
-sub setObjectConfigFile {
-    my ($self, $value) = @_;
-        $self->{objectConfigFileName} = $value;
-        $self->setObjectConfigInterface('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigAndManipulatorFactory'->getInstance()->getInstance($self->{abeClientInformation}, $self, $self->getObjectConfigFilePath()));
-}
+    method getObjectConfigFilePath {} {
+        return [::AbFilePath new [my getObjectConfigFile]]
+    }
+    
 
+    method getDataFilePath {} {
+        return [::AbFilePath new [my getDataFile]]
+    }
+    
 
-# throws Exception
-sub setObjectConfig {
-    my ($self, $value) = @_;
-        my $document = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create($value);
-        $self->setObjectConfigInterface('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigAndManipulatorFactory'->getInstance()->getInstance($self->{abeClientInformation}, $self, $document));
-}
+    method getObjectConfigFile {} {
+        return [my jget objectConfigFileName]
+    }
+    
 
-
-sub setDataFile {
-    my ($self, $value) = @_;
-        $self->{dataFileName} = $value;
-}
-
-
-sub setData {
-    my ($self, $value) = @_;
-        $self->{data} = $value;
-}
-
-
-sub getName {
-    my ($self) = @_;
-        return $self->{name};
-}
-
-
-sub getObject {
-    my ($self) = @_;
-        return $self->{anyType};
-}
-
-
-sub getObjectFile {
-    my ($self) = @_;
-        return $self->{objectFileName};
-}
-
-
-sub getTemplate {
-    my ($self) = @_;
-        return $self->{template};
-}
-
-
-sub getTemplateFile {
-    my ($self) = @_;
-        return $self->{templateFileName};
-}
-
-
-# throws Exception
-sub getTemplateFilePath {
-    my ($self) = @_;
-        return 'org::allbinary::logic::io::path::AbFilePath'->new($self->getTemplateFile());
-}
-
-
-# throws Exception
-sub getObjectConfigFilePath {
-    my ($self) = @_;
-        return 'org::allbinary::logic::io::path::AbFilePath'->new($self->getObjectConfigFile());
-}
-
-
-# throws Exception
-sub getDataFilePath {
-    my ($self) = @_;
-        return 'org::allbinary::logic::io::path::AbFilePath'->new($self->getDataFile());
-}
-
-
-sub getObjectConfigFile {
-    my ($self) = @_;
-        return $self->{objectConfigFileName};
-}
-
-
-sub getData {
-    my ($self) = @_;
-        my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
-        my $dataFileString = $self->getDataFile();
-        if (!$stringValidationUtil->isEmpty($dataFileString)) {
+    method getData {} {
+        my variable logUtil data
+        set stringValidationUtil [::StringValidationUtil::getInstance]
+        set dataFileString [my getDataFile]
+        if {[expr {![$stringValidationUtil isEmpty $dataFileString]}]} {
             try {
-                my $fileData = 'org::allbinary::logic::control::crypt::file::CryptFileReader'->new('org::allbinary::logic::visual::transform::info::data::TransformInfoDataData'->getInstance()->{UNCRYPTED_EXTENSION}, 'org::allbinary::logic::visual::transform::info::data::TransformInfoDataData'->getInstance()->{ENCRYPTED_EXTENSION})->get($self->getDataFilePath());
-                if (!$stringValidationUtil->isEmpty($self->{data})) {
-                    if ($org::allbinary::logic::visual::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                        $self->{logUtil}->putF("Data File overriding existing data: " . $self->getDataFilePath(), $self, "getData()");
+                set fileData [[::CryptFileReader new [[::TransformInfoDataData::getInstance] jget UNCRYPTED_EXTENSION] [[::TransformInfoDataData::getInstance] jget ENCRYPTED_EXTENSION]] get [my getDataFilePath]]
+                if {[expr {![$stringValidationUtil isEmpty $data]}]} {
+                    if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                        $logUtil putF [string cat "Data File overriding existing data: " [jstr [my getDataFilePath]]] [self] "getData()"
                     }
                 }
-                $self->{data} = $fileData;
-            } catch ($e) {
-                if ($org::allbinary::logic::visual::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                    $self->{logUtil}->put("Could Not Load Data from: " . $self->getDataFile(), $self, "getData()", $e);
+                my jset data $fileData
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                    $logUtil put [string cat "Could Not Load Data from: " [jstr [my getDataFile]]] [self] "getData()" $e
                 }
             }
         }
         try {
-            if (!$stringValidationUtil->isEmpty($self->{data})) {
-                if ($org::allbinary::logic::visual::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                    $self->{logUtil}->putF("Data: " . 'org::allbinary::data::tree::dom::document::XmlDocumentHelper'->toString('org::allbinary::data::tree::dom::document::DomDocumentHelper'->create($self->{data})), $self, "getData()");
+            if {[expr {![$stringValidationUtil isEmpty $data]}]} {
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                    $logUtil putF [string cat "Data: " [::XmlDocumentHelper::toString1 [::DomDocumentHelper::create $data]]] [self] "getData()"
                 }
             } else {
-                if ($org::allbinary::logic::visual::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                    my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-                    $stringBuffer->append("Name: ");
-                    $stringBuffer->append($self->{name});
-                    $stringBuffer->append("\nEmpty Data For: ");
-                    $stringBuffer->append($dataFileString);
-                    $stringBuffer->append("\nPath: ");
-                    $stringBuffer->append($self->getDataFilePath()->toFileSystemString());
-                    if ($org::allbinary::logic::visual::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                        $self->{logUtil}->putF($stringBuffer->toString(), $self, "getData()");
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                    set stringBuffer [::StringMaker new]
+                    $stringBuffer append "Name: "
+                    $stringBuffer append [my jget name]
+                    $stringBuffer append "\nEmpty Data For: "
+                    $stringBuffer append $dataFileString
+                    $stringBuffer append "\nPath: "
+                    $stringBuffer append [[my getDataFilePath] toFileSystemString]
+                    if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                        $logUtil putF [jstr $stringBuffer] [self] "getData()"
                     }
                 }
             }
-        } catch ($e) {
-            if ($org::allbinary::logic::visual::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                $self->{logUtil}->put("Could Not Preview Data: " . $self->{data}, $self, "getData()", $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                $logUtil put [string cat "Could Not Preview Data: " $data] [self] "getData()" $e
             }
         }
-        return $self->{data};
-}
+        return $data
+    }
+    
 
-
-# throws Exception
-sub getDataDocument {
-    my ($self) = @_;
-        my $localData = $self->getData();
-        my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
-        if ($stringValidationUtil->isEmpty($localData)) {
-            if ($org::allbinary::logic::visual::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                $self->{logUtil}->putF("No Data So Creating New Document", $self, "getDataDocument()");
+    method getDataDocument {} {
+        set localData [my getData]
+        set stringValidationUtil [::StringValidationUtil::getInstance]
+        if {[$stringValidationUtil isEmpty $localData]} {
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                [my jget logUtil] putF "No Data So Creating New Document" [self] "getDataDocument()"
             }
-            return 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create();
+            return [::DomDocumentHelper::create]
         } else {
-            my $document = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create($localData);
-            return $document;
+            set document [::DomDocumentHelper::create $localData]
+            return $document
         }
+    }
+    
+
+    method getDataFile {} {
+        return [my jget dataFileName]
+    }
+    
+
+    method toHashMap {} {
+        set transformInfoData [::TransformInfoData::getInstance]
+        set hashMap [[::StdUtil::getInstance] createHashMap]
+        $hashMap put [$transformInfoData jget NAME] [my jget name]
+        $hashMap put [[::StoreFrontData::getInstance] jget NAME] [my jget storeName]
+        $hashMap put [$transformInfoData jget OBJECTFILENAME] [my jget objectFileName]
+        $hashMap put [$transformInfoData jget OBJECT] [my jget anyType]
+        $hashMap put [$transformInfoData jget OBJECTCONFIGFILENAME] [my getObjectConfigFile]
+        $hashMap put [$transformInfoData jget OBJECTCONFIG] [::Encoder::encode [jgetbytes [jstr [my getObjectConfigInterface]]]]
+        $hashMap put [$transformInfoData jget TEMPLATEFILENAME] [my jget templateFileName]
+        $hashMap put [$transformInfoData jget TEMPLATE] [my jget template]
+        $hashMap put [$transformInfoData jget DATAFILENAME] [my jget dataFileName]
+        $hashMap put [$transformInfoData jget DATA] [::Encoder::encode [jgetbytes [my jget data]]]
+        set calendar [::Calendar::getInstance]
+        set time [jstringfrom [jstr [$calendar getTimeInMillis]]]
+        $hashMap put [[::EntryData::getInstance] jget LASTMODIFIED] $time
+        return $hashMap
+    }
+    
+
+    method toVector {} {
+        set vector [::BasicArrayListD new]
+        $vector add [my jget name]
+        $vector add [my jget storeName]
+        $vector add [my jget objectFileName]
+        $vector add [my jget anyType]
+        $vector add [my getObjectConfigFile]
+        $vector add [::Encoder::encode [jgetbytes [jstr [my getObjectConfigInterface]]]]
+        $vector add [my jget templateFileName]
+        $vector add [my jget template]
+        $vector add [my jget dataFileName]
+        $vector add [::Encoder::encode [jgetbytes [my jget data]]]
+        set calendar [::Calendar::getInstance]
+        set time [jstringfrom [jstr [$calendar getTimeInMillis]]]
+        $vector add $time
+        $vector add $time
+        return $vector
+    }
+    
+
+    method getKey {} {
+        return [my getName]
+    }
+    
+
+    method setChild {} {
+        my jset isChild true
+    }
+    
+
+    method isChild {} {
+        return [my jget isChild]
+    }
+    
+
+    method getObjectConfigInterface {} {
+        return [my jget objectConfigInterface]
+    }
+    
+
+    method setObjectConfigInterface {objectConfigInterface} {
+        my jset objectConfigInterface $objectConfigInterface
+    }
+}
+jregisterclass {org.allbinary.logic.visual.transform.info.TransformInfo} ::TransformInfo {::TransformInfoInterface}
+
+namespace eval ::TransformInfo {
 }
 
-
-sub getDataFile {
-    my ($self) = @_;
-        return $self->{dataFileName};
-}
-
-
-sub toHashMap {
-    my ($self) = @_;
-        my $transformInfoData = 'org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance();
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $hashMap->put($transformInfoData->{NAME}, $self->{name});
-        $hashMap->put('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}, $self->{storeName});
-        $hashMap->put($transformInfoData->{OBJECTFILENAME}, $self->{objectFileName});
-        $hashMap->put($transformInfoData->{OBJECT}, $self->{anyType});
-        $hashMap->put($transformInfoData->{OBJECTCONFIGFILENAME}, $self->getObjectConfigFile());
-        $hashMap->put($transformInfoData->{OBJECTCONFIG}, 'org::allbinary::logic::control::crypt::Encoder'->encode([unpack("C*", $self->getObjectConfigInterface()->toString())]));
-        $hashMap->put($transformInfoData->{TEMPLATEFILENAME}, $self->{templateFileName});
-        $hashMap->put($transformInfoData->{TEMPLATE}, $self->{template});
-        $hashMap->put($transformInfoData->{DATAFILENAME}, $self->{dataFileName});
-        $hashMap->put($transformInfoData->{DATA}, 'org::allbinary::logic::control::crypt::Encoder'->encode([unpack("C*", $self->{data})]));
-        my $calendar = 'java::util::Calendar'->getInstance();
-        my $time = ("" . $calendar->getTimeInMillis()->toString());
-        $hashMap->put('org::allbinary::business::entry::EntryData'->getInstance()->{LASTMODIFIED}, $time);
-        return $hashMap;
-}
-
-
-sub toVector {
-    my ($self) = @_;
-        my $vector = 'org::allbinary::util::BasicArrayListD'->new();
-        $vector->add($self->{name});
-        $vector->add($self->{storeName});
-        $vector->add($self->{objectFileName});
-        $vector->add($self->{anyType});
-        $vector->add($self->getObjectConfigFile());
-        $vector->add('org::allbinary::logic::control::crypt::Encoder'->encode([unpack("C*", $self->getObjectConfigInterface()->toString())]));
-        $vector->add($self->{templateFileName});
-        $vector->add($self->{template});
-        $vector->add($self->{dataFileName});
-        $vector->add('org::allbinary::logic::control::crypt::Encoder'->encode([unpack("C*", $self->{data})]));
-        my $calendar = 'java::util::Calendar'->getInstance();
-        my $time = ("" . $calendar->getTimeInMillis()->toString());
-        $vector->add($time);
-        $vector->add($time);
-        return $vector;
-}
-
-
-sub getKey {
-    my ($self) = @_;
-        return $self->getName();
-}
-
-
-sub setChild {
-    my ($self) = @_;
-        $self->{isChild} = 1;
-}
-
-
-sub isChild {
-    my ($self) = @_;
-        return $self->{isChild};
-}
-
-
-sub getObjectConfigInterface {
-    my ($self) = @_;
-        return $self->{objectConfigInterface};
-}
-
-
-sub setObjectConfigInterface {
-    my ($self, $objectConfigInterface) = @_;
-        $self->{objectConfigInterface} = $objectConfigInterface;
-}
-
-use java::lang::Object ();
-use java::util::Calendar ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::context::modules::storefront::StoreFrontData ();
-use org::allbinary::business::entry::EntryData ();
-use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
-use org::allbinary::data::tree::dom::document::XmlDocumentHelper ();
-use org::allbinary::globals::FREEBLISKET_PATH_GLOBALS ();
-use org::allbinary::globals::URLGLOBALS ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::control::crypt::Encoder ();
-use org::allbinary::logic::control::crypt::file::CryptFileReader ();
-use org::allbinary::logic::io::OutputTypeData ();
-use org::allbinary::logic::io::path::AbFilePath ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::logic::io::path::AbPathData ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::system::security::licensing::ServiceClientInformationInterfaceFactory ();
-use org::allbinary::logic::visual::transform::info::data::TransformInfoDataData ();
-use org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfig ();
-use org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigAndManipulatorFactory ();
-use org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigInterface ();
-use org::allbinary::logic::visual::transform::info::template::TransformInfoTemplateData ();
-use org::allbinary::logic::visual::transform::info::viewObject::TransformInfoObjectData ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::string::CommonStrings ();
-use org::w3c::dom::Document ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfoData ();
-
-1;
 

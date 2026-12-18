@@ -11,126 +11,124 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.template.customizer.includes.meta
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Validation}
 
-package org::allbinary::logic::visual::transform::template::customizer::includes::meta::MetasValidation;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::control::validate::Validation','org::allbinary::data::tree::dom::DomNodeInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{storeFrontInterface} = undef;
-    $self->{metaValidationVector} = undef;
+if {[info object isa class ::MetasValidation]} {
+    oo::define ::MetasValidation superclass ::Validation
+} else {
+oo::class create ::MetasValidation {
+    superclass ::Validation
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of MetasValidation takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new1 {
-    my ($class, $storeName) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{storeFrontInterface} = 'org::allbinary::business::context::modules::storefront::StoreFrontFactory'->getInstance($storeName);
-        $self->{metaValidationVector} = 'org::allbinary::util::BasicArrayListD'->new();
-        my $contentValue = $self->{storeFrontInterface}->getName() . " E-Commerce Site";
-        my $keywordsMetaValidation = 'org::allbinary::logic::visual::transform::template::customizer::includes::meta::MetaValidation'->new('org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeDataFactory'->getInstance()->{NAME}, "Keywords", 'org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeValuesData'->getInstance()->{KEYWORDS}, $contentValue);
-        my $abstractMetaValidation = 'org::allbinary::logic::visual::transform::template::customizer::includes::meta::MetaValidation'->new('org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeDataFactory'->getInstance()->{NAME}, "Abstract", 'org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeValuesData'->getInstance()->{ABSTRACT}, $contentValue);
-        my $descriptionMetaValidation = 'org::allbinary::logic::visual::transform::template::customizer::includes::meta::MetaValidation'->new('org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeDataFactory'->getInstance()->{NAME}, "Description", 'org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeValuesData'->getInstance()->{DESCRIPTION}, $contentValue);
-        $self->{metaValidationVector}->add($keywordsMetaValidation);
-        $self->{metaValidationVector}->add($abstractMetaValidation);
-        $self->{metaValidationVector}->add($descriptionMetaValidation);
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $document) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        die ('org::allbinary::string::CommonStrings'->getInstance()->{NOT_IMPLEMENTED});
-    return $self;
-}
-
-
-sub isValid {
-    my ($self) = @_;
-        try {
-            my $valid = 1;
-            return $valid;
-        } catch ($e) {
-            if ($org::allbinary::logic::visual::transform::template::customizer::includes::meta::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::template::customizer::includes::meta::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put("Failed to validate form", $self, $self->{commonStrings}->{IS_VALID}, $e);
+oo::define ::MetasValidation {
+    method initDefaults_MetasValidation {} {
+        my variable logUtil storeFrontInterface metaValidationVector
+        set logUtil {}
+        set storeFrontInterface {}
+        set metaValidationVector {}
+    }
+    method initFields_MetasValidation {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_MetasValidation
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {String}]} {
+                lassign $jctorArgs storeName
+                lappend jctorCalls [list jctor_MetasValidation_1 {*}$jctorArgs]
+                next 
+                my initFields_MetasValidation
+                break
             }
-            return 0;
-        }
-}
-
-
-sub validationInfo {
-    my ($self) = @_;
-        try {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            return $stringBuffer->toString();
-        } catch ($e) {
-            if ($org::allbinary::logic::visual::transform::template::customizer::includes::meta::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::template::customizer::includes::meta::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put("Failed to generate validation error info", $self, "validationInfo()", $e);
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {Document}]} {
+                lassign $jctorArgs document
+                lappend jctorCalls [list jctor_MetasValidation_2 {*}$jctorArgs]
+                next 
+                my initFields_MetasValidation
+                break
             }
-            return "Error Validating Form";
+            ::error "No matching MetasValidation constructor for [llength $jctorArgs] arguments"
         }
-}
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_MetasValidation_1 {storeName} {
+        my jset storeFrontInterface [::StoreFrontFactory::getInstance $storeName]
+        my jset metaValidationVector [::BasicArrayListD new]
+        set contentValue [string cat [[my jget storeFrontInterface] getName] " E-Commerce Site"]
+        set keywordsMetaValidation [::MetaValidation new [[::HtmlMetaAttributeDataFactory::getInstance] jget NAME] "Keywords" [[::HtmlMetaAttributeValuesData::getInstance] jget KEYWORDS] $contentValue]
+        set abstractMetaValidation [::MetaValidation new [[::HtmlMetaAttributeDataFactory::getInstance] jget NAME] "Abstract" [[::HtmlMetaAttributeValuesData::getInstance] jget ABSTRACT] $contentValue]
+        set descriptionMetaValidation [::MetaValidation new [[::HtmlMetaAttributeDataFactory::getInstance] jget NAME] "Description" [[::HtmlMetaAttributeValuesData::getInstance] jget DESCRIPTION] $contentValue]
+        [my jget metaValidationVector] add $keywordsMetaValidation
+        [my jget metaValidationVector] add $abstractMetaValidation
+        [my jget metaValidationVector] add $descriptionMetaValidation
+    }
+    
+    method jctor_MetasValidation_2 {document} {
+        ::error [jexception Exception [[::CommonStrings::getInstance] jget NOT_IMPLEMENTED]]
+    }
+    
 
-
-sub toValidationInfoDoc {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub toValidationInfoNode {
-    my ($self, $document) = @_;
-        return undef;
-}
-
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-        my $node = $document->createElement('org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetasData'->getInstance()->{NAME});
-        my $metaArray = $self->{metaValidationVector}->toArrayType([(undef) x ($self->{metaValidationVector}->size())]);
-        my $size = scalar(@{$metaArray});
-        for (my $i = 0; $i < $size; $i++) {
-            my $metaValidation = $metaArray->[$i];
-            $node->appendChild($metaValidation->toXmlNode($document));
+    method isValid {} {
+        try {
+            set valid true
+            return $valid
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                [my jget logUtil] put "Failed to validate form" [self] [[my jget commonStrings] jget IS_VALID] $e
+            }
+            return false
         }
-        return $node;
+    }
+    
+
+    method validationInfo {} {
+        try {
+            set stringBuffer [::StringMaker new]
+            return [jstr $stringBuffer]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                [my jget logUtil] put "Failed to generate validation error info" [self] "validationInfo()" $e
+            }
+            return "Error Validating Form"
+        }
+    }
+    
+
+    method toValidationInfoDoc {} {
+        return {}
+    }
+    
+
+    method toValidationInfoNode {document} {
+        return {}
+    }
+    
+
+    method toXmlNode {document} {
+        my variable metaValidationVector
+        set node [$document createElement [[::HtmlMetasData::getInstance] jget NAME]]
+        set metaArray [$metaValidationVector toArrayType [jarray [$metaValidationVector size] {} {ClassOrInterfaceType}]]
+        set size [$metaArray length]
+        for {set i 0} {[expr {$i < $size}]} {jpostincr i 1} {
+            set metaValidation [$metaArray get $i]
+            $node appendChild [$metaValidation toXmlNode $document]
+        }
+        return $node
+    }
+}
+jregisterclass {org.allbinary.logic.visual.transform.template.customizer.includes.meta.MetasValidation} ::MetasValidation {::DomNodeInterface}
+
+namespace eval ::MetasValidation {
 }
 
-use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::context::modules::storefront::StoreFrontFactory ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::control::validate::Validation ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeDataFactory ();
-use org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeValuesData ();
-use org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetasData ();
-use org::allbinary::string::CommonStrings ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::logic::visual::transform::template::customizer::includes::meta::MetaValidation ();
-
-1;
 

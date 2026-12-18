@@ -11,65 +11,66 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package tags.admin
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::StoreValidationTransformTag}
 
-package tags::admin::DateRangeOrderHistoryTag;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'tags::StoreValidationTransformTag';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{status} = undef;
+if {[info object isa class ::DateRangeOrderHistoryTag]} {
+    oo::define ::DateRangeOrderHistoryTag superclass ::StoreValidationTransformTag
+} else {
+oo::class create ::DateRangeOrderHistoryTag {
+    superclass ::StoreValidationTransformTag
+}
 }
 
+oo::define ::DateRangeOrderHistoryTag {
+    method initDefaults_DateRangeOrderHistoryTag {} {
+        my variable logUtil status
+        set logUtil {}
+        set status {}
+    }
+    method initFields_DateRangeOrderHistoryTag {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_DateRangeOrderHistoryTag
+        next
+        my initFields_DateRangeOrderHistoryTag
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        # super(...) made $self above
-    return $self;
-}
+    method setStatus {value} {
+        my jset status $value
+    }
+    
 
-
-sub setStatus {
-    my ($self, $value) = @_;
-        $self->{status} = $value;
-}
-
-
-# throws JspTagException
-sub doStartTag {
-    my ($self) = @_;
+    method doStartTag {} {
         try {
-            if ($tags::admin::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($tags::admin::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{JSPTAG})) {
-                $self->{logUtil}->putF("Tag Start", $self, $self->{tagStrings}->{DO_START_TAG});
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget JSPTAG]]} {
+                [my jget logUtil] putF "Tag Start" [self] [[my jget tagStrings] jget DO_START_TAG]
             }
-            $self->setName("Range Order History View");
-            $self->setObjectFile("views.admin.orderhistory.DateRangeOrderHistoryView");
-            if (defined($self->getCommand())) {
-                if ($self->getCommand()->compareTo($tags::admin::org::allbinary->{globals}->{GLOBALS2}->{VIEW}) == 0) {
+            my setName "Range Order History View"
+            my setObjectFile "views.admin.orderhistory.DateRangeOrderHistoryView"
+            if {[expr {[my getCommand] ne {}}]} {
+                if {[expr {[[my getCommand] compareTo [::GLOBALS2::staticGet_VIEW]] == 0}]} {
                 } else {
-                    die ("No Such View Command: " . $self->getCommand());
+                    ::error [jexception Exception [string cat "No Such View Command: " [jstr [my getCommand]]]]
                 }
-                return $self->SUPER::doStartTag();
+                return [my [jsupermethod [self class] doStartTag]]
             }
-            die ("Command Null");
-        } catch ($e) {
-            'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagRedirect($self->{pageContext}, $e);
-            return $self->{SKIP_BODY};
+            ::error [jexception Exception "Command Null"]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::AbResponseHandler::sendJspTagRedirect [my jget pageContext] $e
+            return [::StoreValidationTransformTag::staticGet_SKIP_BODY]
         }
+    }
+}
+jregisterclass {tags.admin.DateRangeOrderHistoryTag} ::DateRangeOrderHistoryTag
+
+namespace eval ::DateRangeOrderHistoryTag {
 }
 
-use java::lang::Object ();
-# use javax::servlet::jsp::JspTagException ();
-use org::allbinary::logic::communication::http::request::AbResponseHandler ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use tags::StoreValidationTransformTag ();
-
-1;
 

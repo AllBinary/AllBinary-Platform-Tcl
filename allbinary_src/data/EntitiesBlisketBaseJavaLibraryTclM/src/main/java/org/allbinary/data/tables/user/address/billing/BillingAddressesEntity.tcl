@@ -11,32 +11,37 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tables.user.address.billing
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::StreetAddressesEntity}
 
-package org::allbinary::data::tables::user::address::billing::BillingAddressesEntity;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::data::tables::user::address::StreetAddressesEntity';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{TABLENAME} = "billing";
+if {[info object isa class ::BillingAddressesEntity]} {
+    oo::define ::BillingAddressesEntity superclass ::StreetAddressesEntity
+} else {
+oo::class create ::BillingAddressesEntity {
+    superclass ::StreetAddressesEntity
+}
 }
 
+oo::define ::BillingAddressesEntity {
+    method initDefaults_BillingAddressesEntity {} {
+        my variable TABLENAME
+        set TABLENAME {}
+    }
+    method initFields_BillingAddressesEntity {} {
+        my jset TABLENAME "billing"
+        return
+    }
+    
+    constructor {userName} {
+        my initDefaults_BillingAddressesEntity
+        next $userName
+        my initFields_BillingAddressesEntity
+        my setTableName [my jget TABLENAME]
+    }
+}
+jregisterclass {org.allbinary.data.tables.user.address.billing.BillingAddressesEntity} ::BillingAddressesEntity
 
-sub new {
-    my ($class, $userName) = @_;
-    my $self = $class->SUPER::new($userName);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->setTableName($self->{TABLENAME});
-    return $self;
+namespace eval ::BillingAddressesEntity {
 }
 
-use java::lang::Object ();
-use org::allbinary::data::tables::user::address::StreetAddressesEntity ();
-
-1;
 

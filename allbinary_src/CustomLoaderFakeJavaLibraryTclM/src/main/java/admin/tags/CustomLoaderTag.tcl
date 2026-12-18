@@ -11,86 +11,84 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.tags
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::CustomTagSupport}
 
-package admin::tags::CustomLoaderTag;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'tags::CustomTagSupport';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{command} = undef;
-    $self->{webappPath} = undef;
+if {[info object isa class ::CustomLoaderTag]} {
+    oo::define ::CustomLoaderTag superclass ::CustomTagSupport
+} else {
+oo::class create ::CustomLoaderTag {
+    superclass ::CustomTagSupport
+}
 }
 
+oo::define ::CustomLoaderTag {
+    method initDefaults_CustomLoaderTag {} {
+        my variable logUtil command webappPath
+        set logUtil {}
+        set command {}
+        set webappPath {}
+    }
+    method initFields_CustomLoaderTag {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_CustomLoaderTag
+        next
+        my initFields_CustomLoaderTag
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
-}
+    method setCommand {command} {
+        my jset command $command
+    }
+    
 
+    method setWebappPath {value} {
+        my jset webappPath $value
+    }
+    
 
-sub setCommand {
-    my ($self, $command) = @_;
-        $self->{command} = $command;
-}
-
-
-sub setWebappPath {
-    my ($self, $value) = @_;
-        $self->{webappPath} = $value;
-}
-
-
-# throws LicensingException
-sub setCustomLoaderWebappPath {
-    my ($self) = @_;
+    method setCustomLoaderWebappPath {} {
         try {
-            my $urlGlobals = 'org::allbinary::globals::AppUrlGlobals'->new();
-            $urlGlobals->setWebappPath($self->{webappPath});
-            'org::allbinary::globals::URLGLOBALS'->init($urlGlobals);
-        } catch ($e) {
-            if ($admin::tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{JSPTAGERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "setCustomLoaderWebappPath()", $e);
+            set urlGlobals [::AppUrlGlobals new]
+            $urlGlobals setWebappPath [my jget webappPath]
+            ::URLGLOBALS::init $urlGlobals
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget JSPTAGERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "setCustomLoaderWebappPath()" $e
             }
         }
-}
+    }
+    
 
-
-# throws JspTagException
-sub doStartTag {
-    my ($self) = @_;
+    method doStartTag {} {
+        my variable command
         try {
-            if ($admin::tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{JSPTAG})) {
-                $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{tagStrings}->{DO_START_TAG});
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget JSPTAG]]} {
+                [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget tagStrings] jget DO_START_TAG]
             }
-            if (defined($self->{command})) {
-                if (($self->{command} cmp $org::allbinary::globals::GLOBALS2::SET) == 0) {
-                    $self->setCustomLoaderWebappPath();
+            if {[expr {$command ne {}}]} {
+                if {[expr {[jcompareto $command [::GLOBALS2::staticGet_SET]] == 0}]} {
+                    my setCustomLoaderWebappPath
                 }
             }
-            return $self->{SKIP_BODY};
-        } catch ($e) {
-            'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagLicensingRedirect($self->{pageContext}, $e);
-            return $self->{SKIP_BODY};
+            return [::CustomTagSupport::staticGet_SKIP_BODY]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::AbResponseHandler::sendJspTagLicensingRedirect [my jget pageContext] $e
+            return [::CustomTagSupport::staticGet_SKIP_BODY]
         }
+    }
+}
+jregisterclass {admin.tags.CustomLoaderTag} ::CustomLoaderTag
+
+namespace eval ::CustomLoaderTag {
 }
 
-use java::lang::Object ();
-# use javax::servlet::jsp::JspTagException ();
-use org::allbinary::globals::AppUrlGlobals ();
-use org::allbinary::globals::GLOBALS2 ();
-use org::allbinary::globals::URLGLOBALS ();
-use org::allbinary::logic::communication::http::request::AbResponseHandler ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-use tags::CustomTagSupport ();
-
-1;
 

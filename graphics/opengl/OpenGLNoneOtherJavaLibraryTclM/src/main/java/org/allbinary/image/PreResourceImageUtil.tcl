@@ -29,9 +29,7 @@ oo::define ::PreResourceImageUtil {
     }
 
     constructor {} {
-        my initDefaults_PreResourceImageUtil
         next
-        my initFields_PreResourceImageUtil
     }
     
     

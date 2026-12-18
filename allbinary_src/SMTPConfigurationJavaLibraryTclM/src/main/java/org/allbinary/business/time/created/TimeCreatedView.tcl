@@ -11,72 +11,73 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.time.created
 
-package org::allbinary::business::time::created::TimeCreatedView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::data::tree::dom::DomNodeInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{timeCreated} = undef;
+if {[info object isa class ::TimeCreatedView]} {
+    oo::define ::TimeCreatedView superclass ::JObject
+} else {
+oo::class create ::TimeCreatedView {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of TimeCreatedView takes " . scalar(@arguments) . " arguments";
+oo::define ::TimeCreatedView {
+    method initDefaults_TimeCreatedView {} {
+        my variable timeCreated
+        set timeCreated {}
+    }
+    method initFields_TimeCreatedView {} {
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_TimeCreatedView
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {TimeCreated}]} {
+                lassign $jctorArgs timeCreated
+                lappend jctorCalls [list jctor_TimeCreatedView_1 {*}$jctorArgs]
+                next 
+                break
+            }
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {Node}]} {
+                lassign $jctorArgs node
+                lappend jctorCalls [list jctor_TimeCreatedView_2 {*}$jctorArgs]
+                next 
+                break
+            }
+            ::error "No matching TimeCreatedView constructor for [llength $jctorArgs] arguments"
+        }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_TimeCreatedView_1 {timeCreated} {
+        my setTimeCreated $timeCreated
+    }
+    
+    method jctor_TimeCreatedView_2 {node} {
+        my setTimeCreated [::TimeCreated new [::DomNodeHelper::getTextNodeValue $node]]
+    }
+    
+
+    method toXmlNode {document} {
+        return [::ModDomHelper::createTextNode $document [[::EntryData::getInstance] jget TIMECREATED] [jstr [my getTimeCreated]]]
+    }
+    
+
+    method getTimeCreated {} {
+        return [my jget timeCreated]
+    }
+    
+
+    method setTimeCreated {timeCreated} {
+        my jset timeCreated $timeCreated
+    }
+}
+jregisterclass {org.allbinary.business.time.created.TimeCreatedView} ::TimeCreatedView {::DomNodeInterface}
+
+namespace eval ::TimeCreatedView {
 }
 
-
-sub _new1 {
-    my ($class, $timeCreated) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->setTimeCreated($timeCreated);
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $node) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->setTimeCreated('org::allbinary::business::time::created::TimeCreated'->new('org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($node)));
-    return $self;
-}
-
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-        return 'org::allbinary::data::tree::dom::ModDomHelper'->createTextNode($document, 'org::allbinary::business::entry::EntryData'->getInstance()->{TIMECREATED}, $self->getTimeCreated()->toString());
-}
-
-
-sub getTimeCreated {
-    my ($self) = @_;
-        return $self->{timeCreated};
-}
-
-
-sub setTimeCreated {
-    my ($self, $timeCreated) = @_;
-        $self->{timeCreated} = $timeCreated;
-}
-
-use java::lang::Object ();
-use org::allbinary::business::entry::EntryData ();
-use org::allbinary::data::tree::dom::DomNodeHelper ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::business::time::created::TimeCreated ();
-
-1;
 

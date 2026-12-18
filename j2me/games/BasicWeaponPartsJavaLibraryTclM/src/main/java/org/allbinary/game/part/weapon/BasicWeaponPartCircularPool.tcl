@@ -23,7 +23,8 @@ oo::class create ::BasicWeaponPartCircularPool {
 
 oo::define ::BasicWeaponPartCircularPool {
     method initDefaults_BasicWeaponPartCircularPool {} {
-        my jset basicWeaponPart {}
+        my variable basicWeaponPart
+        set basicWeaponPart {}
     }
     method initFields_BasicWeaponPartCircularPool {} {
         my jset basicWeaponPart [::BasicWeaponPart::staticGet_NULL_BASIC_WEAPON_PART]
@@ -43,8 +44,9 @@ oo::define ::BasicWeaponPartCircularPool {
     
 
     method getInstance {sourceLayerInterface weaponProperties scoreableInterface relativeRelationship} {
-        [my jget basicWeaponPart] init $sourceLayerInterface $weaponProperties $scoreableInterface $relativeRelationship
-        return [my jget basicWeaponPart]
+        my variable basicWeaponPart
+        $basicWeaponPart init $sourceLayerInterface $weaponProperties $scoreableInterface $relativeRelationship
+        return $basicWeaponPart
     }
 }
 jregisterclass {org.allbinary.game.part.weapon.BasicWeaponPartCircularPool} ::BasicWeaponPartCircularPool

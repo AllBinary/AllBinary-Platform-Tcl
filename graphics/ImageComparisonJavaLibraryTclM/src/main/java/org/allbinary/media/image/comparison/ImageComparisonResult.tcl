@@ -11,142 +11,145 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image.comparison
 
-package org::allbinary::media::image::comparison::ImageComparisonResult;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{bufferedImages} = [(undef) x (2)];
-    $self->{name} = undef;
-    $self->{isSameHeight} = 0;
-    $self->{isSameWidth} = 0;
-    $self->{imageHeight} = undef;
-    $self->{imageWidth} = undef;
-    $self->{nonMatchingPixelVector} = undef;
-    $self->{frameOne} = undef;
-    $self->{frameTwo} = undef;
-    $self->{pixelsThatMatch} = 0;
-    $self->{pixelsIgnored} = 0;
-    $self->{tolerance} = 0;
-    $self->{matchingPercent} = -1;
+if {[info object isa class ::ImageComparisonResult]} {
+    oo::define ::ImageComparisonResult superclass ::JObject
+} else {
+oo::class create ::ImageComparisonResult {
+    superclass ::JObject
+}
 }
 
-
-sub new {
-    my ($class, $name, $bufferedImage, $bufferedImage2, $frameOne, $frameTwo, $tolerance) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{name} = $name;
-        $self->{nonMatchingPixelVector} = 'org::allbinary::util::BasicArrayListD'->new();
-        $self->{bufferedImages}->[0] = $bufferedImage;
-        $self->{bufferedImages}->[1] = $bufferedImage2;
-        $self->{frameOne} = $frameOne;
-        $self->{frameTwo} = $frameTwo;
-        $self->setTolerance(0);
-        my $imageHeight = $bufferedImage->getHeight();
-        my $imageWidth = $bufferedImage->getWidth();
-        if ($bufferedImage->getHeight() != $bufferedImage2->getHeight()) {
-            $self->{isSameHeight} = 0;
-            if ($imageHeight > $bufferedImage2->getHeight()) {
-                $imageHeight = $bufferedImage2->getHeight();
+oo::define ::ImageComparisonResult {
+    method initDefaults_ImageComparisonResult {} {
+        my variable logUtil commonStrings bufferedImages name isSameHeight isSameWidth imageHeight imageWidth nonMatchingPixelVector frameOne frameTwo pixelsThatMatch pixelsIgnored tolerance matchingPercent
+        set logUtil {}
+        set commonStrings {}
+        set bufferedImages {}
+        set name {}
+        set isSameHeight false
+        set isSameWidth false
+        set imageHeight 0
+        set imageWidth 0
+        set nonMatchingPixelVector {}
+        set frameOne {}
+        set frameTwo {}
+        set pixelsThatMatch 0
+        set pixelsIgnored 0
+        set tolerance 0
+        set matchingPercent 0.0
+    }
+    method initFields_ImageComparisonResult {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset bufferedImages [jarray 2 {} {ClassOrInterfaceType}]
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        my jset matchingPercent [expr {double([expr {-1}])}]
+        return
+    }
+    
+    constructor {name bufferedImage bufferedImage2 frameOne frameTwo tolerance} {
+        my initDefaults_ImageComparisonResult
+        next
+        my initFields_ImageComparisonResult
+        my jset name $name
+        my jset nonMatchingPixelVector [::BasicArrayListD new]
+        [my jget bufferedImages] set 0 $bufferedImage
+        [my jget bufferedImages] set 1 $bufferedImage2
+        my jset frameOne $frameOne
+        my jset frameTwo $frameTwo
+        my setTolerance 0
+        set imageHeight [$bufferedImage getHeight]
+        set imageWidth [$bufferedImage getWidth]
+        if {[expr {[$bufferedImage getHeight] != [$bufferedImage2 getHeight]}]} {
+            my jset isSameHeight false
+            if {[expr {$imageHeight > [$bufferedImage2 getHeight]}]} {
+                set imageHeight [$bufferedImage2 getHeight]
             }
         } else {
-            $self->{isSameHeight} = 1;
+            my jset isSameHeight true
         }
-        if ($bufferedImage->getWidth() != $bufferedImage2->getWidth()) {
-            $self->{isSameWidth} = 0;
-            if ($imageWidth > $bufferedImage2->getWidth()) {
-                $imageWidth = $bufferedImage2->getWidth();
+        if {[expr {[$bufferedImage getWidth] != [$bufferedImage2 getWidth]}]} {
+            my jset isSameWidth false
+            if {[expr {$imageWidth > [$bufferedImage2 getWidth]}]} {
+                set imageWidth [$bufferedImage2 getWidth]
             }
         } else {
-            $self->{isSameWidth} = 1;
+            my jset isSameWidth true
         }
-        $self->{imageWidth} = $imageWidth;
-        $self->{imageHeight} = $imageHeight;
-        if (!$self->{isSameWidth} || !$self->{isSameHeight}) {
-            my $imageUtil = 'org::allbinary::media::image::ImageUtil'->getInstance();
-            $self->{logUtil}->putF("Images were not the same size? Most likely a resolution change.", $self, $self->{commonStrings}->{CONSTRUCTOR});
-            $self->{logUtil}->putF("1: " . $imageUtil->toString($bufferedImage), $self, $self->{commonStrings}->{CONSTRUCTOR});
-            $self->{logUtil}->putF("2: " . $imageUtil->toString($bufferedImage2), $self, $self->{commonStrings}->{CONSTRUCTOR});
+        my jset imageWidth $imageWidth
+        my jset imageHeight $imageHeight
+        if {[expr {[expr {![my jget isSameWidth]}] || [expr {![my jget isSameHeight]}]}]} {
+            set imageUtil [::ImageUtil::getInstance]
+            [my jget logUtil] putF "Images were not the same size? Most likely a resolution change." [self] [[my jget commonStrings] jget CONSTRUCTOR]
+            [my jget logUtil] putF [string cat "1: " [$imageUtil toString1 $bufferedImage]] [self] [[my jget commonStrings] jget CONSTRUCTOR]
+            [my jget logUtil] putF [string cat "2: " [$imageUtil toString1 $bufferedImage2]] [self] [[my jget commonStrings] jget CONSTRUCTOR]
         }
-    return $self;
-}
+    }
+    
 
-
-sub getMatchingPercent {
-    my ($self) = @_;
-        if ($self->{matchingPercent} == -1) {
-            $self->{matchingPercent} = $self->{pixelsThatMatch} / ($self->{imageWidth} * $self->{imageHeight});
+    method getMatchingPercent {} {
+        my variable matchingPercent
+        if {[expr {$matchingPercent == [expr {double([expr {-1}])}]}]} {
+            my jset matchingPercent [expr {[expr {double([my jget pixelsThatMatch])}] / [expr {double([jint [expr {[my jget imageWidth] * [my jget imageHeight]}]])}]}]
         }
-        return $self->{matchingPercent};
+        return $matchingPercent
+    }
+    
+
+    method add {pixel} {
+        [my jget nonMatchingPixelVector] add $pixel
+    }
+    
+
+    method getNonMatchingPixelVector {} {
+        return [my jget nonMatchingPixelVector]
+    }
+    
+
+    method toString {} {
+        return [jstr [[[[[[[[[[[::StringMaker new] append "ImageComparisonInfo: "] append [my jget name]] append " Number Of Matching Pixels: "] appendint [my jget pixelsThatMatch]] append "\nNumber Of Non-Matching Pixels: "] appendint [[my getNonMatchingPixelVector] size]] append "\nNumber Of Pixels Ignored: "] appendint [my jget pixelsIgnored]] append "\nMatching Percentage: "] appendfloat [my getMatchingPercent]]]
+    }
+    
+
+    method getBufferedImages {} {
+        return [my jget bufferedImages]
+    }
+    
+
+    method getTolerance {} {
+        return [my jget tolerance]
+    }
+    
+
+    method setTolerance {tolerance} {
+        my jset tolerance $tolerance
+    }
+    
+
+    method getFrameOne {} {
+        return [my jget frameOne]
+    }
+    
+
+    method getFrameTwo {} {
+        return [my jget frameTwo]
+    }
+}
+jregisterclass {org.allbinary.media.image.comparison.ImageComparisonResult} ::ImageComparisonResult
+
+namespace eval ::ImageComparisonResult {
 }
 
-
-sub add {
-    my ($self, $pixel) = @_;
-        $self->{nonMatchingPixelVector}->add($pixel);
-}
-
-
-sub getNonMatchingPixelVector {
-    my ($self) = @_;
-        return $self->{nonMatchingPixelVector};
-}
-
-
-sub toString {
-    my ($self) = @_;
-        return 'org::allbinary::logic::string::StringMaker'->new()->append("ImageComparisonInfo: ")->append($self->{name})->append(" Number Of Matching Pixels: ")->appendint($self->{pixelsThatMatch})->append("\nNumber Of Non-Matching Pixels: ")->appendint($self->getNonMatchingPixelVector()->size())->append("\nNumber Of Pixels Ignored: ")->appendint($self->{pixelsIgnored})->append("\nMatching Percentage: ")->appendfloat($self->getMatchingPercent())->toString();
-}
-
-
-sub getBufferedImages {
-    my ($self) = @_;
-        return $self->{bufferedImages};
-}
-
-
-sub getTolerance {
-    my ($self) = @_;
-        return $self->{tolerance};
-}
-
-
-sub setTolerance {
-    my ($self, $tolerance) = @_;
-        $self->{tolerance} = $tolerance;
-}
-
-
-sub getFrameOne {
-    my ($self) = @_;
-        return $self->{frameOne};
-}
-
-
-sub getFrameTwo {
-    my ($self) = @_;
-        return $self->{frameTwo};
-}
-
-use java::lang::Object ();
-# use java::awt::image::BufferedImage ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::media::image::ImageUtil ();
-use org::allbinary::media::image::comparison::pixel::PixelDelta ();
-use org::allbinary::string::CommonStrings ();
-
-1;
 

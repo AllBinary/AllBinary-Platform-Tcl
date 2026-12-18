@@ -11,84 +11,77 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.generic.payment
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::HttpStoreComponentView}
 
-package views::generic::payment::PaymentView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'views::business::context::modules::storefront::HttpStoreComponentView','org::allbinary::data::tree::dom::DomNodeInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::PaymentView]} {
+    oo::define ::PaymentView superclass ::HttpStoreComponentView
+} else {
+oo::class create ::PaymentView {
+    superclass ::HttpStoreComponentView
+}
 }
 
+oo::define ::PaymentView {
+    method initDefaults_PaymentView {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_PaymentView {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    constructor {transformInfoInterface} {
+        my initDefaults_PaymentView
+        next $transformInfoInterface
+        my initFields_PaymentView
+    }
+    
 
-sub new {
-    my ($class, $transformInfoInterface) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface);
-    _init_fields($self);
-        # super(...) made $self above
-    return $self;
-}
-
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
+    method toXmlNode {document} {
         try {
-            my $paymentNode = $document->createElement($org::allbinary::business::user::commerce::money::payment::PaymentData::PAYMENT);
-            $document->appendChild($paymentNode);
-            my $paymentVector = 'org::allbinary::data::tables::user::commerce::money::payment::PaymentEntityFactory'->getInstance()->getPaymentEntityInstance()->get($self->getWeblisketSession()->getUserName());
-            my $size = $paymentVector->size();
-            for (my $index = 0; $index < $size; $index++) {
-                my $payment = $paymentVector->get($index);
-                $paymentNode->appendChild($payment->toXmlNode($document));
+            set paymentNode [$document createElement [::PaymentData::staticGet_PAYMENT]]
+            $document appendChild $paymentNode
+            set paymentVector [[[::PaymentEntityFactory::getInstance] getPaymentEntityInstance] get [[my getWeblisketSession] getUserName]]
+            set size [$paymentVector size]
+            for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                set payment [$paymentVector get $index]
+                $paymentNode appendChild [$payment toXmlNode $document]
             }
-            return $paymentNode;
-        } catch ($e) {
-            if ($views::generic::payment::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::generic::payment::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, "toXmlNode", $e);
+            return $paymentNode
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget FAILURE] [self] "toXmlNode" $e
             }
-            die $e;
+            ::error $e
         }
-}
+    }
+    
 
+    method addDomNodeInterfaces {} {
+        my addDomNodeInterface [self]
+    }
+    
 
-sub addDomNodeInterfaces {
-    my ($self) = @_;
-        $self->addDomNodeInterface($self);
-}
-
-
-sub view {
-    my ($self) = @_;
+    method view {} {
         try {
-            $self->addDomNodeInterfaces();
-            return $self->SUPER::view();
-        } catch ($e) {
-            my $error = "Failed to view Payment";
-            if ($views::generic::payment::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::generic::payment::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "view()", $e);
+            my addDomNodeInterfaces
+            return [my [jsupermethod [self class] view]]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to view Payment"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "view()" $e
             }
-            return $error;
+            return $error
         }
+    }
+}
+jregisterclass {views.generic.payment.PaymentView} ::PaymentView {::DomNodeInterface}
+
+namespace eval ::PaymentView {
 }
 
-use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::user::commerce::money::payment::Payment ();
-use org::allbinary::business::user::commerce::money::payment::PaymentData ();
-use org::allbinary::data::tables::user::commerce::money::payment::PaymentEntityFactory ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use views::business::context::modules::storefront::HttpStoreComponentView ();
-
-1;
 

@@ -11,81 +11,80 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.tags
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TableTag}
 
-package admin::tags::PaymentGatewayTag;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'admin::tags::TableTag';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::PaymentGatewayTag]} {
+    oo::define ::PaymentGatewayTag superclass ::TableTag
+} else {
+oo::class create ::PaymentGatewayTag {
+    superclass ::TableTag
+}
 }
 
+oo::define ::PaymentGatewayTag {
+    method initDefaults_PaymentGatewayTag {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_PaymentGatewayTag {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_PaymentGatewayTag
+        next
+        my initFields_PaymentGatewayTag
+        my setTagHelperFactory [::PaymentGatewayHelperFactory new]
+        my setTagRequestHelperFactory [::PaymentGatewayHelperFactory new]
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->setTagHelperFactory('admin::taghelpers::PaymentGatewayHelperFactory'->new());
-        $self->setTagRequestHelperFactory('admin::taghelpers::PaymentGatewayHelperFactory'->new());
-    return $self;
-}
-
-
-# throws LicensingException, Exception
-sub process {
-    my ($self) = @_;
+    method process {} {
+        my variable logUtil
         try {
-            my $anyType = 'admin::taghelpers::PaymentGatewayHelperFactory'->new()->getInstance($self->getPropertiesHashMap(), $self->{pageContext});
-            my $helperClass = ref($anyType);
-            my $method = $helperClass->getMethod($self->{commonStrings}->{PROCESS}, undef);
-            my $result = $method->invoke($anyType, undef);
-            return $result;
-        } catch ($e) {
-            $self->{logUtil}->put("LicensingException", $self, $self->{commonStrings}->{PROCESS}, $e);
-            die $e;
+            set anyType [[::PaymentGatewayHelperFactory new] getInstance [my getPropertiesHashMap] [my jget pageContext]]
+            set helperClass [jclassname $anyType]
+            set method [$helperClass getMethod [[my jget commonStrings] jget PROCESS] {}]
+            set result [$method invoke $anyType {}]
+            return $result
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put "LicensingException" [self] [[my jget commonStrings] jget PROCESS] $e
+            ::error $e
         }
-}
+    }
+    
 
-
-# throws JspTagException
-sub doStartTag {
-    my ($self) = @_;
+    method doStartTag {} {
         try {
-            if ($self->isEnabled()) {
-                if ($self->getCommand()->compareTo($admin::tags::org::allbinary->{globals}->{GLOBALS2}->{AUTHORIZEORDEREVALBODYONERROR}) == 0 || $self->getCommand()->compareTo($admin::tags::org::allbinary->{globals}->{GLOBALS2}->{AUTHORIZEORDERANDEVALBODY}) == 0 || $self->getCommand()->compareTo($admin::tags::org::allbinary->{globals}->{GLOBALS2}->{AUTHORIZEFORMEVALBODYONERROR}) == 0) {
-                    my $output = $self->process();
-                    {;
-                        $self->{pageContext}->getOut()->print($output . "<br />");
+            if {[my isEnabled]} {
+                if {[expr {[expr {[expr {[[my getCommand] compareTo [::GLOBALS2::staticGet_AUTHORIZEORDEREVALBODYONERROR]] == 0}] || [expr {[[my getCommand] compareTo [::GLOBALS2::staticGet_AUTHORIZEORDERANDEVALBODY]] == 0}]}] || [expr {[[my getCommand] compareTo [::GLOBALS2::staticGet_AUTHORIZEFORMEVALBODYONERROR]] == 0}]}]} {
+                    set output [my process]
+                    if {1} {
+                        [[my jget pageContext] getOut] print [string cat $output "<br />"]
                     }
-                    if ($self->getCommand()->compareTo($admin::tags::org::allbinary->{globals}->{GLOBALS2}->{AUTHORIZEORDEREVALBODYONERROR}) == 0) {
-                        return $self->{SKIP_BODY};
+                    if {[expr {[[my getCommand] compareTo [::GLOBALS2::staticGet_AUTHORIZEORDEREVALBODYONERROR]] == 0}]} {
+                        return [my jget SKIP_BODY]
                     } else {
-                        return $self->{EVAL_BODY_INCLUDE};
+                        return [my jget EVAL_BODY_INCLUDE]
                     }
                 } else {
-                    return $self->SUPER::doStartTag();
+                    return [my [jsupermethod [self class] doStartTag]]
                 }
             }
-            return $self->{SKIP_BODY};
-        } catch ($e) {
-            'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagRedirect($self->{pageContext}, $e);
-            return $self->{SKIP_BODY};
+            return [::TableTag::staticGet_SKIP_BODY]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::AbResponseHandler::sendJspTagRedirect [my jget pageContext] $e
+            return [::TableTag::staticGet_SKIP_BODY]
         }
+    }
+}
+jregisterclass {admin.tags.PaymentGatewayTag} ::PaymentGatewayTag
+
+namespace eval ::PaymentGatewayTag {
 }
 
-use java::lang::Object ();
-# use java::lang::reflect::Method ();
-# use javax::servlet::jsp::JspTagException ();
-use admin::taghelpers::PaymentGatewayHelperFactory ();
-use org::allbinary::logic::communication::http::request::AbResponseHandler ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-use admin::tags::TableTag ();
-
-1;
 

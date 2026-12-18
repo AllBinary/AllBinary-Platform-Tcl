@@ -29,9 +29,7 @@ oo::define ::NullImage {
     }
 
     constructor {} {
-        my initDefaults_NullImage
         next
-        my initFields_NullImage
     }
 }
 jregisterclass {javax.microedition.lcdui.NullImage} ::NullImage

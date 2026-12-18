@@ -30,9 +30,7 @@ oo::define ::ScrollMapUpGameInputProcessor {
     }
     
     constructor {scrollMapPlayerGameInput} {
-        my initDefaults_ScrollMapUpGameInputProcessor
         next $scrollMapPlayerGameInput
-        my initFields_ScrollMapUpGameInputProcessor
     }
     
 

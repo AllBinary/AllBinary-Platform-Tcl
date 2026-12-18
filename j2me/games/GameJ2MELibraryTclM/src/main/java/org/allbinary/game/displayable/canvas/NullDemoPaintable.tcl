@@ -29,9 +29,7 @@ oo::define ::NullDemoPaintable {
     }
 
     constructor {} {
-        my initDefaults_NullDemoPaintable
         next
-        my initFields_NullDemoPaintable
     }
     
 

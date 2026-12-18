@@ -24,8 +24,9 @@ oo::class create ::AdjustCustomTextAnimation {
 
 oo::define ::AdjustCustomTextAnimation {
     method initDefaults_AdjustCustomTextAnimation {} {
-        my jset dx 0
-        my jset dy 0
+        my variable dx dy
+        set dx 0
+        set dy 0
     }
     method initFields_AdjustCustomTextAnimation {} {
         
@@ -36,7 +37,6 @@ oo::define ::AdjustCustomTextAnimation {
     constructor {text fontSize dx dy animationBehavior} {
         my initDefaults_AdjustCustomTextAnimation
         next $text $fontSize $animationBehavior
-        my initFields_AdjustCustomTextAnimation
         my jset dx $dx
         my jset dy $dy
     }

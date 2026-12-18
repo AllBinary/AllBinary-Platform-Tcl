@@ -11,95 +11,97 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.business.context.modules.storefront.customizer.template.objectConfig
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TransformInfoObjectConfig}
 
-package views::business::context::modules::storefront::customizer::template::objectConfig::NoTemplateTransformInfoObjectConfig;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfig';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::NoTemplateTransformInfoObjectConfig]} {
+    oo::define ::NoTemplateTransformInfoObjectConfig superclass ::TransformInfoObjectConfig
+} else {
+oo::class create ::NoTemplateTransformInfoObjectConfig {
+    superclass ::TransformInfoObjectConfig
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new2(@arguments) if scalar(@arguments) == 2;
-    return $class->_new3(@arguments) if scalar(@arguments) == 3;
-    die "No constructor of NoTemplateTransformInfoObjectConfig takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new1 {
-    my ($class, $transformInfoInterface) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface);
-    _init_fields($self);
-        # super(...) made $self above
-    return $self;
-}
-
-
-sub _new2 {
-    my ($class, $transformInfoInterface, $document) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface, $document);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->setDocument($self->generate($self->toXmlDoc()));
-    return $self;
-}
-
-
-sub _new3 {
-    my ($class, $transformInfoInterface, $name, $type) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface, $name, $type);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->setDocument($self->generate($self->toXmlDoc()));
-    return $self;
-}
-
-
-# throws Exception
-sub generate {
-    my ($self, $objectConfigDocument) = @_;
-        my $docString = 'org::allbinary::data::tree::dom::document::XmlDocumentHelper'->toString($objectConfigDocument);
-        if ($views::business::context::modules::storefront::customizer::template::objectConfig::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::modules::storefront::customizer::template::objectConfig::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("Initial ObjectConfig: " . $docString, $self, "generate()");
+oo::define ::NoTemplateTransformInfoObjectConfig {
+    method initDefaults_NoTemplateTransformInfoObjectConfig {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_NoTemplateTransformInfoObjectConfig {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_NoTemplateTransformInfoObjectConfig
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs transformInfoInterface
+                lappend jctorCalls [list jctor_NoTemplateTransformInfoObjectConfig_1 {*}$jctorArgs]
+                next $transformInfoInterface
+                my initFields_NoTemplateTransformInfoObjectConfig
+                break
+            }
+            if {[llength $jctorArgs] == 2} {
+                lassign $jctorArgs transformInfoInterface document
+                lappend jctorCalls [list jctor_NoTemplateTransformInfoObjectConfig_2 {*}$jctorArgs]
+                next $transformInfoInterface $document
+                my initFields_NoTemplateTransformInfoObjectConfig
+                break
+            }
+            if {[llength $jctorArgs] == 3} {
+                lassign $jctorArgs transformInfoInterface name type
+                lappend jctorCalls [list jctor_NoTemplateTransformInfoObjectConfig_3 {*}$jctorArgs]
+                next $transformInfoInterface $name $type
+                my initFields_NoTemplateTransformInfoObjectConfig
+                break
+            }
+            ::error "No matching NoTemplateTransformInfoObjectConfig constructor for [llength $jctorArgs] arguments"
         }
-        my $storeName = $self->getTransformInfoInterface()->getStoreName();
-        my $viewName = $self->getTransformInfoInterface()->getName();
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        my $VARKEY = 'org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'->getInstance()->{VARKEY};
-        $hashMap->put($VARKEY . 'org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}, $storeName);
-        $hashMap->put($VARKEY . 'org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance()->{OWNER}, $viewName);
-        my $pageName = 'org::allbinary::logic::visual::transform::template::util::TransformTemplateCustomizerUtil'->getInstance()->getPageNameHack($self->getTransformInfoInterface()->getName(), $self->getTransformInfoInterface()->getStoreName());
-        $hashMap->put($VARKEY . 'org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance()->{PARTIAL}, $pageName);
-        my $replace = 'org::allbinary::logic::string::regex::replace::Replace'->new($hashMap);
-        my $newObjectConfigDocument = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create($replace->all($docString));
-        if ($views::business::context::modules::storefront::customizer::template::objectConfig::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::modules::storefront::customizer::template::objectConfig::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("Final ObjectConfig: " . 'org::allbinary::data::tree::dom::document::XmlDocumentHelper'->toString($newObjectConfigDocument), $self, "generate()");
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_NoTemplateTransformInfoObjectConfig_1 {transformInfoInterface} {
+        
+    }
+    
+    method jctor_NoTemplateTransformInfoObjectConfig_2 {transformInfoInterface document} {
+        
+        my setDocument [my generate [my toXmlDoc]]
+    }
+    
+    method jctor_NoTemplateTransformInfoObjectConfig_3 {transformInfoInterface name type} {
+        
+        my setDocument [my generate [my toXmlDoc]]
+    }
+    
+
+    method generate {objectConfigDocument} {
+        my variable logUtil
+        set docString [::XmlDocumentHelper::toString1 $objectConfigDocument]
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            $logUtil putF [string cat "Initial ObjectConfig: " $docString] [self] "generate()"
         }
-        return $newObjectConfigDocument;
+        set storeName [[my getTransformInfoInterface] getStoreName]
+        set viewName [[my getTransformInfoInterface] getName]
+        set hashMap [[::StdUtil::getInstance] createHashMap]
+        set VARKEY [[::TransformInfoObjectConfigData::getInstance] jget VARKEY]
+        $hashMap put [string cat $VARKEY [[::StoreFrontData::getInstance] jget NAME]] $storeName
+        $hashMap put [string cat $VARKEY [[::TransformInfoData::getInstance] jget OWNER]] $viewName
+        set pageName [[::TransformTemplateCustomizerUtil::getInstance] getPageNameHack [[my getTransformInfoInterface] getName] [[my getTransformInfoInterface] getStoreName]]
+        $hashMap put [string cat $VARKEY [[::TransformInfoData::getInstance] jget PARTIAL]] $pageName
+        set replace [::Replace new $hashMap]
+        set newObjectConfigDocument [::DomDocumentHelper::create [$replace all $docString]]
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            $logUtil putF [string cat "Final ObjectConfig: " [::XmlDocumentHelper::toString1 $newObjectConfigDocument]] [self] "generate()"
+        }
+        return $newObjectConfigDocument
+    }
+}
+jregisterclass {views.business.context.modules.storefront.customizer.template.objectConfig.NoTemplateTransformInfoObjectConfig} ::NoTemplateTransformInfoObjectConfig
+
+namespace eval ::NoTemplateTransformInfoObjectConfig {
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::business::context::modules::storefront::StoreFrontData ();
-use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
-use org::allbinary::data::tree::dom::document::XmlDocumentHelper ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::regex::replace::Replace ();
-use org::allbinary::logic::visual::transform::info::TransformInfoData ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfig ();
-use org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData ();
-use org::allbinary::logic::visual::transform::template::util::TransformTemplateCustomizerUtil ();
-use org::w3c::dom::Document ();
-
-1;
 

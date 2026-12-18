@@ -23,7 +23,8 @@ oo::class create ::InitEmulatorFactory {
 
 oo::define ::InitEmulatorFactory {
     method initDefaults_InitEmulatorFactory {} {
-        my jset initEmulator false
+        my variable initEmulator
+        set initEmulator false
     }
     method initFields_InitEmulatorFactory {} {
         my jset initEmulator false

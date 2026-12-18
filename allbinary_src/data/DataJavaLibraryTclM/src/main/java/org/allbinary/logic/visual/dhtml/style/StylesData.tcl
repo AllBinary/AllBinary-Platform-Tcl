@@ -11,37 +11,56 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.dhtml.style
 
-package org::allbinary::logic::visual::dhtml::style::StylesData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::visual::dhtml::style::StylesData'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{NAME} = "STYLES_NAME";
+if {[info object isa class ::StylesData]} {
+    oo::define ::StylesData superclass ::JObject
+} else {
+oo::class create ::StylesData {
+    superclass ::JObject
+}
 }
 
+oo::define ::StylesData {
+    method initDefaults_StylesData {} {
+        my variable NAME
+        set NAME {}
+    }
+    method initFields_StylesData {} {
+        my jset NAME "STYLES_NAME"
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_StylesData
+        next
+        my initFields_StylesData
+    }
+}
+jregisterclass {org.allbinary.logic.visual.dhtml.style.StylesData} ::StylesData
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::visual::dhtml::style::StylesData::instance;
+namespace eval ::StylesData {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::StylesData new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::StylesData::staticGet_instance]
+    }
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-
-1;
 

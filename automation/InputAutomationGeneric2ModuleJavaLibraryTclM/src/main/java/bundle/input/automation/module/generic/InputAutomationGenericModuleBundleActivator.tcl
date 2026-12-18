@@ -11,34 +11,38 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package bundle.input.automation.module.generic
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::InputAutomationModuleBundleActivator}
 
-package bundle::input::automation::module::generic::InputAutomationGenericModuleBundleActivator;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::input::automation::module::osgi::InputAutomationModuleBundleActivator';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    return $self;
+if {[info object isa class ::InputAutomationGenericModuleBundleActivator]} {
+    oo::define ::InputAutomationGenericModuleBundleActivator superclass ::InputAutomationModuleBundleActivator
+} else {
+oo::class create ::InputAutomationGenericModuleBundleActivator {
+    superclass ::InputAutomationModuleBundleActivator
+}
 }
 
+oo::define ::InputAutomationGenericModuleBundleActivator {
+    method initDefaults_InputAutomationGenericModuleBundleActivator {} {
+    }
+    method initFields_InputAutomationGenericModuleBundleActivator {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
 
-# throws Exception
-sub init {
-    my ($self) = @_;
-        my $inputAutomationGenericModuleServiceFactory = 'org::allbinary::input::automation::module::generic::InputAutomationGenericModuleServiceFactory'->getInstance();
-        $self->setInputAutomationModuleInterface($inputAutomationGenericModuleServiceFactory->getInputAutomationModuleInterfaceArray());
-        $self->setServiceFactory($inputAutomationGenericModuleServiceFactory);
+    method init {} {
+        set inputAutomationGenericModuleServiceFactory [::InputAutomationGenericModuleServiceFactory::getInstance]
+        my setInputAutomationModuleInterface [$inputAutomationGenericModuleServiceFactory getInputAutomationModuleInterfaceArray]
+        my setServiceFactory $inputAutomationGenericModuleServiceFactory
+    }
+}
+jregisterclass {bundle.input.automation.module.generic.InputAutomationGenericModuleBundleActivator} ::InputAutomationGenericModuleBundleActivator
+
+namespace eval ::InputAutomationGenericModuleBundleActivator {
 }
 
-use java::lang::Object ();
-use org::allbinary::input::automation::module::generic::InputAutomationGenericModuleServiceFactory ();
-use org::allbinary::input::automation::module::osgi::InputAutomationModuleBundleActivator ();
-
-1;
 

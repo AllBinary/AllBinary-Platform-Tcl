@@ -11,38 +11,39 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.graphics.j2me.workarea.tools
 
-package org::allbinary::graphics::j2me::workarea::tools::GraphicItemBuilder;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::GraphicItemBuilder]} {
+    oo::define ::GraphicItemBuilder superclass ::JObject
+} else {
+oo::class create ::GraphicItemBuilder {
+    superclass ::JObject
+}
 }
 
+oo::define ::GraphicItemBuilder {
+    method initDefaults_GraphicItemBuilder {} {
+    }
+    method initFields_GraphicItemBuilder {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.graphics.j2me.workarea.tools.GraphicItemBuilder} ::GraphicItemBuilder
 
-# throws Exception
-sub getInstance {
-    my ($class, $node) = @_;
-        my $graphicItemName = $node->getNodeName();
-        if (($graphicItemName cmp 'org::allbinary::graphics::j2me::workarea::tools::PointsDomUtil'->getInstance()->{LINES}) == 0) {
-            return 'org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem'->new($node);
+namespace eval ::GraphicItemBuilder {
+    proc getInstance {node} {
+        set graphicItemName [$node getNodeName]
+        if {[expr {[jcompareto $graphicItemName [[::PointsDomUtil::getInstance] jget LINES]] == 0}]} {
+            return [::LinesGraphicItem new $node]
         } else {
-            die ("Graphic Item Does Not Exist: " . $graphicItemName);
+            ::error [jexception Exception [string cat "Graphic Item Does Not Exist: " $graphicItemName]]
         }
+    }
 }
 
-use java::lang::Object ();
-use org::w3c::dom::Node ();
-use org::allbinary::graphics::j2me::workarea::tools::PointsDomUtil ();
-use org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem ();
-
-1;
 

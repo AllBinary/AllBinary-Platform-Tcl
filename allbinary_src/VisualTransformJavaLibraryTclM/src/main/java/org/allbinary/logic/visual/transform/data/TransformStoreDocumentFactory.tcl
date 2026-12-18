@@ -11,42 +11,44 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.data
 
-package org::allbinary::logic::visual::transform::data::TransformStoreDocumentFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::TransformStoreDocumentFactory]} {
+    oo::define ::TransformStoreDocumentFactory superclass ::JObject
+} else {
+oo::class create ::TransformStoreDocumentFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::TransformStoreDocumentFactory {
+    method initDefaults_TransformStoreDocumentFactory {} {
+    }
+    method initFields_TransformStoreDocumentFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+    
+}
+jregisterclass {org.allbinary.logic.visual.transform.data.TransformStoreDocumentFactory} ::TransformStoreDocumentFactory
 
-# throws Exception
-sub getInstance {
-    my ($class, $pageContext, $weblisketSession) = @_;
-        return 'org::allbinary::logic::visual::transform::data::TransformStoreDocument'->new($pageContext, $weblisketSession);
+namespace eval ::TransformStoreDocumentFactory {
+    proc getInstance {args} {
+        if {[llength $args] == 2} {return [getInstance_overload0 {*}$args]}
+        if {[llength $args] == 1} {return [getInstance_overload1 {*}$args]}
+        if {[llength $args] ni {2 1}} {::error [jexception NoSuchMethodError "getInstance with [llength $args] arguments"]}
+        ::error "No matching overload for getInstance"
+    }
+    proc getInstance_overload0 {pageContext weblisketSession} {
+        return [::TransformStoreDocument new $pageContext $weblisketSession]
+    }
+    proc getInstance_overload1 {searchRequest} {
+        return [::TransformStoreDocument new $searchRequest]
+    }
 }
 
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($class, $searchRequest) = @_;
-        return 'org::allbinary::logic::visual::transform::data::TransformStoreDocument'->new($searchRequest);
-}
-
-use java::lang::Object ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::logic::communication::http::request::session::WeblisketSession ();
-use org::allbinary::logic::control::search::SearchRequest ();
-use org::allbinary::logic::visual::transform::data::TransformStoreDocument ();
-
-1;
 

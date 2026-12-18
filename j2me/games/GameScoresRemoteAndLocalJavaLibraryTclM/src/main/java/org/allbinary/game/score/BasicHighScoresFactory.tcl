@@ -11,111 +11,140 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.game.score
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::HighScoresBase ::ARunnable}
 
-package org::allbinary::game::score::BasicHighScoresFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::score::HighScoresBase';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{abeClientInformation} = undef;
-    $self->{softwareInformation} = undef;
-    $self->{highScoresArray} = [(undef) x (2)];
-    $self->{TOP} = "Top";
-    $self->{SCORES} = "Scores";
-    $self->{PERSONAL_HIGH_SCORES} = "Personal Top Scores";
-    $self->{WORLD_TOP_SCORES} = "World Top Scores";
-    $self->{FETCH} = "fetchHighScores";
+if {[info object isa class ::BasicHighScoresFactory]} {
+    oo::define ::BasicHighScoresFactory superclass ::HighScoresBase
+} else {
+oo::class create ::BasicHighScoresFactory {
+    superclass ::HighScoresBase
+}
 }
 
+oo::define ::BasicHighScoresFactory {
+    method initDefaults_BasicHighScoresFactory {} {
+        my variable logUtil abeClientInformation softwareInformation highScoresArray TOP SCORES PERSONAL_HIGH_SCORES WORLD_TOP_SCORES FETCH
+        set logUtil {}
+        set abeClientInformation {}
+        set softwareInformation {}
+        set highScoresArray {}
+        set TOP {}
+        set SCORES {}
+        set PERSONAL_HIGH_SCORES {}
+        set WORLD_TOP_SCORES {}
+        set FETCH {}
+    }
+    method initFields_BasicHighScoresFactory {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        my jset highScoresArray [jarray 2 {} {ClassOrInterfaceType}]
+        my jset TOP "Top"
+        my jset SCORES "Scores"
+        my jset PERSONAL_HIGH_SCORES "Personal Top Scores"
+        my jset WORLD_TOP_SCORES "World Top Scores"
+        my jset FETCH "fetchHighScores"
+        return
+    }
+    
+    constructor {abeClientInformation softwareInformation} {
+        my initDefaults_BasicHighScoresFactory
+        next
+        my initFields_BasicHighScoresFactory
+        my jset abeClientInformation $abeClientInformation
+        my jset softwareInformation $softwareInformation
+    }
+    
 
-sub new {
-    my ($class, $abeClientInformation, $softwareInformation) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{abeClientInformation} = $abeClientInformation;
-        $self->{softwareInformation} = $softwareInformation;
-    return $self;
+    method fetchHighScores {gameInfo highScoresResultsListener} {
+        [my jget logUtil] putF "Getting Remote/Local HighScores" [self] [my jget FETCH]
+        my fetchHighScoresPreload $gameInfo $highScoresResultsListener true
+    }
+    
+
+    method fetchHighScoresPreload {gameInfo highScoresResultsListener preload} {
+        [::SecondaryThreadPool::getInstance] runTask [::BasicHighScoresFactory_BasicHighScoresFactory_Anon_fetchHighScoresPreload_1 new $gameInfo $preload $highScoresResultsListener [self]]
+    }
+    
+
+    method createHighScoresHelper {} {
+        return [::HighScoresHelper2 new]
+    }
+    
 }
+jregisterclass {org.allbinary.game.score.BasicHighScoresFactory} ::BasicHighScoresFactory
 
-
-sub fetchHighScores {
-    my ($self, $gameInfo, $highScoresResultsListener) = @_;
-        $self->{logUtil}->putF("Getting Remote/Local HighScores", $self, $self->{FETCH});
-        $self->fetchHighScoresPreload($gameInfo, $highScoresResultsListener, 1);
-}
-
-
-sub fetchHighScoresPreload {
-    my ($self, $gameInfo, $highScoresResultsListener, $preload) = @_;
-        'org::allbinary::thread::SecondaryThreadPool'->getInstance()->runTask(do {
-            package org::allbinary::thread::ARunnable::AnonymousN66612 { our @ISA = ('org::allbinary::thread::ARunnable', 'java::lang::Object');
-            
-
-            sub run {
-                my ($self) = @_;
-                my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-                try {
-                    $logUtil->putF($self->{commonStrings}->{START}, $self, $self->{FETCH});
-                    $self->{highScoresArray}->[0] = 'org::allbinary::game::score::RecordStoreHighScores'->getInstance($self->{abeClientInformation}, $gameInfo, $self->{TOP}, $self->{PERSONAL_HIGH_SCORES}, $self->{SCORES}, 'org::allbinary::game::score::ScoreComparator'->new(1));
-                    my $gameType = $gameInfo->getGameType();
-                    my $gameTypeFactory = 'org::allbinary::game::GameTypeFactory'->getInstance();
-                    my $gameInfo2 = $gameInfo;
-                    if ($gameType == $gameTypeFactory->{SINGLE_PLAYER} || $gameType == $gameTypeFactory->{BOT}) {
-                        $gameInfo2 = 'org::allbinary::game::BasicHighScoresGameInfoFactory'->getInstance()->{SINGLE_PLAYER_SERVER};
-                    } elsif ($gameType == $gameTypeFactory->{MULTI_PLAYER}) {
-                        $gameInfo2 = 'org::allbinary::game::BasicHighScoresGameInfoFactory'->getInstance()->{MULTI_PLAYER_SERVER};
-                    }
-                    $self->{highScoresArray}->[1] = 'org::allbinary::game::score::remote::RemoteHighScores'->getInstancePreload($self->{abeClientInformation}, $self->{softwareInformation}, $gameInfo2, $self->{WORLD_TOP_SCORES}, $self->{SCORES}, 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{FALSE}, $preload);
-                    $logUtil->putF($self->{commonStrings}->{END}, $self, $self->{FETCH});
-                    'org::allbinary::game::score::LastFetchHighScoresFactory'->getInstance()->{highScoresArray} = $self->{highScoresArray};
-                    $highScoresResultsListener->setHighScoresArray($self->{highScoresArray});
-                } catch ($e) {
-                    $logUtil->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{FETCH}, $e);
-                }
-            }
-            }
-            'org::allbinary::thread::ARunnable::AnonymousN66612'->can('new') ? 'org::allbinary::thread::ARunnable::AnonymousN66612'->new() : bless({}, 'org::allbinary::thread::ARunnable::AnonymousN66612')
-        });
-}
-
-
-sub createHighScoresHelper {
-    my ($self) = @_;
-        return 'org::allbinary::game::score::HighScoresHelper2'->new();
-}
-
-
-sub loaded {
-    my ($class, $index2) = @_;
-        if ($index2 >= 0) {
-            return 1;
+namespace eval ::BasicHighScoresFactory {
+    proc loaded {index2} {
+        if {[expr {$index2 >= 0}]} {
+            return true
         }
-        return 0;
+        return false
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::thread::ARunnable ();
-use org::allbinary::game::BasicHighScoresGameInfoFactory ();
-use org::allbinary::game::GameInfo ();
-use org::allbinary::game::GameType ();
-use org::allbinary::game::GameTypeFactory ();
-use org::allbinary::game::score::remote::RemoteHighScores ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::java::bool::BooleanFactory ();
-use org::allbinary::logic::system::SoftwareInformation ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::thread::SecondaryThreadPool ();
-use org::allbinary::game::score::HighScoresBase ();
-use org::allbinary::game::score::RecordStoreHighScores ();
-use org::allbinary::game::score::ScoreComparator ();
-use org::allbinary::game::score::LastFetchHighScoresFactory ();
-use org::allbinary::game::score::HighScoresHelper2 ();
+if {[info object isa class ::BasicHighScoresFactory_BasicHighScoresFactory_Anon_fetchHighScoresPreload_1]} {
+    oo::define ::BasicHighScoresFactory_BasicHighScoresFactory_Anon_fetchHighScoresPreload_1 superclass ::ARunnable
+} else {
+oo::class create ::BasicHighScoresFactory_BasicHighScoresFactory_Anon_fetchHighScoresPreload_1 {
+    superclass ::ARunnable
+}
+}
 
-1;
+oo::define ::BasicHighScoresFactory_BasicHighScoresFactory_Anon_fetchHighScoresPreload_1 {
+    method initDefaults_BasicHighScoresFactory_BasicHighScoresFactory_Anon_fetchHighScoresPreload_1 {} {
+        my variable gameInfo preload highScoresResultsListener jouter
+        set gameInfo {}
+        set preload false
+        set highScoresResultsListener {}
+        set jouter {}
+    }
+    method initFields_BasicHighScoresFactory_BasicHighScoresFactory_Anon_fetchHighScoresPreload_1 {} {
+            
+            
+            
+            
+        return
+    }
+        
+    constructor {gameInfo preload highScoresResultsListener jouter} {
+        my initDefaults_BasicHighScoresFactory_BasicHighScoresFactory_Anon_fetchHighScoresPreload_1
+            next
+            my jset gameInfo $gameInfo
+            my jset preload $preload
+            my jset highScoresResultsListener $highScoresResultsListener
+            my jset jouter $jouter
+        }
+        
+
+        method run {} {
+        my variable gameInfo jouter
+            set logUtil [::LogUtil::getInstance]
+            try {
+                $logUtil putF [[$jouter jget commonStrings] jget START] [self] [$jouter jget FETCH]
+                [$jouter jget highScoresArray] set 0 [::RecordStoreHighScores::getInstance [$jouter jget abeClientInformation] $gameInfo [$jouter jget TOP] [$jouter jget PERSONAL_HIGH_SCORES] [$jouter jget SCORES] [::ScoreComparator new true]]
+                set gameType [$gameInfo getGameType]
+                set gameTypeFactory [::GameTypeFactory::getInstance]
+                set gameInfo2 $gameInfo
+                if {[expr {[expr {$gameType eq [$gameTypeFactory jget SINGLE_PLAYER]}] || [expr {$gameType eq [$gameTypeFactory jget BOT]}]}]} {
+                    set gameInfo2 [[::BasicHighScoresGameInfoFactory::getInstance] jget SINGLE_PLAYER_SERVER]
+                } elseif {[expr {$gameType eq [$gameTypeFactory jget MULTI_PLAYER]}]} {
+                    set gameInfo2 [[::BasicHighScoresGameInfoFactory::getInstance] jget MULTI_PLAYER_SERVER]
+                }
+                [$jouter jget highScoresArray] set 1 [::RemoteHighScores::getInstancePreload [$jouter jget abeClientInformation] [$jouter jget softwareInformation] $gameInfo2 [$jouter jget WORLD_TOP_SCORES] [$jouter jget SCORES] [[::BooleanFactory::getInstance] jget FALSE] [my jget preload]]
+                $logUtil putF [[$jouter jget commonStrings] jget END] [self] [$jouter jget FETCH]
+                [::LastFetchHighScoresFactory::getInstance] jset highScoresArray [$jouter jget highScoresArray]
+                [my jget highScoresResultsListener] setHighScoresArray [$jouter jget highScoresArray]
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] [$jouter jget FETCH] $e
+            }
+        }
+}
+jregisterclass {org.allbinary.game.score.BasicHighScoresFactory_BasicHighScoresFactory_Anon_fetchHighScoresPreload_1} ::BasicHighScoresFactory_BasicHighScoresFactory_Anon_fetchHighScoresPreload_1
+
+namespace eval ::BasicHighScoresFactory_BasicHighScoresFactory_Anon_fetchHighScoresPreload_1 {
+}
+
 

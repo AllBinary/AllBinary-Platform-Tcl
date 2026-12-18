@@ -11,58 +11,59 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.graphics.j2me.workarea.tools.event
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::EventObject}
 
-package org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEvent;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class, $source) = @_;
-    my $self = $class->SUPER::new($source);
-        # super(...) made $self above
-    return $self;
+if {[info object isa class ::MyGraphicItemEvent]} {
+    oo::define ::MyGraphicItemEvent superclass ::EventObject
+} else {
+oo::class create ::MyGraphicItemEvent {
+    superclass ::EventObject
+}
 }
 
+oo::define ::MyGraphicItemEvent {
+    method initDefaults_MyGraphicItemEvent {} {
+    }
+    method initFields_MyGraphicItemEvent {} {
+        return
+    }
+    
+    constructor {source} {
+        next $source
+    }
+    
 
-sub getSource {
-    my ($self) = @_;
-        return $self->SUPER::getSource();
+    method getSource {} {
+        return [my [jsupermethod [self class] getSource]]
+    }
+    
+
+    method toString {} {
+        return [my [jsupermethod [self class] toString]]
+    }
+    
+
+    method getCommand {} {
+        set myEventSource [my getSource]
+        return [$myEventSource getCommand]
+    }
+    
+
+    method getTreeNode {} {
+        set myEventSource [my getSource]
+        return [$myEventSource getTreeNode]
+    }
+    
+
+    method getAngle {} {
+        set myEventSource [my getSource]
+        return [$myEventSource getAngle]
+    }
+}
+jregisterclass {org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEvent} ::MyGraphicItemEvent
+
+namespace eval ::MyGraphicItemEvent {
 }
 
-
-sub toString {
-    my ($self) = @_;
-        return $self->SUPER::toString();
-}
-
-
-sub getCommand {
-    my ($self) = @_;
-        my $myEventSource = $self->getSource();
-        return $myEventSource->getCommand();
-}
-
-
-sub getTreeNode {
-    my ($self) = @_;
-        my $myEventSource = $self->getSource();
-        return $myEventSource->getTreeNode();
-}
-
-
-sub getAngle {
-    my ($self) = @_;
-        my $myEventSource = $self->getSource();
-        return $myEventSource->getAngle();
-}
-
-use java::lang::Object ();
-# use javax::swing::tree::MutableTreeNode ();
-
-1;
 

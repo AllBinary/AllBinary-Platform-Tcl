@@ -29,9 +29,7 @@ oo::define ::DemoCanvasProgressUtil {
     }
 
     constructor {} {
-        my initDefaults_DemoCanvasProgressUtil
         next
-        my initFields_DemoCanvasProgressUtil
     }
     
     

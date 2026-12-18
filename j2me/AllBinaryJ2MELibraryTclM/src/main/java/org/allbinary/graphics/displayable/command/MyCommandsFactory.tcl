@@ -23,11 +23,12 @@ oo::class create ::MyCommandsFactory {
 
 oo::define ::MyCommandsFactory {
     method initDefaults_MyCommandsFactory {} {
-        my jset NO_COMMAND {}
-        my jset GAUGE_CHANGE {}
-        my jset SET_DISPLAYABLE {}
-        my jset PAUSE_COMMAND {}
-        my jset RESUME_COMMAND {}
+        my variable NO_COMMAND GAUGE_CHANGE SET_DISPLAYABLE PAUSE_COMMAND RESUME_COMMAND
+        set NO_COMMAND {}
+        set GAUGE_CHANGE {}
+        set SET_DISPLAYABLE {}
+        set PAUSE_COMMAND {}
+        set RESUME_COMMAND {}
     }
     method initFields_MyCommandsFactory {} {
         my jset NO_COMMAND [::Command new [[::StringUtil::getInstance] jget EMPTY_STRING] [[::StringUtil::getInstance] jget EMPTY_STRING] [expr {-1}] [expr {-1}]]

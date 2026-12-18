@@ -11,28 +11,33 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.dhtml.html.input
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::HtmlLengthInput}
 
-package org::allbinary::logic::visual::dhtml::html::input::HtmlTextInput;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::visual::dhtml::html::input::HtmlLengthInput';
-
-
-
-sub new {
-    my ($class, $before, $name, $value, $after) = @_;
-    my $self = $class->SUPER::new($before, 'org::allbinary::logic::visual::dhtml::html::input::HtmlInputData'->getInstance()->{TEXT}, $name, $value, $after);
-        # super(...) made $self above
-        $self->setSize(19);
-        $self->setMaxLength(60);
-    return $self;
+if {[info object isa class ::HtmlTextInput]} {
+    oo::define ::HtmlTextInput superclass ::HtmlLengthInput
+} else {
+oo::class create ::HtmlTextInput {
+    superclass ::HtmlLengthInput
+}
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::visual::dhtml::html::input::HtmlLengthInput ();
-use org::allbinary::logic::visual::dhtml::html::input::HtmlInputData ();
+oo::define ::HtmlTextInput {
+    method initDefaults_HtmlTextInput {} {
+    }
+    method initFields_HtmlTextInput {} {
+        return
+    }
+    
+    constructor {before name value after} {
+        next $before [[::HtmlInputData::getInstance] jget TEXT] $name $value $after
+        my setSize 19
+        my setMaxLength 60
+    }
+}
+jregisterclass {org.allbinary.logic.visual.dhtml.html.input.HtmlTextInput} ::HtmlTextInput
 
-1;
+namespace eval ::HtmlTextInput {
+}
+
 

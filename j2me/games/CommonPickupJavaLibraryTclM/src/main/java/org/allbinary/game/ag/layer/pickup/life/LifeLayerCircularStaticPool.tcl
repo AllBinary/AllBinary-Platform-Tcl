@@ -30,9 +30,7 @@ oo::define ::LifeLayerCircularStaticPool {
     }
     
     constructor {allbinaryLayerFactoryInterface total} {
-        my initDefaults_LifeLayerCircularStaticPool
         next
-        my initFields_LifeLayerCircularStaticPool
         my [jsupermethod [self class] initAllBinaryLayerCircularPool] $allbinaryLayerFactoryInterface $total
     }
     

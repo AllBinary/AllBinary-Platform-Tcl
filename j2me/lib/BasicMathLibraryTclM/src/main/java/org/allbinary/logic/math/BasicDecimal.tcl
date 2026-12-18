@@ -23,10 +23,11 @@ oo::class create ::BasicDecimal {
 
 oo::define ::BasicDecimal {
     method initDefaults_BasicDecimal {} {
-        my jset units 0
-        my jset scaled 0
-        my jset factor 0
-        my jset factorValue 0
+        my variable units scaled factor factorValue
+        set units 0
+        set scaled 0
+        set factor 0
+        set factorValue 0
     }
     method initFields_BasicDecimal {} {
         
@@ -65,73 +66,85 @@ oo::define ::BasicDecimal {
     
 
     method addint {value} {
-        my jset units [jlong [expr {[my jget units] + $value}]]
+        my variable units
+        my jset units [jlong [expr {$units + $value}]]
         my updateScaled
     }
     
 
     method addlong {value} {
-        my jset units [jlong [expr {[my jget units] + $value}]]
+        my variable units
+        my jset units [jlong [expr {$units + $value}]]
         my updateScaled
     }
     
 
     method add {bigDecimal} {
-        my jset units [jlong [expr {[my jget units] + [$bigDecimal getUnscaled]}]]
+        my variable units
+        my jset units [jlong [expr {$units + [$bigDecimal getUnscaled]}]]
         my updateScaled
     }
     
 
     method subtractint {value} {
-        my jset units [jlong [expr {[my jget units] - $value}]]
+        my variable units
+        my jset units [jlong [expr {$units - $value}]]
         my updateScaled
     }
     
 
     method subtractlong {value} {
-        my jset units [jlong [expr {[my jget units] - $value}]]
+        my variable units
+        my jset units [jlong [expr {$units - $value}]]
         my updateScaled
     }
     
 
     method subtract {bigDecimal} {
-        my jset units [jlong [expr {[my jget units] - [$bigDecimal getUnscaled]}]]
+        my variable units
+        my jset units [jlong [expr {$units - [$bigDecimal getUnscaled]}]]
         my updateScaled
     }
     
 
     method multiplyint {value} {
-        my jset units [jlong [expr {[my jget units] * $value}]]
+        my variable units
+        my jset units [jlong [expr {$units * $value}]]
         my updateScaled
     }
     
 
     method multiplylong {value} {
-        my jset units [jlong [expr {[my jget units] * $value}]]
+        my variable units
+        my jset units [jlong [expr {$units * $value}]]
         my updateScaled
     }
     
 
     method multiply {bigDecimal} {
-        my jset units [jlong [expr {[my jget units] * [$bigDecimal getUnscaled]}]]
+        my variable units
+        my jset units [jlong [expr {$units * [$bigDecimal getUnscaled]}]]
         my updateScaled
     }
     
 
     method divideint {value} {
-        my jset units [jdiv [my jget units] $value]
+        my variable units
+        my jset units [jdiv $units $value]
         my updateScaled
     }
     
 
     method dividelong {value} {
-        my jset units [jdiv [my jget units] $value]
+        my variable units
+        my jset units [jdiv $units $value]
         my updateScaled
     }
     
 
     method divide {bigDecimal} {
-        my jset units [jdiv [my jget units] [$bigDecimal getUnscaled]]
+        my variable units
+        my jset units [jdiv $units [$bigDecimal getUnscaled]]
         my updateScaled
     }
     

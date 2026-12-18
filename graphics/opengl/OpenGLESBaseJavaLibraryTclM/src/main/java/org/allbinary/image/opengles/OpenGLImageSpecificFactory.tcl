@@ -23,8 +23,9 @@ oo::class create ::OpenGLImageSpecificFactory {
 
 oo::define ::OpenGLImageSpecificFactory {
     method initDefaults_OpenGLImageSpecificFactory {} {
-        my jset imageFactory {}
-        my jset updating false
+        my variable imageFactory updating
+        set imageFactory {}
+        set updating false
     }
     method initFields_OpenGLImageSpecificFactory {} {
         my jset imageFactory [::OpenGLImageFactory::staticGet_NULL_OPENGL_IMAGE_FACTORY]

@@ -11,62 +11,79 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image.comparison.motion
 
-package org::allbinary::media::image::comparison::motion::ConsolidatedMotionRectanglesResultsCacheSingleton;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $cacheInterface, 'java::lang::LazyStatic', sub { undef }, sub { __PACKAGE__->_static_initializer1(); };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::ConsolidatedMotionRectanglesResultsCacheSingleton]} {
+    oo::define ::ConsolidatedMotionRectanglesResultsCacheSingleton superclass ::JObject
+} else {
+oo::class create ::ConsolidatedMotionRectanglesResultsCacheSingleton {
+    superclass ::JObject
+}
 }
 
+oo::define ::ConsolidatedMotionRectanglesResultsCacheSingleton {
+    method initDefaults_ConsolidatedMotionRectanglesResultsCacheSingleton {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_ConsolidatedMotionRectanglesResultsCacheSingleton {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_ConsolidatedMotionRectanglesResultsCacheSingleton
+        next
+        my initFields_ConsolidatedMotionRectanglesResultsCacheSingleton
+    }
+    
+}
+jregisterclass {org.allbinary.media.image.comparison.motion.ConsolidatedMotionRectanglesResultsCacheSingleton} ::ConsolidatedMotionRectanglesResultsCacheSingleton
 
-# Java static initializer
-sub _static_initializer1 {
-    our $_static_initialized1;
-    return if $_static_initialized1;
-    $_static_initialized1 = 1;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        my $STATIC_BLOCK = "Static Block";
-        my $instance = "MotionRectanglesResultsCacheSingleton";
-        try {
-            $logUtil->putF($commonStrings->{START}, $instance, $STATIC_BLOCK);
-            $org::allbinary::media::image::comparison::motion::ConsolidatedMotionRectanglesResultsCacheSingleton::cacheInterface = 'org::allbinary::logic::util::cache::CacheInterfaceFactory'->getInstance('org::allbinary::logic::util::cache::CacheTypeFactory'->getInstance()->{CACHE}, 'org::allbinary::logic::util::cache::CachePolicyFactory'->getInstance()->{ONE_MINUTE_FIVE_MAX});
-            $logUtil->putF($commonStrings->{END}, $instance, $STATIC_BLOCK);
-        } catch ($e) {
-            $logUtil->put($commonStrings->{EXCEPTION}, $instance, $STATIC_BLOCK, $e);
+namespace eval ::ConsolidatedMotionRectanglesResultsCacheSingleton {
+    variable cacheInterfaceValue {}
+    variable cacheInterfaceSet 0
+    proc staticGet_cacheInterface {} {
+        jclinit
+        variable cacheInterfaceValue
+        variable cacheInterfaceSet
+        if {!$cacheInterfaceSet} {
+            set cacheInterfaceSet 1
+            set cacheInterfaceValue {}
         }
+        return $cacheInterfaceValue
+    }
+    proc staticSet_cacheInterface {value} {
+        jclinit
+        variable cacheInterfaceValue
+        variable cacheInterfaceSet
+        set cacheInterfaceSet 1
+        set cacheInterfaceValue $value
+    }
+    variable jclinitDone 0
+    proc jclinit {} {
+        variable jclinitDone
+        if {$jclinitDone} {return}
+        set jclinitDone 1
+        # Java static initializer
+        set logUtil [::LogUtil::getInstance]
+        set commonStrings [::CommonStrings::getInstance]
+        set STATIC_BLOCK "Static Block"
+        set instance "MotionRectanglesResultsCacheSingleton"
+        try {
+            $logUtil putF [$commonStrings jget START] $instance $STATIC_BLOCK
+            ::ConsolidatedMotionRectanglesResultsCacheSingleton::staticSet_cacheInterface [::CacheInterfaceFactory::getInstance [[::CacheTypeFactory::getInstance] jget CACHE] [[::CachePolicyFactory::getInstance] jget ONE_MINUTE_FIVE_MAX]]
+            $logUtil putF [$commonStrings jget END] $instance $STATIC_BLOCK
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put [$commonStrings jget EXCEPTION] $instance $STATIC_BLOCK $e
+        }
+        return
+    }
+    proc getInstance {} {
+        return [::ConsolidatedMotionRectanglesResultsCacheSingleton::staticGet_cacheInterface]
+    }
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::media::image::comparison::motion::ConsolidatedMotionRectanglesResultsCacheSingleton::cacheInterface;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::util::cache::CacheInterface ();
-use org::allbinary::logic::util::cache::CacheInterfaceFactory ();
-use org::allbinary::logic::util::cache::CachePolicyFactory ();
-use org::allbinary::logic::util::cache::CacheTypeFactory ();
-use org::allbinary::string::CommonStrings ();
-
-1;
 

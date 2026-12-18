@@ -11,27 +11,36 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tables
 
-# Java interface
-package org::allbinary::data::tables::BasicDataTableInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub createTable {
-    my ($self) = @_;
-    die "abstract method createTable";
+if {[info object isa class ::BasicDataTableInterface]} {
+    oo::define ::BasicDataTableInterface superclass ::JObject
+} else {
+oo::class create ::BasicDataTableInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::BasicDataTableInterface {
+    method initDefaults_BasicDataTableInterface {} {
+    }
+    method initFields_BasicDataTableInterface {} {
+        return
+    }
+    
 
-sub dropTable {
-    my ($self) = @_;
-    die "abstract method dropTable";
+    method createTable {} {
+        ::error [jexception AbstractMethodError createTable]
+    }
+    
+
+    method dropTable {} {
+        ::error [jexception AbstractMethodError dropTable]
+    }
+}
+jregisterclass {org.allbinary.data.tables.BasicDataTableInterface} ::BasicDataTableInterface
+
+namespace eval ::BasicDataTableInterface {
 }
 
-
-1;
 

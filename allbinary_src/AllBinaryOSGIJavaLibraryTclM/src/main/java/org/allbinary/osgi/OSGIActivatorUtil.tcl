@@ -11,49 +11,49 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.osgi
 
-package org::allbinary::osgi::OSGIActivatorUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::OSGIActivatorUtil]} {
+    oo::define ::OSGIActivatorUtil superclass ::JObject
+} else {
+oo::class create ::OSGIActivatorUtil {
+    superclass ::JObject
+}
 }
 
-
-# throws Exception
-sub registerAsService {
-    my ($class, $bundleContext, $anyType, $serviceName) = @_;
-        'org::allbinary::osgi::OSGIActivatorUtil'->registerAsService($bundleContext, $anyType, $serviceName, 'org::allbinary::logic::StdUtil'->getInstance()->createHashtable());
+oo::define ::OSGIActivatorUtil {
+    method initDefaults_OSGIActivatorUtil {} {
+    }
+    method initFields_OSGIActivatorUtil {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+    
 }
+jregisterclass {org.allbinary.osgi.OSGIActivatorUtil} ::OSGIActivatorUtil
 
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub registerAsService {
-    my ($class, $bundleContext, $anyType, $serviceName, $properties) = @_;
-        my $serviceRegistration = $bundleContext->registerService($serviceName, $anyType, $properties);
-        my $serviceReference = $serviceRegistration->getReference();
-        $serviceReference = $bundleContext->getServiceReference($serviceName);
-        if ($serviceReference == 'org::osgi::framework::NullServiceReferenceFactory'->getInstance()->{NULL_SERVICE_REFERENCE}) {
-            die ("No Such Service Reference");
+namespace eval ::OSGIActivatorUtil {
+    proc registerAsService {args} {
+        if {[llength $args] == 3} {return [registerAsService_overload0 {*}$args]}
+        if {[llength $args] == 4} {return [registerAsService_overload1 {*}$args]}
+        if {[llength $args] ni {3 4}} {::error [jexception NoSuchMethodError "registerAsService with [llength $args] arguments"]}
+        ::error "No matching overload for registerAsService"
+    }
+    proc registerAsService_overload0 {bundleContext anyType serviceName} {
+        ::OSGIActivatorUtil::registerAsService $bundleContext $anyType $serviceName [[::StdUtil::getInstance] createHashtable]
+    }
+    proc registerAsService_overload1 {bundleContext anyType serviceName properties} {
+        set serviceRegistration [$bundleContext registerService $serviceName $anyType $properties]
+        set serviceReference [$serviceRegistration getReference]
+        set serviceReference [$bundleContext getServiceReference $serviceName]
+        if {[expr {$serviceReference eq [[::NullServiceReferenceFactory::getInstance] jget NULL_SERVICE_REFERENCE]}]} {
+            ::error [jexception Exception "No Such Service Reference"]
         }
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::util::ABHashtable ();
-use org::osgi::framework::BundleContext ();
-use org::osgi::framework::NullServiceReferenceFactory ();
-use org::osgi::framework::ServiceReference ();
-use org::osgi::framework::ServiceRegistration ();
-
-1;
 

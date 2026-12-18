@@ -29,9 +29,7 @@ oo::define ::LoadedShaderManager {
     }
 
     constructor {} {
-        my initDefaults_LoadedShaderManager
         next
-        my initFields_LoadedShaderManager
     }
     
 }

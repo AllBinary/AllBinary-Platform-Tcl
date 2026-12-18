@@ -11,70 +11,64 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.context.modules.storefront.statistics
 
-package org::allbinary::business::context::modules::storefront::statistics::RealTimeStoreFrontStatistics;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::business::context::modules::storefront::statistics::StoreFrontStatisticsInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{storeFrontAdvertisementsStatisticsInterface} = undef;
-    $self->{storeFrontUsersStatisticsInterface} = undef;
-    $self->{storeFrontInventoryStatisticsInterface} = undef;
-    $self->{storeFrontOrderHistoryStatisticsInterface} = undef;
+if {[info object isa class ::RealTimeStoreFrontStatistics]} {
+    oo::define ::RealTimeStoreFrontStatistics superclass ::JObject
+} else {
+oo::class create ::RealTimeStoreFrontStatistics {
+    superclass ::JObject
+}
 }
 
+oo::define ::RealTimeStoreFrontStatistics {
+    method initDefaults_RealTimeStoreFrontStatistics {} {
+        my variable storeFrontAdvertisementsStatisticsInterface storeFrontUsersStatisticsInterface storeFrontInventoryStatisticsInterface storeFrontOrderHistoryStatisticsInterface
+        set storeFrontAdvertisementsStatisticsInterface {}
+        set storeFrontUsersStatisticsInterface {}
+        set storeFrontInventoryStatisticsInterface {}
+        set storeFrontOrderHistoryStatisticsInterface {}
+    }
+    method initFields_RealTimeStoreFrontStatistics {} {
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {storeFrontInterface} {
+        my initDefaults_RealTimeStoreFrontStatistics
+        next
+        my jset storeFrontAdvertisementsStatisticsInterface [::StoreFrontAdvertisementsStatistics new $storeFrontInterface]
+        my jset storeFrontUsersStatisticsInterface [::StoreFrontUsersStatistics new $storeFrontInterface]
+        my jset storeFrontInventoryStatisticsInterface [::StoreFrontInventoryStatistics new $storeFrontInterface]
+        my jset storeFrontOrderHistoryStatisticsInterface [::StoreFrontOrdersHistoryStatistics new $storeFrontInterface]
+    }
+    
 
-sub new {
-    my ($class, $storeFrontInterface) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{storeFrontAdvertisementsStatisticsInterface} = 'org::allbinary::business::context::modules::storefront::statistics::advertisements::StoreFrontAdvertisementsStatistics'->new($storeFrontInterface);
-        $self->{storeFrontUsersStatisticsInterface} = 'org::allbinary::business::context::modules::storefront::statistics::users::StoreFrontUsersStatistics'->new($storeFrontInterface);
-        $self->{storeFrontInventoryStatisticsInterface} = 'org::allbinary::business::context::modules::storefront::statistics::inventory::StoreFrontInventoryStatistics'->new($storeFrontInterface);
-        $self->{storeFrontOrderHistoryStatisticsInterface} = 'org::allbinary::business::context::modules::storefront::statistics::orders::history::StoreFrontOrdersHistoryStatistics'->new($storeFrontInterface);
-    return $self;
+    method getAdvertisements {} {
+        return [my jget storeFrontAdvertisementsStatisticsInterface]
+    }
+    
+
+    method getUsers {} {
+        return [my jget storeFrontUsersStatisticsInterface]
+    }
+    
+
+    method getInventory {} {
+        return [my jget storeFrontInventoryStatisticsInterface]
+    }
+    
+
+    method getOrders {} {
+        return [my jget storeFrontOrderHistoryStatisticsInterface]
+    }
+}
+jregisterclass {org.allbinary.business.context.modules.storefront.statistics.RealTimeStoreFrontStatistics} ::RealTimeStoreFrontStatistics {::StoreFrontStatisticsInterface}
+
+namespace eval ::RealTimeStoreFrontStatistics {
 }
 
-
-sub getAdvertisements {
-    my ($self) = @_;
-        return $self->{storeFrontAdvertisementsStatisticsInterface};
-}
-
-
-sub getUsers {
-    my ($self) = @_;
-        return $self->{storeFrontUsersStatisticsInterface};
-}
-
-
-sub getInventory {
-    my ($self) = @_;
-        return $self->{storeFrontInventoryStatisticsInterface};
-}
-
-
-sub getOrders {
-    my ($self) = @_;
-        return $self->{storeFrontOrderHistoryStatisticsInterface};
-}
-
-use java::lang::Object ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::business::context::modules::storefront::statistics::advertisements::StoreFrontAdvertisementsStatistics ();
-use org::allbinary::business::context::modules::storefront::statistics::advertisements::StoreFrontAdvertisementsStatisticsInterface ();
-use org::allbinary::business::context::modules::storefront::statistics::inventory::StoreFrontInventoryStatistics ();
-use org::allbinary::business::context::modules::storefront::statistics::inventory::StoreFrontInventoryStatisticsInterface ();
-use org::allbinary::business::context::modules::storefront::statistics::orders::history::StoreFrontOrdersHistoryStatistics ();
-use org::allbinary::business::context::modules::storefront::statistics::orders::history::StoreFrontOrdersHistoryStatisticsInterface ();
-use org::allbinary::business::context::modules::storefront::statistics::users::StoreFrontUsersStatistics ();
-use org::allbinary::business::context::modules::storefront::statistics::users::StoreFrontUsersStatisticsInterface ();
-use org::allbinary::business::context::modules::storefront::statistics::StoreFrontStatisticsInterface ();
-
-1;
 

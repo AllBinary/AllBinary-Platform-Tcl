@@ -11,24 +11,31 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package bundle.input.automation.robot
 
-# Java interface
-package bundle::input::automation::robot::InputAutomationRobotServiceInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::osgi::OSGIServiceInterface';
-
-
-
-sub getInputRobotInterfaceArray {
-    my ($self) = @_;
-    die "abstract method getInputRobotInterfaceArray";
+if {[info object isa class ::InputAutomationRobotServiceInterface]} {
+    oo::define ::InputAutomationRobotServiceInterface superclass ::JObject
+} else {
+oo::class create ::InputAutomationRobotServiceInterface {
+    superclass ::JObject
+}
 }
 
-use org::allbinary::input::automation::robot::InputRobotInterface ();
-use org::allbinary::osgi::OSGIServiceInterface ();
+oo::define ::InputAutomationRobotServiceInterface {
+    method initDefaults_InputAutomationRobotServiceInterface {} {
+    }
+    method initFields_InputAutomationRobotServiceInterface {} {
+        return
+    }
+    
 
-1;
+    method getInputRobotInterfaceArray {} {
+        ::error [jexception AbstractMethodError getInputRobotInterfaceArray]
+    }
+}
+jregisterclass {bundle.input.automation.robot.InputAutomationRobotServiceInterface} ::InputAutomationRobotServiceInterface {::OSGIServiceInterface}
+
+namespace eval ::InputAutomationRobotServiceInterface {
+}
+
 

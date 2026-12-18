@@ -11,72 +11,89 @@
 # Created By: Travis Berthelot
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.log
 
 #ActualPlatform
-package org::allbinary::logic::communication::log::LogUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::communication::log::LogUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logFormatUtil} = 'org::allbinary::logic::communication::log::LogFormatUtil'->getInstance();
-    $self->{LABEL} = "org.allbinary";
-    $self->{LOG_SUCCESS} = "org.allbinary: ";
+if {[info object isa class ::LogUtil]} {
+    oo::define ::LogUtil superclass ::JObject
+} else {
+oo::class create ::LogUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::LogUtil {
+    method initDefaults_LogUtil {} {
+        my variable logFormatUtil LABEL LOG_SUCCESS
+        set logFormatUtil {}
+        set LABEL {}
+        set LOG_SUCCESS {}
+    }
+    method initFields_LogUtil {} {
+        my jset logFormatUtil [::LogFormatUtil::getInstance]
+        my jset LABEL "org.allbinary"
+        my jset LOG_SUCCESS "org.allbinary: "
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_LogUtil
+        next
+        my initFields_LogUtil
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::communication::log::LogUtil::instance;
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-sub putL {
-    my ($self, $log) = @_;
-        my $specialMessage = $log->getSpecialMessage();
-        my $anyType = $log->getObject();
-        my $functionName = $log->getFunctionName();
-        my $exception = $log->getThrowable();
-        if (defined($log)) {
-            $self->put($specialMessage, $anyType, $functionName, $exception);
+    method putL {log} {
+        set specialMessage [$log getSpecialMessage]
+        set anyType [$log getObject]
+        set functionName [$log getFunctionName]
+        set exception [$log getThrowable]
+        if {[expr {$log ne {}}]} {
+            my put $specialMessage $anyType $functionName $exception
         }
+    }
+    
+
+    method putF {specialMessage anyType functionName} {
+    }
+    
+
+    method putFS {specialMessage className functionName} {
+    }
+    
+
+    method put {specialMessage anyType functionName exception} {
+        my variable LABEL
+        set className $LABEL
+        set className [jclassname $anyType]
+        set message [[my jget logFormatUtil] get $className $functionName $specialMessage $exception]
+        [[::android::staticGet_util] jget Log] i $LABEL [string cat [my jget LOG_SUCCESS] $message]
+    }
+}
+jregisterclass {org.allbinary.logic.communication.log.LogUtil} ::LogUtil
+
+namespace eval ::LogUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::LogUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::LogUtil::staticGet_instance]
+    }
 }
 
-
-sub putF {
-    my ($self, $specialMessage, $anyType, $functionName) = @_;
-}
-
-
-sub putFS {
-    my ($self, $specialMessage, $className, $functionName) = @_;
-}
-
-
-sub put {
-    my ($self, $specialMessage, $anyType, $functionName, $exception) = @_;
-        my $className = $self->{LABEL};
-        $className = ref($anyType);
-        my $message = $self->{logFormatUtil}->get($className, $functionName, $specialMessage, $exception);
-        $org::allbinary::logic::communication::log::android::util->{Log}->i($self->{LABEL}, $self->{LOG_SUCCESS} . $message);
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::logic::communication::log::LogFormatUtil ();
-
-1;
 

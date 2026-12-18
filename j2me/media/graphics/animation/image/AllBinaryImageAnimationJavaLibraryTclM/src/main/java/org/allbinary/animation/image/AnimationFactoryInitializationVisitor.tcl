@@ -23,12 +23,13 @@ oo::class create ::AnimationFactoryInitializationVisitor {
 
 oo::define ::AnimationFactoryInitializationVisitor {
     method initDefaults_AnimationFactoryInitializationVisitor {} {
-        my jset width 0
-        my jset height 0
-        my jset dx 0
-        my jset dy 0
-        my jset originalDx 0
-        my jset originalDy 0
+        my variable width height dx dy originalDx originalDy
+        set width 0
+        set height 0
+        set dx 0
+        set dy 0
+        set originalDx 0
+        set originalDy 0
     }
     method initFields_AnimationFactoryInitializationVisitor {} {
         
@@ -43,7 +44,6 @@ oo::define ::AnimationFactoryInitializationVisitor {
     constructor {} {
         my initDefaults_AnimationFactoryInitializationVisitor
         next
-        my initFields_AnimationFactoryInitializationVisitor
     }
     
 

@@ -21,9 +21,7 @@ oo::define ::RemoteInfo {
     }
     
     constructor {username actorSessionId playerInputId id} {
-        my initDefaults_RemoteInfo
         next
-        my initFields_RemoteInfo
     }
 }
 jregisterclass {org.allbinary.game.multiplayer.layer.RemoteInfo} ::RemoteInfo

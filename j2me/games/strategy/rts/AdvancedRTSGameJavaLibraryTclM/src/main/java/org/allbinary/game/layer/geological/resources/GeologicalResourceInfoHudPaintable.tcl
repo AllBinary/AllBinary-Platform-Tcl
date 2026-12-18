@@ -24,8 +24,9 @@ oo::class create ::GeologicalResourceInfoHudPaintable {
 
 oo::define ::GeologicalResourceInfoHudPaintable {
     method initDefaults_GeologicalResourceInfoHudPaintable {} {
-        my jset keyvalueDrawString {}
-        my jset fontHeight 0
+        my variable keyvalueDrawString fontHeight
+        set keyvalueDrawString {}
+        set fontHeight 0
     }
     method initFields_GeologicalResourceInfoHudPaintable {} {
         

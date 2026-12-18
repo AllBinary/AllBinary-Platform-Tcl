@@ -11,24 +11,31 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.money.payment.gateway.processor
 
-# Java interface
-package org::allbinary::business::user::commerce::money::payment::gateway::processor::PaymentProcessorInterfaceFactoryInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-# throws Exception
-sub getInstance {
-    my ($self, $transformInfoInterface, $paymentTransactionInterface) = @_;
-    die "abstract method getInstance";
+if {[info object isa class ::PaymentProcessorInterfaceFactoryInterface]} {
+    oo::define ::PaymentProcessorInterfaceFactoryInterface superclass ::JObject
+} else {
+oo::class create ::PaymentProcessorInterfaceFactoryInterface {
+    superclass ::JObject
+}
 }
 
-use org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
+oo::define ::PaymentProcessorInterfaceFactoryInterface {
+    method initDefaults_PaymentProcessorInterfaceFactoryInterface {} {
+    }
+    method initFields_PaymentProcessorInterfaceFactoryInterface {} {
+        return
+    }
+    
 
-1;
+    method getInstance {transformInfoInterface paymentTransactionInterface} {
+        ::error [jexception AbstractMethodError getInstance]
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.money.payment.gateway.processor.PaymentProcessorInterfaceFactoryInterface} ::PaymentProcessorInterfaceFactoryInterface
+
+namespace eval ::PaymentProcessorInterfaceFactoryInterface {
+}
+
 

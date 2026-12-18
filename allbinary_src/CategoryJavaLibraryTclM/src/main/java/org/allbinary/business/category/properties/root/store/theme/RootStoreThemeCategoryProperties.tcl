@@ -11,89 +11,91 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.category.properties.root.store.theme
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::RootStoreCategoryProperties}
 
-package org::allbinary::business::category::properties::root::store::theme::RootStoreThemeCategoryProperties;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::business::category::properties::root::store::RootStoreCategoryProperties';
-
-
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new2(@arguments) if scalar(@arguments) == 2;
-    return $class->_new2(@arguments) if scalar(@arguments) == 2;
-    return $class->_new2(@arguments) if scalar(@arguments) == 2;
-    die "No constructor of RootStoreThemeCategoryProperties takes " . scalar(@arguments) . " arguments";
+if {[info object isa class ::RootStoreThemeCategoryProperties]} {
+    oo::define ::RootStoreThemeCategoryProperties superclass ::RootStoreCategoryProperties
+} else {
+oo::class create ::RootStoreThemeCategoryProperties {
+    superclass ::RootStoreCategoryProperties
+}
 }
 
+oo::define ::RootStoreThemeCategoryProperties {
+    method initDefaults_RootStoreThemeCategoryProperties {} {
+    }
+    method initFields_RootStoreThemeCategoryProperties {} {
+        return
+    }
+    
+    constructor {args} {
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs transformInfoInterface
+                lappend jctorCalls [list jctor_RootStoreThemeCategoryProperties_1 {*}$jctorArgs]
+                next $transformInfoInterface
+                break
+            }
+            if {[llength $jctorArgs] == 2 && [joverload $jctorArgs {TransformInfoInterface AbPath}]} {
+                lassign $jctorArgs transformInfoInterface abPath
+                lappend jctorCalls [list jctor_RootStoreThemeCategoryProperties_2 {*}$jctorArgs]
+                next $transformInfoInterface $abPath
+                break
+            }
+            if {[llength $jctorArgs] == 2 && [joverload $jctorArgs {TransformInfoInterface Node}]} {
+                lassign $jctorArgs transformInfoInterface node
+                lappend jctorCalls [list jctor_RootStoreThemeCategoryProperties_3 {*}$jctorArgs]
+                next $transformInfoInterface $node
+                break
+            }
+            if {[llength $jctorArgs] == 2 && [joverload $jctorArgs {TransformInfoInterface HashMap}]} {
+                lassign $jctorArgs transformInfoInterface categoryPropertiesHashMap
+                lappend jctorCalls [list jctor_RootStoreThemeCategoryProperties_4 {*}$jctorArgs]
+                next $transformInfoInterface $categoryPropertiesHashMap
+                break
+            }
+            ::error "No matching RootStoreThemeCategoryProperties constructor for [llength $jctorArgs] arguments"
+        }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_RootStoreThemeCategoryProperties_1 {transformInfoInterface} {
+        
+    }
+    
+    method jctor_RootStoreThemeCategoryProperties_2 {transformInfoInterface abPath} {
+        
+    }
+    
+    method jctor_RootStoreThemeCategoryProperties_3 {transformInfoInterface node} {
+        
+    }
+    
+    method jctor_RootStoreThemeCategoryProperties_4 {transformInfoInterface categoryPropertiesHashMap} {
+        
+    }
+    
 
-sub _new1 {
-    my ($class, $transformInfoInterface) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface);
-        # super(...) made $self above
-    return $self;
+    method initPath {} {
+        set transformInfoHttpStoreInterface [my jget transformInfoInterface]
+        set storeFrontInterface [::StoreFrontFactory::getInstance [$transformInfoHttpStoreInterface getStoreName]]
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [[::AbPathData::getInstance] jget SEPARATOR]
+        $stringBuffer append [[::FREEBLISKET_PATH_GLOBALS::getInstance] jget XSLPATH]
+        $stringBuffer append [$storeFrontInterface getName]
+        $stringBuffer append [[::AbPathData::getInstance] jget SEPARATOR]
+        $stringBuffer append [[::FREEBLISKET_PATH_GLOBALS::getInstance] jget THEMEPATH]
+        set abPath [::AbPath new [jstr $stringBuffer] [[::StringUtil::getInstance] jget EMPTY_STRING]]
+        set httpServletRequest [[$transformInfoHttpStoreInterface getPageContext] getRequest]
+        my jset webAppAbPath [::AbPath new [string cat [jstr [$httpServletRequest getContextPath]] [jstr $abPath]] [[::StringUtil::getInstance] jget EMPTY_STRING]]
+        my setRootFilePath [::AbPath new [string cat [::URLGLOBALS::getMainPath] [jstr $abPath]] [[::StringUtil::getInstance] jget EMPTY_STRING]]
+    }
+}
+jregisterclass {org.allbinary.business.category.properties.root.store.theme.RootStoreThemeCategoryProperties} ::RootStoreThemeCategoryProperties
+
+namespace eval ::RootStoreThemeCategoryProperties {
 }
 
-
-sub _new2 {
-    my ($class, $transformInfoInterface, $abPath) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface, $abPath);
-        # super(...) made $self above
-    return $self;
-}
-
-
-sub _new2 {
-    my ($class, $transformInfoInterface, $node) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface, $node);
-        # super(...) made $self above
-    return $self;
-}
-
-
-sub _new2 {
-    my ($class, $transformInfoInterface, $categoryPropertiesHashMap) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface, $categoryPropertiesHashMap);
-        # super(...) made $self above
-    return $self;
-}
-
-
-# throws Exception
-sub initPath {
-    my ($self) = @_;
-        my $transformInfoHttpStoreInterface = $self->{transformInfoInterface};
-        my $storeFrontInterface = 'org::allbinary::business::context::modules::storefront::StoreFrontFactory'->getInstance($transformInfoHttpStoreInterface->getStoreName());
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
-        $stringBuffer->append('org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{XSLPATH});
-        $stringBuffer->append($storeFrontInterface->getName());
-        $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
-        $stringBuffer->append('org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{THEMEPATH});
-        my $abPath = 'org::allbinary::logic::io::path::AbPath'->new($stringBuffer->toString(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-        my $httpServletRequest = $transformInfoHttpStoreInterface->getPageContext()->getRequest();
-        $self->{webAppAbPath} = 'org::allbinary::logic::io::path::AbPath'->new($httpServletRequest->getContextPath() . $abPath->toString(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-        $self->setRootFilePath('org::allbinary::logic::io::path::AbPath'->new('org::allbinary::globals::URLGLOBALS'->getMainPath() . $abPath->toString(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}));
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-# use javax::servlet::http::HttpServletRequest ();
-use org::allbinary::business::category::properties::root::store::RootStoreCategoryProperties ();
-use org::allbinary::business::context::modules::storefront::StoreFrontFactory ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::globals::FREEBLISKET_PATH_GLOBALS ();
-use org::allbinary::globals::URLGLOBALS ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::logic::io::path::AbPathData ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::visual::transform::info::TransformInfoHttpStoreInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::w3c::dom::Node ();
-
-1;
 

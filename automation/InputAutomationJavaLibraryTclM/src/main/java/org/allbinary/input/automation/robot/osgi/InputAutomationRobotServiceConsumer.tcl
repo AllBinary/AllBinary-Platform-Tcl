@@ -11,28 +11,31 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.robot.osgi
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::InputAutomationServiceConsumer}
 
-package org::allbinary::input::automation::robot::osgi::InputAutomationRobotServiceConsumer;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::osgi::service::InputAutomationServiceConsumer';
-
-
-
-sub new {
-    my ($class, $bundleContext) = @_;
-    my $self = $class->SUPER::new('bundle::input::automation::robot::InputAutomationRobotServiceInterface'->getName(), $bundleContext, 'org::allbinary::input::automation::robot::osgi::InputAutomationRobotOSGIServiceVisitor'->new());
-        # super(...) made $self above
-    return $self;
+if {[info object isa class ::InputAutomationRobotServiceConsumer]} {
+    oo::define ::InputAutomationRobotServiceConsumer superclass ::InputAutomationServiceConsumer
+} else {
+oo::class create ::InputAutomationRobotServiceConsumer {
+    superclass ::InputAutomationServiceConsumer
+}
 }
 
-use java::lang::Object ();
-use org::osgi::framework::BundleContext ();
-use bundle::input::automation::robot::InputAutomationRobotServiceInterface ();
-use org::allbinary::osgi::service::InputAutomationServiceConsumer ();
-use org::allbinary::input::automation::robot::osgi::InputAutomationRobotOSGIServiceVisitor ();
+oo::define ::InputAutomationRobotServiceConsumer {
+    method initDefaults_InputAutomationRobotServiceConsumer {} {
+    }
+    method initFields_InputAutomationRobotServiceConsumer {} {
+        return
+    }
+    
+    constructor {bundleContext} {
+        next [{::InputAutomationRobotServiceInterface} getName] $bundleContext [::InputAutomationRobotOSGIServiceVisitor new]
+    }
+}
+jregisterclass {org.allbinary.input.automation.robot.osgi.InputAutomationRobotServiceConsumer} ::InputAutomationRobotServiceConsumer
 
-1;
+namespace eval ::InputAutomationRobotServiceConsumer {
+}
+
 

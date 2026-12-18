@@ -24,7 +24,8 @@ oo::class create ::NumberOnOwnGroupSequenceAI {
 
 oo::define ::NumberOnOwnGroupSequenceAI {
     method initDefaults_NumberOnOwnGroupSequenceAI {} {
-        my jset numberOnSameTeam {}
+        my variable numberOnSameTeam
+        set numberOnSameTeam {}
     }
     method initFields_NumberOnOwnGroupSequenceAI {} {
         
@@ -34,17 +35,17 @@ oo::define ::NumberOnOwnGroupSequenceAI {
     constructor {numberOnSameTeam artificialIntelligenceInterface ownerLayerInterface gameInput} {
         my initDefaults_NumberOnOwnGroupSequenceAI
         next $artificialIntelligenceInterface $ownerLayerInterface $gameInput
-        my initFields_NumberOnOwnGroupSequenceAI
         my jset numberOnSameTeam $numberOnSameTeam
     }
     
 
     method processAI {allBinaryLayerManager} {
+        my variable numberOnSameTeam
         set layerInterface [my getOwnerLayerInterface]
         set index [my getIndex]
-        if {[expr {[[my jget numberOnSameTeam] length] > $index}]} {
+        if {[expr {[$numberOnSameTeam length] > $index}]} {
             set size [[::GroupLayerManagerListener::getInstance] getGroupSizeFromInterface $layerInterface]
-            if {[expr {[junbox [[my jget numberOnSameTeam] get $index] intValue] > $size}]} {
+            if {[expr {[junbox [$numberOnSameTeam get $index] intValue] > $size}]} {
                 my next
             }
         }

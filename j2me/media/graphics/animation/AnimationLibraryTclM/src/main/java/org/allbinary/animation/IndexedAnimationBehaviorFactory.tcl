@@ -24,8 +24,9 @@ oo::class create ::IndexedAnimationBehaviorFactory {
 
 oo::define ::IndexedAnimationBehaviorFactory {
     method initDefaults_IndexedAnimationBehaviorFactory {} {
-        my jset frameDelayTime 0
-        my jset loopTotal 0
+        my variable frameDelayTime loopTotal
+        set frameDelayTime 0
+        set loopTotal 0
     }
     method initFields_IndexedAnimationBehaviorFactory {} {
         
@@ -36,7 +37,6 @@ oo::define ::IndexedAnimationBehaviorFactory {
     constructor {loopTotal frameDelayTime} {
         my initDefaults_IndexedAnimationBehaviorFactory
         next
-        my initFields_IndexedAnimationBehaviorFactory
         my jset loopTotal $loopTotal
         my jset frameDelayTime $frameDelayTime
     }

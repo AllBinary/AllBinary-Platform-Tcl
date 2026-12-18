@@ -11,76 +11,75 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.smtp.configuration.server
 
-package org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::data::tree::dom::DomNodeInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{emailServerConfigurationInterface} = undef;
+if {[info object isa class ::EmailServerConfigurationView]} {
+    oo::define ::EmailServerConfigurationView superclass ::JObject
+} else {
+oo::class create ::EmailServerConfigurationView {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of EmailServerConfigurationView takes " . scalar(@arguments) . " arguments";
+oo::define ::EmailServerConfigurationView {
+    method initDefaults_EmailServerConfigurationView {} {
+        my variable emailServerConfigurationInterface
+        set emailServerConfigurationInterface {}
+    }
+    method initFields_EmailServerConfigurationView {} {
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_EmailServerConfigurationView
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {Node}]} {
+                lassign $jctorArgs node
+                lappend jctorCalls [list jctor_EmailServerConfigurationView_1 {*}$jctorArgs]
+                next 
+                break
+            }
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {EmailServerConfigurationInterface}]} {
+                lassign $jctorArgs emailServerConfigurationInterface
+                lappend jctorCalls [list jctor_EmailServerConfigurationView_2 {*}$jctorArgs]
+                next 
+                break
+            }
+            ::error "No matching EmailServerConfigurationView constructor for [llength $jctorArgs] arguments"
+        }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_EmailServerConfigurationView_1 {node} {
+        set childNodeList [$node getChildNodes]
+        set server [::DomNodeHelper::getTextNodeValue [::EmailServerConfigurationData::staticGet_SERVER] $childNodeList]
+        set accountName [::DomNodeHelper::getTextNodeValue [::EmailServerConfigurationData::staticGet_ACCOUNT] $childNodeList]
+        set password [::DomNodeHelper::getTextNodeValue [::EmailServerConfigurationData::staticGet_PASSWORD] $childNodeList]
+        my jset emailServerConfigurationInterface [::EmailServerConfiguration new $accountName $password $server]
+    }
+    
+    method jctor_EmailServerConfigurationView_2 {emailServerConfigurationInterface} {
+        my jset emailServerConfigurationInterface $emailServerConfigurationInterface
+    }
+    
+
+    method getEmailConfigurationInterface {} {
+        return [my jget emailServerConfigurationInterface]
+    }
+    
+
+    method toXmlNode {document} {
+        set emailConfigurationMapping [::EmailServerConfigurationMapping new [my jget emailServerConfigurationInterface]]
+        set hashMap [$emailConfigurationMapping toHashMap]
+        set node [::ModDomHelper::createNodeWithValueNodes $document [::EmailServerConfigurationData::staticGet_NAME] $hashMap]
+        return $node
+    }
+}
+jregisterclass {org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfigurationView} ::EmailServerConfigurationView {::DomNodeInterface}
+
+namespace eval ::EmailServerConfigurationView {
 }
 
-
-sub _new1 {
-    my ($class, $node) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        my $childNodeList = $node->getChildNodes();
-        my $server = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData::SERVER, $childNodeList);
-        my $accountName = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData::ACCOUNT, $childNodeList);
-        my $password = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData::PASSWORD, $childNodeList);
-        $self->{emailServerConfigurationInterface} = 'org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfiguration'->new($accountName, $password, $server);
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $emailServerConfigurationInterface) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{emailServerConfigurationInterface} = $emailServerConfigurationInterface;
-    return $self;
-}
-
-
-sub getEmailConfigurationInterface {
-    my ($self) = @_;
-        return $self->{emailServerConfigurationInterface};
-}
-
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-        my $emailConfigurationMapping = 'org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationMapping'->new($self->{emailServerConfigurationInterface});
-        my $hashMap = $emailConfigurationMapping->toHashMap();
-        my $node = 'org::allbinary::data::tree::dom::ModDomHelper'->createNodeWithValueNodes($document, $org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData::NAME, $hashMap);
-        return $node;
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::data::tree::dom::DomNodeHelper ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
-use org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData ();
-use org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfiguration ();
-use org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationMapping ();
-
-1;
 

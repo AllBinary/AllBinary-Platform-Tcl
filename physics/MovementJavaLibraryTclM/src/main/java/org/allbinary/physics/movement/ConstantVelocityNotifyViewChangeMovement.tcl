@@ -24,9 +24,10 @@ oo::class create ::ConstantVelocityNotifyViewChangeMovement {
 
 oo::define ::ConstantVelocityNotifyViewChangeMovement {
     method initDefaults_ConstantVelocityNotifyViewChangeMovement {} {
-        my jset basicVelocityProperties {}
-        my jset speedBasicDecimal {}
-        my jset axisMathVectorUtil {}
+        my variable basicVelocityProperties speedBasicDecimal axisMathVectorUtil
+        set basicVelocityProperties {}
+        set speedBasicDecimal {}
+        set axisMathVectorUtil {}
     }
     method initFields_ConstantVelocityNotifyViewChangeMovement {} {
         
@@ -56,18 +57,20 @@ oo::define ::ConstantVelocityNotifyViewChangeMovement {
     
 
     method moveOutsideRadius {layer radius angle otherAngle} {
+        my variable axisMathVectorUtil
         set scaleFactorValue [[my jget speedBasicDecimal] getScaledFactorValue]
-        set xVector [jint [jdiv [[my jget axisMathVectorUtil] calculateX $radius $angle] $scaleFactorValue]]
-        set yVector [jint [jdiv [[my jget axisMathVectorUtil] calculateY $radius $angle] $scaleFactorValue]]
-        set zVector [jint [jdiv [[my jget axisMathVectorUtil] calculateZ $radius $otherAngle] $scaleFactorValue]]
+        set xVector [jint [jdiv [$axisMathVectorUtil calculateX $radius $angle] $scaleFactorValue]]
+        set yVector [jint [jdiv [$axisMathVectorUtil calculateY $radius $angle] $scaleFactorValue]]
+        set zVector [jint [jdiv [$axisMathVectorUtil calculateZ $radius $otherAngle] $scaleFactorValue]]
         $layer moveDXYZ $xVector $yVector $zVector
     }
     
 
     method process {layer} {
-        set x [[[my jget basicVelocityProperties] getVelocityXBasicDecimalP] getScaled]
-        set y [[[my jget basicVelocityProperties] getVelocityYBasicDecimalP] getScaled]
-        set z [[[my jget basicVelocityProperties] getVelocityZBasicDecimalP] getScaled]
+        my variable basicVelocityProperties
+        set x [[$basicVelocityProperties getVelocityXBasicDecimalP] getScaled]
+        set y [[$basicVelocityProperties getVelocityYBasicDecimalP] getScaled]
+        set z [[$basicVelocityProperties getVelocityZBasicDecimalP] getScaled]
         $layer moveDXYZ $x $y $z
         if {[expr {[expr {[expr {$x != 0}] || [expr {$y != 0}]}] || [expr {$z != 0}]}]} {
             $layer onViewPositionChangeEvent

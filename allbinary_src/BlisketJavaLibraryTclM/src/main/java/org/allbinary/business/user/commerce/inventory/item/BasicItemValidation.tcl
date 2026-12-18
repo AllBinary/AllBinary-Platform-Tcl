@@ -11,213 +11,216 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.inventory.item
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Validation}
 
-package org::allbinary::business::user::commerce::inventory::item::BasicItemValidation;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::control::validate::Validation';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{MAXWEIGHT} = 14;
-    $self->{MAXPRICE} = 14;
-    $self->{itemInterface} = undef;
+if {[info object isa class ::BasicItemValidation]} {
+    oo::define ::BasicItemValidation superclass ::Validation
+} else {
+oo::class create ::BasicItemValidation {
+    superclass ::Validation
+}
 }
 
+oo::define ::BasicItemValidation {
+    method initDefaults_BasicItemValidation {} {
+        my variable logUtil MAXWEIGHT MAXPRICE itemInterface
+        set logUtil {}
+        set MAXWEIGHT 0
+        set MAXPRICE 0
+        set itemInterface {}
+    }
+    method initFields_BasicItemValidation {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset MAXWEIGHT 14
+        my jset MAXPRICE 14
+        
+        return
+    }
+    
+    constructor {itemInterface} {
+        my initDefaults_BasicItemValidation
+        next
+        my initFields_BasicItemValidation
+        my jset itemInterface $itemInterface
+    }
+    
 
-sub new {
-    my ($class, $itemInterface) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{itemInterface} = $itemInterface;
-    return $self;
-}
-
-
-sub isValid {
-    my ($self) = @_;
+    method isValid {} {
+        my variable itemInterface
         try {
-            if (!defined($self->{itemInterface}->getId()) || $self->{itemInterface}->getId()->length() < 1 || $self->{itemInterface}->getId()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM) {
-                return 0;
+            if {[expr {[expr {[expr {[$itemInterface getId] eq {}}] || [expr {[[$itemInterface getId] length] < 1}]}] || [expr {[[$itemInterface getId] length] > [::AbSqlData::staticGet_MAXNUM]}]}]} {
+                return false
             }
-            my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
-            if (defined($self->{itemInterface}->getId()) && !$stringValidationUtil->isNumber($self->{itemInterface}->getId())) {
-                return 0;
+            set stringValidationUtil [::StringValidationUtil::getInstance]
+            if {[expr {[expr {[$itemInterface getId] ne {}}] && [expr {![$stringValidationUtil isNumber [$itemInterface getId]]}]}]} {
+                return false
             }
-            if (!defined($self->{itemInterface}->getNumber()) || $self->{itemInterface}->getNumber()->length() < 1 || $self->{itemInterface}->getNumber()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM) {
-                return 0;
+            if {[expr {[expr {[expr {[$itemInterface getNumber] eq {}}] || [expr {[[$itemInterface getNumber] length] < 1}]}] || [expr {[[$itemInterface getNumber] length] > [::AbSqlData::staticGet_MAXNUM]}]}]} {
+                return false
             }
-            if (defined($self->{itemInterface}->getNumber()) && !$stringValidationUtil->isNumber($self->{itemInterface}->getNumber())) {
-                return 0;
+            if {[expr {[expr {[$itemInterface getNumber] ne {}}] && [expr {![$stringValidationUtil isNumber [$itemInterface getNumber]]}]}]} {
+                return false
             }
-            if (!defined($self->{itemInterface}->getInBaskets()) || $self->{itemInterface}->getInBaskets()->length() < 1 || $self->{itemInterface}->getInBaskets()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM) {
-                return 0;
+            if {[expr {[expr {[expr {[$itemInterface getInBaskets] eq {}}] || [expr {[[$itemInterface getInBaskets] length] < 1}]}] || [expr {[[$itemInterface getInBaskets] length] > [::AbSqlData::staticGet_MAXNUM]}]}]} {
+                return false
             }
-            if (defined($self->{itemInterface}->getInBaskets()) && !$stringValidationUtil->isNumber($self->{itemInterface}->getInBaskets())) {
-                return 0;
+            if {[expr {[expr {[$itemInterface getInBaskets] ne {}}] && [expr {![$stringValidationUtil isNumber [$itemInterface getInBaskets]]}]}]} {
+                return false
             }
-            if (!defined($self->{itemInterface}->getWeight()) || $self->{itemInterface}->getWeight()->length() < 1 || $self->{itemInterface}->getWeight()->length() > $self->{MAXWEIGHT}) {
-                return 0;
+            if {[expr {[expr {[expr {[$itemInterface getWeight] eq {}}] || [expr {[[$itemInterface getWeight] length] < 1}]}] || [expr {[[$itemInterface getWeight] length] > [my jget MAXWEIGHT]}]}]} {
+                return false
             }
-            if (defined($self->{itemInterface}->getWeight()) && !$stringValidationUtil->isNumber($self->{itemInterface}->getWeight())) {
-                return 0;
+            if {[expr {[expr {[$itemInterface getWeight] ne {}}] && [expr {![$stringValidationUtil isNumber [$itemInterface getWeight]]}]}]} {
+                return false
             }
-            if (!defined($self->{itemInterface}->getEnabled()) || $self->{itemInterface}->getEnabled()->length() < 1 || $self->{itemInterface}->getEnabled()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING) {
-                return 0;
+            if {[expr {[expr {[expr {[$itemInterface getEnabled] eq {}}] || [expr {[[$itemInterface getEnabled] length] < 1}]}] || [expr {[[$itemInterface getEnabled] length] > [::AbSqlData::staticGet_MAXSTRING]}]}]} {
+                return false
             }
-            if (!defined($self->{itemInterface}->getNewOrUsed()) || $self->{itemInterface}->getNewOrUsed()->length() < 1 || $self->{itemInterface}->getNewOrUsed()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING) {
-                return 0;
+            if {[expr {[expr {[expr {[$itemInterface getNewOrUsed] eq {}}] || [expr {[[$itemInterface getNewOrUsed] length] < 1}]}] || [expr {[[$itemInterface getNewOrUsed] length] > [::AbSqlData::staticGet_MAXSTRING]}]}]} {
+                return false
             }
-            if (!defined($self->{itemInterface}->getSummary()) || $self->{itemInterface}->getSummary()->length() < 1 || $self->{itemInterface}->getSummary()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING) {
-                return 0;
+            if {[expr {[expr {[expr {[$itemInterface getSummary] eq {}}] || [expr {[[$itemInterface getSummary] length] < 1}]}] || [expr {[[$itemInterface getSummary] length] > [::AbSqlData::staticGet_MAXSTRING]}]}]} {
+                return false
             }
-            if (!defined($self->{itemInterface}->getDescription()) || $self->{itemInterface}->getDescription()->length() < 1 || $self->{itemInterface}->getDescription()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB) {
-                return 0;
+            if {[expr {[expr {[expr {[$itemInterface getDescription] eq {}}] || [expr {[[$itemInterface getDescription] length] < 1}]}] || [expr {[[$itemInterface getDescription] length] > [::AbSqlData::staticGet_MAXBLOB]}]}]} {
+                return false
             }
-            if (!defined($self->{itemInterface}->getKeywords()) || $self->{itemInterface}->getKeywords()->length() < 1 || $self->{itemInterface}->getKeywords()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING) {
-                return 0;
+            if {[expr {[expr {[expr {[$itemInterface getKeywords] eq {}}] || [expr {[[$itemInterface getKeywords] length] < 1}]}] || [expr {[[$itemInterface getKeywords] length] > [::AbSqlData::staticGet_MAXSTRING]}]}]} {
+                return false
             }
-            if (!defined($self->{itemInterface}->getCategory()) || $self->{itemInterface}->getCategory()->length() < 1 || $self->{itemInterface}->getCategory()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING) {
-                return 0;
+            if {[expr {[expr {[expr {[$itemInterface getCategory] eq {}}] || [expr {[[$itemInterface getCategory] length] < 1}]}] || [expr {[[$itemInterface getCategory] length] > [::AbSqlData::staticGet_MAXSTRING]}]}]} {
+                return false
             }
-            if (!defined($self->{itemInterface}->getType()) || $self->{itemInterface}->getType()->length() < 1 || $self->{itemInterface}->getType()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING) {
-                return 0;
+            if {[expr {[expr {[expr {[$itemInterface getType] eq {}}] || [expr {[[$itemInterface getType] length] < 1}]}] || [expr {[[$itemInterface getType] length] > [::AbSqlData::staticGet_MAXSTRING]}]}]} {
+                return false
             }
-            if (!defined($self->{itemInterface}->getPrice()) || !$self->{itemInterface}->getPrice()->isValid()) {
-                return 0;
+            if {[expr {[expr {[$itemInterface getPrice] eq {}}] || [expr {![[$itemInterface getPrice] isValid]}]}]} {
+                return false
             }
-            if (!defined($self->{itemInterface}->getCustoms()) || $self->{itemInterface}->getCustoms()->length() < 1 || $self->{itemInterface}->getCustoms()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM) {
-                return 0;
+            if {[expr {[expr {[expr {[$itemInterface getCustoms] eq {}}] || [expr {[[$itemInterface getCustoms] length] < 1}]}] || [expr {[[$itemInterface getCustoms] length] > [::AbSqlData::staticGet_MAXNUM]}]}]} {
+                return false
             }
-            if (!defined($self->{itemInterface}->getDownloads()) || $self->{itemInterface}->getDownloads()->length() < 1 || $self->{itemInterface}->getDownloads()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM) {
-                return 0;
+            if {[expr {[expr {[expr {[$itemInterface getDownloads] eq {}}] || [expr {[[$itemInterface getDownloads] length] < 1}]}] || [expr {[[$itemInterface getDownloads] length] > [::AbSqlData::staticGet_MAXNUM]}]}]} {
+                return false
             }
-            if (!defined($self->{itemInterface}->getGroups()) || $self->{itemInterface}->getGroups()->length() < 1 || $self->{itemInterface}->getGroups()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM) {
-                return 0;
+            if {[expr {[expr {[expr {[$itemInterface getGroups] eq {}}] || [expr {[[$itemInterface getGroups] length] < 1}]}] || [expr {[[$itemInterface getGroups] length] > [::AbSqlData::staticGet_MAXNUM]}]}]} {
+                return false
             }
-            if (!defined($self->{itemInterface}->getOptions()) || $self->{itemInterface}->getOptions()->length() < 1 || $self->{itemInterface}->getOptions()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM) {
-                return 0;
+            if {[expr {[expr {[expr {[$itemInterface getOptions] eq {}}] || [expr {[[$itemInterface getOptions] length] < 1}]}] || [expr {[[$itemInterface getOptions] length] > [::AbSqlData::staticGet_MAXNUM]}]}]} {
+                return false
             }
-            if (!defined($self->{itemInterface}->getPermissions()) || $self->{itemInterface}->getPermissions()->length() < 1 || $self->{itemInterface}->getPermissions()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM) {
-                return 0;
+            if {[expr {[expr {[expr {[$itemInterface getPermissions] eq {}}] || [expr {[[$itemInterface getPermissions] length] < 1}]}] || [expr {[[$itemInterface getPermissions] length] > [::AbSqlData::staticGet_MAXNUM]}]}]} {
+                return false
             }
-            if (!defined($self->{itemInterface}->getSpecials()) || $self->{itemInterface}->getSpecials()->length() < 1 || $self->{itemInterface}->getSpecials()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM) {
-                return 0;
+            if {[expr {[expr {[expr {[$itemInterface getSpecials] eq {}}] || [expr {[[$itemInterface getSpecials] length] < 1}]}] || [expr {[[$itemInterface getSpecials] length] > [::AbSqlData::staticGet_MAXNUM]}]}]} {
+                return false
             }
-            return 1;
-        } catch ($e) {
-            if ($org::allbinary::business::user::commerce::inventory::item::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::user::commerce::inventory::item::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put("Failed to validate form", $self, $self->{commonStrings}->{IS_VALID}, $e);
+            return true
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                [my jget logUtil] put "Failed to validate form" [self] [[my jget commonStrings] jget IS_VALID] $e
             }
-            return 0;
+            return false
         }
-}
+    }
+    
 
-
-sub validationInfo {
-    my ($self) = @_;
+    method validationInfo {} {
+        my variable MAXWEIGHT itemInterface
         try {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            if (!defined($self->{itemInterface}->getId()) || $self->{itemInterface}->getId()->length() < 1 || $self->{itemInterface}->getId()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM) {
-                $stringBuffer->append("Id is invalid. Must be number < " . $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM . " and > 0 digits.<br />");
+            set stringBuffer [::StringMaker new]
+            if {[expr {[expr {[expr {[$itemInterface getId] eq {}}] || [expr {[[$itemInterface getId] length] < 1}]}] || [expr {[[$itemInterface getId] length] > [::AbSqlData::staticGet_MAXNUM]}]}]} {
+                $stringBuffer append [string cat [string cat "Id is invalid. Must be number < " [jstr [::AbSqlData::staticGet_MAXNUM]]] " and > 0 digits.<br />"]
             }
-            my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
-            if (defined($self->{itemInterface}->getId()) && !$stringValidationUtil->isNumber($self->{itemInterface}->getId())) {
-                $stringBuffer->append("Id is invalid. Must be > 0.<br />");
+            set stringValidationUtil [::StringValidationUtil::getInstance]
+            if {[expr {[expr {[$itemInterface getId] ne {}}] && [expr {![$stringValidationUtil isNumber [$itemInterface getId]]}]}]} {
+                $stringBuffer append "Id is invalid. Must be > 0.<br />"
             }
-            if (!defined($self->{itemInterface}->getNumber()) || $self->{itemInterface}->getNumber()->length() < 1 || $self->{itemInterface}->getNumber()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM) {
-                $stringBuffer->append("Number of items is invalid. Must be number < " . $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM . " and > 0 digits.<br />");
+            if {[expr {[expr {[expr {[$itemInterface getNumber] eq {}}] || [expr {[[$itemInterface getNumber] length] < 1}]}] || [expr {[[$itemInterface getNumber] length] > [::AbSqlData::staticGet_MAXNUM]}]}]} {
+                $stringBuffer append [string cat [string cat "Number of items is invalid. Must be number < " [jstr [::AbSqlData::staticGet_MAXNUM]]] " and > 0 digits.<br />"]
             }
-            if (defined($self->{itemInterface}->getNumber()) && !$stringValidationUtil->isNumber($self->{itemInterface}->getNumber())) {
-                $stringBuffer->append("Number of items value is not a valid number.<br />");
+            if {[expr {[expr {[$itemInterface getNumber] ne {}}] && [expr {![$stringValidationUtil isNumber [$itemInterface getNumber]]}]}]} {
+                $stringBuffer append "Number of items value is not a valid number.<br />"
             }
-            if (!defined($self->{itemInterface}->getInBaskets()) || $self->{itemInterface}->getInBaskets()->length() < 1 || $self->{itemInterface}->getInBaskets()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM) {
-                $stringBuffer->append("Number in baskets is invalid. Must be < " . $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM . " and > 0 digits.<br />");
+            if {[expr {[expr {[expr {[$itemInterface getInBaskets] eq {}}] || [expr {[[$itemInterface getInBaskets] length] < 1}]}] || [expr {[[$itemInterface getInBaskets] length] > [::AbSqlData::staticGet_MAXNUM]}]}]} {
+                $stringBuffer append [string cat [string cat "Number in baskets is invalid. Must be < " [jstr [::AbSqlData::staticGet_MAXNUM]]] " and > 0 digits.<br />"]
             }
-            if (defined($self->{itemInterface}->getInBaskets()) && !$stringValidationUtil->isNumber($self->{itemInterface}->getInBaskets())) {
-                $stringBuffer->append("In Baskets value is not a valid number.<br />");
+            if {[expr {[expr {[$itemInterface getInBaskets] ne {}}] && [expr {![$stringValidationUtil isNumber [$itemInterface getInBaskets]]}]}]} {
+                $stringBuffer append "In Baskets value is not a valid number.<br />"
             }
-            if (!defined($self->{itemInterface}->getWeight()) || $self->{itemInterface}->getWeight()->length() < 1 || $self->{itemInterface}->getWeight()->length() > $self->{MAXWEIGHT}) {
-                $stringBuffer->append("Weight value is invalid. Must be < " . $self->{MAXWEIGHT} . " and > 0 digits.<br />");
+            if {[expr {[expr {[expr {[$itemInterface getWeight] eq {}}] || [expr {[[$itemInterface getWeight] length] < 1}]}] || [expr {[[$itemInterface getWeight] length] > $MAXWEIGHT}]}]} {
+                $stringBuffer append [string cat [string cat "Weight value is invalid. Must be < " [jstr $MAXWEIGHT]] " and > 0 digits.<br />"]
             }
-            if (defined($self->{itemInterface}->getWeight()) && !$stringValidationUtil->isNumber($self->{itemInterface}->getWeight())) {
-                $stringBuffer->append("Weight value is not a valid number.<br />");
+            if {[expr {[expr {[$itemInterface getWeight] ne {}}] && [expr {![$stringValidationUtil isNumber [$itemInterface getWeight]]}]}]} {
+                $stringBuffer append "Weight value is not a valid number.<br />"
             }
-            if (!defined($self->{itemInterface}->getEnabled()) || $self->{itemInterface}->getEnabled()->length() < 1 || $self->{itemInterface}->getEnabled()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING) {
-                $stringBuffer->append("For Sale value is invalid. Must be < " . $org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING . " and > 0 characters long.<br />");
+            if {[expr {[expr {[expr {[$itemInterface getEnabled] eq {}}] || [expr {[[$itemInterface getEnabled] length] < 1}]}] || [expr {[[$itemInterface getEnabled] length] > [::AbSqlData::staticGet_MAXSTRING]}]}]} {
+                $stringBuffer append [string cat [string cat "For Sale value is invalid. Must be < " [jstr [::AbSqlData::staticGet_MAXSTRING]]] " and > 0 characters long.<br />"]
             }
-            if (!defined($self->{itemInterface}->getNewOrUsed()) || $self->{itemInterface}->getNewOrUsed()->length() < 1 || $self->{itemInterface}->getNewOrUsed()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING) {
-                $stringBuffer->append("New Or Used value is invalid. Must be < " . $org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING . " and > 0 characters long.<br />");
+            if {[expr {[expr {[expr {[$itemInterface getNewOrUsed] eq {}}] || [expr {[[$itemInterface getNewOrUsed] length] < 1}]}] || [expr {[[$itemInterface getNewOrUsed] length] > [::AbSqlData::staticGet_MAXSTRING]}]}]} {
+                $stringBuffer append [string cat [string cat "New Or Used value is invalid. Must be < " [jstr [::AbSqlData::staticGet_MAXSTRING]]] " and > 0 characters long.<br />"]
             }
-            if (!defined($self->{itemInterface}->getSummary()) || $self->{itemInterface}->getSummary()->length() < 1 || $self->{itemInterface}->getSummary()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING) {
-                $stringBuffer->append("Summary value is invalid. Must be < " . $org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING . " and > 0 characters long.<br />");
+            if {[expr {[expr {[expr {[$itemInterface getSummary] eq {}}] || [expr {[[$itemInterface getSummary] length] < 1}]}] || [expr {[[$itemInterface getSummary] length] > [::AbSqlData::staticGet_MAXSTRING]}]}]} {
+                $stringBuffer append [string cat [string cat "Summary value is invalid. Must be < " [jstr [::AbSqlData::staticGet_MAXSTRING]]] " and > 0 characters long.<br />"]
             }
-            if (!defined($self->{itemInterface}->getDescription()) || $self->{itemInterface}->getDescription()->length() < 1 || $self->{itemInterface}->getDescription()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB) {
-                $stringBuffer->append("Description value is invalid. Must be < " . $org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB . " and > 0 characters long.<br />");
+            if {[expr {[expr {[expr {[$itemInterface getDescription] eq {}}] || [expr {[[$itemInterface getDescription] length] < 1}]}] || [expr {[[$itemInterface getDescription] length] > [::AbSqlData::staticGet_MAXBLOB]}]}]} {
+                $stringBuffer append [string cat [string cat "Description value is invalid. Must be < " [jstr [::AbSqlData::staticGet_MAXBLOB]]] " and > 0 characters long.<br />"]
             }
-            if (!defined($self->{itemInterface}->getKeywords()) || $self->{itemInterface}->getKeywords()->length() < 1 || $self->{itemInterface}->getKeywords()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING) {
-                $stringBuffer->append("Keywords value is invalid. Must be < " . $org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING . " and > 0 characters long.<br />");
+            if {[expr {[expr {[expr {[$itemInterface getKeywords] eq {}}] || [expr {[[$itemInterface getKeywords] length] < 1}]}] || [expr {[[$itemInterface getKeywords] length] > [::AbSqlData::staticGet_MAXSTRING]}]}]} {
+                $stringBuffer append [string cat [string cat "Keywords value is invalid. Must be < " [jstr [::AbSqlData::staticGet_MAXSTRING]]] " and > 0 characters long.<br />"]
             }
-            if (!defined($self->{itemInterface}->getCategory()) || $self->{itemInterface}->getCategory()->length() < 1 || $self->{itemInterface}->getCategory()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING) {
-                $stringBuffer->append("Category value is invalid. Must be < " . $org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING . " and > 0 characters long.<br />");
+            if {[expr {[expr {[expr {[$itemInterface getCategory] eq {}}] || [expr {[[$itemInterface getCategory] length] < 1}]}] || [expr {[[$itemInterface getCategory] length] > [::AbSqlData::staticGet_MAXSTRING]}]}]} {
+                $stringBuffer append [string cat [string cat "Category value is invalid. Must be < " [jstr [::AbSqlData::staticGet_MAXSTRING]]] " and > 0 characters long.<br />"]
             }
-            if (!defined($self->{itemInterface}->getType()) || $self->{itemInterface}->getType()->length() < 1 || $self->{itemInterface}->getType()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING) {
-                $stringBuffer->append("Type value is invalid. Must be < " . $org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING . " and > 0 characters long.<br />");
+            if {[expr {[expr {[expr {[$itemInterface getType] eq {}}] || [expr {[[$itemInterface getType] length] < 1}]}] || [expr {[[$itemInterface getType] length] > [::AbSqlData::staticGet_MAXSTRING]}]}]} {
+                $stringBuffer append [string cat [string cat "Type value is invalid. Must be < " [jstr [::AbSqlData::staticGet_MAXSTRING]]] " and > 0 characters long.<br />"]
             }
-            if (!defined($self->{itemInterface}->getPrice()) || !$self->{itemInterface}->getPrice()->isValid()) {
-                $stringBuffer->append("Price value is invalid. Must be < " . $self->{MAXPRICE} . " and > 0 in length.<br />");
+            if {[expr {[expr {[$itemInterface getPrice] eq {}}] || [expr {![[$itemInterface getPrice] isValid]}]}]} {
+                $stringBuffer append [string cat [string cat "Price value is invalid. Must be < " [jstr [my jget MAXPRICE]]] " and > 0 in length.<br />"]
             }
-            if (!defined($self->{itemInterface}->getCustoms()) || $self->{itemInterface}->getCustoms()->length() < 1 || $self->{itemInterface}->getCustoms()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM) {
-                $stringBuffer->append("Custom items value is invalid. Must be number < " . $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM . " and > 0 digits.<br />");
+            if {[expr {[expr {[expr {[$itemInterface getCustoms] eq {}}] || [expr {[[$itemInterface getCustoms] length] < 1}]}] || [expr {[[$itemInterface getCustoms] length] > [::AbSqlData::staticGet_MAXNUM]}]}]} {
+                $stringBuffer append [string cat [string cat "Custom items value is invalid. Must be number < " [jstr [::AbSqlData::staticGet_MAXNUM]]] " and > 0 digits.<br />"]
             }
-            if (!defined($self->{itemInterface}->getDownloads()) || $self->{itemInterface}->getDownloads()->length() < 1 || $self->{itemInterface}->getDownloads()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM) {
-                $stringBuffer->append("Downloadable item value is invalid. Must be number < " . $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM . " and > 0 digits.<br />");
+            if {[expr {[expr {[expr {[$itemInterface getDownloads] eq {}}] || [expr {[[$itemInterface getDownloads] length] < 1}]}] || [expr {[[$itemInterface getDownloads] length] > [::AbSqlData::staticGet_MAXNUM]}]}]} {
+                $stringBuffer append [string cat [string cat "Downloadable item value is invalid. Must be number < " [jstr [::AbSqlData::staticGet_MAXNUM]]] " and > 0 digits.<br />"]
             }
-            if (!defined($self->{itemInterface}->getGroups()) || $self->{itemInterface}->getGroups()->length() < 1 || $self->{itemInterface}->getGroups()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM) {
-                $stringBuffer->append("Group item value is invalid. Must be number < " . $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM . " and > 0 digits.<br />");
+            if {[expr {[expr {[expr {[$itemInterface getGroups] eq {}}] || [expr {[[$itemInterface getGroups] length] < 1}]}] || [expr {[[$itemInterface getGroups] length] > [::AbSqlData::staticGet_MAXNUM]}]}]} {
+                $stringBuffer append [string cat [string cat "Group item value is invalid. Must be number < " [jstr [::AbSqlData::staticGet_MAXNUM]]] " and > 0 digits.<br />"]
             }
-            if (!defined($self->{itemInterface}->getOptions()) || $self->{itemInterface}->getOptions()->length() < 1 || $self->{itemInterface}->getOptions()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM) {
-                $stringBuffer->append("Option item value is invalid. Must be number < " . $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM . " and > 0 digits.<br />");
+            if {[expr {[expr {[expr {[$itemInterface getOptions] eq {}}] || [expr {[[$itemInterface getOptions] length] < 1}]}] || [expr {[[$itemInterface getOptions] length] > [::AbSqlData::staticGet_MAXNUM]}]}]} {
+                $stringBuffer append [string cat [string cat "Option item value is invalid. Must be number < " [jstr [::AbSqlData::staticGet_MAXNUM]]] " and > 0 digits.<br />"]
             }
-            if (!defined($self->{itemInterface}->getPermissions()) || $self->{itemInterface}->getPermissions()->length() < 1 || $self->{itemInterface}->getPermissions()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM) {
-                $stringBuffer->append("Permission item value is invalid. Must be number < " . $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM . " and > 0 digits.<br />");
+            if {[expr {[expr {[expr {[$itemInterface getPermissions] eq {}}] || [expr {[[$itemInterface getPermissions] length] < 1}]}] || [expr {[[$itemInterface getPermissions] length] > [::AbSqlData::staticGet_MAXNUM]}]}]} {
+                $stringBuffer append [string cat [string cat "Permission item value is invalid. Must be number < " [jstr [::AbSqlData::staticGet_MAXNUM]]] " and > 0 digits.<br />"]
             }
-            if (!defined($self->{itemInterface}->getSpecials()) || $self->{itemInterface}->getSpecials()->length() < 1 || $self->{itemInterface}->getSpecials()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM) {
-                $stringBuffer->append("Special item value is invalid. Must be number < " . $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM . " and > 0 digits.<br />");
+            if {[expr {[expr {[expr {[$itemInterface getSpecials] eq {}}] || [expr {[[$itemInterface getSpecials] length] < 1}]}] || [expr {[[$itemInterface getSpecials] length] > [::AbSqlData::staticGet_MAXNUM]}]}]} {
+                $stringBuffer append [string cat [string cat "Special item value is invalid. Must be number < " [jstr [::AbSqlData::staticGet_MAXNUM]]] " and > 0 digits.<br />"]
             }
-            return $stringBuffer->toString();
-        } catch ($e) {
-            if ($org::allbinary::business::user::commerce::inventory::item::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::user::commerce::inventory::item::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put("Failed to generate validation error info", $self, "validationInfo()", $e);
+            return [jstr $stringBuffer]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                [my jget logUtil] put "Failed to generate validation error info" [self] "validationInfo()" $e
             }
-            return "Error Validating Form";
+            return "Error Validating Form"
         }
+    }
+    
+
+    method toValidationInfoDoc {} {
+        return {}
+    }
+    
+
+    method toValidationInfoNode {document} {
+        return {}
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.inventory.item.BasicItemValidation} ::BasicItemValidation
+
+namespace eval ::BasicItemValidation {
 }
 
-
-sub toValidationInfoDoc {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub toValidationInfoNode {
-    my ($self, $document) = @_;
-        return undef;
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::sql::AbSqlData ();
-use org::allbinary::logic::control::validate::Validation ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-
-1;
 

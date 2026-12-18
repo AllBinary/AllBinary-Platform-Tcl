@@ -23,8 +23,9 @@ oo::class create ::PathFindingNode {
 
 oo::define ::PathFindingNode {
     method initDefaults_PathFindingNode {} {
-        my jset parent {}
-        my jset geographicMapCellPosition {}
+        my variable parent geographicMapCellPosition
+        set parent {}
+        set geographicMapCellPosition {}
     }
     method initFields_PathFindingNode {} {
         my jset parent [[::NullUtil::getInstance] jget NULL_OBJECT]

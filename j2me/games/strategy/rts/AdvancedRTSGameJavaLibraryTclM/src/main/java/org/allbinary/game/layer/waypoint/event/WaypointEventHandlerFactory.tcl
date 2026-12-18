@@ -29,9 +29,7 @@ oo::define ::WaypointEventHandlerFactory {
     }
 
     constructor {} {
-        my initDefaults_WaypointEventHandlerFactory
         next
-        my initFields_WaypointEventHandlerFactory
     }
     
     

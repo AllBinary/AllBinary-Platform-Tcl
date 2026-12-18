@@ -29,9 +29,7 @@ oo::define ::GameEventHandlerUtil {
     }
 
     constructor {} {
-        my initDefaults_GameEventHandlerUtil
         next
-        my initFields_GameEventHandlerUtil
     }
     
 }

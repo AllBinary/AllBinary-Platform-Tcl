@@ -29,9 +29,7 @@ oo::define ::NullRTSFormInputFactory {
     }
 
     constructor {} {
-        my initDefaults_NullRTSFormInputFactory
         next
-        my initFields_NullRTSFormInputFactory
     }
     
 }

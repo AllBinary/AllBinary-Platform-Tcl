@@ -11,7 +11,8 @@ oo::class create ::PoolTypeFactory {
 
 oo::define ::PoolTypeFactory {
     method initDefaults_PoolTypeFactory {} {
-        my jset VECTOR_POOL {}
+        my variable VECTOR_POOL
+        set VECTOR_POOL {}
     }
     method initFields_PoolTypeFactory {} {
         my jset VECTOR_POOL [::PoolType new [[::CacheTypeFactory::getInstance] jget NO_CACHE]]

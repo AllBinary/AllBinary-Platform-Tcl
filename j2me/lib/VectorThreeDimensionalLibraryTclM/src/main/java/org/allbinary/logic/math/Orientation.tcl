@@ -23,9 +23,10 @@ oo::class create ::Orientation {
 
 oo::define ::Orientation {
     method initDefaults_Orientation {} {
-        my jset yaw {}
-        my jset pitch {}
-        my jset roll {}
+        my variable yaw pitch roll
+        set yaw {}
+        set pitch {}
+        set roll {}
     }
     method initFields_Orientation {} {
         my jset yaw [::BasicDecimal new 0]

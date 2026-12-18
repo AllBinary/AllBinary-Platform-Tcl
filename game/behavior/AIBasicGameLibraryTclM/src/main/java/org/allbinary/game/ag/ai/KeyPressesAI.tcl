@@ -24,8 +24,9 @@ oo::class create ::KeyPressesAI {
 
 oo::define ::KeyPressesAI {
     method initDefaults_KeyPressesAI {} {
-        my jset on false
-        my jset keys {}
+        my variable on keys
+        set on false
+        set keys {}
     }
     method initFields_KeyPressesAI {} {
         my jset on true
@@ -47,9 +48,10 @@ oo::define ::KeyPressesAI {
     
 
     method processAI {allBinaryLayerManager} {
+        my variable keys
         if {[my jget on]} {
-            for {set index 0} {[expr {$index < [[my jget keys] length]}]} {jpostincr index 1} {
-                my [jsupermethod [self class] processKeyAI] [junbox [[my jget keys] get $index] intValue]
+            for {set index 0} {[expr {$index < [$keys length]}]} {jpostincr index 1} {
+                my [jsupermethod [self class] processKeyAI] [junbox [$keys get $index] intValue]
             }
         }
     }

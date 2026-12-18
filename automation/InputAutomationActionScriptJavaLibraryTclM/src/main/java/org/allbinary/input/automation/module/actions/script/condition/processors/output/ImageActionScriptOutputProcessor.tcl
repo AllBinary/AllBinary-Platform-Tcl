@@ -11,53 +11,49 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.actions.script.condition.processors.output
 
-package org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputProcessor;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::ImageActionScriptOutputProcessor]} {
+    oo::define ::ImageActionScriptOutputProcessor superclass ::JObject
+} else {
+oo::class create ::ImageActionScriptOutputProcessor {
+    superclass ::JObject
+}
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+oo::define ::ImageActionScriptOutputProcessor {
+    method initDefaults_ImageActionScriptOutputProcessor {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_ImageActionScriptOutputProcessor {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_ImageActionScriptOutputProcessor
+        next
+        my initFields_ImageActionScriptOutputProcessor
+    }
+    
 }
+jregisterclass {org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageActionScriptOutputProcessor} ::ImageActionScriptOutputProcessor
 
-
-# throws Exception
-sub process {
-    my ($class, $imageActionScriptOutputInterface, $frame) = @_;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        $logUtil->putF("Start - Processing at: " . $imageActionScriptOutputInterface->toString(), "ImageActionScriptOutputProcessor", $commonStrings->{PROCESS});
-        my $imageTypes = $imageActionScriptOutputInterface->getImageTypes();
-        my $vector = $imageTypes->getVector();
-        my $size = $vector->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $imageType = $vector->get($index);
-            my $imageIOInterface = 'org::allbinary::input::media::image::InputImageIOInterfaceFactory'->getInstance($imageType);
-            $imageIOInterface->save($frame);
+namespace eval ::ImageActionScriptOutputProcessor {
+    proc process {imageActionScriptOutputInterface frame} {
+        set logUtil [::LogUtil::getInstance]
+        set commonStrings [::CommonStrings::getInstance]
+        $logUtil putF [string cat "Start - Processing at: " [jstr $imageActionScriptOutputInterface]] "ImageActionScriptOutputProcessor" [$commonStrings jget PROCESS]
+        set imageTypes [$imageActionScriptOutputInterface getImageTypes]
+        set vector [$imageTypes getVector]
+        set size [$vector size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set imageType [$vector get $index]
+            set imageIOInterface [::InputImageIOInterfaceFactory::getInstance $imageType]
+            $imageIOInterface save $frame
         }
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::input::media::image::InputImageIOInterfaceFactory ();
-use org::allbinary::input::media::image::InputImageType ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::media::image::io::ImageIOInterface ();
-use org::allbinary::string::CommonStrings ();
-
-1;
 

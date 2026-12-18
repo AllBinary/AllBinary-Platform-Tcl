@@ -11,118 +11,117 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.dhtml.style.color
 
-package org::allbinary::logic::visual::dhtml::style::color::ColorsView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::data::tree::dom::DomNodeInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{commonPhoneStrings} = 'org::allbinary::string::CommonPhoneStrings'->getInstance();
-    $self->{HEXRADIX} = 16;
-    $self->{MAX} = 255;
-    $self->{delta} = 20;
+if {[info object isa class ::ColorsView]} {
+    oo::define ::ColorsView superclass ::JObject
+} else {
+oo::class create ::ColorsView {
+    superclass ::JObject
+}
 }
 
+oo::define ::ColorsView {
+    method initDefaults_ColorsView {} {
+        my variable commonPhoneStrings HEXRADIX MAX delta
+        set commonPhoneStrings {}
+        set HEXRADIX 0
+        set MAX 0
+        set delta 0
+    }
+    method initFields_ColorsView {} {
+        my jset commonPhoneStrings [::CommonPhoneStrings::getInstance]
+        my jset HEXRADIX 16
+        my jset MAX 255
+        my jset delta 20
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_ColorsView
+        next
+        my initFields_ColorsView
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-# throws Exception
-sub getColorNode {
-    my ($self, $document, $redIndex, $greenIndex, $blueIndex) = @_;
-        my $hexColorStringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        if ($redIndex < $self->{HEXRADIX}) {
-            $hexColorStringBuffer->append($self->{commonPhoneStrings}->{ZERO});
+    method getColorNode {document redIndex greenIndex blueIndex} {
+        my variable commonPhoneStrings HEXRADIX
+        set hexColorStringBuffer [::StringMaker new]
+        if {[expr {$redIndex < $HEXRADIX}]} {
+            $hexColorStringBuffer append [$commonPhoneStrings jget ZERO]
         }
-        $hexColorStringBuffer->append('Integer'->toString($redIndex, $self->{HEXRADIX}));
-        if ($greenIndex < $self->{HEXRADIX}) {
-            $hexColorStringBuffer->append($self->{commonPhoneStrings}->{ZERO});
+        $hexColorStringBuffer append [::Integer::toString2 $redIndex $HEXRADIX]
+        if {[expr {$greenIndex < $HEXRADIX}]} {
+            $hexColorStringBuffer append [$commonPhoneStrings jget ZERO]
         }
-        $hexColorStringBuffer->append('Integer'->toString($greenIndex, $self->{HEXRADIX}));
-        if ($blueIndex < $self->{HEXRADIX}) {
-            $hexColorStringBuffer->append($self->{commonPhoneStrings}->{ZERO});
+        $hexColorStringBuffer append [::Integer::toString2 $greenIndex $HEXRADIX]
+        if {[expr {$blueIndex < $HEXRADIX}]} {
+            $hexColorStringBuffer append [$commonPhoneStrings jget ZERO]
         }
-        $hexColorStringBuffer->append('Integer'->toString($blueIndex, $self->{HEXRADIX}));
-        my $colorNode = 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, 'org::allbinary::logic::visual::dhtml::style::color::ColorData'->getInstance()->{NAME}, $hexColorStringBuffer->toString());
-        return $colorNode;
-}
+        $hexColorStringBuffer append [::Integer::toString2 $blueIndex $HEXRADIX]
+        set colorNode [::ModDomHelper::createNameValueNodes $document [[::ColorData::getInstance] jget NAME] [jstr $hexColorStringBuffer]]
+        return $colorNode
+    }
+    
 
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-        my $node = 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, 'org::allbinary::logic::visual::dhtml::style::color::ColorsData'->getInstance()->{NAME}, "RGB Colors In Hex");
-        my $blackNode = 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, 'org::allbinary::logic::visual::dhtml::style::color::ColorData'->getInstance()->{NAME}, "000000");
-        $node->appendChild($blackNode);
-        for (my $index = 0; $index < $self->{MAX}; $index += $self->{delta}) {
-            my $hexColorStringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            if ($index < $self->{HEXRADIX}) {
-                $hexColorStringBuffer->append($self->{commonPhoneStrings}->{ZERO});
+    method toXmlNode {document} {
+        my variable commonPhoneStrings HEXRADIX MAX delta
+        set node [::ModDomHelper::createNameValueNodes $document [[::ColorsData::getInstance] jget NAME] "RGB Colors In Hex"]
+        set blackNode [::ModDomHelper::createNameValueNodes $document [[::ColorData::getInstance] jget NAME] "000000"]
+        $node appendChild $blackNode
+        for {set index 0} {[expr {$index < $MAX}]} {set index [jint [expr {$index + $delta}]]} {
+            set hexColorStringBuffer [::StringMaker new]
+            if {[expr {$index < $HEXRADIX}]} {
+                $hexColorStringBuffer append [$commonPhoneStrings jget ZERO]
             }
-            $hexColorStringBuffer->append('Integer'->toString($index, $self->{HEXRADIX}));
-            if ($index < $self->{HEXRADIX}) {
-                $hexColorStringBuffer->append($self->{commonPhoneStrings}->{ZERO});
+            $hexColorStringBuffer append [::Integer::toString2 $index $HEXRADIX]
+            if {[expr {$index < $HEXRADIX}]} {
+                $hexColorStringBuffer append [$commonPhoneStrings jget ZERO]
             }
-            $hexColorStringBuffer->append('Integer'->toString($index, $self->{HEXRADIX}));
-            if ($index < $self->{HEXRADIX}) {
-                $hexColorStringBuffer->append($self->{commonPhoneStrings}->{ZERO});
+            $hexColorStringBuffer append [::Integer::toString2 $index $HEXRADIX]
+            if {[expr {$index < $HEXRADIX}]} {
+                $hexColorStringBuffer append [$commonPhoneStrings jget ZERO]
             }
-            $hexColorStringBuffer->append('Integer'->toString($index, $self->{HEXRADIX}));
-            my $colorNode = 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, 'org::allbinary::logic::visual::dhtml::style::color::ColorData'->getInstance()->{NAME}, $hexColorStringBuffer->toString());
-            $node->appendChild($colorNode);
+            $hexColorStringBuffer append [::Integer::toString2 $index $HEXRADIX]
+            set colorNode [::ModDomHelper::createNameValueNodes $document [[::ColorData::getInstance] jget NAME] [jstr $hexColorStringBuffer]]
+            $node appendChild $colorNode
         }
-        my $whiteNode = 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, 'org::allbinary::logic::visual::dhtml::style::color::ColorData'->getInstance()->{NAME}, "FFFFFF");
-        $node->appendChild($whiteNode);
-        for (my $blueIndex = int($self->{MAX} / 2); $blueIndex < $self->{MAX}; $blueIndex += $self->{delta}) {
-            for (my $greenIndex = 0; $greenIndex < int($self->{MAX} / 2); $greenIndex += $self->{delta}) {
-                for (my $redIndex = 0; $redIndex < int($self->{MAX} / 2); $redIndex += $self->{delta}) {
-                    $node->appendChild($self->getColorNode($document, $redIndex, $greenIndex, $blueIndex));
+        set whiteNode [::ModDomHelper::createNameValueNodes $document [[::ColorData::getInstance] jget NAME] "FFFFFF"]
+        $node appendChild $whiteNode
+        for {set blueIndex [jdiv $MAX 2]} {[expr {$blueIndex < $MAX}]} {set blueIndex [jint [expr {$blueIndex + $delta}]]} {
+            for {set greenIndex 0} {[expr {$greenIndex < [jdiv $MAX 2]}]} {set greenIndex [jint [expr {$greenIndex + $delta}]]} {
+                for {set redIndex 0} {[expr {$redIndex < [jdiv $MAX 2]}]} {set redIndex [jint [expr {$redIndex + $delta}]]} {
+                    $node appendChild [my getColorNode $document $redIndex $greenIndex $blueIndex]
                 }
             }
         }
-        for (my $redIndex = int($self->{MAX} / 2); $redIndex < $self->{MAX}; $redIndex += $self->{delta}) {
-            for (my $greenIndex = 0; $greenIndex < int($self->{MAX} / 2); $greenIndex += $self->{delta}) {
-                for (my $blueIndex = 0; $blueIndex < int($self->{MAX} / 2); $blueIndex += $self->{delta}) {
-                    $node->appendChild($self->getColorNode($document, $redIndex, $greenIndex, $blueIndex));
+        for {set redIndex [jdiv $MAX 2]} {[expr {$redIndex < $MAX}]} {set redIndex [jint [expr {$redIndex + $delta}]]} {
+            for {set greenIndex 0} {[expr {$greenIndex < [jdiv $MAX 2]}]} {set greenIndex [jint [expr {$greenIndex + $delta}]]} {
+                for {set blueIndex 0} {[expr {$blueIndex < [jdiv $MAX 2]}]} {set blueIndex [jint [expr {$blueIndex + $delta}]]} {
+                    $node appendChild [my getColorNode $document $redIndex $greenIndex $blueIndex]
                 }
             }
         }
-        for (my $greenIndex = int($self->{MAX} / 2); $greenIndex < $self->{MAX}; $greenIndex += $self->{delta}) {
-            for (my $redIndex = 0; $redIndex < int($self->{MAX} / 2); $redIndex += $self->{delta}) {
-                for (my $blueIndex = 0; $blueIndex < int($self->{MAX} / 2); $blueIndex += $self->{delta}) {
-                    $node->appendChild($self->getColorNode($document, $redIndex, $greenIndex, $blueIndex));
+        for {set greenIndex [jdiv $MAX 2]} {[expr {$greenIndex < $MAX}]} {set greenIndex [jint [expr {$greenIndex + $delta}]]} {
+            for {set redIndex 0} {[expr {$redIndex < [jdiv $MAX 2]}]} {set redIndex [jint [expr {$redIndex + $delta}]]} {
+                for {set blueIndex 0} {[expr {$blueIndex < [jdiv $MAX 2]}]} {set blueIndex [jint [expr {$blueIndex + $delta}]]} {
+                    $node appendChild [my getColorNode $document $redIndex $greenIndex $blueIndex]
                 }
             }
         }
-        for (my $greenIndex = 0; $greenIndex < $self->{MAX}; $greenIndex += 2 * $self->{delta}) {
-            for (my $redIndex = 0; $redIndex < $self->{MAX}; $redIndex += 2 * $self->{delta}) {
-                for (my $blueIndex = 0; $blueIndex < $self->{MAX}; $blueIndex += 2 * $self->{delta}) {
-                    $node->appendChild($self->getColorNode($document, $redIndex, $greenIndex, $blueIndex));
+        for {set greenIndex 0} {[expr {$greenIndex < $MAX}]} {set greenIndex [jint [expr {$greenIndex + [jint [expr {2 * $delta}]]}]]} {
+            for {set redIndex 0} {[expr {$redIndex < $MAX}]} {set redIndex [jint [expr {$redIndex + [jint [expr {2 * $delta}]]}]]} {
+                for {set blueIndex 0} {[expr {$blueIndex < $MAX}]} {set blueIndex [jint [expr {$blueIndex + [jint [expr {2 * $delta}]]}]]} {
+                    $node appendChild [my getColorNode $document $redIndex $greenIndex $blueIndex]
                 }
             }
         }
-        return $node;
+        return $node
+    }
+}
+jregisterclass {org.allbinary.logic.visual.dhtml.style.color.ColorsView} ::ColorsView {::DomNodeInterface}
+
+namespace eval ::ColorsView {
 }
 
-use java::lang::Object ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonPhoneStrings ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::logic::visual::dhtml::style::color::ColorData ();
-use org::allbinary::logic::visual::dhtml::style::color::ColorsData ();
-
-1;
 

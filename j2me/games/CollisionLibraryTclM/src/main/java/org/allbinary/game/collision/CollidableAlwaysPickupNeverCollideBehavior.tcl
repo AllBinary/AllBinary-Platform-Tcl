@@ -30,9 +30,7 @@ oo::define ::CollidableAlwaysPickupNeverCollideBehavior {
     }
     
     constructor {} {
-        my initDefaults_CollidableAlwaysPickupNeverCollideBehavior
         next true
-        my initFields_CollidableAlwaysPickupNeverCollideBehavior
     }
     
 

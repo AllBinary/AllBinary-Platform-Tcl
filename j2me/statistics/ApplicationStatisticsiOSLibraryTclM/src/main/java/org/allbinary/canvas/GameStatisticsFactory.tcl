@@ -11,55 +11,73 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.canvas
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BaseGameStatistics}
 
 #ActualPlatform
-package org::allbinary::canvas::GameStatisticsFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::canvas::BaseGameStatistics';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::canvas::GameStatisticsFactory'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{stringBuffer} = 'org::allbinary::logic::string::StringMaker'->new();
+if {[info object isa class ::GameStatisticsFactory]} {
+    oo::define ::GameStatisticsFactory superclass ::BaseGameStatistics
+} else {
+oo::class create ::GameStatisticsFactory {
+    superclass ::BaseGameStatistics
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
-}
+oo::define ::GameStatisticsFactory {
+    method initDefaults_GameStatisticsFactory {} {
+        my variable stringBuffer
+        set stringBuffer {}
+    }
+    method initFields_GameStatisticsFactory {} {
+        my jset stringBuffer [::StringMaker new]
+        return
+    }
 
+    constructor {} {
+        my initDefaults_GameStatisticsFactory
+        next
+        my initFields_GameStatisticsFactory
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::canvas::GameStatisticsFactory::instance;
-}
-
-
-sub add {
-    my ($self, $string) = @_;
-        if ($self->{stringBuffer}->length() > 12000) {
-            $self->{stringBuffer}->delete(0, $self->{stringBuffer}->length());
-            $self->{stringBuffer}->append("Old Stats Cleared");
+    method add {string} {
+        my variable stringBuffer
+        if {[expr {[$stringBuffer length] > 12000}]} {
+            $stringBuffer delete 0 [$stringBuffer length]
+            $stringBuffer append "Old Stats Cleared"
         }
-        $self->{stringBuffer}->append($string);
+        $stringBuffer append $string
+    }
+    
+
+    method toString {} {
+        return [jstr [[[::StringMaker new] append [my [jsupermethod [self class] toString]]] append [jstr [my jget stringBuffer]]]]
+    }
+}
+jregisterclass {org.allbinary.canvas.GameStatisticsFactory} ::GameStatisticsFactory
+
+namespace eval ::GameStatisticsFactory {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::GameStatisticsFactory new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::GameStatisticsFactory::staticGet_instance]
+    }
 }
 
-
-sub toString {
-    my ($self) = @_;
-        return 'org::allbinary::logic::string::StringMaker'->new()->append($self->SUPER::toString())->append($self->{stringBuffer}->toString())->toString();
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::canvas::BaseGameStatistics ();
-
-1;
 

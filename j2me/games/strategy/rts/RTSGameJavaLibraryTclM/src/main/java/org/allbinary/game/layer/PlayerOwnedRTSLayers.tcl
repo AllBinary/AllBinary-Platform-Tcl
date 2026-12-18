@@ -23,7 +23,8 @@ oo::class create ::PlayerOwnedRTSLayers {
 
 oo::define ::PlayerOwnedRTSLayers {
     method initDefaults_PlayerOwnedRTSLayers {} {
-        my jset rtsLayerList {}
+        my variable rtsLayerList
+        set rtsLayerList {}
     }
     method initFields_PlayerOwnedRTSLayers {} {
         my jset rtsLayerList [::BasicArrayListD new]

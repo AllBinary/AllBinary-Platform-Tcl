@@ -29,9 +29,7 @@ oo::define ::AbFileNativeUtil {
     }
 
     constructor {} {
-        my initDefaults_AbFileNativeUtil
         next
-        my initFields_AbFileNativeUtil
     }
     
 }

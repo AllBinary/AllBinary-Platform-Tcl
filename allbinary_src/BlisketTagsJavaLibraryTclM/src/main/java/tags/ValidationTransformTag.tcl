@@ -11,154 +11,149 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package tags
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TransformTag}
 
-package tags::ValidationTransformTag;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'tags::TransformTag';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{xslFile} = undef;
-    $self->{logic} = undef;
+if {[info object isa class ::ValidationTransformTag]} {
+    oo::define ::ValidationTransformTag superclass ::TransformTag
+} else {
+oo::class create ::ValidationTransformTag {
+    superclass ::TransformTag
+}
 }
 
+oo::define ::ValidationTransformTag {
+    method initDefaults_ValidationTransformTag {} {
+        my variable logUtil xslFile logic
+        set logUtil {}
+        set xslFile {}
+        set logic false
+    }
+    method initFields_ValidationTransformTag {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_ValidationTransformTag
+        next [::ValidatedViewHelperFactory new]
+        my initFields_ValidationTransformTag
+        my jset logic true
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new('taghelpers::ValidatedViewHelperFactory'->new());
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{logic} = 1;
-    return $self;
-}
+    method setXsl {value} {
+        my variable xslFile
+        my jset xslFile $value
+        my setTemplateFile $xslFile
+    }
+    
 
+    method setLogic {logic} {
+        my jset logic $logic
+    }
+    
 
-sub setXsl {
-    my ($self, $value) = @_;
-        $self->{xslFile} = $value;
-        $self->setTemplateFile($self->{xslFile});
-}
-
-
-sub setLogic {
-    my ($self, $logic) = @_;
-        $self->{logic} = $logic;
-}
-
-
-# throws Exception
-sub isValid {
-    my ($self) = @_;
+    method isValid {} {
         try {
-            my $helperClass = ref($self->getHelper());
-            my $method = $helperClass->getMethod($self->{commonStrings}->{IS_VALID}, undef);
-            my $result = $method->invoke($self->getHelper(), undef);
-            return $result;
-        } catch ($e) {
-            if ($tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{IS_VALID}, $e);
+            set helperClass [jclassname [my getHelper]]
+            set method [$helperClass getMethod [[my jget commonStrings] jget IS_VALID] {}]
+            set result [$method invoke [my getHelper] {}]
+            return [junbox $result booleanValue]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget IS_VALID] $e
             }
-            die $e;
+            ::error $e
         }
-}
+    }
+    
 
-
-# throws Exception
-sub validationInfo {
-    my ($self) = @_;
+    method validationInfo {} {
         try {
-            my $addressHelperClass = ref($self->getHelper());
-            my $method = $addressHelperClass->getMethod("validationInfo", undef);
-            my $result = $method->invoke($self->getHelper(), undef);
-            return $result;
-        } catch ($e) {
-            if ($tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "validationInfo()", $e);
+            set addressHelperClass [jclassname [my getHelper]]
+            set method [$addressHelperClass getMethod "validationInfo" {}]
+            set result [$method invoke [my getHelper] {}]
+            return $result
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "validationInfo()" $e
             }
-            die $e;
+            ::error $e
         }
-}
+    }
+    
 
-
-# throws JspTagException
-sub doStartTag {
-    my ($self) = @_;
+    method doStartTag {} {
+        my variable logUtil logic
         try {
-            if ($tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{JSPTAG})) {
-                my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-                my $request = $self->{pageContext}->getRequest();
-                $stringBuffer->append("ValidationViewTag Start For: ");
-                $stringBuffer->append($self->getName());
-                $stringBuffer->append("\nView FIle: ");
-                $stringBuffer->append($self->getObjectFile());
-                $stringBuffer->append("\nRequest URI: ");
-                $stringBuffer->append($request->getRequestURI());
-                $self->{logUtil}->putF($stringBuffer->toString(), $self, $self->{tagStrings}->{DO_START_TAG});
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget JSPTAG]]} {
+                set stringBuffer [::StringMaker new]
+                set request [[my jget pageContext] getRequest]
+                $stringBuffer append "ValidationViewTag Start For: "
+                $stringBuffer append [my getName]
+                $stringBuffer append "\nView FIle: "
+                $stringBuffer append [my getObjectFile]
+                $stringBuffer append "\nRequest URI: "
+                $stringBuffer append [$request getRequestURI]
+                $logUtil putF [jstr $stringBuffer] [self] [[my jget tagStrings] jget DO_START_TAG]
             }
-            $self->setHelper();
-            if ($self->isValid()) {
-                $self->SUPER::doStartTag();
-                if ($tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{JSPTAG})) {
-                    my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-                    $stringBuffer->append("View File: ");
-                    $stringBuffer->append($self->getObjectFile());
-                    $stringBuffer->append("\nLogic includes body if true=");
-                    $stringBuffer->appendboolean($self->{logic});
-                    $self->{logUtil}->putF($stringBuffer->toString(), $self, $self->{tagStrings}->{DO_START_TAG});
+            my setHelper
+            if {[my isValid]} {
+                my [jsupermethod [self class] doStartTag]
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget JSPTAG]]} {
+                    set stringBuffer [::StringMaker new]
+                    $stringBuffer append "View File: "
+                    $stringBuffer append [my getObjectFile]
+                    $stringBuffer append "\nLogic includes body if true="
+                    $stringBuffer appendboolean $logic
+                    $logUtil putF [jstr $stringBuffer] [self] [[my jget tagStrings] jget DO_START_TAG]
                 }
-                if ($self->{logic}) {
-                    return $self->{EVAL_BODY_INCLUDE};
+                if {$logic} {
+                    return [::TransformTag::staticGet_EVAL_BODY_INCLUDE]
                 } else {
-                    return $self->{SKIP_BODY};
+                    return [::TransformTag::staticGet_SKIP_BODY]
                 }
             } else {
-                $self->{pageContext}->getOut()->print($self->validationInfo());
-                if ($tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{JSPTAG})) {
-                    my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-                    $stringBuffer->append("View File: ");
-                    $stringBuffer->append($self->getObjectFile());
-                    $stringBuffer->append("\nisValid()=false");
-                    $stringBuffer->append("\nLogic skips body if true=");
-                    $stringBuffer->appendboolean($self->{logic});
-                    $self->{logUtil}->putF($stringBuffer->toString(), $self, $self->{tagStrings}->{DO_START_TAG});
+                [[my jget pageContext] getOut] print [my validationInfo]
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget JSPTAG]]} {
+                    set stringBuffer [::StringMaker new]
+                    $stringBuffer append "View File: "
+                    $stringBuffer append [my getObjectFile]
+                    $stringBuffer append "\nisValid()=false"
+                    $stringBuffer append "\nLogic skips body if true="
+                    $stringBuffer appendboolean $logic
+                    $logUtil putF [jstr $stringBuffer] [self] [[my jget tagStrings] jget DO_START_TAG]
                 }
-                if ($self->{logic}) {
-                    return $self->{SKIP_BODY};
+                if {$logic} {
+                    return [::TransformTag::staticGet_SKIP_BODY]
                 } else {
-                    return $self->{EVAL_BODY_INCLUDE};
+                    return [::TransformTag::staticGet_EVAL_BODY_INCLUDE]
                 }
             }
-        } catch ($e) {
-            'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagLicensingRedirect($self->{pageContext}, $e);
-            return $self->{SKIP_BODY};
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::AbResponseHandler::sendJspTagLicensingRedirect [my jget pageContext] $e
+            return [::TransformTag::staticGet_SKIP_BODY]
         }
+    }
+    
+
+    method doEndTag {} {
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget JSPTAG]]} {
+            [my jget logUtil] putF "Tag Ended" [self] "doEndTag"
+        }
+        my jset logic true
+        return [my [jsupermethod [self class] doEndTag]]
+    }
+}
+jregisterclass {tags.ValidationTransformTag} ::ValidationTransformTag
+
+namespace eval ::ValidationTransformTag {
 }
 
-
-sub doEndTag {
-    my ($self) = @_;
-        if ($tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{JSPTAG})) {
-            $self->{logUtil}->putF("Tag Ended", $self, "doEndTag");
-        }
-        $self->{logic} = 1;
-        return $self->SUPER::doEndTag();
-}
-
-use java::lang::Object ();
-# use java::lang::reflect::Method ();
-# use javax::servlet::http::HttpServletRequest ();
-# use javax::servlet::jsp::JspTagException ();
-use org::allbinary::logic::communication::http::request::AbResponseHandler ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-use taghelpers::ValidatedViewHelperFactory ();
-use tags::TransformTag ();
-
-1;
 

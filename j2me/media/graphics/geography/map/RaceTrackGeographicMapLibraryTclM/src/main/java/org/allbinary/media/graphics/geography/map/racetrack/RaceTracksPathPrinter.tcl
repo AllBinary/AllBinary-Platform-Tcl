@@ -29,9 +29,7 @@ oo::define ::RaceTracksPathPrinter {
     }
 
     constructor {} {
-        my initDefaults_RaceTracksPathPrinter
         next
-        my initFields_RaceTracksPathPrinter
     }
     
 

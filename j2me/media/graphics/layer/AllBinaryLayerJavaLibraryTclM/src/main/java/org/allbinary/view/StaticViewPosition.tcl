@@ -30,9 +30,7 @@ oo::define ::StaticViewPosition {
     }
     
     constructor {x y z} {
-        my initDefaults_StaticViewPosition
         next $x $y $z
-        my initFields_StaticViewPosition
     }
     
 

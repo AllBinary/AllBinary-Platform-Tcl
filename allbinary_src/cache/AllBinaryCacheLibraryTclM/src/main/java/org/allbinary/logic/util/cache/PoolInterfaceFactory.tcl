@@ -29,9 +29,7 @@ oo::define ::PoolInterfaceFactory {
     }
     
     constructor {} {
-        my initDefaults_PoolInterfaceFactory
         next
-        my initFields_PoolInterfaceFactory
     }
     
 }

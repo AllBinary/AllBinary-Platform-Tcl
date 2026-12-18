@@ -11,87 +11,97 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image
 
-package org::allbinary::media::image::ImageCopyUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::image::ImageCopyUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{imageUtil} = 'org::allbinary::media::image::ImageUtil'->getInstance();
-    $self->{imageCreationUtil} = 'org::allbinary::media::image::ImageCreationUtil'->getInstance();
-    $self->{anchor} = $org::allbinary::graphics::Anchor::TOP_LEFT;
+if {[info object isa class ::ImageCopyUtil]} {
+    oo::define ::ImageCopyUtil superclass ::JObject
+} else {
+oo::class create ::ImageCopyUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::ImageCopyUtil {
+    method initDefaults_ImageCopyUtil {} {
+        my variable logUtil imageUtil imageCreationUtil anchor
+        set logUtil {}
+        set imageUtil {}
+        set imageCreationUtil {}
+        set anchor 0
+    }
+    method initFields_ImageCopyUtil {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset imageUtil [::ImageUtil::getInstance]
+        my jset imageCreationUtil [::ImageCreationUtil::getInstance]
+        my jset anchor [::Anchor::staticGet_TOP_LEFT]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_ImageCopyUtil
+        next
+        my initFields_ImageCopyUtil
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::media::image::ImageCopyUtil::instance;
-}
+    method createImageForRotation {originalImage} {
+        return [my createImage $originalImage]
+    }
+    
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-# throws Exception
-sub createImageForRotation {
-    my ($self, $originalImage) = @_;
-        return $self->createImage($originalImage);
-}
-
-
-# throws Exception
-sub createImage {
-    my ($self, $originalImage) = @_;
-        my $image = $self->{imageCreationUtil}->createImageWH($originalImage->getWidth(), $originalImage->getHeight());
-        if ($image->isMutable()) {
-            $image->getGraphics()->drawImage($originalImage, 0, 0, $self->{anchor});
-            return $image;
+    method createImage {originalImage} {
+        set image [[my jget imageCreationUtil] createImageWH [$originalImage getWidth] [$originalImage getHeight]]
+        if {[$image isMutable]} {
+            [$image getGraphics] drawImage $originalImage 0 0 [my jget anchor]
+            return $image
         } else {
-            die ("Not Mutable");
+            ::error [jexception Exception "Not Mutable"]
         }
+    }
+    
+
+    method createImageScale {originalImage canvasScale resize} {
+        my variable imageUtil
+        set newWidth [jint [jd2i [expr {[expr {double([$originalImage getWidth])}] * $canvasScale}]]]
+        set newHeight [jint [jd2i [expr {[expr {double([$originalImage getHeight])}] * $canvasScale}]]]
+        if {$resize} {
+            if {[expr {$newWidth < $newHeight}]} {
+                set newWidth $newHeight
+            }
+            if {[expr {$newHeight < $newWidth}]} {
+                set newHeight $newWidth
+            }
+        }
+        set originalBufferedImage [$imageUtil getBufferedImage $originalImage]
+        set bufferedImage [$imageUtil createBufferedImageWithLargerCanvas $originalBufferedImage $newWidth $newHeight]
+        set image [::J2SEImmutableImage new $bufferedImage]
+        return $image
+    }
+}
+jregisterclass {org.allbinary.media.image.ImageCopyUtil} ::ImageCopyUtil
+
+namespace eval ::ImageCopyUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::ImageCopyUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::ImageCopyUtil::staticGet_instance]
+    }
 }
 
-
-# throws Exception
-sub createImageScale {
-    my ($self, $originalImage, $canvasScale, $resize) = @_;
-        my $newWidth = int(($originalImage->getWidth() * $canvasScale));
-        my $newHeight = int(($originalImage->getHeight() * $canvasScale));
-        if ($resize) {
-            if ($newWidth < $newHeight) {
-                $newWidth = $newHeight;
-            }
-            if ($newHeight < $newWidth) {
-                $newHeight = $newWidth;
-            }
-        }
-        my $originalBufferedImage = $self->{imageUtil}->getBufferedImage($originalImage);
-        my $bufferedImage = $self->{imageUtil}->createBufferedImageWithLargerCanvas($originalBufferedImage, $newWidth, $newHeight);
-        my $image = 'org::microemu::device::j2se::J2SEImmutableImage'->new($bufferedImage);
-        return $image;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use java::awt::image::BufferedImage ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::graphics::Anchor ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::microemu::device::j2se::J2SEImmutableImage ();
-use org::allbinary::media::image::ImageUtil ();
-use org::allbinary::media::image::ImageCreationUtil ();
-
-1;
 

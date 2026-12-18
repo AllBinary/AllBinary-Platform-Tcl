@@ -30,9 +30,7 @@ oo::define ::ScrollOverAllowOutsideAtEndAI {
     }
     
     constructor {ownerLayerInterface gameInput} {
-        my initDefaults_ScrollOverAllowOutsideAtEndAI
         next $ownerLayerInterface $gameInput
-        my initFields_ScrollOverAllowOutsideAtEndAI
     }
     
 

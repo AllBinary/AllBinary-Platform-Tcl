@@ -30,9 +30,7 @@ oo::define ::PathFindingNodeCostInfoFactory {
     }
     
     constructor {max} {
-        my initDefaults_PathFindingNodeCostInfoFactory
         next
-        my initFields_PathFindingNodeCostInfoFactory
     }
     
 

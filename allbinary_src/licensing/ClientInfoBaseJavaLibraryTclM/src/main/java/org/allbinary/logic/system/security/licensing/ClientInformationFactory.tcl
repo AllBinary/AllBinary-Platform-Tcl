@@ -29,9 +29,7 @@ oo::define ::ClientInformationFactory {
     }
 
     constructor {} {
-        my initDefaults_ClientInformationFactory
         next
-        my initFields_ClientInformationFactory
     }
     
 

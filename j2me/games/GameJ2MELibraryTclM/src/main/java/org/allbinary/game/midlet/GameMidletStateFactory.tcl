@@ -11,8 +11,9 @@ oo::class create ::GameMidletStateFactory {
 
 oo::define ::GameMidletStateFactory {
     method initDefaults_GameMidletStateFactory {} {
-        my jset logUtil {}
-        my jset currentGameState {}
+        my variable logUtil currentGameState
+        set logUtil {}
+        set currentGameState {}
     }
     method initFields_GameMidletStateFactory {} {
         my jset logUtil [::LogUtil::getInstance]

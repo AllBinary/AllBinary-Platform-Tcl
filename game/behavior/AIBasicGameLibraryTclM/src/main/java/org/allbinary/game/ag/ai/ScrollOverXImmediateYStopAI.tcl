@@ -30,9 +30,7 @@ oo::define ::ScrollOverXImmediateYStopAI {
     }
     
     constructor {ownerLayerInterface gameInput} {
-        my initDefaults_ScrollOverXImmediateYStopAI
         next $ownerLayerInterface $gameInput
-        my initFields_ScrollOverXImmediateYStopAI
     }
     
 

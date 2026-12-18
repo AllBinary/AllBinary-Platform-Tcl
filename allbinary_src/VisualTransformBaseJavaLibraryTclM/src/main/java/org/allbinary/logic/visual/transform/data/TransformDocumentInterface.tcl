@@ -11,29 +11,36 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.data
 
-# Java interface
-package org::allbinary::logic::visual::transform::data::TransformDocumentInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getBaseNode {
-    my ($self) = @_;
-    die "abstract method getBaseNode";
+if {[info object isa class ::TransformDocumentInterface]} {
+    oo::define ::TransformDocumentInterface superclass ::JObject
+} else {
+oo::class create ::TransformDocumentInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::TransformDocumentInterface {
+    method initDefaults_TransformDocumentInterface {} {
+    }
+    method initFields_TransformDocumentInterface {} {
+        return
+    }
+    
 
-sub getDoc {
-    my ($self) = @_;
-    die "abstract method getDoc";
+    method getBaseNode {} {
+        ::error [jexception AbstractMethodError getBaseNode]
+    }
+    
+
+    method getDoc {} {
+        ::error [jexception AbstractMethodError getDoc]
+    }
+}
+jregisterclass {org.allbinary.logic.visual.transform.data.TransformDocumentInterface} ::TransformDocumentInterface
+
+namespace eval ::TransformDocumentInterface {
 }
 
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-
-1;
 

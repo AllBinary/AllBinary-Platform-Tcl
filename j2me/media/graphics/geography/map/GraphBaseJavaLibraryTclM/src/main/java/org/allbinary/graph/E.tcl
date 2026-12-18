@@ -17,9 +17,7 @@ oo::define ::E {
     }
 
     constructor {} {
-        my initDefaults_E
         next
-        my initFields_E
     }
     
 

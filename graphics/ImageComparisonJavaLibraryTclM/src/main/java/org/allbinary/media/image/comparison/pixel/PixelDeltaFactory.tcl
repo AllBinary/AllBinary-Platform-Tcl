@@ -11,74 +11,85 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image.comparison.pixel
 
-package org::allbinary::media::image::comparison::pixel::PixelDeltaFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $cacheInterface, 'java::lang::LazyStatic', sub { undef }, sub { __PACKAGE__->_static_initializer1(); };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::PixelDeltaFactory]} {
+    oo::define ::PixelDeltaFactory superclass ::JObject
+} else {
+oo::class create ::PixelDeltaFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::PixelDeltaFactory {
+    method initDefaults_PixelDeltaFactory {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_PixelDeltaFactory {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_PixelDeltaFactory
+        next
+        my initFields_PixelDeltaFactory
+    }
+    
+}
+jregisterclass {org.allbinary.media.image.comparison.pixel.PixelDeltaFactory} ::PixelDeltaFactory
 
-# Java static initializer
-sub _static_initializer1 {
-    our $_static_initialized1;
-    return if $_static_initialized1;
-    $_static_initialized1 = 1;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        my $STATIC_BLOCK = "Static Block";
-        my $instance = "PixelDeltaFactory";
+namespace eval ::PixelDeltaFactory {
+    variable cacheInterfaceValue {}
+    variable cacheInterfaceSet 0
+    proc staticGet_cacheInterface {} {
+        jclinit
+        variable cacheInterfaceValue
+        variable cacheInterfaceSet
+        if {!$cacheInterfaceSet} {
+            set cacheInterfaceSet 1
+            set cacheInterfaceValue {}
+        }
+        return $cacheInterfaceValue
+    }
+    proc staticSet_cacheInterface {value} {
+        jclinit
+        variable cacheInterfaceValue
+        variable cacheInterfaceSet
+        set cacheInterfaceSet 1
+        set cacheInterfaceValue $value
+    }
+    variable jclinitDone 0
+    proc jclinit {} {
+        variable jclinitDone
+        if {$jclinitDone} {return}
+        set jclinitDone 1
+        # Java static initializer
+        set logUtil [::LogUtil::getInstance]
+        set commonStrings [::CommonStrings::getInstance]
+        set STATIC_BLOCK "Static Block"
+        set instance "PixelDeltaFactory"
         try {
-            $logUtil->putF($commonStrings->{START}, $instance, $STATIC_BLOCK);
-            $org::allbinary::media::image::comparison::pixel::PixelDeltaFactory::cacheInterface = 'org::allbinary::logic::util::cache::CacheInterfaceFactory'->getInstance('org::allbinary::logic::util::cache::CacheTypeFactory'->getInstance()->{CACHE}, 'org::allbinary::logic::util::cache::CachePolicyFactory'->getInstance()->{THIRTY_MINUTES_TEN_THOUSAND_MAX});
-            $logUtil->putF($commonStrings->{END}, $instance, $STATIC_BLOCK);
-        } catch ($e) {
-            $logUtil->put($commonStrings->{EXCEPTION}, $instance, $STATIC_BLOCK, $e);
+            $logUtil putF [$commonStrings jget START] $instance $STATIC_BLOCK
+            ::PixelDeltaFactory::staticSet_cacheInterface [::CacheInterfaceFactory::getInstance [[::CacheTypeFactory::getInstance] jget CACHE] [[::CachePolicyFactory::getInstance] jget THIRTY_MINUTES_TEN_THOUSAND_MAX]]
+            $logUtil putF [$commonStrings jget END] $instance $STATIC_BLOCK
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put [$commonStrings jget EXCEPTION] $instance $STATIC_BLOCK $e
         }
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-# throws Exception
-sub getInstance {
-    my ($class, $x, $y, $rgb1, $rgb2) = @_;
-        my $point = 'org::allbinary::graphics::PointFactory'->getInstance()->createXY($x, $y);
-        my $colorDelta = 'org::allbinary::media::image::comparison::color::ColorDeltaFactory'->getInstance($rgb1, $rgb2);
-        my $pixelDelta = $org::allbinary::media::image::comparison::pixel::PixelDeltaFactory::cacheInterface->get('org::allbinary::media::image::comparison::pixel::PixelDelta'->getKey($point, $colorDelta));
-        if (!defined($pixelDelta)) {
-            $pixelDelta = 'org::allbinary::media::image::comparison::pixel::PixelDelta'->new($point, $colorDelta);
+        return
+    }
+    proc getInstance {x y rgb1 rgb2} {
+        set point [[::PointFactory::getInstance] createXY $x $y]
+        set colorDelta [::ColorDeltaFactory::getInstance $rgb1 $rgb2]
+        set pixelDelta [[::PixelDeltaFactory::staticGet_cacheInterface] get [::PixelDelta::getKey $point $colorDelta]]
+        if {[expr {$pixelDelta eq {}}]} {
+            set pixelDelta [::PixelDelta new $point $colorDelta]
         }
-        return $pixelDelta;
+        return $pixelDelta
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::graphics::PointFactory ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::util::cache::AutomaticCacheInterface ();
-use org::allbinary::logic::util::cache::CacheInterfaceFactory ();
-use org::allbinary::logic::util::cache::CachePolicyFactory ();
-use org::allbinary::logic::util::cache::CacheTypeFactory ();
-use org::allbinary::media::image::comparison::color::ColorDelta ();
-use org::allbinary::media::image::comparison::color::ColorDeltaFactory ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::media::image::comparison::pixel::PixelDelta ();
-
-1;
 

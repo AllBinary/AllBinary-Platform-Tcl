@@ -11,38 +11,41 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.info
 
-# Java interface
-package org::allbinary::logic::visual::transform::info::TransformInfoHttpInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::visual::transform::info::TransformInfoInterface';
-
-
-
-sub getWeblisketSession {
-    my ($self) = @_;
-    die "abstract method getWeblisketSession";
+if {[info object isa class ::TransformInfoHttpInterface]} {
+    oo::define ::TransformInfoHttpInterface superclass ::JObject
+} else {
+oo::class create ::TransformInfoHttpInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::TransformInfoHttpInterface {
+    method initDefaults_TransformInfoHttpInterface {} {
+    }
+    method initFields_TransformInfoHttpInterface {} {
+        return
+    }
+    
 
-sub getPageContext {
-    my ($self) = @_;
-    die "abstract method getPageContext";
+    method getWeblisketSession {} {
+        ::error [jexception AbstractMethodError getWeblisketSession]
+    }
+    
+
+    method getPageContext {} {
+        ::error [jexception AbstractMethodError getPageContext]
+    }
+    
+
+    method getPropertiesHashMap {} {
+        ::error [jexception AbstractMethodError getPropertiesHashMap]
+    }
+}
+jregisterclass {org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface} ::TransformInfoHttpInterface {::TransformInfoInterface}
+
+namespace eval ::TransformInfoHttpInterface {
 }
 
-
-sub getPropertiesHashMap {
-    my ($self) = @_;
-    die "abstract method getPropertiesHashMap";
-}
-
-use java::util::HashMap ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::logic::communication::http::request::session::WeblisketSessionInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-
-1;
 

@@ -11,212 +11,230 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.io.file.path
 
 #Used to correct user input for paths
-package org::allbinary::logic::io::file::path::AbPathUtilOld;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::io::file::path::AbPathUtilOld'->new() };
-our $MIN = 4;
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{abPathData} = 'org::allbinary::logic::io::path::AbPathData'->getInstance();
-    $self->{filePathData} = 'org::allbinary::logic::io::file::FilePathData'->getInstance();
+if {[info object isa class ::AbPathUtilOld]} {
+    oo::define ::AbPathUtilOld superclass ::JObject
+} else {
+oo::class create ::AbPathUtilOld {
+    superclass ::JObject
+}
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::io::file::path::AbPathUtilOld::instance;
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-# throws Exception
-sub getExtension {
-    my ($self, $abFilePath) = @_;
-        return $self->getExtension($abFilePath->toString());
-}
-
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub getExtension {
-    my ($self, $abPath) = @_;
-        return $self->getExtension($abPath->toString());
-}
-
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub getExtension {
-    my ($self, $filePath) = @_;
-        if (length($filePath) < $org::allbinary::logic::io::file::path::AbPathUtilOld::MIN) {
-            die ("Could not be a file path since its less that 4 characters");
+oo::define ::AbPathUtilOld {
+    method initDefaults_AbPathUtilOld {} {
+        my variable logUtil abPathData filePathData
+        set logUtil {}
+        set abPathData {}
+        set filePathData {}
+    }
+    method initFields_AbPathUtilOld {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset abPathData [::AbPathData::getInstance]
+        my jset filePathData [::FilePathData::getInstance]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_AbPathUtilOld
+        next
+        my initFields_AbPathUtilOld
+    }
+    
+    method getExtension {args} {
+        if {[llength $args] == 1 && [joverload $args {AbFilePath}]} {
+            lassign $args abFilePath
+        return [my getExtension [jstr $abFilePath]]
+            return
         }
-        my $beginIndex = length($filePath) - $org::allbinary::logic::io::file::path::AbPathUtilOld::MIN;
-        my $extension = substr($filePath, $beginIndex + 1);
-        if ($org::allbinary::logic::io::file::path::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::io::file::path::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("FileExtension: " . $extension, $self, "getExtension()");
+        if {[llength $args] == 1 && [joverload $args {AbPath}]} {
+            lassign $args abPath
+        return [my getExtension [jstr $abPath]]
+            return
         }
-        return $extension;
-}
-
-
-# throws Exception
-sub getWithoutExtension {
-    my ($self, $abFilePath) = @_;
-        return $self->getWithoutExtension($abFilePath->toString());
-}
-
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub getWithoutExtension {
-    my ($self, $abPath) = @_;
-        return $self->getWithoutExtension($abPath->toString());
-}
-
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub getWithoutExtension {
-    my ($self, $filePath) = @_;
-        if (length($filePath) < $org::allbinary::logic::io::file::path::AbPathUtilOld::MIN) {
-            die ("Could not be a file path since its less that 4 characters");
+        if {[llength $args] == 1 && [joverload $args {String}]} {
+            lassign $args filePath
+        if {[expr {[string length $filePath] < [::AbPathUtilOld::staticGet_MIN]}]} {
+            ::error [jexception Exception "Could not be a file path since its less that 4 characters"]
         }
-        my $endIndex = length($filePath) - $org::allbinary::logic::io::file::path::AbPathUtilOld::MIN;
-        my $pathWithoutExtension = substr($filePath, 0, ($endIndex) - (0));
-        if ($org::allbinary::logic::io::file::path::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::io::file::path::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("FileWithoutExtension: " . $pathWithoutExtension, $self, "getWithoutExtension()");
+        set beginIndex [jint [expr {[string length $filePath] - [::AbPathUtilOld::staticGet_MIN]}]]
+        set extension [jsubstring $filePath [jint [expr {$beginIndex + 1}]]]
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            [my jget logUtil] putF [string cat "FileExtension: " $extension] [self] "getExtension()"
         }
-        return $pathWithoutExtension;
-}
+        return $extension
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
+    
+    method getWithoutExtension {args} {
+        if {[llength $args] == 1 && [joverload $args {AbFilePath}]} {
+            lassign $args abFilePath
+        return [my getWithoutExtension [jstr $abFilePath]]
+            return
+        }
+        if {[llength $args] == 1 && [joverload $args {AbPath}]} {
+            lassign $args abPath
+        return [my getWithoutExtension [jstr $abPath]]
+            return
+        }
+        if {[llength $args] == 1 && [joverload $args {String}]} {
+            lassign $args filePath
+        if {[expr {[string length $filePath] < [::AbPathUtilOld::staticGet_MIN]}]} {
+            ::error [jexception Exception "Could not be a file path since its less that 4 characters"]
+        }
+        set endIndex [jint [expr {[string length $filePath] - [::AbPathUtilOld::staticGet_MIN]}]]
+        set pathWithoutExtension [jsubstring $filePath 0 $endIndex]
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            [my jget logUtil] putF [string cat "FileWithoutExtension: " $pathWithoutExtension] [self] "getWithoutExtension()"
+        }
+        return $pathWithoutExtension
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
+    
 
-
-sub isValid {
-    my ($self, $path) = @_;
-        if ($self->isValidStart($path)) {
-            if ($self->isValidEnd($path)) {
-                return 1;
+    method isValid {path} {
+        if {[my isValidStart $path]} {
+            if {[my isValidEnd $path]} {
+                return true
             }
         }
-        return 0;
-}
+        return false
+    }
+    
 
-
-sub isValidStart {
-    my ($self, $path) = @_;
-        if (substr($path, 0, 1) == $self->{abPathData}->{SEPARATORCHAR}) {
-            return 1;
+    method isValidStart {path} {
+        if {[expr {[scan [string index $path 0] %c] == [[my jget abPathData] jget SEPARATORCHAR]}]} {
+            return true
         } else {
-            return 0;
+            return false
         }
-}
+    }
+    
 
-
-sub isValidEnd {
-    my ($self, $path) = @_;
-        if ('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($path)) {
-            return 0;
+    method isValidEnd {path} {
+        if {[[::StringValidationUtil::getInstance] isEmpty $path]} {
+            return false
         }
-        if (substr($path, length($path) - 1, 1) == $self->{abPathData}->{SEPARATORCHAR}) {
-            return 1;
+        if {[expr {[scan [string index $path [jint [expr {[string length $path] - 1}]]] %c] == [[my jget abPathData] jget SEPARATORCHAR]}]} {
+            return true
         } else {
-            return 0;
+            return false
         }
-}
+    }
+    
 
-
-sub adjustStart {
-    my ($self, $path) = @_;
-        if (!$self->isValidStart($path)) {
-            $path = $self->{abPathData}->{SEPARATOR} . $path;
+    method adjustStart {path} {
+        if {[expr {![my isValidStart $path]}]} {
+            set path [string cat [[my jget abPathData] jget SEPARATOR] $path]
         }
-        return $path;
-}
+        return $path
+    }
+    
 
-
-sub adjustEnd {
-    my ($self, $path) = @_;
-        if (!$self->isValidEnd($path)) {
-            $path = $path . $self->{abPathData}->{SEPARATOR};
+    method adjustEnd {path} {
+        if {[expr {![my isValidEnd $path]}]} {
+            set path [string cat $path [[my jget abPathData] jget SEPARATOR]]
         }
-        return $path;
-}
+        return $path
+    }
+    
 
+    method adjust {path} {
+        my variable abPathData
+        if {[[::StringValidationUtil::getInstance] isEmpty $path]} {
+            return [$abPathData jget SEPARATOR]
+        }
+        if {[expr {[jstringfind $path "\\" first] >= 0}]} {
+            set path [jreplace $path [scan "\\" %c] [$abPathData jget SEPARATORCHAR]]
+        }
+        return $path
+    }
+    
 
-sub adjust {
-    my ($self, $path) = @_;
-        if ('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($path)) {
-            return $self->{abPathData}->{SEPARATOR};
+    method getNameFromPath {categoryPath} {
+        set endIndex [jstringfind $categoryPath [[my jget abPathData] jget SEPARATOR] last]
+        if {[expr {$endIndex < 0}]} {
+            set endIndex [jstringfind $categoryPath [jchar [[my jget filePathData] jget SEPARATORCHAR]] last]
         }
-        if (index($path, "\\") >= 0) {
-            $path = join($self->{abPathData}->{SEPARATORCHAR}, split(quotemeta("\\"), $path, -1));
+        if {[expr {$endIndex < 0}]} {
+            return $categoryPath
         }
-        return $path;
-}
-
-
-sub getNameFromPath {
-    my ($self, $categoryPath) = @_;
-        my $endIndex = rindex($categoryPath, $self->{abPathData}->{SEPARATOR});
-        if ($endIndex < 0) {
-            $endIndex = rindex($categoryPath, $self->{filePathData}->{SEPARATORCHAR});
-        }
-        if ($endIndex < 0) {
-            return $categoryPath;
-        }
-        if (length($categoryPath) == $endIndex + 1) {
-            my $categoryName = substr($categoryPath, 0, ($endIndex) - (0));
-            return $self->getNameFromPath($categoryName);
+        if {[expr {[string length $categoryPath] == [jint [expr {$endIndex + 1}]]}]} {
+            set categoryName [jsubstring $categoryPath 0 $endIndex]
+            return [my getNameFromPath $categoryName]
         } else {
-            my $categoryName = substr($categoryPath, $endIndex + 1);
-            return $categoryName;
+            set categoryName [jsubstring $categoryPath [jint [expr {$endIndex + 1}]]]
+            return $categoryName
         }
-}
+    }
+    
 
-
-# throws Exception
-sub removeNameFromPath {
-    my ($self, $categoryPath) = @_;
-        my $endIndex = rindex($categoryPath, $self->{abPathData}->{SEPARATOR});
-        if ($endIndex < 0) {
-            $endIndex = rindex($categoryPath, $self->{filePathData}->{SEPARATORCHAR});
+    method removeNameFromPath {categoryPath} {
+        set endIndex [jstringfind $categoryPath [[my jget abPathData] jget SEPARATOR] last]
+        if {[expr {$endIndex < 0}]} {
+            set endIndex [jstringfind $categoryPath [jchar [[my jget filePathData] jget SEPARATORCHAR]] last]
         }
-        if ($endIndex < 0) {
-            return 'org::allbinary::logic::io::path::AbPath'->createAbPath();
+        if {[expr {$endIndex < 0}]} {
+            return [::AbPath::createAbPath]
         }
-        if (length($categoryPath) == $endIndex + 1) {
-            return $self->removeNameFromPath(substr($categoryPath, 0, ($endIndex - 1) - (0)));
+        if {[expr {[string length $categoryPath] == [jint [expr {$endIndex + 1}]]}]} {
+            return [my removeNameFromPath [jsubstring $categoryPath 0 [jint [expr {$endIndex - 1}]]]]
         } else {
-            my $categoryName = substr($categoryPath, 0, ($endIndex) - (0));
-            return 'org::allbinary::logic::io::path::AbPath'->new($categoryName, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+            set categoryName [jsubstring $categoryPath 0 $endIndex]
+            return [::AbPath new $categoryName [[::StringUtil::getInstance] jget EMPTY_STRING]]
         }
+    }
+}
+jregisterclass {org.allbinary.logic.io.file.path.AbPathUtilOld} ::AbPathUtilOld
+
+namespace eval ::AbPathUtilOld {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::AbPathUtilOld new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    variable MINValue {}
+    variable MINSet 0
+    proc staticGet_MIN {} {
+        variable MINValue
+        variable MINSet
+        if {!$MINSet} {
+            set MINSet 1
+            set MINValue 4
+        }
+        return $MINValue
+    }
+    proc staticSet_MIN {value} {
+        variable MINValue
+        variable MINSet
+        set MINSet 1
+        set MINValue $value
+    }
+    proc getInstance {} {
+        return [::AbPathUtilOld::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::file::FilePathData ();
-use org::allbinary::logic::io::path::AbFilePath ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::logic::io::path::AbPathData ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::string::StringValidationUtil ();
-
-1;
 

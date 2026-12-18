@@ -29,9 +29,7 @@ oo::define ::ThreedResources {
     }
 
     constructor {} {
-        my initDefaults_ThreedResources
         next
-        my initFields_ThreedResources
     }
     
     

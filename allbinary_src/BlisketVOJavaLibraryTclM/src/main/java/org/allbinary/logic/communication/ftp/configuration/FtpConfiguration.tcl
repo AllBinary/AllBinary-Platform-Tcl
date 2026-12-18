@@ -11,102 +11,105 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.ftp.configuration
 
-package org::allbinary::logic::communication::ftp::configuration::FtpConfiguration;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::logic::communication::ftp::configuration::FtpConfigurationInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{ftpServer} = undef;
-    $self->{ftpPath} = undef;
-    $self->{ftpUserName} = undef;
-    $self->{ftpPassword} = undef;
+if {[info object isa class ::FtpConfiguration]} {
+    oo::define ::FtpConfiguration superclass ::JObject
+} else {
+oo::class create ::FtpConfiguration {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new0(@arguments) if scalar(@arguments) == 0;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of FtpConfiguration takes " . scalar(@arguments) . " arguments";
+oo::define ::FtpConfiguration {
+    method initDefaults_FtpConfiguration {} {
+        my variable ftpServer ftpPath ftpUserName ftpPassword
+        set ftpServer {}
+        set ftpPath {}
+        set ftpUserName {}
+        set ftpPassword {}
+    }
+    method initFields_FtpConfiguration {} {
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_FtpConfiguration
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 0} {
+                lappend jctorCalls [list jctor_FtpConfiguration_1 {*}$jctorArgs]
+                next 
+                break
+            }
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs hashMap
+                lappend jctorCalls [list jctor_FtpConfiguration_2 {*}$jctorArgs]
+                next 
+                break
+            }
+            ::error "No matching FtpConfiguration constructor for [llength $jctorArgs] arguments"
+        }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_FtpConfiguration_1 {} {
+    }
+    
+    method jctor_FtpConfiguration_2 {hashMap} {
+        my jset ftpServer [$hashMap get [::FtpConfigurationData::staticGet_SERVER]]
+        my jset ftpPath [$hashMap get [::FtpConfigurationData::staticGet_PATH]]
+        my jset ftpUserName [$hashMap get [::FtpConfigurationData::staticGet_USERNAME]]
+        my jset ftpPassword [$hashMap get [::FtpConfigurationData::staticGet_PASSWORD]]
+    }
+    
+
+    method getServer {} {
+        return [my jget ftpServer]
+    }
+    
+
+    method getPath {} {
+        return [my jget ftpPath]
+    }
+    
+
+    method getUserName {} {
+        return [my jget ftpUserName]
+    }
+    
+
+    method getPassword {} {
+        return [my jget ftpPassword]
+    }
+    
+
+    method setServer {value} {
+        my jset ftpServer $value
+    }
+    
+
+    method setPath {value} {
+        my jset ftpPath $value
+    }
+    
+
+    method setUserName {value} {
+        my jset ftpUserName $value
+    }
+    
+
+    method setPassword {value} {
+        my jset ftpPassword $value
+    }
+}
+jregisterclass {org.allbinary.logic.communication.ftp.configuration.FtpConfiguration} ::FtpConfiguration {::FtpConfigurationInterface}
+
+namespace eval ::FtpConfiguration {
 }
 
-
-sub _new0 {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $hashMap) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{ftpServer} = $hashMap->get($org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::SERVER);
-        $self->{ftpPath} = $hashMap->get($org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::PATH);
-        $self->{ftpUserName} = $hashMap->get($org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::USERNAME);
-        $self->{ftpPassword} = $hashMap->get($org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::PASSWORD);
-    return $self;
-}
-
-
-sub getServer {
-    my ($self) = @_;
-        return $self->{ftpServer};
-}
-
-
-sub getPath {
-    my ($self) = @_;
-        return $self->{ftpPath};
-}
-
-
-sub getUserName {
-    my ($self) = @_;
-        return $self->{ftpUserName};
-}
-
-
-sub getPassword {
-    my ($self) = @_;
-        return $self->{ftpPassword};
-}
-
-
-sub setServer {
-    my ($self, $value) = @_;
-        $self->{ftpServer} = $value;
-}
-
-
-sub setPath {
-    my ($self, $value) = @_;
-        $self->{ftpPath} = $value;
-}
-
-
-sub setUserName {
-    my ($self, $value) = @_;
-        $self->{ftpUserName} = $value;
-}
-
-
-sub setPassword {
-    my ($self, $value) = @_;
-        $self->{ftpPassword} = $value;
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::logic::communication::ftp::configuration::FtpConfigurationInterface ();
-use org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData ();
-
-1;
 

@@ -24,17 +24,18 @@ oo::class create ::MyCanvas {
 
 oo::define ::MyCanvas {
     method initDefaults_MyCanvas {} {
-        my jset logUtil {}
-        my jset commonStrings {}
-        my jset canvasStrings {}
-        my jset stringUtil {}
-        my jset displayInfo {}
-        my jset name {}
-        my jset childNameList {}
-        my jset commandStack {}
-        my jset commandListener {}
-        my jset paused false
-        my jset touchME {}
+        my variable logUtil commonStrings canvasStrings stringUtil displayInfo name childNameList commandStack commandListener paused touchME
+        set logUtil {}
+        set commonStrings {}
+        set canvasStrings {}
+        set stringUtil {}
+        set displayInfo {}
+        set name {}
+        set childNameList {}
+        set commandStack {}
+        set commandListener {}
+        set paused false
+        set touchME {}
     }
     method initFields_MyCanvas {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -99,8 +100,9 @@ oo::define ::MyCanvas {
     
 
     method addCommand {command} {
-        if {[expr {![[my jget commandStack] contains $command]}]} {
-            [my jget commandStack] push $command
+        my variable commandStack
+        if {[expr {![$commandStack contains $command]}]} {
+            $commandStack push $command
             my [jsupermethod [self class] addCommand] $command
         }
     }
@@ -113,9 +115,10 @@ oo::define ::MyCanvas {
     
 
     method removeAllCommands {} {
-        set size [[my jget commandStack] size]
+        my variable commandStack
+        set size [$commandStack size]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-            my [jsupermethod [self class] removeCommand] [[my jget commandStack] pop]
+            my [jsupermethod [self class] removeCommand] [$commandStack pop]
         }
     }
     

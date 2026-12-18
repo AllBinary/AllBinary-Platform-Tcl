@@ -23,7 +23,8 @@ oo::class create ::LayerDistanceUtil {
 
 oo::define ::LayerDistanceUtil {
     method initDefaults_LayerDistanceUtil {} {
-        my jset mathUtil {}
+        my variable mathUtil
+        set mathUtil {}
     }
     method initFields_LayerDistanceUtil {} {
         my jset mathUtil [::MathUtil::getInstance]

@@ -23,13 +23,14 @@ oo::class create ::InputFactory {
 
 oo::define ::InputFactory {
     method initDefaults_InputFactory {} {
-        my jset logUtil {}
-        my jset commonStrings {}
-        my jset KEY_CODE_LABEL {}
-        my jset DEVICE_ID_LABEL {}
-        my jset MAX 0
-        my jset inputIntegerArray {}
-        my jset NO_INPUT {}
+        my variable logUtil commonStrings KEY_CODE_LABEL DEVICE_ID_LABEL MAX inputIntegerArray NO_INPUT
+        set logUtil {}
+        set commonStrings {}
+        set KEY_CODE_LABEL {}
+        set DEVICE_ID_LABEL {}
+        set MAX 0
+        set inputIntegerArray {}
+        set NO_INPUT {}
     }
     method initFields_InputFactory {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -60,14 +61,15 @@ oo::define ::InputFactory {
     
 
     method getInstanceById {id} {
+        my variable inputIntegerArray
         if {[expr {$id < 0}]} {
             set id [expr {-$id}]
         }
-        if {[expr {$id > [[my jget inputIntegerArray] length]}]} {
+        if {[expr {$id > [$inputIntegerArray length]}]} {
             [my jget logUtil] putF [jstr [[[::StringMaker new] append "Warning id: "] appendint $id]] [self] [[my jget commonStrings] jget GET_INSTANCE]
             return [my jget NO_INPUT]
         }
-        return [[my jget inputIntegerArray] get $id]
+        return [$inputIntegerArray get $id]
     }
 }
 jregisterclass {org.allbinary.game.input.InputFactory} ::InputFactory

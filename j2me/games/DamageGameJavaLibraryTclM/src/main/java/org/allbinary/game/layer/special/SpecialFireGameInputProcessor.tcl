@@ -30,9 +30,7 @@ oo::define ::SpecialFireGameInputProcessor {
     }
     
     constructor {collidableDestroyableDamageableLayer} {
-        my initDefaults_SpecialFireGameInputProcessor
         next $collidableDestroyableDamageableLayer
-        my initFields_SpecialFireGameInputProcessor
     }
     
 

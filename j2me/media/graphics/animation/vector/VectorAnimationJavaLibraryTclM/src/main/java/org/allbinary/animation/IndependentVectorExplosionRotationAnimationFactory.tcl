@@ -23,11 +23,12 @@ oo::class create ::IndependentVectorExplosionRotationAnimationFactory {
 
 oo::define ::IndependentVectorExplosionRotationAnimationFactory {
     method initDefaults_IndependentVectorExplosionRotationAnimationFactory {} {
-        my jset framePoints {}
-        my jset vectorInfo {}
-        my jset basicColor {}
-        my jset vectorAnimationFactoryInterface {}
-        my jset vectorExplosionGenerator {}
+        my variable framePoints vectorInfo basicColor vectorAnimationFactoryInterface vectorExplosionGenerator
+        set framePoints {}
+        set vectorInfo {}
+        set basicColor {}
+        set vectorAnimationFactoryInterface {}
+        set vectorExplosionGenerator {}
     }
     method initFields_IndependentVectorExplosionRotationAnimationFactory {} {
         my jset framePoints [[::NullUtil::getInstance] jget NULL_INT_ARRAY_ARRAY_ARRAY]
@@ -55,12 +56,13 @@ oo::define ::IndependentVectorExplosionRotationAnimationFactory {
     
 
     method getInstanceAnimation {animationInterface} {
+        my variable vectorExplosionGenerator
         set frame 0
         if {[expr {$animationInterface ne {}}]} {
             set rotationAnimationInterface $animationInterface
             set frame [$rotationAnimationInterface getFrame]
         }
-        set points [[my jget vectorExplosionGenerator] getInstance [[my jget framePoints] get $frame] 6 [[my jget vectorExplosionGenerator] jget ROTATION]]
+        set points [$vectorExplosionGenerator getInstance [[my jget framePoints] get $frame] 6 [$vectorExplosionGenerator jget ROTATION]]
         return [[my jget vectorAnimationFactoryInterface] getInstance $points [my jget basicColor]]
     }
 }

@@ -11,44 +11,46 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.android.view
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BaseViewWrapper}
 
-package org::allbinary::android::view::ViewWrapper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::android::view::BaseViewWrapper';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{view} = undef;
+if {[info object isa class ::ViewWrapper]} {
+    oo::define ::ViewWrapper superclass ::BaseViewWrapper
+} else {
+oo::class create ::ViewWrapper {
+    superclass ::BaseViewWrapper
+}
 }
 
+oo::define ::ViewWrapper {
+    method initDefaults_ViewWrapper {} {
+        my variable view
+        set view {}
+    }
+    method initFields_ViewWrapper {} {
+        
+        return
+    }
+    
+    constructor {view} {
+        my initDefaults_ViewWrapper
+        next
+        my jset view $view
+    }
+    
 
-sub new {
-    my ($class, $view) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{view} = $view;
-    return $self;
+    method invalidate {} {
+        [my jget view] invalidate
+    }
+    
+
+    method postInvalidate {} {
+        [my jget view] postInvalidate
+    }
+}
+jregisterclass {org.allbinary.android.view.ViewWrapper} ::ViewWrapper
+
+namespace eval ::ViewWrapper {
 }
 
-
-sub invalidate {
-    my ($self) = @_;
-        $self->{view}->invalidate();
-}
-
-
-sub postInvalidate {
-    my ($self) = @_;
-        $self->{view}->postInvalidate();
-}
-
-use java::lang::Object ();
-# use android::view::View ();
-use org::allbinary::android::view::BaseViewWrapper ();
-
-1;
 

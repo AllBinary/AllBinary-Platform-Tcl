@@ -11,41 +11,43 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.log
 
 #NoPlatform
-package org::allbinary::logic::communication::log::LogFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::LogFactory]} {
+    oo::define ::LogFactory superclass ::JObject
+} else {
+oo::class create ::LogFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::LogFactory {
+    method initDefaults_LogFactory {} {
+    }
+    method initFields_LogFactory {} {
+        return
+    }
 
-sub getInstanceNoF {
-    my ($class, $specialMessage, $anyType, $exception) = @_;
-        die ("RuntimeException");
+    constructor {} {
+        next
+    }
+    
+    
+    
+}
+jregisterclass {org.allbinary.logic.communication.log.LogFactory} ::LogFactory
+
+namespace eval ::LogFactory {
+    proc getInstanceNoF {specialMessage anyType exception} {
+        ::error [jexception RuntimeException {}]
+    }
+    proc getInstance {specialMessage anyType functionName exception} {
+        ::error [jexception RuntimeException {}]
+    }
+    proc getInstanceF {specialMessage anyType functionName} {
+        ::error [jexception RuntimeException {}]
+    }
 }
 
-
-sub getInstance {
-    my ($class, $specialMessage, $anyType, $functionName, $exception) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getInstanceF {
-    my ($class, $specialMessage, $anyType, $functionName) = @_;
-        die ("RuntimeException");
-}
-
-use java::lang::Object ();
-
-1;
 

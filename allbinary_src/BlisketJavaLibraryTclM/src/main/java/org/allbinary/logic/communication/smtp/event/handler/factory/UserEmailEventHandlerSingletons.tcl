@@ -11,81 +11,88 @@
 # Created By: Travis Berthelot
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.smtp.event.handler.factory
 
-package org::allbinary::logic::communication::smtp::event::handler::factory::UserEmailEventHandlerSingletons;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::communication::smtp::event::handler::factory::UserEmailEventHandlerSingletons'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{userEmailEventHandlerHashMap} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
+if {[info object isa class ::UserEmailEventHandlerSingletons]} {
+    oo::define ::UserEmailEventHandlerSingletons superclass ::JObject
+} else {
+oo::class create ::UserEmailEventHandlerSingletons {
+    superclass ::JObject
+}
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::communication::smtp::event::handler::factory::UserEmailEventHandlerSingletons::instance;
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        if ($org::allbinary::logic::communication::smtp::event::handler::factory::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::smtp::event::handler::factory::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{EMAILLOGGING})) {
-            $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{CONSTRUCTOR});
+oo::define ::UserEmailEventHandlerSingletons {
+    method initDefaults_UserEmailEventHandlerSingletons {} {
+        my variable logUtil commonStrings userEmailEventHandlerHashMap
+        set logUtil {}
+        set commonStrings {}
+        set userEmailEventHandlerHashMap {}
+    }
+    method initFields_UserEmailEventHandlerSingletons {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset userEmailEventHandlerHashMap [[::StdUtil::getInstance] createHashMap]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_UserEmailEventHandlerSingletons
+        next
+        my initFields_UserEmailEventHandlerSingletons
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget EMAILLOGGING]]} {
+            [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget CONSTRUCTOR]
         }
-    return $self;
-}
+    }
+    
 
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($self, $abeClientInformation, $userEmailEventNameData, $userInterface) = @_;
-        if ($org::allbinary::logic::communication::smtp::event::handler::factory::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::smtp::event::handler::factory::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{EMAILLOGGING})) {
-            $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{GET_INSTANCE});
+    method getInstance {abeClientInformation userEmailEventNameData userInterface} {
+        my variable logUtil commonStrings userEmailEventHandlerHashMap
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget EMAILLOGGING]]} {
+            $logUtil putF [$commonStrings jget START] [self] [$commonStrings jget GET_INSTANCE]
         }
-        my $userEmailEventHandler = $self->{userEmailEventHandlerHashMap}->get($userEmailEventNameData);
-        if (!defined($userEmailEventHandler)) {
-            if ($org::allbinary::logic::communication::smtp::event::handler::factory::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::smtp::event::handler::factory::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{EMAILLOGGING})) {
-                $self->{logUtil}->putF("Creating New Named UserEmailEventHandler", $self, $self->{commonStrings}->{GET_INSTANCE});
+        set userEmailEventHandler [$userEmailEventHandlerHashMap get $userEmailEventNameData]
+        if {[expr {$userEmailEventHandler eq {}}]} {
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget EMAILLOGGING]]} {
+                $logUtil putF "Creating New Named UserEmailEventHandler" [self] [$commonStrings jget GET_INSTANCE]
             }
-            my $newUserEmailEventHandler = 'org::allbinary::logic::communication::smtp::event::handler::UserEmailEventHandler'->new();
-            my $vector = 'org::allbinary::logic::communication::smtp::event::handler::EmailEventHandlerUtil'->getUserEmailEventListenerVector($abeClientInformation, $userEmailEventNameData, $userInterface);
-            $newUserEmailEventHandler->addListener($vector);
-            $newUserEmailEventHandler->addListener('org::allbinary::logic::communication::smtp::event::modules::log::LogUserEmailEventListenerModule'->new());
-            $self->{userEmailEventHandlerHashMap}->put($userEmailEventNameData, $newUserEmailEventHandler);
-            return $newUserEmailEventHandler;
+            set newUserEmailEventHandler [::UserEmailEventHandler new]
+            set vector [::EmailEventHandlerUtil::getUserEmailEventListenerVector $abeClientInformation $userEmailEventNameData $userInterface]
+            $newUserEmailEventHandler addListener $vector
+            $newUserEmailEventHandler addListener [::LogUserEmailEventListenerModule new]
+            $userEmailEventHandlerHashMap put $userEmailEventNameData $newUserEmailEventHandler
+            return $newUserEmailEventHandler
         } else {
-            if ($org::allbinary::logic::communication::smtp::event::handler::factory::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::smtp::event::handler::factory::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{EMAILLOGGING})) {
-                $self->{logUtil}->putF("Returning existing UserEmailEventHandler", $self, $self->{commonStrings}->{GET_INSTANCE});
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget EMAILLOGGING]]} {
+                $logUtil putF "Returning existing UserEmailEventHandler" [self] [$commonStrings jget GET_INSTANCE]
             }
-            return $userEmailEventHandler;
+            return $userEmailEventHandler
         }
+    }
+}
+jregisterclass {org.allbinary.logic.communication.smtp.event.handler.factory.UserEmailEventHandlerSingletons} ::UserEmailEventHandlerSingletons
+
+namespace eval ::UserEmailEventHandlerSingletons {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::UserEmailEventHandlerSingletons new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::UserEmailEventHandlerSingletons::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::user::UserInterface ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::smtp::event::UserEmailEventNameData ();
-use org::allbinary::logic::communication::smtp::event::handler::EmailEventHandlerUtil ();
-use org::allbinary::logic::communication::smtp::event::handler::UserEmailEventHandler ();
-use org::allbinary::logic::communication::smtp::event::modules::log::LogUserEmailEventListenerModule ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::string::CommonStrings ();
-
-1;
 

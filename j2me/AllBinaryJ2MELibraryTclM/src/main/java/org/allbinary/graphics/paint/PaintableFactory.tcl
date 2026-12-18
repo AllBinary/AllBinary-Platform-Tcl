@@ -29,9 +29,7 @@ oo::define ::PaintableFactory {
     }
 
     constructor {} {
-        my initDefaults_PaintableFactory
         next
-        my initFields_PaintableFactory
     }
     
 

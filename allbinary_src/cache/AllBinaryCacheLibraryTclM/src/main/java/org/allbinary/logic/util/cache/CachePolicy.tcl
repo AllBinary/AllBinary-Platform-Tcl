@@ -23,9 +23,10 @@ oo::class create ::CachePolicy {
 
 oo::define ::CachePolicy {
     method initDefaults_CachePolicy {} {
-        my jset name {}
-        my jset maxTime 0
-        my jset maxSize 0
+        my variable name maxTime maxSize
+        set name {}
+        set maxTime 0
+        set maxSize 0
     }
     method initFields_CachePolicy {} {
         
@@ -37,7 +38,6 @@ oo::define ::CachePolicy {
     constructor {name maxTime maxSize} {
         my initDefaults_CachePolicy
         next
-        my initFields_CachePolicy
         my jset name $name
         my setMaxTime $maxTime
         my setMaxSize $maxSize

@@ -11,32 +11,34 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tables.transform.info
 
-package org::allbinary::data::tables::transform::info::TransformInfoEntityBuilder;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::TransformInfoEntityBuilder]} {
+    oo::define ::TransformInfoEntityBuilder superclass ::JObject
+} else {
+oo::class create ::TransformInfoEntityBuilder {
+    superclass ::JObject
+}
 }
 
+oo::define ::TransformInfoEntityBuilder {
+    method initDefaults_TransformInfoEntityBuilder {} {
+    }
+    method initFields_TransformInfoEntityBuilder {} {
+        return
+    }
 
-sub getInstance {
-    my ($class) = @_;
-        return 'org::allbinary::data::tables::transform::info::TransformInfoEntityFactory'->getInstance('org::allbinary::logic::visual::transform::info::objectConfig::generator::TransformInfoObjectConfigGeneratorFactory'->getInstance(), 'org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigAndManipulatorFactory'->getInstance(), 'org::allbinary::logic::visual::transform::info::TransformInfoHttpStoreFactory'->getInstance());
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.data.tables.transform.info.TransformInfoEntityBuilder} ::TransformInfoEntityBuilder
+
+namespace eval ::TransformInfoEntityBuilder {
+    proc getInstance {} {
+        return [::TransformInfoEntityFactory::getInstance [::TransformInfoObjectConfigGeneratorFactory::getInstance] [::TransformInfoObjectConfigAndManipulatorFactory::getInstance] [::TransformInfoHttpStoreFactory::getInstance]]
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::visual::transform::info::TransformInfoHttpStoreFactory ();
-use org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigAndManipulatorFactory ();
-use org::allbinary::logic::visual::transform::info::objectConfig::generator::TransformInfoObjectConfigGeneratorFactory ();
-use org::allbinary::data::tables::transform::info::TransformInfoEntityFactory ();
-
-1;
 

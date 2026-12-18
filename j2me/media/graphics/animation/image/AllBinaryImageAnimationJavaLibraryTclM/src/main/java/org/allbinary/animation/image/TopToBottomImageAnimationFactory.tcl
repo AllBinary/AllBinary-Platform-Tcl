@@ -30,9 +30,7 @@ oo::define ::TopToBottomImageAnimationFactory {
     }
     
     constructor {image sequenceArray animationBehaviorFactory} {
-        my initDefaults_TopToBottomImageAnimationFactory
         next $image $sequenceArray [$image getWidth] [$image getHeight] 0 0 $animationBehaviorFactory
-        my initFields_TopToBottomImageAnimationFactory
     }
     
 

@@ -11,70 +11,62 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.log
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::XmlRpcAbeClient}
 
-package org::allbinary::logic::communication::log::XmlRpcRemoteLogClient;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::communication::xmlrpc::XmlRpcAbeClient';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{noCrypt} = 'org::allbinary::logic::system::security::crypt::jcehelper::NoCrypt'->new();
+if {[info object isa class ::XmlRpcRemoteLogClient]} {
+    oo::define ::XmlRpcRemoteLogClient superclass ::XmlRpcAbeClient
+} else {
+oo::class create ::XmlRpcRemoteLogClient {
+    superclass ::XmlRpcAbeClient
+}
 }
 
+oo::define ::XmlRpcRemoteLogClient {
+    method initDefaults_XmlRpcRemoteLogClient {} {
+        my variable noCrypt
+        set noCrypt {}
+    }
+    method initFields_XmlRpcRemoteLogClient {} {
+        my jset noCrypt [::NoCrypt new]
+        return
+    }
+    
+    constructor {clientInfo} {
+        my initDefaults_XmlRpcRemoteLogClient
+        next $clientInfo "SSLLogServ.logUtil"
+        my initFields_XmlRpcRemoteLogClient
+    }
+    
 
-sub new {
-    my ($class, $clientInfo) = @_;
-    my $self = $class->SUPER::new($clientInfo, "SSLLogServ.logUtil");
-    _init_fields($self);
-        # super(...) made $self above
-    return $self;
-}
-
-
-# throws Exception
-sub get {
-    my ($self, $anyType) = @_;
+    method get {anyType} {
         try {
-            my $param = 'org::allbinary::util::BasicArrayListD'->new();
-            my $serverUrl = $self->getClientInfo()->getLicenseServer($self->getServer());
-            my $index = rindex($serverUrl, "/");
-            $serverUrl = substr($serverUrl, 0, ($index + 1) - (0)) . "logservssl.php";
-            my $xmlRpcClient = 'org::apache::xmlrpc::XmlRpcClient'->new($serverUrl);
-            $self->setClient($xmlRpcClient);
-            $xmlRpcClient->setBasicAuthentication('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-            my $hashtable = $anyType;
-            $param->add($hashtable);
-            my $result = $xmlRpcClient->executeWithCrypt($self->getRemoteMethod(), $param, $self->{noCrypt});
-            print('org::allbinary::string::CommonLabels'->getInstance()->{RESULT_} + 'org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE} . $result->toString(), "\n");
-            return $result;
-        } catch ($e) {
-            print("IOException Trying Other Servers", "\n");
-            if (!("" . $e)->startsWith($self->{HOST_NOT_RESOLVED})) {
-                return $self->tryAnother($anyType);
+            set param [::BasicArrayListD new]
+            set serverUrl [[my getClientInfo] getLicenseServer [my getServer]]
+            set index [jstringfind $serverUrl "/" last]
+            set serverUrl [string cat [jsubstring $serverUrl 0 [jint [expr {$index + 1}]]] "logservssl.php"]
+            set xmlRpcClient [::XmlRpcClient new $serverUrl]
+            my setClient $xmlRpcClient
+            $xmlRpcClient setBasicAuthentication [[::StringUtil::getInstance] jget EMPTY_STRING] [[::StringUtil::getInstance] jget EMPTY_STRING]
+            set hashtable $anyType
+            $param add $hashtable
+            set result [$xmlRpcClient executeWithCrypt [my getRemoteMethod] $param [my jget noCrypt]]
+            puts [jstr [string cat [string cat [[::CommonLabels::getInstance] jget RESULT_] [[::CommonSeps::getInstance] jget NEW_LINE]] [jstr $result]]]
+            return $result
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            puts [jstr "IOException Trying Other Servers"]
+            if {[expr {![[$e getMessage] startsWith [my jget HOST_NOT_RESOLVED]]}]} {
+                return [my tryAnother $anyType]
             } else {
-                die ($self->{HOST_NOT_RESOLVED_MSG});
+                ::error [jexception Exception [my jget HOST_NOT_RESOLVED_MSG]]
             }
         }
+    }
+}
+jregisterclass {org.allbinary.logic.communication.log.XmlRpcRemoteLogClient} ::XmlRpcRemoteLogClient
+
+namespace eval ::XmlRpcRemoteLogClient {
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::string::StringUtil ();
-# use java::io::IOException ();
-use org::apache::xmlrpc::XmlRpcClient ();
-use org::apache::xmlrpc::XmlRpcException ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::communication::xmlrpc::XmlRpcAbeClient ();
-use org::allbinary::logic::system::security::crypt::jcehelper::NoCrypt ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::util::ABHashtable ();
-use java::lang::System ();
-
-1;
 

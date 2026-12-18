@@ -23,8 +23,9 @@ oo::class create ::BaseTouchInput {
 
 oo::define ::BaseTouchInput {
     method initDefaults_BaseTouchInput {} {
-        my jset commonStrings {}
-        my jset basicArrayListUtil {}
+        my variable commonStrings basicArrayListUtil
+        set commonStrings {}
+        set basicArrayListUtil {}
     }
     method initFields_BaseTouchInput {} {
         my jset commonStrings [::CommonStrings::getInstance]

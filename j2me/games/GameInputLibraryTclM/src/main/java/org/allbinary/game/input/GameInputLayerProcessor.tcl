@@ -30,9 +30,7 @@ oo::define ::GameInputLayerProcessor {
     }
     
     constructor {} {
-        my initDefaults_GameInputLayerProcessor
         next [::GameInputLayerManager new]
-        my initFields_GameInputLayerProcessor
     }
     
 

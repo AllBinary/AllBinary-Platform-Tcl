@@ -23,7 +23,8 @@ oo::class create ::GLHolder {
 
 oo::define ::GLHolder {
     method initDefaults_GLHolder {} {
-        my jset isCreated false
+        my variable isCreated
+        set isCreated false
     }
     method initFields_GLHolder {} {
         my jset isCreated true

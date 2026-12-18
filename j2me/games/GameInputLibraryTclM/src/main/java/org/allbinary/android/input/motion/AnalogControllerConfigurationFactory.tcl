@@ -23,10 +23,11 @@ oo::class create ::AnalogControllerConfigurationFactory {
 
 oo::define ::AnalogControllerConfigurationFactory {
     method initDefaults_AnalogControllerConfigurationFactory {} {
-        my jset SCALE_FACTOR 0
-        my jset SCALE_VALUE 0
-        my jset available false
-        my jset analogControllerConfigurationEvent {}
+        my variable SCALE_FACTOR SCALE_VALUE available analogControllerConfigurationEvent
+        set SCALE_FACTOR 0
+        set SCALE_VALUE 0
+        set available false
+        set analogControllerConfigurationEvent {}
     }
     method initFields_AnalogControllerConfigurationFactory {} {
         my jset SCALE_FACTOR [[::ScaleFactorFactory::getInstance] jget DEFAULT_SCALE_FACTOR]

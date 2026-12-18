@@ -11,99 +11,103 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.game.paint
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Paintable}
 
 #HTMLForJ2ME
-package org::allbinary::game::paint::AboutPaintable;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use POSIX ();
-use parent -norequire,'org::allbinary::graphics::paint::Paintable','org::allbinary::graphics::font::UpdateMyFontInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{displayInfoSingleton} = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
-    $self->{ABOUT} = 'org::allbinary::graphics::displayable::CanvasStrings'->getInstance()->{ABOUT};
-    $self->{info} = undef;
-    $self->{developers} = undef;
-    $self->{paintableArray} = [$self];
-    $self->{myFontProcessor} = 'org::allbinary::graphics::font::UpdateMyFontProcessor'->new($self);
-    $self->{charHeight} = 0;
-    $self->{aboutBeginWidth} = 0;
-    $self->{infoBeginWidth} = undef;
-    $self->{developersBeginWidth} = undef;
-    $self->{anchor} = $org::allbinary::graphics::Anchor::TOP_LEFT;
+if {[info object isa class ::AboutPaintable]} {
+    oo::define ::AboutPaintable superclass ::Paintable
+} else {
+oo::class create ::AboutPaintable {
+    superclass ::Paintable
+}
 }
 
+oo::define ::AboutPaintable {
+    method initDefaults_AboutPaintable {} {
+        my variable displayInfoSingleton ABOUT info developers paintableArray myFontProcessor charHeight aboutBeginWidth infoBeginWidth developersBeginWidth anchor
+        set displayInfoSingleton {}
+        set ABOUT {}
+        set info {}
+        set developers {}
+        set paintableArray {}
+        set myFontProcessor {}
+        set charHeight 0
+        set aboutBeginWidth 0
+        set infoBeginWidth {}
+        set developersBeginWidth {}
+        set anchor 0
+    }
+    method initFields_AboutPaintable {} {
+        my jset displayInfoSingleton [::DisplayInfoSingleton::getInstance]
+        my jset ABOUT [[::CanvasStrings::getInstance] jget ABOUT]
+        
+        
+        my jset paintableArray [jarrayfrom [list [self]] {ClassOrInterfaceType}]
+        my jset myFontProcessor [::UpdateMyFontProcessor new [self]]
+        
+        
+        
+        
+        my jset anchor [::Anchor::staticGet_TOP_LEFT]
+        return
+    }
+    
+    
+    constructor {info developers} {
+        my initDefaults_AboutPaintable
+        next
+        my initFields_AboutPaintable
+        my jset info $info
+        my jset infoBeginWidth [jarray [[my jget info] length] 0 {INT}]
+        my jset developers $developers
+        my jset developersBeginWidth [jarray [[my jget developers] length] 0 {INT}]
+    }
+    
 
-sub getInstance {
-    my ($class, $info, $developers) = @_;
-        return 'org::allbinary::game::paint::AboutPaintable'->new($info, $developers);
-}
-
-
-sub new {
-    my ($class, $info, $developers) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{info} = $info;
-        $self->{infoBeginWidth} = [(0) x (scalar(@{$self->{info}}))];
-        $self->{developers} = $developers;
-        $self->{developersBeginWidth} = [(0) x (scalar(@{$self->{developers}}))];
-    return $self;
-}
-
-
-sub updateMeasurement {
-    my ($self, $graphics) = @_;
-        my $font = $graphics->getFont();
-        $self->{charHeight} = $font->getHeight();
-        $self->{aboutBeginWidth} = (POSIX::floor(($font->stringWidth($self->{ABOUT})) / (2 ** (1))));
-        my $infoSize = scalar(@{$self->{info}});
-        for (my $index = 0; $index < $infoSize; $index++) {
-            $self->{infoBeginWidth}->[$index] = (POSIX::floor(($font->stringWidth($self->{info}->[$index])) / (2 ** (1))));
+    method updateMeasurement {graphics} {
+        my variable info developers
+        set font [$graphics getFont]
+        my jset charHeight [$font getHeight]
+        my jset aboutBeginWidth [expr {[$font stringWidth [my jget ABOUT]] >> 1}]
+        set infoSize [$info length]
+        for {set index 0} {[expr {$index < $infoSize}]} {jpostincr index 1} {
+            [my jget infoBeginWidth] set $index [expr {[$font stringWidth [$info get $index]] >> 1}]
         }
-        my $size = scalar(@{$self->{developers}});
-        for (my $index = 0; $index < $size; $index++) {
-            $self->{developersBeginWidth}->[$index] = (POSIX::floor(($font->stringWidth($self->{developers}->[$index])) / (2 ** (1))));
+        set size [$developers length]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            [my jget developersBeginWidth] set $index [expr {[$font stringWidth [$developers get $index]] >> 1}]
         }
-        $self->{myFontProcessor} = 'org::allbinary::graphics::font::MyFontProcessor'->getInstance();
+        my jset myFontProcessor [::MyFontProcessor::getInstance]
+    }
+    
+
+    method getPaintableArrayInstance {} {
+        return [my jget paintableArray]
+    }
+    
+
+    method paint {graphics} {
+        my variable info developers charHeight anchor
+        [my jget myFontProcessor] process $graphics
+        set halfWidth [[my jget displayInfoSingleton] getLastHalfWidth]
+        $graphics drawString [my jget ABOUT] [jint [expr {$halfWidth - [my jget aboutBeginWidth]}]] [jint [expr {2 * $charHeight}]] $anchor
+        set infoSize [$info length]
+        for {set index 0} {[expr {$index < $infoSize}]} {jpostincr index 1} {
+            $graphics drawString [$info get $index] [jint [expr {$halfWidth - [[my jget infoBeginWidth] get $index]}]] [jint [expr {[jint [expr {4 + $index}]] * $charHeight}]] $anchor
+        }
+        set size [$developers length]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            $graphics drawString [$developers get $index] [jint [expr {$halfWidth - [[my jget developersBeginWidth] get $index]}]] [jint [expr {[jint [expr {[jint [expr {5 + $infoSize}]] + $index}]] * $charHeight}]] $anchor
+        }
+    }
+}
+jregisterclass {org.allbinary.game.paint.AboutPaintable} ::AboutPaintable {::UpdateMyFontInterface}
+
+namespace eval ::AboutPaintable {
+    proc getInstance {info developers} {
+        return [::AboutPaintable new $info $developers]
+    }
 }
 
-
-sub getPaintableArrayInstance {
-    my ($self) = @_;
-        return $self->{paintableArray};
-}
-
-
-sub paint {
-    my ($self, $graphics) = @_;
-        $self->{myFontProcessor}->process($graphics);
-        my $halfWidth = $self->{displayInfoSingleton}->getLastHalfWidth();
-        $graphics->drawString($self->{ABOUT}, $halfWidth - $self->{aboutBeginWidth}, 2 * $self->{charHeight}, $self->{anchor});
-        my $infoSize = scalar(@{$self->{info}});
-        for (my $index = 0; $index < $infoSize; $index++) {
-            $graphics->drawString($self->{info}->[$index], $halfWidth - $self->{infoBeginWidth}->[$index], (4 + $index) * $self->{charHeight}, $self->{anchor});
-        }
-        my $size = scalar(@{$self->{developers}});
-        for (my $index = 0; $index < $size; $index++) {
-            $graphics->drawString($self->{developers}->[$index], $halfWidth - $self->{developersBeginWidth}->[$index], (5 + $infoSize + $index) * $self->{charHeight}, $self->{anchor});
-        }
-}
-
-use java::lang::Object ();
-use javax::microedition::lcdui::Font ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::graphics::Anchor ();
-use org::allbinary::graphics::displayable::CanvasStrings ();
-use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
-use org::allbinary::graphics::font::MyFontProcessor ();
-use org::allbinary::graphics::font::UpdateMyFontInterface ();
-use org::allbinary::graphics::font::UpdateMyFontProcessor ();
-use org::allbinary::graphics::paint::Paintable ();
-
-1;
 

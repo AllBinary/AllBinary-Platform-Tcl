@@ -23,12 +23,13 @@ oo::class create ::AnalogControllerHelper {
 
 oo::define ::AnalogControllerHelper {
     method initDefaults_AnalogControllerHelper {} {
-        my jset reduceTimeFactor 0
-        my jset SCALE_VALUE 0
-        my jset rightTimeElapsedHelper {}
-        my jset leftTimeElapsedHelper {}
-        my jset downTimeElapsedHelper {}
-        my jset upTimeElapsedHelper {}
+        my variable reduceTimeFactor SCALE_VALUE rightTimeElapsedHelper leftTimeElapsedHelper downTimeElapsedHelper upTimeElapsedHelper
+        set reduceTimeFactor 0
+        set SCALE_VALUE 0
+        set rightTimeElapsedHelper {}
+        set leftTimeElapsedHelper {}
+        set downTimeElapsedHelper {}
+        set upTimeElapsedHelper {}
     }
     method initFields_AnalogControllerHelper {} {
         
@@ -49,32 +50,36 @@ oo::define ::AnalogControllerHelper {
     
 
     method right {collidableDestroyableDamageableLayer xAnalogValue} {
-        [my jget rightTimeElapsedHelper] jset delay [expr {[jint [expr {[my jget SCALE_VALUE] - $xAnalogValue}]] >> [my jget reduceTimeFactor]}]
-        if {[[my jget rightTimeElapsedHelper] isTimeTNT]} {
+        my variable rightTimeElapsedHelper
+        $rightTimeElapsedHelper jset delay [expr {[jint [expr {[my jget SCALE_VALUE] - $xAnalogValue}]] >> [my jget reduceTimeFactor]}]
+        if {[$rightTimeElapsedHelper isTimeTNT]} {
             $collidableDestroyableDamageableLayer right
         }
     }
     
 
     method left {collidableDestroyableDamageableLayer xAnalogValue} {
-        [my jget leftTimeElapsedHelper] jset delay [expr {[jint [expr {[my jget SCALE_VALUE] + $xAnalogValue}]] >> [my jget reduceTimeFactor]}]
-        if {[[my jget leftTimeElapsedHelper] isTimeTNT]} {
+        my variable leftTimeElapsedHelper
+        $leftTimeElapsedHelper jset delay [expr {[jint [expr {[my jget SCALE_VALUE] + $xAnalogValue}]] >> [my jget reduceTimeFactor]}]
+        if {[$leftTimeElapsedHelper isTimeTNT]} {
             $collidableDestroyableDamageableLayer left
         }
     }
     
 
     method up {collidableDestroyableDamageableLayer xAnalogValue} {
-        [my jget upTimeElapsedHelper] jset delay [expr {[jint [expr {[my jget SCALE_VALUE] - $xAnalogValue}]] >> [my jget reduceTimeFactor]}]
-        if {[[my jget upTimeElapsedHelper] isTimeTNT]} {
+        my variable upTimeElapsedHelper
+        $upTimeElapsedHelper jset delay [expr {[jint [expr {[my jget SCALE_VALUE] - $xAnalogValue}]] >> [my jget reduceTimeFactor]}]
+        if {[$upTimeElapsedHelper isTimeTNT]} {
             $collidableDestroyableDamageableLayer up
         }
     }
     
 
     method down {collidableDestroyableDamageableLayer xAnalogValue} {
-        [my jget downTimeElapsedHelper] jset delay [expr {[jint [expr {[my jget SCALE_VALUE] + $xAnalogValue}]] >> [my jget reduceTimeFactor]}]
-        if {[[my jget downTimeElapsedHelper] isTimeTNT]} {
+        my variable downTimeElapsedHelper
+        $downTimeElapsedHelper jset delay [expr {[jint [expr {[my jget SCALE_VALUE] + $xAnalogValue}]] >> [my jget reduceTimeFactor]}]
+        if {[$downTimeElapsedHelper isTimeTNT]} {
             $collidableDestroyableDamageableLayer down
         }
     }

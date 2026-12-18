@@ -30,9 +30,7 @@ oo::define ::ExplosionBasicSound {
     }
     
     constructor {} {
-        my initDefaults_ExplosionBasicSound
         next "resource:/wav/explosion.wav"
-        my initFields_ExplosionBasicSound
     }
     
 }

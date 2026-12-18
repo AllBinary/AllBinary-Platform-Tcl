@@ -1,19 +1,29 @@
 # Generated Code Do Not Modify
+# package org.osgi.framework
 
-# Java interface
-package org::osgi::framework::ServiceRegistration;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getReference {
-    my ($self) = @_;
-    die "abstract method getReference";
+if {[info object isa class ::ServiceRegistration]} {
+    oo::define ::ServiceRegistration superclass ::JObject
+} else {
+oo::class create ::ServiceRegistration {
+    superclass ::JObject
+}
 }
 
+oo::define ::ServiceRegistration {
+    method initDefaults_ServiceRegistration {} {
+    }
+    method initFields_ServiceRegistration {} {
+        return
+    }
+    
 
-1;
+    method getReference {} {
+        ::error [jexception AbstractMethodError getReference]
+    }
+}
+jregisterclass {org.osgi.framework.ServiceRegistration} ::ServiceRegistration
+
+namespace eval ::ServiceRegistration {
+}
+
 

@@ -11,209 +11,186 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.context.modules.storefronts
 
-# Java interface
-package org::allbinary::business::context::modules::storefronts::BasicStoreFrontInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getTestHtmlPath {
-    my ($self) = @_;
-    die "abstract method getTestHtmlPath";
+if {[info object isa class ::BasicStoreFrontInterface]} {
+    oo::define ::BasicStoreFrontInterface superclass ::JObject
+} else {
+oo::class create ::BasicStoreFrontInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::BasicStoreFrontInterface {
+    method initDefaults_BasicStoreFrontInterface {} {
+    }
+    method initFields_BasicStoreFrontInterface {} {
+        return
+    }
+    
 
-sub getCurrentHostName {
-    my ($self) = @_;
-    die "abstract method getCurrentHostName";
+    method getTestHtmlPath {} {
+        ::error [jexception AbstractMethodError getTestHtmlPath]
+    }
+    
+
+    method getCurrentHostName {} {
+        ::error [jexception AbstractMethodError getCurrentHostName]
+    }
+    
+
+    method getCurrentHostNamePath {} {
+        ::error [jexception AbstractMethodError getCurrentHostNamePath]
+    }
+    
+
+    method getCurrentHomeHostName {} {
+        ::error [jexception AbstractMethodError getCurrentHomeHostName]
+    }
+    
+
+    method getCurrentHomeHostNamePath {} {
+        ::error [jexception AbstractMethodError getCurrentHomeHostNamePath]
+    }
+    
+
+    method getName {} {
+        ::error [jexception AbstractMethodError getName]
+    }
+    
+
+    method getUserName {} {
+        ::error [jexception AbstractMethodError getUserName]
+    }
+    
+
+    method getBasketName {} {
+        ::error [jexception AbstractMethodError getBasketName]
+    }
+    
+
+    method getHomeHostName {} {
+        ::error [jexception AbstractMethodError getHomeHostName]
+    }
+    
+
+    method getHomeHostNamePath {} {
+        ::error [jexception AbstractMethodError getHomeHostNamePath]
+    }
+    
+
+    method getHostName {} {
+        ::error [jexception AbstractMethodError getHostName]
+    }
+    
+
+    method getHostNamePath {} {
+        ::error [jexception AbstractMethodError getHostNamePath]
+    }
+    
+
+    method getTestHomeHostName {} {
+        ::error [jexception AbstractMethodError getTestHomeHostName]
+    }
+    
+
+    method getTestHomeHostNamePath {} {
+        ::error [jexception AbstractMethodError getTestHomeHostNamePath]
+    }
+    
+
+    method getTestHostName {} {
+        ::error [jexception AbstractMethodError getTestHostName]
+    }
+    
+
+    method getTestHostNamePath {} {
+        ::error [jexception AbstractMethodError getTestHostNamePath]
+    }
+    
+
+    method getStaticPath {} {
+        ::error [jexception AbstractMethodError getStaticPath]
+    }
+    
+
+    method getCategoryPath {} {
+        ::error [jexception AbstractMethodError getCategoryPath]
+    }
+    
+
+    method getSubStores {} {
+        ::error [jexception AbstractMethodError getSubStores]
+    }
+    
+
+    method getTagLocation {} {
+        ::error [jexception AbstractMethodError getTagLocation]
+    }
+    
+
+    method getPackageLocation {} {
+        ::error [jexception AbstractMethodError getPackageLocation]
+    }
+    
+
+    method getInventoryControl {} {
+        ::error [jexception AbstractMethodError getInventoryControl]
+    }
+    
+
+    method getFtp {} {
+        ::error [jexception AbstractMethodError getFtp]
+    }
+    
+
+    method getFtpPath {} {
+        ::error [jexception AbstractMethodError getFtpPath]
+    }
+    
+
+    method getFtpUserName {} {
+        ::error [jexception AbstractMethodError getFtpUserName]
+    }
+    
+
+    method getFtpPassword {} {
+        ::error [jexception AbstractMethodError getFtpPassword]
+    }
+    
+
+    method getTestFtp {} {
+        ::error [jexception AbstractMethodError getTestFtp]
+    }
+    
+
+    method getTestFtpPath {} {
+        ::error [jexception AbstractMethodError getTestFtpPath]
+    }
+    
+
+    method getTestFtpUserName {} {
+        ::error [jexception AbstractMethodError getTestFtpUserName]
+    }
+    
+
+    method getTestFtpPassword {} {
+        ::error [jexception AbstractMethodError getTestFtpPassword]
+    }
+    
+
+    method getTimeCreated {} {
+        ::error [jexception AbstractMethodError getTimeCreated]
+    }
+    
+
+    method getLastModified {} {
+        ::error [jexception AbstractMethodError getLastModified]
+    }
+}
+jregisterclass {org.allbinary.business.context.modules.storefronts.BasicStoreFrontInterface} ::BasicStoreFrontInterface
+
+namespace eval ::BasicStoreFrontInterface {
 }
 
-
-sub getCurrentHostNamePath {
-    my ($self) = @_;
-    die "abstract method getCurrentHostNamePath";
-}
-
-
-sub getCurrentHomeHostName {
-    my ($self) = @_;
-    die "abstract method getCurrentHomeHostName";
-}
-
-
-sub getCurrentHomeHostNamePath {
-    my ($self) = @_;
-    die "abstract method getCurrentHomeHostNamePath";
-}
-
-
-sub getName {
-    my ($self) = @_;
-    die "abstract method getName";
-}
-
-
-sub getUserName {
-    my ($self) = @_;
-    die "abstract method getUserName";
-}
-
-
-sub getBasketName {
-    my ($self) = @_;
-    die "abstract method getBasketName";
-}
-
-
-sub getHomeHostName {
-    my ($self) = @_;
-    die "abstract method getHomeHostName";
-}
-
-
-sub getHomeHostNamePath {
-    my ($self) = @_;
-    die "abstract method getHomeHostNamePath";
-}
-
-
-sub getHostName {
-    my ($self) = @_;
-    die "abstract method getHostName";
-}
-
-
-sub getHostNamePath {
-    my ($self) = @_;
-    die "abstract method getHostNamePath";
-}
-
-
-sub getTestHomeHostName {
-    my ($self) = @_;
-    die "abstract method getTestHomeHostName";
-}
-
-
-sub getTestHomeHostNamePath {
-    my ($self) = @_;
-    die "abstract method getTestHomeHostNamePath";
-}
-
-
-sub getTestHostName {
-    my ($self) = @_;
-    die "abstract method getTestHostName";
-}
-
-
-sub getTestHostNamePath {
-    my ($self) = @_;
-    die "abstract method getTestHostNamePath";
-}
-
-
-sub getStaticPath {
-    my ($self) = @_;
-    die "abstract method getStaticPath";
-}
-
-
-sub getCategoryPath {
-    my ($self) = @_;
-    die "abstract method getCategoryPath";
-}
-
-
-# throws Exception
-sub getSubStores {
-    my ($self) = @_;
-    die "abstract method getSubStores";
-}
-
-
-sub getTagLocation {
-    my ($self) = @_;
-    die "abstract method getTagLocation";
-}
-
-
-sub getPackageLocation {
-    my ($self) = @_;
-    die "abstract method getPackageLocation";
-}
-
-
-sub getInventoryControl {
-    my ($self) = @_;
-    die "abstract method getInventoryControl";
-}
-
-
-sub getFtp {
-    my ($self) = @_;
-    die "abstract method getFtp";
-}
-
-
-sub getFtpPath {
-    my ($self) = @_;
-    die "abstract method getFtpPath";
-}
-
-
-sub getFtpUserName {
-    my ($self) = @_;
-    die "abstract method getFtpUserName";
-}
-
-
-sub getFtpPassword {
-    my ($self) = @_;
-    die "abstract method getFtpPassword";
-}
-
-
-sub getTestFtp {
-    my ($self) = @_;
-    die "abstract method getTestFtp";
-}
-
-
-sub getTestFtpPath {
-    my ($self) = @_;
-    die "abstract method getTestFtpPath";
-}
-
-
-sub getTestFtpUserName {
-    my ($self) = @_;
-    die "abstract method getTestFtpUserName";
-}
-
-
-sub getTestFtpPassword {
-    my ($self) = @_;
-    die "abstract method getTestFtpPassword";
-}
-
-
-sub getTimeCreated {
-    my ($self) = @_;
-    die "abstract method getTimeCreated";
-}
-
-
-sub getLastModified {
-    my ($self) = @_;
-    die "abstract method getLastModified";
-}
-
-use org::allbinary::util::BasicArrayList ();
-
-1;
 

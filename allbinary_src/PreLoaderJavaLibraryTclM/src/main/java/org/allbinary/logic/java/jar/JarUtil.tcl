@@ -11,78 +11,74 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.java.jar
 
-package org::allbinary::logic::java::jar::JarUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{jarURL} = undef;
+if {[info object isa class ::JarUtil]} {
+    oo::define ::JarUtil superclass ::JObject
+} else {
+oo::class create ::JarUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::JarUtil {
+    method initDefaults_JarUtil {} {
+        my variable jarURL
+        set jarURL {}
+    }
+    method initFields_JarUtil {} {
+        
+        return
+    }
+    
+    constructor {jarURL} {
+        my initDefaults_JarUtil
+        next
+        my jset jarURL $jarURL
+    }
+    
 
-sub new {
-    my ($class, $jarURL) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{jarURL} = $jarURL;
-    return $self;
-}
-
-
-sub show {
-    my ($self) = @_;
-        my $cache = [(0) x (1024)];
+    method show {} {
+        set cache [jarray 1024 0 {BYTE}]
         try {
-            my $conn = $self->{jarURL}->openConnection();
-            my $jis = 'java::util::jar::JarInputStream'->new($conn->getInputStream());
-            while (1) {
-                my $entry = $jis->getNextJarEntry();
-                if (defined($entry)) {
-                    if (!$entry->isDirectory()) {
-                        my $offset = 0;
-                        my $i = 0;
-                        while ((($i = $jis->read($cache, $offset, scalar(@{$cache}) - $offset))) != -1) {
-                            $offset += $i;
-                            if ($offset >= scalar(@{$cache})) {
-                                my $newcache = [(0) x (scalar(@{$cache}) + 1024)];
-                                @{$newcache}[0 .. 0 + scalar(@{$cache}) - 1] = @{$cache}[0 .. 0 + scalar(@{$cache}) - 1];
-                                $cache = $newcache;
+            set conn [[my jget jarURL] openConnection]
+            set jis [::JarInputStream new [$conn getInputStream]]
+            while {true} {
+                set entry [$jis getNextJarEntry]
+                if {[expr {$entry ne {}}]} {
+                    if {[expr {![$entry isDirectory]}]} {
+                        set offset 0
+                        set i 0
+                        while {[expr {[set i [$jis read $cache $offset [jint [expr {[$cache length] - $offset}]]]] != [expr {-1}]}]} {
+                            set offset [jint [expr {$offset + $i}]]
+                            if {[expr {$offset >= [$cache length]}]} {
+                                set newcache [jarray [jint [expr {[$cache length] + 1024}]] 0 {BYTE}]
+                                jarraycopy $cache 0 $newcache 0 [$cache length]
+                                set cache $newcache
                             }
                         }
-                        my $tmp = [(0) x ($offset)];
-                        @{$tmp}[0 .. 0 + $offset - 1] = @{$cache}[0 .. 0 + $offset - 1];
-                        print($entry->getName(), "\n");
+                        set tmp [jarray $offset 0 {BYTE}]
+                        jarraycopy $cache 0 $tmp 0 $offset
+                        puts [jstr [$entry getName]]
                     }
                 } else {
-                    last;
+                    break
                 }
             }
-        } catch ($ex) {
-            print(STDERR $ex, "\n");
-            print(STDERR $ex, "\n");
+        } on error {ex jcatchOptions} {
+            set ex [jcaughtThrowable $ex $jcatchOptions]
+            puts [jstr $ex]
+            $ex printStackTrace
         }
+    }
+    
+}
+jregisterclass {org.allbinary.logic.java.jar.JarUtil} ::JarUtil
+
+namespace eval ::JarUtil {
+    proc main {args} {
+        [::JarUtil new [::URL new "file:///G:/mnt/bc/mydev/working/j2me/MiniSpaceWars/MiniSpaceWars/dist/MiniSpaceWars.jar"]] show
+    }
 }
 
-
-# throws Exception
-sub main {
-    my ($class, $args) = @_;
-        'org::allbinary::logic::java::jar::JarUtil'->new('java::net::URL'->new("file:///G:/mnt/bc/mydev/working/j2me/MiniSpaceWars/MiniSpaceWars/dist/MiniSpaceWars.jar"))->show();
-}
-
-use java::lang::Object ();
-# use java::io::IOException ();
-# use java::net::URL ();
-# use java::net::URLConnection ();
-# use java::util::jar::JarEntry ();
-# use java::util::jar::JarInputStream ();
-use java::lang::System ();
-
-1;
 

@@ -23,9 +23,10 @@ oo::class create ::Group {
 
 oo::define ::Group {
     method initDefaults_Group {} {
-        my jset name {}
-        my jset teamId 0
-        my jset string {}
+        my variable name teamId string
+        set name {}
+        set teamId 0
+        set string {}
     }
     method initFields_Group {} {
         my jset name [[::StringUtil::getInstance] jget EMPTY_STRING]

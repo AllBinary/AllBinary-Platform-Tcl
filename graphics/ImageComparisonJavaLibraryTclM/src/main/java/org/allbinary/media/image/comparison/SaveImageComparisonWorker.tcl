@@ -11,87 +11,83 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image.comparison
 
-package org::allbinary::media::image::comparison::SaveImageComparisonWorker;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::media::image::comparison::ImageComparisonResultsListener';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{running} = 0;
-    $self->{imageComparisonInfoVector} = 'org::allbinary::util::BasicArrayListD'->new();
+if {[info object isa class ::SaveImageComparisonWorker]} {
+    oo::define ::SaveImageComparisonWorker superclass ::JObject
+} else {
+oo::class create ::SaveImageComparisonWorker {
+    superclass ::JObject
+}
 }
 
+oo::define ::SaveImageComparisonWorker {
+    method initDefaults_SaveImageComparisonWorker {} {
+        my variable logUtil commonStrings running imageComparisonInfoVector
+        set logUtil {}
+        set commonStrings {}
+        set running false
+        set imageComparisonInfoVector {}
+    }
+    method initFields_SaveImageComparisonWorker {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        
+        my jset imageComparisonInfoVector [::BasicArrayListD new]
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_SaveImageComparisonWorker
+        next
+        my initFields_SaveImageComparisonWorker
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
+    method onImageComparisonResultsEvent {imageComparisonResultsEvent} {
+        [my jget imageComparisonInfoVector] add $imageComparisonResultsEvent
+        my run
+    }
+    
 
+    method onEvent {allBinaryEventObject} {
+        my onImageComparisonResultsEvent $allBinaryEventObject
+    }
+    
 
-sub onImageComparisonResultsEvent {
-    my ($self, $imageComparisonResultsEvent) = @_;
-        $self->{imageComparisonInfoVector}->add($imageComparisonResultsEvent);
-        $self->run();
-}
+    method isRunning {} {
+        return [my jget running]
+    }
+    
 
+    method setRunning {running} {
+        my jset running $running
+    }
+    
 
-sub onEvent {
-    my ($self, $allBinaryEventObject) = @_;
-        $self->onImageComparisonResultsEvent($allBinaryEventObject);
-}
-
-
-sub isRunning {
-    my ($self) = @_;
-        return $self->{running};
-}
-
-
-sub setRunning {
-    my ($self, $running) = @_;
-        $self->{running} = $running;
-}
-
-
-sub run {
-    my ($self) = @_;
+    method run {} {
+        my variable logUtil commonStrings imageComparisonInfoVector
         try {
-            $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{RUN});
-            $self->setRunning(1);
-            my $timeHelper = 'org::allbinary::time::TimeDelayHelper'->new(1000);
-            $timeHelper->setStartTimeTNT();
-            my $imageComparisonResultsEvent = $self->{imageComparisonInfoVector}->get(0);
-            my $imageComparisonInfo = $imageComparisonResultsEvent->getImageComparisonResult();
-            $self->{logUtil}->putF($imageComparisonInfo->toString(), $self, $self->{commonStrings}->{RUN});
-            'org::allbinary::media::image::comparison::ComparisonImageInputOutput'->new()->save($imageComparisonInfo, $imageComparisonInfo->getFrameTwo());
-            $self->{imageComparisonInfoVector}->remove($imageComparisonInfo);
-            $self->{logUtil}->putF('org::allbinary::string::CommonLabels'->getInstance()->{ELAPSED} + $timeHelper->getElapsedTNT(), $self, $self->{commonStrings}->{RUN});
-            $self->{logUtil}->putF($self->{commonStrings}->{END}, $self, $self->{commonStrings}->{RUN});
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{RUN}, $e);
+            $logUtil putF [$commonStrings jget START] [self] [$commonStrings jget RUN]
+            my setRunning true
+            set timeHelper [::TimeDelayHelper new 1000]
+            $timeHelper setStartTimeTNT
+            set imageComparisonResultsEvent [$imageComparisonInfoVector get 0]
+            set imageComparisonInfo [$imageComparisonResultsEvent getImageComparisonResult]
+            $logUtil putF [jstr $imageComparisonInfo] [self] [$commonStrings jget RUN]
+            [::ComparisonImageInputOutput new] save $imageComparisonInfo [$imageComparisonInfo getFrameTwo]
+            $imageComparisonInfoVector remove $imageComparisonInfo
+            $logUtil putF [string cat [[::CommonLabels::getInstance] jget ELAPSED] [jstr [$timeHelper getElapsedTNT]]] [self] [$commonStrings jget RUN]
+            $logUtil putF [$commonStrings jget END] [self] [$commonStrings jget RUN]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget RUN] $e
         }
+    }
+}
+jregisterclass {org.allbinary.media.image.comparison.SaveImageComparisonWorker} ::SaveImageComparisonWorker {::ImageComparisonResultsListener}
+
+namespace eval ::SaveImageComparisonWorker {
 }
 
-use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::time::TimeDelayHelper ();
-use org::allbinary::media::image::comparison::ImageComparisonResultsListener ();
-use org::allbinary::media::image::comparison::ComparisonImageInputOutput ();
-
-1;
 

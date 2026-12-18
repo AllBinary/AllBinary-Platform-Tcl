@@ -31,9 +31,7 @@ oo::define ::BasicMotionGesturesHandler {
     
     
     constructor {} {
-        my initDefaults_BasicMotionGesturesHandler
         next
-        my initFields_BasicMotionGesturesHandler
     }
     
 

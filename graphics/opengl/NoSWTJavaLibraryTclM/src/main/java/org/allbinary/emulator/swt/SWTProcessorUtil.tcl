@@ -23,7 +23,8 @@ oo::class create ::SWTProcessorUtil {
 
 oo::define ::SWTProcessorUtil {
     method initDefaults_SWTProcessorUtil {} {
-        my jset swtProcessor {}
+        my variable swtProcessor
+        set swtProcessor {}
     }
     method initFields_SWTProcessorUtil {} {
         my jset swtProcessor [::SWTProcessor::getInstance]

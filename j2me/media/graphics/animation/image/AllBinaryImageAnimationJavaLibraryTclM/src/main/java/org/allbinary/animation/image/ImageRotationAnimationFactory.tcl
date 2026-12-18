@@ -24,7 +24,8 @@ oo::class create ::ImageRotationAnimationFactory {
 
 oo::define ::ImageRotationAnimationFactory {
     method initDefaults_ImageRotationAnimationFactory {} {
-        my jset angleIncrement 0
+        my variable angleIncrement
+        set angleIncrement 0
     }
     method initFields_ImageRotationAnimationFactory {} {
         
@@ -34,7 +35,6 @@ oo::define ::ImageRotationAnimationFactory {
     constructor {image width height dx dy angleIncrement animationBehaviorFactory} {
         my initDefaults_ImageRotationAnimationFactory
         next $image [::PrimitiveIntUtil::getArrayInstance] $width $height 0 0 $animationBehaviorFactory
-        my initFields_ImageRotationAnimationFactory
         my jset angleIncrement $angleIncrement
         [my jget animationFactoryInitializationVisitor] jset dx $dx
         [my jget animationFactoryInitializationVisitor] jset dy $dy
@@ -42,11 +42,12 @@ oo::define ::ImageRotationAnimationFactory {
     
 
     method getInstance {instanceId} {
+        my variable angleIncrement
         if {[expr {[expr {[[my jget animationFactoryInitializationVisitor] jget dx] != 0}] || [expr {[[my jget animationFactoryInitializationVisitor] jget dy] != 0}]}]} {
             [my jget animationFactoryImageScaleUtil] processAdjust [self]
-            return [::AdjustedImageBaseRotationAnimation new [my getImage] [::AngleInfo::getInstance [my jget angleIncrement]] [[::AngleFactory::getInstance] jget TOTAL_ANGLE] [[my jget animationFactoryInitializationVisitor] jget dx] [[my jget animationFactoryInitializationVisitor] jget dy] [[my jget animationBehaviorFactory] getOrCreateInstance]]
+            return [::AdjustedImageBaseRotationAnimation new [my getImage] [::AngleInfo::getInstance $angleIncrement] [[::AngleFactory::getInstance] jget TOTAL_ANGLE] [[my jget animationFactoryInitializationVisitor] jget dx] [[my jget animationFactoryInitializationVisitor] jget dy] [[my jget animationBehaviorFactory] getOrCreateInstance]]
         } else {
-            return [::ImageBaseRotationAnimation new [my getImage] [::AngleInfo::getInstance [my jget angleIncrement]] [[::AngleFactory::getInstance] jget TOTAL_ANGLE] [[my jget animationBehaviorFactory] getOrCreateInstance]]
+            return [::ImageBaseRotationAnimation new [my getImage] [::AngleInfo::getInstance $angleIncrement] [[::AngleFactory::getInstance] jget TOTAL_ANGLE] [[my jget animationBehaviorFactory] getOrCreateInstance]]
         }
     }
     

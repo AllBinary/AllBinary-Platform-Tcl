@@ -11,106 +11,105 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.info
 
-package org::allbinary::logic::visual::transform::info::TransformInfoProperties;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{name} = undef;
-    $self->{label} = undef;
-    $self->{description} = undef;
-    $self->{objectFileName} = undef;
-    $self->{objectConfigFileName} = undef;
-    $self->{templateFileName} = undef;
+if {[info object isa class ::TransformInfoProperties]} {
+    oo::define ::TransformInfoProperties superclass ::JObject
+} else {
+oo::class create ::TransformInfoProperties {
+    superclass ::JObject
+}
 }
 
+oo::define ::TransformInfoProperties {
+    method initDefaults_TransformInfoProperties {} {
+        my variable name label description objectFileName objectConfigFileName templateFileName
+        set name {}
+        set label {}
+        set description {}
+        set objectFileName {}
+        set objectConfigFileName {}
+        set templateFileName {}
+    }
+    method initFields_TransformInfoProperties {} {
+        
+        
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {name label description objectFileName objectConfigFileName templateFileName} {
+        my initDefaults_TransformInfoProperties
+        next
+        my jset name $name
+        my jset label $label
+        my jset description $description
+        my jset objectFileName $objectFileName
+        my jset templateFileName $templateFileName
+        my jset objectConfigFileName $objectConfigFileName
+    }
+    
 
-sub new {
-    my ($class, $name, $label, $description, $objectFileName, $objectConfigFileName, $templateFileName) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{name} = $name;
-        $self->{label} = $label;
-        $self->{description} = $description;
-        $self->{objectFileName} = $objectFileName;
-        $self->{templateFileName} = $templateFileName;
-        $self->{objectConfigFileName} = $objectConfigFileName;
-    return $self;
+    method setName {value} {
+        my jset name $value
+    }
+    
+
+    method setDescription {value} {
+        my jset description $value
+    }
+    
+
+    method setViewFile {value} {
+        my jset objectFileName $value
+    }
+    
+
+    method setTemplateFile {value} {
+        my jset templateFileName $value
+    }
+    
+
+    method setObjectConfigFile {value} {
+        my jset objectConfigFileName $value
+    }
+    
+
+    method getName {} {
+        return [my jget name]
+    }
+    
+
+    method getLabel {} {
+        return [my jget label]
+    }
+    
+
+    method getDescription {} {
+        return [my jget description]
+    }
+    
+
+    method getViewFile {} {
+        return [my jget objectFileName]
+    }
+    
+
+    method getTemplateFile {} {
+        return [my jget templateFileName]
+    }
+    
+
+    method getObjectConfigFile {} {
+        return [my jget objectConfigFileName]
+    }
+}
+jregisterclass {org.allbinary.logic.visual.transform.info.TransformInfoProperties} ::TransformInfoProperties
+
+namespace eval ::TransformInfoProperties {
 }
 
-
-sub setName {
-    my ($self, $value) = @_;
-        $self->{name} = $value;
-}
-
-
-sub setDescription {
-    my ($self, $value) = @_;
-        $self->{description} = $value;
-}
-
-
-sub setViewFile {
-    my ($self, $value) = @_;
-        $self->{objectFileName} = $value;
-}
-
-
-sub setTemplateFile {
-    my ($self, $value) = @_;
-        $self->{templateFileName} = $value;
-}
-
-
-sub setObjectConfigFile {
-    my ($self, $value) = @_;
-        $self->{objectConfigFileName} = $value;
-}
-
-
-sub getName {
-    my ($self) = @_;
-        return $self->{name};
-}
-
-
-sub getLabel {
-    my ($self) = @_;
-        return $self->{label};
-}
-
-
-sub getDescription {
-    my ($self) = @_;
-        return $self->{description};
-}
-
-
-sub getViewFile {
-    my ($self) = @_;
-        return $self->{objectFileName};
-}
-
-
-sub getTemplateFile {
-    my ($self) = @_;
-        return $self->{templateFileName};
-}
-
-
-sub getObjectConfigFile {
-    my ($self) = @_;
-        return $self->{objectConfigFileName};
-}
-
-use java::lang::Object ();
-
-1;
 

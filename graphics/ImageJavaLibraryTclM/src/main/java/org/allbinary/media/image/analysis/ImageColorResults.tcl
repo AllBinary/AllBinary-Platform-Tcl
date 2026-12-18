@@ -11,64 +11,64 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image.analysis
 
-package org::allbinary::media::image::analysis::ImageColorResults;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{colorRange} = undef;
-    $self->{colorAverage} = undef;
+if {[info object isa class ::ImageColorResults]} {
+    oo::define ::ImageColorResults superclass ::JObject
+} else {
+oo::class create ::ImageColorResults {
+    superclass ::JObject
+}
 }
 
+oo::define ::ImageColorResults {
+    method initDefaults_ImageColorResults {} {
+        my variable colorRange colorAverage
+        set colorRange {}
+        set colorAverage {}
+    }
+    method initFields_ImageColorResults {} {
+        
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_ImageColorResults
+        next
+        my setColorRange [::ColorRange new]
+        [my getColorRange] setMaxRed [expr {-1}]
+        [my getColorRange] setMaxGreen [expr {-1}]
+        [my getColorRange] setMaxBlue [expr {-1}]
+        [my getColorRange] setMinRed 256
+        [my getColorRange] setMinGreen 256
+        [my getColorRange] setMinBlue 256
+        my setColorAverage [::ColorAverage new]
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->setColorRange('org::allbinary::media::image::analysis::ColorRange'->new());
-        $self->getColorRange()->setMaxRed(-1);
-        $self->getColorRange()->setMaxGreen(-1);
-        $self->getColorRange()->setMaxBlue(-1);
-        $self->getColorRange()->setMinRed(256);
-        $self->getColorRange()->setMinGreen(256);
-        $self->getColorRange()->setMinBlue(256);
-        $self->setColorAverage('org::allbinary::media::image::analysis::ColorAverage'->new());
-    return $self;
+    method getColorRange {} {
+        return [my jget colorRange]
+    }
+    
+
+    method setColorRange {colorRange} {
+        my jset colorRange $colorRange
+    }
+    
+
+    method getColorAverage {} {
+        return [my jget colorAverage]
+    }
+    
+
+    method setColorAverage {colorAverage} {
+        my jset colorAverage $colorAverage
+    }
+}
+jregisterclass {org.allbinary.media.image.analysis.ImageColorResults} ::ImageColorResults
+
+namespace eval ::ImageColorResults {
 }
 
-
-sub getColorRange {
-    my ($self) = @_;
-        return $self->{colorRange};
-}
-
-
-sub setColorRange {
-    my ($self, $colorRange) = @_;
-        $self->{colorRange} = $colorRange;
-}
-
-
-sub getColorAverage {
-    my ($self) = @_;
-        return $self->{colorAverage};
-}
-
-
-sub setColorAverage {
-    my ($self, $colorAverage) = @_;
-        $self->{colorAverage} = $colorAverage;
-}
-
-use java::lang::Object ();
-use org::allbinary::media::image::analysis::ColorRange ();
-use org::allbinary::media::image::analysis::ColorAverage ();
-
-1;
 

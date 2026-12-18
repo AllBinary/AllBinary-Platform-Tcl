@@ -23,9 +23,10 @@ oo::class create ::PlayerTypesFactory {
 
 oo::define ::PlayerTypesFactory {
     method initDefaults_PlayerTypesFactory {} {
-        my jset PLAYER_TYPE_ONE {}
-        my jset PLAYER_TYPE_TWO {}
-        my jset PLAYER_TYPE_THREE {}
+        my variable PLAYER_TYPE_ONE PLAYER_TYPE_TWO PLAYER_TYPE_THREE
+        set PLAYER_TYPE_ONE {}
+        set PLAYER_TYPE_TWO {}
+        set PLAYER_TYPE_THREE {}
     }
     method initFields_PlayerTypesFactory {} {
         my jset PLAYER_TYPE_ONE [::PlayerType new "Player Type One" 0]

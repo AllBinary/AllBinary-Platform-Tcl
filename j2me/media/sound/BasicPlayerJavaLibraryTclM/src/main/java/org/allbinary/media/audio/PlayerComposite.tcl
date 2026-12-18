@@ -24,11 +24,12 @@ oo::class create ::PlayerComposite {
 
 oo::define ::PlayerComposite {
     method initDefaults_PlayerComposite {} {
-        my jset logUtil {}
-        my jset commonStrings {}
-        my jset player {}
-        my jset timeElapsedHelper {}
-        my jset gameTickTimeDelayHelper {}
+        my variable logUtil commonStrings player timeElapsedHelper gameTickTimeDelayHelper
+        set logUtil {}
+        set commonStrings {}
+        set player {}
+        set timeElapsedHelper {}
+        set gameTickTimeDelayHelper {}
     }
     method initFields_PlayerComposite {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -125,13 +126,14 @@ oo::define ::PlayerComposite {
     
 
     method start {} {
+        my variable commonStrings
         try {
             if {[[my jget timeElapsedHelper] isTime [[my jget gameTickTimeDelayHelper] jget startTime]]} {
                 [my jget player] start
             }
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
-            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget START_METHOD_NAME] $e
+            [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget START_METHOD_NAME] $e
         }
     }
     

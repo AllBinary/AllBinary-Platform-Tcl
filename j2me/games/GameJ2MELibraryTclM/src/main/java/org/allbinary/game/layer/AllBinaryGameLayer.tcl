@@ -24,11 +24,12 @@ oo::class create ::AllBinaryGameLayer {
 
 oo::define ::AllBinaryGameLayer {
     method initDefaults_AllBinaryGameLayer {} {
-        my jset commonStrings {}
-        my jset basicSetColorUtil {}
-        my jset RED {}
-        my jset paintable {}
-        my jset gameKeyEventList {}
+        my variable commonStrings basicSetColorUtil RED paintable gameKeyEventList
+        set commonStrings {}
+        set basicSetColorUtil {}
+        set RED {}
+        set paintable {}
+        set gameKeyEventList {}
     }
     method initFields_AllBinaryGameLayer {} {
         my jset commonStrings [::CommonStrings::getInstance]

@@ -11,51 +11,53 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.advertisement.thumbnail
 
-package org::allbinary::business::advertisement::thumbnail::AdvertisementThumbnail;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::business::advertisement::thumbnail::AdvertisementThumbnailInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{imageFileName} = undef;
-    $self->{imageUrl} = undef;
-    $self->{constraint} = undef;
+if {[info object isa class ::AdvertisementThumbnail]} {
+    oo::define ::AdvertisementThumbnail superclass ::JObject
+} else {
+oo::class create ::AdvertisementThumbnail {
+    superclass ::JObject
+}
 }
 
+oo::define ::AdvertisementThumbnail {
+    method initDefaults_AdvertisementThumbnail {} {
+        my variable imageFileName imageUrl constraint
+        set imageFileName {}
+        set imageUrl {}
+        set constraint {}
+    }
+    method initFields_AdvertisementThumbnail {} {
+        
+        
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_AdvertisementThumbnail
+        next
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+    method getFileName {} {
+        return [my jget imageFileName]
+    }
+    
+
+    method getUrl {} {
+        return [my jget imageUrl]
+    }
+    
+
+    method getTwoDimensionalConstraint {} {
+        return [my jget constraint]
+    }
+}
+jregisterclass {org.allbinary.business.advertisement.thumbnail.AdvertisementThumbnail} ::AdvertisementThumbnail {::AdvertisementThumbnailInterface}
+
+namespace eval ::AdvertisementThumbnail {
 }
 
-
-sub getFileName {
-    my ($self) = @_;
-        return $self->{imageFileName};
-}
-
-
-sub getUrl {
-    my ($self) = @_;
-        return $self->{imageUrl};
-}
-
-
-sub getTwoDimensionalConstraint {
-    my ($self) = @_;
-        return $self->{constraint};
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::control::contraints::size::TwoDimensionalConstraintInterface ();
-use org::allbinary::business::advertisement::thumbnail::AdvertisementThumbnailInterface ();
-
-1;
 

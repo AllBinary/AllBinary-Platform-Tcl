@@ -23,8 +23,9 @@ oo::class create ::BasicCrypt {
 
 oo::define ::BasicCrypt {
     method initDefaults_BasicCrypt {} {
-        my jset byteUtil {}
-        my jset key {}
+        my variable byteUtil key
+        set byteUtil {}
+        set key {}
     }
     method initFields_BasicCrypt {} {
         my jset byteUtil [::ByteUtil::getInstance]
@@ -71,9 +72,10 @@ oo::define ::BasicCrypt {
     
 
     method mutilate {array} {
+        my variable key
         set value 0
-        for {set index 0} {[expr {$index < [[my jget key] length]}]} {jpostincr index 1} {
-            set value [[my jget key] get $index]
+        for {set index 0} {[expr {$index < [$key length]}]} {jpostincr index 1} {
+            set value [$key get $index]
             set array [[my jget byteUtil] xor $array $value]
         }
         return $array

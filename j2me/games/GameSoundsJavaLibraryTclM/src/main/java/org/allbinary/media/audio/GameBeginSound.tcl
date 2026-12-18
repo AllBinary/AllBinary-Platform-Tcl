@@ -31,9 +31,7 @@ oo::define ::GameBeginSound {
     }
     
     constructor {} {
-        my initDefaults_GameBeginSound
         next "resource:/wav/begin.wav"
-        my initFields_GameBeginSound
     }
     
 }

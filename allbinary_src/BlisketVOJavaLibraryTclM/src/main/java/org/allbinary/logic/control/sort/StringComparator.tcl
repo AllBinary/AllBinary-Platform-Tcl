@@ -11,32 +11,37 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.control.sort
 
-package org::allbinary::logic::control::sort::StringComparator;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::StringComparator]} {
+    oo::define ::StringComparator superclass ::JObject
+} else {
+oo::class create ::StringComparator {
+    superclass ::JObject
+}
 }
 
+oo::define ::StringComparator {
+    method initDefaults_StringComparator {} {
+    }
+    method initFields_StringComparator {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
 
-sub compare {
-    my ($self, $anyType, $object2) = @_;
-        my $string = $anyType;
-        my $string2 = $object2;
-        return ($string cmp $string2);
+    method compare {anyType object2} {
+        set string $anyType
+        set string2 $object2
+        return [jcompareto $string $string2]
+    }
+}
+jregisterclass {org.allbinary.logic.control.sort.StringComparator} ::StringComparator {::Comparator}
+
+namespace eval ::StringComparator {
 }
 
-use java::lang::Object ();
-# use java::util::Comparator ();
-
-1;
 

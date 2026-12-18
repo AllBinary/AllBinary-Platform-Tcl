@@ -30,9 +30,7 @@ oo::define ::ProcessPaintable {
     }
 
     constructor {} {
-        my initDefaults_ProcessPaintable
         next
-        my initFields_ProcessPaintable
     }
     
 

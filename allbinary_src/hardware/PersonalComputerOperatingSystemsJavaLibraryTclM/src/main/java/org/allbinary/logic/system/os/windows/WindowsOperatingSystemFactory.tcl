@@ -23,7 +23,8 @@ oo::class create ::WindowsOperatingSystemFactory {
 
 oo::define ::WindowsOperatingSystemFactory {
     method initDefaults_WindowsOperatingSystemFactory {} {
-        my jset logUtil {}
+        my variable logUtil
+        set logUtil {}
     }
     method initFields_WindowsOperatingSystemFactory {} {
         my jset logUtil [::LogUtil::getInstance]

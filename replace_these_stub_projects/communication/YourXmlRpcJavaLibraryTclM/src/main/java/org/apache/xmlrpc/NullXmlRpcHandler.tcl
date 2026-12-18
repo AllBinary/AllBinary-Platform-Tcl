@@ -29,9 +29,7 @@ oo::define ::NullXmlRpcHandler {
     }
 
     constructor {} {
-        my initDefaults_NullXmlRpcHandler
         next
-        my initFields_NullXmlRpcHandler
     }
     
 

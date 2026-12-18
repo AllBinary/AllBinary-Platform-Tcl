@@ -23,7 +23,8 @@ oo::class create ::GameInitializationUtil {
 
 oo::define ::GameInitializationUtil {
     method initDefaults_GameInitializationUtil {} {
-        my jset EVENT {}
+        my variable EVENT
+        set EVENT {}
     }
     method initFields_GameInitializationUtil {} {
         my jset EVENT [::GameInitializedEvent new [self]]
@@ -38,6 +39,7 @@ oo::define ::GameInitializationUtil {
     
 
     method initDemo {abeClientInformation canvas gameInitializationInterfaceFactoryInterface} {
+        my variable EVENT
         set mainFeatureFactory [::MainFeatureFactory::getInstance]
         if {[[::ChangedGameFeatureListener::getInstance] isChangedFeature [$mainFeatureFactory jget STATIC]]} {
             set gameInitializationInterface [$gameInitializationInterfaceFactoryInterface getInstance]
@@ -47,22 +49,23 @@ oo::define ::GameInitializationUtil {
             } elseif {[$features isFeature [$mainFeatureFactory jget LOAD_ONDEMAND]]} {
                 set resourceLoadingLevelFactory [::ResourceLoadingLevelFactory::getInstance]
                 $gameInitializationInterface init $abeClientInformation [$canvas getCustomCommandListener] [[$resourceLoadingLevelFactory jget LOAD_EARLY] getLevel]
-                [my jget EVENT] setResourceLoadingLevel [$resourceLoadingLevelFactory jget LOAD_EARLY]
+                $EVENT setResourceLoadingLevel [$resourceLoadingLevelFactory jget LOAD_EARLY]
             } else {
                 ::error [jexception Exception "No Loading Feature Available"]
             }
-            [::GameInitializedEventHandler::getInstance] fireEvent [my jget EVENT]
+            [::GameInitializedEventHandler::getInstance] fireEvent $EVENT
         }
     }
     
 
     method initGame {abeClientInformation canvas gameInitializationInterfaceFactoryInterface} {
+        my variable EVENT
         if {[[::ChangedGameFeatureListener::getInstance] isChangedFeature [[::MainFeatureFactory::getInstance] jget STATIC]]} {
             set gameInitializationInterface [$gameInitializationInterfaceFactoryInterface getInstance]
             set resourceLoadingLevelFactory [::ResourceLoadingLevelFactory::getInstance]
             $gameInitializationInterface init $abeClientInformation [$canvas getCustomCommandListener] [[$resourceLoadingLevelFactory jget LOAD_ALL] getLevel]
-            [my jget EVENT] setResourceLoadingLevel [$resourceLoadingLevelFactory jget LOAD_ALL]
-            [::GameInitializedEventHandler::getInstance] fireEvent [my jget EVENT]
+            $EVENT setResourceLoadingLevel [$resourceLoadingLevelFactory jget LOAD_ALL]
+            [::GameInitializedEventHandler::getInstance] fireEvent $EVENT
             [::ChangedGameFeatureListener::getInstance] remove [[::MainFeatureFactory::getInstance] jget STATIC]
         }
     }

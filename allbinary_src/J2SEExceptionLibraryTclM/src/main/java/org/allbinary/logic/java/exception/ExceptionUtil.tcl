@@ -24,7 +24,8 @@ oo::class create ::ExceptionUtil {
 
 oo::define ::ExceptionUtil {
     method initDefaults_ExceptionUtil {} {
-        my jset NONE {}
+        my variable NONE
+        set NONE {}
     }
     method initFields_ExceptionUtil {} {
         my jset NONE "No Stack Trace"
@@ -45,7 +46,7 @@ oo::define ::ExceptionUtil {
             set printStream [::PrintStream new $byteArrayOutputStream]
             $e printStackTrace $printStream
             set output [jstr $byteArrayOutputStream]
-            return $output
+            return [jstringfrom $output]
         }
         return [my jget NONE]
     }

@@ -24,13 +24,14 @@ oo::class create ::PathAnimation {
 
 oo::define ::PathAnimation {
     method initDefaults_PathAnimation {} {
-        my jset logUtil {}
-        my jset linePathAnimation {}
-        my jset pathFindingLayer {}
-        my jset allBinaryGameLayerManagerP {}
-        my jset startColor {}
-        my jset middleColor {}
-        my jset endColor {}
+        my variable logUtil linePathAnimation pathFindingLayer allBinaryGameLayerManagerP startColor middleColor endColor
+        set logUtil {}
+        set linePathAnimation {}
+        set pathFindingLayer {}
+        set allBinaryGameLayerManagerP {}
+        set startColor {}
+        set middleColor {}
+        set endColor {}
     }
     method initFields_PathAnimation {} {
         my jset logUtil [::LogUtil::getInstance]

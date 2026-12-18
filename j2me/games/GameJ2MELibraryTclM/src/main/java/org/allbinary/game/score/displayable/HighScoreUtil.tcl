@@ -23,15 +23,16 @@ oo::class create ::HighScoreUtil {
 
 oo::define ::HighScoreUtil {
     method initDefaults_HighScoreUtil {} {
-        my jset logUtil {}
-        my jset commonStrings {}
-        my jset highScoresFactoryInterface {}
-        my jset highScoresArray {}
-        my jset highScore {}
-        my jset abeClientInformation {}
-        my jset gameInfo {}
-        my jset highScoresHelper {}
-        my jset firstTime false
+        my variable logUtil commonStrings highScoresFactoryInterface highScoresArray highScore abeClientInformation gameInfo highScoresHelper firstTime
+        set logUtil {}
+        set commonStrings {}
+        set highScoresFactoryInterface {}
+        set highScoresArray {}
+        set highScore {}
+        set abeClientInformation {}
+        set gameInfo {}
+        set highScoresHelper {}
+        set firstTime false
     }
     method initFields_HighScoreUtil {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -73,22 +74,23 @@ oo::define ::HighScoreUtil {
     
 
     method saveHighScore {} {
-        [my jget logUtil] putF [jstr [[[::StringMaker new] append [[my jget commonStrings] jget START]] append [[::StringUtil::getInstance] toString1 [my jget highScore]]]] [self] "saveHighScore"
-        set size [[my jget highScoresArray] length]
+        my variable logUtil highScoresArray highScore
+        $logUtil putF [jstr [[[::StringMaker new] append [[my jget commonStrings] jget START]] append [[::StringUtil::getInstance] toString1 $highScore]]] [self] "saveHighScore"
+        set size [$highScoresArray length]
         if {[expr {[my jget firstTime] && [expr {$size == 0}]}]} {
-            [my jget logUtil] putF "Games canvas did not give us any HighScores" [self] "saveHighScore"
+            $logUtil putF "Games canvas did not give us any HighScores" [self] "saveHighScore"
             [my jget highScoresFactoryInterface] fetchHighScores [my jget gameInfo] [self]
             return
         }
         set highScores {}
         set highScoresAsString {}
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-            set highScores [[my jget highScoresArray] get $index]
-            $highScores addHighScore [my jget highScore]
+            set highScores [$highScoresArray get $index]
+            $highScores addHighScore $highScore
             set highScoresAsString [jstr $highScores]
-            [my jget logUtil] putF [jstr [[[::StringMaker new] append "Added/Adding Score: "] append $highScoresAsString]] [self] "saveHighScore"
+            $logUtil putF [jstr [[[::StringMaker new] append "Added/Adding Score: "] append $highScoresAsString]] [self] "saveHighScore"
         }
-        [my jget highScoresHelper] setHighScoresArray [my jget highScoresArray]
+        [my jget highScoresHelper] setHighScoresArray $highScoresArray
     }
     
 

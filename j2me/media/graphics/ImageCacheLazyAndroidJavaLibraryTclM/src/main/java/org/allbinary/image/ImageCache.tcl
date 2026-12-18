@@ -11,128 +11,140 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.image
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ImageCacheBase}
 
-package org::allbinary::image::ImageCache;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use Time::HiRes ();
-use parent -norequire,'org::allbinary::image::ImageCacheBase';
-
-tie our $NULL_IMAGE_CACHE, 'java::lang::LazyStatic', sub { 'org::allbinary::image::ImageCache'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{systemWrapper} = 'org::allbinary::logic::ABSystemWrapper'->getInstance();
-    $self->{tsUtil} = 'org::allbinary::TsUtil'->getInstance();
+if {[info object isa class ::ImageCache]} {
+    oo::define ::ImageCache superclass ::ImageCacheBase
+} else {
+oo::class create ::ImageCache {
+    superclass ::ImageCacheBase
+}
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
-}
-
-
-# throws Exception
-sub get {
-    my ($self, $caller, $width, $height) = @_;
-        my $foundIndex = $self->getIndexWH($width, $height);
-        my $image = $self->getFromAvailable($foundIndex, $width, $height);
-        if ($image == $javax::microedition::lcdui::NullImage::NULL_IMAGE) {
-            $self->{volume} += $width * $height;
-            if ($self->{volume} > 32000) {
-                $self->{tsUtil}->gc();
-                $self->{volume} = 0;
+oo::define ::ImageCache {
+    method initDefaults_ImageCache {} {
+        my variable logUtil commonStrings systemWrapper tsUtil
+        set logUtil {}
+        set commonStrings {}
+        set systemWrapper {}
+        set tsUtil {}
+    }
+    method initFields_ImageCache {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset systemWrapper [::ABSystemWrapper::getInstance]
+        my jset tsUtil [::TsUtil::getInstance]
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_ImageCache
+        next
+        my initFields_ImageCache
+    }
+    
+    method get {args} {
+        if {[llength $args] == 3} {
+            lassign $args caller width height
+        set foundIndex [my getIndexWH $width $height]
+        set image [my getFromAvailable $foundIndex $width $height]
+        if {[expr {$image eq [::NullImage::staticGet_NULL_IMAGE]}]} {
+            my jset volume [expr {[my jget volume] + [jint [expr {$width * $height}]]}]
+            if {[expr {[my jget volume] > 32000}]} {
+                [my jget tsUtil] gc
+                my jset volume 0
             }
-            $image = $self->createImage($caller, $width, $height);
-            if ($foundIndex == -1) {
-                $foundIndex = $self->{nextIndex};
-                $self->{widths}->[$self->{nextIndex}] = $width;
-                $self->{heights}->[$self->{nextIndex}] = $height;
-                $self->{nextIndex}++;
+            set image [my createImage $caller $width $height]
+            if {[expr {$foundIndex == [expr {-1}]}]} {
+                set foundIndex [my jget nextIndex]
+                [my jget widths] set [my jget nextIndex] $width
+                [my jget heights] set [my jget nextIndex] $height
+                my jpostinc nextIndex 1
             }
-            $self->{listOfList}->[$foundIndex]->add($image);
+            [[my jget listOfList] get $foundIndex] add $image
         }
-        return $image;
-}
-
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub get {
-    my ($self, $key) = @_;
-        my $resourceUtil = 'org::allbinary::data::resource::ResourceUtil'->getInstance();
-        my $resourceId = $resourceUtil->getResourceId($key);
-        my $image = $self->getImage($resourceId);
-        if ($image == $javax::microedition::lcdui::NullImage::NULL_IMAGE) {
-            my $inputStream = undef;
+        return $image
+            return
+        }
+        if {[llength $args] == 1} {
+            lassign $args key
+        my variable logUtil commonStrings tsUtil
+        set resourceUtil [::ResourceUtil::getInstance]
+        set resourceId [$resourceUtil getResourceId $key]
+        set image [my getImage $resourceId]
+        if {[expr {$image eq [::NullImage::staticGet_NULL_IMAGE]}]} {
+            set inputStream {}
             try {
-                $self->{logUtil}->putF('org::allbinary::system::Memory'->getInfo(), $self, $self->{commonStrings}->{GET});
-                $image = $self->createImage($key, $inputStream);
-            } catch ($e) {
-                $self->{logUtil}->put("Exception: Trying Again After GC", $self, $self->{commonStrings}->{GET}, $e);
-                $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("InputStream: ")->append($inputStream->toString())->toString(), $self, $self->{commonStrings}->{GET});
-                $self->{tsUtil}->gc();
-                $self->{tsUtil}->gc();
-                $self->{logUtil}->putF('org::allbinary::system::Memory'->getInfo(), $self, $self->{commonStrings}->{GET});
-                Time::HiRes::sleep((100) / 1000);
-                $image = $self->createImage($key, $inputStream);
+                $logUtil putF [::Memory::getInfo] [self] [$commonStrings jget GET]
+                set image [my createImage $key $inputStream]
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+                $logUtil put "Exception: Trying Again After GC" [self] [$commonStrings jget GET] $e
+                $logUtil putF [jstr [[[::StringMaker new] append "InputStream: "] append [jstr $inputStream]]] [self] [$commonStrings jget GET]
+                $tsUtil gc
+                $tsUtil gc
+                $logUtil putF [::Memory::getInfo] [self] [$commonStrings jget GET]
+                ::Thread::sleep 100
+                set image [my createImage $key $inputStream]
             }
-            $self->{hashtable}->put($resourceId, $image);
+            [my jget hashtable] put $resourceId $image
         }
-        return $image;
-}
+        return $image
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
 
-
-sub getIndex {
-    my ($self, $key) = @_;
-        my $gdResources = 'org::allbinary::game::gd::resource::GDResources'->getInstance();
-        my $resourceStringArray = $gdResources->{resourceStringArray};
-        my $size = scalar(@{$resourceStringArray});
-        for (my $index = 0; $index < $size; $index++) {
-            if ($resourceStringArray->[$index] == $key) {
-                return $index;
+    method getIndex {key} {
+        set gdResources [::GDResources::getInstance]
+        set resourceStringArray [$gdResources jget resourceStringArray]
+        set size [$resourceStringArray length]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            if {[expr {[$resourceStringArray get $index] eq $key}]} {
+                return $index
             }
         }
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("unable to find key: ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($key))->toString(), $self, $self->{commonStrings}->{RUN});
-        die ("RuntimeException");
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append "unable to find key: "] append [[::StringUtil::getInstance] toString1 $key]]] [self] [[my jget commonStrings] jget RUN]
+        ::error [jexception RuntimeException {}]
+    }
+    
+    method createImage {args} {
+        if {[llength $args] == 2} {
+            lassign $args key inputStream
+        return [::Image::createImageLater $key [expr {-1}] [expr {-1}]]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+
+    method isLazy {} {
+        ::error [jexception RuntimeException {}]
+    }
+}
+jregisterclass {org.allbinary.image.ImageCache} ::ImageCache
+
+namespace eval ::ImageCache {
+    variable NULL_IMAGE_CACHEValue {}
+    variable NULL_IMAGE_CACHESet 0
+    proc staticGet_NULL_IMAGE_CACHE {} {
+        variable NULL_IMAGE_CACHEValue
+        variable NULL_IMAGE_CACHESet
+        if {!$NULL_IMAGE_CACHESet} {
+            set NULL_IMAGE_CACHESet 1
+            set NULL_IMAGE_CACHEValue [::ImageCache new]
+        }
+        return $NULL_IMAGE_CACHEValue
+    }
+    proc staticSet_NULL_IMAGE_CACHE {value} {
+        variable NULL_IMAGE_CACHEValue
+        variable NULL_IMAGE_CACHESet
+        set NULL_IMAGE_CACHESet 1
+        set NULL_IMAGE_CACHEValue $value
+    }
 }
 
-
-# throws Exception
-sub createImage {
-    my ($self, $key, $inputStream) = @_;
-        return 'javax::microedition::lcdui::Image'->createImageLater($key, -1, -1);
-}
-
-
-sub isLazy {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use java::io::InputStream ();
-use javax::microedition::lcdui::Image ();
-use javax::microedition::lcdui::NullImage ();
-use org::allbinary::TsUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::data::resource::ResourceUtil ();
-use org::allbinary::game::gd::resource::GDResources ();
-use org::allbinary::logic::ABSystemWrapper ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::system::Memory ();
-use org::allbinary::image::ImageCacheBase ();
-use java::lang::Thread ();
-
-1;
 

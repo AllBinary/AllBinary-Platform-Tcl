@@ -11,230 +11,219 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.generic.inventory
 
-package views::generic::inventory::InventorySearchUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'views::generic::inventory::InventorySearchUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{commonPhoneStrings} = 'org::allbinary::string::CommonPhoneStrings'->getInstance();
-    $self->{basicItemData} = 'org::allbinary::business::user::commerce::inventory::item::BasicItemData'->getInstance();
+if {[info object isa class ::InventorySearchUtil]} {
+    oo::define ::InventorySearchUtil superclass ::JObject
+} else {
+oo::class create ::InventorySearchUtil {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
+oo::define ::InventorySearchUtil {
+    method initDefaults_InventorySearchUtil {} {
+        my variable logUtil commonStrings commonPhoneStrings basicItemData
+        set logUtil {}
+        set commonStrings {}
+        set commonPhoneStrings {}
+        set basicItemData {}
+    }
+    method initFields_InventorySearchUtil {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset commonPhoneStrings [::CommonPhoneStrings::getInstance]
+        my jset basicItemData [::BasicItemData::getInstance]
+        return
+    }
 
+    constructor {} {
+        my initDefaults_InventorySearchUtil
+        next
+        my initFields_InventorySearchUtil
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $views::generic::inventory::InventorySearchUtil::instance;
-}
-
-
-# throws Exception
-sub getBasicItemIdColumn {
-    my ($self, $searchRequest) = @_;
-        my $inventoryEntityInterface = 'org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory'->getInstance()->getInventoryEntityInstance();
-        my $storeFrontInterface = $searchRequest->getStoreFront();
-        my $inventorySearchUtil = 'views::generic::inventory::InventoryColumnUtil'->getInstance();
-        my $column = $inventorySearchUtil->getColumnWhereLike($inventoryEntityInterface, $storeFrontInterface->getCategoryPath(), $self->{basicItemData}->{ID});
-        if ($views::generic::inventory::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::generic::inventory::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{PRODUCTSEARCHLOGGING})) {
-            $self->{logUtil}->putF("Number Of Items Found: " . $column->size(), $self, "search");
+    method getBasicItemIdColumn {searchRequest} {
+        my variable logUtil basicItemData
+        set inventoryEntityInterface [[::InventoryEntityFactory::getInstance] getInventoryEntityInstance]
+        set storeFrontInterface [$searchRequest getStoreFront]
+        set inventorySearchUtil [::InventoryColumnUtil::getInstance]
+        set column [$inventorySearchUtil getColumnWhereLike $inventoryEntityInterface [$storeFrontInterface getCategoryPath] [$basicItemData jget ID]]
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget PRODUCTSEARCHLOGGING]]} {
+            $logUtil putF [string cat "Number Of Items Found: " [jstr [$column size]]] [self] "search"
         }
-        my $subStoreVector = $storeFrontInterface->getSubStores();
-        my $size = $subStoreVector->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $subStore = $subStoreVector->get($index);
-            my $substoreIdColumn = $inventorySearchUtil->getColumnWhereLike($inventoryEntityInterface, $subStore, $self->{basicItemData}->{ID});
-            $column->addAllList($substoreIdColumn);
+        set subStoreVector [$storeFrontInterface getSubStores]
+        set size [$subStoreVector size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set subStore [$subStoreVector get $index]
+            set substoreIdColumn [$inventorySearchUtil getColumnWhereLike $inventoryEntityInterface $subStore [$basicItemData jget ID]]
+            $column addAllList $substoreIdColumn
         }
-        if ($views::generic::inventory::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::generic::inventory::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{PRODUCTSEARCHLOGGING})) {
-            $self->{logUtil}->putF("Number Of Items Found Including SubStores: " . $column->size(), $self, "search");
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget PRODUCTSEARCHLOGGING]]} {
+            $logUtil putF [string cat "Number Of Items Found Including SubStores: " [jstr [$column size]]] [self] "search"
         }
-        return $column;
-}
+        return $column
+    }
+    
 
-
-# throws Exception
-sub getNoResults {
-    my ($self, $viewDocumentInterface, $inventoryNode) = @_;
-        $inventoryNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($viewDocumentInterface->getDoc(), $org::allbinary::logic::control::search::SearchData::TOTAL_NUMBER_PAGES, $self->{commonPhoneStrings}->{ZERO}));
-        $inventoryNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($viewDocumentInterface->getDoc(), $org::allbinary::logic::control::search::SearchData::TOTAL_NUMBER_ITEMS, $self->{commonPhoneStrings}->{ZERO}));
-        my $success = 'org::allbinary::data::tree::dom::document::XmlDocumentHelper'->toString($viewDocumentInterface->getDoc());
-        if ($views::generic::inventory::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::generic::inventory::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{PRODUCTSEARCHLOGGING})) {
-            $self->{logUtil}->putF("No Results Xml: " . $success, $self, "search");
+    method getNoResults {viewDocumentInterface inventoryNode} {
+        my variable commonPhoneStrings
+        $inventoryNode appendChild [::ModDomHelper::createNameValueNodes [$viewDocumentInterface getDoc] [::SearchData::staticGet_TOTAL_NUMBER_PAGES] [$commonPhoneStrings jget ZERO]]
+        $inventoryNode appendChild [::ModDomHelper::createNameValueNodes [$viewDocumentInterface getDoc] [::SearchData::staticGet_TOTAL_NUMBER_ITEMS] [$commonPhoneStrings jget ZERO]]
+        set success [::XmlDocumentHelper::toString1 [$viewDocumentInterface getDoc]]
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget PRODUCTSEARCHLOGGING]]} {
+            [my jget logUtil] putF [string cat "No Results Xml: " $success] [self] "search"
         }
-        return $success;
-}
+        return $success
+    }
+    
 
-
-sub search {
-    my ($self, $abeClientInformation, $searchRequest, $column) = @_;
+    method search {abeClientInformation searchRequest column} {
         try {
-            my $inventoryEntityInterface = 'org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory'->getInstance()->getInventoryEntityInstance();
-            my $searchParams = $searchRequest->getParams();
-            my $startPage = int($searchParams->getStartPageInt());
-            my $endPage = int($searchParams->getEndPageInt());
-            my $pageLength = int($searchParams->getLengthInt());
-            my $savedPagesInRange = 0;
-            my $columnValueHashMap = $searchParams->get();
-            my $keyword = 'org::allbinary::logic::string::regex::replace::Replace'->new("-", 'org::allbinary::string::CommonSeps'->getInstance()->{SPACE})->all($columnValueHashMap->get($self->{basicItemData}->{KEYWORDS}));
-            if ('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($keyword)) {
-                return undef;
+            set inventoryEntityInterface [[::InventoryEntityFactory::getInstance] getInventoryEntityInstance]
+            set searchParams [$searchRequest getParams]
+            set startPage [junbox [$searchParams getStartPageInt] intValue]
+            set endPage [junbox [$searchParams getEndPageInt] intValue]
+            set pageLength [junbox [$searchParams getLengthInt] intValue]
+            set savedPagesInRange 0
+            set columnValueHashMap [$searchParams get]
+            set keyword [[::Replace new "-" [[::CommonSeps::getInstance] jget SPACE]] all [$columnValueHashMap get [[my jget basicItemData] jget KEYWORDS]]]
+            if {[[::StringValidationUtil::getInstance] isEmpty $keyword]} {
+                return {}
             }
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            if ($startPage >= 0) {
-                if ($pageLength == 0) {
-                    $pageLength = $org::allbinary::logic::control::search::SearchData::DEFAULT_PAGE_LENGTH;
+            set stringBuffer [::StringMaker new]
+            if {[expr {$startPage >= 0}]} {
+                if {[expr {$pageLength == 0}]} {
+                    set pageLength [::SearchData::staticGet_DEFAULT_PAGE_LENGTH]
                 }
-                my $MAXPAGES = 100;
-                my $productListingPages = [(undef) x ($MAXPAGES)];
-                my $documents = [(undef) x ($MAXPAGES)];
-                my $inventoryNodes = [(undef) x ($MAXPAGES)];
-                $keyword = uc($keyword);
-                my $lastPage = -1;
-                my $numberOfResultsOnCurrentPage = 0;
-                my $numberOfResults = 0;
-                my $viewDocumentInterface = 'org::allbinary::logic::visual::transform::data::TransformStoreDocumentFactory'->getInstance($searchRequest);
-                my $inventoryNode = $viewDocumentInterface->getDoc()->createElement($org::allbinary::business::user::commerce::inventory::InventoryData::INVENTORY);
-                $viewDocumentInterface->getBaseNode()->appendChild($inventoryNode);
-                $inventoryNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($viewDocumentInterface->getDoc(), $org::allbinary::logic::control::search::SearchData::PAGE, $startPage->toString()));
-                if (defined($searchRequest->getFileBaseName())) {
-                    $inventoryNode->appendChild($searchRequest->getFileBaseNameNode($viewDocumentInterface->getDoc()));
+                set MAXPAGES 100
+                set productListingPages [jarray $MAXPAGES {} {ClassOrInterfaceType}]
+                set documents [jarray $MAXPAGES {} {ClassOrInterfaceType}]
+                set inventoryNodes [jarray $MAXPAGES {} {ClassOrInterfaceType}]
+                set keyword [string toupper $keyword]
+                set lastPage [expr {-1}]
+                set numberOfResultsOnCurrentPage 0
+                set numberOfResults 0
+                set viewDocumentInterface [::TransformStoreDocumentFactory::getInstance $searchRequest]
+                set inventoryNode [[$viewDocumentInterface getDoc] createElement [::InventoryData::staticGet_INVENTORY]]
+                [$viewDocumentInterface getBaseNode] appendChild $inventoryNode
+                $inventoryNode appendChild [::ModDomHelper::createNameValueNodes [$viewDocumentInterface getDoc] [::SearchData::staticGet_PAGE] [jstr $startPage]]
+                if {[expr {[$searchRequest getFileBaseName] ne {}}]} {
+                    $inventoryNode appendChild [$searchRequest getFileBaseNameNode [$viewDocumentInterface getDoc]]
                 }
-                my $currentPage = -1;
-                my $size = $column->size();
-                for (my $index = 0; $index < $size; $index++) {
-                    my $product = ("" . $column->get($index));
-                    my $itemInterface = $inventoryEntityInterface->getItem($product);
-                    my $keywords = $itemInterface->getKeywords();
-                    $keywords = uc($keywords);
-                    if (index($keywords, $keyword) != -1) {
-                        if ($currentPage + 1 >= $startPage && $currentPage + 1 <= $endPage) {
-                            my $itemNode = 'org::allbinary::business::user::commerce::inventory::item::BasicItemView'->new($itemInterface, 'org::allbinary::util::BasicArrayListD'->new())->toXmlNode($viewDocumentInterface->getDoc());
-                            $itemNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($viewDocumentInterface->getDoc(), $org::allbinary::business::user::commerce::inventory::basket::BasketData::ITEMTOTALINBASKET, $self->{commonPhoneStrings}->{ONE}));
-                            $inventoryNode->appendChild($itemNode->cloneNode(1));
+                set currentPage [expr {-1}]
+                set size [$column size]
+                for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                    set product [jstringfrom [$column get $index]]
+                    set itemInterface [$inventoryEntityInterface getItem $product]
+                    set keywords [$itemInterface getKeywords]
+                    set keywords [string toupper $keywords]
+                    if {[expr {[jstringfind $keywords $keyword first] != [expr {-1}]}]} {
+                        if {[expr {[expr {[jint [expr {$currentPage + 1}]] >= $startPage}] && [expr {[jint [expr {$currentPage + 1}]] <= $endPage}]}]} {
+                            set itemNode [[::BasicItemView new $itemInterface [::BasicArrayListD new]] toXmlNode [$viewDocumentInterface getDoc]]
+                            $itemNode appendChild [::ModDomHelper::createNameValueNodes [$viewDocumentInterface getDoc] [::BasketData::staticGet_ITEMTOTALINBASKET] [[my jget commonPhoneStrings] jget ONE]]
+                            $inventoryNode appendChild [$itemNode cloneNode true]
                         }
-                        $currentPage = (int(($numberOfResults + 1) / $pageLength)) - 1;
-                        $numberOfResultsOnCurrentPage++;
-                        if ($lastPage < $currentPage) {
-                            if ($currentPage >= $startPage && $currentPage <= $endPage) {
-                                $inventoryNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($viewDocumentInterface->getDoc(), $org::allbinary::logic::control::search::SearchData::TOTAL_NUMBER_ITEMS_ON_THIS_PAGE, $numberOfResultsOnCurrentPage->toString()));
-                                $documents->[$currentPage] = $viewDocumentInterface->getDoc();
-                                $inventoryNodes->[$currentPage] = $inventoryNode;
-                                $savedPagesInRange++;
-                                $viewDocumentInterface = 'org::allbinary::logic::visual::transform::data::TransformStoreDocumentFactory'->getInstance($searchRequest);
-                                $inventoryNode = $viewDocumentInterface->getDoc()->createElement($org::allbinary::business::user::commerce::inventory::InventoryData::INVENTORY);
-                                $viewDocumentInterface->getBaseNode()->appendChild($inventoryNode);
-                                $inventoryNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($viewDocumentInterface->getDoc(), $org::allbinary::logic::control::search::SearchData::PAGE, $currentPage + 1->toString()));
-                                if (defined($searchRequest->getFileBaseName())) {
-                                    $inventoryNode->appendChild($searchRequest->getFileBaseNameNode($viewDocumentInterface->getDoc()));
+                        set currentPage [jint [expr {[jdiv [jint [expr {$numberOfResults + 1}]] $pageLength] - 1}]]
+                        jpostincr numberOfResultsOnCurrentPage 1
+                        if {[expr {$lastPage < $currentPage}]} {
+                            if {[expr {[expr {$currentPage >= $startPage}] && [expr {$currentPage <= $endPage}]}]} {
+                                $inventoryNode appendChild [::ModDomHelper::createNameValueNodes [$viewDocumentInterface getDoc] [::SearchData::staticGet_TOTAL_NUMBER_ITEMS_ON_THIS_PAGE] [jstr $numberOfResultsOnCurrentPage]]
+                                $documents set $currentPage [$viewDocumentInterface getDoc]
+                                $inventoryNodes set $currentPage $inventoryNode
+                                jpostincr savedPagesInRange 1
+                                set viewDocumentInterface [::TransformStoreDocumentFactory::getInstance $searchRequest]
+                                set inventoryNode [[$viewDocumentInterface getDoc] createElement [::InventoryData::staticGet_INVENTORY]]
+                                [$viewDocumentInterface getBaseNode] appendChild $inventoryNode
+                                $inventoryNode appendChild [::ModDomHelper::createNameValueNodes [$viewDocumentInterface getDoc] [::SearchData::staticGet_PAGE] [jstr [jint [expr {$currentPage + 1}]]]]
+                                if {[expr {[$searchRequest getFileBaseName] ne {}}]} {
+                                    $inventoryNode appendChild [$searchRequest getFileBaseNameNode [$viewDocumentInterface getDoc]]
                                 }
                             }
-                            $lastPage = $currentPage;
-                            $numberOfResultsOnCurrentPage = 0;
+                            set lastPage $currentPage
+                            set numberOfResultsOnCurrentPage 0
                         }
-                        $numberOfResults++;
-                        if ($lastPage >= $MAXPAGES - 1) {
-                            last;
+                        jpostincr numberOfResults 1
+                        if {[expr {$lastPage >= [jint [expr {$MAXPAGES - 1}]]}]} {
+                            break
                         }
                     }
                 }
-                if ($numberOfResultsOnCurrentPage > 0 && ($currentPage + 1 >= $startPage && $currentPage + 1 <= $endPage)) {
-                    $inventoryNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($viewDocumentInterface->getDoc(), $org::allbinary::logic::control::search::SearchData::TOTAL_NUMBER_ITEMS_ON_THIS_PAGE, $numberOfResultsOnCurrentPage - 1->toString()));
-                    $documents->[$lastPage + 1] = $viewDocumentInterface->getDoc();
-                    $inventoryNodes->[$lastPage + 1] = $inventoryNode;
-                    $savedPagesInRange++;
+                if {[expr {[expr {$numberOfResultsOnCurrentPage > 0}] && [expr {[expr {[jint [expr {$currentPage + 1}]] >= $startPage}] && [expr {[jint [expr {$currentPage + 1}]] <= $endPage}]}]}]} {
+                    $inventoryNode appendChild [::ModDomHelper::createNameValueNodes [$viewDocumentInterface getDoc] [::SearchData::staticGet_TOTAL_NUMBER_ITEMS_ON_THIS_PAGE] [jstr [jint [expr {$numberOfResultsOnCurrentPage - 1}]]]]
+                    $documents set [jint [expr {$lastPage + 1}]] [$viewDocumentInterface getDoc]
+                    $inventoryNodes set [jint [expr {$lastPage + 1}]] $inventoryNode
+                    jpostincr savedPagesInRange 1
                 }
-                if ($numberOfResultsOnCurrentPage > 0) {
-                    $lastPage++;
+                if {[expr {$numberOfResultsOnCurrentPage > 0}]} {
+                    jpostincr lastPage 1
                 }
-                if ($endPage > $MAXPAGES - 1) {
-                    $endPage = $MAXPAGES - 1;
+                if {[expr {$endPage > [jint [expr {$MAXPAGES - 1}]]}]} {
+                    set endPage [jint [expr {$MAXPAGES - 1}]]
                 }
-                for (my $index = $startPage; $index <= $endPage; $index++) {
-                    if ($index <= $lastPage) {
-                        my $tempDocument = $documents->[$index];
-                        $inventoryNodes->[$index]->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($tempDocument, $org::allbinary::logic::control::search::SearchData::TOTAL_NUMBER_PAGES, $lastPage + 1->toString()));
-                        $inventoryNodes->[$index]->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($tempDocument, $org::allbinary::logic::control::search::SearchData::TOTAL_NUMBER_ITEMS, $numberOfResults->toString()));
-                        for (my $pageIndex = 0; $pageIndex <= $lastPage; $pageIndex++) {
-                            $stringBuffer->delete(0, $stringBuffer->length());
-                            $stringBuffer->append($searchRequest->getFileBaseName());
-                            if ($stringBuffer->length() > 0) {
-                                if ($pageIndex != 0) {
-                                    $stringBuffer->append(("" . ($pageIndex)));
+                for {set index $startPage} {[expr {$index <= $endPage}]} {jpostincr index 1} {
+                    if {[expr {$index <= $lastPage}]} {
+                        set tempDocument [$documents get $index]
+                        [$inventoryNodes get $index] appendChild [::ModDomHelper::createNameValueNodes $tempDocument [::SearchData::staticGet_TOTAL_NUMBER_PAGES] [jstr [jint [expr {$lastPage + 1}]]]]
+                        [$inventoryNodes get $index] appendChild [::ModDomHelper::createNameValueNodes $tempDocument [::SearchData::staticGet_TOTAL_NUMBER_ITEMS] [jstr $numberOfResults]]
+                        for {set pageIndex 0} {[expr {$pageIndex <= $lastPage}]} {jpostincr pageIndex 1} {
+                            $stringBuffer delete 0 [$stringBuffer length]
+                            $stringBuffer append [$searchRequest getFileBaseName]
+                            if {[expr {[$stringBuffer length] > 0}]} {
+                                if {[expr {$pageIndex != 0}]} {
+                                    $stringBuffer append [jstr $pageIndex]
                                 }
-                                $inventoryNodes->[$index]->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($tempDocument, $org::allbinary::logic::control::search::SearchData::PAGE_INFO, ("" . ($pageIndex)), $stringBuffer->toString()));
+                                [$inventoryNodes get $index] appendChild [::ModDomHelper::createNameValueNodes $tempDocument [::SearchData::staticGet_PAGE_INFO] [jstr $pageIndex] [jstr $stringBuffer]]
                             } else {
-                                $inventoryNodes->[$index]->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($tempDocument, $org::allbinary::logic::control::search::SearchData::PAGE_INFO, ("" . ($pageIndex)), $org::allbinary::logic::control::search::SearchData::SEARCH));
+                                [$inventoryNodes get $index] appendChild [::ModDomHelper::createNameValueNodes $tempDocument [::SearchData::staticGet_PAGE_INFO] [jstr $pageIndex] [::SearchData::staticGet_SEARCH]]
                             }
                         }
-                        my $success = 'org::allbinary::data::tree::dom::document::XmlDocumentHelper'->toString($tempDocument);
-                        $productListingPages->[$index] = 'org::allbinary::logic::visual::transform::StoreTransformer'->new($abeClientInformation, 'org::allbinary::logic::visual::transform::info::TransformInfoHttpSearch'->new($searchRequest))->translate($success);
+                        set success [::XmlDocumentHelper::toString1 $tempDocument]
+                        $productListingPages set $index [[::StoreTransformer new $abeClientInformation [::TransformInfoHttpSearch new $searchRequest]] translate $success]
                     }
                 }
-                if ($savedPagesInRange == 0) {
-                    my $result = $self->getNoResults($viewDocumentInterface, $inventoryNode);
-                    $productListingPages->[0] = 'org::allbinary::logic::visual::transform::StoreTransformer'->new($abeClientInformation, 'org::allbinary::logic::visual::transform::info::TransformInfoHttpSearch'->new($searchRequest))->translate($result);
+                if {[expr {$savedPagesInRange == 0}]} {
+                    set result [my getNoResults $viewDocumentInterface $inventoryNode]
+                    $productListingPages set 0 [[::StoreTransformer new $abeClientInformation [::TransformInfoHttpSearch new $searchRequest]] translate $result]
                 }
-                return $productListingPages;
+                return $productListingPages
             } else {
-                return undef;
+                return {}
             }
-        } catch ($e) {
-            if ($views::generic::inventory::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::generic::inventory::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{PRODUCTSEARCHLOGGINGERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, "search", $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget PRODUCTSEARCHLOGGINGERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget FAILURE] [self] "search" $e
             }
-            return undef;
+            return {}
         }
+    }
+}
+jregisterclass {views.generic.inventory.InventorySearchUtil} ::InventorySearchUtil
+
+namespace eval ::InventorySearchUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::InventorySearchUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::InventorySearchUtil::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::business::user::commerce::inventory::InventoryData ();
-use org::allbinary::business::user::commerce::inventory::basket::BasketData ();
-use org::allbinary::business::user::commerce::inventory::item::BasicItemData ();
-use org::allbinary::business::user::commerce::inventory::item::BasicItemView ();
-use org::allbinary::business::user::commerce::inventory::item::ItemInterface ();
-use org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntity ();
-use org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::data::tree::dom::document::XmlDocumentHelper ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::control::search::SearchData ();
-use org::allbinary::logic::control::search::SearchParams ();
-use org::allbinary::logic::control::search::SearchRequest ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::logic::string::regex::replace::Replace ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::visual::transform::StoreTransformer ();
-use org::allbinary::logic::visual::transform::data::TransformDocumentInterface ();
-use org::allbinary::logic::visual::transform::data::TransformStoreDocumentFactory ();
-use org::allbinary::logic::visual::transform::info::TransformInfoHttpSearch ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::allbinary::string::CommonPhoneStrings ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::BasicArrayList ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use views::generic::inventory::InventoryColumnUtil ();
-
-1;
 

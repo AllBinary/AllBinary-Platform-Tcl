@@ -11,35 +11,41 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.modules.admin.configuration
 
-# Java interface
-package org::allbinary::business::user::modules::admin::configuration::AdminConfigurationInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-# throws Exception
-sub write {
-    my ($self) = @_;
-    die "abstract method write";
+if {[info object isa class ::AdminConfigurationInterface]} {
+    oo::define ::AdminConfigurationInterface superclass ::JObject
+} else {
+oo::class create ::AdminConfigurationInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::AdminConfigurationInterface {
+    method initDefaults_AdminConfigurationInterface {} {
+    }
+    method initFields_AdminConfigurationInterface {} {
+        return
+    }
+    
 
-sub getContextConfigurationInterface {
-    my ($self) = @_;
-    die "abstract method getContextConfigurationInterface";
+    method write {} {
+        ::error [jexception AbstractMethodError write]
+    }
+    
+
+    method getContextConfigurationInterface {} {
+        ::error [jexception AbstractMethodError getContextConfigurationInterface]
+    }
+    
+
+    method setContextConfigurationInterface {contextConfigurationInterface} {
+        ::error [jexception AbstractMethodError setContextConfigurationInterface]
+    }
+}
+jregisterclass {org.allbinary.business.user.modules.admin.configuration.AdminConfigurationInterface} ::AdminConfigurationInterface
+
+namespace eval ::AdminConfigurationInterface {
 }
 
-
-sub setContextConfigurationInterface {
-    my ($self, $contextConfigurationInterface) = @_;
-    die "abstract method setContextConfigurationInterface";
-}
-
-use org::allbinary::business::context::configuration::ContextConfigurationInterface ();
-
-1;
 

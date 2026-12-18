@@ -11,41 +11,44 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tables.user.commerce.money.payment.gateway
 
-package org::allbinary::data::tables::user::commerce::money::payment::gateway::PaymentGatewayEntityFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::PaymentGatewayEntityFactory]} {
+    oo::define ::PaymentGatewayEntityFactory superclass ::JObject
+} else {
+oo::class create ::PaymentGatewayEntityFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::PaymentGatewayEntityFactory {
+    method initDefaults_PaymentGatewayEntityFactory {} {
+    }
+    method initFields_PaymentGatewayEntityFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.data.tables.user.commerce.money.payment.gateway.PaymentGatewayEntityFactory} ::PaymentGatewayEntityFactory
 
-# throws Exception
-sub getInstance {
-    my ($class) = @_;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+namespace eval ::PaymentGatewayEntityFactory {
+    proc getInstance {} {
+        set logUtil [::LogUtil::getInstance]
         try {
-            return 'org::allbinary::data::tables::user::commerce::money::payment::gateway::PaymentGatewayEntity'->new();
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            if ($org::allbinary::data::tables::user::commerce::money::payment::gateway::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::user::commerce::money::payment::gateway::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{ENTITYFACTORYERROR})) {
-                $logUtil->put($commonStrings->{EXCEPTION}, "PaymentGatewayEntityFactory", $commonStrings->{GET_INSTANCE}, $e);
+            return [::PaymentGatewayEntity new]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set commonStrings [::CommonStrings::getInstance]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget ENTITYFACTORYERROR]]} {
+                $logUtil put [$commonStrings jget EXCEPTION] "PaymentGatewayEntityFactory" [$commonStrings jget GET_INSTANCE] $e
             }
-            die $e;
+            ::error $e
         }
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-
-1;
 

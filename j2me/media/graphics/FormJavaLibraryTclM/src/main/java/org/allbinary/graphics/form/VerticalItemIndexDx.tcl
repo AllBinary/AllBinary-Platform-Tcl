@@ -24,7 +24,8 @@ oo::class create ::VerticalItemIndexDx {
 
 oo::define ::VerticalItemIndexDx {
     method initDefaults_VerticalItemIndexDx {} {
-        my jset scrollCurrentSelectionForm {}
+        my variable scrollCurrentSelectionForm
+        set scrollCurrentSelectionForm {}
     }
     method initFields_VerticalItemIndexDx {} {
         
@@ -34,7 +35,6 @@ oo::define ::VerticalItemIndexDx {
     constructor {scrollCurrentSelectionForm} {
         my initDefaults_VerticalItemIndexDx
         next
-        my initFields_VerticalItemIndexDx
         my jset scrollCurrentSelectionForm $scrollCurrentSelectionForm
     }
     

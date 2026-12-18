@@ -29,9 +29,7 @@ oo::define ::RaceTrackPickupLayerFactory {
     }
 
     constructor {} {
-        my initDefaults_RaceTrackPickupLayerFactory
         next
-        my initFields_RaceTrackPickupLayerFactory
     }
     
 

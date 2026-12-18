@@ -11,449 +11,654 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.generic.configuration
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::JPanel}
 
-package org::allbinary::input::automation::module::generic::configuration::GenericModuleConfigurationJPanel;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::input::automation::module::generic::configuration::GenericModuleConfigurationInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{stringUtil} = 'org::allbinary::logic::string::StringUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{genericProfiles} = undef;
-    $self->{selectedGenericProfile} = undef;
-    $self->{blankGenericProfileActionsJPanel} = undef;
-    $self->{buttonGroup2} = undef;
-    $self->{captureComparisonJCheckBox} = undef;
-    $self->{captureMotionAnalysisJCheckBox} = undef;
-    $self->{deleteProfileJButton} = undef;
-    $self->{genericJTabbedPane} = undef;
-    $self->{genericProfilesJList} = undef;
-    $self->{genericProfilesJPanel} = undef;
-    $self->{genericProfilesJScrollPane} = undef;
-    $self->{jLabel1} = undef;
-    $self->{jLabel2} = undef;
-    $self->{jLabel3} = undef;
-    $self->{jPanel1} = undef;
-    $self->{newProfileJButton} = undef;
-    $self->{newProfileJDialog} = undef;
-    $self->{newProfileNameJLabel} = undef;
-    $self->{newProfileNameJTextField} = undef;
-    $self->{okNewProfileJButton} = undef;
-    $self->{savedCaptureJRadioButton} = undef;
-    $self->{screenCaptureJRadioButton} = undef;
+if {[info object isa class ::GenericModuleConfigurationJPanel]} {
+    oo::define ::GenericModuleConfigurationJPanel superclass ::JPanel
+} else {
+oo::class create ::GenericModuleConfigurationJPanel {
+    superclass ::JPanel
+}
 }
 
+oo::define ::GenericModuleConfigurationJPanel {
+    method initDefaults_GenericModuleConfigurationJPanel {} {
+        my variable logUtil stringUtil commonStrings genericProfiles selectedGenericProfile blankGenericProfileActionsJPanel buttonGroup2 captureComparisonJCheckBox captureMotionAnalysisJCheckBox deleteProfileJButton genericJTabbedPane genericProfilesJList genericProfilesJPanel genericProfilesJScrollPane jLabel1 jLabel2 jLabel3 jPanel1 newProfileJButton newProfileJDialog newProfileNameJLabel newProfileNameJTextField okNewProfileJButton savedCaptureJRadioButton screenCaptureJRadioButton
+        set logUtil {}
+        set stringUtil {}
+        set commonStrings {}
+        set genericProfiles {}
+        set selectedGenericProfile {}
+        set blankGenericProfileActionsJPanel {}
+        set buttonGroup2 {}
+        set captureComparisonJCheckBox {}
+        set captureMotionAnalysisJCheckBox {}
+        set deleteProfileJButton {}
+        set genericJTabbedPane {}
+        set genericProfilesJList {}
+        set genericProfilesJPanel {}
+        set genericProfilesJScrollPane {}
+        set jLabel1 {}
+        set jLabel2 {}
+        set jLabel3 {}
+        set jPanel1 {}
+        set newProfileJButton {}
+        set newProfileJDialog {}
+        set newProfileNameJLabel {}
+        set newProfileNameJTextField {}
+        set okNewProfileJButton {}
+        set savedCaptureJRadioButton {}
+        set screenCaptureJRadioButton {}
+    }
+    method initFields_GenericModuleConfigurationJPanel {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset stringUtil [::StringUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_GenericModuleConfigurationJPanel
+        next
+        my initFields_GenericModuleConfigurationJPanel
+        my initComponents
+        my setGenericProfiles [::GenericProfiles new [::GenericProfiles::staticGet_DEFAULT_FILE]]
+        my selectFirstElement
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->initComponents();
-        $self->setGenericProfiles('org::allbinary::input::automation::module::generic::configuration::profile::GenericProfiles'->new($org::allbinary::input::automation::module::generic::configuration::profile::GenericProfiles::DEFAULT_FILE));
-        $self->selectFirstElement();
-    return $self;
-}
+    method initComponents {} {
+        my variable blankGenericProfileActionsJPanel captureComparisonJCheckBox captureMotionAnalysisJCheckBox deleteProfileJButton genericJTabbedPane genericProfilesJList genericProfilesJPanel genericProfilesJScrollPane jLabel1 jLabel2 jLabel3 jPanel1 newProfileJButton newProfileJDialog newProfileNameJLabel newProfileNameJTextField okNewProfileJButton savedCaptureJRadioButton screenCaptureJRadioButton
+        my jset newProfileJDialog [::JDialog new]
+        my jset okNewProfileJButton [::JButton new]
+        my jset newProfileNameJLabel [::JLabel new]
+        my jset newProfileNameJTextField [::JTextField new]
+        my jset buttonGroup2 [::ButtonGroup new]
+        my jset genericJTabbedPane [::JTabbedPane new]
+        my jset genericProfilesJPanel [::JPanel new]
+        my jset genericProfilesJScrollPane [::JScrollPane new]
+        my jset genericProfilesJList [::JList new]
+        my jset newProfileJButton [::JButton new]
+        my jset deleteProfileJButton [::JButton new]
+        my jset jPanel1 [::JPanel new]
+        my jset screenCaptureJRadioButton [::JRadioButton new]
+        my jset jLabel1 [::JLabel new]
+        my jset jLabel2 [::JLabel new]
+        my jset savedCaptureJRadioButton [::JRadioButton new]
+        my jset captureMotionAnalysisJCheckBox [::JCheckBox new]
+        my jset captureComparisonJCheckBox [::JCheckBox new]
+        my jset jLabel3 [::JLabel new]
+        my jset blankGenericProfileActionsJPanel [::JPanel new]
+        $newProfileJDialog setMinimumSize [::Dimension new 250 150]
+        $newProfileJDialog setResizable false
+        $okNewProfileJButton setText "Ok"
+        $okNewProfileJButton addActionListener [::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_1 new [self]]
+        $newProfileNameJLabel setText "New Profile Name"
+        set newProfileJDialogLayout [::GroupLayout new [$newProfileJDialog getContentPane]]
+        [$newProfileJDialog getContentPane] setLayout $newProfileJDialogLayout
+        $newProfileJDialogLayout setHorizontalGroup [[$newProfileJDialogLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGroup [[[$newProfileJDialogLayout createSequentialGroup] addGroup [[[[$newProfileJDialogLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGroup [[[$newProfileJDialogLayout createSequentialGroup] addGap 80 80 80] addComponent $newProfileNameJLabel]] addGroup [[[$newProfileJDialogLayout createSequentialGroup] addGap 30 30 30] addComponent $newProfileNameJTextField [::GroupLayout::staticGet_PREFERRED_SIZE] 180 [::GroupLayout::staticGet_PREFERRED_SIZE]]] addGroup [[[$newProfileJDialogLayout createSequentialGroup] addGap 100 100 100] addComponent $okNewProfileJButton]]] addContainerGap 35 [::Short::staticGet_MAX_VALUE]]]
+        $newProfileJDialogLayout setVerticalGroup [[$newProfileJDialogLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGroup [[[[[[[$newProfileJDialogLayout createSequentialGroup] addGap 10 10 10] addComponent $newProfileNameJLabel] addGap 16 16 16] addComponent $newProfileNameJTextField [::GroupLayout::staticGet_PREFERRED_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_PREFERRED_SIZE]] addGap 20 20 20] addComponent $okNewProfileJButton]]
+        my setLayout [::GridLayout new 1 0]
+        my setMinimumSize [::Dimension new 400 300]
+        my setPreferredSize [::Dimension new 700 700]
+        $genericJTabbedPane setToolTipText [[my jget stringUtil] jget EMPTY_STRING]
+        $genericJTabbedPane setMinimumSize [::Dimension new 800 600]
+        $genericProfilesJPanel setMinimumSize [::Dimension new 400 300]
+        $genericProfilesJPanel setPreferredSize [::Dimension new 0 0]
+        $genericProfilesJList addListSelectionListener [::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_2 new [self]]
+        $genericProfilesJScrollPane setViewportView $genericProfilesJList
+        $newProfileJButton setText "New"
+        $newProfileJButton setToolTipText "Creates a new profile"
+        $newProfileJButton addActionListener [::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_3 new [self]]
+        $deleteProfileJButton setText "Delete"
+        $deleteProfileJButton setToolTipText "Deletes the selected profile"
+        $deleteProfileJButton addActionListener [::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_4 new [self]]
+        $jPanel1 setPreferredSize [::Dimension new 1000 100]
+        $screenCaptureJRadioButton setText "Screen Captures"
+        $screenCaptureJRadioButton setToolTipText "Records the screen into memory for logical processing"
+        $screenCaptureJRadioButton setBorder [::BorderFactory::createEmptyBorder 0 0 0 0]
+        $screenCaptureJRadioButton setMargin [::Insets new 0 0 0 0]
+        $screenCaptureJRadioButton addActionListener [::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_5 new [self]]
+        $jLabel1 setText "Profile Options"
+        $jLabel2 setText "Process From:"
+        $savedCaptureJRadioButton setText "Saved Images"
+        $savedCaptureJRadioButton setToolTipText "Loads images from files for logical processing.  Usually for debugging your profile actions"
+        $savedCaptureJRadioButton setBorder [::BorderFactory::createEmptyBorder 0 0 0 0]
+        $savedCaptureJRadioButton setMargin [::Insets new 0 0 0 0]
+        $savedCaptureJRadioButton addActionListener [::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_6 new [self]]
+        $captureMotionAnalysisJCheckBox setText "Motion Analysis"
+        $captureMotionAnalysisJCheckBox setToolTipText "Uses image comparison and contraints to locate moving objects"
+        $captureMotionAnalysisJCheckBox setBorder [::BorderFactory::createEmptyBorder 0 0 0 0]
+        $captureMotionAnalysisJCheckBox setMargin [::Insets new 0 0 0 0]
+        $captureMotionAnalysisJCheckBox addActionListener [::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_7 new [self]]
+        $captureComparisonJCheckBox setText "Comparison"
+        $captureComparisonJCheckBox setToolTipText "Compares the last two input images for multi image logic"
+        $captureComparisonJCheckBox setBorder [::BorderFactory::createEmptyBorder 0 0 0 0]
+        $captureComparisonJCheckBox setMargin [::Insets new 0 0 0 0]
+        $captureComparisonJCheckBox addActionListener [::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_8 new [self]]
+        $jLabel3 setText "Image Processing:"
+        $jLabel3 setToolTipText "Turns on/off various extended image processing"
+        set jPanel1Layout [::GroupLayout new $jPanel1]
+        $jPanel1 setLayout $jPanel1Layout
+        $jPanel1Layout setHorizontalGroup [[$jPanel1Layout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGroup [[[$jPanel1Layout createSequentialGroup] addGroup [[[[[[[[$jPanel1Layout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addComponent $screenCaptureJRadioButton] addComponent $jLabel1] addComponent $jLabel2] addComponent $savedCaptureJRadioButton] addComponent $captureMotionAnalysisJCheckBox] addComponent $captureComparisonJCheckBox] addComponent $jLabel3]] addContainerGap 22 [::Short::staticGet_MAX_VALUE]]]
+        $jPanel1Layout setVerticalGroup [[$jPanel1Layout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGroup [[[[[[[[[[[[[[[$jPanel1Layout createSequentialGroup] addComponent $jLabel1] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED]] addComponent $jLabel2] addGap 7 7 7] addComponent $screenCaptureJRadioButton] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED]] addComponent $savedCaptureJRadioButton] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED]] addComponent $jLabel3] addGap 7 7 7] addComponent $captureComparisonJCheckBox] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED]] addComponent $captureMotionAnalysisJCheckBox] addContainerGap 106 [::Short::staticGet_MAX_VALUE]]]
+        set genericProfilesJPanelLayout [::GroupLayout new $genericProfilesJPanel]
+        $genericProfilesJPanel setLayout $genericProfilesJPanelLayout
+        $genericProfilesJPanelLayout setHorizontalGroup [[$genericProfilesJPanelLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGroup [[[$genericProfilesJPanelLayout createSequentialGroup] addGroup [[[$genericProfilesJPanelLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGroup [[[[$genericProfilesJPanelLayout createSequentialGroup] addComponent $newProfileJButton] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED]] addComponent $deleteProfileJButton]] addGroup [[[[$genericProfilesJPanelLayout createSequentialGroup] addComponent $genericProfilesJScrollPane [::GroupLayout::staticGet_PREFERRED_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_PREFERRED_SIZE]] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED]] addComponent $jPanel1 [::GroupLayout::staticGet_DEFAULT_SIZE] 119 [::Short::staticGet_MAX_VALUE]]]] addContainerGap]]
+        $genericProfilesJPanelLayout setVerticalGroup [[$genericProfilesJPanelLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGroup [[[[$genericProfilesJPanelLayout createSequentialGroup] addGroup [[[$genericProfilesJPanelLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget BASELINE]] addComponent $newProfileJButton] addComponent $deleteProfileJButton]] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED]] addGroup [[[$genericProfilesJPanelLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addComponent $jPanel1 [::GroupLayout::staticGet_DEFAULT_SIZE] 246 [::Short::staticGet_MAX_VALUE]] addComponent $genericProfilesJScrollPane [::GroupLayout::staticGet_DEFAULT_SIZE] 246 [::Short::staticGet_MAX_VALUE]]]]
+        $genericJTabbedPane addTab "Profiles" $genericProfilesJPanel
+        set blankGenericProfileActionsJPanelLayout [::GroupLayout new $blankGenericProfileActionsJPanel]
+        $blankGenericProfileActionsJPanel setLayout $blankGenericProfileActionsJPanelLayout
+        $blankGenericProfileActionsJPanelLayout setHorizontalGroup [[$blankGenericProfileActionsJPanelLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGap 0 395 [::Short::staticGet_MAX_VALUE]]
+        $blankGenericProfileActionsJPanelLayout setVerticalGroup [[$blankGenericProfileActionsJPanelLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGap 0 275 [::Short::staticGet_MAX_VALUE]]
+        $genericJTabbedPane addTab "Actions" $blankGenericProfileActionsJPanel
+        my add $genericJTabbedPane
+    }
+    
 
-
-sub initComponents {
-    my ($self) = @_;
-        $self->{newProfileJDialog} = 'javax::swing::JDialog'->new();
-        $self->{okNewProfileJButton} = 'javax::swing::JButton'->new();
-        $self->{newProfileNameJLabel} = 'javax::swing::JLabel'->new();
-        $self->{newProfileNameJTextField} = 'javax::swing::JTextField'->new();
-        $self->{buttonGroup2} = 'javax::swing::ButtonGroup'->new();
-        $self->{genericJTabbedPane} = 'javax::swing::JTabbedPane'->new();
-        $self->{genericProfilesJPanel} = 'javax::swing::JPanel'->new();
-        $self->{genericProfilesJScrollPane} = 'javax::swing::JScrollPane'->new();
-        $self->{genericProfilesJList} = 'javax::swing::JList'->new();
-        $self->{newProfileJButton} = 'javax::swing::JButton'->new();
-        $self->{deleteProfileJButton} = 'javax::swing::JButton'->new();
-        $self->{jPanel1} = 'javax::swing::JPanel'->new();
-        $self->{screenCaptureJRadioButton} = 'javax::swing::JRadioButton'->new();
-        $self->{jLabel1} = 'javax::swing::JLabel'->new();
-        $self->{jLabel2} = 'javax::swing::JLabel'->new();
-        $self->{savedCaptureJRadioButton} = 'javax::swing::JRadioButton'->new();
-        $self->{captureMotionAnalysisJCheckBox} = 'javax::swing::JCheckBox'->new();
-        $self->{captureComparisonJCheckBox} = 'javax::swing::JCheckBox'->new();
-        $self->{jLabel3} = 'javax::swing::JLabel'->new();
-        $self->{blankGenericProfileActionsJPanel} = 'javax::swing::JPanel'->new();
-        $self->{newProfileJDialog}->setMinimumSize('java::awt::Dimension'->new(250, 150));
-        $self->{newProfileJDialog}->setResizable(0);
-        $self->{okNewProfileJButton}->setText("Ok");
-        $self->{okNewProfileJButton}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN67478 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
-            
-
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->okNewProfileJButtonActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN67478'->can('new') ? 'java::awt::event::ActionListener::AnonymousN67478'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN67478')
-        });
-        $self->{newProfileNameJLabel}->setText("New Profile Name");
-        my $newProfileJDialogLayout = 'javax::swing::GroupLayout'->new($self->{newProfileJDialog}->getContentPane());
-        $self->{newProfileJDialog}->getContentPane()->setLayout($newProfileJDialogLayout);
-        $newProfileJDialogLayout->setHorizontalGroup($newProfileJDialogLayout->createParallelGroup($org::allbinary::input::automation::module::generic::configuration::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGroup($newProfileJDialogLayout->createSequentialGroup()->addGroup($newProfileJDialogLayout->createParallelGroup($org::allbinary::input::automation::module::generic::configuration::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGroup($newProfileJDialogLayout->createSequentialGroup()->addGap(80, 80, 80)->addComponent($self->{newProfileNameJLabel}))->addGroup($newProfileJDialogLayout->createSequentialGroup()->addGap(30, 30, 30)->addComponent($self->{newProfileNameJTextField}, $org::allbinary::input::automation::module::generic::configuration::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, 180, $org::allbinary::input::automation::module::generic::configuration::javax::swing->{GroupLayout}->{PREFERRED_SIZE}))->addGroup($newProfileJDialogLayout->createSequentialGroup()->addGap(100, 100, 100)->addComponent($self->{okNewProfileJButton})))->addContainerGap(35, 32767)));
-        $newProfileJDialogLayout->setVerticalGroup($newProfileJDialogLayout->createParallelGroup($org::allbinary::input::automation::module::generic::configuration::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGroup($newProfileJDialogLayout->createSequentialGroup()->addGap(10, 10, 10)->addComponent($self->{newProfileNameJLabel})->addGap(16, 16, 16)->addComponent($self->{newProfileNameJTextField}, $org::allbinary::input::automation::module::generic::configuration::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, $org::allbinary::input::automation::module::generic::configuration::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::input::automation::module::generic::configuration::javax::swing->{GroupLayout}->{PREFERRED_SIZE})->addGap(20, 20, 20)->addComponent($self->{okNewProfileJButton})));
-        $self->setLayout('java::awt::GridLayout'->new(1, 0));
-        $self->setMinimumSize('java::awt::Dimension'->new(400, 300));
-        $self->setPreferredSize('java::awt::Dimension'->new(700, 700));
-        $self->{genericJTabbedPane}->setToolTipText($self->{stringUtil}->{EMPTY_STRING});
-        $self->{genericJTabbedPane}->setMinimumSize('java::awt::Dimension'->new(800, 600));
-        $self->{genericProfilesJPanel}->setMinimumSize('java::awt::Dimension'->new(400, 300));
-        $self->{genericProfilesJPanel}->setPreferredSize('java::awt::Dimension'->new(0, 0));
-        $self->{genericProfilesJList}->addListSelectionListener(do {
-            package javax::swing::event::ListSelectionListener::AnonymousN69018 { our @ISA = ('javax::swing::event::ListSelectionListener', 'java::lang::Object');
-            
-
-            sub valueChanged {
-                my ($self, $evt) = @_;
-                $self->genericProfilesJListValueChanged($evt);
-            }
-            }
-            'javax::swing::event::ListSelectionListener::AnonymousN69018'->can('new') ? 'javax::swing::event::ListSelectionListener::AnonymousN69018'->new() : bless({}, 'javax::swing::event::ListSelectionListener::AnonymousN69018')
-        });
-        $self->{genericProfilesJScrollPane}->setViewportView($self->{genericProfilesJList});
-        $self->{newProfileJButton}->setText("New");
-        $self->{newProfileJButton}->setToolTipText("Creates a new profile");
-        $self->{newProfileJButton}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN69272 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
-            
-
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->newProfileJButtonActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN69272'->can('new') ? 'java::awt::event::ActionListener::AnonymousN69272'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN69272')
-        });
-        $self->{deleteProfileJButton}->setText("Delete");
-        $self->{deleteProfileJButton}->setToolTipText("Deletes the selected profile");
-        $self->{deleteProfileJButton}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN69489 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
-            
-
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->deleteProfileJButtonActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN69489'->can('new') ? 'java::awt::event::ActionListener::AnonymousN69489'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN69489')
-        });
-        $self->{jPanel1}->setPreferredSize('java::awt::Dimension'->new(1000, 100));
-        $self->{screenCaptureJRadioButton}->setText("Screen Captures");
-        $self->{screenCaptureJRadioButton}->setToolTipText("Records the screen into memory for logical processing");
-        $self->{screenCaptureJRadioButton}->setBorder($org::allbinary::input::automation::module::generic::configuration::javax::swing->{BorderFactory}->createEmptyBorder(0, 0, 0, 0));
-        $self->{screenCaptureJRadioButton}->setMargin('java::awt::Insets'->new(0, 0, 0, 0));
-        $self->{screenCaptureJRadioButton}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN69921 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
-            
-
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->screenCaptureJRadioButtonActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN69921'->can('new') ? 'java::awt::event::ActionListener::AnonymousN69921'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN69921')
-        });
-        $self->{jLabel1}->setText("Profile Options");
-        $self->{jLabel2}->setText("Process From:");
-        $self->{savedCaptureJRadioButton}->setText("Saved Images");
-        $self->{savedCaptureJRadioButton}->setToolTipText("Loads images from files for logical processing.  Usually for debugging your profile actions");
-        $self->{savedCaptureJRadioButton}->setBorder($org::allbinary::input::automation::module::generic::configuration::javax::swing->{BorderFactory}->createEmptyBorder(0, 0, 0, 0));
-        $self->{savedCaptureJRadioButton}->setMargin('java::awt::Insets'->new(0, 0, 0, 0));
-        $self->{savedCaptureJRadioButton}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN70348 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
-            
-
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->savedCaptureJRadioButtonActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN70348'->can('new') ? 'java::awt::event::ActionListener::AnonymousN70348'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN70348')
-        });
-        $self->{captureMotionAnalysisJCheckBox}->setText("Motion Analysis");
-        $self->{captureMotionAnalysisJCheckBox}->setToolTipText("Uses image comparison and contraints to locate moving objects");
-        $self->{captureMotionAnalysisJCheckBox}->setBorder($org::allbinary::input::automation::module::generic::configuration::javax::swing->{BorderFactory}->createEmptyBorder(0, 0, 0, 0));
-        $self->{captureMotionAnalysisJCheckBox}->setMargin('java::awt::Insets'->new(0, 0, 0, 0));
-        $self->{captureMotionAnalysisJCheckBox}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN70715 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
-            
-
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->captureMotionAnalysisJCheckBoxActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN70715'->can('new') ? 'java::awt::event::ActionListener::AnonymousN70715'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN70715')
-        });
-        $self->{captureComparisonJCheckBox}->setText("Comparison");
-        $self->{captureComparisonJCheckBox}->setToolTipText("Compares the last two input images for multi image logic");
-        $self->{captureComparisonJCheckBox}->setBorder($org::allbinary::input::automation::module::generic::configuration::javax::swing->{BorderFactory}->createEmptyBorder(0, 0, 0, 0));
-        $self->{captureComparisonJCheckBox}->setMargin('java::awt::Insets'->new(0, 0, 0, 0));
-        $self->{captureComparisonJCheckBox}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN71082 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
-            
-
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->captureComparisonJCheckBoxActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN71082'->can('new') ? 'java::awt::event::ActionListener::AnonymousN71082'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN71082')
-        });
-        $self->{jLabel3}->setText("Image Processing:");
-        $self->{jLabel3}->setToolTipText("Turns on/off various extended image processing");
-        my $jPanel1Layout = 'javax::swing::GroupLayout'->new($self->{jPanel1});
-        $self->{jPanel1}->setLayout($jPanel1Layout);
-        $jPanel1Layout->setHorizontalGroup($jPanel1Layout->createParallelGroup($org::allbinary::input::automation::module::generic::configuration::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGroup($jPanel1Layout->createSequentialGroup()->addGroup($jPanel1Layout->createParallelGroup($org::allbinary::input::automation::module::generic::configuration::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addComponent($self->{screenCaptureJRadioButton})->addComponent($self->{jLabel1})->addComponent($self->{jLabel2})->addComponent($self->{savedCaptureJRadioButton})->addComponent($self->{captureMotionAnalysisJCheckBox})->addComponent($self->{captureComparisonJCheckBox})->addComponent($self->{jLabel3}))->addContainerGap(22, 32767)));
-        $jPanel1Layout->setVerticalGroup($jPanel1Layout->createParallelGroup($org::allbinary::input::automation::module::generic::configuration::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGroup($jPanel1Layout->createSequentialGroup()->addComponent($self->{jLabel1})->addPreferredGap($org::allbinary::input::automation::module::generic::configuration::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED})->addComponent($self->{jLabel2})->addGap(7, 7, 7)->addComponent($self->{screenCaptureJRadioButton})->addPreferredGap($org::allbinary::input::automation::module::generic::configuration::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED})->addComponent($self->{savedCaptureJRadioButton})->addPreferredGap($org::allbinary::input::automation::module::generic::configuration::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED})->addComponent($self->{jLabel3})->addGap(7, 7, 7)->addComponent($self->{captureComparisonJCheckBox})->addPreferredGap($org::allbinary::input::automation::module::generic::configuration::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED})->addComponent($self->{captureMotionAnalysisJCheckBox})->addContainerGap(106, 32767)));
-        my $genericProfilesJPanelLayout = 'javax::swing::GroupLayout'->new($self->{genericProfilesJPanel});
-        $self->{genericProfilesJPanel}->setLayout($genericProfilesJPanelLayout);
-        $genericProfilesJPanelLayout->setHorizontalGroup($genericProfilesJPanelLayout->createParallelGroup($org::allbinary::input::automation::module::generic::configuration::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGroup($genericProfilesJPanelLayout->createSequentialGroup()->addGroup($genericProfilesJPanelLayout->createParallelGroup($org::allbinary::input::automation::module::generic::configuration::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGroup($genericProfilesJPanelLayout->createSequentialGroup()->addComponent($self->{newProfileJButton})->addPreferredGap($org::allbinary::input::automation::module::generic::configuration::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED})->addComponent($self->{deleteProfileJButton}))->addGroup($genericProfilesJPanelLayout->createSequentialGroup()->addComponent($self->{genericProfilesJScrollPane}, $org::allbinary::input::automation::module::generic::configuration::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, $org::allbinary::input::automation::module::generic::configuration::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::input::automation::module::generic::configuration::javax::swing->{GroupLayout}->{PREFERRED_SIZE})->addPreferredGap($org::allbinary::input::automation::module::generic::configuration::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED})->addComponent($self->{jPanel1}, $org::allbinary::input::automation::module::generic::configuration::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, 119, 32767)))->addContainerGap()));
-        $genericProfilesJPanelLayout->setVerticalGroup($genericProfilesJPanelLayout->createParallelGroup($org::allbinary::input::automation::module::generic::configuration::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGroup($genericProfilesJPanelLayout->createSequentialGroup()->addGroup($genericProfilesJPanelLayout->createParallelGroup($org::allbinary::input::automation::module::generic::configuration::javax::swing->{GroupLayout}->{Alignment}->{BASELINE})->addComponent($self->{newProfileJButton})->addComponent($self->{deleteProfileJButton}))->addPreferredGap($org::allbinary::input::automation::module::generic::configuration::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED})->addGroup($genericProfilesJPanelLayout->createParallelGroup($org::allbinary::input::automation::module::generic::configuration::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addComponent($self->{jPanel1}, $org::allbinary::input::automation::module::generic::configuration::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, 246, 32767)->addComponent($self->{genericProfilesJScrollPane}, $org::allbinary::input::automation::module::generic::configuration::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, 246, 32767))));
-        $self->{genericJTabbedPane}->addTab("Profiles", $self->{genericProfilesJPanel});
-        my $blankGenericProfileActionsJPanelLayout = 'javax::swing::GroupLayout'->new($self->{blankGenericProfileActionsJPanel});
-        $self->{blankGenericProfileActionsJPanel}->setLayout($blankGenericProfileActionsJPanelLayout);
-        $blankGenericProfileActionsJPanelLayout->setHorizontalGroup($blankGenericProfileActionsJPanelLayout->createParallelGroup($org::allbinary::input::automation::module::generic::configuration::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGap(0, 395, 32767));
-        $blankGenericProfileActionsJPanelLayout->setVerticalGroup($blankGenericProfileActionsJPanelLayout->createParallelGroup($org::allbinary::input::automation::module::generic::configuration::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGap(0, 275, 32767));
-        $self->{genericJTabbedPane}->addTab("Actions", $self->{blankGenericProfileActionsJPanel});
-        $self->add($self->{genericJTabbedPane});
-}
-
-
-sub savedCaptureJRadioButtonActionPerformed {
-    my ($self, $evt) = @_;
+    method savedCaptureJRadioButtonActionPerformed {evt} {
+        my variable logUtil
         try {
-            if ($self->{savedCaptureJRadioButton}->isSelected()) {
-                $self->{logUtil}->putF("Selected", $self, "savedCaptureJRadioButtonActionPerformed");
-                $self->getSelectedGenericProfile()->add($org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType::SAVED_CAPTURE);
-                $self->getSelectedGenericProfile()->remove($org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType::SCREEN_CAPTURE);
-                $self->{screenCaptureJRadioButton}->setSelected(0);
-                $self->getGenericProfiles()->save();
+            if {[[my jget savedCaptureJRadioButton] isSelected]} {
+                $logUtil putF "Selected" [self] "savedCaptureJRadioButtonActionPerformed"
+                [my getSelectedGenericProfile] add [::GenericProfileDataWorkerType::staticGet_SAVED_CAPTURE]
+                [my getSelectedGenericProfile] remove [::GenericProfileDataWorkerType::staticGet_SCREEN_CAPTURE]
+                [my jget screenCaptureJRadioButton] setSelected false
+                [my getGenericProfiles] save
             }
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "savedCaptureJRadioButtonActionPerformed", $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "savedCaptureJRadioButtonActionPerformed" $e
         }
-}
+    }
+    
 
-
-sub screenCaptureJRadioButtonActionPerformed {
-    my ($self, $evt) = @_;
+    method screenCaptureJRadioButtonActionPerformed {evt} {
+        my variable logUtil
         try {
-            if ($self->{screenCaptureJRadioButton}->isSelected()) {
-                $self->{logUtil}->putF("Selected", $self, "screenCaptureJRadioButtonActionPerformed");
-                $self->getSelectedGenericProfile()->add($org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType::SCREEN_CAPTURE);
-                $self->getSelectedGenericProfile()->remove($org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType::SAVED_CAPTURE);
-                $self->{savedCaptureJRadioButton}->setSelected(0);
-                $self->getGenericProfiles()->save();
+            if {[[my jget screenCaptureJRadioButton] isSelected]} {
+                $logUtil putF "Selected" [self] "screenCaptureJRadioButtonActionPerformed"
+                [my getSelectedGenericProfile] add [::GenericProfileDataWorkerType::staticGet_SCREEN_CAPTURE]
+                [my getSelectedGenericProfile] remove [::GenericProfileDataWorkerType::staticGet_SAVED_CAPTURE]
+                [my jget savedCaptureJRadioButton] setSelected false
+                [my getGenericProfiles] save
             }
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "screenCaptureJRadioButtonActionPerformed", $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "screenCaptureJRadioButtonActionPerformed" $e
         }
-}
+    }
+    
 
-
-sub captureMotionAnalysisJCheckBoxActionPerformed {
-    my ($self, $evt) = @_;
+    method captureMotionAnalysisJCheckBoxActionPerformed {evt} {
         try {
-            if ($self->{captureMotionAnalysisJCheckBox}->isSelected()) {
-                $self->getSelectedGenericProfile()->add($org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType::MOTION);
+            if {[[my jget captureMotionAnalysisJCheckBox] isSelected]} {
+                [my getSelectedGenericProfile] add [::GenericProfileDataWorkerType::staticGet_MOTION]
             } else {
-                $self->getSelectedGenericProfile()->remove($org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType::MOTION);
+                [my getSelectedGenericProfile] remove [::GenericProfileDataWorkerType::staticGet_MOTION]
             }
-            $self->getGenericProfiles()->save();
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "captureComparisonJCheckBoxActionPerformed", $e);
+            [my getGenericProfiles] save
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "captureComparisonJCheckBoxActionPerformed" $e
         }
-}
+    }
+    
 
-
-sub captureComparisonJCheckBoxActionPerformed {
-    my ($self, $evt) = @_;
+    method captureComparisonJCheckBoxActionPerformed {evt} {
         try {
-            if ($self->{captureComparisonJCheckBox}->isSelected()) {
-                $self->getSelectedGenericProfile()->add($org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType::COMPARISON);
+            if {[[my jget captureComparisonJCheckBox] isSelected]} {
+                [my getSelectedGenericProfile] add [::GenericProfileDataWorkerType::staticGet_COMPARISON]
             } else {
-                $self->getSelectedGenericProfile()->remove($org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType::COMPARISON);
+                [my getSelectedGenericProfile] remove [::GenericProfileDataWorkerType::staticGet_COMPARISON]
             }
-            $self->getGenericProfiles()->save();
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "captureComparisonJCheckBoxActionPerformed", $e);
+            [my getGenericProfiles] save
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "captureComparisonJCheckBoxActionPerformed" $e
         }
-}
+    }
+    
 
-
-# throws Exception
-sub updateProfileUI {
-    my ($self, $profileNameString) = @_;
-        $self->getBlankGenericProfileActionsJPanel()->removeAll();
-        if (defined($profileNameString)) {
-            my $genericProfileActionsJPanel = 'org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionsJPanel'->new();
-            $self->setSelectedGenericProfile($self->getGenericProfiles()->get($profileNameString));
-            $self->getSelectedGenericProfile()->setGenericProfileActions('org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActions'->new($genericProfileActionsJPanel, $profileNameString));
-            $genericProfileActionsJPanel->setGenericProfileActions($self->getSelectedGenericProfile()->getGenericProfileActions());
-            $genericProfileActionsJPanel->selectFirstElement();
-            my $layout = $self->getBlankGenericProfileActionsJPanel()->getLayout();
-            $layout->setHorizontalGroup($layout->createParallelGroup($org::allbinary::input::automation::module::generic::configuration::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGap(0, 395, 32767)->addComponent($genericProfileActionsJPanel, $org::allbinary::input::automation::module::generic::configuration::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, $org::allbinary::input::automation::module::generic::configuration::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::input::automation::module::generic::configuration::javax::swing->{GroupLayout}->{PREFERRED_SIZE}));
-            $layout->setVerticalGroup($layout->createParallelGroup($org::allbinary::input::automation::module::generic::configuration::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGap(0, 256, 32767)->addComponent($genericProfileActionsJPanel, $org::allbinary::input::automation::module::generic::configuration::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, $org::allbinary::input::automation::module::generic::configuration::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::input::automation::module::generic::configuration::javax::swing->{GroupLayout}->{PREFERRED_SIZE}));
-            $self->updateProfileOptions();
-            $self->{logUtil}->putF("Setting Configuration Profile JPanel", $self, "updateProfileUI");
+    method updateProfileUI {profileNameString} {
+        my variable logUtil
+        [my getBlankGenericProfileActionsJPanel] removeAll
+        if {[expr {$profileNameString ne {}}]} {
+            set genericProfileActionsJPanel [::GenericProfileActionsJPanel new]
+            my setSelectedGenericProfile [[my getGenericProfiles] get $profileNameString]
+            [my getSelectedGenericProfile] setGenericProfileActions [::GenericProfileActions new $genericProfileActionsJPanel $profileNameString]
+            $genericProfileActionsJPanel setGenericProfileActions [[my getSelectedGenericProfile] getGenericProfileActions]
+            $genericProfileActionsJPanel selectFirstElement
+            set layout [[my getBlankGenericProfileActionsJPanel] getLayout]
+            $layout setHorizontalGroup [[[$layout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGap 0 395 [::Short::staticGet_MAX_VALUE]] addComponent $genericProfileActionsJPanel [::GroupLayout::staticGet_PREFERRED_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_PREFERRED_SIZE]]
+            $layout setVerticalGroup [[[$layout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGap 0 256 [::Short::staticGet_MAX_VALUE]] addComponent $genericProfileActionsJPanel [::GroupLayout::staticGet_PREFERRED_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_PREFERRED_SIZE]]
+            my updateProfileOptions
+            $logUtil putF "Setting Configuration Profile JPanel" [self] "updateProfileUI"
         } else {
-            $self->{logUtil}->putF("Null Configuration Profile", $self, "updateProfileUI");
+            $logUtil putF "Null Configuration Profile" [self] "updateProfileUI"
         }
-}
+    }
+    
 
-
-# throws Exception
-sub selectFirstElement {
-    my ($self) = @_;
-        $self->{genericProfilesJList}->setModel($self->getGenericProfiles()->getDefaultListModelHelper()->getListModel());
-        if ($self->{genericProfilesJList}->getModel()->getSize() > 0) {
-            $self->{genericProfilesJList}->setSelectedValue($self->{genericProfilesJList}->getModel()->getElementAt(0), 1);
-            $self->updateProfileUI($self->{genericProfilesJList}->getModel()->getElementAt(0));
+    method selectFirstElement {} {
+        my variable genericProfilesJList
+        $genericProfilesJList setModel [[[my getGenericProfiles] getDefaultListModelHelper] getListModel]
+        if {[expr {[[$genericProfilesJList getModel] getSize] > 0}]} {
+            $genericProfilesJList setSelectedValue [[$genericProfilesJList getModel] getElementAt 0] true
+            my updateProfileUI [[$genericProfilesJList getModel] getElementAt 0]
         }
-}
+    }
+    
 
-
-# throws Exception
-sub updateProfileOptions {
-    my ($self) = @_;
-        $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "updateProfileOptions");
-        my $genericProfile = $self->getSelectedGenericProfile();
-        my $vector = $genericProfile->getGenericProfileDataWorkerTypeVector();
-        $self->{screenCaptureJRadioButton}->setSelected(0);
-        $self->{savedCaptureJRadioButton}->setSelected(0);
-        $self->{captureComparisonJCheckBox}->setSelected(0);
-        $self->{captureMotionAnalysisJCheckBox}->setSelected(0);
-        my $size = $vector->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $genericProfileDataWorkerType = $vector->get($index);
-            $self->{logUtil}->putF($genericProfile->getName() . " has GenericProfileDataWorkerType: " . $genericProfileDataWorkerType->toString(), $self, "updateProfileOptions");
-            if ($genericProfileDataWorkerType == $org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType::SCREEN_CAPTURE) {
-                $self->{logUtil}->putF("Screen Capture Selected", $self, "updateProfileOptions");
-                $self->{screenCaptureJRadioButton}->setSelected(1);
-            } elsif ($genericProfileDataWorkerType == $org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType::SAVED_CAPTURE) {
-                $self->{logUtil}->putF("Saved Capture Selected", $self, "updateProfileOptions");
-                $self->{savedCaptureJRadioButton}->setSelected(1);
-            } elsif ($genericProfileDataWorkerType == $org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType::COMPARISON) {
-                $self->{logUtil}->putF("Checking Comparison Box", $self, "updateProfileOptions");
-                $self->{captureComparisonJCheckBox}->setSelected(1);
-            } elsif ($genericProfileDataWorkerType == $org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType::MOTION) {
-                $self->{logUtil}->putF("Checking Motion Box", $self, "updateProfileOptions");
-                $self->{captureMotionAnalysisJCheckBox}->setSelected(1);
+    method updateProfileOptions {} {
+        my variable logUtil commonStrings captureComparisonJCheckBox captureMotionAnalysisJCheckBox savedCaptureJRadioButton screenCaptureJRadioButton
+        $logUtil putF [$commonStrings jget START] [self] "updateProfileOptions"
+        set genericProfile [my getSelectedGenericProfile]
+        set vector [$genericProfile getGenericProfileDataWorkerTypeVector]
+        $screenCaptureJRadioButton setSelected false
+        $savedCaptureJRadioButton setSelected false
+        $captureComparisonJCheckBox setSelected false
+        $captureMotionAnalysisJCheckBox setSelected false
+        set size [$vector size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set genericProfileDataWorkerType [$vector get $index]
+            $logUtil putF [string cat [string cat [$genericProfile getName] " has GenericProfileDataWorkerType: "] [jstr $genericProfileDataWorkerType]] [self] "updateProfileOptions"
+            if {[expr {$genericProfileDataWorkerType eq [::GenericProfileDataWorkerType::staticGet_SCREEN_CAPTURE]}]} {
+                $logUtil putF "Screen Capture Selected" [self] "updateProfileOptions"
+                $screenCaptureJRadioButton setSelected true
+            } elseif {[expr {$genericProfileDataWorkerType eq [::GenericProfileDataWorkerType::staticGet_SAVED_CAPTURE]}]} {
+                $logUtil putF "Saved Capture Selected" [self] "updateProfileOptions"
+                $savedCaptureJRadioButton setSelected true
+            } elseif {[expr {$genericProfileDataWorkerType eq [::GenericProfileDataWorkerType::staticGet_COMPARISON]}]} {
+                $logUtil putF "Checking Comparison Box" [self] "updateProfileOptions"
+                $captureComparisonJCheckBox setSelected true
+            } elseif {[expr {$genericProfileDataWorkerType eq [::GenericProfileDataWorkerType::staticGet_MOTION]}]} {
+                $logUtil putF "Checking Motion Box" [self] "updateProfileOptions"
+                $captureMotionAnalysisJCheckBox setSelected true
             }
         }
-        if (!$self->{screenCaptureJRadioButton}->isSelected() && !$self->{savedCaptureJRadioButton}->isSelected()) {
-            $self->{screenCaptureJRadioButton}->setSelected(1);
-            $self->getSelectedGenericProfile()->add($org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType::SCREEN_CAPTURE);
+        if {[expr {[expr {![$screenCaptureJRadioButton isSelected]}] && [expr {![$savedCaptureJRadioButton isSelected]}]}]} {
+            $screenCaptureJRadioButton setSelected true
+            [my getSelectedGenericProfile] add [::GenericProfileDataWorkerType::staticGet_SCREEN_CAPTURE]
         }
-        $self->{logUtil}->putF($self->{commonStrings}->{END}, $self, "updateProfileOptions");
-}
+        $logUtil putF [$commonStrings jget END] [self] "updateProfileOptions"
+    }
+    
 
+    method getBlankGenericProfileActionsJPanel {} {
+        return [my jget blankGenericProfileActionsJPanel]
+    }
+    
 
-sub getBlankGenericProfileActionsJPanel {
-    my ($self) = @_;
-        return $self->{blankGenericProfileActionsJPanel};
-}
+    method setBlankGenericProfileActionsJPanel {blankGenericProfileActionsJPanel} {
+        my jset blankGenericProfileActionsJPanel $blankGenericProfileActionsJPanel
+    }
+    
 
+    method getGenericProfiles {} {
+        return [my jget genericProfiles]
+    }
+    
 
-sub setBlankGenericProfileActionsJPanel {
-    my ($self, $blankGenericProfileActionsJPanel) = @_;
-        $self->{blankGenericProfileActionsJPanel} = $blankGenericProfileActionsJPanel;
-}
+    method setGenericProfiles {genericProfiles} {
+        my jset genericProfiles $genericProfiles
+    }
+    
 
+    method getSelectedGenericProfile {} {
+        return [my jget selectedGenericProfile]
+    }
+    
 
-sub getGenericProfiles {
-    my ($self) = @_;
-        return $self->{genericProfiles};
-}
+    method setSelectedGenericProfile {selectedGenericProfile} {
+        my jset selectedGenericProfile $selectedGenericProfile
+    }
+    
 
-
-sub setGenericProfiles {
-    my ($self, $genericProfiles) = @_;
-        $self->{genericProfiles} = $genericProfiles;
-}
-
-
-sub getSelectedGenericProfile {
-    my ($self) = @_;
-        return $self->{selectedGenericProfile};
-}
-
-
-sub setSelectedGenericProfile {
-    my ($self, $selectedGenericProfile) = @_;
-        $self->{selectedGenericProfile} = $selectedGenericProfile;
-}
-
-
-sub genericProfilesJListValueChanged {
-    my ($self, $evt) = @_;
+    method genericProfilesJListValueChanged {evt} {
         try {
-            my $profileNameString = $self->{genericProfilesJList}->getSelectedValue();
-            $self->updateProfileUI($profileNameString);
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "genericProfilesJListValueChanged", $e);
+            set profileNameString [[my jget genericProfilesJList] getSelectedValue]
+            my updateProfileUI $profileNameString
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "genericProfilesJListValueChanged" $e
         }
-}
+    }
+    
 
-
-sub deleteProfileJButtonActionPerformed {
-    my ($self, $evt) = @_;
+    method deleteProfileJButtonActionPerformed {evt} {
         try {
-            my $anyType = $self->{genericProfilesJList}->getSelectedValues();
-            for (my $index = 0; $index < scalar(@{$anyType}); $index++) {
-                my $nextSelectedValueString = $anyType->[$index];
-                $self->getGenericProfiles()->remove($nextSelectedValueString);
+            set anyType [[my jget genericProfilesJList] getSelectedValues]
+            for {set index 0} {[expr {$index < [$anyType length]}]} {jpostincr index 1} {
+                set nextSelectedValueString [$anyType get $index]
+                [my getGenericProfiles] remove $nextSelectedValueString
             }
-            $self->selectFirstElement();
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "deleteProfileJButtonActionPerformed", $e);
+            my selectFirstElement
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "deleteProfileJButtonActionPerformed" $e
         }
-}
+    }
+    
 
-
-sub okNewProfileJButtonActionPerformed {
-    my ($self, $evt) = @_;
+    method okNewProfileJButtonActionPerformed {evt} {
+        my variable genericProfilesJList
         try {
-            my $newProfileName = $self->{newProfileNameJTextField}->getText();
-            $self->getGenericProfiles()->add($newProfileName);
-            $self->{genericProfilesJList}->setModel($self->getGenericProfiles()->getDefaultListModelHelper()->getListModel());
-            $self->{genericProfilesJList}->setSelectedValue($newProfileName, 1);
-            $self->{newProfileJDialog}->setVisible(0);
-            $self->updateProfileUI($newProfileName);
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "okNewProfileJButtonActionPerformed", $e);
+            set newProfileName [[my jget newProfileNameJTextField] getText]
+            [my getGenericProfiles] add $newProfileName
+            $genericProfilesJList setModel [[[my getGenericProfiles] getDefaultListModelHelper] getListModel]
+            $genericProfilesJList setSelectedValue $newProfileName true
+            [my jget newProfileJDialog] setVisible false
+            my updateProfileUI $newProfileName
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "okNewProfileJButtonActionPerformed" $e
+        }
+    }
+    
+
+    method newProfileJButtonActionPerformed {evt} {
+        [my jget newProfileJDialog] setVisible true
+    }
+}
+jregisterclass {org.allbinary.input.automation.module.generic.configuration.GenericModuleConfigurationJPanel} ::GenericModuleConfigurationJPanel {::GenericModuleConfigurationInterface}
+
+namespace eval ::GenericModuleConfigurationJPanel {
+}
+
+if {[info object isa class ::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_1]} {
+    oo::define ::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_1 superclass ::JObject
+} else {
+oo::class create ::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_1 {
+    superclass ::JObject
+}
+}
+
+oo::define ::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_1 {
+    method initDefaults_GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_1 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_1 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_1
+        next
+            my jset jouter $jouter
+        }
+        
+
+        method actionPerformed {evt} {
+            [my jget jouter] okNewProfileJButtonActionPerformed $evt
         }
 }
+jregisterclass {org.allbinary.input.automation.module.generic.configuration.GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_1} ::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_1 {::ActionListener}
 
-
-sub newProfileJButtonActionPerformed {
-    my ($self, $evt) = @_;
-        $self->{newProfileJDialog}->setVisible(1);
+namespace eval ::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_1 {
 }
 
-use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::input::automation::module::generic::configuration::profile::GenericProfile ();
-use org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType ();
-use org::allbinary::input::automation::module::generic::configuration::profile::GenericProfiles ();
-use org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActions ();
-use org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionsJPanel ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::input::automation::module::generic::configuration::GenericModuleConfigurationInterface ();
+if {[info object isa class ::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_2]} {
+    oo::define ::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_2 superclass ::JObject
+} else {
+oo::class create ::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_2 {
+    superclass ::JObject
+}
+}
 
-1;
+oo::define ::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_2 {
+    method initDefaults_GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_2 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_2 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_2
+        next
+            my jset jouter $jouter
+        }
+        
+
+        method valueChanged {evt} {
+            [my jget jouter] genericProfilesJListValueChanged $evt
+        }
+}
+jregisterclass {org.allbinary.input.automation.module.generic.configuration.GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_2} ::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_2 {::ListSelectionListener}
+
+namespace eval ::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_2 {
+}
+
+if {[info object isa class ::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_3]} {
+    oo::define ::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_3 superclass ::JObject
+} else {
+oo::class create ::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_3 {
+    superclass ::JObject
+}
+}
+
+oo::define ::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_3 {
+    method initDefaults_GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_3 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_3 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_3
+        next
+            my jset jouter $jouter
+        }
+        
+
+        method actionPerformed {evt} {
+            [my jget jouter] newProfileJButtonActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.input.automation.module.generic.configuration.GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_3} ::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_3 {::ActionListener}
+
+namespace eval ::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_3 {
+}
+
+if {[info object isa class ::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_4]} {
+    oo::define ::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_4 superclass ::JObject
+} else {
+oo::class create ::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_4 {
+    superclass ::JObject
+}
+}
+
+oo::define ::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_4 {
+    method initDefaults_GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_4 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_4 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_4
+        next
+            my jset jouter $jouter
+        }
+        
+
+        method actionPerformed {evt} {
+            [my jget jouter] deleteProfileJButtonActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.input.automation.module.generic.configuration.GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_4} ::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_4 {::ActionListener}
+
+namespace eval ::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_4 {
+}
+
+if {[info object isa class ::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_5]} {
+    oo::define ::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_5 superclass ::JObject
+} else {
+oo::class create ::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_5 {
+    superclass ::JObject
+}
+}
+
+oo::define ::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_5 {
+    method initDefaults_GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_5 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_5 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_5
+        next
+            my jset jouter $jouter
+        }
+        
+
+        method actionPerformed {evt} {
+            [my jget jouter] screenCaptureJRadioButtonActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.input.automation.module.generic.configuration.GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_5} ::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_5 {::ActionListener}
+
+namespace eval ::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_5 {
+}
+
+if {[info object isa class ::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_6]} {
+    oo::define ::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_6 superclass ::JObject
+} else {
+oo::class create ::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_6 {
+    superclass ::JObject
+}
+}
+
+oo::define ::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_6 {
+    method initDefaults_GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_6 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_6 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_6
+        next
+            my jset jouter $jouter
+        }
+        
+
+        method actionPerformed {evt} {
+            [my jget jouter] savedCaptureJRadioButtonActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.input.automation.module.generic.configuration.GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_6} ::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_6 {::ActionListener}
+
+namespace eval ::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_6 {
+}
+
+if {[info object isa class ::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_7]} {
+    oo::define ::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_7 superclass ::JObject
+} else {
+oo::class create ::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_7 {
+    superclass ::JObject
+}
+}
+
+oo::define ::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_7 {
+    method initDefaults_GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_7 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_7 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_7
+        next
+            my jset jouter $jouter
+        }
+        
+
+        method actionPerformed {evt} {
+            [my jget jouter] captureMotionAnalysisJCheckBoxActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.input.automation.module.generic.configuration.GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_7} ::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_7 {::ActionListener}
+
+namespace eval ::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_7 {
+}
+
+if {[info object isa class ::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_8]} {
+    oo::define ::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_8 superclass ::JObject
+} else {
+oo::class create ::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_8 {
+    superclass ::JObject
+}
+}
+
+oo::define ::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_8 {
+    method initDefaults_GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_8 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_8 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_8
+        next
+            my jset jouter $jouter
+        }
+        
+
+        method actionPerformed {evt} {
+            [my jget jouter] captureComparisonJCheckBoxActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.input.automation.module.generic.configuration.GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_8} ::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_8 {::ActionListener}
+
+namespace eval ::GenericModuleConfigurationJPanel_GenericModuleConfigurationJPanel_Anon_initComponents_8 {
+}
+
 

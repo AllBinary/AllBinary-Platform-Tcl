@@ -11,129 +11,147 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.generic.configuration.profile.actions.script
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::JPanel ::MouseAdapter}
 
-package org::allbinary::input::automation::module::generic::configuration::profile::actions::script::GenericProfileActionScriptJPanel;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use Scalar::Util ();
-use parent -norequire,'java::lang::Object','org::allbinary::input::automation::actions::script::JTreeInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{defaultMutableTreeNode} = 'javax::swing::tree::DefaultMutableTreeNode'->new("Root");
-    $self->{genericProfileActionScript} = undef;
-    $self->{actionScriptJTree} = undef;
-    $self->{jScrollPane1} = undef;
+if {[info object isa class ::GenericProfileActionScriptJPanel]} {
+    oo::define ::GenericProfileActionScriptJPanel superclass ::JPanel
+} else {
+oo::class create ::GenericProfileActionScriptJPanel {
+    superclass ::JPanel
+}
 }
 
+oo::define ::GenericProfileActionScriptJPanel {
+    method initDefaults_GenericProfileActionScriptJPanel {} {
+        my variable logUtil commonStrings defaultMutableTreeNode genericProfileActionScript actionScriptJTree jScrollPane1
+        set logUtil {}
+        set commonStrings {}
+        set defaultMutableTreeNode {}
+        set genericProfileActionScript {}
+        set actionScriptJTree {}
+        set jScrollPane1 {}
+    }
+    method initFields_GenericProfileActionScriptJPanel {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset defaultMutableTreeNode [::DefaultMutableTreeNode new "Root"]
+        
+        
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_GenericProfileActionScriptJPanel
+        next
+        my initFields_GenericProfileActionScriptJPanel
+        [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget CONSTRUCTOR]
+        my initComponents
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{CONSTRUCTOR});
-        $self->initComponents();
-    return $self;
-}
+    method updateJTree {} {
+        set defaultTreeModel [::DefaultTreeModel new [my getGenericProfileActionScript]]
+        [my getActionScriptJTree] setModel $defaultTreeModel
+        my repaint
+        [my jget logUtil] putF "Updated UI" [self] "updateJTree"
+    }
+    
 
+    method getGenericProfileActionScript {} {
+        return [my jget genericProfileActionScript]
+    }
+    
 
-sub updateJTree {
-    my ($self) = @_;
-        my $defaultTreeModel = 'javax::swing::tree::DefaultTreeModel'->new($self->getGenericProfileActionScript());
-        $self->getActionScriptJTree()->setModel($defaultTreeModel);
-        $self->repaint();
-        $self->{logUtil}->putF("Updated UI", $self, "updateJTree");
-}
+    method setGenericProfileActionScript {genericProfileActionScript} {
+        my jset genericProfileActionScript $genericProfileActionScript
+    }
+    
 
+    method getActionScriptJTree {} {
+        return [my jget actionScriptJTree]
+    }
+    
 
-sub getGenericProfileActionScript {
-    my ($self) = @_;
-        return $self->{genericProfileActionScript};
-}
+    method setActionScriptJTree {actionScriptJTree} {
+        my jset actionScriptJTree $actionScriptJTree
+    }
+    
 
+    method initComponents {} {
+        my variable actionScriptJTree jScrollPane1
+        my jset jScrollPane1 [::JScrollPane new]
+        my jset actionScriptJTree [::JTree new]
+        my setLayout [::GridLayout new 1 0]
+        $actionScriptJTree setPreferredSize [::Dimension new 500 500]
+        $actionScriptJTree addMouseListener [::GenericProfileActionScriptJPanel_GenericProfileActionScriptJPanel_Anon_initComponents_1 new [self]]
+        $jScrollPane1 setViewportView $actionScriptJTree
+        my add $jScrollPane1
+    }
+    
 
-sub setGenericProfileActionScript {
-    my ($self, $genericProfileActionScript) = @_;
-        $self->{genericProfileActionScript} = $genericProfileActionScript;
-}
-
-
-sub getActionScriptJTree {
-    my ($self) = @_;
-        return $self->{actionScriptJTree};
-}
-
-
-sub setActionScriptJTree {
-    my ($self, $actionScriptJTree) = @_;
-        $self->{actionScriptJTree} = $actionScriptJTree;
-}
-
-
-sub initComponents {
-    my ($self) = @_;
-        $self->{jScrollPane1} = 'javax::swing::JScrollPane'->new();
-        $self->{actionScriptJTree} = 'javax::swing::JTree'->new();
-        $self->setLayout('java::awt::GridLayout'->new(1, 0));
-        $self->{actionScriptJTree}->setPreferredSize('java::awt::Dimension'->new(500, 500));
-        $self->{actionScriptJTree}->addMouseListener(do {
-            package java::awt::event::MouseAdapter::AnonymousN66880 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
-            
-
-            sub mouseClicked {
-                my ($self, $evt) = @_;
-                $self->actionScriptJTreeMouseClicked($evt);
-            }
-            
-
-            sub mouseReleased {
-                my ($self, $evt) = @_;
-                $self->actionScriptJTreeMouseReleased($evt);
-            }
-            }
-            'java::awt::event::MouseAdapter::AnonymousN66880'->can('new') ? 'java::awt::event::MouseAdapter::AnonymousN66880'->new() : bless({}, 'java::awt::event::MouseAdapter::AnonymousN66880')
-        });
-        $self->{jScrollPane1}->setViewportView($self->{actionScriptJTree});
-        $self->add($self->{jScrollPane1});
-}
-
-
-sub actionScriptJTreeMouseReleased {
-    my ($self, $evt) = @_;
-        my $button = $evt->getButton();
-        if ($button == $java::awt::event::MouseEvent::BUTTON3) {
-            my $treePath = $self->getActionScriptJTree()->getSelectionPath();
-            if (defined($treePath)) {
-                my $anyType = $treePath->getLastPathComponent();
-                if ((Scalar::Util::blessed($anyType) && $anyType->isa('org::allbinary::input::automation::actions::script::condition::CustomTreeNodeInterface'))) {
-                    my $customTreeNodeInterface = $anyType;
-                    my $jPopupMenu = $customTreeNodeInterface->getJPopupMenu();
-                    $jPopupMenu->show($evt->getSource(), $evt->getX(), $evt->getY());
+    method actionScriptJTreeMouseReleased {evt} {
+        set button [$evt getButton]
+        if {[expr {$button == [::MouseEvent::staticGet_BUTTON3]}]} {
+            set treePath [[my getActionScriptJTree] getSelectionPath]
+            if {[expr {$treePath ne {}}]} {
+                set anyType [$treePath getLastPathComponent]
+                if {[jinstanceof $anyType ::CustomTreeNodeInterface]} {
+                    set customTreeNodeInterface $anyType
+                    set jPopupMenu [$customTreeNodeInterface getJPopupMenu]
+                    $jPopupMenu show [$evt getSource] [$evt getX] [$evt getY]
                 }
             }
         }
+    }
+    
+
+    method actionScriptJTreeMouseClicked {evt} {
+    }
+}
+jregisterclass {org.allbinary.input.automation.module.generic.configuration.profile.actions.script.GenericProfileActionScriptJPanel} ::GenericProfileActionScriptJPanel {::JTreeInterface}
+
+namespace eval ::GenericProfileActionScriptJPanel {
 }
 
-
-sub actionScriptJTreeMouseClicked {
-    my ($self, $evt) = @_;
+if {[info object isa class ::GenericProfileActionScriptJPanel_GenericProfileActionScriptJPanel_Anon_initComponents_1]} {
+    oo::define ::GenericProfileActionScriptJPanel_GenericProfileActionScriptJPanel_Anon_initComponents_1 superclass ::MouseAdapter
+} else {
+oo::class create ::GenericProfileActionScriptJPanel_GenericProfileActionScriptJPanel_Anon_initComponents_1 {
+    superclass ::MouseAdapter
+}
 }
 
-use java::lang::Object ();
-# use java::awt::event::MouseEvent ();
-# use javax::swing ();
-# use javax::swing::tree::DefaultMutableTreeNode ();
-# use javax::swing::tree::DefaultTreeModel ();
-# use javax::swing::tree::TreePath ();
-use org::allbinary::input::automation::actions::script::JTreeInterface ();
-use org::allbinary::input::automation::actions::script::condition::CustomTreeNodeInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
+oo::define ::GenericProfileActionScriptJPanel_GenericProfileActionScriptJPanel_Anon_initComponents_1 {
+    method initDefaults_GenericProfileActionScriptJPanel_GenericProfileActionScriptJPanel_Anon_initComponents_1 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_GenericProfileActionScriptJPanel_GenericProfileActionScriptJPanel_Anon_initComponents_1 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_GenericProfileActionScriptJPanel_GenericProfileActionScriptJPanel_Anon_initComponents_1
+            next
+            my jset jouter $jouter
+        }
+        
 
-1;
+        method mouseClicked {evt} {
+            [my jget jouter] actionScriptJTreeMouseClicked $evt
+        }
+        
+
+        method mouseReleased {evt} {
+            [my jget jouter] actionScriptJTreeMouseReleased $evt
+        }
+}
+jregisterclass {org.allbinary.input.automation.module.generic.configuration.profile.actions.script.GenericProfileActionScriptJPanel_GenericProfileActionScriptJPanel_Anon_initComponents_1} ::GenericProfileActionScriptJPanel_GenericProfileActionScriptJPanel_Anon_initComponents_1
+
+namespace eval ::GenericProfileActionScriptJPanel_GenericProfileActionScriptJPanel_Anon_initComponents_1 {
+}
+
 

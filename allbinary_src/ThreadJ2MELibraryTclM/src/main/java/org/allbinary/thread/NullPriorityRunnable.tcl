@@ -29,9 +29,7 @@ oo::define ::NullPriorityRunnable {
     }
 
     constructor {} {
-        my initDefaults_NullPriorityRunnable
         next
-        my initFields_NullPriorityRunnable
     }
     
 

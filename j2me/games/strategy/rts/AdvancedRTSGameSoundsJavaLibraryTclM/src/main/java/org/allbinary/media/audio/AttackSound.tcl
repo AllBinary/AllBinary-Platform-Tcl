@@ -29,9 +29,7 @@ oo::define ::AttackSound {
     }
     
     constructor {} {
-        my initDefaults_AttackSound
         next "resource:/wav/attack.wav"
-        my initFields_AttackSound
     }
     
 }

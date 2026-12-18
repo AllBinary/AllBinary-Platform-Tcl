@@ -11,108 +11,100 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.advertisement.area
 
-package org::allbinary::business::advertisement::area::AdvertisementArea;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::business::advertisement::area::AdvertisementAreaInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{name} = undef;
-    $self->{storeName} = undef;
-    $self->{description} = undef;
-    $self->{advertisementAreaConstraintsInterface} = undef;
-    $self->{campaign} = undef;
+if {[info object isa class ::AdvertisementArea]} {
+    oo::define ::AdvertisementArea superclass ::JObject
+} else {
+oo::class create ::AdvertisementArea {
+    superclass ::JObject
+}
 }
 
+oo::define ::AdvertisementArea {
+    method initDefaults_AdvertisementArea {} {
+        my variable name storeName description advertisementAreaConstraintsInterface campaign
+        set name {}
+        set storeName {}
+        set description {}
+        set advertisementAreaConstraintsInterface {}
+        set campaign {}
+    }
+    method initFields_AdvertisementArea {} {
+        
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {hashMap} {
+        my initDefaults_AdvertisementArea
+        next
+        my jset name [$hashMap get [[::AdvertisementAreaData::getInstance] jget NAME]]
+        my jset storeName [$hashMap get [[::StoreFrontData::getInstance] jget NAME]]
+        my jset description [$hashMap get [[::AdvertisementAreaData::getInstance] jget DESCRIPTION]]
+        set constraintsDomString [$hashMap get [[::AdvertisementAreaData::getInstance] jget CONSTRAINTS]]
+        set document [::DomDocumentHelper::create $constraintsDomString]
+        my jset advertisementAreaConstraintsInterface [::AdvertisementAreaConstraints new $document]
+        my jset campaign [$hashMap get [[::AdvertisementCampaignData::getInstance] jget NAME]]
+    }
+    
 
-sub new {
-    my ($class, $hashMap) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{name} = $hashMap->get('org::allbinary::business::advertisement::area::AdvertisementAreaData'->getInstance()->{NAME});
-        $self->{storeName} = $hashMap->get('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME});
-        $self->{description} = $hashMap->get('org::allbinary::business::advertisement::area::AdvertisementAreaData'->getInstance()->{DESCRIPTION});
-        my $constraintsDomString = $hashMap->get('org::allbinary::business::advertisement::area::AdvertisementAreaData'->getInstance()->{CONSTRAINTS});
-        my $document = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create($constraintsDomString);
-        $self->{advertisementAreaConstraintsInterface} = 'org::allbinary::business::advertisement::area::AdvertisementAreaConstraints'->new($document);
-        $self->{campaign} = $hashMap->get('org::allbinary::business::advertisement::campaign::AdvertisementCampaignData'->getInstance()->{NAME});
-    return $self;
+    method getName {} {
+        return [my jget name]
+    }
+    
+
+    method getStoreName {} {
+        return [my jget storeName]
+    }
+    
+
+    method getDescription {} {
+        return [my jget description]
+    }
+    
+
+    method getConstraints {} {
+        return [my jget advertisementAreaConstraintsInterface]
+    }
+    
+
+    method getCampaign {} {
+        return [my jget campaign]
+    }
+    
+
+    method setName {name} {
+        my jset name $name
+    }
+    
+
+    method setStoreName {storeName} {
+        my jset storeName $storeName
+    }
+    
+
+    method setDescription {description} {
+        my jset description $description
+    }
+    
+
+    method setConstraints {advertisementConstraintsInterface} {
+        my variable advertisementAreaConstraintsInterface
+        my jset advertisementAreaConstraintsInterface $advertisementAreaConstraintsInterface
+    }
+    
+
+    method setCampaign {campaign} {
+        my jset campaign $campaign
+    }
+}
+jregisterclass {org.allbinary.business.advertisement.area.AdvertisementArea} ::AdvertisementArea {::AdvertisementAreaInterface}
+
+namespace eval ::AdvertisementArea {
 }
 
-
-sub getName {
-    my ($self) = @_;
-        return $self->{name};
-}
-
-
-sub getStoreName {
-    my ($self) = @_;
-        return $self->{storeName};
-}
-
-
-sub getDescription {
-    my ($self) = @_;
-        return $self->{description};
-}
-
-
-sub getConstraints {
-    my ($self) = @_;
-        return $self->{advertisementAreaConstraintsInterface};
-}
-
-
-sub getCampaign {
-    my ($self) = @_;
-        return $self->{campaign};
-}
-
-
-sub setName {
-    my ($self, $name) = @_;
-        $self->{name} = $name;
-}
-
-
-sub setStoreName {
-    my ($self, $storeName) = @_;
-        $self->{storeName} = $storeName;
-}
-
-
-sub setDescription {
-    my ($self, $description) = @_;
-        $self->{description} = $description;
-}
-
-
-sub setConstraints {
-    my ($self, $advertisementConstraintsInterface) = @_;
-        $self->{advertisementAreaConstraintsInterface} = $self->{advertisementAreaConstraintsInterface};
-}
-
-
-sub setCampaign {
-    my ($self, $campaign) = @_;
-        $self->{campaign} = $campaign;
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::business::advertisement::campaign::AdvertisementCampaignData ();
-use org::allbinary::business::context::modules::storefront::StoreFrontData ();
-use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
-use org::w3c::dom::Document ();
-use org::allbinary::business::advertisement::area::AdvertisementAreaInterface ();
-use org::allbinary::business::advertisement::area::AdvertisementAreaData ();
-use org::allbinary::business::advertisement::area::AdvertisementAreaConstraints ();
-
-1;
 

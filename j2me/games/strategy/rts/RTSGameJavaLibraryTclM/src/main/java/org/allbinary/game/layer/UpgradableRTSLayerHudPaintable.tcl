@@ -24,18 +24,19 @@ oo::class create ::UpgradableRTSLayerHudPaintable {
 
 oo::define ::UpgradableRTSLayerHudPaintable {
     method initDefaults_UpgradableRTSLayerHudPaintable {} {
-        my jset PERCENT {}
-        my jset rtsLayer {}
-        my jset costY 0
-        my jset costY1 0
-        my jset percentCompleteX2 0
-        my jset rtsLayerCompositePaintableLateInit {}
-        my jset charHeight 0
-        my jset charWidth 0
-        my jset percentComplete 0
-        my jset percentCompleteX 0
-        my jset percentCompleteArray {}
-        my jset currentTotalDigits 0
+        my variable PERCENT rtsLayer costY costY1 percentCompleteX2 rtsLayerCompositePaintableLateInit charHeight charWidth percentComplete percentCompleteX percentCompleteArray currentTotalDigits
+        set PERCENT {}
+        set rtsLayer {}
+        set costY 0
+        set costY1 0
+        set percentCompleteX2 0
+        set rtsLayerCompositePaintableLateInit {}
+        set charHeight 0
+        set charWidth 0
+        set percentComplete 0
+        set percentCompleteX 0
+        set percentCompleteArray {}
+        set currentTotalDigits 0
     }
     method initFields_UpgradableRTSLayerHudPaintable {} {
         my jset PERCENT "%"
@@ -70,6 +71,7 @@ oo::define ::UpgradableRTSLayerHudPaintable {
     
     method update {args} {
         if {[llength $args] == 0} {
+        my variable rtsLayerCompositePaintableLateInit
         my [jsupermethod [self class] update]
         set commonButtons [::CommonButtons::getInstance]
         my jset costY [expr {[my jget y] + [$commonButtons jget STANDARD_BUTTON_SIZE]}]
@@ -96,26 +98,28 @@ oo::define ::UpgradableRTSLayerHudPaintable {
     
 
     method updateInfo {} {
+        my variable percentComplete percentCompleteX
         set rtsLayer [my getRtsLayer]
         my jset percentComplete [$rtsLayer getPercentComplete]
-        if {[expr {[my jget percentComplete] < 10}]} {
+        if {[expr {$percentComplete < 10}]} {
             my jset percentCompleteX 32
-        } elseif {[expr {[my jget percentComplete] < 100}]} {
+        } elseif {[expr {$percentComplete < 100}]} {
             my jset percentCompleteX 24
         } else {
             my jset percentCompleteX 16
         }
-        my jset percentCompleteArray [[my getPrimitiveLongUtil] getCharArray [my jget percentComplete]]
+        my jset percentCompleteArray [[my getPrimitiveLongUtil] getCharArray $percentComplete]
         my jset currentTotalDigits [[my getPrimitiveLongUtil] getCurrentTotalDigits]
     }
     
     method paint {args} {
         if {[llength $args] == 1} {
             lassign $args graphics
+        my variable costY
         my [jsupermethod [self class] paint] $graphics
         [my jget rtsLayerCompositePaintableLateInit] paint $graphics
-        $graphics drawChars [my jget percentCompleteArray] 0 [my jget currentTotalDigits] [expr {[my jget imageX] + [my jget percentCompleteX]}] [my jget costY] 0
-        $graphics drawString [my jget PERCENT] [my jget percentCompleteX2] [my jget costY] 0
+        $graphics drawChars [my jget percentCompleteArray] 0 [my jget currentTotalDigits] [expr {[my jget imageX] + [my jget percentCompleteX]}] $costY 0
+        $graphics drawString [my jget PERCENT] [my jget percentCompleteX2] $costY 0
         [my getAnimationInterface] paintXY $graphics [my jget imageX] [my jget y]
             return
         }

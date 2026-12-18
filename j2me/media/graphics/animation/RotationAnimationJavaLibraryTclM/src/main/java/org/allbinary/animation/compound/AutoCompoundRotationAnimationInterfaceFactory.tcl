@@ -30,9 +30,7 @@ oo::define ::AutoCompoundRotationAnimationInterfaceFactory {
     }
     
     constructor {basicAnimationInterfaceFactoryInterfaceArray animationBehaviorFactory} {
-        my initDefaults_AutoCompoundRotationAnimationInterfaceFactory
         next $basicAnimationInterfaceFactoryInterfaceArray $animationBehaviorFactory
-        my initFields_AutoCompoundRotationAnimationInterfaceFactory
     }
     
 

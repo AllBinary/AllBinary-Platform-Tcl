@@ -11,177 +11,172 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.template.customizer.bodies.title
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Validation}
 
-package org::allbinary::logic::visual::transform::template::customizer::bodies::title::TitleBodyValidation;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::control::validate::Validation','org::allbinary::data::tree::dom::DomNodeInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{body} = undef;
-    $self->{titleValidation} = undef;
+if {[info object isa class ::TitleBodyValidation]} {
+    oo::define ::TitleBodyValidation superclass ::Validation
+} else {
+oo::class create ::TitleBodyValidation {
+    superclass ::Validation
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new0(@arguments) if scalar(@arguments) == 0;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of TitleBodyValidation takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new0 {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        if ($org::allbinary::logic::visual::transform::template::customizer::bodies::title::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::template::customizer::bodies::title::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{CONSTRUCTOR});
+oo::define ::TitleBodyValidation {
+    method initDefaults_TitleBodyValidation {} {
+        my variable logUtil body titleValidation
+        set logUtil {}
+        set body {}
+        set titleValidation {}
+    }
+    method initFields_TitleBodyValidation {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_TitleBodyValidation
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 0} {
+                lappend jctorCalls [list jctor_TitleBodyValidation_1 {*}$jctorArgs]
+                next 
+                my initFields_TitleBodyValidation
+                break
+            }
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {Document}]} {
+                lassign $jctorArgs document
+                lappend jctorCalls [list jctor_TitleBodyValidation_2 {*}$jctorArgs]
+                next 
+                my initFields_TitleBodyValidation
+                break
+            }
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {HashMap}]} {
+                lassign $jctorArgs hashMap
+                lappend jctorCalls [list jctor_TitleBodyValidation_3 {*}$jctorArgs]
+                next 
+                my initFields_TitleBodyValidation
+                break
+            }
+            ::error "No matching TitleBodyValidation constructor for [llength $jctorArgs] arguments"
         }
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
-        $self->{body} = $stringUtil->{EMPTY_STRING};
-        $self->{titleValidation} = 'org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleNotRequiredValidation'->new();
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $document) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        if ($org::allbinary::logic::visual::transform::template::customizer::bodies::title::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::template::customizer::bodies::title::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF($self->{commonStrings}->{CONSTRUCTOR}, $self, "Constructor(document)");
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_TitleBodyValidation_1 {} {
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget CONSTRUCTOR]
         }
-        my $nodeList = $document->getElementsByTagName('org::allbinary::logic::visual::transform::template::customizer::bodies::BodyData'->getInstance()->{NAME});
-        for (my $index = 0; $index < $nodeList->getLength(); $index++) {
-            my $aBodyNode = $nodeList->item($index);
-            my $aBodyValueNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($org::allbinary::data::tree::dom::DomData::VALUE, $aBodyNode->getChildNodes());
-            $self->{body} = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($aBodyValueNode);
-            my $titleNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode('org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleData'->getInstance()->{NAME}, $aBodyNode->getChildNodes());
-            $self->{titleValidation} = 'org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleNotRequiredValidation'->new($titleNode);
-            if ($index > 1) {
-                if ($org::allbinary::logic::visual::transform::template::customizer::bodies::title::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::template::customizer::bodies::title::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                    $self->{logUtil}->putF("To Many Body Nodes", $self, $self->{commonStrings}->{CONSTRUCTOR});
+        set stringUtil [::StringUtil::getInstance]
+        my jset body [$stringUtil jget EMPTY_STRING]
+        my jset titleValidation [::TitleNotRequiredValidation new]
+    }
+    
+    method jctor_TitleBodyValidation_2 {document} {
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            [my jget logUtil] putF [[my jget commonStrings] jget CONSTRUCTOR] [self] "Constructor(document)"
+        }
+        set nodeList [$document getElementsByTagName [[::BodyData::getInstance] jget NAME]]
+        for {set index 0} {[expr {$index < [$nodeList getLength]}]} {jpostincr index 1} {
+            set aBodyNode [$nodeList item $index]
+            set aBodyValueNode [::DomSearchHelper::getNode [::DomData::staticGet_VALUE] [$aBodyNode getChildNodes]]
+            my jset body [::DomNodeHelper::getTextNodeValue $aBodyValueNode]
+            set titleNode [::DomSearchHelper::getNode [[::TitleData::getInstance] jget NAME] [$aBodyNode getChildNodes]]
+            my jset titleValidation [::TitleNotRequiredValidation new $titleNode]
+            if {[expr {$index > 1}]} {
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                    [my jget logUtil] putF "To Many Body Nodes" [self] [[my jget commonStrings] jget CONSTRUCTOR]
                 }
             }
         }
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $hashMap) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        if ($org::allbinary::logic::visual::transform::template::customizer::bodies::title::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::template::customizer::bodies::title::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "Constructor(hashmap)");
+    }
+    
+    method jctor_TitleBodyValidation_3 {hashMap} {
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            [my jget logUtil] putF [[my jget commonStrings] jget START] [self] "Constructor(hashmap)"
         }
-        $self->getFormData($hashMap);
-    return $self;
-}
+        my getFormData $hashMap
+    }
+    
 
+    method getFormData {hashMap} {
+        my jset body [$hashMap get [[::BodyData::getInstance] jget NAME]]
+        my jset titleValidation [::TitleNotRequiredValidation new $hashMap]
+    }
+    
 
-# throws Exception
-sub getFormData {
-    my ($self, $hashMap) = @_;
-        $self->{body} = $hashMap->get('org::allbinary::logic::visual::transform::template::customizer::bodies::BodyData'->getInstance()->{NAME});
-        $self->{titleValidation} = 'org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleNotRequiredValidation'->new($hashMap);
-}
-
-
-sub isValid {
-    my ($self) = @_;
+    method isValid {} {
+        my variable logUtil
         try {
-            my $isValid = 1;
-            if ($org::allbinary::logic::visual::transform::template::customizer::bodies::title::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::template::customizer::bodies::title::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                $self->{logUtil}->putF("TitleBodyValidation", $self, $self->{commonStrings}->{IS_VALID});
+            set isValid true
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                $logUtil putF "TitleBodyValidation" [self] [[my jget commonStrings] jget IS_VALID]
             }
-            if (!'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isValidNotRequired($self->{body}, 'org::allbinary::logic::visual::transform::template::customizer::bodies::BodyData'->getInstance()->{MIN}, $org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB)) {
-                $isValid = 0;
+            if {[expr {![[::StringValidationUtil::getInstance] isValidNotRequired [my jget body] [[::BodyData::getInstance] jget MIN] [::AbSqlData::staticGet_MAXBLOB]]}]} {
+                set isValid false
             }
-            if (!$self->{titleValidation}->isValid()) {
-                $isValid = 0;
+            if {[expr {![junbox [[my jget titleValidation] isValid] booleanValue]}]} {
+                set isValid false
             }
-            if ($org::allbinary::logic::visual::transform::template::customizer::bodies::title::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::template::customizer::bodies::title::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                $self->{logUtil}->putF("TitleBodyValidation: " . $isValid, $self, $self->{commonStrings}->{IS_VALID});
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                $logUtil putF [string cat "TitleBodyValidation: " [jstr $isValid]] [self] [[my jget commonStrings] jget IS_VALID]
             }
-            return $isValid;
-        } catch ($e) {
-            if ($org::allbinary::logic::visual::transform::template::customizer::bodies::title::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::template::customizer::bodies::title::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put("Failed to validate form", $self, $self->{commonStrings}->{IS_VALID}, $e);
+            return $isValid
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put "Failed to validate form" [self] [[my jget commonStrings] jget IS_VALID] $e
             }
-            return 0;
+            return false
         }
-}
+    }
+    
 
-
-sub validationInfo {
-    my ($self) = @_;
+    method validationInfo {} {
         try {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            {;
-                $stringBuffer->append("Error: Data submitted is < ");
-                $stringBuffer->appendint(int('org::allbinary::logic::visual::transform::template::customizer::bodies::BodyData'->getInstance()->{MIN}));
-                $stringBuffer->append(" or > ");
-                $stringBuffer->appendint(int($org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB));
+            set stringBuffer [::StringMaker new]
+            if {1} {
+                $stringBuffer append "Error: Data submitted is < "
+                $stringBuffer appendint [[::BodyData::getInstance] jget MIN]
+                $stringBuffer append " or > "
+                $stringBuffer appendint [::AbSqlData::staticGet_MAXBLOB]
             }
-            return $stringBuffer->toString();
-        } catch ($e) {
-            if ($org::allbinary::logic::visual::transform::template::customizer::bodies::title::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::template::customizer::bodies::title::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                $self->{logUtil}->put("Failed to generate validation error info", $self, "validationInfo()", $e);
+            return [jstr $stringBuffer]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                [my jget logUtil] put "Failed to generate validation error info" [self] "validationInfo()" $e
             }
-            return "Error Validating Form";
+            return "Error Validating Form"
         }
-}
+    }
+    
 
+    method toValidationInfoDoc {} {
+        return {}
+    }
+    
 
-sub toValidationInfoDoc {
-    my ($self) = @_;
-        return undef;
-}
+    method toValidationInfoNode {document} {
+        return {}
+    }
+    
 
-
-sub toValidationInfoNode {
-    my ($self, $document) = @_;
-        return undef;
-}
-
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-        if ($org::allbinary::logic::visual::transform::template::customizer::bodies::title::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::template::customizer::bodies::title::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("Title Body: " . $self->{body}, $self, "toXmlNode(document)");
+    method toXmlNode {document} {
+        my variable body
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            [my jget logUtil] putF [string cat "Title Body: " $body] [self] "toXmlNode(document)"
         }
-        my $node = 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, 'org::allbinary::logic::visual::transform::template::customizer::bodies::BodyData'->getInstance()->{NAME}, $self->{body});
-        $node->appendChild($self->{titleValidation}->toXmlNode($document));
-        return $node;
+        set node [::ModDomHelper::createNameValueNodes $document [[::BodyData::getInstance] jget NAME] $body]
+        $node appendChild [[my jget titleValidation] toXmlNode $document]
+        return $node
+    }
+}
+jregisterclass {org.allbinary.logic.visual.transform.template.customizer.bodies.title.TitleBodyValidation} ::TitleBodyValidation {::DomNodeInterface}
+
+namespace eval ::TitleBodyValidation {
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::data::tree::dom::DomData ();
-use org::allbinary::data::tree::dom::DomNodeHelper ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::sql::AbSqlData ();
-use org::allbinary::logic::control::validate::Validation ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::logic::visual::transform::template::customizer::bodies::BodyData ();
-use org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleData ();
-use org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleNotRequiredValidation ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
-
-1;
 

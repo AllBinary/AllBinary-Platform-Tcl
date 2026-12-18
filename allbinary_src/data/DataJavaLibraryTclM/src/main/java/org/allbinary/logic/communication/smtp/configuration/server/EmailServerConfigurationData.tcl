@@ -11,27 +11,98 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.smtp.configuration.server
 
-package org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $NAME = "EMAIL_SERVER_CONFIGURATION_NAME";
-our $SERVER = "EMAIL_SERVER_CONFIGURATION_SERVER";
-our $ACCOUNT = "EMAIL_SERVER_CONFIGURATION_ACCOUNT";
-our $PASSWORD = "EMAIL_SERVER_CONFIGURATION_PASSWORD";
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::EmailServerConfigurationData]} {
+    oo::define ::EmailServerConfigurationData superclass ::JObject
+} else {
+oo::class create ::EmailServerConfigurationData {
+    superclass ::JObject
+}
 }
 
-use java::lang::Object ();
+oo::define ::EmailServerConfigurationData {
+    method initDefaults_EmailServerConfigurationData {} {
+    }
+    method initFields_EmailServerConfigurationData {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+}
+jregisterclass {org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfigurationData} ::EmailServerConfigurationData
 
-1;
+namespace eval ::EmailServerConfigurationData {
+    variable NAMEValue {}
+    variable NAMESet 0
+    proc staticGet_NAME {} {
+        variable NAMEValue
+        variable NAMESet
+        if {!$NAMESet} {
+            set NAMESet 1
+            set NAMEValue "EMAIL_SERVER_CONFIGURATION_NAME"
+        }
+        return $NAMEValue
+    }
+    proc staticSet_NAME {value} {
+        variable NAMEValue
+        variable NAMESet
+        set NAMESet 1
+        set NAMEValue $value
+    }
+    variable SERVERValue {}
+    variable SERVERSet 0
+    proc staticGet_SERVER {} {
+        variable SERVERValue
+        variable SERVERSet
+        if {!$SERVERSet} {
+            set SERVERSet 1
+            set SERVERValue "EMAIL_SERVER_CONFIGURATION_SERVER"
+        }
+        return $SERVERValue
+    }
+    proc staticSet_SERVER {value} {
+        variable SERVERValue
+        variable SERVERSet
+        set SERVERSet 1
+        set SERVERValue $value
+    }
+    variable ACCOUNTValue {}
+    variable ACCOUNTSet 0
+    proc staticGet_ACCOUNT {} {
+        variable ACCOUNTValue
+        variable ACCOUNTSet
+        if {!$ACCOUNTSet} {
+            set ACCOUNTSet 1
+            set ACCOUNTValue "EMAIL_SERVER_CONFIGURATION_ACCOUNT"
+        }
+        return $ACCOUNTValue
+    }
+    proc staticSet_ACCOUNT {value} {
+        variable ACCOUNTValue
+        variable ACCOUNTSet
+        set ACCOUNTSet 1
+        set ACCOUNTValue $value
+    }
+    variable PASSWORDValue {}
+    variable PASSWORDSet 0
+    proc staticGet_PASSWORD {} {
+        variable PASSWORDValue
+        variable PASSWORDSet
+        if {!$PASSWORDSet} {
+            set PASSWORDSet 1
+            set PASSWORDValue "EMAIL_SERVER_CONFIGURATION_PASSWORD"
+        }
+        return $PASSWORDValue
+    }
+    proc staticSet_PASSWORD {value} {
+        variable PASSWORDValue
+        variable PASSWORDSet
+        set PASSWORDSet 1
+        set PASSWORDValue $value
+    }
+}
+
 

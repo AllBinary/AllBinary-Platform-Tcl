@@ -11,1049 +11,994 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.context.modules.storefront
 
-package org::allbinary::business::context::modules::storefront::StoreFront;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::business::context::modules::storefront::StoreFrontInterface';
-
-tie our $RESOURCES, 'java::lang::LazyStatic', sub { " Resources" . 'org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR} };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{directory} = 'org::allbinary::logic::io::file::directory::Directory'->getInstance();
-    $self->{stringUtil} = 'org::allbinary::logic::string::StringUtil'->getInstance();
-    $self->{abPathUtil} = 'org::allbinary::logic::io::path::AbPathUtil'->getInstance();
-    $self->{name} = $self->{stringUtil}->{EMPTY_STRING};
-    $self->{basketName} = $self->{stringUtil}->{EMPTY_STRING};
-    $self->{homeHostName} = $self->{stringUtil}->{EMPTY_STRING};
-    $self->{homeHostNamePath} = $self->{abPathUtil}->{NO_ABPATH};
-    $self->{hostName} = $self->{stringUtil}->{EMPTY_STRING};
-    $self->{hostNamePath} = $self->{abPathUtil}->{NO_ABPATH};
-    $self->{testHomeHostName} = $self->{stringUtil}->{EMPTY_STRING};
-    $self->{testHomeHostNamePath} = $self->{abPathUtil}->{NO_ABPATH};
-    $self->{testHostName} = $self->{stringUtil}->{EMPTY_STRING};
-    $self->{testHostNamePath} = $self->{abPathUtil}->{NO_ABPATH};
-    $self->{imagePath} = $self->{abPathUtil}->{NO_ABPATH};
-    $self->{staticPath} = $self->{abPathUtil}->{NO_ABPATH};
-    $self->{categoryPath} = $self->{abPathUtil}->{NO_ABPATH};
-    $self->{inventoryControl} = $self->{stringUtil}->{EMPTY_STRING};
-    $self->{contextConfigurationInterface} = undef;
-    $self->{subStores} = $self->{stringUtil}->{EMPTY_STRING};
-    $self->{tagLocation} = $self->{stringUtil}->{EMPTY_STRING};
-    $self->{packageLocation} = $self->{stringUtil}->{EMPTY_STRING};
-    $self->{ftp} = $self->{stringUtil}->{EMPTY_STRING};
-    $self->{ftpPath} = $self->{abPathUtil}->{NO_ABPATH};
-    $self->{ftpUserName} = $self->{stringUtil}->{EMPTY_STRING};
-    $self->{ftpPassword} = $self->{stringUtil}->{EMPTY_STRING};
-    $self->{testFtp} = $self->{stringUtil}->{EMPTY_STRING};
-    $self->{testFtpPath} = $self->{abPathUtil}->{NO_ABPATH};
-    $self->{testFtpUserName} = $self->{stringUtil}->{EMPTY_STRING};
-    $self->{testFtpPassword} = $self->{stringUtil}->{EMPTY_STRING};
-    $self->{timeCreated} = $self->{stringUtil}->{EMPTY_STRING};
-    $self->{lastModified} = $self->{stringUtil}->{EMPTY_STRING};
-    $self->{MINCHAR} = 0;
-    $self->{MINSTORENAMELENGTH} = 1;
-    $self->{MAXCHAR} = 255;
-    $self->{EMPTY_STRING} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-    $self->{ONE_EMPTY_STRING_ARRAY} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{ONE_EMPTY_STRING_ARRAY};
+if {[info object isa class ::StoreFront]} {
+    oo::define ::StoreFront superclass ::JObject
+} else {
+oo::class create ::StoreFront {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new0(@arguments) if scalar(@arguments) == 0;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of StoreFront takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new0 {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{contextConfigurationInterface} = 'org::allbinary::business::context::configuration::ContextConfiguration'->new();
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $request) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->getFormData('org::allbinary::logic::communication::http::request::RequestParams'->new($request)->toHashMap());
-        if ($org::allbinary::business::context::modules::storefront::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::context::modules::storefront::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{EMAILLOGGING})) {
-            $self->{logUtil}->putF("TWB- needs update for adding and updating context configuration - currently defaults to admin context config", $self, "StoreFront");
+oo::define ::StoreFront {
+    method initDefaults_StoreFront {} {
+        my variable logUtil commonStrings directory stringUtil abPathUtil name basketName homeHostName homeHostNamePath hostName hostNamePath testHomeHostName testHomeHostNamePath testHostName testHostNamePath imagePath staticPath categoryPath inventoryControl contextConfigurationInterface subStores tagLocation packageLocation ftp ftpPath ftpUserName ftpPassword testFtp testFtpPath testFtpUserName testFtpPassword timeCreated lastModified MINCHAR MINSTORENAMELENGTH MAXCHAR EMPTY_STRING ONE_EMPTY_STRING_ARRAY
+        set logUtil {}
+        set commonStrings {}
+        set directory {}
+        set stringUtil {}
+        set abPathUtil {}
+        set name {}
+        set basketName {}
+        set homeHostName {}
+        set homeHostNamePath {}
+        set hostName {}
+        set hostNamePath {}
+        set testHomeHostName {}
+        set testHomeHostNamePath {}
+        set testHostName {}
+        set testHostNamePath {}
+        set imagePath {}
+        set staticPath {}
+        set categoryPath {}
+        set inventoryControl {}
+        set contextConfigurationInterface {}
+        set subStores {}
+        set tagLocation {}
+        set packageLocation {}
+        set ftp {}
+        set ftpPath {}
+        set ftpUserName {}
+        set ftpPassword {}
+        set testFtp {}
+        set testFtpPath {}
+        set testFtpUserName {}
+        set testFtpPassword {}
+        set timeCreated {}
+        set lastModified {}
+        set MINCHAR 0
+        set MINSTORENAMELENGTH 0
+        set MAXCHAR 0
+        set EMPTY_STRING {}
+        set ONE_EMPTY_STRING_ARRAY {}
+    }
+    method initFields_StoreFront {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset directory [::Directory::getInstance]
+        my jset stringUtil [::StringUtil::getInstance]
+        my jset abPathUtil [::AbPathUtil::getInstance]
+        my jset name [[my jget stringUtil] jget EMPTY_STRING]
+        my jset basketName [[my jget stringUtil] jget EMPTY_STRING]
+        my jset homeHostName [[my jget stringUtil] jget EMPTY_STRING]
+        my jset homeHostNamePath [[my jget abPathUtil] jget NO_ABPATH]
+        my jset hostName [[my jget stringUtil] jget EMPTY_STRING]
+        my jset hostNamePath [[my jget abPathUtil] jget NO_ABPATH]
+        my jset testHomeHostName [[my jget stringUtil] jget EMPTY_STRING]
+        my jset testHomeHostNamePath [[my jget abPathUtil] jget NO_ABPATH]
+        my jset testHostName [[my jget stringUtil] jget EMPTY_STRING]
+        my jset testHostNamePath [[my jget abPathUtil] jget NO_ABPATH]
+        my jset imagePath [[my jget abPathUtil] jget NO_ABPATH]
+        my jset staticPath [[my jget abPathUtil] jget NO_ABPATH]
+        my jset categoryPath [[my jget abPathUtil] jget NO_ABPATH]
+        my jset inventoryControl [[my jget stringUtil] jget EMPTY_STRING]
+        
+        my jset subStores [[my jget stringUtil] jget EMPTY_STRING]
+        my jset tagLocation [[my jget stringUtil] jget EMPTY_STRING]
+        my jset packageLocation [[my jget stringUtil] jget EMPTY_STRING]
+        my jset ftp [[my jget stringUtil] jget EMPTY_STRING]
+        my jset ftpPath [[my jget abPathUtil] jget NO_ABPATH]
+        my jset ftpUserName [[my jget stringUtil] jget EMPTY_STRING]
+        my jset ftpPassword [[my jget stringUtil] jget EMPTY_STRING]
+        my jset testFtp [[my jget stringUtil] jget EMPTY_STRING]
+        my jset testFtpPath [[my jget abPathUtil] jget NO_ABPATH]
+        my jset testFtpUserName [[my jget stringUtil] jget EMPTY_STRING]
+        my jset testFtpPassword [[my jget stringUtil] jget EMPTY_STRING]
+        my jset timeCreated [[my jget stringUtil] jget EMPTY_STRING]
+        my jset lastModified [[my jget stringUtil] jget EMPTY_STRING]
+        my jset MINCHAR 0
+        my jset MINSTORENAMELENGTH 1
+        my jset MAXCHAR 255
+        my jset EMPTY_STRING [[::StringUtil::getInstance] jget EMPTY_STRING]
+        my jset ONE_EMPTY_STRING_ARRAY [[::StringUtil::getInstance] jget ONE_EMPTY_STRING_ARRAY]
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_StoreFront
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 0} {
+                lappend jctorCalls [list jctor_StoreFront_1 {*}$jctorArgs]
+                next 
+                my initFields_StoreFront
+                break
+            }
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {HttpServletRequest}]} {
+                lassign $jctorArgs request
+                lappend jctorCalls [list jctor_StoreFront_2 {*}$jctorArgs]
+                next 
+                my initFields_StoreFront
+                break
+            }
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {HashMap}]} {
+                lassign $jctorArgs hashMap
+                lappend jctorCalls [list jctor_StoreFront_3 {*}$jctorArgs]
+                next 
+                my initFields_StoreFront
+                break
+            }
+            ::error "No matching StoreFront constructor for [llength $jctorArgs] arguments"
         }
-        $self->setContextConfigurationInterface('org::allbinary::business::context::configuration::ContextConfigurationInterfaceFactory'->getInstance()->getInstance("Admin"));
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $hashMap) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->getFormData($hashMap);
-        my $domDocumentString = $hashMap->get('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{CONFIGURATION});
-        if (!defined($domDocumentString)) {
-            my $document = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create($domDocumentString);
-            $self->setContextConfigurationInterface('org::allbinary::business::context::configuration::ContextConfigurationInterfaceFactory'->getInstance()->getInstance($document));
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_StoreFront_1 {} {
+        my jset contextConfigurationInterface [::ContextConfiguration new]
+    }
+    
+    method jctor_StoreFront_2 {request} {
+        my getFormData [[::RequestParams new $request] toHashMap]
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget EMAILLOGGING]]} {
+            [my jget logUtil] putF "TWB- needs update for adding and updating context configuration - currently defaults to admin context config" [self] "StoreFront"
         }
-    return $self;
-}
+        my setContextConfigurationInterface [[::ContextConfigurationInterfaceFactory::getInstance] getInstance "Admin"]
+    }
+    
+    method jctor_StoreFront_3 {hashMap} {
+        my getFormData $hashMap
+        set domDocumentString [$hashMap get [[::StoreFrontData::getInstance] jget CONFIGURATION]]
+        if {[expr {$domDocumentString eq {}}]} {
+            set document [::DomDocumentHelper::create $domDocumentString]
+            my setContextConfigurationInterface [[::ContextConfigurationInterfaceFactory::getInstance] getInstance $document]
+        }
+    }
+    
 
-
-sub isColumn {
-    my ($self, $columnName) = @_;
-        if (($columnName cmp 'org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}) == 0 || ($columnName cmp $org::allbinary::business::user::UserData::MAINEMAIL) == 0) {
-            return 1;
+    method isColumn {columnName} {
+        if {[expr {[expr {[jcompareto $columnName [[::StoreFrontData::getInstance] jget NAME]] == 0}] || [expr {[jcompareto $columnName [::UserData::staticGet_MAINEMAIL]] == 0}]}]} {
+            return true
         } else {
-            return 0;
+            return false
         }
-}
+    }
+    
+    method createPath {args} {
+        if {[llength $args] == 2} {
+            lassign $args key hashMap
+        return [::AbPath new [my create [my jget EMPTY_STRING] $key $hashMap] [[::StringUtil::getInstance] jget EMPTY_STRING]]
+            return
+        }
+        if {[llength $args] == 3} {
+            lassign $args append key hashMap
+        return [::AbPath new [my create $append $key $hashMap] [[::StringUtil::getInstance] jget EMPTY_STRING]]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
 
+    method get {key hashMap} {
+        return [my create [my jget EMPTY_STRING] $key $hashMap]
+    }
+    
 
-# throws Exception
-sub createPath {
-    my ($self, $key, $hashMap) = @_;
-        return 'org::allbinary::logic::io::path::AbPath'->new($self->create($self->{EMPTY_STRING}, $key, $hashMap), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-}
-
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub createPath {
-    my ($self, $append, $key, $hashMap) = @_;
-        return 'org::allbinary::logic::io::path::AbPath'->new($self->create($append, $key, $hashMap), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-}
-
-
-sub get {
-    my ($self, $key, $hashMap) = @_;
-        return $self->create($self->{EMPTY_STRING}, $key, $hashMap);
-}
-
-
-sub create {
-    my ($self, $append, $key, $hashMap) = @_;
-        my $path = $hashMap->get($key);
-        if ('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($path)) {
-            return $self->{EMPTY_STRING};
+    method create {append key hashMap} {
+        set path [$hashMap get $key]
+        if {[[::StringValidationUtil::getInstance] isEmpty $path]} {
+            return [my jget EMPTY_STRING]
         } else {
-            if ($self->isColumn($path)) {
-                return $hashMap->get($path) . $append;
+            if {[my isColumn $path]} {
+                return [string cat [jstr [$hashMap get $path]] $append]
             } else {
-                return $path;
+                return $path
             }
         }
-}
+    }
+    
 
+    method getFormData {storeHashMap} {
+        set storeFrontData [::StoreFrontData::getInstance]
+        my jset name [$storeHashMap get [$storeFrontData jget NAME]]
+        my jset basketName [$storeHashMap get [$storeFrontData jget NAME]]
+        my jset homeHostName [$storeHashMap get [$storeFrontData jget HOMEHOSTNAME]]
+        my jset homeHostNamePath [my createPath [$storeFrontData jget HOMEHOSTNAMEPATH] $storeHashMap]
+        my jset hostName [$storeHashMap get [$storeFrontData jget HOSTNAME]]
+        my jset hostNamePath [my createPath [$storeFrontData jget HOSTNAMEPATH] $storeHashMap]
+        my jset testHomeHostName [$storeHashMap get [$storeFrontData jget TESTHOMEHOSTNAME]]
+        my jset testHomeHostNamePath [my createPath [$storeFrontData jget TESTHOMEHOSTNAMEPATH] $storeHashMap]
+        my jset testHostName [$storeHashMap get [$storeFrontData jget TESTHOSTNAME]]
+        my jset testHostNamePath [my createPath [$storeFrontData jget TESTHOSTNAMEPATH] $storeHashMap]
+        my jset imagePath [my createPath [::StoreFront::staticGet_RESOURCES] [$storeFrontData jget IMAGEPATH] $storeHashMap]
+        my jset staticPath [my createPath [string cat " Products" [[::AbPathData::getInstance] jget SEPARATOR]] [$storeFrontData jget STATICPATH] $storeHashMap]
+        my jset categoryPath [my createPath [::StoreFront::staticGet_RESOURCES] [$storeFrontData jget CATEGORYPATH] $storeHashMap]
+        my jset inventoryControl [$storeHashMap get [$storeFrontData jget INVENTORYCONTROL]]
+        my jset subStores [$storeHashMap get [$storeFrontData jget SUBSTORES]]
+        my jset tagLocation [$storeHashMap get [$storeFrontData jget TAGLOCATION]]
+        my jset packageLocation [$storeHashMap get [$storeFrontData jget PACKAGELOCATION]]
+        my jset ftp [$storeHashMap get [$storeFrontData jget FTP]]
+        my jset ftpPath [my createPath [$storeFrontData jget FTPPATH] $storeHashMap]
+        my jset ftpUserName [$storeHashMap get [$storeFrontData jget FTPUSERNAME]]
+        my jset ftpPassword [$storeHashMap get [$storeFrontData jget FTPPASSWORD]]
+        my jset testFtp [$storeHashMap get [$storeFrontData jget TESTFTP]]
+        my jset testFtpPath [my createPath [$storeFrontData jget TESTFTPPATH] $storeHashMap]
+        my jset testFtpUserName [$storeHashMap get [$storeFrontData jget TESTFTPUSERNAME]]
+        my jset testFtpPassword [$storeHashMap get [$storeFrontData jget TESTFTPPASSWORD]]
+        my jset timeCreated [$storeHashMap get [[::EntryData::getInstance] jget TIMECREATED]]
+        my jset lastModified [$storeHashMap get [[::EntryData::getInstance] jget LASTMODIFIED]]
+    }
+    
 
-# throws Exception
-sub getFormData {
-    my ($self, $storeHashMap) = @_;
-        my $storeFrontData = 'org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance();
-        $self->{name} = $storeHashMap->get($storeFrontData->{NAME});
-        $self->{basketName} = $storeHashMap->get($storeFrontData->{NAME});
-        $self->{homeHostName} = $storeHashMap->get($storeFrontData->{HOMEHOSTNAME});
-        $self->{homeHostNamePath} = $self->createPath($storeFrontData->{HOMEHOSTNAMEPATH}, $storeHashMap);
-        $self->{hostName} = $storeHashMap->get($storeFrontData->{HOSTNAME});
-        $self->{hostNamePath} = $self->createPath($storeFrontData->{HOSTNAMEPATH}, $storeHashMap);
-        $self->{testHomeHostName} = $storeHashMap->get($storeFrontData->{TESTHOMEHOSTNAME});
-        $self->{testHomeHostNamePath} = $self->createPath($storeFrontData->{TESTHOMEHOSTNAMEPATH}, $storeHashMap);
-        $self->{testHostName} = $storeHashMap->get($storeFrontData->{TESTHOSTNAME});
-        $self->{testHostNamePath} = $self->createPath($storeFrontData->{TESTHOSTNAMEPATH}, $storeHashMap);
-        $self->{imagePath} = $self->createPath($org::allbinary::business::context::modules::storefront::StoreFront::RESOURCES, $storeFrontData->{IMAGEPATH}, $storeHashMap);
-        $self->{staticPath} = $self->createPath(" Products" . 'org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR}, $storeFrontData->{STATICPATH}, $storeHashMap);
-        $self->{categoryPath} = $self->createPath($org::allbinary::business::context::modules::storefront::StoreFront::RESOURCES, $storeFrontData->{CATEGORYPATH}, $storeHashMap);
-        $self->{inventoryControl} = $storeHashMap->get($storeFrontData->{INVENTORYCONTROL});
-        $self->{subStores} = $storeHashMap->get($storeFrontData->{SUBSTORES});
-        $self->{tagLocation} = $storeHashMap->get($storeFrontData->{TAGLOCATION});
-        $self->{packageLocation} = $storeHashMap->get($storeFrontData->{PACKAGELOCATION});
-        $self->{ftp} = $storeHashMap->get($storeFrontData->{FTP});
-        $self->{ftpPath} = $self->createPath($storeFrontData->{FTPPATH}, $storeHashMap);
-        $self->{ftpUserName} = $storeHashMap->get($storeFrontData->{FTPUSERNAME});
-        $self->{ftpPassword} = $storeHashMap->get($storeFrontData->{FTPPASSWORD});
-        $self->{testFtp} = $storeHashMap->get($storeFrontData->{TESTFTP});
-        $self->{testFtpPath} = $self->createPath($storeFrontData->{TESTFTPPATH}, $storeHashMap);
-        $self->{testFtpUserName} = $storeHashMap->get($storeFrontData->{TESTFTPUSERNAME});
-        $self->{testFtpPassword} = $storeHashMap->get($storeFrontData->{TESTFTPPASSWORD});
-        $self->{timeCreated} = $storeHashMap->get('org::allbinary::business::entry::EntryData'->getInstance()->{TIMECREATED});
-        $self->{lastModified} = $storeHashMap->get('org::allbinary::business::entry::EntryData'->getInstance()->{LASTMODIFIED});
-}
-
-
-sub isNameValid {
-    my ($self) = @_;
-        if (!'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isValidRequired($self->{name}, $self->{MINSTORENAMELENGTH}, $self->{MAXCHAR})) {
-            return 0;
+    method isNameValid {} {
+        my variable name
+        if {[expr {![[::StringValidationUtil::getInstance] isValidRequired $name [my jget MINSTORENAMELENGTH] [my jget MAXCHAR]]}]} {
+            return false
         } else {
-            my $isEscapedCharactersContained = 0;
-            my $storeNameEscaped = 'org::apache::commons::lang3::StringEscapeUtils'->escapeHtml3($self->{name});
-            if (($self->{name} cmp $storeNameEscaped) != 0) {
-                $isEscapedCharactersContained = 1;
+            set isEscapedCharactersContained false
+            set storeNameEscaped [::StringEscapeUtils::escapeHtml3 $name]
+            if {[expr {[jcompareto $name $storeNameEscaped] != 0}]} {
+                set isEscapedCharactersContained true
             }
-            my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
-            my $isSpacesContained = 0;
-            if ($stringValidationUtil->containsSpaces($self->{name})) {
-                $isSpacesContained = 1;
+            set stringValidationUtil [::StringValidationUtil::getInstance]
+            set isSpacesContained false
+            if {[$stringValidationUtil containsSpaces $name]} {
+                set isSpacesContained true
             }
-            if ($isSpacesContained || $isEscapedCharactersContained) {
-                my $hashMap = 'org::allbinary::logic::string::SpecialCharacterUtil'->getHashMap();
-                $hashMap->put(['org::allbinary::string::CommonSeps'->getInstance()->{SPACE}], $self->{ONE_EMPTY_STRING_ARRAY});
-                $self->{name} = 'org::allbinary::logic::string::regex::replace::Replace'->new($hashMap)->all($self->{name});
+            if {[expr {$isSpacesContained || $isEscapedCharactersContained}]} {
+                set hashMap [::SpecialCharacterUtil::getHashMap]
+                $hashMap put [jarrayfrom [list [[::CommonSeps::getInstance] jget SPACE]] {ClassOrInterfaceType}] [my jget ONE_EMPTY_STRING_ARRAY]
+                my jset name [[::Replace new $hashMap] all $name]
             }
         }
-        return 1;
-}
+        return true
+    }
+    
 
-
-sub isValid {
-    my ($self) = @_;
-        my $valid = 1;
-        $valid = $self->isNameValid();
-        my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
-        if (!$stringValidationUtil->isValidRequired($self->{basketName}, $self->{MINCHAR}, $self->{MAXCHAR})) {
-            $valid = 0;
+    method isValid {} {
+        my variable MINCHAR MAXCHAR
+        set valid true
+        set valid [my isNameValid]
+        set stringValidationUtil [::StringValidationUtil::getInstance]
+        if {[expr {![$stringValidationUtil isValidRequired [my jget basketName] $MINCHAR $MAXCHAR]}]} {
+            set valid false
         }
-        if (!$stringValidationUtil->isValidRequired($self->{homeHostName}, $self->{MINCHAR}, $self->{MAXCHAR})) {
-            $valid = 0;
+        if {[expr {![$stringValidationUtil isValidRequired [my jget homeHostName] $MINCHAR $MAXCHAR]}]} {
+            set valid false
         }
-        if (!$stringValidationUtil->isValidNotRequired($self->{homeHostNamePath}->toString(), $self->{MINCHAR}, $self->{MAXCHAR})) {
-            $valid = 0;
+        if {[expr {![$stringValidationUtil isValidNotRequired [jstr [my jget homeHostNamePath]] $MINCHAR $MAXCHAR]}]} {
+            set valid false
         }
-        if (!$stringValidationUtil->isValidRequired($self->{hostName}, $self->{MINCHAR}, $self->{MAXCHAR})) {
-            $valid = 0;
+        if {[expr {![$stringValidationUtil isValidRequired [my jget hostName] $MINCHAR $MAXCHAR]}]} {
+            set valid false
         }
-        if (!$stringValidationUtil->isValidRequired($self->{hostNamePath}->toString(), $self->{MINCHAR}, $self->{MAXCHAR})) {
-            $valid = 0;
+        if {[expr {![$stringValidationUtil isValidRequired [jstr [my jget hostNamePath]] $MINCHAR $MAXCHAR]}]} {
+            set valid false
         }
-        if (!$stringValidationUtil->isValidNotRequired($self->{testHomeHostName}, $self->{MINCHAR}, $self->{MAXCHAR})) {
-            $valid = 0;
+        if {[expr {![$stringValidationUtil isValidNotRequired [my jget testHomeHostName] $MINCHAR $MAXCHAR]}]} {
+            set valid false
         }
-        if (!$stringValidationUtil->isValidNotRequired($self->{testHomeHostNamePath}->toString(), $self->{MINCHAR}, $self->{MAXCHAR})) {
-            $valid = 0;
+        if {[expr {![$stringValidationUtil isValidNotRequired [jstr [my jget testHomeHostNamePath]] $MINCHAR $MAXCHAR]}]} {
+            set valid false
         }
-        if (!$stringValidationUtil->isValidNotRequired($self->{testHostName}, $self->{MINCHAR}, $self->{MAXCHAR})) {
-            $valid = 0;
+        if {[expr {![$stringValidationUtil isValidNotRequired [my jget testHostName] $MINCHAR $MAXCHAR]}]} {
+            set valid false
         }
-        if (!$stringValidationUtil->isValidNotRequired($self->{testHostNamePath}->toString(), $self->{MINCHAR}, $self->{MAXCHAR})) {
-            $valid = 0;
+        if {[expr {![$stringValidationUtil isValidNotRequired [jstr [my jget testHostNamePath]] $MINCHAR $MAXCHAR]}]} {
+            set valid false
         }
-        if (!$stringValidationUtil->isValidRequired($self->{imagePath}->toString(), $self->{MINCHAR}, $self->{MAXCHAR})) {
-            $valid = 0;
+        if {[expr {![$stringValidationUtil isValidRequired [jstr [my jget imagePath]] $MINCHAR $MAXCHAR]}]} {
+            set valid false
         }
-        if (!$stringValidationUtil->isValidRequired($self->{staticPath}->toString(), $self->{MINCHAR}, $self->{MAXCHAR})) {
-            $valid = 0;
+        if {[expr {![$stringValidationUtil isValidRequired [jstr [my jget staticPath]] $MINCHAR $MAXCHAR]}]} {
+            set valid false
         }
-        if (!$stringValidationUtil->isValidRequired($self->{categoryPath}->toString(), $self->{MINCHAR}, $self->{MAXCHAR})) {
-            $valid = 0;
+        if {[expr {![$stringValidationUtil isValidRequired [jstr [my jget categoryPath]] $MINCHAR $MAXCHAR]}]} {
+            set valid false
         }
-        if (!$stringValidationUtil->isValidRequired($self->{inventoryControl}, $self->{MINCHAR}, $self->{MAXCHAR})) {
-            $valid = 0;
+        if {[expr {![$stringValidationUtil isValidRequired [my jget inventoryControl] $MINCHAR $MAXCHAR]}]} {
+            set valid false
         }
-        if (!$stringValidationUtil->isValidNotRequired($self->{subStores}, $self->{MINCHAR}, $self->{MAXCHAR})) {
-            $valid = 0;
+        if {[expr {![$stringValidationUtil isValidNotRequired [my jget subStores] $MINCHAR $MAXCHAR]}]} {
+            set valid false
         }
-        if (!$stringValidationUtil->isValidNotRequired($self->{tagLocation}, $self->{MINCHAR}, $self->{MAXCHAR})) {
-            $valid = 0;
+        if {[expr {![$stringValidationUtil isValidNotRequired [my jget tagLocation] $MINCHAR $MAXCHAR]}]} {
+            set valid false
         }
-        if (!$stringValidationUtil->isValidRequired($self->{packageLocation}, $self->{MINCHAR}, $self->{MAXCHAR})) {
-            $valid = 0;
+        if {[expr {![$stringValidationUtil isValidRequired [my jget packageLocation] $MINCHAR $MAXCHAR]}]} {
+            set valid false
         }
-        if (!$stringValidationUtil->isValidNotRequired($self->{ftp}, $self->{MINCHAR}, $self->{MAXCHAR})) {
-            $valid = 0;
+        if {[expr {![$stringValidationUtil isValidNotRequired [my jget ftp] $MINCHAR $MAXCHAR]}]} {
+            set valid false
         }
-        if (!$stringValidationUtil->isValidNotRequired($self->{ftpPath}->toString(), $self->{MINCHAR}, $self->{MAXCHAR})) {
-            $valid = 0;
+        if {[expr {![$stringValidationUtil isValidNotRequired [jstr [my jget ftpPath]] $MINCHAR $MAXCHAR]}]} {
+            set valid false
         }
-        if (!$stringValidationUtil->isValidNotRequired($self->{ftpUserName}, $self->{MINCHAR}, $self->{MAXCHAR})) {
-            $valid = 0;
+        if {[expr {![$stringValidationUtil isValidNotRequired [my jget ftpUserName] $MINCHAR $MAXCHAR]}]} {
+            set valid false
         }
-        if (!$stringValidationUtil->isValidNotRequired($self->{ftpPassword}, $self->{MINCHAR}, $self->{MAXCHAR})) {
-            $valid = 0;
+        if {[expr {![$stringValidationUtil isValidNotRequired [my jget ftpPassword] $MINCHAR $MAXCHAR]}]} {
+            set valid false
         }
-        if (!$stringValidationUtil->isValidNotRequired($self->{testFtp}, $self->{MINCHAR}, $self->{MAXCHAR})) {
-            $valid = 0;
+        if {[expr {![$stringValidationUtil isValidNotRequired [my jget testFtp] $MINCHAR $MAXCHAR]}]} {
+            set valid false
         }
-        if (!$stringValidationUtil->isValidNotRequired($self->{testFtpPath}->toString(), $self->{MINCHAR}, $self->{MAXCHAR})) {
-            $valid = 0;
+        if {[expr {![$stringValidationUtil isValidNotRequired [jstr [my jget testFtpPath]] $MINCHAR $MAXCHAR]}]} {
+            set valid false
         }
-        if (!$stringValidationUtil->isValidNotRequired($self->{testFtpUserName}, $self->{MINCHAR}, $self->{MAXCHAR})) {
-            $valid = 0;
+        if {[expr {![$stringValidationUtil isValidNotRequired [my jget testFtpUserName] $MINCHAR $MAXCHAR]}]} {
+            set valid false
         }
-        if (!$stringValidationUtil->isValidNotRequired($self->{testFtpPassword}, $self->{MINCHAR}, $self->{MAXCHAR})) {
-            $valid = 0;
+        if {[expr {![$stringValidationUtil isValidNotRequired [my jget testFtpPassword] $MINCHAR $MAXCHAR]}]} {
+            set valid false
         }
-        if ($valid == 1) {
-            return 1;
+        if {[expr {[junbox $valid booleanValue] == true}]} {
+            return true
         } else {
-            return 0;
+            return false
         }
-}
+    }
+    
 
-
-sub nameValidationInfo {
-    my ($self) = @_;
-        my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
-        if (!$stringValidationUtil->isValidRequired($self->{name}, $self->{MINCHAR}, $self->{MAXCHAR})) {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $stringBuffer->append("Name is invalid. Must be < ");
-            $stringBuffer->appendint($self->{MAXCHAR});
-            $stringBuffer->append(" and > 0 characters.<br>");
-            return $stringBuffer->toString();
+    method nameValidationInfo {} {
+        my variable MAXCHAR
+        set stringValidationUtil [::StringValidationUtil::getInstance]
+        if {[expr {![$stringValidationUtil isValidRequired [my jget name] [my jget MINCHAR] $MAXCHAR]}]} {
+            set stringBuffer [::StringMaker new]
+            $stringBuffer append "Name is invalid. Must be < "
+            $stringBuffer appendint $MAXCHAR
+            $stringBuffer append " and > 0 characters.<br>"
+            return [jstr $stringBuffer]
         }
-        return $self->{EMPTY_STRING};
-}
+        return [my jget EMPTY_STRING]
+    }
+    
 
-
-sub validationInfo {
-    my ($self) = @_;
+    method validationInfo {} {
+        my variable MINCHAR MAXCHAR
         try {
-            my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $stringBuffer->append($self->nameValidationInfo());
-            if (!$stringValidationUtil->isValidRequired($self->{basketName}, $self->{MINCHAR}, $self->{MAXCHAR})) {
-                $stringBuffer->append("Basket name is invalid. Must be < ");
-                $stringBuffer->appendint($self->{MAXCHAR});
-                $stringBuffer->append(" and > 0 characters.<br>");
+            set stringValidationUtil [::StringValidationUtil::getInstance]
+            set stringBuffer [::StringMaker new]
+            $stringBuffer append [my nameValidationInfo]
+            if {[expr {![$stringValidationUtil isValidRequired [my jget basketName] $MINCHAR $MAXCHAR]}]} {
+                $stringBuffer append "Basket name is invalid. Must be < "
+                $stringBuffer appendint $MAXCHAR
+                $stringBuffer append " and > 0 characters.<br>"
             }
-            if (!$stringValidationUtil->isValidRequired($self->{homeHostName}, $self->{MINCHAR}, $self->{MAXCHAR})) {
-                $stringBuffer->append("Home host name is invalid. Must be < ");
-                $stringBuffer->appendint($self->{MAXCHAR});
-                $stringBuffer->append(" and > 0 characters.<br>");
+            if {[expr {![$stringValidationUtil isValidRequired [my jget homeHostName] $MINCHAR $MAXCHAR]}]} {
+                $stringBuffer append "Home host name is invalid. Must be < "
+                $stringBuffer appendint $MAXCHAR
+                $stringBuffer append " and > 0 characters.<br>"
             }
-            if (!$stringValidationUtil->isValidNotRequired($self->{homeHostNamePath}->toString(), $self->{MINCHAR}, $self->{MAXCHAR})) {
-                $stringBuffer->append("Home host name path is invalid. Must be < ");
-                $stringBuffer->appendint($self->{MAXCHAR});
-                $stringBuffer->append(" and > 0 characters.<br>");
+            if {[expr {![$stringValidationUtil isValidNotRequired [jstr [my jget homeHostNamePath]] $MINCHAR $MAXCHAR]}]} {
+                $stringBuffer append "Home host name path is invalid. Must be < "
+                $stringBuffer appendint $MAXCHAR
+                $stringBuffer append " and > 0 characters.<br>"
             }
-            if (!$stringValidationUtil->isValidRequired($self->{hostName}, $self->{MINCHAR}, $self->{MAXCHAR})) {
-                $stringBuffer->append("Host name is invalid. Must be < ");
-                $stringBuffer->appendint($self->{MAXCHAR});
-                $stringBuffer->append(" and > 0 characters.<br>");
+            if {[expr {![$stringValidationUtil isValidRequired [my jget hostName] $MINCHAR $MAXCHAR]}]} {
+                $stringBuffer append "Host name is invalid. Must be < "
+                $stringBuffer appendint $MAXCHAR
+                $stringBuffer append " and > 0 characters.<br>"
             }
-            if (!$stringValidationUtil->isValidRequired($self->{hostNamePath}->toString(), $self->{MINCHAR}, $self->{MAXCHAR})) {
-                $stringBuffer->append("Host name path is invalid. Must be < ");
-                $stringBuffer->appendint($self->{MAXCHAR});
-                $stringBuffer->append(" and > 0 characters.<br>");
+            if {[expr {![$stringValidationUtil isValidRequired [jstr [my jget hostNamePath]] $MINCHAR $MAXCHAR]}]} {
+                $stringBuffer append "Host name path is invalid. Must be < "
+                $stringBuffer appendint $MAXCHAR
+                $stringBuffer append " and > 0 characters.<br>"
             }
-            if (!$stringValidationUtil->isValidNotRequired($self->{testHomeHostName}, $self->{MINCHAR}, $self->{MAXCHAR})) {
-                $stringBuffer->append("Test home host name is invalid. Must be < " . $self->{MAXCHAR} . " and > 0 characters.<br>");
+            if {[expr {![$stringValidationUtil isValidNotRequired [my jget testHomeHostName] $MINCHAR $MAXCHAR]}]} {
+                $stringBuffer append [string cat [string cat "Test home host name is invalid. Must be < " [jstr $MAXCHAR]] " and > 0 characters.<br>"]
             }
-            if (!$stringValidationUtil->isValidNotRequired($self->{testHomeHostNamePath}->toString(), $self->{MINCHAR}, $self->{MAXCHAR})) {
-                $stringBuffer->append("Test home host name path is invalid. Must be < " . $self->{MAXCHAR} . " and > 0 characters.<br>");
+            if {[expr {![$stringValidationUtil isValidNotRequired [jstr [my jget testHomeHostNamePath]] $MINCHAR $MAXCHAR]}]} {
+                $stringBuffer append [string cat [string cat "Test home host name path is invalid. Must be < " [jstr $MAXCHAR]] " and > 0 characters.<br>"]
             }
-            if (!$stringValidationUtil->isValidNotRequired($self->{testHostName}, $self->{MINCHAR}, $self->{MAXCHAR})) {
-                $stringBuffer->append("Test host name is invalid. Must be < " . $self->{MAXCHAR} . " and > 0 characters.<br>");
+            if {[expr {![$stringValidationUtil isValidNotRequired [my jget testHostName] $MINCHAR $MAXCHAR]}]} {
+                $stringBuffer append [string cat [string cat "Test host name is invalid. Must be < " [jstr $MAXCHAR]] " and > 0 characters.<br>"]
             }
-            if (!$stringValidationUtil->isValidNotRequired($self->{testHostNamePath}->toString(), $self->{MINCHAR}, $self->{MAXCHAR})) {
-                $stringBuffer->append("Test host name path is invalid. Must be < " . $self->{MAXCHAR} . " and > 0 characters.<br>");
+            if {[expr {![$stringValidationUtil isValidNotRequired [jstr [my jget testHostNamePath]] $MINCHAR $MAXCHAR]}]} {
+                $stringBuffer append [string cat [string cat "Test host name path is invalid. Must be < " [jstr $MAXCHAR]] " and > 0 characters.<br>"]
             }
-            if (!$stringValidationUtil->isValidRequired($self->{imagePath}->toString(), $self->{MINCHAR}, $self->{MAXCHAR})) {
-                $stringBuffer->append("Image path is invalid. Must be < " . $self->{MAXCHAR} . " and > 0 characters.<br>");
+            if {[expr {![$stringValidationUtil isValidRequired [jstr [my jget imagePath]] $MINCHAR $MAXCHAR]}]} {
+                $stringBuffer append [string cat [string cat "Image path is invalid. Must be < " [jstr $MAXCHAR]] " and > 0 characters.<br>"]
             }
-            if (!$stringValidationUtil->isValidRequired($self->{staticPath}->toString(), $self->{MINCHAR}, $self->{MAXCHAR})) {
-                $stringBuffer->append("Static path is invalid. Must be < " . $self->{MAXCHAR} . " and > 0 characters.<br>");
+            if {[expr {![$stringValidationUtil isValidRequired [jstr [my jget staticPath]] $MINCHAR $MAXCHAR]}]} {
+                $stringBuffer append [string cat [string cat "Static path is invalid. Must be < " [jstr $MAXCHAR]] " and > 0 characters.<br>"]
             }
-            if (!$stringValidationUtil->isValidRequired($self->{categoryPath}->toString(), $self->{MINCHAR}, $self->{MAXCHAR})) {
-                $stringBuffer->append("Category path is invalid. Must be < " . $self->{MAXCHAR} . " and > 0 characters.<br>");
+            if {[expr {![$stringValidationUtil isValidRequired [jstr [my jget categoryPath]] $MINCHAR $MAXCHAR]}]} {
+                $stringBuffer append [string cat [string cat "Category path is invalid. Must be < " [jstr $MAXCHAR]] " and > 0 characters.<br>"]
             }
-            if (!$stringValidationUtil->isValidRequired($self->{inventoryControl}, $self->{MINCHAR}, $self->{MAXCHAR})) {
-                $stringBuffer->append("Inventory control is invalid. Must be < " . $self->{MAXCHAR} . " and > 0 characters.<br>");
+            if {[expr {![$stringValidationUtil isValidRequired [my jget inventoryControl] $MINCHAR $MAXCHAR]}]} {
+                $stringBuffer append [string cat [string cat "Inventory control is invalid. Must be < " [jstr $MAXCHAR]] " and > 0 characters.<br>"]
             }
-            if (!$stringValidationUtil->isValidNotRequired($self->{subStores}, $self->{MINCHAR}, $self->{MAXCHAR})) {
-                $stringBuffer->append("Sub stores is invalid. Must be < " . $self->{MAXCHAR} . " and > 0 characters.<br>");
+            if {[expr {![$stringValidationUtil isValidNotRequired [my jget subStores] $MINCHAR $MAXCHAR]}]} {
+                $stringBuffer append [string cat [string cat "Sub stores is invalid. Must be < " [jstr $MAXCHAR]] " and > 0 characters.<br>"]
             }
-            if (!$stringValidationUtil->isValidNotRequired($self->{tagLocation}, $self->{MINCHAR}, $self->{MAXCHAR})) {
-                $stringBuffer->append("Tag location is invalid. Must be < " . $self->{MAXCHAR} . " and > 0 characters.<br>");
+            if {[expr {![$stringValidationUtil isValidNotRequired [my jget tagLocation] $MINCHAR $MAXCHAR]}]} {
+                $stringBuffer append [string cat [string cat "Tag location is invalid. Must be < " [jstr $MAXCHAR]] " and > 0 characters.<br>"]
             }
-            if (!$stringValidationUtil->isValidRequired($self->{packageLocation}, $self->{MINCHAR}, $self->{MAXCHAR})) {
-                $stringBuffer->append("Package location is invalid. Must be < " . $self->{MAXCHAR} . " and > 0 characters.<br>");
+            if {[expr {![$stringValidationUtil isValidRequired [my jget packageLocation] $MINCHAR $MAXCHAR]}]} {
+                $stringBuffer append [string cat [string cat "Package location is invalid. Must be < " [jstr $MAXCHAR]] " and > 0 characters.<br>"]
             }
-            if (!$stringValidationUtil->isValidNotRequired($self->{ftp}, $self->{MINCHAR}, $self->{MAXCHAR})) {
-                $stringBuffer->append("Ftp is invalid. Must be < " . $self->{MAXCHAR} . " and > 0 characters.<br>");
+            if {[expr {![$stringValidationUtil isValidNotRequired [my jget ftp] $MINCHAR $MAXCHAR]}]} {
+                $stringBuffer append [string cat [string cat "Ftp is invalid. Must be < " [jstr $MAXCHAR]] " and > 0 characters.<br>"]
             }
-            if (!$stringValidationUtil->isValidNotRequired($self->{ftpPath}->toString(), $self->{MINCHAR}, $self->{MAXCHAR})) {
-                $stringBuffer->append("Ftp path is invalid. Must be < " . $self->{MAXCHAR} . " and > 0 characters.<br>");
+            if {[expr {![$stringValidationUtil isValidNotRequired [jstr [my jget ftpPath]] $MINCHAR $MAXCHAR]}]} {
+                $stringBuffer append [string cat [string cat "Ftp path is invalid. Must be < " [jstr $MAXCHAR]] " and > 0 characters.<br>"]
             }
-            if (!$stringValidationUtil->isValidNotRequired($self->{ftpUserName}, $self->{MINCHAR}, $self->{MAXCHAR})) {
-                $stringBuffer->append("Ftp username is invalid. Must be < " . $self->{MAXCHAR} . " and > 0 characters.<br>");
+            if {[expr {![$stringValidationUtil isValidNotRequired [my jget ftpUserName] $MINCHAR $MAXCHAR]}]} {
+                $stringBuffer append [string cat [string cat "Ftp username is invalid. Must be < " [jstr $MAXCHAR]] " and > 0 characters.<br>"]
             }
-            if (!$stringValidationUtil->isValidNotRequired($self->{ftpPassword}, $self->{MINCHAR}, $self->{MAXCHAR})) {
-                $stringBuffer->append("Ftp password is invalid. Must be < " . $self->{MAXCHAR} . " and > 0 characters.<br>");
+            if {[expr {![$stringValidationUtil isValidNotRequired [my jget ftpPassword] $MINCHAR $MAXCHAR]}]} {
+                $stringBuffer append [string cat [string cat "Ftp password is invalid. Must be < " [jstr $MAXCHAR]] " and > 0 characters.<br>"]
             }
-            if (!$stringValidationUtil->isValidNotRequired($self->{testFtp}, $self->{MINCHAR}, $self->{MAXCHAR})) {
-                $stringBuffer->append("Test ftp is invalid. Must be < " . $self->{MAXCHAR} . " and > 0 characters.<br>");
+            if {[expr {![$stringValidationUtil isValidNotRequired [my jget testFtp] $MINCHAR $MAXCHAR]}]} {
+                $stringBuffer append [string cat [string cat "Test ftp is invalid. Must be < " [jstr $MAXCHAR]] " and > 0 characters.<br>"]
             }
-            if (!$stringValidationUtil->isValidNotRequired($self->{testFtpPath}->toString(), $self->{MINCHAR}, $self->{MAXCHAR})) {
-                $stringBuffer->append("Test ftp Path is invalid. Must be < " . $self->{MAXCHAR} . " and > 0 characters.<br>");
+            if {[expr {![$stringValidationUtil isValidNotRequired [jstr [my jget testFtpPath]] $MINCHAR $MAXCHAR]}]} {
+                $stringBuffer append [string cat [string cat "Test ftp Path is invalid. Must be < " [jstr $MAXCHAR]] " and > 0 characters.<br>"]
             }
-            if (!$stringValidationUtil->isValidNotRequired($self->{testFtpUserName}, $self->{MINCHAR}, $self->{MAXCHAR})) {
-                $stringBuffer->append("Test ftp username is invalid. Must be < " . $self->{MAXCHAR} . " and > 0 characters.<br>");
+            if {[expr {![$stringValidationUtil isValidNotRequired [my jget testFtpUserName] $MINCHAR $MAXCHAR]}]} {
+                $stringBuffer append [string cat [string cat "Test ftp username is invalid. Must be < " [jstr $MAXCHAR]] " and > 0 characters.<br>"]
             }
-            if (!$stringValidationUtil->isValidNotRequired($self->{testFtpPassword}, $self->{MINCHAR}, $self->{MAXCHAR})) {
-                $stringBuffer->append("Test ftp password is invalid. Must be < " . $self->{MAXCHAR} . " and > 0 characters.<br>");
+            if {[expr {![$stringValidationUtil isValidNotRequired [my jget testFtpPassword] $MINCHAR $MAXCHAR]}]} {
+                $stringBuffer append [string cat [string cat "Test ftp password is invalid. Must be < " [jstr $MAXCHAR]] " and > 0 characters.<br>"]
             }
-            return $stringBuffer->toString();
-        } catch ($e) {
-            if ($org::allbinary::business::context::modules::storefront::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::context::modules::storefront::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put("Failed to generate validation error info", $self, "validationInfo()", $e);
+            return [jstr $stringBuffer]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                [my jget logUtil] put "Failed to generate validation error info" [self] "validationInfo()" $e
             }
-            return "Error Validating Form";
+            return "Error Validating Form"
         }
-}
+    }
+    
 
+    method getTestHtmlPath {} {
+        return [expr {[::URLGLOBALS::getTestHtmlPath] + [my getCurrentHostNamePath]}]
+    }
+    
 
-sub getTestHtmlPath {
-    my ($self) = @_;
-        return $org::allbinary::business::context::modules::storefront::org::allbinary->{globals}->{URLGLOBALS}->getTestHtmlPath() + $self->getCurrentHostNamePath();
-}
-
-
-sub getCurrentHostName {
-    my ($self) = @_;
-        my $location = $self->{EMPTY_STRING};
-        if ($org::allbinary::business::context::modules::storefront::org::allbinary->{globals}->{URLGLOBALS}->isTestingMode()) {
-            $location = $self->getTestHostName();
+    method getCurrentHostName {} {
+        set location [my jget EMPTY_STRING]
+        if {[::URLGLOBALS::isTestingMode]} {
+            set location [my getTestHostName]
         } else {
-            $location = $self->getHostName();
+            set location [my getHostName]
         }
-        return $location;
-}
+        return $location
+    }
+    
 
-
-sub getCurrentHostNamePath {
-    my ($self) = @_;
-        my $location = $self->{EMPTY_STRING};
-        if ($org::allbinary::business::context::modules::storefront::org::allbinary->{globals}->{URLGLOBALS}->isTestingMode()) {
-            $location = $self->getTestHostNamePath();
+    method getCurrentHostNamePath {} {
+        set location [my jget EMPTY_STRING]
+        if {[::URLGLOBALS::isTestingMode]} {
+            set location [my getTestHostNamePath]
         } else {
-            $location = $self->getHostNamePath();
+            set location [my getHostNamePath]
         }
-        return $location;
-}
+        return $location
+    }
+    
 
-
-sub getCurrentHomeHostName {
-    my ($self) = @_;
-        my $location = $self->{EMPTY_STRING};
-        if ($org::allbinary::business::context::modules::storefront::org::allbinary->{globals}->{URLGLOBALS}->isTestingMode()) {
-            $location = $self->getTestHomeHostName();
+    method getCurrentHomeHostName {} {
+        set location [my jget EMPTY_STRING]
+        if {[::URLGLOBALS::isTestingMode]} {
+            set location [my getTestHomeHostName]
         } else {
-            $location = $self->getHomeHostName();
+            set location [my getHomeHostName]
         }
-        return $location;
-}
+        return $location
+    }
+    
 
-
-sub getCurrentHomeHostNamePath {
-    my ($self) = @_;
-        my $location = $self->{EMPTY_STRING};
-        if ($org::allbinary::business::context::modules::storefront::org::allbinary->{globals}->{URLGLOBALS}->isTestingMode()) {
-            $location = $self->getTestHomeHostNamePath();
+    method getCurrentHomeHostNamePath {} {
+        set location [my jget EMPTY_STRING]
+        if {[::URLGLOBALS::isTestingMode]} {
+            set location [my getTestHomeHostNamePath]
         } else {
-            $location = $self->getHomeHostNamePath();
+            set location [my getHomeHostNamePath]
         }
-        return $location;
-}
+        return $location
+    }
+    
 
+    method getName {} {
+        return [my jget name]
+    }
+    
 
-sub getName {
-    my ($self) = @_;
-        return $self->{name};
-}
+    method getBasketName {} {
+        return [my jget basketName]
+    }
+    
 
+    method getHomeHostName {} {
+        return [my jget homeHostName]
+    }
+    
 
-sub getBasketName {
-    my ($self) = @_;
-        return $self->{basketName};
-}
+    method getHomeHostNamePath {} {
+        return [jstr [my jget homeHostNamePath]]
+    }
+    
 
+    method getHostName {} {
+        return [my jget hostName]
+    }
+    
 
-sub getHomeHostName {
-    my ($self) = @_;
-        return $self->{homeHostName};
-}
+    method getHostNamePath {} {
+        return [jstr [my jget hostNamePath]]
+    }
+    
 
+    method getTestHomeHostName {} {
+        return [my jget testHomeHostName]
+    }
+    
 
-sub getHomeHostNamePath {
-    my ($self) = @_;
-        return $self->{homeHostNamePath}->toString();
-}
+    method getTestHomeHostNamePath {} {
+        return [jstr [my jget testHomeHostNamePath]]
+    }
+    
 
+    method getTestHostName {} {
+        return [my jget testHostName]
+    }
+    
 
-sub getHostName {
-    my ($self) = @_;
-        return $self->{hostName};
-}
+    method getTestHostNamePath {} {
+        return [jstr [my jget testHostNamePath]]
+    }
+    
 
+    method getStaticPath {} {
+        return [jstr [my jget staticPath]]
+    }
+    
 
-sub getHostNamePath {
-    my ($self) = @_;
-        return $self->{hostNamePath}->toString();
-}
+    method getCategoryPath {} {
+        return [jstr [my jget categoryPath]]
+    }
+    
 
+    method getInventoryControl {} {
+        return [my jget inventoryControl]
+    }
+    
 
-sub getTestHomeHostName {
-    my ($self) = @_;
-        return $self->{testHomeHostName};
-}
-
-
-sub getTestHomeHostNamePath {
-    my ($self) = @_;
-        return $self->{testHomeHostNamePath}->toString();
-}
-
-
-sub getTestHostName {
-    my ($self) = @_;
-        return $self->{testHostName};
-}
-
-
-sub getTestHostNamePath {
-    my ($self) = @_;
-        return $self->{testHostNamePath}->toString();
-}
-
-
-sub getStaticPath {
-    my ($self) = @_;
-        return $self->{staticPath}->toString();
-}
-
-
-sub getCategoryPath {
-    my ($self) = @_;
-        return $self->{categoryPath}->toString();
-}
-
-
-sub getInventoryControl {
-    my ($self) = @_;
-        return $self->{inventoryControl};
-}
-
-
-# throws Exception
-sub getSubStores {
-    my ($self) = @_;
+    method getSubStores {} {
         try {
-            my $tokenizer = 'org::allbinary::logic::string::tokens::Tokenizer'->new('org::allbinary::string::CommonSeps'->getInstance()->{SEMICOLON});
-            my $subStoreVector = $tokenizer->getTokensFromString($self->{subStores}, 'org::allbinary::util::BasicArrayListD'->new());
-            return $subStoreVector;
-        } catch ($e) {
-            die $e;
+            set tokenizer [::Tokenizer new [[::CommonSeps::getInstance] jget SEMICOLON]]
+            set subStoreVector [$tokenizer getTokensFromString [my jget subStores] [::BasicArrayListD new]]
+            return $subStoreVector
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error $e
         }
-}
-
-
-sub getTagLocation {
-    my ($self) = @_;
-        return $self->{tagLocation};
-}
-
-
-sub getPackageLocation {
-    my ($self) = @_;
-        return $self->{packageLocation};
-}
-
-
-sub getFtp {
-    my ($self) = @_;
-        return $self->{ftp};
-}
-
-
-sub getFtpUserName {
-    my ($self) = @_;
-        return $self->{ftpUserName};
-}
-
-
-sub getFtpPassword {
-    my ($self) = @_;
-        return $self->{ftpPassword};
-}
-
-
-sub getTestFtp {
-    my ($self) = @_;
-        return $self->{testFtp};
-}
-
-
-sub getTestFtpUserName {
-    my ($self) = @_;
-        return $self->{testFtpUserName};
-}
-
-
-sub getTestFtpPassword {
-    my ($self) = @_;
-        return $self->{testFtpPassword};
-}
-
-
-sub getFtpPath {
-    my ($self) = @_;
-        return $self->{ftpPath}->toString();
-}
-
-
-sub getTestFtpPath {
-    my ($self) = @_;
-        return $self->{testFtpPath}->toString();
-}
-
-
-sub getTimeCreated {
-    my ($self) = @_;
-        return $self->{timeCreated};
-}
-
-
-sub getLastModified {
-    my ($self) = @_;
-        return $self->{lastModified};
-}
-
-
-sub setName {
-    my ($self, $value) = @_;
-        $self->{name} = $value;
-}
-
-
-sub setBasketName {
-    my ($self, $value) = @_;
-        $self->{basketName} = $value;
-}
-
-
-sub setHomeHostName {
-    my ($self, $value) = @_;
-        $self->{homeHostName} = $value;
-}
-
-
-# throws Exception
-sub setHomeHostNamePath {
-    my ($self, $value) = @_;
-        $self->{homeHostNamePath} = 'org::allbinary::logic::io::path::AbPath'->new($value, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-}
-
-
-sub setHostName {
-    my ($self, $value) = @_;
-        $self->{hostName} = $value;
-}
-
-
-# throws Exception
-sub setHostNamePath {
-    my ($self, $value) = @_;
-        $self->{hostNamePath} = 'org::allbinary::logic::io::path::AbPath'->new($value, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-}
-
-
-sub setTestHomeHostName {
-    my ($self, $value) = @_;
-        $self->{testHomeHostName} = $value;
-}
-
-
-# throws Exception
-sub setTestHomeHostNamePath {
-    my ($self, $value) = @_;
-        $self->{testHomeHostNamePath} = 'org::allbinary::logic::io::path::AbPath'->new($value, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-}
-
-
-sub setTestHostName {
-    my ($self, $value) = @_;
-        $self->{testHostName} = $value;
-}
-
-
-# throws Exception
-sub setTestHostNamePath {
-    my ($self, $value) = @_;
-        $self->{testHostNamePath} = 'org::allbinary::logic::io::path::AbPath'->new($value, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-}
-
-
-# throws Exception
-sub setImagePath {
-    my ($self, $value) = @_;
-        $self->{imagePath} = 'org::allbinary::logic::io::path::AbPath'->new($value, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-}
-
-
-# throws Exception
-sub setStaticPath {
-    my ($self, $value) = @_;
-        $self->{staticPath} = 'org::allbinary::logic::io::path::AbPath'->new($value, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-}
-
-
-# throws Exception
-sub setCategoryPath {
-    my ($self, $value) = @_;
-        $self->{categoryPath} = 'org::allbinary::logic::io::path::AbPath'->new($value, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-}
-
-
-sub setSubStores {
-    my ($self, $value) = @_;
-        $self->{subStores} = $value;
-}
-
-
-sub setTagLocation {
-    my ($self, $value) = @_;
-        $self->{tagLocation} = $value;
-}
-
-
-sub setPackageLocation {
-    my ($self, $value) = @_;
-        $self->{packageLocation} = $value;
-}
-
-
-sub setInventoryControl {
-    my ($self, $value) = @_;
-        $self->{inventoryControl} = $value;
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub getPackageLocation {
-    my ($self, $value) = @_;
-        $self->{packageLocation} = $value;
-}
-
-
-sub setFtp {
-    my ($self, $value) = @_;
-        $self->{ftp} = $value;
-}
-
-
-sub setFtpUserName {
-    my ($self, $value) = @_;
-        $self->{ftpUserName} = $value;
-}
-
-
-sub setFtpPassword {
-    my ($self, $value) = @_;
-        $self->{ftpPassword} = $value;
-}
-
-
-sub setTestFtp {
-    my ($self, $value) = @_;
-        $self->{testFtp} = $value;
-}
-
-
-sub setTestFtpUserName {
-    my ($self, $value) = @_;
-        $self->{testFtpUserName} = $value;
-}
-
-
-sub setTestFtpPassword {
-    my ($self, $value) = @_;
-        $self->{testFtpPassword} = $value;
-}
-
-
-sub setTimeCreated {
-    my ($self, $value) = @_;
-        $self->{timeCreated} = $value;
-}
-
-
-sub setLastModified {
-    my ($self, $value) = @_;
-        $self->{lastModified} = $value;
-}
-
-
-# throws Exception
-sub setFtpPath {
-    my ($self, $value) = @_;
-        $self->{ftpPath} = 'org::allbinary::logic::io::path::AbPath'->new($value, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-}
-
-
-# throws Exception
-sub setTestFtpPath {
-    my ($self, $value) = @_;
-        $self->{testFtpPath} = 'org::allbinary::logic::io::path::AbPath'->new($value, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-}
-
-
-# throws Exception
-sub createDirectories {
-    my ($self) = @_;
-        my $storeAbPath = 'org::allbinary::logic::io::path::AbPath'->new('org::allbinary::globals::URLGLOBALS'->getWebappPath() + $self->getCurrentHomeHostNamePath(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-        if (!$self->{directory}->create($storeAbPath)) {
-            return 0;
+    }
+    
+
+    method getTagLocation {} {
+        return [my jget tagLocation]
+    }
+    
+    method getPackageLocation {args} {
+        if {[llength $args] == 0} {
+        return [my jget packageLocation]
+            return
         }
-        if (!$self->{directory}->create('org::allbinary::logic::io::path::AbPath'->new($storeAbPath + $self->getCategoryPath(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}))) {
-            return 0;
+        if {[llength $args] == 1} {
+            lassign $args value
+        my jset packageLocation $value
+            return
         }
-        if (!$self->{directory}->create('org::allbinary::logic::io::path::AbPath'->new($storeAbPath + $self->getStaticPath(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}))) {
-            return 0;
+        return [next {*}$args]
+    }
+    
+
+    method getFtp {} {
+        return [my jget ftp]
+    }
+    
+
+    method getFtpUserName {} {
+        return [my jget ftpUserName]
+    }
+    
+
+    method getFtpPassword {} {
+        return [my jget ftpPassword]
+    }
+    
+
+    method getTestFtp {} {
+        return [my jget testFtp]
+    }
+    
+
+    method getTestFtpUserName {} {
+        return [my jget testFtpUserName]
+    }
+    
+
+    method getTestFtpPassword {} {
+        return [my jget testFtpPassword]
+    }
+    
+
+    method getFtpPath {} {
+        return [jstr [my jget ftpPath]]
+    }
+    
+
+    method getTestFtpPath {} {
+        return [jstr [my jget testFtpPath]]
+    }
+    
+
+    method getTimeCreated {} {
+        return [my jget timeCreated]
+    }
+    
+
+    method getLastModified {} {
+        return [my jget lastModified]
+    }
+    
+
+    method setName {value} {
+        my jset name $value
+    }
+    
+
+    method setBasketName {value} {
+        my jset basketName $value
+    }
+    
+
+    method setHomeHostName {value} {
+        my jset homeHostName $value
+    }
+    
+
+    method setHomeHostNamePath {value} {
+        my jset homeHostNamePath [::AbPath new $value [[::StringUtil::getInstance] jget EMPTY_STRING]]
+    }
+    
+
+    method setHostName {value} {
+        my jset hostName $value
+    }
+    
+
+    method setHostNamePath {value} {
+        my jset hostNamePath [::AbPath new $value [[::StringUtil::getInstance] jget EMPTY_STRING]]
+    }
+    
+
+    method setTestHomeHostName {value} {
+        my jset testHomeHostName $value
+    }
+    
+
+    method setTestHomeHostNamePath {value} {
+        my jset testHomeHostNamePath [::AbPath new $value [[::StringUtil::getInstance] jget EMPTY_STRING]]
+    }
+    
+
+    method setTestHostName {value} {
+        my jset testHostName $value
+    }
+    
+
+    method setTestHostNamePath {value} {
+        my jset testHostNamePath [::AbPath new $value [[::StringUtil::getInstance] jget EMPTY_STRING]]
+    }
+    
+
+    method setImagePath {value} {
+        my jset imagePath [::AbPath new $value [[::StringUtil::getInstance] jget EMPTY_STRING]]
+    }
+    
+
+    method setStaticPath {value} {
+        my jset staticPath [::AbPath new $value [[::StringUtil::getInstance] jget EMPTY_STRING]]
+    }
+    
+
+    method setCategoryPath {value} {
+        my jset categoryPath [::AbPath new $value [[::StringUtil::getInstance] jget EMPTY_STRING]]
+    }
+    
+
+    method setSubStores {value} {
+        my jset subStores $value
+    }
+    
+
+    method setTagLocation {value} {
+        my jset tagLocation $value
+    }
+    
+
+    method setPackageLocation {value} {
+        my jset packageLocation $value
+    }
+    
+
+    method setInventoryControl {value} {
+        my jset inventoryControl $value
+    }
+    
+    
+
+    method setFtp {value} {
+        my jset ftp $value
+    }
+    
+
+    method setFtpUserName {value} {
+        my jset ftpUserName $value
+    }
+    
+
+    method setFtpPassword {value} {
+        my jset ftpPassword $value
+    }
+    
+
+    method setTestFtp {value} {
+        my jset testFtp $value
+    }
+    
+
+    method setTestFtpUserName {value} {
+        my jset testFtpUserName $value
+    }
+    
+
+    method setTestFtpPassword {value} {
+        my jset testFtpPassword $value
+    }
+    
+
+    method setTimeCreated {value} {
+        my jset timeCreated $value
+    }
+    
+
+    method setLastModified {value} {
+        my jset lastModified $value
+    }
+    
+
+    method setFtpPath {value} {
+        my jset ftpPath [::AbPath new $value [[::StringUtil::getInstance] jget EMPTY_STRING]]
+    }
+    
+
+    method setTestFtpPath {value} {
+        my jset testFtpPath [::AbPath new $value [[::StringUtil::getInstance] jget EMPTY_STRING]]
+    }
+    
+
+    method createDirectories {} {
+        my variable directory
+        set storeAbPath [::AbPath new [string cat [::URLGLOBALS::getWebappPath] [jstr [my getCurrentHomeHostNamePath]]] [[::StringUtil::getInstance] jget EMPTY_STRING]]
+        if {[expr {![$directory create $storeAbPath]}]} {
+            return false
         }
-        return 1;
-}
+        if {[expr {![$directory create [::AbPath new [expr {$storeAbPath + [my getCategoryPath]}] [[::StringUtil::getInstance] jget EMPTY_STRING]]]}]} {
+            return false
+        }
+        if {[expr {![$directory create [::AbPath new [expr {$storeAbPath + [my getStaticPath]}] [[::StringUtil::getInstance] jget EMPTY_STRING]]]}]} {
+            return false
+        }
+        return true
+    }
+    
 
-
-# throws Exception
-sub install {
-    my ($self, $current, $total) = @_;
+    method install {current total} {
         try {
-            if (!$self->createDirectories()) {
-                die ("Unable to create store directories");
+            if {[expr {![my createDirectories]}]} {
+                ::error [jexception Exception "Unable to create store directories"]
             }
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $stringBuffer->delete(0, $stringBuffer->length());
-            $stringBuffer->append('org::allbinary::globals::URLGLOBALS'->getMainPath());
-            $stringBuffer->append('org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{XSLPATH});
-            my $viewPath = $stringBuffer->toString();
-            $stringBuffer->delete(0, $stringBuffer->length());
-            $stringBuffer->append($viewPath);
-            $stringBuffer->append('org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{INSTALLPATH});
-            my $fromDirectoryAbPath = 'org::allbinary::logic::io::path::AbPath'->new($stringBuffer->toString(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-            $stringBuffer->delete(0, $stringBuffer->length());
-            $stringBuffer->append($viewPath);
-            $stringBuffer->append("special");
-            $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
-            my $fromSpecialDirectoryAbPath = 'org::allbinary::logic::io::path::AbPath'->new($stringBuffer->toString(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-            $stringBuffer->delete(0, $stringBuffer->length());
-            $stringBuffer->append($viewPath);
-            $stringBuffer->append($self->getName());
-            $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
-            my $toDirectoryAbPath = 'org::allbinary::logic::io::path::AbPath'->new($stringBuffer->toString(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-            if ($current == 0) {
-                if (!$self->{directory}->create($toDirectoryAbPath)) {
-                    die ("Unable to create store view directory: " . $toDirectoryAbPath->toString());
+            set stringBuffer [::StringMaker new]
+            $stringBuffer delete 0 [$stringBuffer length]
+            $stringBuffer append [::URLGLOBALS::getMainPath]
+            $stringBuffer append [[::FREEBLISKET_PATH_GLOBALS::getInstance] jget XSLPATH]
+            set viewPath [jstr $stringBuffer]
+            $stringBuffer delete 0 [$stringBuffer length]
+            $stringBuffer append $viewPath
+            $stringBuffer append [[::FREEBLISKET_PATH_GLOBALS::getInstance] jget INSTALLPATH]
+            set fromDirectoryAbPath [::AbPath new [jstr $stringBuffer] [[::StringUtil::getInstance] jget EMPTY_STRING]]
+            $stringBuffer delete 0 [$stringBuffer length]
+            $stringBuffer append $viewPath
+            $stringBuffer append "special"
+            $stringBuffer append [[::AbPathData::getInstance] jget SEPARATOR]
+            set fromSpecialDirectoryAbPath [::AbPath new [jstr $stringBuffer] [[::StringUtil::getInstance] jget EMPTY_STRING]]
+            $stringBuffer delete 0 [$stringBuffer length]
+            $stringBuffer append $viewPath
+            $stringBuffer append [my getName]
+            $stringBuffer append [[::AbPathData::getInstance] jget SEPARATOR]
+            set toDirectoryAbPath [::AbPath new [jstr $stringBuffer] [[::StringUtil::getInstance] jget EMPTY_STRING]]
+            if {[expr {$current == 0}]} {
+                if {[expr {![[my jget directory] create $toDirectoryAbPath]}]} {
+                    ::error [jexception Exception [string cat "Unable to create store view directory: " [jstr $toDirectoryAbPath]]]
                 }
             }
-            my $viewTotal = int(($total * 85) / 100);
-            my $installTotal = int(($total * 93) / 100);
-            if ($current < $viewTotal) {
-                my $file = 'org::allbinary::logic::io::file::AbFile'->createAbFileFromAbPath($fromSpecialDirectoryAbPath);
-                if ($file->isDirectory()) {
-                    my $halfViewTotal = int($viewTotal / 2);
-                    if ($current < $halfViewTotal) {
-                        $self->installViews($fromSpecialDirectoryAbPath, $toDirectoryAbPath, $current, $halfViewTotal);
-                    } elsif ($current < $viewTotal) {
-                        $self->installViews($fromDirectoryAbPath, $toDirectoryAbPath, $current - $halfViewTotal, $viewTotal - $halfViewTotal);
+            set viewTotal [jdiv [jint [expr {$total * 85}]] 100]
+            set installTotal [jdiv [jint [expr {$total * 93}]] 100]
+            if {[expr {$current < $viewTotal}]} {
+                set file [::AbFile::createAbFileFromAbPath $fromSpecialDirectoryAbPath]
+                if {[$file isDirectory]} {
+                    set halfViewTotal [jdiv $viewTotal 2]
+                    if {[expr {$current < $halfViewTotal}]} {
+                        my installViews $fromSpecialDirectoryAbPath $toDirectoryAbPath $current $halfViewTotal
+                    } elseif {[expr {$current < $viewTotal}]} {
+                        my installViews $fromDirectoryAbPath $toDirectoryAbPath [jint [expr {$current - $halfViewTotal}]] [jint [expr {$viewTotal - $halfViewTotal}]]
                     }
                 } else {
-                    $self->installViews($fromDirectoryAbPath, $toDirectoryAbPath, $current, $viewTotal);
+                    my installViews $fromDirectoryAbPath $toDirectoryAbPath $current $viewTotal
                 }
-            } elsif ($current < $installTotal) {
-                $self->installResources($fromDirectoryAbPath, $current - $viewTotal, $installTotal - $viewTotal);
+            } elseif {[expr {$current < $installTotal}]} {
+                my installResources $fromDirectoryAbPath [jint [expr {$current - $viewTotal}]] [jint [expr {$installTotal - $viewTotal}]]
             } else {
-                $self->installMedia($fromDirectoryAbPath, $current - $installTotal, $total - $installTotal);
+                my installMedia $fromDirectoryAbPath [jint [expr {$current - $installTotal}]] [jint [expr {$total - $installTotal}]]
             }
-        } catch ($e) {
-            if ($org::allbinary::business::context::modules::storefront::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::context::modules::storefront::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "install()", $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "install()" $e
             }
-            die $e;
+            ::error $e
         }
+    }
+    
+
+    method installViews {fromDirectoryAbPath toDirectoryAbPath current total} {
+        [::FileUtil::getInstance] copyDirectoryPortion $fromDirectoryAbPath $toDirectoryAbPath true false $current $total
+    }
+    
+
+    method installResources {fromDirectoryAbPath current total} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [jstr $fromDirectoryAbPath]
+        $stringBuffer append [[::AbPathData::getInstance] jget SEPARATOR]
+        $stringBuffer append "Resources"
+        $stringBuffer append [[::AbPathData::getInstance] jget SEPARATOR]
+        set installCategoryAbPath [::AbPath new [jstr $stringBuffer] [[::StringUtil::getInstance] jget EMPTY_STRING]]
+        $stringBuffer delete 0 [$stringBuffer length]
+        $stringBuffer append [::URLGLOBALS::getMainPath]
+        $stringBuffer append [my getCurrentHomeHostNamePath]
+        $stringBuffer append [[::AbPathData::getInstance] jget SEPARATOR]
+        $stringBuffer append [my getCategoryPath]
+        set categoryAbPath [::AbPath new [jstr $stringBuffer] [[::StringUtil::getInstance] jget EMPTY_STRING]]
+        [::FileUtil::getInstance] copyDirectoryPortion $installCategoryAbPath $categoryAbPath true false $current $total
+    }
+    
+
+    method installMedia {fromDirectoryAbPath current total} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [jstr $fromDirectoryAbPath]
+        $stringBuffer append [[::AbPathData::getInstance] jget SEPARATOR]
+        $stringBuffer append [[::FREEBLISKET_PATH_GLOBALS::getInstance] jget TEMPLATEPATH]
+        $stringBuffer append "images"
+        $stringBuffer append [[::AbPathData::getInstance] jget SEPARATOR]
+        set viewStoreImagesDirectoryAbPath [::AbPath new [jstr $stringBuffer] [[::StringUtil::getInstance] jget EMPTY_STRING]]
+        set storeAbPath [::AbPath new [string cat [::URLGLOBALS::getWebappPath] [jstr [my getCurrentHomeHostNamePath]]] [[::StringUtil::getInstance] jget EMPTY_STRING]]
+        [::FileUtil::getInstance] copyDirectoryPortion $viewStoreImagesDirectoryAbPath $storeAbPath true false $current $total
+    }
+    
+
+    method toVector {} {
+        set dataVector [::BasicArrayListD new]
+        $dataVector add [my jget name]
+        $dataVector add [my jget homeHostName]
+        $dataVector add [jstr [my jget homeHostNamePath]]
+        $dataVector add [my jget hostName]
+        $dataVector add [jstr [my jget hostNamePath]]
+        $dataVector add [my jget testHomeHostName]
+        $dataVector add [jstr [my jget testHomeHostNamePath]]
+        $dataVector add [my jget testHostName]
+        $dataVector add [jstr [my jget testHostNamePath]]
+        $dataVector add [jstr [my jget imagePath]]
+        $dataVector add [jstr [my jget staticPath]]
+        $dataVector add [jstr [my jget categoryPath]]
+        $dataVector add [my jget inventoryControl]
+        set contextConfigurationDomDocumentMapping [::ContextConfigurationDomDocumentMapping new [my getContextConfigurationInterface]]
+        $dataVector add [$contextConfigurationDomDocumentMapping toDomDocumentString]
+        $dataVector add [my jget subStores]
+        $dataVector add [my jget tagLocation]
+        $dataVector add [my jget packageLocation]
+        $dataVector add [my jget ftp]
+        $dataVector add [jstr [my jget ftpPath]]
+        $dataVector add [my jget ftpUserName]
+        $dataVector add [my jget ftpPassword]
+        $dataVector add [my jget testFtp]
+        $dataVector add [jstr [my jget testFtpPath]]
+        $dataVector add [my jget testFtpUserName]
+        $dataVector add [my jget testFtpPassword]
+        set calendar [::Calendar::getInstance]
+        set time [jstringfrom [jstr [$calendar getTimeInMillis]]]
+        $dataVector add $time
+        $dataVector add $time
+        return $dataVector
+    }
+    
+
+    method toHashMap {} {
+        set storeFrontData [::StoreFrontData::getInstance]
+        set dataHashMap [[::StdUtil::getInstance] createHashMap]
+        $dataHashMap put [$storeFrontData jget NAME] [my jget name]
+        $dataHashMap put [$storeFrontData jget HOMEHOSTNAME] [my jget homeHostName]
+        $dataHashMap put [$storeFrontData jget HOMEHOSTNAMEPATH] [jstr [my jget homeHostNamePath]]
+        $dataHashMap put [$storeFrontData jget HOSTNAME] [my jget hostName]
+        $dataHashMap put [$storeFrontData jget HOSTNAMEPATH] [jstr [my jget hostNamePath]]
+        $dataHashMap put [$storeFrontData jget TESTHOMEHOSTNAME] [my jget testHomeHostName]
+        $dataHashMap put [$storeFrontData jget TESTHOMEHOSTNAMEPATH] [jstr [my jget testHomeHostNamePath]]
+        $dataHashMap put [$storeFrontData jget TESTHOSTNAME] [my jget testHostName]
+        $dataHashMap put [$storeFrontData jget TESTHOSTNAMEPATH] [jstr [my jget testHostNamePath]]
+        $dataHashMap put [$storeFrontData jget IMAGEPATH] [jstr [my jget imagePath]]
+        $dataHashMap put [$storeFrontData jget STATICPATH] [jstr [my jget staticPath]]
+        $dataHashMap put [$storeFrontData jget CATEGORYPATH] [jstr [my jget categoryPath]]
+        $dataHashMap put [$storeFrontData jget INVENTORYCONTROL] [my jget inventoryControl]
+        set contextConfigurationDomDocumentMapping [::ContextConfigurationDomDocumentMapping new [my getContextConfigurationInterface]]
+        $dataHashMap put [$storeFrontData jget CONFIGURATION] [$contextConfigurationDomDocumentMapping toDomDocumentString]
+        $dataHashMap put [$storeFrontData jget SUBSTORES] [my jget subStores]
+        $dataHashMap put [$storeFrontData jget TAGLOCATION] [my jget tagLocation]
+        $dataHashMap put [$storeFrontData jget PACKAGELOCATION] [my jget packageLocation]
+        $dataHashMap put [$storeFrontData jget FTP] [my jget ftp]
+        $dataHashMap put [$storeFrontData jget FTPPATH] [jstr [my jget ftpPath]]
+        $dataHashMap put [$storeFrontData jget FTPUSERNAME] [my jget ftpUserName]
+        $dataHashMap put [$storeFrontData jget FTPPASSWORD] [my jget ftpPassword]
+        $dataHashMap put [$storeFrontData jget TESTFTP] [my jget testFtp]
+        $dataHashMap put [$storeFrontData jget TESTFTPPATH] [jstr [my jget testFtpPath]]
+        $dataHashMap put [$storeFrontData jget TESTFTPUSERNAME] [my jget testFtpUserName]
+        $dataHashMap put [$storeFrontData jget TESTFTPPASSWORD] [my jget testFtpPassword]
+        set calendar [::Calendar::getInstance]
+        set time [jstringfrom [jstr [$calendar getTimeInMillis]]]
+        $dataHashMap put [[::EntryData::getInstance] jget LASTMODIFIED] $time
+        return $dataHashMap
+    }
+    
+
+    method getKey {} {
+        return [my getName]
+    }
+    
+
+    method getContextConfigurationInterface {} {
+        return [my jget contextConfigurationInterface]
+    }
+    
+
+    method setContextConfigurationInterface {contextConfigurationInterface} {
+        my jset contextConfigurationInterface $contextConfigurationInterface
+    }
+}
+jregisterclass {org.allbinary.business.context.modules.storefront.StoreFront} ::StoreFront {::StoreFrontInterface}
+
+namespace eval ::StoreFront {
+    variable RESOURCESValue {}
+    variable RESOURCESSet 0
+    proc staticGet_RESOURCES {} {
+        variable RESOURCESValue
+        variable RESOURCESSet
+        if {!$RESOURCESSet} {
+            set RESOURCESSet 1
+            set RESOURCESValue [string cat " Resources" [[::AbPathData::getInstance] jget SEPARATOR]]
+        }
+        return $RESOURCESValue
+    }
+    proc staticSet_RESOURCES {value} {
+        variable RESOURCESValue
+        variable RESOURCESSet
+        set RESOURCESSet 1
+        set RESOURCESValue $value
+    }
 }
 
-
-# throws Exception
-sub installViews {
-    my ($self, $fromDirectoryAbPath, $toDirectoryAbPath, $current, $total) = @_;
-        'org::allbinary::logic::io::file::FileUtil'->getInstance()->copyDirectoryPortion($fromDirectoryAbPath, $toDirectoryAbPath, 1, 0, $current, $total);
-}
-
-
-# throws Exception
-sub installResources {
-    my ($self, $fromDirectoryAbPath, $current, $total) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($fromDirectoryAbPath->toString());
-        $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
-        $stringBuffer->append("Resources");
-        $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
-        my $installCategoryAbPath = 'org::allbinary::logic::io::path::AbPath'->new($stringBuffer->toString(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-        $stringBuffer->delete(0, $stringBuffer->length());
-        $stringBuffer->append('org::allbinary::globals::URLGLOBALS'->getMainPath());
-        $stringBuffer->append($self->getCurrentHomeHostNamePath());
-        $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
-        $stringBuffer->append($self->getCategoryPath());
-        my $categoryAbPath = 'org::allbinary::logic::io::path::AbPath'->new($stringBuffer->toString(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-        'org::allbinary::logic::io::file::FileUtil'->getInstance()->copyDirectoryPortion($installCategoryAbPath, $categoryAbPath, 1, 0, $current, $total);
-}
-
-
-# throws Exception
-sub installMedia {
-    my ($self, $fromDirectoryAbPath, $current, $total) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($fromDirectoryAbPath->toString());
-        $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
-        $stringBuffer->append('org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{TEMPLATEPATH});
-        $stringBuffer->append("images");
-        $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
-        my $viewStoreImagesDirectoryAbPath = 'org::allbinary::logic::io::path::AbPath'->new($stringBuffer->toString(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-        my $storeAbPath = 'org::allbinary::logic::io::path::AbPath'->new('org::allbinary::globals::URLGLOBALS'->getWebappPath() + $self->getCurrentHomeHostNamePath(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-        'org::allbinary::logic::io::file::FileUtil'->getInstance()->copyDirectoryPortion($viewStoreImagesDirectoryAbPath, $storeAbPath, 1, 0, $current, $total);
-}
-
-
-# throws Exception
-sub toVector {
-    my ($self) = @_;
-        my $dataVector = 'org::allbinary::util::BasicArrayListD'->new();
-        $dataVector->add($self->{name});
-        $dataVector->add($self->{homeHostName});
-        $dataVector->add($self->{homeHostNamePath}->toString());
-        $dataVector->add($self->{hostName});
-        $dataVector->add($self->{hostNamePath}->toString());
-        $dataVector->add($self->{testHomeHostName});
-        $dataVector->add($self->{testHomeHostNamePath}->toString());
-        $dataVector->add($self->{testHostName});
-        $dataVector->add($self->{testHostNamePath}->toString());
-        $dataVector->add($self->{imagePath}->toString());
-        $dataVector->add($self->{staticPath}->toString());
-        $dataVector->add($self->{categoryPath}->toString());
-        $dataVector->add($self->{inventoryControl});
-        my $contextConfigurationDomDocumentMapping = 'org::allbinary::business::context::configuration::ContextConfigurationDomDocumentMapping'->new($self->getContextConfigurationInterface());
-        $dataVector->add($contextConfigurationDomDocumentMapping->toDomDocumentString());
-        $dataVector->add($self->{subStores});
-        $dataVector->add($self->{tagLocation});
-        $dataVector->add($self->{packageLocation});
-        $dataVector->add($self->{ftp});
-        $dataVector->add($self->{ftpPath}->toString());
-        $dataVector->add($self->{ftpUserName});
-        $dataVector->add($self->{ftpPassword});
-        $dataVector->add($self->{testFtp});
-        $dataVector->add($self->{testFtpPath}->toString());
-        $dataVector->add($self->{testFtpUserName});
-        $dataVector->add($self->{testFtpPassword});
-        my $calendar = 'java::util::Calendar'->getInstance();
-        my $time = ("" . $calendar->getTimeInMillis()->toString());
-        $dataVector->add($time);
-        $dataVector->add($time);
-        return $dataVector;
-}
-
-
-# throws Exception
-sub toHashMap {
-    my ($self) = @_;
-        my $storeFrontData = 'org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance();
-        my $dataHashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $dataHashMap->put($storeFrontData->{NAME}, $self->{name});
-        $dataHashMap->put($storeFrontData->{HOMEHOSTNAME}, $self->{homeHostName});
-        $dataHashMap->put($storeFrontData->{HOMEHOSTNAMEPATH}, $self->{homeHostNamePath}->toString());
-        $dataHashMap->put($storeFrontData->{HOSTNAME}, $self->{hostName});
-        $dataHashMap->put($storeFrontData->{HOSTNAMEPATH}, $self->{hostNamePath}->toString());
-        $dataHashMap->put($storeFrontData->{TESTHOMEHOSTNAME}, $self->{testHomeHostName});
-        $dataHashMap->put($storeFrontData->{TESTHOMEHOSTNAMEPATH}, $self->{testHomeHostNamePath}->toString());
-        $dataHashMap->put($storeFrontData->{TESTHOSTNAME}, $self->{testHostName});
-        $dataHashMap->put($storeFrontData->{TESTHOSTNAMEPATH}, $self->{testHostNamePath}->toString());
-        $dataHashMap->put($storeFrontData->{IMAGEPATH}, $self->{imagePath}->toString());
-        $dataHashMap->put($storeFrontData->{STATICPATH}, $self->{staticPath}->toString());
-        $dataHashMap->put($storeFrontData->{CATEGORYPATH}, $self->{categoryPath}->toString());
-        $dataHashMap->put($storeFrontData->{INVENTORYCONTROL}, $self->{inventoryControl});
-        my $contextConfigurationDomDocumentMapping = 'org::allbinary::business::context::configuration::ContextConfigurationDomDocumentMapping'->new($self->getContextConfigurationInterface());
-        $dataHashMap->put($storeFrontData->{CONFIGURATION}, $contextConfigurationDomDocumentMapping->toDomDocumentString());
-        $dataHashMap->put($storeFrontData->{SUBSTORES}, $self->{subStores});
-        $dataHashMap->put($storeFrontData->{TAGLOCATION}, $self->{tagLocation});
-        $dataHashMap->put($storeFrontData->{PACKAGELOCATION}, $self->{packageLocation});
-        $dataHashMap->put($storeFrontData->{FTP}, $self->{ftp});
-        $dataHashMap->put($storeFrontData->{FTPPATH}, $self->{ftpPath}->toString());
-        $dataHashMap->put($storeFrontData->{FTPUSERNAME}, $self->{ftpUserName});
-        $dataHashMap->put($storeFrontData->{FTPPASSWORD}, $self->{ftpPassword});
-        $dataHashMap->put($storeFrontData->{TESTFTP}, $self->{testFtp});
-        $dataHashMap->put($storeFrontData->{TESTFTPPATH}, $self->{testFtpPath}->toString());
-        $dataHashMap->put($storeFrontData->{TESTFTPUSERNAME}, $self->{testFtpUserName});
-        $dataHashMap->put($storeFrontData->{TESTFTPPASSWORD}, $self->{testFtpPassword});
-        my $calendar = 'java::util::Calendar'->getInstance();
-        my $time = ("" . $calendar->getTimeInMillis()->toString());
-        $dataHashMap->put('org::allbinary::business::entry::EntryData'->getInstance()->{LASTMODIFIED}, $time);
-        return $dataHashMap;
-}
-
-
-sub getKey {
-    my ($self) = @_;
-        return $self->getName();
-}
-
-
-sub getContextConfigurationInterface {
-    my ($self) = @_;
-        return $self->{contextConfigurationInterface};
-}
-
-
-sub setContextConfigurationInterface {
-    my ($self, $contextConfigurationInterface) = @_;
-        $self->{contextConfigurationInterface} = $contextConfigurationInterface;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use java::util::Calendar ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-# use javax::servlet::http::HttpServletRequest ();
-use org::allbinary::business::context::configuration::ContextConfiguration ();
-use org::allbinary::business::context::configuration::ContextConfigurationDomDocumentMapping ();
-use org::allbinary::business::context::configuration::ContextConfigurationInterface ();
-use org::allbinary::business::context::configuration::ContextConfigurationInterfaceFactory ();
-use org::allbinary::business::entry::EntryData ();
-use org::allbinary::business::user::UserData ();
-use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
-use org::allbinary::globals::FREEBLISKET_PATH_GLOBALS ();
-use org::allbinary::globals::URLGLOBALS ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::http::request::RequestParams ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::file::FileUtil ();
-use org::allbinary::logic::io::file::directory::Directory ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::logic::io::path::AbPathData ();
-use org::allbinary::logic::io::path::AbPathUtil ();
-use org::allbinary::logic::string::SpecialCharacterUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::logic::string::regex::replace::Replace ();
-use org::allbinary::logic::string::tokens::Tokenizer ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::apache::commons::lang3::StringEscapeUtils ();
-use org::w3c::dom::Document ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::business::context::modules::storefront::StoreFrontData ();
-
-1;
 

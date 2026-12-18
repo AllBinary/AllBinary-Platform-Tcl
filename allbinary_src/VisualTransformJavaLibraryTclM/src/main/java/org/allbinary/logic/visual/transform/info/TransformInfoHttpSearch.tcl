@@ -11,72 +11,63 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.info
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TransformInfoHttp}
 
-package org::allbinary::logic::visual::transform::info::TransformInfoHttpSearch;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::visual::transform::info::TransformInfoHttp';
+if {[info object isa class ::TransformInfoHttpSearch]} {
+    oo::define ::TransformInfoHttpSearch superclass ::TransformInfoHttp
+} else {
+oo::class create ::TransformInfoHttpSearch {
+    superclass ::TransformInfoHttp
+}
+}
 
-
-
-sub new {
-    my ($class, $searchRequest) = @_;
-    my $self = $class->SUPER::new($searchRequest->getPropertiesHashMap(), $searchRequest->getPageContext());
-        # super(...) made $self above
-        if (defined($searchRequest->getStoreFront()->getName())) {
-            $self->setStoreName($searchRequest->getStoreFront()->getName());
+oo::define ::TransformInfoHttpSearch {
+    method initDefaults_TransformInfoHttpSearch {} {
+    }
+    method initFields_TransformInfoHttpSearch {} {
+        return
+    }
+    
+    constructor {searchRequest} {
+        next [$searchRequest getPropertiesHashMap] [$searchRequest getPageContext]
+        if {[expr {[[$searchRequest getStoreFront] getName] ne {}}]} {
+            my setStoreName [[$searchRequest getStoreFront] getName]
         } else {
-            $self->setStoreName('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+            my setStoreName [[::StringUtil::getInstance] jget EMPTY_STRING]
         }
-        my $dataFileName = $searchRequest->getXslFile();
-        $self->setTemplateFile($dataFileName);
-    return $self;
+        set dataFileName [$searchRequest getXslFile]
+        my setTemplateFile $dataFileName
+    }
+    
+
+    method getPath {} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [::URLGLOBALS::getMainPath]
+        $stringBuffer append [[::FREEBLISKET_PATH_GLOBALS::getInstance] jget XSLPATH]
+        $stringBuffer append [my getStoreName]
+        $stringBuffer append [[::AbPathData::getInstance] jget SEPARATOR]
+        return [jstr $stringBuffer]
+    }
+    
+
+    method getTemplateFilePath {} {
+        return [::AbPath new [my getPath] [my getTemplateFile]]
+    }
+    
+
+    method getObjectConfigFilePath {} {
+        return [::AbPath new [my getPath] [my getObjectConfigFile]]
+    }
+    
+
+    method getDataFilePath {} {
+        return [::AbPath new [my getPath] [my getDataFile]]
+    }
+}
+jregisterclass {org.allbinary.logic.visual.transform.info.TransformInfoHttpSearch} ::TransformInfoHttpSearch
+
+namespace eval ::TransformInfoHttpSearch {
 }
 
-
-# throws Exception
-sub getPath {
-    my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append('org::allbinary::globals::URLGLOBALS'->getMainPath());
-        $stringBuffer->append('org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{XSLPATH});
-        $stringBuffer->append($self->getStoreName());
-        $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
-        return $stringBuffer->toString();
-}
-
-
-# throws Exception
-sub getTemplateFilePath {
-    my ($self) = @_;
-        return 'org::allbinary::logic::io::path::AbPath'->new($self->getPath(), $self->getTemplateFile());
-}
-
-
-# throws Exception
-sub getObjectConfigFilePath {
-    my ($self) = @_;
-        return 'org::allbinary::logic::io::path::AbPath'->new($self->getPath(), $self->getObjectConfigFile());
-}
-
-
-# throws Exception
-sub getDataFilePath {
-    my ($self) = @_;
-        return 'org::allbinary::logic::io::path::AbPath'->new($self->getPath(), $self->getDataFile());
-}
-
-use java::lang::Object ();
-use org::allbinary::globals::FREEBLISKET_PATH_GLOBALS ();
-use org::allbinary::globals::URLGLOBALS ();
-use org::allbinary::logic::control::search::SearchRequest ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::logic::io::path::AbPathData ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::visual::transform::info::TransformInfoHttp ();
-
-1;
 

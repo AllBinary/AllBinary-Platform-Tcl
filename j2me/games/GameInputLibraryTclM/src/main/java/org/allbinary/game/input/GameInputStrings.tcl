@@ -23,22 +23,23 @@ oo::class create ::GameInputStrings {
 
 oo::define ::GameInputStrings {
     method initDefaults_GameInputStrings {} {
-        my jset PROCESS_INPUT {}
-        my jset KEY_PRESSED {}
-        my jset KEY_RELEASED {}
-        my jset KEY_REPEATED {}
-        my jset ON_PRESS_GAME_KEY {}
-        my jset ON_DOWN_GAME_KEY {}
-        my jset ON_UP_GAME_KEY {}
-        my jset NO_KEY {}
-        my jset ADD_KEY_EVENT {}
-        my jset REMOVE_KEY_EVENT {}
-        my jset STRAFE_LEFT {}
-        my jset STRAFE_RIGHT {}
-        my jset PROCESS_MOTION_INPUT {}
-        my jset UDPATE_CURRENT_TOUCH_INPUT_FACTORY {}
-        my jset ENABLE_PLAYER_GAME_INPUTS {}
-        my jset ENABLE_PLAYER_GAME_INPUT {}
+        my variable PROCESS_INPUT KEY_PRESSED KEY_RELEASED KEY_REPEATED ON_PRESS_GAME_KEY ON_DOWN_GAME_KEY ON_UP_GAME_KEY NO_KEY ADD_KEY_EVENT REMOVE_KEY_EVENT STRAFE_LEFT STRAFE_RIGHT PROCESS_MOTION_INPUT UDPATE_CURRENT_TOUCH_INPUT_FACTORY ENABLE_PLAYER_GAME_INPUTS ENABLE_PLAYER_GAME_INPUT
+        set PROCESS_INPUT {}
+        set KEY_PRESSED {}
+        set KEY_RELEASED {}
+        set KEY_REPEATED {}
+        set ON_PRESS_GAME_KEY {}
+        set ON_DOWN_GAME_KEY {}
+        set ON_UP_GAME_KEY {}
+        set NO_KEY {}
+        set ADD_KEY_EVENT {}
+        set REMOVE_KEY_EVENT {}
+        set STRAFE_LEFT {}
+        set STRAFE_RIGHT {}
+        set PROCESS_MOTION_INPUT {}
+        set UDPATE_CURRENT_TOUCH_INPUT_FACTORY {}
+        set ENABLE_PLAYER_GAME_INPUTS {}
+        set ENABLE_PLAYER_GAME_INPUT {}
     }
     method initFields_GameInputStrings {} {
         my jset PROCESS_INPUT "processInput"

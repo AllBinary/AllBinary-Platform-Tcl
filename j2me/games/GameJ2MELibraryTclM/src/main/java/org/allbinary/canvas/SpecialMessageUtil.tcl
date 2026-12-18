@@ -29,9 +29,7 @@ oo::define ::SpecialMessageUtil {
     }
 
     constructor {} {
-        my initDefaults_SpecialMessageUtil
         next
-        my initFields_SpecialMessageUtil
     }
     
     

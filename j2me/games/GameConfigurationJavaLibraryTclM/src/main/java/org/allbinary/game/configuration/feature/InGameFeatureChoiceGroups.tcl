@@ -23,7 +23,8 @@ oo::class create ::InGameFeatureChoiceGroups {
 
 oo::define ::InGameFeatureChoiceGroups {
     method initDefaults_InGameFeatureChoiceGroups {} {
-        my jset hashtable {}
+        my variable hashtable
+        set hashtable {}
     }
     method initFields_InGameFeatureChoiceGroups {} {
         my jset hashtable [[::StdUtil::getInstance] createHashtable]

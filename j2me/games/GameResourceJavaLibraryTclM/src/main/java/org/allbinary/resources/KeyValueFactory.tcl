@@ -23,7 +23,8 @@ oo::class create ::KeyValueFactory {
 
 oo::define ::KeyValueFactory {
     method initDefaults_KeyValueFactory {} {
-        my jset MAP {}
+        my variable MAP
+        set MAP {}
     }
     method initFields_KeyValueFactory {} {
         my jset MAP [[::StdUtil::getInstance] createHashtable]
@@ -39,10 +40,11 @@ oo::define ::KeyValueFactory {
     
 
     method get {key} {
-        if {[expr {![[my jget MAP] containsKey $key]}]} {
+        my variable MAP
+        if {[expr {![$MAP containsKey $key]}]} {
             return $key
         }
-        return [[my jget MAP] get $key]
+        return [$MAP get $key]
     }
 }
 jregisterclass {org.allbinary.resources.KeyValueFactory} ::KeyValueFactory

@@ -30,9 +30,7 @@ oo::define ::BasicArrayListS {
     }
     
     constructor {size} {
-        my initDefaults_BasicArrayListS
         next [[::NullUtil::getInstance] jget NULL_OBJECT_ARRAY]
-        my initFields_BasicArrayListS
         if {[expr {$size < 0}]} {
             ::error [jexception IllegalArgumentException [jstr [[[::StringMaker new] append "Init Size Exception: "] appendint $size]]]
         }

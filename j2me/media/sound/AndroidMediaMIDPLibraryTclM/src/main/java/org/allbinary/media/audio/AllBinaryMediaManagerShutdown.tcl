@@ -11,33 +11,52 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.audio
 
-package org::allbinary::media::audio::AllBinaryMediaManagerShutdown;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::audio::AllBinaryMediaManagerShutdown'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::AllBinaryMediaManagerShutdown]} {
+    oo::define ::AllBinaryMediaManagerShutdown superclass ::JObject
+} else {
+oo::class create ::AllBinaryMediaManagerShutdown {
+    superclass ::JObject
+}
 }
 
+oo::define ::AllBinaryMediaManagerShutdown {
+    method initDefaults_AllBinaryMediaManagerShutdown {} {
+    }
+    method initFields_AllBinaryMediaManagerShutdown {} {
+        return
+    }
 
-# throws Exception
-sub shutdown {
-    my ($class, $soundsFactoryInterface) = @_;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-        $logUtil->putF("No Media Shutdown for Android Process", $org::allbinary::media::audio::AllBinaryMediaManagerShutdown::instance, "shutdown");
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.media.audio.AllBinaryMediaManagerShutdown} ::AllBinaryMediaManagerShutdown
+
+namespace eval ::AllBinaryMediaManagerShutdown {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::AllBinaryMediaManagerShutdown new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc shutdown {soundsFactoryInterface} {
+        set logUtil [::LogUtil::getInstance]
+        $logUtil putF "No Media Shutdown for Android Process" [::AllBinaryMediaManagerShutdown::staticGet_instance] "shutdown"
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::logic::communication::log::LogUtil ();
-
-1;
 

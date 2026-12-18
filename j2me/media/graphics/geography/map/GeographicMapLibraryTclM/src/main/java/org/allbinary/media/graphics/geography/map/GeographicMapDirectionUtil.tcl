@@ -23,9 +23,10 @@ oo::class create ::GeographicMapDirectionUtil {
 
 oo::define ::GeographicMapDirectionUtil {
     method initDefaults_GeographicMapDirectionUtil {} {
-        my jset MESSAGE {}
-        my jset ERROR {}
-        my jset EQUAL {}
+        my variable MESSAGE ERROR EQUAL
+        set MESSAGE {}
+        set ERROR {}
+        set EQUAL {}
     }
     method initFields_GeographicMapDirectionUtil {} {
         my jset MESSAGE "Cell Position should have been cached!!!"

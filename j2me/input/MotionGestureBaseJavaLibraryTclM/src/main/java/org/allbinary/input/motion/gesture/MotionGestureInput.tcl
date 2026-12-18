@@ -30,9 +30,7 @@ oo::define ::MotionGestureInput {
     }
     
     constructor {id name} {
-        my initDefaults_MotionGestureInput
         next $id $name
-        my initFields_MotionGestureInput
         set inputFactory [::InputFactory::getInstance]
         $inputFactory add [my getId] [self]
     }

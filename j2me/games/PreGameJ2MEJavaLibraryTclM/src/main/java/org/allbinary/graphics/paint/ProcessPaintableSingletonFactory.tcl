@@ -29,9 +29,7 @@ oo::define ::ProcessPaintableSingletonFactory {
     }
     
     constructor {} {
-        my initDefaults_ProcessPaintableSingletonFactory
         next
-        my initFields_ProcessPaintableSingletonFactory
     }
     
 }

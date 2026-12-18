@@ -12,9 +12,10 @@ oo::class create ::FillAnimation {
 
 oo::define ::FillAnimation {
     method initDefaults_FillAnimation {} {
-        my jset pixelBuffer {}
-        my jset width 0
-        my jset height 0
+        my variable pixelBuffer width height
+        set pixelBuffer {}
+        set width 0
+        set height 0
     }
     method initFields_FillAnimation {} {
         
@@ -26,7 +27,6 @@ oo::define ::FillAnimation {
     constructor {pixelBuffer width height animationBehavior} {
         my initDefaults_FillAnimation
         next $animationBehavior
-        my initFields_FillAnimation
         my jset width 100
         my jset height 100
         my jset pixelBuffer $pixelBuffer
@@ -86,7 +86,8 @@ oo::define ::FillAnimation {
     
 
     method paint {g} {
-        $g drawRGB [my jget pixelBuffer] 0 [my jget width] 0 0 [my jget width] [my jget height] true
+        my variable width
+        $g drawRGB [my jget pixelBuffer] 0 $width 0 0 $width [my jget height] true
     }
 }
 jregisterclass {org.allbinary.animation.FillAnimation} ::FillAnimation

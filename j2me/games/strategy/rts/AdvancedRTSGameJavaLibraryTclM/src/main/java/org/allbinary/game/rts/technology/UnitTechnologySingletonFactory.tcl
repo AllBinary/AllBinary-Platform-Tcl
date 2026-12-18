@@ -23,11 +23,12 @@ oo::class create ::UnitTechnologySingletonFactory {
 
 oo::define ::UnitTechnologySingletonFactory {
     method initDefaults_UnitTechnologySingletonFactory {} {
-        my jset damage 0
-        my jset health 0
-        my jset reload 0
-        my jset repair 0
-        my jset speed 0
+        my variable damage health reload repair speed
+        set damage 0
+        set health 0
+        set reload 0
+        set repair 0
+        set speed 0
     }
     method initFields_UnitTechnologySingletonFactory {} {
         
@@ -42,7 +43,6 @@ oo::define ::UnitTechnologySingletonFactory {
     constructor {} {
         my initDefaults_UnitTechnologySingletonFactory
         next
-        my initFields_UnitTechnologySingletonFactory
     }
     
 

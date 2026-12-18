@@ -24,7 +24,8 @@ oo::class create ::LimitCommandsVisitor {
 
 oo::define ::LimitCommandsVisitor {
     method initDefaults_LimitCommandsVisitor {} {
-        my jset isNotSmallDisplay false
+        my variable isNotSmallDisplay
+        set isNotSmallDisplay false
     }
     method initFields_LimitCommandsVisitor {} {
         
@@ -34,7 +35,6 @@ oo::define ::LimitCommandsVisitor {
     constructor {} {
         my initDefaults_LimitCommandsVisitor
         next
-        my initFields_LimitCommandsVisitor
         set displayInfo [::DisplayInfoSingleton::getInstance]
         my jset isNotSmallDisplay [expr {[expr {[$displayInfo isPortrait] && [expr {[$displayInfo getLastHeight] > [[::ScreenInfo::getInstance] jget SMALL_WIDTH]}]}] || [expr {[expr {![$displayInfo isPortrait]}] && [expr {[$displayInfo getLastHeight] > [[::ScreenInfo::getInstance] jget SMALL_HEIGHT]}]}]}]
     }

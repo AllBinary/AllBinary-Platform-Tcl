@@ -23,7 +23,8 @@ oo::class create ::LockableFeatureFactory {
 
 oo::define ::LockableFeatureFactory {
     method initDefaults_LockableFeatureFactory {} {
-        my jset list {}
+        my variable list
+        set list {}
     }
     method initFields_LockableFeatureFactory {} {
         my jset list [::BasicArrayListD new]

@@ -11,41 +11,59 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.android.api19
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ActivityFractureUtilAPI5}
 
-package org::allbinary::android::api19::ActivityFractureUtilAPI19;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::android::api5::ActivityFractureUtilAPI5';
-
-tie our $instance19, 'java::lang::LazyStatic', sub { 'org::allbinary::android::api19::ActivityFractureUtilAPI19'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    return $self;
+if {[info object isa class ::ActivityFractureUtilAPI19]} {
+    oo::define ::ActivityFractureUtilAPI19 superclass ::ActivityFractureUtilAPI5
+} else {
+oo::class create ::ActivityFractureUtilAPI19 {
+    superclass ::ActivityFractureUtilAPI5
+}
 }
 
+oo::define ::ActivityFractureUtilAPI19 {
+    method initDefaults_ActivityFractureUtilAPI19 {} {
+    }
+    method initFields_ActivityFractureUtilAPI19 {} {
+        return
+    }
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::android::api19::ActivityFractureUtilAPI19::instance19;
+    constructor {} {
+        next
+    }
+    
+    
+
+    method setFullScreen {activity} {
+        set decorView [[$activity getWindow] getDecorView]
+        set visibility [expr {[expr {[::View::staticGet_SYSTEM_UI_FLAG_IMMERSIVE_STICKY] | [::View::staticGet_SYSTEM_UI_FLAG_HIDE_NAVIGATION]}] | [::View::staticGet_SYSTEM_UI_FLAG_FULLSCREEN]}]
+        $decorView setSystemUiVisibility $visibility
+    }
+}
+jregisterclass {org.allbinary.android.api19.ActivityFractureUtilAPI19} ::ActivityFractureUtilAPI19
+
+namespace eval ::ActivityFractureUtilAPI19 {
+    variable instance19Value {}
+    variable instance19Set 0
+    proc staticGet_instance19 {} {
+        variable instance19Value
+        variable instance19Set
+        if {!$instance19Set} {
+            set instance19Set 1
+            set instance19Value [::ActivityFractureUtilAPI19 new]
+        }
+        return $instance19Value
+    }
+    proc staticSet_instance19 {value} {
+        variable instance19Value
+        variable instance19Set
+        set instance19Set 1
+        set instance19Value $value
+    }
+    proc getInstance {} {
+        return [::ActivityFractureUtilAPI19::staticGet_instance19]
+    }
 }
 
-
-sub setFullScreen {
-    my ($self, $activity) = @_;
-        my $decorView = $activity->getWindow()->getDecorView();
-        my $visibility = $android::view::View::SYSTEM_UI_FLAG_IMMERSIVE_STICKY | $android::view::View::SYSTEM_UI_FLAG_HIDE_NAVIGATION | $android::view::View::SYSTEM_UI_FLAG_FULLSCREEN;
-        $decorView->setSystemUiVisibility($visibility);
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use android::app::Activity ();
-# use android::view::View ();
-use org::allbinary::android::api5::ActivityFractureUtilAPI5 ();
-
-1;
 

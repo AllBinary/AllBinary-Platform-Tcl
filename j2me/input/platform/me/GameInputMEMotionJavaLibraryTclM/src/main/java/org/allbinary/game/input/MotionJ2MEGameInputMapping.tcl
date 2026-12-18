@@ -30,9 +30,7 @@ oo::define ::MotionJ2MEGameInputMapping {
     }
 
     constructor {} {
-        my initDefaults_MotionJ2MEGameInputMapping
         next
-        my initFields_MotionJ2MEGameInputMapping
     }
     
 

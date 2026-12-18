@@ -24,16 +24,17 @@ oo::class create ::HelpPaintable {
 
 oo::define ::HelpPaintable {
     method initDefaults_HelpPaintable {} {
-        my jset displayInfo {}
-        my jset updateMyFontProcessor {}
-        my jset myFontProcessor {}
-        my jset anchor 0
-        my jset title {}
-        my jset inputInfo {}
-        my jset basicColor {}
-        my jset titleBeginWidth 0
-        my jset beginWidthArray {}
-        my jset charHeight 0
+        my variable displayInfo updateMyFontProcessor myFontProcessor anchor title inputInfo basicColor titleBeginWidth beginWidthArray charHeight
+        set displayInfo {}
+        set updateMyFontProcessor {}
+        set myFontProcessor {}
+        set anchor 0
+        set title {}
+        set inputInfo {}
+        set basicColor {}
+        set titleBeginWidth 0
+        set beginWidthArray {}
+        set charHeight 0
     }
     method initFields_HelpPaintable {} {
         my jset displayInfo [::DisplayInfoSingleton::getInstance]
@@ -59,12 +60,13 @@ oo::define ::HelpPaintable {
     
 
     method updateMeasurement {graphics} {
+        my variable inputInfo
         set font [$graphics getFont]
         my jset titleBeginWidth [expr {[$font stringWidth [my jget title]] >> 1}]
         my jset charHeight [$font getHeight]
-        set size [[my jget inputInfo] length]
+        set size [$inputInfo length]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-            [my jget beginWidthArray] set $index [expr {[$font stringWidth [[my jget inputInfo] get $index]] >> 1}]
+            [my jget beginWidthArray] set $index [expr {[$font stringWidth [$inputInfo get $index]] >> 1}]
         }
         my jset myFontProcessor [::MyFontProcessor::getInstance]
     }
@@ -78,13 +80,14 @@ oo::define ::HelpPaintable {
     
 
     method paint {graphics} {
+        my variable anchor inputInfo charHeight
         [my jget myFontProcessor] process $graphics
         set halfWidth [[my jget displayInfo] getLastHalfWidth]
         $graphics setColor [junbox [my jget basicColor] intValue]
-        $graphics drawString [my jget title] [jint [expr {$halfWidth - [my jget titleBeginWidth]}]] [my jget charHeight] [my jget anchor]
-        set size [[my jget inputInfo] length]
+        $graphics drawString [my jget title] [jint [expr {$halfWidth - [my jget titleBeginWidth]}]] $charHeight $anchor
+        set size [$inputInfo length]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-            $graphics drawString [[my jget inputInfo] get $index] [jint [expr {$halfWidth - [[my jget beginWidthArray] get $index]}]] [jint [expr {[jint [expr {$index + 3}]] * [my jget charHeight]}]] [my jget anchor]
+            $graphics drawString [$inputInfo get $index] [jint [expr {$halfWidth - [[my jget beginWidthArray] get $index]}]] [jint [expr {[jint [expr {$index + 3}]] * $charHeight}]] $anchor
         }
     }
 }

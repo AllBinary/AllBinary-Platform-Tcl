@@ -11,10 +11,11 @@ oo::class create ::CacheTypeFactory {
 
 oo::define ::CacheTypeFactory {
     method initDefaults_CacheTypeFactory {} {
-        my jset NO_CACHE {}
-        my jset CACHE {}
-        my jset SET {}
-        my jset CACHE_VECTOR {}
+        my variable NO_CACHE CACHE SET CACHE_VECTOR
+        set NO_CACHE {}
+        set CACHE {}
+        set SET {}
+        set CACHE_VECTOR {}
     }
     method initFields_CacheTypeFactory {} {
         my jset NO_CACHE [::CacheType new [[::StringUtil::getInstance] jget EMPTY_STRING] [[::StringUtil::getInstance] jget EMPTY_STRING]]

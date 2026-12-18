@@ -24,10 +24,11 @@ oo::class create ::CommandForm {
 
 oo::define ::CommandForm {
     method initDefaults_CommandForm {} {
-        my jset logUtil {}
-        my jset commonStrings {}
-        my jset repaintProcessor {}
-        my jset commandStack {}
+        my variable logUtil commonStrings repaintProcessor commandStack
+        set logUtil {}
+        set commonStrings {}
+        set repaintProcessor {}
+        set commandStack {}
     }
     method initFields_CommandForm {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -62,7 +63,8 @@ oo::define ::CommandForm {
     
 
     method close {} {
-        [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget CLOSE]
+        my variable commonStrings
+        [my jget logUtil] putF [$commonStrings jget START] [self] [$commonStrings jget CLOSE]
     }
     
 
@@ -83,9 +85,10 @@ oo::define ::CommandForm {
     
 
     method removeAllCommands {} {
-        set size [[my jget commandStack] size]
+        my variable commandStack
+        set size [$commandStack size]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-            my [jsupermethod [self class] removeCommand] [[my jget commandStack] pop]
+            my [jsupermethod [self class] removeCommand] [$commandStack pop]
         }
     }
 }

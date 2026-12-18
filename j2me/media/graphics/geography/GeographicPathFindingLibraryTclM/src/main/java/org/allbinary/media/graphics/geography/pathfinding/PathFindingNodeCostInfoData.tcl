@@ -23,8 +23,9 @@ oo::class create ::PathFindingNodeCostInfoData {
 
 oo::define ::PathFindingNodeCostInfoData {
     method initDefaults_PathFindingNodeCostInfoData {} {
-        my jset MAX_TOTAL_COST 0
-        my jset MAX_NODE_COST 0
+        my variable MAX_TOTAL_COST MAX_NODE_COST
+        set MAX_TOTAL_COST 0
+        set MAX_NODE_COST 0
     }
     method initFields_PathFindingNodeCostInfoData {} {
         my jset MAX_TOTAL_COST [::Integer::staticGet_MAX_VALUE]

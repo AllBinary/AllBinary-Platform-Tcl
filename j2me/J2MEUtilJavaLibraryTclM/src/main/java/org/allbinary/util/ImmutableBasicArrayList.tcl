@@ -24,7 +24,8 @@ oo::class create ::ImmutableBasicArrayList {
 
 oo::define ::ImmutableBasicArrayList {
     method initDefaults_ImmutableBasicArrayList {} {
-        my jset name {}
+        my variable name
+        set name {}
     }
     method initFields_ImmutableBasicArrayList {} {
         
@@ -34,7 +35,6 @@ oo::define ::ImmutableBasicArrayList {
     constructor {name size} {
         my initDefaults_ImmutableBasicArrayList
         next $size
-        my initFields_ImmutableBasicArrayList
         my jset name $name
     }
     

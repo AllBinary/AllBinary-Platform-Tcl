@@ -11,33 +11,42 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.inventory.item
 
-package org::allbinary::business::user::commerce::inventory::item::ItemInfo;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{type} = undef;
-    $self->{view} = undef;
-    $self->{data} = undef;
-    $self->{creationDate} = undef;
-    $self->{lastModified} = undef;
+if {[info object isa class ::ItemInfo]} {
+    oo::define ::ItemInfo superclass ::JObject
+} else {
+oo::class create ::ItemInfo {
+    superclass ::JObject
+}
 }
 
+oo::define ::ItemInfo {
+    method initDefaults_ItemInfo {} {
+        my variable type view data creationDate lastModified
+        set type {}
+        set view {}
+        set data {}
+        set creationDate {}
+        set lastModified {}
+    }
+    method initFields_ItemInfo {} {
+        
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_ItemInfo
+        next
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.inventory.item.ItemInfo} ::ItemInfo
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+namespace eval ::ItemInfo {
 }
 
-use java::lang::Object ();
-
-1;
 

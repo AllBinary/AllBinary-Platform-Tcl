@@ -11,37 +11,45 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.util.queue
 
-# Java interface
-package org::allbinary::logic::util::queue::QueueInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-# throws Exception
-sub offer {
-    my ($self, $anyType) = @_;
-    die "abstract method offer";
+if {[info object isa class ::QueueInterface]} {
+    oo::define ::QueueInterface superclass ::JObject
+} else {
+oo::class create ::QueueInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::QueueInterface {
+    method initDefaults_QueueInterface {} {
+    }
+    method initFields_QueueInterface {} {
+        return
+    }
+    
 
-# throws Exception
-sub remove {
-    my ($self, $anyType) = @_;
-    die "abstract method remove";
+    method offer {anyType} {
+        ::error [jexception AbstractMethodError offer]
+    }
+    
+    method remove {args} {
+        if {[llength $args] == 1} {
+            lassign $args anyType
+        ::error [jexception AbstractMethodError remove]
+            return
+        }
+        if {[llength $args] == 0} {
+        ::error [jexception AbstractMethodError remove]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+}
+jregisterclass {org.allbinary.logic.util.queue.QueueInterface} ::QueueInterface
+
+namespace eval ::QueueInterface {
 }
 
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub remove {
-    my ($self) = @_;
-    die "abstract method remove";
-}
-
-
-1;
 

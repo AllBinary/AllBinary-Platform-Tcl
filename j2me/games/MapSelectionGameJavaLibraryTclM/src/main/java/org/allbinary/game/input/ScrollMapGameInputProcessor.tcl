@@ -24,7 +24,8 @@ oo::class create ::ScrollMapGameInputProcessor {
 
 oo::define ::ScrollMapGameInputProcessor {
     method initDefaults_ScrollMapGameInputProcessor {} {
-        my jset scrollMapPlayerGameInput {}
+        my variable scrollMapPlayerGameInput
+        set scrollMapPlayerGameInput {}
     }
     method initFields_ScrollMapGameInputProcessor {} {
         
@@ -34,7 +35,6 @@ oo::define ::ScrollMapGameInputProcessor {
     constructor {scrollMapPlayerGameInput} {
         my initDefaults_ScrollMapGameInputProcessor
         next
-        my initFields_ScrollMapGameInputProcessor
         my jset scrollMapPlayerGameInput $scrollMapPlayerGameInput
     }
 }

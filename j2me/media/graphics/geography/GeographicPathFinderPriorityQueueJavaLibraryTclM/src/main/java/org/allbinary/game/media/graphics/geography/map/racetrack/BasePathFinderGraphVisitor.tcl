@@ -25,10 +25,11 @@ oo::class create ::BasePathFinderGraphVisitor {
 
 oo::define ::BasePathFinderGraphVisitor {
     method initDefaults_BasePathFinderGraphVisitor {} {
-        my jset geographicMapInterface {}
-        my jset edgeMinimum 0
-        my jset minPathWeight 0
-        my jset maxPathWeight 0
+        my variable geographicMapInterface edgeMinimum minPathWeight maxPathWeight
+        set geographicMapInterface {}
+        set edgeMinimum 0
+        set minPathWeight 0
+        set maxPathWeight 0
     }
     method initFields_BasePathFinderGraphVisitor {} {
         
@@ -41,7 +42,6 @@ oo::define ::BasePathFinderGraphVisitor {
     constructor {geographicMapInterface edgeMinimum minPathWeight maxPathWeight} {
         my initDefaults_BasePathFinderGraphVisitor
         next
-        my initFields_BasePathFinderGraphVisitor
         my jset geographicMapInterface $geographicMapInterface
         my jset edgeMinimum $edgeMinimum
         my jset minPathWeight $minPathWeight

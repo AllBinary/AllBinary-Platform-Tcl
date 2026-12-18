@@ -24,12 +24,13 @@ oo::class create ::TweenedImageAnimation {
 
 oo::define ::TweenedImageAnimation {
     method initDefaults_TweenedImageAnimation {} {
-        my jset image {}
-        my jset dx 0
-        my jset dy 0
-        my jset totalFrames 0
-        my jset circularIndexUtil {}
-        my jset anchor 0
+        my variable image dx dy totalFrames circularIndexUtil anchor
+        set image {}
+        set dx 0
+        set dy 0
+        set totalFrames 0
+        set circularIndexUtil {}
+        set anchor 0
     }
     method initFields_TweenedImageAnimation {} {
         

@@ -11,31 +11,51 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.game.score.remote
 
-package org::allbinary::game::score::remote::RemoteHighScoresSubmissionProcessorFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $SINGLETON, 'java::lang::LazyStatic', sub { 'org::allbinary::game::score::remote::RemoteHighScoresSubmissionProcessor'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::RemoteHighScoresSubmissionProcessorFactory]} {
+    oo::define ::RemoteHighScoresSubmissionProcessorFactory superclass ::JObject
+} else {
+oo::class create ::RemoteHighScoresSubmissionProcessorFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::RemoteHighScoresSubmissionProcessorFactory {
+    method initDefaults_RemoteHighScoresSubmissionProcessorFactory {} {
+    }
+    method initFields_RemoteHighScoresSubmissionProcessorFactory {} {
+        return
+    }
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::game::score::remote::RemoteHighScoresSubmissionProcessorFactory::SINGLETON;
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.game.score.remote.RemoteHighScoresSubmissionProcessorFactory} ::RemoteHighScoresSubmissionProcessorFactory
+
+namespace eval ::RemoteHighScoresSubmissionProcessorFactory {
+    variable SINGLETONValue {}
+    variable SINGLETONSet 0
+    proc staticGet_SINGLETON {} {
+        variable SINGLETONValue
+        variable SINGLETONSet
+        if {!$SINGLETONSet} {
+            set SINGLETONSet 1
+            set SINGLETONValue [::RemoteHighScoresSubmissionProcessor new]
+        }
+        return $SINGLETONValue
+    }
+    proc staticSet_SINGLETON {value} {
+        variable SINGLETONValue
+        variable SINGLETONSet
+        set SINGLETONSet 1
+        set SINGLETONValue $value
+    }
+    proc getInstance {} {
+        return [::RemoteHighScoresSubmissionProcessorFactory::staticGet_SINGLETON]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::game::score::remote::RemoteHighScoresSubmissionProcessor ();
-
-1;
 

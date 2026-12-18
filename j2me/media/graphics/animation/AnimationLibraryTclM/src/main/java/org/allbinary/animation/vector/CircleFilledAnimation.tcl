@@ -24,8 +24,9 @@ oo::class create ::CircleFilledAnimation {
 
 oo::define ::CircleFilledAnimation {
     method initDefaults_CircleFilledAnimation {} {
-        my jset width 0
-        my jset height 0
+        my variable width height
+        set width 0
+        set height 0
     }
     method initFields_CircleFilledAnimation {} {
         
@@ -36,7 +37,6 @@ oo::define ::CircleFilledAnimation {
     constructor {width height basicColor} {
         my initDefaults_CircleFilledAnimation
         next
-        my initFields_CircleFilledAnimation
         my jset width $width
         my jset height $height
         my setBasicColorP $basicColor

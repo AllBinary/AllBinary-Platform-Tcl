@@ -23,10 +23,11 @@ oo::class create ::ExplosionResources {
 
 oo::define ::ExplosionResources {
     method initDefaults_ExplosionResources {} {
-        my jset EXPLOSION_90_RESOURCE {}
-        my jset EXPLOSION_60_RESOURCE {}
-        my jset HALF_EXPLOSION_RESOURCE {}
-        my jset THIRD_EXPLOSION_RESOURCE {}
+        my variable EXPLOSION_90_RESOURCE EXPLOSION_60_RESOURCE HALF_EXPLOSION_RESOURCE THIRD_EXPLOSION_RESOURCE
+        set EXPLOSION_90_RESOURCE {}
+        set EXPLOSION_60_RESOURCE {}
+        set HALF_EXPLOSION_RESOURCE {}
+        set THIRD_EXPLOSION_RESOURCE {}
     }
     method initFields_ExplosionResources {} {
         my jset EXPLOSION_90_RESOURCE "/explosion_sprite_90_by_90.png"

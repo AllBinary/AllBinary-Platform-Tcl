@@ -24,7 +24,8 @@ oo::class create ::SpecialGameInputInterfaceProcessor {
 
 oo::define ::SpecialGameInputInterfaceProcessor {
     method initDefaults_SpecialGameInputInterfaceProcessor {} {
-        my jset specialGameInputInterface {}
+        my variable specialGameInputInterface
+        set specialGameInputInterface {}
     }
     method initFields_SpecialGameInputInterfaceProcessor {} {
         
@@ -34,7 +35,6 @@ oo::define ::SpecialGameInputInterfaceProcessor {
     constructor {collidableDestroyableDamageableLayer} {
         my initDefaults_SpecialGameInputInterfaceProcessor
         next
-        my initFields_SpecialGameInputInterfaceProcessor
         my jset specialGameInputInterface $collidableDestroyableDamageableLayer
     }
 }

@@ -23,8 +23,9 @@ oo::class create ::CompoundAnimationInterfaceFactory {
 
 oo::define ::CompoundAnimationInterfaceFactory {
     method initDefaults_CompoundAnimationInterfaceFactory {} {
-        my jset basicAnimationInterfaceFactoryInterfaceArrayP {}
-        my jset animationBehaviorFactory {}
+        my variable basicAnimationInterfaceFactoryInterfaceArrayP animationBehaviorFactory
+        set basicAnimationInterfaceFactoryInterfaceArrayP {}
+        set animationBehaviorFactory {}
     }
     method initFields_CompoundAnimationInterfaceFactory {} {
         
@@ -35,17 +36,17 @@ oo::define ::CompoundAnimationInterfaceFactory {
     constructor {basicAnimationInterfaceFactoryInterfaceArray animationBehaviorFactory} {
         my initDefaults_CompoundAnimationInterfaceFactory
         next
-        my initFields_CompoundAnimationInterfaceFactory
         my jset basicAnimationInterfaceFactoryInterfaceArrayP $basicAnimationInterfaceFactoryInterfaceArray
         my jset animationBehaviorFactory $animationBehaviorFactory
     }
     
 
     method getInstance {instanceId} {
-        set size [[my jget basicAnimationInterfaceFactoryInterfaceArrayP] length]
+        my variable basicAnimationInterfaceFactoryInterfaceArrayP
+        set size [$basicAnimationInterfaceFactoryInterfaceArrayP length]
         set animationInterfaceArray [my createArray $size]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-            $animationInterfaceArray set $index [[[my jget basicAnimationInterfaceFactoryInterfaceArrayP] get $index] getInstance $instanceId]
+            $animationInterfaceArray set $index [[$basicAnimationInterfaceFactoryInterfaceArrayP get $index] getInstance $instanceId]
         }
         return [my createAnimation $animationInterfaceArray]
     }
@@ -67,9 +68,10 @@ oo::define ::CompoundAnimationInterfaceFactory {
     
 
     method setInitialScale {scaleProperties} {
-        set size [[my jget basicAnimationInterfaceFactoryInterfaceArrayP] length]
+        my variable basicAnimationInterfaceFactoryInterfaceArrayP
+        set size [$basicAnimationInterfaceFactoryInterfaceArrayP length]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-            [[my jget basicAnimationInterfaceFactoryInterfaceArrayP] get $index] setInitialScale $scaleProperties
+            [$basicAnimationInterfaceFactoryInterfaceArrayP get $index] setInitialScale $scaleProperties
         }
     }
 }

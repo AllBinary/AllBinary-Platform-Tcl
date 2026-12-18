@@ -23,12 +23,13 @@ oo::class create ::SimpleFileUtil {
 
 oo::define ::SimpleFileUtil {
     method initDefaults_SimpleFileUtil {} {
-        my jset logUtil {}
-        my jset NULL_WRITER {}
-        my jset NULL_READER {}
-        my jset commonStrings {}
-        my jset nullUtil {}
-        my jset streamUtil {}
+        my variable logUtil NULL_WRITER NULL_READER commonStrings nullUtil streamUtil
+        set logUtil {}
+        set NULL_WRITER {}
+        set NULL_READER {}
+        set commonStrings {}
+        set nullUtil {}
+        set streamUtil {}
     }
     method initFields_SimpleFileUtil {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -57,6 +58,7 @@ oo::define ::SimpleFileUtil {
     
 
     method loadFileAsListReturnLine {inputStream max byteArray1 includeReturnLine} {
+        my variable commonStrings streamUtil
         set stringList [::BasicArrayListD new]
         if {[expr {$inputStream eq {}}]} {
             return $stringList
@@ -64,12 +66,12 @@ oo::define ::SimpleFileUtil {
         set byteArray [[my jget nullUtil] jget NULL_BYTE_ARRAY]
         try {
             set outputStream2 [::ByteArrayOutputStream new $max]
-            set byteArray [[my jget streamUtil] getByteArray $inputStream $outputStream2 $byteArray1]
-            [my jget streamUtil] close $inputStream
+            set byteArray [$streamUtil getByteArray $inputStream $outputStream2 $byteArray1]
+            $streamUtil close $inputStream
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
-            [my jget streamUtil] close $inputStream
-            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget ADD] $e
+            $streamUtil close $inputStream
+            [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget ADD] $e
         }
         if {[expr {$byteArray eq {}}]} {
             return $stringList

@@ -23,9 +23,10 @@ oo::class create ::RaceGameStateFactory {
 
 oo::define ::RaceGameStateFactory {
     method initDefaults_RaceGameStateFactory {} {
-        my jset START_GAME_STATE {}
-        my jset YELLOW_LIGHT_GAME_STATE {}
-        my jset RED_LIGHT_GAME_STATE {}
+        my variable START_GAME_STATE YELLOW_LIGHT_GAME_STATE RED_LIGHT_GAME_STATE
+        set START_GAME_STATE {}
+        set YELLOW_LIGHT_GAME_STATE {}
+        set RED_LIGHT_GAME_STATE {}
     }
     method initFields_RaceGameStateFactory {} {
         my jset START_GAME_STATE [[::GameStateFactory::getInstance] createGameState "START_GAME_STATE"]

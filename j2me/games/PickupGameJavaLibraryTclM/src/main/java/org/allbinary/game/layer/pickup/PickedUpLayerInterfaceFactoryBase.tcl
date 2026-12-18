@@ -29,9 +29,7 @@ oo::define ::PickedUpLayerInterfaceFactoryBase {
     }
 
     constructor {} {
-        my initDefaults_PickedUpLayerInterfaceFactoryBase
         next
-        my initFields_PickedUpLayerInterfaceFactoryBase
     }
     
 

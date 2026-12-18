@@ -11,68 +11,75 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.business.context.configuration
 
-package org::allbinary::business::context::configuration::ContextConfiguration;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::business::context::configuration::ContextConfigurationInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{emailServerConfigurationInterface} = undef;
+if {[info object isa class ::ContextConfiguration]} {
+    oo::define ::ContextConfiguration superclass ::JObject
+} else {
+oo::class create ::ContextConfiguration {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new0(@arguments) if scalar(@arguments) == 0;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of ContextConfiguration takes " . scalar(@arguments) . " arguments";
+oo::define ::ContextConfiguration {
+    method initDefaults_ContextConfiguration {} {
+        my variable logUtil commonStrings emailServerConfigurationInterface
+        set logUtil {}
+        set commonStrings {}
+        set emailServerConfigurationInterface {}
+    }
+    method initFields_ContextConfiguration {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_ContextConfiguration
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 0} {
+                lappend jctorCalls [list jctor_ContextConfiguration_1 {*}$jctorArgs]
+                next 
+                my initFields_ContextConfiguration
+                break
+            }
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs hashMap
+                lappend jctorCalls [list jctor_ContextConfiguration_2 {*}$jctorArgs]
+                next 
+                my initFields_ContextConfiguration
+                break
+            }
+            ::error "No matching ContextConfiguration constructor for [llength $jctorArgs] arguments"
+        }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_ContextConfiguration_1 {} {
+        [my jget logUtil] putF [[my jget commonStrings] jget START] [self] "ContextConfiguration"
+        my setEmailServerConfigurationInterface [::EmailServerConfiguration new]
+    }
+    
+    method jctor_ContextConfiguration_2 {hashMap} {
+        [my jget logUtil] putF [[my jget commonStrings] jget START] [self] "ContextConfiguration(HashMap)"
+        my setEmailServerConfigurationInterface [::EmailServerConfiguration new $hashMap]
+    }
+    
+
+    method getEmailServerConfigurationInterface {} {
+        return [my jget emailServerConfigurationInterface]
+    }
+    
+
+    method setEmailServerConfigurationInterface {emailServerConfigurationInterface} {
+        my jset emailServerConfigurationInterface $emailServerConfigurationInterface
+    }
+}
+jregisterclass {org.allbinary.business.context.configuration.ContextConfiguration} ::ContextConfiguration {::ContextConfigurationInterface}
+
+namespace eval ::ContextConfiguration {
 }
 
-
-sub _new0 {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "ContextConfiguration");
-        $self->setEmailServerConfigurationInterface('org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfiguration'->new());
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $hashMap) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "ContextConfiguration(HashMap)");
-        $self->setEmailServerConfigurationInterface('org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfiguration'->new($hashMap));
-    return $self;
-}
-
-
-sub getEmailServerConfigurationInterface {
-    my ($self) = @_;
-        return $self->{emailServerConfigurationInterface};
-}
-
-
-sub setEmailServerConfigurationInterface {
-    my ($self, $emailServerConfigurationInterface) = @_;
-        $self->{emailServerConfigurationInterface} = $emailServerConfigurationInterface;
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfiguration ();
-use org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationInterface ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::business::context::configuration::ContextConfigurationInterface ();
-
-1;
 

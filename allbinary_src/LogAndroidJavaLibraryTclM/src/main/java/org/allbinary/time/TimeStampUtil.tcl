@@ -11,42 +11,59 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.time
 
 #ActualPlatform
-package org::allbinary::time::TimeStampUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::time::TimeStampUtil'->new() };
-
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::time::TimeStampUtil::instance;
+if {[info object isa class ::TimeStampUtil]} {
+    oo::define ::TimeStampUtil superclass ::JObject
+} else {
+oo::class create ::TimeStampUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::TimeStampUtil {
+    method initDefaults_TimeStampUtil {} {
+    }
+    method initFields_TimeStampUtil {} {
+        return
+    }
+    
+    
+    constructor {} {
+        next
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+    method getAsString {} {
+        set calendar [::Calendar::getInstance]
+        set date [$calendar getTime]
+        return [jstr $date]
+    }
+}
+jregisterclass {org.allbinary.time.TimeStampUtil} ::TimeStampUtil
+
+namespace eval ::TimeStampUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::TimeStampUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::TimeStampUtil::staticGet_instance]
+    }
 }
 
-
-sub getAsString {
-    my ($self) = @_;
-        my $calendar = 'java::util::Calendar'->getInstance();
-        my $date = $calendar->getTime();
-        return $date->toString();
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use java::util::Calendar ();
-use java::util::Date ();
-
-1;
 

@@ -11,205 +11,218 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.backup
 
-package org::allbinary::business::backup::BlisketBackupFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::business::backup::BlisketBackupFactory'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{stringUtil} = 'org::allbinary::logic::string::StringUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{directory} = 'org::allbinary::logic::io::file::directory::Directory'->getInstance();
+if {[info object isa class ::BlisketBackupFactory]} {
+    oo::define ::BlisketBackupFactory superclass ::JObject
+} else {
+oo::class create ::BlisketBackupFactory {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
+oo::define ::BlisketBackupFactory {
+    method initDefaults_BlisketBackupFactory {} {
+        my variable logUtil stringUtil commonStrings directory
+        set logUtil {}
+        set stringUtil {}
+        set commonStrings {}
+        set directory {}
+    }
+    method initFields_BlisketBackupFactory {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset stringUtil [::StringUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset directory [::Directory::getInstance]
+        return
+    }
 
+    constructor {} {
+        my initDefaults_BlisketBackupFactory
+        next
+        my initFields_BlisketBackupFactory
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::business::backup::BlisketBackupFactory::instance;
-}
-
-
-# throws Exception
-sub getFileBasicArrayList {
-    my ($self, $pathString) = @_;
-        my $path = 'org::allbinary::logic::io::path::AbPath'->new($pathString, $self->{stringUtil}->{EMPTY_STRING});
-        my $file = 'org::allbinary::logic::io::file::AbFile'->createAbFileFromAbPath($path);
-        return $self->{directory}->search($file, 1);
-}
-
-
-sub backup {
-    my ($self) = @_;
+    method getFileBasicArrayList {pathString} {
+        set path [::AbPath new $pathString [[my jget stringUtil] jget EMPTY_STRING]]
+        set file [::AbFile::createAbFileFromAbPath $path]
+        return [[my jget directory] search $file true]
+    }
+    
+    method backup {args} {
+        if {[llength $args] == 0} {
+        my variable logUtil commonStrings
         try {
-            $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "backup()");
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $stringBuffer->append('org::allbinary::globals::URLGLOBALS'->getWebappPath());
-            $stringBuffer->append('org::allbinary::globals::PATH_GLOBALS'->getInstance()->{BACKUP_PATH});
-            my $backupPath = $stringBuffer->toString();
-            my $path = 'org::allbinary::logic::io::path::AbPath'->new($backupPath, $self->{stringUtil}->{EMPTY_STRING});
-            my $fileBasicArrayList = $self->getFileBasicArrayList($backupPath);
-            $self->backup($fileBasicArrayList, $path->toFileSystemString() . "backup.zip");
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "backup()", $e);
+            $logUtil putF [$commonStrings jget START] [self] "backup()"
+            set stringBuffer [::StringMaker new]
+            $stringBuffer append [::URLGLOBALS::getWebappPath]
+            $stringBuffer append [[::PATH_GLOBALS::getInstance] jget BACKUP_PATH]
+            set backupPath [jstr $stringBuffer]
+            set path [::AbPath new $backupPath [[my jget stringUtil] jget EMPTY_STRING]]
+            set fileBasicArrayList [my getFileBasicArrayList $backupPath]
+            my backup $fileBasicArrayList [string cat [$path toFileSystemString] "backup.zip"]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put [$commonStrings jget EXCEPTION] [self] "backup()" $e
         }
-}
-
-
-sub backupViews {
-    my ($self) = @_;
+            return
+        }
+        if {[llength $args] == 2} {
+            lassign $args fileBasicArrayList zipFile
+        my variable logUtil
         try {
-            $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "backupViews()");
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $stringBuffer->append('org::allbinary::globals::URLGLOBALS'->getWebappPath());
-            $stringBuffer->append('org::allbinary::globals::PATH_GLOBALS'->getInstance()->{BACKUP_PATH});
-            my $backupPath = $stringBuffer->toString();
-            my $path = 'org::allbinary::logic::io::path::AbPath'->new($backupPath, $self->{stringUtil}->{EMPTY_STRING});
-            my $fileBasicArrayList = 'org::allbinary::util::BasicArrayListD'->new();
-            my $storeFrontsEntity = 'org::allbinary::data::tables::context::module::storefronts::StoreFrontsEntityFactory'->getInstance()->getStoreFrontsEntityInstance();
-            my $storeFrontNamesBasicArrayList = $storeFrontsEntity->getStoreFrontNames();
-            my $size = $storeFrontNamesBasicArrayList->size();
-            my $nextStore = undef;
-            my $viewsPath = undef;
-            for (my $index = 0; $index < $size; $index++) {
-                $nextStore = $storeFrontNamesBasicArrayList->get($index);
-                $stringBuffer->delete(0, $stringBuffer->length());
-                $stringBuffer->append('org::allbinary::globals::URLGLOBALS'->getWebappPath());
-                $stringBuffer->append('org::allbinary::globals::PATH_GLOBALS'->getInstance()->{VIEWS_PATH});
-                $stringBuffer->append($nextStore);
-                $viewsPath = $stringBuffer->toString();
-                $stringBuffer->delete(0, $stringBuffer->length());
-                $stringBuffer->append("Backup Store Views: ");
-                $stringBuffer->append($nextStore);
-                $stringBuffer->append(" from: ");
-                $stringBuffer->append($viewsPath);
-                'org::allbinary::logic::communication::log::PreLogUtil'->put($stringBuffer->toString(), $self, "backupViews()");
-                $fileBasicArrayList->addAllList($self->getFileBasicArrayList($viewsPath));
+            set stringBuffer [::StringMaker new]
+            $stringBuffer delete 0 [$stringBuffer length]
+            $stringBuffer append "ZipFile: "
+            $stringBuffer append $zipFile
+            $stringBuffer append " BasicArrayList: "
+            $stringBuffer appendint [$fileBasicArrayList size]
+            ::PreLogUtil::put [string cat "Creating Backup Zip File: " [jstr $stringBuffer]] [self] "backup()"
+            [::ZipFileUtil::getInstance] create $zipFile $fileBasicArrayList
+            $logUtil putF "Created Backup Zip File" [self] "backup()"
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "backup()" $e
+        }
+            return
+        }
+        return [next {*}$args]
+    }
+    
+
+    method backupViews {} {
+        my variable logUtil commonStrings
+        try {
+            $logUtil putF [$commonStrings jget START] [self] "backupViews()"
+            set stringBuffer [::StringMaker new]
+            $stringBuffer append [::URLGLOBALS::getWebappPath]
+            $stringBuffer append [[::PATH_GLOBALS::getInstance] jget BACKUP_PATH]
+            set backupPath [jstr $stringBuffer]
+            set path [::AbPath new $backupPath [[my jget stringUtil] jget EMPTY_STRING]]
+            set fileBasicArrayList [::BasicArrayListD new]
+            set storeFrontsEntity [[::StoreFrontsEntityFactory::getInstance] getStoreFrontsEntityInstance]
+            set storeFrontNamesBasicArrayList [$storeFrontsEntity getStoreFrontNames]
+            set size [$storeFrontNamesBasicArrayList size]
+            set nextStore {}
+            set viewsPath {}
+            for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                set nextStore [$storeFrontNamesBasicArrayList get $index]
+                $stringBuffer delete 0 [$stringBuffer length]
+                $stringBuffer append [::URLGLOBALS::getWebappPath]
+                $stringBuffer append [[::PATH_GLOBALS::getInstance] jget VIEWS_PATH]
+                $stringBuffer append $nextStore
+                set viewsPath [jstr $stringBuffer]
+                $stringBuffer delete 0 [$stringBuffer length]
+                $stringBuffer append "Backup Store Views: "
+                $stringBuffer append $nextStore
+                $stringBuffer append " from: "
+                $stringBuffer append $viewsPath
+                ::PreLogUtil::put [jstr $stringBuffer] [self] "backupViews()"
+                $fileBasicArrayList addAllList [my getFileBasicArrayList $viewsPath]
             }
-            $self->backup($fileBasicArrayList, $path->toFileSystemString() . "backupViews.zip");
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "backupViews()", $e);
+            my backup $fileBasicArrayList [string cat [$path toFileSystemString] "backupViews.zip"]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put [$commonStrings jget EXCEPTION] [self] "backupViews()" $e
         }
-}
+    }
+    
 
-
-sub backupResources {
-    my ($self) = @_;
+    method backupResources {} {
+        my variable logUtil commonStrings
         try {
-            $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "backupResources()");
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $stringBuffer->append('org::allbinary::globals::URLGLOBALS'->getWebappPath());
-            $stringBuffer->append('org::allbinary::globals::PATH_GLOBALS'->getInstance()->{BACKUP_PATH});
-            my $backupPath = $stringBuffer->toString();
-            my $path = 'org::allbinary::logic::io::path::AbPath'->new($backupPath, $self->{stringUtil}->{EMPTY_STRING});
-            my $fileBasicArrayList = 'org::allbinary::util::BasicArrayListD'->new();
-            my $storeFrontsEntity = 'org::allbinary::data::tables::context::module::storefronts::StoreFrontsEntityFactory'->getInstance()->getStoreFrontsEntityInstance();
-            my $storeFrontNamesBasicArrayList = $storeFrontsEntity->getStoreFrontNames();
-            my $size = $storeFrontNamesBasicArrayList->size();
-            my $nextStore = undef;
-            my $storeFrontInterface = undef;
-            my $resourcesPath = undef;
-            for (my $index = 0; $index < $size; $index++) {
-                $nextStore = $storeFrontNamesBasicArrayList->get($index);
-                $storeFrontInterface = $storeFrontsEntity->getStoreFrontInterface($nextStore);
-                $stringBuffer->delete(0, $stringBuffer->length());
-                $stringBuffer->append('org::allbinary::globals::URLGLOBALS'->getWebappPath());
-                $stringBuffer->append($storeFrontInterface->getCurrentHostNamePath());
-                $stringBuffer->append($storeFrontInterface->getCategoryPath());
-                $resourcesPath = $stringBuffer->toString();
-                $stringBuffer->delete(0, $stringBuffer->length());
-                $stringBuffer->append("Backup Store Resrouces: ");
-                $stringBuffer->append($nextStore);
-                $stringBuffer->append(" from: ");
-                $stringBuffer->append($resourcesPath);
-                'org::allbinary::logic::communication::log::PreLogUtil'->put($stringBuffer->toString(), $self, "backupResources()");
-                $fileBasicArrayList->addAllList($self->getFileBasicArrayList($resourcesPath));
+            $logUtil putF [$commonStrings jget START] [self] "backupResources()"
+            set stringBuffer [::StringMaker new]
+            $stringBuffer append [::URLGLOBALS::getWebappPath]
+            $stringBuffer append [[::PATH_GLOBALS::getInstance] jget BACKUP_PATH]
+            set backupPath [jstr $stringBuffer]
+            set path [::AbPath new $backupPath [[my jget stringUtil] jget EMPTY_STRING]]
+            set fileBasicArrayList [::BasicArrayListD new]
+            set storeFrontsEntity [[::StoreFrontsEntityFactory::getInstance] getStoreFrontsEntityInstance]
+            set storeFrontNamesBasicArrayList [$storeFrontsEntity getStoreFrontNames]
+            set size [$storeFrontNamesBasicArrayList size]
+            set nextStore {}
+            set storeFrontInterface {}
+            set resourcesPath {}
+            for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                set nextStore [$storeFrontNamesBasicArrayList get $index]
+                set storeFrontInterface [$storeFrontsEntity getStoreFrontInterface $nextStore]
+                $stringBuffer delete 0 [$stringBuffer length]
+                $stringBuffer append [::URLGLOBALS::getWebappPath]
+                $stringBuffer append [$storeFrontInterface getCurrentHostNamePath]
+                $stringBuffer append [$storeFrontInterface getCategoryPath]
+                set resourcesPath [jstr $stringBuffer]
+                $stringBuffer delete 0 [$stringBuffer length]
+                $stringBuffer append "Backup Store Resrouces: "
+                $stringBuffer append $nextStore
+                $stringBuffer append " from: "
+                $stringBuffer append $resourcesPath
+                ::PreLogUtil::put [jstr $stringBuffer] [self] "backupResources()"
+                $fileBasicArrayList addAllList [my getFileBasicArrayList $resourcesPath]
             }
-            $self->backup($fileBasicArrayList, $path->toFileSystemString() . "backupResources.zip");
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "backupResources()", $e);
+            my backup $fileBasicArrayList [string cat [$path toFileSystemString] "backupResources.zip"]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put [$commonStrings jget EXCEPTION] [self] "backupResources()" $e
         }
-}
+    }
+    
 
-
-sub backupJsps {
-    my ($self) = @_;
+    method backupJsps {} {
+        my variable logUtil commonStrings
         try {
-            $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "backupJsps()");
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $stringBuffer->append('org::allbinary::globals::URLGLOBALS'->getWebappPath());
-            $stringBuffer->append('org::allbinary::globals::PATH_GLOBALS'->getInstance()->{BACKUP_PATH});
-            my $backupPath = $stringBuffer->toString();
-            my $path = 'org::allbinary::logic::io::path::AbPath'->new($backupPath, $self->{stringUtil}->{EMPTY_STRING});
-            my $fileBasicArrayList = 'org::allbinary::util::BasicArrayListD'->new();
-            my $storeFrontsEntity = 'org::allbinary::data::tables::context::module::storefronts::StoreFrontsEntityFactory'->getInstance()->getStoreFrontsEntityInstance();
-            my $storeFrontNamesBasicArrayList = $storeFrontsEntity->getStoreFrontNames();
-            my $size = $storeFrontNamesBasicArrayList->size();
-            my $nextStore = undef;
-            for (my $index = 0; $index < $size; $index++) {
-                $nextStore = $storeFrontNamesBasicArrayList->get($index);
-                'org::allbinary::logic::communication::log::PreLogUtil'->put("Backup Store Jsps: " . $nextStore, $self, "backupJsps()");
-                $stringBuffer->delete(0, $stringBuffer->length());
-                $stringBuffer->append('org::allbinary::globals::URLGLOBALS'->getWebappPath());
-                $stringBuffer->append($nextStore);
-                $fileBasicArrayList->addAllList($self->getFileBasicArrayList($stringBuffer->toString()));
+            $logUtil putF [$commonStrings jget START] [self] "backupJsps()"
+            set stringBuffer [::StringMaker new]
+            $stringBuffer append [::URLGLOBALS::getWebappPath]
+            $stringBuffer append [[::PATH_GLOBALS::getInstance] jget BACKUP_PATH]
+            set backupPath [jstr $stringBuffer]
+            set path [::AbPath new $backupPath [[my jget stringUtil] jget EMPTY_STRING]]
+            set fileBasicArrayList [::BasicArrayListD new]
+            set storeFrontsEntity [[::StoreFrontsEntityFactory::getInstance] getStoreFrontsEntityInstance]
+            set storeFrontNamesBasicArrayList [$storeFrontsEntity getStoreFrontNames]
+            set size [$storeFrontNamesBasicArrayList size]
+            set nextStore {}
+            for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                set nextStore [$storeFrontNamesBasicArrayList get $index]
+                ::PreLogUtil::put [string cat "Backup Store Jsps: " $nextStore] [self] "backupJsps()"
+                $stringBuffer delete 0 [$stringBuffer length]
+                $stringBuffer append [::URLGLOBALS::getWebappPath]
+                $stringBuffer append $nextStore
+                $fileBasicArrayList addAllList [my getFileBasicArrayList [jstr $stringBuffer]]
             }
-            $self->backup($fileBasicArrayList, $path->toFileSystemString() . "backupJsps.zip");
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "backupJsps()", $e);
+            my backup $fileBasicArrayList [string cat [$path toFileSystemString] "backupJsps.zip"]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put [$commonStrings jget EXCEPTION] [self] "backupJsps()" $e
         }
+    }
+    
+}
+jregisterclass {org.allbinary.business.backup.BlisketBackupFactory} ::BlisketBackupFactory
+
+namespace eval ::BlisketBackupFactory {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::BlisketBackupFactory new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::BlisketBackupFactory::staticGet_instance]
+    }
 }
 
-
-# Java overloaded method: Perl keeps the last definition
-sub backup {
-    my ($self, $fileBasicArrayList, $zipFile) = @_;
-        try {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $stringBuffer->delete(0, $stringBuffer->length());
-            $stringBuffer->append("ZipFile: ");
-            $stringBuffer->append($zipFile);
-            $stringBuffer->append(" BasicArrayList: ");
-            $stringBuffer->appendint($fileBasicArrayList->size());
-            'org::allbinary::logic::communication::log::PreLogUtil'->put("Creating Backup Zip File: " . $stringBuffer->toString(), $self, "backup()");
-            'org::allbinary::logic::io::file::zip::ZipFileUtil'->getInstance()->create($zipFile, $fileBasicArrayList);
-            $self->{logUtil}->putF("Created Backup Zip File", $self, "backup()");
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "backup()", $e);
-        }
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::data::tables::context::module::storefronts::StoreFrontsEntity ();
-use org::allbinary::data::tables::context::module::storefronts::StoreFrontsEntityFactory ();
-use org::allbinary::globals::PATH_GLOBALS ();
-use org::allbinary::globals::URLGLOBALS ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::file::directory::Directory ();
-use org::allbinary::logic::io::file::zip::ZipFileUtil ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-
-1;
 

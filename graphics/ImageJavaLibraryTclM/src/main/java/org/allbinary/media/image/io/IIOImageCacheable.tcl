@@ -11,68 +11,65 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image.io
 
-package org::allbinary::media::image::io::IIOImageCacheable;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::logic::util::cache::CacheableInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{key} = undef;
-    $self->{iioImage} = undef;
+if {[info object isa class ::IIOImageCacheable]} {
+    oo::define ::IIOImageCacheable superclass ::JObject
+} else {
+oo::class create ::IIOImageCacheable {
+    superclass ::JObject
+}
 }
 
+oo::define ::IIOImageCacheable {
+    method initDefaults_IIOImageCacheable {} {
+        my variable key iioImage
+        set key {}
+        set iioImage {}
+    }
+    method initFields_IIOImageCacheable {} {
+        
+        
+        return
+    }
+    
+    constructor {key} {
+        my initDefaults_IIOImageCacheable
+        next
+        my jset key $key
+    }
+    
 
-sub new {
-    my ($class, $key) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{key} = $key;
-    return $self;
+    method getKey {} {
+        return [my jget key]
+    }
+    
+
+    method setBufferedImage {bufferedImage} {
+        my setIioImage [::IIOImage new $bufferedImage {} {}]
+    }
+    
+
+    method getIioImage {} {
+        return [my jget iioImage]
+    }
+    
+
+    method setIioImage {iioImage} {
+        my jset iioImage $iioImage
+    }
+    
+
+    method toString {} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [jclassname [self]]
+        $stringBuffer append " Reusable IIOImage"
+        return [jstr $stringBuffer]
+    }
+}
+jregisterclass {org.allbinary.media.image.io.IIOImageCacheable} ::IIOImageCacheable {::CacheableInterface}
+
+namespace eval ::IIOImageCacheable {
 }
 
-
-sub getKey {
-    my ($self) = @_;
-        return $self->{key};
-}
-
-
-sub setBufferedImage {
-    my ($self, $bufferedImage) = @_;
-        $self->setIioImage('javax::imageio::IIOImage'->new($bufferedImage, undef, undef));
-}
-
-
-sub getIioImage {
-    my ($self) = @_;
-        return $self->{iioImage};
-}
-
-
-sub setIioImage {
-    my ($self, $iioImage) = @_;
-        $self->{iioImage} = $iioImage;
-}
-
-
-sub toString {
-    my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append(ref($self));
-        $stringBuffer->append(" Reusable IIOImage");
-        return $stringBuffer->toString();
-}
-
-use java::lang::Object ();
-# use java::awt::image::BufferedImage ();
-# use javax::imageio::IIOImage ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::util::cache::CacheableInterface ();
-
-1;
 

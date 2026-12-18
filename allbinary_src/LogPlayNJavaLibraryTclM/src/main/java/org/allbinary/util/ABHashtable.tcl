@@ -11,40 +11,54 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.util
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Hashtable}
 
-package org::allbinary::util::ABHashtable;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::util::Hashtable';
-
-
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new0(@arguments) if scalar(@arguments) == 0;
-    die "No constructor of ABHashtable takes " . scalar(@arguments) . " arguments";
+if {[info object isa class ::ABHashtable]} {
+    oo::define ::ABHashtable superclass ::Hashtable
+} else {
+oo::class create ::ABHashtable {
+    superclass ::Hashtable
+}
 }
 
+oo::define ::ABHashtable {
+    method initDefaults_ABHashtable {} {
+    }
+    method initFields_ABHashtable {} {
+        return
+    }
+    
+    constructor {args} {
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs initialCapacity
+                lappend jctorCalls [list jctor_ABHashtable_1 {*}$jctorArgs]
+                next $initialCapacity
+                break
+            }
+            if {[llength $jctorArgs] == 0} {
+                lappend jctorCalls [list jctor_ABHashtable_2 {*}$jctorArgs]
+                next 
+                break
+            }
+            ::error "No matching ABHashtable constructor for [llength $jctorArgs] arguments"
+        }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_ABHashtable_1 {initialCapacity} {
+        
+    }
+    
+    method jctor_ABHashtable_2 {} {
+        
+    }
+}
+jregisterclass {org.allbinary.util.ABHashtable} ::ABHashtable
 
-sub _new1 {
-    my ($class, $initialCapacity) = @_;
-    my $self = $class->SUPER::new($initialCapacity);
-        # super(...) made $self above
-    return $self;
+namespace eval ::ABHashtable {
 }
 
-
-sub _new0 {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-        # super(...) made $self above
-    return $self;
-}
-
-use java::lang::Object ();
-use java::util::Hashtable ();
-
-1;
 

@@ -11,73 +11,73 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package tags.generic.address.shipping
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::StoreValidationTransformTag}
 
-package tags::generic::address::shipping::ShippingAddressTag;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'tags::StoreValidationTransformTag';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{value} = undef;
+if {[info object isa class ::ShippingAddressTag]} {
+    oo::define ::ShippingAddressTag superclass ::StoreValidationTransformTag
+} else {
+oo::class create ::ShippingAddressTag {
+    superclass ::StoreValidationTransformTag
+}
 }
 
+oo::define ::ShippingAddressTag {
+    method initDefaults_ShippingAddressTag {} {
+        my variable value
+        set value {}
+    }
+    method initFields_ShippingAddressTag {} {
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_ShippingAddressTag
+        next
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
-}
-
-
-# throws JspTagException
-sub doStartTag {
-    my ($self) = @_;
+    method doStartTag {} {
         try {
-            if (defined($self->getCommand())) {
-                if ($self->getCommand()->compareTo($tags::generic::address::shipping::org::allbinary->{globals}->{GLOBALS2}->{VIEW}) == 0) {
-                    $self->setName("Basic Shipping Address View");
-                    $self->setObjectFile("views.generic.address.shipping.ViewShippingAddressesView");
-                } elsif ($self->getCommand()->compareTo($tags::generic::address::shipping::org::allbinary->{globals}->{GLOBALS2}->{EDIT}) == 0) {
-                    $self->setName("Basic Shipping Address View");
-                    $self->setObjectFile("views.generic.address.shipping.EditShippingAddressesView");
-                } elsif ($self->getCommand()->compareTo($tags::generic::address::shipping::org::allbinary->{globals}->{GLOBALS2}->{NEW}) == 0) {
-                    $self->setName("Basic Shipping Address View");
-                    $self->setObjectFile("views.generic.address.shipping.NewShippingAddressesView");
-                } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{INSERT}) == 0) {
-                    $self->setName("Basic Shipping Address View");
-                    $self->setObjectFile("views.generic.address.shipping.AddShippingAddressesView");
-                } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{DELETE}) == 0) {
-                    $self->setName("Basic Shipping Address View");
-                    $self->setObjectFile("views.generic.address.shipping.DeleteShippingAddressesView");
-                } elsif ($self->getCommand()->compareTo($org::allbinary::business::user::address::ShippingAddressData::SELECT) == 0) {
-                    $self->setName("Basic Shipping Address View");
-                    $self->setObjectFile("views.generic.address.shipping.SelectShippingAddressesView");
-                } elsif ($self->getCommand()->compareTo($org::allbinary::business::user::address::ShippingAddressData::SETTOBILLINGADDRESS) == 0) {
-                    $self->setName("Basic Shipping Address View");
-                    $self->setObjectFile("views.generic.address.shipping.SetShippingAddressesView");
+            if {[expr {[my getCommand] ne {}}]} {
+                if {[expr {[[my getCommand] compareTo [::GLOBALS2::staticGet_VIEW]] == 0}]} {
+                    my setName "Basic Shipping Address View"
+                    my setObjectFile "views.generic.address.shipping.ViewShippingAddressesView"
+                } elseif {[expr {[[my getCommand] compareTo [::GLOBALS2::staticGet_EDIT]] == 0}]} {
+                    my setName "Basic Shipping Address View"
+                    my setObjectFile "views.generic.address.shipping.EditShippingAddressesView"
+                } elseif {[expr {[[my getCommand] compareTo [::GLOBALS2::staticGet_NEW]] == 0}]} {
+                    my setName "Basic Shipping Address View"
+                    my setObjectFile "views.generic.address.shipping.NewShippingAddressesView"
+                } elseif {[expr {[[my getCommand] compareTo [[my jget commonStrings] jget INSERT]] == 0}]} {
+                    my setName "Basic Shipping Address View"
+                    my setObjectFile "views.generic.address.shipping.AddShippingAddressesView"
+                } elseif {[expr {[[my getCommand] compareTo [[my jget commonStrings] jget DELETE]] == 0}]} {
+                    my setName "Basic Shipping Address View"
+                    my setObjectFile "views.generic.address.shipping.DeleteShippingAddressesView"
+                } elseif {[expr {[[my getCommand] compareTo [::ShippingAddressData::staticGet_SELECT]] == 0}]} {
+                    my setName "Basic Shipping Address View"
+                    my setObjectFile "views.generic.address.shipping.SelectShippingAddressesView"
+                } elseif {[expr {[[my getCommand] compareTo [::ShippingAddressData::staticGet_SETTOBILLINGADDRESS]] == 0}]} {
+                    my setName "Basic Shipping Address View"
+                    my setObjectFile "views.generic.address.shipping.SetShippingAddressesView"
                 } else {
-                    die ("No Such View Command: " . $self->getCommand());
+                    ::error [jexception Exception [string cat "No Such View Command: " [jstr [my getCommand]]]]
                 }
-                return $self->SUPER::doStartTag();
+                return [my [jsupermethod [self class] doStartTag]]
             }
-            die ("Command Null");
-        } catch ($e) {
-            'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagLicensingRedirect($self->{pageContext}, $e);
-            return $self->{SKIP_BODY};
+            ::error [jexception Exception "Command Null"]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::AbResponseHandler::sendJspTagLicensingRedirect [my jget pageContext] $e
+            return [::StoreValidationTransformTag::staticGet_SKIP_BODY]
         }
+    }
+}
+jregisterclass {tags.generic.address.shipping.ShippingAddressTag} ::ShippingAddressTag
+
+namespace eval ::ShippingAddressTag {
 }
 
-use java::lang::Object ();
-# use javax::servlet::jsp::JspTagException ();
-use org::allbinary::business::user::address::ShippingAddressData ();
-use org::allbinary::logic::communication::http::request::AbResponseHandler ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-use tags::StoreValidationTransformTag ();
-
-1;
 

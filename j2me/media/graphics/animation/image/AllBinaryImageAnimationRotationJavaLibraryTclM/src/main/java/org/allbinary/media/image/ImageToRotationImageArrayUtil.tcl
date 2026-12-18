@@ -30,9 +30,7 @@ oo::define ::ImageToRotationImageArrayUtil {
     
     
     constructor {} {
-        my initDefaults_ImageToRotationImageArrayUtil
         next
-        my initFields_ImageToRotationImageArrayUtil
     }
     
 

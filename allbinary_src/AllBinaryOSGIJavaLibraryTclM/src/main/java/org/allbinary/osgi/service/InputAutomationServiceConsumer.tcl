@@ -11,106 +11,99 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.osgi.service
 
-package org::allbinary::osgi::service::InputAutomationServiceConsumer;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{osgiServiceUtil} = 'org::allbinary::osgi::service::OSGIServiceUtil'->getInstance();
-    $self->{registryName} = undef;
-    $self->{bundleContext} = undef;
-    $self->{osgiServiceVisitorInterface} = undef;
+if {[info object isa class ::InputAutomationServiceConsumer]} {
+    oo::define ::InputAutomationServiceConsumer superclass ::JObject
+} else {
+oo::class create ::InputAutomationServiceConsumer {
+    superclass ::JObject
+}
 }
 
+oo::define ::InputAutomationServiceConsumer {
+    method initDefaults_InputAutomationServiceConsumer {} {
+        my variable logUtil commonStrings osgiServiceUtil registryName bundleContext osgiServiceVisitorInterface
+        set logUtil {}
+        set commonStrings {}
+        set osgiServiceUtil {}
+        set registryName {}
+        set bundleContext {}
+        set osgiServiceVisitorInterface {}
+    }
+    method initFields_InputAutomationServiceConsumer {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset osgiServiceUtil [::OSGIServiceUtil::getInstance]
+        
+        
+        
+        return
+    }
+    
+    constructor {registryName bundleContext osgiServiceVisitorInterface} {
+        my initDefaults_InputAutomationServiceConsumer
+        next
+        my initFields_InputAutomationServiceConsumer
+        my setRegistryName $registryName
+        my setBundleContext $bundleContext
+        my setOsgiServiceVisitorInterface $osgiServiceVisitorInterface
+    }
+    
 
-sub new {
-    my ($class, $registryName, $bundleContext, $osgiServiceVisitorInterface) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->setRegistryName($registryName);
-        $self->setBundleContext($bundleContext);
-        $self->setOsgiServiceVisitorInterface($osgiServiceVisitorInterface);
-    return $self;
-}
-
-
-# throws Exception
-sub process {
-    my ($self) = @_;
-        $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{PROCESS});
-        my $vector = $self->{osgiServiceUtil}->getServicesObjectVector($self->getBundleContext(), $self->getServiceReferences());
-        $self->{logUtil}->putF("Processing " . $vector->size() . " Services", $self, $self->{commonStrings}->{PROCESS});
-        my $size = $vector->size();
-        my $osgiServiceInterface = undef;
-        for (my $index = 0; $index < $size; $index++) {
-            $osgiServiceInterface = $vector->get($index);
-            if (!$self->getOsgiServiceVisitorInterface()->visit($osgiServiceInterface)) {
-                die ("Unable to process service: " . $osgiServiceInterface);
+    method process {} {
+        my variable logUtil commonStrings
+        $logUtil putF [$commonStrings jget START] [self] [$commonStrings jget PROCESS]
+        set vector [[my jget osgiServiceUtil] getServicesObjectVector [my getBundleContext] [my getServiceReferences]]
+        $logUtil putF [string cat [string cat "Processing " [jstr [$vector size]]] " Services"] [self] [$commonStrings jget PROCESS]
+        set size [$vector size]
+        set osgiServiceInterface {}
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set osgiServiceInterface [$vector get $index]
+            if {[expr {![[my getOsgiServiceVisitorInterface] visit $osgiServiceInterface]}]} {
+                ::error [jexception Exception [string cat "Unable to process service: " [jstr $osgiServiceInterface]]]
             }
         }
+    }
+    
+
+    method getServiceReferences {} {
+        return [[my getBundleContext] getServiceReferences [my getRegistryName] {}]
+    }
+    
+
+    method getBundleContext {} {
+        return [my jget bundleContext]
+    }
+    
+
+    method setBundleContext {aBundleContext} {
+        my jset bundleContext $aBundleContext
+    }
+    
+
+    method getRegistryName {} {
+        return [my jget registryName]
+    }
+    
+
+    method setRegistryName {registryName} {
+        my jset registryName $registryName
+    }
+    
+
+    method getOsgiServiceVisitorInterface {} {
+        return [my jget osgiServiceVisitorInterface]
+    }
+    
+
+    method setOsgiServiceVisitorInterface {osgiServiceVisitorInterface} {
+        my jset osgiServiceVisitorInterface $osgiServiceVisitorInterface
+    }
+}
+jregisterclass {org.allbinary.osgi.service.InputAutomationServiceConsumer} ::InputAutomationServiceConsumer
+
+namespace eval ::InputAutomationServiceConsumer {
 }
 
-
-# throws Exception
-sub getServiceReferences {
-    my ($self) = @_;
-        return $self->getBundleContext()->getServiceReferences($self->getRegistryName(), undef);
-}
-
-
-sub getBundleContext {
-    my ($self) = @_;
-        return $self->{bundleContext};
-}
-
-
-sub setBundleContext {
-    my ($self, $aBundleContext) = @_;
-        $self->{bundleContext} = $aBundleContext;
-}
-
-
-sub getRegistryName {
-    my ($self) = @_;
-        return $self->{registryName};
-}
-
-
-sub setRegistryName {
-    my ($self, $registryName) = @_;
-        $self->{registryName} = $registryName;
-}
-
-
-sub getOsgiServiceVisitorInterface {
-    my ($self) = @_;
-        return $self->{osgiServiceVisitorInterface};
-}
-
-
-sub setOsgiServiceVisitorInterface {
-    my ($self, $osgiServiceVisitorInterface) = @_;
-        $self->{osgiServiceVisitorInterface} = $osgiServiceVisitorInterface;
-}
-
-use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::osgi::framework::BundleContext ();
-use org::osgi::framework::ServiceReference ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::osgi::OSGIServiceInterface ();
-use org::allbinary::osgi::OSGIServiceVisitorInterface ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::osgi::service::OSGIServiceUtil ();
-
-1;
 

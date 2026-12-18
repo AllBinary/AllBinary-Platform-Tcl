@@ -29,9 +29,7 @@ oo::define ::NullThread {
     }
 
     constructor {} {
-        my initDefaults_NullThread
         next
-        my initFields_NullThread
     }
 }
 jregisterclass {org.allbinary.thread.NullThread} ::NullThread

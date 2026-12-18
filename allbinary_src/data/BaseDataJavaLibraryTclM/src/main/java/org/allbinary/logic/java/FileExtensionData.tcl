@@ -23,8 +23,9 @@ oo::class create ::FileExtensionData {
 
 oo::define ::FileExtensionData {
     method initDefaults_FileExtensionData {} {
-        my jset DOT_JAVA_SOURCE {}
-        my jset JAVA_SOURCE {}
+        my variable DOT_JAVA_SOURCE JAVA_SOURCE
+        set DOT_JAVA_SOURCE {}
+        set JAVA_SOURCE {}
     }
     method initFields_FileExtensionData {} {
         my jset DOT_JAVA_SOURCE ".java"

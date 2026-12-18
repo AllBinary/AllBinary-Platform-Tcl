@@ -11,31 +11,36 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.money.tax.modules
 
-# Java interface
-package org::allbinary::business::user::commerce::money::tax::modules::TaxModuleInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-# throws Exception
-sub getTaxRate {
-    my ($self, $streetAddress, $storeFrontInterface) = @_;
-    die "abstract method getTaxRate";
+if {[info object isa class ::TaxModuleInterface]} {
+    oo::define ::TaxModuleInterface superclass ::JObject
+} else {
+oo::class create ::TaxModuleInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::TaxModuleInterface {
+    method initDefaults_TaxModuleInterface {} {
+    }
+    method initFields_TaxModuleInterface {} {
+        return
+    }
+    
 
-# throws Exception
-sub isValid {
-    my ($self, $streetAddress, $storeFrontInterface) = @_;
-    die "abstract method isValid";
+    method getTaxRate {streetAddress storeFrontInterface} {
+        ::error [jexception AbstractMethodError getTaxRate]
+    }
+    
+
+    method isValid {streetAddress storeFrontInterface} {
+        ::error [jexception AbstractMethodError isValid]
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.money.tax.modules.TaxModuleInterface} ::TaxModuleInterface
+
+namespace eval ::TaxModuleInterface {
 }
 
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::business::user::address::StreetAddress ();
-
-1;
 

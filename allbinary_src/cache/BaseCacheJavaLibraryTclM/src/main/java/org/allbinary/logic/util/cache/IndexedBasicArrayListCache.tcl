@@ -24,9 +24,10 @@ oo::class create ::IndexedBasicArrayListCache {
 
 oo::define ::IndexedBasicArrayListCache {
     method initDefaults_IndexedBasicArrayListCache {} {
-        my jset commonStrings {}
-        my jset size 0
-        my jset index 0
+        my variable commonStrings size index
+        set commonStrings {}
+        set size 0
+        set index 0
     }
     method initFields_IndexedBasicArrayListCache {} {
         my jset commonStrings [::CommonStrings::getInstance]

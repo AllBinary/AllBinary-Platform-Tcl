@@ -29,9 +29,7 @@ oo::define ::AdvertisementProcessorInterface {
     }
 
     constructor {} {
-        my initDefaults_AdvertisementProcessorInterface
         next
-        my initFields_AdvertisementProcessorInterface
     }
     
 

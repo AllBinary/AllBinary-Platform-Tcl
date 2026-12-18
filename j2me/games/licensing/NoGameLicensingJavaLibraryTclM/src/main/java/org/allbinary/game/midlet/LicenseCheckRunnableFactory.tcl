@@ -29,9 +29,7 @@ oo::define ::LicenseCheckRunnableFactory {
     }
 
     constructor {} {
-        my initDefaults_LicenseCheckRunnableFactory
         next
-        my initFields_LicenseCheckRunnableFactory
     }
     
 

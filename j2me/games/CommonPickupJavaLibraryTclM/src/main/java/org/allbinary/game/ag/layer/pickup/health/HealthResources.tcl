@@ -23,7 +23,8 @@ oo::class create ::HealthResources {
 
 oo::define ::HealthResources {
     method initDefaults_HealthResources {} {
-        my jset RESOURCE {}
+        my variable RESOURCE
+        set RESOURCE {}
     }
     method initFields_HealthResources {} {
         my jset RESOURCE "health_drop_20_by_20.png"

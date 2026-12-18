@@ -29,9 +29,7 @@ oo::define ::WorkSound {
     }
     
     constructor {} {
-        my initDefaults_WorkSound
         next "resource:/wav/work.wav"
-        my initFields_WorkSound
     }
     
 }

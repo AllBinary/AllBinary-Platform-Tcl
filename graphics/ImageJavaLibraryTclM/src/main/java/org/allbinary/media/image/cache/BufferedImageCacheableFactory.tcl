@@ -11,32 +11,35 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image.cache
 
-package org::allbinary::media::image::cache::BufferedImageCacheableFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::logic::util::cache::CacheableInterfaceFactoryInterface';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::BufferedImageCacheableFactory]} {
+    oo::define ::BufferedImageCacheableFactory superclass ::JObject
+} else {
+oo::class create ::BufferedImageCacheableFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::BufferedImageCacheableFactory {
+    method initDefaults_BufferedImageCacheableFactory {} {
+    }
+    method initFields_BufferedImageCacheableFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
 
-sub getInstance {
-    my ($self, $key) = @_;
-        return 'org::allbinary::media::image::cache::BufferedImageCacheable'->new($key);
+    method getInstance {key} {
+        return [::BufferedImageCacheable new $key]
+    }
+}
+jregisterclass {org.allbinary.media.image.cache.BufferedImageCacheableFactory} ::BufferedImageCacheableFactory {::CacheableInterfaceFactoryInterface}
+
+namespace eval ::BufferedImageCacheableFactory {
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::util::cache::CacheableInterface ();
-use org::allbinary::logic::util::cache::CacheableInterfaceFactoryInterface ();
-use org::allbinary::media::image::cache::BufferedImageCacheable ();
-
-1;
 

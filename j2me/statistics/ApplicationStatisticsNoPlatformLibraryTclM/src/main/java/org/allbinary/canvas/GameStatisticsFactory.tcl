@@ -11,43 +11,62 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.canvas
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BaseGameStatistics}
 
 #NoPlatform
-package org::allbinary::canvas::GameStatisticsFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::canvas::BaseGameStatistics';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::canvas::GameStatisticsFactory'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    return $self;
+if {[info object isa class ::GameStatisticsFactory]} {
+    oo::define ::GameStatisticsFactory superclass ::BaseGameStatistics
+} else {
+oo::class create ::GameStatisticsFactory {
+    superclass ::BaseGameStatistics
+}
 }
 
+oo::define ::GameStatisticsFactory {
+    method initDefaults_GameStatisticsFactory {} {
+    }
+    method initFields_GameStatisticsFactory {} {
+        return
+    }
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::canvas::GameStatisticsFactory::instance;
+    constructor {} {
+        next
+    }
+    
+    
+
+    method add {string} {
+    }
+    
+
+    method toString {} {
+        ::error [jexception RuntimeException {}]
+    }
+}
+jregisterclass {org.allbinary.canvas.GameStatisticsFactory} ::GameStatisticsFactory
+
+namespace eval ::GameStatisticsFactory {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::GameStatisticsFactory new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::GameStatisticsFactory::staticGet_instance]
+    }
 }
 
-
-sub add {
-    my ($self, $string) = @_;
-}
-
-
-sub toString {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::canvas::BaseGameStatistics ();
-
-1;
 

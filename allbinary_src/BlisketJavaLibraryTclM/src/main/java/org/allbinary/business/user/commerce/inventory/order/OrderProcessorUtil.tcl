@@ -11,51 +11,66 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.inventory.order
 
-package org::allbinary::business::user::commerce::inventory::order::OrderProcessorUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::business::user::commerce::inventory::order::OrderProcessorUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{ORDER_PROCESSED} = "Order Processed";
+if {[info object isa class ::OrderProcessorUtil]} {
+    oo::define ::OrderProcessorUtil superclass ::JObject
+} else {
+oo::class create ::OrderProcessorUtil {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+oo::define ::OrderProcessorUtil {
+    method initDefaults_OrderProcessorUtil {} {
+        my variable ORDER_PROCESSED
+        set ORDER_PROCESSED {}
+    }
+    method initFields_OrderProcessorUtil {} {
+        my jset ORDER_PROCESSED "Order Processed"
+        return
+    }
+
+    constructor {} {
+        my initDefaults_OrderProcessorUtil
+        next
+        my initFields_OrderProcessorUtil
+    }
+    
+    
+
+    method process {userName order} {
+        set orderItems [::OrderItemsEntity new]
+        set orderHistory [::OrderHistoryEntity new]
+        $order setId [[::OrderIdGenerator new] getNext]
+        $orderItems insert $userName $order
+        $orderHistory insert $userName $order
+        return [my jget ORDER_PROCESSED]
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.inventory.order.OrderProcessorUtil} ::OrderProcessorUtil
+
+namespace eval ::OrderProcessorUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::OrderProcessorUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::OrderProcessorUtil::staticGet_instance]
+    }
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::business::user::commerce::inventory::order::OrderProcessorUtil::instance;
-}
-
-
-# throws Exception
-sub process {
-    my ($self, $userName, $order) = @_;
-        my $orderItems = 'org::allbinary::data::tables::user::commerce::inventory::order::OrderItemsEntity'->new();
-        my $orderHistory = 'org::allbinary::data::tables::user::commerce::inventory::order::OrderHistoryEntity'->new();
-        $order->setId('org::allbinary::data::generator::OrderIdGenerator'->new()->getNext());
-        $orderItems->insert($userName, $order);
-        $orderHistory->insert($userName, $order);
-        return $self->{ORDER_PROCESSED};
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::data::generator::OrderIdGenerator ();
-use org::allbinary::data::tables::user::commerce::inventory::order::OrderHistoryEntity ();
-use org::allbinary::data::tables::user::commerce::inventory::order::OrderItemsEntity ();
-
-1;
 

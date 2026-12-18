@@ -29,9 +29,7 @@ oo::define ::DemoGameMidletState {
     }
     
     constructor {} {
-        my initDefaults_DemoGameMidletState
         next
-        my initFields_DemoGameMidletState
     }
 }
 jregisterclass {org.allbinary.game.midlet.DemoGameMidletState} ::DemoGameMidletState

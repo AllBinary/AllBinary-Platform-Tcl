@@ -11,59 +11,75 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.graphics.j2me
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Exception}
 
-package org::allbinary::graphics::j2me::GraphicsException;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{guiLog} = 'org::allbinary::logic::communication::log::GuiLog'->getInstance();
+if {[info object isa class ::GraphicsException]} {
+    oo::define ::GraphicsException superclass ::Exception
+} else {
+oo::class create ::GraphicsException {
+    superclass ::Exception
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new3(@arguments) if scalar(@arguments) == 3;
-    return $class->_new3(@arguments) if scalar(@arguments) == 3;
-    die "No constructor of GraphicsException takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new3 {
-    my ($class, $msg, $obj, $method) = @_;
-    my $self = $class->SUPER::new($msg);
-    _init_fields($self);
-        # super(...) made $self above
-        try {
-            $self->{guiLog}->showDialog($msg);
-            $self->{logUtil}->put($msg, $obj, $method, $self);
-        } catch ($e) {
+oo::define ::GraphicsException {
+    method initDefaults_GraphicsException {} {
+        my variable logUtil guiLog
+        set logUtil {}
+        set guiLog {}
+    }
+    method initFields_GraphicsException {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset guiLog [::GuiLog::getInstance]
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_GraphicsException
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 3 && [joverload $jctorArgs {String Any String}]} {
+                lassign $jctorArgs msg obj method
+                lappend jctorCalls [list jctor_GraphicsException_1 {*}$jctorArgs]
+                next $msg
+                my initFields_GraphicsException
+                break
+            }
+            if {[llength $jctorArgs] == 3 && [joverload $jctorArgs {String String String}]} {
+                lassign $jctorArgs msg className method
+                lappend jctorCalls [list jctor_GraphicsException_2 {*}$jctorArgs]
+                next $msg
+                my initFields_GraphicsException
+                break
+            }
+            ::error "No matching GraphicsException constructor for [llength $jctorArgs] arguments"
         }
-    return $self;
-}
-
-
-sub _new3 {
-    my ($class, $msg, $className, $method) = @_;
-    my $self = $class->SUPER::new($msg);
-    _init_fields($self);
-        # super(...) made $self above
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_GraphicsException_1 {msg obj method} {
+        
         try {
-            $self->{guiLog}->showDialog($msg);
-            $self->{logUtil}->put($msg, $className, $method, $self);
-        } catch ($e) {
+            [my jget guiLog] showDialog $msg
+            [my jget logUtil] put $msg $obj $method [self]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
         }
-    return $self;
+    }
+    
+    method jctor_GraphicsException_2 {msg className method} {
+        
+        try {
+            [my jget guiLog] showDialog $msg
+            [my jget logUtil] put $msg $className $method [self]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+        }
+    }
+}
+jregisterclass {org.allbinary.graphics.j2me.GraphicsException} ::GraphicsException
+
+namespace eval ::GraphicsException {
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::communication::log::GuiLog ();
-use org::allbinary::logic::communication::log::LogUtil ();
-
-1;
 

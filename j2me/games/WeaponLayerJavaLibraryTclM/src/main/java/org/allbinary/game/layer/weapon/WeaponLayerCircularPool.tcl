@@ -30,9 +30,7 @@ oo::define ::WeaponLayerCircularPool {
     }
     
     constructor {} {
-        my initDefaults_WeaponLayerCircularPool
         next
-        my initFields_WeaponLayerCircularPool
     }
     
 

@@ -11,31 +11,51 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.game.score.remote
 
-package org::allbinary::game::score::remote::RemoteHighScoresProcessorFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $SINGLETON, 'java::lang::LazyStatic', sub { 'org::allbinary::game::score::remote::RemoteHighScoresProcessor'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::RemoteHighScoresProcessorFactory]} {
+    oo::define ::RemoteHighScoresProcessorFactory superclass ::JObject
+} else {
+oo::class create ::RemoteHighScoresProcessorFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::RemoteHighScoresProcessorFactory {
+    method initDefaults_RemoteHighScoresProcessorFactory {} {
+    }
+    method initFields_RemoteHighScoresProcessorFactory {} {
+        return
+    }
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::game::score::remote::RemoteHighScoresProcessorFactory::SINGLETON;
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.game.score.remote.RemoteHighScoresProcessorFactory} ::RemoteHighScoresProcessorFactory
+
+namespace eval ::RemoteHighScoresProcessorFactory {
+    variable SINGLETONValue {}
+    variable SINGLETONSet 0
+    proc staticGet_SINGLETON {} {
+        variable SINGLETONValue
+        variable SINGLETONSet
+        if {!$SINGLETONSet} {
+            set SINGLETONSet 1
+            set SINGLETONValue [::RemoteHighScoresProcessor new]
+        }
+        return $SINGLETONValue
+    }
+    proc staticSet_SINGLETON {value} {
+        variable SINGLETONValue
+        variable SINGLETONSet
+        set SINGLETONSet 1
+        set SINGLETONValue $value
+    }
+    proc getInstance {} {
+        return [::RemoteHighScoresProcessorFactory::staticGet_SINGLETON]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::game::score::remote::RemoteHighScoresProcessor ();
-
-1;
 

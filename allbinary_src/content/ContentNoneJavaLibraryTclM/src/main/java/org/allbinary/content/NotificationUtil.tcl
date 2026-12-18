@@ -29,9 +29,7 @@ oo::define ::NotificationUtil {
     }
 
     constructor {} {
-        my initDefaults_NotificationUtil
         next
-        my initFields_NotificationUtil
     }
     
     

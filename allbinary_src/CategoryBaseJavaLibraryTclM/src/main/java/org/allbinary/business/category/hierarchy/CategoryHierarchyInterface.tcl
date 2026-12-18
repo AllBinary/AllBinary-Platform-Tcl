@@ -11,58 +11,61 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.category.hierarchy
 
-# Java interface
-package org::allbinary::business::category::hierarchy::CategoryHierarchyInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getLevel {
-    my ($self) = @_;
-    die "abstract method getLevel";
+if {[info object isa class ::CategoryHierarchyInterface]} {
+    oo::define ::CategoryHierarchyInterface superclass ::JObject
+} else {
+oo::class create ::CategoryHierarchyInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::CategoryHierarchyInterface {
+    method initDefaults_CategoryHierarchyInterface {} {
+    }
+    method initFields_CategoryHierarchyInterface {} {
+        return
+    }
+    
 
-sub getLevelString {
-    my ($self) = @_;
-    die "abstract method getLevelString";
+    method getLevel {} {
+        ::error [jexception AbstractMethodError getLevel]
+    }
+    
+
+    method getLevelString {} {
+        ::error [jexception AbstractMethodError getLevelString]
+    }
+    
+
+    method getRoot {} {
+        ::error [jexception AbstractMethodError getRoot]
+    }
+    
+
+    method getParent {} {
+        ::error [jexception AbstractMethodError getParent]
+    }
+    
+
+    method setLevel {level} {
+        ::error [jexception AbstractMethodError setLevel]
+    }
+    
+
+    method setRoot {categoryInterface} {
+        ::error [jexception AbstractMethodError setRoot]
+    }
+    
+
+    method setParent {categoryInterface} {
+        ::error [jexception AbstractMethodError setParent]
+    }
+}
+jregisterclass {org.allbinary.business.category.hierarchy.CategoryHierarchyInterface} ::CategoryHierarchyInterface
+
+namespace eval ::CategoryHierarchyInterface {
 }
 
-
-sub getRoot {
-    my ($self) = @_;
-    die "abstract method getRoot";
-}
-
-
-sub getParent {
-    my ($self) = @_;
-    die "abstract method getParent";
-}
-
-
-sub setLevel {
-    my ($self, $level) = @_;
-    die "abstract method setLevel";
-}
-
-
-sub setRoot {
-    my ($self, $categoryInterface) = @_;
-    die "abstract method setRoot";
-}
-
-
-sub setParent {
-    my ($self, $categoryInterface) = @_;
-    die "abstract method setParent";
-}
-
-use org::allbinary::business::category::CategoryInterface ();
-
-1;
 

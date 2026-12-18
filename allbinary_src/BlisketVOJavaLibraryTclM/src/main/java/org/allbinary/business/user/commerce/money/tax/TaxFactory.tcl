@@ -11,102 +11,99 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.money.tax
 
-package org::allbinary::business::user::commerce::money::tax::TaxFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::business::user::commerce::money::tax::TaxFactory'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{TAXATIONFILENAME} = "taxationMethod.xml";
+if {[info object isa class ::TaxFactory]} {
+    oo::define ::TaxFactory superclass ::JObject
+} else {
+oo::class create ::TaxFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::TaxFactory {
+    method initDefaults_TaxFactory {} {
+        my variable logUtil commonStrings TAXATIONFILENAME
+        set logUtil {}
+        set commonStrings {}
+        set TAXATIONFILENAME {}
+    }
+    method initFields_TaxFactory {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset TAXATIONFILENAME "taxationMethod.xml"
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_TaxFactory
+        next
+        my initFields_TaxFactory
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::business::user::commerce::money::tax::TaxFactory::instance;
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($self, $abeClientInformation, $storeFrontInterface) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append('org::allbinary::globals::URLGLOBALS'->getMainPath());
-        $stringBuffer->append('org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{XSLPATH});
-        $stringBuffer->append($storeFrontInterface->getName());
-        $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
-        $stringBuffer->append("generic");
-        $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
-        $stringBuffer->append("taxes");
-        $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
-        my $abPath = 'org::allbinary::logic::io::path::AbPath'->new($stringBuffer->toString(), $self->{TAXATIONFILENAME});
-        my $transformInfoObjectConfigData = 'org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'->getInstance();
-        my $data = 'org::allbinary::logic::control::crypt::file::CryptFileReader'->new($transformInfoObjectConfigData->{UNCRYPTED_EXTENSION}, $transformInfoObjectConfigData->{ENCRYPTED_EXTENSION})->get($abPath);
-        my $document = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create($data);
-        my $taxNameNodeList = $document->getElementsByTagName($org::allbinary::business::user::commerce::money::tax::components::TaxData::NAME);
-        for (my $index = 0; $index < $taxNameNodeList->getLength(); $index++) {
-            my $node = $taxNameNodeList->item($index);
-            my $nodeList = $node->getChildNodes();
-            if (defined($nodeList)) {
-                my $classNameNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($org::allbinary::business::DynamicObjectData::NAME, $nodeList);
-                if (defined($classNameNode)) {
-                    my $className = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($classNameNode);
-                    return 'org::allbinary::logic::system::loader::AbeFactory'->getInstance()->getInstance($abeClientInformation, $className);
+    method getInstance {abeClientInformation storeFrontInterface} {
+        my variable logUtil commonStrings
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [::URLGLOBALS::getMainPath]
+        $stringBuffer append [[::FREEBLISKET_PATH_GLOBALS::getInstance] jget XSLPATH]
+        $stringBuffer append [$storeFrontInterface getName]
+        $stringBuffer append [[::AbPathData::getInstance] jget SEPARATOR]
+        $stringBuffer append "generic"
+        $stringBuffer append [[::AbPathData::getInstance] jget SEPARATOR]
+        $stringBuffer append "taxes"
+        $stringBuffer append [[::AbPathData::getInstance] jget SEPARATOR]
+        set abPath [::AbPath new [jstr $stringBuffer] [my jget TAXATIONFILENAME]]
+        set transformInfoObjectConfigData [::TransformInfoObjectConfigData::getInstance]
+        set data [[::CryptFileReader new [$transformInfoObjectConfigData jget UNCRYPTED_EXTENSION] [$transformInfoObjectConfigData jget ENCRYPTED_EXTENSION]] get $abPath]
+        set document [::DomDocumentHelper::create $data]
+        set taxNameNodeList [$document getElementsByTagName [::TaxData::staticGet_NAME]]
+        for {set index 0} {[expr {$index < [$taxNameNodeList getLength]}]} {jpostincr index 1} {
+            set node [$taxNameNodeList item $index]
+            set nodeList [$node getChildNodes]
+            if {[expr {$nodeList ne {}}]} {
+                set classNameNode [::DomSearchHelper::getNode [::DynamicObjectData::staticGet_NAME] $nodeList]
+                if {[expr {$classNameNode ne {}}]} {
+                    set className [::DomNodeHelper::getTextNodeValue $classNameNode]
+                    return [[::AbeFactory::getInstance] getInstance $abeClientInformation $className]
                 } else {
-                    if ($org::allbinary::business::user::commerce::money::tax::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::user::commerce::money::tax::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAX})) {
-                        $self->{logUtil}->putF("Class Node Null", $self, $self->{commonStrings}->{GET_INSTANCE});
+                    if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAX]]} {
+                        $logUtil putF "Class Node Null" [self] [$commonStrings jget GET_INSTANCE]
                     }
                 }
             } else {
-                if ($org::allbinary::business::user::commerce::money::tax::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::user::commerce::money::tax::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAX})) {
-                    $self->{logUtil}->putF("Tax Name Node Node Children", $self, $self->{commonStrings}->{GET_INSTANCE});
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAX]]} {
+                    $logUtil putF "Tax Name Node Node Children" [self] [$commonStrings jget GET_INSTANCE]
                 }
             }
         }
-        return 'org::allbinary::business::user::commerce::money::tax::modules::SimpleStateTaxModule'->new();
+        return [::SimpleStateTaxModule new]
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.money.tax.TaxFactory} ::TaxFactory
+
+namespace eval ::TaxFactory {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::TaxFactory new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::TaxFactory::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::business::DynamicObjectData ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::business::user::commerce::money::tax::components::TaxData ();
-use org::allbinary::business::user::commerce::money::tax::modules::SimpleStateTaxModule ();
-use org::allbinary::business::user::commerce::money::tax::modules::TaxModuleInterface ();
-use org::allbinary::data::tree::dom::DomNodeHelper ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
-use org::allbinary::globals::FREEBLISKET_PATH_GLOBALS ();
-use org::allbinary::globals::URLGLOBALS ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::control::crypt::file::CryptFileReader ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::logic::io::path::AbPathData ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::system::loader::AbeFactory ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData ();
-use org::allbinary::string::CommonStrings ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
-
-1;
 

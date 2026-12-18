@@ -11,169 +11,167 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.template.customizer.hedges.heading
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Validation}
 
-package org::allbinary::logic::visual::transform::template::customizer::hedges::heading::HeadingValidation;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::control::validate::Validation','org::allbinary::data::tree::dom::DomNodeInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{title} = undef;
-    $self->{logo} = undef;
+if {[info object isa class ::HeadingValidation]} {
+    oo::define ::HeadingValidation superclass ::Validation
+} else {
+oo::class create ::HeadingValidation {
+    superclass ::Validation
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new0(@arguments) if scalar(@arguments) == 0;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of HeadingValidation takes " . scalar(@arguments) . " arguments";
-}
+oo::define ::HeadingValidation {
+    method initDefaults_HeadingValidation {} {
+        my variable logUtil title logo
+        set logUtil {}
+        set title {}
+        set logo {}
+    }
+    method initFields_HeadingValidation {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_HeadingValidation
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 0} {
+                lappend jctorCalls [list jctor_HeadingValidation_1 {*}$jctorArgs]
+                next 
+                my initFields_HeadingValidation
+                break
+            }
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {Document}]} {
+                lassign $jctorArgs document
+                lappend jctorCalls [list jctor_HeadingValidation_2 {*}$jctorArgs]
+                next 
+                my initFields_HeadingValidation
+                break
+            }
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {HashMap}]} {
+                lassign $jctorArgs hashMap
+                lappend jctorCalls [list jctor_HeadingValidation_3 {*}$jctorArgs]
+                next 
+                my initFields_HeadingValidation
+                break
+            }
+            ::error "No matching HeadingValidation constructor for [llength $jctorArgs] arguments"
+        }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_HeadingValidation_1 {} {
+        my jset title [::TitleValidation new]
+        my jset logo [::LogoValidation new]
+    }
+    
+    method jctor_HeadingValidation_2 {document} {
+        set headingNodeList [$document getElementsByTagName [::HeadingData::staticGet_NAME]]
+        set titleNode [::DomSearchHelper::getNode [[::TitleData::getInstance] jget NAME] [[$headingNodeList item 0] getChildNodes]]
+        set logoNode [::DomSearchHelper::getNode [[::LogoData::getInstance] jget NAME] [[$headingNodeList item 0] getChildNodes]]
+        my jset title [::TitleValidation new $titleNode]
+        my jset logo [::LogoValidation new $logoNode]
+    }
+    
+    method jctor_HeadingValidation_3 {hashMap} {
+        my getFormData $hashMap
+    }
+    
 
+    method getFormData {hashMap} {
+        my jset title [::TitleValidation new $hashMap]
+        my jset logo [::LogoValidation new $hashMap]
+    }
+    
 
-sub _new0 {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{title} = 'org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleValidation'->new();
-        $self->{logo} = 'org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoValidation'->new();
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $document) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        my $headingNodeList = $document->getElementsByTagName($org::allbinary::logic::visual::transform::template::customizer::hedges::heading::HeadingData::NAME);
-        my $titleNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode('org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleData'->getInstance()->{NAME}, $headingNodeList->item(0)->getChildNodes());
-        my $logoNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode('org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData'->getInstance()->{NAME}, $headingNodeList->item(0)->getChildNodes());
-        $self->{title} = 'org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleValidation'->new($titleNode);
-        $self->{logo} = 'org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoValidation'->new($logoNode);
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $hashMap) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->getFormData($hashMap);
-    return $self;
-}
-
-
-# throws Exception
-sub getFormData {
-    my ($self, $hashMap) = @_;
-        $self->{title} = 'org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleValidation'->new($hashMap);
-        $self->{logo} = 'org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoValidation'->new($hashMap);
-}
-
-
-sub isValid {
-    my ($self) = @_;
+    method isValid {} {
+        my variable logUtil logo
         try {
-            my $valid = 1;
-            my $titleValid = 1;
-            my $logoValid = 1;
-            if ($org::allbinary::logic::visual::transform::template::customizer::hedges::heading::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::template::customizer::hedges::heading::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{IS_VALID});
+            set valid true
+            set titleValid true
+            set logoValid true
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                $logUtil putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget IS_VALID]
             }
-            if (!$self->{title}->isValid()) {
-                $titleValid = 0;
+            if {[expr {![junbox [[my jget title] isValid] booleanValue]}]} {
+                set titleValid false
             }
-            if (!$self->{logo}->isValid()) {
-                $logoValid = 0;
+            if {[expr {![junbox [$logo isValid] booleanValue]}]} {
+                set logoValid false
             } else {
-                $self->{logo}->processLogoFile();
+                $logo processLogoFile
             }
-            if (!$titleValid && !$logoValid) {
-                $valid = 0;
+            if {[expr {[expr {![junbox $titleValid booleanValue]}] && [expr {![junbox $logoValid booleanValue]}]}]} {
+                set valid false
             }
-            if ($org::allbinary::logic::visual::transform::template::customizer::hedges::heading::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::template::customizer::hedges::heading::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                $self->{logUtil}->putF("HeadingValidation: " . $valid, $self, $self->{commonStrings}->{IS_VALID});
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                $logUtil putF [string cat "HeadingValidation: " [jstr $valid]] [self] [[my jget commonStrings] jget IS_VALID]
             }
-            return $valid;
-        } catch ($e) {
-            if ($org::allbinary::logic::visual::transform::template::customizer::hedges::heading::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::template::customizer::hedges::heading::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put("Failed to validate form", $self, $self->{commonStrings}->{IS_VALID}, $e);
+            return $valid
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put "Failed to validate form" [self] [[my jget commonStrings] jget IS_VALID] $e
             }
-            return 0;
+            return false
         }
-}
+    }
+    
 
-
-sub validationInfo {
-    my ($self) = @_;
+    method validationInfo {} {
         try {
-            my $valid = 1;
-            my $titleValid = 1;
-            my $logoValid = 1;
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            if (!$self->{title}->isValid()) {
-                $titleValid = 0;
+            set valid true
+            set titleValid true
+            set logoValid true
+            set stringBuffer [::StringMaker new]
+            if {[expr {![junbox [[my jget title] isValid] booleanValue]}]} {
+                set titleValid false
             }
-            if (!$self->{logo}->isValid()) {
-                $logoValid = 0;
+            if {[expr {![junbox [[my jget logo] isValid] booleanValue]}]} {
+                set logoValid false
             }
-            if (!$titleValid && !$logoValid) {
-                $valid = 0;
+            if {[expr {[expr {![junbox $titleValid booleanValue]}] && [expr {![junbox $logoValid booleanValue]}]}]} {
+                set valid false
             }
-            if (!$valid) {
-                $stringBuffer->append("Include a title and/or logo for the header.");
+            if {[expr {![junbox $valid booleanValue]}]} {
+                $stringBuffer append "Include a title and/or logo for the header."
             }
-            return $stringBuffer->toString();
-        } catch ($e) {
-            if ($org::allbinary::logic::visual::transform::template::customizer::hedges::heading::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::template::customizer::hedges::heading::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put("Failed to generate validation error info", $self, "validationInfo()", $e);
+            return [jstr $stringBuffer]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                [my jget logUtil] put "Failed to generate validation error info" [self] "validationInfo()" $e
             }
-            return "Error Validating Form";
+            return "Error Validating Form"
         }
+    }
+    
+
+    method toValidationInfoDoc {} {
+        return {}
+    }
+    
+
+    method toValidationInfoNode {document} {
+        return {}
+    }
+    
+
+    method toXmlNode {document} {
+        set node [$document createElement [::HeadingData::staticGet_NAME]]
+        $node appendChild [[my jget logo] toXmlNode $document]
+        $node appendChild [[my jget title] toXmlNode $document]
+        return $node
+    }
+}
+jregisterclass {org.allbinary.logic.visual.transform.template.customizer.hedges.heading.HeadingValidation} ::HeadingValidation {::DomNodeInterface}
+
+namespace eval ::HeadingValidation {
 }
 
-
-sub toValidationInfoDoc {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub toValidationInfoNode {
-    my ($self, $document) = @_;
-        return undef;
-}
-
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-        my $node = $document->createElement($org::allbinary::logic::visual::transform::template::customizer::hedges::heading::HeadingData::NAME);
-        $node->appendChild($self->{logo}->toXmlNode($document));
-        $node->appendChild($self->{title}->toXmlNode($document));
-        return $node;
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::control::validate::Validation ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData ();
-use org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoValidation ();
-use org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleData ();
-use org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleValidation ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
-use org::allbinary::logic::visual::transform::template::customizer::hedges::heading::HeadingData ();
-
-1;
 

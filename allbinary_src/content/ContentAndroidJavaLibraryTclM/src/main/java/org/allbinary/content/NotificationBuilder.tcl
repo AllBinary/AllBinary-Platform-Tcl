@@ -11,35 +11,52 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.content
 
-package org::allbinary::content::NotificationBuilder;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $NULL_NOTIFICATION_BUILDER, 'java::lang::LazyStatic', sub { 'org::allbinary::content::NotificationBuilder'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::NotificationBuilder]} {
+    oo::define ::NotificationBuilder superclass ::JObject
+} else {
+oo::class create ::NotificationBuilder {
+    superclass ::JObject
+}
 }
 
+oo::define ::NotificationBuilder {
+    method initDefaults_NotificationBuilder {} {
+    }
+    method initFields_NotificationBuilder {} {
+        return
+    }
 
-sub build {
-    my ($self, $context, $command, $message, $integer, $pendingIntent) = @_;
-        return $org::allbinary::android::NullParcelable::NULL_PARCELABLE;
+    constructor {} {
+        next
+    }
+    
+
+    method build {context command message integer pendingIntent} {
+        return [::NullParcelable::staticGet_NULL_PARCELABLE]
+    }
+}
+jregisterclass {org.allbinary.content.NotificationBuilder} ::NotificationBuilder
+
+namespace eval ::NotificationBuilder {
+    variable NULL_NOTIFICATION_BUILDERValue {}
+    variable NULL_NOTIFICATION_BUILDERSet 0
+    proc staticGet_NULL_NOTIFICATION_BUILDER {} {
+        variable NULL_NOTIFICATION_BUILDERValue
+        variable NULL_NOTIFICATION_BUILDERSet
+        if {!$NULL_NOTIFICATION_BUILDERSet} {
+            set NULL_NOTIFICATION_BUILDERSet 1
+            set NULL_NOTIFICATION_BUILDERValue [::NotificationBuilder new]
+        }
+        return $NULL_NOTIFICATION_BUILDERValue
+    }
+    proc staticSet_NULL_NOTIFICATION_BUILDER {value} {
+        variable NULL_NOTIFICATION_BUILDERValue
+        variable NULL_NOTIFICATION_BUILDERSet
+        set NULL_NOTIFICATION_BUILDERSet 1
+        set NULL_NOTIFICATION_BUILDERValue $value
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::android::NullParcelable ();
-use javax::microedition::lcdui::Command ();
-# use android::app::PendingIntent ();
-# use android::content::Context ();
-# use android::os::Parcelable ();
-
-1;
 

@@ -23,8 +23,9 @@ oo::class create ::MotionEventFactory {
 
 oo::define ::MotionEventFactory {
     method initDefaults_MotionEventFactory {} {
-        my jset source {}
-        my jset id 0
+        my variable source id
+        set source {}
+        set id 0
     }
     method initFields_MotionEventFactory {} {
         
@@ -35,7 +36,6 @@ oo::define ::MotionEventFactory {
     constructor {source id} {
         my initDefaults_MotionEventFactory
         next
-        my initFields_MotionEventFactory
         my jset source $source
         my jset id $id
         ::MotionEventFactory::staticSet_index [[[::TouchMotionGestureFactory::getInstance] jget LAST_MOTION] getId]
@@ -43,12 +43,13 @@ oo::define ::MotionEventFactory {
     
 
     method getInstance {} {
+        my variable source id
         set inputFactory [::InputFactory::getInstance]
         set input [$inputFactory getInstanceById [jstaticinc ::MotionEventFactory index 1 true]]
         if {[expr {$input eq [$inputFactory jget NO_INPUT]}]} {
-            return [::MotionGestureEvent new [my jget source] [my jget id] [[::TouchMotionGestureFactory::getInstance] jget NO_MOTION]]
+            return [::MotionGestureEvent new $source $id [[::TouchMotionGestureFactory::getInstance] jget NO_MOTION]]
         } else {
-            return [::MotionGestureEvent new [my jget source] [my jget id] $input]
+            return [::MotionGestureEvent new $source $id $input]
         }
     }
 }

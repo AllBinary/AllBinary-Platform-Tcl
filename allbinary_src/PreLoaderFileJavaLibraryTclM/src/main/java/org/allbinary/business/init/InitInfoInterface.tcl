@@ -11,77 +11,76 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.init
 
-# Java interface
-package org::allbinary::business::init::InitInfoInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub isTesting {
-    my ($self) = @_;
-    die "abstract method isTesting";
+if {[info object isa class ::InitInfoInterface]} {
+    oo::define ::InitInfoInterface superclass ::JObject
+} else {
+oo::class create ::InitInfoInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::InitInfoInterface {
+    method initDefaults_InitInfoInterface {} {
+    }
+    method initFields_InitInfoInterface {} {
+        return
+    }
+    
 
-sub getTesting {
-    my ($self) = @_;
-    die "abstract method getTesting";
+    method isTesting {} {
+        ::error [jexception AbstractMethodError isTesting]
+    }
+    
+
+    method getTesting {} {
+        ::error [jexception AbstractMethodError getTesting]
+    }
+    
+
+    method getTestHtmlPath {} {
+        ::error [jexception AbstractMethodError getTestHtmlPath]
+    }
+    
+
+    method getMainPath {} {
+        ::error [jexception AbstractMethodError getMainPath]
+    }
+    
+
+    method setTesting {value} {
+        ::error [jexception AbstractMethodError setTesting]
+    }
+    
+
+    method setTestHtmlPath {value} {
+        ::error [jexception AbstractMethodError setTestHtmlPath]
+    }
+    
+
+    method setMainPath {value} {
+        ::error [jexception AbstractMethodError setMainPath]
+    }
+    
+
+    method isTestingValid {testing} {
+        ::error [jexception AbstractMethodError isTestingValid]
+    }
+    
+
+    method isTestHtmlPathValid {value} {
+        ::error [jexception AbstractMethodError isTestHtmlPathValid]
+    }
+    
+
+    method isMainPathValid {value} {
+        ::error [jexception AbstractMethodError isMainPathValid]
+    }
+}
+jregisterclass {org.allbinary.business.init.InitInfoInterface} ::InitInfoInterface
+
+namespace eval ::InitInfoInterface {
 }
 
-
-sub getTestHtmlPath {
-    my ($self) = @_;
-    die "abstract method getTestHtmlPath";
-}
-
-
-sub getMainPath {
-    my ($self) = @_;
-    die "abstract method getMainPath";
-}
-
-
-sub setTesting {
-    my ($self, $value) = @_;
-    die "abstract method setTesting";
-}
-
-
-sub setTestHtmlPath {
-    my ($self, $value) = @_;
-    die "abstract method setTestHtmlPath";
-}
-
-
-sub setMainPath {
-    my ($self, $value) = @_;
-    die "abstract method setMainPath";
-}
-
-
-# throws Exception
-sub isTestingValid {
-    my ($self, $testing) = @_;
-    die "abstract method isTestingValid";
-}
-
-
-sub isTestHtmlPathValid {
-    my ($self, $value) = @_;
-    die "abstract method isTestHtmlPathValid";
-}
-
-
-sub isMainPathValid {
-    my ($self, $value) = @_;
-    die "abstract method isMainPathValid";
-}
-
-use org::allbinary::logic::io::path::AbPath ();
-
-1;
 

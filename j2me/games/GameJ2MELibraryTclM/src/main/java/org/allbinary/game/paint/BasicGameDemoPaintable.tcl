@@ -24,10 +24,11 @@ oo::class create ::BasicGameDemoPaintable {
 
 oo::define ::BasicGameDemoPaintable {
     method initDefaults_BasicGameDemoPaintable {} {
-        my jset mainDemoStatePaintable {}
-        my jset ownershipPaintable {}
-        my jset helpPaintableInterface {}
-        my jset currentStatePaintable {}
+        my variable mainDemoStatePaintable ownershipPaintable helpPaintableInterface currentStatePaintable
+        set mainDemoStatePaintable {}
+        set ownershipPaintable {}
+        set helpPaintableInterface {}
+        set currentStatePaintable {}
     }
     method initFields_BasicGameDemoPaintable {} {
         

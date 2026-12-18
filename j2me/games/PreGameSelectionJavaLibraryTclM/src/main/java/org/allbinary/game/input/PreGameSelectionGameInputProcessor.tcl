@@ -24,14 +24,15 @@ oo::class create ::PreGameSelectionGameInputProcessor {
 
 oo::define ::PreGameSelectionGameInputProcessor {
     method initDefaults_PreGameSelectionGameInputProcessor {} {
-        my jset logUtil {}
-        my jset gameCanvas {}
-        my jset preGameSelectorPaintable {}
-        my jset inputTimeHelper {}
-        my jset nextGameState {}
-        my jset playerGameInput {}
-        my jset lockedIndex 0
-        my jset abRunnable {}
+        my variable logUtil gameCanvas preGameSelectorPaintable inputTimeHelper nextGameState playerGameInput lockedIndex abRunnable
+        set logUtil {}
+        set gameCanvas {}
+        set preGameSelectorPaintable {}
+        set inputTimeHelper {}
+        set nextGameState {}
+        set playerGameInput {}
+        set lockedIndex 0
+        set abRunnable {}
     }
     method initFields_PreGameSelectionGameInputProcessor {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -66,6 +67,7 @@ oo::define ::PreGameSelectionGameInputProcessor {
     
 
     method onInput {list} {
+        my variable abRunnable
         set size [$list size]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
             set anyType [$list get $index]
@@ -79,9 +81,9 @@ oo::define ::PreGameSelectionGameInputProcessor {
             } elseif {[expr {$key == [::Canvas::staticGet_KEY_NUM0]}]} {
                 set selectedIndex [[[my jget preGameSelectorPaintable] getPreGameSelectionForm] getSelectedIndex]
                 if {[expr {[expr {$selectedIndex < [my jget lockedIndex]}] || [expr {![[::LockedUtil::getInstance] isLocked]}]}]} {
-                    if {[expr {![[my jget abRunnable] isRunning]}]} {
-                        [my jget abRunnable] setRunning true
-                        [::ThreadObjectUtil::getInstance] processThread [my jget abRunnable]
+                    if {[expr {![$abRunnable isRunning]}]} {
+                        $abRunnable setRunning true
+                        [::ThreadObjectUtil::getInstance] processThread $abRunnable
                     }
                     break
                 } else {
@@ -130,8 +132,9 @@ oo::class create ::PreGameSelectionGameInputProcessor_PreGameSelectionRunnable {
 
 oo::define ::PreGameSelectionGameInputProcessor_PreGameSelectionRunnable {
     method initDefaults_PreGameSelectionGameInputProcessor_PreGameSelectionRunnable {} {
-        my jset jouter {}
-        my jset inputProcessor {}
+        my variable jouter inputProcessor
+        set jouter {}
+        set inputProcessor {}
     }
     method initFields_PreGameSelectionGameInputProcessor_PreGameSelectionRunnable {} {
             
@@ -142,18 +145,18 @@ oo::define ::PreGameSelectionGameInputProcessor_PreGameSelectionRunnable {
     constructor {jouter inputProcessor} {
         my initDefaults_PreGameSelectionGameInputProcessor_PreGameSelectionRunnable
         next
-        my initFields_PreGameSelectionGameInputProcessor_PreGameSelectionRunnable
             my jset jouter $jouter
             my jset inputProcessor $inputProcessor
         }
         
         method run {args} {
         if {[llength $args] == 0} {
+        my variable inputProcessor
             try {
                 my setRunning true
                 [::SecondaryPlayerQueueFactory::getInstance] add [::SelectSound::getInstance]
-                [[my jget inputProcessor] jget gameCanvas] setGameState [[my jget inputProcessor] jget nextGameState]
-                [::GameKeyEventHandler::getInstance] removeListener [[my jget inputProcessor] getPlayerGameInput]
+                [$inputProcessor jget gameCanvas] setGameState [$inputProcessor jget nextGameState]
+                [::GameKeyEventHandler::getInstance] removeListener [$inputProcessor getPlayerGameInput]
                 my setRunning false
             } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]

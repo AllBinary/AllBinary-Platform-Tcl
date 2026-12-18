@@ -30,9 +30,7 @@ oo::define ::LogFactory {
     }
 
     constructor {} {
-        my initDefaults_LogFactory
         next
-        my initFields_LogFactory
     }
     
     

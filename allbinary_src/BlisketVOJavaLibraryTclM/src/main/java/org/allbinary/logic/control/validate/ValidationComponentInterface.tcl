@@ -11,18 +11,26 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.control.validate
 
-# Java interface
-package org::allbinary::logic::control::validate::ValidationComponentInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::visual::transform::TransformInterface','org::allbinary::logic::control::validate::ValidationInterface';
+if {[info object isa class ::ValidationComponentInterface]} {
+    oo::define ::ValidationComponentInterface superclass ::JObject
+} else {
+oo::class create ::ValidationComponentInterface {
+    superclass ::JObject
+}
+}
 
+oo::define ::ValidationComponentInterface {
+    method initDefaults_ValidationComponentInterface {} {
+    }
+    method initFields_ValidationComponentInterface {} {
+        return
+    }
+}
+jregisterclass {org.allbinary.logic.control.validate.ValidationComponentInterface} ::ValidationComponentInterface {::TransformInterface ::ValidationInterface}
 
-use org::allbinary::logic::visual::transform::TransformInterface ();
-use org::allbinary::logic::control::validate::ValidationInterface ();
+namespace eval ::ValidationComponentInterface {
+}
 
-1;
 

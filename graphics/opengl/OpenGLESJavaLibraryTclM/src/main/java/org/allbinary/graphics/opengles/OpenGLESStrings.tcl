@@ -29,9 +29,7 @@ oo::define ::OpenGLESStrings {
     }
 
     constructor {} {
-        my initDefaults_OpenGLESStrings
         next
-        my initFields_OpenGLESStrings
     }
     
 

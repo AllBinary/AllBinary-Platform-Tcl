@@ -12,7 +12,8 @@ oo::class create ::OpenGLBitmapFactory {
 
 oo::define ::OpenGLBitmapFactory {
     method initDefaults_OpenGLBitmapFactory {} {
-        my jset ARGB_8888 {}
+        my variable ARGB_8888
+        set ARGB_8888 {}
     }
     method initFields_OpenGLBitmapFactory {} {
         my jset ARGB_8888 [::OpenGLBitmapConfig new [[::NullUtil::getInstance] jget NULL_OBJECT]]

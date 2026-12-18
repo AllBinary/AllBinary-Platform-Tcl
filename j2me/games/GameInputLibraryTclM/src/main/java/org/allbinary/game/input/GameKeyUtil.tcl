@@ -29,9 +29,7 @@ oo::define ::GameKeyUtil {
     }
 
     constructor {} {
-        my initDefaults_GameKeyUtil
         next
-        my initFields_GameKeyUtil
     }
     
 

@@ -29,9 +29,7 @@ oo::define ::BaseMenuBehavior {
     }
 
     constructor {} {
-        my initDefaults_BaseMenuBehavior
         next
-        my initFields_BaseMenuBehavior
     }
     
     

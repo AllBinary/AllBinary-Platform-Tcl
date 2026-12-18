@@ -11,10 +11,11 @@ oo::class create ::ApplicationConfiguration {
 
 oo::define ::ApplicationConfiguration {
     method initDefaults_ApplicationConfiguration {} {
-        my jset logUtil {}
-        my jset fullscreen false
-        my jset showTitleBar false
-        my jset progressBarView false
+        my variable logUtil fullscreen showTitleBar progressBarView
+        set logUtil {}
+        set fullscreen false
+        set showTitleBar false
+        set progressBarView false
     }
     method initFields_ApplicationConfiguration {} {
         my jset logUtil [::LogUtil::getInstance]

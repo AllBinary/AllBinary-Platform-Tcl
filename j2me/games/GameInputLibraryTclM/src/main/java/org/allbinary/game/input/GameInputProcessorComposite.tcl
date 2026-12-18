@@ -24,9 +24,10 @@ oo::class create ::GameInputProcessorComposite {
 
 oo::define ::GameInputProcessorComposite {
     method initDefaults_GameInputProcessorComposite {} {
-        my jset name {}
-        my jset gameInputProcessorInterface {}
-        my jset NAME_LABEL {}
+        my variable name gameInputProcessorInterface NAME_LABEL
+        set name {}
+        set gameInputProcessorInterface {}
+        set NAME_LABEL {}
     }
     method initFields_GameInputProcessorComposite {} {
         

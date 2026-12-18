@@ -30,9 +30,7 @@ oo::define ::BasicColorSetUtil {
     
     
     constructor {} {
-        my initDefaults_BasicColorSetUtil
         next
-        my initFields_BasicColorSetUtil
     }
     
 

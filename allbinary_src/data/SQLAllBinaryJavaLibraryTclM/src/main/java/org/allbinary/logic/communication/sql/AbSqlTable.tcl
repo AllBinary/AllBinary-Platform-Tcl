@@ -11,85 +11,93 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.sql
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AbSqlBasic}
 
-package org::allbinary::logic::communication::sql::AbSqlTable;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::communication::sql::AbSqlBasic';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{tableName} = undef;
-    $self->{METHOD_CREATED_TABLE} = "createTable()";
-    $self->{METHOD_DROP_TABLE} = "dropTable()";
-    $self->{TABLE_CREATION_SUCCESS} = "Table Creation Successful: ";
-    $self->{DROPPED_SUCCESS} = " Dropped Successfully";
+if {[info object isa class ::AbSqlTable]} {
+    oo::define ::AbSqlTable superclass ::AbSqlBasic
+} else {
+oo::class create ::AbSqlTable {
+    superclass ::AbSqlBasic
+}
 }
 
+oo::define ::AbSqlTable {
+    method initDefaults_AbSqlTable {} {
+        my variable logUtil tableName METHOD_CREATED_TABLE METHOD_DROP_TABLE TABLE_CREATION_SUCCESS DROPPED_SUCCESS
+        set logUtil {}
+        set tableName {}
+        set METHOD_CREATED_TABLE {}
+        set METHOD_DROP_TABLE {}
+        set TABLE_CREATION_SUCCESS {}
+        set DROPPED_SUCCESS {}
+    }
+    method initFields_AbSqlTable {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        my jset METHOD_CREATED_TABLE "createTable()"
+        my jset METHOD_DROP_TABLE "dropTable()"
+        my jset TABLE_CREATION_SUCCESS "Table Creation Successful: "
+        my jset DROPPED_SUCCESS " Dropped Successfully"
+        return
+    }
+    
+    constructor {databaseConnectionInfoInterface} {
+        my initDefaults_AbSqlTable
+        next $databaseConnectionInfoInterface
+        my initFields_AbSqlTable
+    }
+    
 
-sub new {
-    my ($class, $databaseConnectionInfoInterface) = @_;
-    my $self = $class->SUPER::new($databaseConnectionInfoInterface);
-    _init_fields($self);
-        # super(...) made $self above
-    return $self;
-}
+    method setTableName {tableName} {
+        my jset tableName $tableName
+    }
+    
 
+    method getTableName {} {
+        return [my jget tableName]
+    }
+    
 
-sub setTableName {
-    my ($self, $tableName) = @_;
-        $self->{tableName} = $tableName;
-}
-
-
-sub getTableName {
-    my ($self) = @_;
-        return $self->{tableName};
-}
-
-
-sub createTable {
-    my ($self, $data) = @_;
+    method createTable {data} {
+        my variable logUtil tableName METHOD_CREATED_TABLE
         try {
-            $self->executeSQLStatement($data);
-            if ($org::allbinary::logic::communication::sql::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::sql::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->putF($self->{TABLE_CREATION_SUCCESS} . $self->{tableName} . " with statement: " . $data, $self, $self->{METHOD_CREATED_TABLE});
+            my executeSQLStatement $data
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $logUtil putF [string cat [string cat [string cat [my jget TABLE_CREATION_SUCCESS] $tableName] " with statement: "] $data] [self] $METHOD_CREATED_TABLE
             }
-            return $self->{tableName} . $self->{sqlStrings}->{CREATE_RETURN};
-        } catch ($e) {
-            if ($org::allbinary::logic::communication::sql::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::sql::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGINGERROR})) {
-                $self->{logUtil}->put("Table Creation Failed: " . $self->{tableName} . " with statement: " . $data, $self, $self->{METHOD_CREATED_TABLE}, $e);
+            return [string cat $tableName [[my jget sqlStrings] jget CREATE_RETURN]]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGINGERROR]]} {
+                $logUtil put [string cat [string cat [string cat "Table Creation Failed: " $tableName] " with statement: "] $data] [self] $METHOD_CREATED_TABLE $e
             }
-            return "Failed to Create " . $self->{tableName} . " table.";
+            return [string cat [string cat "Failed to Create " $tableName] " table."]
         }
-}
+    }
+    
 
-
-sub dropTable {
-    my ($self) = @_;
-        my $sqlStatement = $self->{sqlStrings}->{DROP_TABLE} . $self->{tableName};
+    method dropTable {} {
+        my variable logUtil tableName METHOD_DROP_TABLE
+        set sqlStatement [string cat [[my jget sqlStrings] jget DROP_TABLE] $tableName]
         try {
-            $self->executeSQLStatement($sqlStatement);
-            if ($org::allbinary::logic::communication::sql::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::sql::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->putF($self->{SUCCESS_SQL_STATEMENT} . $sqlStatement, $self, $self->{METHOD_DROP_TABLE});
+            my executeSQLStatement $sqlStatement
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $logUtil putF [string cat [jstr [my jget SUCCESS_SQL_STATEMENT]] $sqlStatement] [self] $METHOD_DROP_TABLE
             }
-            return $self->{tableName} . $self->{DROPPED_SUCCESS};
-        } catch ($e) {
-            if ($org::allbinary::logic::communication::sql::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::sql::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGINGERROR})) {
-                $self->{logUtil}->put($self->{FAILED_SQL_STATEMENT} . $sqlStatement, $self, $self->{METHOD_DROP_TABLE}, $e);
+            return [string cat $tableName [my jget DROPPED_SUCCESS]]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGINGERROR]]} {
+                $logUtil put [string cat [jstr [my jget FAILED_SQL_STATEMENT]] $sqlStatement] [self] $METHOD_DROP_TABLE $e
             }
-            return "Failed to Drop " . $self->{tableName} . " table.";
+            return [string cat [string cat "Failed to Drop " $tableName] " table."]
         }
+    }
+}
+jregisterclass {org.allbinary.logic.communication.sql.AbSqlTable} ::AbSqlTable
+
+namespace eval ::AbSqlTable {
 }
 
-use java::lang::Object ();
-use org::allbinary::business::init::db::DbConnectionInfo ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::sql::AbSqlBasic ();
-
-1;
 

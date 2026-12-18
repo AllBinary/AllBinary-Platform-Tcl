@@ -23,15 +23,16 @@ oo::class create ::OpenGLConfiguration {
 
 oo::define ::OpenGLConfiguration {
     method initDefaults_OpenGLConfiguration {} {
-        my jset logUtil {}
-        my jset FILE {}
-        my jset commonStrings {}
-        my jset tsUtil {}
-        my jset opengl false
-        my jset type {}
-        my jset imageColor {}
-        my jset color {}
-        my jset versionSelector {}
+        my variable logUtil FILE commonStrings tsUtil opengl type imageColor color versionSelector
+        set logUtil {}
+        set FILE {}
+        set commonStrings {}
+        set tsUtil {}
+        set opengl false
+        set type {}
+        set imageColor {}
+        set color {}
+        set versionSelector {}
     }
     method initFields_OpenGLConfiguration {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -65,6 +66,7 @@ oo::define ::OpenGLConfiguration {
     
 
     method read {} {
+        my variable tsUtil
         set openGLFeatureFactory [::OpenGLFeatureFactory::getInstance]
         set fileInputStreamFactory [::FileStreamFactory::getInstance]
         set fileInputStream [$fileInputStreamFactory getFileInputStreamInstance [[::StringUtil::getInstance] jget EMPTY_STRING] [my jget FILE]]
@@ -78,37 +80,37 @@ oo::define ::OpenGLConfiguration {
             ::error [jexception Exception "Invalid OpenGL Setting"]
         }
         set version [$dataInputStream readUTF]
-        if {[expr {[[my jget tsUtil] compareTo $version [[$openGLFeatureFactory jget OPENGL_AUTO_SELECT] getName]] == 0}]} {
+        if {[expr {[$tsUtil compareTo $version [[$openGLFeatureFactory jget OPENGL_AUTO_SELECT] getName]] == 0}]} {
             my setVersionSelector [$openGLFeatureFactory jget OPENGL_AUTO_SELECT]
-        } elseif {[expr {[[my jget tsUtil] compareTo $version [[$openGLFeatureFactory jget OPENGL_MINIMUM] getName]] == 0}]} {
+        } elseif {[expr {[$tsUtil compareTo $version [[$openGLFeatureFactory jget OPENGL_MINIMUM] getName]] == 0}]} {
             my setVersionSelector [$openGLFeatureFactory jget OPENGL_MINIMUM]
         } else {
             ::error [jexception Exception [string cat "OpenGLConfiguration: Error reading version selector: " $version]]
         }
         set type [$dataInputStream readUTF]
-        if {[expr {[[my jget tsUtil] compareTo $type [[$openGLFeatureFactory jget OPENGL_AS_GAME_THREAD] getName]] == 0}]} {
+        if {[expr {[$tsUtil compareTo $type [[$openGLFeatureFactory jget OPENGL_AS_GAME_THREAD] getName]] == 0}]} {
             my setType [$openGLFeatureFactory jget OPENGL_AS_GAME_THREAD]
-        } elseif {[expr {[[my jget tsUtil] compareTo $type [[$openGLFeatureFactory jget OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS] getName]] == 0}]} {
+        } elseif {[expr {[$tsUtil compareTo $type [[$openGLFeatureFactory jget OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS] getName]] == 0}]} {
             my setType [$openGLFeatureFactory jget OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS]
         } else {
             ::error [jexception Exception "OpenGLConfiguration: Error reading image color"]
         }
         set imageColor [$dataInputStream readUTF]
-        if {[expr {[[my jget tsUtil] compareTo $imageColor [[$openGLFeatureFactory jget IMAGE_COLOR_DEPTH_4444] getName]] == 0}]} {
+        if {[expr {[$tsUtil compareTo $imageColor [[$openGLFeatureFactory jget IMAGE_COLOR_DEPTH_4444] getName]] == 0}]} {
             my setImageColor [$openGLFeatureFactory jget IMAGE_COLOR_DEPTH_4444]
-        } elseif {[expr {[[my jget tsUtil] compareTo $imageColor [[$openGLFeatureFactory jget IMAGE_COLOR_DEPTH_4444] getName]] == 0}]} {
+        } elseif {[expr {[$tsUtil compareTo $imageColor [[$openGLFeatureFactory jget IMAGE_COLOR_DEPTH_4444] getName]] == 0}]} {
             my setImageColor [$openGLFeatureFactory jget IMAGE_COLOR_DEPTH_4444]
-        } elseif {[expr {[[my jget tsUtil] compareTo $imageColor [[$openGLFeatureFactory jget IMAGE_COLOR_DEPTH_4444] getName]] == 0}]} {
+        } elseif {[expr {[$tsUtil compareTo $imageColor [[$openGLFeatureFactory jget IMAGE_COLOR_DEPTH_4444] getName]] == 0}]} {
             my setImageColor [$openGLFeatureFactory jget IMAGE_COLOR_DEPTH_4444]
         } else {
             ::error [jexception Exception [string cat "OpenGLConfiguration: Error reading image color: " $imageColor]]
         }
         set color [$dataInputStream readUTF]
-        if {[expr {[[my jget tsUtil] compareTo $color [[$openGLFeatureFactory jget OPENGL_COLOR_DEPTH_4444] getName]] == 0}]} {
+        if {[expr {[$tsUtil compareTo $color [[$openGLFeatureFactory jget OPENGL_COLOR_DEPTH_4444] getName]] == 0}]} {
             my setColor [$openGLFeatureFactory jget OPENGL_COLOR_DEPTH_4444]
-        } elseif {[expr {[[my jget tsUtil] compareTo $color [[$openGLFeatureFactory jget OPENGL_COLOR_DEPTH_565] getName]] == 0}]} {
+        } elseif {[expr {[$tsUtil compareTo $color [[$openGLFeatureFactory jget OPENGL_COLOR_DEPTH_565] getName]] == 0}]} {
             my setColor [$openGLFeatureFactory jget OPENGL_COLOR_DEPTH_565]
-        } elseif {[expr {[[my jget tsUtil] compareTo $color [[$openGLFeatureFactory jget OPENGL_COLOR_DEPTH_8888] getName]] == 0}]} {
+        } elseif {[expr {[$tsUtil compareTo $color [[$openGLFeatureFactory jget OPENGL_COLOR_DEPTH_8888] getName]] == 0}]} {
             my setColor [$openGLFeatureFactory jget OPENGL_COLOR_DEPTH_8888]
         } else {
             ::error [jexception Exception [string cat "OpenGLConfiguration: Error reading color: " $color]]
@@ -145,35 +147,36 @@ oo::define ::OpenGLConfiguration {
     
 
     method init {} {
+        my variable logUtil commonStrings
         set features [::Features::getInstance]
         if {[[::ChangedGameFeatureListener::getInstance] isChangedFeature [[::MainFeatureFactory::getInstance] jget STATIC]]} {
             set openGLFeatureFactory [::OpenGLFeatureFactory::getInstance]
             if {[my isOpenGL]} {
                 if {[expr {[expr {[$features isFeature [$openGLFeatureFactory jget OPENGL_2D]] || [$features isFeature [$openGLFeatureFactory jget OPENGL_3D]]}] || [$features isFeature [$openGLFeatureFactory jget OPENGL_2D_AND_3D]]}]} {
                     if {[expr {![$features isDefault [[::OpenGLFeatureFactory::getInstance] jget OPENGL]]}]} {
-                        [my jget logUtil] putF "Turning on OpenGL as Default" [self] [[my jget commonStrings] jget INIT]
+                        $logUtil putF "Turning on OpenGL as Default" [self] [$commonStrings jget INIT]
                         $features addDefault [[::OpenGLFeatureFactory::getInstance] jget OPENGL]
-                        [my jget logUtil] putF [string cat "Using OpenGL Type Feature: " [jstr [my getType]]] [self] [[my jget commonStrings] jget INIT]
+                        $logUtil putF [string cat "Using OpenGL Type Feature: " [jstr [my getType]]] [self] [$commonStrings jget INIT]
                         $features addDefault [my getType]
-                        [my jget logUtil] putF [string cat "Using OpenGL ImageColor Feature: " [jstr [my getImageColor]]] [self] [[my jget commonStrings] jget INIT]
+                        $logUtil putF [string cat "Using OpenGL ImageColor Feature: " [jstr [my getImageColor]]] [self] [$commonStrings jget INIT]
                         $features addDefault [my getImageColor]
-                        [my jget logUtil] putF [string cat "Using OpenGL Color Feature: " [jstr [my getColor]]] [self] [[my jget commonStrings] jget INIT]
+                        $logUtil putF [string cat "Using OpenGL Color Feature: " [jstr [my getColor]]] [self] [$commonStrings jget INIT]
                         $features addDefault [my getColor]
-                        [my jget logUtil] putF [string cat "Using OpenGL Version Selector Feature: " [jstr [my getVersionSelector]]] [self] [[my jget commonStrings] jget INIT]
+                        $logUtil putF [string cat "Using OpenGL Version Selector Feature: " [jstr [my getVersionSelector]]] [self] [$commonStrings jget INIT]
                         $features addDefault [my getVersionSelector]
                     }
                 } else {
-                    [my jget logUtil] putF "OpenGL is enabled, but this game does not support OpenGL (Probably from installing with the same package name from a game that had OpenGL available)" [self] [[my jget commonStrings] jget INIT]
+                    $logUtil putF "OpenGL is enabled, but this game does not support OpenGL (Probably from installing with the same package name from a game that had OpenGL available)" [self] [$commonStrings jget INIT]
                 }
             } else {
-                [my jget logUtil] putF "OpenGL is Off" [self] [[my jget commonStrings] jget INIT]
+                $logUtil putF "OpenGL is Off" [self] [$commonStrings jget INIT]
             }
         } else {
             if {[expr {[my isOpenGL] && [expr {![$features isDefault [[::OpenGLFeatureFactory::getInstance] jget OPENGL]]}]}]} {
-                ::PreLogUtil::put "OpenGL is set but not Enabled since statics where not cleared (Reboot or Complete exit is Required)" [self] [[my jget commonStrings] jget INIT]
+                ::PreLogUtil::put "OpenGL is set but not Enabled since statics where not cleared (Reboot or Complete exit is Required)" [self] [$commonStrings jget INIT]
             }
         }
-        ::PreLogUtil::put [jstr [self]] [self] [[my jget commonStrings] jget INIT]
+        ::PreLogUtil::put [jstr [self]] [self] [$commonStrings jget INIT]
     }
     
 

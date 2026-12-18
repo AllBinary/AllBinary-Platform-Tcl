@@ -29,9 +29,7 @@ oo::define ::VelocityBehaviorBase {
     }
 
     constructor {} {
-        my initDefaults_VelocityBehaviorBase
         next
-        my initFields_VelocityBehaviorBase
     }
     
 

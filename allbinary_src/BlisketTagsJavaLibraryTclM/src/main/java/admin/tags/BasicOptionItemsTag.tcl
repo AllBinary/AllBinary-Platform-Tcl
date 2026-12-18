@@ -11,35 +11,37 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.tags
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TableTag}
 
-package admin::tags::BasicOptionItemsTag;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'admin::tags::TableTag';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{propertiesHashMap} = undef;
+if {[info object isa class ::BasicOptionItemsTag]} {
+    oo::define ::BasicOptionItemsTag superclass ::TableTag
+} else {
+oo::class create ::BasicOptionItemsTag {
+    superclass ::TableTag
+}
 }
 
+oo::define ::BasicOptionItemsTag {
+    method initDefaults_BasicOptionItemsTag {} {
+        my variable propertiesHashMap
+        set propertiesHashMap {}
+    }
+    method initFields_BasicOptionItemsTag {} {
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_BasicOptionItemsTag
+        next
+        my setTagHelperFactory [::BasicOptionItemsHelperFactory new]
+        my setTagRequestHelperFactory [::BasicOptionItemsRequestHelperFactory new]
+    }
+}
+jregisterclass {admin.tags.BasicOptionItemsTag} ::BasicOptionItemsTag
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->setTagHelperFactory('admin::taghelpers::BasicOptionItemsHelperFactory'->new());
-        $self->setTagRequestHelperFactory('admin::taghelpers::BasicOptionItemsRequestHelperFactory'->new());
-    return $self;
+namespace eval ::BasicOptionItemsTag {
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-use admin::taghelpers::BasicOptionItemsHelperFactory ();
-use admin::taghelpers::BasicOptionItemsRequestHelperFactory ();
-use admin::tags::TableTag ();
-
-1;
 

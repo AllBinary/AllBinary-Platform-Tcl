@@ -23,7 +23,8 @@ oo::class create ::StreamUtil {
 
 oo::define ::StreamUtil {
     method initDefaults_StreamUtil {} {
-        my jset logUtil {}
+        my variable logUtil
+        set logUtil {}
     }
     method initFields_StreamUtil {} {
         my jset logUtil [::LogUtil::getInstance]

@@ -11,63 +11,58 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.admin.payment.gateway
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::PaymentGatewayViewAbstract}
 
-package views::admin::payment::gateway::GatewayView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'views::admin::payment::gateway::PaymentGatewayViewAbstract';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::GatewayView]} {
+    oo::define ::GatewayView superclass ::PaymentGatewayViewAbstract
+} else {
+oo::class create ::GatewayView {
+    superclass ::PaymentGatewayViewAbstract
+}
 }
 
+oo::define ::GatewayView {
+    method initDefaults_GatewayView {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_GatewayView {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    constructor {transformInfoInterface} {
+        my initDefaults_GatewayView
+        next $transformInfoInterface
+        my initFields_GatewayView
+    }
+    
 
-sub new {
-    my ($class, $transformInfoInterface) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface);
-    _init_fields($self);
-        # super(...) made $self above
-    return $self;
-}
-
-
-sub getFormData {
-    my ($self, $request) = @_;
-        $self->SUPER::getFormData($request);
-        if ('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($self->getPaymentGatewayPrimaryKey()->getName())) {
-            $self->getPaymentGatewayPrimaryKey()->setName($self->getWeblisketSession()->getPaymentMethod());
+    method getFormData {request} {
+        my [jsupermethod [self class] getFormData] $request
+        if {[[::StringValidationUtil::getInstance] isEmpty [[my getPaymentGatewayPrimaryKey] getName]]} {
+            [my getPaymentGatewayPrimaryKey] setName [[my getWeblisketSession] getPaymentMethod]
         }
-}
+    }
+    
 
-
-# throws Exception
-sub view {
-    my ($self) = @_;
+    method view {} {
         try {
-            my $paymentGatewayInterface = 'org::allbinary::data::tables::user::commerce::money::payment::gateway::PaymentGatewayEntityFactory'->getInstance()->getPaymentGatewayInterface($self->getPaymentGatewayPrimaryKey()->getStoreName(), 'org::allbinary::business::user::commerce::money::payment::types::BasicPaymentTypeUtil'->getInstance()->get($self->getPaymentGatewayPrimaryKey()->getName()));
-            return 'views::admin::payment::gateway::PaymentGatewayComponent'->new($self->getTransformInfoInterface(), $paymentGatewayInterface)->view();
-        } catch ($e) {
-            if ($views::admin::payment::gateway::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::admin::payment::gateway::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "edit()", $e);
+            set paymentGatewayInterface [[::PaymentGatewayEntityFactory::getInstance] getPaymentGatewayInterface [[my getPaymentGatewayPrimaryKey] getStoreName] [[::BasicPaymentTypeUtil::getInstance] get [[my getPaymentGatewayPrimaryKey] getName]]]
+            return [[::PaymentGatewayComponent new [my getTransformInfoInterface] $paymentGatewayInterface] view]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "edit()" $e
             }
-            die $e;
+            ::error $e
         }
+    }
+}
+jregisterclass {views.admin.payment.gateway.GatewayView} ::GatewayView
+
+namespace eval ::GatewayView {
 }
 
-use java::lang::Object ();
-# use javax::servlet::http::HttpServletRequest ();
-use org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayInterface ();
-use org::allbinary::business::user::commerce::money::payment::types::BasicPaymentTypeUtil ();
-use org::allbinary::data::tables::user::commerce::money::payment::gateway::PaymentGatewayEntityFactory ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use views::admin::payment::gateway::PaymentGatewayViewAbstract ();
-use views::admin::payment::gateway::PaymentGatewayComponent ();
-
-1;
 

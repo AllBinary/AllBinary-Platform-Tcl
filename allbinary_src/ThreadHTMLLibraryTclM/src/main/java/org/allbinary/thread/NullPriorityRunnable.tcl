@@ -11,45 +11,48 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.thread
 
-package org::allbinary::thread::NullPriorityRunnable;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::thread::PriorityRunnable';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::NullPriorityRunnable]} {
+    oo::define ::NullPriorityRunnable superclass ::JObject
+} else {
+oo::class create ::NullPriorityRunnable {
+    superclass ::JObject
+}
 }
 
+oo::define ::NullPriorityRunnable {
+    method initDefaults_NullPriorityRunnable {} {
+    }
+    method initFields_NullPriorityRunnable {} {
+        return
+    }
 
-sub getPriority {
-    my ($self) = @_;
-        return 0;
+    constructor {} {
+        next
+    }
+    
+
+    method getPriority {} {
+        return 0
+    }
+    
+
+    method isDone {} {
+        return true
+    }
+    
+
+    method reset {} {
+    }
+    
+
+    method run {} {
+    }
+}
+jregisterclass {org.allbinary.thread.NullPriorityRunnable} ::NullPriorityRunnable {::PriorityRunnable}
+
+namespace eval ::NullPriorityRunnable {
 }
 
-
-sub isDone {
-    my ($self) = @_;
-        return 1;
-}
-
-
-sub reset {
-    my ($self) = @_;
-}
-
-
-sub run {
-    my ($self) = @_;
-}
-
-use java::lang::Object ();
-use org::allbinary::thread::PriorityRunnable ();
-
-1;
 

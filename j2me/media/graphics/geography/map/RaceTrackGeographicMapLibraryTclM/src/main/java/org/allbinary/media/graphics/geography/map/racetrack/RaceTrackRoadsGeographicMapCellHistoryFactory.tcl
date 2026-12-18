@@ -29,9 +29,7 @@ oo::define ::RaceTrackRoadsGeographicMapCellHistoryFactory {
     }
     
     constructor {} {
-        my initDefaults_RaceTrackRoadsGeographicMapCellHistoryFactory
         next
-        my initFields_RaceTrackRoadsGeographicMapCellHistoryFactory
     }
     
 }

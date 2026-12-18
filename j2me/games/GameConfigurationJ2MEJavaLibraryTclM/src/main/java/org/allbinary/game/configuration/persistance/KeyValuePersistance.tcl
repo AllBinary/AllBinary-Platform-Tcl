@@ -24,7 +24,8 @@ oo::class create ::KeyValuePersistance {
 
 oo::define ::KeyValuePersistance {
     method initDefaults_KeyValuePersistance {} {
-        my jset tsUtil {}
+        my variable tsUtil
+        set tsUtil {}
     }
     method initFields_KeyValuePersistance {} {
         my jset tsUtil [::TsUtil::getInstance]

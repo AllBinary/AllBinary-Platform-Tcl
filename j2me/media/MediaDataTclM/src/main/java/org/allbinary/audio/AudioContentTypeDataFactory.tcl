@@ -23,12 +23,13 @@ oo::class create ::AudioContentTypeDataFactory {
 
 oo::define ::AudioContentTypeDataFactory {
     method initDefaults_AudioContentTypeDataFactory {} {
-        my jset MIME_AUDIO_TONE {}
-        my jset MIME_AUDIO_AMR {}
-        my jset MIME_AUDIO_AMR_WB {}
-        my jset MIME_AUDIO_WAV {}
-        my jset MIME_AUDIO_MIDI {}
-        my jset MIME_AUDIO_SP_MIDI {}
+        my variable MIME_AUDIO_TONE MIME_AUDIO_AMR MIME_AUDIO_AMR_WB MIME_AUDIO_WAV MIME_AUDIO_MIDI MIME_AUDIO_SP_MIDI
+        set MIME_AUDIO_TONE {}
+        set MIME_AUDIO_AMR {}
+        set MIME_AUDIO_AMR_WB {}
+        set MIME_AUDIO_WAV {}
+        set MIME_AUDIO_MIDI {}
+        set MIME_AUDIO_SP_MIDI {}
     }
     method initFields_AudioContentTypeDataFactory {} {
         my jset MIME_AUDIO_TONE [::AudioContentTypeData new "audio/x-tone-seq"]

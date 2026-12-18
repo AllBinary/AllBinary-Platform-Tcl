@@ -24,13 +24,14 @@ oo::class create ::LazyImageRotationAnimation {
 
 oo::define ::LazyImageRotationAnimation {
     method initDefaults_LazyImageRotationAnimation {} {
-        my jset logUtil {}
-        my jset layoutIndex 0
-        my jset instanceId 0
-        my jset animationInterfaceFactoryInterface {}
-        my jset NULL_INDEX_ANIMATION {}
-        my jset animation {}
-        my jset scaleProperties {}
+        my variable logUtil layoutIndex instanceId animationInterfaceFactoryInterface NULL_INDEX_ANIMATION animation scaleProperties
+        set logUtil {}
+        set layoutIndex 0
+        set instanceId 0
+        set animationInterfaceFactoryInterface {}
+        set NULL_INDEX_ANIMATION {}
+        set animation {}
+        set scaleProperties {}
     }
     method initFields_LazyImageRotationAnimation {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -60,10 +61,11 @@ oo::define ::LazyImageRotationAnimation {
     
 
     method setRealAnimation {} {
+        my variable animationInterfaceFactoryInterface
         try {
             set animation [my jget animation]
-            [my jget animationInterfaceFactoryInterface] setInitialScale [my jget scaleProperties]
-            my jset animation [[my jget animationInterfaceFactoryInterface] getInstance [my jget instanceId]]
+            $animationInterfaceFactoryInterface setInitialScale [my jget scaleProperties]
+            my jset animation [$animationInterfaceFactoryInterface getInstance [my jget instanceId]]
             [my jget animation] setState $animation
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
@@ -307,8 +309,9 @@ oo::class create ::LazyImageRotationAnimation_ActualRotationAnimation {
 
 oo::define ::LazyImageRotationAnimation_ActualRotationAnimation {
     method initDefaults_LazyImageRotationAnimation_ActualRotationAnimation {} {
-        my jset lazyImageRotationAnimation {}
-        my jset index 0
+        my variable lazyImageRotationAnimation index
+        set lazyImageRotationAnimation {}
+        set index 0
     }
     method initFields_LazyImageRotationAnimation_ActualRotationAnimation {} {
                 
@@ -319,7 +322,6 @@ oo::define ::LazyImageRotationAnimation_ActualRotationAnimation {
     constructor {lazyImageRotationAnimation} {
         my initDefaults_LazyImageRotationAnimation_ActualRotationAnimation
                 next [::AngleInfo::getInstance [[::AngleFactory::getInstance] jget QUARTER_TOTAL_ANGLE]] [::CircularIndexUtil::createInstance 4] [my jget animationBehavior]
-                my initFields_LazyImageRotationAnimation_ActualRotationAnimation
                 my jset lazyImageRotationAnimation $lazyImageRotationAnimation
             }
             

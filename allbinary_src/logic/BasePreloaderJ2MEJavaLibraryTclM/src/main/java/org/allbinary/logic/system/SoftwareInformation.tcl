@@ -23,9 +23,10 @@ oo::class create ::SoftwareInformation {
 
 oo::define ::SoftwareInformation {
     method initDefaults_SoftwareInformation {} {
-        my jset name {}
-        my jset shortName {}
-        my jset version {}
+        my variable name shortName version
+        set name {}
+        set shortName {}
+        set version {}
     }
     method initFields_SoftwareInformation {} {
         
@@ -37,7 +38,6 @@ oo::define ::SoftwareInformation {
     constructor {name version shortName} {
         my initDefaults_SoftwareInformation
         next
-        my initFields_SoftwareInformation
         my jset name $name
         my jset version $version
         my jset shortName [jstr [[[::StringMaker new] append $shortName] append [::KotlinUtil::getShortName]]]

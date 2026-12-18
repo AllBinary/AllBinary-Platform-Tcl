@@ -29,9 +29,7 @@ oo::define ::LayerManagerEventListener {
     }
 
     constructor {} {
-        my initDefaults_LayerManagerEventListener
         next
-        my initFields_LayerManagerEventListener
     }
     
 

@@ -11,62 +11,69 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tables.user.commerce.money.payment
 
-# Java interface
-package org::allbinary::data::tables::user::commerce::money::payment::PaymentEntityInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::data::tables::BasicDataTableInterface';
-
-
-
-sub getLastId {
-    my ($self, $userName) = @_;
-    die "abstract method getLastId";
+if {[info object isa class ::PaymentEntityInterface]} {
+    oo::define ::PaymentEntityInterface superclass ::JObject
+} else {
+oo::class create ::PaymentEntityInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::PaymentEntityInterface {
+    method initDefaults_PaymentEntityInterface {} {
+    }
+    method initFields_PaymentEntityInterface {} {
+        return
+    }
+    
 
-sub setDefault {
-    my ($self, $userName, $index) = @_;
-    die "abstract method setDefault";
+    method getLastId {userName} {
+        ::error [jexception AbstractMethodError getLastId]
+    }
+    
+
+    method setDefault {userName index} {
+        ::error [jexception AbstractMethodError setDefault]
+    }
+    
+
+    method getDefault {userName} {
+        ::error [jexception AbstractMethodError getDefault]
+    }
+    
+
+    method get {userName} {
+        ::error [jexception AbstractMethodError get]
+    }
+    
+    method add {args} {
+        if {[llength $args] == 2} {
+            lassign $args userName paymentInterface
+        ::error [jexception AbstractMethodError add]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    method remove {args} {
+        if {[llength $args] == 2} {
+            lassign $args userName index
+        ::error [jexception AbstractMethodError remove]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+
+    method insert {values} {
+        ::error [jexception AbstractMethodError insert]
+    }
+}
+jregisterclass {org.allbinary.data.tables.user.commerce.money.payment.PaymentEntityInterface} ::PaymentEntityInterface {::BasicDataTableInterface}
+
+namespace eval ::PaymentEntityInterface {
 }
 
-
-sub getDefault {
-    my ($self, $userName) = @_;
-    die "abstract method getDefault";
-}
-
-
-sub get {
-    my ($self, $userName) = @_;
-    die "abstract method get";
-}
-
-
-sub add {
-    my ($self, $userName, $paymentInterface) = @_;
-    die "abstract method add";
-}
-
-
-sub remove {
-    my ($self, $userName, $index) = @_;
-    die "abstract method remove";
-}
-
-
-sub insert {
-    my ($self, $values) = @_;
-    die "abstract method insert";
-}
-
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::user::commerce::money::payment::PaymentInterface ();
-use org::allbinary::data::tables::BasicDataTableInterface ();
-
-1;
 

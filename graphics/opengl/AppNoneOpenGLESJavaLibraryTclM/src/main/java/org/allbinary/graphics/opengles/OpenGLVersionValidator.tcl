@@ -11,54 +11,70 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.graphics.opengles
 
-package org::allbinary::graphics::opengles::OpenGLVersionValidator;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::graphics::opengles::OpenGLVersionValidator'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{EGL_CONTEXT_CLIENT_VERSION_VALUE} = -1;
+if {[info object isa class ::OpenGLVersionValidator]} {
+    oo::define ::OpenGLVersionValidator superclass ::JObject
+} else {
+oo::class create ::OpenGLVersionValidator {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+oo::define ::OpenGLVersionValidator {
+    method initDefaults_OpenGLVersionValidator {} {
+        my variable EGL_CONTEXT_CLIENT_VERSION_VALUE
+        set EGL_CONTEXT_CLIENT_VERSION_VALUE 0
+    }
+    method initFields_OpenGLVersionValidator {} {
+        my jset EGL_CONTEXT_CLIENT_VERSION_VALUE [expr {-1}]
+        return
+    }
+
+    constructor {} {
+        my initDefaults_OpenGLVersionValidator
+        next
+        my initFields_OpenGLVersionValidator
+    }
+    
+    
+
+    method isGL31OrHigher {} {
+        return false
+    }
+    
+
+    method isAvailable {glVersionRequired} {
+        return false
+    }
+    
+
+    method setShaderComposite {shaderComposite anyType} {
+    }
+}
+jregisterclass {org.allbinary.graphics.opengles.OpenGLVersionValidator} ::OpenGLVersionValidator
+
+namespace eval ::OpenGLVersionValidator {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::OpenGLVersionValidator new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::OpenGLVersionValidator::staticGet_instance]
+    }
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::graphics::opengles::OpenGLVersionValidator::instance;
-}
-
-
-sub isGL31OrHigher {
-    my ($self) = @_;
-        return 0;
-}
-
-
-sub isAvailable {
-    my ($self, $glVersionRequired) = @_;
-        return 0;
-}
-
-
-sub setShaderComposite {
-    my ($self, $shaderComposite, $anyType) = @_;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::graphics::opengles::shader::ShaderComposite ();
-
-1;
 

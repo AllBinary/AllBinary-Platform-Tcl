@@ -30,9 +30,7 @@ oo::define ::LazyProgressCanvas {
     }
     
     constructor {title backgroundBasicColor foregroundBasicColor} {
-        my initDefaults_LazyProgressCanvas
         next $title $backgroundBasicColor $foregroundBasicColor
-        my initFields_LazyProgressCanvas
     }
     
 

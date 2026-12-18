@@ -11,37 +11,40 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.generic.constraints
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::MotionRectangleConstraints}
 
-package org::allbinary::input::automation::module::generic::constraints::NoMotionRectangleConstraints;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::input::automation::module::MotionRectangleConstraints';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-        $self->setMinDimension('org::allbinary::input::automation::module::generic::constraints::Dimension'->new(0, 0));
-        $self->setMinArea(0);
-        $self->setMaxDimension('org::allbinary::input::automation::module::generic::constraints::Dimension'->new(2147483647, 2147483647));
-        $self->setMaxMotionRectangles(2147483647);
-    return $self;
+if {[info object isa class ::NoMotionRectangleConstraints]} {
+    oo::define ::NoMotionRectangleConstraints superclass ::MotionRectangleConstraints
+} else {
+oo::class create ::NoMotionRectangleConstraints {
+    superclass ::MotionRectangleConstraints
+}
 }
 
+oo::define ::NoMotionRectangleConstraints {
+    method initDefaults_NoMotionRectangleConstraints {} {
+    }
+    method initFields_NoMotionRectangleConstraints {} {
+        return
+    }
+    
+    constructor {} {
+        next
+        my setMinDimension [::Dimension new 0 0]
+        my setMinArea 0
+        my setMaxDimension [::Dimension new [::Integer::staticGet_MAX_VALUE] [::Integer::staticGet_MAX_VALUE]]
+        my setMaxMotionRectangles [::Integer::staticGet_MAX_VALUE]
+    }
+    
 
-sub isValid {
-    my ($self, $frame, $bufferedImage, $rectangle) = @_;
-        return 1;
+    method isValid {frame bufferedImage rectangle} {
+        return true
+    }
+}
+jregisterclass {org.allbinary.input.automation.module.generic.constraints.NoMotionRectangleConstraints} ::NoMotionRectangleConstraints
+
+namespace eval ::NoMotionRectangleConstraints {
 }
 
-use java::lang::Object ();
-# use java::awt ();
-# use java::awt::image::BufferedImage ();
-use org::allbinary::input::automation::module::MotionRectangleConstraints ();
-use org::allbinary::input::automation::module::generic::constraints::Dimension ();
-
-1;
 

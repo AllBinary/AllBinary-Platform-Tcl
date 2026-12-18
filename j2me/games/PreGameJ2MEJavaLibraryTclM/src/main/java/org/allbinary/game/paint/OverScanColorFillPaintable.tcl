@@ -30,9 +30,7 @@ oo::define ::OverScanColorFillPaintable {
     }
     
     constructor {basicColor} {
-        my initDefaults_OverScanColorFillPaintable
         next $basicColor
-        my initFields_OverScanColorFillPaintable
     }
     
 

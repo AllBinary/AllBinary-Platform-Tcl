@@ -24,7 +24,8 @@ oo::class create ::GeographicMapCellPositionEvent {
 
 oo::define ::GeographicMapCellPositionEvent {
     method initDefaults_GeographicMapCellPositionEvent {} {
-        my jset geographicMapCellPosition {}
+        my variable geographicMapCellPosition
+        set geographicMapCellPosition {}
     }
     method initFields_GeographicMapCellPositionEvent {} {
         my jset geographicMapCellPosition [[::CellPositionFactory::getInstance] jget NONE]

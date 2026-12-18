@@ -23,9 +23,10 @@ oo::class create ::Driver {
 
 oo::define ::Driver {
     method initDefaults_Driver {} {
-        my jset turnSpeed {}
-        my jset trackPathSelectionSkill {}
-        my jset aggression {}
+        my variable turnSpeed trackPathSelectionSkill aggression
+        set turnSpeed {}
+        set trackPathSelectionSkill {}
+        set aggression {}
     }
     method initFields_Driver {} {
         my jset turnSpeed [[::SmallIntegerSingletonFactory::getInstance] getAt 0]

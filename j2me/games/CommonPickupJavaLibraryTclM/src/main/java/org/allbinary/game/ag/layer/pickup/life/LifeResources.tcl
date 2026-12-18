@@ -23,7 +23,8 @@ oo::class create ::LifeResources {
 
 oo::define ::LifeResources {
     method initDefaults_LifeResources {} {
-        my jset RESOURCE {}
+        my variable RESOURCE
+        set RESOURCE {}
     }
     method initFields_LifeResources {} {
         my jset RESOURCE "life_drop_20_by_20.png"

@@ -23,7 +23,8 @@ oo::class create ::ThreedObjResources {
 
 oo::define ::ThreedObjResources {
     method initDefaults_ThreedObjResources {} {
-        my jset hashtable {}
+        my variable hashtable
+        set hashtable {}
     }
     method initFields_ThreedObjResources {} {
         my jset hashtable [[::StdUtil::getInstance] createHashtable]

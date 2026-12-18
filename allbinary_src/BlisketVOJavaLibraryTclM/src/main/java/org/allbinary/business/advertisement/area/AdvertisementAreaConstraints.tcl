@@ -11,67 +11,63 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.advertisement.area
 
-package org::allbinary::business::advertisement::area::AdvertisementAreaConstraints;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::business::advertisement::area::AdvertisementAreaConstraintsInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{displayInBrowserContraintsInterface} = undef;
-    $self->{twoDimensionConstraintsInterface} = undef;
+if {[info object isa class ::AdvertisementAreaConstraints]} {
+    oo::define ::AdvertisementAreaConstraints superclass ::JObject
+} else {
+oo::class create ::AdvertisementAreaConstraints {
+    superclass ::JObject
+}
 }
 
+oo::define ::AdvertisementAreaConstraints {
+    method initDefaults_AdvertisementAreaConstraints {} {
+        my variable displayInBrowserContraintsInterface twoDimensionConstraintsInterface
+        set displayInBrowserContraintsInterface {}
+        set twoDimensionConstraintsInterface {}
+    }
+    method initFields_AdvertisementAreaConstraints {} {
+        
+        
+        return
+    }
+    
+    constructor {document} {
+        my initDefaults_AdvertisementAreaConstraints
+        next
+        set node [::DomSearchHelper::getNode [[::AdvertisementAreaData::getInstance] jget NAME] [$document getChildNodes]]
+        my jset displayInBrowserContraintsInterface [::DisplayInBrowserContraints new $node]
+        my jset twoDimensionConstraintsInterface [::TwoDimensionalConstraint new $node]
+    }
+    
 
-sub new {
-    my ($class, $document) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        my $node = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode('org::allbinary::business::advertisement::area::AdvertisementAreaData'->getInstance()->{NAME}, $document->getChildNodes());
-        $self->{displayInBrowserContraintsInterface} = 'org::allbinary::logic::control::contraints::display::browser::DisplayInBrowserContraints'->new($node);
-        $self->{twoDimensionConstraintsInterface} = 'org::allbinary::logic::control::contraints::size::TwoDimensionalConstraint'->new($node);
-    return $self;
+    method setDisplayInBrowserContraints {displayInBrowserContraintsInterface} {
+        my jset displayInBrowserContraintsInterface $displayInBrowserContraintsInterface
+    }
+    
+    method getTwoDimensionContraints {args} {
+        if {[llength $args] == 1} {
+            lassign $args twoDimensionConstraintsInterface
+        my jset twoDimensionConstraintsInterface $twoDimensionConstraintsInterface
+            return
+        }
+        if {[llength $args] == 0} {
+        return [my jget twoDimensionConstraintsInterface]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+
+    method getDisplayInBrowserContraints {} {
+        return [my jget displayInBrowserContraintsInterface]
+    }
+    
+}
+jregisterclass {org.allbinary.business.advertisement.area.AdvertisementAreaConstraints} ::AdvertisementAreaConstraints {::AdvertisementAreaConstraintsInterface}
+
+namespace eval ::AdvertisementAreaConstraints {
 }
 
-
-sub setDisplayInBrowserContraints {
-    my ($self, $displayInBrowserContraintsInterface) = @_;
-        $self->{displayInBrowserContraintsInterface} = $displayInBrowserContraintsInterface;
-}
-
-
-sub getTwoDimensionContraints {
-    my ($self, $twoDimensionConstraintsInterface) = @_;
-        $self->{twoDimensionConstraintsInterface} = $twoDimensionConstraintsInterface;
-}
-
-
-sub getDisplayInBrowserContraints {
-    my ($self) = @_;
-        return $self->{displayInBrowserContraintsInterface};
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub getTwoDimensionContraints {
-    my ($self) = @_;
-        return $self->{twoDimensionConstraintsInterface};
-}
-
-use java::lang::Object ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::allbinary::logic::control::contraints::display::browser::DisplayInBrowserContraints ();
-use org::allbinary::logic::control::contraints::display::browser::DisplayInBrowserContraintsInterface ();
-use org::allbinary::logic::control::contraints::size::TwoDimensionalConstraint ();
-use org::allbinary::logic::control::contraints::size::TwoDimensionalConstraintInterface ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::business::advertisement::area::AdvertisementAreaConstraintsInterface ();
-use org::allbinary::business::advertisement::area::AdvertisementAreaData ();
-
-1;
 

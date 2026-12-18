@@ -11,33 +11,34 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.dhtml.style.css.property
 
-package org::allbinary::logic::visual::dhtml::style::css::property::CssPropertyValidationFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::CssPropertyValidationFactory]} {
+    oo::define ::CssPropertyValidationFactory superclass ::JObject
+} else {
+oo::class create ::CssPropertyValidationFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::CssPropertyValidationFactory {
+    method initDefaults_CssPropertyValidationFactory {} {
+    }
+    method initFields_CssPropertyValidationFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.logic.visual.dhtml.style.css.property.CssPropertyValidationFactory} ::CssPropertyValidationFactory
 
-# throws Exception
-sub getInstance {
-    my ($class, $node) = @_;
-        return 'org::allbinary::logic::visual::dhtml::style::css::property::font::FontFamilyValidation'->new($node);
+namespace eval ::CssPropertyValidationFactory {
+    proc getInstance {node} {
+        return [::FontFamilyValidation new $node]
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::control::validate::ValidationInterface ();
-use org::allbinary::logic::visual::dhtml::style::css::property::font::FontFamilyValidation ();
-use org::w3c::dom::Node ();
-
-1;
 

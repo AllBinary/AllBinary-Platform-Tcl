@@ -11,102 +11,118 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.graphics.j2me.workarea.properties
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::JPanel}
 
-package org::allbinary::graphics::j2me::workarea::properties::PropertiesJPanel;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{rotateJButton} = undef;
-    $self->{copyVerticalJButton} = undef;
-    $self->{leftJButton} = undef;
-    $self->{rotateJPanel} = undef;
-    $self->{angleJTextField} = undef;
-    $self->{workAreaPropertiesJPanel} = undef;
-    $self->{modifierJPanel} = undef;
-    $self->{upJButton} = undef;
-    $self->{jPanel8} = undef;
-    $self->{downJButton} = undef;
-    $self->{jPanel7} = undef;
-    $self->{rightJButton} = undef;
-    $self->{copyHorizontalJButton} = undef;
+if {[info object isa class ::PropertiesJPanel]} {
+    oo::define ::PropertiesJPanel superclass ::JPanel
+} else {
+oo::class create ::PropertiesJPanel {
+    superclass ::JPanel
+}
 }
 
+oo::define ::PropertiesJPanel {
+    method initDefaults_PropertiesJPanel {} {
+        my variable rotateJButton copyVerticalJButton leftJButton rotateJPanel angleJTextField workAreaPropertiesJPanel modifierJPanel upJButton jPanel8 downJButton jPanel7 rightJButton copyHorizontalJButton
+        set rotateJButton {}
+        set copyVerticalJButton {}
+        set leftJButton {}
+        set rotateJPanel {}
+        set angleJTextField {}
+        set workAreaPropertiesJPanel {}
+        set modifierJPanel {}
+        set upJButton {}
+        set jPanel8 {}
+        set downJButton {}
+        set jPanel7 {}
+        set rightJButton {}
+        set copyHorizontalJButton {}
+    }
+    method initFields_PropertiesJPanel {} {
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_PropertiesJPanel
+        next
+        my initComponents
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->initComponents();
-    return $self;
+    method set {panel} {
+        [my jget workAreaPropertiesJPanel] add $panel
+        my repaint
+    }
+    
+
+    method initComponents {} {
+        my variable rotateJButton copyVerticalJButton leftJButton rotateJPanel angleJTextField workAreaPropertiesJPanel modifierJPanel upJButton jPanel8 downJButton jPanel7 rightJButton copyHorizontalJButton
+        my jset workAreaPropertiesJPanel [::JPanel new]
+        my jset modifierJPanel [::JPanel new]
+        my jset copyVerticalJButton [::JButton new]
+        my jset copyHorizontalJButton [::JButton new]
+        my jset rotateJPanel [::JPanel new]
+        my jset rotateJButton [::JButton new]
+        my jset angleJTextField [::JTextField new]
+        my jset jPanel7 [::JPanel new]
+        my jset upJButton [::JButton new]
+        my jset downJButton [::JButton new]
+        my jset jPanel8 [::JPanel new]
+        my jset leftJButton [::JButton new]
+        my jset rightJButton [::JButton new]
+        my setLayout [::GridLayout new 2 1]
+        $workAreaPropertiesJPanel setLayout [::GridLayout new]
+        my add $workAreaPropertiesJPanel
+        $modifierJPanel setLayout [::GridLayout new 6 0]
+        $copyVerticalJButton setFont [::Font new "Dialog" 0 10]
+        $copyVerticalJButton setText "Copy Vertical"
+        $modifierJPanel add $copyVerticalJButton
+        $copyHorizontalJButton setFont [::Font new "Dialog" 0 10]
+        $copyHorizontalJButton setText "Copy Horizontal"
+        $modifierJPanel add $copyHorizontalJButton
+        $rotateJPanel setLayout [::GridLayout new 1 2]
+        $rotateJButton setFont [::Font new "Dialog" 0 10]
+        $rotateJButton setText "Rotate"
+        $rotateJPanel add $rotateJButton
+        $angleJTextField setText "Angle"
+        $rotateJPanel add $angleJTextField
+        $modifierJPanel add $rotateJPanel
+        $jPanel7 setLayout [::GridLayout new 1 2]
+        $upJButton setFont [::Font new "Dialog" 0 10]
+        $upJButton setText "Up"
+        $jPanel7 add $upJButton
+        $downJButton setFont [::Font new "Dialog" 0 10]
+        $downJButton setText "Down"
+        $jPanel7 add $downJButton
+        $modifierJPanel add $jPanel7
+        $jPanel8 setLayout [::GridLayout new 1 2]
+        $leftJButton setFont [::Font new "Dialog" 0 10]
+        $leftJButton setText "Left"
+        $jPanel8 add $leftJButton
+        $rightJButton setFont [::Font new "Dialog" 0 10]
+        $rightJButton setText "Right"
+        $jPanel8 add $rightJButton
+        $modifierJPanel add $jPanel8
+        my add $modifierJPanel
+    }
+}
+jregisterclass {org.allbinary.graphics.j2me.workarea.properties.PropertiesJPanel} ::PropertiesJPanel
+
+namespace eval ::PropertiesJPanel {
 }
 
-
-sub set {
-    my ($self, $panel) = @_;
-        $self->{workAreaPropertiesJPanel}->add($panel);
-        $self->repaint();
-}
-
-
-sub initComponents {
-    my ($self) = @_;
-        $self->{workAreaPropertiesJPanel} = 'javax::swing::JPanel'->new();
-        $self->{modifierJPanel} = 'javax::swing::JPanel'->new();
-        $self->{copyVerticalJButton} = 'javax::swing::JButton'->new();
-        $self->{copyHorizontalJButton} = 'javax::swing::JButton'->new();
-        $self->{rotateJPanel} = 'javax::swing::JPanel'->new();
-        $self->{rotateJButton} = 'javax::swing::JButton'->new();
-        $self->{angleJTextField} = 'javax::swing::JTextField'->new();
-        $self->{jPanel7} = 'javax::swing::JPanel'->new();
-        $self->{upJButton} = 'javax::swing::JButton'->new();
-        $self->{downJButton} = 'javax::swing::JButton'->new();
-        $self->{jPanel8} = 'javax::swing::JPanel'->new();
-        $self->{leftJButton} = 'javax::swing::JButton'->new();
-        $self->{rightJButton} = 'javax::swing::JButton'->new();
-        $self->setLayout('java::awt::GridLayout'->new(2, 1));
-        $self->{workAreaPropertiesJPanel}->setLayout('java::awt::GridLayout'->new());
-        $self->add($self->{workAreaPropertiesJPanel});
-        $self->{modifierJPanel}->setLayout('java::awt::GridLayout'->new(6, 0));
-        $self->{copyVerticalJButton}->setFont('java::awt::Font'->new("Dialog", 0, 10));
-        $self->{copyVerticalJButton}->setText("Copy Vertical");
-        $self->{modifierJPanel}->add($self->{copyVerticalJButton});
-        $self->{copyHorizontalJButton}->setFont('java::awt::Font'->new("Dialog", 0, 10));
-        $self->{copyHorizontalJButton}->setText("Copy Horizontal");
-        $self->{modifierJPanel}->add($self->{copyHorizontalJButton});
-        $self->{rotateJPanel}->setLayout('java::awt::GridLayout'->new(1, 2));
-        $self->{rotateJButton}->setFont('java::awt::Font'->new("Dialog", 0, 10));
-        $self->{rotateJButton}->setText("Rotate");
-        $self->{rotateJPanel}->add($self->{rotateJButton});
-        $self->{angleJTextField}->setText("Angle");
-        $self->{rotateJPanel}->add($self->{angleJTextField});
-        $self->{modifierJPanel}->add($self->{rotateJPanel});
-        $self->{jPanel7}->setLayout('java::awt::GridLayout'->new(1, 2));
-        $self->{upJButton}->setFont('java::awt::Font'->new("Dialog", 0, 10));
-        $self->{upJButton}->setText("Up");
-        $self->{jPanel7}->add($self->{upJButton});
-        $self->{downJButton}->setFont('java::awt::Font'->new("Dialog", 0, 10));
-        $self->{downJButton}->setText("Down");
-        $self->{jPanel7}->add($self->{downJButton});
-        $self->{modifierJPanel}->add($self->{jPanel7});
-        $self->{jPanel8}->setLayout('java::awt::GridLayout'->new(1, 2));
-        $self->{leftJButton}->setFont('java::awt::Font'->new("Dialog", 0, 10));
-        $self->{leftJButton}->setText("Left");
-        $self->{jPanel8}->add($self->{leftJButton});
-        $self->{rightJButton}->setFont('java::awt::Font'->new("Dialog", 0, 10));
-        $self->{rightJButton}->setText("Right");
-        $self->{jPanel8}->add($self->{rightJButton});
-        $self->{modifierJPanel}->add($self->{jPanel8});
-        $self->add($self->{modifierJPanel});
-}
-
-use java::lang::Object ();
-# use javax::swing ();
-
-1;
 

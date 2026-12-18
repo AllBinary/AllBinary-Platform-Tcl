@@ -11,81 +11,73 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tree.dom
 
-package org::allbinary::data::tree::dom::FileTableMapping;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::data::tables::TableMappingInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{file} = undef;
+if {[info object isa class ::FileTableMapping]} {
+    oo::define ::FileTableMapping superclass ::JObject
+} else {
+oo::class create ::FileTableMapping {
+    superclass ::JObject
+}
 }
 
+oo::define ::FileTableMapping {
+    method initDefaults_FileTableMapping {} {
+        my variable file
+        set file {}
+    }
+    method initFields_FileTableMapping {} {
+        
+        return
+    }
+    
+    constructor {file} {
+        my initDefaults_FileTableMapping
+        next
+        my jset file $file
+    }
+    
 
-sub new {
-    my ($class, $file) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{file} = $file;
-    return $self;
+    method getKey {} {
+        return [[my jget file] getPath]
+    }
+    
+
+    method toVector {} {
+        my variable file
+        set filePropertyVector [::BasicArrayListD new]
+        $filePropertyVector add [$file getAbsolutePath]
+        $filePropertyVector add [$file getCanonicalPath]
+        $filePropertyVector add [$file getName]
+        $filePropertyVector add [$file getParent]
+        $filePropertyVector add [$file getPath]
+        return $filePropertyVector
+    }
+    
+
+    method toHashMap {} {
+        my variable file
+        set filePropertyHashMap [[::StdUtil::getInstance] createHashMap]
+        set pathData [::AbPathData::getInstance]
+        set pathUtil [::PathUtil::getInstance]
+        set rootFileName [$pathData getNameFromPath [$pathUtil getWithoutExtension [$file getPath]]]
+        set fileData [::FileData::getInstance]
+        $filePropertyHashMap put [$fileData jget ROOT_NAME] $rootFileName
+        $filePropertyHashMap put [$fileData jget ISFILE] [jstr [jstr [$file isFile]]]
+        $filePropertyHashMap put [$fileData jget ISDIRECTORY] [jstr [jstr [$file isDirectory]]]
+        $filePropertyHashMap put [$fileData jget ISHIDDEN] [jstr [jstr [$file isHidden]]]
+        $filePropertyHashMap put [$fileData jget ISABSOLUTE] [jstr [jstr [$file isAbsolute]]]
+        $filePropertyHashMap put [$fileData jget ABSOLUTE_PATH] [$file getAbsolutePath]
+        $filePropertyHashMap put [$fileData jget CANONICAL_PATH] [$file getCanonicalPath]
+        $filePropertyHashMap put [$fileData jget NAME] [$file getName]
+        $filePropertyHashMap put [$fileData jget PARENT] [$file getParent]
+        $filePropertyHashMap put [$fileData jget PATH] [$file getPath]
+        return $filePropertyHashMap
+    }
+}
+jregisterclass {org.allbinary.data.tree.dom.FileTableMapping} ::FileTableMapping {::TableMappingInterface}
+
+namespace eval ::FileTableMapping {
 }
 
-
-# throws Exception
-sub getKey {
-    my ($self) = @_;
-        return $self->{file}->getPath();
-}
-
-
-# throws Exception
-sub toVector {
-    my ($self) = @_;
-        my $filePropertyVector = 'org::allbinary::util::BasicArrayListD'->new();
-        $filePropertyVector->add($self->{file}->getAbsolutePath());
-        $filePropertyVector->add($self->{file}->getCanonicalPath());
-        $filePropertyVector->add($self->{file}->getName());
-        $filePropertyVector->add($self->{file}->getParent());
-        $filePropertyVector->add($self->{file}->getPath());
-        return $filePropertyVector;
-}
-
-
-# throws Exception
-sub toHashMap {
-    my ($self) = @_;
-        my $filePropertyHashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        my $pathData = 'org::allbinary::logic::io::path::AbPathData'->getInstance();
-        my $pathUtil = 'org::allbinary::logic::io::path::PathUtil'->getInstance();
-        my $rootFileName = $pathData->getNameFromPath($pathUtil->getWithoutExtension($self->{file}->getPath()));
-        my $fileData = 'org::allbinary::logic::io::file::FileData'->getInstance();
-        $filePropertyHashMap->put($fileData->{ROOT_NAME}, $rootFileName);
-        $filePropertyHashMap->put($fileData->{ISFILE}, ("" . ($self->{file}->isFile()))->toString());
-        $filePropertyHashMap->put($fileData->{ISDIRECTORY}, ("" . ($self->{file}->isDirectory()))->toString());
-        $filePropertyHashMap->put($fileData->{ISHIDDEN}, ("" . ($self->{file}->isHidden()))->toString());
-        $filePropertyHashMap->put($fileData->{ISABSOLUTE}, ("" . ($self->{file}->isAbsolute()))->toString());
-        $filePropertyHashMap->put($fileData->{ABSOLUTE_PATH}, $self->{file}->getAbsolutePath());
-        $filePropertyHashMap->put($fileData->{CANONICAL_PATH}, $self->{file}->getCanonicalPath());
-        $filePropertyHashMap->put($fileData->{NAME}, $self->{file}->getName());
-        $filePropertyHashMap->put($fileData->{PARENT}, $self->{file}->getParent());
-        $filePropertyHashMap->put($fileData->{PATH}, $self->{file}->getPath());
-        return $filePropertyHashMap;
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::data::tables::TableMappingInterface ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::file::FileData ();
-use org::allbinary::logic::io::path::AbPathData ();
-use org::allbinary::logic::io::path::PathUtil ();
-
-1;
 

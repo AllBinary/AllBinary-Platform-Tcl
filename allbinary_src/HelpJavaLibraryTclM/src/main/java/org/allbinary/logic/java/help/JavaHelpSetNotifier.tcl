@@ -11,52 +11,66 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.java.help
 
-package org::allbinary::logic::java::help::JavaHelpSetNotifier;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $vector, 'java::lang::LazyStatic', sub { 'org::allbinary::util::BasicArrayListD'->new() };
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::JavaHelpSetNotifier]} {
+    oo::define ::JavaHelpSetNotifier superclass ::JObject
+} else {
+oo::class create ::JavaHelpSetNotifier {
+    superclass ::JObject
+}
 }
 
-
-sub get {
-    my ($class) = @_;
-        return $org::allbinary::logic::java::help::JavaHelpSetNotifier::vector;
+oo::define ::JavaHelpSetNotifier {
+    method initDefaults_JavaHelpSetNotifier {} {
+    }
+    method initFields_JavaHelpSetNotifier {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+    
 }
+jregisterclass {org.allbinary.logic.java.help.JavaHelpSetNotifier} ::JavaHelpSetNotifier
 
-
-sub isNotified {
-    my ($class, $helpSet) = @_;
-        my $isNotified = 0;
-        my $url = $helpSet->getHelpSetURL();
-        my $size = $org::allbinary::logic::java::help::JavaHelpSetNotifier::vector->size();
-        my $urlArray = $org::allbinary::logic::java::help::JavaHelpSetNotifier::vector->toArray();
-        for (my $i = 0; $i < $size; $i++) {
-            my $nextURL = $urlArray->[$i];
-            if (($url->toString() cmp $nextURL->toString()) == 0) {
-                $isNotified = 1;
+namespace eval ::JavaHelpSetNotifier {
+    variable vectorValue {}
+    variable vectorSet 0
+    proc staticGet_vector {} {
+        variable vectorValue
+        variable vectorSet
+        if {!$vectorSet} {
+            set vectorSet 1
+            set vectorValue [::BasicArrayListD new]
+        }
+        return $vectorValue
+    }
+    proc staticSet_vector {value} {
+        variable vectorValue
+        variable vectorSet
+        set vectorSet 1
+        set vectorValue $value
+    }
+    proc get {} {
+        return [::JavaHelpSetNotifier::staticGet_vector]
+    }
+    proc isNotified {helpSet} {
+        set isNotified false
+        set url [$helpSet getHelpSetURL]
+        set size [[::JavaHelpSetNotifier::staticGet_vector] size]
+        set urlArray [[::JavaHelpSetNotifier::staticGet_vector] toArray]
+        for {set i 0} {[expr {$i < $size}]} {jpostincr i 1} {
+            set nextURL [$urlArray get $i]
+            if {[expr {[jcompareto [jstr $url] [jstr $nextURL]] == 0}]} {
+                set isNotified true
             }
         }
-        $org::allbinary::logic::java::help::JavaHelpSetNotifier::vector->add($url);
-        return $isNotified;
+        [::JavaHelpSetNotifier::staticGet_vector] add $url
+        return $isNotified
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use java::net::URL ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-# use javax::help::HelpSet ();
-
-1;
 

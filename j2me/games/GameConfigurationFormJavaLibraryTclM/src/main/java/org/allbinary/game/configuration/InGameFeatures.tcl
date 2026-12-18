@@ -30,9 +30,7 @@ oo::define ::InGameFeatures {
     }
 
     constructor {} {
-        my initDefaults_InGameFeatures
         next
-        my initFields_InGameFeatures
     }
     
 

@@ -24,15 +24,16 @@ oo::class create ::CurrentlyPressedTouchButtonSingletonDebug {
 
 oo::define ::CurrentlyPressedTouchButtonSingletonDebug {
     method initDefaults_CurrentlyPressedTouchButtonSingletonDebug {} {
-        my jset string {}
-        my jset listString {}
-        my jset appendText {}
-        my jset PRESSED_AND_FIRED {}
-        my jset PRESSED_AND_NOT_FIRED {}
-        my jset ASSOCIATED_RELEASED_AND_FIRED {}
-        my jset RELEASED_AND_FIRED {}
-        my jset RELEASED_AND_FIRED_2 {}
-        my jset RELEASED_AND_NOT_FIRED {}
+        my variable string listString appendText PRESSED_AND_FIRED PRESSED_AND_NOT_FIRED ASSOCIATED_RELEASED_AND_FIRED RELEASED_AND_FIRED RELEASED_AND_FIRED_2 RELEASED_AND_NOT_FIRED
+        set string {}
+        set listString {}
+        set appendText {}
+        set PRESSED_AND_FIRED {}
+        set PRESSED_AND_NOT_FIRED {}
+        set ASSOCIATED_RELEASED_AND_FIRED {}
+        set RELEASED_AND_FIRED {}
+        set RELEASED_AND_FIRED_2 {}
+        set RELEASED_AND_NOT_FIRED {}
     }
     method initFields_CurrentlyPressedTouchButtonSingletonDebug {} {
         my jset string [[::StringUtil::getInstance] jget EMPTY_STRING]
@@ -56,24 +57,27 @@ oo::define ::CurrentlyPressedTouchButtonSingletonDebug {
     
 
     method appendTouchButtonInput {append touchButtonInput} {
+        my variable appendText
         set stringBuffer [::StringMaker new]
         $stringBuffer append [jstr $touchButtonInput]
         $stringBuffer append [[::CommonSeps::getInstance] jget SPACE]
         $stringBuffer append $append
         my jset appendText [jstr $stringBuffer]
-        my jset string [jstr [[[::StringMaker new] append [my jget listString]] append [my jget appendText]]]
+        my jset string [jstr [[[::StringMaker new] append [my jget listString]] append $appendText]]
     }
     
 
     method append {append} {
-        my jset appendText [jstr [[[::StringMaker new] append [my jget appendText]] append $append]]
-        my jset string [jstr [[[::StringMaker new] append [my jget listString]] append [my jget appendText]]]
+        my variable appendText
+        my jset appendText [jstr [[[::StringMaker new] append $appendText] append $append]]
+        my jset string [jstr [[[::StringMaker new] append [my jget listString]] append $appendText]]
     }
     
 
     method clearLog {x y} {
+        my variable appendText
         my jset appendText [jstr [[[::StringMaker new] append [::GPoint::toStringStatic $x $y 0]] append [[::CommonSeps::getInstance] jget SPACE]]]
-        my jset string [jstr [[[::StringMaker new] append [my jget listString]] append [my jget appendText]]]
+        my jset string [jstr [[[::StringMaker new] append [my jget listString]] append $appendText]]
     }
     
 
@@ -108,25 +112,28 @@ oo::define ::CurrentlyPressedTouchButtonSingletonDebug {
     
 
     method removeAt {index} {
+        my variable listString
         set touchButtonInput [my [jsupermethod [self class] removeAt] $index]
         my jset listString [jstr [my jget list]]
-        my jset string [jstr [[[::StringMaker new] append [my jget listString]] append [my jget appendText]]]
+        my jset string [jstr [[[::StringMaker new] append $listString] append [my jget appendText]]]
         return $touchButtonInput
     }
     
 
     method remove {touchButtonInput} {
+        my variable listString
         set isRemoved [my [jsupermethod [self class] remove] $touchButtonInput]
         my jset listString [jstr [my jget list]]
-        my jset string [jstr [[[::StringMaker new] append [my jget listString]] append [my jget appendText]]]
+        my jset string [jstr [[[::StringMaker new] append $listString] append [my jget appendText]]]
         return $isRemoved
     }
     
 
     method add {touchButtonInput} {
+        my variable listString
         my [jsupermethod [self class] add] $touchButtonInput
         my jset listString [jstr [my jget list]]
-        my jset string [jstr [[[::StringMaker new] append [my jget listString]] append [my jget appendText]]]
+        my jset string [jstr [[[::StringMaker new] append $listString] append [my jget appendText]]]
     }
     
 

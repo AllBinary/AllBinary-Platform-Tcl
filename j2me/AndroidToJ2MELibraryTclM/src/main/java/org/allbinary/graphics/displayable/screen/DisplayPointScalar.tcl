@@ -11,37 +11,56 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.graphics.displayable.screen
 
-package org::allbinary::graphics::displayable::screen::DisplayPointScalar;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::graphics::displayable::screen::DisplayPointScalar'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::DisplayPointScalar]} {
+    oo::define ::DisplayPointScalar superclass ::JObject
+} else {
+oo::class create ::DisplayPointScalar {
+    superclass ::JObject
+}
 }
 
+oo::define ::DisplayPointScalar {
+    method initDefaults_DisplayPointScalar {} {
+    }
+    method initFields_DisplayPointScalar {} {
+        return
+    }
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::graphics::displayable::screen::DisplayPointScalar::instance;
+    constructor {} {
+        next
+    }
+    
+    
+
+    method process {point} {
+        return $point
+    }
+}
+jregisterclass {org.allbinary.graphics.displayable.screen.DisplayPointScalar} ::DisplayPointScalar
+
+namespace eval ::DisplayPointScalar {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::DisplayPointScalar new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::DisplayPointScalar::staticGet_instance]
+    }
 }
 
-
-sub process {
-    my ($self, $point) = @_;
-        return $point;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::graphics::GPoint ();
-
-1;
 

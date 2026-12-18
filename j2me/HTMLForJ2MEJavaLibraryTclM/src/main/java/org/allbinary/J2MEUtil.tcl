@@ -11,41 +11,42 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary
 
-package org::allbinary::J2MEUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::J2MEUtil]} {
+    oo::define ::J2MEUtil superclass ::JObject
+} else {
+oo::class create ::J2MEUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::J2MEUtil {
+    method initDefaults_J2MEUtil {} {
+    }
+    method initFields_J2MEUtil {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+    
+    
+}
+jregisterclass {org.allbinary.J2MEUtil} ::J2MEUtil
 
-sub isJ2ME {
-    my ($class) = @_;
-        return 0;
+namespace eval ::J2MEUtil {
+    proc isJ2ME {} {
+        return false
+    }
+    proc isJ2SE {} {
+        return false
+    }
+    proc isHTML {} {
+        return true
+    }
 }
 
-
-sub isJ2SE {
-    my ($class) = @_;
-        return 0;
-}
-
-
-sub isHTML {
-    my ($class) = @_;
-        return 1;
-}
-
-use java::lang::Object ();
-
-1;
 

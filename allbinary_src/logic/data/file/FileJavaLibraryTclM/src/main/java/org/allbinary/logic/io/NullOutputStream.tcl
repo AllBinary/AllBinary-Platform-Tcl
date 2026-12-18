@@ -30,9 +30,7 @@ oo::define ::NullOutputStream {
     }
 
     constructor {} {
-        my initDefaults_NullOutputStream
         next
-        my initFields_NullOutputStream
     }
     
     method write {args} {

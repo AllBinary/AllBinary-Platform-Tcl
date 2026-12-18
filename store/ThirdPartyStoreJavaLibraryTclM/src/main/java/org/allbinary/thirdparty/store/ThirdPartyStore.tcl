@@ -23,8 +23,9 @@ oo::class create ::ThirdPartyStore {
 
 oo::define ::ThirdPartyStore {
     method initDefaults_ThirdPartyStore {} {
-        my jset authorized false
-        my jset name {}
+        my variable authorized name
+        set authorized false
+        set name {}
     }
     method initFields_ThirdPartyStore {} {
         
@@ -35,7 +36,6 @@ oo::define ::ThirdPartyStore {
     constructor {name} {
         my initDefaults_ThirdPartyStore
         next
-        my initFields_ThirdPartyStore
         my jset name $name
     }
     

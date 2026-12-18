@@ -11,8 +11,9 @@ oo::class create ::PlacedLayerFactory {
 
 oo::define ::PlacedLayerFactory {
     method initDefaults_PlacedLayerFactory {} {
-        my jset list {}
-        my jset basicArrayListUtil {}
+        my variable list basicArrayListUtil
+        set list {}
+        set basicArrayListUtil {}
     }
     method initFields_PlacedLayerFactory {} {
         my jset list [::BasicArrayListD new]

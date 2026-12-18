@@ -11,93 +11,90 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.tags
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TableTag}
 
-package admin::tags::OrderItemsTag;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'admin::tags::TableTag';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{status} = undef;
+if {[info object isa class ::OrderItemsTag]} {
+    oo::define ::OrderItemsTag superclass ::TableTag
+} else {
+oo::class create ::OrderItemsTag {
+    superclass ::TableTag
+}
 }
 
+oo::define ::OrderItemsTag {
+    method initDefaults_OrderItemsTag {} {
+        my variable logUtil status
+        set logUtil {}
+        set status {}
+    }
+    method initFields_OrderItemsTag {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_OrderItemsTag
+        next
+        my initFields_OrderItemsTag
+        my setTagHelperFactory [::OrderItemsHelperFactory new]
+        my setTagRequestHelperFactory [::OrderItemsRequestHelperFactory new]
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->setTagHelperFactory('admin::taghelpers::OrderItemsHelperFactory'->new());
-        $self->setTagRequestHelperFactory('admin::taghelpers::OrderItemsRequestHelperFactory'->new());
-    return $self;
-}
+    method setStatus {value} {
+        my jset status $value
+    }
+    
 
-
-sub setStatus {
-    my ($self, $value) = @_;
-        $self->{status} = $value;
-}
-
-
-# throws LicensingException
-sub setOrderStatus {
-    my ($self) = @_;
+    method setOrderStatus {} {
+        my variable status
         try {
-            my $anyType = 'admin::taghelpers::OrderItemsRequestHelperFactory'->new()->getInstance($self->getPropertiesHashMap(), $self->{pageContext});
-            if (!defined($self->{status})) {
-                my $helperClass = ref($anyType);
-                my $method = $helperClass->getMethod("setOrderStatus", undef);
-                my $result = $method->invoke($anyType, undef);
-                return $result;
+            set anyType [[::OrderItemsRequestHelperFactory new] getInstance [my getPropertiesHashMap] [my jget pageContext]]
+            if {[expr {$status eq {}}]} {
+                set helperClass [jclassname $anyType]
+                set method [$helperClass getMethod "setOrderStatus" {}]
+                set result [$method invoke $anyType {}]
+                return $result
             } else {
-                my $helperClass = ref($anyType);
-                my $methodParams = [ref($self->{status})];
-                my $method = $helperClass->getMethod("setOrderStatus", $methodParams);
-                my $methodArgs = [$self->{status}];
-                my $result = $method->invoke($anyType, $methodArgs);
-                return $result;
+                set helperClass [jclassname $anyType]
+                set methodParams [jarrayfrom [list [jclassname $status]] {ClassOrInterfaceType}]
+                set method [$helperClass getMethod "setOrderStatus" $methodParams]
+                set methodArgs [jarrayfrom [list $status] {ClassOrInterfaceType}]
+                set result [$method invoke $anyType $methodArgs]
+                return $result
             }
-        } catch ($e) {
-            die $e;
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error $e
         }
-}
+    }
+    
 
-
-# throws JspTagException
-sub doStartTag {
-    my ($self) = @_;
+    method doStartTag {} {
         try {
-            if ($self->isEnabled()) {
-                if (defined($self->getCommand())) {
-                    $self->getPropertiesHashMap()->put($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::STATUS, $self->{status});
-                    if ($self->getCommand()->compareTo($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::SETSTATUS) == 0) {
-                        $self->{pageContext}->getOut()->print($self->setOrderStatus());
+            if {[my isEnabled]} {
+                if {[expr {[my getCommand] ne {}}]} {
+                    [my getPropertiesHashMap] put [::OrderHistoryData::staticGet_STATUS] [my jget status]
+                    if {[expr {[[my getCommand] compareTo [::OrderHistoryData::staticGet_SETSTATUS]] == 0}]} {
+                        [[my jget pageContext] getOut] print [my setOrderStatus]
                     } else {
-                        return $self->SUPER::doStartTag();
+                        return [my [jsupermethod [self class] doStartTag]]
                     }
                 }
             }
-            return $self->{SKIP_BODY};
-        } catch ($e) {
-            'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagLicensingRedirect($self->{pageContext}, $e);
-            return $self->{SKIP_BODY};
+            return [::TableTag::staticGet_SKIP_BODY]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::AbResponseHandler::sendJspTagLicensingRedirect [my jget pageContext] $e
+            return [::TableTag::staticGet_SKIP_BODY]
         }
+    }
+}
+jregisterclass {admin.tags.OrderItemsTag} ::OrderItemsTag
+
+namespace eval ::OrderItemsTag {
 }
 
-use java::lang::Object ();
-# use java::lang::reflect::Method ();
-# use javax::servlet::jsp::JspTagException ();
-use admin::taghelpers::OrderItemsHelperFactory ();
-use admin::taghelpers::OrderItemsRequestHelperFactory ();
-use org::allbinary::business::user::commerce::inventory::order::OrderHistoryData ();
-use org::allbinary::logic::communication::http::request::AbResponseHandler ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-use admin::tags::TableTag ();
-
-1;
 

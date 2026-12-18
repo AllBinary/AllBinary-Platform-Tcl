@@ -23,9 +23,10 @@ oo::class create ::EmulatorCustomRenderer {
 
 oo::define ::EmulatorCustomRenderer {
     method initDefaults_EmulatorCustomRenderer {} {
-        my jset logUtil {}
-        my jset commonStrings {}
-        my jset renderStrings {}
+        my variable logUtil commonStrings renderStrings
+        set logUtil {}
+        set commonStrings {}
+        set renderStrings {}
     }
     method initFields_EmulatorCustomRenderer {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -42,18 +43,19 @@ oo::define ::EmulatorCustomRenderer {
     
 
     method onSurfaceCreated {gl eglConfig} {
-        [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget renderStrings] jget ON_SURFACE_CREATED]
+        my variable logUtil commonStrings renderStrings
+        $logUtil putF [$commonStrings jget START] [self] [$renderStrings jget ON_SURFACE_CREATED]
         set initEmulatorFactory [::InitEmulatorFactory::getInstance]
         if {[expr {![$initEmulatorFactory isInitEmulator]}]} {
             try {
                 set WAIT_FOR_EMULATOR "Waiting on Emulator Initialization"
                 while {[expr {![$initEmulatorFactory isInitEmulator]}]} {
-                    ::PreLogUtil::put $WAIT_FOR_EMULATOR [self] [[my jget renderStrings] jget ON_SURFACE_CREATED]
+                    ::PreLogUtil::put $WAIT_FOR_EMULATOR [self] [$renderStrings jget ON_SURFACE_CREATED]
                     ::Thread::sleep 180
                 }
             } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
-                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget renderStrings] jget ON_SURFACE_CREATED] $e
+                $logUtil put [$commonStrings jget EXCEPTION] [self] [$renderStrings jget ON_SURFACE_CREATED] $e
             }
         }
     }

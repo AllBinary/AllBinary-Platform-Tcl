@@ -11,39 +11,60 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.dhtml.html.head.meta
 
-package org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaData'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{NAME} = "HTMLMETA_NAME";
-    $self->{LABEL} = "HTMLMETA_LABEL";
-    $self->{VALUE} = "meta";
+if {[info object isa class ::HtmlMetaData]} {
+    oo::define ::HtmlMetaData superclass ::JObject
+} else {
+oo::class create ::HtmlMetaData {
+    superclass ::JObject
+}
 }
 
+oo::define ::HtmlMetaData {
+    method initDefaults_HtmlMetaData {} {
+        my variable NAME LABEL VALUE
+        set NAME {}
+        set LABEL {}
+        set VALUE {}
+    }
+    method initFields_HtmlMetaData {} {
+        my jset NAME "HTMLMETA_NAME"
+        my jset LABEL "HTMLMETA_LABEL"
+        my jset VALUE "meta"
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_HtmlMetaData
+        next
+        my initFields_HtmlMetaData
+    }
+    
+}
+jregisterclass {org.allbinary.logic.visual.dhtml.html.head.meta.HtmlMetaData} ::HtmlMetaData
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+namespace eval ::HtmlMetaData {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::HtmlMetaData new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::HtmlMetaData::staticGet_instance]
+    }
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaData::instance;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-
-1;
 

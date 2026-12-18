@@ -24,16 +24,17 @@ oo::class create ::CaptionIndexedAnimation {
 
 oo::define ::CaptionIndexedAnimation {
     method initDefaults_CaptionIndexedAnimation {} {
-        my jset animationInterface {}
-        my jset movieIndexedAnimationInterface {}
-        my jset captionDx 0
-        my jset captionDy 0
-        my jset dx 0
-        my jset dy 0
-        my jset time 0
-        my jset END_EVENT {}
-        my jset timeDelayHelper {}
-        my jset player {}
+        my variable animationInterface movieIndexedAnimationInterface captionDx captionDy dx dy time END_EVENT timeDelayHelper player
+        set animationInterface {}
+        set movieIndexedAnimationInterface {}
+        set captionDx 0
+        set captionDy 0
+        set dx 0
+        set dy 0
+        set time 0
+        set END_EVENT {}
+        set timeDelayHelper {}
+        set player {}
     }
     method initFields_CaptionIndexedAnimation {} {
         
@@ -52,7 +53,6 @@ oo::define ::CaptionIndexedAnimation {
     constructor {animationInterface movieIndexedAnimationInterface player captionDx captionDy dx dy time animationBehavior} {
         my initDefaults_CaptionIndexedAnimation
         next $animationBehavior
-        my initFields_CaptionIndexedAnimation
         my jset animationInterface $animationInterface
         my jset movieIndexedAnimationInterface $movieIndexedAnimationInterface
         my jset captionDx $captionDx
@@ -117,14 +117,16 @@ oo::define ::CaptionIndexedAnimation {
     
 
     method paintXY {graphics x y} {
-        [my jget animationInterface] paintXY $graphics [jint [expr {$x + [my jget captionDx]}]] [jint [expr {$y + [my jget captionDy]}]]
-        [my jget movieIndexedAnimationInterface] paintXY $graphics [jint [expr {[jint [expr {$x + [my jget captionDx]}]] + [my jget dx]}]] [jint [expr {[jint [expr {$y + [my jget captionDy]}]] + [my jget dy]}]]
+        my variable captionDx captionDy
+        [my jget animationInterface] paintXY $graphics [jint [expr {$x + $captionDx}]] [jint [expr {$y + $captionDy}]]
+        [my jget movieIndexedAnimationInterface] paintXY $graphics [jint [expr {[jint [expr {$x + $captionDx}]] + [my jget dx]}]] [jint [expr {[jint [expr {$y + $captionDy}]] + [my jget dy]}]]
     }
     
 
     method paintThreedXYZ {graphics x y z} {
-        [my jget animationInterface] paintThreedXYZ $graphics [jint [expr {$x + [my jget captionDx]}]] [jint [expr {$y + [my jget captionDy]}]] $z
-        [my jget movieIndexedAnimationInterface] paintThreedXYZ $graphics [jint [expr {[jint [expr {$x + [my jget captionDx]}]] + [my jget dx]}]] [jint [expr {[jint [expr {$y + [my jget captionDy]}]] + [my jget dy]}]] $z
+        my variable captionDx captionDy
+        [my jget animationInterface] paintThreedXYZ $graphics [jint [expr {$x + $captionDx}]] [jint [expr {$y + $captionDy}]] $z
+        [my jget movieIndexedAnimationInterface] paintThreedXYZ $graphics [jint [expr {[jint [expr {$x + $captionDx}]] + [my jget dx]}]] [jint [expr {[jint [expr {$y + $captionDy}]] + [my jget dy]}]] $z
     }
 }
 jregisterclass {org.allbinary.animation.caption.CaptionIndexedAnimation} ::CaptionIndexedAnimation

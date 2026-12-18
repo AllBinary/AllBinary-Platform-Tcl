@@ -23,12 +23,13 @@ oo::class create ::AngleIncrementInfo {
 
 oo::define ::AngleIncrementInfo {
     method initDefaults_AngleIncrementInfo {} {
-        my jset angleIncrement 0
-        my jset DOWN_FRAME {}
-        my jset UP_FRAME {}
-        my jset LEFT_FRAME {}
-        my jset RIGHT_FRAME {}
-        my jset frameUtil {}
+        my variable angleIncrement DOWN_FRAME UP_FRAME LEFT_FRAME RIGHT_FRAME frameUtil
+        set angleIncrement 0
+        set DOWN_FRAME {}
+        set UP_FRAME {}
+        set LEFT_FRAME {}
+        set RIGHT_FRAME {}
+        set frameUtil {}
     }
     method initFields_AngleIncrementInfo {} {
         
@@ -70,18 +71,19 @@ oo::define ::AngleIncrementInfo {
     
 
     method getClosestGeneralDirection {angle} {
+        my variable DOWN_FRAME UP_FRAME LEFT_FRAME RIGHT_FRAME
         set closestDirection [[::SmallIntegerSingletonFactory::getInstance] getAt 360]
-        if {[expr {[jint [expr {[junbox [my jget UP_FRAME] intValue] - [jint $angle]}]] < [jint [expr {[junbox $closestDirection intValue] - [jint $angle]}]]}]} {
-            set closestDirection [my jget UP_FRAME]
+        if {[expr {[jint [expr {[junbox $UP_FRAME intValue] - [jint $angle]}]] < [jint [expr {[junbox $closestDirection intValue] - [jint $angle]}]]}]} {
+            set closestDirection $UP_FRAME
         }
-        if {[expr {[jint [expr {[junbox [my jget DOWN_FRAME] intValue] - [jint $angle]}]] < [jint [expr {[junbox $closestDirection intValue] - [jint $angle]}]]}]} {
-            set closestDirection [my jget DOWN_FRAME]
+        if {[expr {[jint [expr {[junbox $DOWN_FRAME intValue] - [jint $angle]}]] < [jint [expr {[junbox $closestDirection intValue] - [jint $angle]}]]}]} {
+            set closestDirection $DOWN_FRAME
         }
-        if {[expr {[jint [expr {[junbox [my jget LEFT_FRAME] intValue] - [jint $angle]}]] < [jint [expr {[junbox $closestDirection intValue] - [jint $angle]}]]}]} {
-            set closestDirection [my jget LEFT_FRAME]
+        if {[expr {[jint [expr {[junbox $LEFT_FRAME intValue] - [jint $angle]}]] < [jint [expr {[junbox $closestDirection intValue] - [jint $angle]}]]}]} {
+            set closestDirection $LEFT_FRAME
         }
-        if {[expr {[jint [expr {[junbox [my jget RIGHT_FRAME] intValue] - [jint $angle]}]] < [jint [expr {[junbox $closestDirection intValue] - [jint $angle]}]]}]} {
-            set closestDirection [my jget RIGHT_FRAME]
+        if {[expr {[jint [expr {[junbox $RIGHT_FRAME intValue] - [jint $angle]}]] < [jint [expr {[junbox $closestDirection intValue] - [jint $angle]}]]}]} {
+            set closestDirection $RIGHT_FRAME
         }
         return [junbox $closestDirection intValue]
     }

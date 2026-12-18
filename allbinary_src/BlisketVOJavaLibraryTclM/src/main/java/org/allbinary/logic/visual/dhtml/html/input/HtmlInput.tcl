@@ -11,74 +11,86 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.dhtml.html.input
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::HtmlTag}
 
-package org::allbinary::logic::visual::dhtml::html::input::HtmlInput;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::visual::dhtml::html::HtmlTag';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{END} = ">";
-    $self->{STARTINPUT} = "<INPUT ";
-    $self->{ENDINPUT} = "</INPUT>";
-    $self->{TYPE} = "TYPE=\"";
-    $self->{NAME} = "NAME=\"";
-    $self->{before} = undef;
-    $self->{type} = undef;
-    $self->{name} = undef;
-    $self->{after} = undef;
+if {[info object isa class ::HtmlInput]} {
+    oo::define ::HtmlInput superclass ::HtmlTag
+} else {
+oo::class create ::HtmlInput {
+    superclass ::HtmlTag
+}
 }
 
+oo::define ::HtmlInput {
+    method initDefaults_HtmlInput {} {
+        my variable END STARTINPUT ENDINPUT TYPE NAME before type name after
+        set END {}
+        set STARTINPUT {}
+        set ENDINPUT {}
+        set TYPE {}
+        set NAME {}
+        set before {}
+        set type {}
+        set name {}
+        set after {}
+    }
+    method initFields_HtmlInput {} {
+        my jset END ">"
+        my jset STARTINPUT "<INPUT "
+        my jset ENDINPUT "</INPUT>"
+        my jset TYPE "TYPE=\""
+        my jset NAME "NAME=\""
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {before type name after} {
+        my initDefaults_HtmlInput
+        next
+        my initFields_HtmlInput
+        my jset before $before
+        my jset type $type
+        my jset name $name
+        my jset after $after
+    }
+    
 
-sub new {
-    my ($class, $before, $type, $name, $after) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{before} = $before;
-        $self->{type} = $type;
-        $self->{name} = $name;
-        $self->{after} = $after;
-    return $self;
-}
-
-
-sub toString {
-    my ($self) = @_;
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
-        my $result = $stringUtil->{EMPTY_STRING};
-        my $attributeKeys = $self->{otherAttributes}->keySet()->toArray();
-        my $attributeSize = scalar(@{$attributeKeys});
-        $result = $self->{before};
-        $result .= $self->{STARTINPUT};
-        $result .= $self->{TYPE};
-        $result .= $self->{type};
-        $result .= "\" ";
-        $result .= $self->{NAME};
-        $result .= $self->{name};
-        $result .= "\" ";
-        for (my $i = 0; $i < $attributeSize; $i++) {
-            my $key = $attributeKeys->[$i];
-            my $value = $self->{otherAttributes}->get($key);
-            if (defined($value) && ($value cmp $stringUtil->{EMPTY_STRING}) != 0) {
-                $result .= $key;
-                $result .= "=\"";
-                $result .= $value;
-                $result .= "\" ";
+    method toString {} {
+        set stringUtil [::StringUtil::getInstance]
+        set result [$stringUtil jget EMPTY_STRING]
+        set attributeKeys [[[my jget otherAttributes] keySet] toArray]
+        set attributeSize [$attributeKeys length]
+        set result [my jget before]
+        set result [string cat $result [jstr [my jget STARTINPUT]]]
+        set result [string cat $result [jstr [my jget TYPE]]]
+        set result [string cat $result [jstr [my jget type]]]
+        set result [string cat $result [jstr "\" "]]
+        set result [string cat $result [jstr [my jget NAME]]]
+        set result [string cat $result [jstr [my jget name]]]
+        set result [string cat $result [jstr "\" "]]
+        for {set i 0} {[expr {$i < $attributeSize}]} {jpostincr i 1} {
+            set key [$attributeKeys get $i]
+            set value [[my jget otherAttributes] get $key]
+            if {[expr {[expr {$value ne {}}] && [expr {[jcompareto $value [$stringUtil jget EMPTY_STRING]] != 0}]}]} {
+                set result [string cat $result [jstr $key]]
+                set result [string cat $result [jstr "=\""]]
+                set result [string cat $result [jstr $value]]
+                set result [string cat $result [jstr "\" "]]
             }
         }
-        $result .= $self->{END};
-        $result .= $self->{ENDINPUT};
-        $result .= $self->{after};
-        return $result;
+        set result [string cat $result [jstr [my jget END]]]
+        set result [string cat $result [jstr [my jget ENDINPUT]]]
+        set result [string cat $result [jstr [my jget after]]]
+        return $result
+    }
+}
+jregisterclass {org.allbinary.logic.visual.dhtml.html.input.HtmlInput} ::HtmlInput
+
+namespace eval ::HtmlInput {
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::visual::dhtml::html::HtmlTag ();
-
-1;
 

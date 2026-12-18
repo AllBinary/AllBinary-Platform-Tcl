@@ -11,39 +11,42 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.generator
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::UniqueIdGenerator}
 
-package org::allbinary::data::generator::PaymentIdGenerator;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::data::generator::UniqueIdGenerator';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{IDFILE} = "paymentId";
+if {[info object isa class ::PaymentIdGenerator]} {
+    oo::define ::PaymentIdGenerator superclass ::UniqueIdGenerator
+} else {
+oo::class create ::PaymentIdGenerator {
+    superclass ::UniqueIdGenerator
+}
 }
 
+oo::define ::PaymentIdGenerator {
+    method initDefaults_PaymentIdGenerator {} {
+        my variable IDFILE
+        set IDFILE {}
+    }
+    method initFields_PaymentIdGenerator {} {
+        my jset IDFILE "paymentId"
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_PaymentIdGenerator
+        next
+        my initFields_PaymentIdGenerator
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [::URLGLOBALS::getMainPath]
+        $stringBuffer append [[::PATH_GLOBALS::getInstance] jget INIT_PATH]
+        $stringBuffer append [my jget IDFILE]
+        $stringBuffer append [::UniqueIdGenerator::staticGet_EXT]
+        my [jsupermethod [self class] setFile] [jstr $stringBuffer] [my jget IDFILE]
+    }
+}
+jregisterclass {org.allbinary.data.generator.PaymentIdGenerator} ::PaymentIdGenerator
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append('org::allbinary::globals::URLGLOBALS'->getMainPath());
-        $stringBuffer->append('org::allbinary::globals::PATH_GLOBALS'->getInstance()->{INIT_PATH});
-        $stringBuffer->append($self->{IDFILE});
-        $stringBuffer->append($org::allbinary::data::generator::UniqueIdGenerator::EXT);
-        $self->SUPER::setFile($stringBuffer->toString(), $self->{IDFILE});
-    return $self;
+namespace eval ::PaymentIdGenerator {
 }
 
-use java::lang::Object ();
-use org::allbinary::globals::PATH_GLOBALS ();
-use org::allbinary::globals::URLGLOBALS ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::data::generator::UniqueIdGenerator ();
-
-1;
 

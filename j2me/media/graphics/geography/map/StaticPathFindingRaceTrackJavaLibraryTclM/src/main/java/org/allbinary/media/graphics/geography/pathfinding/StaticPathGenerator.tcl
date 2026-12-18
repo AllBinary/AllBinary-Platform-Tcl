@@ -11,102 +11,88 @@
 # Created By: Travis Berthelot
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.pathfinding
 
-package org::allbinary::media::graphics::geography::pathfinding::StaticPathGenerator;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::media::graphics::geography::pathfinding::PathGeneratorInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{basicArrayListUtil} = 'org::allbinary::util::BasicArrayListUtil'->getInstance();
+if {[info object isa class ::StaticPathGenerator]} {
+    oo::define ::StaticPathGenerator superclass ::JObject
+} else {
+oo::class create ::StaticPathGenerator {
+    superclass ::JObject
+}
 }
 
+oo::define ::StaticPathGenerator {
+    method initDefaults_StaticPathGenerator {} {
+        my variable logUtil basicArrayListUtil
+        set logUtil {}
+        set basicArrayListUtil {}
+    }
+    method initFields_StaticPathGenerator {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset basicArrayListUtil [::BasicArrayListUtil::getInstance]
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_StaticPathGenerator
+        next
+        my initFields_StaticPathGenerator
+        ::PreLogUtil::put "Using Static Path Finding" [self] [[::CommonStrings::getInstance] jget CONSTRUCTOR]
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        'org::allbinary::logic::communication::log::PreLogUtil'->put("Using Static Path Finding", $self, 'org::allbinary::string::CommonStrings'->getInstance()->{CONSTRUCTOR});
-    return $self;
-}
+    method init {geographicMapInterface totalPaths} {
+    }
+    
 
-
-# throws Exception
-sub init {
-    my ($self, $geographicMapInterface, $totalPaths) = @_;
-}
-
-
-# throws Exception
-sub getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList {
-    my ($self, $geographicMapCellPositionFactory, $pathList) = @_;
-        my $list = 'org::allbinary::util::BasicArrayListD'->new();
-        my $size = $pathList->size();
-        my $basicGeographicMapCellPosition = undef;
-        my $geographicMapCellPosition = undef;
-        for (my $index = 0; $index < $size; $index++) {
-            $basicGeographicMapCellPosition = $pathList->get($index);
-            $geographicMapCellPosition = $geographicMapCellPositionFactory->getAt($basicGeographicMapCellPosition->getColumn(), $basicGeographicMapCellPosition->getRow());
-            $list->add($geographicMapCellPosition);
+    method getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList {geographicMapCellPositionFactory pathList} {
+        set list [::BasicArrayListD new]
+        set size [$pathList size]
+        set basicGeographicMapCellPosition {}
+        set geographicMapCellPosition {}
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set basicGeographicMapCellPosition [$pathList get $index]
+            set geographicMapCellPosition [$geographicMapCellPositionFactory getAt [$basicGeographicMapCellPosition getColumn] [$basicGeographicMapCellPosition getRow]]
+            $list add $geographicMapCellPosition
         }
-        return $list;
-}
+        return $list
+    }
+    
 
-
-# throws Exception
-sub createList {
-    my ($self, $geographicMapInterface, $geographicMapCellHistory, $pathFindingInfo, $totalPaths) = @_;
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+    method createList {geographicMapInterface geographicMapCellHistory pathFindingInfo totalPaths} {
+        my variable logUtil
+        set commonStrings [::CommonStrings::getInstance]
         try {
-            my $pathCacheFactory = 'org::allbinary::media::graphics::geography::pathfinding::PathCacheFactory'->getInstance();
-            my $mapIdInteger = $geographicMapInterface->getAllBinaryTiledLayer()->getDataId();
-            my $list = $pathCacheFactory->getOrCreate($mapIdInteger);
-            if ($list == $self->{basicArrayListUtil}->getImmutableInstance()) {
-                $list = 'org::allbinary::util::BasicArrayListD'->new();
-                my $smallIntegerSingletonFactory = 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance();
-                my $geographicMapCellPositionFactory = $geographicMapInterface->getGeographicMapCellPositionFactory();
-                my $id = 'org::allbinary::media::graphics::geography::map::PathData'->getInstance()->{OFFSET} + int($mapIdInteger);
-                my $basicList = $pathCacheFactory->getOrCreate($smallIntegerSingletonFactory->getAt($id));
-                my $size = $basicList->size();
-                my $pathList = undef;
-                for (my $index = 0; $index < $size; $index++) {
-                    $pathList = $self->getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList($geographicMapCellPositionFactory, $basicList->get($index));
-                    $list->add($pathList);
+            set pathCacheFactory [::PathCacheFactory::getInstance]
+            set mapIdInteger [[$geographicMapInterface getAllBinaryTiledLayer] getDataId]
+            set list [$pathCacheFactory getOrCreate $mapIdInteger]
+            if {[expr {$list eq [[my jget basicArrayListUtil] getImmutableInstance]}]} {
+                set list [::BasicArrayListD new]
+                set smallIntegerSingletonFactory [::SmallIntegerSingletonFactory::getInstance]
+                set geographicMapCellPositionFactory [$geographicMapInterface getGeographicMapCellPositionFactory]
+                set id [jint [expr {[[::PathData::getInstance] jget OFFSET] + [junbox $mapIdInteger intValue]}]]
+                set basicList [$pathCacheFactory getOrCreate [$smallIntegerSingletonFactory getAt $id]]
+                set size [$basicList size]
+                set pathList {}
+                for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                    set pathList [my getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList $geographicMapCellPositionFactory [$basicList get $index]]
+                    $list add $pathList
                 }
-                $pathCacheFactory->add($mapIdInteger, $list);
-                $pathCacheFactory->remove($smallIntegerSingletonFactory->getAt($id));
+                $pathCacheFactory add $mapIdInteger $list
+                $pathCacheFactory remove [$smallIntegerSingletonFactory getAt $id]
             }
-            $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("Using Cached Path(s): ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($list))->toString(), $self, $commonStrings->{GET_INSTANCE});
-            return $list;
-        } catch ($e) {
-            $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{GET_INSTANCE}, $e);
-            return 'org::allbinary::util::BasicArrayListD'->new();
+            $logUtil putF [jstr [[[::StringMaker new] append "Using Cached Path(s): "] append [[::StringUtil::getInstance] toString1 $list]]] [self] [$commonStrings jget GET_INSTANCE]
+            return $list
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget GET_INSTANCE] $e
+            return [::BasicArrayListD new]
         }
+    }
+}
+jregisterclass {org.allbinary.media.graphics.geography.pathfinding.StaticPathGenerator} ::StaticPathGenerator {::PathGeneratorInterface}
+
+namespace eval ::StaticPathGenerator {
 }
 
-use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::graphics::CellPosition ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMapCellPositionFactory ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellHistory ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::map::PathData ();
-use org::allbinary::util::BasicArrayListUtil ();
-use org::allbinary::media::graphics::geography::pathfinding::PathGeneratorInterface ();
-use org::allbinary::media::graphics::geography::pathfinding::PathCacheFactory ();
-
-1;
 

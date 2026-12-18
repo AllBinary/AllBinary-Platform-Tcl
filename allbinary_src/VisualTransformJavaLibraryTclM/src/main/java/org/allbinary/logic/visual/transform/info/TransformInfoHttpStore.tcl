@@ -11,129 +11,123 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.info
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TransformInfoHttp}
 
-package org::allbinary::logic::visual::transform::info::TransformInfoHttpStore;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::visual::transform::info::TransformInfoHttp','org::allbinary::logic::visual::transform::info::TransformInfoHttpStoreInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::TransformInfoHttpStore]} {
+    oo::define ::TransformInfoHttpStore superclass ::TransformInfoHttp
+} else {
+oo::class create ::TransformInfoHttpStore {
+    superclass ::TransformInfoHttp
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new2(@arguments) if scalar(@arguments) == 2;
-    return $class->_new3(@arguments) if scalar(@arguments) == 3;
-    return $class->_new3(@arguments) if scalar(@arguments) == 3;
-    die "No constructor of TransformInfoHttpStore takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new2 {
-    my ($class, $propertiesHashMap, $pageContext) = @_;
-    my $self = $class->SUPER::new($propertiesHashMap, $pageContext, 1);
-    _init_fields($self);
-        # super(...) made $self above
-        if ($org::allbinary::logic::visual::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("Properties HashMap: " . $propertiesHashMap->toString(), $self, $self->{commonStrings}->{CONSTRUCTOR});
+oo::define ::TransformInfoHttpStore {
+    method initDefaults_TransformInfoHttpStore {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_TransformInfoHttpStore {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_TransformInfoHttpStore
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 2} {
+                lassign $jctorArgs propertiesHashMap pageContext
+                lappend jctorCalls [list jctor_TransformInfoHttpStore_1 {*}$jctorArgs]
+                next $propertiesHashMap $pageContext true
+                my initFields_TransformInfoHttpStore
+                break
+            }
+            if {[llength $jctorArgs] == 3 && [joverload $jctorArgs {HashMap HashMap PageContext}]} {
+                lassign $jctorArgs databaseHashMap propertiesHashMap pageContext
+                lappend jctorCalls [list jctor_TransformInfoHttpStore_2 {*}$jctorArgs]
+                next $databaseHashMap $propertiesHashMap $pageContext
+                my initFields_TransformInfoHttpStore
+                break
+            }
+            if {[llength $jctorArgs] == 3 && [joverload $jctorArgs {StoreFrontInterface HashMap PageContext}]} {
+                lassign $jctorArgs storeFrontInterface propertiesHashMap pageContext
+                lappend jctorCalls [list jctor_TransformInfoHttpStore_3 {*}$jctorArgs]
+                next $propertiesHashMap $pageContext
+                my initFields_TransformInfoHttpStore
+                break
+            }
+            ::error "No matching TransformInfoHttpStore constructor for [llength $jctorArgs] arguments"
         }
-    return $self;
-}
-
-
-sub _new3 {
-    my ($class, $databaseHashMap, $propertiesHashMap, $pageContext) = @_;
-    my $self = $class->SUPER::new($databaseHashMap, $propertiesHashMap, $pageContext);
-    _init_fields($self);
-        # super(...) made $self above
-        if ($org::allbinary::logic::visual::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $stringBuffer->append("Database HashMap: ");
-            $stringBuffer->append($databaseHashMap->toString());
-            $stringBuffer->append("\nProperties HashMap: ");
-            $stringBuffer->append($propertiesHashMap->toString());
-            $self->{logUtil}->putF($stringBuffer->toString(), $self, "Constructor(HashMap, HashMap , PageContext)");
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_TransformInfoHttpStore_1 {propertiesHashMap pageContext} {
+        
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            [my jget logUtil] putF [string cat "Properties HashMap: " [jstr $propertiesHashMap]] [self] [[my jget commonStrings] jget CONSTRUCTOR]
         }
-        $self->setStoreName($databaseHashMap->get('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}));
-    return $self;
-}
-
-
-sub _new3 {
-    my ($class, $storeFrontInterface, $propertiesHashMap, $pageContext) = @_;
-    my $self = $class->SUPER::new($propertiesHashMap, $pageContext);
-    _init_fields($self);
-        # super(...) made $self above
-        if ($org::allbinary::logic::visual::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("Properties HashMap: " . $propertiesHashMap->toString(), $self, $self->{commonStrings}->{CONSTRUCTOR});
+    }
+    
+    method jctor_TransformInfoHttpStore_2 {databaseHashMap propertiesHashMap pageContext} {
+        
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            set stringBuffer [::StringMaker new]
+            $stringBuffer append "Database HashMap: "
+            $stringBuffer append [jstr $databaseHashMap]
+            $stringBuffer append "\nProperties HashMap: "
+            $stringBuffer append [jstr $propertiesHashMap]
+            [my jget logUtil] putF [jstr $stringBuffer] [self] "Constructor(HashMap, HashMap , PageContext)"
         }
-        $self->setStoreName($storeFrontInterface->getName());
-    return $self;
+        my setStoreName [$databaseHashMap get [[::StoreFrontData::getInstance] jget NAME]]
+    }
+    
+    method jctor_TransformInfoHttpStore_3 {storeFrontInterface propertiesHashMap pageContext} {
+        
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            [my jget logUtil] putF [string cat "Properties HashMap: " [jstr $propertiesHashMap]] [self] [[my jget commonStrings] jget CONSTRUCTOR]
+        }
+        my setStoreName [$storeFrontInterface getName]
+    }
+    
+
+    method getPath {} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [::URLGLOBALS::getMainPath]
+        $stringBuffer append [[::FREEBLISKET_PATH_GLOBALS::getInstance] jget XSLPATH]
+        $stringBuffer append [my getStoreName]
+        $stringBuffer append [[::AbPathData::getInstance] jget SEPARATOR]
+        return [jstr $stringBuffer]
+    }
+    
+
+    method getTemplateFilePath {} {
+        return [::AbPath new [my getPath] [my getTemplateFile]]
+    }
+    
+
+    method getObjectConfigFilePath {} {
+        return [::AbPath new [my getPath] [my getObjectConfigFile]]
+    }
+    
+
+    method getDataFilePath {} {
+        return [::AbPath new [my getPath] [my getDataFile]]
+    }
+    
+
+    method setStoreName {value} {
+        my [jsupermethod [self class] setStoreName] $value
+    }
+    
+
+    method getStoreName {} {
+        return [my [jsupermethod [self class] getStoreName]]
+    }
+}
+jregisterclass {org.allbinary.logic.visual.transform.info.TransformInfoHttpStore} ::TransformInfoHttpStore {::TransformInfoHttpStoreInterface}
+
+namespace eval ::TransformInfoHttpStore {
 }
 
-
-# throws Exception
-sub getPath {
-    my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append('org::allbinary::globals::URLGLOBALS'->getMainPath());
-        $stringBuffer->append('org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{XSLPATH});
-        $stringBuffer->append($self->getStoreName());
-        $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
-        return $stringBuffer->toString();
-}
-
-
-# throws Exception
-sub getTemplateFilePath {
-    my ($self) = @_;
-        return 'org::allbinary::logic::io::path::AbPath'->new($self->getPath(), $self->getTemplateFile());
-}
-
-
-# throws Exception
-sub getObjectConfigFilePath {
-    my ($self) = @_;
-        return 'org::allbinary::logic::io::path::AbPath'->new($self->getPath(), $self->getObjectConfigFile());
-}
-
-
-# throws Exception
-sub getDataFilePath {
-    my ($self) = @_;
-        return 'org::allbinary::logic::io::path::AbPath'->new($self->getPath(), $self->getDataFile());
-}
-
-
-sub setStoreName {
-    my ($self, $value) = @_;
-        $self->SUPER::setStoreName($value);
-}
-
-
-sub getStoreName {
-    my ($self) = @_;
-        return $self->SUPER::getStoreName();
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::business::context::modules::storefront::StoreFrontData ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::globals::FREEBLISKET_PATH_GLOBALS ();
-use org::allbinary::globals::URLGLOBALS ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::logic::io::path::AbPathData ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::visual::transform::info::TransformInfoHttp ();
-use org::allbinary::logic::visual::transform::info::TransformInfoHttpStoreInterface ();
-
-1;
 

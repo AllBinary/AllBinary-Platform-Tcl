@@ -11,25 +11,32 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.control.workflow
 
 #extends ValidationComponentInterface, ValidationInterface, ComponentInterface, DomNodeInterface, DataMappingInterface
-# Java interface
-package org::allbinary::logic::control::workflow::StoreWorkFlowInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::control::workflow::WorkFlowInterface';
-
-
-
-# throws Exception
-sub getStoreName {
-    my ($self) = @_;
-    die "abstract method getStoreName";
+if {[info object isa class ::StoreWorkFlowInterface]} {
+    oo::define ::StoreWorkFlowInterface superclass ::JObject
+} else {
+oo::class create ::StoreWorkFlowInterface {
+    superclass ::JObject
+}
 }
 
-use org::allbinary::logic::control::workflow::WorkFlowInterface ();
+oo::define ::StoreWorkFlowInterface {
+    method initDefaults_StoreWorkFlowInterface {} {
+    }
+    method initFields_StoreWorkFlowInterface {} {
+        return
+    }
+    
 
-1;
+    method getStoreName {} {
+        ::error [jexception AbstractMethodError getStoreName]
+    }
+}
+jregisterclass {org.allbinary.logic.control.workflow.StoreWorkFlowInterface} ::StoreWorkFlowInterface {::WorkFlowInterface}
+
+namespace eval ::StoreWorkFlowInterface {
+}
+
 

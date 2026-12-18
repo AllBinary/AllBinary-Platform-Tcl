@@ -11,31 +11,36 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tables.log
 
-# Java interface
-package org::allbinary::data::tables::log::LogTableEntityInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::data::tables::BasicDataTableInterface';
-
-
-
-sub deleteWhere {
-    my ($self, $key, $value) = @_;
-    die "abstract method deleteWhere";
+if {[info object isa class ::LogTableEntityInterface]} {
+    oo::define ::LogTableEntityInterface superclass ::JObject
+} else {
+oo::class create ::LogTableEntityInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::LogTableEntityInterface {
+    method initDefaults_LogTableEntityInterface {} {
+    }
+    method initFields_LogTableEntityInterface {} {
+        return
+    }
+    
 
-sub insert {
-    my ($self, $values) = @_;
-    die "abstract method insert";
+    method deleteWhere {key value} {
+        ::error [jexception AbstractMethodError deleteWhere]
+    }
+    
+
+    method insert {values} {
+        ::error [jexception AbstractMethodError insert]
+    }
+}
+jregisterclass {org.allbinary.data.tables.log.LogTableEntityInterface} ::LogTableEntityInterface {::BasicDataTableInterface}
+
+namespace eval ::LogTableEntityInterface {
 }
 
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::data::tables::BasicDataTableInterface ();
-
-1;
 

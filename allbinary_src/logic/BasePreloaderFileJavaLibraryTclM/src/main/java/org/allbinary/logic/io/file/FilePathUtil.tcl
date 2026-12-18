@@ -30,9 +30,7 @@ oo::define ::FilePathUtil {
     }
     
     constructor {} {
-        my initDefaults_FilePathUtil
         next
-        my initFields_FilePathUtil
     }
     
 }

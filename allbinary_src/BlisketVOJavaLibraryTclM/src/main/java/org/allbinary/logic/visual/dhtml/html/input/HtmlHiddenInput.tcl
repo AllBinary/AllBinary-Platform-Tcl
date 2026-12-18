@@ -11,23 +11,30 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.dhtml.html.input
 
-package org::allbinary::logic::visual::dhtml::html::input::HtmlHiddenInput;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::HtmlHiddenInput]} {
+    oo::define ::HtmlHiddenInput superclass ::JObject
+} else {
+oo::class create ::HtmlHiddenInput {
+    superclass ::JObject
+}
 }
 
-use java::lang::Object ();
+oo::define ::HtmlHiddenInput {
+    method initDefaults_HtmlHiddenInput {} {
+    }
+    method initFields_HtmlHiddenInput {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+}
+jregisterclass {org.allbinary.logic.visual.dhtml.html.input.HtmlHiddenInput} ::HtmlHiddenInput
 
-1;
+namespace eval ::HtmlHiddenInput {
+}
+
 

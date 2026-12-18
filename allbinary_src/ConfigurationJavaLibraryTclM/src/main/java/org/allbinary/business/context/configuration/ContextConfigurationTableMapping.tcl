@@ -11,58 +11,52 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.context.configuration
 
-package org::allbinary::business::context::configuration::ContextConfigurationTableMapping;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::data::tables::TableMappingInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{contextConfigurationInterface} = undef;
+if {[info object isa class ::ContextConfigurationTableMapping]} {
+    oo::define ::ContextConfigurationTableMapping superclass ::JObject
+} else {
+oo::class create ::ContextConfigurationTableMapping {
+    superclass ::JObject
+}
 }
 
+oo::define ::ContextConfigurationTableMapping {
+    method initDefaults_ContextConfigurationTableMapping {} {
+        my variable contextConfigurationInterface
+        set contextConfigurationInterface {}
+    }
+    method initFields_ContextConfigurationTableMapping {} {
+        
+        return
+    }
+    
+    constructor {contextConfigurationInterface} {
+        my initDefaults_ContextConfigurationTableMapping
+        next
+        my jset contextConfigurationInterface $contextConfigurationInterface
+    }
+    
 
-sub new {
-    my ($class, $contextConfigurationInterface) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{contextConfigurationInterface} = $contextConfigurationInterface;
-    return $self;
+    method toHashMap {} {
+        set hashMap [[::StdUtil::getInstance] createHashMap]
+        return $hashMap
+    }
+    
+
+    method getKey {} {
+        return [[::ContextConfigurationData::getInstance] jget NAME]
+    }
+    
+
+    method toVector {} {
+        set vector [::BasicArrayListD new]
+        return $vector
+    }
+}
+jregisterclass {org.allbinary.business.context.configuration.ContextConfigurationTableMapping} ::ContextConfigurationTableMapping {::TableMappingInterface}
+
+namespace eval ::ContextConfigurationTableMapping {
 }
 
-
-sub toHashMap {
-    my ($self) = @_;
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        return $hashMap;
-}
-
-
-# throws Exception
-sub getKey {
-    my ($self) = @_;
-        return 'org::allbinary::business::context::configuration::ContextConfigurationData'->getInstance()->{NAME};
-}
-
-
-# throws Exception
-sub toVector {
-    my ($self) = @_;
-        my $vector = 'org::allbinary::util::BasicArrayListD'->new();
-        return $vector;
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::data::tables::TableMappingInterface ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::business::context::configuration::ContextConfigurationData ();
-
-1;
 

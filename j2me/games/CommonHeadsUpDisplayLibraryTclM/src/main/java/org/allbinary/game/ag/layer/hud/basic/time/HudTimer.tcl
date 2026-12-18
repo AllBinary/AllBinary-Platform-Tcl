@@ -23,15 +23,16 @@ oo::class create ::HudTimer {
 
 oo::define ::HudTimer {
     method initDefaults_HudTimer {} {
-        my jset startTime 0
-        my jset hundredthTime 0
-        my jset maxTime 0
-        my jset modifier 0
-        my jset hundrethsString {}
-        my jset totalDigits 0
-        my jset primitiveLongUtil {}
-        my jset MAX {}
-        my jset gameTickTimeDelayHelper {}
+        my variable startTime hundredthTime maxTime modifier hundrethsString totalDigits primitiveLongUtil MAX gameTickTimeDelayHelper
+        set startTime 0
+        set hundredthTime 0
+        set maxTime 0
+        set modifier 0
+        set hundrethsString {}
+        set totalDigits 0
+        set primitiveLongUtil {}
+        set MAX {}
+        set gameTickTimeDelayHelper {}
     }
     method initFields_HudTimer {} {
         my jset startTime [expr {-1}]
@@ -67,19 +68,20 @@ oo::define ::HudTimer {
     
 
     method update {} {
-        set lastLowerTime [my jget hundredthTime]
-        set currentTime [expr {[expr {[my jget modifier] + [[my jget gameTickTimeDelayHelper] jget startTime]}] - [my jget startTime]}]
+        my variable startTime hundredthTime hundrethsString primitiveLongUtil
+        set lastLowerTime $hundredthTime
+        set currentTime [expr {[expr {[my jget modifier] + [[my jget gameTickTimeDelayHelper] jget startTime]}] - $startTime}]
         if {[expr {$currentTime < 0}]} {
             set currentTime 0
         }
         my jset hundredthTime [jdiv $currentTime 100]
-        if {[expr {[my jget hundredthTime] >= [my jget maxTime]}]} {
-            if {[expr {[my jget startTime] > 0}]} {
+        if {[expr {$hundredthTime >= [my jget maxTime]}]} {
+            if {[expr {$startTime > 0}]} {
                 my jset hundrethsString [my jget MAX]
             }
-        } elseif {[expr {$lastLowerTime != [my jget hundredthTime]}]} {
-            my jset hundrethsString [[my jget primitiveLongUtil] getCharArray [jint [my jget hundredthTime]]]
-            my jset totalDigits [[my jget primitiveLongUtil] getCurrentTotalDigits]
+        } elseif {[expr {$lastLowerTime != $hundredthTime}]} {
+            my jset hundrethsString [$primitiveLongUtil getCharArray [jint $hundredthTime]]
+            my jset totalDigits [$primitiveLongUtil getCurrentTotalDigits]
         }
     }
     

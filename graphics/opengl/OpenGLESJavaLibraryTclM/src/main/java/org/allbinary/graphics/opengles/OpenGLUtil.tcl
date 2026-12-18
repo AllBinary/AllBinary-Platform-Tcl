@@ -11,18 +11,19 @@ oo::class create ::OpenGLUtil {
 
 oo::define ::OpenGLUtil {
     method initDefaults_OpenGLUtil {} {
-        my jset logUtil {}
-        my jset commonStrings {}
-        my jset renderStrings {}
-        my jset canvasStrings {}
-        my jset displayInfoSingleton {}
-        my jset preResourceImageUtil {}
-        my jset lockObject {}
-        my jset anyType {}
-        my jset list {}
-        my jset runnableList {}
-        my jset created false
-        my jset surfaceCreatedAndInitialized false
+        my variable logUtil commonStrings renderStrings canvasStrings displayInfoSingleton preResourceImageUtil lockObject anyType list runnableList created surfaceCreatedAndInitialized
+        set logUtil {}
+        set commonStrings {}
+        set renderStrings {}
+        set canvasStrings {}
+        set displayInfoSingleton {}
+        set preResourceImageUtil {}
+        set lockObject {}
+        set anyType {}
+        set list {}
+        set runnableList {}
+        set created false
+        set surfaceCreatedAndInitialized false
     }
     method initFields_OpenGLUtil {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -50,14 +51,15 @@ oo::define ::OpenGLUtil {
     method onSurfaceCreated {args} {
         if {[llength $args] == 1} {
             lassign $args gl
+        my variable renderStrings created
         try {
-            if {[expr {![my jget created]}]} {
+            if {[expr {!$created}]} {
                 my jset created true
-                ::PreLogUtil::put [string cat [[::CommonLabels::getInstance] jget START_LABEL] [jstr [::OpenGLCapabilities::getInstance]]] [self] [[my jget renderStrings] jget ON_SURFACE_CREATED]
+                ::PreLogUtil::put [string cat [[::CommonLabels::getInstance] jget START_LABEL] [jstr [::OpenGLCapabilities::getInstance]]] [self] [$renderStrings jget ON_SURFACE_CREATED]
             }
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
-            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget renderStrings] jget ON_SURFACE_CREATED] $e
+            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [$renderStrings jget ON_SURFACE_CREATED] $e
         }
             return
         }
@@ -78,7 +80,8 @@ oo::define ::OpenGLUtil {
     
 
     method onSurfaceChanged {gl graphics} {
-        if {[expr {![my jget surfaceCreatedAndInitialized]}]} {
+        my variable surfaceCreatedAndInitialized
+        if {[expr {!$surfaceCreatedAndInitialized}]} {
             $graphics init
             my jset surfaceCreatedAndInitialized true
         }
@@ -94,11 +97,11 @@ oo::define ::OpenGLUtil {
     method addImage {image} {
         set encapsulateImage [[my jget preResourceImageUtil] encapsulate $image]
         if {[expr {$encapsulateImage ne $image}]} {
-            set jmonitorN88305 [my jget anyType]
-            ::JThreads::enter $jmonitorN88305
+            set jmonitorN88418 [my jget anyType]
+            ::JThreads::enter $jmonitorN88418
             try {
                 [my jget list] add $encapsulateImage
-            } finally {::JThreads::leave $jmonitorN88305}
+            } finally {::JThreads::leave $jmonitorN88418}
             return $encapsulateImage
         }
         return $image
@@ -106,46 +109,49 @@ oo::define ::OpenGLUtil {
     
 
     method clear {} {
-        set jmonitorN88453 [my jget anyType]
-        ::JThreads::enter $jmonitorN88453
+        set jmonitorN88566 [my jget anyType]
+        ::JThreads::enter $jmonitorN88566
         try {
             [my jget list] clear
-        } finally {::JThreads::leave $jmonitorN88453}
+        } finally {::JThreads::leave $jmonitorN88566}
     }
     
 
     method addRunnable {runnable} {
-        set jmonitorN88527 [my jget lockObject]
-        ::JThreads::enter $jmonitorN88527
+        my variable runnableList
+        set jmonitorN88640 [my jget lockObject]
+        ::JThreads::enter $jmonitorN88640
         try {
-            if {[expr {![[my jget runnableList] contains $runnable]}]} {
-                [my jget runnableList] add $runnable
+            if {[expr {![$runnableList contains $runnable]}]} {
+                $runnableList add $runnable
                 [my jget displayInfoSingleton] add [[my jget canvasStrings] jget SCALED_IMAGES]
             }
-        } finally {::JThreads::leave $jmonitorN88527}
+        } finally {::JThreads::leave $jmonitorN88640}
     }
     
 
     method processRunnables {} {
-        set jmonitorN88734 [my jget lockObject]
-        ::JThreads::enter $jmonitorN88734
+        my variable runnableList
+        set jmonitorN88847 [my jget lockObject]
+        ::JThreads::enter $jmonitorN88847
         try {
             set runnable {}
-            set size [[my jget runnableList] size]
+            set size [$runnableList size]
             for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-                set runnable [[my jget runnableList] get $index]
+                set runnable [$runnableList get $index]
                 $runnable run
             }
-            [my jget runnableList] clear
-        } finally {::JThreads::leave $jmonitorN88734}
+            $runnableList clear
+        } finally {::JThreads::leave $jmonitorN88847}
     }
     
 
     method set {gl} {
-        set size [[my jget list] size]
+        my variable list
+        set size [$list size]
         set image {}
         for {set index2 0} {[expr {$index2 < $size}]} {jpostincr index2 1} {
-            set image [[my jget list] get $index2]
+            set image [$list get $index2]
             $image set $gl
         }
     }

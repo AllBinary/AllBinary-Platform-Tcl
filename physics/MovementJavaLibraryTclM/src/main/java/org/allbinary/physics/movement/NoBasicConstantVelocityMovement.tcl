@@ -30,9 +30,7 @@ oo::define ::NoBasicConstantVelocityMovement {
     }
     
     constructor {} {
-        my initDefaults_NoBasicConstantVelocityMovement
         next [::BasicDecimal::staticGet_ZERO_BIGDECIMAL] [::BasicVelocityProperties new]
-        my initFields_NoBasicConstantVelocityMovement
     }
     
 

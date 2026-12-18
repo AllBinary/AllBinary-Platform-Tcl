@@ -23,11 +23,12 @@ oo::class create ::HighScore {
 
 oo::define ::HighScore {
     method initDefaults_HighScore {} {
-        my jset id 0
-        my jset name {}
-        my jset gameInfo {}
-        my jset score 0
-        my jset scoreString {}
+        my variable id name gameInfo score scoreString
+        set id 0
+        set name {}
+        set gameInfo {}
+        set score 0
+        set scoreString {}
     }
     method initFields_HighScore {} {
         
@@ -41,7 +42,6 @@ oo::define ::HighScore {
     constructor {id name gameInfo score} {
         my initDefaults_HighScore
         next
-        my initFields_HighScore
         my jset id $id
         my jset name $name
         my jset gameInfo $gameInfo

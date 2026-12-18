@@ -24,15 +24,16 @@ oo::class create ::DirectionalAnalogLocationInputProcessor {
 
 oo::define ::DirectionalAnalogLocationInputProcessor {
     method initDefaults_DirectionalAnalogLocationInputProcessor {} {
-        my jset logUtil {}
-        my jset inputProcessorArray {}
-        my jset gameKeyFactory {}
-        my jset leftGameKeyEvent {}
-        my jset rightGameKeyEvent {}
-        my jset upGameKeyEvent {}
-        my jset downGameKeyEvent {}
-        my jset leftTriggerGameKeyEvent {}
-        my jset rightTriggerGameKeyEvent {}
+        my variable logUtil inputProcessorArray gameKeyFactory leftGameKeyEvent rightGameKeyEvent upGameKeyEvent downGameKeyEvent leftTriggerGameKeyEvent rightTriggerGameKeyEvent
+        set logUtil {}
+        set inputProcessorArray {}
+        set gameKeyFactory {}
+        set leftGameKeyEvent {}
+        set rightGameKeyEvent {}
+        set upGameKeyEvent {}
+        set downGameKeyEvent {}
+        set leftTriggerGameKeyEvent {}
+        set rightTriggerGameKeyEvent {}
     }
     method initFields_DirectionalAnalogLocationInputProcessor {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -69,6 +70,7 @@ oo::define ::DirectionalAnalogLocationInputProcessor {
     method process {args} {
         if {[llength $args] == 2} {
             lassign $args allbinaryLayerManager analogLocationInput
+        my variable inputProcessorArray leftGameKeyEvent rightGameKeyEvent upGameKeyEvent downGameKeyEvent leftTriggerGameKeyEvent rightTriggerGameKeyEvent
         try {
             set customGPoint {}
             set customGPoint [$analogLocationInput getCustomGPoint]
@@ -77,20 +79,20 @@ oo::define ::DirectionalAnalogLocationInputProcessor {
             set leftTrigger [$analogLocationInput getLeftTrigger]
             set rightTrigger [$analogLocationInput getRightTrigger]
             if {[expr {$x < 0}]} {
-                [[my jget inputProcessorArray] get [[my jget leftGameKeyEvent] getKey]] processAnalog $allbinaryLayerManager [my jget leftGameKeyEvent] $x
+                [$inputProcessorArray get [$leftGameKeyEvent getKey]] processAnalog $allbinaryLayerManager $leftGameKeyEvent $x
             } elseif {[expr {$x > 0}]} {
-                [[my jget inputProcessorArray] get [[my jget rightGameKeyEvent] getKey]] processAnalog $allbinaryLayerManager [my jget rightGameKeyEvent] $x
+                [$inputProcessorArray get [$rightGameKeyEvent getKey]] processAnalog $allbinaryLayerManager $rightGameKeyEvent $x
             }
             if {[expr {$y < 0}]} {
-                [[my jget inputProcessorArray] get [[my jget downGameKeyEvent] getKey]] processAnalog $allbinaryLayerManager [my jget downGameKeyEvent] $y
+                [$inputProcessorArray get [$downGameKeyEvent getKey]] processAnalog $allbinaryLayerManager $downGameKeyEvent $y
             } elseif {[expr {$y > 0}]} {
-                [[my jget inputProcessorArray] get [[my jget upGameKeyEvent] getKey]] processAnalog $allbinaryLayerManager [my jget upGameKeyEvent] $y
+                [$inputProcessorArray get [$upGameKeyEvent getKey]] processAnalog $allbinaryLayerManager $upGameKeyEvent $y
             }
             if {[expr {$leftTrigger > 0}]} {
-                [[my jget inputProcessorArray] get [[my jget leftTriggerGameKeyEvent] getKey]] processAnalog $allbinaryLayerManager [my jget leftTriggerGameKeyEvent] $leftTrigger
+                [$inputProcessorArray get [$leftTriggerGameKeyEvent getKey]] processAnalog $allbinaryLayerManager $leftTriggerGameKeyEvent $leftTrigger
             }
             if {[expr {$rightTrigger > 0}]} {
-                [[my jget inputProcessorArray] get [[my jget rightTriggerGameKeyEvent] getKey]] processAnalog $allbinaryLayerManager [my jget rightTriggerGameKeyEvent] $rightTrigger
+                [$inputProcessorArray get [$rightTriggerGameKeyEvent getKey]] processAnalog $allbinaryLayerManager $rightTriggerGameKeyEvent $rightTrigger
             }
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]

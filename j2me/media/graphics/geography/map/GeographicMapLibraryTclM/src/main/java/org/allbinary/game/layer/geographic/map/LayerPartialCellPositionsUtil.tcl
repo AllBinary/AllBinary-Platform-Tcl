@@ -29,9 +29,7 @@ oo::define ::LayerPartialCellPositionsUtil {
     }
 
     constructor {} {
-        my initDefaults_LayerPartialCellPositionsUtil
         next
-        my initFields_LayerPartialCellPositionsUtil
     }
     
 

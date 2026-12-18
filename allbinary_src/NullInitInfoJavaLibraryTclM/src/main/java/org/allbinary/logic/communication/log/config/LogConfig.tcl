@@ -11,139 +11,135 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.log.config
 
-package org::allbinary::logic::communication::log::config::LogConfig;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{isEnabled} = undef;
-    $self->{name} = undef;
-    $self->{description} = undef;
-    $self->{path} = undef;
-    $self->{fileName} = undef;
+if {[info object isa class ::LogConfig]} {
+    oo::define ::LogConfig superclass ::JObject
+} else {
+oo::class create ::LogConfig {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new4(@arguments) if scalar(@arguments) == 4;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of LogConfig takes " . scalar(@arguments) . " arguments";
+oo::define ::LogConfig {
+    method initDefaults_LogConfig {} {
+        my variable isEnabled name description path fileName
+        set isEnabled false
+        set name {}
+        set description {}
+        set path {}
+        set fileName {}
+    }
+    method initFields_LogConfig {} {
+        
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_LogConfig
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 4} {
+                lassign $jctorArgs aName aDescription aPath aFileName
+                lappend jctorCalls [list jctor_LogConfig_1 {*}$jctorArgs]
+                next 
+                break
+            }
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs node
+                lappend jctorCalls [list jctor_LogConfig_2 {*}$jctorArgs]
+                next 
+                break
+            }
+            ::error "No matching LogConfig constructor for [llength $jctorArgs] arguments"
+        }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_LogConfig_1 {aName aDescription aPath aFileName} {
+        my jset isEnabled false
+        my jset name $aName
+        my jset description $aDescription
+        my jset path $aPath
+        my jset fileName $aFileName
+    }
+    
+    method jctor_LogConfig_2 {node} {
+        set enabledValueNode [::DomSearchHelper::getNode [[::EntryData::getInstance] jget ENABLE] [$node getChildNodes]]
+        set isEnabledString [::DomNodeHelper::getTextNodeValue $enabledValueNode]
+        my jset isEnabled [[::BooleanUtil::getInstance] getFromString $isEnabledString]
+        set logConfigData [::LogConfigData::getInstance]
+        set nameValueNode [::DomSearchHelper::getNode [$logConfigData jget NAME] [$node getChildNodes]]
+        my jset name [::DomNodeHelper::getTextNodeValue $nameValueNode]
+        set descriptionValueNode [::DomSearchHelper::getNode [$logConfigData jget DESCRIPTION] [$node getChildNodes]]
+        my jset description [::DomNodeHelper::getTextNodeValue $descriptionValueNode]
+        set fileValueNode [::DomSearchHelper::getNode [$logConfigData jget FILE] [$node getChildNodes]]
+        my jset fileName [::DomNodeHelper::getTextNodeValue $fileValueNode]
+    }
+    
+
+    method getName {} {
+        return [my jget name]
+    }
+    
+
+    method isEnabled {} {
+        return [my jget isEnabled]
+    }
+    
+
+    method enable {} {
+        my jset isEnabled true
+    }
+    
+
+    method disable {} {
+        my jset isEnabled false
+    }
+    
+
+    method getDescription {} {
+        return [my jget description]
+    }
+    
+
+    method getFileName {} {
+        return [my jget fileName]
+    }
+    
+
+    method setName {value} {
+        my jset name $value
+    }
+    
+
+    method setDescription {value} {
+        my jset description $value
+    }
+    
+
+    method setPath {value} {
+        my jset path $value
+    }
+    
+
+    method setFileName {value} {
+        my jset fileName $value
+    }
+    
+
+    method getTypeVector {} {
+        set logKeyVector [::BasicArrayListD new]
+        return $logKeyVector
+    }
+}
+jregisterclass {org.allbinary.logic.communication.log.config.LogConfig} ::LogConfig
+
+namespace eval ::LogConfig {
 }
 
-
-sub _new4 {
-    my ($class, $aName, $aDescription, $aPath, $aFileName) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{isEnabled} = 0;
-        $self->{name} = $aName;
-        $self->{description} = $aDescription;
-        $self->{path} = $aPath;
-        $self->{fileName} = $aFileName;
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $node) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        my $enabledValueNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode('org::allbinary::business::entry::EntryData'->getInstance()->{ENABLE}, $node->getChildNodes());
-        my $isEnabledString = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($enabledValueNode);
-        $self->{isEnabled} = 'org::allbinary::logic::java::bool::BooleanUtil'->getInstance()->getFromString($isEnabledString);
-        my $logConfigData = 'org::allbinary::logic::communication::log::config::LogConfigData'->getInstance();
-        my $nameValueNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($logConfigData->{NAME}, $node->getChildNodes());
-        $self->{name} = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($nameValueNode);
-        my $descriptionValueNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($logConfigData->{DESCRIPTION}, $node->getChildNodes());
-        $self->{description} = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($descriptionValueNode);
-        my $fileValueNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($logConfigData->{FILE}, $node->getChildNodes());
-        $self->{fileName} = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($fileValueNode);
-    return $self;
-}
-
-
-sub getName {
-    my ($self) = @_;
-        return $self->{name};
-}
-
-
-sub isEnabled {
-    my ($self) = @_;
-        return $self->{isEnabled};
-}
-
-
-sub enable {
-    my ($self) = @_;
-        $self->{isEnabled} = 1;
-}
-
-
-sub disable {
-    my ($self) = @_;
-        $self->{isEnabled} = 0;
-}
-
-
-sub getDescription {
-    my ($self) = @_;
-        return $self->{description};
-}
-
-
-sub getFileName {
-    my ($self) = @_;
-        return $self->{fileName};
-}
-
-
-sub setName {
-    my ($self, $value) = @_;
-        $self->{name} = $value;
-}
-
-
-sub setDescription {
-    my ($self, $value) = @_;
-        $self->{description} = $value;
-}
-
-
-sub setPath {
-    my ($self, $value) = @_;
-        $self->{path} = $value;
-}
-
-
-sub setFileName {
-    my ($self, $value) = @_;
-        $self->{fileName} = $value;
-}
-
-
-# throws Exception
-sub getTypeVector {
-    my ($self) = @_;
-        my $logKeyVector = 'org::allbinary::util::BasicArrayListD'->new();
-        return $logKeyVector;
-}
-
-use java::lang::Object ();
-use org::allbinary::business::entry::EntryData ();
-use org::allbinary::data::tree::dom::DomNodeHelper ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::allbinary::logic::java::bool::BooleanUtil ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::w3c::dom::Node ();
-use org::allbinary::logic::communication::log::config::LogConfigData ();
-
-1;
 

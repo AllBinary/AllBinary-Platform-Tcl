@@ -23,12 +23,13 @@ oo::class create ::TouchButtonLocationHelper {
 
 oo::define ::TouchButtonLocationHelper {
     method initDefaults_TouchButtonLocationHelper {} {
-        my jset totalColumns 0
-        my jset totalRows 0
-        my jset columnsRemainder 0
-        my jset rowsRemainder 0
-        my jset columnsRemainderHalf 0
-        my jset rowsRemainderHalf 0
+        my variable totalColumns totalRows columnsRemainder rowsRemainder columnsRemainderHalf rowsRemainderHalf
+        set totalColumns 0
+        set totalRows 0
+        set columnsRemainder 0
+        set rowsRemainder 0
+        set columnsRemainderHalf 0
+        set rowsRemainderHalf 0
     }
     method initFields_TouchButtonLocationHelper {} {
         
@@ -43,7 +44,6 @@ oo::define ::TouchButtonLocationHelper {
     constructor {} {
         my initDefaults_TouchButtonLocationHelper
         next
-        my initFields_TouchButtonLocationHelper
         set buttonSize [[::CommonButtons::getInstance] jget STANDARD_BUTTON_SIZE]
         set displayInfo [::DisplayInfoSingleton::getInstance]
         my jset totalColumns [expr {round([expr {[expr {double([$displayInfo getLastWidth])}] / [expr {double($buttonSize)}]}])}]

@@ -11,51 +11,53 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.io.file.filter
 
-package org::allbinary::logic::io::file::filter::VisitorFileFilter;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{booleanVisitorInterface} = undef;
+if {[info object isa class ::VisitorFileFilter]} {
+    oo::define ::VisitorFileFilter superclass ::JObject
+} else {
+oo::class create ::VisitorFileFilter {
+    superclass ::JObject
+}
 }
 
+oo::define ::VisitorFileFilter {
+    method initDefaults_VisitorFileFilter {} {
+        my variable booleanVisitorInterface
+        set booleanVisitorInterface {}
+    }
+    method initFields_VisitorFileFilter {} {
+        
+        return
+    }
+    
+    constructor {booleanVisitorInterface} {
+        my initDefaults_VisitorFileFilter
+        next
+        my jset booleanVisitorInterface $booleanVisitorInterface
+    }
+    
+    method accept {args} {
+        if {[llength $args] == 1 && [joverload $args {File}]} {
+            lassign $args file
+        set abFile [::FileWrapperUtil::wrapFile $file]
+        set isFileAcceptable [junbox [[my jget booleanVisitorInterface] visit $abFile] booleanValue]
+        return [expr {$isFileAcceptable || [$file isDirectory]}]
+            return
+        }
+        if {[llength $args] == 1 && [joverload $args {AbFile}]} {
+            lassign $args file
+        set isFileAcceptable [junbox [[my jget booleanVisitorInterface] visit $file] booleanValue]
+        return [expr {$isFileAcceptable || [$file isDirectory]}]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+}
+jregisterclass {org.allbinary.logic.io.file.filter.VisitorFileFilter} ::VisitorFileFilter {::FileFilter}
 
-sub new {
-    my ($class, $booleanVisitorInterface) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{booleanVisitorInterface} = $booleanVisitorInterface;
-    return $self;
+namespace eval ::VisitorFileFilter {
 }
 
-
-sub accept {
-    my ($self, $file) = @_;
-        my $abFile = 'org::allbinary::logic::io::file::FileWrapperUtil'->wrapFile($file);
-        my $isFileAcceptable = ($self->{booleanVisitorInterface}->visit($abFile));
-        return $isFileAcceptable || $file->isDirectory();
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub accept {
-    my ($self, $file) = @_;
-        my $isFileAcceptable = ($self->{booleanVisitorInterface}->visit($file));
-        return $isFileAcceptable || $file->isDirectory();
-}
-
-use java::lang::Object ();
-use java::io::File ();
-# use java::io::FileFilter ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::file::FileWrapperUtil ();
-use org::allbinary::logic::util::visitor::VisitorInterface ();
-
-1;
 

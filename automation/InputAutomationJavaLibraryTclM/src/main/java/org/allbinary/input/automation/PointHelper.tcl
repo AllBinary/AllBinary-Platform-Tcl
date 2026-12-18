@@ -11,34 +11,53 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation
 
-package org::allbinary::input::automation::PointHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $two = 2.0;
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::PointHelper]} {
+    oo::define ::PointHelper superclass ::JObject
+} else {
+oo::class create ::PointHelper {
+    superclass ::JObject
+}
 }
 
+oo::define ::PointHelper {
+    method initDefaults_PointHelper {} {
+    }
+    method initFields_PointHelper {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.input.automation.PointHelper} ::PointHelper
 
-sub getCenterPoint {
-    my ($class, $rectangle) = @_;
-        my $x = $rectangle->getX() + $rectangle->getWidth() / $org::allbinary::input::automation::PointHelper::two;
-        my $y = $rectangle->getY() + $rectangle->getHeight() / $org::allbinary::input::automation::PointHelper::two;
-        return 'org::allbinary::input::automation::PointFactory'->getInstance(int($x), int($y));
+namespace eval ::PointHelper {
+    variable twoValue {}
+    variable twoSet 0
+    proc staticGet_two {} {
+        variable twoValue
+        variable twoSet
+        if {!$twoSet} {
+            set twoSet 1
+            set twoValue 2.0
+        }
+        return $twoValue
+    }
+    proc staticSet_two {value} {
+        variable twoValue
+        variable twoSet
+        set twoSet 1
+        set twoValue $value
+    }
+    proc getCenterPoint {rectangle} {
+        set x [expr {[expr {double([$rectangle getX])}] + [expr {[expr {double([$rectangle getWidth])}] / [::PointHelper::staticGet_two]}]}]
+        set y [expr {[expr {double([$rectangle getY])}] + [expr {[expr {double([$rectangle getHeight])}] / [::PointHelper::staticGet_two]}]}]
+        return [::PointFactory::getInstance [jint [jd2i $x]] [jint [jd2i $y]]]
+    }
 }
 
-use java::lang::Object ();
-# use java::awt ();
-use org::allbinary::input::automation::PointFactory ();
-
-1;
 

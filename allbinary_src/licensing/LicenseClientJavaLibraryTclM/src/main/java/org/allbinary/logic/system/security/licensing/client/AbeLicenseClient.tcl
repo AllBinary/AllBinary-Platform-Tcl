@@ -11,74 +11,72 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.system.security.licensing.client
 
-package org::allbinary::logic::system::security::licensing::client::AbeLicenseClient;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{MINSERVERS} = 3;
+if {[info object isa class ::AbeLicenseClient]} {
+    oo::define ::AbeLicenseClient superclass ::JObject
+} else {
+oo::class create ::AbeLicenseClient {
+    superclass ::JObject
+}
 }
 
+oo::define ::AbeLicenseClient {
+    method initDefaults_AbeLicenseClient {} {
+        my variable logUtil commonStrings MINSERVERS
+        set logUtil {}
+        set commonStrings {}
+        set MINSERVERS 0
+    }
+    method initFields_AbeLicenseClient {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset MINSERVERS 3
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_AbeLicenseClient
+        next
+        my initFields_AbeLicenseClient
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-# throws Exception
-sub get {
-    my ($self, $abeClientInformation) = @_;
+    method get {abeClientInformation} {
+        my variable logUtil commonStrings
         try {
-            $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{GET});
-            my $xmlRpcAbeLicenseClient = 'org::allbinary::logic::system::security::licensing::client::XmlRpcAbeLicenseRetrievalClient'->new($abeClientInformation);
-            my $abeLicenseInterface = $xmlRpcAbeLicenseClient->get(undef);
-            my $licenseId = $abeLicenseInterface->getLicenseId();
-            my $servers = $abeLicenseInterface->getServers();
-            my $isNewLicenseId = 0;
-            my $isBetterServerList = 0;
-            my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
-            if ($stringValidationUtil->isEmpty($abeClientInformation->getLicenseId()) && !$abeClientInformation->isSameId($licenseId)) {
-                $isNewLicenseId = 1;
+            $logUtil putF [$commonStrings jget START] [self] [$commonStrings jget GET]
+            set xmlRpcAbeLicenseClient [::XmlRpcAbeLicenseRetrievalClient new $abeClientInformation]
+            set abeLicenseInterface [$xmlRpcAbeLicenseClient get {}]
+            set licenseId [$abeLicenseInterface getLicenseId]
+            set servers [$abeLicenseInterface getServers]
+            set isNewLicenseId false
+            set isBetterServerList false
+            set stringValidationUtil [::StringValidationUtil::getInstance]
+            if {[expr {[$stringValidationUtil isEmpty [$abeClientInformation getLicenseId]] && [expr {![$abeClientInformation isSameId $licenseId]}]}]} {
+                set isNewLicenseId true
             }
-            if ($servers->size() >= $self->{MINSERVERS} && $abeClientInformation->isLargerOrDifferentServerList($servers)) {
-                $isBetterServerList = 1;
+            if {[expr {[expr {[$servers size] >= [my jget MINSERVERS]}] && [$abeClientInformation isLargerOrDifferentServerList $servers]}]} {
+                set isBetterServerList true
             }
-            if ($isBetterServerList || $isNewLicenseId) {
-                my $initInfo = 'org::allbinary::business::init::LicenseInitInfoUtil'->getInstance()->read();
-                $initInfo->setLicenseId($licenseId);
-                $initInfo->setServerList($servers);
-                'org::allbinary::business::init::LicenseInitInfoUtil'->getInstance()->write($initInfo);
-                $abeClientInformation->init();
+            if {[expr {$isBetterServerList || $isNewLicenseId}]} {
+                set initInfo [[::LicenseInitInfoUtil::getInstance] read]
+                $initInfo setLicenseId $licenseId
+                $initInfo setServerList $servers
+                [::LicenseInitInfoUtil::getInstance] write $initInfo
+                $abeClientInformation init
             }
-            $self->{logUtil}->putF($self->{commonStrings}->{END}, $self, $self->{commonStrings}->{GET});
-            return $abeLicenseInterface;
-        } catch ($e) {
-            die $e;
+            $logUtil putF [$commonStrings jget END] [self] [$commonStrings jget GET]
+            return $abeLicenseInterface
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error $e
         }
+    }
+}
+jregisterclass {org.allbinary.logic.system.security.licensing.client.AbeLicenseClient} ::AbeLicenseClient
+
+namespace eval ::AbeLicenseClient {
 }
 
-use java::lang::Object ();
-use org::allbinary::business::init::LicenseInitInfo ();
-use org::allbinary::business::init::LicenseInitInfoUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::xmlrpc::XmlRpcAbeClient ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::system::security::licensing::AbeLicenseInterface ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::logic::system::security::licensing::client::XmlRpcAbeLicenseRetrievalClient ();
-
-1;
 

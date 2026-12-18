@@ -23,9 +23,10 @@ oo::class create ::VectorRotationAnimationInterfaceFactory {
 
 oo::define ::VectorRotationAnimationInterfaceFactory {
     method initDefaults_VectorRotationAnimationInterfaceFactory {} {
-        my jset currentPoints {}
-        my jset basicColor {}
-        my jset animationBehaviorFactory {}
+        my variable currentPoints basicColor animationBehaviorFactory
+        set currentPoints {}
+        set basicColor {}
+        set animationBehaviorFactory {}
     }
     method initFields_VectorRotationAnimationInterfaceFactory {} {
         my jset currentPoints [[::NullUtil::getInstance] jget NULL_INT_ARRAY_ARRAY_ARRAY]

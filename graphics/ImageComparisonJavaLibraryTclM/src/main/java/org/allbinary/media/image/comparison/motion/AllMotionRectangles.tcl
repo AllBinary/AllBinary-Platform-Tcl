@@ -11,113 +11,118 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image.comparison.motion
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::MotionRectangles}
 
-package org::allbinary::media::image::comparison::motion::AllMotionRectangles;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::media::image::comparison::motion::MotionRectangles';
-
-our $NAME = "allMotionRectangles_";
-
-
-sub new {
-    my ($class, $imageComparisonResult) = @_;
-    my $self = $class->SUPER::new($NAME, $imageComparisonResult);
-        # super(...) made $self above
-        $self->createMotionRectangles($imageComparisonResult);
-    return $self;
+if {[info object isa class ::AllMotionRectangles]} {
+    oo::define ::AllMotionRectangles superclass ::MotionRectangles
+} else {
+oo::class create ::AllMotionRectangles {
+    superclass ::MotionRectangles
+}
 }
 
+oo::define ::AllMotionRectangles {
+    method initDefaults_AllMotionRectangles {} {
+    }
+    method initFields_AllMotionRectangles {} {
+        return
+    }
+    
+    constructor {imageComparisonResult} {
+        next [::AllMotionRectangles::staticGet_NAME] $imageComparisonResult
+        my createMotionRectangles $imageComparisonResult
+    }
+    
 
-# throws Exception
-sub createMotionRectangles {
-    my ($self, $imageComparisonInfo) = @_;
-        my $vector = $imageComparisonInfo->getNonMatchingPixelVector();
-        my $size = $vector->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $pixelDelta = $vector->get($index);
-            $self->addPixelDeltaToAMotionRectangle($pixelDelta);
+    method createMotionRectangles {imageComparisonInfo} {
+        set vector [$imageComparisonInfo getNonMatchingPixelVector]
+        set size [$vector size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set pixelDelta [$vector get $index]
+            my addPixelDeltaToAMotionRectangle $pixelDelta
         }
-}
+    }
+    
 
-
-# throws Exception
-sub addPixelDeltaToExistingMotionRectangle {
-    my ($self, $pixelDelta) = @_;
-        my $vector = $self->getVector();
-        my $size = $vector->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $motionRectangle = $vector->get($index);
-            if ($self->shouldPixelDeltaPartOfMotionRectangle($motionRectangle, $pixelDelta)) {
-                my $newWidth = $pixelDelta->getPoint()->getX() - $motionRectangle->getRectangle()->{x};
-                my $newHeight = $pixelDelta->getPoint()->getY() - $motionRectangle->getRectangle()->{y};
-                if ($newWidth < $motionRectangle->getRectangle()->{width}) {
-                    $newWidth = $motionRectangle->getRectangle()->{width};
+    method addPixelDeltaToExistingMotionRectangle {pixelDelta} {
+        set vector [my getVector]
+        set size [$vector size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set motionRectangle [$vector get $index]
+            if {[my shouldPixelDeltaPartOfMotionRectangle $motionRectangle $pixelDelta]} {
+                set newWidth [jint [expr {[[$pixelDelta getPoint] getX] - [[$motionRectangle getRectangle] jget x]}]]
+                set newHeight [jint [expr {[[$pixelDelta getPoint] getY] - [[$motionRectangle getRectangle] jget y]}]]
+                if {[expr {$newWidth < [[$motionRectangle getRectangle] jget width]}]} {
+                    set newWidth [[$motionRectangle getRectangle] jget width]
                 }
-                if ($newHeight < $motionRectangle->getRectangle()->{height}) {
-                    $newHeight = $motionRectangle->getRectangle()->{height};
+                if {[expr {$newHeight < [[$motionRectangle getRectangle] jget height]}]} {
+                    set newHeight [[$motionRectangle getRectangle] jget height]
                 }
-                $motionRectangle->getRectangle()->setSize($newWidth, $newHeight);
-                return 1;
+                [$motionRectangle getRectangle] setSize $newWidth $newHeight
+                return true
             }
         }
-        return 0;
+        return false
+    }
+    
+
+    method addPixelDeltaToAMotionRectangle {pixelDelta} {
+        if {[expr {![my addPixelDeltaToExistingMotionRectangle $pixelDelta]}]} {
+            set newRectangle [::Rectangle new [[$pixelDelta getPoint] getX] [[$pixelDelta getPoint] getY] 1 1]
+            set motionRectangle [::MotionRectangle new $newRectangle]
+            [$motionRectangle getPixelDeltaVector] add $pixelDelta
+            [my getVector] add $motionRectangle
+        }
+    }
+    
+
+    method shouldPixelDeltaPartOfMotionRectangle {motionRectangle pixelDelta} {
+        set isPixelLeftOfTheRectangle false
+        if {[expr {[[$motionRectangle getRectangle] jget y] > [[$pixelDelta getPoint] getY]}]} {
+            ::error [jexception Exception "PixelAboveTheRectangle"]
+        }
+        if {[expr {[[$motionRectangle getRectangle] jget x] > [[$pixelDelta getPoint] getX]}]} {
+            set isPixelLeftOfTheRectangle true
+        }
+        if {[expr {!$isPixelLeftOfTheRectangle}]} {
+            return [my isPixelDeltaLikelyPartOfMotionRectangle $motionRectangle $pixelDelta]
+        }
+        return false
+    }
+    
+
+    method isPixelDeltaLikelyPartOfMotionRectangle {motionRectangle pixelDelta} {
+        set maxX [jint [expr {[[$motionRectangle getRectangle] jget x] + [[$motionRectangle getRectangle] jget width]}]]
+        set maxY [jint [expr {[[$motionRectangle getRectangle] jget y] + [[$motionRectangle getRectangle] jget height]}]]
+        set horizontalDistance [jint [expr {[[$pixelDelta getPoint] getX] - $maxX}]]
+        set verticalDistance [jint [expr {[[$pixelDelta getPoint] getY] - $maxY}]]
+        if {[expr {[expr {$horizontalDistance < [my jget MAX_PIXEL_DISTANCE_THRESHOLD]}] && [expr {$verticalDistance < [my jget MAX_PIXEL_DISTANCE_THRESHOLD]}]}]} {
+            return true
+        }
+        return false
+    }
+}
+jregisterclass {org.allbinary.media.image.comparison.motion.AllMotionRectangles} ::AllMotionRectangles
+
+namespace eval ::AllMotionRectangles {
+    variable NAMEValue {}
+    variable NAMESet 0
+    proc staticGet_NAME {} {
+        variable NAMEValue
+        variable NAMESet
+        if {!$NAMESet} {
+            set NAMESet 1
+            set NAMEValue "allMotionRectangles_"
+        }
+        return $NAMEValue
+    }
+    proc staticSet_NAME {value} {
+        variable NAMEValue
+        variable NAMESet
+        set NAMESet 1
+        set NAMEValue $value
+    }
 }
 
-
-# throws Exception
-sub addPixelDeltaToAMotionRectangle {
-    my ($self, $pixelDelta) = @_;
-        if (!$self->addPixelDeltaToExistingMotionRectangle($pixelDelta)) {
-            my $newRectangle = 'org::allbinary::media::image::comparison::motion::Rectangle'->new($pixelDelta->getPoint()->getX(), $pixelDelta->getPoint()->getY(), 1, 1);
-            my $motionRectangle = 'org::allbinary::media::image::comparison::motion::MotionRectangle'->new($newRectangle);
-            $motionRectangle->getPixelDeltaVector()->add($pixelDelta);
-            $self->getVector()->add($motionRectangle);
-        }
-}
-
-
-# throws Exception
-sub shouldPixelDeltaPartOfMotionRectangle {
-    my ($self, $motionRectangle, $pixelDelta) = @_;
-        my $isPixelLeftOfTheRectangle = 0;
-        if ($motionRectangle->getRectangle()->{y} > $pixelDelta->getPoint()->getY()) {
-            die ("PixelAboveTheRectangle");
-        }
-        if ($motionRectangle->getRectangle()->{x} > $pixelDelta->getPoint()->getX()) {
-            $isPixelLeftOfTheRectangle = 1;
-        }
-        if (!$isPixelLeftOfTheRectangle) {
-            return $self->isPixelDeltaLikelyPartOfMotionRectangle($motionRectangle, $pixelDelta);
-        }
-        return 0;
-}
-
-
-# throws Exception
-sub isPixelDeltaLikelyPartOfMotionRectangle {
-    my ($self, $motionRectangle, $pixelDelta) = @_;
-        my $maxX = $motionRectangle->getRectangle()->{x} + $motionRectangle->getRectangle()->{width};
-        my $maxY = $motionRectangle->getRectangle()->{y} + $motionRectangle->getRectangle()->{height};
-        my $horizontalDistance = $pixelDelta->getPoint()->getX() - $maxX;
-        my $verticalDistance = $pixelDelta->getPoint()->getY() - $maxY;
-        if ($horizontalDistance < $self->{MAX_PIXEL_DISTANCE_THRESHOLD} && $verticalDistance < $self->{MAX_PIXEL_DISTANCE_THRESHOLD}) {
-            return 1;
-        }
-        return 0;
-}
-
-use java::lang::Object ();
-# use java::awt ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::media::image::comparison::ImageComparisonResult ();
-use org::allbinary::media::image::comparison::pixel::PixelDelta ();
-use org::allbinary::media::image::comparison::motion::MotionRectangles ();
-use org::allbinary::media::image::comparison::motion::Rectangle ();
-use org::allbinary::media::image::comparison::motion::MotionRectangle ();
-
-1;
 

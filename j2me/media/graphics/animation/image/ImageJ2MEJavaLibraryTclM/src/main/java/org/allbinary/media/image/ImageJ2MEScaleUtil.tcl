@@ -30,9 +30,7 @@ oo::define ::ImageJ2MEScaleUtil {
     
     
     constructor {} {
-        my initDefaults_ImageJ2MEScaleUtil
         next
-        my initFields_ImageJ2MEScaleUtil
     }
     
 

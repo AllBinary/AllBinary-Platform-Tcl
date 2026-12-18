@@ -29,9 +29,7 @@ oo::define ::OpenGLOptions {
     }
 
     constructor {} {
-        my initDefaults_OpenGLOptions
         next
-        my initFields_OpenGLOptions
     }
     
 

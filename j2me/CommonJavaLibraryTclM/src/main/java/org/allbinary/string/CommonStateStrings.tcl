@@ -23,18 +23,19 @@ oo::class create ::CommonStateStrings {
 
 oo::define ::CommonStateStrings {
     method initDefaults_CommonStateStrings {} {
-        my jset CONTEXT {}
-        my jset FINISH {}
-        my jset CREATE {}
-        my jset START {}
-        my jset RESTART {}
-        my jset RESUME {}
-        my jset PAUSE {}
-        my jset STOP {}
-        my jset DESTROY {}
-        my jset BIND {}
-        my jset ON_SAVE_INSTANCE_STATE {}
-        my jset ON_START_COMMAND {}
+        my variable CONTEXT FINISH CREATE START RESTART RESUME PAUSE STOP DESTROY BIND ON_SAVE_INSTANCE_STATE ON_START_COMMAND
+        set CONTEXT {}
+        set FINISH {}
+        set CREATE {}
+        set START {}
+        set RESTART {}
+        set RESUME {}
+        set PAUSE {}
+        set STOP {}
+        set DESTROY {}
+        set BIND {}
+        set ON_SAVE_INSTANCE_STATE {}
+        set ON_START_COMMAND {}
     }
     method initFields_CommonStateStrings {} {
         my jset CONTEXT "Context: "

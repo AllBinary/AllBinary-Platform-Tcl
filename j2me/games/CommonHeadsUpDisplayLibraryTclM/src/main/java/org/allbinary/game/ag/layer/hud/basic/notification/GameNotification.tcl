@@ -23,9 +23,10 @@ oo::class create ::GameNotification {
 
 oo::define ::GameNotification {
     method initDefaults_GameNotification {} {
-        my jset stringList {}
-        my jset timeList {}
-        my jset colorList {}
+        my variable stringList timeList colorList
+        set stringList {}
+        set timeList {}
+        set colorList {}
     }
     method initFields_GameNotification {} {
         my jset stringList [::BasicArrayListD new]
@@ -42,8 +43,9 @@ oo::define ::GameNotification {
     
 
     method add {string seconds basicColor} {
-        if {[expr {![[my jget stringList] contains $string]}]} {
-            [my jget stringList] add $string
+        my variable stringList
+        if {[expr {![$stringList contains $string]}]} {
+            $stringList add $string
             [my jget timeList] add $seconds
             [my jget colorList] add $basicColor
         }

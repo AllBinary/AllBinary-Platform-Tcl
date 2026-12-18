@@ -25,10 +25,11 @@ oo::class create ::TrueTypeFontUtil {
 
 oo::define ::TrueTypeFontUtil {
     method initDefaults_TrueTypeFontUtil {} {
-        my jset preResourceImageUtil {}
-        my jset widthFloatArray {}
-        my jset fontImage {}
-        my jset widthScale 0.0
+        my variable preResourceImageUtil widthFloatArray fontImage widthScale
+        set preResourceImageUtil {}
+        set widthFloatArray {}
+        set fontImage {}
+        set widthScale 0.0
     }
     method initFields_TrueTypeFontUtil {} {
         my jset preResourceImageUtil [::PreResourceImageUtil::getInstance]
@@ -53,29 +54,30 @@ oo::define ::TrueTypeFontUtil {
     
 
     method getFontBitmapGL {gl filename cellSize basicColor} {
+        my variable preResourceImageUtil fontImage
         try {
-            if {[expr {[my jget fontImage] eq [::OpenGLESImage::staticGet_NULL_OPENGL_IMAGE]}]} {
+            if {[expr {$fontImage eq [::OpenGLESImage::staticGet_NULL_OPENGL_IMAGE]}]} {
                 set canvasStrings [::CanvasStrings::getInstance]
                 set openGLCapabilities [::OpenGLCapabilities::getInstance]
                 if {[expr {[$openGLCapabilities isTextureSizeValid 1024] && [expr {[my jget scale] == 2}]}]} {
                     set FONT_ATLAS_1024 "/font_1024.png"
                     set image [::Image::createImageFromInputStream [[::ResourceUtil::getInstance] getResourceAsStream $FONT_ATLAS_1024]]
                     $image setName [$canvasStrings jget FONT_ATLAS]
-                    my jset fontImage [[my jget preResourceImageUtil] encapsulate $image]
+                    my jset fontImage [$preResourceImageUtil encapsulate $image]
                 } elseif {[$openGLCapabilities isTextureSizeValid 512]} {
                     set FONT_ATLAS_512 "/font_512.png"
                     set image [::Image::createImageFromInputStream [[::ResourceUtil::getInstance] getResourceAsStream $FONT_ATLAS_512]]
                     $image setName [$canvasStrings jget FONT_ATLAS]
-                    my jset fontImage [[my jget preResourceImageUtil] encapsulate $image]
+                    my jset fontImage [$preResourceImageUtil encapsulate $image]
                 } else {
                     set FONT_ATLAS_512 "/font_512.png"
                     set image [::Image::createImageFromInputStream [[::ResourceUtil::getInstance] getResourceAsStream $FONT_ATLAS_512]]
                     $image setName [$canvasStrings jget FONT_ATLAS]
-                    my jset fontImage [[my jget preResourceImageUtil] encapsulate $image]
+                    my jset fontImage [$preResourceImageUtil encapsulate $image]
                 }
-                return [my jget fontImage]
+                return $fontImage
             } else {
-                return [my jget fontImage]
+                return $fontImage
             }
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]

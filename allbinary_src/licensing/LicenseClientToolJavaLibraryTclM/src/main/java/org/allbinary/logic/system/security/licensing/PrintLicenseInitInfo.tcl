@@ -11,69 +11,81 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.system.security.licensing
 
-package org::allbinary::logic::system::security::licensing::PrintLicenseInitInfo;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $PATH = "G:\\mnt\\bc\\mydev\\work\\allbinary_src\\licensing\\data\\";
-
-
-sub new {
-    my ($class, $options) = @_;
-    my $self = bless({}, $class);
-        'org::allbinary::business::init::LicenseInitInfoUtil'->getInstance()->setFilePath($org::allbinary::logic::system::security::licensing::PrintLicenseInitInfo::PATH + 'org::allbinary::globals::PATH_GLOBALS'->getInstance()->{INIT_PATH});
-    return $self;
+if {[info object isa class ::PrintLicenseInitInfo]} {
+    oo::define ::PrintLicenseInitInfo superclass ::JObject
+} else {
+oo::class create ::PrintLicenseInitInfo {
+    superclass ::JObject
+}
 }
 
+oo::define ::PrintLicenseInitInfo {
+    method initDefaults_PrintLicenseInitInfo {} {
+    }
+    method initFields_PrintLicenseInitInfo {} {
+        return
+    }
+    
+    constructor {options} {
+        next
+        [::LicenseInitInfoUtil::getInstance] setFilePath [string cat [::PrintLicenseInitInfo::staticGet_PATH] [[::PATH_GLOBALS::getInstance] jget INIT_PATH]]
+    }
+    
 
-# throws Exception
-sub getLicenseInitInfo {
-    my ($self) = @_;
-        my $licenseInitInfoUtil = 'org::allbinary::business::init::LicenseInitInfoUtil'->getInstance();
-        if ('org::allbinary::logic::io::file::FileFactory'->getInstance()->isFile($licenseInitInfoUtil->getFilePath())) {
-            return $licenseInitInfoUtil->read();
+    method getLicenseInitInfo {} {
+        set licenseInitInfoUtil [::LicenseInitInfoUtil::getInstance]
+        if {[[::FileFactory::getInstance] isFile [$licenseInitInfoUtil getFilePath]]} {
+            return [$licenseInitInfoUtil read]
         } else {
-            print("No Licence File at: " . $licenseInitInfoUtil->getFilePath(), "\n");
-            return 'org::allbinary::business::init::LicenseInitInfo'->new();
+            puts [jstr [string cat "No Licence File at: " [$licenseInitInfoUtil getFilePath]]]
+            return [::LicenseInitInfo new]
         }
-}
+    }
+    
 
-
-sub printInitInfo {
-    my ($self) = @_;
+    method printInitInfo {} {
         try {
-            my $licenseInitInfo = $self->getLicenseInitInfo();
-            print("License ID: " . $licenseInitInfo->getLicenseId(), "\n");
-            my $list = $licenseInitInfo->getServerList();
-            my $size = $list->size();
-            for (my $index = 0; $index < $size; $index++) {
-                print("Lic Serv: " . $list->get($index), "\n");
+            set licenseInitInfo [my getLicenseInitInfo]
+            puts [jstr [string cat "License ID: " [$licenseInitInfo getLicenseId]]]
+            set list [$licenseInitInfo getServerList]
+            set size [$list size]
+            for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                puts [jstr [string cat "Lic Serv: " [jstr [$list get $index]]]]
             }
-        } catch ($e) {
-            print("Error: " . $e);
-            print(STDERR $e, "\n");
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            puts [jstr [string cat "Error: " [jstr $e]]]
+            $e printStackTrace
         }
+    }
+    
+}
+jregisterclass {org.allbinary.logic.system.security.licensing.PrintLicenseInitInfo} ::PrintLicenseInitInfo
+
+namespace eval ::PrintLicenseInitInfo {
+    variable PATHValue {}
+    variable PATHSet 0
+    proc staticGet_PATH {} {
+        variable PATHValue
+        variable PATHSet
+        if {!$PATHSet} {
+            set PATHSet 1
+            set PATHValue "G:\\mnt\\bc\\mydev\\work\\allbinary_src\\licensing\\data\\"
+        }
+        return $PATHValue
+    }
+    proc staticSet_PATH {value} {
+        variable PATHValue
+        variable PATHSet
+        set PATHSet 1
+        set PATHValue $value
+    }
+    proc main {args} {
+        set initInfo [::PrintLicenseInitInfo new $args]
+        $initInfo printInitInfo
+    }
 }
 
-
-# throws Exception
-sub main {
-    my ($class, $args) = @_;
-        my $initInfo = 'org::allbinary::logic::system::security::licensing::PrintLicenseInitInfo'->new($args);
-        $initInfo->printInitInfo();
-}
-
-use java::lang::Object ();
-use org::allbinary::business::init::LicenseInitInfo ();
-use org::allbinary::business::init::LicenseInitInfoUtil ();
-use org::allbinary::logic::io::file::FileFactory ();
-use org::allbinary::globals::PATH_GLOBALS ();
-use org::allbinary::util::BasicArrayList ();
-use java::lang::System ();
-
-1;
 

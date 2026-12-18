@@ -11,35 +11,41 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.game
 
-# Java interface
-package org::allbinary::input::automation::module::game::HitPointGameObjectInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::input::automation::module::game::MeteredGameObjectInterface';
-
-
-
-sub isMoreThan {
-    my ($self, $aFloat) = @_;
-    die "abstract method isMoreThan";
+if {[info object isa class ::HitPointGameObjectInterface]} {
+    oo::define ::HitPointGameObjectInterface superclass ::JObject
+} else {
+oo::class create ::HitPointGameObjectInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::HitPointGameObjectInterface {
+    method initDefaults_HitPointGameObjectInterface {} {
+    }
+    method initFields_HitPointGameObjectInterface {} {
+        return
+    }
+    
 
-sub isCloseDeath {
-    my ($self) = @_;
-    die "abstract method isCloseDeath";
+    method isMoreThan {aFloat} {
+        ::error [jexception AbstractMethodError isMoreThan]
+    }
+    
+
+    method isCloseDeath {} {
+        ::error [jexception AbstractMethodError isCloseDeath]
+    }
+    
+
+    method isDamaged {} {
+        ::error [jexception AbstractMethodError isDamaged]
+    }
+}
+jregisterclass {org.allbinary.input.automation.module.game.HitPointGameObjectInterface} ::HitPointGameObjectInterface {::MeteredGameObjectInterface}
+
+namespace eval ::HitPointGameObjectInterface {
 }
 
-
-sub isDamaged {
-    my ($self) = @_;
-    die "abstract method isDamaged";
-}
-
-use org::allbinary::input::automation::module::game::MeteredGameObjectInterface ();
-
-1;
 

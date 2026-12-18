@@ -29,9 +29,7 @@ oo::define ::ShakeAnimationListener {
     }
 
     constructor {} {
-        my initDefaults_ShakeAnimationListener
         next
-        my initFields_ShakeAnimationListener
     }
     
 

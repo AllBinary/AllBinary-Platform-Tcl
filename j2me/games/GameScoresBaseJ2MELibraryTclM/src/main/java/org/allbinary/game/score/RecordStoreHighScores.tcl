@@ -24,15 +24,16 @@ oo::class create ::RecordStoreHighScores {
 
 oo::define ::RecordStoreHighScores {
     method initDefaults_RecordStoreHighScores {} {
-        my jset logUtil {}
-        my jset commonStrings {}
-        my jset platformRecordIdUtil {}
-        my jset tsUtil {}
-        my jset RECORD_ID {}
-        my jset MAXHIGHSCORES 0
-        my jset gameInfo {}
-        my jset abeClientInformation {}
-        my jset recordComparatorInterface {}
+        my variable logUtil commonStrings platformRecordIdUtil tsUtil RECORD_ID MAXHIGHSCORES gameInfo abeClientInformation recordComparatorInterface
+        set logUtil {}
+        set commonStrings {}
+        set platformRecordIdUtil {}
+        set tsUtil {}
+        set RECORD_ID {}
+        set MAXHIGHSCORES 0
+        set gameInfo {}
+        set abeClientInformation {}
+        set recordComparatorInterface {}
     }
     method initFields_RecordStoreHighScores {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -69,11 +70,12 @@ oo::define ::RecordStoreHighScores {
     
 
     method addHighScore {newHighScore} {
+        my variable logUtil commonStrings
         set recordStore [::NullRecordStore::staticGet_NULL_RECORD_STORE]
         try {
-            [my jget logUtil] putF [jstr [[[::StringMaker new] append "Adding HighScore: "] appendlong [$newHighScore getScore]]] [self] [[my jget commonStrings] jget ADD]
+            $logUtil putF [jstr [[[::StringMaker new] append "Adding HighScore: "] appendlong [$newHighScore getScore]]] [self] [$commonStrings jget ADD]
             if {[my isTooManyHighScores]} {
-                [my jget logUtil] putF "Removing Lowest Score" [self] [[my jget commonStrings] jget ADD]
+                $logUtil putF "Removing Lowest Score" [self] [$commonStrings jget ADD]
                 my removeLowestHighScore
             }
             set recordStore [::RecordStore::openRecordStore [my getRecordId [my jget abeClientInformation]] true]
@@ -82,27 +84,28 @@ oo::define ::RecordStoreHighScores {
             my load
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
-            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget ADD] $e
+            $logUtil put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget ADD] $e
         } finally {
             try {
                 if {[expr {$recordStore ne {}}]} {
-                    ::PreLogUtil::put "Closing RecordStore" [self] [[my jget commonStrings] jget ADD]
+                    ::PreLogUtil::put "Closing RecordStore" [self] [$commonStrings jget ADD]
                     $recordStore closeRecordStore
                 }
             } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
-                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget ADD] $e
+                $logUtil put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget ADD] $e
             }
         }
     }
     
 
     method removeLowestHighScore {} {
+        my variable logUtil commonStrings recordComparatorInterface
         set recordStore [::NullRecordStore::staticGet_NULL_RECORD_STORE]
         try {
             set recordStore [::RecordStore::openRecordStore [my getRecordId [my jget abeClientInformation]] true]
             set recordEnum [$recordStore enumerateRecords [::NullRecordFilter::staticGet_NULL_RECORD_FILTER] [::NullRecordComparator::staticGet_NULL_RECORD_COMPARATOR] true]
-            set scoreComparator [my jget recordComparatorInterface]
+            set scoreComparator $recordComparatorInterface
             set bestHighScore [::HighScore new [expr {-1}] "none" [::GameInfo::staticGet_NONE] [$scoreComparator getBestScore]]
             set recordAsBytes {}
             set byteArrayInputStream {}
@@ -116,18 +119,18 @@ oo::define ::RecordStoreHighScores {
                     set name [$inputStream readUTF]
                     set nextScore [$inputStream readLong]
                     set nextCurrentHighScore [::HighScore new $id $name [::GameInfo::staticGet_NONE] $nextScore]
-                    if {[expr {[[my jget recordComparatorInterface] compare [$nextCurrentHighScore getAsBytes] [$bestHighScore getAsBytes]] == [::RecordComparator::staticGet_FOLLOWS]}]} {
+                    if {[expr {[$recordComparatorInterface compare [$nextCurrentHighScore getAsBytes] [$bestHighScore getAsBytes]] == [::RecordComparator::staticGet_FOLLOWS]}]} {
                         set bestHighScore $nextCurrentHighScore
                     }
                 }
             }
             if {[expr {[$bestHighScore getId] != [expr {-1}]}]} {
-                [my jget logUtil] putF [jstr [[[::StringMaker new] append "Removing Lowest HighScore: "] appendlong [$bestHighScore getScore]]] [self] [[my jget commonStrings] jget LOAD]
+                $logUtil putF [jstr [[[::StringMaker new] append "Removing Lowest HighScore: "] appendlong [$bestHighScore getScore]]] [self] [$commonStrings jget LOAD]
                 $recordStore deleteRecord [$bestHighScore getId]
             }
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
-            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "removeLowestHighScore" $e
+            $logUtil put [$commonStrings jget EXCEPTION] [self] "removeLowestHighScore" $e
         } finally {
             try {
                 if {[expr {$recordStore ne {}}]} {
@@ -136,13 +139,14 @@ oo::define ::RecordStoreHighScores {
                 }
             } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
-                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "removeLowestHighScore" $e
+                $logUtil put [$commonStrings jget EXCEPTION] [self] "removeLowestHighScore" $e
             }
         }
     }
     
 
     method load {} {
+        my variable logUtil commonStrings
         set recordStore [::NullRecordStore::staticGet_NULL_RECORD_STORE]
         try {
             set recordStore [::RecordStore::openRecordStore [my getRecordId [my jget abeClientInformation]] true]
@@ -174,42 +178,44 @@ oo::define ::RecordStoreHighScores {
                         $list addAt $lastIndex $newHighScore
                     } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
-                        [my jget logUtil] put "EOF" [self] [[my jget commonStrings] jget LOAD] $e
+                        $logUtil put "EOF" [self] [$commonStrings jget LOAD] $e
                         ::error $e
                     }
                 }
             }
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
-            [my jget logUtil] put "No High Scores" [self] [[my jget commonStrings] jget LOAD] $e
+            $logUtil put "No High Scores" [self] [$commonStrings jget LOAD] $e
         } finally {
             try {
                 if {[expr {$recordStore ne {}}]} {
-                    ::PreLogUtil::put "Closing RecordStore" [self] [[my jget commonStrings] jget LOAD]
+                    ::PreLogUtil::put "Closing RecordStore" [self] [$commonStrings jget LOAD]
                     $recordStore closeRecordStore
                 }
             } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
-                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget LOAD] $e
+                $logUtil put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget LOAD] $e
             }
         }
     }
     
 
     method isTooManyHighScores {} {
-        if {[expr {[expr {[my getList] ne {}}] && [expr {[[my getList] size] < [my jget MAXHIGHSCORES]}]}]} {
+        my variable MAXHIGHSCORES
+        if {[expr {[expr {[my getList] ne {}}] && [expr {[[my getList] size] < $MAXHIGHSCORES}]}]} {
             return false
         } else {
-            [my jget logUtil] putF [jstr [[[::StringMaker new] append "HighScores RecordStore Max Reached: "] appendint [my jget MAXHIGHSCORES]]] [self] "isTooManyHighScores"
+            [my jget logUtil] putF [jstr [[[::StringMaker new] append "HighScores RecordStore Max Reached: "] appendint $MAXHIGHSCORES]] [self] "isTooManyHighScores"
             return true
         }
     }
     
 
     method isBestScore {newHighScore} {
+        my variable logUtil commonStrings
         try {
             if {[expr {![my isTooManyHighScores]}]} {
-                [my jget logUtil] putF "Slot Available for a High Score" [self] "isBestScore"
+                $logUtil putF "Slot Available for a High Score" [self] "isBestScore"
                 return true
             } else {
                 set list [my getList]
@@ -217,16 +223,16 @@ oo::define ::RecordStoreHighScores {
                 for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
                     set highScore [[$list jget objectArray] get $index]
                     if {[expr {[[my jget recordComparatorInterface] compare [$newHighScore getAsBytes] [$highScore getAsBytes]] == [::RecordComparator::staticGet_FOLLOWS]}]} {
-                        [my jget logUtil] putF "Obtained a High Score" [self] "isBestScore"
+                        $logUtil putF "Obtained a High Score" [self] "isBestScore"
                         return true
                     }
                 }
             }
-            [my jget logUtil] putF "Not a High Score" [self] "isBestScore"
+            $logUtil putF "Not a High Score" [self] "isBestScore"
             return false
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
-            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget ADD] $e
+            $logUtil put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget ADD] $e
             ::error $e
         }
     }

@@ -29,9 +29,7 @@ oo::define ::BaseScalable {
     }
 
     constructor {} {
-        my initDefaults_BaseScalable
         next
-        my initFields_BaseScalable
     }
     
 

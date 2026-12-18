@@ -11,29 +11,34 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.log
 
-package org::allbinary::logic::communication::log::ExceptionFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::ExceptionFactory]} {
+    oo::define ::ExceptionFactory superclass ::JObject
+} else {
+oo::class create ::ExceptionFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::ExceptionFactory {
+    method initDefaults_ExceptionFactory {} {
+    }
+    method initFields_ExceptionFactory {} {
+        return
+    }
 
-sub createThrowable {
-    my ($class, $message) = @_;
-        return ($message);
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.logic.communication.log.ExceptionFactory} ::ExceptionFactory
+
+namespace eval ::ExceptionFactory {
+    proc createThrowable {message} {
+        return [jexception Throwable $message]
+    }
 }
 
-use java::lang::Object ();
-# use jsinterop::annotations::JsType ();
-
-1;
 

@@ -29,9 +29,7 @@ oo::define ::NullAIFactory {
     }
 
     constructor {} {
-        my initDefaults_NullAIFactory
         next
-        my initFields_NullAIFactory
     }
     
 

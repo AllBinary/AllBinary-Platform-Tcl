@@ -11,141 +11,138 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.resource
 
 #Android
-package org::allbinary::data::resource::ResourceUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::data::resource::ResourceUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{context} = 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT};
-    $self->{resources} = 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT};
-    $self->{hashMap} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashtable();
+if {[info object isa class ::ResourceUtil]} {
+    oo::define ::ResourceUtil superclass ::JObject
+} else {
+oo::class create ::ResourceUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::ResourceUtil {
+    method initDefaults_ResourceUtil {} {
+        my variable logUtil context resources hashMap
+        set logUtil {}
+        set context {}
+        set resources {}
+        set hashMap {}
+    }
+    method initFields_ResourceUtil {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset context [[::NullUtil::getInstance] jget NULL_OBJECT]
+        my jset resources [[::NullUtil::getInstance] jget NULL_OBJECT]
+        my jset hashMap [[::StdUtil::getInstance] createHashtable]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_ResourceUtil
+        next
+        my initFields_ResourceUtil
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::data::resource::ResourceUtil::instance;
-}
+    method setLoadingPaths {path ext} {
+        [my jget logUtil] putF [[::CommonStrings::getInstance] jget NOT_IMPLEMENTED] [self] "setLoadingPaths"
+    }
+    
 
+    method getContext {} {
+        return [my jget context]
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
+    method setContextFromActivity {activity} {
+        my jset context $activity
+    }
+    
 
+    method setContext {aContext} {
+        my jset context $aContext
+    }
+    
 
-sub setLoadingPaths {
-    my ($self, $path, $ext) = @_;
-        $self->{logUtil}->putF('org::allbinary::string::CommonStrings'->getInstance()->{NOT_IMPLEMENTED}, $self, "setLoadingPaths");
-}
-
-
-sub getContext {
-    my ($self) = @_;
-        return $self->{context};
-}
-
-
-sub setContextFromActivity {
-    my ($self, $activity) = @_;
-        $self->{context} = $activity;
-}
-
-
-sub setContext {
-    my ($self, $aContext) = @_;
-        $self->{context} = $aContext;
-}
-
-
-sub getResourceId {
-    my ($self, $resource) = @_;
-        my $value = $self->{hashMap}->get($resource);
-        if ('org::allbinary::debug::DebugFactory'->getInstance() != 'org::allbinary::debug::NoDebug'->getInstance()) {
-            'org::allbinary::logic::communication::log::PreLogUtil'->put('org::allbinary::logic::string::StringMaker'->new()->append($resource)->append('org::allbinary::string::CommonSeps'->getInstance()->{COLON})->append(("" . ($value)))->toString(), $self, "getResourceId");
+    method getResourceId {resource} {
+        set value [[my jget hashMap] get $resource]
+        if {[expr {[::DebugFactory::getInstance] != [::NoDebug::getInstance]}]} {
+            ::PreLogUtil::put [jstr [[[[::StringMaker new] append $resource] append [[::CommonSeps::getInstance] jget COLON]] append [jstr $value]]] [self] "getResourceId"
         }
-        return $value;
-}
+        return $value
+    }
+    
 
-
-sub addResource {
-    my ($self, $resource, $value) = @_;
-        if ('org::allbinary::debug::DebugFactory'->getInstance() != 'org::allbinary::debug::NoDebug'->getInstance()) {
-            'org::allbinary::logic::communication::log::PreLogUtil'->put('org::allbinary::logic::string::StringMaker'->new()->append($resource)->append('org::allbinary::string::CommonSeps'->getInstance()->{COLON})->append(("" . ($value)))->toString(), $self, "addResource");
-            if ($self->containsDuplicate($resource, $value)) {
-                'org::allbinary::logic::communication::log::ForcedLogUtil'->log('org::allbinary::logic::string::StringMaker'->new()->append("Found Duplicate Resource: ")->append($resource)->toString(), $self);
+    method addResource {resource value} {
+        if {[expr {[::DebugFactory::getInstance] != [::NoDebug::getInstance]}]} {
+            ::PreLogUtil::put [jstr [[[[::StringMaker new] append $resource] append [[::CommonSeps::getInstance] jget COLON]] append [jstr $value]]] [self] "addResource"
+            if {[my containsDuplicate $resource $value]} {
+                ::ForcedLogUtil::log [jstr [[[::StringMaker new] append "Found Duplicate Resource: "] append $resource]] [self]
             }
         }
-        $self->{hashMap}->put($resource, $value);
-}
+        [my jget hashMap] put $resource $value
+    }
+    
 
-
-sub containsDuplicate {
-    my ($self, $resource, $value) = @_;
-        my $objectArray = 'org::allbinary::util::HashtableUtil'->getInstance()->getKeysAsArray($self->{hashMap});
-        for (my $index = scalar(@{$objectArray}); --$index >= 0; ) {
-            my $integer = $self->{hashMap}->get($objectArray->[$index]);
-            if ($resource ne $objectArray->[$index]) {
-                if ($value != $integer) {
-                    if (int($value) == int($integer)) {
-                        return 1;
+    method containsDuplicate {resource value} {
+        my variable hashMap
+        set objectArray [[::HashtableUtil::getInstance] getKeysAsArray $hashMap]
+        for {set index [$objectArray length]} {[expr {[jpreincr index -1] >= 0}]} {} {
+            set integer [$hashMap get [$objectArray get $index]]
+            if {[expr {$resource ne [$objectArray get $index]}]} {
+                if {[expr {$value ne $integer}]} {
+                    if {[expr {[junbox $value intValue] == [junbox $integer intValue]}]} {
+                        return true
                     }
                 }
             }
         }
-        return 0;
-}
+        return false
+    }
+    
 
+    method setResources {resources} {
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append "Resource Loader: "] append [jclassname $resources]]] [self] "setResources"
+        my jset resources $resources
+    }
+    
 
-sub setResources {
-    my ($self, $resources) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("Resource Loader: ")->append(ref($resources))->toString(), $self, "setResources");
-        $self->{resources} = $resources;
-}
-
-
-# throws Exception
-sub getResourceAsStream {
-    my ($self, $resource) = @_;
-        my $integer = $self->{hashMap}->get($resource);
-        my $id = int($integer);
-        my $resources = ($self->{resources});
-        my $inputStream = $resources->openRawResource($id);
-        if (defined($inputStream)) {
-            return $inputStream;
+    method getResourceAsStream {resource} {
+        set integer [[my jget hashMap] get $resource]
+        set id [junbox $integer intValue]
+        set resources [my jget resources]
+        set inputStream [$resources openRawResource $id]
+        if {[expr {$inputStream ne {}}]} {
+            return $inputStream
         }
-        return $inputStream;
+        return $inputStream
+    }
+}
+jregisterclass {org.allbinary.data.resource.ResourceUtil} ::ResourceUtil
+
+namespace eval ::ResourceUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::ResourceUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::ResourceUtil::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use java::io::InputStream ();
-# use android::app::Activity ();
-# use android::content::Context ();
-# use android::content::res::Resources ();
-use org::allbinary::debug::DebugFactory ();
-use org::allbinary::debug::NoDebug ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::ForcedLogUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::util::HashtableUtil ();
-
-1;
 

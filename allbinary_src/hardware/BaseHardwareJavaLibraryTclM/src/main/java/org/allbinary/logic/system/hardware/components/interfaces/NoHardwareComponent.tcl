@@ -29,9 +29,7 @@ oo::define ::NoHardwareComponent {
     }
 
     constructor {} {
-        my initDefaults_NoHardwareComponent
         next
-        my initFields_NoHardwareComponent
     }
     
     

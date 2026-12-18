@@ -30,9 +30,7 @@ oo::define ::GameInputProcessor {
     
     
     constructor {} {
-        my initDefaults_GameInputProcessor
         next
-        my initFields_GameInputProcessor
     }
     
 

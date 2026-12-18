@@ -11,22 +11,31 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.actions.script
 
-# Java interface
-package org::allbinary::input::automation::actions::script::ProfileActionScriptItemInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-# throws Exception
-sub process {
-    my ($self, $frame) = @_;
-    die "abstract method process";
+if {[info object isa class ::ProfileActionScriptItemInterface]} {
+    oo::define ::ProfileActionScriptItemInterface superclass ::JObject
+} else {
+oo::class create ::ProfileActionScriptItemInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::ProfileActionScriptItemInterface {
+    method initDefaults_ProfileActionScriptItemInterface {} {
+    }
+    method initFields_ProfileActionScriptItemInterface {} {
+        return
+    }
+    
 
-1;
+    method process {frame} {
+        ::error [jexception AbstractMethodError process]
+    }
+}
+jregisterclass {org.allbinary.input.automation.actions.script.ProfileActionScriptItemInterface} ::ProfileActionScriptItemInterface
+
+namespace eval ::ProfileActionScriptItemInterface {
+}
+
 

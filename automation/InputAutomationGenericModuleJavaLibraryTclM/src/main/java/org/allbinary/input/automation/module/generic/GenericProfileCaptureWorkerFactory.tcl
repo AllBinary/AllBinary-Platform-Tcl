@@ -11,48 +11,44 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.generic
 
-package org::allbinary::input::automation::module::generic::GenericProfileCaptureWorkerFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::GenericProfileCaptureWorkerFactory]} {
+    oo::define ::GenericProfileCaptureWorkerFactory superclass ::JObject
+} else {
+oo::class create ::GenericProfileCaptureWorkerFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::GenericProfileCaptureWorkerFactory {
+    method initDefaults_GenericProfileCaptureWorkerFactory {} {
+    }
+    method initFields_GenericProfileCaptureWorkerFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.input.automation.module.generic.GenericProfileCaptureWorkerFactory} ::GenericProfileCaptureWorkerFactory
 
-# throws Exception
-sub getInstance {
-    my ($class, $genericProfile) = @_;
-        my $vector = $genericProfile->getGenericProfileDataWorkerTypeVector();
-        my $size = $vector->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $genericProfileDataWorkerType = $vector->get($index);
-            if ($genericProfileDataWorkerType == $org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType::SCREEN_CAPTURE) {
-                return 'org::allbinary::input::media::image::capture::ScreenCaptureImagesWorker'->new();
-            } elsif ($genericProfileDataWorkerType == $org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType::SAVED_CAPTURE) {
-                return 'org::allbinary::input::automation::module::generic::SavedCaptureImagesWorker'->new($genericProfileDataWorkerType);
+namespace eval ::GenericProfileCaptureWorkerFactory {
+    proc getInstance {genericProfile} {
+        set vector [$genericProfile getGenericProfileDataWorkerTypeVector]
+        set size [$vector size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set genericProfileDataWorkerType [$vector get $index]
+            if {[expr {$genericProfileDataWorkerType eq [::GenericProfileDataWorkerType::staticGet_SCREEN_CAPTURE]}]} {
+                return [::ScreenCaptureImagesWorker new]
+            } elseif {[expr {$genericProfileDataWorkerType eq [::GenericProfileDataWorkerType::staticGet_SAVED_CAPTURE]}]} {
+                return [::SavedCaptureImagesWorker new $genericProfileDataWorkerType]
             }
         }
-        die ("No CaptureWorkerInterface specified in GenericProfile");
+        ::error [jexception Exception "No CaptureWorkerInterface specified in GenericProfile"]
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::input::automation::module::generic::configuration::profile::GenericProfile ();
-use org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType ();
-use org::allbinary::input::automation::module::generic::configuration::profile::SavedCaptureGenericProfileDataWorkerType ();
-use org::allbinary::input::media::image::capture::CaptureWorkerInterface ();
-use org::allbinary::input::media::image::capture::ScreenCaptureImagesWorker ();
-use org::allbinary::input::automation::module::generic::SavedCaptureImagesWorker ();
-
-1;
 

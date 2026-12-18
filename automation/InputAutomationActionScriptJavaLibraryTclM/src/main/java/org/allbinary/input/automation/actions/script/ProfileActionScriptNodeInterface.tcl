@@ -11,30 +11,36 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.actions.script
 
-# Java interface
-package org::allbinary::input::automation::actions::script::ProfileActionScriptNodeInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::data::tree::dom::DomNodeInterface';
-
-
-
-sub addCondition {
-    my ($self, $profileActionConditionInterface) = @_;
-    die "abstract method addCondition";
+if {[info object isa class ::ProfileActionScriptNodeInterface]} {
+    oo::define ::ProfileActionScriptNodeInterface superclass ::JObject
+} else {
+oo::class create ::ProfileActionScriptNodeInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::ProfileActionScriptNodeInterface {
+    method initDefaults_ProfileActionScriptNodeInterface {} {
+    }
+    method initFields_ProfileActionScriptNodeInterface {} {
+        return
+    }
+    
 
-sub removeCondition {
-    my ($self, $profileActionConditionInterface) = @_;
-    die "abstract method removeCondition";
+    method addCondition {profileActionConditionInterface} {
+        ::error [jexception AbstractMethodError addCondition]
+    }
+    
+
+    method removeCondition {profileActionConditionInterface} {
+        ::error [jexception AbstractMethodError removeCondition]
+    }
+}
+jregisterclass {org.allbinary.input.automation.actions.script.ProfileActionScriptNodeInterface} ::ProfileActionScriptNodeInterface {::DomNodeInterface ::MutableTreeNode}
+
+namespace eval ::ProfileActionScriptNodeInterface {
 }
 
-# use javax::swing::tree::MutableTreeNode ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-
-1;
 

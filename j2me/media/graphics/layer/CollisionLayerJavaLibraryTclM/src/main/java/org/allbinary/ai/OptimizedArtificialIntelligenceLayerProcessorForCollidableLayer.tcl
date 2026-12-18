@@ -30,9 +30,7 @@ oo::define ::OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer {
     }
     
     constructor {} {
-        my initDefaults_OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer
         next [::OptimizedArtificialIntelligenceLayerManager new]
-        my initFields_OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer
     }
     
 

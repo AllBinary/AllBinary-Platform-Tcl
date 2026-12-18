@@ -11,26 +11,32 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package tags.transform.info
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TableTag}
 
-package tags::transform::info::TransformInfoTableTag;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'admin::tags::TableTag';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-        $self->setTagHelperFactory('taghelpers::transform::info::TransformInfoHelperFactory'->new());
-    return $self;
+if {[info object isa class ::TransformInfoTableTag]} {
+    oo::define ::TransformInfoTableTag superclass ::TableTag
+} else {
+oo::class create ::TransformInfoTableTag {
+    superclass ::TableTag
+}
 }
 
-use java::lang::Object ();
-use admin::tags::TableTag ();
-use taghelpers::transform::info::TransformInfoHelperFactory ();
+oo::define ::TransformInfoTableTag {
+    method initDefaults_TransformInfoTableTag {} {
+    }
+    method initFields_TransformInfoTableTag {} {
+        return
+    }
+    
+    constructor {} {
+        next
+        my setTagHelperFactory [::TransformInfoHelperFactory new]
+    }
+}
+jregisterclass {tags.transform.info.TransformInfoTableTag} ::TransformInfoTableTag
 
-1;
+namespace eval ::TransformInfoTableTag {
+}
+
 

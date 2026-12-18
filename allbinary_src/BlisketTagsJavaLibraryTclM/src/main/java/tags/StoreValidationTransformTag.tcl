@@ -11,58 +11,59 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package tags
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ValidationTransformTag}
 
-package tags::StoreValidationTransformTag;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'tags::ValidationTransformTag';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{storeName} = undef;
+if {[info object isa class ::StoreValidationTransformTag]} {
+    oo::define ::StoreValidationTransformTag superclass ::ValidationTransformTag
+} else {
+oo::class create ::StoreValidationTransformTag {
+    superclass ::ValidationTransformTag
+}
 }
 
+oo::define ::StoreValidationTransformTag {
+    method initDefaults_StoreValidationTransformTag {} {
+        my variable logUtil storeName
+        set logUtil {}
+        set storeName {}
+    }
+    method initFields_StoreValidationTransformTag {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_StoreValidationTransformTag
+        next
+        my initFields_StoreValidationTransformTag
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        # super(...) made $self above
-    return $self;
-}
+    method setStoreName {value} {
+        my variable storeName
+        my jset storeName $value
+        [my getPropertiesHashMap] put [[::StoreFrontData::getInstance] jget NAME] $storeName
+    }
+    
 
-
-sub setStoreName {
-    my ($self, $value) = @_;
-        $self->{storeName} = $value;
-        $self->getPropertiesHashMap()->put('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}, $self->{storeName});
-}
-
-
-# throws JspTagException
-sub doStartTag {
-    my ($self) = @_;
+    method doStartTag {} {
         try {
-            if ($tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{JSPTAG})) {
-                $self->{logUtil}->putF("Tag Start", $self, $self->{tagStrings}->{DO_START_TAG});
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget JSPTAG]]} {
+                [my jget logUtil] putF "Tag Start" [self] [[my jget tagStrings] jget DO_START_TAG]
             }
-            return $self->SUPER::doStartTag();
-        } catch ($e) {
-            'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagRedirect($self->{pageContext}, $e);
-            return $self->{SKIP_BODY};
+            return [my [jsupermethod [self class] doStartTag]]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::AbResponseHandler::sendJspTagRedirect [my jget pageContext] $e
+            return [::ValidationTransformTag::staticGet_SKIP_BODY]
         }
+    }
+}
+jregisterclass {tags.StoreValidationTransformTag} ::StoreValidationTransformTag
+
+namespace eval ::StoreValidationTransformTag {
 }
 
-use java::lang::Object ();
-# use javax::servlet::jsp::JspTagException ();
-use org::allbinary::business::context::modules::storefront::StoreFrontData ();
-use org::allbinary::logic::communication::http::request::AbResponseHandler ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use tags::ValidationTransformTag ();
-
-1;
 

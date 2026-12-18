@@ -23,7 +23,8 @@ oo::class create ::DestroyEventFactory {
 
 oo::define ::DestroyEventFactory {
     method initDefaults_DestroyEventFactory {} {
-        my jset combatGameCanvas {}
+        my variable combatGameCanvas
+        set combatGameCanvas {}
     }
     method initFields_DestroyEventFactory {} {
         
@@ -33,7 +34,6 @@ oo::define ::DestroyEventFactory {
     constructor {combatGameCanvas} {
         my initDefaults_DestroyEventFactory
         next
-        my initFields_DestroyEventFactory
         my jset combatGameCanvas $combatGameCanvas
     }
     

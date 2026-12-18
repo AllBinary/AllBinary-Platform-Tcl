@@ -23,9 +23,10 @@ oo::class create ::KeySpecFactory {
 
 oo::define ::KeySpecFactory {
     method initDefaults_KeySpecFactory {} {
-        my jset DES {}
-        my jset DESEDE {}
-        my jset BLOWFISH {}
+        my variable DES DESEDE BLOWFISH
+        set DES {}
+        set DESEDE {}
+        set BLOWFISH {}
     }
     method initFields_KeySpecFactory {} {
         my jset DES "DES"

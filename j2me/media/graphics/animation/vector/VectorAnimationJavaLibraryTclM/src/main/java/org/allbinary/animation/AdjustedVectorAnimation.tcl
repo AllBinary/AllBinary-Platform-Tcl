@@ -24,8 +24,9 @@ oo::class create ::AdjustedVectorAnimation {
 
 oo::define ::AdjustedVectorAnimation {
     method initDefaults_AdjustedVectorAnimation {} {
-        my jset dx 0
-        my jset dy 0
+        my variable dx dy
+        set dx 0
+        set dy 0
     }
     method initFields_AdjustedVectorAnimation {} {
         
@@ -36,7 +37,6 @@ oo::define ::AdjustedVectorAnimation {
     constructor {currentPoints basicColor dx dy animationBehavior} {
         my initDefaults_AdjustedVectorAnimation
         next $currentPoints $basicColor $animationBehavior
-        my initFields_AdjustedVectorAnimation
         my jset dx $dx
         my jset dy $dy
     }

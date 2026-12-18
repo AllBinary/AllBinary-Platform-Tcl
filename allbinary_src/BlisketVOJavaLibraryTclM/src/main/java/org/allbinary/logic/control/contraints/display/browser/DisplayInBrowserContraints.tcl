@@ -11,82 +11,80 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.control.contraints.display.browser
 
-package org::allbinary::logic::control::contraints::display::browser::DisplayInBrowserContraints;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::logic::control::contraints::display::browser::DisplayInBrowserContraintsInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{frameable} = 0;
-    $self->{mountable} = 0;
-    $self->{quickFrameable} = 0;
-    $self->{mountedLink} = undef;
+if {[info object isa class ::DisplayInBrowserContraints]} {
+    oo::define ::DisplayInBrowserContraints superclass ::JObject
+} else {
+oo::class create ::DisplayInBrowserContraints {
+    superclass ::JObject
+}
 }
 
+oo::define ::DisplayInBrowserContraints {
+    method initDefaults_DisplayInBrowserContraints {} {
+        my variable frameable mountable quickFrameable mountedLink
+        set frameable false
+        set mountable false
+        set quickFrameable false
+        set mountedLink {}
+    }
+    method initFields_DisplayInBrowserContraints {} {
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {node} {
+        my initDefaults_DisplayInBrowserContraints
+        next
+    }
+    
 
-sub new {
-    my ($class, $node) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+    method isMountable {} {
+        return [my jget mountable]
+    }
+    
+
+    method setMountable {mountable} {
+        my jset mountable $mountable
+    }
+    
+
+    method isFrameable {} {
+        return [my jget frameable]
+    }
+    
+
+    method setFrameable {frameable} {
+        my jset frameable $frameable
+    }
+    
+
+    method isQuickFrameable {} {
+        return [my jget quickFrameable]
+    }
+    
+
+    method setQuickFrameable {quickFrameable} {
+        my jset quickFrameable $quickFrameable
+    }
+    
+
+    method getMountedLink {} {
+        return [my jget mountedLink]
+    }
+    
+
+    method setMountedLink {mountedLink} {
+        my jset mountedLink $mountedLink
+    }
+}
+jregisterclass {org.allbinary.logic.control.contraints.display.browser.DisplayInBrowserContraints} ::DisplayInBrowserContraints {::DisplayInBrowserContraintsInterface}
+
+namespace eval ::DisplayInBrowserContraints {
 }
 
-
-sub isMountable {
-    my ($self) = @_;
-        return $self->{mountable};
-}
-
-
-sub setMountable {
-    my ($self, $mountable) = @_;
-        $self->{mountable} = $mountable;
-}
-
-
-sub isFrameable {
-    my ($self) = @_;
-        return $self->{frameable};
-}
-
-
-sub setFrameable {
-    my ($self, $frameable) = @_;
-        $self->{frameable} = $frameable;
-}
-
-
-sub isQuickFrameable {
-    my ($self) = @_;
-        return $self->{quickFrameable};
-}
-
-
-sub setQuickFrameable {
-    my ($self, $quickFrameable) = @_;
-        $self->{quickFrameable} = $quickFrameable;
-}
-
-
-sub getMountedLink {
-    my ($self) = @_;
-        return $self->{mountedLink};
-}
-
-
-sub setMountedLink {
-    my ($self, $mountedLink) = @_;
-        $self->{mountedLink} = $mountedLink;
-}
-
-use java::lang::Object ();
-use org::w3c::dom::Node ();
-use org::allbinary::logic::control::contraints::display::browser::DisplayInBrowserContraintsInterface ();
-
-1;
 

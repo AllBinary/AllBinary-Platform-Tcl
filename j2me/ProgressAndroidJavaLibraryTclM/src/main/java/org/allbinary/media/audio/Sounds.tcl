@@ -11,112 +11,109 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.audio
 
-package org::allbinary::media::audio::Sounds;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{soundStrings} = 'org::allbinary::media::audio::SoundStrings'->getInstance();
-    $self->{soundsFactoryInterface} = undef;
+if {[info object isa class ::Sounds]} {
+    oo::define ::Sounds superclass ::JObject
+} else {
+oo::class create ::Sounds {
+    superclass ::JObject
+}
 }
 
+oo::define ::Sounds {
+    method initDefaults_Sounds {} {
+        my variable logUtil commonStrings soundStrings soundsFactoryInterface
+        set logUtil {}
+        set commonStrings {}
+        set soundStrings {}
+        set soundsFactoryInterface {}
+    }
+    method initFields_Sounds {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset soundStrings [::SoundStrings::getInstance]
+        
+        return
+    }
+    
+    constructor {soundsFactoryInterface} {
+        my initDefaults_Sounds
+        next
+        my initFields_Sounds
+        my jset soundsFactoryInterface $soundsFactoryInterface
+    }
+    
 
-sub new {
-    my ($class, $soundsFactoryInterface) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{soundsFactoryInterface} = $soundsFactoryInterface;
-    return $self;
-}
-
-
-# throws Exception
-sub init {
-    my ($self) = @_;
-        $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{INIT});
-        my $commonLabels = 'org::allbinary::string::CommonLabels'->getInstance();
-        my $progressCanvas = 'org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'->getInstance();
-        $self->{soundsFactoryInterface}->init();
-        my $soundInterfaceArray = $self->{soundsFactoryInterface}->getSoundInterfaceArray();
-        my $smallIntegerSingletonFactory = 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance();
-        my $indexInteger = undef;
-        my $indexString = undef;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        for (my $i = 0; $i < scalar(@{$soundInterfaceArray}); $i++) {
-            my $soundInterfaceCanBeNull = $soundInterfaceArray->[$i];
-            if (defined($soundInterfaceCanBeNull)) {
-                $indexInteger = $smallIntegerSingletonFactory->getAt($i);
-                $indexString = ("" . ($indexInteger));
-                $stringBuffer->delete(0, $stringBuffer->length());
-                $stringBuffer->append($commonLabels->{INDEX_LABEL});
-                $stringBuffer->append($indexString);
-                $stringBuffer->append($self->{soundStrings}->{SOUND});
-                $stringBuffer->append(ref($soundInterfaceCanBeNull));
-                $self->{logUtil}->putF($stringBuffer->toString(), $self, $self->{commonStrings}->{INIT});
-                $soundInterfaceCanBeNull->init();
-                $progressCanvas->addNormalPortion(100, 'org::allbinary::logic::string::StringMaker'->new()->append($self->{soundStrings}->{INIT_SOUND})->append($indexString)->toString());
+    method init {} {
+        my variable logUtil commonStrings soundStrings soundsFactoryInterface
+        $logUtil putF [$commonStrings jget START] [self] [$commonStrings jget INIT]
+        set commonLabels [::CommonLabels::getInstance]
+        set progressCanvas [::ProgressCanvasFactory::getInstance]
+        $soundsFactoryInterface init
+        set soundInterfaceArray [$soundsFactoryInterface getSoundInterfaceArray]
+        set smallIntegerSingletonFactory [::SmallIntegerSingletonFactory::getInstance]
+        set indexInteger {}
+        set indexString {}
+        set stringBuffer [::StringMaker new]
+        for {set i 0} {[expr {$i < [$soundInterfaceArray length]}]} {jpostincr i 1} {
+            set soundInterfaceCanBeNull [$soundInterfaceArray get $i]
+            if {[expr {$soundInterfaceCanBeNull ne {}}]} {
+                set indexInteger [$smallIntegerSingletonFactory getAt $i]
+                set indexString [jstr $indexInteger]
+                $stringBuffer delete 0 [$stringBuffer length]
+                $stringBuffer append [$commonLabels jget INDEX_LABEL]
+                $stringBuffer append $indexString
+                $stringBuffer append [$soundStrings jget SOUND]
+                $stringBuffer append [jclassname $soundInterfaceCanBeNull]
+                $logUtil putF [jstr $stringBuffer] [self] [$commonStrings jget INIT]
+                $soundInterfaceCanBeNull init
+                $progressCanvas addNormalPortion 100 [jstr [[[::StringMaker new] append [$soundStrings jget INIT_SOUND]] append $indexString]]
             }
         }
-        $self->{soundsFactoryInterface}->setInitialized(1);
-        $self->{logUtil}->putF($self->{commonStrings}->{END}, $self, $self->{commonStrings}->{INIT});
-}
+        $soundsFactoryInterface setInitialized true
+        $logUtil putF [$commonStrings jget END] [self] [$commonStrings jget INIT]
+    }
+    
 
-
-# throws Exception
-sub stopAll {
-    my ($self) = @_;
-        $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{soundStrings}->{STOP_ALL});
-        my $soundInterfaceArray = $self->{soundsFactoryInterface}->getSoundInterfaceArray();
-        my $progressCanvas = 'org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'->getInstance();
-        my $player = undef;
-        for (my $index = 0; $index < scalar(@{$soundInterfaceArray}); $index++) {
-            if (defined($soundInterfaceArray->[$index])) {
-                $player = $soundInterfaceArray->[$index]->getPlayerP();
-                if (defined($player)) {
-                    $player->stop();
-                    $progressCanvas->addPortion(100, $self->{soundStrings}->{STOPPING_SOUND}, $index);
+    method stopAll {} {
+        my variable soundStrings
+        [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [$soundStrings jget STOP_ALL]
+        set soundInterfaceArray [[my jget soundsFactoryInterface] getSoundInterfaceArray]
+        set progressCanvas [::ProgressCanvasFactory::getInstance]
+        set player {}
+        for {set index 0} {[expr {$index < [$soundInterfaceArray length]}]} {jpostincr index 1} {
+            if {[expr {[$soundInterfaceArray get $index] ne {}}]} {
+                set player [[$soundInterfaceArray get $index] getPlayerP]
+                if {[expr {$player ne {}}]} {
+                    $player stop
+                    $progressCanvas addPortion 100 [$soundStrings jget STOPPING_SOUND] $index
                 }
             }
         }
-}
+    }
+    
 
-
-# throws Exception
-sub closeAll {
-    my ($self) = @_;
-        $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{soundStrings}->{CLOSE_ALL});
-        my $soundInterfaceArray = $self->{soundsFactoryInterface}->getSoundInterfaceArray();
-        my $progressCanvas = 'org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'->getInstance();
-        my $player = undef;
-        for (my $index = 0; $index < scalar(@{$soundInterfaceArray}); $index++) {
-            if (defined($soundInterfaceArray->[$index])) {
-                $player = $soundInterfaceArray->[$index]->getPlayerP();
-                if (defined($player)) {
-                    $player->close();
-                    $progressCanvas->addPortion(100, $self->{soundStrings}->{CLOSING_SOUND}, $index);
+    method closeAll {} {
+        my variable soundStrings
+        [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [$soundStrings jget CLOSE_ALL]
+        set soundInterfaceArray [[my jget soundsFactoryInterface] getSoundInterfaceArray]
+        set progressCanvas [::ProgressCanvasFactory::getInstance]
+        set player {}
+        for {set index 0} {[expr {$index < [$soundInterfaceArray length]}]} {jpostincr index 1} {
+            if {[expr {[$soundInterfaceArray get $index] ne {}}]} {
+                set player [[$soundInterfaceArray get $index] getPlayerP]
+                if {[expr {$player ne {}}]} {
+                    $player close
+                    $progressCanvas addPortion 100 [$soundStrings jget CLOSING_SOUND] $index
                 }
             }
         }
+    }
+}
+jregisterclass {org.allbinary.media.audio.Sounds} ::Sounds
+
+namespace eval ::Sounds {
 }
 
-use java::lang::Object ();
-use javax::microedition::media::Player ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::graphics::canvas::transition::progress::ProgressCanvas ();
-use org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
-use org::allbinary::media::audio::SoundStrings ();
-
-1;
 

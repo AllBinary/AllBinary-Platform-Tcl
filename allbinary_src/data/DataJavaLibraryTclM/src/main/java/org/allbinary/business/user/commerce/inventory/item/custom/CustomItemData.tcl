@@ -11,23 +11,47 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.inventory.item.custom
 
-package org::allbinary::business::user::commerce::inventory::item::custom::CustomItemData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $PACKAGE = "CUSTOMITEM_PACKAGE";
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::CustomItemData]} {
+    oo::define ::CustomItemData superclass ::JObject
+} else {
+oo::class create ::CustomItemData {
+    superclass ::JObject
+}
 }
 
-use java::lang::Object ();
+oo::define ::CustomItemData {
+    method initDefaults_CustomItemData {} {
+    }
+    method initFields_CustomItemData {} {
+        return
+    }
 
-1;
+    constructor {} {
+        next
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.inventory.item.custom.CustomItemData} ::CustomItemData
+
+namespace eval ::CustomItemData {
+    variable PACKAGEValue {}
+    variable PACKAGESet 0
+    proc staticGet_PACKAGE {} {
+        variable PACKAGEValue
+        variable PACKAGESet
+        if {!$PACKAGESet} {
+            set PACKAGESet 1
+            set PACKAGEValue "CUSTOMITEM_PACKAGE"
+        }
+        return $PACKAGEValue
+    }
+    proc staticSet_PACKAGE {value} {
+        variable PACKAGEValue
+        variable PACKAGESet
+        set PACKAGESet 1
+        set PACKAGEValue $value
+    }
+}
+
 

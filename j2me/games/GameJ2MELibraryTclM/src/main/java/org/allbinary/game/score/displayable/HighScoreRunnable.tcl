@@ -24,7 +24,8 @@ oo::class create ::HighScoreRunnable {
 
 oo::define ::HighScoreRunnable {
     method initDefaults_HighScoreRunnable {} {
-        my jset highScoresCanvas {}
+        my variable highScoresCanvas
+        set highScoresCanvas {}
     }
     method initFields_HighScoreRunnable {} {
         
@@ -34,7 +35,6 @@ oo::define ::HighScoreRunnable {
     constructor {highScoresCanvas} {
         my initDefaults_HighScoreRunnable
         next
-        my initFields_HighScoreRunnable
         my jset highScoresCanvas $highScoresCanvas
     }
     

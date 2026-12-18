@@ -23,10 +23,11 @@ oo::class create ::BasicTopViewGeographicMapCellType {
 
 oo::define ::BasicTopViewGeographicMapCellType {
     method initDefaults_BasicTopViewGeographicMapCellType {} {
-        my jset logUtil {}
-        my jset name {}
-        my jset cost 0
-        my jset types {}
+        my variable logUtil name cost types
+        set logUtil {}
+        set name {}
+        set cost 0
+        set types {}
     }
     method initFields_BasicTopViewGeographicMapCellType {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -66,9 +67,10 @@ oo::define ::BasicTopViewGeographicMapCellType {
     
 
     method hasType {type} {
-        set size [[my jget types] length]
+        my variable types
+        set size [$types length]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-            if {[expr {[[my jget types] get $index] == $type}]} {
+            if {[expr {[$types get $index] == $type}]} {
                 return true
             }
         }
@@ -82,10 +84,11 @@ oo::define ::BasicTopViewGeographicMapCellType {
     
 
     method toString {} {
+        my variable types
         set stringMaker [::StringMaker new]
-        set size [[my jget types] length]
+        set size [$types length]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-            [$stringMaker appendint [[my jget types] get $index]] append [[::CommonSeps::getInstance] jget COMMA]
+            [$stringMaker appendint [$types get $index]] append [[::CommonSeps::getInstance] jget COMMA]
         }
         return [jstr $stringMaker]
     }

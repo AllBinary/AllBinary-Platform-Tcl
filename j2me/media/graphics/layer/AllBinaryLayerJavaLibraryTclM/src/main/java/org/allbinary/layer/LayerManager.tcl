@@ -11,13 +11,14 @@ oo::class create ::LayerManager {
 
 oo::define ::LayerManager {
     method initDefaults_LayerManager {} {
-        my jset logUtil {}
-        my jset commonStrings {}
-        my jset systemWrapper {}
-        my jset tsUtil {}
-        my jset layerManagerLogging {}
-        my jset list {}
-        my jset anyType {}
+        my variable logUtil commonStrings systemWrapper tsUtil layerManagerLogging list anyType
+        set logUtil {}
+        set commonStrings {}
+        set systemWrapper {}
+        set tsUtil {}
+        set layerManagerLogging {}
+        set list {}
+        set anyType {}
     }
     method initFields_LayerManager {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -45,27 +46,29 @@ oo::define ::LayerManager {
     
 
     method update {layerInterface} {
-        set had [[my jget list] remove $layerInterface]
+        my variable list
+        set had [$list remove $layerInterface]
         if {$had} {
             set nextLayerInterface {}
-            set size [[my jget list] size]
+            set size [$list size]
             for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-                set nextLayerInterface [[my jget list] get $index]
+                set nextLayerInterface [$list get $index]
                 if {[expr {[$layerInterface getZP] > [$nextLayerInterface getZP]}]} {
-                    [my jget list] addAt $index $layerInterface
+                    $list addAt $index $layerInterface
                     return
                 }
             }
-            [my jget list] add $layerInterface
+            $list add $layerInterface
         }
     }
     
 
     method insert {layerInterface} {
+        my variable list
         set nextLayerInterface {}
-        set size [[my jget list] size]
+        set size [$list size]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-            set nextLayerInterface [[my jget list] get $index]
+            set nextLayerInterface [$list get $index]
             if {[expr {[$layerInterface getZP] > [$nextLayerInterface getZP]}]} {
                 my appendAt $layerInterface $index
                 return
@@ -88,13 +91,14 @@ oo::define ::LayerManager {
     
 
     method remove {layerInterface} {
-        set jmonitorN72520 [my jget anyType]
-        ::JThreads::enter $jmonitorN72520
+        my variable layerManagerLogging
+        set jmonitorN72535 [my jget anyType]
+        ::JThreads::enter $jmonitorN72535
         try {
-            [my jget layerManagerLogging] remove $layerInterface
+            $layerManagerLogging remove $layerInterface
             set result [[my jget list] remove $layerInterface]
-            [my jget layerManagerLogging] removeResult [self] $layerInterface $result
-        } finally {::JThreads::leave $jmonitorN72520}
+            $layerManagerLogging removeResult [self] $layerInterface $result
+        } finally {::JThreads::leave $jmonitorN72535}
     }
     
 
@@ -109,29 +113,31 @@ oo::define ::LayerManager {
     
 
     method cleanup {} {
-        set jmonitorN72893 [my jget anyType]
-        ::JThreads::enter $jmonitorN72893
+        my variable tsUtil
+        set jmonitorN72908 [my jget anyType]
+        ::JThreads::enter $jmonitorN72908
         try {
             [my jget list] clear
             [my jget layerManagerLogging] clear
-            [my jget tsUtil] gc
-            [my jget tsUtil] gc
-        } finally {::JThreads::leave $jmonitorN72893}
+            $tsUtil gc
+            $tsUtil gc
+        } finally {::JThreads::leave $jmonitorN72908}
     }
     
 
     method paint {g x y} {
-        set jmonitorN73047 [my jget anyType]
-        ::JThreads::enter $jmonitorN73047
+        my variable list
+        set jmonitorN73062 [my jget anyType]
+        ::JThreads::enter $jmonitorN73062
         try {
             set comp {}
-            for {set index [[my jget list] size]} {[expr {[jpreincr index -1] >= 0}]} {} {
-                set comp [[[my jget list] jget objectArray] get $index]
+            for {set index [$list size]} {[expr {[jpreincr index -1] >= 0}]} {} {
+                set comp [[$list jget objectArray] get $index]
                 if {[expr {[expr {$comp ne {}}] && [$comp isVisible]}]} {
                     $comp paint $g
                 }
             }
-        } finally {::JThreads::leave $jmonitorN73047}
+        } finally {::JThreads::leave $jmonitorN73062}
     }
 }
 jregisterclass {org.allbinary.layer.LayerManager} ::LayerManager

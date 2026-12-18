@@ -29,9 +29,7 @@ oo::define ::NullRecordComparator {
     }
 
     constructor {} {
-        my initDefaults_NullRecordComparator
         next
-        my initFields_NullRecordComparator
     }
     
 

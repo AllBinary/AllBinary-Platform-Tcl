@@ -11,41 +11,43 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.math.vector
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::MathVector}
 
-package org::allbinary::logic::math::vector::YAxisMathVector;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::math::vector::MathVector';
-
-
-
-sub new {
-    my ($class, $magnitudeBasicDecimal, $direction) = @_;
-    my $self = $class->SUPER::new($magnitudeBasicDecimal, $direction);
-        # super(...) made $self above
-        $self->calculate();
-    return $self;
+if {[info object isa class ::YAxisMathVector]} {
+    oo::define ::YAxisMathVector superclass ::MathVector
+} else {
+oo::class create ::YAxisMathVector {
+    superclass ::MathVector
+}
 }
 
+oo::define ::YAxisMathVector {
+    method initDefaults_YAxisMathVector {} {
+    }
+    method initFields_YAxisMathVector {} {
+        return
+    }
+    
+    constructor {magnitudeBasicDecimal direction} {
+        next $magnitudeBasicDecimal $direction
+        my calculate
+    }
+    
 
-sub getResult {
-    my ($self) = @_;
-        return $self->{resultBasicDecimal};
+    method getResult {} {
+        return [my jget resultBasicDecimal]
+    }
+    
+
+    method calculate {} {
+        set result [::YAxisMathVectorUtil::calculate [[my getMagnitude] getUnscaled] [my getDirection]]
+        my jset resultBasicDecimal [::BasicDecimal new $result]
+    }
+}
+jregisterclass {org.allbinary.logic.math.vector.YAxisMathVector} ::YAxisMathVector
+
+namespace eval ::YAxisMathVector {
 }
 
-
-sub calculate {
-    my ($self) = @_;
-        my $result = 'org::allbinary::logic::math::vector::YAxisMathVectorUtil'->calculate($self->getMagnitude()->getUnscaled(), $self->getDirection());
-        $self->{resultBasicDecimal} = 'org::allbinary::logic::math::BasicDecimal'->new($result);
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::math::BasicDecimal ();
-use org::allbinary::logic::math::vector::MathVector ();
-use org::allbinary::logic::math::vector::YAxisMathVectorUtil ();
-
-1;
 

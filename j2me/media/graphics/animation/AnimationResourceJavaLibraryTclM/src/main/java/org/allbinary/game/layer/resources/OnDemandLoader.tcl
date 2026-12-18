@@ -23,9 +23,10 @@ oo::class create ::OnDemandLoader {
 
 oo::define ::OnDemandLoader {
     method initDefaults_OnDemandLoader {} {
-        my jset onDemandResourcesFactory {}
-        my jset gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory {}
-        my jset resourceAnimationInterfaceFactoryInterfaceFactory {}
+        my variable onDemandResourcesFactory gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory resourceAnimationInterfaceFactoryInterfaceFactory
+        set onDemandResourcesFactory {}
+        set gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory {}
+        set resourceAnimationInterfaceFactoryInterfaceFactory {}
     }
     method initFields_OnDemandLoader {} {
         
@@ -37,7 +38,6 @@ oo::define ::OnDemandLoader {
     constructor {onDemandResourcesFactory gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory resourceAnimationInterfaceFactoryInterfaceFactory} {
         my initDefaults_OnDemandLoader
         next
-        my initFields_OnDemandLoader
         my jset onDemandResourcesFactory $onDemandResourcesFactory
         my jset gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory $gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory
         my jset resourceAnimationInterfaceFactoryInterfaceFactory $resourceAnimationInterfaceFactoryInterfaceFactory
@@ -59,11 +59,12 @@ oo::define ::OnDemandLoader {
     
 
     method initAll {imageCache loadingString} {
+        my variable onDemandResourcesFactory
         set index 0
         set portion 120
         set onDemandResources {}
-        for {set onDemandIndex [[my jget onDemandResourcesFactory] size]} {[expr {[jpreincr onDemandIndex -1] >= 0}]} {} {
-            set onDemandResources [[my jget onDemandResourcesFactory] remove $onDemandIndex]
+        for {set onDemandIndex [$onDemandResourcesFactory size]} {[expr {[jpreincr onDemandIndex -1] >= 0}]} {} {
+            set onDemandResources [$onDemandResourcesFactory remove $onDemandIndex]
             if {[expr {$onDemandResources ne [::OnDemandResources::staticGet_NULL_ON_DEMAND_RESOURCES]}]} {
                 set index [$onDemandResources initAt $imageCache [my jget resourceAnimationInterfaceFactoryInterfaceFactory] $portion $loadingString $index]
             }

@@ -12,22 +12,28 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.input.magnetic.field
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AllBinarySensor}
 
+if {[info object isa class ::AllBinaryMagneticFieldSensor]} {
+    oo::define ::AllBinaryMagneticFieldSensor superclass ::AllBinarySensor
+} else {
 oo::class create ::AllBinaryMagneticFieldSensor {
     superclass ::AllBinarySensor
 }
+}
 
 oo::define ::AllBinaryMagneticFieldSensor {
+    method initDefaults_AllBinaryMagneticFieldSensor {} {
+    }
     method initFields_AllBinaryMagneticFieldSensor {} {
         return
     }
     
-
     constructor {} {
         next
-        my initFields_AllBinaryMagneticFieldSensor
     }
 }
+jregisterclass {org.allbinary.input.magnetic.field.AllBinaryMagneticFieldSensor} ::AllBinaryMagneticFieldSensor
 
 namespace eval ::AllBinaryMagneticFieldSensor {
 }

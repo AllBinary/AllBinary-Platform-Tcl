@@ -11,23 +11,47 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.inventory
 
-package org::allbinary::business::user::commerce::inventory::InventoryData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $INVENTORY = "INVENTORY";
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::InventoryData]} {
+    oo::define ::InventoryData superclass ::JObject
+} else {
+oo::class create ::InventoryData {
+    superclass ::JObject
+}
 }
 
-use java::lang::Object ();
+oo::define ::InventoryData {
+    method initDefaults_InventoryData {} {
+    }
+    method initFields_InventoryData {} {
+        return
+    }
 
-1;
+    constructor {} {
+        next
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.inventory.InventoryData} ::InventoryData
+
+namespace eval ::InventoryData {
+    variable INVENTORYValue {}
+    variable INVENTORYSet 0
+    proc staticGet_INVENTORY {} {
+        variable INVENTORYValue
+        variable INVENTORYSet
+        if {!$INVENTORYSet} {
+            set INVENTORYSet 1
+            set INVENTORYValue "INVENTORY"
+        }
+        return $INVENTORYValue
+    }
+    proc staticSet_INVENTORY {value} {
+        variable INVENTORYValue
+        variable INVENTORYSet
+        set INVENTORYSet 1
+        set INVENTORYValue $value
+    }
+}
+
 

@@ -11,94 +11,101 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.taghelpers
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TagHelper}
 
-package admin::taghelpers::OrderItemsRequestHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'admin::taghelpers::TagHelper';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{request} = undef;
-    $self->{id} = undef;
-    $self->{groupId} = undef;
-    $self->{status} = undef;
+if {[info object isa class ::OrderItemsRequestHelper]} {
+    oo::define ::OrderItemsRequestHelper superclass ::TagHelper
+} else {
+oo::class create ::OrderItemsRequestHelper {
+    superclass ::TagHelper
+}
 }
 
+oo::define ::OrderItemsRequestHelper {
+    method initDefaults_OrderItemsRequestHelper {} {
+        my variable logUtil request id groupId status
+        set logUtil {}
+        set request {}
+        set id {}
+        set groupId {}
+        set status {}
+    }
+    method initFields_OrderItemsRequestHelper {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {hashMap pageContext} {
+        my initDefaults_OrderItemsRequestHelper
+        next
+        my initFields_OrderItemsRequestHelper
+        my jset request [$pageContext getRequest]
+        my getFormData
+    }
+    
 
-sub new {
-    my ($class, $hashMap, $pageContext) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{request} = $pageContext->getRequest();
-        $self->getFormData();
-    return $self;
-}
-
-
-sub getFormData {
-    my ($self) = @_;
-        $self->{id} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::order::OrderData::ID);
-        $self->{groupId} = $self->{request}->getParameter($org::allbinary::business::user::commerce::shipping::ShippingMethodData::GROUP);
-        $self->{status} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::STATUS);
-}
-
-
-sub setOrderStatus {
-    my ($self, $newStatus) = @_;
+    method getFormData {} {
+        my variable request
+        my jset id [$request getParameter [::OrderData::staticGet_ID]]
+        my jset groupId [$request getParameter [::ShippingMethodData::staticGet_GROUP]]
+        my jset status [$request getParameter [::OrderHistoryData::staticGet_STATUS]]
+    }
+    
+    method setOrderStatus {args} {
+        if {[llength $args] == 1} {
+            lassign $args newStatus
+        my variable logUtil
         try {
-            if (!defined($newStatus)) {
-                $newStatus = $self->{status};
+            if {[expr {$newStatus eq {}}]} {
+                set newStatus [my jget status]
             }
-            my $success = "Status successfully set to: " . $newStatus;
-            'org::allbinary::data::tables::user::commerce::inventory::order::OrderItemsEntityFactory'->getInstance()->setStatus($self->{id}, $self->{groupId}, $newStatus);
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "setOrderStatus(newStatus)");
+            set success [string cat "Status successfully set to: " $newStatus]
+            [::OrderItemsEntityFactory::getInstance] setStatus [my jget id] [my jget groupId] $newStatus
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "setOrderStatus(newStatus)"
             }
-            return $success;
-        } catch ($e) {
-            my $error = "Failed to view order table";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "setOrderStatus(newStatus)", $e);
+            return $success
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to view order table"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "setOrderStatus(newStatus)" $e
             }
-            return $error;
+            return $error
         }
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub setOrderStatus {
-    my ($self) = @_;
+            return
+        }
+        if {[llength $args] == 0} {
+        my variable logUtil status
         try {
-            my $success = "Status successfully set to: " . $self->{status};
-            'org::allbinary::data::tables::user::commerce::inventory::order::OrderItemsEntityFactory'->getInstance()->setStatus($self->{id}, $self->{groupId}, $self->{status});
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "setOrderStatus(newStatus)");
+            set success [string cat "Status successfully set to: " $status]
+            [::OrderItemsEntityFactory::getInstance] setStatus [my jget id] [my jget groupId] $status
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "setOrderStatus(newStatus)"
             }
-            return $success;
-        } catch ($e) {
-            my $error = "Failed to view order table";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "setOrderStatus(newStatus)", $e);
+            return $success
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to view order table"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "setOrderStatus(newStatus)" $e
             }
-            return $error;
+            return $error
         }
+            return
+        }
+        return [next {*}$args]
+    }
+    
+}
+jregisterclass {admin.taghelpers.OrderItemsRequestHelper} ::OrderItemsRequestHelper
+
+namespace eval ::OrderItemsRequestHelper {
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-# use javax::servlet::http::HttpServletRequest ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::business::user::commerce::inventory::order::OrderData ();
-use org::allbinary::business::user::commerce::inventory::order::OrderHistoryData ();
-use org::allbinary::business::user::commerce::shipping::ShippingMethodData ();
-use org::allbinary::data::tables::user::commerce::inventory::order::OrderItemsEntityFactory ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use admin::taghelpers::TagHelper ();
-
-1;
 

@@ -30,9 +30,7 @@ oo::define ::TickableLayerProcessor {
     }
     
     constructor {} {
-        my initDefaults_TickableLayerProcessor
         next [::TickableLayerManager new]
-        my initFields_TickableLayerProcessor
     }
     
 

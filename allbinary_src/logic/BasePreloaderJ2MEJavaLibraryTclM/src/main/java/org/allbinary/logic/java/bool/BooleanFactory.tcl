@@ -23,12 +23,13 @@ oo::class create ::BooleanFactory {
 
 oo::define ::BooleanFactory {
     method initDefaults_BooleanFactory {} {
-        my jset TRUE {}
-        my jset FALSE {}
-        my jset TRUE_STRING {}
-        my jset FALSE_STRING {}
-        my jset YES {}
-        my jset NO {}
+        my variable TRUE FALSE TRUE_STRING FALSE_STRING YES NO
+        set TRUE {}
+        set FALSE {}
+        set TRUE_STRING {}
+        set FALSE_STRING {}
+        set YES {}
+        set NO {}
     }
     method initFields_BooleanFactory {} {
         my jset TRUE true

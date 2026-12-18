@@ -11,29 +11,36 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.info
 
-# Java interface
-package org::allbinary::logic::visual::transform::info::TransformInfoHttpStoreInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::visual::transform::info::TransformInfoHttpInterface';
-
-
-
-sub setStoreName {
-    my ($self, $value) = @_;
-    die "abstract method setStoreName";
+if {[info object isa class ::TransformInfoHttpStoreInterface]} {
+    oo::define ::TransformInfoHttpStoreInterface superclass ::JObject
+} else {
+oo::class create ::TransformInfoHttpStoreInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::TransformInfoHttpStoreInterface {
+    method initDefaults_TransformInfoHttpStoreInterface {} {
+    }
+    method initFields_TransformInfoHttpStoreInterface {} {
+        return
+    }
+    
 
-sub getStoreName {
-    my ($self) = @_;
-    die "abstract method getStoreName";
+    method setStoreName {value} {
+        ::error [jexception AbstractMethodError setStoreName]
+    }
+    
+
+    method getStoreName {} {
+        ::error [jexception AbstractMethodError getStoreName]
+    }
+}
+jregisterclass {org.allbinary.logic.visual.transform.info.TransformInfoHttpStoreInterface} ::TransformInfoHttpStoreInterface {::TransformInfoHttpInterface}
+
+namespace eval ::TransformInfoHttpStoreInterface {
 }
 
-use org::allbinary::logic::visual::transform::info::TransformInfoHttpInterface ();
-
-1;
 

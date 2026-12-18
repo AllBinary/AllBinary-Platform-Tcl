@@ -23,8 +23,9 @@ oo::class create ::GeologicalResource {
 
 oo::define ::GeologicalResource {
     method initDefaults_GeologicalResource {} {
-        my jset total 0
-        my jset initTotal 0
+        my variable total initTotal
+        set total 0
+        set initTotal 0
     }
     method initFields_GeologicalResource {} {
         
@@ -35,7 +36,6 @@ oo::define ::GeologicalResource {
     constructor {initTotal} {
         my initDefaults_GeologicalResource
         next
-        my initFields_GeologicalResource
         my jset initTotal $initTotal
         my init
     }

@@ -30,9 +30,7 @@ oo::define ::HealLayerCircularStaticPool {
     }
     
     constructor {allbinaryLayerFactoryInterface total} {
-        my initDefaults_HealLayerCircularStaticPool
         next
-        my initFields_HealLayerCircularStaticPool
         my [jsupermethod [self class] initAllBinaryLayerCircularPool] $allbinaryLayerFactoryInterface $total
     }
     

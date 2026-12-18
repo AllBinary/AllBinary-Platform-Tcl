@@ -29,9 +29,7 @@ oo::define ::VectorUtil {
     }
 
     constructor {} {
-        my initDefaults_VectorUtil
         next
-        my initFields_VectorUtil
     }
     
     

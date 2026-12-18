@@ -29,9 +29,7 @@ oo::define ::NullClip {
     }
 
     constructor {} {
-        my initDefaults_NullClip
         next
-        my initFields_NullClip
     }
     
     method open {args} {

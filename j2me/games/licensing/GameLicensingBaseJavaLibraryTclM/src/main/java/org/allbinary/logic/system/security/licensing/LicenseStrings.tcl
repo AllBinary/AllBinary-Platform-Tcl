@@ -23,7 +23,8 @@ oo::class create ::LicenseStrings {
 
 oo::define ::LicenseStrings {
     method initDefaults_LicenseStrings {} {
-        my jset LOCKED {}
+        my variable LOCKED
+        set LOCKED {}
     }
     method initFields_LicenseStrings {} {
         my jset LOCKED "Demo Locked Feature"

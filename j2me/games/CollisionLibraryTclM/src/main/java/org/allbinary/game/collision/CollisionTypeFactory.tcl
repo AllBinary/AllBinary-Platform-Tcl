@@ -23,10 +23,11 @@ oo::class create ::CollisionTypeFactory {
 
 oo::define ::CollisionTypeFactory {
     method initDefaults_CollisionTypeFactory {} {
-        my jset NONE {}
-        my jset DAMAGE {}
-        my jset PICKUP {}
-        my jset COLLISION {}
+        my variable NONE DAMAGE PICKUP COLLISION
+        set NONE {}
+        set DAMAGE {}
+        set PICKUP {}
+        set COLLISION {}
     }
     method initFields_CollisionTypeFactory {} {
         my jset NONE [::CollisionType new "None"]

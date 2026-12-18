@@ -11,39 +11,41 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.midlet
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Processor}
 
-package org::allbinary::midlet::MidletExitProcessor;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::canvas::Processor';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{midlet} = undef;
+if {[info object isa class ::MidletExitProcessor]} {
+    oo::define ::MidletExitProcessor superclass ::Processor
+} else {
+oo::class create ::MidletExitProcessor {
+    superclass ::Processor
+}
 }
 
+oo::define ::MidletExitProcessor {
+    method initDefaults_MidletExitProcessor {} {
+        my variable midlet
+        set midlet {}
+    }
+    method initFields_MidletExitProcessor {} {
+        
+        return
+    }
+    
+    constructor {midlet} {
+        my initDefaults_MidletExitProcessor
+        next
+        my jset midlet $midlet
+    }
+    
 
-sub new {
-    my ($class, $midlet) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{midlet} = $midlet;
-    return $self;
+    method process {} {
+        [my jget midlet] exit
+    }
+}
+jregisterclass {org.allbinary.midlet.MidletExitProcessor} ::MidletExitProcessor
+
+namespace eval ::MidletExitProcessor {
 }
 
-
-# throws Exception
-sub process {
-    my ($self) = @_;
-        $self->{midlet}->exit();
-}
-
-use java::lang::Object ();
-use javax::microedition::midlet::MIDlet ();
-use org::allbinary::canvas::Processor ();
-
-1;
 

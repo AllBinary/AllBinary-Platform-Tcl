@@ -1,22 +1,29 @@
 # Generated Code Do Not Modify
+# package javax.microedition.khronos.egl
 
-package javax::microedition::khronos::egl::EGLConfig;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-        die ("RuntimeException");
-    return $self;
+if {[info object isa class ::EGLConfig]} {
+    oo::define ::EGLConfig superclass ::JObject
+} else {
+oo::class create ::EGLConfig {
+    superclass ::JObject
+}
 }
 
-use java::lang::Object ();
+oo::define ::EGLConfig {
+    method initDefaults_EGLConfig {} {
+    }
+    method initFields_EGLConfig {} {
+        return
+    }
+    
+    constructor {} {
+        next
+        ::error [jexception RuntimeException {}]
+    }
+}
+jregisterclass {javax.microedition.khronos.egl.EGLConfig} ::EGLConfig
 
-1;
+namespace eval ::EGLConfig {
+}
+
 

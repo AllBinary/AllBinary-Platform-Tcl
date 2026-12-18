@@ -29,9 +29,7 @@ oo::define ::HighScoresCanvasNoInputProcessorFactory {
     }
 
     constructor {} {
-        my initDefaults_HighScoresCanvasNoInputProcessorFactory
         next
-        my initFields_HighScoresCanvasNoInputProcessorFactory
     }
     
 

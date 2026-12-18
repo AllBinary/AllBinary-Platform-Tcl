@@ -23,8 +23,9 @@ oo::class create ::MotionGestureToMotionGestureActionAssociation {
 
 oo::define ::MotionGestureToMotionGestureActionAssociation {
     method initDefaults_MotionGestureToMotionGestureActionAssociation {} {
-        my jset list {}
-        my jset motionGestureAction {}
+        my variable list motionGestureAction
+        set list {}
+        set motionGestureAction {}
     }
     method initFields_MotionGestureToMotionGestureActionAssociation {} {
         
@@ -35,7 +36,6 @@ oo::define ::MotionGestureToMotionGestureActionAssociation {
     constructor {list commandAction} {
         my initDefaults_MotionGestureToMotionGestureActionAssociation
         next
-        my initFields_MotionGestureToMotionGestureActionAssociation
         my jset list $list
         my jset motionGestureAction $commandAction
     }
@@ -62,12 +62,13 @@ oo::define ::MotionGestureToMotionGestureActionAssociation {
     
 
     method isMotionGestureArrayEquals {aList} {
+        my variable list
         set size [$aList size]
-        if {[expr {[[my jget list] size] != $size}]} {
+        if {[expr {[$list size] != $size}]} {
             return false
         }
         for {set i [jint [expr {$size - 1}]]} {[expr {$i >= 0}]} {jpostincr i -1} {
-            if {[expr {[[$aList jget objectArray] get $i] != [[[my jget list] jget objectArray] get $i]}]} {
+            if {[expr {[[$aList jget objectArray] get $i] != [[$list jget objectArray] get $i]}]} {
                 return false
             }
         }

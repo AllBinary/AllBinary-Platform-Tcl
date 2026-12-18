@@ -29,9 +29,7 @@ oo::define ::CacheInterfaceFactory {
     }
     
     constructor {} {
-        my initDefaults_CacheInterfaceFactory
         next
-        my initFields_CacheInterfaceFactory
     }
     
 }

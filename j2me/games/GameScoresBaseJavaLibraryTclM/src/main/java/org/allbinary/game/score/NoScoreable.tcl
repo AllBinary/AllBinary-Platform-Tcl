@@ -31,9 +31,7 @@ oo::define ::NoScoreable {
     
     
     constructor {} {
-        my initDefaults_NoScoreable
         next 0
-        my initFields_NoScoreable
     }
     
 

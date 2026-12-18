@@ -24,8 +24,9 @@ oo::class create ::ColorFillBasePaintable {
 
 oo::define ::ColorFillBasePaintable {
     method initDefaults_ColorFillBasePaintable {} {
-        my jset basicColor {}
-        my jset colorP 0
+        my variable basicColor colorP
+        set basicColor {}
+        set colorP 0
     }
     method initFields_ColorFillBasePaintable {} {
         my jset basicColor [[::BasicColorFactory::getInstance] jget WHITE]

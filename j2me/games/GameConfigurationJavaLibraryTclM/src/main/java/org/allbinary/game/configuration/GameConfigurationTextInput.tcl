@@ -23,8 +23,9 @@ oo::class create ::GameConfigurationTextInput {
 
 oo::define ::GameConfigurationTextInput {
     method initDefaults_GameConfigurationTextInput {} {
-        my jset label {}
-        my jset text {}
+        my variable label text
+        set label {}
+        set text {}
     }
     method initFields_GameConfigurationTextInput {} {
         my jset label [[::StringUtil::getInstance] jget EMPTY_STRING]

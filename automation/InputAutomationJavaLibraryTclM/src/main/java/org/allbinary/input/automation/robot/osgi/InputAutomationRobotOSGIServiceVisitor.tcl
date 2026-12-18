@@ -11,62 +11,66 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.robot.osgi
 
-package org::allbinary::input::automation::robot::osgi::InputAutomationRobotOSGIServiceVisitor;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::osgi::OSGIServiceVisitorInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+if {[info object isa class ::InputAutomationRobotOSGIServiceVisitor]} {
+    oo::define ::InputAutomationRobotOSGIServiceVisitor superclass ::JObject
+} else {
+oo::class create ::InputAutomationRobotOSGIServiceVisitor {
+    superclass ::JObject
+}
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-sub visit {
-    my ($self, $anyType) = @_;
-        return $self->visit($anyType);
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub visit {
-    my ($self, $osgiServiceInterface) = @_;
-        try {
-            $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "visit");
-            my $inputAutomationRobotServiceInterface = $osgiServiceInterface;
-            my $inputRobotInterfaceArray = $inputAutomationRobotServiceInterface->getInputRobotInterfaceArray();
-            for (my $index = 0; $index < scalar(@{$inputRobotInterfaceArray}); $index++) {
-                $self->{logUtil}->putF("Adding: " . $inputRobotInterfaceArray->[$index]->getName(), $self, "visit");
-                'org::allbinary::input::automation::robot::InputRobotFactory'->getInstance()->add($inputRobotInterfaceArray->[$index]);
-            }
-            return 1;
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "visit", $e);
-            return 0;
+oo::define ::InputAutomationRobotOSGIServiceVisitor {
+    method initDefaults_InputAutomationRobotOSGIServiceVisitor {} {
+        my variable logUtil commonStrings
+        set logUtil {}
+        set commonStrings {}
+    }
+    method initFields_InputAutomationRobotOSGIServiceVisitor {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_InputAutomationRobotOSGIServiceVisitor
+        next
+        my initFields_InputAutomationRobotOSGIServiceVisitor
+    }
+    
+    method visit {args} {
+        if {[llength $args] == 1 && [joverload $args {Any}]} {
+            lassign $args anyType
+        return [my visit $anyType]
+            return
         }
+        if {[llength $args] == 1 && [joverload $args {OSGIServiceInterface}]} {
+            lassign $args osgiServiceInterface
+        my variable logUtil commonStrings
+        try {
+            $logUtil putF [$commonStrings jget START] [self] "visit"
+            set inputAutomationRobotServiceInterface $osgiServiceInterface
+            set inputRobotInterfaceArray [$inputAutomationRobotServiceInterface getInputRobotInterfaceArray]
+            for {set index 0} {[expr {$index < [$inputRobotInterfaceArray length]}]} {jpostincr index 1} {
+                $logUtil putF [string cat "Adding: " [[$inputRobotInterfaceArray get $index] getName]] [self] "visit"
+                [::InputRobotFactory::getInstance] add [$inputRobotInterfaceArray get $index]
+            }
+            return true
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put [$commonStrings jget EXCEPTION] [self] "visit" $e
+            return false
+        }
+            return
+        }
+        return [next {*}$args]
+    }
+    
+}
+jregisterclass {org.allbinary.input.automation.robot.osgi.InputAutomationRobotOSGIServiceVisitor} ::InputAutomationRobotOSGIServiceVisitor {::OSGIServiceVisitorInterface}
+
+namespace eval ::InputAutomationRobotOSGIServiceVisitor {
 }
 
-use java::lang::Object ();
-use bundle::input::automation::robot::InputAutomationRobotServiceInterface ();
-use org::allbinary::input::automation::robot::InputRobotFactory ();
-use org::allbinary::input::automation::robot::InputRobotInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::osgi::OSGIServiceInterface ();
-use org::allbinary::osgi::OSGIServiceVisitorInterface ();
-use org::allbinary::string::CommonStrings ();
-
-1;
 

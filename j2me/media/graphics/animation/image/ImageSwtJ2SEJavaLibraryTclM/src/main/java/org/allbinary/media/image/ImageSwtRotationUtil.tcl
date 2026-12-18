@@ -23,12 +23,13 @@ oo::class create ::ImageSwtRotationUtil {
 
 oo::define ::ImageSwtRotationUtil {
     method initDefaults_ImageSwtRotationUtil {} {
-        my jset logUtil {}
-        my jset commonStrings {}
-        my jset imageUtil {}
-        my jset gameFeatureFactory {}
-        my jset features {}
-        my jset NO_COPY {}
+        my variable logUtil commonStrings imageUtil gameFeatureFactory features NO_COPY
+        set logUtil {}
+        set commonStrings {}
+        set imageUtil {}
+        set gameFeatureFactory {}
+        set features {}
+        set NO_COPY {}
     }
     method initFields_ImageSwtRotationUtil {} {
         my jset logUtil [::LogUtil::getInstance]

@@ -11,45 +11,51 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.smtp.configuration.user.event
 
-# Java interface
-package org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getName {
-    my ($self) = @_;
-    die "abstract method getName";
+if {[info object isa class ::UserEmailEventConfigurationInterface]} {
+    oo::define ::UserEmailEventConfigurationInterface superclass ::JObject
+} else {
+oo::class create ::UserEmailEventConfigurationInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::UserEmailEventConfigurationInterface {
+    method initDefaults_UserEmailEventConfigurationInterface {} {
+    }
+    method initFields_UserEmailEventConfigurationInterface {} {
+        return
+    }
+    
 
-sub setName {
-    my ($self, $name) = @_;
-    die "abstract method setName";
+    method getName {} {
+        ::error [jexception AbstractMethodError getName]
+    }
+    
+
+    method setName {name} {
+        ::error [jexception AbstractMethodError setName]
+    }
+    
+
+    method getEventListenerClassPath {} {
+        ::error [jexception AbstractMethodError getEventListenerClassPath]
+    }
+    
+
+    method setEventListenerClassPath {eventListenerClassPath} {
+        ::error [jexception AbstractMethodError setEventListenerClassPath]
+    }
+    
+
+    method log {} {
+        ::error [jexception AbstractMethodError log]
+    }
+}
+jregisterclass {org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventConfigurationInterface} ::UserEmailEventConfigurationInterface
+
+namespace eval ::UserEmailEventConfigurationInterface {
 }
 
-
-sub getEventListenerClassPath {
-    my ($self) = @_;
-    die "abstract method getEventListenerClassPath";
-}
-
-
-sub setEventListenerClassPath {
-    my ($self, $eventListenerClassPath) = @_;
-    die "abstract method setEventListenerClassPath";
-}
-
-
-sub log {
-    my ($self) = @_;
-    die "abstract method log";
-}
-
-
-1;
 

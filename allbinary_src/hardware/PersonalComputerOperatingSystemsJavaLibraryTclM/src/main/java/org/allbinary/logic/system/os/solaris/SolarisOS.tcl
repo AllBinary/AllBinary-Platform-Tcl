@@ -30,9 +30,7 @@ oo::define ::SolarisOS {
     }
     
     constructor {} {
-        my initDefaults_SolarisOS
         next
-        my initFields_SolarisOS
         my jset scalable true
     }
     

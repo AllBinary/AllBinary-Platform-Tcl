@@ -23,7 +23,8 @@ oo::class create ::TouchScreenType {
 
 oo::define ::TouchScreenType {
     method initDefaults_TouchScreenType {} {
-        my jset name {}
+        my variable name
+        set name {}
     }
     method initFields_TouchScreenType {} {
         
@@ -33,7 +34,6 @@ oo::define ::TouchScreenType {
     constructor {name} {
         my initDefaults_TouchScreenType
         next
-        my initFields_TouchScreenType
         my jset name $name
     }
     

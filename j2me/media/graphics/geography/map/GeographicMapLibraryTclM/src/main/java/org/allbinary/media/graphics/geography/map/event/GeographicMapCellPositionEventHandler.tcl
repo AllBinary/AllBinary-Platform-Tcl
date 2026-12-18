@@ -24,7 +24,8 @@ oo::class create ::GeographicMapCellPositionEventHandler {
 
 oo::define ::GeographicMapCellPositionEventHandler {
     method initDefaults_GeographicMapCellPositionEventHandler {} {
-        my jset list {}
+        my variable list
+        set list {}
     }
     method initFields_GeographicMapCellPositionEventHandler {} {
         my jset list [::BasicArrayListD new]
@@ -40,8 +41,9 @@ oo::define ::GeographicMapCellPositionEventHandler {
     
 
     method addListener {miniMapLayer} {
-        if {[expr {![[my jget list] contains $miniMapLayer]}]} {
-            [my jget list] add $miniMapLayer
+        my variable list
+        if {[expr {![$list contains $miniMapLayer]}]} {
+            $list add $miniMapLayer
         }
     }
     
@@ -59,9 +61,10 @@ oo::define ::GeographicMapCellPositionEventHandler {
     
 
     method fireEvent {eventObject} {
-        for {set index [[my jget list] size]} {[expr {[jpreincr index -1] >= 0}]} {} {
+        my variable list
+        for {set index [$list size]} {[expr {[jpreincr index -1] >= 0}]} {} {
             try {
-                set miniMapLayer [[my jget list] get $index]
+                set miniMapLayer [$list get $index]
                 $miniMapLayer onGeographicMapCellPositionEvent $eventObject
             } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]

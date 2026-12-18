@@ -11,53 +11,55 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.math.vector
 
-package org::allbinary::logic::math::vector::MathVector;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::logic::math::vector::MathVectorInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{magnitudeBasicDecimal} = undef;
-    $self->{direction} = undef;
-    $self->{resultBasicDecimal} = undef;
+if {[info object isa class ::MathVector]} {
+    oo::define ::MathVector superclass ::JObject
+} else {
+oo::class create ::MathVector {
+    superclass ::JObject
+}
 }
 
+oo::define ::MathVector {
+    method initDefaults_MathVector {} {
+        my variable magnitudeBasicDecimal direction resultBasicDecimal
+        set magnitudeBasicDecimal {}
+        set direction 0
+        set resultBasicDecimal {}
+    }
+    method initFields_MathVector {} {
+        
+        
+        
+        return
+    }
+    
+    constructor {magnitudeBasicDecimal direction} {
+        my initDefaults_MathVector
+        next
+        my jset magnitudeBasicDecimal $magnitudeBasicDecimal
+        my jset direction $direction
+    }
+    
 
-sub new {
-    my ($class, $magnitudeBasicDecimal, $direction) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{magnitudeBasicDecimal} = $magnitudeBasicDecimal;
-        $self->{direction} = $direction;
-    return $self;
+    method getMagnitude {} {
+        return [my jget magnitudeBasicDecimal]
+    }
+    
+
+    method getDirection {} {
+        return [my jget direction]
+    }
+    
+
+    method getResult {} {
+        return [my jget resultBasicDecimal]
+    }
+}
+jregisterclass {org.allbinary.logic.math.vector.MathVector} ::MathVector {::MathVectorInterface}
+
+namespace eval ::MathVector {
 }
 
-
-sub getMagnitude {
-    my ($self) = @_;
-        return $self->{magnitudeBasicDecimal};
-}
-
-
-sub getDirection {
-    my ($self) = @_;
-        return $self->{direction};
-}
-
-
-sub getResult {
-    my ($self) = @_;
-        return $self->{resultBasicDecimal};
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::math::BasicDecimal ();
-use org::allbinary::logic::math::vector::MathVectorInterface ();
-
-1;
 

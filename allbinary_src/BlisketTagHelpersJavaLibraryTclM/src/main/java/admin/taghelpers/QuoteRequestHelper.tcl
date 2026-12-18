@@ -11,111 +11,116 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.taghelpers
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ModifyTable}
 
 #TWB - Am I missing the correct Quote Request? Probably not
-package admin::taghelpers::QuoteRequestHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'admin::taghelpers::ModifyTable';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{weblisketSession} = undef;
-    $self->{storeFrontInterface} = undef;
-    $self->{quoteRequest} = undef;
+if {[info object isa class ::QuoteRequestHelper]} {
+    oo::define ::QuoteRequestHelper superclass ::ModifyTable
+} else {
+oo::class create ::QuoteRequestHelper {
+    superclass ::ModifyTable
+}
 }
 
-
-sub new {
-    my ($class, $hashMap, $pageContext) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        my $request = $pageContext->getRequest();
-        $self->{weblisketSession} = 'org::allbinary::logic::communication::http::request::session::WeblisketSession'->new($hashMap, $pageContext);
-        $self->{quoteRequest} = 'org::allbinary::business::user::quoterequest::QuoteRequest'->new($self->{weblisketSession}->getUserName(), $request);
-        my $storeName = $hashMap->get('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME});
-        if (defined($storeName)) {
-            $self->{storeFrontInterface} = 'org::allbinary::business::context::modules::storefront::StoreFrontFactory'->getInstance($storeName);
+oo::define ::QuoteRequestHelper {
+    method initDefaults_QuoteRequestHelper {} {
+        my variable logUtil weblisketSession storeFrontInterface quoteRequest
+        set logUtil {}
+        set weblisketSession {}
+        set storeFrontInterface {}
+        set quoteRequest {}
+    }
+    method initFields_QuoteRequestHelper {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        
+        return
+    }
+    
+    constructor {hashMap pageContext} {
+        my initDefaults_QuoteRequestHelper
+        next
+        my initFields_QuoteRequestHelper
+        set request [$pageContext getRequest]
+        my jset weblisketSession [::WeblisketSession new $hashMap $pageContext]
+        my jset quoteRequest [::QuoteRequest new [[my jget weblisketSession] getUserName] $request]
+        set storeName [$hashMap get [[::StoreFrontData::getInstance] jget NAME]]
+        if {[expr {$storeName ne {}}]} {
+            my jset storeFrontInterface [::StoreFrontFactory::getInstance $storeName]
         }
-    return $self;
-}
+    }
+    
 
+    method isValid {} {
+        return [[my jget quoteRequest] isValid]
+    }
+    
 
-sub isValid {
-    my ($self) = @_;
-        return $self->{quoteRequest}->isValid();
-}
-
-
-sub validationInfo {
-    my ($self) = @_;
-        return $self->{quoteRequest}->validationInfo();
-}
-
-
-sub insert {
-    my ($self) = @_;
+    method validationInfo {} {
+        return [[my jget quoteRequest] validationInfo]
+    }
+    
+    method insert {args} {
+        if {[llength $args] == 0} {
+        my variable logUtil
         try {
-            my $values = $self->{quoteRequest}->toVector();
-            'org::allbinary::data::tables::user::quoterequest::QuoteRequestEntityFactory'->getInstance()->getQuoteRequestEntityInstance()->insert($values);
-            my $success = "New QuoteRequest Successfully added to the QuoteRequest Table";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "add()");
+            set values [[my jget quoteRequest] toVector]
+            [[::QuoteRequestEntityFactory::getInstance] getQuoteRequestEntityInstance] insert $values
+            set success "New QuoteRequest Successfully added to the QuoteRequest Table"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "add()"
             }
-            return $success;
-        } catch ($e) {
-            my $error = "Failed to add QuoteRequest";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "add()", $e);
+            return $success
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to add QuoteRequest"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "add()" $e
             }
-            return $error;
+            return $error
         }
-}
-
-
-sub update {
-    my ($self) = @_;
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    method update {args} {
+        if {[llength $args] == 0} {
+        my variable logUtil quoteRequest
         try {
-            my $values = $self->{quoteRequest}->toHashMap();
-            'org::allbinary::data::tables::user::quoterequest::QuoteRequestEntityFactory'->getInstance()->getQuoteRequestEntityInstance()->update($self->{quoteRequest}->getUserName(), $values);
-            my $success = "New QuoteRequest Successfully updated";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "update()");
+            set values [$quoteRequest toHashMap]
+            [[::QuoteRequestEntityFactory::getInstance] getQuoteRequestEntityInstance] update [$quoteRequest getUserName] $values
+            set success "New QuoteRequest Successfully updated"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "update()"
             }
-            return $success;
-        } catch ($e) {
-            my $error = "Failed to update QuoteRequest";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "update()", $e);
+            return $success
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to update QuoteRequest"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "update()" $e
             }
-            return $error;
+            return $error
         }
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    method delete {args} {
+        if {[llength $args] == 0} {
+        return [[my jget commonStrings] jget NOT_IMPLEMENTED]
+            return
+        }
+        return [next {*}$args]
+    }
+}
+jregisterclass {admin.taghelpers.QuoteRequestHelper} ::QuoteRequestHelper
+
+namespace eval ::QuoteRequestHelper {
 }
 
-
-sub delete {
-    my ($self) = @_;
-        return $self->{commonStrings}->{NOT_IMPLEMENTED};
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-# use javax::servlet::http::HttpServletRequest ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::business::context::modules::storefront::StoreFrontData ();
-use org::allbinary::business::context::modules::storefront::StoreFrontFactory ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::business::user::quoterequest::QuoteRequest ();
-use org::allbinary::data::tables::user::quoterequest::QuoteRequestEntityFactory ();
-use org::allbinary::logic::communication::http::request::session::WeblisketSession ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use admin::taghelpers::ModifyTable ();
-
-1;
 

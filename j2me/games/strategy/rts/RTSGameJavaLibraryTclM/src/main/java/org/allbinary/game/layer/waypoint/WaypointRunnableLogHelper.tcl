@@ -29,9 +29,7 @@ oo::define ::WaypointRunnableLogHelper {
     }
 
     constructor {} {
-        my initDefaults_WaypointRunnableLogHelper
         next
-        my initFields_WaypointRunnableLogHelper
     }
     
     

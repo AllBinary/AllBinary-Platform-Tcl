@@ -11,22 +11,31 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.graphics.j2me.workarea.tools
 
-# Java interface
-package org::allbinary::graphics::j2me::workarea::tools::GraphicsItemInterfaceFactoryInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getInstance {
-    my ($self, $canvasJPanel) = @_;
-    die "abstract method getInstance";
+if {[info object isa class ::GraphicsItemInterfaceFactoryInterface]} {
+    oo::define ::GraphicsItemInterfaceFactoryInterface superclass ::JObject
+} else {
+oo::class create ::GraphicsItemInterfaceFactoryInterface {
+    superclass ::JObject
+}
 }
 
-use org::allbinary::graphics::j2me::workarea::canvas::CanvasJPanel ();
+oo::define ::GraphicsItemInterfaceFactoryInterface {
+    method initDefaults_GraphicsItemInterfaceFactoryInterface {} {
+    }
+    method initFields_GraphicsItemInterfaceFactoryInterface {} {
+        return
+    }
+    
 
-1;
+    method getInstance {canvasJPanel} {
+        ::error [jexception AbstractMethodError getInstance]
+    }
+}
+jregisterclass {org.allbinary.graphics.j2me.workarea.tools.GraphicsItemInterfaceFactoryInterface} ::GraphicsItemInterfaceFactoryInterface
+
+namespace eval ::GraphicsItemInterfaceFactoryInterface {
+}
+
 

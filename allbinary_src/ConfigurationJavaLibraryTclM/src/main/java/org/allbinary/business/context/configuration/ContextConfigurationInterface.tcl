@@ -11,28 +11,36 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.context.configuration
 
-# Java interface
-package org::allbinary::business::context::configuration::ContextConfigurationInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getEmailServerConfigurationInterface {
-    my ($self) = @_;
-    die "abstract method getEmailServerConfigurationInterface";
+if {[info object isa class ::ContextConfigurationInterface]} {
+    oo::define ::ContextConfigurationInterface superclass ::JObject
+} else {
+oo::class create ::ContextConfigurationInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::ContextConfigurationInterface {
+    method initDefaults_ContextConfigurationInterface {} {
+    }
+    method initFields_ContextConfigurationInterface {} {
+        return
+    }
+    
 
-sub setEmailServerConfigurationInterface {
-    my ($self, $emailServerConfigurationInterface) = @_;
-    die "abstract method setEmailServerConfigurationInterface";
+    method getEmailServerConfigurationInterface {} {
+        ::error [jexception AbstractMethodError getEmailServerConfigurationInterface]
+    }
+    
+
+    method setEmailServerConfigurationInterface {emailServerConfigurationInterface} {
+        ::error [jexception AbstractMethodError setEmailServerConfigurationInterface]
+    }
+}
+jregisterclass {org.allbinary.business.context.configuration.ContextConfigurationInterface} ::ContextConfigurationInterface
+
+namespace eval ::ContextConfigurationInterface {
 }
 
-use org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationInterface ();
-
-1;
 

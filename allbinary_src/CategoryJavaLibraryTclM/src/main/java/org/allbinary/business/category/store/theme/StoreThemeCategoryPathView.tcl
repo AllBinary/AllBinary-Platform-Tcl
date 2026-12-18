@@ -11,47 +11,45 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.category.store.theme
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::CategoryView}
 
-package org::allbinary::business::category::store::theme::StoreThemeCategoryPathView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::business::category::CategoryView','org::allbinary::data::tree::dom::DomNodeInterface';
-
-
-
-sub new {
-    my ($class, $categoryInterface) = @_;
-    my $self = $class->SUPER::new($categoryInterface);
-        # super(...) made $self above
-    return $self;
+if {[info object isa class ::StoreThemeCategoryPathView]} {
+    oo::define ::StoreThemeCategoryPathView superclass ::CategoryView
+} else {
+oo::class create ::StoreThemeCategoryPathView {
+    superclass ::CategoryView
+}
 }
 
+oo::define ::StoreThemeCategoryPathView {
+    method initDefaults_StoreThemeCategoryPathView {} {
+    }
+    method initFields_StoreThemeCategoryPathView {} {
+        return
+    }
+    
+    constructor {categoryInterface} {
+        next $categoryInterface
+    }
+    
 
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-        my $node = $self->SUPER::toXmlNode($document);
-        my $storeThemeCategoryInterface = $self->getCategoryInterface();
-        my $themeArray = $storeThemeCategoryInterface->getThemes()->toArray();
-        my $size = scalar(@{$themeArray});
-        for (my $i = 0; $i < $size; $i++) {
-            my $themeValidation = $themeArray->[$i];
-            my $domNodeInterface = 'org::allbinary::logic::visual::theme::ThemePropertiesView'->new($themeValidation);
-            $node->appendChild($domNodeInterface->toXmlNode($document));
+    method toXmlNode {document} {
+        set node [my [jsupermethod [self class] toXmlNode] $document]
+        set storeThemeCategoryInterface [my getCategoryInterface]
+        set themeArray [[$storeThemeCategoryInterface getThemes] toArray]
+        set size [$themeArray length]
+        for {set i 0} {[expr {$i < $size}]} {jpostincr i 1} {
+            set themeValidation [$themeArray get $i]
+            set domNodeInterface [::ThemePropertiesView new $themeValidation]
+            $node appendChild [$domNodeInterface toXmlNode $document]
         }
-        return $node;
+        return $node
+    }
+}
+jregisterclass {org.allbinary.business.category.store.theme.StoreThemeCategoryPathView} ::StoreThemeCategoryPathView {::DomNodeInterface}
+
+namespace eval ::StoreThemeCategoryPathView {
 }
 
-use java::lang::Object ();
-use org::allbinary::business::category::CategoryView ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::logic::visual::theme::ThemeInterface ();
-use org::allbinary::logic::visual::theme::ThemePropertiesView ();
-use org::allbinary::logic::visual::theme::ThemeValidation ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-
-1;
 

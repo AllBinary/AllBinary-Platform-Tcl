@@ -23,11 +23,12 @@ oo::class create ::ShaderManager {
 
 oo::define ::ShaderManager {
     method initDefaults_ShaderManager {} {
-        my jset commonStrings {}
-        my jset LOAD_SHADER {}
-        my jset __VERSION__ {}
-        my jset GL_VERTEX_SHADER 0
-        my jset GL_FRAGMENT_SHADER 0
+        my variable commonStrings LOAD_SHADER __VERSION__ GL_VERTEX_SHADER GL_FRAGMENT_SHADER
+        set commonStrings {}
+        set LOAD_SHADER {}
+        set __VERSION__ {}
+        set GL_VERTEX_SHADER 0
+        set GL_FRAGMENT_SHADER 0
     }
     method initFields_ShaderManager {} {
         my jset commonStrings [::CommonStrings::getInstance]

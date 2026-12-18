@@ -17,9 +17,7 @@ oo::define ::PGUtil {
     }
 
     constructor {} {
-        my initDefaults_PGUtil
         next
-        my initFields_PGUtil
     }
     
     

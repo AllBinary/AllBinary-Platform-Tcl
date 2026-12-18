@@ -23,8 +23,9 @@ oo::class create ::OrientationData {
 
 oo::define ::OrientationData {
     method initDefaults_OrientationData {} {
-        my jset ORIENTATION_SENSOR_INPUT {}
-        my jset ORIENTATION_TYPE {}
+        my variable ORIENTATION_SENSOR_INPUT ORIENTATION_TYPE
+        set ORIENTATION_SENSOR_INPUT {}
+        set ORIENTATION_TYPE {}
     }
     method initFields_OrientationData {} {
         my jset ORIENTATION_SENSOR_INPUT "Orientation Sensor Input"

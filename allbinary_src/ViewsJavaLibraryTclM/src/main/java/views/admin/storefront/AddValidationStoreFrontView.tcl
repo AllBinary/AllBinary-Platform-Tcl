@@ -11,134 +11,125 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.admin.storefront
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::HttpContextView}
 
-package views::admin::storefront::AddValidationStoreFrontView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'views::business::context::HttpContextView','org::allbinary::logic::control::validate::ValidationComponentInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{newStoreFrontInterface} = undef;
+if {[info object isa class ::AddValidationStoreFrontView]} {
+    oo::define ::AddValidationStoreFrontView superclass ::HttpContextView
+} else {
+oo::class create ::AddValidationStoreFrontView {
+    superclass ::HttpContextView
+}
 }
 
-
-sub new {
-    my ($class, $transformInfoInterface) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{newStoreFrontInterface} = 'org::allbinary::business::context::modules::storefront::StoreFront'->new($self->getPageContext()->getRequest());
-        if (!defined($self->{newStoreFrontInterface}->getName())) {
-            $self->{newStoreFrontInterface}->setName($self->getWeblisketSession()->getStoreName());
+oo::define ::AddValidationStoreFrontView {
+    method initDefaults_AddValidationStoreFrontView {} {
+        my variable logUtil newStoreFrontInterface
+        set logUtil {}
+        set newStoreFrontInterface {}
+    }
+    method initFields_AddValidationStoreFrontView {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        return
+    }
+    
+    constructor {transformInfoInterface} {
+        my initDefaults_AddValidationStoreFrontView
+        next $transformInfoInterface
+        my initFields_AddValidationStoreFrontView
+        my jset newStoreFrontInterface [::StoreFront new [[my getPageContext] getRequest]]
+        if {[expr {[[my jget newStoreFrontInterface] getName] eq {}}]} {
+            [my jget newStoreFrontInterface] setName [[my getWeblisketSession] getStoreName]
         }
-    return $self;
-}
-
-
-sub isValid {
-    my ($self) = @_;
+    }
+    
+    method isValid {args} {
+        if {[llength $args] == 0} {
+        my variable newStoreFrontInterface
         try {
-            my $valid = 1;
-            if ($self->{newStoreFrontInterface}->isValid() == 0) {
-                $valid = 0;
+            set valid true
+            if {[expr {[$newStoreFrontInterface isValid] == false}]} {
+                set valid false
             }
-            if (defined('org::allbinary::business::context::modules::storefront::StoreFrontFactory'->getInstance($self->{newStoreFrontInterface}->getName()))) {
-                $valid = 0;
+            if {[expr {[::StoreFrontFactory::getInstance [$newStoreFrontInterface getName]] ne {}}]} {
+                set valid false
             }
-            if ('org::allbinary::logic::io::file::AbFile'->createAbFileFromAbPath('org::allbinary::logic::io::path::AbPath'->new($self->getStoreViewsPath(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}))->isFile()) {
-                $valid = 0;
+            if {[[::AbFile::createAbFileFromAbPath [::AbPath new [my getStoreViewsPath] [[::StringUtil::getInstance] jget EMPTY_STRING]]] isFile]} {
+                set valid false
             }
-            return $valid;
-        } catch ($e) {
-            if ($views::admin::storefront::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::admin::storefront::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                $self->{logUtil}->put("Failed to validate form", $self, $self->{commonStrings}->{IS_VALID}, $e);
+            return $valid
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                [my jget logUtil] put "Failed to validate form" [self] [[my jget commonStrings] jget IS_VALID] $e
             }
-            return 0;
+            return false
         }
-}
+            return
+        }
+        return [next {*}$args]
+    }
+    
 
+    method getStoreViewsPath {} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [::URLGLOBALS::getMainPath]
+        $stringBuffer append [[::FREEBLISKET_PATH_GLOBALS::getInstance] jget XSLPATH]
+        $stringBuffer append [[my jget newStoreFrontInterface] getName]
+        return [jstr $stringBuffer]
+    }
+    
 
-# throws Exception
-sub getStoreViewsPath {
-    my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append('org::allbinary::globals::URLGLOBALS'->getMainPath());
-        $stringBuffer->append('org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{XSLPATH});
-        $stringBuffer->append($self->{newStoreFrontInterface}->getName());
-        return $stringBuffer->toString();
-}
-
-
-sub validationInfo {
-    my ($self) = @_;
+    method validationInfo {} {
+        my variable newStoreFrontInterface
         try {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            if ($self->{newStoreFrontInterface}->isValid() == 0) {
-                $stringBuffer->append($self->{newStoreFrontInterface}->validationInfo());
+            set stringBuffer [::StringMaker new]
+            if {[expr {[$newStoreFrontInterface isValid] == false}]} {
+                $stringBuffer append [$newStoreFrontInterface validationInfo]
             }
-            if (defined('org::allbinary::business::context::modules::storefront::StoreFrontFactory'->getInstance($self->{newStoreFrontInterface}->getName()))) {
-                $stringBuffer->append("Store name already used<br/>");
+            if {[expr {[::StoreFrontFactory::getInstance [$newStoreFrontInterface getName]] ne {}}]} {
+                $stringBuffer append "Store name already used<br/>"
             }
-            if ('org::allbinary::logic::io::file::AbFile'->createAbFileFromAbPath('org::allbinary::logic::io::path::AbPath'->new($self->getStoreViewsPath(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}))->isFile()) {
-                $stringBuffer->append("Store name clashes with template name<br/>");
+            if {[[::AbFile::createAbFileFromAbPath [::AbPath new [my getStoreViewsPath] [[::StringUtil::getInstance] jget EMPTY_STRING]]] isFile]} {
+                $stringBuffer append "Store name clashes with template name<br/>"
             }
-            return $stringBuffer->toString();
-        } catch ($e) {
-            if ($views::admin::storefront::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::admin::storefront::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                $self->{logUtil}->put("Failed to generate validation error info", $self, "validationInfo()", $e);
+            return [jstr $stringBuffer]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                [my jget logUtil] put "Failed to generate validation error info" [self] "validationInfo()" $e
             }
-            return "Error Validating Form";
+            return "Error Validating Form"
         }
+    }
+    
+
+    method toValidationInfoDoc {} {
+        return {}
+    }
+    
+
+    method toValidationInfoNode {document} {
+        return {}
+    }
+    
+    method view {args} {
+        if {[llength $args] == 0} {
+        return [[::ValidationOnlyTempUtil::getInstance] view [self]]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+
+    method getTransformInfoInterface {} {
+        return [my [jsupermethod [self class] getTransformInfoInterface]]
+    }
+}
+jregisterclass {views.admin.storefront.AddValidationStoreFrontView} ::AddValidationStoreFrontView {::ValidationComponentInterface}
+
+namespace eval ::AddValidationStoreFrontView {
 }
 
-
-sub toValidationInfoDoc {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub toValidationInfoNode {
-    my ($self, $document) = @_;
-        return undef;
-}
-
-
-# throws Exception
-sub view {
-    my ($self) = @_;
-        return $self->{views}->{ValidationOnlyTempUtil}->getInstance()->view($self);
-}
-
-
-# throws Exception
-sub getTransformInfoInterface {
-    my ($self) = @_;
-        return $self->SUPER::getTransformInfoInterface();
-}
-
-use java::lang::Object ();
-# use javax::servlet::http::HttpServletRequest ();
-use org::allbinary::business::context::modules::storefront::StoreFront ();
-use org::allbinary::business::context::modules::storefront::StoreFrontFactory ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::globals::FREEBLISKET_PATH_GLOBALS ();
-use org::allbinary::globals::URLGLOBALS ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::control::validate::ValidationComponentInterface ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use views::business::context::HttpContextView ();
-
-1;
 

@@ -11,87 +11,85 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image.cache
 
-package org::allbinary::media::image::cache::BufferedImageInfo;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{width} = undef;
-    $self->{height} = undef;
-    $self->{type} = undef;
+if {[info object isa class ::BufferedImageInfo]} {
+    oo::define ::BufferedImageInfo superclass ::JObject
+} else {
+oo::class create ::BufferedImageInfo {
+    superclass ::JObject
+}
 }
 
+oo::define ::BufferedImageInfo {
+    method initDefaults_BufferedImageInfo {} {
+        my variable width height type
+        set width 0
+        set height 0
+        set type 0
+    }
+    method initFields_BufferedImageInfo {} {
+        
+        
+        
+        return
+    }
+    
+    constructor {width height type} {
+        my initDefaults_BufferedImageInfo
+        next
+        my jset width $width
+        my jset height $height
+        my jset type $type
+    }
+    
 
-sub new {
-    my ($class, $width, $height, $type) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{width} = $width;
-        $self->{height} = $height;
-        $self->{type} = $type;
-    return $self;
+    method getWidth {} {
+        return [my jget width]
+    }
+    
+
+    method setWidth {width} {
+        my jset width $width
+    }
+    
+
+    method getHeight {} {
+        return [my jget height]
+    }
+    
+
+    method setHeight {height} {
+        my jset height $height
+    }
+    
+
+    method getType {} {
+        return [my jget type]
+    }
+    
+
+    method setType {type} {
+        my jset type $type
+    }
+    
+
+    method toString {} {
+        set commonLabels [::CommonLabels::getInstance]
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append "BufferedImageInfo -"
+        $stringBuffer append [$commonLabels jget WIDTH_LABEL]
+        $stringBuffer appendint [my getWidth]
+        $stringBuffer append [$commonLabels jget HEIGHT_LABEL]
+        $stringBuffer appendint [my getHeight]
+        $stringBuffer append " Type: "
+        $stringBuffer appendint [my getType]
+        return [jstr $stringBuffer]
+    }
+}
+jregisterclass {org.allbinary.media.image.cache.BufferedImageInfo} ::BufferedImageInfo
+
+namespace eval ::BufferedImageInfo {
 }
 
-
-sub getWidth {
-    my ($self) = @_;
-        return $self->{width};
-}
-
-
-sub setWidth {
-    my ($self, $width) = @_;
-        $self->{width} = $width;
-}
-
-
-sub getHeight {
-    my ($self) = @_;
-        return $self->{height};
-}
-
-
-sub setHeight {
-    my ($self, $height) = @_;
-        $self->{height} = $height;
-}
-
-
-sub getType {
-    my ($self) = @_;
-        return $self->{type};
-}
-
-
-sub setType {
-    my ($self, $type) = @_;
-        $self->{type} = $type;
-}
-
-
-sub toString {
-    my ($self) = @_;
-        my $commonLabels = 'org::allbinary::string::CommonLabels'->getInstance();
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append("BufferedImageInfo -");
-        $stringBuffer->append($commonLabels->{WIDTH_LABEL});
-        $stringBuffer->appendint($self->getWidth());
-        $stringBuffer->append($commonLabels->{HEIGHT_LABEL});
-        $stringBuffer->appendint($self->getHeight());
-        $stringBuffer->append(" Type: ");
-        $stringBuffer->appendint($self->getType());
-        return $stringBuffer->toString();
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonLabels ();
-
-1;
 

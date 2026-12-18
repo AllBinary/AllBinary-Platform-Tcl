@@ -24,7 +24,8 @@ oo::class create ::ProgressPaintable {
 
 oo::define ::ProgressPaintable {
     method initDefaults_ProgressPaintable {} {
-        my jset progressCanvas {}
+        my variable progressCanvas
+        set progressCanvas {}
     }
     method initFields_ProgressPaintable {} {
         
@@ -34,7 +35,6 @@ oo::define ::ProgressPaintable {
     constructor {progressCanvas} {
         my initDefaults_ProgressPaintable
         next
-        my initFields_ProgressPaintable
         my jset progressCanvas $progressCanvas
     }
     

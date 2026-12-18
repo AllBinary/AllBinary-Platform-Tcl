@@ -11,40 +11,38 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.java.vm.stats
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::JvmStatisticsMapping}
 
-package org::allbinary::logic::communication::java::vm::stats::JvmStatisticsView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::communication::java::vm::stats::JvmStatisticsMapping','org::allbinary::data::tree::dom::DomNodeInterface';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-        # super(...) made $self above
-    return $self;
+if {[info object isa class ::JvmStatisticsView]} {
+    oo::define ::JvmStatisticsView superclass ::JvmStatisticsMapping
+} else {
+oo::class create ::JvmStatisticsView {
+    superclass ::JvmStatisticsMapping
+}
 }
 
+oo::define ::JvmStatisticsView {
+    method initDefaults_JvmStatisticsView {} {
+    }
+    method initFields_JvmStatisticsView {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
 
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-        my $hashMap = $self->toHashMap();
-        my $node = 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::NAME, $hashMap);
-        return $node;
+    method toXmlNode {document} {
+        set hashMap [my toHashMap]
+        set node [::ModDomHelper::createNameValueNodes $document [::JvmStatisticsData::staticGet_NAME] $hashMap]
+        return $node
+    }
+}
+jregisterclass {org.allbinary.logic.communication.java.vm.stats.JvmStatisticsView} ::JvmStatisticsView {::DomNodeInterface}
+
+namespace eval ::JvmStatisticsView {
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::logic::communication::java::vm::stats::JvmStatisticsMapping ();
-use org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData ();
-
-1;
 

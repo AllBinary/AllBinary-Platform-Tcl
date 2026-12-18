@@ -23,20 +23,21 @@ oo::class create ::BaseGameStatistics {
 
 oo::define ::BaseGameStatistics {
     method initDefaults_BaseGameStatistics {} {
-        my jset timeDelayHelper {}
-        my jset updateDelayHelper {}
-        my jset totalRefreshes 0
-        my jset totalFrames 0
-        my jset gameTickTimeDelayHelper {}
-        my jset DEFAULT_SCALE_FACTOR 0
-        my jset NOT {}
-        my jset EMPTY_STRING {}
-        my jset STRING_ARRAY {}
-        my jset SPACE_CHAR 0
-        my jset PLUS_CHAR 0
-        my jset X_CHAR 0
-        my jset CHAR_ARRAY {}
-        my jset primitiveLongSingleton {}
+        my variable timeDelayHelper updateDelayHelper totalRefreshes totalFrames gameTickTimeDelayHelper DEFAULT_SCALE_FACTOR NOT EMPTY_STRING STRING_ARRAY SPACE_CHAR PLUS_CHAR X_CHAR CHAR_ARRAY primitiveLongSingleton
+        set timeDelayHelper {}
+        set updateDelayHelper {}
+        set totalRefreshes 0
+        set totalFrames 0
+        set gameTickTimeDelayHelper {}
+        set DEFAULT_SCALE_FACTOR 0
+        set NOT {}
+        set EMPTY_STRING {}
+        set STRING_ARRAY {}
+        set SPACE_CHAR 0
+        set PLUS_CHAR 0
+        set X_CHAR 0
+        set CHAR_ARRAY {}
+        set primitiveLongSingleton {}
     }
     method initFields_BaseGameStatistics {} {
         my jset timeDelayHelper [::TimeDelayHelper new [::Integer::staticGet_MAX_VALUE]]
@@ -105,74 +106,77 @@ oo::define ::BaseGameStatistics {
     
 
     method to2DCharArray {} {
-        set totalTime [[my jget timeDelayHelper] getElapsed [[my jget gameTickTimeDelayHelper] jget startTime]]
+        my variable gameTickTimeDelayHelper PLUS_CHAR CHAR_ARRAY primitiveLongSingleton
+        set totalTime [[my jget timeDelayHelper] getElapsed [$gameTickTimeDelayHelper jget startTime]]
         set totalTime [expr {$totalTime >> [my jget DEFAULT_SCALE_FACTOR]}]
-        if {[expr {[expr {$totalTime > 0}] && [[my jget updateDelayHelper] isTime [[my jget gameTickTimeDelayHelper] jget startTime]]}]} {
+        if {[expr {[expr {$totalTime > 0}] && [[my jget updateDelayHelper] isTime [$gameTickTimeDelayHelper jget startTime]]}]} {
             set framesPerSec [jint [jdiv [my jget totalFrames] $totalTime]]
             if {[expr {$framesPerSec < 10}]} {
-                {*}[[my jget CHAR_ARRAY] rowCommand 1] set 0 [my jget SPACE_CHAR]
-                {*}[[my jget CHAR_ARRAY] rowCommand 1] set 1 [[[my jget primitiveLongSingleton] jget NUMBER_CHAR_ARRAY] get $framesPerSec]
+                {*}[$CHAR_ARRAY rowCommand 1] set 0 [my jget SPACE_CHAR]
+                {*}[$CHAR_ARRAY rowCommand 1] set 1 [[$primitiveLongSingleton jget NUMBER_CHAR_ARRAY] get $framesPerSec]
             } elseif {[expr {$framesPerSec < 100}]} {
                 set tens [jdiv $framesPerSec 10]
                 set removeTens [jint [expr {$tens * 10}]]
-                {*}[[my jget CHAR_ARRAY] rowCommand 1] set 0 [[[my jget primitiveLongSingleton] jget NUMBER_CHAR_ARRAY] get $tens]
-                {*}[[my jget CHAR_ARRAY] rowCommand 1] set 1 [[[my jget primitiveLongSingleton] jget NUMBER_CHAR_ARRAY] get [jint [expr {$framesPerSec - $removeTens}]]]
+                {*}[$CHAR_ARRAY rowCommand 1] set 0 [[$primitiveLongSingleton jget NUMBER_CHAR_ARRAY] get $tens]
+                {*}[$CHAR_ARRAY rowCommand 1] set 1 [[$primitiveLongSingleton jget NUMBER_CHAR_ARRAY] get [jint [expr {$framesPerSec - $removeTens}]]]
             } else {
-                {*}[[my jget CHAR_ARRAY] rowCommand 1] set 0 [my jget PLUS_CHAR]
-                {*}[[my jget CHAR_ARRAY] rowCommand 1] set 1 [my jget PLUS_CHAR]
+                {*}[$CHAR_ARRAY rowCommand 1] set 0 $PLUS_CHAR
+                {*}[$CHAR_ARRAY rowCommand 1] set 1 $PLUS_CHAR
             }
             set refreshesPerSec [jint [jdiv [my jget totalRefreshes] $totalTime]]
             if {[expr {$refreshesPerSec < 10}]} {
-                {*}[[my jget CHAR_ARRAY] rowCommand 3] set 0 [my jget X_CHAR]
-                {*}[[my jget CHAR_ARRAY] rowCommand 3] set 1 [[[my jget primitiveLongSingleton] jget NUMBER_CHAR_ARRAY] get $refreshesPerSec]
+                {*}[$CHAR_ARRAY rowCommand 3] set 0 [my jget X_CHAR]
+                {*}[$CHAR_ARRAY rowCommand 3] set 1 [[$primitiveLongSingleton jget NUMBER_CHAR_ARRAY] get $refreshesPerSec]
             } elseif {[expr {$refreshesPerSec < 100}]} {
                 set tens [jdiv $refreshesPerSec 10]
                 set removeTens [jint [expr {$tens * 10}]]
-                {*}[[my jget CHAR_ARRAY] rowCommand 3] set 0 [[[my jget primitiveLongSingleton] jget NUMBER_CHAR_ARRAY] get [jdiv $refreshesPerSec 10]]
-                {*}[[my jget CHAR_ARRAY] rowCommand 3] set 1 [[[my jget primitiveLongSingleton] jget NUMBER_CHAR_ARRAY] get [jint [expr {$refreshesPerSec - $removeTens}]]]
+                {*}[$CHAR_ARRAY rowCommand 3] set 0 [[$primitiveLongSingleton jget NUMBER_CHAR_ARRAY] get [jdiv $refreshesPerSec 10]]
+                {*}[$CHAR_ARRAY rowCommand 3] set 1 [[$primitiveLongSingleton jget NUMBER_CHAR_ARRAY] get [jint [expr {$refreshesPerSec - $removeTens}]]]
             } else {
-                {*}[[my jget CHAR_ARRAY] rowCommand 3] set 0 [my jget PLUS_CHAR]
-                {*}[[my jget CHAR_ARRAY] rowCommand 3] set 1 [my jget PLUS_CHAR]
+                {*}[$CHAR_ARRAY rowCommand 3] set 0 $PLUS_CHAR
+                {*}[$CHAR_ARRAY rowCommand 3] set 1 $PLUS_CHAR
             }
         }
-        return [my jget CHAR_ARRAY]
+        return $CHAR_ARRAY
     }
     
 
     method toStringArray {} {
+        my variable totalRefreshes totalFrames STRING_ARRAY
         set totalTime [[my jget timeDelayHelper] getElapsed [[my jget gameTickTimeDelayHelper] jget startTime]]
         set totalTime [jdiv $totalTime 10000]
         if {[expr {$totalTime > 0}]} {
-            [my jget STRING_ARRAY] set 1 [jstr $totalTime]
-            [my jget STRING_ARRAY] set 3 [jstr [my jget totalFrames]]
-            [my jget STRING_ARRAY] set 5 [jstr [jdiv [my jget totalFrames] $totalTime]]
-            [my jget STRING_ARRAY] set 7 [jstr [my jget totalRefreshes]]
-            [my jget STRING_ARRAY] set 9 [jstr [jdiv [my jget totalRefreshes] $totalTime]]
+            $STRING_ARRAY set 1 [jstr $totalTime]
+            $STRING_ARRAY set 3 [jstr $totalFrames]
+            $STRING_ARRAY set 5 [jstr [jdiv $totalFrames $totalTime]]
+            $STRING_ARRAY set 7 [jstr $totalRefreshes]
+            $STRING_ARRAY set 9 [jstr [jdiv $totalRefreshes $totalTime]]
         } else {
             set string [my jget EMPTY_STRING]
-            [my jget STRING_ARRAY] set 1 $string
-            [my jget STRING_ARRAY] set 3 $string
-            [my jget STRING_ARRAY] set 5 $string
-            [my jget STRING_ARRAY] set 7 $string
-            [my jget STRING_ARRAY] set 9 $string
+            $STRING_ARRAY set 1 $string
+            $STRING_ARRAY set 3 $string
+            $STRING_ARRAY set 5 $string
+            $STRING_ARRAY set 7 $string
+            $STRING_ARRAY set 9 $string
         }
-        return [my jget STRING_ARRAY]
+        return $STRING_ARRAY
     }
     
 
     method toStringAt {totalTime} {
+        my variable totalRefreshes totalFrames STRING_ARRAY
         set stringBuffer [::StringMaker new]
-        $stringBuffer append [[my jget STRING_ARRAY] get 0]
+        $stringBuffer append [$STRING_ARRAY get 0]
         $stringBuffer appendlong $totalTime
-        $stringBuffer append [[my jget STRING_ARRAY] get 2]
-        $stringBuffer appendlong [my jget totalFrames]
-        $stringBuffer append [[my jget STRING_ARRAY] get 4]
-        $stringBuffer appendlong [jdiv [my jget totalFrames] $totalTime]
-        if {[expr {[my jget totalRefreshes] > 0}]} {
-            $stringBuffer append [[my jget STRING_ARRAY] get 6]
-            $stringBuffer appendlong [my jget totalRefreshes]
-            $stringBuffer append [[my jget STRING_ARRAY] get 8]
-            $stringBuffer appendlong [jdiv [my jget totalRefreshes] $totalTime]
+        $stringBuffer append [$STRING_ARRAY get 2]
+        $stringBuffer appendlong $totalFrames
+        $stringBuffer append [$STRING_ARRAY get 4]
+        $stringBuffer appendlong [jdiv $totalFrames $totalTime]
+        if {[expr {$totalRefreshes > 0}]} {
+            $stringBuffer append [$STRING_ARRAY get 6]
+            $stringBuffer appendlong $totalRefreshes
+            $stringBuffer append [$STRING_ARRAY get 8]
+            $stringBuffer appendlong [jdiv $totalRefreshes $totalTime]
             $stringBuffer append [[::CommonSeps::getInstance] jget NEW_LINE]
         }
         return [jstr $stringBuffer]

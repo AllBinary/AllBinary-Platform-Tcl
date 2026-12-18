@@ -24,20 +24,21 @@ oo::class create ::TitleAnimation {
 
 oo::define ::TitleAnimation {
     method initDefaults_TitleAnimation {} {
-        my jset systemWrapper {}
-        my jset deltaX 0.0
-        my jset deltaY 0.0
-        my jset deltaZ 0.0
-        my jset basicColorArray {}
-        my jset dxArray {}
-        my jset dyArray {}
-        my jset widthP 0
-        my jset animationInterfaceArray {}
-        my jset sizeP 0
-        my jset y 0
-        my jset lastFrameStartTime 0
-        my jset displayInfoSingleton {}
-        my jset CLEAR_COLOR {}
+        my variable systemWrapper deltaX deltaY deltaZ basicColorArray dxArray dyArray widthP animationInterfaceArray sizeP y lastFrameStartTime displayInfoSingleton CLEAR_COLOR
+        set systemWrapper {}
+        set deltaX 0.0
+        set deltaY 0.0
+        set deltaZ 0.0
+        set basicColorArray {}
+        set dxArray {}
+        set dyArray {}
+        set widthP 0
+        set animationInterfaceArray {}
+        set sizeP 0
+        set y 0
+        set lastFrameStartTime 0
+        set displayInfoSingleton {}
+        set CLEAR_COLOR {}
     }
     method initFields_TitleAnimation {} {
         my jset systemWrapper [::ABSystemWrapper::getInstance]
@@ -75,8 +76,9 @@ oo::define ::TitleAnimation {
     
 
     method nextFrame {} {
+        my variable lastFrameStartTime
         set currentTime [[my jget systemWrapper] currentTimeMillis]
-        set totalTimeElapsed [jlong [expr {$currentTime - [my jget lastFrameStartTime]}]]
+        set totalTimeElapsed [jlong [expr {$currentTime - $lastFrameStartTime}]]
         set indexedAnimationBehavior [my getAnimationBehavior]
         if {[expr {$totalTimeElapsed > [$indexedAnimationBehavior jget frameDelayTime]}]} {
             my previousFrame
@@ -150,17 +152,18 @@ oo::define ::TitleAnimation {
     
 
     method paintXY {graphics ax ay} {
+        my variable basicColorArray widthP
         set x 0
-        if {[expr {[my jget widthP] != [::Integer::staticGet_MIN_VALUE]}]} {
-            set x [jdiv [jint [expr {[[my jget displayInfoSingleton] getLastWidth] - [my jget widthP]}]] 2]
+        if {[expr {$widthP != [::Integer::staticGet_MIN_VALUE]}]} {
+            set x [jdiv [jint [expr {[[my jget displayInfoSingleton] getLastWidth] - $widthP}]] 2]
         }
         set deltaX 0
         set deltaY 0
         for {set index 0} {[expr {$index < [my jget sizeP]}]} {jpostincr index 1} {
             set deltaX [jint [expr {[[my jget dxArray] get $index] + $x}]]
             set deltaY [jint [expr {[[my jget dyArray] get $index] + [my jget y]}]]
-            if {[expr {[[my jget basicColorArray] get $index] ne [my jget CLEAR_COLOR]}]} {
-                [my jget basicSetColorUtil] setBasicColorP $graphics [[my jget basicColorArray] get $index]
+            if {[expr {[$basicColorArray get $index] ne [my jget CLEAR_COLOR]}]} {
+                [my jget basicSetColorUtil] setBasicColorP $graphics [$basicColorArray get $index]
             }
             [[my jget animationInterfaceArray] get $index] paintXY $graphics $deltaX $deltaY
         }

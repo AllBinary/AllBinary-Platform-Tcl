@@ -29,9 +29,7 @@ oo::define ::CanvasUtil {
     }
     
     constructor {} {
-        my initDefaults_CanvasUtil
         next
-        my initFields_CanvasUtil
     }
     
 }

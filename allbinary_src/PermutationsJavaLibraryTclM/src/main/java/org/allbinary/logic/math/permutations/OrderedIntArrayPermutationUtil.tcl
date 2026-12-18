@@ -23,8 +23,9 @@ oo::class create ::OrderedIntArrayPermutationUtil {
 
 oo::define ::OrderedIntArrayPermutationUtil {
     method initDefaults_OrderedIntArrayPermutationUtil {} {
-        my jset TOTAL_ITERATIONS_TABLE {}
-        my jset FINISHED {}
+        my variable TOTAL_ITERATIONS_TABLE FINISHED
+        set TOTAL_ITERATIONS_TABLE {}
+        set FINISHED {}
     }
     method initFields_OrderedIntArrayPermutationUtil {} {
         my jset TOTAL_ITERATIONS_TABLE "Total Iterations: "

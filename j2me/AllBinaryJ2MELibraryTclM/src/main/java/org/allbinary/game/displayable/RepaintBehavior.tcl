@@ -23,8 +23,9 @@ oo::class create ::RepaintBehavior {
 
 oo::define ::RepaintBehavior {
     method initDefaults_RepaintBehavior {} {
-        my jset logUtil {}
-        my jset NAME {}
+        my variable logUtil NAME
+        set logUtil {}
+        set NAME {}
     }
     method initFields_RepaintBehavior {} {
         my jset logUtil [::LogUtil::getInstance]

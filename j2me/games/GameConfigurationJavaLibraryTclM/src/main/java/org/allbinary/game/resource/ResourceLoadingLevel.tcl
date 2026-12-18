@@ -23,8 +23,9 @@ oo::class create ::ResourceLoadingLevel {
 
 oo::define ::ResourceLoadingLevel {
     method initDefaults_ResourceLoadingLevel {} {
-        my jset name {}
-        my jset level 0
+        my variable name level
+        set name {}
+        set level 0
     }
     method initFields_ResourceLoadingLevel {} {
         
@@ -35,7 +36,6 @@ oo::define ::ResourceLoadingLevel {
     constructor {name level} {
         my initDefaults_ResourceLoadingLevel
         next
-        my initFields_ResourceLoadingLevel
         my jset name $name
         my jset level $level
     }

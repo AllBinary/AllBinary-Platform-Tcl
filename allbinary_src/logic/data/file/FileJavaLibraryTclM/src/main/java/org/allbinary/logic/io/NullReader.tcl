@@ -30,9 +30,7 @@ oo::define ::NullReader {
     }
 
     constructor {} {
-        my initDefaults_NullReader
         next
-        my initFields_NullReader
     }
     
     method read {args} {

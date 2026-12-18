@@ -23,7 +23,8 @@ oo::class create ::Scoreable {
 
 oo::define ::Scoreable {
     method initDefaults_Scoreable {} {
-        my jset points 0
+        my variable points
+        set points 0
     }
     method initFields_Scoreable {} {
         
@@ -33,7 +34,6 @@ oo::define ::Scoreable {
     constructor {points} {
         my initDefaults_Scoreable
         next
-        my initFields_Scoreable
         my jset points $points
     }
     

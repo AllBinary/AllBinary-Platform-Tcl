@@ -23,7 +23,8 @@ oo::class create ::ReleaseHelper {
 
 oo::define ::ReleaseHelper {
     method initDefaults_ReleaseHelper {} {
-        my jset touchButtonRecognizer {}
+        my variable touchButtonRecognizer
+        set touchButtonRecognizer {}
     }
     method initFields_ReleaseHelper {} {
         
@@ -33,20 +34,20 @@ oo::define ::ReleaseHelper {
     constructor {touchButtonRecognizer} {
         my initDefaults_ReleaseHelper
         next
-        my initFields_ReleaseHelper
         my jset touchButtonRecognizer $touchButtonRecognizer
     }
     
 
     method release {touchButtonInput deviceId} {
+        my variable touchButtonRecognizer
         set nextTouchButtonInput {}
         set gameKeyEvent {}
-        for {set index [jint [expr {[[[my jget touchButtonRecognizer] jget currentlyPressedTouchButtonSingleton] size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
-            set nextTouchButtonInput [[[my jget touchButtonRecognizer] jget currentlyPressedTouchButtonSingleton] get $index]
+        for {set index [jint [expr {[[$touchButtonRecognizer jget currentlyPressedTouchButtonSingleton] size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+            set nextTouchButtonInput [[$touchButtonRecognizer jget currentlyPressedTouchButtonSingleton] get $index]
             set gameKeyEvent [$nextTouchButtonInput getGameKeyEvent]
-            [[my jget touchButtonRecognizer] jget upGameKeyEventHandler] fireEvent $gameKeyEvent
-            [[[my jget touchButtonRecognizer] jget upGameKeyEventHandler] getInstanceForDevice $deviceId] fireEvent $gameKeyEvent
-            [[my jget touchButtonRecognizer] jget currentlyPressedTouchButtonSingleton] removeAt $index
+            [$touchButtonRecognizer jget upGameKeyEventHandler] fireEvent $gameKeyEvent
+            [[$touchButtonRecognizer jget upGameKeyEventHandler] getInstanceForDevice $deviceId] fireEvent $gameKeyEvent
+            [$touchButtonRecognizer jget currentlyPressedTouchButtonSingleton] removeAt $index
         }
     }
 }

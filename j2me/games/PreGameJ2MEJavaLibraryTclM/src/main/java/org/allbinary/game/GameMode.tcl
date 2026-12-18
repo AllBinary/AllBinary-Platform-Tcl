@@ -23,7 +23,8 @@ oo::class create ::GameMode {
 
 oo::define ::GameMode {
     method initDefaults_GameMode {} {
-        my jset name {}
+        my variable name
+        set name {}
     }
     method initFields_GameMode {} {
         my jset name [[::StringUtil::getInstance] jget EMPTY_STRING]

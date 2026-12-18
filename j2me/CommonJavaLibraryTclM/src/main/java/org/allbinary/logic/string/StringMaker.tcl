@@ -11,8 +11,9 @@ oo::class create ::StringMaker {
 
 oo::define ::StringMaker {
     method initDefaults_StringMaker {} {
-        my jset charArray {}
-        my jset currentLength 0
+        my variable charArray currentLength
+        set charArray {}
+        set currentLength 0
     }
     method initFields_StringMaker {} {
         
@@ -23,29 +24,31 @@ oo::define ::StringMaker {
     constructor {} {
         my initDefaults_StringMaker
         next
-        my initFields_StringMaker
         my jset charArray [jarray 20 0 {CHAR}]
     }
     
 
     method append {string} {
+        my variable currentLength
         set stringLength [string length $string]
-        my ensureCapacity [jint [expr {[my jget currentLength] + $stringLength}]]
-        jgetchars $string 0 $stringLength [my jget charArray] [my jget currentLength]
-        my jset currentLength [jint [expr {[my jget currentLength] + $stringLength}]]
+        my ensureCapacity [jint [expr {$currentLength + $stringLength}]]
+        jgetchars $string 0 $stringLength [my jget charArray] $currentLength
+        my jset currentLength [jint [expr {$currentLength + $stringLength}]]
         return [self]
     }
     
 
     method appendchar {c} {
-        my ensureCapacity [jint [expr {[my jget currentLength] + 1}]]
+        my variable currentLength
+        my ensureCapacity [jint [expr {$currentLength + 1}]]
         [my jget charArray] set [my jpostinc currentLength 1] $c
         return [self]
     }
     
 
     method appendCharArray {charArray start end} {
-        my ensureCapacity [jint [expr {[my jget currentLength] + [jint [expr {$end - $start}]]}]]
+        my variable currentLength
+        my ensureCapacity [jint [expr {$currentLength + [jint [expr {$end - $start}]]}]]
         for {set index $start} {[expr {$index < $end}]} {jpostincr index 1} {
             [my jget charArray] set [my jpostinc currentLength 1] [$charArray get $index]
         }
@@ -84,34 +87,36 @@ oo::define ::StringMaker {
     
 
     method appendboolean {bool} {
+        my variable charArray currentLength
         if {$bool} {
-            my ensureCapacity [jint [expr {[my jget currentLength] + 4}]]
-            [my jget charArray] set [my jpostinc currentLength 1] [scan "t" %c]
-            [my jget charArray] set [my jpostinc currentLength 1] [scan "r" %c]
-            [my jget charArray] set [my jpostinc currentLength 1] [scan "u" %c]
-            [my jget charArray] set [my jpostinc currentLength 1] [scan "e" %c]
+            my ensureCapacity [jint [expr {$currentLength + 4}]]
+            $charArray set [my jpostinc currentLength 1] [scan "t" %c]
+            $charArray set [my jpostinc currentLength 1] [scan "r" %c]
+            $charArray set [my jpostinc currentLength 1] [scan "u" %c]
+            $charArray set [my jpostinc currentLength 1] [scan "e" %c]
         } else {
-            my ensureCapacity [jint [expr {[my jget currentLength] + 5}]]
-            [my jget charArray] set [my jpostinc currentLength 1] [scan "f" %c]
-            [my jget charArray] set [my jpostinc currentLength 1] [scan "a" %c]
-            [my jget charArray] set [my jpostinc currentLength 1] [scan "l" %c]
-            [my jget charArray] set [my jpostinc currentLength 1] [scan "s" %c]
-            [my jget charArray] set [my jpostinc currentLength 1] [scan "e" %c]
+            my ensureCapacity [jint [expr {$currentLength + 5}]]
+            $charArray set [my jpostinc currentLength 1] [scan "f" %c]
+            $charArray set [my jpostinc currentLength 1] [scan "a" %c]
+            $charArray set [my jpostinc currentLength 1] [scan "l" %c]
+            $charArray set [my jpostinc currentLength 1] [scan "s" %c]
+            $charArray set [my jpostinc currentLength 1] [scan "e" %c]
         }
         return [self]
     }
     
 
     method ensureCapacity {minSize} {
-        set oldCapacity [[my jget charArray] length]
+        my variable charArray
+        set oldCapacity [$charArray length]
         if {[expr {$minSize > $oldCapacity}]} {
             set newCapacity [jint [expr {$oldCapacity * 3}]]
             if {[expr {$newCapacity < $minSize}]} {
                 set newCapacity $minSize
             }
             set copy [jarray $newCapacity 0 {CHAR}]
-            set min [my min [[my jget charArray] length] $newCapacity]
-            jarraycopy [my jget charArray] 0 $copy 0 $min
+            set min [my min [$charArray length] $newCapacity]
+            jarraycopy $charArray 0 $copy 0 $min
             my jset charArray $copy
         }
     }

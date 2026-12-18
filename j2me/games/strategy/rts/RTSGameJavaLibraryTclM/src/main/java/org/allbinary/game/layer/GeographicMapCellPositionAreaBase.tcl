@@ -29,9 +29,7 @@ oo::define ::GeographicMapCellPositionAreaBase {
     }
 
     constructor {} {
-        my initDefaults_GeographicMapCellPositionAreaBase
         next
-        my initFields_GeographicMapCellPositionAreaBase
     }
     
 

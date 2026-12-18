@@ -24,12 +24,13 @@ oo::class create ::BasicAI {
 
 oo::define ::BasicAI {
     method initDefaults_BasicAI {} {
-        my jset logUtil {}
-        my jset commonStrings {}
-        my jset gameKeyEventFactory {}
-        my jset ownerLayerInterface {}
-        my jset gameInput {}
-        my jset lastKey 0
+        my variable logUtil commonStrings gameKeyEventFactory ownerLayerInterface gameInput lastKey
+        set logUtil {}
+        set commonStrings {}
+        set gameKeyEventFactory {}
+        set ownerLayerInterface {}
+        set gameInput {}
+        set lastKey 0
     }
     method initFields_BasicAI {} {
         my jset logUtil [::LogUtil::getInstance]

@@ -30,9 +30,7 @@ oo::define ::ImageArrayRotationAnimationPool {
     }
     
     constructor {cacheableInterfaceFactoryInterface} {
-        my initDefaults_ImageArrayRotationAnimationPool
         next $cacheableInterfaceFactoryInterface
-        my initFields_ImageArrayRotationAnimationPool
     }
     
     

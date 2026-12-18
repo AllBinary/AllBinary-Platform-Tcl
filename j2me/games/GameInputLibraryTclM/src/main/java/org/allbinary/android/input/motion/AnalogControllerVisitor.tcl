@@ -29,9 +29,7 @@ oo::define ::AnalogControllerVisitor {
     }
 
     constructor {} {
-        my initDefaults_AnalogControllerVisitor
         next
-        my initFields_AnalogControllerVisitor
     }
     
 

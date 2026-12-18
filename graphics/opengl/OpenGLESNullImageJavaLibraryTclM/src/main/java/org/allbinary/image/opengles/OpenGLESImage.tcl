@@ -25,12 +25,13 @@ oo::class create ::OpenGLESImage {
 
 oo::define ::OpenGLESImage {
     method initDefaults_OpenGLESImage {} {
-        my jset commonStrings {}
-        my jset textureFactory {}
-        my jset openGLBitmap {}
-        my jset openGLESImageProperties {}
-        my jset imageProcessor {}
-        my jset openGLESImageTranslate {}
+        my variable commonStrings textureFactory openGLBitmap openGLESImageProperties imageProcessor openGLESImageTranslate
+        set commonStrings {}
+        set textureFactory {}
+        set openGLBitmap {}
+        set openGLESImageProperties {}
+        set imageProcessor {}
+        set openGLESImageTranslate {}
     }
     method initFields_OpenGLESImage {} {
         my jset commonStrings [::CommonStrings::getInstance]

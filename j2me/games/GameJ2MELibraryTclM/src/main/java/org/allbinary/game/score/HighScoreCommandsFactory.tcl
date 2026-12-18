@@ -31,9 +31,7 @@ oo::define ::HighScoreCommandsFactory {
     
     
     constructor {} {
-        my initDefaults_HighScoreCommandsFactory
         next [jarrayfrom [list [[::HighScoreCommands::getInstance] jget PERSONAL] [[::HighScoreCommands::getInstance] jget WORLD]] {ClassOrInterfaceType}]
-        my initFields_HighScoreCommandsFactory
     }
 }
 jregisterclass {org.allbinary.game.score.HighScoreCommandsFactory} ::HighScoreCommandsFactory

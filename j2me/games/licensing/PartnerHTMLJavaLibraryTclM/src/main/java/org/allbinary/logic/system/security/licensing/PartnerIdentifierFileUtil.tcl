@@ -11,55 +11,72 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.system.security.licensing
 
-package org::allbinary::logic::system::security::licensing::PartnerIdentifierFileUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::system::security::licensing::PartnerIdentifierFileUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{FILE_NAME} = "partner.txt";
+if {[info object isa class ::PartnerIdentifierFileUtil]} {
+    oo::define ::PartnerIdentifierFileUtil superclass ::JObject
+} else {
+oo::class create ::PartnerIdentifierFileUtil {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
+oo::define ::PartnerIdentifierFileUtil {
+    method initDefaults_PartnerIdentifierFileUtil {} {
+        my variable logUtil FILE_NAME
+        set logUtil {}
+        set FILE_NAME {}
+    }
+    method initFields_PartnerIdentifierFileUtil {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset FILE_NAME "partner.txt"
+        return
+    }
 
+    constructor {} {
+        my initDefaults_PartnerIdentifierFileUtil
+        next
+        my initFields_PartnerIdentifierFileUtil
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::system::security::licensing::PartnerIdentifierFileUtil::instance;
-}
-
-
-sub get {
-    my ($self) = @_;
+    method get {} {
         try {
-            my $resourceUtil = 'org::allbinary::data::resource::ResourceUtil'->getInstance();
-            my $partnerString = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-            return $partnerString;
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{GET}, $e);
-            return 'org::allbinary::logic::string::StringUtil'->getInstance()->{NULL_STRING};
+            set resourceUtil [::ResourceUtil::getInstance]
+            set partnerString [[::StringUtil::getInstance] jget EMPTY_STRING]
+            return $partnerString
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set commonStrings [::CommonStrings::getInstance]
+            [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget GET] $e
+            return [[::StringUtil::getInstance] jget NULL_STRING]
         }
+    }
+}
+jregisterclass {org.allbinary.logic.system.security.licensing.PartnerIdentifierFileUtil} ::PartnerIdentifierFileUtil
+
+namespace eval ::PartnerIdentifierFileUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::PartnerIdentifierFileUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::PartnerIdentifierFileUtil::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::data::resource::ResourceUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::string::CommonStrings ();
-
-1;
 

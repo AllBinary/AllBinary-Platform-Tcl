@@ -24,7 +24,8 @@ oo::class create ::StoreAppClientInformation {
 
 oo::define ::StoreAppClientInformation {
     method initDefaults_StoreAppClientInformation {} {
-        my jset longArrayIdentifier {}
+        my variable longArrayIdentifier
+        set longArrayIdentifier {}
     }
     method initFields_StoreAppClientInformation {} {
         
@@ -34,7 +35,6 @@ oo::define ::StoreAppClientInformation {
     constructor {name version specialName shortName longArrayIdentifier} {
         my initDefaults_StoreAppClientInformation
         next $name $version $specialName $shortName
-        my initFields_StoreAppClientInformation
         my jset longArrayIdentifier $longArrayIdentifier
     }
     

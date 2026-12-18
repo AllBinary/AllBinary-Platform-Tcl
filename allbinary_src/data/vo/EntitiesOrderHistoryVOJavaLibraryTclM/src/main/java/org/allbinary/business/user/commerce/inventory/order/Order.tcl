@@ -11,271 +11,246 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.inventory.order
 
-package org::allbinary::business::user::commerce::inventory::order::Order;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::business::user::commerce::inventory::order::OrderInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{basket} = undef;
-    $self->{paymentMethod} = undef;
-    $self->{shippingType} = undef;
-    $self->{storeName} = undef;
-    $self->{special} = undef;
-    $self->{id} = undef;
-    $self->{userComment} = undef;
-    $self->{userCancelComment} = undef;
-    $self->{storeComment} = undef;
-    $self->{storeCancelComment} = undef;
+if {[info object isa class ::Order]} {
+    oo::define ::Order superclass ::JObject
+} else {
+oo::class create ::Order {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new6(@arguments) if scalar(@arguments) == 6;
-    die "No constructor of Order takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new1 {
-    my ($class, $basket) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{basket} = $basket;
-        $self->{id} = undef;
-        $self->{shippingType} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-    return $self;
-}
-
-
-sub _new6 {
-    my ($class, $storeName, $basket, $id, $shippingType, $special, $paymentMethod) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{storeName} = $storeName;
-        $self->{basket} = $basket;
-        $self->{id} = $id;
-        $self->{shippingType} = $shippingType;
-        $self->{special} = $special;
-        $self->{paymentMethod} = $paymentMethod;
-    return $self;
-}
-
-
-sub isIdValid {
-    my ($self) = @_;
-        if (!defined($self->getId()) || $self->getId()->compareTo('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}) == 0 || $self->getId()->length() > $org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::MAXIDLEN || !'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isNumber($self->getId())) {
-            return 0;
+oo::define ::Order {
+    method initDefaults_Order {} {
+        my variable basket paymentMethod shippingType storeName special id userComment userCancelComment storeComment storeCancelComment
+        set basket {}
+        set paymentMethod {}
+        set shippingType {}
+        set storeName {}
+        set special {}
+        set id {}
+        set userComment {}
+        set userCancelComment {}
+        set storeComment {}
+        set storeCancelComment {}
+    }
+    method initFields_Order {} {
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_Order
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs basket
+                lappend jctorCalls [list jctor_Order_1 {*}$jctorArgs]
+                next 
+                break
+            }
+            if {[llength $jctorArgs] == 6} {
+                lassign $jctorArgs storeName basket id shippingType special paymentMethod
+                lappend jctorCalls [list jctor_Order_2 {*}$jctorArgs]
+                next 
+                break
+            }
+            ::error "No matching Order constructor for [llength $jctorArgs] arguments"
         }
-        return 1;
-}
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_Order_1 {basket} {
+        my jset basket $basket
+        my jset id {}
+        my jset shippingType [[::StringUtil::getInstance] jget EMPTY_STRING]
+    }
+    
+    method jctor_Order_2 {storeName basket id shippingType special paymentMethod} {
+        my jset storeName $storeName
+        my jset basket $basket
+        my jset id $id
+        my jset shippingType $shippingType
+        my jset special $special
+        my jset paymentMethod $paymentMethod
+    }
+    
 
-
-sub isValid {
-    my ($self) = @_;
-        return 1;
-}
-
-
-sub getIdValidationInfo {
-    my ($self) = @_;
-        my $EMPTY_STRING = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-        if (!defined($self->getId()) || $self->getId()->compareTo($EMPTY_STRING) == 0 || $self->getId()->length() > $org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::MAXIDLEN || !'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isNumber($self->getId())) {
-            return "Please enter a valid order Id < " . $org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::MAXIDLEN . " digits in length.<br>";
+    method isIdValid {} {
+        if {[expr {[expr {[expr {[expr {[my getId] eq {}}] || [expr {[jcompareto [my getId] [[::StringUtil::getInstance] jget EMPTY_STRING]] == 0}]}] || [expr {[string length [my getId]] > [::OrderHistoryData::staticGet_MAXIDLEN]}]}] || [expr {![[::StringValidationUtil::getInstance] isNumber [my getId]]}]}]} {
+            return false
         }
-        return $EMPTY_STRING;
-}
+        return true
+    }
+    
 
+    method isValid {} {
+        return true
+    }
+    
 
-sub setShippingMethod {
-    my ($self, $shippingType) = @_;
-        $self->{shippingType} = $shippingType;
-}
-
-
-sub setPaymentMethod {
-    my ($self, $value) = @_;
-        $self->{paymentMethod} = $value;
-}
-
-
-sub setSpecial {
-    my ($self, $special) = @_;
-        $self->{special} = $special;
-}
-
-
-sub setId {
-    my ($self, $value) = @_;
-        $self->{id} = $value;
-}
-
-
-sub setStoreName {
-    my ($self, $value) = @_;
-        $self->{storeName} = $value;
-}
-
-
-sub setUserComments {
-    my ($self, $value) = @_;
-        $self->{userComment} = $value;
-}
-
-
-sub setUserCancelComments {
-    my ($self, $value) = @_;
-        $self->{userCancelComment} = $value;
-}
-
-
-sub setStoreComments {
-    my ($self, $value) = @_;
-        $self->{storeComment} = $value;
-}
-
-
-sub setStoreCancelComments {
-    my ($self, $value) = @_;
-        $self->{storeCancelComment} = $value;
-}
-
-
-sub getBasket {
-    my ($self) = @_;
-        return $self->{basket};
-}
-
-
-sub getShippingMethod {
-    my ($self) = @_;
-        return $self->{shippingType};
-}
-
-
-sub getPaymentMethod {
-    my ($self) = @_;
-        return $self->{paymentMethod};
-}
-
-
-sub getSpecial {
-    my ($self) = @_;
-        return $self->{special};
-}
-
-
-sub getId {
-    my ($self) = @_;
-        return $self->{id};
-}
-
-
-sub getStoreName {
-    my ($self) = @_;
-        return $self->{storeName};
-}
-
-
-sub getUserComments {
-    my ($self) = @_;
-        return $self->{userComment};
-}
-
-
-sub getUserCancelComments {
-    my ($self) = @_;
-        return $self->{userCancelComment};
-}
-
-
-sub getStoreComments {
-    my ($self) = @_;
-        return $self->{storeComment};
-}
-
-
-sub getStoreCancelComments {
-    my ($self) = @_;
-        return $self->{storeCancelComment};
-}
-
-
-sub reviewOrder {
-    my ($self, $paymentMethod) = @_;
-        return "Create your own Order.reviewOrder";
-}
-
-
-sub viewOrder {
-    my ($self, $paymentMethod) = @_;
-        return "Create your own Order.viewOrder";
-}
-
-
-sub emailOrder {
-    my ($self, $userName, $paymentMethod, $storeFrontInterface) = @_;
-        return "Create your own Order.emailOrder";
-}
-
-
-sub toHashMapOrder {
-    my ($self) = @_;
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $hashMap->put($org::allbinary::business::user::commerce::money::payment::PaymentData::METHOD, $self->{paymentMethod});
-        $hashMap->put($org::allbinary::business::user::commerce::shipping::ShippingMethodData::NAME, $self->{shippingType});
-        $hashMap->put('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}, $self->{storeName});
-        $hashMap->put('org::allbinary::business::entry::EntryData'->getInstance()->{SPECIAL}, $self->{special});
-        $hashMap->put($org::allbinary::business::user::commerce::inventory::order::OrderData::ID, $self->{id});
-        $hashMap->put($org::allbinary::business::user::commerce::inventory::order::OrderData::CUSTOMERCOMMENT, $self->{userComment});
-        $hashMap->put($org::allbinary::business::user::commerce::inventory::order::OrderData::CUSTOMERCANCELCOMMENT, $self->{userCancelComment});
-        $hashMap->put($org::allbinary::business::user::commerce::inventory::order::OrderData::STORECOMMENT, $self->{storeComment});
-        $hashMap->put($org::allbinary::business::user::commerce::inventory::order::OrderData::STORECANCELCOMMENT, $self->{storeCancelComment});
-        return $hashMap;
-}
-
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-        my $hashMap = $self->toHashMapOrder();
-        my $keySet = $hashMap->keySet();
-        my $keyArray = $keySet->toArray();
-        my $size = scalar(@{$keyArray});
-        my $node = $document->createElement($org::allbinary::business::user::commerce::inventory::order::OrderData::ORDER);
-        for (my $i = 0; $i < $size; $i++) {
-            my $name = $keyArray->[$i];
-            my $value = $hashMap->get($name);
-            $value = 'org::allbinary::logic::string::StringUtil'->getInstance()->getNonNull($value);
-            $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $name, $value));
+    method getIdValidationInfo {} {
+        set EMPTY_STRING [[::StringUtil::getInstance] jget EMPTY_STRING]
+        if {[expr {[expr {[expr {[expr {[my getId] eq {}}] || [expr {[jcompareto [my getId] $EMPTY_STRING] == 0}]}] || [expr {[string length [my getId]] > [::OrderHistoryData::staticGet_MAXIDLEN]}]}] || [expr {![[::StringValidationUtil::getInstance] isNumber [my getId]]}]}]} {
+            return [string cat [string cat "Please enter a valid order Id < " [jstr [::OrderHistoryData::staticGet_MAXIDLEN]]] " digits in length.<br>"]
         }
-        return $node;
+        return $EMPTY_STRING
+    }
+    
+
+    method setShippingMethod {shippingType} {
+        my jset shippingType $shippingType
+    }
+    
+
+    method setPaymentMethod {value} {
+        my jset paymentMethod $value
+    }
+    
+
+    method setSpecial {special} {
+        my jset special $special
+    }
+    
+
+    method setId {value} {
+        my jset id $value
+    }
+    
+
+    method setStoreName {value} {
+        my jset storeName $value
+    }
+    
+
+    method setUserComments {value} {
+        my jset userComment $value
+    }
+    
+
+    method setUserCancelComments {value} {
+        my jset userCancelComment $value
+    }
+    
+
+    method setStoreComments {value} {
+        my jset storeComment $value
+    }
+    
+
+    method setStoreCancelComments {value} {
+        my jset storeCancelComment $value
+    }
+    
+
+    method getBasket {} {
+        return [my jget basket]
+    }
+    
+
+    method getShippingMethod {} {
+        return [my jget shippingType]
+    }
+    
+
+    method getPaymentMethod {} {
+        return [my jget paymentMethod]
+    }
+    
+
+    method getSpecial {} {
+        return [my jget special]
+    }
+    
+
+    method getId {} {
+        return [my jget id]
+    }
+    
+
+    method getStoreName {} {
+        return [my jget storeName]
+    }
+    
+
+    method getUserComments {} {
+        return [my jget userComment]
+    }
+    
+
+    method getUserCancelComments {} {
+        return [my jget userCancelComment]
+    }
+    
+
+    method getStoreComments {} {
+        return [my jget storeComment]
+    }
+    
+
+    method getStoreCancelComments {} {
+        return [my jget storeCancelComment]
+    }
+    
+
+    method reviewOrder {paymentMethod} {
+        return "Create your own Order.reviewOrder"
+    }
+    
+
+    method viewOrder {paymentMethod} {
+        return "Create your own Order.viewOrder"
+    }
+    
+
+    method emailOrder {userName paymentMethod storeFrontInterface} {
+        return "Create your own Order.emailOrder"
+    }
+    
+
+    method toHashMapOrder {} {
+        set hashMap [[::StdUtil::getInstance] createHashMap]
+        $hashMap put [::PaymentData::staticGet_METHOD] [my jget paymentMethod]
+        $hashMap put [::ShippingMethodData::staticGet_NAME] [my jget shippingType]
+        $hashMap put [[::StoreFrontData::getInstance] jget NAME] [my jget storeName]
+        $hashMap put [[::EntryData::getInstance] jget SPECIAL] [my jget special]
+        $hashMap put [::OrderData::staticGet_ID] [my jget id]
+        $hashMap put [::OrderData::staticGet_CUSTOMERCOMMENT] [my jget userComment]
+        $hashMap put [::OrderData::staticGet_CUSTOMERCANCELCOMMENT] [my jget userCancelComment]
+        $hashMap put [::OrderData::staticGet_STORECOMMENT] [my jget storeComment]
+        $hashMap put [::OrderData::staticGet_STORECANCELCOMMENT] [my jget storeCancelComment]
+        return $hashMap
+    }
+    
+
+    method toXmlNode {document} {
+        set hashMap [my toHashMapOrder]
+        set keySet [$hashMap keySet]
+        set keyArray [$keySet toArray]
+        set size [$keyArray length]
+        set node [$document createElement [::OrderData::staticGet_ORDER]]
+        for {set i 0} {[expr {$i < $size}]} {jpostincr i 1} {
+            set name [$keyArray get $i]
+            set value [$hashMap get $name]
+            set value [[::StringUtil::getInstance] getNonNull $value]
+            $node appendChild [::ModDomHelper::createNameValueNodes $document $name $value]
+        }
+        return $node
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.inventory.order.Order} ::Order {::OrderInterface ::Serializable}
+
+namespace eval ::Order {
 }
 
-use java::lang::Object ();
-# use java::io::Serializable ();
-use java::util::HashMap ();
-# use java::util::Set ();
-use org::allbinary::business::context::modules::storefront::StoreFrontData ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::business::entry::EntryData ();
-use org::allbinary::business::user::commerce::inventory::basket::BasketInterface ();
-use org::allbinary::business::user::commerce::money::payment::PaymentData ();
-use org::allbinary::business::user::commerce::shipping::ShippingMethodData ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::business::user::commerce::inventory::order::OrderInterface ();
-use org::allbinary::business::user::commerce::inventory::order::OrderHistoryData ();
-use org::allbinary::business::user::commerce::inventory::order::OrderData ();
-
-1;
 

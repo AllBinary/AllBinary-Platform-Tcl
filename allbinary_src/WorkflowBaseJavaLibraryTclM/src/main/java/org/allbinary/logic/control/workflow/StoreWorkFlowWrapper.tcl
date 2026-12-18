@@ -11,53 +11,54 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.control.workflow
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::WorkFlowWrapper}
 
-package org::allbinary::logic::control::workflow::StoreWorkFlowWrapper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::control::workflow::WorkFlowWrapper';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::StoreWorkFlowWrapper]} {
+    oo::define ::StoreWorkFlowWrapper superclass ::WorkFlowWrapper
+} else {
+oo::class create ::StoreWorkFlowWrapper {
+    superclass ::WorkFlowWrapper
+}
 }
 
+oo::define ::StoreWorkFlowWrapper {
+    method initDefaults_StoreWorkFlowWrapper {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_StoreWorkFlowWrapper {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    constructor {anyType} {
+        my initDefaults_StoreWorkFlowWrapper
+        next $anyType
+        my initFields_StoreWorkFlowWrapper
+    }
+    
 
-sub new {
-    my ($class, $anyType) = @_;
-    my $self = $class->SUPER::new($anyType);
-    _init_fields($self);
-        # super(...) made $self above
-    return $self;
-}
-
-
-# throws Exception
-sub getStoreName {
-    my ($self) = @_;
+    method getStoreName {} {
         try {
-            my $helperClass = ref($self->getWorkFlowObject());
-            my $method = $helperClass->getMethod("getStoreName", undef);
-            my $result = $method->invoke($self->getWorkFlowObject(), undef);
-            return $result;
-        } catch ($e) {
-            my $error = "Reflection Exception";
-            if ($org::allbinary::logic::control::workflow::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::control::workflow::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-                $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, "getStoreName()", $e);
+            set helperClass [jclassname [my getWorkFlowObject]]
+            set method [$helperClass getMethod "getStoreName" {}]
+            set result [$method invoke [my getWorkFlowObject] {}]
+            return $result
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Reflection Exception"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                set commonStrings [::CommonStrings::getInstance]
+                [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] "getStoreName()" $e
             }
-            die ($error);
+            ::error [jexception Exception $error]
         }
+    }
+}
+jregisterclass {org.allbinary.logic.control.workflow.StoreWorkFlowWrapper} ::StoreWorkFlowWrapper
+
+namespace eval ::StoreWorkFlowWrapper {
 }
 
-use java::lang::Object ();
-# use java::lang::reflect::Method ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::control::workflow::WorkFlowWrapper ();
-
-1;
 

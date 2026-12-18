@@ -11,47 +11,51 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.actions.script.condition
 
-# Java interface
-package org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getPoint {
-    my ($self) = @_;
-    die "abstract method getPoint";
+if {[info object isa class ::ColorAtActionScriptConditionInterface]} {
+    oo::define ::ColorAtActionScriptConditionInterface superclass ::JObject
+} else {
+oo::class create ::ColorAtActionScriptConditionInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::ColorAtActionScriptConditionInterface {
+    method initDefaults_ColorAtActionScriptConditionInterface {} {
+    }
+    method initFields_ColorAtActionScriptConditionInterface {} {
+        return
+    }
+    
 
-sub setPoint {
-    my ($self, $point) = @_;
-    die "abstract method setPoint";
+    method getPoint {} {
+        ::error [jexception AbstractMethodError getPoint]
+    }
+    
+
+    method setPoint {point} {
+        ::error [jexception AbstractMethodError setPoint]
+    }
+    
+
+    method getColorRangeInterface {} {
+        ::error [jexception AbstractMethodError getColorRangeInterface]
+    }
+    
+
+    method setColorRangeInterface {colorRangeInterface} {
+        ::error [jexception AbstractMethodError setColorRangeInterface]
+    }
+    
+
+    method log {} {
+        ::error [jexception AbstractMethodError log]
+    }
+}
+jregisterclass {org.allbinary.input.automation.actions.script.condition.ColorAtActionScriptConditionInterface} ::ColorAtActionScriptConditionInterface
+
+namespace eval ::ColorAtActionScriptConditionInterface {
 }
 
-
-sub getColorRangeInterface {
-    my ($self) = @_;
-    die "abstract method getColorRangeInterface";
-}
-
-
-sub setColorRangeInterface {
-    my ($self, $colorRangeInterface) = @_;
-    die "abstract method setColorRangeInterface";
-}
-
-
-sub log {
-    my ($self) = @_;
-    die "abstract method log";
-}
-
-# use java::awt ();
-use org::allbinary::media::image::analysis::ColorRangeInterface ();
-
-1;
 

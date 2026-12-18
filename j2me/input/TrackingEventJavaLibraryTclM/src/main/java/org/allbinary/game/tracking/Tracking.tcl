@@ -29,9 +29,7 @@ oo::define ::Tracking {
     }
     
     constructor {} {
-        my initDefaults_Tracking
         next
-        my initFields_Tracking
     }
     
 

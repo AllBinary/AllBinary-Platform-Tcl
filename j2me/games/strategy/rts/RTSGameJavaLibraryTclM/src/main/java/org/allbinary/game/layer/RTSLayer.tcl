@@ -24,42 +24,43 @@ oo::class create ::RTSLayer {
 
 oo::define ::RTSLayer {
     method initDefaults_RTSLayer {} {
-        my jset debug false
-        my jset showMoreCaptionStates false
-        my jset inputProcessorArray {}
-        my jset rtsLayer2LogHelper {}
-        my jset waypointLogHelperP {}
-        my jset waypoint2LogHelperP {}
-        my jset waypointRunnableLogHelperP {}
-        my jset rtsFormInput {}
-        my jset verticleBuildAnimationInterface {}
-        my jset rangeAnimation {}
-        my jset initRangeAnimation {}
-        my jset sensorRangeAnimation {}
-        my jset initSensorRangeAnimation {}
-        my jset baseAnimationInterface {}
-        my jset buildFrameTimeHelper {}
-        my jset buildAnimationInterface {}
-        my jset animationInterface {}
-        my jset initAnimationInterface {}
-        my jset indexedButShouldBeRotationAnimationInterface {}
-        my jset emptyAnimationInterface {}
-        my jset destroyAnimationInterface {}
-        my jset fireTimeHelper {}
-        my jset rootName {}
-        my jset hashtable {}
-        my jset BUILD_VALUE 0
-        my jset geographicMapCellPositionAreaBase {}
-        my jset healthInterface {}
-        my jset level 0
-        my jset maxLevel 0
-        my jset hackVerticleBuild 0
-        my jset slightAngle 0
-        my jset percentCompleteP 0
-        my jset destroyed false
-        my jset selected false
-        my jset rtsLayerUtil {}
-        my jset layerDistanceUtil {}
+        my variable debug showMoreCaptionStates inputProcessorArray rtsLayer2LogHelper waypointLogHelperP waypoint2LogHelperP waypointRunnableLogHelperP rtsFormInput verticleBuildAnimationInterface rangeAnimation initRangeAnimation sensorRangeAnimation initSensorRangeAnimation baseAnimationInterface buildFrameTimeHelper buildAnimationInterface animationInterface initAnimationInterface indexedButShouldBeRotationAnimationInterface emptyAnimationInterface destroyAnimationInterface fireTimeHelper rootName hashtable BUILD_VALUE geographicMapCellPositionAreaBase healthInterface level maxLevel hackVerticleBuild slightAngle percentCompleteP destroyed selected rtsLayerUtil layerDistanceUtil
+        set debug false
+        set showMoreCaptionStates false
+        set inputProcessorArray {}
+        set rtsLayer2LogHelper {}
+        set waypointLogHelperP {}
+        set waypoint2LogHelperP {}
+        set waypointRunnableLogHelperP {}
+        set rtsFormInput {}
+        set verticleBuildAnimationInterface {}
+        set rangeAnimation {}
+        set initRangeAnimation {}
+        set sensorRangeAnimation {}
+        set initSensorRangeAnimation {}
+        set baseAnimationInterface {}
+        set buildFrameTimeHelper {}
+        set buildAnimationInterface {}
+        set animationInterface {}
+        set initAnimationInterface {}
+        set indexedButShouldBeRotationAnimationInterface {}
+        set emptyAnimationInterface {}
+        set destroyAnimationInterface {}
+        set fireTimeHelper {}
+        set rootName {}
+        set hashtable {}
+        set BUILD_VALUE 0
+        set geographicMapCellPositionAreaBase {}
+        set healthInterface {}
+        set level 0
+        set maxLevel 0
+        set hackVerticleBuild 0
+        set slightAngle 0
+        set percentCompleteP 0
+        set destroyed false
+        set selected false
+        set rtsLayerUtil {}
+        set layerDistanceUtil {}
     }
     method initFields_RTSLayer {} {
         my jset debug true
@@ -150,19 +151,25 @@ oo::define ::RTSLayer {
         my jset hackVerticleBuild 0
     }
     
-
-    method select {} {
+    method select {args} {
+        if {[llength $args] == 0} {
         my jset rangeAnimation [my jget initRangeAnimation]
         my jset sensorRangeAnimation [my jget initSensorRangeAnimation]
         my setSelected true
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method deselect {} {
+    method deselect {args} {
+        if {[llength $args] == 0} {
         set animation [[::NullAnimationFactory::getFactoryInstance] getInstance 0]
         my jset rangeAnimation $animation
         my jset sensorRangeAnimation $animation
         my setSelected false
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -170,9 +177,12 @@ oo::define ::RTSLayer {
         my jset selected $selected
     }
     
-
-    method isSelected {} {
+    method isSelected {args} {
+        if {[llength $args] == 0} {
         return [my jget selected]
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -282,12 +292,13 @@ oo::define ::RTSLayer {
     
 
     method build {} {
+        my variable hackVerticleBuild
         if {[[my jget buildFrameTimeHelper] isTimeTNT]} {
             my jset animationInterface [my jget buildAnimationInterface]
             [my jget verticleBuildAnimationInterface] nextFrame
             my jpostinc hackVerticleBuild 1
         }
-        my jset percentCompleteP [jdiv [jint [expr {100 * [my jget hackVerticleBuild]}]] [my jget BUILD_VALUE]]
+        my jset percentCompleteP [jdiv [jint [expr {100 * $hackVerticleBuild}]] [my jget BUILD_VALUE]]
         [my getHudPaintable] updateInfo
     }
     

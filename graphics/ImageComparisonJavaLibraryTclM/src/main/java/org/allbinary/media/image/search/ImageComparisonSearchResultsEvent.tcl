@@ -11,44 +11,46 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image.search
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AllBinaryEventObject}
 
-package org::allbinary::media::image::search::ImageComparisonSearchResultsEvent;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::util::event::AllBinaryEventObject';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{imageComparisonSearch} = undef;
+if {[info object isa class ::ImageComparisonSearchResultsEvent]} {
+    oo::define ::ImageComparisonSearchResultsEvent superclass ::AllBinaryEventObject
+} else {
+oo::class create ::ImageComparisonSearchResultsEvent {
+    superclass ::AllBinaryEventObject
+}
 }
 
+oo::define ::ImageComparisonSearchResultsEvent {
+    method initDefaults_ImageComparisonSearchResultsEvent {} {
+        my variable imageComparisonSearch
+        set imageComparisonSearch {}
+    }
+    method initFields_ImageComparisonSearchResultsEvent {} {
+        
+        return
+    }
+    
+    constructor {anyType imageComparisonSearch} {
+        my initDefaults_ImageComparisonSearchResultsEvent
+        next $anyType
+        my setImageComparisonSearch $imageComparisonSearch
+    }
+    
 
-sub new {
-    my ($class, $anyType, $imageComparisonSearch) = @_;
-    my $self = $class->SUPER::new($anyType);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->setImageComparisonSearch($imageComparisonSearch);
-    return $self;
+    method getImageComparisonSearch {} {
+        return [my jget imageComparisonSearch]
+    }
+    
+
+    method setImageComparisonSearch {imageComparisonSearch} {
+        my jset imageComparisonSearch $imageComparisonSearch
+    }
+}
+jregisterclass {org.allbinary.media.image.search.ImageComparisonSearchResultsEvent} ::ImageComparisonSearchResultsEvent
+
+namespace eval ::ImageComparisonSearchResultsEvent {
 }
 
-
-sub getImageComparisonSearch {
-    my ($self) = @_;
-        return $self->{imageComparisonSearch};
-}
-
-
-sub setImageComparisonSearch {
-    my ($self, $imageComparisonSearch) = @_;
-        $self->{imageComparisonSearch} = $imageComparisonSearch;
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
-
-1;
 

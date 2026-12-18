@@ -11,88 +11,86 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image.analysis
 
-package org::allbinary::media::image::analysis::ColorAverage;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{avgRed} = 0.0;
-    $self->{avgGreen} = 0.0;
-    $self->{avgBlue} = 0.0;
+if {[info object isa class ::ColorAverage]} {
+    oo::define ::ColorAverage superclass ::JObject
+} else {
+oo::class create ::ColorAverage {
+    superclass ::JObject
+}
 }
 
+oo::define ::ColorAverage {
+    method initDefaults_ColorAverage {} {
+        my variable avgRed avgGreen avgBlue
+        set avgRed 0.0
+        set avgGreen 0.0
+        set avgBlue 0.0
+    }
+    method initFields_ColorAverage {} {
+        
+        
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_ColorAverage
+        next
+        my setAvgRed 0
+        my setAvgGreen 0
+        my setAvgBlue 0
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->setAvgRed(0);
-        $self->setAvgGreen(0);
-        $self->setAvgBlue(0);
-    return $self;
+    method toString {} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append "getAvgRed(): "
+        $stringBuffer appendfloat [my getAvgRed]
+        $stringBuffer append [[::CommonSeps::getInstance] jget NEW_LINE]
+        $stringBuffer append "getAvgRed(): "
+        $stringBuffer appendfloat [my getAvgRed]
+        $stringBuffer append [[::CommonSeps::getInstance] jget NEW_LINE]
+        $stringBuffer append "getAvgGreen(): "
+        $stringBuffer appendfloat [my getAvgGreen]
+        $stringBuffer append [[::CommonSeps::getInstance] jget NEW_LINE]
+        return [jstr $stringBuffer]
+    }
+    
+
+    method getAvgRed {} {
+        return [my jget avgRed]
+    }
+    
+
+    method setAvgRed {avgRed} {
+        my jset avgRed $avgRed
+    }
+    
+
+    method getAvgGreen {} {
+        return [my jget avgGreen]
+    }
+    
+
+    method setAvgGreen {avgGreen} {
+        my jset avgGreen $avgGreen
+    }
+    
+
+    method getAvgBlue {} {
+        return [my jget avgBlue]
+    }
+    
+
+    method setAvgBlue {avgBlue} {
+        my jset avgBlue $avgBlue
+    }
+}
+jregisterclass {org.allbinary.media.image.analysis.ColorAverage} ::ColorAverage
+
+namespace eval ::ColorAverage {
 }
 
-
-sub toString {
-    my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append("getAvgRed(): ");
-        $stringBuffer->appendfloat($self->getAvgRed());
-        $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE});
-        $stringBuffer->append("getAvgRed(): ");
-        $stringBuffer->appendfloat($self->getAvgRed());
-        $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE});
-        $stringBuffer->append("getAvgGreen(): ");
-        $stringBuffer->appendfloat($self->getAvgGreen());
-        $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE});
-        return $stringBuffer->toString();
-}
-
-
-sub getAvgRed {
-    my ($self) = @_;
-        return $self->{avgRed};
-}
-
-
-sub setAvgRed {
-    my ($self, $avgRed) = @_;
-        $self->{avgRed} = $avgRed;
-}
-
-
-sub getAvgGreen {
-    my ($self) = @_;
-        return $self->{avgGreen};
-}
-
-
-sub setAvgGreen {
-    my ($self, $avgGreen) = @_;
-        $self->{avgGreen} = $avgGreen;
-}
-
-
-sub getAvgBlue {
-    my ($self) = @_;
-        return $self->{avgBlue};
-}
-
-
-sub setAvgBlue {
-    my ($self, $avgBlue) = @_;
-        $self->{avgBlue} = $avgBlue;
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonSeps ();
-
-1;
 

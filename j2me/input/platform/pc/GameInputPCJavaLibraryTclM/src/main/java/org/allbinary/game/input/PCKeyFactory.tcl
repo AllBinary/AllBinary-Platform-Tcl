@@ -23,87 +23,88 @@ oo::class create ::PCKeyFactory {
 
 oo::define ::PCKeyFactory {
     method initDefaults_PCKeyFactory {} {
-        my jset keyEventWrapper {}
-        my jset UNKNOWN {}
-        my jset ENTER {}
-        my jset _A {}
-        my jset _B {}
-        my jset _C {}
-        my jset _D {}
-        my jset _E {}
-        my jset _F {}
-        my jset _G {}
-        my jset _H {}
-        my jset _I {}
-        my jset _J {}
-        my jset _K {}
-        my jset _L {}
-        my jset _M {}
-        my jset _N {}
-        my jset _O {}
-        my jset _P {}
-        my jset _Q {}
-        my jset _R {}
-        my jset _S {}
-        my jset _T {}
-        my jset _U {}
-        my jset _V {}
-        my jset _W {}
-        my jset _X {}
-        my jset _Y {}
-        my jset _Z {}
-        my jset a {}
-        my jset b {}
-        my jset c {}
-        my jset d {}
-        my jset e {}
-        my jset f {}
-        my jset g {}
-        my jset h {}
-        my jset i {}
-        my jset j {}
-        my jset k {}
-        my jset l {}
-        my jset m {}
-        my jset n {}
-        my jset o {}
-        my jset p {}
-        my jset q {}
-        my jset r {}
-        my jset s {}
-        my jset t {}
-        my jset u {}
-        my jset v {}
-        my jset w {}
-        my jset x {}
-        my jset y {}
-        my jset z {}
-        my jset ZERO {}
-        my jset ONE {}
-        my jset TWO {}
-        my jset THREE {}
-        my jset FOUR {}
-        my jset FIVE {}
-        my jset SIX {}
-        my jset SEVEN {}
-        my jset EIGHT {}
-        my jset NINE {}
-        my jset DPAD_UP {}
-        my jset DPAD_DOWN {}
-        my jset DPAD_LEFT {}
-        my jset DPAD_RIGHT {}
-        my jset DPAD_UP2 {}
-        my jset DPAD_DOWN2 {}
-        my jset DPAD_LEFT2 {}
-        my jset DPAD_RIGHT2 {}
-        my jset COMMA {}
-        my jset SPACE {}
-        my jset DEL {}
-        my jset STAR {}
-        my jset QUESTION {}
-        my jset PERIOD {}
-        my jset ESCAPE {}
-        my jset BACK_SPACE {}
+        my variable keyEventWrapper UNKNOWN ENTER _A _B _C _D _E _F _G _H _I _J _K _L _M _N _O _P _Q _R _S _T _U _V _W _X _Y _Z a b c d e f g h i j k l m n o p q r s t u v w x y z ZERO ONE TWO THREE FOUR FIVE SIX SEVEN EIGHT NINE DPAD_UP DPAD_DOWN DPAD_LEFT DPAD_RIGHT DPAD_UP2 DPAD_DOWN2 DPAD_LEFT2 DPAD_RIGHT2 COMMA SPACE DEL STAR QUESTION PERIOD ESCAPE BACK_SPACE
+        set keyEventWrapper {}
+        set UNKNOWN {}
+        set ENTER {}
+        set _A {}
+        set _B {}
+        set _C {}
+        set _D {}
+        set _E {}
+        set _F {}
+        set _G {}
+        set _H {}
+        set _I {}
+        set _J {}
+        set _K {}
+        set _L {}
+        set _M {}
+        set _N {}
+        set _O {}
+        set _P {}
+        set _Q {}
+        set _R {}
+        set _S {}
+        set _T {}
+        set _U {}
+        set _V {}
+        set _W {}
+        set _X {}
+        set _Y {}
+        set _Z {}
+        set a {}
+        set b {}
+        set c {}
+        set d {}
+        set e {}
+        set f {}
+        set g {}
+        set h {}
+        set i {}
+        set j {}
+        set k {}
+        set l {}
+        set m {}
+        set n {}
+        set o {}
+        set p {}
+        set q {}
+        set r {}
+        set s {}
+        set t {}
+        set u {}
+        set v {}
+        set w {}
+        set x {}
+        set y {}
+        set z {}
+        set ZERO {}
+        set ONE {}
+        set TWO {}
+        set THREE {}
+        set FOUR {}
+        set FIVE {}
+        set SIX {}
+        set SEVEN {}
+        set EIGHT {}
+        set NINE {}
+        set DPAD_UP {}
+        set DPAD_DOWN {}
+        set DPAD_LEFT {}
+        set DPAD_RIGHT {}
+        set DPAD_UP2 {}
+        set DPAD_DOWN2 {}
+        set DPAD_LEFT2 {}
+        set DPAD_RIGHT2 {}
+        set COMMA {}
+        set SPACE {}
+        set DEL {}
+        set STAR {}
+        set QUESTION {}
+        set PERIOD {}
+        set ESCAPE {}
+        set BACK_SPACE {}
     }
     method initFields_PCKeyFactory {} {
         my jset keyEventWrapper [::ABKeyEventWrapper::getInstance]

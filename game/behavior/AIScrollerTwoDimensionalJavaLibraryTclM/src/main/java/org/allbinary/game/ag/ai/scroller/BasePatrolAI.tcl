@@ -24,11 +24,12 @@ oo::class create ::BasePatrolAI {
 
 oo::define ::BasePatrolAI {
     method initDefaults_BasePatrolAI {} {
-        my jset maxDistance {}
-        my jset currentDistance 0
-        my jset xTotalDistance 0
-        my jset lastKeyDirection 0
-        my jset keyDirection 0
+        my variable maxDistance currentDistance xTotalDistance lastKeyDirection keyDirection
+        set maxDistance {}
+        set currentDistance 0
+        set xTotalDistance 0
+        set lastKeyDirection 0
+        set keyDirection 0
     }
     method initFields_BasePatrolAI {} {
         
@@ -71,13 +72,14 @@ oo::define ::BasePatrolAI {
     
 
     method nextDirection {} {
-        if {[expr {[my jget lastKeyDirection] == [::Canvas::staticGet_LEFT]}]} {
+        my variable xTotalDistance lastKeyDirection keyDirection
+        if {[expr {$lastKeyDirection == [::Canvas::staticGet_LEFT]}]} {
             my jset keyDirection [::Canvas::staticGet_RIGHT]
-            my jset lastKeyDirection [my jget keyDirection]
+            my jset lastKeyDirection $keyDirection
             my jset xTotalDistance 0
-        } elseif {[expr {[my jget lastKeyDirection] == [::Canvas::staticGet_RIGHT]}]} {
+        } elseif {[expr {$lastKeyDirection == [::Canvas::staticGet_RIGHT]}]} {
             my jset keyDirection [::Canvas::staticGet_LEFT]
-            my jset lastKeyDirection [my jget keyDirection]
+            my jset lastKeyDirection $keyDirection
             my jset xTotalDistance 0
         }
     }

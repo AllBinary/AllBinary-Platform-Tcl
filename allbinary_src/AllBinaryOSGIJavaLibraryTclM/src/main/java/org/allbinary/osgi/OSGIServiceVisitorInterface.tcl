@@ -11,23 +11,35 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.osgi
 
-# Java interface
-package org::allbinary::osgi::OSGIServiceVisitorInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::util::visitor::VisitorInterface';
-
-
-
-sub visit {
-    my ($self, $osgiServiceInterface) = @_;
-    die "abstract method visit";
+if {[info object isa class ::OSGIServiceVisitorInterface]} {
+    oo::define ::OSGIServiceVisitorInterface superclass ::JObject
+} else {
+oo::class create ::OSGIServiceVisitorInterface {
+    superclass ::JObject
+}
 }
 
-use org::allbinary::logic::util::visitor::VisitorInterface ();
+oo::define ::OSGIServiceVisitorInterface {
+    method initDefaults_OSGIServiceVisitorInterface {} {
+    }
+    method initFields_OSGIServiceVisitorInterface {} {
+        return
+    }
+    
+    method visit {args} {
+        if {[llength $args] == 1 && [joverload $args {OSGIServiceInterface}]} {
+            lassign $args osgiServiceInterface
+        ::error [jexception AbstractMethodError visit]
+            return
+        }
+        return [next {*}$args]
+    }
+}
+jregisterclass {org.allbinary.osgi.OSGIServiceVisitorInterface} ::OSGIServiceVisitorInterface {::VisitorInterface}
 
-1;
+namespace eval ::OSGIServiceVisitorInterface {
+}
+
 

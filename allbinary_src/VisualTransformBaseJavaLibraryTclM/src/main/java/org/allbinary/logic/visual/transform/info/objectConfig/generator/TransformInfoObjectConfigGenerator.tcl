@@ -11,37 +11,40 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.info.objectConfig.generator
 
-package org::allbinary::logic::visual::transform::info::objectConfig::generator::TransformInfoObjectConfigGenerator;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::logic::visual::transform::info::objectConfig::generator::TransformInfoObjectConfigGeneratorInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+if {[info object isa class ::TransformInfoObjectConfigGenerator]} {
+    oo::define ::TransformInfoObjectConfigGenerator superclass ::JObject
+} else {
+oo::class create ::TransformInfoObjectConfigGenerator {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+oo::define ::TransformInfoObjectConfigGenerator {
+    method initDefaults_TransformInfoObjectConfigGenerator {} {
+        my variable commonStrings
+        set commonStrings {}
+    }
+    method initFields_TransformInfoObjectConfigGenerator {} {
+        my jset commonStrings [::CommonStrings::getInstance]
+        return
+    }
+
+    constructor {} {
+        my initDefaults_TransformInfoObjectConfigGenerator
+        next
+        my initFields_TransformInfoObjectConfigGenerator
+    }
+    
+
+    method process {input} {
+        ::error [jexception RuntimeException {}]
+    }
+}
+jregisterclass {org.allbinary.logic.visual.transform.info.objectConfig.generator.TransformInfoObjectConfigGenerator} ::TransformInfoObjectConfigGenerator {::TransformInfoObjectConfigGeneratorInterface}
+
+namespace eval ::TransformInfoObjectConfigGenerator {
 }
 
-
-# throws Exception
-sub process {
-    my ($self, $input) = @_;
-        die ("RuntimeException");
-}
-
-use java::lang::Object ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::visual::transform::info::objectConfig::generator::TransformInfoObjectConfigGeneratorInterface ();
-
-1;
 

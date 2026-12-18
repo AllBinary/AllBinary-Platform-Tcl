@@ -11,143 +11,130 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.taghelpers
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AbContext}
 
-package admin::taghelpers::StaticPagesRequestHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::business::context::AbContext','admin::taghelpers::TagHelperInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{abeClientInformation} = 'org::allbinary::logic::system::security::licensing::ServiceClientInformationInterfaceFactory'->getInstance();
-    $self->{request} = undef;
-    $self->{storeName} = undef;
-    $self->{searchParams} = undef;
-    $self->{xslFile} = undef;
+if {[info object isa class ::StaticPagesRequestHelper]} {
+    oo::define ::StaticPagesRequestHelper superclass ::AbContext
+} else {
+oo::class create ::StaticPagesRequestHelper {
+    superclass ::AbContext
+}
 }
 
+oo::define ::StaticPagesRequestHelper {
+    method initDefaults_StaticPagesRequestHelper {} {
+        my variable logUtil abeClientInformation request storeName searchParams xslFile
+        set logUtil {}
+        set abeClientInformation {}
+        set request {}
+        set storeName {}
+        set searchParams {}
+        set xslFile {}
+    }
+    method initFields_StaticPagesRequestHelper {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset abeClientInformation [::ServiceClientInformationInterfaceFactory::getInstance]
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {propertiesHashMap pageContext} {
+        my initDefaults_StaticPagesRequestHelper
+        next $propertiesHashMap $pageContext
+        my initFields_StaticPagesRequestHelper
+        my jset request [$pageContext getRequest]
+        my jset xslFile [$propertiesHashMap get [[::TransformInfoData::getInstance] jget TEMPLATEFILENAME]]
+        my getFormData
+    }
+    
+    method getFormData {args} {
+        if {[llength $args] == 0} {
+        my variable request
+        my jset storeName [$request getParameter [[::StoreFrontData::getInstance] jget NAME]]
+        my jset searchParams [::SearchParams new $request]
+            return
+        }
+        return [next {*}$args]
+    }
+    
 
-sub new {
-    my ($class, $propertiesHashMap, $pageContext) = @_;
-    my $self = $class->SUPER::new($propertiesHashMap, $pageContext);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{request} = $pageContext->getRequest();
-        $self->{xslFile} = $propertiesHashMap->get('org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance()->{TEMPLATEFILENAME});
-        $self->getFormData();
-    return $self;
-}
-
-
-sub getFormData {
-    my ($self) = @_;
-        $self->{storeName} = $self->{request}->getParameter('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME});
-        $self->{searchParams} = 'org::allbinary::logic::control::search::SearchParams'->new($self->{request});
-}
-
-
-# throws Exception
-sub email {
-    my ($self) = @_;
+    method email {} {
+        my variable logUtil abeClientInformation storeName
         try {
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{EMAILLOGGING})) {
-                $self->{logUtil}->putF("Generated Static Pages Notification Email", $self, "email");
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget EMAILLOGGING]]} {
+                $logUtil putF "Generated Static Pages Notification Email" [self] "email"
             }
-            my $storeFrontInterface = 'org::allbinary::business::context::modules::storefront::StoreFrontFactory'->getInstance($self->{storeName});
-            my $adminEmailSubject = "Generated Static Pages Email Notification";
-            my $adminEmailTextBody = "Generated static pages for store: " . $self->{storeName};
-            my $adminBasicEmailInfo = 'org::allbinary::logic::communication::smtp::info::AdminEmailInfo'->new($adminEmailSubject, $adminEmailTextBody);
-            my $storeAdminBasicEmailInfo = 'org::allbinary::logic::communication::smtp::info::StoreEmailInfo'->new($storeFrontInterface, $adminEmailSubject, $adminEmailTextBody);
-            my $storeAdminEmailInfo = 'org::allbinary::logic::communication::smtp::info::EmailInfo'->new($storeAdminBasicEmailInfo);
-            my $adminEmailInfo = 'org::allbinary::logic::communication::smtp::info::EmailInfo'->new($adminBasicEmailInfo);
-            my $adminUserEmailEventHandler = 'org::allbinary::logic::communication::smtp::event::handler::factory::AdminUserEmailEventHandlerSingletons'->getInstance()->getInstance($self->{abeClientInformation}, $org::allbinary::logic::communication::smtp::event::UserEmailEventNameData::STOREGENERATINGSTATICPAGES);
-            my $storeAdminUserEmailEventHandler = 'org::allbinary::logic::communication::smtp::event::handler::factory::StoreAdminUserEmailEventHandlerSingletons'->getInstance()->getInstance($org::allbinary::logic::communication::smtp::event::UserEmailEventNameData::STOREGENERATINGSTATICPAGES, $self->{abeClientInformation}, $storeFrontInterface);
-            $storeAdminUserEmailEventHandler->receiveEmailInfo($org::allbinary::logic::communication::smtp::event::UserEmailEventNameData::STOREGENERATINGSTATICPAGES, $storeAdminEmailInfo);
-            $adminUserEmailEventHandler->receiveEmailInfo($org::allbinary::logic::communication::smtp::event::UserEmailEventNameData::STOREGENERATINGSTATICPAGES, $adminEmailInfo);
-        } catch ($e) {
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{EMAILLOGGINGERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, "email", $e);
+            set storeFrontInterface [::StoreFrontFactory::getInstance $storeName]
+            set adminEmailSubject "Generated Static Pages Email Notification"
+            set adminEmailTextBody [string cat "Generated static pages for store: " $storeName]
+            set adminBasicEmailInfo [::AdminEmailInfo new $adminEmailSubject $adminEmailTextBody]
+            set storeAdminBasicEmailInfo [::StoreEmailInfo new $storeFrontInterface $adminEmailSubject $adminEmailTextBody]
+            set storeAdminEmailInfo [::EmailInfo new $storeAdminBasicEmailInfo]
+            set adminEmailInfo [::EmailInfo new $adminBasicEmailInfo]
+            set adminUserEmailEventHandler [[::AdminUserEmailEventHandlerSingletons::getInstance] getInstance $abeClientInformation [::UserEmailEventNameData::staticGet_STOREGENERATINGSTATICPAGES]]
+            set storeAdminUserEmailEventHandler [[::StoreAdminUserEmailEventHandlerSingletons::getInstance] getInstance [::UserEmailEventNameData::staticGet_STOREGENERATINGSTATICPAGES] $abeClientInformation $storeFrontInterface]
+            $storeAdminUserEmailEventHandler receiveEmailInfo [::UserEmailEventNameData::staticGet_STOREGENERATINGSTATICPAGES] $storeAdminEmailInfo
+            $adminUserEmailEventHandler receiveEmailInfo [::UserEmailEventNameData::staticGet_STOREGENERATINGSTATICPAGES] $adminEmailInfo
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget EMAILLOGGINGERROR]]} {
+                $logUtil put [[my jget commonStrings] jget FAILURE] [self] "email" $e
             }
         }
-}
+    }
+    
 
-
-sub generateStaticPages {
-    my ($self) = @_;
+    method generateStaticPages {} {
+        my variable logUtil
         try {
-            my $contentType = 'org::allbinary::logic::communication::http::AcceptableResponseGenerator'->getInstance()->get($self->{request});
-            my $searchRequest = 'org::allbinary::logic::control::search::SearchRequest'->new(undef, $self->{searchParams}, $self->{xslFile}, $contentType, $self->getPropertiesHashMap(), $self->getPageContext());
-            my $success = 'views::admin::inventory::listings::ProductListingFactory'->getInstance($searchRequest)->generateAll($self->{storeName});
-            $self->email();
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "generateStaticPages()");
+            set contentType [[::AcceptableResponseGenerator::getInstance] get [my jget request]]
+            set searchRequest [::SearchRequest new {} [my jget searchParams] [my jget xslFile] $contentType [my getPropertiesHashMap] [my getPageContext]]
+            set success [[::ProductListingFactory::getInstance $searchRequest] generateAll [my jget storeName]]
+            my email
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "generateStaticPages()"
             }
-            return $success;
-        } catch ($e) {
-            my $error = "Failed to generate staticpages table";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "generateStaticPages()", $e);
+            return $success
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to generate staticpages table"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "generateStaticPages()" $e
             }
-            return $error;
+            return $error
         }
-}
+    }
+    
 
-
-sub makePublic {
-    my ($self) = @_;
+    method makePublic {} {
+        my variable logUtil
         try {
-            my $storeFrontInterface = 'org::allbinary::business::context::modules::storefront::StoreFrontFactory'->getInstance($self->{storeName});
-            my $fromAbPath = 'org::allbinary::logic::io::path::AbPath'->new($storeFrontInterface->getTestHtmlPath() + $storeFrontInterface->getStaticPath(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-            my $toAbPath = 'org::allbinary::logic::io::path::AbPath'->new('org::allbinary::globals::URLGLOBALS'->getWebappPath() . $storeFrontInterface->getName() . 'org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR} . $storeFrontInterface->getStaticPath(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-            'org::allbinary::logic::io::file::FileUtil'->getInstance()->copy($fromAbPath, $toAbPath);
-            my $success = "Made Public";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "makePublic()");
+            set storeFrontInterface [::StoreFrontFactory::getInstance [my jget storeName]]
+            set fromAbPath [::AbPath new [string cat [$storeFrontInterface getTestHtmlPath] [$storeFrontInterface getStaticPath]] [[::StringUtil::getInstance] jget EMPTY_STRING]]
+            set toAbPath [::AbPath new [string cat [string cat [string cat [::URLGLOBALS::getWebappPath] [$storeFrontInterface getName]] [[::AbPathData::getInstance] jget SEPARATOR]] [$storeFrontInterface getStaticPath]] [[::StringUtil::getInstance] jget EMPTY_STRING]]
+            [::FileUtil::getInstance] copy $fromAbPath $toAbPath
+            set success "Made Public"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "makePublic()"
             }
-            return $success;
-        } catch ($e) {
-            my $error = "Failed to makePublic";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "makePublic()", $e);
+            return $success
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to makePublic"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "makePublic()" $e
             }
-            return $error;
+            return $error
         }
+    }
+}
+jregisterclass {admin.taghelpers.StaticPagesRequestHelper} ::StaticPagesRequestHelper {::TagHelperInterface}
+
+namespace eval ::StaticPagesRequestHelper {
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-# use javax::servlet::http::HttpServletRequest ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::business::context::AbContext ();
-use org::allbinary::business::context::modules::storefront::StoreFrontData ();
-use org::allbinary::business::context::modules::storefront::StoreFrontFactory ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::globals::URLGLOBALS ();
-use org::allbinary::logic::communication::http::AcceptableResponseGenerator ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::smtp::event::UserEmailEventNameData ();
-use org::allbinary::logic::communication::smtp::event::handler::UserEmailEventHandler ();
-use org::allbinary::logic::communication::smtp::event::handler::factory::AdminUserEmailEventHandlerSingletons ();
-use org::allbinary::logic::communication::smtp::event::handler::factory::StoreAdminUserEmailEventHandlerSingletons ();
-use org::allbinary::logic::communication::smtp::info::AdminEmailInfo ();
-use org::allbinary::logic::communication::smtp::info::BasicEmailInfo ();
-use org::allbinary::logic::communication::smtp::info::EmailInfo ();
-use org::allbinary::logic::communication::smtp::info::StoreEmailInfo ();
-use org::allbinary::logic::control::search::SearchParams ();
-use org::allbinary::logic::control::search::SearchRequest ();
-use org::allbinary::logic::io::file::FileUtil ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::logic::io::path::AbPathData ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::system::security::licensing::ServiceClientInformationInterfaceFactory ();
-use org::allbinary::logic::visual::transform::info::TransformInfoData ();
-use views::admin::inventory::listings::ProductListingFactory ();
-use admin::taghelpers::TagHelperInterface ();
-
-1;
 

@@ -23,7 +23,8 @@ oo::class create ::NullTickable {
 
 oo::define ::NullTickable {
     method initDefaults_NullTickable {} {
-        my jset NAME {}
+        my variable NAME
+        set NAME {}
     }
     method initFields_NullTickable {} {
         my jset NAME "NulLTickable"

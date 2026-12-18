@@ -23,7 +23,8 @@ oo::class create ::PlatformRecordIdUtil {
 
 oo::define ::PlatformRecordIdUtil {
     method initDefaults_PlatformRecordIdUtil {} {
-        my jset PLATFORM_SHORT_NAME {}
+        my variable PLATFORM_SHORT_NAME
+        set PLATFORM_SHORT_NAME {}
     }
     method initFields_PlatformRecordIdUtil {} {
         my jset PLATFORM_SHORT_NAME "JSE"

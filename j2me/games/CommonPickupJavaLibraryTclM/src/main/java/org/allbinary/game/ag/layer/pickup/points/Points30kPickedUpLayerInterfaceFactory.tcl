@@ -24,7 +24,8 @@ oo::class create ::Points30kPickedUpLayerInterfaceFactory {
 
 oo::define ::Points30kPickedUpLayerInterfaceFactory {
     method initDefaults_Points30kPickedUpLayerInterfaceFactory {} {
-        my jset pool {}
+        my variable pool
+        set pool {}
     }
     method initFields_Points30kPickedUpLayerInterfaceFactory {} {
         my jset pool [::PointsLayerCircularStaticPool new [::PointsLayerFactory new [jint [expr {[[::GameConfigurationUtil::getInstance] getCompetitionValue] * 30000}]]] 1]

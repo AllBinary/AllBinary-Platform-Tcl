@@ -11,65 +11,77 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.system.hardware
 
-package org::allbinary::logic::system::hardware::HardwareFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::system::hardware::HardwareFactory'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{tsUtil} = 'org::allbinary::TsUtil'->getInstance();
+if {[info object isa class ::HardwareFactory]} {
+    oo::define ::HardwareFactory superclass ::JObject
+} else {
+oo::class create ::HardwareFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::HardwareFactory {
+    method initDefaults_HardwareFactory {} {
+        my variable logUtil tsUtil
+        set logUtil {}
+        set tsUtil {}
+    }
+    method initFields_HardwareFactory {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset tsUtil [::TsUtil::getInstance]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_HardwareFactory
+        next
+        my initFields_HardwareFactory
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::system::hardware::HardwareFactory::instance;
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($self, $os) = @_;
+    method getInstance {os} {
+        my variable tsUtil
         try {
-            my $operatingSystems = 'org::allbinary::logic::system::os::OperatingSystems'->getInstance();
-            if ($self->{tsUtil}->compareTo($os->getName(), $operatingSystems->{ANDROID}) == 0) {
-                return 'org::allbinary::logic::system::hardware::android::AndroidHardware'->new();
-            } elsif ($self->{tsUtil}->compareTo($os->getName(), $operatingSystems->{HARMONY}) == 0) {
-                return 'org::allbinary::logic::system::hardware::android::AndroidHardware'->new();
+            set operatingSystems [::OperatingSystems::getInstance]
+            if {[expr {[$tsUtil compareTo [$os getName] [$operatingSystems jget ANDROID]] == 0}]} {
+                return [::AndroidHardware new]
+            } elseif {[expr {[$tsUtil compareTo [$os getName] [$operatingSystems jget HARMONY]] == 0}]} {
+                return [::AndroidHardware new]
             }
-            die ("No Hardware Imp for: " . $os->getName());
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            $self->{logUtil}->put("Ignoring Exception Returning NoHardware", $self, $commonStrings->{GET_INSTANCE}, $e);
-            return 'org::allbinary::logic::system::hardware::NoHardware'->new();
+            ::error [jexception Exception [string cat "No Hardware Imp for: " [$os getName]]]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set commonStrings [::CommonStrings::getInstance]
+            [my jget logUtil] put "Ignoring Exception Returning NoHardware" [self] [$commonStrings jget GET_INSTANCE] $e
+            return [::NoHardware new]
         }
+    }
+}
+jregisterclass {org.allbinary.logic.system.hardware.HardwareFactory} ::HardwareFactory
+
+namespace eval ::HardwareFactory {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::HardwareFactory new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::HardwareFactory::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::TsUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::system::hardware::android::AndroidHardware ();
-use org::allbinary::logic::system::os::GenericOperatingSystem ();
-use org::allbinary::logic::system::os::OperatingSystems ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::system::hardware::NoHardware ();
-
-1;
 

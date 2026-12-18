@@ -11,108 +11,134 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.dhtml.html.table
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::HtmlTag}
 
-package org::allbinary::logic::visual::dhtml::html::table::HtmlTable;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::visual::dhtml::html::HtmlTag';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{END} = ">";
-    $self->{START} = "<table ";
-    $self->{ENDTAG} = "</table>";
-    $self->{CLASS} = "class";
-    $self->{DIRECTION} = "dir";
-    $self->{ID} = "id";
-    $self->{LANG} = "lang";
-    $self->{UNITS} = "units";
-    $self->{BORDER} = "border";
-    $self->{CELLPADDING} = "cellpadding";
-    $self->{CELLSPACING} = "cellspacing";
-    $self->{COLS} = "cols";
-    $self->{FLOAT} = "float";
-    $self->{FRAME} = "frame";
-    $self->{RULES} = "rules";
-    $self->{STYLE} = "style";
-    $self->{BORDERCOLLAPSE} = "border-collapse: collapse";
-    $self->{numberOfColumns} = 0;
-    $self->{before} = undef;
-    $self->{border} = undef;
-    $self->{cellpadding} = undef;
-    $self->{cellspacing} = undef;
-    $self->{style} = undef;
-    $self->{name} = undef;
-    $self->{after} = undef;
-    $self->{htmlRowsVector} = undef;
+if {[info object isa class ::HtmlTable]} {
+    oo::define ::HtmlTable superclass ::HtmlTag
+} else {
+oo::class create ::HtmlTable {
+    superclass ::HtmlTag
+}
 }
 
+oo::define ::HtmlTable {
+    method initDefaults_HtmlTable {} {
+        my variable END START ENDTAG CLASS DIRECTION ID LANG UNITS BORDER CELLPADDING CELLSPACING COLS FLOAT FRAME RULES STYLE BORDERCOLLAPSE numberOfColumns before border cellpadding cellspacing style name after htmlRowsVector
+        set END {}
+        set START {}
+        set ENDTAG {}
+        set CLASS {}
+        set DIRECTION {}
+        set ID {}
+        set LANG {}
+        set UNITS {}
+        set BORDER {}
+        set CELLPADDING {}
+        set CELLSPACING {}
+        set COLS {}
+        set FLOAT {}
+        set FRAME {}
+        set RULES {}
+        set STYLE {}
+        set BORDERCOLLAPSE {}
+        set numberOfColumns 0
+        set before {}
+        set border {}
+        set cellpadding {}
+        set cellspacing {}
+        set style {}
+        set name {}
+        set after {}
+        set htmlRowsVector {}
+    }
+    method initFields_HtmlTable {} {
+        my jset END ">"
+        my jset START "<table "
+        my jset ENDTAG "</table>"
+        my jset CLASS "class"
+        my jset DIRECTION "dir"
+        my jset ID "id"
+        my jset LANG "lang"
+        my jset UNITS "units"
+        my jset BORDER "border"
+        my jset CELLPADDING "cellpadding"
+        my jset CELLSPACING "cellspacing"
+        my jset COLS "cols"
+        my jset FLOAT "float"
+        my jset FRAME "frame"
+        my jset RULES "rules"
+        my jset STYLE "style"
+        my jset BORDERCOLLAPSE "border-collapse: collapse"
+        my jset numberOfColumns 0
+        
+        
+        
+        
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {before cellpadding cellspacing after} {
+        my initDefaults_HtmlTable
+        next
+        my initFields_HtmlTable
+        my jset before $before
+        my jset cellpadding $cellpadding
+        my jset cellspacing $cellspacing
+        my jset after $after
+        my jset htmlRowsVector [::BasicArrayListD new]
+        my addAttribute [my jget BORDER] [[::CommonPhoneStrings::getInstance] jget ZERO]
+        my addAttribute [my jget CELLPADDING] [my jget cellpadding]
+        my addAttribute [my jget CELLSPACING] [my jget cellspacing]
+        my addAttribute [my jget STYLE] [my jget BORDERCOLLAPSE]
+    }
+    
 
-sub new {
-    my ($class, $before, $cellpadding, $cellspacing, $after) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{before} = $before;
-        $self->{cellpadding} = $cellpadding;
-        $self->{cellspacing} = $cellspacing;
-        $self->{after} = $after;
-        $self->{htmlRowsVector} = 'org::allbinary::util::BasicArrayListD'->new();
-        $self->addAttribute($self->{BORDER}, 'org::allbinary::string::CommonPhoneStrings'->getInstance()->{ZERO});
-        $self->addAttribute($self->{CELLPADDING}, $self->{cellpadding});
-        $self->addAttribute($self->{CELLSPACING}, $self->{cellspacing});
-        $self->addAttribute($self->{STYLE}, $self->{BORDERCOLLAPSE});
-    return $self;
-}
-
-
-sub addRow {
-    my ($self, $htmlRow) = @_;
-        if ($self->{numberOfColumns} < $htmlRow->getNumberOfColumns()) {
-            $self->{numberOfColumns} = $htmlRow->getNumberOfColumns();
+    method addRow {htmlRow} {
+        my variable numberOfColumns
+        if {[expr {$numberOfColumns < [$htmlRow getNumberOfColumns]}]} {
+            my jset numberOfColumns [$htmlRow getNumberOfColumns]
         }
-        $self->{htmlRowsVector}->add($htmlRow);
-}
+        [my jget htmlRowsVector] add $htmlRow
+    }
+    
 
-
-sub toString {
-    my ($self) = @_;
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
-        my $result = $stringUtil->{EMPTY_STRING};
-        my $attributeKeys = $self->{otherAttributes}->keySet()->toArray();
-        $result = $self->{before};
-        $result .= $self->{START};
-        $result .= " ";
-        for (my $i = 0; $i < scalar(@{$attributeKeys}); $i++) {
-            my $key = $attributeKeys->[$i];
-            my $value = $self->{otherAttributes}->get($key);
-            if (defined($value) && ($value cmp $stringUtil->{EMPTY_STRING}) != 0) {
-                $result .= $key;
-                $result .= "=\"";
-                $result .= $value;
-                $result .= "\" ";
+    method toString {} {
+        my variable htmlRowsVector
+        set stringUtil [::StringUtil::getInstance]
+        set result [$stringUtil jget EMPTY_STRING]
+        set attributeKeys [[[my jget otherAttributes] keySet] toArray]
+        set result [my jget before]
+        set result [string cat $result [jstr [my jget START]]]
+        set result [string cat $result [jstr " "]]
+        for {set i 0} {[expr {$i < [$attributeKeys length]}]} {jpostincr i 1} {
+            set key [$attributeKeys get $i]
+            set value [[my jget otherAttributes] get $key]
+            if {[expr {[expr {$value ne {}}] && [expr {[jcompareto $value [$stringUtil jget EMPTY_STRING]] != 0}]}]} {
+                set result [string cat $result [jstr $key]]
+                set result [string cat $result [jstr "=\""]]
+                set result [string cat $result [jstr $value]]
+                set result [string cat $result [jstr "\" "]]
             }
         }
-        $result .= $self->{END};
-        my $size = $self->{htmlRowsVector}->size();
-        for (my $i = 0; $i < $size; $i++) {
-            $result .= $self->{htmlRowsVector}->get($i)->toString();
-            $result .= " ";
+        set result [string cat $result [jstr [my jget END]]]
+        set size [$htmlRowsVector size]
+        for {set i 0} {[expr {$i < $size}]} {jpostincr i 1} {
+            set result [string cat $result [jstr [jstr [$htmlRowsVector get $i]]]]
+            set result [string cat $result [jstr " "]]
         }
-        $result .= $self->{ENDTAG};
-        $result .= $self->{after};
-        return $result;
+        set result [string cat $result [jstr [my jget ENDTAG]]]
+        set result [string cat $result [jstr [my jget after]]]
+        return $result
+    }
+}
+jregisterclass {org.allbinary.logic.visual.dhtml.html.table.HtmlTable} ::HtmlTable
+
+namespace eval ::HtmlTable {
 }
 
-use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::visual::dhtml::html::HtmlTag ();
-use org::allbinary::string::CommonPhoneStrings ();
-
-1;
 

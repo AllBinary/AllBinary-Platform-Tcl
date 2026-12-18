@@ -11,68 +11,83 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image.comparison.color
 
-package org::allbinary::media::image::comparison::color::ColorDeltaFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $cacheInterface, 'java::lang::LazyStatic', sub { undef }, sub { __PACKAGE__->_static_initializer1(); };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::ColorDeltaFactory]} {
+    oo::define ::ColorDeltaFactory superclass ::JObject
+} else {
+oo::class create ::ColorDeltaFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::ColorDeltaFactory {
+    method initDefaults_ColorDeltaFactory {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_ColorDeltaFactory {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_ColorDeltaFactory
+        next
+        my initFields_ColorDeltaFactory
+    }
+    
+}
+jregisterclass {org.allbinary.media.image.comparison.color.ColorDeltaFactory} ::ColorDeltaFactory
 
-# Java static initializer
-sub _static_initializer1 {
-    our $_static_initialized1;
-    return if $_static_initialized1;
-    $_static_initialized1 = 1;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        my $STATIC_BLOCK = "Static Block";
-        my $instance = "ColorDeltaFactory";
+namespace eval ::ColorDeltaFactory {
+    variable cacheInterfaceValue {}
+    variable cacheInterfaceSet 0
+    proc staticGet_cacheInterface {} {
+        jclinit
+        variable cacheInterfaceValue
+        variable cacheInterfaceSet
+        if {!$cacheInterfaceSet} {
+            set cacheInterfaceSet 1
+            set cacheInterfaceValue {}
+        }
+        return $cacheInterfaceValue
+    }
+    proc staticSet_cacheInterface {value} {
+        jclinit
+        variable cacheInterfaceValue
+        variable cacheInterfaceSet
+        set cacheInterfaceSet 1
+        set cacheInterfaceValue $value
+    }
+    variable jclinitDone 0
+    proc jclinit {} {
+        variable jclinitDone
+        if {$jclinitDone} {return}
+        set jclinitDone 1
+        # Java static initializer
+        set logUtil [::LogUtil::getInstance]
+        set commonStrings [::CommonStrings::getInstance]
+        set STATIC_BLOCK "Static Block"
+        set instance "ColorDeltaFactory"
         try {
-            $logUtil->putF($commonStrings->{START}, $instance, $STATIC_BLOCK);
-            $org::allbinary::media::image::comparison::color::ColorDeltaFactory::cacheInterface = 'org::allbinary::logic::util::cache::CacheInterfaceFactory'->getInstance('org::allbinary::logic::util::cache::CacheTypeFactory'->getInstance()->{CACHE}, 'org::allbinary::logic::util::cache::CachePolicyFactory'->getInstance()->{THIRTY_MINUTES_TEN_THOUSAND_MAX});
-            $logUtil->putF($commonStrings->{END}, $instance, $STATIC_BLOCK);
-        } catch ($e) {
-            $logUtil->put($commonStrings->{EXCEPTION}, $instance, $STATIC_BLOCK, $e);
+            $logUtil putF [$commonStrings jget START] $instance $STATIC_BLOCK
+            ::ColorDeltaFactory::staticSet_cacheInterface [::CacheInterfaceFactory::getInstance [[::CacheTypeFactory::getInstance] jget CACHE] [[::CachePolicyFactory::getInstance] jget THIRTY_MINUTES_TEN_THOUSAND_MAX]]
+            $logUtil putF [$commonStrings jget END] $instance $STATIC_BLOCK
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put [$commonStrings jget EXCEPTION] $instance $STATIC_BLOCK $e
         }
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-# throws Exception
-sub getInstance {
-    my ($class, $rgb1, $rgb2) = @_;
-        my $colorDelta = $org::allbinary::media::image::comparison::color::ColorDeltaFactory::cacheInterface->get('org::allbinary::media::image::comparison::color::ColorDelta'->getKey($rgb1, $rgb2));
-        if (!defined($colorDelta)) {
-            $colorDelta = 'org::allbinary::media::image::comparison::color::ColorDelta'->new($rgb1, $rgb2);
+        return
+    }
+    proc getInstance {rgb1 rgb2} {
+        set colorDelta [[::ColorDeltaFactory::staticGet_cacheInterface] get [::ColorDelta::getKey $rgb1 $rgb2]]
+        if {[expr {$colorDelta eq {}}]} {
+            set colorDelta [::ColorDelta new $rgb1 $rgb2]
         }
-        return $colorDelta;
+        return $colorDelta
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::util::cache::AutomaticCacheInterface ();
-use org::allbinary::logic::util::cache::CacheInterfaceFactory ();
-use org::allbinary::logic::util::cache::CachePolicyFactory ();
-use org::allbinary::logic::util::cache::CacheTypeFactory ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::media::image::comparison::color::ColorDelta ();
-
-1;
 

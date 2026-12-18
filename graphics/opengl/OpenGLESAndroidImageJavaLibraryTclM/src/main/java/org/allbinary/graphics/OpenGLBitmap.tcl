@@ -1,60 +1,59 @@
 # Generated Code Do Not Modify
+# package org.allbinary.graphics
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::PlatformBitmapBase}
 
-package org::allbinary::graphics::OpenGLBitmap;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::platform::graphics::PlatformBitmapBase';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{bitmap} = undef;
+if {[info object isa class ::OpenGLBitmap]} {
+    oo::define ::OpenGLBitmap superclass ::PlatformBitmapBase
+} else {
+oo::class create ::OpenGLBitmap {
+    superclass ::PlatformBitmapBase
+}
 }
 
+oo::define ::OpenGLBitmap {
+    method initDefaults_OpenGLBitmap {} {
+        my variable bitmap
+        set bitmap {}
+    }
+    method initFields_OpenGLBitmap {} {
+        
+        return
+    }
+    
+    constructor {bitmap} {
+        my initDefaults_OpenGLBitmap
+        next
+        my jset bitmap $bitmap
+    }
+    
 
-sub new {
-    my ($class, $bitmap) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{bitmap} = $bitmap;
-    return $self;
+    method getPixels {pixels offset stride x y width height} {
+        [my jget bitmap] getPixels $pixels $offset $stride $x $y $width $height
+    }
+    
+
+    method setPixels {pixels offset stride x y width height} {
+        [my jget bitmap] setPixels $pixels $offset $stride $x $y $width $height
+    }
+    
+
+    method getWidth {} {
+        return [[my jget bitmap] getWidth]
+    }
+    
+
+    method getHeight {} {
+        return [[my jget bitmap] getHeight]
+    }
+    
+
+    method recycle {} {
+        [my jget bitmap] recycle
+    }
+}
+jregisterclass {org.allbinary.graphics.OpenGLBitmap} ::OpenGLBitmap
+
+namespace eval ::OpenGLBitmap {
 }
 
-
-sub getPixels {
-    my ($self, $pixels, $offset, $stride, $x, $y, $width, $height) = @_;
-        $self->{bitmap}->getPixels($pixels, $offset, $stride, $x, $y, $width, $height);
-}
-
-
-sub setPixels {
-    my ($self, $pixels, $offset, $stride, $x, $y, $width, $height) = @_;
-        $self->{bitmap}->setPixels($pixels, $offset, $stride, $x, $y, $width, $height);
-}
-
-
-sub getWidth {
-    my ($self) = @_;
-        return $self->{bitmap}->getWidth();
-}
-
-
-sub getHeight {
-    my ($self) = @_;
-        return $self->{bitmap}->getHeight();
-}
-
-
-sub recycle {
-    my ($self) = @_;
-        $self->{bitmap}->recycle();
-}
-
-use java::lang::Object ();
-# use android::graphics::Bitmap ();
-use org::allbinary::platform::graphics::PlatformBitmapBase ();
-
-1;
 

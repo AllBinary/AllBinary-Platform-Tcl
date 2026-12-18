@@ -23,9 +23,10 @@ oo::class create ::AbPathData {
 
 oo::define ::AbPathData {
     method initDefaults_AbPathData {} {
-        my jset EXTENSION_SEP {}
-        my jset SEPARATORCHAR 0
-        my jset SEPARATOR {}
+        my variable EXTENSION_SEP SEPARATORCHAR SEPARATOR
+        set EXTENSION_SEP {}
+        set SEPARATORCHAR 0
+        set SEPARATOR {}
     }
     method initFields_AbPathData {} {
         my jset EXTENSION_SEP [[::CommonSeps::getInstance] jget PERIOD]

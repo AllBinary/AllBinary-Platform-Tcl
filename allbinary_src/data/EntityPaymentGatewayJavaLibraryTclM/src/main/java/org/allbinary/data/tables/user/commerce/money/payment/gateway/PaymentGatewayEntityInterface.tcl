@@ -11,51 +11,55 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tables.user.commerce.money.payment.gateway
 
-# Java interface
-package org::allbinary::data::tables::user::commerce::money::payment::gateway::PaymentGatewayEntityInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::data::tables::BasicDataTableInterface';
-
-
-
-sub getPaymentGatewayInterface {
-    my ($self, $storeName, $paymentType) = @_;
-    die "abstract method getPaymentGatewayInterface";
+if {[info object isa class ::PaymentGatewayEntityInterface]} {
+    oo::define ::PaymentGatewayEntityInterface superclass ::JObject
+} else {
+oo::class create ::PaymentGatewayEntityInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::PaymentGatewayEntityInterface {
+    method initDefaults_PaymentGatewayEntityInterface {} {
+    }
+    method initFields_PaymentGatewayEntityInterface {} {
+        return
+    }
+    
 
-sub findPaymentTypeVectorByStore {
-    my ($self, $storeName) = @_;
-    die "abstract method findPaymentTypeVectorByStore";
+    method getPaymentGatewayInterface {storeName paymentType} {
+        ::error [jexception AbstractMethodError getPaymentGatewayInterface]
+    }
+    
+
+    method findPaymentTypeVectorByStore {storeName} {
+        ::error [jexception AbstractMethodError findPaymentTypeVectorByStore]
+    }
+    
+    method remove {args} {
+        if {[llength $args] == 2} {
+            lassign $args storeName paymentType
+        ::error [jexception AbstractMethodError remove]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+
+    method add {paymentGatewayInterface} {
+        ::error [jexception AbstractMethodError add]
+    }
+    
+
+    method update {paymentGatewayInterface} {
+        ::error [jexception AbstractMethodError update]
+    }
+}
+jregisterclass {org.allbinary.data.tables.user.commerce.money.payment.gateway.PaymentGatewayEntityInterface} ::PaymentGatewayEntityInterface {::BasicDataTableInterface}
+
+namespace eval ::PaymentGatewayEntityInterface {
 }
 
-
-sub remove {
-    my ($self, $storeName, $paymentType) = @_;
-    die "abstract method remove";
-}
-
-
-sub add {
-    my ($self, $paymentGatewayInterface) = @_;
-    die "abstract method add";
-}
-
-
-sub update {
-    my ($self, $paymentGatewayInterface) = @_;
-    die "abstract method update";
-}
-
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayInterface ();
-use org::allbinary::business::user::commerce::money::payment::types::BasicPaymentType ();
-use org::allbinary::data::tables::BasicDataTableInterface ();
-
-1;
 

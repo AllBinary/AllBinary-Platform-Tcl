@@ -11,30 +11,132 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.generic
 
-package org::allbinary::input::automation::module::generic::GenericConfigData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $RELATIVE_PATH = "./";
-our $CONFIG_PATH = "modules/configs/";
-tie our $MODULE_RELATIVE_PATH, 'java::lang::LazyStatic', sub { $org::allbinary::input::automation::module::generic::GenericConfigData::RELATIVE_PATH + $org::allbinary::input::automation::module::generic::GenericConfigData::CONFIG_PATH . "allbinary/input/automation/module/" };
-tie our $GAME_MODULE_RELATIVE_PATH, 'java::lang::LazyStatic', sub { $org::allbinary::input::automation::module::generic::GenericConfigData::MODULE_RELATIVE_PATH . "game/" };
-tie our $MMO_GAME_MODULE_RELATIVE_PATH, 'java::lang::LazyStatic', sub { $org::allbinary::input::automation::module::generic::GenericConfigData::GAME_MODULE_RELATIVE_PATH . "mmog/" };
-our $FREE_MMO_GAME_MODULE_RELATIVE_PATH = "free/";
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::GenericConfigData]} {
+    oo::define ::GenericConfigData superclass ::JObject
+} else {
+oo::class create ::GenericConfigData {
+    superclass ::JObject
+}
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
+oo::define ::GenericConfigData {
+    method initDefaults_GenericConfigData {} {
+    }
+    method initFields_GenericConfigData {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+}
+jregisterclass {org.allbinary.input.automation.module.generic.GenericConfigData} ::GenericConfigData
 
-1;
+namespace eval ::GenericConfigData {
+    variable RELATIVE_PATHValue {}
+    variable RELATIVE_PATHSet 0
+    proc staticGet_RELATIVE_PATH {} {
+        variable RELATIVE_PATHValue
+        variable RELATIVE_PATHSet
+        if {!$RELATIVE_PATHSet} {
+            set RELATIVE_PATHSet 1
+            set RELATIVE_PATHValue "./"
+        }
+        return $RELATIVE_PATHValue
+    }
+    proc staticSet_RELATIVE_PATH {value} {
+        variable RELATIVE_PATHValue
+        variable RELATIVE_PATHSet
+        set RELATIVE_PATHSet 1
+        set RELATIVE_PATHValue $value
+    }
+    variable CONFIG_PATHValue {}
+    variable CONFIG_PATHSet 0
+    proc staticGet_CONFIG_PATH {} {
+        variable CONFIG_PATHValue
+        variable CONFIG_PATHSet
+        if {!$CONFIG_PATHSet} {
+            set CONFIG_PATHSet 1
+            set CONFIG_PATHValue "modules/configs/"
+        }
+        return $CONFIG_PATHValue
+    }
+    proc staticSet_CONFIG_PATH {value} {
+        variable CONFIG_PATHValue
+        variable CONFIG_PATHSet
+        set CONFIG_PATHSet 1
+        set CONFIG_PATHValue $value
+    }
+    variable MODULE_RELATIVE_PATHValue {}
+    variable MODULE_RELATIVE_PATHSet 0
+    proc staticGet_MODULE_RELATIVE_PATH {} {
+        variable MODULE_RELATIVE_PATHValue
+        variable MODULE_RELATIVE_PATHSet
+        if {!$MODULE_RELATIVE_PATHSet} {
+            set MODULE_RELATIVE_PATHSet 1
+            set MODULE_RELATIVE_PATHValue [string cat [string cat [::GenericConfigData::staticGet_RELATIVE_PATH] [::GenericConfigData::staticGet_CONFIG_PATH]] "allbinary/input/automation/module/"]
+        }
+        return $MODULE_RELATIVE_PATHValue
+    }
+    proc staticSet_MODULE_RELATIVE_PATH {value} {
+        variable MODULE_RELATIVE_PATHValue
+        variable MODULE_RELATIVE_PATHSet
+        set MODULE_RELATIVE_PATHSet 1
+        set MODULE_RELATIVE_PATHValue $value
+    }
+    variable GAME_MODULE_RELATIVE_PATHValue {}
+    variable GAME_MODULE_RELATIVE_PATHSet 0
+    proc staticGet_GAME_MODULE_RELATIVE_PATH {} {
+        variable GAME_MODULE_RELATIVE_PATHValue
+        variable GAME_MODULE_RELATIVE_PATHSet
+        if {!$GAME_MODULE_RELATIVE_PATHSet} {
+            set GAME_MODULE_RELATIVE_PATHSet 1
+            set GAME_MODULE_RELATIVE_PATHValue [string cat [::GenericConfigData::staticGet_MODULE_RELATIVE_PATH] "game/"]
+        }
+        return $GAME_MODULE_RELATIVE_PATHValue
+    }
+    proc staticSet_GAME_MODULE_RELATIVE_PATH {value} {
+        variable GAME_MODULE_RELATIVE_PATHValue
+        variable GAME_MODULE_RELATIVE_PATHSet
+        set GAME_MODULE_RELATIVE_PATHSet 1
+        set GAME_MODULE_RELATIVE_PATHValue $value
+    }
+    variable MMO_GAME_MODULE_RELATIVE_PATHValue {}
+    variable MMO_GAME_MODULE_RELATIVE_PATHSet 0
+    proc staticGet_MMO_GAME_MODULE_RELATIVE_PATH {} {
+        variable MMO_GAME_MODULE_RELATIVE_PATHValue
+        variable MMO_GAME_MODULE_RELATIVE_PATHSet
+        if {!$MMO_GAME_MODULE_RELATIVE_PATHSet} {
+            set MMO_GAME_MODULE_RELATIVE_PATHSet 1
+            set MMO_GAME_MODULE_RELATIVE_PATHValue [string cat [::GenericConfigData::staticGet_GAME_MODULE_RELATIVE_PATH] "mmog/"]
+        }
+        return $MMO_GAME_MODULE_RELATIVE_PATHValue
+    }
+    proc staticSet_MMO_GAME_MODULE_RELATIVE_PATH {value} {
+        variable MMO_GAME_MODULE_RELATIVE_PATHValue
+        variable MMO_GAME_MODULE_RELATIVE_PATHSet
+        set MMO_GAME_MODULE_RELATIVE_PATHSet 1
+        set MMO_GAME_MODULE_RELATIVE_PATHValue $value
+    }
+    variable FREE_MMO_GAME_MODULE_RELATIVE_PATHValue {}
+    variable FREE_MMO_GAME_MODULE_RELATIVE_PATHSet 0
+    proc staticGet_FREE_MMO_GAME_MODULE_RELATIVE_PATH {} {
+        variable FREE_MMO_GAME_MODULE_RELATIVE_PATHValue
+        variable FREE_MMO_GAME_MODULE_RELATIVE_PATHSet
+        if {!$FREE_MMO_GAME_MODULE_RELATIVE_PATHSet} {
+            set FREE_MMO_GAME_MODULE_RELATIVE_PATHSet 1
+            set FREE_MMO_GAME_MODULE_RELATIVE_PATHValue "free/"
+        }
+        return $FREE_MMO_GAME_MODULE_RELATIVE_PATHValue
+    }
+    proc staticSet_FREE_MMO_GAME_MODULE_RELATIVE_PATH {value} {
+        variable FREE_MMO_GAME_MODULE_RELATIVE_PATHValue
+        variable FREE_MMO_GAME_MODULE_RELATIVE_PATHSet
+        set FREE_MMO_GAME_MODULE_RELATIVE_PATHSet 1
+        set FREE_MMO_GAME_MODULE_RELATIVE_PATHValue $value
+    }
+}
+
 

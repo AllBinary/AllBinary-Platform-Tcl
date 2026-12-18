@@ -30,9 +30,7 @@ oo::define ::GameInputLayerManager {
     }
     
     constructor {} {
-        my initDefaults_GameInputLayerManager
         next [::LayerManagerNoDebug::getInstance]
-        my initFields_GameInputLayerManager
     }
 }
 jregisterclass {org.allbinary.game.input.GameInputLayerManager} ::GameInputLayerManager

@@ -11,81 +11,79 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.game.score.remote
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::XmlRpcAbeClient}
 
-package org::allbinary::game::score::remote::XmlRpcRemoteHighScoresClient;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::communication::xmlrpc::XmlRpcAbeClient';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{page} = undef;
+if {[info object isa class ::XmlRpcRemoteHighScoresClient]} {
+    oo::define ::XmlRpcRemoteHighScoresClient superclass ::XmlRpcAbeClient
+} else {
+oo::class create ::XmlRpcRemoteHighScoresClient {
+    superclass ::XmlRpcAbeClient
+}
 }
 
-
-sub new {
-    my ($class, $clientInfo, $page, $remoteMethod) = @_;
-    my $self = $class->SUPER::new($clientInfo, $remoteMethod);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{page} = $page;
-        $self->setServer(0);
-    return $self;
-}
-
-
-# throws Exception
-sub get {
-    my ($self, $anyType, $cryptInterface) = @_;
+oo::define ::XmlRpcRemoteHighScoresClient {
+    method initDefaults_XmlRpcRemoteHighScoresClient {} {
+        my variable logUtil page
+        set logUtil {}
+        set page {}
+    }
+    method initFields_XmlRpcRemoteHighScoresClient {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        return
+    }
+    
+    constructor {clientInfo page remoteMethod} {
+        my initDefaults_XmlRpcRemoteHighScoresClient
+        next $clientInfo $remoteMethod
+        my initFields_XmlRpcRemoteHighScoresClient
+        my jset page $page
+        my setServer 0
+    }
+    
+    method get {args} {
+        if {[llength $args] == 2} {
+            lassign $args anyType cryptInterface
+        my variable logUtil
         try {
-            my $param = 'org::allbinary::util::BasicArrayListD'->new();
-            my $serverUrl = $self->getClientInfo()->getLicenseServer($self->getServer());
-            my $index = rindex($serverUrl, "/");
-            $serverUrl = substr($serverUrl, 0, ($index + 1) - (0)) . $self->{page};
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $stringBuffer->append($self->{TRYING});
-            $stringBuffer->appendint(int($self->getServer()));
-            $stringBuffer->append('org::allbinary::game::score::remote::SEP');
-            $stringBuffer->append($serverUrl);
-            $self->{logUtil}->putF($stringBuffer->toString(), $self, $self->{commonStrings}->{GET});
-            my $xmlRpcClient = 'org::apache::xmlrpc::XmlRpcClient'->new($serverUrl);
-            $self->setClient($xmlRpcClient);
-            $xmlRpcClient->setBasicAuthentication('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-            my $hashtable = $anyType;
-            $self->{logUtil}->putF($self->{CLIENT_INFO} . $hashtable->toString(), $self, $self->{commonStrings}->{GET});
-            $param->add($hashtable);
-            my $result = $xmlRpcClient->executeWithCrypt($self->getRemoteMethod(), $param, $cryptInterface);
-            $self->{logUtil}->putF($self->{RESULT} . $result->toString(), $self, $self->{commonStrings}->{GET});
-            $self->{isOnline} = 1;
-            return $result;
-        } catch ($e) {
-            $self->{logUtil}->put($self->{TRYING_OTHER_SERVERS} + 'org::allbinary::logic::java::exception::ExceptionUtil'->getInstance()->getStackTrace($e), $self, $self->{commonStrings}->{GET}, $e);
-            if (!("" . $e)->startsWith($self->{HOST_NOT_RESOLVED})) {
-                return $self->tryAnother($anyType);
+            set param [::BasicArrayListD new]
+            set serverUrl [[my getClientInfo] getLicenseServer [my getServer]]
+            set index [jstringfind $serverUrl [jchar [scan "/" %c]] last]
+            set serverUrl [string cat [jsubstring $serverUrl 0 [jint [expr {$index + 1}]]] [my jget page]]
+            set stringBuffer [::StringMaker new]
+            $stringBuffer append [my jget TRYING]
+            $stringBuffer appendint [my getServer]
+            $stringBuffer append [my jget SEP]
+            $stringBuffer append $serverUrl
+            $logUtil putF [jstr $stringBuffer] [self] [[my jget commonStrings] jget GET]
+            set xmlRpcClient [::XmlRpcClient new $serverUrl]
+            my setClient $xmlRpcClient
+            $xmlRpcClient setBasicAuthentication [[::StringUtil::getInstance] jget EMPTY_STRING] [[::StringUtil::getInstance] jget EMPTY_STRING]
+            set hashtable $anyType
+            $logUtil putF [string cat [jstr [my jget CLIENT_INFO]] [jstr $hashtable]] [self] [[my jget commonStrings] jget GET]
+            $param add $hashtable
+            set result [$xmlRpcClient executeWithCrypt [my getRemoteMethod] $param $cryptInterface]
+            $logUtil putF [string cat [jstr [my jget RESULT]] [jstr $result]] [self] [[my jget commonStrings] jget GET]
+            ::XmlRpcAbeClient::staticSet_isOnline true
+            return $result
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put [string cat [jstr [my jget TRYING_OTHER_SERVERS]] [[::ExceptionUtil::getInstance] getStackTrace $e]] [self] [[my jget commonStrings] jget GET] $e
+            if {[expr {![[$e getMessage] startsWith [my jget HOST_NOT_RESOLVED]]}]} {
+                return [my tryAnother $anyType]
             } else {
-                die ($self->{HOST_NOT_RESOLVED_MSG});
+                ::error [jexception Exception [my jget HOST_NOT_RESOLVED_MSG]]
             }
         }
+            return
+        }
+        return [next {*}$args]
+    }
+}
+jregisterclass {org.allbinary.game.score.remote.XmlRpcRemoteHighScoresClient} ::XmlRpcRemoteHighScoresClient
+
+namespace eval ::XmlRpcRemoteHighScoresClient {
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::string::StringUtil ();
-# use java::io::IOException ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::init::crypt::jcehelper::CryptInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::xmlrpc::XmlRpcAbeClient ();
-use org::allbinary::logic::java::exception::ExceptionUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::util::ABHashtable ();
-use org::apache::xmlrpc::XmlRpcClient ();
-use org::apache::xmlrpc::XmlRpcException ();
-
-1;
 

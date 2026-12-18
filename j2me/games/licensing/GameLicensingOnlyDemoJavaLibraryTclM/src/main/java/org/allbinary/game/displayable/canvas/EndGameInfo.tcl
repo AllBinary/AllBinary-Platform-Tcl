@@ -23,11 +23,12 @@ oo::class create ::EndGameInfo {
 
 oo::define ::EndGameInfo {
     method initDefaults_EndGameInfo {} {
-        my jset NORMAL_GAME_OVER_WIN {}
-        my jset TEASER_DEMO_GAME_END_LAST_LEVEL {}
-        my jset TEASER_DEMO_GAME_END {}
-        my jset gameOverStr {}
-        my jset winStr {}
+        my variable NORMAL_GAME_OVER_WIN TEASER_DEMO_GAME_END_LAST_LEVEL TEASER_DEMO_GAME_END gameOverStr winStr
+        set NORMAL_GAME_OVER_WIN {}
+        set TEASER_DEMO_GAME_END_LAST_LEVEL {}
+        set TEASER_DEMO_GAME_END {}
+        set gameOverStr {}
+        set winStr {}
     }
     method initFields_EndGameInfo {} {
         my jset NORMAL_GAME_OVER_WIN "You Won"
@@ -46,9 +47,10 @@ oo::define ::EndGameInfo {
     
 
     method update {gameInfo myCanvas} {
+        my variable TEASER_DEMO_GAME_END_LAST_LEVEL
         if {[$gameInfo isLastLevel]} {
-            my setWinStr [my jget TEASER_DEMO_GAME_END_LAST_LEVEL]
-            my setGameOverStr [my jget TEASER_DEMO_GAME_END_LAST_LEVEL]
+            my setWinStr $TEASER_DEMO_GAME_END_LAST_LEVEL
+            my setGameOverStr $TEASER_DEMO_GAME_END_LAST_LEVEL
         } else {
             my setWinStr [my jget NORMAL_GAME_OVER_WIN]
             my setGameOverStr [my jget TEASER_DEMO_GAME_END]

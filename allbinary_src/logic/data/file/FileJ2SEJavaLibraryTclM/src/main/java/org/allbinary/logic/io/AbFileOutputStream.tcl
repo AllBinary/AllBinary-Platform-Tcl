@@ -34,9 +34,7 @@ oo::define ::AbFileOutputStream {
     
     
     constructor {name append} {
-        my initDefaults_AbFileOutputStream
         next $name $append
-        my initFields_AbFileOutputStream
     }
 }
 jregisterclass {org.allbinary.logic.io.AbFileOutputStream} ::AbFileOutputStream

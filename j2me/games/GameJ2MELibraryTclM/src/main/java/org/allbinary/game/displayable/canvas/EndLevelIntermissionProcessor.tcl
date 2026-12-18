@@ -24,7 +24,8 @@ oo::class create ::EndLevelIntermissionProcessor {
 
 oo::define ::EndLevelIntermissionProcessor {
     method initDefaults_EndLevelIntermissionProcessor {} {
-        my jset gameCanvas {}
+        my variable gameCanvas
+        set gameCanvas {}
     }
     method initFields_EndLevelIntermissionProcessor {} {
         
@@ -34,7 +35,6 @@ oo::define ::EndLevelIntermissionProcessor {
     constructor {gameCanvas} {
         my initDefaults_EndLevelIntermissionProcessor
         next
-        my initFields_EndLevelIntermissionProcessor
         my jset gameCanvas $gameCanvas
     }
     

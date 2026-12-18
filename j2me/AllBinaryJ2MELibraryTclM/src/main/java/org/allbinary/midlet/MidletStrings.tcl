@@ -23,7 +23,8 @@ oo::class create ::MidletStrings {
 
 oo::define ::MidletStrings {
     method initDefaults_MidletStrings {} {
-        my jset COMMAND_ACTION {}
+        my variable COMMAND_ACTION
+        set COMMAND_ACTION {}
     }
     method initFields_MidletStrings {} {
         my jset COMMAND_ACTION "commandAction"

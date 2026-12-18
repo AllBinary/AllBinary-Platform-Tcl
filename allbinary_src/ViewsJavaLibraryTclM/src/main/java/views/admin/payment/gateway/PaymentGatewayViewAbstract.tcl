@@ -11,56 +11,53 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.admin.payment.gateway
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TransformInfoHttpComposite}
 
-package views::admin::payment::gateway::PaymentGatewayViewAbstract;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::visual::transform::info::TransformInfoHttpComposite';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{paymentGatewayPrimaryKey} = undef;
+if {[info object isa class ::PaymentGatewayViewAbstract]} {
+    oo::define ::PaymentGatewayViewAbstract superclass ::TransformInfoHttpComposite
+} else {
+oo::class create ::PaymentGatewayViewAbstract {
+    superclass ::TransformInfoHttpComposite
+}
 }
 
+oo::define ::PaymentGatewayViewAbstract {
+    method initDefaults_PaymentGatewayViewAbstract {} {
+        my variable paymentGatewayPrimaryKey
+        set paymentGatewayPrimaryKey {}
+    }
+    method initFields_PaymentGatewayViewAbstract {} {
+        
+        return
+    }
+    
+    constructor {transformInfoInterface} {
+        my initDefaults_PaymentGatewayViewAbstract
+        next $transformInfoInterface
+        my getFormData [[my getPageContext] getRequest]
+    }
+    
 
-sub new {
-    my ($class, $transformInfoInterface) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->getFormData($self->getPageContext()->getRequest());
-    return $self;
+    method getFormData {request} {
+        set storeName [[my getWeblisketSession] getStoreName]
+        set gatewayName [$request getParameter [jstr [::PaymentGatewayData::staticGet_NAME]]]
+        my setPaymentGatewayPrimaryKey [::PaymentGatewayPrimaryKey new $storeName $gatewayName]
+    }
+    
+
+    method getPaymentGatewayPrimaryKey {} {
+        return [my jget paymentGatewayPrimaryKey]
+    }
+    
+
+    method setPaymentGatewayPrimaryKey {paymentGatewayPrimaryKey} {
+        my jset paymentGatewayPrimaryKey $paymentGatewayPrimaryKey
+    }
+}
+jregisterclass {views.admin.payment.gateway.PaymentGatewayViewAbstract} ::PaymentGatewayViewAbstract
+
+namespace eval ::PaymentGatewayViewAbstract {
 }
 
-
-sub getFormData {
-    my ($self, $request) = @_;
-        my $storeName = $self->getWeblisketSession()->getStoreName();
-        my $gatewayName = $request->getParameter($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::NAME->toString());
-        $self->setPaymentGatewayPrimaryKey('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayPrimaryKey'->new($storeName, $gatewayName));
-}
-
-
-sub getPaymentGatewayPrimaryKey {
-    my ($self) = @_;
-        return $self->{paymentGatewayPrimaryKey};
-}
-
-
-sub setPaymentGatewayPrimaryKey {
-    my ($self, $paymentGatewayPrimaryKey) = @_;
-        $self->{paymentGatewayPrimaryKey} = $paymentGatewayPrimaryKey;
-}
-
-use java::lang::Object ();
-# use javax::servlet::http::HttpServletRequest ();
-use org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData ();
-use org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayPrimaryKey ();
-use org::allbinary::logic::visual::transform::info::TransformInfoHttpComposite ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-
-1;
 

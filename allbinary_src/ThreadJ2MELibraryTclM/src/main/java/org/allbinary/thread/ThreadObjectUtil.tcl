@@ -11,7 +11,8 @@ oo::class create ::ThreadObjectUtil {
 
 oo::define ::ThreadObjectUtil {
     method initDefaults_ThreadObjectUtil {} {
-        my jset NULL_PRIORITY_RUNNABLE {}
+        my variable NULL_PRIORITY_RUNNABLE
+        set NULL_PRIORITY_RUNNABLE {}
     }
     method initFields_ThreadObjectUtil {} {
         my jset NULL_PRIORITY_RUNNABLE [::NullPriorityRunnable new]

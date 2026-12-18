@@ -23,11 +23,12 @@ oo::class create ::CellPositionFactory {
 
 oo::define ::CellPositionFactory {
     method initDefaults_CellPositionFactory {} {
-        my jset logUtil {}
-        my jset NONE {}
-        my jset cellPositionArray {}
-        my jset columns 0
-        my jset rows 0
+        my variable logUtil NONE cellPositionArray columns rows
+        set logUtil {}
+        set NONE {}
+        set cellPositionArray {}
+        set columns 0
+        set rows 0
     }
     method initFields_CellPositionFactory {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -78,10 +79,11 @@ oo::define ::CellPositionFactory {
     
 
     method createInstance {i_column i_row} {
-        set cellPositionCanBeNull [{*}[[my jget cellPositionArray] rowCommand $i_column] get $i_row]
+        my variable cellPositionArray
+        set cellPositionCanBeNull [{*}[$cellPositionArray rowCommand $i_column] get $i_row]
         if {[expr {$cellPositionCanBeNull eq {}}]} {
             set cellPositionCanBeNull [::CellPosition new $i_column $i_row [my jget columns] [my jget rows]]
-            {*}[[my jget cellPositionArray] rowCommand $i_column] set $i_row $cellPositionCanBeNull
+            {*}[$cellPositionArray rowCommand $i_column] set $i_row $cellPositionCanBeNull
         }
         return $cellPositionCanBeNull
     }

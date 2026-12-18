@@ -23,10 +23,11 @@ oo::class create ::ImageArrayAnimationFactory {
 
 oo::define ::ImageArrayAnimationFactory {
     method initDefaults_ImageArrayAnimationFactory {} {
-        my jset dx 0
-        my jset dy 0
-        my jset imageArray {}
-        my jset animationBehaviorFactory {}
+        my variable dx dy imageArray animationBehaviorFactory
+        set dx 0
+        set dy 0
+        set imageArray {}
+        set animationBehaviorFactory {}
     }
     method initFields_ImageArrayAnimationFactory {} {
         my jset dx 0
@@ -48,10 +49,11 @@ oo::define ::ImageArrayAnimationFactory {
     
 
     method getInstance {instanceId} {
-        if {[expr {[expr {[my jget dx] != 0}] || [expr {[my jget dy] != 0}]}]} {
-            return [::AdjustedImageArrayAnimation new [my jget imageArray] [my jget dx] [my jget dy] [[my jget animationBehaviorFactory] getOrCreateInstance]]
+        my variable dx dy imageArray
+        if {[expr {[expr {$dx != 0}] || [expr {$dy != 0}]}]} {
+            return [::AdjustedImageArrayAnimation new $imageArray $dx $dy [[my jget animationBehaviorFactory] getOrCreateInstance]]
         } else {
-            return [::ImageArrayAnimation new [my jget imageArray] [::AnimationBehavior::getInstance]]
+            return [::ImageArrayAnimation new $imageArray [::AnimationBehavior::getInstance]]
         }
     }
     

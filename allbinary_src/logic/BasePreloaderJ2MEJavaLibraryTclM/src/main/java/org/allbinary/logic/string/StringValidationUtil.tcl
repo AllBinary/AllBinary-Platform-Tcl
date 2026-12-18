@@ -23,8 +23,9 @@ oo::class create ::StringValidationUtil {
 
 oo::define ::StringValidationUtil {
     method initDefaults_StringValidationUtil {} {
-        my jset stringUtil {}
-        my jset tsUtil {}
+        my variable stringUtil tsUtil
+        set stringUtil {}
+        set tsUtil {}
     }
     method initFields_StringValidationUtil {} {
         my jset stringUtil [::StringUtil::getInstance]
@@ -117,7 +118,8 @@ oo::define ::StringValidationUtil {
     
 
     method isEmpty {string} {
-        if {[expr {[expr {[[my jget tsUtil] compareTo $string [[my jget stringUtil] jget NULL_STRING]] != 0}] && [expr {[[my jget tsUtil] compareTo $string [[my jget stringUtil] jget EMPTY_STRING]] != 0}]}]} {
+        my variable stringUtil tsUtil
+        if {[expr {[expr {[$tsUtil compareTo $string [$stringUtil jget NULL_STRING]] != 0}] && [expr {[$tsUtil compareTo $string [$stringUtil jget EMPTY_STRING]] != 0}]}]} {
             return false
         } else {
             return true

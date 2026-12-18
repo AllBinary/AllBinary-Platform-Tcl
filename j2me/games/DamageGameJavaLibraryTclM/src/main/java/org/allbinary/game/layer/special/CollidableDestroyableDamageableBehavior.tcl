@@ -24,7 +24,8 @@ oo::class create ::CollidableDestroyableDamageableBehavior {
 
 oo::define ::CollidableDestroyableDamageableBehavior {
     method initDefaults_CollidableDestroyableDamageableBehavior {} {
-        my jset damageUtil {}
+        my variable damageUtil
+        set damageUtil {}
     }
     method initFields_CollidableDestroyableDamageableBehavior {} {
         my jset damageUtil [::DamageUtil::getInstance]

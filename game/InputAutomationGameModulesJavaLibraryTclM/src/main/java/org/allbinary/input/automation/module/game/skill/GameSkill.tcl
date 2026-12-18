@@ -11,118 +11,128 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.game.skill
 
-package org::allbinary::input::automation::module::game::skill::GameSkill;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $hashMap, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{gameSkillType} = undef;
-    $self->{extra} = undef;
-    $self->{time} = 0;
-    $self->{vector} = undef;
-    $self->{GAME_SKILL_LABEL} = "GameSkill: ";
-    $self->{EXTRA_LABEL} = "Extra: ";
-    $self->{TIME_LABEL} = "Time: ";
+if {[info object isa class ::GameSkill]} {
+    oo::define ::GameSkill superclass ::JObject
+} else {
+oo::class create ::GameSkill {
+    superclass ::JObject
+}
 }
 
+oo::define ::GameSkill {
+    method initDefaults_GameSkill {} {
+        my variable gameSkillType extra time vector GAME_SKILL_LABEL EXTRA_LABEL TIME_LABEL
+        set gameSkillType {}
+        set extra {}
+        set time 0
+        set vector {}
+        set GAME_SKILL_LABEL {}
+        set EXTRA_LABEL {}
+        set TIME_LABEL {}
+    }
+    method initFields_GameSkill {} {
+        
+        
+        
+        
+        my jset GAME_SKILL_LABEL "GameSkill: "
+        my jset EXTRA_LABEL "Extra: "
+        my jset TIME_LABEL "Time: "
+        return
+    }
+    
+    constructor {gameSkillType extra time} {
+        my initDefaults_GameSkill
+        next
+        my initFields_GameSkill
+        my setGameSkillType $gameSkillType
+        my setExtra $extra
+        my setTime $time
+        my jset vector [::BasicArrayListD new]
+        [::GameSkill::staticGet_hashMap] put [jstr [[[[::StringMaker new] append [[my getGameSkillType] getName]] append [[::CommonSeps::getInstance] jget SPACE]] append $extra]] [self]
+    }
+    
 
-sub new {
-    my ($class, $gameSkillType, $extra, $time) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->setGameSkillType($gameSkillType);
-        $self->setExtra($extra);
-        $self->setTime($time);
-        $self->{vector} = 'org::allbinary::util::BasicArrayListD'->new();
-        $org::allbinary::input::automation::module::game::skill::GameSkill::hashMap->put('org::allbinary::logic::string::StringMaker'->new()->append($self->getGameSkillType()->getName())->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE})->append($extra)->toString(), $self);
-    return $self;
+    method getGameSkillType {} {
+        return [my jget gameSkillType]
+    }
+    
+
+    method setGameSkillType {gameSkillType} {
+        my jset gameSkillType $gameSkillType
+    }
+    
+
+    method getExtra {} {
+        return [my jget extra]
+    }
+    
+
+    method setExtra {extra} {
+        my jset extra $extra
+    }
+    
+
+    method getTime {} {
+        return [my jget time]
+    }
+    
+
+    method setTime {time} {
+        my jset time $time
+    }
+    
+
+    method addProperty {gameSkillPropertyInterface} {
+        [my jget vector] add $gameSkillPropertyInterface
+    }
+    
+
+    method getProperties {} {
+        return [my jget vector]
+    }
+    
+    
+
+    method toString {} {
+        set commonSeps [::CommonSeps::getInstance]
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [my jget GAME_SKILL_LABEL]
+        $stringBuffer append [jstr [my getGameSkillType]]
+        $stringBuffer append [$commonSeps jget SPACE]
+        $stringBuffer append [my jget EXTRA_LABEL]
+        $stringBuffer append [my getExtra]
+        $stringBuffer append [$commonSeps jget SPACE]
+        $stringBuffer append [my jget TIME_LABEL]
+        $stringBuffer appendlong [my getTime]
+        return [jstr $stringBuffer]
+    }
+}
+jregisterclass {org.allbinary.input.automation.module.game.skill.GameSkill} ::GameSkill
+
+namespace eval ::GameSkill {
+    variable hashMapValue {}
+    variable hashMapSet 0
+    proc staticGet_hashMap {} {
+        variable hashMapValue
+        variable hashMapSet
+        if {!$hashMapSet} {
+            set hashMapSet 1
+            set hashMapValue [[::StdUtil::getInstance] createHashMap]
+        }
+        return $hashMapValue
+    }
+    proc staticSet_hashMap {value} {
+        variable hashMapValue
+        variable hashMapSet
+        set hashMapSet 1
+        set hashMapValue $value
+    }
+    proc getInstance {gameSkillType extra} {
+        return [[::GameSkill::staticGet_hashMap] get [jstr [[[[::StringMaker new] append [$gameSkillType getName]] append [[::CommonSeps::getInstance] jget SPACE]] append $extra]]]
+    }
 }
 
-
-sub getGameSkillType {
-    my ($self) = @_;
-        return $self->{gameSkillType};
-}
-
-
-sub setGameSkillType {
-    my ($self, $gameSkillType) = @_;
-        $self->{gameSkillType} = $gameSkillType;
-}
-
-
-sub getExtra {
-    my ($self) = @_;
-        return $self->{extra};
-}
-
-
-sub setExtra {
-    my ($self, $extra) = @_;
-        $self->{extra} = $extra;
-}
-
-
-sub getTime {
-    my ($self) = @_;
-        return $self->{time};
-}
-
-
-sub setTime {
-    my ($self, $time) = @_;
-        $self->{time} = $time;
-}
-
-
-sub addProperty {
-    my ($self, $gameSkillPropertyInterface) = @_;
-        $self->{vector}->add($gameSkillPropertyInterface);
-}
-
-
-sub getProperties {
-    my ($self) = @_;
-        return $self->{vector};
-}
-
-
-sub getInstance {
-    my ($class, $gameSkillType, $extra) = @_;
-        return $org::allbinary::input::automation::module::game::skill::GameSkill::hashMap->get('org::allbinary::logic::string::StringMaker'->new()->append($gameSkillType->getName())->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE})->append($extra)->toString());
-}
-
-
-sub toString {
-    my ($self) = @_;
-        my $commonSeps = 'org::allbinary::string::CommonSeps'->getInstance();
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($self->{GAME_SKILL_LABEL});
-        $stringBuffer->append($self->getGameSkillType()->toString());
-        $stringBuffer->append($commonSeps->{SPACE});
-        $stringBuffer->append($self->{EXTRA_LABEL});
-        $stringBuffer->append($self->getExtra());
-        $stringBuffer->append($commonSeps->{SPACE});
-        $stringBuffer->append($self->{TIME_LABEL});
-        $stringBuffer->appendlong($self->getTime());
-        return $stringBuffer->toString();
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonSeps ();
-
-1;
 

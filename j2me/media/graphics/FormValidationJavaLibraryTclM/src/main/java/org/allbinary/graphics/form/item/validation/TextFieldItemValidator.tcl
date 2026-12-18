@@ -24,10 +24,11 @@ oo::class create ::TextFieldItemValidator {
 
 oo::define ::TextFieldItemValidator {
     method initDefaults_TextFieldItemValidator {} {
-        my jset textFieldItem {}
-        my jset min 0
-        my jset max 0
-        my jset allowOnEmpty false
+        my variable textFieldItem min max allowOnEmpty
+        set textFieldItem {}
+        set min 0
+        set max 0
+        set allowOnEmpty false
     }
     method initFields_TextFieldItemValidator {} {
         
@@ -40,7 +41,6 @@ oo::define ::TextFieldItemValidator {
     constructor {textFieldItem min max allowOnEmpty} {
         my initDefaults_TextFieldItemValidator
         next
-        my initFields_TextFieldItemValidator
         my jset textFieldItem $textFieldItem
         my jset min $min
         my jset max $max
@@ -49,15 +49,16 @@ oo::define ::TextFieldItemValidator {
     
 
     method isValid {} {
+        my variable min max
         set booleanFactory [::BooleanFactory::getInstance]
         set result [$booleanFactory jget TRUE]
         set string [[my jget textFieldItem] getString]
         set textLength [string length $string]
-        if {[expr {[expr {[expr {$textLength == 0}] && [my jget allowOnEmpty]}] || [expr {[expr {$textLength > [my jget min]}] && [expr {$textLength < [my jget max]}]}]}]} {
+        if {[expr {[expr {[expr {$textLength == 0}] && [my jget allowOnEmpty]}] || [expr {[expr {$textLength > $min}] && [expr {$textLength < $max}]}]}]} {
         } else {
-            if {[expr {$textLength < [my jget min]}]} {
+            if {[expr {$textLength < $min}]} {
                 set result [$booleanFactory jget FALSE]
-            } elseif {[expr {$textLength > [my jget max]}]} {
+            } elseif {[expr {$textLength > $max}]} {
                 set result [$booleanFactory jget FALSE]
             }
         }
@@ -66,16 +67,17 @@ oo::define ::TextFieldItemValidator {
     
 
     method toList {} {
+        my variable textFieldItem min max
         set list [::BasicArrayListD new]
-        set string [[my jget textFieldItem] getString]
+        set string [$textFieldItem getString]
         set textLength [string length $string]
-        if {[expr {[expr {$textLength > [my jget min]}] && [expr {$textLength < [my jget max]}]}]} {
+        if {[expr {[expr {$textLength > $min}] && [expr {$textLength < $max}]}]} {
         } else {
-            set label [[my jget textFieldItem] getLabel]
+            set label [$textFieldItem getLabel]
             set name [jsubstring $label 0 [jint [expr {[string length $label] - 2}]]]
-            if {[expr {$textLength < [my jget min]}]} {
+            if {[expr {$textLength < $min}]} {
                 $list add [jstr [[[::StringMaker new] append $name] append " is to short"]]
-            } elseif {[expr {$textLength > [my jget max]}]} {
+            } elseif {[expr {$textLength > $max}]} {
                 $list add [jstr [[[::StringMaker new] append $name] append " is to long"]]
             }
         }

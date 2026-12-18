@@ -11,70 +11,69 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.gui.swing.workers
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::SwingWorker}
 
-package org::allbinary::gui::swing::workers::JListSwingWorker;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::gui::swing::workers::SwingWorker';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{jList} = undef;
-    $self->{listModel} = undef;
+if {[info object isa class ::JListSwingWorker]} {
+    oo::define ::JListSwingWorker superclass ::SwingWorker
+} else {
+oo::class create ::JListSwingWorker {
+    superclass ::SwingWorker
+}
 }
 
+oo::define ::JListSwingWorker {
+    method initDefaults_JListSwingWorker {} {
+        my variable jList listModel
+        set jList {}
+        set listModel {}
+    }
+    method initFields_JListSwingWorker {} {
+        
+        
+        return
+    }
+    
+    constructor {jList listModel} {
+        my initDefaults_JListSwingWorker
+        next
+        my setJList $jList
+        my setListModel $listModel
+    }
+    
 
-sub new {
-    my ($class, $jList, $listModel) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->setJList($jList);
-        $self->setListModel($listModel);
-    return $self;
+    method doInBackground {} {
+        return {}
+    }
+    
+
+    method done {} {
+        [my getJList] setModel [my getListModel]
+    }
+    
+
+    method getJList {} {
+        return [my jget jList]
+    }
+    
+
+    method setJList {jList} {
+        my jset jList $jList
+    }
+    
+
+    method getListModel {} {
+        return [my jget listModel]
+    }
+    
+
+    method setListModel {listModel} {
+        my jset listModel $listModel
+    }
+}
+jregisterclass {org.allbinary.gui.swing.workers.JListSwingWorker} ::JListSwingWorker
+
+namespace eval ::JListSwingWorker {
 }
 
-
-sub doInBackground {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub done {
-    my ($self) = @_;
-        $self->getJList()->setModel($self->getListModel());
-}
-
-
-sub getJList {
-    my ($self) = @_;
-        return $self->{jList};
-}
-
-
-sub setJList {
-    my ($self, $jList) = @_;
-        $self->{jList} = $jList;
-}
-
-
-sub getListModel {
-    my ($self) = @_;
-        return $self->{listModel};
-}
-
-
-sub setListModel {
-    my ($self, $listModel) = @_;
-        $self->{listModel} = $listModel;
-}
-
-use java::lang::Object ();
-# use javax::swing ();
-use org::allbinary::gui::swing::workers::SwingWorker ();
-
-1;
 

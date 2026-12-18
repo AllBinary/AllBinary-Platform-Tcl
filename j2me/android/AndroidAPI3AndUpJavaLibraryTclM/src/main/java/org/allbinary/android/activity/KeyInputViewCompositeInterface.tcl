@@ -11,24 +11,31 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.android.activity
 
-# Java interface
-package org::allbinary::android::activity::KeyInputViewCompositeInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::android::activity::ViewCompositeInterface';
-
-
-
-sub setKeyInputView {
-    my ($self, $keyInputView) = @_;
-    die "abstract method setKeyInputView";
+if {[info object isa class ::KeyInputViewCompositeInterface]} {
+    oo::define ::KeyInputViewCompositeInterface superclass ::JObject
+} else {
+oo::class create ::KeyInputViewCompositeInterface {
+    superclass ::JObject
+}
 }
 
-# use android::view::View ();
-use org::allbinary::android::activity::ViewCompositeInterface ();
+oo::define ::KeyInputViewCompositeInterface {
+    method initDefaults_KeyInputViewCompositeInterface {} {
+    }
+    method initFields_KeyInputViewCompositeInterface {} {
+        return
+    }
+    
 
-1;
+    method setKeyInputView {keyInputView} {
+        ::error [jexception AbstractMethodError setKeyInputView]
+    }
+}
+jregisterclass {org.allbinary.android.activity.KeyInputViewCompositeInterface} ::KeyInputViewCompositeInterface {::ViewCompositeInterface}
+
+namespace eval ::KeyInputViewCompositeInterface {
+}
+
 

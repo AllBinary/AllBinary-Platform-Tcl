@@ -11,37 +11,56 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.dhtml.style.color
 
-package org::allbinary::logic::visual::dhtml::style::color::ColorsData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::visual::dhtml::style::color::ColorsData'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{NAME} = "COLORS_NAME";
+if {[info object isa class ::ColorsData]} {
+    oo::define ::ColorsData superclass ::JObject
+} else {
+oo::class create ::ColorsData {
+    superclass ::JObject
+}
 }
 
+oo::define ::ColorsData {
+    method initDefaults_ColorsData {} {
+        my variable NAME
+        set NAME {}
+    }
+    method initFields_ColorsData {} {
+        my jset NAME "COLORS_NAME"
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_ColorsData
+        next
+        my initFields_ColorsData
+    }
+}
+jregisterclass {org.allbinary.logic.visual.dhtml.style.color.ColorsData} ::ColorsData
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::visual::dhtml::style::color::ColorsData::instance;
+namespace eval ::ColorsData {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::ColorsData new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::ColorsData::staticGet_instance]
+    }
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-
-1;
 

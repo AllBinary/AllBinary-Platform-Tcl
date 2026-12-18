@@ -11,87 +11,96 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image
 
-package org::allbinary::media::image::ImageRotationUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::image::ImageRotationUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{imageJ2SERotationUtil} = 'org::allbinary::media::image::ImageJ2SERotationUtil'->getInstance();
+if {[info object isa class ::ImageRotationUtil]} {
+    oo::define ::ImageRotationUtil superclass ::JObject
+} else {
+oo::class create ::ImageRotationUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::ImageRotationUtil {
+    method initDefaults_ImageRotationUtil {} {
+        my variable imageJ2SERotationUtil
+        set imageJ2SERotationUtil {}
+    }
+    method initFields_ImageRotationUtil {} {
+        my jset imageJ2SERotationUtil [::ImageJ2SERotationUtil::getInstance]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_ImageRotationUtil
+        next
+        my initFields_ImageRotationUtil
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::media::image::ImageRotationUtil::instance;
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-sub rotateImage {
-    my ($self, $originalImage, $image, $totalAngle) = @_;
-        if ($image->isMutable()) {
-            my $j2seImage = $image;
-            my $newBufferedImage = $j2seImage->getImage();
-            my $originalAwtImage = undef;
-            if ($originalImage->isMutable()) {
-                my $originalJ2SEImage = $originalImage;
-                $originalAwtImage = $originalJ2SEImage->getImage();
+    method rotateImage {originalImage image totalAngle} {
+        if {[$image isMutable]} {
+            set j2seImage $image
+            set newBufferedImage [$j2seImage getImage]
+            set originalAwtImage {}
+            if {[$originalImage isMutable]} {
+                set originalJ2SEImage $originalImage
+                set originalAwtImage [$originalJ2SEImage getImage]
             } else {
-                my $originalJ2SEImage = $originalImage;
-                $originalAwtImage = $originalJ2SEImage->getImage();
+                set originalJ2SEImage $originalImage
+                set originalAwtImage [$originalJ2SEImage getImage]
             }
-            $self->{imageJ2SERotationUtil}->rotateImage($originalAwtImage, $newBufferedImage, $totalAngle);
+            [my jget imageJ2SERotationUtil] rotateImage $originalAwtImage $newBufferedImage $totalAngle
         } else {
-            'org::allbinary::logic::communication::log::PreLogUtil'->putOE("Not Mutable", $self, "getRotatedImage", ("Exception"));
+            ::PreLogUtil::putOE "Not Mutable" [self] "getRotatedImage" [jexception Exception {}]
         }
-}
+    }
+    
 
-
-# throws Exception
-sub createRotatedImage {
-    my ($self, $originalImage, $rotationInDegrees) = @_;
-        my $image = 'org::allbinary::media::image::ImageCreationUtil'->getInstance()->createImageWH($originalImage->getWidth(), $originalImage->getHeight());
-        if ($image->isMutable()) {
-            my $originalAwtImage = undef;
-            if ($originalImage->isMutable()) {
-                my $originalJ2SEImage = $originalImage;
-                $originalAwtImage = $originalJ2SEImage->getImage();
+    method createRotatedImage {originalImage rotationInDegrees} {
+        set image [[::ImageCreationUtil::getInstance] createImageWH [$originalImage getWidth] [$originalImage getHeight]]
+        if {[$image isMutable]} {
+            set originalAwtImage {}
+            if {[$originalImage isMutable]} {
+                set originalJ2SEImage $originalImage
+                set originalAwtImage [$originalJ2SEImage getImage]
             } else {
-                my $originalJ2SEImage = $originalImage;
-                $originalAwtImage = $originalJ2SEImage->getImage();
+                set originalJ2SEImage $originalImage
+                set originalAwtImage [$originalJ2SEImage getImage]
             }
-            my $j2seImage = $image;
-            my $newBufferedImage = $j2seImage->getImage();
-            my $bufferedImage = $self->{imageJ2SERotationUtil}->createRotatedImage($originalAwtImage, $newBufferedImage, $rotationInDegrees);
-            return $image;
+            set j2seImage $image
+            set newBufferedImage [$j2seImage getImage]
+            set bufferedImage [[my jget imageJ2SERotationUtil] createRotatedImage $originalAwtImage $newBufferedImage $rotationInDegrees]
+            return $image
         } else {
-            die ("Not Mutable");
+            ::error [jexception Exception "Not Mutable"]
         }
+    }
+}
+jregisterclass {org.allbinary.media.image.ImageRotationUtil} ::ImageRotationUtil
+
+namespace eval ::ImageRotationUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::ImageRotationUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::ImageRotationUtil::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use java::awt::image::BufferedImage ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::microemu::device::j2se::J2SEImmutableImage ();
-use org::microemu::device::j2se::J2SEMutableImage ();
-use org::allbinary::media::image::ImageJ2SERotationUtil ();
-use org::allbinary::media::image::ImageCreationUtil ();
-
-1;
 

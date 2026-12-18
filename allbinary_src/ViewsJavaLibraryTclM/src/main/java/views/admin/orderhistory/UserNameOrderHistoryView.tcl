@@ -11,159 +11,152 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.admin.orderhistory
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::HttpStoreComponentView}
 
-package views::admin::orderhistory::UserNameOrderHistoryView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'views::business::context::modules::storefront::HttpStoreComponentView','org::allbinary::logic::control::validate::ValidationComponentInterface','org::allbinary::data::tree::dom::DomNodeInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{request} = undef;
-    $self->{userName} = undef;
-    $self->{shipped} = undef;
-    $self->{partiallyShipped} = undef;
-    $self->{processing} = undef;
-    $self->{preprocessing} = undef;
-    $self->{cancelled} = undef;
-    $self->{ON} = "on";
+if {[info object isa class ::UserNameOrderHistoryView]} {
+    oo::define ::UserNameOrderHistoryView superclass ::HttpStoreComponentView
+} else {
+oo::class create ::UserNameOrderHistoryView {
+    superclass ::HttpStoreComponentView
+}
 }
 
+oo::define ::UserNameOrderHistoryView {
+    method initDefaults_UserNameOrderHistoryView {} {
+        my variable logUtil request userName shipped partiallyShipped processing preprocessing cancelled ON
+        set logUtil {}
+        set request {}
+        set userName {}
+        set shipped {}
+        set partiallyShipped {}
+        set processing {}
+        set preprocessing {}
+        set cancelled {}
+        set ON {}
+    }
+    method initFields_UserNameOrderHistoryView {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        
+        
+        
+        
+        
+        my jset ON "on"
+        return
+    }
+    
+    constructor {transformInfoInterface} {
+        my initDefaults_UserNameOrderHistoryView
+        next $transformInfoInterface
+        my initFields_UserNameOrderHistoryView
+        my jset request [[my getPageContext] getRequest]
+        my jset userName [[my jget request] getParameter [::UserData::staticGet_USERNAME]]
+        my jset preprocessing [[my jget request] getParameter [::OrderHistoryData::staticGet_PREPROCESSINGNAME]]
+        my jset shipped [[my jget request] getParameter [::OrderHistoryData::staticGet_SHIPPEDNAME]]
+        my jset partiallyShipped [[my jget request] getParameter [::OrderHistoryData::staticGet_PARTIALLYSHIPPEDNAME]]
+        my jset processing [[my jget request] getParameter [::OrderHistoryData::staticGet_PROCESSINGNAME]]
+        my jset cancelled [[my jget request] getParameter [::OrderHistoryData::staticGet_CANCELLEDNAME]]
+    }
+    
 
-sub new {
-    my ($class, $transformInfoInterface) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{request} = $self->getPageContext()->getRequest();
-        $self->{userName} = $self->{request}->getParameter($org::allbinary::business::user::UserData::USERNAME);
-        $self->{preprocessing} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::PREPROCESSINGNAME);
-        $self->{shipped} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::SHIPPEDNAME);
-        $self->{partiallyShipped} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::PARTIALLYSHIPPEDNAME);
-        $self->{processing} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::PROCESSINGNAME);
-        $self->{cancelled} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::CANCELLEDNAME);
-    return $self;
-}
+    method addDomNodeInterfaces {} {
+        my addDomNodeInterface [self]
+    }
+    
 
-
-sub addDomNodeInterfaces {
-    my ($self) = @_;
-        $self->addDomNodeInterface($self);
-}
-
-
-# throws Exception
-sub view {
-    my ($self) = @_;
+    method view {} {
         try {
-            $self->addDomNodeInterfaces();
-            return $self->SUPER::view();
-        } catch ($e) {
-            if ($views::admin::orderhistory::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::admin::orderhistory::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "view()", $e);
+            my addDomNodeInterfaces
+            return [my [jsupermethod [self class] view]]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "view()" $e
             }
-            die $e;
+            ::error $e
         }
-}
+    }
+    
 
-
-sub toXmlNode {
-    my ($self, $document) = @_;
+    method toXmlNode {document} {
+        my variable logUtil
         try {
-            my $node = $document->createElement($org::allbinary::business::user::commerce::inventory::order::OrderData::ORDERS);
-            my $orderHistoryEntity = 'org::allbinary::data::tables::user::commerce::inventory::order::OrderHistoryEntity'->new();
-            my $orderReviewVector = $orderHistoryEntity->getOrders($self->{userName});
-            my $size = $orderReviewVector->size();
-            for (my $index = 0; $index < $size; $index++) {
-                my $orderHistory = $orderReviewVector->get($index);
-                my $orderHistoryNode = $orderHistory->toXmlNode($document);
-                my $orderNode = $document->createElement($orderHistory->getPaymentMethod());
-                $node->appendChild($orderHistory->toXmlNode($document));
+            set node [$document createElement [::OrderData::staticGet_ORDERS]]
+            set orderHistoryEntity [::OrderHistoryEntity new]
+            set orderReviewVector [$orderHistoryEntity getOrders [my jget userName]]
+            set size [$orderReviewVector size]
+            for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                set orderHistory [$orderReviewVector get $index]
+                set orderHistoryNode [$orderHistory toXmlNode $document]
+                set orderNode [$document createElement [$orderHistory getPaymentMethod]]
+                $node appendChild [$orderHistory toXmlNode $document]
             }
-            if ($views::admin::orderhistory::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::admin::orderhistory::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                $self->{logUtil}->putF("Attempt to View a users order history", $self, "view");
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                $logUtil putF "Attempt to View a users order history" [self] "view"
             }
-            $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::PREPROCESSINGNAME, $org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::PREPROCESSING));
-            $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::PROCESSINGNAME, $org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::PROCESSING));
-            $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::CANCELLEDNAME, $org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::CANCELLED));
-            $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::PARTIALLYSHIPPEDNAME, $org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::PARTIALLYSHIPPED));
-            $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::SHIPPEDNAME, $org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::SHIPPED));
-            $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $org::allbinary::globals::GLOBALS2::VIEWNAME, $org::allbinary::globals::GLOBALS2::VIEW));
-            return $node;
-        } catch ($e) {
-            if ($views::admin::orderhistory::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::admin::orderhistory::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{XSLLOGGINGERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, "toXmlNode", $e);
+            $node appendChild [::ModDomHelper::createNameValueNodes $document [::OrderHistoryData::staticGet_PREPROCESSINGNAME] [::OrderHistoryData::staticGet_PREPROCESSING]]
+            $node appendChild [::ModDomHelper::createNameValueNodes $document [::OrderHistoryData::staticGet_PROCESSINGNAME] [::OrderHistoryData::staticGet_PROCESSING]]
+            $node appendChild [::ModDomHelper::createNameValueNodes $document [::OrderHistoryData::staticGet_CANCELLEDNAME] [::OrderHistoryData::staticGet_CANCELLED]]
+            $node appendChild [::ModDomHelper::createNameValueNodes $document [::OrderHistoryData::staticGet_PARTIALLYSHIPPEDNAME] [::OrderHistoryData::staticGet_PARTIALLYSHIPPED]]
+            $node appendChild [::ModDomHelper::createNameValueNodes $document [::OrderHistoryData::staticGet_SHIPPEDNAME] [::OrderHistoryData::staticGet_SHIPPED]]
+            $node appendChild [::ModDomHelper::createNameValueNodes $document [::GLOBALS2::staticGet_VIEWNAME] [::GLOBALS2::staticGet_VIEW]]
+            return $node
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget XSLLOGGINGERROR]]} {
+                $logUtil put [[my jget commonStrings] jget FAILURE] [self] "toXmlNode" $e
             }
-            return undef;
+            return {}
         }
-}
-
-
-sub isValid {
-    my ($self) = @_;
-        if ($views::admin::orderhistory::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::admin::orderhistory::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("Started", $self, $self->{commonStrings}->{IS_VALID});
+    }
+    
+    method isValid {args} {
+        if {[llength $args] == 0} {
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            [my jget logUtil] putF "Started" [self] [[my jget commonStrings] jget IS_VALID]
         }
-        if ('org::allbinary::business::user::username::UserName'->getInstance()->isValid($self->{userName}) == 1) {
-            return 1;
+        if {[expr {[[::UserName::getInstance] isValid [my jget userName]] == true}]} {
+            return true
         }
-        return 0;
-}
-
-
-sub toValidationInfoDoc {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub toValidationInfoNode {
-    my ($self, $document) = @_;
-        return undef;
-}
-
-
-sub validationInfo {
-    my ($self) = @_;
-        if (!defined($self->{userName})) {
-            return "No User Name Specified<br />";
+        return false
+            return
         }
-        if ('org::allbinary::business::user::username::UserName'->getInstance()->isValid($self->{userName}) == 0) {
-            return "Invalid User Name<br />";
+        return [next {*}$args]
+    }
+    
+
+    method toValidationInfoDoc {} {
+        return {}
+    }
+    
+
+    method toValidationInfoNode {document} {
+        return {}
+    }
+    
+
+    method validationInfo {} {
+        my variable userName
+        if {[expr {$userName eq {}}]} {
+            return "No User Name Specified<br />"
         }
-        return "Unknown Error<br />";
+        if {[expr {[[::UserName::getInstance] isValid $userName] == false}]} {
+            return "Invalid User Name<br />"
+        }
+        return "Unknown Error<br />"
+    }
+    
+
+    method getTransformInfoInterface {} {
+        return [my [jsupermethod [self class] getTransformInfoInterface]]
+    }
+}
+jregisterclass {views.admin.orderhistory.UserNameOrderHistoryView} ::UserNameOrderHistoryView {::ValidationComponentInterface ::DomNodeInterface}
+
+namespace eval ::UserNameOrderHistoryView {
 }
 
-
-# throws Exception
-sub getTransformInfoInterface {
-    my ($self) = @_;
-        return $self->SUPER::getTransformInfoInterface();
-}
-
-use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-# use javax::servlet::http::HttpServletRequest ();
-use org::allbinary::business::user::UserData ();
-use org::allbinary::business::user::commerce::inventory::order::OrderData ();
-use org::allbinary::business::user::commerce::inventory::order::OrderHistory ();
-use org::allbinary::business::user::commerce::inventory::order::OrderHistoryData ();
-use org::allbinary::business::user::username::UserName ();
-use org::allbinary::data::tables::user::commerce::inventory::order::OrderHistoryEntity ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::globals::GLOBALS2 ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::control::validate::ValidationComponentInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use views::business::context::modules::storefront::HttpStoreComponentView ();
-
-1;
 

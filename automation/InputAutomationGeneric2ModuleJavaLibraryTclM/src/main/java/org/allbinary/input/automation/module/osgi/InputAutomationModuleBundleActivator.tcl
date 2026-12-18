@@ -11,151 +11,137 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.osgi
 
-package org::allbinary::input::automation::module::osgi::InputAutomationModuleBundleActivator;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::osgi::framework::BundleActivator';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{inputAutomationModuleInterface} = undef;
-    $self->{serviceFactory} = undef;
+if {[info object isa class ::InputAutomationModuleBundleActivator]} {
+    oo::define ::InputAutomationModuleBundleActivator superclass ::JObject
+} else {
+oo::class create ::InputAutomationModuleBundleActivator {
+    superclass ::JObject
+}
 }
 
+oo::define ::InputAutomationModuleBundleActivator {
+    method initDefaults_InputAutomationModuleBundleActivator {} {
+        my variable logUtil commonStrings inputAutomationModuleInterface serviceFactory
+        set logUtil {}
+        set commonStrings {}
+        set inputAutomationModuleInterface {}
+        set serviceFactory {}
+    }
+    method initFields_InputAutomationModuleBundleActivator {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_InputAutomationModuleBundleActivator
+        next
+        my initFields_InputAutomationModuleBundleActivator
+        my init
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->init();
-    return $self;
-}
+    method init {} {
+        ::error [jexception RuntimeException {}]
+    }
+    
 
-
-# throws Exception
-sub init {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-sub getInputAutomationConfigurationModuleChangeListener {
-    my ($self, $context) = @_;
-        my $serviceReference = $context->getServiceReference('bundle::input::automation::module::configuration::InputAutomationConfigurationModuleChangeListener'->getName());
-        if (defined($serviceReference)) {
-            my $inputAutomationConfigurationModuleChangeListener = $context->getService($serviceReference);
-            if (!defined($inputAutomationConfigurationModuleChangeListener)) {
-                die ("No Service For ServiceReference");
+    method getInputAutomationConfigurationModuleChangeListener {context} {
+        set serviceReference [$context getServiceReference [{::InputAutomationConfigurationModuleChangeListener} getName]]
+        if {[expr {$serviceReference ne {}}]} {
+            set inputAutomationConfigurationModuleChangeListener [$context getService $serviceReference]
+            if {[expr {$inputAutomationConfigurationModuleChangeListener eq {}}]} {
+                ::error [jexception Exception "No Service For ServiceReference"]
             }
-            return $inputAutomationConfigurationModuleChangeListener;
+            return $inputAutomationConfigurationModuleChangeListener
         } else {
-            $self->{logUtil}->putF("No ServiceReference: " . 'bundle::input::automation::module::configuration::InputAutomationConfigurationModuleChangeListener'->getName(), $self, "addModules");
-            return undef;
+            [my jget logUtil] putF [string cat "No ServiceReference: " [{::InputAutomationConfigurationModuleChangeListener} getName]] [self] "addModules"
+            return {}
         }
-}
+    }
+    
 
-
-sub addModules {
-    my ($self, $context) = @_;
+    method addModules {context} {
+        my variable logUtil commonStrings
         try {
-            $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "addModules");
-            my $inputAutomationConfigurationModuleChangeListener = $self->getInputAutomationConfigurationModuleChangeListener($context);
-            if (defined($inputAutomationConfigurationModuleChangeListener)) {
-                for (my $index = 0; $index < scalar(@{$self->getInputAutomationModuleInterface()}); $index++) {
-                    my $inputAutomationConfigurationModuleChangeEvent = 'org::allbinary::input::automation::configuration::InputAutomationConfigurationUtil'->getChangeEvent($self->getInputAutomationModuleInterface()->[$index]);
-                    $inputAutomationConfigurationModuleChangeListener->onAdd($inputAutomationConfigurationModuleChangeEvent);
+            $logUtil putF [$commonStrings jget START] [self] "addModules"
+            set inputAutomationConfigurationModuleChangeListener [my getInputAutomationConfigurationModuleChangeListener $context]
+            if {[expr {$inputAutomationConfigurationModuleChangeListener ne {}}]} {
+                for {set index 0} {[expr {$index < [[my getInputAutomationModuleInterface] length]}]} {jpostincr index 1} {
+                    set inputAutomationConfigurationModuleChangeEvent [::InputAutomationConfigurationUtil::getChangeEvent [[my getInputAutomationModuleInterface] get $index]]
+                    $inputAutomationConfigurationModuleChangeListener onAdd $inputAutomationConfigurationModuleChangeEvent
                 }
             }
-        } catch ($e) {
-            $self->{logUtil}->putF($self->{commonStrings}->{EXCEPTION}, $self, "addModules");
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil putF [$commonStrings jget EXCEPTION] [self] "addModules"
         }
-}
+    }
+    
 
+    method registerAsService {bundleContext} {
+        ::OSGIActivatorUtil::registerAsService $bundleContext [my getServiceFactory] [{::InputAutomationModuleServiceInterface} getName]
+    }
+    
 
-# throws Exception
-sub registerAsService {
-    my ($self, $bundleContext) = @_;
-        'org::allbinary::osgi::OSGIActivatorUtil'->registerAsService($bundleContext, $self->getServiceFactory(), 'bundle::input::automation::module::InputAutomationModuleServiceInterface'->getName());
-}
-
-
-sub removeModules {
-    my ($self, $context) = @_;
+    method removeModules {context} {
+        my variable logUtil commonStrings
         try {
-            $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "removeModules");
-            my $inputAutomationConfigurationModuleChangeListener = $self->getInputAutomationConfigurationModuleChangeListener($context);
-            if (defined($inputAutomationConfigurationModuleChangeListener)) {
-                for (my $index = 0; $index < scalar(@{$self->getInputAutomationModuleInterface()}); $index++) {
-                    my $inputAutomationConfigurationModuleChangeEvent = 'org::allbinary::input::automation::configuration::InputAutomationConfigurationUtil'->getChangeEvent($self->getInputAutomationModuleInterface()->[$index]);
-                    $inputAutomationConfigurationModuleChangeListener->onRemove($inputAutomationConfigurationModuleChangeEvent);
+            $logUtil putF [$commonStrings jget START] [self] "removeModules"
+            set inputAutomationConfigurationModuleChangeListener [my getInputAutomationConfigurationModuleChangeListener $context]
+            if {[expr {$inputAutomationConfigurationModuleChangeListener ne {}}]} {
+                for {set index 0} {[expr {$index < [[my getInputAutomationModuleInterface] length]}]} {jpostincr index 1} {
+                    set inputAutomationConfigurationModuleChangeEvent [::InputAutomationConfigurationUtil::getChangeEvent [[my getInputAutomationModuleInterface] get $index]]
+                    $inputAutomationConfigurationModuleChangeListener onRemove $inputAutomationConfigurationModuleChangeEvent
                 }
             }
-        } catch ($e) {
-            $self->{logUtil}->putF($self->{commonStrings}->{EXCEPTION}, $self, "removeModules");
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil putF [$commonStrings jget EXCEPTION] [self] "removeModules"
         }
+    }
+    
+
+    method start {context} {
+        my variable commonStrings
+        [my jget logUtil] putF [$commonStrings jget START] [self] [$commonStrings jget START]
+        my addModules $context
+        my registerAsService $context
+    }
+    
+
+    method stop {context} {
+        [my jget logUtil] putF [[my jget commonStrings] jget START] [self] "stop"
+        my removeModules $context
+    }
+    
+
+    method getInputAutomationModuleInterface {} {
+        return [my jget inputAutomationModuleInterface]
+    }
+    
+
+    method setInputAutomationModuleInterface {inputAutomationModuleInterface} {
+        my jset inputAutomationModuleInterface $inputAutomationModuleInterface
+    }
+    
+
+    method getServiceFactory {} {
+        return [my jget serviceFactory]
+    }
+    
+
+    method setServiceFactory {serviceObject} {
+        my jset serviceFactory $serviceObject
+    }
+}
+jregisterclass {org.allbinary.input.automation.module.osgi.InputAutomationModuleBundleActivator} ::InputAutomationModuleBundleActivator {::BundleActivator}
+
+namespace eval ::InputAutomationModuleBundleActivator {
 }
 
-
-# throws Exception
-sub start {
-    my ($self, $context) = @_;
-        $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{START});
-        $self->addModules($context);
-        $self->registerAsService($context);
-}
-
-
-# throws Exception
-sub stop {
-    my ($self, $context) = @_;
-        $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "stop");
-        $self->removeModules($context);
-}
-
-
-sub getInputAutomationModuleInterface {
-    my ($self) = @_;
-        return $self->{inputAutomationModuleInterface};
-}
-
-
-sub setInputAutomationModuleInterface {
-    my ($self, $inputAutomationModuleInterface) = @_;
-        $self->{inputAutomationModuleInterface} = $inputAutomationModuleInterface;
-}
-
-
-sub getServiceFactory {
-    my ($self) = @_;
-        return $self->{serviceFactory};
-}
-
-
-sub setServiceFactory {
-    my ($self, $serviceObject) = @_;
-        $self->{serviceFactory} = $serviceObject;
-}
-
-use java::lang::Object ();
-use org::osgi::framework::BundleActivator ();
-use org::osgi::framework::BundleContext ();
-use org::osgi::framework::ServiceFactory ();
-use org::osgi::framework::ServiceReference ();
-use bundle::input::automation::module::InputAutomationModuleServiceInterface ();
-use bundle::input::automation::module::configuration::InputAutomationConfigurationModuleChangeListener ();
-use org::allbinary::input::automation::configuration::InputAutomationConfigurationModuleChangeEvent ();
-use org::allbinary::input::automation::configuration::InputAutomationConfigurationUtil ();
-use org::allbinary::input::automation::module::InputAutomationModuleFactoryInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::osgi::OSGIActivatorUtil ();
-use org::allbinary::string::CommonStrings ();
-
-1;
 

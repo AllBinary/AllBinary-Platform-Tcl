@@ -23,7 +23,8 @@ oo::class create ::PointsLayerFactory {
 
 oo::define ::PointsLayerFactory {
     method initDefaults_PointsLayerFactory {} {
-        my jset points 0
+        my variable points
+        set points 0
     }
     method initFields_PointsLayerFactory {} {
         
@@ -33,7 +34,6 @@ oo::define ::PointsLayerFactory {
     constructor {points} {
         my initDefaults_PointsLayerFactory
         next
-        my initFields_PointsLayerFactory
         my jset points $points
     }
     

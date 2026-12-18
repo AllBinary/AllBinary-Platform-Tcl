@@ -17,9 +17,7 @@ oo::define ::CompleteMotionGestureInputEventListener {
     }
 
     constructor {} {
-        my initDefaults_CompleteMotionGestureInputEventListener
         next
-        my initFields_CompleteMotionGestureInputEventListener
     }
     
 

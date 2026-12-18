@@ -30,9 +30,7 @@ oo::define ::J2MEGameKey {
     }
     
     constructor {key keyName} {
-        my initDefaults_J2MEGameKey
         next $key $keyName
-        my initFields_J2MEGameKey
         set id [my getId]
         if {[expr {$id >= 0}]} {
             set inputFactory [::InputFactory::getInstance]

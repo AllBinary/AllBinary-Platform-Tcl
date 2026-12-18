@@ -11,91 +11,86 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.inventory.item
 
-package org::allbinary::business::user::commerce::inventory::item::BasicItemView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::data::tree::dom::DomNodeInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{basicItemData} = 'org::allbinary::business::user::commerce::inventory::item::BasicItemData'->getInstance();
-    $self->{itemInterface} = undef;
-    $self->{vector} = undef;
+if {[info object isa class ::BasicItemView]} {
+    oo::define ::BasicItemView superclass ::JObject
+} else {
+oo::class create ::BasicItemView {
+    superclass ::JObject
+}
 }
 
+oo::define ::BasicItemView {
+    method initDefaults_BasicItemView {} {
+        my variable logUtil commonStrings basicItemData itemInterface vector
+        set logUtil {}
+        set commonStrings {}
+        set basicItemData {}
+        set itemInterface {}
+        set vector {}
+    }
+    method initFields_BasicItemView {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset basicItemData [::BasicItemData::getInstance]
+        
+        
+        return
+    }
+    
+    constructor {itemInterface vector} {
+        my initDefaults_BasicItemView
+        next
+        my initFields_BasicItemView
+        my jset itemInterface $itemInterface
+        my jset vector $vector
+    }
+    
 
-sub new {
-    my ($class, $itemInterface, $vector) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{itemInterface} = $itemInterface;
-        $self->{vector} = $vector;
-    return $self;
-}
-
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-        if ($org::allbinary::business::user::commerce::inventory::item::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::user::commerce::inventory::item::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{PRODUCTSEARCHLOGGING})) {
-            $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "toXmlNode");
+    method toXmlNode {document} {
+        my variable basicItemData itemInterface vector
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget PRODUCTSEARCHLOGGING]]} {
+            [my jget logUtil] putF [[my jget commonStrings] jget START] [self] "toXmlNode"
         }
-        my $hashMap = $self->{itemInterface}->toHashMap();
-        my $EMPTY_STRING = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-        $hashMap->put($self->{basicItemData}->{IMAGE}, $EMPTY_STRING);
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
-        my $keySet = $hashMap->keySet();
-        my $node = $document->createElement($self->{basicItemData}->{ITEM});
-        my $nameArray = $keySet->toArray();
-        my $size2 = scalar(@{$nameArray});
-        for (my $index = 0; $index < $size2; $index++) {
-            my $name = $nameArray->[$index];
-            my $value = $hashMap->get($name);
-            $value = $stringUtil->getNonNull($value);
-            $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $name, $value));
+        set hashMap [$itemInterface toHashMap]
+        set EMPTY_STRING [[::StringUtil::getInstance] jget EMPTY_STRING]
+        $hashMap put [$basicItemData jget IMAGE] $EMPTY_STRING
+        set stringUtil [::StringUtil::getInstance]
+        set keySet [$hashMap keySet]
+        set node [$document createElement [$basicItemData jget ITEM]]
+        set nameArray [$keySet toArray]
+        set size2 [$nameArray length]
+        for {set index 0} {[expr {$index < $size2}]} {jpostincr index 1} {
+            set name [$nameArray get $index]
+            set value [$hashMap get $name]
+            set value [$stringUtil getNonNull $value]
+            $node appendChild [::ModDomHelper::createNameValueNodes $document $name $value]
         }
-        my $totalNode = 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $self->{basicItemData}->{TOTAL}, $self->{itemInterface}->getTotal()->toString());
-        $node->appendChild($totalNode);
-        my $size = $self->{vector}->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $domNodeInterface = $self->{vector}->get($index);
-            my $customNode = $domNodeInterface->toXmlNode($document);
-            $node->appendChild($customNode);
+        set totalNode [::ModDomHelper::createNameValueNodes $document [$basicItemData jget TOTAL] [jstr [$itemInterface getTotal]]]
+        $node appendChild $totalNode
+        set size [$vector size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set domNodeInterface [$vector get $index]
+            set customNode [$domNodeInterface toXmlNode $document]
+            $node appendChild $customNode
         }
-        return $node;
+        return $node
+    }
+    
+
+    method toXmlDoc {} {
+        return {}
+    }
+    
+
+    method view {} {
+        return {}
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.inventory.item.BasicItemView} ::BasicItemView {::DomNodeInterface}
+
+namespace eval ::BasicItemView {
 }
 
-
-sub toXmlDoc {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub view {
-    my ($self) = @_;
-        return undef;
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-# use java::util::Set ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::business::user::commerce::inventory::item::BasicItemData ();
-
-1;
 

@@ -11,127 +11,177 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.gui.dialog
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::JDialog ::ARunnable}
 
-package org::allbinary::gui::dialog::FileJDialog;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{finishedListenerInterface} = undef;
-    $self->{jFileChooser1} = undef;
+if {[info object isa class ::FileJDialog]} {
+    oo::define ::FileJDialog superclass ::JDialog
+} else {
+oo::class create ::FileJDialog {
+    superclass ::JDialog
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new0(@arguments) if scalar(@arguments) == 0;
-    return $class->_new2(@arguments) if scalar(@arguments) == 2;
-    die "No constructor of FileJDialog takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new0 {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        # super(...) made $self above
-        $self->initComponents();
-        $self->getJFileChooser1()->setMultiSelectionEnabled(1);
-    return $self;
-}
-
-
-sub _new2 {
-    my ($class, $parent, $modal) = @_;
-    my $self = $class->SUPER::new($parent, $modal);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->initComponents();
-        $self->getJFileChooser1()->setMultiSelectionEnabled(1);
-    return $self;
-}
-
-
-sub addFinishedListener {
-    my ($self, $finishedListenerInterface) = @_;
-        $self->{finishedListenerInterface} = $finishedListenerInterface;
-}
-
-
-sub initComponents {
-    my ($self) = @_;
-        $self->{jFileChooser1} = 'javax::swing::JFileChooser'->new();
-        $self->setDefaultCloseOperation($org::allbinary::gui::dialog::javax::swing->{WindowConstants}->{DISPOSE_ON_CLOSE});
-        $self->{jFileChooser1}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN66188 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
-            
-
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->jFileChooser1ActionPerformed($evt);
+oo::define ::FileJDialog {
+    method initDefaults_FileJDialog {} {
+        my variable logUtil finishedListenerInterface jFileChooser1
+        set logUtil {}
+        set finishedListenerInterface {}
+        set jFileChooser1 {}
+    }
+    method initFields_FileJDialog {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_FileJDialog
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 0} {
+                lappend jctorCalls [list jctor_FileJDialog_1 {*}$jctorArgs]
+                next 
+                my initFields_FileJDialog
+                break
             }
+            if {[llength $jctorArgs] == 2} {
+                lassign $jctorArgs parent modal
+                lappend jctorCalls [list jctor_FileJDialog_2 {*}$jctorArgs]
+                next $parent $modal
+                my initFields_FileJDialog
+                break
             }
-            'java::awt::event::ActionListener::AnonymousN66188'->can('new') ? 'java::awt::event::ActionListener::AnonymousN66188'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN66188')
-        });
-        my $layout = 'org::jdesktop::layout::GroupLayout'->new($self->getContentPane());
-        $self->getContentPane()->setLayout($layout);
-        $layout->setHorizontalGroup($layout->createParallelGroup($org::allbinary::gui::dialog::org::jdesktop->{layout}->{GroupLayout}->{LEADING})->add($org::allbinary::gui::dialog::org::jdesktop->{layout}->{GroupLayout}->{TRAILING}, $layout->createSequentialGroup()->addContainerGap($org::allbinary::gui::dialog::org::jdesktop->{layout}->{GroupLayout}->{DEFAULT_SIZE}, 32767)->add($self->{jFileChooser1}, $org::allbinary::gui::dialog::org::jdesktop->{layout}->{GroupLayout}->{PREFERRED_SIZE}, $org::allbinary::gui::dialog::org::jdesktop->{layout}->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::gui::dialog::org::jdesktop->{layout}->{GroupLayout}->{PREFERRED_SIZE})->addContainerGap()));
-        $layout->setVerticalGroup($layout->createParallelGroup($org::allbinary::gui::dialog::org::jdesktop->{layout}->{GroupLayout}->{LEADING})->add($layout->createSequentialGroup()->addContainerGap()->add($self->{jFileChooser1}, $org::allbinary::gui::dialog::org::jdesktop->{layout}->{GroupLayout}->{PREFERRED_SIZE}, 357, $org::allbinary::gui::dialog::org::jdesktop->{layout}->{GroupLayout}->{PREFERRED_SIZE})->addContainerGap($org::allbinary::gui::dialog::org::jdesktop->{layout}->{GroupLayout}->{DEFAULT_SIZE}, 32767)));
-        $self->pack();
-}
-
-
-sub jFileChooser1ActionPerformed {
-    my ($self, $evt) = @_;
-        $self->{logUtil}->putF("Starting Action Command: " . $evt->getActionCommand(), $self, "ActionPerformed");
-        my $files = $self->getJFileChooser1()->getSelectedFiles();
-        if ($evt->getActionCommand() == $self->getJFileChooser1()->{CANCEL_SELECTION}) {
-            $self->setVisible(0);
+            ::error "No matching FileJDialog constructor for [llength $jctorArgs] arguments"
         }
-        if ($evt->getActionCommand() == $self->getJFileChooser1()->{APPROVE_SELECTION}) {
-            if (defined($files) && scalar(@{$files}) > 0) {
-                $self->{finishedListenerInterface}->onFiles($files);
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_FileJDialog_1 {} {
+        
+        my initComponents
+        [my getJFileChooser1] setMultiSelectionEnabled true
+    }
+    
+    method jctor_FileJDialog_2 {parent modal} {
+        
+        my initComponents
+        [my getJFileChooser1] setMultiSelectionEnabled true
+    }
+    
+
+    method addFinishedListener {finishedListenerInterface} {
+        my jset finishedListenerInterface $finishedListenerInterface
+    }
+    
+
+    method initComponents {} {
+        my variable jFileChooser1
+        my jset jFileChooser1 [::JFileChooser new]
+        my setDefaultCloseOperation [::WindowConstants::staticGet_DISPOSE_ON_CLOSE]
+        $jFileChooser1 addActionListener [::FileJDialog_FileJDialog_Anon_initComponents_1 new [self]]
+        set layout [::GroupLayout new [my getContentPane]]
+        [my getContentPane] setLayout $layout
+        $layout setHorizontalGroup [[$layout createParallelGroup [::GroupLayout::staticGet_LEADING]] add [::GroupLayout::staticGet_TRAILING] [[[[$layout createSequentialGroup] addContainerGap [::GroupLayout::staticGet_DEFAULT_SIZE] [::Short::staticGet_MAX_VALUE]] add $jFileChooser1 [::GroupLayout::staticGet_PREFERRED_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_PREFERRED_SIZE]] addContainerGap]]
+        $layout setVerticalGroup [[$layout createParallelGroup [::GroupLayout::staticGet_LEADING]] add [[[[$layout createSequentialGroup] addContainerGap] add $jFileChooser1 [::GroupLayout::staticGet_PREFERRED_SIZE] 357 [::GroupLayout::staticGet_PREFERRED_SIZE]] addContainerGap [::GroupLayout::staticGet_DEFAULT_SIZE] [::Short::staticGet_MAX_VALUE]]]
+        my pack
+    }
+    
+
+    method jFileChooser1ActionPerformed {evt} {
+        [my jget logUtil] putF [string cat "Starting Action Command: " [jstr [$evt getActionCommand]]] [self] "ActionPerformed"
+        set files [[my getJFileChooser1] getSelectedFiles]
+        if {[expr {[$evt getActionCommand] == [[my getJFileChooser1] jget CANCEL_SELECTION]}]} {
+            my setVisible false
+        }
+        if {[expr {[$evt getActionCommand] == [[my getJFileChooser1] jget APPROVE_SELECTION]}]} {
+            if {[expr {[expr {$files ne {}}] && [expr {[$files length] > 0}]}]} {
+                [my jget finishedListenerInterface] onFiles $files
             }
         }
+    }
+    
+    
+
+    method getJFileChooser1 {} {
+        return [my jget jFileChooser1]
+    }
+    
+
+    method setJFileChooser1 {jFileChooser1} {
+        my jset jFileChooser1 $jFileChooser1
+    }
+}
+jregisterclass {org.allbinary.gui.dialog.FileJDialog} ::FileJDialog
+
+namespace eval ::FileJDialog {
+    proc main {args} {
+        ::EventQueue::invokeLater [::FileJDialog_FileJDialog_Anon_main_1 new]
+    }
 }
 
+if {[info object isa class ::FileJDialog_FileJDialog_Anon_initComponents_1]} {
+    oo::define ::FileJDialog_FileJDialog_Anon_initComponents_1 superclass ::JObject
+} else {
+oo::class create ::FileJDialog_FileJDialog_Anon_initComponents_1 {
+    superclass ::JObject
+}
+}
 
-sub main {
-    my ($class, $args) = @_;
-        $org::allbinary::gui::dialog::java::awt->{EventQueue}->invokeLater(do {
-            package org::allbinary::thread::ARunnable::AnonymousN67597 { our @ISA = ('org::allbinary::thread::ARunnable', 'java::lang::Object');
+oo::define ::FileJDialog_FileJDialog_Anon_initComponents_1 {
+    method initDefaults_FileJDialog_FileJDialog_Anon_initComponents_1 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_FileJDialog_FileJDialog_Anon_initComponents_1 {} {
             
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_FileJDialog_FileJDialog_Anon_initComponents_1
+        next
+            my jset jouter $jouter
+        }
+        
 
-            sub run {
-                my ($self) = @_;
-                'org::allbinary::gui::dialog::FileJDialog'->new('javax::swing::JFrame'->new(), 1)->setVisible(1);
-            }
-            }
-            'org::allbinary::thread::ARunnable::AnonymousN67597'->can('new') ? 'org::allbinary::thread::ARunnable::AnonymousN67597'->new() : bless({}, 'org::allbinary::thread::ARunnable::AnonymousN67597')
-        });
+        method actionPerformed {evt} {
+            [my jget jouter] jFileChooser1ActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.gui.dialog.FileJDialog_FileJDialog_Anon_initComponents_1} ::FileJDialog_FileJDialog_Anon_initComponents_1 {::ActionListener}
+
+namespace eval ::FileJDialog_FileJDialog_Anon_initComponents_1 {
 }
 
-
-sub getJFileChooser1 {
-    my ($self) = @_;
-        return $self->{jFileChooser1};
+if {[info object isa class ::FileJDialog_FileJDialog_Anon_main_1]} {
+    oo::define ::FileJDialog_FileJDialog_Anon_main_1 superclass ::ARunnable
+} else {
+oo::class create ::FileJDialog_FileJDialog_Anon_main_1 {
+    superclass ::ARunnable
+}
 }
 
+oo::define ::FileJDialog_FileJDialog_Anon_main_1 {
+    method initDefaults_FileJDialog_FileJDialog_Anon_main_1 {} {
+    }
+    method initFields_FileJDialog_FileJDialog_Anon_main_1 {} {
+        return
+    }
+        
+    constructor {} {
+            next
+        }
+        
 
-sub setJFileChooser1 {
-    my ($self, $jFileChooser1) = @_;
-        $self->{jFileChooser1} = $jFileChooser1;
+        method run {} {
+            [::FileJDialog new [::JFrame new] true] setVisible true
+        }
+}
+jregisterclass {org.allbinary.gui.dialog.FileJDialog_FileJDialog_Anon_main_1} ::FileJDialog_FileJDialog_Anon_main_1
+
+namespace eval ::FileJDialog_FileJDialog_Anon_main_1 {
 }
 
-use java::lang::Object ();
-use org::allbinary::thread::ARunnable ();
-use java::io::File ();
-use org::allbinary::logic::communication::log::LogUtil ();
-
-1;
 

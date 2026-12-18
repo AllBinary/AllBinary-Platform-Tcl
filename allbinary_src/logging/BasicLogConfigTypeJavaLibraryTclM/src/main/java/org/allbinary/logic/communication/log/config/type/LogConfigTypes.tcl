@@ -29,9 +29,7 @@ oo::define ::LogConfigTypes {
     }
     
     constructor {} {
-        my initDefaults_LogConfigTypes
         next
-        my initFields_LogConfigTypes
     }
 }
 jregisterclass {org.allbinary.logic.communication.log.config.type.LogConfigTypes} ::LogConfigTypes

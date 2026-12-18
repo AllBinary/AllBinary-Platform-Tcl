@@ -24,7 +24,8 @@ oo::class create ::BasicGravityConstantVelocityMovement {
 
 oo::define ::BasicGravityConstantVelocityMovement {
     method initDefaults_BasicGravityConstantVelocityMovement {} {
-        my jset gravityUtil {}
+        my variable gravityUtil
+        set gravityUtil {}
     }
     method initFields_BasicGravityConstantVelocityMovement {} {
         my jset gravityUtil [::GravityUtil::getInstance]
@@ -40,8 +41,9 @@ oo::define ::BasicGravityConstantVelocityMovement {
     method process {args} {
         if {[llength $args] == 1} {
             lassign $args layer
+        my variable gravityUtil
         my [jsupermethod [self class] process] $layer
-        [my jget gravityUtil] process [my getVelocityProperties] [[my jget gravityUtil] jget GAME_GRAVITY_VELOCITY]
+        $gravityUtil process [my getVelocityProperties] [$gravityUtil jget GAME_GRAVITY_VELOCITY]
             return
         }
         return [next {*}$args]

@@ -23,7 +23,8 @@ oo::class create ::ImageCacheable {
 
 oo::define ::ImageCacheable {
     method initDefaults_ImageCacheable {} {
-        my jset name {}
+        my variable name
+        set name {}
     }
     method initFields_ImageCacheable {} {
         my jset name [[::StringUtil::getInstance] jget EMPTY_STRING]

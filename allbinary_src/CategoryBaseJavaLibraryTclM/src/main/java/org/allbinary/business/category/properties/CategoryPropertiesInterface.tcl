@@ -11,67 +11,65 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.category.properties
 
-# Java interface
-package org::allbinary::business::category::properties::CategoryPropertiesInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::data::tables::TableMappingInterface','org::allbinary::logic::control::validate::ValidationInterface';
-
-
-
-sub setValue {
-    my ($self, $value) = @_;
-    die "abstract method setValue";
+if {[info object isa class ::CategoryPropertiesInterface]} {
+    oo::define ::CategoryPropertiesInterface superclass ::JObject
+} else {
+oo::class create ::CategoryPropertiesInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::CategoryPropertiesInterface {
+    method initDefaults_CategoryPropertiesInterface {} {
+    }
+    method initFields_CategoryPropertiesInterface {} {
+        return
+    }
+    
 
-sub getValue {
-    my ($self) = @_;
-    die "abstract method getValue";
+    method setValue {value} {
+        ::error [jexception AbstractMethodError setValue]
+    }
+    
+
+    method getValue {} {
+        ::error [jexception AbstractMethodError getValue]
+    }
+    
+
+    method getWebAppPath {} {
+        ::error [jexception AbstractMethodError getWebAppPath]
+    }
+    
+    method getPath {args} {
+        if {[llength $args] == 1} {
+            lassign $args categoryHierarchyInterface
+        ::error [jexception AbstractMethodError getPath]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+
+    method getFileName {} {
+        ::error [jexception AbstractMethodError getFileName]
+    }
+    
+
+    method isRoot {} {
+        ::error [jexception AbstractMethodError isRoot]
+    }
+    
+
+    method isRealRoot {} {
+        ::error [jexception AbstractMethodError isRealRoot]
+    }
+}
+jregisterclass {org.allbinary.business.category.properties.CategoryPropertiesInterface} ::CategoryPropertiesInterface {::TableMappingInterface ::ValidationInterface}
+
+namespace eval ::CategoryPropertiesInterface {
 }
 
-
-# throws Exception
-sub getWebAppPath {
-    my ($self) = @_;
-    die "abstract method getWebAppPath";
-}
-
-
-# throws Exception
-sub getPath {
-    my ($self, $categoryHierarchyInterface) = @_;
-    die "abstract method getPath";
-}
-
-
-# throws Exception
-sub getFileName {
-    my ($self) = @_;
-    die "abstract method getFileName";
-}
-
-
-# throws Exception
-sub isRoot {
-    my ($self) = @_;
-    die "abstract method isRoot";
-}
-
-
-# throws Exception
-sub isRealRoot {
-    my ($self) = @_;
-    die "abstract method isRealRoot";
-}
-
-use org::allbinary::business::category::hierarchy::CategoryHierarchyInterface ();
-use org::allbinary::data::tables::TableMappingInterface ();
-use org::allbinary::logic::control::validate::ValidationInterface ();
-use org::allbinary::logic::io::path::AbPath ();
-
-1;
 

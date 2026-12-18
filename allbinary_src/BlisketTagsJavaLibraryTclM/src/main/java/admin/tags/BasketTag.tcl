@@ -11,143 +11,135 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.tags
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::CustomTagSupport}
 
-package admin::tags::BasketTag;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'tags::CustomTagSupport';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{command} = undef;
-    $self->{storeName} = undef;
-    $self->{propertiesHashMap} = undef;
+if {[info object isa class ::BasketTag]} {
+    oo::define ::BasketTag superclass ::CustomTagSupport
+} else {
+oo::class create ::BasketTag {
+    superclass ::CustomTagSupport
+}
 }
 
+oo::define ::BasketTag {
+    method initDefaults_BasketTag {} {
+        my variable logUtil command storeName propertiesHashMap
+        set logUtil {}
+        set command {}
+        set storeName {}
+        set propertiesHashMap {}
+    }
+    method initFields_BasketTag {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_BasketTag
+        next
+        my initFields_BasketTag
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
-}
+    method setCommand {command} {
+        my jset command $command
+    }
+    
 
+    method setStoreName {value} {
+        my jset storeName $value
+    }
+    
 
-sub setCommand {
-    my ($self, $command) = @_;
-        $self->{command} = $command;
-}
-
-
-sub setStoreName {
-    my ($self, $value) = @_;
-        $self->{storeName} = $value;
-}
-
-
-# throws LicensingException
-sub isBasketEmpty {
-    my ($self) = @_;
+    method isBasketEmpty {} {
         try {
-            my $anyType = 'admin::taghelpers::BasketHelperFactory'->new()->getInstance($self->{propertiesHashMap}, $self->{pageContext});
-            my $method = ref($anyType)->getMethod("isBasketEmpty", undef);
-            my $emptyBoolean = $method->invoke($anyType, undef);
-            return $emptyBoolean;
-        } catch ($e) {
-            die $e;
+            set anyType [[::BasketHelperFactory new] getInstance [my jget propertiesHashMap] [my jget pageContext]]
+            set method [[jclassname $anyType] getMethod "isBasketEmpty" {}]
+            set emptyBoolean [$method invoke $anyType {}]
+            return [junbox $emptyBoolean booleanValue]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error $e
         }
-}
+    }
+    
 
-
-# throws LicensingException
-sub addItemToBasket {
-    my ($self) = @_;
+    method addItemToBasket {} {
         try {
-            my $anyType = 'admin::taghelpers::BasketRequestHelperFactory'->new()->getInstance($self->{propertiesHashMap}, $self->{pageContext});
-            my $method = ref($anyType)->getMethod("addItemToBasket", undef);
-            my $emptyBoolean = $method->invoke($anyType, undef);
-            return $emptyBoolean;
-        } catch ($e) {
-            die $e;
+            set anyType [[::BasketRequestHelperFactory new] getInstance [my jget propertiesHashMap] [my jget pageContext]]
+            set method [[jclassname $anyType] getMethod "addItemToBasket" {}]
+            set emptyBoolean [$method invoke $anyType {}]
+            return [junbox $emptyBoolean booleanValue]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error $e
         }
-}
+    }
+    
 
-
-# throws LicensingException
-sub removeItemFromBasket {
-    my ($self) = @_;
+    method removeItemFromBasket {} {
         try {
-            my $anyType = 'admin::taghelpers::BasketRequestHelperFactory'->new()->getInstance($self->{propertiesHashMap}, $self->{pageContext});
-            my $method = ref($anyType)->getMethod("removeItemFromBasket", undef);
-            my $emptyBoolean = $method->invoke($anyType, undef);
-            return $emptyBoolean;
-        } catch ($e) {
-            die $e;
+            set anyType [[::BasketRequestHelperFactory new] getInstance [my jget propertiesHashMap] [my jget pageContext]]
+            set method [[jclassname $anyType] getMethod "removeItemFromBasket" {}]
+            set emptyBoolean [$method invoke $anyType {}]
+            return [junbox $emptyBoolean booleanValue]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error $e
         }
-}
+    }
+    
 
-
-# throws LicensingException
-sub adjustBasket {
-    my ($self) = @_;
+    method adjustBasket {} {
         try {
-            my $anyType = 'admin::taghelpers::BasketRequestHelperFactory'->new()->getInstance($self->{propertiesHashMap}, $self->{pageContext});
-            my $method = ref($anyType)->getMethod("adjustBasket", undef);
-            my $emptyBoolean = $method->invoke($anyType, undef);
-            return $emptyBoolean;
-        } catch ($e) {
-            die $e;
+            set anyType [[::BasketRequestHelperFactory new] getInstance [my jget propertiesHashMap] [my jget pageContext]]
+            set method [[jclassname $anyType] getMethod "adjustBasket" {}]
+            set emptyBoolean [$method invoke $anyType {}]
+            return [junbox $emptyBoolean booleanValue]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error $e
         }
-}
+    }
+    
 
-
-# throws JspTagException
-sub doStartTag {
-    my ($self) = @_;
+    method doStartTag {} {
+        my variable command propertiesHashMap
         try {
-            if (defined($self->{command})) {
-                $self->{propertiesHashMap} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-                $self->{propertiesHashMap}->put('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}, $self->{storeName});
-                if (($self->{command} cmp $org::allbinary::business::user::commerce::inventory::basket::BasketData::INSERT) == 0) {
-                    if (!$self->addItemToBasket()) {
-                        $self->{pageContext}->getOut()->println("Item is not currently being sold.<p/>");
+            if {[expr {$command ne {}}]} {
+                my jset propertiesHashMap [[::StdUtil::getInstance] createHashMap]
+                $propertiesHashMap put [[::StoreFrontData::getInstance] jget NAME] [my jget storeName]
+                if {[expr {[jcompareto $command [::BasketData::staticGet_INSERT]] == 0}]} {
+                    if {[expr {![my addItemToBasket]}]} {
+                        [[my jget pageContext] getOut] println "Item is not currently being sold.<p/>"
                     }
-                } elsif (($self->{command} cmp $org::allbinary::business::user::commerce::inventory::basket::BasketData::DELETE) == 0) {
-                    $self->removeItemFromBasket();
-                } elsif (($self->{command} cmp $org::allbinary::business::user::commerce::inventory::basket::BasketData::ADJUST) == 0) {
-                    $self->adjustBasket();
-                } elsif (($self->{command} cmp $org::allbinary::business::user::commerce::inventory::basket::BasketData::ISEMPTY) == 0) {
-                    if ($self->isBasketEmpty()) {
-                        return $self->{EVAL_BODY_INCLUDE};
+                } elseif {[expr {[jcompareto $command [::BasketData::staticGet_DELETE]] == 0}]} {
+                    my removeItemFromBasket
+                } elseif {[expr {[jcompareto $command [::BasketData::staticGet_ADJUST]] == 0}]} {
+                    my adjustBasket
+                } elseif {[expr {[jcompareto $command [::BasketData::staticGet_ISEMPTY]] == 0}]} {
+                    if {[my isBasketEmpty]} {
+                        return [my jget EVAL_BODY_INCLUDE]
                     } else {
-                        return $self->{SKIP_BODY};
+                        return [::CustomTagSupport::staticGet_SKIP_BODY]
                     }
                 }
             }
-            return $self->{SKIP_BODY};
-        } catch ($e) {
-            'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagLicensingRedirect($self->{pageContext}, $e);
-            return $self->{SKIP_BODY};
+            return [::CustomTagSupport::staticGet_SKIP_BODY]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::AbResponseHandler::sendJspTagLicensingRedirect [my jget pageContext] $e
+            return [::CustomTagSupport::staticGet_SKIP_BODY]
         }
+    }
+}
+jregisterclass {admin.tags.BasketTag} ::BasketTag
+
+namespace eval ::BasketTag {
 }
 
-use java::lang::Object ();
-# use java::lang::reflect::Method ();
-use java::util::HashMap ();
-# use javax::servlet::jsp::JspTagException ();
-use admin::taghelpers::BasketHelperFactory ();
-use admin::taghelpers::BasketRequestHelperFactory ();
-use org::allbinary::business::context::modules::storefront::StoreFrontData ();
-use org::allbinary::business::user::commerce::inventory::basket::BasketData ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::http::request::AbResponseHandler ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-use tags::CustomTagSupport ();
-
-1;
 

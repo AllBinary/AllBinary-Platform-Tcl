@@ -24,7 +24,8 @@ oo::class create ::AllBinaryOrientationSensor {
 
 oo::define ::AllBinaryOrientationSensor {
     method initDefaults_AllBinaryOrientationSensor {} {
-        my jset listener {}
+        my variable listener
+        set listener {}
     }
     method initFields_AllBinaryOrientationSensor {} {
         my jset listener [::NoCompleteMotionGestureInputEventListener::getInstance]

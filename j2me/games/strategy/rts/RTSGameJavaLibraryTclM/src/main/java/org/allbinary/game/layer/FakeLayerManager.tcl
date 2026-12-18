@@ -23,8 +23,9 @@ oo::class create ::FakeLayerManager {
 
 oo::define ::FakeLayerManager {
     method initDefaults_FakeLayerManager {} {
-        my jset geographicMapInterfaceArray {}
-        my jset cachedGeographicMapCellTypes {}
+        my variable geographicMapInterfaceArray cachedGeographicMapCellTypes
+        set geographicMapInterfaceArray {}
+        set cachedGeographicMapCellTypes {}
     }
     method initFields_FakeLayerManager {} {
         my jset geographicMapInterfaceArray [::BasicGeographicMap::staticGet_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY]

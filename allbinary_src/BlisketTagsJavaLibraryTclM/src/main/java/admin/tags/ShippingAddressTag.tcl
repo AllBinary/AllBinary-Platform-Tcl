@@ -11,100 +11,99 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.tags
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TableTag}
 
-package admin::tags::ShippingAddressTag;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'admin::tags::TableTag';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{value} = undef;
+if {[info object isa class ::ShippingAddressTag]} {
+    oo::define ::ShippingAddressTag superclass ::TableTag
+} else {
+oo::class create ::ShippingAddressTag {
+    superclass ::TableTag
+}
 }
 
+oo::define ::ShippingAddressTag {
+    method initDefaults_ShippingAddressTag {} {
+        my variable logUtil value
+        set logUtil {}
+        set value {}
+    }
+    method initFields_ShippingAddressTag {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_ShippingAddressTag
+        next
+        my initFields_ShippingAddressTag
+        my setTagHelperFactory [::ShippingAddressHelperFactory new]
+        my setTagRequestHelperFactory [::ShippingAddressHelperFactory new]
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->setTagHelperFactory('admin::taghelpers::ShippingAddressHelperFactory'->new());
-        $self->setTagRequestHelperFactory('admin::taghelpers::ShippingAddressHelperFactory'->new());
-    return $self;
-}
-
-
-sub setValue {
-    my ($self, $value) = @_;
-        $self->{value} = $value;
-}
-
-
-# throws LicensingException
-sub set {
-    my ($self) = @_;
+    method setValue {value} {
+        my jset value $value
+    }
+    
+    method set {args} {
+        if {[llength $args] == 0} {
         try {
-            my $anyType = 'admin::taghelpers::ShippingAddressHelperFactory'->new()->getInstance($self->getPropertiesHashMap(), $self->{pageContext});
-            my $addressHelperClass = ref($anyType);
-            my $method = $addressHelperClass->getMethod("set", undef);
-            my $result = $method->invoke($anyType, undef);
-            return $result;
-        } catch ($e) {
-            die $e;
+            set anyType [[::ShippingAddressHelperFactory new] getInstance [my getPropertiesHashMap] [my jget pageContext]]
+            set addressHelperClass [jclassname $anyType]
+            set method [$addressHelperClass getMethod "set" {}]
+            set result [$method invoke $anyType {}]
+            return $result
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error $e
         }
-}
-
-
-# throws LicensingException
-sub setToBillingAddress {
-    my ($self) = @_;
-        try {
-            my $anyType = 'admin::taghelpers::ShippingAddressHelperFactory'->new()->getInstance($self->getPropertiesHashMap(), $self->{pageContext});
-            my $addressHelperClass = ref($anyType);
-            my $method = $addressHelperClass->getMethod("setToBillingAddress", undef);
-            my $result = $method->invoke($anyType, undef);
-            return $result;
-        } catch ($e) {
-            die $e;
+            return
         }
-}
+        return [next {*}$args]
+    }
+    
 
-
-# throws JspTagException
-sub doStartTag {
-    my ($self) = @_;
+    method setToBillingAddress {} {
         try {
-            if ($self->isEnabled()) {
-                if (defined($self->getCommand())) {
-                    if ($self->getCommand()->compareTo($org::allbinary::business::user::address::ShippingAddressData::SELECT) == 0) {
-                        $self->set();
-                        return $self->{EVAL_BODY_INCLUDE};
-                    } elsif ($self->getCommand()->compareTo($org::allbinary::business::user::address::ShippingAddressData::SETTOBILLINGADDRESS) == 0) {
-                        $self->setToBillingAddress();
+            set anyType [[::ShippingAddressHelperFactory new] getInstance [my getPropertiesHashMap] [my jget pageContext]]
+            set addressHelperClass [jclassname $anyType]
+            set method [$addressHelperClass getMethod "setToBillingAddress" {}]
+            set result [$method invoke $anyType {}]
+            return $result
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error $e
+        }
+    }
+    
+
+    method doStartTag {} {
+        try {
+            if {[my isEnabled]} {
+                if {[expr {[my getCommand] ne {}}]} {
+                    if {[expr {[[my getCommand] compareTo [::ShippingAddressData::staticGet_SELECT]] == 0}]} {
+                        my set
+                        return [my jget EVAL_BODY_INCLUDE]
+                    } elseif {[expr {[[my getCommand] compareTo [::ShippingAddressData::staticGet_SETTOBILLINGADDRESS]] == 0}]} {
+                        my setToBillingAddress
                     } else {
-                        return $self->SUPER::doStartTag();
+                        return [my [jsupermethod [self class] doStartTag]]
                     }
                 }
             }
-            return $self->{SKIP_BODY};
-        } catch ($e) {
-            'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagLicensingRedirect($self->{pageContext}, $e);
-            return $self->{SKIP_BODY};
+            return [::TableTag::staticGet_SKIP_BODY]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::AbResponseHandler::sendJspTagLicensingRedirect [my jget pageContext] $e
+            return [::TableTag::staticGet_SKIP_BODY]
         }
+    }
+}
+jregisterclass {admin.tags.ShippingAddressTag} ::ShippingAddressTag
+
+namespace eval ::ShippingAddressTag {
 }
 
-use java::lang::Object ();
-# use java::lang::reflect::Method ();
-# use javax::servlet::jsp::JspTagException ();
-use admin::taghelpers::ShippingAddressHelperFactory ();
-use org::allbinary::business::user::address::ShippingAddressData ();
-use org::allbinary::logic::communication::http::request::AbResponseHandler ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-use admin::tags::TableTag ();
-
-1;
 

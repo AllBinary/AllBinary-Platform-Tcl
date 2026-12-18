@@ -11,109 +11,103 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.tags
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::CustomTagSupport}
 
-package admin::tags::OrderTag;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'tags::CustomTagSupport';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{command} = undef;
-    $self->{storeName} = undef;
-    $self->{propertiesHashMap} = undef;
+if {[info object isa class ::OrderTag]} {
+    oo::define ::OrderTag superclass ::CustomTagSupport
+} else {
+oo::class create ::OrderTag {
+    superclass ::CustomTagSupport
+}
 }
 
+oo::define ::OrderTag {
+    method initDefaults_OrderTag {} {
+        my variable logUtil command storeName propertiesHashMap
+        set logUtil {}
+        set command {}
+        set storeName {}
+        set propertiesHashMap {}
+    }
+    method initFields_OrderTag {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_OrderTag
+        next
+        my initFields_OrderTag
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
-}
+    method setCommand {command} {
+        my jset command $command
+    }
+    
 
+    method setStoreName {value} {
+        my jset storeName $value
+    }
+    
 
-sub setCommand {
-    my ($self, $command) = @_;
-        $self->{command} = $command;
-}
-
-
-sub setStoreName {
-    my ($self, $value) = @_;
-        $self->{storeName} = $value;
-}
-
-
-# throws LicensingException
-sub process {
-    my ($self) = @_;
+    method process {} {
         try {
-            my $anyType = 'admin::taghelpers::OrderHelperFactory'->new()->getInstance($self->{propertiesHashMap}, $self->{pageContext});
-            my $helperClass = ref($anyType);
-            my $method = $helperClass->getMethod($self->{commonStrings}->{PROCESS}, undef);
-            my $result = $method->invoke($anyType, undef);
-            return $result;
-        } catch ($e) {
-            die $e;
+            set anyType [[::OrderHelperFactory new] getInstance [my jget propertiesHashMap] [my jget pageContext]]
+            set helperClass [jclassname $anyType]
+            set method [$helperClass getMethod [[my jget commonStrings] jget PROCESS] {}]
+            set result [$method invoke $anyType {}]
+            return $result
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error $e
         }
-}
+    }
+    
 
-
-# throws LicensingException
-sub setPaymentGateway {
-    my ($self) = @_;
+    method setPaymentGateway {} {
         try {
-            my $anyType = 'admin::taghelpers::OrderHelperFactory'->new()->getInstance($self->{propertiesHashMap}, $self->{pageContext});
-            my $addressHelperClass = ref($anyType);
-            my $method = $addressHelperClass->getMethod("setPaymentGateway", undef);
-            my $result = $method->invoke($anyType, undef);
-            return $result;
-        } catch ($e) {
-            die $e;
+            set anyType [[::OrderHelperFactory new] getInstance [my jget propertiesHashMap] [my jget pageContext]]
+            set addressHelperClass [jclassname $anyType]
+            set method [$addressHelperClass getMethod "setPaymentGateway" {}]
+            set result [$method invoke $anyType {}]
+            return $result
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error $e
         }
-}
+    }
+    
 
-
-# throws JspTagException
-sub doStartTag {
-    my ($self) = @_;
+    method doStartTag {} {
+        my variable command propertiesHashMap
         try {
-            if (defined($self->{command})) {
-                $self->{propertiesHashMap} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-                $self->{propertiesHashMap}->put('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}, $self->{storeName});
-                if (($self->{command} cmp $admin::tags::org::allbinary->{globals}->{GLOBALS2}->{PROCESS}) == 0) {
-                    $self->process();
-                } elsif (($self->{command} cmp $org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::NAME->toString()) == 0) {
-                    if ($self->setPaymentGateway() == 1) {
-                        return $javax::servlet::jsp::tagext::TagSupport::EVAL_BODY_INCLUDE;
+            if {[expr {$command ne {}}]} {
+                my jset propertiesHashMap [[::StdUtil::getInstance] createHashMap]
+                $propertiesHashMap put [[::StoreFrontData::getInstance] jget NAME] [my jget storeName]
+                if {[expr {[jcompareto $command [::GLOBALS2::staticGet_PROCESS]] == 0}]} {
+                    my process
+                } elseif {[expr {[jcompareto $command [jstr [::PaymentGatewayData::staticGet_NAME]]] == 0}]} {
+                    if {[expr {[my setPaymentGateway] eq true}]} {
+                        return [::TagSupport::staticGet_EVAL_BODY_INCLUDE]
                     }
                 }
             }
-            return $javax::servlet::jsp::tagext::TagSupport::SKIP_BODY;
-        } catch ($e) {
-            'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagLicensingRedirect($self->{pageContext}, $e);
-            return $self->{SKIP_BODY};
+            return [::TagSupport::staticGet_SKIP_BODY]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::AbResponseHandler::sendJspTagLicensingRedirect [my jget pageContext] $e
+            return [::CustomTagSupport::staticGet_SKIP_BODY]
         }
+    }
+}
+jregisterclass {admin.tags.OrderTag} ::OrderTag
+
+namespace eval ::OrderTag {
 }
 
-use java::lang::Object ();
-# use java::lang::reflect::Method ();
-use java::util::HashMap ();
-# use javax::servlet::jsp::JspTagException ();
-# use javax::servlet::jsp::tagext::TagSupport ();
-use admin::taghelpers::OrderHelperFactory ();
-use org::allbinary::business::context::modules::storefront::StoreFrontData ();
-use org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::http::request::AbResponseHandler ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-use tags::CustomTagSupport ();
-
-1;
 

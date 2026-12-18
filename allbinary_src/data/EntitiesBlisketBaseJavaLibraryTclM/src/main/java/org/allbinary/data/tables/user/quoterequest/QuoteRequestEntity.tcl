@@ -11,144 +11,144 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tables.user.quoterequest
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AbSqlBean}
 
-package org::allbinary::data::tables::user::quoterequest::QuoteRequestEntity;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::communication::sql::AbSqlBean','org::allbinary::data::tables::user::quoterequest::QuoteRequestEntityInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{tableName} = "quoterequest";
+if {[info object isa class ::QuoteRequestEntity]} {
+    oo::define ::QuoteRequestEntity superclass ::AbSqlBean
+} else {
+oo::class create ::QuoteRequestEntity {
+    superclass ::AbSqlBean
+}
 }
 
+oo::define ::QuoteRequestEntity {
+    method initDefaults_QuoteRequestEntity {} {
+        my variable logUtil tableName
+        set logUtil {}
+        set tableName {}
+    }
+    method initFields_QuoteRequestEntity {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset tableName "quoterequest"
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_QuoteRequestEntity
+        next [::UserDbInitInfo new]
+        my initFields_QuoteRequestEntity
+        my setTableName [my jget tableName]
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new('org::allbinary::business::init::db::UserDbInitInfo'->new());
-    _init_fields($self);
-        # super(...) made $self above
-        $self->setTableName($self->{tableName});
-    return $self;
-}
-
-
-sub insert {
-    my ($self, $values) = @_;
+    method insert {values} {
+        my variable logUtil
         try {
-            $self->SUPER::insert($values);
-            if ($org::allbinary::data::tables::user::quoterequest::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::user::quoterequest::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->putF($self->{commonStrings}->{SUCCESS}, $self, $self->{INSERT});
+            my [jsupermethod [self class] insert] $values
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $logUtil putF [[my jget commonStrings] jget SUCCESS] [self] [my jget INSERT]
             }
-        } catch ($e) {
-            if ($org::allbinary::data::tables::user::quoterequest::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::user::quoterequest::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, $self->{INSERT}, $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $logUtil put [[my jget commonStrings] jget FAILURE] [self] [my jget INSERT] $e
             }
         }
-}
-
-
-# throws Exception
-sub get {
-    my ($self, $userName, $id) = @_;
-        my $row = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $row->put($org::allbinary::business::user::UserData::USERNAME, $userName);
-        $row->put('org::allbinary::business::quoterequest::QuoteRequestData'->getInstance()->{ID}, ("" . ($id)));
-        my $quoteRequestHashMap = $self->SUPER::getRow($row);
-        if (defined($quoteRequestHashMap)) {
-            return 'org::allbinary::business::user::quoterequest::QuoteRequest'->new($quoteRequestHashMap);
+    }
+    
+    method get {args} {
+        if {[llength $args] == 2} {
+            lassign $args userName id
+        set row [[::StdUtil::getInstance] createHashMap]
+        $row put [::UserData::staticGet_USERNAME] $userName
+        $row put [[::QuoteRequestData::getInstance] jget ID] [jstr $id]
+        set quoteRequestHashMap [my [jsupermethod [self class] getRow] $row]
+        if {[expr {$quoteRequestHashMap ne {}}]} {
+            return [::QuoteRequest new $quoteRequestHashMap]
         } else {
-            return undef;
+            return {}
         }
-}
+            return
+        }
+        return [next {*}$args]
+    }
+    
 
-
-sub getIds {
-    my ($self, $userName) = @_;
-        return $self->SUPER::getColumnWhere('org::allbinary::business::quoterequest::QuoteRequestData'->getInstance()->{ID}, $org::allbinary::business::user::UserData::USERNAME, $userName);
-}
-
-
-sub deleteWhere {
-    my ($self, $key, $value) = @_;
+    method getIds {userName} {
+        return [my [jsupermethod [self class] getColumnWhere] [[::QuoteRequestData::getInstance] jget ID] [::UserData::staticGet_USERNAME] $userName]
+    }
+    
+    method deleteWhere {args} {
+        if {[llength $args] == 2} {
+            lassign $args key value
+        my variable logUtil
         try {
-            $self->SUPER::deleteWhere($key, $value);
-            if ($org::allbinary::data::tables::user::quoterequest::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::user::quoterequest::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->putF($self->{commonStrings}->{SUCCESS}, $self, "deleteWhere");
+            my [jsupermethod [self class] deleteWhere] $key $value
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $logUtil putF [[my jget commonStrings] jget SUCCESS] [self] "deleteWhere"
             }
-        } catch ($e) {
-            if ($org::allbinary::data::tables::user::quoterequest::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::user::quoterequest::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, "deleteWhere", $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $logUtil put [[my jget commonStrings] jget FAILURE] [self] "deleteWhere" $e
             }
         }
+            return
+        }
+        return [next {*}$args]
+    }
+    
+
+    method createTableStatement {} {
+        set quoteRequestData [::QuoteRequestData::getInstance]
+        set stringBuffer [::StringMaker new]
+        [[$stringBuffer append [[my jget sqlStrings] jget CREATE_TABLE]] append [my jget tableName]] append [[my jget sqlStrings] jget START]
+        [$stringBuffer append [$quoteRequestData jget ID]] append [[my jget sqlTypeStrings] jget MAX_BIG_INT_UNSIGNED_NOT_NULL]
+        $stringBuffer append [::UserData::staticGet_USERNAME]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]
+        $stringBuffer append [$quoteRequestData jget PROJECT_INFO]
+        $stringBuffer append [[my jget sqlTypeStrings] jget BLOB_NOT_NULL]
+        $stringBuffer append [$quoteRequestData jget CUSTOMER_COMMENTS]
+        $stringBuffer append [[my jget sqlTypeStrings] jget BLOB_NOT_NULL]
+        $stringBuffer append [$quoteRequestData jget BUDGET]
+        $stringBuffer append [[my jget sqlTypeStrings] jget BLOB_NOT_NULL]
+        $stringBuffer append [$quoteRequestData jget TIMEFRAME]
+        $stringBuffer append [[my jget sqlTypeStrings] jget BLOB_NOT_NULL]
+        $stringBuffer append [$quoteRequestData jget COMMENTS]
+        $stringBuffer append [[my jget sqlTypeStrings] jget BLOB_NOT_NULL]
+        $stringBuffer append [[::EntryData::getInstance] jget TIMECREATED]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_BIG_INT_UNSIGNED_NOT_NULL]
+        $stringBuffer append [[::EntryData::getInstance] jget LASTMODIFIED]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_BIG_INT_UNSIGNED_NOT_NULL]
+        $stringBuffer append [[my jget sqlStrings] jget PRIMARY_KEY]
+        $stringBuffer append [$quoteRequestData jget ID]
+        $stringBuffer append [[my jget sqlStrings] jget END]
+        return [jstr $stringBuffer]
+    }
+    
+    method createTable {args} {
+        if {[llength $args] == 0} {
+        return [my [jsupermethod [self class] createTable] [my createTableStatement]]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+
+    method dropTable {} {
+        set result [jstringfrom [my [jsupermethod [self class] dropTable]]]
+        return $result
+    }
+    
+
+    method update {userName updatedValues} {
+        my [jsupermethod [self class] updateWhere] [::UserData::staticGet_USERNAME] $userName $updatedValues
+    }
+}
+jregisterclass {org.allbinary.data.tables.user.quoterequest.QuoteRequestEntity} ::QuoteRequestEntity {::QuoteRequestEntityInterface}
+
+namespace eval ::QuoteRequestEntity {
 }
 
-
-sub createTableStatement {
-    my ($self) = @_;
-        my $quoteRequestData = 'org::allbinary::business::quoterequest::QuoteRequestData'->getInstance();
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($self->{sqlStrings}->{CREATE_TABLE})->append($self->{tableName})->append($self->{sqlStrings}->{START});
-        $stringBuffer->append($quoteRequestData->{ID})->append($self->{sqlTypeStrings}->{MAX_BIG_INT_UNSIGNED_NOT_NULL});
-        $stringBuffer->append($org::allbinary::business::user::UserData::USERNAME);
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
-        $stringBuffer->append($quoteRequestData->{PROJECT_INFO});
-        $stringBuffer->append($self->{sqlTypeStrings}->{BLOB_NOT_NULL});
-        $stringBuffer->append($quoteRequestData->{CUSTOMER_COMMENTS});
-        $stringBuffer->append($self->{sqlTypeStrings}->{BLOB_NOT_NULL});
-        $stringBuffer->append($quoteRequestData->{BUDGET});
-        $stringBuffer->append($self->{sqlTypeStrings}->{BLOB_NOT_NULL});
-        $stringBuffer->append($quoteRequestData->{TIMEFRAME});
-        $stringBuffer->append($self->{sqlTypeStrings}->{BLOB_NOT_NULL});
-        $stringBuffer->append($quoteRequestData->{COMMENTS});
-        $stringBuffer->append($self->{sqlTypeStrings}->{BLOB_NOT_NULL});
-        $stringBuffer->append('org::allbinary::business::entry::EntryData'->getInstance()->{TIMECREATED});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_BIG_INT_UNSIGNED_NOT_NULL});
-        $stringBuffer->append('org::allbinary::business::entry::EntryData'->getInstance()->{LASTMODIFIED});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_BIG_INT_UNSIGNED_NOT_NULL});
-        $stringBuffer->append($self->{sqlStrings}->{PRIMARY_KEY});
-        $stringBuffer->append($quoteRequestData->{ID});
-        $stringBuffer->append($self->{sqlStrings}->{END});
-        return $stringBuffer->toString();
-}
-
-
-sub createTable {
-    my ($self) = @_;
-        return $self->SUPER::createTable($self->createTableStatement());
-}
-
-
-sub dropTable {
-    my ($self) = @_;
-        my $result = ("" . $self->SUPER::dropTable());
-        return $result;
-}
-
-
-sub update {
-    my ($self, $userName, $updatedValues) = @_;
-        $self->SUPER::updateWhere($org::allbinary::business::user::UserData::USERNAME, $userName, $updatedValues);
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::entry::EntryData ();
-use org::allbinary::business::init::db::UserDbInitInfo ();
-use org::allbinary::business::quoterequest::QuoteRequestData ();
-use org::allbinary::business::user::UserData ();
-use org::allbinary::business::user::quoterequest::QuoteRequest ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::sql::AbSqlBean ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::data::tables::user::quoterequest::QuoteRequestEntityInterface ();
-
-1;
 

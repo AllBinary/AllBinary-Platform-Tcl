@@ -11,83 +11,79 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.tags
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TableTag}
 
-package admin::tags::QuoteRequestTag;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'admin::tags::TableTag';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{storeName} = undef;
+if {[info object isa class ::QuoteRequestTag]} {
+    oo::define ::QuoteRequestTag superclass ::TableTag
+} else {
+oo::class create ::QuoteRequestTag {
+    superclass ::TableTag
+}
 }
 
+oo::define ::QuoteRequestTag {
+    method initDefaults_QuoteRequestTag {} {
+        my variable logUtil storeName
+        set logUtil {}
+        set storeName {}
+    }
+    method initFields_QuoteRequestTag {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_QuoteRequestTag
+        next
+        my initFields_QuoteRequestTag
+        my setTagHelperFactory [::QuoteHelperFactory new]
+        my setTagRequestHelperFactory [::QuoteRequestHelperFactory new]
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->setTagHelperFactory('admin::taghelpers::QuoteHelperFactory'->new());
-        $self->setTagRequestHelperFactory('admin::taghelpers::QuoteRequestHelperFactory'->new());
-    return $self;
-}
+    method setStoreName {storeName} {
+        my jset storeName $storeName
+    }
+    
 
-
-sub setStoreName {
-    my ($self, $storeName) = @_;
-        $self->{storeName} = $storeName;
-}
-
-
-# throws LicensingException
-sub email {
-    my ($self) = @_;
+    method email {} {
         try {
-            my $anyType = 'admin::taghelpers::QuoteHelperFactory'->new()->getInstance($self->getPropertiesHashMap(), $self->{pageContext});
-            my $helperClass = ref($anyType);
-            my $method = $helperClass->getMethod("email", undef);
-            my $result = $method->invoke($anyType, undef);
-            return $result;
-        } catch ($e) {
-            die $e;
+            set anyType [[::QuoteHelperFactory new] getInstance [my getPropertiesHashMap] [my jget pageContext]]
+            set helperClass [jclassname $anyType]
+            set method [$helperClass getMethod "email" {}]
+            set result [$method invoke $anyType {}]
+            return $result
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error $e
         }
-}
+    }
+    
 
-
-# throws JspTagException
-sub doStartTag {
-    my ($self) = @_;
+    method doStartTag {} {
         try {
-            if (defined($self->getCommand())) {
-                $self->getPropertiesHashMap()->put('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}, $self->{storeName});
-                if ($self->getCommand()->compareTo("EMAIL") == 0) {
-                    $self->email();
-                    return $self->{EVAL_BODY_INCLUDE};
+            if {[expr {[my getCommand] ne {}}]} {
+                [my getPropertiesHashMap] put [[::StoreFrontData::getInstance] jget NAME] [my jget storeName]
+                if {[expr {[[my getCommand] compareTo "EMAIL"] == 0}]} {
+                    my email
+                    return [my jget EVAL_BODY_INCLUDE]
                 } else {
-                    return $self->SUPER::doStartTag();
+                    return [my [jsupermethod [self class] doStartTag]]
                 }
             }
-            return $self->{SKIP_BODY};
-        } catch ($e) {
-            'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagLicensingRedirect($self->{pageContext}, $e);
-            return $self->{SKIP_BODY};
+            return [::TableTag::staticGet_SKIP_BODY]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::AbResponseHandler::sendJspTagLicensingRedirect [my jget pageContext] $e
+            return [::TableTag::staticGet_SKIP_BODY]
         }
+    }
+}
+jregisterclass {admin.tags.QuoteRequestTag} ::QuoteRequestTag
+
+namespace eval ::QuoteRequestTag {
 }
 
-use java::lang::Object ();
-# use java::lang::reflect::Method ();
-# use javax::servlet::jsp::JspTagException ();
-use admin::taghelpers::QuoteHelperFactory ();
-use admin::taghelpers::QuoteRequestHelperFactory ();
-use org::allbinary::business::context::modules::storefront::StoreFrontData ();
-use org::allbinary::logic::communication::http::request::AbResponseHandler ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-use admin::tags::TableTag ();
-
-1;
 

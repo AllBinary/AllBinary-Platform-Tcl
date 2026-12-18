@@ -11,23 +11,33 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.util
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Vector}
 
-package org::allbinary::util::ABVector;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::util::Vector';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    return $self;
+if {[info object isa class ::ABVector]} {
+    oo::define ::ABVector superclass ::Vector
+} else {
+oo::class create ::ABVector {
+    superclass ::Vector
+}
 }
 
-use java::lang::Object ();
-use java::util::Vector ();
+oo::define ::ABVector {
+    method initDefaults_ABVector {} {
+    }
+    method initFields_ABVector {} {
+        return
+    }
 
-1;
+    constructor {} {
+        my initDefaults_ABVector
+        next
+        my initFields_ABVector
+    }
+}
+jregisterclass {org.allbinary.util.ABVector} ::ABVector
+
+namespace eval ::ABVector {
+}
+
 

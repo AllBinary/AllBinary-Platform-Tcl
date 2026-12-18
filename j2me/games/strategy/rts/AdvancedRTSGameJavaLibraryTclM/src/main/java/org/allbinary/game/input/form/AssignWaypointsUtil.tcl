@@ -23,8 +23,9 @@ oo::class create ::AssignWaypointsUtil {
 
 oo::define ::AssignWaypointsUtil {
     method initDefaults_AssignWaypointsUtil {} {
-        my jset logUtil {}
-        my jset WAYPOINT_EVENT {}
+        my variable logUtil WAYPOINT_EVENT
+        set logUtil {}
+        set WAYPOINT_EVENT {}
     }
     method initFields_AssignWaypointsUtil {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -41,18 +42,19 @@ oo::define ::AssignWaypointsUtil {
     
 
     method set {unitLayer ownerAdvancedRTSGameLayer} {
+        my variable WAYPOINT_EVENT
         try {
             set list [[$ownerAdvancedRTSGameLayer getWaypointBehavior] getOwnedWaypointList]
             set unitWaypointBehavior [$unitLayer getWaypointBehavior]
             for {set index [jint [expr {[$list size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
                 set ownedWaypointLayer [$list get $index]
-                [my jget WAYPOINT_EVENT] setRtsLayer $ownedWaypointLayer
-                $unitWaypointBehavior onWaypointEvent [my jget WAYPOINT_EVENT]
+                $WAYPOINT_EVENT setRtsLayer $ownedWaypointLayer
+                $unitWaypointBehavior onWaypointEvent $WAYPOINT_EVENT
             }
             set waypointLayer [[::PrimaryWaypointHelper::getInstance] getWaypointLayer]
             if {[expr {$waypointLayer ne [::NullPathFindingLayer::staticGet_NULL_PATH_FINDING_LAYER]}]} {
-                [my jget WAYPOINT_EVENT] setRtsLayer $waypointLayer
-                $unitWaypointBehavior onWaypointEvent [my jget WAYPOINT_EVENT]
+                $WAYPOINT_EVENT setRtsLayer $waypointLayer
+                $unitWaypointBehavior onWaypointEvent $WAYPOINT_EVENT
             }
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]

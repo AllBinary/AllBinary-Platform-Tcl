@@ -11,24 +11,31 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user
 
-# Java interface
-package org::allbinary::business::user::UserFactoryInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-# throws Exception
-sub getInstance {
-    my ($self, $hashMap) = @_;
-    die "abstract method getInstance";
+if {[info object isa class ::UserFactoryInterface]} {
+    oo::define ::UserFactoryInterface superclass ::JObject
+} else {
+oo::class create ::UserFactoryInterface {
+    superclass ::JObject
+}
 }
 
-# use java::io::Serializable ();
-use java::util::HashMap ();
+oo::define ::UserFactoryInterface {
+    method initDefaults_UserFactoryInterface {} {
+    }
+    method initFields_UserFactoryInterface {} {
+        return
+    }
+    
 
-1;
+    method getInstance {hashMap} {
+        ::error [jexception AbstractMethodError getInstance]
+    }
+}
+jregisterclass {org.allbinary.business.user.UserFactoryInterface} ::UserFactoryInterface {::Serializable}
+
+namespace eval ::UserFactoryInterface {
+}
+
 

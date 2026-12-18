@@ -23,8 +23,9 @@ oo::class create ::RegistrationConfiguration {
 
 oo::define ::RegistrationConfiguration {
     method initDefaults_RegistrationConfiguration {} {
-        my jset registrationCode {}
-        my jset NAME {}
+        my variable registrationCode NAME
+        set registrationCode {}
+        set NAME {}
     }
     method initFields_RegistrationConfiguration {} {
         my jset registrationCode "No Registration Code"

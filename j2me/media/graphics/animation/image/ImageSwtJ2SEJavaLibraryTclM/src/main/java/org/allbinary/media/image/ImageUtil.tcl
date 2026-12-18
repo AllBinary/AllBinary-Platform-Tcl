@@ -24,11 +24,12 @@ oo::class create ::ImageUtil {
 
 oo::define ::ImageUtil {
     method initDefaults_ImageUtil {} {
-        my jset logUtil {}
-        my jset commonStrings {}
-        my jset commonSeps {}
-        my jset IIOIMAGE_POOL_NAME {}
-        my jset CREATE_BUFFERED_IMAGE {}
+        my variable logUtil commonStrings commonSeps IIOIMAGE_POOL_NAME CREATE_BUFFERED_IMAGE
+        set logUtil {}
+        set commonStrings {}
+        set commonSeps {}
+        set IIOIMAGE_POOL_NAME {}
+        set CREATE_BUFFERED_IMAGE {}
     }
     method initFields_ImageUtil {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -112,6 +113,7 @@ oo::define ::ImageUtil {
     
 
     method createBufferedImage6 {bufferedImage newWidth newHeight scale allowTranslate} {
+        my variable logUtil commonSeps CREATE_BUFFERED_IMAGE
         set imageData [$bufferedImage getImageData]
         set width [expr {double([$imageData jget width])}]
         set height [expr {double([$imageData jget height])}]
@@ -125,13 +127,13 @@ oo::define ::ImageUtil {
             set ratioX $widthRatio
             set ratioY $heightRatio
         }
-        [my jget logUtil] putF [jstr [[[[[[[[[[[[::StringMaker new] appendfloat $width] append [[my jget commonSeps] jget FORWARD_SLASH]] appendfloat $height] append [[my jget commonSeps] jget COLON]] appendint $newWidth] append [[my jget commonSeps] jget FORWARD_SLASH]] appendint $newHeight] append [[my jget commonSeps] jget COLON]] appendfloat $widthRatio] append [[my jget commonSeps] jget FORWARD_SLASH]] appendfloat $heightRatio]] [self] [my jget CREATE_BUFFERED_IMAGE]
+        $logUtil putF [jstr [[[[[[[[[[[[::StringMaker new] appendfloat $width] append [$commonSeps jget FORWARD_SLASH]] appendfloat $height] append [$commonSeps jget COLON]] appendint $newWidth] append [$commonSeps jget FORWARD_SLASH]] appendint $newHeight] append [$commonSeps jget COLON]] appendfloat $widthRatio] append [$commonSeps jget FORWARD_SLASH]] appendfloat $heightRatio]] [self] $CREATE_BUFFERED_IMAGE
         set dx 0.0
         set dy 0.0
         if {[expr {[expr {!$scale}] && $allowTranslate}]} {
             set dx [expr {[expr {[expr {double($newWidth)}] - $width}] / 2.0}]
             set dy [expr {[expr {[expr {double($newHeight)}] - $height}] / 2.0}]
-            [my jget logUtil] putF [jstr [[[[[::StringMaker new] append "Translate dx: "] appendfloat $dx] append " dy: "] appendfloat $dy]] [self] [my jget CREATE_BUFFERED_IMAGE]
+            $logUtil putF [jstr [[[[[::StringMaker new] append "Translate dx: "] appendfloat $dx] append " dy: "] appendfloat $dy]] [self] $CREATE_BUFFERED_IMAGE
         }
         set newBufferedImage [::EclipseImage new [[::BareMain::staticGet_shell] getDisplay] $newWidth $newHeight]
         set gc [::GC new $newBufferedImage]
@@ -203,11 +205,12 @@ oo::class create ::ImageUtil_ImageUtil_Anon_drawTransformedImage_1 {
 
 oo::define ::ImageUtil_ImageUtil_Anon_drawTransformedImage_1 {
     method initDefaults_ImageUtil_ImageUtil_Anon_drawTransformedImage_1 {} {
-        my jset dx 0
-        my jset dy 0
-        my jset image {}
-        my jset width 0
-        my jset height 0
+        my variable dx dy image width height
+        set dx 0
+        set dy 0
+        set image {}
+        set width 0
+        set height 0
     }
     method initFields_ImageUtil_ImageUtil_Anon_drawTransformedImage_1 {} {
             
@@ -221,7 +224,6 @@ oo::define ::ImageUtil_ImageUtil_Anon_drawTransformedImage_1 {
     constructor {dx dy image width height} {
         my initDefaults_ImageUtil_ImageUtil_Anon_drawTransformedImage_1
             next
-            my initFields_ImageUtil_ImageUtil_Anon_drawTransformedImage_1
             my jset dx $dx
             my jset dy $dy
             my jset image $image
@@ -232,12 +234,13 @@ oo::define ::ImageUtil_ImageUtil_Anon_drawTransformedImage_1 {
         method paintControl {args} {
         if {[llength $args] == 1 && [joverload $args {EclipsePaintEvent}]} {
             lassign $args event
+        my variable image
             set gc [$event jget gc]
             set affineTransform [::Transform new [$gc getDevice]]
             $affineTransform translate [my jget dx] [my jget dy]
             $gc setAntialias [::SWT::staticGet_ON]
             $gc setInterpolation [::SWT::staticGet_HIGH]
-            $gc drawImage [my jget image] 0 0 [[[my jget image] getBounds] jget width] [[[my jget image] getBounds] jget height] 0 0 [my jget width] [my jget height]
+            $gc drawImage $image 0 0 [[$image getBounds] jget width] [[$image getBounds] jget height] 0 0 [my jget width] [my jget height]
             return
         }
         return [next {*}$args]

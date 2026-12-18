@@ -11,202 +11,211 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.media.image
 
-package org::allbinary::media::image::ImageModifierUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{resourceCallbackStrings} = 'org::microemu::device::ResourceCallbackStrings'->getInstance();
-    $self->{playnUtil} = 'playn::html::HTMLPlaynUtil'->getInstance();
-    $self->{alphaArray} = undef;
+if {[info object isa class ::ImageModifierUtil]} {
+    oo::define ::ImageModifierUtil superclass ::JObject
+} else {
+oo::class create ::ImageModifierUtil {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
+oo::define ::ImageModifierUtil {
+    method initDefaults_ImageModifierUtil {} {
+        my variable logUtil commonStrings resourceCallbackStrings playnUtil alphaArray
+        set logUtil {}
+        set commonStrings {}
+        set resourceCallbackStrings {}
+        set playnUtil {}
+        set alphaArray {}
+    }
+    method initFields_ImageModifierUtil {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset resourceCallbackStrings [::ResourceCallbackStrings::getInstance]
+        my jset playnUtil [::HTMLPlaynUtil::getInstance]
+        
+        return
+    }
 
+    constructor {} {
+        my initDefaults_ImageModifierUtil
+        next
+        my initFields_ImageModifierUtil
+    }
+    
+    
 
-sub getInstanceOrCreate {
-    my ($class) = @_;
-        return 'org::allbinary::media::image::ImageModifierUtil'->new();
-}
+    method setColor {unusedOriginalImage image imageIndex basicColor} {
+    }
+    
 
+    method changeColor {unusedOriginalImage image imageIndex basicColor} {
+    }
+    
 
-sub setColor {
-    my ($self, $unusedOriginalImage, $image, $imageIndex, $basicColor) = @_;
-}
+    method setAlpha {originalImage image imageIndex alpha} {
+        set alphaF [expr {double($alpha)}]
+        set alphaFloat [expr {$alphaF / 255.0}]
+        my setAlphaF $originalImage $image $imageIndex $alphaFloat
+    }
+    
 
-
-sub changeColor {
-    my ($self, $unusedOriginalImage, $image, $imageIndex, $basicColor) = @_;
-}
-
-
-sub setAlpha {
-    my ($self, $originalImage, $image, $imageIndex, $alpha) = @_;
-        my $alphaF = $alpha;
-        my $alphaFloat = $alphaF / 255.0;
-        $self->setAlphaF($originalImage, $image, $imageIndex, $alphaFloat);
-}
-
-
-sub setAlphaF {
-    my ($self, $originalImage, $image, $imageIndex, $alpha) = @_;
-        if ($self->{alphaArray}->[$imageIndex]) {
-            $self->{alphaArray}->[$imageIndex] = 0;
-            $self->setAlpha2($originalImage, $image, $imageIndex, $alpha);
+    method setAlphaF {originalImage image imageIndex alpha} {
+        my variable alphaArray
+        if {[$alphaArray get $imageIndex]} {
+            $alphaArray set $imageIndex false
+            my setAlpha2 $originalImage $image $imageIndex $alpha
         }
-}
+    }
+    
 
+    method setAlpha2 {originalImage image imageIndex alpha} {
+        set htmlImage $image
+        set canvasImage [$htmlImage getImage]
+        set originalPlaynImage [$originalImage getImage]
+        set canvas [[my jget playnUtil] getCanvas $canvasImage]
+        $canvas clear
+        $canvas setAlpha $alpha
+        $canvas draw $originalPlaynImage 0 0
+    }
+    
 
-sub setAlpha2 {
-    my ($self, $originalImage, $image, $imageIndex, $alpha) = @_;
-        my $htmlImage = $image;
-        my $canvasImage = $htmlImage->getImage();
-        my $originalPlaynImage = ($originalImage)->getImage();
-        my $canvas = $self->{playnUtil}->getCanvas($canvasImage);
-        $canvas->clear();
-        $canvas->setAlpha($alpha);
-        $canvas->draw($originalPlaynImage, 0, 0);
-}
+    method setAlpha3 {image alpha} {
+        set alphaF $alpha
+        set alphaFloat [expr {$alphaF / 255.0}]
+        set htmlImage $image
+        set canvasImage [$htmlImage getImage]
+        set canvas [[my jget playnUtil] getCanvas $canvasImage]
+        $canvas setAlpha $alphaFloat
+    }
+    
 
-
-sub setAlpha3 {
-    my ($self, $image, $alpha) = @_;
-        my $alphaF = $alpha;
-        my $alphaFloat = $alphaF / 255.0;
-        my $htmlImage = $image;
-        my $canvasImage = $htmlImage->getImage();
-        my $canvas = $self->{playnUtil}->getCanvas($canvasImage);
-        $canvas->setAlpha($alphaFloat);
-}
-
-
-sub getImageArray {
-    my ($self, $originalImageArray) = @_;
-        my $size = scalar(@{$originalImageArray});
-        $self->{alphaArray} = [(0) x ($size)];
-        my $imageArray = [(undef) x ($size)];
-        for (my $index = 0; $index < $size; $index++) {
-            $imageArray->[$index] = $originalImageArray->[$index];
-            $self->handleImage($imageArray, $index, $originalImageArray->[$index]);
+    method getImageArray {originalImageArray} {
+        set size [$originalImageArray length]
+        my jset alphaArray [jarray $size false {BOOLEAN}]
+        set imageArray [jarray $size {} {ClassOrInterfaceType}]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            $imageArray set $index [$originalImageArray get $index]
+            my handleImage $imageArray $index [$originalImageArray get $index]
         }
-        return $imageArray;
-}
+        return $imageArray
+    }
+    
 
-
-sub handleImage {
-    my ($self, $imageArray, $index, $image) = @_;
-        my $image3 = ($image)->getImage();
-        if (defined($image3)) {
-            if ($image3->isReady() || $image3->width() + $image3->height() <= 0 || $image->getName() eq $self->{resourceCallbackStrings}->{FROM_DATA}) {
-                $self->copy($imageArray, $index, $image, $image3);
+    method handleImage {imageArray index image} {
+        my variable resourceCallbackStrings
+        set image3 [$image getImage]
+        if {[expr {$image3 ne {}}]} {
+            if {[expr {[expr {[$image3 isReady] || [expr {[expr {[$image3 width] + [$image3 height]}] <= 0}]}] || [expr {[$image getName] eq [$resourceCallbackStrings jget FROM_DATA]}]}]} {
+                my copy $imageArray $index $image $image3
             } else {
-                my $callback = 'org::allbinary::media::image::ImageCopyCallback'->new($self, $imageArray, $index, $image, $image3);
-                $image3->addCallback($callback);
+                set callback [::ImageModifierUtil_ImageCopyCallback new [self] [self] $imageArray $index $image $image3]
+                $image3 addCallback $callback
             }
         } else {
-            $self->{logUtil}->putF($self->{resourceCallbackStrings}->{NULL} + $image->isMutable(), $self, $self->{resourceCallbackStrings}->{HANDLE_IMAGE});
+            [my jget logUtil] putF [string cat [$resourceCallbackStrings jget NULL] [jstr [$image isMutable]]] [self] [$resourceCallbackStrings jget HANDLE_IMAGE]
         }
-}
+    }
+    
 
-
-sub copy {
-    my ($self, $imageArray, $index, $image, $image3) = @_;
+    method copy {imageArray index image image3} {
+        my variable resourceCallbackStrings
         try {
-            my $image2 = 'javax::microedition::lcdui::Image'->createImageWH(int($image3->width()), int($image3->height()));
-            my $graphics = $image2->getGraphics();
-            $graphics->drawImage($image, 0, 0, $org::allbinary::graphics::Anchor::TOP_LEFT);
-            $imageArray->[$index] = $image2;
-        } catch ($e) {
-            $self->{logUtil}->putF($self->{commonStrings}->{EXCEPTION_LABEL} + $self->{resourceCallbackStrings}->{DONE}, $self, $self->{resourceCallbackStrings}->{HANDLE_IMAGE});
+            set image2 [::Image::createImageWH [jint [$image3 width]] [jint [$image3 height]]]
+            set graphics [$image2 getGraphics]
+            $graphics drawImage $image 0 0 [::Anchor::staticGet_TOP_LEFT]
+            $imageArray set $index $image2
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            [my jget logUtil] putF [string cat [[my jget commonStrings] jget EXCEPTION_LABEL] [$resourceCallbackStrings jget DONE]] [self] [$resourceCallbackStrings jget HANDLE_IMAGE]
         }
+    }
+    
+
+    method reset {} {
+        my variable alphaArray
+        set size [$alphaArray length]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            $alphaArray set $index true
+        }
+    }
+}
+jregisterclass {org.allbinary.media.image.ImageModifierUtil} ::ImageModifierUtil
+
+namespace eval ::ImageModifierUtil {
+    proc getInstanceOrCreate {} {
+        return [::ImageModifierUtil new]
+    }
 }
 
+if {[info object isa class ::ImageModifierUtil_ImageCopyCallback]} {
+    oo::define ::ImageModifierUtil_ImageCopyCallback superclass ::JObject
+} else {
+oo::class create ::ImageModifierUtil_ImageCopyCallback {
+    superclass ::JObject
+}
+}
 
-sub reset {
-    my ($self) = @_;
-        my $size = scalar(@{$self->{alphaArray}});
-        for (my $index = 0; $index < $size; $index++) {
-            $self->{alphaArray}->[$index] = 1;
+oo::define ::ImageModifierUtil_ImageCopyCallback {
+    method initDefaults_ImageModifierUtil_ImageCopyCallback {} {
+        my variable jouter imageModifierUtil imageArray index image image3
+        set jouter {}
+        set imageModifierUtil {}
+        set imageArray {}
+        set index 0
+        set image {}
+        set image3 {}
+    }
+    method initFields_ImageModifierUtil_ImageCopyCallback {} {
+            
+            
+            
+            
+            
+            
+        return
+    }
+        
+    constructor {jouter imageModifierUtil imageArray index image image3} {
+        my initDefaults_ImageModifierUtil_ImageCopyCallback
+        next
+            my jset jouter $jouter
+            my jset imageModifierUtil $imageModifierUtil
+            my jset imageArray $imageArray
+            my jset index $index
+            my jset image $image
+            my jset image3 $image3
+        }
+        
+
+        method onSuccess {resource} {
+        my variable imageModifierUtil image
+            set logUtil [::LogUtil::getInstance]
+            set resourceCallbackStrings [$imageModifierUtil jget resourceCallbackStrings]
+            $logUtil putF [string cat [$resourceCallbackStrings jget DONE] [$image getName]] [self] [$resourceCallbackStrings jget HANDLE_IMAGE]
+            $imageModifierUtil copy [my jget imageArray] [my jget index] $image [my jget image3]
+        }
+        
+
+        method onFailure {e} {
+        my variable imageModifierUtil
+            set logUtil [::LogUtil::getInstance]
+            set resourceCallbackStrings [$imageModifierUtil jget resourceCallbackStrings]
+            $logUtil put [jstr [[[[::StringMaker new] append [[$imageModifierUtil jget commonStrings] jget EXCEPTION_LABEL]] append [$resourceCallbackStrings jget ERROR]] append [[my jget image] getName]]] [self] [$resourceCallbackStrings jget HANDLE_IMAGE] $e
         }
 }
-{
-    package org::allbinary::media::image::ImageCopyCallback;
-    use strict;
-    use warnings;
-    use feature 'try';
-    no warnings 'experimental::try';
-    use parent -norequire,'java::lang::Object','playn::core::Callback';
-    
+jregisterclass {org.allbinary.media.image.ImageModifierUtil_ImageCopyCallback} ::ImageModifierUtil_ImageCopyCallback {::Callback}
 
-    sub _init_fields {
-        my ($self) = @_;
-        $self->{imageModifierUtil} = undef;
-        $self->{imageArray} = undef;
-        $self->{index} = undef;
-        $self->{image} = undef;
-        $self->{image3} = undef;
-    }
-    
+namespace eval ::ImageModifierUtil_ImageCopyCallback {
+    proc staticGet_PTR_SIGNATURE {} {::Callback::staticGet_PTR_SIGNATURE}
+    proc staticGet_SIGNATURE_0 {} {::Callback::staticGet_SIGNATURE_0}
+    proc staticGet_SIGNATURE_1 {} {::Callback::staticGet_SIGNATURE_1}
+    proc staticGet_SIGNATURE_2 {} {::Callback::staticGet_SIGNATURE_2}
+    proc staticGet_SIGNATURE_3 {} {::Callback::staticGet_SIGNATURE_3}
+    proc staticGet_SIGNATURE_4 {} {::Callback::staticGet_SIGNATURE_4}
+    proc staticGet_SIGNATURE_N {} {::Callback::staticGet_SIGNATURE_N}
+}
 
-    sub new {
-        my ($class, $imageModifierUtil, $imageArray, $index, $image, $image3) = @_;
-        my $self = bless({}, $class);
-        _init_fields($self);
-            $self->{imageModifierUtil} = $imageModifierUtil;
-            $self->{imageArray} = $imageArray;
-            $self->{index} = $index;
-            $self->{image} = $image;
-            $self->{image3} = $image3;
-        return $self;
-    }
-    
-
-    sub onSuccess {
-        my ($self, $resource) = @_;
-            my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-            my $resourceCallbackStrings = $self->{imageModifierUtil}->{resourceCallbackStrings};
-            $logUtil->putF($resourceCallbackStrings->{DONE} . $self->{image}->getName(), $self, $resourceCallbackStrings->{HANDLE_IMAGE});
-            $self->{imageModifierUtil}->copy($self->{imageArray}, $self->{index}, $self->{image}, $self->{image3});
-    }
-    
-
-    sub onFailure {
-        my ($self, $e) = @_;
-            my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-            my $resourceCallbackStrings = $self->{imageModifierUtil}->{resourceCallbackStrings};
-            $logUtil->put('org::allbinary::logic::string::StringMaker'->new()->append($self->{imageModifierUtil}->{commonStrings}->{EXCEPTION_LABEL})->append($resourceCallbackStrings->{ERROR})->append($self->{image}->getName())->toString(), $self, $resourceCallbackStrings->{HANDLE_IMAGE}, $e);
-    }
-    }
-
-
-use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::graphics::Anchor ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::microemu::device::playn::PlaynImage ();
-use org::microemu::device::ResourceCallbackStrings ();
-use playn::core::Callback ();
-use playn::core::Canvas ();
-use playn::core::CoreImage ();
-use playn::core::ImageImpl ();
-use playn::html::HTMLPlaynUtil ();
-
-1;
 

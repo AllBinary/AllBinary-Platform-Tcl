@@ -11,215 +11,219 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.animation.image
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ImageBaseRotationAnimation}
 
-package org::allbinary::animation::image::AllBinaryJ2SEImageRotationAnimation;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::animation::image::ImageBaseRotationAnimation';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{imageRotationUtil} = 'org::allbinary::media::image::ImageRotationUtil'->getInstance();
-    $self->{imageModifierUtil} = 'org::allbinary::media::image::ImageModifierUtil'->getInstanceOrCreate();
-    $self->{realOriginalImage} = undef;
-    $self->{originalImageArray} = [(undef) x (1)];
-    $self->{twoImages} = [(undef) x (2)];
-    $self->{imageToShow} = undef;
-    $self->{bufferedImageIndex} = 0;
-    $self->{lastScaleX} = 1.0;
-    $self->{lastScaleY} = 1.0;
-    $self->{scaleX} = 1.0;
-    $self->{scaleY} = 1.0;
-    $self->{maxScaleX} = 0.0;
-    $self->{maxScaleY} = 0.0;
-    $self->{alphaProcessor} = 'org::allbinary::animation::image::ModifierBaseProcessor'->getInstance();
-    $self->{setColorProcessor} = 'org::allbinary::animation::image::ModifierBaseProcessor'->getInstance();
-    $self->{changeColorProcessor} = 'org::allbinary::animation::image::ModifierBaseProcessor'->getInstance();
-    $self->{scaleProcessor} = 'org::allbinary::animation::image::ScaleProcessor'->getInstance();
+if {[info object isa class ::AllBinaryJ2SEImageRotationAnimation]} {
+    oo::define ::AllBinaryJ2SEImageRotationAnimation superclass ::ImageBaseRotationAnimation
+} else {
+oo::class create ::AllBinaryJ2SEImageRotationAnimation {
+    superclass ::ImageBaseRotationAnimation
+}
 }
 
-
-sub new {
-    my ($class, $originalImage, $image, $angleInfo, $totalAngle, $animationBehavior) = @_;
-    my $self = $class->SUPER::new($image, $angleInfo, $totalAngle, $animationBehavior);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{realOriginalImage} = $originalImage;
-        $self->{originalImageArray}->[0] = $originalImage;
-        $self->{imageToShow} = $image;
-        $self->{twoImages}->[0] = $image;
-        $self->{twoImages}->[1] = 'org::allbinary::media::image::ImageCopyUtil'->getInstance()->createImageForRotation($image);
-    return $self;
-}
-
-
-sub setBasicColorP {
-    my ($self, $basicColor) = @_;
-        my $changed = 0;
-        if (!defined($self->getBasicColorP()) || int($self->getBasicColorP()) != int($basicColor)) {
-            $changed = 1;
+oo::define ::AllBinaryJ2SEImageRotationAnimation {
+    method initDefaults_AllBinaryJ2SEImageRotationAnimation {} {
+        my variable imageRotationUtil imageModifierUtil realOriginalImage originalImageArray twoImages imageToShow bufferedImageIndex lastScaleX lastScaleY scaleX scaleY maxScaleX maxScaleY alphaProcessor setColorProcessor changeColorProcessor scaleProcessor
+        set imageRotationUtil {}
+        set imageModifierUtil {}
+        set realOriginalImage {}
+        set originalImageArray {}
+        set twoImages {}
+        set imageToShow {}
+        set bufferedImageIndex 0
+        set lastScaleX 0.0
+        set lastScaleY 0.0
+        set scaleX 0.0
+        set scaleY 0.0
+        set maxScaleX 0.0
+        set maxScaleY 0.0
+        set alphaProcessor {}
+        set setColorProcessor {}
+        set changeColorProcessor {}
+        set scaleProcessor {}
+    }
+    method initFields_AllBinaryJ2SEImageRotationAnimation {} {
+        my jset imageRotationUtil [::ImageRotationUtil::getInstance]
+        my jset imageModifierUtil [::ImageModifierUtil::getInstanceOrCreate]
+        
+        my jset originalImageArray [jarray 1 {} {ClassOrInterfaceType}]
+        my jset twoImages [jarray 2 {} {ClassOrInterfaceType}]
+        
+        
+        my jset lastScaleX 1.0
+        my jset lastScaleY 1.0
+        my jset scaleX 1.0
+        my jset scaleY 1.0
+        
+        
+        my jset alphaProcessor [::ModifierBaseProcessor::getInstance]
+        my jset setColorProcessor [::ModifierBaseProcessor::getInstance]
+        my jset changeColorProcessor [::ModifierBaseProcessor::getInstance]
+        my jset scaleProcessor [::ScaleProcessor::getInstance]
+        return
+    }
+    
+    constructor {originalImage image angleInfo totalAngle animationBehavior} {
+        my initDefaults_AllBinaryJ2SEImageRotationAnimation
+        next $image $angleInfo $totalAngle $animationBehavior
+        my initFields_AllBinaryJ2SEImageRotationAnimation
+        my jset realOriginalImage $originalImage
+        [my jget originalImageArray] set 0 $originalImage
+        my jset imageToShow $image
+        [my jget twoImages] set 0 $image
+        [my jget twoImages] set 1 [[::ImageCopyUtil::getInstance] createImageForRotation $image]
+    }
+    
+    method setBasicColorP {args} {
+        if {[llength $args] == 1} {
+            lassign $args basicColor
+        set changed false
+        if {[expr {[expr {[my getBasicColorP] eq {}}] || [expr {[junbox [my getBasicColorP] intValue] != [junbox $basicColor intValue]}]}]} {
+            set changed true
         }
-        $self->SUPER::setBasicColorP($basicColor);
-        if ($changed) {
-            $self->{setColorProcessor} = 'org::allbinary::animation::image::SetColorProcessor'->getInstance();
-            $self->updateImage();
+        my [jsupermethod [self class] setBasicColorP] $basicColor
+        if {$changed} {
+            my jset setColorProcessor [::SetColorProcessor::getInstance]
+            my updateImage
         }
-}
-
-
-sub changeBasicColor {
-    my ($self, $basicColor) = @_;
-        my $changed = 0;
-        if (!defined($self->getChangeBasicColor()) || int($self->getChangeBasicColor()) != int($basicColor)) {
-            $changed = 1;
+            return
         }
-        $self->SUPER::changeBasicColor($basicColor);
-        if ($changed) {
-            $self->{changeColorProcessor} = 'org::allbinary::animation::image::ChangeColorProcessor'->getInstance();
-            $self->updateImage();
+        return [next {*}$args]
+    }
+    
+
+    method changeBasicColor {basicColor} {
+        set changed false
+        if {[expr {[expr {[my getChangeBasicColor] eq {}}] || [expr {[junbox [my getChangeBasicColor] intValue] != [junbox $basicColor intValue]}]}]} {
+            set changed true
         }
-}
-
-
-sub setAlpha {
-    my ($self, $alpha) = @_;
-        my $changed = 0;
-        if ($self->{alphaP} != $alpha) {
-            $changed = 1;
+        my [jsupermethod [self class] changeBasicColor] $basicColor
+        if {$changed} {
+            my jset changeColorProcessor [::ChangeColorProcessor::getInstance]
+            my updateImage
         }
-        $self->SUPER::setAlpha($alpha);
-        if ($changed) {
-            $self->{alphaProcessor} = 'org::allbinary::animation::image::AlphaProcessor'->getInstance();
-            $self->updateImage();
+    }
+    
+    method setAlpha {args} {
+        if {[llength $args] == 1} {
+            lassign $args alpha
+        set changed false
+        if {[expr {[my jget alphaP] != $alpha}]} {
+            set changed true
         }
-}
-
-
-sub setScale {
-    my ($self, $scaleX, $scaleY) = @_;
-        $self->{scaleX} = $scaleX;
-        $self->{scaleY} = $scaleY;
-        if ($self->{scaleX} != $self->{lastScaleX} || $self->{scaleY} != $self->{lastScaleY}) {
-            $self->{scaleProcessor}->update($self->{realOriginalImage}, $self->{originalImageArray}, $self->{twoImages}, $self->{bufferedImageIndex}, $self->{scaleX}, $self->{scaleY}, $self->{maxScaleX}, $self->{maxScaleY});
-            $self->updateImage();
+        my [jsupermethod [self class] setAlpha] $alpha
+        if {$changed} {
+            my jset alphaProcessor [::AlphaProcessor::getInstance]
+            my updateImage
         }
-        $self->{lastScaleX} = $self->{scaleX};
-        $self->{lastScaleY} = $self->{scaleY};
-}
+            return
+        }
+        return [next {*}$args]
+    }
+    
 
+    method setScale {scaleX scaleY} {
+        my variable lastScaleX lastScaleY
+        my jset scaleX $scaleX
+        my jset scaleY $scaleY
+        if {[expr {[expr {[my jget scaleX] != $lastScaleX}] || [expr {[my jget scaleY] != $lastScaleY}]}]} {
+            [my jget scaleProcessor] update [my jget realOriginalImage] [my jget originalImageArray] [my jget twoImages] [my jget bufferedImageIndex] [my jget scaleX] [my jget scaleY] [my jget maxScaleX] [my jget maxScaleY]
+            my updateImage
+        }
+        my jset lastScaleX [my jget scaleX]
+        my jset lastScaleY [my jget scaleY]
+    }
+    
 
-sub setMaxScale {
-    my ($self, $maxScaleX, $maxScaleY) = @_;
-        $self->{maxScaleX} = $maxScaleX;
-        $self->{maxScaleY} = $maxScaleY;
-        $self->{scaleProcessor}->update($self->{realOriginalImage}, $self->{originalImageArray}, $self->{twoImages}, $self->{bufferedImageIndex}, $self->{scaleX}, $self->{scaleY}, $self->{maxScaleX}, $self->{maxScaleY});
-        $self->updateImage();
-}
+    method setMaxScale {maxScaleX maxScaleY} {
+        my jset maxScaleX $maxScaleX
+        my jset maxScaleY $maxScaleY
+        [my jget scaleProcessor] update [my jget realOriginalImage] [my jget originalImageArray] [my jget twoImages] [my jget bufferedImageIndex] [my jget scaleX] [my jget scaleY] [my jget maxScaleX] [my jget maxScaleY]
+        my updateImage
+    }
+    
 
+    method nextRotation {} {
+        my [jsupermethod [self class] nextRotation]
+        my updateImage
+    }
+    
 
-sub nextRotation {
-    my ($self) = @_;
-        $self->SUPER::nextRotation();
-        $self->updateImage();
-}
+    method previousRotation {} {
+        my [jsupermethod [self class] previousRotation]
+        my updateImage
+    }
+    
 
+    method updateImage {} {
+        my variable imageModifierUtil twoImages bufferedImageIndex
+        [my jget imageRotationUtil] rotateImage [[my jget originalImageArray] get 0] [$twoImages get $bufferedImageIndex] [jint [expr {[jint [[my jget angleInfo] getAngle]] + 90}]]
+        [my jget alphaProcessor] updateAlpha $imageModifierUtil [::NullImage::staticGet_NULL_IMAGE] [$twoImages get $bufferedImageIndex] 0 [my jget alphaP]
+        [my jget setColorProcessor] updateColor $imageModifierUtil [::NullImage::staticGet_NULL_IMAGE] [$twoImages get $bufferedImageIndex] 0 [my jget basicColor]
+        [my jget changeColorProcessor] updateColor $imageModifierUtil [::NullImage::staticGet_NULL_IMAGE] [$twoImages get $bufferedImageIndex] 0 [my jget changeBasicColorP]
+        my swap
+    }
+    
 
-sub previousRotation {
-    my ($self) = @_;
-        $self->SUPER::previousRotation();
-        $self->updateImage();
-}
+    method setFrame {index} {
+        my [jsupermethod [self class] setFrame] $index
+        my updateImage
+    }
+    
 
-
-sub updateImage {
-    my ($self) = @_;
-        $self->{imageRotationUtil}->rotateImage($self->{originalImageArray}->[0], $self->{twoImages}->[$self->{bufferedImageIndex}], $self->{angleInfo}->getAngle() + 90);
-        $self->{alphaProcessor}->updateAlpha($self->{imageModifierUtil}, $javax::microedition::lcdui::NullImage::NULL_IMAGE, $self->{twoImages}->[$self->{bufferedImageIndex}], 0, $self->{alphaP});
-        $self->{setColorProcessor}->updateColor($self->{imageModifierUtil}, $javax::microedition::lcdui::NullImage::NULL_IMAGE, $self->{twoImages}->[$self->{bufferedImageIndex}], 0, $self->{basicColor});
-        $self->{changeColorProcessor}->updateColor($self->{imageModifierUtil}, $javax::microedition::lcdui::NullImage::NULL_IMAGE, $self->{twoImages}->[$self->{bufferedImageIndex}], 0, $self->{changeBasicColorP});
-        $self->swap();
-}
-
-
-sub setFrame {
-    my ($self, $index) = @_;
-        $self->SUPER::setFrame($index);
-        $self->updateImage();
-}
-
-
-sub swap {
-    my ($self) = @_;
-        $self->{imageToShow} = $self->{twoImages}->[$self->{bufferedImageIndex}];
-        if ($self->{bufferedImageIndex} == 0) {
-            $self->{bufferedImageIndex} = 1;
+    method swap {} {
+        my variable bufferedImageIndex
+        my jset imageToShow [[my jget twoImages] get $bufferedImageIndex]
+        if {[expr {$bufferedImageIndex == 0}]} {
+            my jset bufferedImageIndex 1
         } else {
-            $self->{bufferedImageIndex} = 0;
+            my jset bufferedImageIndex 0
         }
+    }
+    
+
+    method paintXY {graphics x y} {
+        $graphics drawImage [my jget imageToShow] $x $y [my jget anchor]
+    }
+    
+
+    method close {} {
+        my variable originalImageArray twoImages
+        my [jsupermethod [self class] close]
+        set disposalUtil [::DisposalUtil::getInstance]
+        set size2 [$twoImages length]
+        for {set index 0} {[expr {$index < $size2}]} {jpostincr index 1} {
+            $disposalUtil disposeImage [$twoImages get $index]
+        }
+        set size [$originalImageArray length]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            $disposalUtil disposeImage [$originalImageArray get $index]
+        }
+        $disposalUtil disposeImage [my jget realOriginalImage]
+        $disposalUtil disposeImage [my jget imageToShow]
+    }
+    
+
+    method finalize {} {
+        my variable originalImageArray twoImages
+        my [jsupermethod [self class] finalize]
+        set disposalUtil [::DisposalUtil::getInstance]
+        set size2 [$twoImages length]
+        for {set index 0} {[expr {$index < $size2}]} {jpostincr index 1} {
+            $disposalUtil disposeImage [$twoImages get $index]
+        }
+        set size [$originalImageArray length]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            $disposalUtil disposeImage [$originalImageArray get $index]
+        }
+        $disposalUtil disposeImage [my jget realOriginalImage]
+        $disposalUtil disposeImage [my jget imageToShow]
+    }
+}
+jregisterclass {org.allbinary.animation.image.AllBinaryJ2SEImageRotationAnimation} ::AllBinaryJ2SEImageRotationAnimation
+
+namespace eval ::AllBinaryJ2SEImageRotationAnimation {
 }
 
-
-sub paintXY {
-    my ($self, $graphics, $x, $y) = @_;
-        $graphics->drawImage($self->{imageToShow}, $x, $y, $self->{anchor});
-}
-
-
-# throws Exception
-sub close {
-    my ($self) = @_;
-        $self->SUPER::close();
-        my $disposalUtil = 'org::allbinary::DisposalUtil'->getInstance();
-        my $size2 = scalar(@{$self->{twoImages}});
-        for (my $index = 0; $index < $size2; $index++) {
-            $disposalUtil->disposeImage($self->{twoImages}->[$index]);
-        }
-        my $size = scalar(@{$self->{originalImageArray}});
-        for (my $index = 0; $index < $size; $index++) {
-            $disposalUtil->disposeImage($self->{originalImageArray}->[$index]);
-        }
-        $disposalUtil->disposeImage($self->{realOriginalImage});
-        $disposalUtil->disposeImage($self->{imageToShow});
-}
-
-
-# throws Throwable
-sub finalize {
-    my ($self) = @_;
-        $self->SUPER::finalize();
-        my $disposalUtil = 'org::allbinary::DisposalUtil'->getInstance();
-        my $size2 = scalar(@{$self->{twoImages}});
-        for (my $index = 0; $index < $size2; $index++) {
-            $disposalUtil->disposeImage($self->{twoImages}->[$index]);
-        }
-        my $size = scalar(@{$self->{originalImageArray}});
-        for (my $index = 0; $index < $size; $index++) {
-            $disposalUtil->disposeImage($self->{originalImageArray}->[$index]);
-        }
-        $disposalUtil->disposeImage($self->{realOriginalImage});
-        $disposalUtil->disposeImage($self->{imageToShow});
-}
-
-use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use javax::microedition::lcdui::Image ();
-use javax::microedition::lcdui::NullImage ();
-use org::allbinary::DisposalUtil ();
-use org::allbinary::animation::AnimationBehavior ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::math::AngleInfo ();
-use org::allbinary::media::image::ImageCopyUtil ();
-use org::allbinary::media::image::ImageModifierUtil ();
-use org::allbinary::media::image::ImageRotationUtil ();
-use org::allbinary::animation::image::ImageBaseRotationAnimation ();
-use org::allbinary::animation::image::ModifierBaseProcessor ();
-use org::allbinary::animation::image::ScaleProcessor ();
-use org::allbinary::animation::image::SetColorProcessor ();
-use org::allbinary::animation::image::ChangeColorProcessor ();
-use org::allbinary::animation::image::AlphaProcessor ();
-
-1;
 

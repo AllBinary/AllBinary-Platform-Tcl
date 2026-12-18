@@ -11,79 +11,70 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package admin.taghelpers
 
-package admin::taghelpers::Table;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','admin::taghelpers::TableInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+if {[info object isa class ::Table]} {
+    oo::define ::Table superclass ::JObject
+} else {
+oo::class create ::Table {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+oo::define ::Table {
+    method initDefaults_Table {} {
+        my variable commonStrings
+        set commonStrings {}
+    }
+    method initFields_Table {} {
+        my jset commonStrings [::CommonStrings::getInstance]
+        return
+    }
+
+    constructor {} {
+        my initDefaults_Table
+        next
+        my initFields_Table
+    }
+    
+
+    method drop {} {
+        ::error [jexception RuntimeException {}]
+    }
+    
+
+    method create {} {
+        ::error [jexception RuntimeException {}]
+    }
+    
+
+    method restore {} {
+        ::error [jexception RuntimeException {}]
+    }
+    
+
+    method backup {} {
+        ::error [jexception RuntimeException {}]
+    }
+    
+
+    method insert {} {
+        ::error [jexception RuntimeException {}]
+    }
+    
+
+    method delete {} {
+        ::error [jexception RuntimeException {}]
+    }
+    
+
+    method update {} {
+        ::error [jexception RuntimeException {}]
+    }
+}
+jregisterclass {admin.taghelpers.Table} ::Table {::TableInterface}
+
+namespace eval ::Table {
 }
 
-
-# throws Exception
-sub drop {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-sub create {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-sub restore {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-sub backup {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-sub insert {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-sub delete {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-sub update {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-use java::lang::Object ();
-use org::allbinary::string::CommonStrings ();
-use admin::taghelpers::TableInterface ();
-
-1;
 

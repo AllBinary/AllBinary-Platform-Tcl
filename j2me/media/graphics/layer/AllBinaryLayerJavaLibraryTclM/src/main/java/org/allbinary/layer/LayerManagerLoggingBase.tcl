@@ -29,9 +29,7 @@ oo::define ::LayerManagerLoggingBase {
     }
 
     constructor {} {
-        my initDefaults_LayerManagerLoggingBase
         next
-        my initFields_LayerManagerLoggingBase
     }
     
 

@@ -11,135 +11,129 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module
 
-package org::allbinary::input::automation::module::ImageComparatorConstraints;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::media::image::comparison::ImageComparatorConstraintsInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{avoidVector} = undef;
-    $self->{maxNonMatchingPixelDeltas} = 0;
-    $self->{doImageComparisonEveryNthFrame} = undef;
+if {[info object isa class ::ImageComparatorConstraints]} {
+    oo::define ::ImageComparatorConstraints superclass ::JObject
+} else {
+oo::class create ::ImageComparatorConstraints {
+    superclass ::JObject
+}
 }
 
+oo::define ::ImageComparatorConstraints {
+    method initDefaults_ImageComparatorConstraints {} {
+        my variable logUtil avoidVector maxNonMatchingPixelDeltas doImageComparisonEveryNthFrame
+        set logUtil {}
+        set avoidVector {}
+        set maxNonMatchingPixelDeltas 0
+        set doImageComparisonEveryNthFrame 0
+    }
+    method initFields_ImageComparatorConstraints {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        
+        return
+    }
+    
+    constructor {doImageComparisonEveryNthFrame} {
+        my initDefaults_ImageComparatorConstraints
+        next
+        my initFields_ImageComparatorConstraints
+        my jset doImageComparisonEveryNthFrame $doImageComparisonEveryNthFrame
+        my setAvoidVector [::BasicArrayListD new]
+    }
+    
 
-sub new {
-    my ($class, $doImageComparisonEveryNthFrame) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{doImageComparisonEveryNthFrame} = $doImageComparisonEveryNthFrame;
-        $self->setAvoidVector('org::allbinary::util::BasicArrayListD'->new());
-    return $self;
-}
+    method getAvoidVector {} {
+        return [my jget avoidVector]
+    }
+    
 
-
-sub getAvoidVector {
-    my ($self) = @_;
-        return $self->{avoidVector};
-}
-
-
-sub isColorAllowed {
-    my ($self, $frame, $point, $color) = @_;
-        die ("RuntimeException");
-}
-
-
-sub isCollisionWithAvoidRectangles {
-    my ($self, $rectangle) = @_;
-        my $isCollsionWithAvoidRectangles = 0;
-        my $avoidVector = $self->getAvoidVector();
-        my $size = $avoidVector->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $avoidRectangle = $avoidVector->get($index);
-            if ('org::allbinary::collision::RectangleCollisionUtil'->isCollision($avoidRectangle, $rectangle)) {
-                $isCollsionWithAvoidRectangles = 1;
+    method isColorAllowed {frame point color} {
+        ::error [jexception RuntimeException {}]
+    }
+    
+    method isCollisionWithAvoidRectangles {args} {
+        if {[llength $args] == 1 && [joverload $args {Rectangle}]} {
+            lassign $args rectangle
+        set isCollsionWithAvoidRectangles false
+        set avoidVector [my getAvoidVector]
+        set size [$avoidVector size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set avoidRectangle [$avoidVector get $index]
+            if {[::RectangleCollisionUtil::isCollision $avoidRectangle $rectangle]} {
+                set isCollsionWithAvoidRectangles true
             }
         }
-        return $isCollsionWithAvoidRectangles;
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub isCollisionWithAvoidRectangles {
-    my ($self, $point) = @_;
-        my $isCollsionWithAvoidRectangles = 0;
-        my $avoidVector = $self->getAvoidVector();
-        my $size = $avoidVector->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $avoidRectangle = $avoidVector->get($index);
-            if ('org::allbinary::collision::RectangleCollisionUtil'->isCollision($avoidRectangle, $point)) {
-                $isCollsionWithAvoidRectangles = 1;
-                last;
+        return $isCollsionWithAvoidRectangles
+            return
+        }
+        if {[llength $args] == 1 && [joverload $args {GPoint}]} {
+            lassign $args point
+        set isCollsionWithAvoidRectangles false
+        set avoidVector [my getAvoidVector]
+        set size [$avoidVector size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set avoidRectangle [$avoidVector get $index]
+            if {[::RectangleCollisionUtil::isCollision $avoidRectangle $point]} {
+                set isCollsionWithAvoidRectangles true
+                break
             }
         }
-        return $isCollsionWithAvoidRectangles;
-}
+        return $isCollsionWithAvoidRectangles
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
 
+    method setAvoidVector {avoidVector} {
+        my jset avoidVector $avoidVector
+    }
+    
 
-sub setAvoidVector {
-    my ($self, $avoidVector) = @_;
-        $self->{avoidVector} = $avoidVector;
-}
+    method getMaxNonMatchingPixelDeltas {} {
+        return [my jget maxNonMatchingPixelDeltas]
+    }
+    
 
+    method setMaxNonMatchingPixelDeltas {maxNonMatchingPixelDeltas} {
+        my jset maxNonMatchingPixelDeltas $maxNonMatchingPixelDeltas
+    }
+    
 
-sub getMaxNonMatchingPixelDeltas {
-    my ($self) = @_;
-        return $self->{maxNonMatchingPixelDeltas};
-}
-
-
-sub setMaxNonMatchingPixelDeltas {
-    my ($self, $maxNonMatchingPixelDeltas) = @_;
-        $self->{maxNonMatchingPixelDeltas} = $maxNonMatchingPixelDeltas;
-}
-
-
-sub isFrameAllowed {
-    my ($self, $frame) = @_;
-        my $remainder = (($frame + 1) % $self->{doImageComparisonEveryNthFrame});
-        $self->{logUtil}->putF(" Frame: " . $frame . " remainder: " . $remainder . " this.doImageComparisonEveryNthFrame: " . $self->{doImageComparisonEveryNthFrame}, $self, "isCollisionWithAvoidRectangles");
-        if ($remainder == 0) {
-            return 1;
+    method isFrameAllowed {frame} {
+        my variable doImageComparisonEveryNthFrame
+        set remainder [jrem [jint [expr {$frame + 1}]] $doImageComparisonEveryNthFrame]
+        [my jget logUtil] putF [string cat [string cat [string cat [string cat [string cat " Frame: " [jstr $frame]] " remainder: "] [jstr $remainder]] " this.doImageComparisonEveryNthFrame: "] [jstr $doImageComparisonEveryNthFrame]] [self] "isCollisionWithAvoidRectangles"
+        if {[expr {$remainder == 0}]} {
+            return true
         } else {
-            return 0;
+            return false
         }
-}
+    }
+    
 
+    method isImageValid {bufferedImage} {
+        ::error [jexception RuntimeException {}]
+    }
+    
 
-# throws Exception
-sub isImageValid {
-    my ($self, $bufferedImage) = @_;
-        die ("RuntimeException");
-}
-
-
-sub log {
-    my ($self) = @_;
-        my $avoidVector = $self->getAvoidVector();
-        my $size = $avoidVector->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $avoidRectangle = $avoidVector->get($index);
-            $self->{logUtil}->putF("Avoid Rectangle: " . $avoidRectangle, $self, "log");
+    method log {} {
+        set avoidVector [my getAvoidVector]
+        set size [$avoidVector size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set avoidRectangle [$avoidVector get $index]
+            [my jget logUtil] putF [string cat "Avoid Rectangle: " [jstr $avoidRectangle]] [self] "log"
         }
+    }
+}
+jregisterclass {org.allbinary.input.automation.module.ImageComparatorConstraints} ::ImageComparatorConstraints {::ImageComparatorConstraintsInterface}
+
+namespace eval ::ImageComparatorConstraints {
 }
 
-use java::lang::Object ();
-# use java::awt::Color ();
-# use java::awt::Rectangle ();
-# use java::awt::image::BufferedImage ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::collision::RectangleCollisionUtil ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::media::image::comparison::ImageComparatorConstraintsInterface ();
-
-1;
 

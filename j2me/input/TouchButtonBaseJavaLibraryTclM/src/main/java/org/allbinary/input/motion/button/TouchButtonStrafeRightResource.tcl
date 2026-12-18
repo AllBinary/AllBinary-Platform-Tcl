@@ -31,9 +31,7 @@ oo::define ::TouchButtonStrafeRightResource {
     
     
     constructor {} {
-        my initDefaults_TouchButtonStrafeRightResource
         next "/touch_button_strafe_right_arrow_64_by_64.png" "/touch_button_strafe_right_arrow_hint_64_by_64.png"
-        my initFields_TouchButtonStrafeRightResource
     }
 }
 jregisterclass {org.allbinary.input.motion.button.TouchButtonStrafeRightResource} ::TouchButtonStrafeRightResource

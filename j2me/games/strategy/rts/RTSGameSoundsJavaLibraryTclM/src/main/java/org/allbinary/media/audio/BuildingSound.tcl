@@ -29,9 +29,7 @@ oo::define ::BuildingSound {
     }
     
     constructor {} {
-        my initDefaults_BuildingSound
         next "resource:/wav/building.wav"
-        my initFields_BuildingSound
     }
     
 }

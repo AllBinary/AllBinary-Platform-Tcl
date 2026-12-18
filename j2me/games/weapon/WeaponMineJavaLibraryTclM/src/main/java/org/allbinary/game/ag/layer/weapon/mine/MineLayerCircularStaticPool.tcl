@@ -29,9 +29,7 @@ oo::define ::MineLayerCircularStaticPool {
     }
 
     constructor {} {
-        my initDefaults_MineLayerCircularStaticPool
         next
-        my initFields_MineLayerCircularStaticPool
     }
     
     

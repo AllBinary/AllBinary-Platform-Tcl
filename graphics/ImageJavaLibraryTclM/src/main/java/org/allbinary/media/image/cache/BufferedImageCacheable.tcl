@@ -11,63 +11,62 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image.cache
 
-package org::allbinary::media::image::cache::BufferedImageCacheable;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::logic::util::cache::CacheableInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{key} = undef;
-    $self->{bufferedImage} = undef;
+if {[info object isa class ::BufferedImageCacheable]} {
+    oo::define ::BufferedImageCacheable superclass ::JObject
+} else {
+oo::class create ::BufferedImageCacheable {
+    superclass ::JObject
+}
 }
 
+oo::define ::BufferedImageCacheable {
+    method initDefaults_BufferedImageCacheable {} {
+        my variable key bufferedImage
+        set key {}
+        set bufferedImage {}
+    }
+    method initFields_BufferedImageCacheable {} {
+        
+        
+        return
+    }
+    
+    constructor {key} {
+        my initDefaults_BufferedImageCacheable
+        next
+        my jset key $key
+        my setBufferedImage [::BufferedImage new [$key getWidth] [$key getHeight] [$key getType]]
+    }
+    
 
-sub new {
-    my ($class, $key) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{key} = $key;
-        $self->setBufferedImage('java::awt::image::BufferedImage'->new($key->getWidth(), $key->getHeight(), $key->getType()));
-    return $self;
+    method getKey {} {
+        return [my jget key]
+    }
+    
+
+    method getBufferedImage {} {
+        return [my jget bufferedImage]
+    }
+    
+
+    method setBufferedImage {bufferedImage} {
+        my jset bufferedImage $bufferedImage
+    }
+    
+
+    method toString {} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [jclassname [self]]
+        $stringBuffer append " "
+        $stringBuffer append [jstr [my getKey]]
+        return [jstr $stringBuffer]
+    }
+}
+jregisterclass {org.allbinary.media.image.cache.BufferedImageCacheable} ::BufferedImageCacheable {::CacheableInterface}
+
+namespace eval ::BufferedImageCacheable {
 }
 
-
-sub getKey {
-    my ($self) = @_;
-        return $self->{key};
-}
-
-
-sub getBufferedImage {
-    my ($self) = @_;
-        return $self->{bufferedImage};
-}
-
-
-sub setBufferedImage {
-    my ($self, $bufferedImage) = @_;
-        $self->{bufferedImage} = $bufferedImage;
-}
-
-
-sub toString {
-    my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append(ref($self));
-        $stringBuffer->append(" ");
-        $stringBuffer->append($self->getKey()->toString());
-        return $stringBuffer->toString();
-}
-
-use java::lang::Object ();
-# use java::awt::image::BufferedImage ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::util::cache::CacheableInterface ();
-
-1;
 

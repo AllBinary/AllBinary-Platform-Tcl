@@ -11,22 +11,31 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.info.objectConfig.generator
 
-# Java interface
-package org::allbinary::logic::visual::transform::info::objectConfig::generator::TransformInfoObjectConfigGeneratorInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-# throws Exception
-sub process {
-    my ($self, $input) = @_;
-    die "abstract method process";
+if {[info object isa class ::TransformInfoObjectConfigGeneratorInterface]} {
+    oo::define ::TransformInfoObjectConfigGeneratorInterface superclass ::JObject
+} else {
+oo::class create ::TransformInfoObjectConfigGeneratorInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::TransformInfoObjectConfigGeneratorInterface {
+    method initDefaults_TransformInfoObjectConfigGeneratorInterface {} {
+    }
+    method initFields_TransformInfoObjectConfigGeneratorInterface {} {
+        return
+    }
+    
 
-1;
+    method process {input} {
+        ::error [jexception AbstractMethodError process]
+    }
+}
+jregisterclass {org.allbinary.logic.visual.transform.info.objectConfig.generator.TransformInfoObjectConfigGeneratorInterface} ::TransformInfoObjectConfigGeneratorInterface
+
+namespace eval ::TransformInfoObjectConfigGeneratorInterface {
+}
+
 

@@ -11,178 +11,164 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module
 
-package org::allbinary::input::automation::module::AbstractInputAutomationWorker;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use Time::HiRes ();
-use parent -norequire,'java::lang::Object','org::allbinary::thread::RunnableInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{index} = 0;
-    $self->{running} = 0;
-    $self->{inputAutomationActionInterface} = undef;
-    $self->{captureWorkerInterface} = undef;
-    $self->{imageComparisonWorker} = undef;
-    $self->{motionRectanglesWorker} = undef;
-    $self->{captureThread} = undef;
+if {[info object isa class ::AbstractInputAutomationWorker]} {
+    oo::define ::AbstractInputAutomationWorker superclass ::JObject
+} else {
+oo::class create ::AbstractInputAutomationWorker {
+    superclass ::JObject
+}
 }
 
+oo::define ::AbstractInputAutomationWorker {
+    method initDefaults_AbstractInputAutomationWorker {} {
+        my variable logUtil commonStrings index running inputAutomationActionInterface captureWorkerInterface imageComparisonWorker motionRectanglesWorker captureThread
+        set logUtil {}
+        set commonStrings {}
+        set index 0
+        set running false
+        set inputAutomationActionInterface {}
+        set captureWorkerInterface {}
+        set imageComparisonWorker {}
+        set motionRectanglesWorker {}
+        set captureThread {}
+    }
+    method initFields_AbstractInputAutomationWorker {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        
+        
+        
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {inputAutomationActionInterface} {
+        my initDefaults_AbstractInputAutomationWorker
+        next
+        my initFields_AbstractInputAutomationWorker
+    }
+    
 
-sub new {
-    my ($class, $inputAutomationActionInterface) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
+    method setThread {thread} {
+    }
+    
 
+    method isRunning {} {
+        return [my jget running]
+    }
+    
 
-# throws Exception
-sub setThread {
-    my ($self, $thread) = @_;
-}
+    method setRunning {running} {
+        my jset running $running
+    }
+    
 
-
-sub isRunning {
-    my ($self) = @_;
-        return $self->{running};
-}
-
-
-sub setRunning {
-    my ($self, $running) = @_;
-        $self->{running} = $running;
-}
-
-
-sub isAnyDataWorkerRunning {
-    my ($self) = @_;
-        if (defined($self->{captureThread}) && ($self->{captureThread}->isAlive() || $self->getCaptureWorker()->isRunning() || $self->getMotionRectanglesWorker()->isRunning() || $self->getImageComparisonWorker()->isRunning())) {
-            return 1;
+    method isAnyDataWorkerRunning {} {
+        my variable captureThread
+        if {[expr {[expr {$captureThread ne {}}] && [expr {[expr {[expr {[$captureThread isAlive] || [[my getCaptureWorker] isRunning]}] || [[my getMotionRectanglesWorker] isRunning]}] || [[my getImageComparisonWorker] isRunning]}]}]} {
+            return true
         }
-        return 0;
-}
+        return false
+    }
+    
 
-
-# throws Exception
-sub startDataWorkers {
-    my ($self) = @_;
-        if (!$self->isAnyDataWorkerRunning()) {
-            $self->{captureThread} = 'java::lang::Thread'->new($self->getCaptureWorker());
-            $self->{logUtil}->putF("Starting CaptureWorkers - Need more images - Thread State: " . $self->{captureThread}->getState()->toString(), $self, "startCaptureWorkers");
-            $self->{captureThread}->start();
+    method startDataWorkers {} {
+        my variable captureThread
+        if {[expr {![my isAnyDataWorkerRunning]}]} {
+            my jset captureThread [::Thread new [my getCaptureWorker]]
+            [my jget logUtil] putF [string cat "Starting CaptureWorkers - Need more images - Thread State: " [jstr [$captureThread getState]]] [self] "startCaptureWorkers"
+            $captureThread start
         }
-}
+    }
+    
 
-
-# throws Exception
-sub waitForDataWorkers {
-    my ($self) = @_;
-        while ($self->isAnyDataWorkerRunning()) {
-            $self->{logUtil}->putF("Waiting", $self, $self->{commonStrings}->{RUN});
-            Time::HiRes::sleep((250) / 1000);
+    method waitForDataWorkers {} {
+        while {[my isAnyDataWorkerRunning]} {
+            [my jget logUtil] putF "Waiting" [self] [[my jget commonStrings] jget RUN]
+            ::Thread::sleep 250
         }
-}
+    }
+    
 
+    method stopDataWorkers {} {
+        [my getCaptureWorker] setRunning false
+    }
+    
 
-# throws Exception
-sub stopDataWorkers {
-    my ($self) = @_;
-        $self->getCaptureWorker()->setRunning(0);
-}
+    method process {} {
+        ::error [jexception RuntimeException {}]
+    }
+    
 
-
-# throws Exception
-sub process {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub run {
-    my ($self) = @_;
+    method run {} {
+        my variable logUtil commonStrings index
         try {
-            $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{RUN});
-            $self->setRunning(1);
-            my $timeHelper = 'org::allbinary::time::TimeDelayHelper'->new(1000);
-            while ($self->isRunning()) {
-                $timeHelper->setStartTimeTNT();
-                $self->process();
-                $self->{index}++;
-                $self->{logUtil}->putF('org::allbinary::string::CommonLabels'->getInstance()->{ELAPSED} + $timeHelper->getElapsedTNT() . " Index: " . $self->{index}, $self, $self->{commonStrings}->{RUN});
+            $logUtil putF [$commonStrings jget START] [self] [$commonStrings jget RUN]
+            my setRunning true
+            set timeHelper [::TimeDelayHelper new 1000]
+            while {[my isRunning]} {
+                $timeHelper setStartTimeTNT
+                my process
+                my jpostinc index 1
+                $logUtil putF [string cat [string cat [string cat [[::CommonLabels::getInstance] jget ELAPSED] [jstr [$timeHelper getElapsedTNT]]] " Index: "] [jstr $index]] [self] [$commonStrings jget RUN]
             }
-            $self->stopDataWorkers();
-            $self->waitForDataWorkers();
-            $self->{logUtil}->putF($self->{commonStrings}->{END}, $self, $self->{commonStrings}->{RUN});
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{RUN}, $e);
+            my stopDataWorkers
+            my waitForDataWorkers
+            $logUtil putF [$commonStrings jget END] [self] [$commonStrings jget RUN]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget RUN] $e
         }
+    }
+    
+
+    method getInputAutomationActionInterface {} {
+        return [my jget inputAutomationActionInterface]
+    }
+    
+
+    method setInputAutomationActionInterface {inputAutomationActionInterface} {
+        my jset inputAutomationActionInterface $inputAutomationActionInterface
+    }
+    
+
+    method getCaptureWorker {} {
+        return [my jget captureWorkerInterface]
+    }
+    
+
+    method setCaptureWorker {captureWorkerInterface} {
+        my jset captureWorkerInterface $captureWorkerInterface
+    }
+    
+
+    method getImageComparisonWorker {} {
+        return [my jget imageComparisonWorker]
+    }
+    
+
+    method setImageComparisonWorker {imageComparisonWorker} {
+        my jset imageComparisonWorker $imageComparisonWorker
+    }
+    
+
+    method getMotionRectanglesWorker {} {
+        return [my jget motionRectanglesWorker]
+    }
+    
+
+    method setMotionRectanglesWorker {motionRectanglesWorker} {
+        my jset motionRectanglesWorker $motionRectanglesWorker
+    }
+}
+jregisterclass {org.allbinary.input.automation.module.AbstractInputAutomationWorker} ::AbstractInputAutomationWorker {::RunnableInterface}
+
+namespace eval ::AbstractInputAutomationWorker {
 }
 
-
-sub getInputAutomationActionInterface {
-    my ($self) = @_;
-        return $self->{inputAutomationActionInterface};
-}
-
-
-sub setInputAutomationActionInterface {
-    my ($self, $inputAutomationActionInterface) = @_;
-        $self->{inputAutomationActionInterface} = $inputAutomationActionInterface;
-}
-
-
-sub getCaptureWorker {
-    my ($self) = @_;
-        return $self->{captureWorkerInterface};
-}
-
-
-sub setCaptureWorker {
-    my ($self, $captureWorkerInterface) = @_;
-        $self->{captureWorkerInterface} = $captureWorkerInterface;
-}
-
-
-sub getImageComparisonWorker {
-    my ($self) = @_;
-        return $self->{imageComparisonWorker};
-}
-
-
-sub setImageComparisonWorker {
-    my ($self, $imageComparisonWorker) = @_;
-        $self->{imageComparisonWorker} = $imageComparisonWorker;
-}
-
-
-sub getMotionRectanglesWorker {
-    my ($self) = @_;
-        return $self->{motionRectanglesWorker};
-}
-
-
-sub setMotionRectanglesWorker {
-    my ($self, $motionRectanglesWorker) = @_;
-        $self->{motionRectanglesWorker} = $motionRectanglesWorker;
-}
-
-use java::lang::Object ();
-use org::allbinary::input::media::image::capture::CaptureWorkerInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::media::image::comparison::ImageComparisonWorker ();
-use org::allbinary::media::image::comparison::motion::MotionRectanglesWorker ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::thread::RunnableInterface ();
-use org::allbinary::time::TimeDelayHelper ();
-use java::lang::Thread ();
-
-1;
 

@@ -29,9 +29,7 @@ oo::define ::PrimitiveFloatUtil {
     }
     
     constructor {} {
-        my initDefaults_PrimitiveFloatUtil
         next
-        my initFields_PrimitiveFloatUtil
     }
     
 }

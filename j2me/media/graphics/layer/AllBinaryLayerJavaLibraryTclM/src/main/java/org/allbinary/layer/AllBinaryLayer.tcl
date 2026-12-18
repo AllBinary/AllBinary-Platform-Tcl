@@ -24,11 +24,12 @@ oo::class create ::AllBinaryLayer {
 
 oo::define ::AllBinaryLayer {
     method initDefaults_AllBinaryLayer {} {
-        my jset viewPositionEvent {}
-        my jset halfWidth 0
-        my jset halfHeight 0
-        my jset name {}
-        my jset viewPosition {}
+        my variable viewPositionEvent halfWidth halfHeight name viewPosition
+        set viewPositionEvent {}
+        set halfWidth 0
+        set halfHeight 0
+        set name {}
+        set viewPosition {}
     }
     method initFields_AllBinaryLayer {} {
         my jset viewPositionEvent [::ViewPositionEvent new [self]]

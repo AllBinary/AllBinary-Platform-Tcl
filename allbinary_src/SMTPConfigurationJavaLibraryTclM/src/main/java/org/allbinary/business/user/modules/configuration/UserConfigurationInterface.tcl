@@ -11,54 +11,56 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.modules.configuration
 
-# Java interface
-package org::allbinary::business::user::modules::configuration::UserConfigurationInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getUserEmailConfigurationInterface {
-    my ($self) = @_;
-    die "abstract method getUserEmailConfigurationInterface";
+if {[info object isa class ::UserConfigurationInterface]} {
+    oo::define ::UserConfigurationInterface superclass ::JObject
+} else {
+oo::class create ::UserConfigurationInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::UserConfigurationInterface {
+    method initDefaults_UserConfigurationInterface {} {
+    }
+    method initFields_UserConfigurationInterface {} {
+        return
+    }
+    
 
-sub setUserEmailConfigurationInterface {
-    my ($self, $userEmailConfigurationInterface) = @_;
-    die "abstract method setUserEmailConfigurationInterface";
+    method getUserEmailConfigurationInterface {} {
+        ::error [jexception AbstractMethodError getUserEmailConfigurationInterface]
+    }
+    
+
+    method setUserEmailConfigurationInterface {userEmailConfigurationInterface} {
+        ::error [jexception AbstractMethodError setUserEmailConfigurationInterface]
+    }
+    
+
+    method getTimeCreated {} {
+        ::error [jexception AbstractMethodError getTimeCreated]
+    }
+    
+
+    method getTimeLastModified {} {
+        ::error [jexception AbstractMethodError getTimeLastModified]
+    }
+    
+
+    method setTimeCreated {timeCreated} {
+        ::error [jexception AbstractMethodError setTimeCreated]
+    }
+    
+
+    method setTimeLastModified {timeLastModified} {
+        ::error [jexception AbstractMethodError setTimeLastModified]
+    }
+}
+jregisterclass {org.allbinary.business.user.modules.configuration.UserConfigurationInterface} ::UserConfigurationInterface
+
+namespace eval ::UserConfigurationInterface {
 }
 
-
-sub getTimeCreated {
-    my ($self) = @_;
-    die "abstract method getTimeCreated";
-}
-
-
-sub getTimeLastModified {
-    my ($self) = @_;
-    die "abstract method getTimeLastModified";
-}
-
-
-sub setTimeCreated {
-    my ($self, $timeCreated) = @_;
-    die "abstract method setTimeCreated";
-}
-
-
-sub setTimeLastModified {
-    my ($self, $timeLastModified) = @_;
-    die "abstract method setTimeLastModified";
-}
-
-use org::allbinary::business::time::created::TimeCreated ();
-use org::allbinary::business::time::modified::TimeLastModified ();
-use org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfigurationInterface ();
-
-1;
 

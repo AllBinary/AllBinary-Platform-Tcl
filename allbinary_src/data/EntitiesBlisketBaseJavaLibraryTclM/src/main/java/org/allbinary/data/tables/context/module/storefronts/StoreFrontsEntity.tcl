@@ -11,181 +11,178 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tables.context.module.storefronts
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AbSqlBean}
 
-package org::allbinary::data::tables::context::module::storefronts::StoreFrontsEntity;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::communication::sql::AbSqlBean','org::allbinary::data::tables::context::module::storefronts::StoreFrontsEntityInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{tableName} = "storefronts";
+if {[info object isa class ::StoreFrontsEntity]} {
+    oo::define ::StoreFrontsEntity superclass ::AbSqlBean
+} else {
+oo::class create ::StoreFrontsEntity {
+    superclass ::AbSqlBean
+}
 }
 
+oo::define ::StoreFrontsEntity {
+    method initDefaults_StoreFrontsEntity {} {
+        my variable logUtil tableName
+        set logUtil {}
+        set tableName {}
+    }
+    method initFields_StoreFrontsEntity {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset tableName "storefronts"
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_StoreFrontsEntity
+        next [::UserDbInitInfo new]
+        my initFields_StoreFrontsEntity
+        my setTableName [my jget tableName]
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new('org::allbinary::business::init::db::UserDbInitInfo'->new());
-    _init_fields($self);
-        # super(...) made $self above
-        $self->setTableName($self->{tableName});
-    return $self;
-}
-
-
-sub insert {
-    my ($self, $values) = @_;
+    method insert {values} {
+        my variable logUtil
         try {
-            $self->SUPER::insert($values);
-            if ($org::allbinary::data::tables::context::module::storefronts::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::context::module::storefronts::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->putF($self->{commonStrings}->{SUCCESS}, $self, $self->{INSERT});
+            my [jsupermethod [self class] insert] $values
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $logUtil putF [[my jget commonStrings] jget SUCCESS] [self] [my jget INSERT]
             }
-        } catch ($e) {
-            if ($org::allbinary::data::tables::context::module::storefronts::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::context::module::storefronts::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, $self->{INSERT}, $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $logUtil put [[my jget commonStrings] jget FAILURE] [self] [my jget INSERT] $e
             }
         }
-}
-
-
-sub delete {
-    my ($self, $value) = @_;
+    }
+    
+    method delete {args} {
+        if {[llength $args] == 1} {
+            lassign $args value
+        my variable logUtil
         try {
-            $self->SUPER::deleteWhere('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}, $value);
-            if ($org::allbinary::data::tables::context::module::storefronts::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::context::module::storefronts::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->putF($self->{commonStrings}->{SUCCESS}, $self, $self->{commonStrings}->{delete});
+            my [jsupermethod [self class] deleteWhere] [[::StoreFrontData::getInstance] jget NAME] $value
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $logUtil putF [[my jget commonStrings] jget SUCCESS] [self] [[my jget commonStrings] jget delete]
             }
-        } catch ($e) {
-            if ($org::allbinary::data::tables::context::module::storefronts::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::context::module::storefronts::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, $self->{commonStrings}->{delete}, $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $logUtil put [[my jget commonStrings] jget FAILURE] [self] [[my jget commonStrings] jget delete] $e
             }
         }
-}
+            return
+        }
+        return [next {*}$args]
+    }
+    
 
-
-# throws Exception
-sub getStoreFrontInterface {
-    my ($self, $name) = @_;
-        my $keysAndValues = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $keysAndValues->put('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}, $name);
-        my $storeHashMap = $self->SUPER::getRow($keysAndValues);
-        if (defined($storeHashMap)) {
-            return 'org::allbinary::business::context::modules::storefront::StoreFront'->new($storeHashMap);
+    method getStoreFrontInterface {name} {
+        set keysAndValues [[::StdUtil::getInstance] createHashMap]
+        $keysAndValues put [[::StoreFrontData::getInstance] jget NAME] $name
+        set storeHashMap [my [jsupermethod [self class] getRow] $keysAndValues]
+        if {[expr {$storeHashMap ne {}}]} {
+            return [::StoreFront new $storeHashMap]
         } else {
-            return 'org::allbinary::business::context::modules::storefront::StoreFront'->new();
+            return [::StoreFront new]
         }
+    }
+    
+
+    method getStoreFrontNames {} {
+        set storeFrontNames [my [jsupermethod [self class] getColumn] [[::StoreFrontData::getInstance] jget NAME]]
+        return $storeFrontNames
+    }
+    
+
+    method update {updatedValues} {
+        my [jsupermethod [self class] updateWhere] [[::StoreFrontData::getInstance] jget NAME] [$updatedValues get [[::StoreFrontData::getInstance] jget NAME]] $updatedValues
+    }
+    
+
+    method createTableStatement {} {
+        set storeFrontData [::StoreFrontData::getInstance]
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [[my jget sqlStrings] jget CREATE_TABLE]
+        $stringBuffer append [my jget tableName]
+        $stringBuffer append [[my jget sqlStrings] jget START]
+        $stringBuffer append [$storeFrontData jget NAME]
+        $stringBuffer append [[my jget sqlTypeStrings] jget SIXTY_CHAR_COLUMN_NOT_NULL]
+        $stringBuffer append [$storeFrontData jget HOMEHOSTNAME]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]
+        $stringBuffer append [$storeFrontData jget HOMEHOSTNAMEPATH]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]
+        $stringBuffer append [$storeFrontData jget HOSTNAME]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]
+        $stringBuffer append [$storeFrontData jget HOSTNAMEPATH]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]
+        $stringBuffer append [$storeFrontData jget TESTHOMEHOSTNAME]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]
+        $stringBuffer append [$storeFrontData jget TESTHOMEHOSTNAMEPATH]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]
+        $stringBuffer append [$storeFrontData jget TESTHOSTNAME]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]
+        $stringBuffer append [$storeFrontData jget TESTHOSTNAMEPATH]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]
+        $stringBuffer append [$storeFrontData jget IMAGEPATH]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]
+        $stringBuffer append [$storeFrontData jget STATICPATH]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]
+        $stringBuffer append [$storeFrontData jget CATEGORYPATH]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]
+        $stringBuffer append [$storeFrontData jget INVENTORYCONTROL]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]
+        $stringBuffer append [$storeFrontData jget CONFIGURATION]
+        $stringBuffer append [[my jget sqlTypeStrings] jget BLOB_NOT_NULL]
+        $stringBuffer append [$storeFrontData jget SUBSTORES]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]
+        $stringBuffer append [$storeFrontData jget TAGLOCATION]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]
+        $stringBuffer append [$storeFrontData jget PACKAGELOCATION]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]
+        $stringBuffer append [$storeFrontData jget FTP]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]
+        $stringBuffer append [$storeFrontData jget FTPPATH]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]
+        $stringBuffer append [$storeFrontData jget FTPUSERNAME]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]
+        $stringBuffer append [$storeFrontData jget FTPPASSWORD]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]
+        $stringBuffer append [$storeFrontData jget TESTFTP]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]
+        $stringBuffer append [$storeFrontData jget TESTFTPPATH]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]
+        $stringBuffer append [$storeFrontData jget TESTFTPUSERNAME]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]
+        $stringBuffer append [$storeFrontData jget TESTFTPPASSWORD]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]
+        $stringBuffer append [[::EntryData::getInstance] jget TIMECREATED]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_BIG_INT_UNSIGNED_NOT_NULL]
+        $stringBuffer append [[[::EntryData::getInstance] getInstance] jget LASTMODIFIED]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_BIG_INT_UNSIGNED_NOT_NULL]
+        $stringBuffer append [[my jget sqlStrings] jget PRIMARY_KEY]
+        $stringBuffer append [$storeFrontData jget NAME]
+        $stringBuffer append [[my jget sqlStrings] jget END]
+        return [jstr $stringBuffer]
+    }
+    
+    method createTable {args} {
+        if {[llength $args] == 0} {
+        return [my [jsupermethod [self class] createTable] [my createTableStatement]]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+
+    method dropTable {} {
+        return [my [jsupermethod [self class] dropTable]]
+    }
+}
+jregisterclass {org.allbinary.data.tables.context.module.storefronts.StoreFrontsEntity} ::StoreFrontsEntity {::StoreFrontsEntityInterface}
+
+namespace eval ::StoreFrontsEntity {
 }
 
-
-sub getStoreFrontNames {
-    my ($self) = @_;
-        my $storeFrontNames = $self->SUPER::getColumn('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME});
-        return $storeFrontNames;
-}
-
-
-sub update {
-    my ($self, $updatedValues) = @_;
-        $self->SUPER::updateWhere('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}, $updatedValues->get('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}), $updatedValues);
-}
-
-
-sub createTableStatement {
-    my ($self) = @_;
-        my $storeFrontData = 'org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance();
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($self->{sqlStrings}->{CREATE_TABLE});
-        $stringBuffer->append($self->{tableName});
-        $stringBuffer->append($self->{sqlStrings}->{START});
-        $stringBuffer->append($storeFrontData->{NAME});
-        $stringBuffer->append($self->{sqlTypeStrings}->{SIXTY_CHAR_COLUMN_NOT_NULL});
-        $stringBuffer->append($storeFrontData->{HOMEHOSTNAME});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
-        $stringBuffer->append($storeFrontData->{HOMEHOSTNAMEPATH});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
-        $stringBuffer->append($storeFrontData->{HOSTNAME});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
-        $stringBuffer->append($storeFrontData->{HOSTNAMEPATH});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
-        $stringBuffer->append($storeFrontData->{TESTHOMEHOSTNAME});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
-        $stringBuffer->append($storeFrontData->{TESTHOMEHOSTNAMEPATH});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
-        $stringBuffer->append($storeFrontData->{TESTHOSTNAME});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
-        $stringBuffer->append($storeFrontData->{TESTHOSTNAMEPATH});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
-        $stringBuffer->append($storeFrontData->{IMAGEPATH});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
-        $stringBuffer->append($storeFrontData->{STATICPATH});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
-        $stringBuffer->append($storeFrontData->{CATEGORYPATH});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
-        $stringBuffer->append($storeFrontData->{INVENTORYCONTROL});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
-        $stringBuffer->append($storeFrontData->{CONFIGURATION});
-        $stringBuffer->append($self->{sqlTypeStrings}->{BLOB_NOT_NULL});
-        $stringBuffer->append($storeFrontData->{SUBSTORES});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
-        $stringBuffer->append($storeFrontData->{TAGLOCATION});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
-        $stringBuffer->append($storeFrontData->{PACKAGELOCATION});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
-        $stringBuffer->append($storeFrontData->{FTP});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
-        $stringBuffer->append($storeFrontData->{FTPPATH});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
-        $stringBuffer->append($storeFrontData->{FTPUSERNAME});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
-        $stringBuffer->append($storeFrontData->{FTPPASSWORD});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
-        $stringBuffer->append($storeFrontData->{TESTFTP});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
-        $stringBuffer->append($storeFrontData->{TESTFTPPATH});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
-        $stringBuffer->append($storeFrontData->{TESTFTPUSERNAME});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
-        $stringBuffer->append($storeFrontData->{TESTFTPPASSWORD});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
-        $stringBuffer->append('org::allbinary::business::entry::EntryData'->getInstance()->{TIMECREATED});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_BIG_INT_UNSIGNED_NOT_NULL});
-        $stringBuffer->append('org::allbinary::business::entry::EntryData'->getInstance()->getInstance()->{LASTMODIFIED});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_BIG_INT_UNSIGNED_NOT_NULL});
-        $stringBuffer->append($self->{sqlStrings}->{PRIMARY_KEY});
-        $stringBuffer->append($storeFrontData->{NAME});
-        $stringBuffer->append($self->{sqlStrings}->{END});
-        return $stringBuffer->toString();
-}
-
-
-sub createTable {
-    my ($self) = @_;
-        return $self->SUPER::createTable($self->createTableStatement());
-}
-
-
-sub dropTable {
-    my ($self) = @_;
-        return $self->SUPER::dropTable();
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::context::modules::storefront::StoreFront ();
-use org::allbinary::business::context::modules::storefront::StoreFrontData ();
-use org::allbinary::business::entry::EntryData ();
-use org::allbinary::business::init::db::UserDbInitInfo ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::sql::AbSqlBean ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::data::tables::context::module::storefronts::StoreFrontsEntityInterface ();
-
-1;
 

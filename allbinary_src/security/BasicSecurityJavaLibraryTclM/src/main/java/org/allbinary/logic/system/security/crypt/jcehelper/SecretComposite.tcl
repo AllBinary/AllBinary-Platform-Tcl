@@ -24,10 +24,11 @@ oo::class create ::SecretComposite {
 
 oo::define ::SecretComposite {
     method initDefaults_SecretComposite {} {
-        my jset byteUtil {}
-        my jset cipher {}
-        my jset secretKey {}
-        my jset key {}
+        my variable byteUtil cipher secretKey key
+        set byteUtil {}
+        set cipher {}
+        set secretKey {}
+        set key {}
     }
     method initFields_SecretComposite {} {
         my jset byteUtil [::ByteUtil::getInstance]
@@ -48,21 +49,24 @@ oo::define ::SecretComposite {
     
 
     method encrypt {array} {
+        my variable cipher
         set array [my mutilate $array]
-        [my jget cipher] init [::Cipher::staticGet_ENCRYPT_MODE] [my jget secretKey]
-        return [[my jget cipher] doFinal $array]
+        $cipher init [::Cipher::staticGet_ENCRYPT_MODE] [my jget secretKey]
+        return [$cipher doFinal $array]
     }
     
 
     method decrypt {array} {
-        [my jget cipher] init [::Cipher::staticGet_DECRYPT_MODE] [my jget secretKey]
-        return [my mutilate [[my jget cipher] doFinal $array]]
+        my variable cipher
+        $cipher init [::Cipher::staticGet_DECRYPT_MODE] [my jget secretKey]
+        return [my mutilate [$cipher doFinal $array]]
     }
     
 
     method mutilate {array} {
-        for {set index 0} {[expr {$index < [[my jget key] length]}]} {jpostincr index 1} {
-            set value [[my jget key] get $index]
+        my variable key
+        for {set index 0} {[expr {$index < [$key length]}]} {jpostincr index 1} {
+            set value [$key get $index]
             if {[expr {[expr {[jint $value] < 8}] && [expr {[jint $value] > 0}]}]} {
                 set array [[my jget byteUtil] xorByte $array [jint $value]]
             }

@@ -29,9 +29,7 @@ oo::define ::LockedUtil {
     }
 
     constructor {} {
-        my initDefaults_LockedUtil
         next
-        my initFields_LockedUtil
     }
     
     

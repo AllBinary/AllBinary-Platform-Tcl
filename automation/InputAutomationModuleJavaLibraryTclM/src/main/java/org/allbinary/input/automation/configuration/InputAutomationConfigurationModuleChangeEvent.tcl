@@ -11,43 +11,45 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.configuration
 
-package org::allbinary::input::automation::configuration::InputAutomationConfigurationModuleChangeEvent;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{inputAutomationModuleConfiguration} = undef;
+if {[info object isa class ::InputAutomationConfigurationModuleChangeEvent]} {
+    oo::define ::InputAutomationConfigurationModuleChangeEvent superclass ::JObject
+} else {
+oo::class create ::InputAutomationConfigurationModuleChangeEvent {
+    superclass ::JObject
+}
 }
 
+oo::define ::InputAutomationConfigurationModuleChangeEvent {
+    method initDefaults_InputAutomationConfigurationModuleChangeEvent {} {
+        my variable inputAutomationModuleConfiguration
+        set inputAutomationModuleConfiguration {}
+    }
+    method initFields_InputAutomationConfigurationModuleChangeEvent {} {
+        
+        return
+    }
+    
+    constructor {inputAutomationModuleConfiguration} {
+        my initDefaults_InputAutomationConfigurationModuleChangeEvent
+        next
+        my setInputAutomationModuleConfiguration $inputAutomationModuleConfiguration
+    }
+    
 
-sub new {
-    my ($class, $inputAutomationModuleConfiguration) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->setInputAutomationModuleConfiguration($inputAutomationModuleConfiguration);
-    return $self;
+    method getInputAutomationModuleConfiguration {} {
+        return [my jget inputAutomationModuleConfiguration]
+    }
+    
+
+    method setInputAutomationModuleConfiguration {inputAutomationModuleConfiguration} {
+        my jset inputAutomationModuleConfiguration $inputAutomationModuleConfiguration
+    }
+}
+jregisterclass {org.allbinary.input.automation.configuration.InputAutomationConfigurationModuleChangeEvent} ::InputAutomationConfigurationModuleChangeEvent
+
+namespace eval ::InputAutomationConfigurationModuleChangeEvent {
 }
 
-
-sub getInputAutomationModuleConfiguration {
-    my ($self) = @_;
-        return $self->{inputAutomationModuleConfiguration};
-}
-
-
-sub setInputAutomationModuleConfiguration {
-    my ($self, $inputAutomationModuleConfiguration) = @_;
-        $self->{inputAutomationModuleConfiguration} = $inputAutomationModuleConfiguration;
-}
-
-use java::lang::Object ();
-use org::allbinary::input::automation::module::configuration::InputAutomationModuleConfiguration ();
-
-1;
 

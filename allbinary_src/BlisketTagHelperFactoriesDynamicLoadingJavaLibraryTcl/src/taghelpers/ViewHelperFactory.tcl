@@ -11,37 +11,69 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package taghelpers
 
-package taghelpers::ViewHelperFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','admin::taghelpers::TagHelperFactoryInterface';
-
-our $CLASSNAME = "taghelpers.ViewHelper";
-our $FACTORYNAME = "taghelpers.ViewHelperFactory";
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::ViewHelperFactory]} {
+    oo::define ::ViewHelperFactory superclass ::JObject
+} else {
+oo::class create ::ViewHelperFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::ViewHelperFactory {
+    method initDefaults_ViewHelperFactory {} {
+    }
+    method initFields_ViewHelperFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
 
-# throws Exception, LicensingException
-sub getInstance {
-    my ($self, $propertiesHashMap, $pageContext) = @_;
-        return 'admin::taghelpers::HelperFactory'->getInstance($FACTORYNAME, $CLASSNAME, $propertiesHashMap, $pageContext);
+    method getInstance {propertiesHashMap pageContext} {
+        return [::HelperFactory::getInstance [::ViewHelperFactory::staticGet_FACTORYNAME] [::ViewHelperFactory::staticGet_CLASSNAME] $propertiesHashMap $pageContext]
+    }
+}
+jregisterclass {taghelpers.ViewHelperFactory} ::ViewHelperFactory {::TagHelperFactoryInterface}
+
+namespace eval ::ViewHelperFactory {
+    variable CLASSNAMEValue {}
+    variable CLASSNAMESet 0
+    proc staticGet_CLASSNAME {} {
+        variable CLASSNAMEValue
+        variable CLASSNAMESet
+        if {!$CLASSNAMESet} {
+            set CLASSNAMESet 1
+            set CLASSNAMEValue "taghelpers.ViewHelper"
+        }
+        return $CLASSNAMEValue
+    }
+    proc staticSet_CLASSNAME {value} {
+        variable CLASSNAMEValue
+        variable CLASSNAMESet
+        set CLASSNAMESet 1
+        set CLASSNAMEValue $value
+    }
+    variable FACTORYNAMEValue {}
+    variable FACTORYNAMESet 0
+    proc staticGet_FACTORYNAME {} {
+        variable FACTORYNAMEValue
+        variable FACTORYNAMESet
+        if {!$FACTORYNAMESet} {
+            set FACTORYNAMESet 1
+            set FACTORYNAMEValue "taghelpers.ViewHelperFactory"
+        }
+        return $FACTORYNAMEValue
+    }
+    proc staticSet_FACTORYNAME {value} {
+        variable FACTORYNAMEValue
+        variable FACTORYNAMESet
+        set FACTORYNAMESet 1
+        set FACTORYNAMEValue $value
+    }
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-# use javax::servlet::jsp::PageContext ();
-use admin::taghelpers::HelperFactory ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-use admin::taghelpers::TagHelperFactoryInterface ();
-
-1;
 

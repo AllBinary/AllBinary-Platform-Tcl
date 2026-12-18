@@ -31,9 +31,7 @@ oo::define ::LogUtil {
     
     
     constructor {} {
-        my initDefaults_LogUtil
         next
-        my initFields_LogUtil
     }
     
 

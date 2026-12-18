@@ -29,9 +29,7 @@ oo::define ::TechEventHandler {
     }
     
     constructor {} {
-        my initDefaults_TechEventHandler
         next
-        my initFields_TechEventHandler
     }
     
     

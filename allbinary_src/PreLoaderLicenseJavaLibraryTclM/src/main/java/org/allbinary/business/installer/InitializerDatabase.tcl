@@ -11,286 +11,342 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.installer
 
-package org::allbinary::business::installer::InitializerDatabase;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $MAXDB = 30;
-our $MAX = 16;
-our $MIN = 4;
-our $MINPASSWORD = 0;
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{adminDbUserName} = undef;
-    $self->{adminDbPassword} = undef;
-    $self->{adminJdbcDriver} = undef;
-    $self->{adminSchema} = undef;
-    $self->{adminServer} = undef;
-    $self->{adminPort} = undef;
-    $self->{initDb} = undef;
+if {[info object isa class ::InitializerDatabase]} {
+    oo::define ::InitializerDatabase superclass ::JObject
+} else {
+oo::class create ::InitializerDatabase {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new2(@arguments) if scalar(@arguments) == 2;
-    return $class->_new2(@arguments) if scalar(@arguments) == 2;
-    die "No constructor of InitializerDatabase takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new2 {
-    my ($class, $abeClientInformation, $map) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        my $keys = $map->keySet();
-        my $keyArray = $keys->toArray();
-        my $size = scalar(@{$keyArray});
-        for (my $index = 0; $index < $size; $index++) {
-            my $key = $keyArray->[$index];
-            my $values = $map->get($key);
-            $hashMap->put(("" . $key), ("" . $values->[0]));
-            $stringBuffer->delete(0, $stringBuffer->length());
-            $stringBuffer->append("key: ");
-            $stringBuffer->append($key);
-            $stringBuffer->append(" Value: ");
-            $stringBuffer->append($values->[0]);
-            $self->{logUtil}->putF($stringBuffer->toString(), $self, "getFormData()");
-        }
-        $self->getFormData($abeClientInformation, $hashMap);
-    return $self;
-}
-
-
-sub _new2 {
-    my ($class, $abeClientInformation, $initHashMap) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->getFormData($abeClientInformation, $initHashMap);
-    return $self;
-}
-
-
-sub getFormData {
-    my ($self, $abeClientInformation, $hashMap) = @_;
-        try {
-            my $initializerData = 'org::allbinary::business::installer::InitializerData'->getInstance();
-            $self->setAdminDbUserName($hashMap->get($initializerData->{DBUSER}));
-            $self->setAdminDbPassword($hashMap->get($initializerData->{DBPASSWORD}));
-            $self->setAdminJdbcDriver($hashMap->get($initializerData->{ADMINJDBCDRIVER}));
-            $self->setAdminSchema($hashMap->get($initializerData->{ADMINSCHEMA}));
-            $self->setAdminServer($hashMap->get($initializerData->{ADMINSERVER}));
-            $self->setAdminPort($hashMap->get($initializerData->{ADMINPORT}));
-            my $dbConnectionInfo = 'org::allbinary::business::init::db::DbConnectionInfo'->new();
-            my $adminDbName = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-            $dbConnectionInfo->setJdbcDriver($self->getAdminJdbcDriver());
-            $dbConnectionInfo->setName($adminDbName);
-            $dbConnectionInfo->setUserName($self->getAdminDbUserName());
-            $dbConnectionInfo->setPassword($self->getAdminDbPassword());
-            $dbConnectionInfo->setSchema($self->getAdminSchema());
-            $dbConnectionInfo->setServer($self->getAdminServer());
-            $dbConnectionInfo->setPort($self->getAdminPort());
-            $self->{initDb} = 'org::allbinary::business::installer::DynamicInitDb'->new($abeClientInformation, $dbConnectionInfo);
-        } catch ($e) {
-            $self->{logUtil}->put("Unable to get form data", $self, "getFormData()", $e);
-        }
-}
-
-
-sub isJdbcDriverValid {
-    my ($self, $jdbcDriverClassPathString) = @_;
-        try {
-            'org::allbinary::business::installer::Class'->forName($jdbcDriverClassPathString)->newInstance();
-            return 1;
-        } catch ($e) {
-            if ($org::allbinary::business::installer::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::installer::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{PRELOADERERROR})) {
-                my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-                $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{IS_VALID}, $e);
+oo::define ::InitializerDatabase {
+    method initDefaults_InitializerDatabase {} {
+        my variable logUtil adminDbUserName adminDbPassword adminJdbcDriver adminSchema adminServer adminPort initDb
+        set logUtil {}
+        set adminDbUserName {}
+        set adminDbPassword {}
+        set adminJdbcDriver {}
+        set adminSchema {}
+        set adminServer {}
+        set adminPort {}
+        set initDb {}
+    }
+    method initFields_InitializerDatabase {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_InitializerDatabase
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 2 && [joverload $jctorArgs {AbeClientInformationInterface Map}]} {
+                lassign $jctorArgs abeClientInformation map
+                lappend jctorCalls [list jctor_InitializerDatabase_1 {*}$jctorArgs]
+                next 
+                my initFields_InitializerDatabase
+                break
             }
-            return 0;
+            if {[llength $jctorArgs] == 2 && [joverload $jctorArgs {AbeClientInformationInterface HashMap}]} {
+                lassign $jctorArgs abeClientInformation initHashMap
+                lappend jctorCalls [list jctor_InitializerDatabase_2 {*}$jctorArgs]
+                next 
+                my initFields_InitializerDatabase
+                break
+            }
+            ::error "No matching InitializerDatabase constructor for [llength $jctorArgs] arguments"
         }
-}
-
-
-sub isValid {
-    my ($self) = @_;
-        my $isValid = 1;
-        if (!$self->isJdbcDriverValid($self->{adminJdbcDriver})) {
-            $isValid = 0;
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_InitializerDatabase_1 {abeClientInformation map} {
+        set stringBuffer [::StringMaker new]
+        set hashMap [[::StdUtil::getInstance] createHashMap]
+        set keys [$map keySet]
+        set keyArray [$keys toArray]
+        set size [$keyArray length]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set key [$keyArray get $index]
+            set values [$map get $key]
+            $hashMap put [jstringfrom $key] [jstringfrom [$values get 0]]
+            $stringBuffer delete 0 [$stringBuffer length]
+            $stringBuffer append "key: "
+            $stringBuffer append $key
+            $stringBuffer append " Value: "
+            $stringBuffer append [$values get 0]
+            [my jget logUtil] putF [jstr $stringBuffer] [self] "getFormData()"
         }
-        my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
-        if (!$stringValidationUtil->isValidRequired($self->{adminDbUserName}, $org::allbinary::business::installer::InitializerDatabase::MIN, $org::allbinary::business::installer::InitializerDatabase::MAX)) {
-            $isValid = 0;
-        }
-        if (!$stringValidationUtil->isValidNotRequired($self->{adminDbPassword}, $org::allbinary::business::installer::InitializerDatabase::MINPASSWORD, $org::allbinary::business::installer::InitializerDatabase::MAX)) {
-            $isValid = 0;
-        }
-        return $isValid;
-}
+        my getFormData $abeClientInformation $hashMap
+    }
+    
+    method jctor_InitializerDatabase_2 {abeClientInformation initHashMap} {
+        my getFormData $abeClientInformation $initHashMap
+    }
+    
 
-
-sub getJdbcDriverValidationInfo {
-    my ($self, $jdbcDriver) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append("The JDBC driver (");
-        $stringBuffer->append($jdbcDriver);
-        $stringBuffer->append(") you have provided is not valid.<br/>");
-        return $stringBuffer->toString();
-}
-
-
-sub getInvalidInfo {
-    my ($self) = @_;
-        my $isValid = 1;
-        my $isJdbcDriversValid = 1;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        if (!$self->isJdbcDriverValid($self->{adminJdbcDriver})) {
-            $isJdbcDriversValid = 0;
-            $stringBuffer->append($self->getJdbcDriverValidationInfo($self->getAdminJdbcDriver()));
-        }
-        my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
-        if (!$stringValidationUtil->isValidRequired($self->{adminDbUserName}, $org::allbinary::business::installer::InitializerDatabase::MIN, $org::allbinary::business::installer::InitializerDatabase::MAX)) {
-            $stringBuffer->append("Admin username should be < " . $org::allbinary::business::installer::InitializerDatabase::MAX . " and > " . $org::allbinary::business::installer::InitializerDatabase::MIN . " characters in length.<br />");
-        }
-        if (!$stringValidationUtil->isValidNotRequired($self->{adminDbPassword}, $org::allbinary::business::installer::InitializerDatabase::MINPASSWORD, $org::allbinary::business::installer::InitializerDatabase::MAX)) {
-            $stringBuffer->append("Admin password should be < " . $org::allbinary::business::installer::InitializerDatabase::MAX . " and > " . $org::allbinary::business::installer::InitializerDatabase::MINPASSWORD . " characters in length.<br />");
-        }
-        if (!$isJdbcDriversValid) {
-            $stringBuffer->append('org::allbinary::business::installer::InitializerData'->getInstance()->getJdbcDriverSolutionInfo());
-        }
-        return $stringBuffer->toString();
-}
-
-
-sub createUsers {
-    my ($self) = @_;
+    method getFormData {abeClientInformation hashMap} {
         try {
-            $self->{initDb}->addUsers();
-            return 1;
-        } catch ($e) {
-            $self->{logUtil}->put("Unable to Create Users", $self, "createUsers()", $e);
-            return 0;
+            set initializerData [::InitializerData::getInstance]
+            my setAdminDbUserName [$hashMap get [$initializerData jget DBUSER]]
+            my setAdminDbPassword [$hashMap get [$initializerData jget DBPASSWORD]]
+            my setAdminJdbcDriver [$hashMap get [$initializerData jget ADMINJDBCDRIVER]]
+            my setAdminSchema [$hashMap get [$initializerData jget ADMINSCHEMA]]
+            my setAdminServer [$hashMap get [$initializerData jget ADMINSERVER]]
+            my setAdminPort [$hashMap get [$initializerData jget ADMINPORT]]
+            set dbConnectionInfo [::DbConnectionInfo new]
+            set adminDbName [[::StringUtil::getInstance] jget EMPTY_STRING]
+            $dbConnectionInfo setJdbcDriver [my getAdminJdbcDriver]
+            $dbConnectionInfo setName $adminDbName
+            $dbConnectionInfo setUserName [my getAdminDbUserName]
+            $dbConnectionInfo setPassword [my getAdminDbPassword]
+            $dbConnectionInfo setSchema [my getAdminSchema]
+            $dbConnectionInfo setServer [my getAdminServer]
+            $dbConnectionInfo setPort [my getAdminPort]
+            my jset initDb [::DynamicInitDb new $abeClientInformation $dbConnectionInfo]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            [my jget logUtil] put "Unable to get form data" [self] "getFormData()" $e
         }
-}
+    }
+    
 
-
-sub createDatabases {
-    my ($self) = @_;
+    method isJdbcDriverValid {jdbcDriverClassPathString} {
         try {
-            $self->{initDb}->addDatabases();
-            return 1;
-        } catch ($e) {
-            $self->{logUtil}->put("Unable to Create Databases", $self, "createDatabases()", $e);
-            return 0;
+            [::Class::forName $jdbcDriverClassPathString] newInstance
+            return true
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget PRELOADERERROR]]} {
+                set commonStrings [::CommonStrings::getInstance]
+                [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget IS_VALID] $e
+            }
+            return false
         }
-}
+    }
+    
 
+    method isValid {} {
+        set isValid true
+        if {[expr {![my isJdbcDriverValid [my jget adminJdbcDriver]]}]} {
+            set isValid false
+        }
+        set stringValidationUtil [::StringValidationUtil::getInstance]
+        if {[expr {![$stringValidationUtil isValidRequired [my jget adminDbUserName] [::InitializerDatabase::staticGet_MIN] [::InitializerDatabase::staticGet_MAX]]}]} {
+            set isValid false
+        }
+        if {[expr {![$stringValidationUtil isValidNotRequired [my jget adminDbPassword] [::InitializerDatabase::staticGet_MINPASSWORD] [::InitializerDatabase::staticGet_MAX]]}]} {
+            set isValid false
+        }
+        return $isValid
+    }
+    
 
-sub createTables {
-    my ($self) = @_;
+    method getJdbcDriverValidationInfo {jdbcDriver} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append "The JDBC driver ("
+        $stringBuffer append $jdbcDriver
+        $stringBuffer append ") you have provided is not valid.<br/>"
+        return [jstr $stringBuffer]
+    }
+    
+
+    method getInvalidInfo {} {
+        set isValid true
+        set isJdbcDriversValid true
+        set stringBuffer [::StringMaker new]
+        if {[expr {![my isJdbcDriverValid [my jget adminJdbcDriver]]}]} {
+            set isJdbcDriversValid false
+            $stringBuffer append [my getJdbcDriverValidationInfo [my getAdminJdbcDriver]]
+        }
+        set stringValidationUtil [::StringValidationUtil::getInstance]
+        if {[expr {![$stringValidationUtil isValidRequired [my jget adminDbUserName] [::InitializerDatabase::staticGet_MIN] [::InitializerDatabase::staticGet_MAX]]}]} {
+            $stringBuffer append [string cat [string cat [string cat [string cat "Admin username should be < " [jstr [::InitializerDatabase::staticGet_MAX]]] " and > "] [jstr [::InitializerDatabase::staticGet_MIN]]] " characters in length.<br />"]
+        }
+        if {[expr {![$stringValidationUtil isValidNotRequired [my jget adminDbPassword] [::InitializerDatabase::staticGet_MINPASSWORD] [::InitializerDatabase::staticGet_MAX]]}]} {
+            $stringBuffer append [string cat [string cat [string cat [string cat "Admin password should be < " [jstr [::InitializerDatabase::staticGet_MAX]]] " and > "] [jstr [::InitializerDatabase::staticGet_MINPASSWORD]]] " characters in length.<br />"]
+        }
+        if {[expr {!$isJdbcDriversValid}]} {
+            $stringBuffer append [[::InitializerData::getInstance] getJdbcDriverSolutionInfo]
+        }
+        return [jstr $stringBuffer]
+    }
+    
+
+    method createUsers {} {
         try {
-            $self->{initDb}->addTables();
-            return 1;
-        } catch ($e) {
-            $self->{logUtil}->put("Unable to Create Tables", $self, "createTables()", $e);
-            return 0;
+            [my jget initDb] addUsers
+            return true
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            [my jget logUtil] put "Unable to Create Users" [self] "createUsers()" $e
+            return false
         }
+    }
+    
+
+    method createDatabases {} {
+        try {
+            [my jget initDb] addDatabases
+            return true
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            [my jget logUtil] put "Unable to Create Databases" [self] "createDatabases()" $e
+            return false
+        }
+    }
+    
+
+    method createTables {} {
+        try {
+            [my jget initDb] addTables
+            return true
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            [my jget logUtil] put "Unable to Create Tables" [self] "createTables()" $e
+            return false
+        }
+    }
+    
+
+    method getAdminDbUserName {} {
+        return [my jget adminDbUserName]
+    }
+    
+
+    method setAdminDbUserName {adminDbUserName} {
+        my jset adminDbUserName $adminDbUserName
+    }
+    
+
+    method getAdminDbPassword {} {
+        return [my jget adminDbPassword]
+    }
+    
+
+    method setAdminDbPassword {adminDbPassword} {
+        my jset adminDbPassword $adminDbPassword
+    }
+    
+
+    method getAdminJdbcDriver {} {
+        return [my jget adminJdbcDriver]
+    }
+    
+
+    method setAdminJdbcDriver {adminJdbcDriver} {
+        my jset adminJdbcDriver $adminJdbcDriver
+    }
+    
+
+    method getAdminSchema {} {
+        return [my jget adminSchema]
+    }
+    
+
+    method setAdminSchema {adminSchema} {
+        my jset adminSchema $adminSchema
+    }
+    
+
+    method getAdminServer {} {
+        return [my jget adminServer]
+    }
+    
+
+    method setAdminServer {adminServer} {
+        my jset adminServer $adminServer
+    }
+    
+
+    method getAdminPort {} {
+        return [my jget adminPort]
+    }
+    
+
+    method setAdminPort {adminPort} {
+        my jset adminPort $adminPort
+    }
+}
+jregisterclass {org.allbinary.business.installer.InitializerDatabase} ::InitializerDatabase
+
+namespace eval ::InitializerDatabase {
+    variable MAXDBValue {}
+    variable MAXDBSet 0
+    proc staticGet_MAXDB {} {
+        variable MAXDBValue
+        variable MAXDBSet
+        if {!$MAXDBSet} {
+            set MAXDBSet 1
+            set MAXDBValue 30
+        }
+        return $MAXDBValue
+    }
+    proc staticSet_MAXDB {value} {
+        variable MAXDBValue
+        variable MAXDBSet
+        set MAXDBSet 1
+        set MAXDBValue $value
+    }
+    variable MAXValue {}
+    variable MAXSet 0
+    proc staticGet_MAX {} {
+        variable MAXValue
+        variable MAXSet
+        if {!$MAXSet} {
+            set MAXSet 1
+            set MAXValue 16
+        }
+        return $MAXValue
+    }
+    proc staticSet_MAX {value} {
+        variable MAXValue
+        variable MAXSet
+        set MAXSet 1
+        set MAXValue $value
+    }
+    variable MINValue {}
+    variable MINSet 0
+    proc staticGet_MIN {} {
+        variable MINValue
+        variable MINSet
+        if {!$MINSet} {
+            set MINSet 1
+            set MINValue 4
+        }
+        return $MINValue
+    }
+    proc staticSet_MIN {value} {
+        variable MINValue
+        variable MINSet
+        set MINSet 1
+        set MINValue $value
+    }
+    variable MINPASSWORDValue {}
+    variable MINPASSWORDSet 0
+    proc staticGet_MINPASSWORD {} {
+        variable MINPASSWORDValue
+        variable MINPASSWORDSet
+        if {!$MINPASSWORDSet} {
+            set MINPASSWORDSet 1
+            set MINPASSWORDValue 0
+        }
+        return $MINPASSWORDValue
+    }
+    proc staticSet_MINPASSWORD {value} {
+        variable MINPASSWORDValue
+        variable MINPASSWORDSet
+        set MINPASSWORDSet 1
+        set MINPASSWORDValue $value
+    }
 }
 
-
-sub getAdminDbUserName {
-    my ($self) = @_;
-        return $self->{adminDbUserName};
-}
-
-
-sub setAdminDbUserName {
-    my ($self, $adminDbUserName) = @_;
-        $self->{adminDbUserName} = $adminDbUserName;
-}
-
-
-sub getAdminDbPassword {
-    my ($self) = @_;
-        return $self->{adminDbPassword};
-}
-
-
-sub setAdminDbPassword {
-    my ($self, $adminDbPassword) = @_;
-        $self->{adminDbPassword} = $adminDbPassword;
-}
-
-
-sub getAdminJdbcDriver {
-    my ($self) = @_;
-        return $self->{adminJdbcDriver};
-}
-
-
-sub setAdminJdbcDriver {
-    my ($self, $adminJdbcDriver) = @_;
-        $self->{adminJdbcDriver} = $adminJdbcDriver;
-}
-
-
-sub getAdminSchema {
-    my ($self) = @_;
-        return $self->{adminSchema};
-}
-
-
-sub setAdminSchema {
-    my ($self, $adminSchema) = @_;
-        $self->{adminSchema} = $adminSchema;
-}
-
-
-sub getAdminServer {
-    my ($self) = @_;
-        return $self->{adminServer};
-}
-
-
-sub setAdminServer {
-    my ($self, $adminServer) = @_;
-        $self->{adminServer} = $adminServer;
-}
-
-
-sub getAdminPort {
-    my ($self) = @_;
-        return $self->{adminPort};
-}
-
-
-sub setAdminPort {
-    my ($self, $adminPort) = @_;
-        $self->{adminPort} = $adminPort;
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-# use java::util::Map ();
-# use java::util::Set ();
-use org::allbinary::business::init::db::DatabaseConnectionInfoInterface ();
-use org::allbinary::business::init::db::DbConnectionInfo ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::business::installer::InitializerData ();
-use org::allbinary::business::installer::DynamicInitDb ();
-
-1;
 

@@ -24,8 +24,9 @@ oo::class create ::LeftToRightImageAnimation {
 
 oo::define ::LeftToRightImageAnimation {
     method initDefaults_LeftToRightImageAnimation {} {
-        my jset currentWidth 0
-        my jset anchor 0
+        my variable currentWidth anchor
+        set currentWidth 0
+        set anchor 0
     }
     method initFields_LeftToRightImageAnimation {} {
         

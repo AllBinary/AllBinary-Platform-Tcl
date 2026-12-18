@@ -24,20 +24,21 @@ oo::class create ::SelectionHudPaintable {
 
 oo::define ::SelectionHudPaintable {
     method initDefaults_SelectionHudPaintable {} {
-        my jset y 0
-        my jset primitiveLongUtil {}
-        my jset updateMyFontProcessor {}
-        my jset myFontProcessor {}
-        my jset x 0
-        my jset textX 0
-        my jset imageX 0
-        my jset basicColor {}
-        my jset color 0
-        my jset width 0
-        my jset height 0
-        my jset name {}
-        my jset animationInterface {}
-        my jset backgroundColor 0
+        my variable y primitiveLongUtil updateMyFontProcessor myFontProcessor x textX imageX basicColor color width height name animationInterface backgroundColor
+        set y 0
+        set primitiveLongUtil {}
+        set updateMyFontProcessor {}
+        set myFontProcessor {}
+        set x 0
+        set textX 0
+        set imageX 0
+        set basicColor {}
+        set color 0
+        set width 0
+        set height 0
+        set name {}
+        set animationInterface {}
+        set backgroundColor 0
     }
     method initFields_SelectionHudPaintable {} {
         my jset y [jint [expr {[[::CommonButtons::getInstance] jget STANDARD_BUTTON_SIZE] + 17}]]
@@ -172,11 +173,12 @@ oo::define ::SelectionHudPaintable {
     
 
     method paint {graphics} {
+        my variable y
         [my jget myFontProcessor] process $graphics
         $graphics setColor [my jget backgroundColor]
-        $graphics drawRect [my getX] [my jget y] [my getWidth] [my getHeight]
+        $graphics drawRect [my getX] $y [my getWidth] [my getHeight]
         $graphics setColor [my getColor]
-        $graphics drawString [my getName] [my jget textX] [my jget y] 0
+        $graphics drawString [my getName] [my jget textX] $y 0
     }
 }
 jregisterclass {org.allbinary.game.layer.SelectionHudPaintable} ::SelectionHudPaintable {::UpdateMyFontInterface}

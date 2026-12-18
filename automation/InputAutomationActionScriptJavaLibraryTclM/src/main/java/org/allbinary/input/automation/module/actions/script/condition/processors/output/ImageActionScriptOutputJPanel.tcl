@@ -11,225 +11,323 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.actions.script.condition.processors.output
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::JPanel ::AbstractListModel}
 
-package org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputJPanel;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{capturedImageActionScriptOutputInterface} = undef;
-    $self->{capturedImageActionJButton} = undef;
-    $self->{capturedImageActionJDialog} = undef;
-    $self->{displayJCheckBox} = undef;
-    $self->{itemTypesJList} = undef;
-    $self->{jLabel1} = undef;
-    $self->{jScrollPane1} = undef;
-    $self->{okJButton} = undef;
-    $self->{saveJCheckBox} = undef;
-    $self->{titleJLabel} = undef;
+if {[info object isa class ::ImageActionScriptOutputJPanel]} {
+    oo::define ::ImageActionScriptOutputJPanel superclass ::JPanel
+} else {
+oo::class create ::ImageActionScriptOutputJPanel {
+    superclass ::JPanel
+}
 }
 
-
-sub new {
-    my ($class, $capturedImageActionScriptOutputInterface) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{CONSTRUCTOR});
-        $self->initComponents();
-        $self->{capturedImageActionScriptOutputInterface} = $capturedImageActionScriptOutputInterface;
-        $self->set();
-    return $self;
-}
-
-
-sub set {
-    my ($self) = @_;
-        $self->setImageTypeJlistModel();
-        my $imageTypes = $self->{capturedImageActionScriptOutputInterface}->getImageTypes();
-        my $vector = $imageTypes->getVector();
-        my $selectedArray = [(0) x ($vector->size())];
-        my $size = $vector->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $imageType = $vector->get($index);
-            $selectedArray->[$index++] = $imageType->getIndex();
+oo::define ::ImageActionScriptOutputJPanel {
+    method initDefaults_ImageActionScriptOutputJPanel {} {
+        my variable logUtil commonStrings capturedImageActionScriptOutputInterface capturedImageActionJButton capturedImageActionJDialog displayJCheckBox itemTypesJList jLabel1 jScrollPane1 okJButton saveJCheckBox titleJLabel
+        set logUtil {}
+        set commonStrings {}
+        set capturedImageActionScriptOutputInterface {}
+        set capturedImageActionJButton {}
+        set capturedImageActionJDialog {}
+        set displayJCheckBox {}
+        set itemTypesJList {}
+        set jLabel1 {}
+        set jScrollPane1 {}
+        set okJButton {}
+        set saveJCheckBox {}
+        set titleJLabel {}
+    }
+    method initFields_ImageActionScriptOutputJPanel {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {capturedImageActionScriptOutputInterface} {
+        my initDefaults_ImageActionScriptOutputJPanel
+        next
+        my initFields_ImageActionScriptOutputJPanel
+        [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget CONSTRUCTOR]
+        my initComponents
+        my jset capturedImageActionScriptOutputInterface $capturedImageActionScriptOutputInterface
+        my set
+    }
+    
+    method set {args} {
+        if {[llength $args] == 0} {
+        my variable capturedImageActionScriptOutputInterface
+        my setImageTypeJlistModel
+        set imageTypes [$capturedImageActionScriptOutputInterface getImageTypes]
+        set vector [$imageTypes getVector]
+        set selectedArray [jarray [$vector size] 0 {INT}]
+        set size [$vector size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set imageType [$vector get $index]
+            $selectedArray set [jpostincr index 1] [$imageType getIndex]
         }
-        $self->{itemTypesJList}->setSelectedIndices($selectedArray);
-        if ($self->{capturedImageActionScriptOutputInterface}->isSaved()) {
-            $self->{saveJCheckBox}->setSelected(1);
+        [my jget itemTypesJList] setSelectedIndices $selectedArray
+        if {[$capturedImageActionScriptOutputInterface isSaved]} {
+            [my jget saveJCheckBox] setSelected true
         }
-        if ($self->{capturedImageActionScriptOutputInterface}->isSaved()) {
-            $self->{displayJCheckBox}->setSelected(1);
+        if {[$capturedImageActionScriptOutputInterface isSaved]} {
+            [my jget displayJCheckBox] setSelected true
         }
-        $self->{capturedImageActionScriptOutputInterface}->log();
-}
+        $capturedImageActionScriptOutputInterface log
+            return
+        }
+        return [next {*}$args]
+    }
+    
 
-
-sub update {
-    my ($self) = @_;
-        my $anyType = $self->{itemTypesJList}->getSelectedValues();
-        my $imageTypes = 'org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageTypes'->valueOf($anyType);
-        $self->{capturedImageActionScriptOutputInterface}->setImageTypes($imageTypes);
-        if ($self->{saveJCheckBox}->isSelected()) {
-            $self->{capturedImageActionScriptOutputInterface}->setSaved(1);
+    method update {} {
+        my variable capturedImageActionScriptOutputInterface
+        set anyType [[my jget itemTypesJList] getSelectedValues]
+        set imageTypes [::ImageTypes::valueOf $anyType]
+        $capturedImageActionScriptOutputInterface setImageTypes $imageTypes
+        if {[[my jget saveJCheckBox] isSelected]} {
+            $capturedImageActionScriptOutputInterface setSaved true
         } else {
-            $self->{capturedImageActionScriptOutputInterface}->setSaved(0);
+            $capturedImageActionScriptOutputInterface setSaved false
         }
-        if ($self->{displayJCheckBox}->isSelected()) {
-            $self->{capturedImageActionScriptOutputInterface}->setDisplay(1);
+        if {[[my jget displayJCheckBox] isSelected]} {
+            $capturedImageActionScriptOutputInterface setDisplay true
         } else {
-            $self->{capturedImageActionScriptOutputInterface}->setDisplay(0);
+            $capturedImageActionScriptOutputInterface setDisplay false
         }
-        $self->{capturedImageActionScriptOutputInterface}->log();
-}
+        $capturedImageActionScriptOutputInterface log
+    }
+    
 
-
-sub setImageTypeJlistModel {
-    my ($self) = @_;
-        my $defaultListModel = 'org::allbinary::input::automation::module::actions::script::condition::processors::output::DefaultListModel'->new();
-        my $vector = 'org::allbinary::input::media::image::InputImageType'->getAllAsVector();
-        my $size = $vector->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $imageType = $vector->get($index);
-            $defaultListModel->addElement($imageType->getName());
+    method setImageTypeJlistModel {} {
+        set defaultListModel [::DefaultListModel new]
+        set vector [::InputImageType::getAllAsVector]
+        set size [$vector size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set imageType [$vector get $index]
+            $defaultListModel addElement [$imageType getName]
         }
-        $self->{itemTypesJList}->setModel($defaultListModel);
+        [my jget itemTypesJList] setModel $defaultListModel
+    }
+    
+
+    method getCapturedImageActionJDialog {} {
+        return [my jget capturedImageActionJDialog]
+    }
+    
+
+    method setCapturedImageActionJDialog {capturedImageActionJDialog} {
+        my jset capturedImageActionJDialog $capturedImageActionJDialog
+    }
+    
+
+    method initComponents {} {
+        my variable capturedImageActionJButton capturedImageActionJDialog displayJCheckBox itemTypesJList jLabel1 jScrollPane1 okJButton saveJCheckBox titleJLabel
+        my jset capturedImageActionJDialog [::JDialog new]
+        my jset titleJLabel [::JLabel new]
+        my jset okJButton [::JButton new]
+        my jset saveJCheckBox [::JCheckBox new]
+        my jset displayJCheckBox [::JCheckBox new]
+        my jset jScrollPane1 [::JScrollPane new]
+        my jset itemTypesJList [::JList new]
+        my jset capturedImageActionJButton [::JButton new]
+        my jset jLabel1 [::JLabel new]
+        $capturedImageActionJDialog setMinimumSize [::Dimension new 250 250]
+        $titleJLabel setText "Image Output Options"
+        $okJButton setText "OK"
+        $okJButton addActionListener [::ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_1 new [self]]
+        $saveJCheckBox setText "Save To File"
+        $saveJCheckBox setBorder [::BorderFactory::createEmptyBorder 0 0 0 0]
+        $saveJCheckBox setMargin [::Insets new 0 0 0 0]
+        $displayJCheckBox setText "Display"
+        $displayJCheckBox setBorder [::BorderFactory::createEmptyBorder 0 0 0 0]
+        $displayJCheckBox setMargin [::Insets new 0 0 0 0]
+        $displayJCheckBox addActionListener [::ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_2 new [self]]
+        $itemTypesJList setModel [::ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_3 new]
+        $jScrollPane1 setViewportView $itemTypesJList
+        set capturedImageActionJDialogLayout [::GroupLayout new [$capturedImageActionJDialog getContentPane]]
+        [$capturedImageActionJDialog getContentPane] setLayout $capturedImageActionJDialogLayout
+        $capturedImageActionJDialogLayout setHorizontalGroup [[$capturedImageActionJDialogLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGroup [[[$capturedImageActionJDialogLayout createSequentialGroup] addGroup [[[[$capturedImageActionJDialogLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGroup [[[$capturedImageActionJDialogLayout createSequentialGroup] addGap 61 61 61] addComponent $titleJLabel]] addGroup [[[$capturedImageActionJDialogLayout createSequentialGroup] addContainerGap] addGroup [[[$capturedImageActionJDialogLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGroup [[[$capturedImageActionJDialogLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addComponent $displayJCheckBox] addComponent $saveJCheckBox [[::GroupLayout::staticGet_Alignment] jget TRAILING]]] addGroup [[[$capturedImageActionJDialogLayout createSequentialGroup] addGap 84 84 84] addComponent $okJButton]]]] addGroup [[[$capturedImageActionJDialogLayout createSequentialGroup] addContainerGap] addComponent $jScrollPane1 [::GroupLayout::staticGet_DEFAULT_SIZE] 216 [::Short::staticGet_MAX_VALUE]]]] addContainerGap]]
+        $capturedImageActionJDialogLayout setVerticalGroup [[$capturedImageActionJDialogLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGroup [[[[[[[[[[[$capturedImageActionJDialogLayout createSequentialGroup] addComponent $titleJLabel] addGap 5 5 5] addComponent $jScrollPane1 [::GroupLayout::staticGet_DEFAULT_SIZE] 105 [::Short::staticGet_MAX_VALUE]] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED]] addComponent $saveJCheckBox] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED]] addComponent $displayJCheckBox] addGap 9 9 9] addComponent $okJButton] addContainerGap]]
+        my setMinimumSize [::Dimension new 100 0]
+        $capturedImageActionJButton setText "Edit"
+        $capturedImageActionJButton addActionListener [::ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_4 new [self]]
+        $jLabel1 setText "Capture Image:"
+        set layout [::GroupLayout new [self]]
+        my setLayout $layout
+        $layout setHorizontalGroup [[$layout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGroup [[[[$layout createSequentialGroup] addComponent $jLabel1] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED] [::GroupLayout::staticGet_DEFAULT_SIZE] [::Short::staticGet_MAX_VALUE]] addComponent $capturedImageActionJButton]]
+        $layout setVerticalGroup [[$layout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGroup [[[$layout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget BASELINE]] addComponent $jLabel1] addComponent $capturedImageActionJButton]]
+    }
+    
+
+    method displayJCheckBoxActionPerformed {evt} {
+    }
+    
+
+    method okJButtonActionPerformed {evt} {
+        my update
+        [my getCapturedImageActionJDialog] setVisible false
+    }
+    
+
+    method capturedImageActionJButtonActionPerformed {evt} {
+        [my getCapturedImageActionJDialog] setVisible true
+    }
+}
+jregisterclass {org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageActionScriptOutputJPanel} ::ImageActionScriptOutputJPanel
+
+namespace eval ::ImageActionScriptOutputJPanel {
 }
 
-
-sub getCapturedImageActionJDialog {
-    my ($self) = @_;
-        return $self->{capturedImageActionJDialog};
+if {[info object isa class ::ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_1]} {
+    oo::define ::ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_1 superclass ::JObject
+} else {
+oo::class create ::ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_1 {
+    superclass ::JObject
+}
 }
 
-
-sub setCapturedImageActionJDialog {
-    my ($self, $capturedImageActionJDialog) = @_;
-        $self->{capturedImageActionJDialog} = $capturedImageActionJDialog;
-}
-
-
-sub initComponents {
-    my ($self) = @_;
-        $self->{capturedImageActionJDialog} = 'javax::swing::JDialog'->new();
-        $self->{titleJLabel} = 'javax::swing::JLabel'->new();
-        $self->{okJButton} = 'javax::swing::JButton'->new();
-        $self->{saveJCheckBox} = 'javax::swing::JCheckBox'->new();
-        $self->{displayJCheckBox} = 'javax::swing::JCheckBox'->new();
-        $self->{jScrollPane1} = 'javax::swing::JScrollPane'->new();
-        $self->{itemTypesJList} = 'javax::swing::JList'->new();
-        $self->{capturedImageActionJButton} = 'javax::swing::JButton'->new();
-        $self->{jLabel1} = 'javax::swing::JLabel'->new();
-        $self->{capturedImageActionJDialog}->setMinimumSize('java::awt::Dimension'->new(250, 250));
-        $self->{titleJLabel}->setText("Image Output Options");
-        $self->{okJButton}->setText("OK");
-        $self->{okJButton}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN68202 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+oo::define ::ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_1 {
+    method initDefaults_ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_1 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_1 {} {
             
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_1
+        next
+            my jset jouter $jouter
+        }
+        
 
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->okJButtonActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN68202'->can('new') ? 'java::awt::event::ActionListener::AnonymousN68202'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN68202')
-        });
-        $self->{saveJCheckBox}->setText("Save To File");
-        $self->{saveJCheckBox}->setBorder($org::allbinary::input::automation::module::actions::script::condition::processors::output::javax::swing->{BorderFactory}->createEmptyBorder(0, 0, 0, 0));
-        $self->{saveJCheckBox}->setMargin('java::awt::Insets'->new(0, 0, 0, 0));
-        $self->{displayJCheckBox}->setText("Display");
-        $self->{displayJCheckBox}->setBorder($org::allbinary::input::automation::module::actions::script::condition::processors::output::javax::swing->{BorderFactory}->createEmptyBorder(0, 0, 0, 0));
-        $self->{displayJCheckBox}->setMargin('java::awt::Insets'->new(0, 0, 0, 0));
-        $self->{displayJCheckBox}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN68719 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
-            
+        method actionPerformed {evt} {
+            [my jget jouter] okJButtonActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_1} ::ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_1 {::ActionListener}
 
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->displayJCheckBoxActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN68719'->can('new') ? 'java::awt::event::ActionListener::AnonymousN68719'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN68719')
-        });
-        $self->{itemTypesJList}->setModel(do {
-            package javax::swing::AbstractListModel::AnonymousN68876 { our @ISA = ('javax::swing::AbstractListModel', 'java::lang::Object');
-            
-
-            sub getSize {
-                my ($self) = @_;
-                return scalar(@{$strings});
-            }
-            
-
-            sub getElementAt {
-                my ($self, $i) = @_;
-                return $strings->[$i];
-            }
-            sub _init_anonymous_fields {
-                my ($self) = @_;
-                $self->{strings} = ["Item 1", "Item 2", "Item 3", "Item 4", "Item 5"];
-            }
-            }
-            my $anonymous = 'javax::swing::AbstractListModel::AnonymousN68876'->can('new') ? 'javax::swing::AbstractListModel::AnonymousN68876'->new() : bless({}, 'javax::swing::AbstractListModel::AnonymousN68876'); $anonymous->_init_anonymous_fields(); $anonymous
-        });
-        $self->{jScrollPane1}->setViewportView($self->{itemTypesJList});
-        my $capturedImageActionJDialogLayout = 'javax::swing::GroupLayout'->new($self->{capturedImageActionJDialog}->getContentPane());
-        $self->{capturedImageActionJDialog}->getContentPane()->setLayout($capturedImageActionJDialogLayout);
-        $capturedImageActionJDialogLayout->setHorizontalGroup($capturedImageActionJDialogLayout->createParallelGroup($org::allbinary::input::automation::module::actions::script::condition::processors::output::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGroup($capturedImageActionJDialogLayout->createSequentialGroup()->addGroup($capturedImageActionJDialogLayout->createParallelGroup($org::allbinary::input::automation::module::actions::script::condition::processors::output::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGroup($capturedImageActionJDialogLayout->createSequentialGroup()->addGap(61, 61, 61)->addComponent($self->{titleJLabel}))->addGroup($capturedImageActionJDialogLayout->createSequentialGroup()->addContainerGap()->addGroup($capturedImageActionJDialogLayout->createParallelGroup($org::allbinary::input::automation::module::actions::script::condition::processors::output::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGroup($capturedImageActionJDialogLayout->createParallelGroup($org::allbinary::input::automation::module::actions::script::condition::processors::output::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addComponent($self->{displayJCheckBox})->addComponent($self->{saveJCheckBox}, $org::allbinary::input::automation::module::actions::script::condition::processors::output::javax::swing->{GroupLayout}->{Alignment}->{TRAILING}))->addGroup($capturedImageActionJDialogLayout->createSequentialGroup()->addGap(84, 84, 84)->addComponent($self->{okJButton}))))->addGroup($capturedImageActionJDialogLayout->createSequentialGroup()->addContainerGap()->addComponent($self->{jScrollPane1}, $org::allbinary::input::automation::module::actions::script::condition::processors::output::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, 216, 32767)))->addContainerGap()));
-        $capturedImageActionJDialogLayout->setVerticalGroup($capturedImageActionJDialogLayout->createParallelGroup($org::allbinary::input::automation::module::actions::script::condition::processors::output::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGroup($capturedImageActionJDialogLayout->createSequentialGroup()->addComponent($self->{titleJLabel})->addGap(5, 5, 5)->addComponent($self->{jScrollPane1}, $org::allbinary::input::automation::module::actions::script::condition::processors::output::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, 105, 32767)->addPreferredGap($org::allbinary::input::automation::module::actions::script::condition::processors::output::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED})->addComponent($self->{saveJCheckBox})->addPreferredGap($org::allbinary::input::automation::module::actions::script::condition::processors::output::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED})->addComponent($self->{displayJCheckBox})->addGap(9, 9, 9)->addComponent($self->{okJButton})->addContainerGap()));
-        $self->setMinimumSize('java::awt::Dimension'->new(100, 0));
-        $self->{capturedImageActionJButton}->setText("Edit");
-        $self->{capturedImageActionJButton}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN70456 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
-            
-
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->capturedImageActionJButtonActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN70456'->can('new') ? 'java::awt::event::ActionListener::AnonymousN70456'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN70456')
-        });
-        $self->{jLabel1}->setText("Capture Image:");
-        my $layout = 'javax::swing::GroupLayout'->new($self);
-        $self->setLayout($layout);
-        $layout->setHorizontalGroup($layout->createParallelGroup($org::allbinary::input::automation::module::actions::script::condition::processors::output::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGroup($layout->createSequentialGroup()->addComponent($self->{jLabel1})->addPreferredGap($org::allbinary::input::automation::module::actions::script::condition::processors::output::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED}, $org::allbinary::input::automation::module::actions::script::condition::processors::output::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, 32767)->addComponent($self->{capturedImageActionJButton})));
-        $layout->setVerticalGroup($layout->createParallelGroup($org::allbinary::input::automation::module::actions::script::condition::processors::output::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGroup($layout->createParallelGroup($org::allbinary::input::automation::module::actions::script::condition::processors::output::javax::swing->{GroupLayout}->{Alignment}->{BASELINE})->addComponent($self->{jLabel1})->addComponent($self->{capturedImageActionJButton})));
+namespace eval ::ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_1 {
 }
 
-
-sub displayJCheckBoxActionPerformed {
-    my ($self, $evt) = @_;
+if {[info object isa class ::ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_2]} {
+    oo::define ::ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_2 superclass ::JObject
+} else {
+oo::class create ::ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_2 {
+    superclass ::JObject
+}
 }
 
+oo::define ::ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_2 {
+    method initDefaults_ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_2 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_2 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_2
+        next
+            my jset jouter $jouter
+        }
+        
 
-sub okJButtonActionPerformed {
-    my ($self, $evt) = @_;
-        $self->update();
-        $self->getCapturedImageActionJDialog()->setVisible(0);
+        method actionPerformed {evt} {
+            [my jget jouter] displayJCheckBoxActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_2} ::ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_2 {::ActionListener}
+
+namespace eval ::ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_2 {
 }
 
-
-sub capturedImageActionJButtonActionPerformed {
-    my ($self, $evt) = @_;
-        $self->getCapturedImageActionJDialog()->setVisible(1);
+if {[info object isa class ::ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_3]} {
+    oo::define ::ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_3 superclass ::AbstractListModel
+} else {
+oo::class create ::ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_3 {
+    superclass ::AbstractListModel
+}
 }
 
-use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-# use javax::swing ();
-use org::allbinary::input::media::image::InputImageType ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageTypes ();
-use org::allbinary::input::automation::module::actions::script::condition::processors::output::DefaultListModel ();
+oo::define ::ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_3 {
+    method initDefaults_ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_3 {} {
+        my variable strings
+        set strings {}
+    }
+    method initFields_ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_3 {} {
+            
+        return
+    }
+        
+    constructor {} {
+        my initDefaults_ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_3
+            next
+            my jset strings [jarrayfrom [list "Item 1" "Item 2" "Item 3" "Item 4" "Item 5"] {}]
+        }
+        
 
-1;
+        method getSize {} {
+            return [[my jget strings] length]
+        }
+        
+
+        method getElementAt {i} {
+            return [[my jget strings] get $i]
+        }
+}
+jregisterclass {org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_3} ::ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_3
+
+namespace eval ::ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_3 {
+}
+
+if {[info object isa class ::ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_4]} {
+    oo::define ::ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_4 superclass ::JObject
+} else {
+oo::class create ::ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_4 {
+    superclass ::JObject
+}
+}
+
+oo::define ::ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_4 {
+    method initDefaults_ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_4 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_4 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_4
+        next
+            my jset jouter $jouter
+        }
+        
+
+        method actionPerformed {evt} {
+            [my jget jouter] capturedImageActionJButtonActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_4} ::ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_4 {::ActionListener}
+
+namespace eval ::ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_4 {
+}
+
 

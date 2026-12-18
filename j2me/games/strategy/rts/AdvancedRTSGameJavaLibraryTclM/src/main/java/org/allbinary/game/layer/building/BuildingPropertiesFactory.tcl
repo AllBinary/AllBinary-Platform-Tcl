@@ -23,7 +23,8 @@ oo::class create ::BuildingPropertiesFactory {
 
 oo::define ::BuildingPropertiesFactory {
     method initDefaults_BuildingPropertiesFactory {} {
-        my jset damageFloatersPaintableInterface {}
+        my variable damageFloatersPaintableInterface
+        set damageFloatersPaintableInterface {}
     }
     method initFields_BuildingPropertiesFactory {} {
         my jset damageFloatersPaintableInterface [::NullPaintable::getInstance]

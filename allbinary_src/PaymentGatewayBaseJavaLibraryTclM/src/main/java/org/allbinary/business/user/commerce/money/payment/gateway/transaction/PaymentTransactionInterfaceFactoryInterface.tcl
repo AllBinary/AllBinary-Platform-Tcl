@@ -11,66 +11,61 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.money.payment.gateway.transaction
 
-# Java interface
-package org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionInterfaceFactoryInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-# throws Exception
-sub getInstance {
-    my ($self, $orderHistory) = @_;
-    die "abstract method getInstance";
+if {[info object isa class ::PaymentTransactionInterfaceFactoryInterface]} {
+    oo::define ::PaymentTransactionInterfaceFactoryInterface superclass ::JObject
+} else {
+oo::class create ::PaymentTransactionInterfaceFactoryInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::PaymentTransactionInterfaceFactoryInterface {
+    method initDefaults_PaymentTransactionInterfaceFactoryInterface {} {
+    }
+    method initFields_PaymentTransactionInterfaceFactoryInterface {} {
+        return
+    }
+    
 
-# throws Exception
-sub getSaleTransaction {
-    my ($self, $tenderType) = @_;
-    die "abstract method getSaleTransaction";
+    method getInstance {orderHistory} {
+        ::error [jexception AbstractMethodError getInstance]
+    }
+    
+
+    method getSaleTransaction {tenderType} {
+        ::error [jexception AbstractMethodError getSaleTransaction]
+    }
+    
+
+    method getCreditTransaction {tenderType} {
+        ::error [jexception AbstractMethodError getCreditTransaction]
+    }
+    
+
+    method getAuthorizationTransaction {tenderType} {
+        ::error [jexception AbstractMethodError getAuthorizationTransaction]
+    }
+    
+
+    method getCaptureDelayedTransaction {tenderType} {
+        ::error [jexception AbstractMethodError getCaptureDelayedTransaction]
+    }
+    
+
+    method getVoidTransaction {tenderType} {
+        ::error [jexception AbstractMethodError getVoidTransaction]
+    }
+    
+
+    method getInquiryTransaction {tenderType} {
+        ::error [jexception AbstractMethodError getInquiryTransaction]
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionInterfaceFactoryInterface} ::PaymentTransactionInterfaceFactoryInterface
+
+namespace eval ::PaymentTransactionInterfaceFactoryInterface {
 }
 
-
-# throws Exception
-sub getCreditTransaction {
-    my ($self, $tenderType) = @_;
-    die "abstract method getCreditTransaction";
-}
-
-
-# throws Exception
-sub getAuthorizationTransaction {
-    my ($self, $tenderType) = @_;
-    die "abstract method getAuthorizationTransaction";
-}
-
-
-# throws Exception
-sub getCaptureDelayedTransaction {
-    my ($self, $tenderType) = @_;
-    die "abstract method getCaptureDelayedTransaction";
-}
-
-
-# throws Exception
-sub getVoidTransaction {
-    my ($self, $tenderType) = @_;
-    die "abstract method getVoidTransaction";
-}
-
-
-# throws Exception
-sub getInquiryTransaction {
-    my ($self, $tenderType) = @_;
-    die "abstract method getInquiryTransaction";
-}
-
-use org::allbinary::business::user::commerce::inventory::order::OrderHistory ();
-use org::allbinary::business::user::commerce::money::payment::types::TenderType ();
-
-1;
 

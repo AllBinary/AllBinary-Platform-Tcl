@@ -30,9 +30,7 @@ oo::define ::AbDataOutputStream {
     }
     
     constructor {out} {
-        my initDefaults_AbDataOutputStream
         next $out
-        my initFields_AbDataOutputStream
     }
 }
 jregisterclass {org.allbinary.logic.io.AbDataOutputStream} ::AbDataOutputStream

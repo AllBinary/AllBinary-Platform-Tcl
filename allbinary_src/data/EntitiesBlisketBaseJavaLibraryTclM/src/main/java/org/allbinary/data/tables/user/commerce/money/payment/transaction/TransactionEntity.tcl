@@ -11,112 +11,114 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.data.tables.user.commerce.money.payment.transaction
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AbSqlBean}
 
-package org::allbinary::data::tables::user::commerce::money::payment::transaction::TransactionEntity;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::communication::sql::AbSqlBean','org::allbinary::data::tables::user::commerce::money::payment::transaction::TransactionEntityInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{tableName} = "vtrans";
+if {[info object isa class ::TransactionEntity]} {
+    oo::define ::TransactionEntity superclass ::AbSqlBean
+} else {
+oo::class create ::TransactionEntity {
+    superclass ::AbSqlBean
+}
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new('org::allbinary::business::init::db::UserDbInitInfo'->new());
-    _init_fields($self);
-        # super(...) made $self above
-        $self->setTableName($self->{tableName});
-    return $self;
-}
-
-
-sub remove {
-    my ($self, $userName, $orderNumber) = @_;
+oo::define ::TransactionEntity {
+    method initDefaults_TransactionEntity {} {
+        my variable logUtil tableName
+        set logUtil {}
+        set tableName {}
+    }
+    method initFields_TransactionEntity {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset tableName "vtrans"
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_TransactionEntity
+        next [::UserDbInitInfo new]
+        my initFields_TransactionEntity
+        my setTableName [my jget tableName]
+    }
+    
+    method remove {args} {
+        if {[llength $args] == 2} {
+            lassign $args userName orderNumber
+        my variable logUtil
         try {
-            my $whereHashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-            $whereHashMap->put($org::allbinary::business::user::commerce::inventory::order::OrderData::ID, $orderNumber);
-            $whereHashMap->put($org::allbinary::business::user::UserData::USERNAME, $userName);
-            $self->SUPER::deleteWhere($whereHashMap);
-            if ($org::allbinary::data::tables::user::commerce::money::payment::transaction::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::user::commerce::money::payment::transaction::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->putF($self->{commonStrings}->{SUCCESS}, $self, "remove");
+            set whereHashMap [[::StdUtil::getInstance] createHashMap]
+            $whereHashMap put [::OrderData::staticGet_ID] $orderNumber
+            $whereHashMap put [::UserData::staticGet_USERNAME] $userName
+            my [jsupermethod [self class] deleteWhere] $whereHashMap
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $logUtil putF [[my jget commonStrings] jget SUCCESS] [self] "remove"
             }
-        } catch ($e) {
-            if ($org::allbinary::data::tables::user::commerce::money::payment::transaction::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::user::commerce::money::payment::transaction::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, "remove", $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $logUtil put [[my jget commonStrings] jget FAILURE] [self] "remove" $e
             }
         }
-}
-
-
-sub add {
-    my ($self, $userName, $orderNumber, $paymentTransactionInterface) = @_;
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    method add {args} {
+        if {[llength $args] == 3} {
+            lassign $args userName orderNumber paymentTransactionInterface
+        my variable logUtil
         try {
-            my $values = 'org::allbinary::util::BasicArrayListD'->new();
-            $values->add($orderNumber);
-            $values->add($userName);
-            $values->addAllList($paymentTransactionInterface->toVector());
-            my $calendar = 'java::util::Calendar'->getInstance();
-            my $time = ("" . $calendar->getTimeInMillis()->toString());
-            $values->add($time);
-            $values->add($time);
-            $self->SUPER::insert($values);
-            if ($org::allbinary::data::tables::user::commerce::money::payment::transaction::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::user::commerce::money::payment::transaction::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->putF($self->{commonStrings}->{SUCCESS}, $self, "add");
+            set values [::BasicArrayListD new]
+            $values add $orderNumber
+            $values add $userName
+            $values addAllList [$paymentTransactionInterface toVector]
+            set calendar [::Calendar::getInstance]
+            set time [jstringfrom [jstr [$calendar getTimeInMillis]]]
+            $values add $time
+            $values add $time
+            my [jsupermethod [self class] insert] $values
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $logUtil putF [[my jget commonStrings] jget SUCCESS] [self] "add"
             }
-        } catch ($e) {
-            if ($org::allbinary::data::tables::user::commerce::money::payment::transaction::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::user::commerce::money::payment::transaction::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, "add", $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $logUtil put [[my jget commonStrings] jget FAILURE] [self] "add" $e
             }
         }
+            return
+        }
+        return [next {*}$args]
+    }
+    
+
+    method createTableStatement {} {
+        set paymentTransactionKeysFactory [::PaymentTransactionKeysFactory::getInstance]
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [[my jget sqlStrings] jget CREATE_TABLE]
+        $stringBuffer append [my jget tableName]
+        $stringBuffer append [[my jget sqlStrings] jget START]
+        [[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[$stringBuffer append [::OrderData::staticGet_ID]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [::UserData::staticGet_USERNAME]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [jstr [$paymentTransactionKeysFactory jget TRXTYPE]]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [jstr [$paymentTransactionKeysFactory jget TENDER]]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [jstr [$paymentTransactionKeysFactory jget ACCT]]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [jstr [$paymentTransactionKeysFactory jget EXPDATE]]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [jstr [$paymentTransactionKeysFactory jget AMT]]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [jstr [$paymentTransactionKeysFactory jget AUTHCODE]]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [jstr [$paymentTransactionKeysFactory jget MICR]]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [jstr [$paymentTransactionKeysFactory jget CHECKNUM]]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [jstr [$paymentTransactionKeysFactory jget NAME]]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [jstr [$paymentTransactionKeysFactory jget STREET]]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [jstr [$paymentTransactionKeysFactory jget CITY]]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [jstr [$paymentTransactionKeysFactory jget STATE]]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [jstr [$paymentTransactionKeysFactory jget ZIP]]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [jstr [$paymentTransactionKeysFactory jget DL]]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [jstr [$paymentTransactionKeysFactory jget EMAIL]]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [jstr [$paymentTransactionKeysFactory jget COMMENT1]]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [jstr [$paymentTransactionKeysFactory jget COMMENT2]]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [jstr [$paymentTransactionKeysFactory jget ORIGID]]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [jstr [$paymentTransactionKeysFactory jget PONUM]]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [jstr [$paymentTransactionKeysFactory jget DESC]]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [jstr [$paymentTransactionKeysFactory jget DESC1TO4]]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [jstr [$paymentTransactionKeysFactory jget INVNUM]]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [jstr [$paymentTransactionKeysFactory jget SHIPTOZIP]]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [jstr [$paymentTransactionKeysFactory jget SWIPE]]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [jstr [$paymentTransactionKeysFactory jget TAXAMT]]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [jstr [$paymentTransactionKeysFactory jget COMMCARD]]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [jstr [$paymentTransactionKeysFactory jget DUTYAMT]]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [jstr [$paymentTransactionKeysFactory jget FREIGHTAMT]]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [jstr [$paymentTransactionKeysFactory jget ORDERDATE]]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [jstr [$paymentTransactionKeysFactory jget TAXEXEMPT]]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [jstr [$paymentTransactionKeysFactory jget COUNTRYCODE]]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [jstr [$paymentTransactionKeysFactory jget CUSTCODE]]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [jstr [$paymentTransactionKeysFactory jget CVV2]]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [jstr [$paymentTransactionKeysFactory jget ABA]]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [jstr [$paymentTransactionKeysFactory jget ACCTTYPE]]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [jstr [$paymentTransactionKeysFactory jget DISCOUNT]]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [jstr [$paymentTransactionKeysFactory jget FIRSTNAME]]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [jstr [$paymentTransactionKeysFactory jget LASTNAME]]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [jstr [$paymentTransactionKeysFactory jget SHIPFROMZIP]]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [jstr [$paymentTransactionKeysFactory jget PRENOTE]]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [jstr [$paymentTransactionKeysFactory jget CHKTYPE]]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [jstr [$paymentTransactionKeysFactory jget DOB]]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [jstr [$paymentTransactionKeysFactory jget PHONENUM]]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [jstr [$paymentTransactionKeysFactory jget SS]]] append " VARCHAR(30) NOT NULL,"] append [jstr [$paymentTransactionKeysFactory jget COMPANYNAME]]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [jstr [$paymentTransactionKeysFactory jget COUNTRY]]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [jstr [$paymentTransactionKeysFactory jget SHIPTOCITY]]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [jstr [$paymentTransactionKeysFactory jget SHIPTOFIRSTNAME]]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [jstr [$paymentTransactionKeysFactory jget SHIPTOLASTNAME]]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [jstr [$paymentTransactionKeysFactory jget SHIPTOSTATE]]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [jstr [$paymentTransactionKeysFactory jget SHIPTOSTREET]]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [jstr [$paymentTransactionKeysFactory jget SPECIAL1]]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [jstr [$paymentTransactionKeysFactory jget SPECIAL2]]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [jstr [$paymentTransactionKeysFactory jget SPECIAL3]]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [[::EntryData::getInstance] jget LASTMODIFIED]] append [[my jget sqlTypeStrings] jget MAX_BIG_INT_UNSIGNED_NOT_NULL]] append [[::EntryData::getInstance] jget TIMECREATED]] append [[my jget sqlTypeStrings] jget MAX_BIG_INT_UNSIGNED_NOT_NULL]] append [[my jget sqlStrings] jget PRIMARY_KEY]] append [::OrderData::staticGet_ID]] append [[my jget sqlStrings] jget END]
+        return [jstr $stringBuffer]
+    }
+    
+    method createTable {args} {
+        if {[llength $args] == 0} {
+        return [my [jsupermethod [self class] createTable] [my createTableStatement]]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+
+    method dropTable {} {
+        return [my [jsupermethod [self class] dropTable]]
+    }
+}
+jregisterclass {org.allbinary.data.tables.user.commerce.money.payment.transaction.TransactionEntity} ::TransactionEntity {::TransactionEntityInterface}
+
+namespace eval ::TransactionEntity {
 }
 
-
-sub createTableStatement {
-    my ($self) = @_;
-        my $paymentTransactionKeysFactory = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance();
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($self->{sqlStrings}->{CREATE_TABLE});
-        $stringBuffer->append($self->{tableName});
-        $stringBuffer->append($self->{sqlStrings}->{START});
-        $stringBuffer->append($org::allbinary::business::user::commerce::inventory::order::OrderData::ID)->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($org::allbinary::business::user::UserData::USERNAME)->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($paymentTransactionKeysFactory->{TRXTYPE}->toString())->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($paymentTransactionKeysFactory->{TENDER}->toString())->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($paymentTransactionKeysFactory->{ACCT}->toString())->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($paymentTransactionKeysFactory->{EXPDATE}->toString())->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($paymentTransactionKeysFactory->{AMT}->toString())->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($paymentTransactionKeysFactory->{AUTHCODE}->toString())->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($paymentTransactionKeysFactory->{MICR}->toString())->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($paymentTransactionKeysFactory->{CHECKNUM}->toString())->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($paymentTransactionKeysFactory->{NAME}->toString())->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($paymentTransactionKeysFactory->{STREET}->toString())->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($paymentTransactionKeysFactory->{CITY}->toString())->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($paymentTransactionKeysFactory->{STATE}->toString())->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($paymentTransactionKeysFactory->{ZIP}->toString())->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($paymentTransactionKeysFactory->{DL}->toString())->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($paymentTransactionKeysFactory->{EMAIL}->toString())->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($paymentTransactionKeysFactory->{COMMENT1}->toString())->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($paymentTransactionKeysFactory->{COMMENT2}->toString())->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($paymentTransactionKeysFactory->{ORIGID}->toString())->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($paymentTransactionKeysFactory->{PONUM}->toString())->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($paymentTransactionKeysFactory->{DESC}->toString())->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($paymentTransactionKeysFactory->{DESC1TO4}->toString())->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($paymentTransactionKeysFactory->{INVNUM}->toString())->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($paymentTransactionKeysFactory->{SHIPTOZIP}->toString())->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($paymentTransactionKeysFactory->{SWIPE}->toString())->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($paymentTransactionKeysFactory->{TAXAMT}->toString())->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($paymentTransactionKeysFactory->{COMMCARD}->toString())->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($paymentTransactionKeysFactory->{DUTYAMT}->toString())->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($paymentTransactionKeysFactory->{FREIGHTAMT}->toString())->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($paymentTransactionKeysFactory->{ORDERDATE}->toString())->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($paymentTransactionKeysFactory->{TAXEXEMPT}->toString())->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($paymentTransactionKeysFactory->{COUNTRYCODE}->toString())->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($paymentTransactionKeysFactory->{CUSTCODE}->toString())->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($paymentTransactionKeysFactory->{CVV2}->toString())->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($paymentTransactionKeysFactory->{ABA}->toString())->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($paymentTransactionKeysFactory->{ACCTTYPE}->toString())->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($paymentTransactionKeysFactory->{DISCOUNT}->toString())->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($paymentTransactionKeysFactory->{FIRSTNAME}->toString())->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($paymentTransactionKeysFactory->{LASTNAME}->toString())->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($paymentTransactionKeysFactory->{SHIPFROMZIP}->toString())->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($paymentTransactionKeysFactory->{PRENOTE}->toString())->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($paymentTransactionKeysFactory->{CHKTYPE}->toString())->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($paymentTransactionKeysFactory->{DOB}->toString())->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($paymentTransactionKeysFactory->{PHONENUM}->toString())->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($paymentTransactionKeysFactory->{SS}->toString())->append(" VARCHAR(30) NOT NULL,")->append($paymentTransactionKeysFactory->{COMPANYNAME}->toString())->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($paymentTransactionKeysFactory->{COUNTRY}->toString())->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($paymentTransactionKeysFactory->{SHIPTOCITY}->toString())->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($paymentTransactionKeysFactory->{SHIPTOFIRSTNAME}->toString())->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($paymentTransactionKeysFactory->{SHIPTOLASTNAME}->toString())->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($paymentTransactionKeysFactory->{SHIPTOSTATE}->toString())->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($paymentTransactionKeysFactory->{SHIPTOSTREET}->toString())->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($paymentTransactionKeysFactory->{SPECIAL1}->toString())->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($paymentTransactionKeysFactory->{SPECIAL2}->toString())->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($paymentTransactionKeysFactory->{SPECIAL3}->toString())->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append('org::allbinary::business::entry::EntryData'->getInstance()->{LASTMODIFIED})->append($self->{sqlTypeStrings}->{MAX_BIG_INT_UNSIGNED_NOT_NULL})->append('org::allbinary::business::entry::EntryData'->getInstance()->{TIMECREATED})->append($self->{sqlTypeStrings}->{MAX_BIG_INT_UNSIGNED_NOT_NULL})->append($self->{sqlStrings}->{PRIMARY_KEY})->append($org::allbinary::business::user::commerce::inventory::order::OrderData::ID)->append($self->{sqlStrings}->{END});
-        return $stringBuffer->toString();
-}
-
-
-sub createTable {
-    my ($self) = @_;
-        return $self->SUPER::createTable($self->createTableStatement());
-}
-
-
-sub dropTable {
-    my ($self) = @_;
-        return $self->SUPER::dropTable();
-}
-
-use java::lang::Object ();
-use java::util::Calendar ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::entry::EntryData ();
-use org::allbinary::business::init::db::UserDbInitInfo ();
-use org::allbinary::business::user::UserData ();
-use org::allbinary::business::user::commerce::inventory::order::OrderData ();
-use org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionInterface ();
-use org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::sql::AbSqlBean ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::data::tables::user::commerce::money::payment::transaction::TransactionEntityInterface ();
-
-1;
 

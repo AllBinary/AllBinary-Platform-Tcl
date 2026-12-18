@@ -23,7 +23,8 @@ oo::class create ::GameType {
 
 oo::define ::GameType {
     method initDefaults_GameType {} {
-        my jset name {}
+        my variable name
+        set name {}
     }
     method initFields_GameType {} {
         
@@ -33,7 +34,6 @@ oo::define ::GameType {
     constructor {name} {
         my initDefaults_GameType
         next
-        my initFields_GameType
         my jset name $name
     }
     

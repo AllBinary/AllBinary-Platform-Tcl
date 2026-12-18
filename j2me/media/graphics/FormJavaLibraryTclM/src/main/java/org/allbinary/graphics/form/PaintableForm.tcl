@@ -12,11 +12,12 @@ oo::class create ::PaintableForm {
 
 oo::define ::PaintableForm {
     method initDefaults_PaintableForm {} {
-        my jset canvasStrings {}
-        my jset rectangle {}
-        my jset x 0
-        my jset y 0
-        my jset formType {}
+        my variable canvasStrings rectangle x y formType
+        set canvasStrings {}
+        set rectangle {}
+        set x 0
+        set y 0
+        set formType {}
     }
     method initFields_PaintableForm {} {
         my jset canvasStrings [::CanvasStrings::getInstance]

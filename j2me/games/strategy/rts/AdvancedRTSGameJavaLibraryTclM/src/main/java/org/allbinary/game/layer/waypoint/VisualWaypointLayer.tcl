@@ -29,9 +29,7 @@ oo::define ::VisualWaypointLayer {
     }
     
     constructor {remoteInfo parentLayer groupInterface rootName name animationInterfaceFactoryInterface proceduralAnimationInterfaceFactoryInterface rectangle x y} {
-        my initDefaults_VisualWaypointLayer
         next $remoteInfo $parentLayer $groupInterface $rootName $name $animationInterfaceFactoryInterface $proceduralAnimationInterfaceFactoryInterface $rectangle $x $y
-        my initFields_VisualWaypointLayer
     }
     
 

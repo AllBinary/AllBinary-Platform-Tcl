@@ -29,9 +29,7 @@ oo::define ::OpenGLVUtilBase {
     }
 
     constructor {} {
-        my initDefaults_OpenGLVUtilBase
         next
-        my initFields_OpenGLVUtilBase
     }
     
 

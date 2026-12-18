@@ -11,50 +11,66 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.tags
 
-package admin::tags::ParentInventoryTagHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use Scalar::Util ();
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'admin::tags::ParentInventoryTagHelper'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::ParentInventoryTagHelper]} {
+    oo::define ::ParentInventoryTagHelper superclass ::JObject
+} else {
+oo::class create ::ParentInventoryTagHelper {
+    superclass ::JObject
+}
 }
 
+oo::define ::ParentInventoryTagHelper {
+    method initDefaults_ParentInventoryTagHelper {} {
+    }
+    method initFields_ParentInventoryTagHelper {} {
+        return
+    }
 
-sub getInstance {
-    my ($class) = @_;
-        return $admin::tags::ParentInventoryTagHelper::instance;
-}
+    constructor {} {
+        next
+    }
+    
+    
 
-
-# throws Exception
-sub isValid {
-    my ($self, $tagClass, $parentTag) = @_;
-        if (!defined($parentTag)) {
-            die ("Must have parent tag.");
-        } elsif (!((Scalar::Util::blessed($parentTag) && $parentTag->isa('tags::HelperTag')))) {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $stringBuffer->append("Must have at least a ");
-            $stringBuffer->append("tags.HelperTag");
-            $stringBuffer->append(" as parent");
-            $stringBuffer->append("and not: ");
-            $stringBuffer->append(ref($parentTag));
-            die ($stringBuffer->toString());
+    method isValid {tagClass parentTag} {
+        if {[expr {$parentTag eq {}}]} {
+            ::error [jexception Exception "Must have parent tag."]
+        } elseif {[expr {![jinstanceof $parentTag ::HelperTag]}]} {
+            set stringBuffer [::StringMaker new]
+            $stringBuffer append "Must have at least a "
+            $stringBuffer append "tags.HelperTag"
+            $stringBuffer append " as parent"
+            $stringBuffer append "and not: "
+            $stringBuffer append [jclassname $parentTag]
+            ::error [jexception Exception [jstr $stringBuffer]]
         }
+    }
+}
+jregisterclass {admin.tags.ParentInventoryTagHelper} ::ParentInventoryTagHelper
+
+namespace eval ::ParentInventoryTagHelper {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::ParentInventoryTagHelper new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::ParentInventoryTagHelper::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use javax::servlet::jsp::tagext::Tag ();
-use org::allbinary::logic::string::StringMaker ();
-
-1;
 

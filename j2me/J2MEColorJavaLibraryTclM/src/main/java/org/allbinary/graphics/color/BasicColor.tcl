@@ -23,16 +23,17 @@ oo::class create ::BasicColor {
 
 oo::define ::BasicColor {
     method initDefaults_BasicColor {} {
-        my jset name {}
-        my jset value 0
-        my jset redComponent 0.0
-        my jset greenComponent 0.0
-        my jset blueComponent 0.0
-        my jset alphaComponent 0.0
-        my jset red 0
-        my jset green 0
-        my jset blue 0
-        my jset alpha 0
+        my variable name value redComponent greenComponent blueComponent alphaComponent red green blue alpha
+        set name {}
+        set value 0
+        set redComponent 0.0
+        set greenComponent 0.0
+        set blueComponent 0.0
+        set alphaComponent 0.0
+        set red 0
+        set green 0
+        set blue 0
+        set alpha 0
     }
     method initFields_BasicColor {} {
         
@@ -51,7 +52,6 @@ oo::define ::BasicColor {
     constructor {alphaValue value name} {
         my initDefaults_BasicColor
         next
-        my initFields_BasicColor
         my jset name $name
         set tempValue 0
         set basicColorUtil [::BasicColorUtil::getInstance]
@@ -59,7 +59,7 @@ oo::define ::BasicColor {
             if {[$basicColorUtil jget ffOpaque]} {
                 set tempValue [expr {$alphaValue | $value}]
             } else {
-                set tempValue [expr {0x00000000 | $value}]
+                set tempValue [expr {[jint 0x00000000] | $value}]
             }
         } else {
             set tempValue $value

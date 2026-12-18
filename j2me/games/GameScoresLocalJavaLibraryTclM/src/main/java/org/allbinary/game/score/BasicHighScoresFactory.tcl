@@ -12,13 +12,14 @@ oo::class create ::BasicHighScoresFactory {
 
 oo::define ::BasicHighScoresFactory {
     method initDefaults_BasicHighScoresFactory {} {
-        my jset logUtil {}
-        my jset abeClientInformation {}
-        my jset highScoresArray {}
-        my jset TOP {}
-        my jset SCORES {}
-        my jset PERSONAL_HIGH_SCORES {}
-        my jset FETCH {}
+        my variable logUtil abeClientInformation highScoresArray TOP SCORES PERSONAL_HIGH_SCORES FETCH
+        set logUtil {}
+        set abeClientInformation {}
+        set highScoresArray {}
+        set TOP {}
+        set SCORES {}
+        set PERSONAL_HIGH_SCORES {}
+        set FETCH {}
     }
     method initFields_BasicHighScoresFactory {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -46,9 +47,10 @@ oo::define ::BasicHighScoresFactory {
     
 
     method fetchHighScoresPreload {gameInfo highScoresResultsListener preload} {
+        my variable highScoresArray
         try {
-            [my jget highScoresArray] set 0 [::RecordStoreHighScores::getInstance [my jget abeClientInformation] $gameInfo [my jget TOP] [my jget PERSONAL_HIGH_SCORES] [my jget SCORES] [::ScoreComparator new true]]
-            $highScoresResultsListener setHighScoresArray [my jget highScoresArray]
+            $highScoresArray set 0 [::RecordStoreHighScores::getInstance [my jget abeClientInformation] $gameInfo [my jget TOP] [my jget PERSONAL_HIGH_SCORES] [my jget SCORES] [::ScoreComparator new true]]
+            $highScoresResultsListener setHighScoresArray $highScoresArray
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [my jget FETCH] $e

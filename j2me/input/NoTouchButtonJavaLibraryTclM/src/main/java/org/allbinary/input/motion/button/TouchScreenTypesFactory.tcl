@@ -23,10 +23,11 @@ oo::class create ::TouchScreenTypesFactory {
 
 oo::define ::TouchScreenTypesFactory {
     method initDefaults_TouchScreenTypesFactory {} {
-        my jset FINGER {}
-        my jset NOTOUCH {}
-        my jset STYLUS {}
-        my jset UNDEFINED {}
+        my variable FINGER NOTOUCH STYLUS UNDEFINED
+        set FINGER {}
+        set NOTOUCH {}
+        set STYLUS {}
+        set UNDEFINED {}
     }
     method initFields_TouchScreenTypesFactory {} {
         my jset FINGER [::TouchScreenType new "Finger"]

@@ -11,211 +11,210 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.template.customizer.widgets.logo
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Validation}
 
-package org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoValidation;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::control::validate::Validation','org::allbinary::data::tree::dom::DomNodeInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{logoFileItem} = undef;
-    $self->{logoAbPath} = undef;
-    $self->{logoFile} = undef;
-    $self->{isFile} = undef;
+if {[info object isa class ::LogoValidation]} {
+    oo::define ::LogoValidation superclass ::Validation
+} else {
+oo::class create ::LogoValidation {
+    superclass ::Validation
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new0(@arguments) if scalar(@arguments) == 0;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of LogoValidation takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new0 {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{isFile} = 0;
-        $self->{logoAbPath} = undef;
-        $self->{logoFile} = undef;
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $node) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{isFile} = 0;
-        $self->{logoAbPath} = 'org::allbinary::logic::io::path::AbPath'->new('org::allbinary::data::tree::dom::DomSearchHelper'->getNode('org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData'->getInstance()->{IMAGEPATH}, $node->getChildNodes())->getNodeValue(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-        $self->{logoFile} = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode('org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData'->getInstance()->{IMAGEFILENAME}, $node->getChildNodes())->getNodeValue();
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $hashMap) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{isFile} = 1;
-        $self->getFormData($hashMap);
-    return $self;
-}
-
-
-# throws Exception
-sub getFormData {
-    my ($self, $hashMap) = @_;
-        $self->{logoFileItem} = $hashMap->get('org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData'->getInstance()->{IMAGE});
-        $self->{logoAbPath} = 'org::allbinary::logic::io::path::AbPath'->new($hashMap->get('org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData'->getInstance()->{IMAGEPATH}), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-        if (defined($self->{logoFileItem})) {
-            $self->{logoFile} = 'org::allbinary::logic::communication::http::request::HttpRequestUtil'->getInstance()->generateFileName($self->{logoFileItem}->getName());
+oo::define ::LogoValidation {
+    method initDefaults_LogoValidation {} {
+        my variable logUtil logoFileItem logoAbPath logoFile isFile
+        set logUtil {}
+        set logoFileItem {}
+        set logoAbPath {}
+        set logoFile {}
+        set isFile false
+    }
+    method initFields_LogoValidation {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_LogoValidation
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 0} {
+                lappend jctorCalls [list jctor_LogoValidation_1 {*}$jctorArgs]
+                next 
+                my initFields_LogoValidation
+                break
+            }
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {Node}]} {
+                lassign $jctorArgs node
+                lappend jctorCalls [list jctor_LogoValidation_2 {*}$jctorArgs]
+                next 
+                my initFields_LogoValidation
+                break
+            }
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {HashMap}]} {
+                lassign $jctorArgs hashMap
+                lappend jctorCalls [list jctor_LogoValidation_3 {*}$jctorArgs]
+                next 
+                my initFields_LogoValidation
+                break
+            }
+            ::error "No matching LogoValidation constructor for [llength $jctorArgs] arguments"
         }
-        if ($org::allbinary::logic::visual::transform::template::customizer::widgets::logo::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::template::customizer::widgets::logo::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $stringBuffer->append("HashMap: ");
-            $stringBuffer->append($hashMap->toString());
-            $stringBuffer->append("\nLogoFileName: ");
-            $stringBuffer->append($self->{logoFile});
-            $self->{logUtil}->putF($stringBuffer->toString(), $self, "getFormData()");
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_LogoValidation_1 {} {
+        my jset isFile false
+        my jset logoAbPath {}
+        my jset logoFile {}
+    }
+    
+    method jctor_LogoValidation_2 {node} {
+        my jset isFile false
+        my jset logoAbPath [::AbPath new [[::DomSearchHelper::getNode [[::LogoData::getInstance] jget IMAGEPATH] [$node getChildNodes]] getNodeValue] [[::StringUtil::getInstance] jget EMPTY_STRING]]
+        my jset logoFile [[::DomSearchHelper::getNode [[::LogoData::getInstance] jget IMAGEFILENAME] [$node getChildNodes]] getNodeValue]
+    }
+    
+    method jctor_LogoValidation_3 {hashMap} {
+        my jset isFile true
+        my getFormData $hashMap
+    }
+    
+
+    method getFormData {hashMap} {
+        my variable logoFileItem logoFile
+        my jset logoFileItem [$hashMap get [[::LogoData::getInstance] jget IMAGE]]
+        my jset logoAbPath [::AbPath new [$hashMap get [[::LogoData::getInstance] jget IMAGEPATH]] [[::StringUtil::getInstance] jget EMPTY_STRING]]
+        if {[expr {$logoFileItem ne {}}]} {
+            my jset logoFile [[::HttpRequestUtil::getInstance] generateFileName [$logoFileItem getName]]
         }
-}
-
-
-sub isValid {
-    my ($self) = @_;
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            set stringBuffer [::StringMaker new]
+            $stringBuffer append "HashMap: "
+            $stringBuffer append [jstr $hashMap]
+            $stringBuffer append "\nLogoFileName: "
+            $stringBuffer append $logoFile
+            [my jget logUtil] putF [jstr $stringBuffer] [self] "getFormData()"
+        }
+    }
+    
+    method isValid {args} {
+        if {[llength $args] == 0} {
+        my variable logUtil logoFileItem logoAbPath logoFile
         try {
-            my $valid = 1;
-            my $fileData = 'org::allbinary::logic::io::file::FileData'->getInstance();
-            if ($org::allbinary::logic::visual::transform::template::customizer::widgets::logo::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::template::customizer::widgets::logo::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                $self->{logUtil}->putF("LogoValidation", $self, $self->{commonStrings}->{IS_VALID});
+            set valid true
+            set fileData [::FileData::getInstance]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                $logUtil putF "LogoValidation" [self] [[my jget commonStrings] jget IS_VALID]
             }
-            if (!'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isValidRequired($self->{logoAbPath}->toString(), 0, 512)) {
-                if ($org::allbinary::logic::visual::transform::template::customizer::widgets::logo::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::template::customizer::widgets::logo::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                    $self->{logUtil}->putF("logoPath is invalid: " . $self->{logoAbPath}->toString(), $self, $self->{commonStrings}->{IS_VALID});
+            if {[expr {![[::StringValidationUtil::getInstance] isValidRequired [jstr $logoAbPath] 0 512]}]} {
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                    $logUtil putF [string cat "logoPath is invalid: " [jstr $logoAbPath]] [self] [[my jget commonStrings] jget IS_VALID]
                 }
-                return 0;
+                return false
             }
-            if (!'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isValidRequired($self->{logoFile}, $fileData->{MINLEN}, $fileData->{MAXLEN})) {
-                if ($org::allbinary::logic::visual::transform::template::customizer::widgets::logo::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::template::customizer::widgets::logo::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                    $self->{logUtil}->putF("logoFile is invalid: " . $self->{logoFile}, $self, $self->{commonStrings}->{IS_VALID});
+            if {[expr {![[::StringValidationUtil::getInstance] isValidRequired $logoFile [$fileData jget MINLEN] [$fileData jget MAXLEN]]}]} {
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                    $logUtil putF [string cat "logoFile is invalid: " $logoFile] [self] [[my jget commonStrings] jget IS_VALID]
                 }
-                return 0;
+                return false
             }
-            if ($self->{isFile}) {
-                if (!defined($self->{logoFileItem})) {
-                    return 0;
+            if {[my jget isFile]} {
+                if {[expr {$logoFileItem eq {}}]} {
+                    return false
                 }
-                if ($self->{logoFileItem}->getSize() > $fileData->{MAXIMAGEFILESIZE} || $self->{logoFileItem}->getSize() < $fileData->{MINIMAGEFILESIZE}) {
-                    if ($org::allbinary::logic::visual::transform::template::customizer::widgets::logo::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::template::customizer::widgets::logo::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                        $self->{logUtil}->putF("Image File Is Not The Right Size. " . $fileData->{MINIMAGEFILESIZE} . "< > " . $fileData->{MAXIMAGEFILESIZE}, $self, $self->{commonStrings}->{IS_VALID});
+                if {[expr {[expr {[$logoFileItem getSize] > [$fileData jget MAXIMAGEFILESIZE]}] || [expr {[$logoFileItem getSize] < [$fileData jget MINIMAGEFILESIZE]}]}]} {
+                    if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                        $logUtil putF [string cat [string cat [string cat "Image File Is Not The Right Size. " [jstr [$fileData jget MINIMAGEFILESIZE]]] "< > "] [jstr [$fileData jget MAXIMAGEFILESIZE]]] [self] [[my jget commonStrings] jget IS_VALID]
                     }
-                    return 0;
+                    return false
                 }
             }
-            if ($org::allbinary::logic::visual::transform::template::customizer::widgets::logo::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::template::customizer::widgets::logo::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                $self->{logUtil}->putF("Logo Validation: " . $valid, $self, $self->{commonStrings}->{IS_VALID});
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                $logUtil putF [string cat "Logo Validation: " [jstr $valid]] [self] [[my jget commonStrings] jget IS_VALID]
             }
-            return $valid;
-        } catch ($e) {
-            if ($org::allbinary::logic::visual::transform::template::customizer::widgets::logo::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::template::customizer::widgets::logo::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put("Failed to validate form", $self, $self->{commonStrings}->{IS_VALID}, $e);
+            return $valid
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put "Failed to validate form" [self] [[my jget commonStrings] jget IS_VALID] $e
             }
-            return 0;
+            return false
         }
-}
+            return
+        }
+        return [next {*}$args]
+    }
+    
 
-
-sub validationInfo {
-    my ($self) = @_;
+    method validationInfo {} {
         try {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $stringBuffer->append("Logo is not valid.");
-            return $stringBuffer->toString();
-        } catch ($e) {
-            if ($org::allbinary::logic::visual::transform::template::customizer::widgets::logo::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::template::customizer::widgets::logo::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put("Failed to generate validation error info", $self, "validationInfo()", $e);
+            set stringBuffer [::StringMaker new]
+            $stringBuffer append "Logo is not valid."
+            return [jstr $stringBuffer]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                [my jget logUtil] put "Failed to generate validation error info" [self] "validationInfo()" $e
             }
-            return "Error Validating Form";
+            return "Error Validating Form"
         }
-}
+    }
+    
 
+    method toValidationInfoDoc {} {
+        return {}
+    }
+    
 
-sub toValidationInfoDoc {
-    my ($self) = @_;
-        return undef;
-}
+    method toValidationInfoNode {document} {
+        return {}
+    }
+    
 
-
-sub toValidationInfoNode {
-    my ($self, $document) = @_;
-        return undef;
-}
-
-
-sub toHashMap {
-    my ($self) = @_;
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $hashMap->put('org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData'->getInstance()->{IMAGE}, $stringUtil->{EMPTY_STRING});
-        if (defined($self->{logoFile})) {
-            $hashMap->put('org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData'->getInstance()->{IMAGEPATH}, $self->{logoAbPath}->toString());
-            $hashMap->put('org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData'->getInstance()->{IMAGEFILENAME}, $self->{logoFile});
+    method toHashMap {} {
+        my variable logoFile
+        set stringUtil [::StringUtil::getInstance]
+        set hashMap [[::StdUtil::getInstance] createHashMap]
+        $hashMap put [[::LogoData::getInstance] jget IMAGE] [$stringUtil jget EMPTY_STRING]
+        if {[expr {$logoFile ne {}}]} {
+            $hashMap put [[::LogoData::getInstance] jget IMAGEPATH] [jstr [my jget logoAbPath]]
+            $hashMap put [[::LogoData::getInstance] jget IMAGEFILENAME] $logoFile
         } else {
-            $hashMap->put('org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData'->getInstance()->{IMAGEPATH}, undef);
-            $hashMap->put('org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData'->getInstance()->{IMAGEFILENAME}, $self->{logoFile});
+            $hashMap put [[::LogoData::getInstance] jget IMAGEPATH] {}
+            $hashMap put [[::LogoData::getInstance] jget IMAGEFILENAME] $logoFile
         }
-        return $hashMap;
-}
+        return $hashMap
+    }
+    
 
+    method toXmlNode {document} {
+        set hashMap [my toHashMap]
+        return [::ModDomHelper::createNameValueNodes $document [[::LogoData::getInstance] jget NAME] $hashMap]
+    }
+    
 
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-        my $hashMap = $self->toHashMap();
-        return 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, 'org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData'->getInstance()->{NAME}, $hashMap);
-}
-
-
-# throws Exception
-sub processLogoFile {
-    my ($self) = @_;
-        if ($org::allbinary::logic::visual::transform::template::customizer::widgets::logo::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::template::customizer::widgets::logo::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $stringBuffer->append("Processing logoFile: ");
-            $stringBuffer->append($self->{logoAbPath}->toString());
-            $stringBuffer->append($self->{logoFile});
-            $self->{logUtil}->putF($stringBuffer->toString(), $self, "processLogoFile()");
+    method processLogoFile {} {
+        my variable logoAbPath logoFile
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            set stringBuffer [::StringMaker new]
+            $stringBuffer append "Processing logoFile: "
+            $stringBuffer append [jstr $logoAbPath]
+            $stringBuffer append $logoFile
+            [my jget logUtil] putF [jstr $stringBuffer] [self] "processLogoFile()"
         }
-        'org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoImageFileUtil'->new($self->{logoAbPath}, $self->{logoFile})->saveFiles($self->{logoFileItem});
+        [::LogoImageFileUtil new $logoAbPath $logoFile] saveFiles [my jget logoFileItem]
+    }
+}
+jregisterclass {org.allbinary.logic.visual.transform.template.customizer.widgets.logo.LogoValidation} ::LogoValidation {::DomNodeInterface}
+
+namespace eval ::LogoValidation {
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::http::request::HttpRequestUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::control::validate::Validation ();
-use org::allbinary::logic::io::file::FileData ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::apache::commons::fileupload::FileItem ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData ();
-use org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoImageFileUtil ();
-
-1;
 

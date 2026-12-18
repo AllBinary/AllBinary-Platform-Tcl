@@ -11,30 +11,44 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tables.user.commerce.money.payment.transaction
 
-# Java interface
-package org::allbinary::data::tables::user::commerce::money::payment::transaction::TransactionEntityInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::data::tables::BasicDataTableInterface';
-
-
-
-sub remove {
-    my ($self, $userName, $orderNumber) = @_;
-    die "abstract method remove";
+if {[info object isa class ::TransactionEntityInterface]} {
+    oo::define ::TransactionEntityInterface superclass ::JObject
+} else {
+oo::class create ::TransactionEntityInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::TransactionEntityInterface {
+    method initDefaults_TransactionEntityInterface {} {
+    }
+    method initFields_TransactionEntityInterface {} {
+        return
+    }
+    
+    method remove {args} {
+        if {[llength $args] == 2} {
+            lassign $args userName orderNumber
+        ::error [jexception AbstractMethodError remove]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    method add {args} {
+        if {[llength $args] == 3} {
+            lassign $args userName orderNumber paymentTransactionInterface
+        ::error [jexception AbstractMethodError add]
+            return
+        }
+        return [next {*}$args]
+    }
+}
+jregisterclass {org.allbinary.data.tables.user.commerce.money.payment.transaction.TransactionEntityInterface} ::TransactionEntityInterface {::BasicDataTableInterface}
 
-sub add {
-    my ($self, $userName, $orderNumber, $paymentTransactionInterface) = @_;
-    die "abstract method add";
+namespace eval ::TransactionEntityInterface {
 }
 
-use org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionInterface ();
-use org::allbinary::data::tables::BasicDataTableInterface ();
-
-1;
 

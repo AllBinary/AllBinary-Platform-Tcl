@@ -23,7 +23,8 @@ oo::class create ::ShapeType {
 
 oo::define ::ShapeType {
     method initDefaults_ShapeType {} {
-        my jset name {}
+        my variable name
+        set name {}
     }
     method initFields_ShapeType {} {
         
@@ -33,7 +34,6 @@ oo::define ::ShapeType {
     constructor {name} {
         my initDefaults_ShapeType
         next
-        my initFields_ShapeType
         my jset name $name
     }
     

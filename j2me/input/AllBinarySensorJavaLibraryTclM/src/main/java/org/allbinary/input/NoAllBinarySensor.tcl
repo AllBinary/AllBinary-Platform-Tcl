@@ -31,9 +31,7 @@ oo::define ::NoAllBinarySensor {
     
     
     constructor {} {
-        my initDefaults_NoAllBinarySensor
         next
-        my initFields_NoAllBinarySensor
     }
 }
 jregisterclass {org.allbinary.input.NoAllBinarySensor} ::NoAllBinarySensor

@@ -24,10 +24,11 @@ oo::class create ::CustomMapGenerator {
 
 oo::define ::CustomMapGenerator {
     method initDefaults_CustomMapGenerator {} {
-        my jset customMapArray {}
-        my jset raceTrackGeographicMap {}
-        my jset geographicMapCellTypeFactory {}
-        my jset dropCellPositionHistory {}
+        my variable customMapArray raceTrackGeographicMap geographicMapCellTypeFactory dropCellPositionHistory
+        set customMapArray {}
+        set raceTrackGeographicMap {}
+        set geographicMapCellTypeFactory {}
+        set dropCellPositionHistory {}
     }
     method initFields_CustomMapGenerator {} {
         
@@ -45,7 +46,7 @@ oo::define ::CustomMapGenerator {
         my jset geographicMapCellTypeFactory [[my jget raceTrackGeographicMap] getGeographicMapCellTypeFactory]
         set mapArray [[$raceTrackGeographicMap getRaceTrackData] getMapArray]
         set size2 [[$mapArray get 0] length]
-        my jset customMapArray [jarrayof [$mapArray length] {jarray $size2 0}]
+        my jset customMapArray [jmatrix 0 {INT} [$mapArray length] $size2]
         if {[expr {[expr {[$mapArray length] != [[my jget customMapArray] length]}] || [expr {[[$mapArray get 0] length] != [[[my jget customMapArray] get 0] length]}]}]} {
             ::error [jexception Exception "Array Incorrect"]
         }
@@ -57,18 +58,19 @@ oo::define ::CustomMapGenerator {
         set startIndex2 [jint [expr {[[$mapArray get 0] length] - 1}]]
         for {set index [jint [expr {[$mapArray length] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
             for {set index2 $startIndex2} {[expr {$index2 >= 0}]} {jpostincr index2 -1} {
-                [[my jget customMapArray] get $index] set $index2 [my getCustomType $index2 $index [[$mapArray get $index] get $index2]]
+                {*}[[my jget customMapArray] rowCommand $index] set $index2 [my getCustomType $index2 $index [{*}[$mapArray rowCommand $index] get $index2]]
             }
         }
     }
     
 
     method getCustomType {column row currentType} {
+        my variable dropCellPositionHistory
         set emptyType [[my jget geographicMapCellTypeFactory] getEmptyType]
         set geographicMapCellPositionFactory [[my jget raceTrackGeographicMap] getGeographicMapCellPositionFactory]
         set cellPosition [$geographicMapCellPositionFactory getAt $column $row]
-        if {[[my jget dropCellPositionHistory] isCellPositionWithDrop $cellPosition]} {
-            set layer [[my jget dropCellPositionHistory] getLayerInterface $cellPosition]
+        if {[$dropCellPositionHistory isCellPositionWithDrop $cellPosition]} {
+            set layer [$dropCellPositionHistory getLayerInterface $cellPosition]
             if {[expr {$layer eq [::AllBinaryLayer::staticGet_NULL_ALLBINARY_LAYER]}]} {
                 return $emptyType
             }

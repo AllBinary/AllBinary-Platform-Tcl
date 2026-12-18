@@ -29,9 +29,7 @@ oo::define ::ItemPaintable {
     }
 
     constructor {} {
-        my initDefaults_ItemPaintable
         next
-        my initFields_ItemPaintable
     }
     
 

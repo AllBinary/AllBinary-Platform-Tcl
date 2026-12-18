@@ -29,9 +29,7 @@ oo::define ::NumberLayersSequenceAIFactory {
     }
 
     constructor {} {
-        my initDefaults_NumberLayersSequenceAIFactory
         next
-        my initFields_NumberLayersSequenceAIFactory
     }
     
 

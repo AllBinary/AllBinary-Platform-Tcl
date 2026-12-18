@@ -25,7 +25,8 @@ oo::class create ::ProgressMidlet {
 
 oo::define ::ProgressMidlet {
     method initDefaults_ProgressMidlet {} {
-        my jset abeClientInformation {}
+        my variable abeClientInformation
+        set abeClientInformation {}
     }
     method initFields_ProgressMidlet {} {
         
@@ -35,7 +36,6 @@ oo::define ::ProgressMidlet {
     constructor {clientInformationFactory} {
         my initDefaults_ProgressMidlet
         next
-        my initFields_ProgressMidlet
         my preInit
         my jset abeClientInformation [$clientInformationFactory getInstance]
     }

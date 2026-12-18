@@ -11,199 +11,207 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.string.regex.replace
 
-package org::allbinary::logic::string::regex::replace::Replace;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{j2seUtil} = 'org::allbinary::J2SEUtil'->getInstance();
-    $self->{REPLACERS_} = "Replacers: ";
-    $self->{ALL} = "all";
-    $self->{FOUND_KEY} = "found key total: ";
-    $self->{hashMap} = undef;
+if {[info object isa class ::Replace]} {
+    oo::define ::Replace superclass ::JObject
+} else {
+oo::class create ::Replace {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new2(@arguments) if scalar(@arguments) == 2;
-    return $class->_new2(@arguments) if scalar(@arguments) == 2;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of Replace takes " . scalar(@arguments) . " arguments";
-}
+oo::define ::Replace {
+    method initDefaults_Replace {} {
+        my variable logUtil j2seUtil REPLACERS_ ALL FOUND_KEY hashMap
+        set logUtil {}
+        set j2seUtil {}
+        set REPLACERS_ {}
+        set ALL {}
+        set FOUND_KEY {}
+        set hashMap {}
+    }
+    method initFields_Replace {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset j2seUtil [::J2SEUtil::getInstance]
+        my jset REPLACERS_ "Replacers: "
+        my jset ALL "all"
+        my jset FOUND_KEY "found key total: "
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_Replace
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 2 && [joverload $jctorArgs {String String}]} {
+                lassign $jctorArgs key value
+                lappend jctorCalls [list jctor_Replace_1 {*}$jctorArgs]
+                next 
+                my initFields_Replace
+                break
+            }
+            if {[llength $jctorArgs] == 2 && [joverload $jctorArgs {array_ClassOrInterfaceType array_ClassOrInterfaceType}]} {
+                lassign $jctorArgs keys values
+                lappend jctorCalls [list jctor_Replace_2 {*}$jctorArgs]
+                next 
+                my initFields_Replace
+                break
+            }
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs hashMap
+                lappend jctorCalls [list jctor_Replace_3 {*}$jctorArgs]
+                next 
+                my initFields_Replace
+                break
+            }
+            ::error "No matching Replace constructor for [llength $jctorArgs] arguments"
+        }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_Replace_1 {key value} {
+        my jset hashMap [[::StdUtil::getInstance] createHashMap]
+        [my jget hashMap] put [jarrayfrom [list $key] {ClassOrInterfaceType}] [jarrayfrom [list $value] {ClassOrInterfaceType}]
+    }
+    
+    method jctor_Replace_2 {keys values} {
+        my jset hashMap [[::StdUtil::getInstance] createHashMap]
+        [my jget hashMap] put $keys $values
+    }
+    
+    method jctor_Replace_3 {hashMap} {
+        my jset hashMap $hashMap
+    }
+    
 
+    method all {replace} {
+        return [my upTo $replace [::Integer::staticGet_MIN_VALUE]]
+    }
+    
 
-sub _new2 {
-    my ($class, $key, $value) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{hashMap} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $self->{hashMap}->put([$key], [$value]);
-    return $self;
-}
-
-
-sub _new2 {
-    my ($class, $keys, $values) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{hashMap} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $self->{hashMap}->put($keys, $values);
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $hashMap) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{hashMap} = $hashMap;
-    return $self;
-}
-
-
-sub all {
-    my ($self, $replace) = @_;
-        return $self->upTo($replace, (-2147483648));
-}
-
-
-sub upTo {
-    my ($self, $replace, $total) = @_;
-        my $newStringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        my $totalNumberOfReplaces = 0;
-        my $keys = undef;
-        my $values = undef;
-        my $keyArray = $self->{j2seUtil}->getHashMapAsArray($self->{hashMap});
-        my $size = scalar(@{$keyArray});
-        for (my $index2 = 0; $index2 < $size; $index2++) {
-            $keys = $keyArray->[$index2];
-            $values = $self->{hashMap}->get($keys);
-            my $foundTotal = 0;
-            my $index = 0;
-            my $nextKey = undef;
-            my $end = 0;
-            my $nextSecondKey = undef;
-            my $begin2 = 0;
-            while ($index < length($replace)) {
-                my $begin = index($replace, $keys->[0], $index);
-                if ($begin != -1) {
-                    $foundTotal++;
-                    if ($foundTotal % 100 == 0) {
-                        print($self->{FOUND_KEY} . $foundTotal, "\n");
+    method upTo {replace total} {
+        my variable hashMap
+        set newStringBuffer [::StringMaker new]
+        set totalNumberOfReplaces 0
+        set keys {}
+        set values {}
+        set keyArray [[my jget j2seUtil] getHashMapAsArray $hashMap]
+        set size [$keyArray length]
+        for {set index2 0} {[expr {$index2 < $size}]} {jpostincr index2 1} {
+            set keys [$keyArray get $index2]
+            set values [$hashMap get $keys]
+            set foundTotal 0
+            set index 0
+            set nextKey {}
+            set end 0
+            set nextSecondKey {}
+            set begin2 0
+            while {[expr {$index < [string length $replace]}]} {
+                set begin [jstringfind $replace [$keys get 0] first $index]
+                if {[expr {$begin != [expr {-1}]}]} {
+                    jpostincr foundTotal 1
+                    if {[expr {[jrem $foundTotal 100] == 0}]} {
+                        puts [jstr [string cat [my jget FOUND_KEY] [jstr $foundTotal]]]
                     }
-                    $nextKey = $keys->[0];
-                    $end = $begin + length($nextKey);
-                    $newStringBuffer->delete(0, $newStringBuffer->length());
-                    $newStringBuffer->append(substr($replace, 0, ($begin) - (0)));
-                    $newStringBuffer->append($values->[0]);
-                    $index = $newStringBuffer->length();
-                    $newStringBuffer->append(substr($replace, $end, (length($replace)) - ($end)));
-                    $replace = $newStringBuffer->toString();
-                    if (scalar(@{$keys}) > 1) {
-                        $nextSecondKey = $keys->[1];
-                        $begin2 = index($replace, $nextSecondKey, $index);
-                        if ($begin2 != -1) {
-                            my $end2 = $begin2 + length($nextSecondKey);
-                            $newStringBuffer->delete(0, $newStringBuffer->length());
-                            $newStringBuffer->append(substr($replace, 0, ($begin2) - (0)));
-                            $newStringBuffer->append($values->[1]);
-                            $index = $newStringBuffer->length();
-                            $newStringBuffer->append(substr($replace, $end2, (length($replace)) - ($end2)));
-                            $replace = $newStringBuffer->toString();
+                    set nextKey [$keys get 0]
+                    set end [jint [expr {$begin + [string length $nextKey]}]]
+                    $newStringBuffer delete 0 [$newStringBuffer length]
+                    $newStringBuffer append [jsubstring $replace 0 $begin]
+                    $newStringBuffer append [$values get 0]
+                    set index [$newStringBuffer length]
+                    $newStringBuffer append [jsubstring $replace $end [string length $replace]]
+                    set replace [jstr $newStringBuffer]
+                    if {[expr {[$keys length] > 1}]} {
+                        set nextSecondKey [$keys get 1]
+                        set begin2 [jstringfind $replace $nextSecondKey first $index]
+                        if {[expr {$begin2 != [expr {-1}]}]} {
+                            set end2 [jint [expr {$begin2 + [string length $nextSecondKey]}]]
+                            $newStringBuffer delete 0 [$newStringBuffer length]
+                            $newStringBuffer append [jsubstring $replace 0 $begin2]
+                            $newStringBuffer append [$values get 1]
+                            set index [$newStringBuffer length]
+                            $newStringBuffer append [jsubstring $replace $end2 [string length $replace]]
+                            set replace [jstr $newStringBuffer]
                         }
                     }
-                    $totalNumberOfReplaces++;
-                    if ($total != (-2147483648) && $totalNumberOfReplaces >= $total) {
-                        last;
+                    jpostincr totalNumberOfReplaces 1
+                    if {[expr {[expr {$total != [::Integer::staticGet_MIN_VALUE]}] && [expr {$totalNumberOfReplaces >= $total}]}]} {
+                        break
                     }
                 } else {
-                    last;
+                    break
                 }
             }
         }
-        if ($totalNumberOfReplaces > 0) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains($org::allbinary::logic::string::regex::replace::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{REPLACE})) {
-                $self->{logUtil}->putF("Total Number Of Replaces: " . $totalNumberOfReplaces, $self, $self->{ALL});
+        if {[expr {$totalNumberOfReplaces > 0}]} {
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget REPLACE]]} {
+                [my jget logUtil] putF [string cat "Total Number Of Replaces: " [jstr $totalNumberOfReplaces]] [self] [my jget ALL]
             }
         }
-        return $replace;
-}
+        return $replace
+    }
+    
 
-
-sub line {
-    my ($self, $replace) = @_;
-        my $newStringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        my $totalNumberOfReplaces = 0;
-        my $key = undef;
-        my $value = undef;
-        my $keyArray = $self->{j2seUtil}->getHashMapAsArray($self->{hashMap});
-        my $size = scalar(@{$keyArray});
-        for (my $index2 = 0; $index2 < $size; $index2++) {
-            $key = $keyArray->[$index2];
-            $value = $self->{hashMap}->get($key);
-            my $index = 0;
-            while ($index < length($replace)) {
-                $newStringBuffer->delete(0, $newStringBuffer->length());
-                my $begin = index($replace, $key, $index);
-                if ($begin != -1) {
-                    print($self->{FOUND_KEY}, "\n");
-                    my $end = index($replace, "\n", $begin + length($key)) + 1;
-                    if ($end >= 0) {
-                        $newStringBuffer->append(substr($replace, 0, ($begin) - (0)));
-                        $index = $newStringBuffer->length();
-                        $newStringBuffer->append(substr($replace, $end, (length($replace)) - ($end)));
-                        $replace = $newStringBuffer->toString();
-                        $totalNumberOfReplaces++;
+    method line {replace} {
+        my variable hashMap
+        set newStringBuffer [::StringMaker new]
+        set totalNumberOfReplaces 0
+        set key {}
+        set value {}
+        set keyArray [[my jget j2seUtil] getHashMapAsArray $hashMap]
+        set size [$keyArray length]
+        for {set index2 0} {[expr {$index2 < $size}]} {jpostincr index2 1} {
+            set key [$keyArray get $index2]
+            set value [$hashMap get $key]
+            set index 0
+            while {[expr {$index < [string length $replace]}]} {
+                $newStringBuffer delete 0 [$newStringBuffer length]
+                set begin [jstringfind $replace $key first $index]
+                if {[expr {$begin != [expr {-1}]}]} {
+                    puts [jstr [my jget FOUND_KEY]]
+                    set end [jint [expr {[jstringfind $replace [jchar [scan "\n" %c]] first [jint [expr {$begin + [string length $key]}]]] + 1}]]
+                    if {[expr {$end >= 0}]} {
+                        $newStringBuffer append [jsubstring $replace 0 $begin]
+                        set index [$newStringBuffer length]
+                        $newStringBuffer append [jsubstring $replace $end [string length $replace]]
+                        set replace [jstr $newStringBuffer]
+                        jpostincr totalNumberOfReplaces 1
                     }
                 } else {
-                    last;
+                    break
                 }
             }
         }
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains($org::allbinary::logic::string::regex::replace::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{REPLACE})) {
-            $self->{logUtil}->putF("Total Number Of Replaces: " . $totalNumberOfReplaces, $self, $self->{ALL});
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget REPLACE]]} {
+            [my jget logUtil] putF [string cat "Total Number Of Replaces: " [jstr $totalNumberOfReplaces]] [self] [my jget ALL]
         }
-        return $replace;
+        return $replace
+    }
+    
 }
+jregisterclass {org.allbinary.logic.string.regex.replace.Replace} ::Replace
 
-
-sub main {
-    my ($class, $args) = @_;
+namespace eval ::Replace {
+    proc main {args} {
         try {
-            my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
-            my $appUrlGlobals = 'org::allbinary::globals::AppUrlGlobals'->new();
-            $appUrlGlobals->setWebappPath("G:/mnt/bc/mydev/work/allbinary_src/ToolsJavaLibrary/tools");
-            'org::allbinary::globals::URLGLOBALS'->init($appUrlGlobals);
-            my $testString = "\"super gun\" big tank \"goodgunriflegun";
-            my $replace = 'org::allbinary::logic::string::regex::replace::Replace'->new("gun", "abcdefghijklmnopqrstuxwxyzabcdefghijklmnopqrstuxwxyz");
-            print("Old String: " . $testString, "\n");
-            $testString = $replace->all($testString);
-            print("New String: " . $testString, "\n");
-            my $replaceCat = 'org::allbinary::logic::string::regex::replace::Replace'->new("abcdefghijklmnopqrstuxwxyzabcdefghijklmnopqrstuxwxyz", $stringUtil->{EMPTY_STRING});
-            $testString = $replaceCat->all($testString);
-            print("New String: " . $testString, "\n");
-        } catch ($e) {
+            set stringUtil [::StringUtil::getInstance]
+            set appUrlGlobals [::AppUrlGlobals new]
+            $appUrlGlobals setWebappPath "G:/mnt/bc/mydev/work/allbinary_src/ToolsJavaLibrary/tools"
+            ::URLGLOBALS::init $appUrlGlobals
+            set testString "\"super gun\" big tank \"goodgunriflegun"
+            set replace [::Replace new "gun" "abcdefghijklmnopqrstuxwxyzabcdefghijklmnopqrstuxwxyz"]
+            puts [jstr [string cat "Old String: " $testString]]
+            set testString [$replace all $testString]
+            puts [jstr [string cat "New String: " $testString]]
+            set replaceCat [::Replace new "abcdefghijklmnopqrstuxwxyzabcdefghijklmnopqrstuxwxyz" [$stringUtil jget EMPTY_STRING]]
+            set testString [$replaceCat all $testString]
+            puts [jstr [string cat "New String: " $testString]]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
         }
+    }
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::J2SEUtil ();
-use org::allbinary::globals::AppUrlGlobals ();
-use org::allbinary::globals::URLGLOBALS ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
-use java::lang::System ();
-
-1;
 

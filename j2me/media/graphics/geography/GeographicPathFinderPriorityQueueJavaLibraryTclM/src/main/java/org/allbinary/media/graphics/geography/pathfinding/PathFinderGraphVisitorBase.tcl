@@ -30,9 +30,7 @@ oo::define ::PathFinderGraphVisitorBase {
     }
 
     constructor {} {
-        my initDefaults_PathFinderGraphVisitorBase
         next
-        my initFields_PathFinderGraphVisitorBase
     }
     
 

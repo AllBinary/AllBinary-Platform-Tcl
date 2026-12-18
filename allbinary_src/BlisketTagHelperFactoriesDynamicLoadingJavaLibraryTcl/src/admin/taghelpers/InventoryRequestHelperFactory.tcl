@@ -11,37 +11,69 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.taghelpers
 
-package admin::taghelpers::InventoryRequestHelperFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','admin::taghelpers::TagHelperFactoryInterface';
-
-our $CLASSNAME = "admin.taghelpers.InventoryRequestHelper";
-our $FACTORYNAME = "InventoryRequestHelperFactory";
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::InventoryRequestHelperFactory]} {
+    oo::define ::InventoryRequestHelperFactory superclass ::JObject
+} else {
+oo::class create ::InventoryRequestHelperFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::InventoryRequestHelperFactory {
+    method initDefaults_InventoryRequestHelperFactory {} {
+    }
+    method initFields_InventoryRequestHelperFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
 
-# throws LicensingException
-sub getInstance {
-    my ($self, $hashMap, $pageContext) = @_;
-        return 'admin::taghelpers::HelperFactory'->getInstance($FACTORYNAME, $CLASSNAME, $hashMap, $pageContext);
+    method getInstance {hashMap pageContext} {
+        return [::HelperFactory::getInstance [::InventoryRequestHelperFactory::staticGet_FACTORYNAME] [::InventoryRequestHelperFactory::staticGet_CLASSNAME] $hashMap $pageContext]
+    }
+}
+jregisterclass {admin.taghelpers.InventoryRequestHelperFactory} ::InventoryRequestHelperFactory {::TagHelperFactoryInterface}
+
+namespace eval ::InventoryRequestHelperFactory {
+    variable CLASSNAMEValue {}
+    variable CLASSNAMESet 0
+    proc staticGet_CLASSNAME {} {
+        variable CLASSNAMEValue
+        variable CLASSNAMESet
+        if {!$CLASSNAMESet} {
+            set CLASSNAMESet 1
+            set CLASSNAMEValue "admin.taghelpers.InventoryRequestHelper"
+        }
+        return $CLASSNAMEValue
+    }
+    proc staticSet_CLASSNAME {value} {
+        variable CLASSNAMEValue
+        variable CLASSNAMESet
+        set CLASSNAMESet 1
+        set CLASSNAMEValue $value
+    }
+    variable FACTORYNAMEValue {}
+    variable FACTORYNAMESet 0
+    proc staticGet_FACTORYNAME {} {
+        variable FACTORYNAMEValue
+        variable FACTORYNAMESet
+        if {!$FACTORYNAMESet} {
+            set FACTORYNAMESet 1
+            set FACTORYNAMEValue "InventoryRequestHelperFactory"
+        }
+        return $FACTORYNAMEValue
+    }
+    proc staticSet_FACTORYNAME {value} {
+        variable FACTORYNAMEValue
+        variable FACTORYNAMESet
+        set FACTORYNAMESet 1
+        set FACTORYNAMEValue $value
+    }
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-use admin::taghelpers::TagHelperFactoryInterface ();
-use admin::taghelpers::HelperFactory ();
-
-1;
 

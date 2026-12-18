@@ -23,8 +23,9 @@ oo::class create ::GameInputMapping {
 
 oo::define ::GameInputMapping {
     method initDefaults_GameInputMapping {} {
-        my jset name {}
-        my jset gameKey {}
+        my variable name gameKey
+        set name {}
+        set gameKey {}
     }
     method initFields_GameInputMapping {} {
         my jset name [[::StringUtil::getInstance] jget EMPTY_STRING]

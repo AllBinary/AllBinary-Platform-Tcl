@@ -11,38 +11,55 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.log
 
-package org::allbinary::logic::communication::log::TestRemoteLogUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $PATH = "G:\\mnt\\bc\\mydev\\work\\allbinary_src\\licensing\\data\\";
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-        'org::allbinary::globals::Globals'->getInstance()->init(ref($self)->getClassLoader(), $org::allbinary::logic::communication::log::TestRemoteLogUtil::PATH);
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        $logUtil->put($commonStrings->{EXCEPTION}, "Test", "TestClass", ("Pretend Exception"));
-    return $self;
+if {[info object isa class ::TestRemoteLogUtil]} {
+    oo::define ::TestRemoteLogUtil superclass ::JObject
+} else {
+oo::class create ::TestRemoteLogUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::TestRemoteLogUtil {
+    method initDefaults_TestRemoteLogUtil {} {
+    }
+    method initFields_TestRemoteLogUtil {} {
+        return
+    }
+    
+    constructor {} {
+        next
+        [::Globals::getInstance] init [::ClassLoader::getSystemClassLoader] [::TestRemoteLogUtil::staticGet_PATH]
+        set logUtil [::LogUtil::getInstance]
+        set commonStrings [::CommonStrings::getInstance]
+        $logUtil put [$commonStrings jget EXCEPTION] "Test" "TestClass" [jexception Exception "Pretend Exception"]
+    }
+    
+}
+jregisterclass {org.allbinary.logic.communication.log.TestRemoteLogUtil} ::TestRemoteLogUtil
 
-# throws Exception
-sub main {
-    my ($class, $args) = @_;
-        'org::allbinary::logic::communication::log::TestRemoteLogUtil'->new();
+namespace eval ::TestRemoteLogUtil {
+    variable PATHValue {}
+    variable PATHSet 0
+    proc staticGet_PATH {} {
+        variable PATHValue
+        variable PATHSet
+        if {!$PATHSet} {
+            set PATHSet 1
+            set PATHValue "G:\\mnt\\bc\\mydev\\work\\allbinary_src\\licensing\\data\\"
+        }
+        return $PATHValue
+    }
+    proc staticSet_PATH {value} {
+        variable PATHValue
+        variable PATHSet
+        set PATHSet 1
+        set PATHValue $value
+    }
+    proc main {args} {
+        ::TestRemoteLogUtil new
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::globals::Globals ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::log::LogUtil ();
-
-1;
 

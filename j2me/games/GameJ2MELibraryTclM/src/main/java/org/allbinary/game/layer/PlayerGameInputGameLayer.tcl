@@ -24,7 +24,8 @@ oo::class create ::PlayerGameInputGameLayer {
 
 oo::define ::PlayerGameInputGameLayer {
     method initDefaults_PlayerGameInputGameLayer {} {
-        my jset playerGameInput {}
+        my variable playerGameInput
+        set playerGameInput {}
     }
     method initFields_PlayerGameInputGameLayer {} {
         
@@ -34,7 +35,6 @@ oo::define ::PlayerGameInputGameLayer {
     constructor {playerInputId} {
         my initDefaults_PlayerGameInputGameLayer
         next [[::StringUtil::getInstance] jget EMPTY_STRING] [::Rectangle new [[::PointFactory::getInstance] jget ZERO_ZERO] 0 0] [::StaticViewPosition new 0 0 0]
-        my initFields_PlayerGameInputGameLayer
         my jset playerGameInput [::PlayerGameInput new [my getGameKeyEventList] [::BasicArrayListD new] $playerInputId]
         set canvasStrings [::CanvasStrings::getInstance]
         [my jget logUtil] putF "Danger Danger Danger: Should Not Be Called Except For Testing Input" [self] [$canvasStrings jget PAINT]

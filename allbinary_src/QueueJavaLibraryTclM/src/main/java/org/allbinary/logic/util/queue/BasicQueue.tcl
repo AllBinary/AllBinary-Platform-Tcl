@@ -11,53 +11,54 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.util.queue
 
-package org::allbinary::logic::util::queue::BasicQueue;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{queueVector} = 'org::allbinary::util::BasicArrayListD'->new();
+if {[info object isa class ::BasicQueue]} {
+    oo::define ::BasicQueue superclass ::JObject
+} else {
+oo::class create ::BasicQueue {
+    superclass ::JObject
+}
 }
 
+oo::define ::BasicQueue {
+    method initDefaults_BasicQueue {} {
+        my variable queueVector
+        set queueVector {}
+    }
+    method initFields_BasicQueue {} {
+        my jset queueVector [::BasicArrayListD new]
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_BasicQueue
+        next
+        my initFields_BasicQueue
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+    method offer {anyType} {
+        [my jget queueVector] add $anyType
+        return true
+    }
+    
+
+    method remove {anyType} {
+        [my jget queueVector] remove $anyType
+    }
+    
+
+    method removeLast {} {
+        my variable queueVector
+        set anyType [$queueVector get [jint [expr {[$queueVector size] - 1}]]]
+        $queueVector remove $anyType
+        return $anyType
+    }
+}
+jregisterclass {org.allbinary.logic.util.queue.BasicQueue} ::BasicQueue
+
+namespace eval ::BasicQueue {
 }
 
-
-# throws Exception
-sub offer {
-    my ($self, $anyType) = @_;
-        $self->{queueVector}->add($anyType);
-        return 1;
-}
-
-
-sub remove {
-    my ($self, $anyType) = @_;
-        $self->{queueVector}->remove($anyType);
-}
-
-
-sub removeLast {
-    my ($self) = @_;
-        my $anyType = $self->{queueVector}->get($self->{queueVector}->size() - 1);
-        $self->{queueVector}->remove($anyType);
-        return $anyType;
-}
-
-use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-
-1;
 

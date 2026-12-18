@@ -11,59 +11,55 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.smtp.event.modules.event.user
 
-package org::allbinary::logic::communication::smtp::event::modules::event::user::UserEmailEventListenerModule;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::logic::communication::smtp::event::UserEmailEventListenerInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{userInterface} = undef;
+if {[info object isa class ::UserEmailEventListenerModule]} {
+    oo::define ::UserEmailEventListenerModule superclass ::JObject
+} else {
+oo::class create ::UserEmailEventListenerModule {
+    superclass ::JObject
+}
 }
 
+oo::define ::UserEmailEventListenerModule {
+    method initDefaults_UserEmailEventListenerModule {} {
+        my variable logUtil userInterface
+        set logUtil {}
+        set userInterface {}
+    }
+    method initFields_UserEmailEventListenerModule {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        return
+    }
+    
+    constructor {userInterface} {
+        my initDefaults_UserEmailEventListenerModule
+        next
+        my initFields_UserEmailEventListenerModule
+        my jset userInterface $userInterface
+    }
+    
 
-sub new {
-    my ($class, $userInterface) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{userInterface} = $userInterface;
-    return $self;
-}
+    method onEmailSendFailure {emailEvent} {
+        set to [[my jget userInterface] getSecondaryEmail]
+        set email [::BasicEmail new [$emailEvent getEmailInfo] $to]
+        [::EmailQueueFactory::getInstance] offer [$email getEmail]
+    }
+    
 
-
-# throws Exception
-sub onEmailSendFailure {
-    my ($self, $emailEvent) = @_;
-        my $to = $self->{userInterface}->getSecondaryEmail();
-        my $email = 'org::allbinary::logic::communication::smtp::BasicEmail'->new($emailEvent->getEmailInfo(), $to);
-        'org::allbinary::logic::communication::smtp::queue::EmailQueueFactory'->getInstance()->offer($email->getEmail());
-}
-
-
-# throws Exception
-sub onEmailSendRequest {
-    my ($self, $emailEvent) = @_;
-        if ($org::allbinary::logic::communication::smtp::event::modules::event::user::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::smtp::event::modules::event::user::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{EMAILLOGGING})) {
-            $self->{logUtil}->putF("Add Email To Que For Sending: " . $emailEvent->toString(), $self, "onEmailSendRequest");
+    method onEmailSendRequest {emailEvent} {
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget EMAILLOGGING]]} {
+            [my jget logUtil] putF [string cat "Add Email To Que For Sending: " [jstr $emailEvent]] [self] "onEmailSendRequest"
         }
-        my $to = $self->{userInterface}->getMainEmail();
-        my $email = 'org::allbinary::logic::communication::smtp::BasicEmail'->new($emailEvent->getEmailInfo(), $to);
-        'org::allbinary::logic::communication::smtp::queue::EmailQueueFactory'->getInstance()->offer($email->getEmail());
+        set to [[my jget userInterface] getMainEmail]
+        set email [::BasicEmail new [$emailEvent getEmailInfo] $to]
+        [::EmailQueueFactory::getInstance] offer [$email getEmail]
+    }
+}
+jregisterclass {org.allbinary.logic.communication.smtp.event.modules.event.user.UserEmailEventListenerModule} ::UserEmailEventListenerModule {::UserEmailEventListenerInterface}
+
+namespace eval ::UserEmailEventListenerModule {
 }
 
-use java::lang::Object ();
-use org::allbinary::business::user::UserInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::smtp::BasicEmail ();
-use org::allbinary::logic::communication::smtp::EmailInterface ();
-use org::allbinary::logic::communication::smtp::event::EmailEvent ();
-use org::allbinary::logic::communication::smtp::event::UserEmailEventListenerInterface ();
-use org::allbinary::logic::communication::smtp::queue::EmailQueueFactory ();
-
-1;
 

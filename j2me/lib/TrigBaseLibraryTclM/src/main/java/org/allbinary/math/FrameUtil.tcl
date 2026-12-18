@@ -30,9 +30,7 @@ oo::define ::FrameUtil {
     
     
     constructor {} {
-        my initDefaults_FrameUtil
         next
-        my initFields_FrameUtil
     }
     
 

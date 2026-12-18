@@ -11,102 +11,116 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.graphics.j2me.workarea.tools
 
-package org::allbinary::graphics::j2me::workarea::tools::PointsDomUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::graphics::j2me::workarea::tools::PointsDomUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{LINES} = "lines";
-    $self->{POINTONE} = "pointOne";
-    $self->{POINTTWO} = "pointTwo";
-    $self->{ROTATEDPOINTONE} = "rotatedPointOne";
-    $self->{ROTATEDPOINTTWO} = "rotatedPointTwo";
-    $self->{LINE} = "line";
+if {[info object isa class ::PointsDomUtil]} {
+    oo::define ::PointsDomUtil superclass ::JObject
+} else {
+oo::class create ::PointsDomUtil {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
+oo::define ::PointsDomUtil {
+    method initDefaults_PointsDomUtil {} {
+        my variable LINES POINTONE POINTTWO ROTATEDPOINTONE ROTATEDPOINTTWO LINE
+        set LINES {}
+        set POINTONE {}
+        set POINTTWO {}
+        set ROTATEDPOINTONE {}
+        set ROTATEDPOINTTWO {}
+        set LINE {}
+    }
+    method initFields_PointsDomUtil {} {
+        my jset LINES "lines"
+        my jset POINTONE "pointOne"
+        my jset POINTTWO "pointTwo"
+        my jset ROTATEDPOINTONE "rotatedPointOne"
+        my jset ROTATEDPOINTTWO "rotatedPointTwo"
+        my jset LINE "line"
+        return
+    }
 
+    constructor {} {
+        my initDefaults_PointsDomUtil
+        next
+        my initFields_PointsDomUtil
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::graphics::j2me::workarea::tools::PointsDomUtil::instance;
-}
-
-
-# throws Exception
-sub toDom {
-    my ($self, $canvasDom, $pointVector) = @_;
-        my $tempPointVector = 'org::allbinary::graphics::j2me::workarea::tools::PointsUtil'->getInstance()->doTransforms($pointVector, $canvasDom->getAngle(), 'org::allbinary::graphics::PointFactory'->getInstance()->createXY($canvasDom->getDimension()->getWidth(), $canvasDom->getDimension()->getHeight()));
-        my $document = 'org::allbinary::graphics::j2me::workarea::WorkAreaJPanel'->getDocument();
-        my $linesNode = $document->createElement($self->{LINES});
-        my $size2 = $tempPointVector->size();
-        my $size = $pointVector->size();
-        my $firstPoint = undef;
-        my $rotatedFirstPoint = undef;
-        my $index = 0;
-        if ($index < $size && $index < $size2) {
-            $rotatedFirstPoint = $tempPointVector->get($index);
-            $firstPoint = $pointVector->get($index);
-            $index++;
+    method toDom {canvasDom pointVector} {
+        set tempPointVector [[::PointsUtil::getInstance] doTransforms $pointVector [$canvasDom getAngle] [[::PointFactory::getInstance] createXY [[$canvasDom getDimension] getWidth] [[$canvasDom getDimension] getHeight]]]
+        set document [::WorkAreaJPanel::getDocument]
+        set linesNode [$document createElement [my jget LINES]]
+        set size2 [$tempPointVector size]
+        set size [$pointVector size]
+        set firstPoint {}
+        set rotatedFirstPoint {}
+        set index 0
+        if {[expr {[expr {$index < $size}] && [expr {$index < $size2}]}]} {
+            set rotatedFirstPoint [$tempPointVector get $index]
+            set firstPoint [$pointVector get $index]
+            jpostincr index 1
         }
-        while ($index < $size && $index < $size2) {
-            my $lineNode = $document->createElement($self->{LINE});
-            my $rotatedSecondPoint = $tempPointVector->get($index);
-            my $secondPoint = $pointVector->get($index);
-            my $pointOneNode = $self->getPointNode($firstPoint, $self->{POINTONE});
-            my $pointTwoNode = $self->getPointNode($secondPoint, $self->{POINTTWO});
-            my $rotatedPointOneNode = $self->getPointNode($rotatedFirstPoint, $self->{ROTATEDPOINTONE});
-            my $rotatedPointTwoNode = $self->getPointNode($rotatedSecondPoint, $self->{ROTATEDPOINTTWO});
-            $lineNode->appendChild($pointOneNode);
-            $lineNode->appendChild($pointTwoNode);
-            $lineNode->appendChild($rotatedPointOneNode);
-            $lineNode->appendChild($rotatedPointTwoNode);
-            $firstPoint = $secondPoint;
-            $rotatedFirstPoint = $rotatedSecondPoint;
-            $linesNode->appendChild($lineNode);
-            $index++;
+        while {[expr {[expr {$index < $size}] && [expr {$index < $size2}]}]} {
+            set lineNode [$document createElement [my jget LINE]]
+            set rotatedSecondPoint [$tempPointVector get $index]
+            set secondPoint [$pointVector get $index]
+            set pointOneNode [my getPointNode $firstPoint [my jget POINTONE]]
+            set pointTwoNode [my getPointNode $secondPoint [my jget POINTTWO]]
+            set rotatedPointOneNode [my getPointNode $rotatedFirstPoint [my jget ROTATEDPOINTONE]]
+            set rotatedPointTwoNode [my getPointNode $rotatedSecondPoint [my jget ROTATEDPOINTTWO]]
+            $lineNode appendChild $pointOneNode
+            $lineNode appendChild $pointTwoNode
+            $lineNode appendChild $rotatedPointOneNode
+            $lineNode appendChild $rotatedPointTwoNode
+            set firstPoint $secondPoint
+            set rotatedFirstPoint $rotatedSecondPoint
+            $linesNode appendChild $lineNode
+            jpostincr index 1
         }
-        return $linesNode;
+        return $linesNode
+    }
+    
+
+    method getPointNode {point pointName} {
+        set document [::WorkAreaJPanel::getDocument]
+        set pointNode [$document createElement $pointName]
+        set xNode [$document createElement [[::PositionStrings::getInstance] jget X]]
+        set xTextNode [$document createTextNode [jstr [$point getX]]]
+        $xNode appendChild $xTextNode
+        set yNode [$document createElement [[::PositionStrings::getInstance] jget Y]]
+        set yTextNode [$document createTextNode [jstr [$point getY]]]
+        $yNode appendChild $yTextNode
+        $pointNode appendChild $xNode
+        $pointNode appendChild $yNode
+        return $pointNode
+    }
+}
+jregisterclass {org.allbinary.graphics.j2me.workarea.tools.PointsDomUtil} ::PointsDomUtil
+
+namespace eval ::PointsDomUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::PointsDomUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::PointsDomUtil::staticGet_instance]
+    }
 }
 
-
-sub getPointNode {
-    my ($self, $point, $pointName) = @_;
-        my $document = 'org::allbinary::graphics::j2me::workarea::WorkAreaJPanel'->getDocument();
-        my $pointNode = $document->createElement($pointName);
-        my $xNode = $document->createElement('org::allbinary::math::PositionStrings'->getInstance()->{X});
-        my $xTextNode = $document->createTextNode(("" . ($point->getX())));
-        $xNode->appendChild($xTextNode);
-        my $yNode = $document->createElement('org::allbinary::math::PositionStrings'->getInstance()->{Y});
-        my $yTextNode = $document->createTextNode(("" . ($point->getY())));
-        $yNode->appendChild($yTextNode);
-        $pointNode->appendChild($xNode);
-        $pointNode->appendChild($yNode);
-        return $pointNode;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::graphics::PointFactory ();
-use org::allbinary::graphics::j2me::workarea::WorkAreaJPanel ();
-use org::allbinary::graphics::j2me::workarea::canvas::CanvasDom ();
-use org::allbinary::math::PositionStrings ();
-use org::allbinary::util::BasicArrayList ();
-use org::w3c::dom::Node ();
-use org::allbinary::graphics::j2me::workarea::tools::PointsUtil ();
-
-1;
 

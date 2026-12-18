@@ -11,104 +11,100 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.modules.admin.configuration
 
-package org::allbinary::business::user::modules::admin::configuration::AdminConfiguration;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::business::user::modules::admin::configuration::AdminConfigurationInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{contextConfigurationInterface} = undef;
+if {[info object isa class ::AdminConfiguration]} {
+    oo::define ::AdminConfiguration superclass ::JObject
+} else {
+oo::class create ::AdminConfiguration {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new0(@arguments) if scalar(@arguments) == 0;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of AdminConfiguration takes " . scalar(@arguments) . " arguments";
+oo::define ::AdminConfiguration {
+    method initDefaults_AdminConfiguration {} {
+        my variable logUtil commonStrings contextConfigurationInterface
+        set logUtil {}
+        set commonStrings {}
+        set contextConfigurationInterface {}
+    }
+    method initFields_AdminConfiguration {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_AdminConfiguration
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 0} {
+                lappend jctorCalls [list jctor_AdminConfiguration_1 {*}$jctorArgs]
+                next 
+                my initFields_AdminConfiguration
+                break
+            }
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {HttpServletRequest}]} {
+                lassign $jctorArgs request
+                lappend jctorCalls [list jctor_AdminConfiguration_2 {*}$jctorArgs]
+                next 
+                my initFields_AdminConfiguration
+                break
+            }
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {HashMap}]} {
+                lassign $jctorArgs storeHashMap
+                lappend jctorCalls [list jctor_AdminConfiguration_3 {*}$jctorArgs]
+                next 
+                my initFields_AdminConfiguration
+                break
+            }
+            ::error "No matching AdminConfiguration constructor for [llength $jctorArgs] arguments"
+        }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_AdminConfiguration_1 {} {
+        [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget CONSTRUCTOR]
+        my jset contextConfigurationInterface [[::ContextConfigurationInterfaceFactory::getInstance] getInstance [::AdminConfigurationData::staticGet_CONTEXTNAME]]
+    }
+    
+    method jctor_AdminConfiguration_2 {request} {
+        [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget CONSTRUCTOR]
+        my getFormData [[::RequestParams new $request] toHashMap]
+    }
+    
+    method jctor_AdminConfiguration_3 {storeHashMap} {
+        [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget CONSTRUCTOR]
+        my getFormData $storeHashMap
+    }
+    
+
+    method getFormData {storeHashMap} {
+        [my jget logUtil] putF [[my jget commonStrings] jget START] [self] "getFormData"
+        my setContextConfigurationInterface [::ContextConfiguration new $storeHashMap]
+    }
+    
+
+    method write {} {
+        set contextConfigurationDomDocumentMapping [::ContextConfigurationDomDocumentMapping new [my getContextConfigurationInterface]]
+        set cryptFileWriter [::CryptFileWriter new [[::ContextConfigurationData::getInstance] jget UNCRYPTED_EXTENSION] [[::ContextConfigurationData::getInstance] jget ENCRYPTED_EXTENSION]]
+        $cryptFileWriter write [::ContextConfigurationPathUtil::getAbPath [::AdminConfigurationData::staticGet_CONTEXTNAME]] [$contextConfigurationDomDocumentMapping toXmlDoc]
+    }
+    
+
+    method getContextConfigurationInterface {} {
+        return [my jget contextConfigurationInterface]
+    }
+    
+
+    method setContextConfigurationInterface {contextConfigurationInterface} {
+        my jset contextConfigurationInterface $contextConfigurationInterface
+    }
+}
+jregisterclass {org.allbinary.business.user.modules.admin.configuration.AdminConfiguration} ::AdminConfiguration {::AdminConfigurationInterface}
+
+namespace eval ::AdminConfiguration {
 }
 
-
-sub _new0 {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{CONSTRUCTOR});
-        $self->{contextConfigurationInterface} = 'org::allbinary::business::context::configuration::ContextConfigurationInterfaceFactory'->getInstance()->getInstance($org::allbinary::business::user::modules::admin::configuration::AdminConfigurationData::CONTEXTNAME);
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $request) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{CONSTRUCTOR});
-        $self->getFormData('org::allbinary::logic::communication::http::request::RequestParams'->new($request)->toHashMap());
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $storeHashMap) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{CONSTRUCTOR});
-        $self->getFormData($storeHashMap);
-    return $self;
-}
-
-
-# throws Exception
-sub getFormData {
-    my ($self, $storeHashMap) = @_;
-        $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "getFormData");
-        $self->setContextConfigurationInterface('org::allbinary::business::context::configuration::ContextConfiguration'->new($storeHashMap));
-}
-
-
-# throws Exception
-sub write {
-    my ($self) = @_;
-        my $contextConfigurationDomDocumentMapping = 'org::allbinary::business::context::configuration::ContextConfigurationDomDocumentMapping'->new($self->getContextConfigurationInterface());
-        my $cryptFileWriter = 'org::allbinary::logic::control::crypt::file::CryptFileWriter'->new('org::allbinary::business::context::configuration::ContextConfigurationData'->getInstance()->{UNCRYPTED_EXTENSION}, 'org::allbinary::business::context::configuration::ContextConfigurationData'->getInstance()->{ENCRYPTED_EXTENSION});
-        $cryptFileWriter->write('org::allbinary::business::context::configuration::ContextConfigurationPathUtil'->getAbPath($org::allbinary::business::user::modules::admin::configuration::AdminConfigurationData::CONTEXTNAME), $contextConfigurationDomDocumentMapping->toXmlDoc());
-}
-
-
-sub getContextConfigurationInterface {
-    my ($self) = @_;
-        return $self->{contextConfigurationInterface};
-}
-
-
-sub setContextConfigurationInterface {
-    my ($self, $contextConfigurationInterface) = @_;
-        $self->{contextConfigurationInterface} = $contextConfigurationInterface;
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-# use javax::servlet::http::HttpServletRequest ();
-use org::allbinary::business::context::configuration::ContextConfiguration ();
-use org::allbinary::business::context::configuration::ContextConfigurationData ();
-use org::allbinary::business::context::configuration::ContextConfigurationDomDocumentMapping ();
-use org::allbinary::business::context::configuration::ContextConfigurationInterface ();
-use org::allbinary::business::context::configuration::ContextConfigurationInterfaceFactory ();
-use org::allbinary::business::context::configuration::ContextConfigurationPathUtil ();
-use org::allbinary::logic::communication::http::request::RequestParams ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::control::crypt::file::CryptFileWriter ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::business::user::modules::admin::configuration::AdminConfigurationInterface ();
-use org::allbinary::business::user::modules::admin::configuration::AdminConfigurationData ();
-
-1;
 

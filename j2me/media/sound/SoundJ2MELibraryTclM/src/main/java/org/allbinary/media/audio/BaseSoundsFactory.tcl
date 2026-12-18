@@ -23,7 +23,8 @@ oo::class create ::BaseSoundsFactory {
 
 oo::define ::BaseSoundsFactory {
     method initDefaults_BaseSoundsFactory {} {
-        my jset initialized false
+        my variable initialized
+        set initialized false
     }
     method initFields_BaseSoundsFactory {} {
         
@@ -33,7 +34,6 @@ oo::define ::BaseSoundsFactory {
     constructor {} {
         my initDefaults_BaseSoundsFactory
         next
-        my initFields_BaseSoundsFactory
     }
     
 

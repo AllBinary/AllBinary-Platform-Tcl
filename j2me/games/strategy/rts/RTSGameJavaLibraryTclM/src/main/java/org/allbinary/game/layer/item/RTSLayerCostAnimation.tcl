@@ -24,16 +24,17 @@ oo::class create ::RTSLayerCostAnimation {
 
 oo::define ::RTSLayerCostAnimation {
     method initDefaults_RTSLayerCostAnimation {} {
-        my jset logUtil {}
-        my jset primitiveLongUtil {}
-        my jset DOLLAR {}
-        my jset image {}
-        my jset layerInterfaceFactoryInterface {}
-        my jset myFontProcessor {}
-        my jset costString {}
-        my jset len 0
-        my jset adjustedCostX 0
-        my jset fontHeight 0
+        my variable logUtil primitiveLongUtil DOLLAR image layerInterfaceFactoryInterface myFontProcessor costString len adjustedCostX fontHeight
+        set logUtil {}
+        set primitiveLongUtil {}
+        set DOLLAR {}
+        set image {}
+        set layerInterfaceFactoryInterface {}
+        set myFontProcessor {}
+        set costString {}
+        set len 0
+        set adjustedCostX 0
+        set fontHeight 0
     }
     method initFields_RTSLayerCostAnimation {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -84,9 +85,10 @@ oo::define ::RTSLayerCostAnimation {
     
 
     method update {} {
+        my variable primitiveLongUtil len
         my jset len 0
-        my jset costString [[my jget primitiveLongUtil] getCharArray [[my jget layerInterfaceFactoryInterface] getCost]]
-        my jset len [[my jget primitiveLongUtil] getCurrentTotalDigits]
+        my jset costString [$primitiveLongUtil getCharArray [[my jget layerInterfaceFactoryInterface] getCost]]
+        my jset len [$primitiveLongUtil getCurrentTotalDigits]
     }
     
 

@@ -23,7 +23,8 @@ oo::class create ::SpriteFactory {
 
 oo::define ::SpriteFactory {
     method initDefaults_SpriteFactory {} {
-        my jset logUtil {}
+        my variable logUtil
+        set logUtil {}
     }
     method initFields_SpriteFactory {} {
         my jset logUtil [::LogUtil::getInstance]

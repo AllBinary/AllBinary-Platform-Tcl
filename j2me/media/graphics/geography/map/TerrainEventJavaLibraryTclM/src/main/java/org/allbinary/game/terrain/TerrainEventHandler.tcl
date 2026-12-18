@@ -24,7 +24,8 @@ oo::class create ::TerrainEventHandler {
 
 oo::define ::TerrainEventHandler {
     method initDefaults_TerrainEventHandler {} {
-        my jset list {}
+        my variable list
+        set list {}
     }
     method initFields_TerrainEventHandler {} {
         my jset list [::BasicArrayListD new]
@@ -41,8 +42,9 @@ oo::define ::TerrainEventHandler {
     
 
     method addListener {terrainEventListener} {
-        if {[expr {![[my jget list] contains $terrainEventListener]}]} {
-            [my jget list] add $terrainEventListener
+        my variable list
+        if {[expr {![$list contains $terrainEventListener]}]} {
+            $list add $terrainEventListener
         }
     }
     
@@ -60,9 +62,10 @@ oo::define ::TerrainEventHandler {
     
 
     method fireEvent {eventObject} {
-        for {set index [[my jget list] size]} {[expr {[jpreincr index -1] >= 0}]} {} {
+        my variable list
+        for {set index [$list size]} {[expr {[jpreincr index -1] >= 0}]} {} {
             try {
-                set terrainEventListener [[my jget list] get $index]
+                set terrainEventListener [$list get $index]
                 $terrainEventListener onTerrainEvent $eventObject
             } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]

@@ -11,10 +11,11 @@ oo::class create ::ScreenInfo {
 
 oo::define ::ScreenInfo {
     method initDefaults_ScreenInfo {} {
-        my jset SMALL_WIDTH 0
-        my jset SMALL_HEIGHT 0
-        my jset MEDIUM_WIDTH 0
-        my jset MEDIUM_HEIGHT 0
+        my variable SMALL_WIDTH SMALL_HEIGHT MEDIUM_WIDTH MEDIUM_HEIGHT
+        set SMALL_WIDTH 0
+        set SMALL_HEIGHT 0
+        set MEDIUM_WIDTH 0
+        set MEDIUM_HEIGHT 0
     }
     method initFields_ScreenInfo {} {
         my jset SMALL_WIDTH 320

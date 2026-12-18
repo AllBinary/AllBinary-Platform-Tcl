@@ -11,188 +11,191 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.actions.script.condition.processors.output
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicProfileActionScriptOutput}
 
-package org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutput;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::input::automation::module::actions::script::condition::processors::output::BasicProfileActionScriptOutput','org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputInterface';
-
-our $NAME = "Captures";
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{saved} = 0;
-    $self->{display} = 0;
-    $self->{imageTypes} = undef;
-    $self->{actionScriptOutputJPanel} = undef;
+if {[info object isa class ::ImageActionScriptOutput]} {
+    oo::define ::ImageActionScriptOutput superclass ::BasicProfileActionScriptOutput
+} else {
+oo::class create ::ImageActionScriptOutput {
+    superclass ::BasicProfileActionScriptOutput
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new0(@arguments) if scalar(@arguments) == 0;
-    die "No constructor of ImageActionScriptOutput takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new1 {
-    my ($class, $node) = @_;
-    my $self = $class->SUPER::new($NAME, $node);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{CONSTRUCTOR});
-        my $actionNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData::NAME, $node->getChildNodes());
-        if (defined($actionNode)) {
-            my $nodeList = $actionNode->getChildNodes();
-            for (my $index = 0; $index < $nodeList->getLength(); $index++) {
-                my $childNode = $nodeList->item($index);
-                if ($childNode->getNodeName()->compareTo($org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData::SAVE) == 0) {
-                    my $booleanString = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($childNode);
-                    $self->setSaved($booleanString);
-                } elsif ($childNode->getNodeName()->compareTo($org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData::DISPLAY) == 0) {
-                    my $booleanString = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($childNode);
-                    $self->setSaved($booleanString);
-                } elsif ($childNode->getNodeName()->compareTo($org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData::TYPES) == 0) {
-                    $self->setImageTypes('org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageTypes'->new($childNode));
+oo::define ::ImageActionScriptOutput {
+    method initDefaults_ImageActionScriptOutput {} {
+        my variable logUtil saved display imageTypes actionScriptOutputJPanel
+        set logUtil {}
+        set saved false
+        set display false
+        set imageTypes {}
+        set actionScriptOutputJPanel {}
+    }
+    method initFields_ImageActionScriptOutput {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset saved false
+        my jset display false
+        
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_ImageActionScriptOutput
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs node
+                lappend jctorCalls [list jctor_ImageActionScriptOutput_1 {*}$jctorArgs]
+                next [::ImageActionScriptOutput::staticGet_NAME] $node
+                my initFields_ImageActionScriptOutput
+                break
+            }
+            if {[llength $jctorArgs] == 0} {
+                lappend jctorCalls [list jctor_ImageActionScriptOutput_2 {*}$jctorArgs]
+                next [::ImageActionScriptOutput::staticGet_NAME]
+                my initFields_ImageActionScriptOutput
+                break
+            }
+            ::error "No matching ImageActionScriptOutput constructor for [llength $jctorArgs] arguments"
+        }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_ImageActionScriptOutput_1 {node} {
+        
+        [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget CONSTRUCTOR]
+        set actionNode [::DomSearchHelper::getNode [::ImageActionScriptOutputData::staticGet_NAME] [$node getChildNodes]]
+        if {[expr {$actionNode ne {}}]} {
+            set nodeList [$actionNode getChildNodes]
+            for {set index 0} {[expr {$index < [$nodeList getLength]}]} {jpostincr index 1} {
+                set childNode [$nodeList item $index]
+                if {[expr {[[$childNode getNodeName] compareTo [::ImageActionScriptOutputData::staticGet_SAVE]] == 0}]} {
+                    set booleanString [::DomNodeHelper::getTextNodeValue $childNode]
+                    my setSaved [junbox $booleanString booleanValue]
+                } elseif {[expr {[[$childNode getNodeName] compareTo [::ImageActionScriptOutputData::staticGet_DISPLAY]] == 0}]} {
+                    set booleanString [::DomNodeHelper::getTextNodeValue $childNode]
+                    my setSaved [junbox $booleanString booleanValue]
+                } elseif {[expr {[[$childNode getNodeName] compareTo [::ImageActionScriptOutputData::staticGet_TYPES]] == 0}]} {
+                    my setImageTypes [::ImageTypes new $childNode]
                 } else {
-                    die ("Action Script Output Unknown Node");
+                    ::error [jexception Exception "Action Script Output Unknown Node"]
                 }
             }
         } else {
-            die ("Action Script Output Node Null");
+            ::error [jexception Exception "Action Script Output Node Null"]
         }
-        $self->setAllowsChildren(0);
-        $self->{actionScriptOutputJPanel} = 'org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputJPanel'->new($self);
-    return $self;
+        my setAllowsChildren false
+        my jset actionScriptOutputJPanel [::ImageActionScriptOutputJPanel new [self]]
+    }
+    
+    method jctor_ImageActionScriptOutput_2 {} {
+        
+        my setImageTypes [::ImageTypes new]
+        my setAllowsChildren false
+        my jset actionScriptOutputJPanel [::ImageActionScriptOutputJPanel new [self]]
+    }
+    
+
+    method getActionScriptOutputJPanel {} {
+        return [my jget actionScriptOutputJPanel]
+    }
+    
+
+    method toHashMap {} {
+        set hashMap [[::StdUtil::getInstance] createHashMap]
+        $hashMap put [::ImageActionScriptOutputData::staticGet_DISPLAY] [jstr [my isDisplay]]
+        $hashMap put [::ImageActionScriptOutputData::staticGet_SAVE] [jstr [my isSaved]]
+        [my jget logUtil] putF [string cat "HashMap: " [jstr $hashMap]] [self] "toHashMap()"
+        return $hashMap
+    }
+    
+
+    method toXmlNode {document} {
+        set node [my [jsupermethod [self class] toXmlNode] $document]
+        set newNode [::ModDomHelper::createNodeWithValueNodes $document [::ImageActionScriptOutputData::staticGet_NAME] [my toHashMap]]
+        $newNode appendChild [[my getImageTypes] toXmlNode $document]
+        $node appendChild $newNode
+        return $node
+    }
+    
+
+    method process {frame} {
+        ::ImageActionScriptOutputProcessor::process [self] $frame
+    }
+    
+
+    method showDialog {} {
+        [[my jget actionScriptOutputJPanel] getCapturedImageActionJDialog] setVisible true
+    }
+    
+
+    method isSaved {} {
+        return [my jget saved]
+    }
+    
+
+    method setSaved {saved} {
+        my jset saved $saved
+    }
+    
+
+    method isDisplay {} {
+        return [my jget display]
+    }
+    
+
+    method setDisplay {display} {
+        my jset display $display
+    }
+    
+
+    method future_toString {} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append " Is Save: "
+        $stringBuffer appendboolean [my isSaved]
+        $stringBuffer append " Is Display: "
+        $stringBuffer appendboolean [my isDisplay]
+        $stringBuffer append " "
+        $stringBuffer append [jstr [my getImageTypes]]
+        return [jstr $stringBuffer]
+    }
+    
+
+    method log {} {
+        [my jget logUtil] putF [my future_toString] [self] "log"
+    }
+    
+
+    method getImageTypes {} {
+        return [my jget imageTypes]
+    }
+    
+
+    method setImageTypes {imageTypes} {
+        my jset imageTypes $imageTypes
+    }
+}
+jregisterclass {org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageActionScriptOutput} ::ImageActionScriptOutput {::ImageActionScriptOutputInterface}
+
+namespace eval ::ImageActionScriptOutput {
+    variable NAMEValue {}
+    variable NAMESet 0
+    proc staticGet_NAME {} {
+        variable NAMEValue
+        variable NAMESet
+        if {!$NAMESet} {
+            set NAMESet 1
+            set NAMEValue "Captures"
+        }
+        return $NAMEValue
+    }
+    proc staticSet_NAME {value} {
+        variable NAMEValue
+        variable NAMESet
+        set NAMESet 1
+        set NAMEValue $value
+    }
 }
 
-
-sub _new0 {
-    my ($class) = @_;
-    my $self = $class->SUPER::new($NAME);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->setImageTypes('org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageTypes'->new());
-        $self->setAllowsChildren(0);
-        $self->{actionScriptOutputJPanel} = 'org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputJPanel'->new($self);
-    return $self;
-}
-
-
-sub getActionScriptOutputJPanel {
-    my ($self) = @_;
-        return $self->{actionScriptOutputJPanel};
-}
-
-
-sub toHashMap {
-    my ($self) = @_;
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $hashMap->put($org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData::DISPLAY, ("" . ($self->isDisplay())));
-        $hashMap->put($org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData::SAVE, ("" . ($self->isSaved())));
-        $self->{logUtil}->putF("HashMap: " . $hashMap->toString(), $self, "toHashMap()");
-        return $hashMap;
-}
-
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-        my $node = $self->SUPER::toXmlNode($document);
-        my $newNode = 'org::allbinary::data::tree::dom::ModDomHelper'->createNodeWithValueNodes($document, $org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData::NAME, $self->toHashMap());
-        $newNode->appendChild($self->getImageTypes()->toXmlNode($document));
-        $node->appendChild($newNode);
-        return $node;
-}
-
-
-# throws Exception
-sub process {
-    my ($self, $frame) = @_;
-        'org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputProcessor'->process($self, $frame);
-}
-
-
-sub showDialog {
-    my ($self) = @_;
-        $self->{actionScriptOutputJPanel}->getCapturedImageActionJDialog()->setVisible(1);
-}
-
-
-sub isSaved {
-    my ($self) = @_;
-        return $self->{saved};
-}
-
-
-sub setSaved {
-    my ($self, $saved) = @_;
-        $self->{saved} = $saved;
-}
-
-
-sub isDisplay {
-    my ($self) = @_;
-        return $self->{display};
-}
-
-
-sub setDisplay {
-    my ($self, $display) = @_;
-        $self->{display} = $display;
-}
-
-
-sub future_toString {
-    my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append(" Is Save: ");
-        $stringBuffer->appendboolean($self->isSaved());
-        $stringBuffer->append(" Is Display: ");
-        $stringBuffer->appendboolean($self->isDisplay());
-        $stringBuffer->append(" ");
-        $stringBuffer->append($self->getImageTypes()->toString());
-        return $stringBuffer->toString();
-}
-
-
-sub log {
-    my ($self) = @_;
-        $self->{logUtil}->putF($self->future_toString(), $self, "log");
-}
-
-
-sub getImageTypes {
-    my ($self) = @_;
-        return $self->{imageTypes};
-}
-
-
-sub setImageTypes {
-    my ($self, $imageTypes) = @_;
-        $self->{imageTypes} = $imageTypes;
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::data::tree::dom::DomNodeHelper ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
-use org::allbinary::input::automation::module::actions::script::condition::processors::output::BasicProfileActionScriptOutput ();
-use org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputInterface ();
-use org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData ();
-use org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageTypes ();
-use org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputJPanel ();
-use org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputProcessor ();
-
-1;
 

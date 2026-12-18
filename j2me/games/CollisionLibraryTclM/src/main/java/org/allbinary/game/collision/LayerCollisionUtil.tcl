@@ -23,7 +23,8 @@ oo::class create ::LayerCollisionUtil {
 
 oo::define ::LayerCollisionUtil {
     method initDefaults_LayerCollisionUtil {} {
-        my jset collisionProcessor {}
+        my variable collisionProcessor
+        set collisionProcessor {}
     }
     method initFields_LayerCollisionUtil {} {
         
@@ -34,7 +35,6 @@ oo::define ::LayerCollisionUtil {
     constructor {} {
         my initDefaults_LayerCollisionUtil
         next
-        my initFields_LayerCollisionUtil
         set features [::Features::getInstance]
         set gameFeatureFactory [::GameFeatureFactory::getInstance]
         if {[expr {[[::OpenGLFeatureUtil::getInstance] isAnyThreed] && [expr {![$features isFeature [$gameFeatureFactory jget COLLISIONS_FORCED_TWO_DIMENSIONAL]]}]}]} {

@@ -23,17 +23,18 @@ oo::class create ::RaceTrackData {
 
 oo::define ::RaceTrackData {
     method initDefaults_RaceTrackData {} {
-        my jset tileSetImage {}
-        my jset miniTileSetImage {}
-        my jset cellWidth 0
-        my jset cellHeight 0
-        my jset miniCellWidth 0
-        my jset miniCellHeight 0
-        my jset mapArray {}
-        my jset cellTypeIdToGeographicMapCellTypeArray {}
-        my jset NO_OVER_PASSES_ARRAY {}
-        my jset overPassGeographicMapCellPositionArray {}
-        my jset id {}
+        my variable tileSetImage miniTileSetImage cellWidth cellHeight miniCellWidth miniCellHeight mapArray cellTypeIdToGeographicMapCellTypeArray NO_OVER_PASSES_ARRAY overPassGeographicMapCellPositionArray id
+        set tileSetImage {}
+        set miniTileSetImage {}
+        set cellWidth 0
+        set cellHeight 0
+        set miniCellWidth 0
+        set miniCellHeight 0
+        set mapArray {}
+        set cellTypeIdToGeographicMapCellTypeArray {}
+        set NO_OVER_PASSES_ARRAY {}
+        set overPassGeographicMapCellPositionArray {}
+        set id {}
     }
     method initFields_RaceTrackData {} {
         my jset tileSetImage [::NullImage::staticGet_NULL_IMAGE]

@@ -11,72 +11,87 @@
 # Created By: Travis Berthelot
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.logic.io.file.directory
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::IncludeFileExtensionsBooleanFileVisitor}
 
-package org::allbinary::logic::io::file::directory::DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::io::file::visitor::IncludeFileExtensionsBooleanFileVisitor';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{trackedStrings} = 'org::allbinary::logic::io::file::directory::TrackedStrings'->getInstance();
-    $self->{gitProcessHelper} = 'org::allbinary::java::runtime::process::git::GitProcessHelper'->getInstance();
-    $self->{includesString} = undef;
+if {[info object isa class ::DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor]} {
+    oo::define ::DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor superclass ::IncludeFileExtensionsBooleanFileVisitor
+} else {
+oo::class create ::DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor {
+    superclass ::IncludeFileExtensionsBooleanFileVisitor
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new2(@arguments) if scalar(@arguments) == 2;
-    die "No constructor of DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new1 {
-    my ($class, $filterStringBasicArrayList) = @_;
-    my $self = $class->SUPER::new($filterStringBasicArrayList);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{includesString} = undef;
-    return $self;
-}
-
-
-sub _new2 {
-    my ($class, $filterStringBasicArrayList, $includesString) = @_;
-    my $self = $class->SUPER::new($filterStringBasicArrayList);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{includesString} = $includesString;
-    return $self;
-}
-
-
-sub visit {
-    my ($self, $file) = @_;
-        if ($file->isDirectory()) {
-            return 1;
+oo::define ::DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor {
+    method initDefaults_DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor {} {
+        my variable trackedStrings gitProcessHelper includesString
+        set trackedStrings {}
+        set gitProcessHelper {}
+        set includesString {}
+    }
+    method initFields_DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor {} {
+        my jset trackedStrings [::TrackedStrings::getInstance]
+        my jset gitProcessHelper [::GitProcessHelper::getInstance]
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs filterStringBasicArrayList
+                lappend jctorCalls [list jctor_DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor_1 {*}$jctorArgs]
+                next $filterStringBasicArrayList
+                my initFields_DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor
+                break
+            }
+            if {[llength $jctorArgs] == 2} {
+                lassign $jctorArgs filterStringBasicArrayList includesString
+                lappend jctorCalls [list jctor_DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor_2 {*}$jctorArgs]
+                next $filterStringBasicArrayList
+                my initFields_DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor
+                break
+            }
+            ::error "No matching DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor constructor for [llength $jctorArgs] arguments"
         }
-        if (!defined($self->{includesString}) || $file->getAbsolutePath()->indexOf($self->{includesString}) >= 0) {
-            return $self->SUPER::visit($file);
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor_1 {filterStringBasicArrayList} {
+        
+        my jset includesString {}
+    }
+    
+    method jctor_DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor_2 {filterStringBasicArrayList includesString} {
+        
+        my jset includesString $includesString
+    }
+    
+    method visit {args} {
+        if {[llength $args] == 1} {
+            lassign $args file
+        my variable includesString
+        if {[$file isDirectory]} {
+            return true
+        }
+        if {[expr {[expr {$includesString eq {}}] || [expr {[[$file getAbsolutePath] indexOf $includesString] >= 0}]}]} {
+            return [my [jsupermethod [self class] visit] $file]
         } else {
-            return 0;
+            return false
         }
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub visit {
-    my ($self, $file, $fileNameString) = @_;
-        my $filePath = $file->getPath();
-        if ($self->SUPER::visit($file, $fileNameString)) {
-            if (!((index($filePath, $self->{trackedStrings}->{APPLICATION}) >= 0) || (index($filePath, $self->{trackedStrings}->{APP}) >= 0) || (index($filePath, $self->{trackedStrings}->{HTML_TEMP}) >= 0))) {
-                if (!((index($filePath, $self->{trackedStrings}->{TARGET_PATH_WINDOWS}) >= 0) || (index($filePath, $self->{trackedStrings}->{TARGET_PATH_UNIX}) >= 0))) {
-                    if ($self->{gitProcessHelper}->isTracked($file)) {
-                        return 1;
+            return
+        }
+        if {[llength $args] == 2} {
+            lassign $args file fileNameString
+        my variable trackedStrings
+        set filePath [$file getPath]
+        if {[my [jsupermethod [self class] visit] $file $fileNameString]} {
+            if {[expr {![expr {[expr {[jcontains $filePath [$trackedStrings jget APPLICATION]] || [jcontains $filePath [$trackedStrings jget APP]]}] || [jcontains $filePath [$trackedStrings jget HTML_TEMP]]}]}]} {
+                if {[expr {![expr {[jcontains $filePath [$trackedStrings jget TARGET_PATH_WINDOWS]] || [jcontains $filePath [$trackedStrings jget TARGET_PATH_UNIX]]}]}]} {
+                    if {[[my jget gitProcessHelper] isTracked $file]} {
+                        return true
                     } else {
                     }
                 } else {
@@ -84,29 +99,25 @@ sub visit {
             } else {
             }
         }
-        return 0;
+        return false
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
+}
+jregisterclass {org.allbinary.logic.io.file.directory.DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor} ::DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor
+
+namespace eval ::DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor {
+    proc main {args} {
+        set commonFileStrings [::CommonDataFileStrings::getInstance]
+        set list [::BasicArrayListD new]
+        $list add [$commonFileStrings jget JAVA]
+        set filePath "G:\\mnt\\bc\\mydev\\games\\ZeptoRacer\\platform\\j2se\\ZeptoRacerStaticPathsJ2SEM\\target\\dependency\\org\\allbinary\\logic\\system\\security\\licensing\\ZeptoRacerPCClientInformation.java"
+        set result [[::DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor new $list] visit [::AbFile::createAbFileFromRawPath $filePath]]
+        puts [jstr [string cat [string cat $filePath " is Tracked: "] [jstr $result]]]
+    }
 }
 
-
-sub main {
-    my ($class, $args) = @_;
-        my $commonFileStrings = 'org::allbinary::logic::io::file::CommonDataFileStrings'->getInstance();
-        my $list = 'org::allbinary::util::BasicArrayListD'->new();
-        $list->add($commonFileStrings->{JAVA});
-        my $filePath = "G:\\mnt\\bc\\mydev\\games\\ZeptoRacer\\platform\\j2se\\ZeptoRacerStaticPathsJ2SEM\\target\\dependency\\org\\allbinary\\logic\\system\\security\\licensing\\ZeptoRacerPCClientInformation.java";
-        my $result = 'org::allbinary::logic::io::file::directory::DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor'->new($list)->visit('org::allbinary::logic::io::file::AbFile'->createAbFileFromRawPath($filePath));
-        print($filePath . " is Tracked: " . $result, "\n");
-}
-
-use java::lang::Object ();
-use org::allbinary::java::runtime::process::git::GitProcessHelper ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::file::CommonDataFileStrings ();
-use org::allbinary::logic::io::file::visitor::IncludeFileExtensionsBooleanFileVisitor ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::io::file::directory::TrackedStrings ();
-use java::lang::System ();
-
-1;
 

@@ -23,14 +23,15 @@ oo::class create ::RaceTrackInfo {
 
 oo::define ::RaceTrackInfo {
     method initDefaults_RaceTrackInfo {} {
-        my jset id {}
-        my jset name {}
-        my jset raceTrackFrictionProperties {}
-        my jset foregroundBasicColor {}
-        my jset backgroundBasicColor {}
-        my jset qualifyTime 0
-        my jset worstContinuePosition 0
-        my jset totalLaps 0
+        my variable id name raceTrackFrictionProperties foregroundBasicColor backgroundBasicColor qualifyTime worstContinuePosition totalLaps
+        set id {}
+        set name {}
+        set raceTrackFrictionProperties {}
+        set foregroundBasicColor {}
+        set backgroundBasicColor {}
+        set qualifyTime 0
+        set worstContinuePosition 0
+        set totalLaps 0
     }
     method initFields_RaceTrackInfo {} {
         
@@ -47,7 +48,6 @@ oo::define ::RaceTrackInfo {
     constructor {id name raceTrackFrictionProperties foregroundBasicColor backgroundBasicColor qualifyTime worstContinuePosition totalLaps} {
         my initDefaults_RaceTrackInfo
         next
-        my initFields_RaceTrackInfo
         my jset id $id
         my jset name $name
         my jset raceTrackFrictionProperties $raceTrackFrictionProperties

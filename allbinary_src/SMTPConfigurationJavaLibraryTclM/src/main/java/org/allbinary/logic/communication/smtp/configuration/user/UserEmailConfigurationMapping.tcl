@@ -11,58 +11,52 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.smtp.configuration.user
 
-package org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfigurationMapping;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::data::tables::TableMappingInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{userEmailConfigurationInterface} = undef;
+if {[info object isa class ::UserEmailConfigurationMapping]} {
+    oo::define ::UserEmailConfigurationMapping superclass ::JObject
+} else {
+oo::class create ::UserEmailConfigurationMapping {
+    superclass ::JObject
+}
 }
 
+oo::define ::UserEmailConfigurationMapping {
+    method initDefaults_UserEmailConfigurationMapping {} {
+        my variable userEmailConfigurationInterface
+        set userEmailConfigurationInterface {}
+    }
+    method initFields_UserEmailConfigurationMapping {} {
+        
+        return
+    }
+    
+    constructor {userEmailConfigurationInterface} {
+        my initDefaults_UserEmailConfigurationMapping
+        next
+        my jset userEmailConfigurationInterface $userEmailConfigurationInterface
+    }
+    
 
-sub new {
-    my ($class, $userEmailConfigurationInterface) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{userEmailConfigurationInterface} = $userEmailConfigurationInterface;
-    return $self;
+    method toHashMap {} {
+        set hashMap [[::StdUtil::getInstance] createHashMap]
+        return $hashMap
+    }
+    
+
+    method getKey {} {
+        return [::UserEmailConfigurationData::staticGet_NAME]
+    }
+    
+
+    method toVector {} {
+        set vector [::BasicArrayListD new]
+        return $vector
+    }
+}
+jregisterclass {org.allbinary.logic.communication.smtp.configuration.user.UserEmailConfigurationMapping} ::UserEmailConfigurationMapping {::TableMappingInterface}
+
+namespace eval ::UserEmailConfigurationMapping {
 }
 
-
-sub toHashMap {
-    my ($self) = @_;
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        return $hashMap;
-}
-
-
-# throws Exception
-sub getKey {
-    my ($self) = @_;
-        return $org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfigurationData::NAME;
-}
-
-
-# throws Exception
-sub toVector {
-    my ($self) = @_;
-        my $vector = 'org::allbinary::util::BasicArrayListD'->new();
-        return $vector;
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::data::tables::TableMappingInterface ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfigurationData ();
-
-1;
 

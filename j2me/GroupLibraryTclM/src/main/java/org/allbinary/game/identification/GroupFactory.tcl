@@ -23,10 +23,11 @@ oo::class create ::GroupFactory {
 
 oo::define ::GroupFactory {
     method initDefaults_GroupFactory {} {
-        my jset logUtil {}
-        my jset NULL_GROUP_ARRAY {}
-        my jset list {}
-        my jset index 0
+        my variable logUtil NULL_GROUP_ARRAY list index
+        set logUtil {}
+        set NULL_GROUP_ARRAY {}
+        set list {}
+        set index 0
     }
     method initFields_GroupFactory {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -45,7 +46,8 @@ oo::define ::GroupFactory {
     
 
     method getNextGroup {} {
-        set group [[[my jget list] jget objectArray] get [my jget index]]
+        my variable index
+        set group [[[my jget list] jget objectArray] get $index]
         my jpostinc index 1
         return $group
     }
@@ -59,12 +61,13 @@ oo::define ::GroupFactory {
     
 
     method init {groups nameArray} {
+        my variable list
         set stringMaker [::StringMaker new]
         set stringUtil [::StringUtil::getInstance]
         set TEAM "Team "
-        [my jget list] clear
+        $list clear
         my jset index 0
-        set size [[my jget list] size]
+        set size [$list size]
         set name {}
         while {[expr {$size < [jint $groups]}]} {
             set name [$stringUtil jget EMPTY_STRING]
@@ -74,7 +77,7 @@ oo::define ::GroupFactory {
                 $stringMaker delete 0 [$stringMaker length]
                 set name [jstr [[$stringMaker append $TEAM] appendint $size]]
             }
-            [my jget list] add [::Group new $name [jshort [jint [expr {$size + 3}]]]]
+            $list add [::Group new $name [jshort [jint [expr {$size + 3}]]]]
             jpostincr size 1
         }
     }

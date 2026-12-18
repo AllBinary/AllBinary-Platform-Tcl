@@ -23,15 +23,16 @@ oo::class create ::RTSFormInput {
 
 oo::define ::RTSFormInput {
     method initDefaults_RTSFormInput {} {
-        my jset logUtil {}
-        my jset groupCommonFactory {}
-        my jset hashtable {}
-        my jset newUnconstructedRTSLayerInterfaceArray {}
-        my jset groupInterfaceArray {}
-        my jset selectedGeographicCellPosition {}
-        my jset stickyItemSelected false
-        my jset selectedStickyItemIndex 0
-        my jset selectedStickyItem {}
+        my variable logUtil groupCommonFactory hashtable newUnconstructedRTSLayerInterfaceArray groupInterfaceArray selectedGeographicCellPosition stickyItemSelected selectedStickyItemIndex selectedStickyItem
+        set logUtil {}
+        set groupCommonFactory {}
+        set hashtable {}
+        set newUnconstructedRTSLayerInterfaceArray {}
+        set groupInterfaceArray {}
+        set selectedGeographicCellPosition {}
+        set stickyItemSelected false
+        set selectedStickyItemIndex 0
+        set selectedStickyItem {}
     }
     method initFields_RTSFormInput {} {
         my jset logUtil [::LogUtil::getInstance]

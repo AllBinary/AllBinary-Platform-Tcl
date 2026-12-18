@@ -11,175 +11,156 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.http.file.upload
 
-package org::allbinary::logic::communication::http::file::upload::AbFileItem;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::apache::commons::fileupload::FileItem';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{name} = undef;
-    $self->{fieldName} = undef;
-    $self->{byteArray} = undef;
+if {[info object isa class ::AbFileItem]} {
+    oo::define ::AbFileItem superclass ::JObject
+} else {
+oo::class create ::AbFileItem {
+    superclass ::JObject
+}
 }
 
+oo::define ::AbFileItem {
+    method initDefaults_AbFileItem {} {
+        my variable logUtil commonStrings name fieldName byteArray
+        set logUtil {}
+        set commonStrings {}
+        set name {}
+        set fieldName {}
+        set byteArray {}
+    }
+    method initFields_AbFileItem {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        
+        
+        
+        return
+    }
+    
+    constructor {name fieldName byteArray} {
+        my initDefaults_AbFileItem
+        next
+        my initFields_AbFileItem
+        my jset name $name
+        my jset fieldName $fieldName
+        my jset byteArray $byteArray
+    }
+    
 
-sub new {
-    my ($class, $name, $fieldName, $byteArray) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{name} = $name;
-        $self->{fieldName} = $fieldName;
-        $self->{byteArray} = $byteArray;
-    return $self;
-}
+    method getInputStream {} {
+        ::error [jexception IOException [[my jget commonStrings] jget NOT_IMPLEMENTED]]
+    }
+    
 
+    method getContentType {} {
+        return {}
+    }
+    
 
-# throws IOException
-sub getInputStream {
-    my ($self) = @_;
-        die ($self->{commonStrings}->{NOT_IMPLEMENTED});
-}
+    method getName {} {
+        return [my jget name]
+    }
+    
 
+    method isInMemory {} {
+        return true
+    }
+    
 
-sub getContentType {
-    my ($self) = @_;
-        return undef;
-}
+    method getSize {} {
+        return [[my jget byteArray] length]
+    }
+    
 
-
-sub getName {
-    my ($self) = @_;
-        return $self->{name};
-}
-
-
-sub isInMemory {
-    my ($self) = @_;
-        return 1;
-}
-
-
-sub getSize {
-    my ($self) = @_;
-        return scalar(@{$self->{byteArray}});
-}
-
-
-sub get {
-    my ($self) = @_;
-        return $self->{byteArray};
-}
-
-
-# throws UnsupportedEncodingException
-sub getString {
-    my ($self, $encoding) = @_;
-        return pack("C*", @{$self->{byteArray}});
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub getString {
-    my ($self) = @_;
+    method get {} {
+        return [my jget byteArray]
+    }
+    
+    method getString {args} {
+        if {[llength $args] == 1} {
+            lassign $args encoding
+        return [jfromchars [my jget byteArray] $encoding]
+            return
+        }
+        if {[llength $args] == 0} {
         try {
-            return 'org::apache::commons::fileupload::FileItemUtil'->getInstance()->getString($self->{byteArray});
-        } catch ($e) {
-            if ($org::allbinary::logic::communication::http::file::upload::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::http::file::upload::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{HTTPERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "getString", $e);
+            return [[::FileItemUtil::getInstance] getString [my jget byteArray]]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget HTTPERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "getString" $e
             }
-            return 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+            return [[::StringUtil::getInstance] jget EMPTY_STRING]
         }
-}
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
+    method write {args} {
+        if {[llength $args] == 1 && [joverload $args {File}]} {
+            lassign $args file
+        ::error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
+            return
+        }
+        if {[llength $args] == 1 && [joverload $args {AbFile}]} {
+            lassign $args file
+        ::error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
 
+    method delete {} {
+        ::ForcedLogUtil::log [[my jget commonStrings] jget NOT_IMPLEMENTED] "delete()"
+    }
+    
 
-# throws Exception
-sub write {
-    my ($self, $file) = @_;
-        die ($self->{commonStrings}->{NOT_IMPLEMENTED});
-}
+    method getFieldName {} {
+        return [my jget fieldName]
+    }
+    
 
+    method setFieldName {name} {
+        my jset fieldName $name
+    }
+    
 
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub write {
-    my ($self, $file) = @_;
-        die ($self->{commonStrings}->{NOT_IMPLEMENTED});
-}
-
-
-sub delete {
-    my ($self) = @_;
-        'org::allbinary::logic::communication::log::ForcedLogUtil'->log($self->{commonStrings}->{NOT_IMPLEMENTED}, "delete()");
-}
-
-
-sub getFieldName {
-    my ($self) = @_;
-        return $self->{fieldName};
-}
-
-
-sub setFieldName {
-    my ($self, $name) = @_;
-        $self->{fieldName} = $name;
-}
-
-
-sub isFormField {
-    my ($self) = @_;
-        if ('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($self->{fieldName})) {
-            return 0;
+    method isFormField {} {
+        if {[[::StringValidationUtil::getInstance] isEmpty [my jget fieldName]]} {
+            return false
         } else {
-            return 1;
+            return true
         }
+    }
+    
+
+    method setFormField {state} {
+    }
+    
+
+    method getOutputStream {} {
+        ::error [jexception IOException [[my jget commonStrings] jget NOT_IMPLEMENTED]]
+    }
+    
+
+    method getHeaders {} {
+        ::error [jexception RuntimeException [[my jget commonStrings] jget NOT_IMPLEMENTED]]
+    }
+    
+
+    method setHeaders {fih} {
+        ::error [jexception RuntimeException [[my jget commonStrings] jget NOT_IMPLEMENTED]]
+    }
+}
+jregisterclass {org.allbinary.logic.communication.http.file.upload.AbFileItem} ::AbFileItem {::FileItem}
+
+namespace eval ::AbFileItem {
 }
 
-
-sub setFormField {
-    my ($self, $state) = @_;
-}
-
-
-# throws IOException
-sub getOutputStream {
-    my ($self) = @_;
-        die ($self->{commonStrings}->{NOT_IMPLEMENTED});
-}
-
-
-sub getHeaders {
-    my ($self) = @_;
-        die ($self->{commonStrings}->{NOT_IMPLEMENTED});
-}
-
-
-sub setHeaders {
-    my ($self, $fih) = @_;
-        die ($self->{commonStrings}->{NOT_IMPLEMENTED});
-}
-
-use java::lang::Object ();
-use java::io::File ();
-# use java::io::IOException ();
-# use java::io::InputStream ();
-# use java::io::OutputStream ();
-# use java::io::UnsupportedEncodingException ();
-use org::allbinary::logic::communication::log::ForcedLogUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::apache::commons::fileupload::FileItem ();
-use org::apache::commons::fileupload::FileItemHeaders ();
-use org::apache::commons::fileupload::FileItemUtil ();
-
-1;
 

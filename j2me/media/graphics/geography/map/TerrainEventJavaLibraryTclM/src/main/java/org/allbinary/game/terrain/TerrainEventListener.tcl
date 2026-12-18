@@ -11,7 +11,8 @@ oo::class create ::TerrainEventListener {
 
 oo::define ::TerrainEventListener {
     method initDefaults_TerrainEventListener {} {
-        my jset list {}
+        my variable list
+        set list {}
     }
     method initFields_TerrainEventListener {} {
         my jset list [::BasicArrayListD new]
@@ -31,8 +32,9 @@ oo::define ::TerrainEventListener {
     
 
     method onTerrainEvent {terrainEvent} {
-        [my jget list] clear
-        [my jget list] add $terrainEvent
+        my variable list
+        $list clear
+        $list add $terrainEvent
     }
     
 

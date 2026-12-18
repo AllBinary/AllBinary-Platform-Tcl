@@ -23,8 +23,9 @@ oo::class create ::OrthogonalLightingOpenGLProcessorFactory {
 
 oo::define ::OrthogonalLightingOpenGLProcessorFactory {
     method initDefaults_OrthogonalLightingOpenGLProcessorFactory {} {
-        my jset sceneLightingOrthogonalModeOpenGLProcessor {}
-        my jset sceneLightsOrthogonalModeOpenGLProcessor {}
+        my variable sceneLightingOrthogonalModeOpenGLProcessor sceneLightsOrthogonalModeOpenGLProcessor
+        set sceneLightingOrthogonalModeOpenGLProcessor {}
+        set sceneLightsOrthogonalModeOpenGLProcessor {}
     }
     method initFields_OrthogonalLightingOpenGLProcessorFactory {} {
         my jset sceneLightingOrthogonalModeOpenGLProcessor [::NullOpenGLProcessorFactory::getInstance]

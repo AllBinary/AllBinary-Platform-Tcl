@@ -30,9 +30,7 @@ oo::define ::VectorRotationAnimation {
     }
     
     constructor {currentPoints basicColor animationBehavior} {
-        my initDefaults_VectorRotationAnimation
         next [::AngleInfo::getInstance [jshort [jdiv [jint [[::AngleFactory::getInstance] jget TOTAL_ANGLE]] [$currentPoints length]]]] $currentPoints $basicColor $animationBehavior
-        my initFields_VectorRotationAnimation
         [my jget angleInfo] adjustAngle [my getFrame]
     }
     

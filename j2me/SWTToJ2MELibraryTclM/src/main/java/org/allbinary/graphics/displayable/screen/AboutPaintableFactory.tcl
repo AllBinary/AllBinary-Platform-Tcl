@@ -23,7 +23,8 @@ oo::class create ::AboutPaintableFactory {
 
 oo::define ::AboutPaintableFactory {
     method initDefaults_AboutPaintableFactory {} {
-        my jset paintableArray {}
+        my variable paintableArray
+        set paintableArray {}
     }
     method initFields_AboutPaintableFactory {} {
         my jset paintableArray [jarrayfrom [list [::NullPaintable::getInstance]] {ClassOrInterfaceType}]

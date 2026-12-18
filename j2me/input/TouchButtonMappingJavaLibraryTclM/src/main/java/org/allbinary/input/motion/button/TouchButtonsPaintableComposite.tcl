@@ -24,16 +24,17 @@ oo::class create ::TouchButtonsPaintableComposite {
 
 oo::define ::TouchButtonsPaintableComposite {
     method initDefaults_TouchButtonsPaintableComposite {} {
-        my jset logUtil {}
-        my jset commonStrings {}
-        my jset inputMappingInterface {}
-        my jset touchButtonsPaintable {}
-        my jset timeHelper {}
-        my jset released false
-        my jset METHOD_NAME {}
-        my jset RELEASE {}
-        my jset FAST_REPEAT {}
-        my jset IGNORE {}
+        my variable logUtil commonStrings inputMappingInterface touchButtonsPaintable timeHelper released METHOD_NAME RELEASE FAST_REPEAT IGNORE
+        set logUtil {}
+        set commonStrings {}
+        set inputMappingInterface {}
+        set touchButtonsPaintable {}
+        set timeHelper {}
+        set released false
+        set METHOD_NAME {}
+        set RELEASE {}
+        set FAST_REPEAT {}
+        set IGNORE {}
     }
     method initFields_TouchButtonsPaintableComposite {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -65,31 +66,32 @@ oo::define ::TouchButtonsPaintableComposite {
     
 
     method onCompleteMotionGestureInputEvent {completeMotionGestureInputEvent} {
+        my variable logUtil commonStrings released METHOD_NAME
         try {
-            [my jget logUtil] putF [[my jget commonStrings] jget START] [self] "onCompleteMotionGestureInputEvent"
+            $logUtil putF [$commonStrings jget START] [self] "onCompleteMotionGestureInputEvent"
             set touchMotionGestureFactory [::TouchMotionGestureFactory::getInstance]
             set gameKeyCompleteMotionGestureInputEvent $completeMotionGestureInputEvent
             set gameKey [$gameKeyCompleteMotionGestureInputEvent getGameKey]
             set motionGestureInput [$completeMotionGestureInputEvent getMotionGestureInput]
             if {[expr {$motionGestureInput eq [$touchMotionGestureFactory jget RELEASED]}]} {
-                [my jget logUtil] putF [my jget RELEASE] [self] [my jget METHOD_NAME]
+                $logUtil putF [my jget RELEASE] [self] $METHOD_NAME
                 my jset released true
                 return
             }
             if {[expr {[expr {$motionGestureInput eq [[::TouchMotionGestureFactory::getInstance] jget NO_MOTION]}] && [expr {![[my jget timeHelper] isTimeTNT]}]}]} {
-                [my jget logUtil] putF [my jget FAST_REPEAT] [self] [my jget METHOD_NAME]
+                $logUtil putF [my jget FAST_REPEAT] [self] $METHOD_NAME
                 return
             }
-            if {[expr {![my jget released]}]} {
-                [my jget logUtil] putF [my jget IGNORE] [self] [my jget METHOD_NAME]
+            if {[expr {!$released}]} {
+                $logUtil putF [my jget IGNORE] [self] $METHOD_NAME
                 return
             }
             my jset released false
-            [my jget logUtil] putF [jstr [[[[[::StringMaker new] append "GameKey: "] append [[::StringUtil::getInstance] toString1 $gameKey]] append " MotionGestureInput: "] append [[::StringUtil::getInstance] toString1 $motionGestureInput]]] [self] [my jget METHOD_NAME]
+            $logUtil putF [jstr [[[[[::StringMaker new] append "GameKey: "] append [[::StringUtil::getInstance] toString1 $gameKey]] append " MotionGestureInput: "] append [[::StringUtil::getInstance] toString1 $motionGestureInput]]] [self] $METHOD_NAME
             [my jget inputMappingInterface] processInputMapping $gameKey $motionGestureInput
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
-            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [my jget METHOD_NAME] $e
+            $logUtil put [$commonStrings jget EXCEPTION] [self] $METHOD_NAME $e
         }
     }
     

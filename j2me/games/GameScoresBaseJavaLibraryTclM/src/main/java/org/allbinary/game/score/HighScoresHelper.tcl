@@ -24,8 +24,9 @@ oo::class create ::HighScoresHelper {
 
 oo::define ::HighScoresHelper {
     method initDefaults_HighScoresHelper {} {
-        my jset circularIndexUtil {}
-        my jset lastIndex 0
+        my variable circularIndexUtil lastIndex
+        set circularIndexUtil {}
+        set lastIndex 0
     }
     method initFields_HighScoresHelper {} {
         my jset circularIndexUtil [::CircularIndexUtil::createInstanceAt 0 0]
@@ -47,14 +48,15 @@ oo::define ::HighScoresHelper {
     
 
     method getNextHighScores {} {
-        set highScores [[my jget highScoresArrayP] get [[my jget circularIndexUtil] getIndex]]
+        my variable circularIndexUtil lastIndex
+        set highScores [[my jget highScoresArrayP] get [$circularIndexUtil getIndex]]
         set index 0
-        while {[expr {[expr {[expr {[$highScores getTotal] < 1}] || [expr {[my jget lastIndex] == [[my jget circularIndexUtil] getIndex]}]}] && [expr {$index < [[my jget highScoresArrayP] length]}]}]} {
-            [my jget circularIndexUtil] next
-            set highScores [[my jget highScoresArrayP] get [[my jget circularIndexUtil] getIndex]]
+        while {[expr {[expr {[expr {[$highScores getTotal] < 1}] || [expr {$lastIndex == [$circularIndexUtil getIndex]}]}] && [expr {$index < [[my jget highScoresArrayP] length]}]}]} {
+            $circularIndexUtil next
+            set highScores [[my jget highScoresArrayP] get [$circularIndexUtil getIndex]]
             jpostincr index 1
         }
-        my jset lastIndex [[my jget circularIndexUtil] getIndex]
+        my jset lastIndex [$circularIndexUtil getIndex]
         return $highScores
     }
     

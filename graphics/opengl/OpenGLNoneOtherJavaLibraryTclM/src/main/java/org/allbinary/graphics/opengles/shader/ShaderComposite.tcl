@@ -23,29 +23,30 @@ oo::class create ::ShaderComposite {
 
 oo::define ::ShaderComposite {
     method initDefaults_ShaderComposite {} {
-        my jset disableProgramShaderOpenGLProcessor {}
-        my jset requiresOpenGLVersion {}
-        my jset shaderArray {}
-        my jset shaderInitializer {}
-        my jset compositeShaderUpdater {}
-        my jset modelViewProjection {}
-        my jset colorOpenGLProcessor {}
-        my jset vertexOpenGLProcessor {}
-        my jset useProgramShaderOpenGLProcessor {}
-        my jset shaderMatrixOpenGLProcessor {}
-        my jset colorEnableVertexAttribArrayOpenGLProcessor {}
-        my jset normalEnableVertexAttribArrayOpenGLProcessor {}
-        my jset vertexEnableVertexAttribArrayOpenGLProcessor {}
-        my jset textureEnableVertexAttribArrayOpenGLProcessor {}
-        my jset colorDisableVertexAttribArrayOpenGLProcessor {}
-        my jset normalDisableVertexAttribArrayOpenGLProcessor {}
-        my jset vertexDisableVertexAttribArrayOpenGLProcessor {}
-        my jset textureDisableVertexAttribArrayOpenGLProcessor {}
-        my jset uniformLightPositionOpenGLProcessor {}
-        my jset uniformLightColorOpenGLProcessor {}
-        my jset uniformCameraPositionOpenGLProcessor {}
-        my jset uniformTextureUnitOpenGLProcessor {}
-        my jset programHandle 0
+        my variable disableProgramShaderOpenGLProcessor requiresOpenGLVersion shaderArray shaderInitializer compositeShaderUpdater modelViewProjection colorOpenGLProcessor vertexOpenGLProcessor useProgramShaderOpenGLProcessor shaderMatrixOpenGLProcessor colorEnableVertexAttribArrayOpenGLProcessor normalEnableVertexAttribArrayOpenGLProcessor vertexEnableVertexAttribArrayOpenGLProcessor textureEnableVertexAttribArrayOpenGLProcessor colorDisableVertexAttribArrayOpenGLProcessor normalDisableVertexAttribArrayOpenGLProcessor vertexDisableVertexAttribArrayOpenGLProcessor textureDisableVertexAttribArrayOpenGLProcessor uniformLightPositionOpenGLProcessor uniformLightColorOpenGLProcessor uniformCameraPositionOpenGLProcessor uniformTextureUnitOpenGLProcessor programHandle
+        set disableProgramShaderOpenGLProcessor {}
+        set requiresOpenGLVersion {}
+        set shaderArray {}
+        set shaderInitializer {}
+        set compositeShaderUpdater {}
+        set modelViewProjection {}
+        set colorOpenGLProcessor {}
+        set vertexOpenGLProcessor {}
+        set useProgramShaderOpenGLProcessor {}
+        set shaderMatrixOpenGLProcessor {}
+        set colorEnableVertexAttribArrayOpenGLProcessor {}
+        set normalEnableVertexAttribArrayOpenGLProcessor {}
+        set vertexEnableVertexAttribArrayOpenGLProcessor {}
+        set textureEnableVertexAttribArrayOpenGLProcessor {}
+        set colorDisableVertexAttribArrayOpenGLProcessor {}
+        set normalDisableVertexAttribArrayOpenGLProcessor {}
+        set vertexDisableVertexAttribArrayOpenGLProcessor {}
+        set textureDisableVertexAttribArrayOpenGLProcessor {}
+        set uniformLightPositionOpenGLProcessor {}
+        set uniformLightColorOpenGLProcessor {}
+        set uniformCameraPositionOpenGLProcessor {}
+        set uniformTextureUnitOpenGLProcessor {}
+        set programHandle 0
     }
     method initFields_ShaderComposite {} {
         

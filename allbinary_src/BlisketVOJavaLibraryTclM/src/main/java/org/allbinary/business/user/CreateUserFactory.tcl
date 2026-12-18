@@ -11,45 +11,44 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user
 
-package org::allbinary::business::user::CreateUserFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::CreateUserFactory]} {
+    oo::define ::CreateUserFactory superclass ::JObject
+} else {
+oo::class create ::CreateUserFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::CreateUserFactory {
+    method initDefaults_CreateUserFactory {} {
+    }
+    method initFields_CreateUserFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.business.user.CreateUserFactory} ::CreateUserFactory
 
-# throws Exception
-sub getInstance {
-    my ($class, $hashMap) = @_;
-        if (defined($hashMap)) {
-            my $roleString = $hashMap->get($org::allbinary::business::user::role::UserRoleData::NAME->toString());
-            if (!'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($roleString)) {
-                my $role = 'org::allbinary::business::user::role::UserRoleB'->getRole($roleString);
-                return $role->getUserFactory()->getInstance($hashMap);
+namespace eval ::CreateUserFactory {
+    proc getInstance {hashMap} {
+        if {[expr {$hashMap ne {}}]} {
+            set roleString [$hashMap get [jstr [::UserRoleData::staticGet_NAME]]]
+            if {[expr {![[::StringValidationUtil::getInstance] isEmpty $roleString]}]} {
+                set role [::UserRoleB::getRole $roleString]
+                return [[$role getUserFactory] getInstance $hashMap]
             } else {
-                die ("No Role Specified");
+                ::error [jexception Exception "No Role Specified"]
             }
         } else {
-            die ("Null HashMap");
+            ::error [jexception Exception "Null HashMap"]
         }
+    }
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::business::user::role::UserRole ();
-use org::allbinary::business::user::role::UserRoleB ();
-use org::allbinary::business::user::role::UserRoleData ();
-use org::allbinary::logic::string::StringValidationUtil ();
-
-1;
 

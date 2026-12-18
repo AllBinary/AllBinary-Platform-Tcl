@@ -11,24 +11,31 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.info
 
-# Java interface
-package org::allbinary::logic::visual::transform::info::TransformInfoFactoryInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-# throws Exception
-sub getInstance {
-    my ($self, $databaseHashMap, $propertiesHashMap, $pageContext) = @_;
-    die "abstract method getInstance";
+if {[info object isa class ::TransformInfoFactoryInterface]} {
+    oo::define ::TransformInfoFactoryInterface superclass ::JObject
+} else {
+oo::class create ::TransformInfoFactoryInterface {
+    superclass ::JObject
+}
 }
 
-use java::util::HashMap ();
-# use javax::servlet::jsp::PageContext ();
+oo::define ::TransformInfoFactoryInterface {
+    method initDefaults_TransformInfoFactoryInterface {} {
+    }
+    method initFields_TransformInfoFactoryInterface {} {
+        return
+    }
+    
 
-1;
+    method getInstance {databaseHashMap propertiesHashMap pageContext} {
+        ::error [jexception AbstractMethodError getInstance]
+    }
+}
+jregisterclass {org.allbinary.logic.visual.transform.info.TransformInfoFactoryInterface} ::TransformInfoFactoryInterface
+
+namespace eval ::TransformInfoFactoryInterface {
+}
+
 

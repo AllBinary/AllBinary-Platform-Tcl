@@ -31,9 +31,7 @@ oo::define ::RollRightOrientationInputToGameKeyEventAction {
     
     
     constructor {} {
-        my initDefaults_RollRightOrientationInputToGameKeyEventAction
         next "Roll Right Action" [[::OrientationMotionGestureFactory::getInstance] jget ROLL_RIGHT] [[[::PlatformInputMappingFactory::getInstance] getPersistentInputMappingInstance] getInputMapping]
-        my initFields_RollRightOrientationInputToGameKeyEventAction
     }
 }
 jregisterclass {org.allbinary.input.motion.gyro.action.RollRightOrientationInputToGameKeyEventAction} ::RollRightOrientationInputToGameKeyEventAction

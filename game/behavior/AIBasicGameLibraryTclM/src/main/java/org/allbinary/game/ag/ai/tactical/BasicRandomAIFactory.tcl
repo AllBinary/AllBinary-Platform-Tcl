@@ -29,9 +29,7 @@ oo::define ::BasicRandomAIFactory {
     }
 
     constructor {} {
-        my initDefaults_BasicRandomAIFactory
         next
-        my initFields_BasicRandomAIFactory
     }
     
 

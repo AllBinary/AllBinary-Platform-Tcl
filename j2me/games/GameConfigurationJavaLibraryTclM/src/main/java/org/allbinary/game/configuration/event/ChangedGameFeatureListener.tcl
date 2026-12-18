@@ -30,9 +30,7 @@ oo::define ::ChangedGameFeatureListener {
     }
 
     constructor {} {
-        my initDefaults_ChangedGameFeatureListener
         next
-        my initFields_ChangedGameFeatureListener
     }
     
     

@@ -24,7 +24,8 @@ oo::class create ::NoBuildingSelectedTouchButtonsBuilder {
 
 oo::define ::NoBuildingSelectedTouchButtonsBuilder {
     method initDefaults_NoBuildingSelectedTouchButtonsBuilder {} {
-        my jset logUtil {}
+        my variable logUtil
+        set logUtil {}
     }
     method initFields_NoBuildingSelectedTouchButtonsBuilder {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -39,15 +40,16 @@ oo::define ::NoBuildingSelectedTouchButtonsBuilder {
     
 
     method getList {} {
+        my variable logUtil
         try {
-            [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget CONSTRUCTOR]
+            $logUtil putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget CONSTRUCTOR]
             set list [::BasicArrayListD new]
             $list addAllList [[::BasicTouchButtonsBuilder new] getList]
             $list addAllList [[::BuildingScrollTouchButtonsBuilder new] getList]
             return $list
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
-            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget CONSTRUCTOR] $e
+            $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget CONSTRUCTOR] $e
             return [[::BasicArrayListUtil::getInstance] getImmutableInstance]
         }
     }

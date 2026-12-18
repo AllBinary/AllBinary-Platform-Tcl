@@ -29,9 +29,7 @@ oo::define ::TimeUtil {
     }
 
     constructor {} {
-        my initDefaults_TimeUtil
         next
-        my initFields_TimeUtil
     }
     
     

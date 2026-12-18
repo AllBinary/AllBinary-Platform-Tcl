@@ -11,345 +11,343 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.taghelpers
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TagHelper}
 
-package admin::taghelpers::AuthenticationHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'admin::taghelpers::TagHelper';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{weblisketSession} = undef;
-    $self->{authenticated} = undef;
-    $self->{sessionUserName} = undef;
-    $self->{role} = undef;
-    $self->{timeout} = undef;
-    $self->{attemptsInteger} = undef;
+if {[info object isa class ::AuthenticationHelper]} {
+    oo::define ::AuthenticationHelper superclass ::TagHelper
+} else {
+oo::class create ::AuthenticationHelper {
+    superclass ::TagHelper
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new2(@arguments) if scalar(@arguments) == 2;
-    return $class->_new2(@arguments) if scalar(@arguments) == 2;
-    die "No constructor of AuthenticationHelper takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new2 {
-    my ($class, $hashMap, $pageContext) = @_;
-    my $self = $class->_new2($hashMap, $pageContext->getRequest());
-        # this(...) made $self above
-    return $self;
-}
-
-
-sub _new2 {
-    my ($class, $hashMap, $httpServletRequest) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{weblisketSession} = 'org::allbinary::logic::communication::http::request::session::WeblisketSession'->new($hashMap, $httpServletRequest);
-        $self->getFormData();
-        if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{AUTHENTICATION})) {
-            $self->{logUtil}->putF($self->outputSessionInfo(), $self, $self->{commonStrings}->{CONSTRUCTOR});
-        }
-    return $self;
-}
-
-
-# throws Exception
-sub getFormData {
-    my ($self) = @_;
-        $self->{authenticated} = $self->{weblisketSession}->getAuthentication();
-        $self->{sessionUserName} = $self->{weblisketSession}->getUserName();
-        $self->{role} = $self->{weblisketSession}->getRole();
-        $self->{attemptsInteger} = $self->{weblisketSession}->getAttempts();
-        $self->{timeout} = $self->{weblisketSession}->getTimeout();
-}
-
-
-# throws Exception
-sub invalidateSession {
-    my ($self) = @_;
-        try {
-            $self->{weblisketSession}->clear();
-            return $javax::servlet::jsp::tagext::TagSupport::EVAL_BODY_INCLUDE;
-        } catch ($e) {
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{AUTHENTICATIONERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "invalidateSession()", $e);
+oo::define ::AuthenticationHelper {
+    method initDefaults_AuthenticationHelper {} {
+        my variable logUtil weblisketSession authenticated sessionUserName role timeout attemptsInteger
+        set logUtil {}
+        set weblisketSession {}
+        set authenticated {}
+        set sessionUserName {}
+        set role {}
+        set timeout {}
+        set attemptsInteger {}
+    }
+    method initFields_AuthenticationHelper {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_AuthenticationHelper
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 2 && [joverload $jctorArgs {HashMap PageContext}]} {
+                lassign $jctorArgs hashMap pageContext
+                lappend jctorCalls [list jctor_AuthenticationHelper_1 {*}$jctorArgs]
+                set jctorArgs [list $hashMap [$pageContext getRequest]]
+                continue
             }
-            return undef;
+            if {[llength $jctorArgs] == 2 && [joverload $jctorArgs {HashMap HttpServletRequest}]} {
+                lassign $jctorArgs hashMap httpServletRequest
+                lappend jctorCalls [list jctor_AuthenticationHelper_2 {*}$jctorArgs]
+                next 
+                my initFields_AuthenticationHelper
+                break
+            }
+            ::error "No matching AuthenticationHelper constructor for [llength $jctorArgs] arguments"
         }
-}
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_AuthenticationHelper_1 {hashMap pageContext} {
+        
+    }
+    
+    method jctor_AuthenticationHelper_2 {hashMap httpServletRequest} {
+        my jset weblisketSession [::WeblisketSession new $hashMap $httpServletRequest]
+        my getFormData
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget AUTHENTICATION]]} {
+            [my jget logUtil] putF [my outputSessionInfo] [self] [[my jget commonStrings] jget CONSTRUCTOR]
+        }
+    }
+    
 
+    method getFormData {} {
+        my variable weblisketSession
+        my jset authenticated [$weblisketSession getAuthentication]
+        my jset sessionUserName [$weblisketSession getUserName]
+        my jset role [$weblisketSession getRole]
+        my jset attemptsInteger [$weblisketSession getAttempts]
+        my jset timeout [$weblisketSession getTimeout]
+    }
+    
 
-sub isSessionOld {
-    my ($self) = @_;
-        if (defined($self->{role})) {
-            my $timeCreated = $self->{weblisketSession}->getCreationTime();
-            my $sessionTimout = $self->{role}->getSessionTimeout();
-            my $calendar = 'java::util::Calendar'->getInstance();
-            my $timeFirst = $calendar->getTimeInMillis() - $sessionTimout;
-            if ($timeFirst > $timeCreated) {
-                if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{AUTHENTICATION})) {
-                    my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-                    $stringBuffer->append("Session Is Old - Timeout: ");
-                    $stringBuffer->appendlong($sessionTimout);
-                    $stringBuffer->append(" Eval: ");
-                    $stringBuffer->appendlong($timeFirst);
-                    $stringBuffer->append(" > ");
-                    $stringBuffer->appendlong($timeCreated);
-                    $self->{logUtil}->putF($stringBuffer->toString(), $self, "isSessionOld()");
+    method invalidateSession {} {
+        try {
+            [my jget weblisketSession] clear
+            return [::TagSupport::staticGet_EVAL_BODY_INCLUDE]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget AUTHENTICATIONERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "invalidateSession()" $e
+            }
+            return {}
+        }
+    }
+    
+
+    method isSessionOld {} {
+        my variable logUtil role
+        if {[expr {$role ne {}}]} {
+            set timeCreated [[my jget weblisketSession] getCreationTime]
+            set sessionTimout [$role getSessionTimeout]
+            set calendar [::Calendar::getInstance]
+            set timeFirst [jlong [expr {[$calendar getTimeInMillis] - $sessionTimout}]]
+            if {[expr {$timeFirst > $timeCreated}]} {
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget AUTHENTICATION]]} {
+                    set stringBuffer [::StringMaker new]
+                    $stringBuffer append "Session Is Old - Timeout: "
+                    $stringBuffer appendlong $sessionTimout
+                    $stringBuffer append " Eval: "
+                    $stringBuffer appendlong $timeFirst
+                    $stringBuffer append " > "
+                    $stringBuffer appendlong $timeCreated
+                    $logUtil putF [jstr $stringBuffer] [self] "isSessionOld()"
                 }
-                return 1;
+                return true
             }
         } else {
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{AUTHENTICATION})) {
-                $self->{logUtil}->putF("Role Is Not In Session", $self, "isSessionOld()");
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget AUTHENTICATION]]} {
+                $logUtil putF "Role Is Not In Session" [self] "isSessionOld()"
             }
         }
-        return $self->isRarelyUsedSession();
-}
+        return [my isRarelyUsedSession]
+    }
+    
 
-
-sub isRarelyUsedSession {
-    my ($self) = @_;
-        if (defined($self->{role})) {
-            my $timeCreated = $self->{weblisketSession}->getCreationTime();
-            my $lastAccess = $self->{weblisketSession}->getLastAccessedTime();
-            my $inactivityAllowed = $self->{role}->getSessionInactivityTimeout();
-            my $calendar = 'java::util::Calendar'->getInstance();
-            my $timeFirst = $calendar->getTimeInMillis() - $lastAccess;
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{AUTHENTICATION})) {
-                my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-                $stringBuffer->append("Session Is Rarely Used - Timeout: ");
-                $stringBuffer->appendlong($lastAccess);
-                $stringBuffer->append(" Eval: ");
-                $stringBuffer->appendlong($timeFirst);
-                $stringBuffer->append(" > ");
-                $stringBuffer->appendlong($inactivityAllowed);
-                $self->{logUtil}->putF($stringBuffer->toString(), $self, "isRarelyUsedSession()");
+    method isRarelyUsedSession {} {
+        my variable logUtil weblisketSession role
+        if {[expr {$role ne {}}]} {
+            set timeCreated [$weblisketSession getCreationTime]
+            set lastAccess [$weblisketSession getLastAccessedTime]
+            set inactivityAllowed [$role getSessionInactivityTimeout]
+            set calendar [::Calendar::getInstance]
+            set timeFirst [jlong [expr {[$calendar getTimeInMillis] - $lastAccess}]]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget AUTHENTICATION]]} {
+                set stringBuffer [::StringMaker new]
+                $stringBuffer append "Session Is Rarely Used - Timeout: "
+                $stringBuffer appendlong $lastAccess
+                $stringBuffer append " Eval: "
+                $stringBuffer appendlong $timeFirst
+                $stringBuffer append " > "
+                $stringBuffer appendlong $inactivityAllowed
+                $logUtil putF [jstr $stringBuffer] [self] "isRarelyUsedSession()"
             }
         } else {
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{AUTHENTICATION})) {
-                $self->{logUtil}->putF("Role Is Not In Session", $self, "isRarelyUsedSession()");
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget AUTHENTICATION]]} {
+                $logUtil putF "Role Is Not In Session" [self] "isRarelyUsedSession()"
             }
         }
-        return 0;
-}
+        return false
+    }
+    
 
-
-sub validRole {
-    my ($self) = @_;
+    method validRole {} {
         try {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $stringBuffer->append("Trying New login<p/>");
-            return $stringBuffer->toString();
-        } catch ($e) {
-            my $error = "Failed to set valid role";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{AUTHENTICATIONERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "validRole()", $e);
+            set stringBuffer [::StringMaker new]
+            $stringBuffer append "Trying New login<p/>"
+            return [jstr $stringBuffer]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to set valid role"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget AUTHENTICATIONERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "validRole()" $e
             }
-            return $error;
+            return $error
         }
-}
+    }
+    
 
-
-sub invalidRole {
-    my ($self) = @_;
+    method invalidRole {} {
         try {
-            $self->{weblisketSession}->setAuthenticated(0);
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $stringBuffer->append("Sorry your username and password is invalid on this page. ");
-            $stringBuffer->append("Trying New login<p/>");
-            return $stringBuffer->toString();
-        } catch ($e) {
-            my $error = "Failed to set role invalid";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{AUTHENTICATIONERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "invalidRole()", $e);
+            [my jget weblisketSession] setAuthenticated false
+            set stringBuffer [::StringMaker new]
+            $stringBuffer append "Sorry your username and password is invalid on this page. "
+            $stringBuffer append "Trying New login<p/>"
+            return [jstr $stringBuffer]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to set role invalid"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget AUTHENTICATIONERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "invalidRole()" $e
             }
-            return $error;
+            return $error
         }
-}
+    }
+    
 
-
-# throws Exception
-sub isAuthenticated {
-    my ($self) = @_;
-        if ('org::allbinary::logic::java::bool::BooleanUtil'->getInstance()->getFromString($self->{authenticated})) {
-            return 1;
+    method isAuthenticated {} {
+        if {[[::BooleanUtil::getInstance] getFromString [my jget authenticated]]} {
+            return true
         } else {
-            return 0;
+            return false
         }
-}
+    }
+    
 
-
-sub isAuthenticationSessionValid {
-    my ($self, $roles) = @_;
+    method isAuthenticationSessionValid {roles} {
+        my variable logUtil sessionUserName role
         try {
-            if (defined($self->{role})) {
-                if ($self->isAuthenticated()) {
-                    if (defined($self->{sessionUserName})) {
-                        my $basicUserRole = $self->{role}->getBasicUserRole();
-                        my $basicUserRoleArray = $roles->toArray();
-                        my $size = scalar(@{$basicUserRoleArray});
-                        for (my $index = 0; $index < $size; $index++) {
-                            my $mustBeOfRole = $basicUserRoleArray->[$index];
-                            if ($basicUserRole->equals($mustBeOfRole)) {
-                                if ($basicUserRole->equals('org::allbinary::business::user::role::UserRoleFactory'->getInstance()->{CUSTOMER})) {
-                                    my $userEntityInterface = 'org::allbinary::data::tables::user::UserEntityFactory'->getInstance();
-                                    my $userInterface = $userEntityInterface->getUser($self->{sessionUserName});
-                                    if (!$userInterface->isSessionValid()) {
-                                        return 0;
+            if {[expr {$role ne {}}]} {
+                if {[my isAuthenticated]} {
+                    if {[expr {$sessionUserName ne {}}]} {
+                        set basicUserRole [$role getBasicUserRole]
+                        set basicUserRoleArray [$roles toArray]
+                        set size [$basicUserRoleArray length]
+                        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                            set mustBeOfRole [$basicUserRoleArray get $index]
+                            if {[jequals $basicUserRole $mustBeOfRole]} {
+                                if {[jequals $basicUserRole [[::UserRoleFactory::getInstance] jget CUSTOMER]]} {
+                                    set userEntityInterface [::UserEntityFactory::getInstance]
+                                    set userInterface [$userEntityInterface getUser $sessionUserName]
+                                    if {[expr {![junbox [$userInterface isSessionValid] booleanValue]}]} {
+                                        return false
                                     }
                                 }
-                                return 1;
+                                return true
                             }
                         }
                     }
-                    return 0;
+                    return false
                 }
             } else {
-                if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{AUTHENTICATION})) {
-                    $self->{logUtil}->putF("Role Is Not In Session", $self, "isAuthenticationSessionValid()");
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget AUTHENTICATION]]} {
+                    $logUtil putF "Role Is Not In Session" [self] "isAuthenticationSessionValid()"
                 }
             }
-            return 0;
-        } catch ($e) {
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{AUTHENTICATIONERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "isAuthenticatedSessionValid()", $e);
+            return false
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget AUTHENTICATIONERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "isAuthenticatedSessionValid()" $e
             }
-            return 0;
+            return false
         }
-}
+    }
+    
 
-
-sub nextAttempt {
-    my ($self) = @_;
-        if (defined($self->{attemptsInteger}) && int($self->{attemptsInteger}) > 0) {
-            $self->{weblisketSession}->setAttempts(int($self->{attemptsInteger}) + 1);
+    method nextAttempt {} {
+        my variable weblisketSession attemptsInteger
+        if {[expr {[expr {$attemptsInteger ne {}}] && [expr {[junbox $attemptsInteger intValue] > 0}]}]} {
+            $weblisketSession setAttempts [jint [expr {[junbox $attemptsInteger intValue] + 1}]]
         } else {
-            $self->{weblisketSession}->setAttempts(1);
+            $weblisketSession setAttempts 1
         }
-}
+    }
+    
 
-
-sub processIfNewLogin {
-    my ($self, $userName, $password) = @_;
+    method processIfNewLogin {userName password} {
+        my variable logUtil
         try {
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{AUTHENTICATIONERROR})) {
-                $self->{logUtil}->putF("Starting: " . $userName, $self, "processIfNewLogin()");
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget AUTHENTICATIONERROR]]} {
+                $logUtil putF [string cat "Starting: " $userName] [self] "processIfNewLogin()"
             }
-            if (defined($userName) && ($userName cmp 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}) != 0 && defined($password) && ($password cmp 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}) != 0) {
-                my $login = undef;
-                my $userEntityInterface = 'org::allbinary::data::tables::user::UserEntityFactory'->getInstance();
-                $login = $userEntityInterface->login($userName, $password);
-                if (($login cmp $org::allbinary::globals::GLOBALS2::LOGINSUCCESS) == 0) {
-                    my $userInterface = $userEntityInterface->getUser($userName);
-                    if ($userInterface->isSessionValid()) {
-                        $self->{weblisketSession}->setAttempts(0);
-                        return 1;
+            if {[expr {[expr {[expr {[expr {$userName ne {}}] && [expr {[jcompareto $userName [[::StringUtil::getInstance] jget EMPTY_STRING]] != 0}]}] && [expr {$password ne {}}]}] && [expr {[jcompareto $password [[::StringUtil::getInstance] jget EMPTY_STRING]] != 0}]}]} {
+                set login {}
+                set userEntityInterface [::UserEntityFactory::getInstance]
+                set login [$userEntityInterface login $userName $password]
+                if {[expr {[jcompareto $login [::GLOBALS2::staticGet_LOGINSUCCESS]] == 0}]} {
+                    set userInterface [$userEntityInterface getUser $userName]
+                    if {[junbox [$userInterface isSessionValid] booleanValue]} {
+                        [my jget weblisketSession] setAttempts 0
+                        return true
                     }
                 }
-                $self->nextAttempt();
-                return 0;
+                my nextAttempt
+                return false
             }
-            $self->nextAttempt();
-            return 0;
-        } catch ($e) {
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{AUTHENTICATIONERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "processIfNewLogin()", $e);
+            my nextAttempt
+            return false
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget AUTHENTICATIONERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "processIfNewLogin()" $e
             }
-            return 0;
+            return false
         }
-}
+    }
+    
 
-
-sub processInvalidation {
-    my ($self) = @_;
+    method processInvalidation {} {
         try {
-            if ('org::allbinary::logic::java::bool::BooleanUtil'->getInstance()->getFromString($self->{timeout})) {
-                $self->invalidateSession();
-                return 1;
+            if {[[::BooleanUtil::getInstance] getFromString [my jget timeout]]} {
+                my invalidateSession
+                return true
             }
-            {;
-                $self->{weblisketSession}->setTimeout('org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{TRUE_STRING});
-                return 0;
+            if {1} {
+                [my jget weblisketSession] setTimeout [[::BooleanFactory::getInstance] jget TRUE_STRING]
+                return false
             }
-        } catch ($e) {
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{AUTHENTICATIONERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "processInvalidation()", $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget AUTHENTICATIONERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "processInvalidation()" $e
             }
-            return 0;
+            return false
         }
-}
+    }
+    
 
-
-sub outputSessionInfo {
-    my ($self) = @_;
+    method outputSessionInfo {} {
+        my variable weblisketSession role
         try {
-            my $calendar = 'java::util::Calendar'->getInstance();
-            my $timeCreated = $self->{weblisketSession}->getCreationTime();
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            my $lastAccess = $self->{weblisketSession}->getLastAccessedTime();
-            $stringBuffer->append("Time Since Last Access: " . ($calendar->getTimeInMillis() - $lastAccess) . "<br/>\n");
-            if (defined($self->{role})) {
-                $stringBuffer->append("Auth: ");
-                $stringBuffer->append($self->{authenticated});
-                $stringBuffer->append(" UserName: ");
-                $stringBuffer->append($self->{sessionUserName});
-                $stringBuffer->append(" Role: ");
-                $stringBuffer->append($self->{role}->toString());
-                $stringBuffer->append("<br/>\n");
-                $stringBuffer->append("Time Left: ");
-                $stringBuffer->appendlong(int(($self->{role}->getSessionTimeout() - ($calendar->getTimeInMillis() - $timeCreated))));
-                $stringBuffer->append("<br/>\n");
-                $stringBuffer->append("Inactivity Time Allowed: ");
-                $stringBuffer->appendlong(int($self->{role}->getSessionTimeout()));
-                $stringBuffer->append("<br/>\n");
-                $stringBuffer->append("Inactivity Time Allowed: ");
-                $stringBuffer->appendlong(int($self->{role}->getSessionInactivityTimeout()));
-                $stringBuffer->append("<br/>\n");
+            set calendar [::Calendar::getInstance]
+            set timeCreated [$weblisketSession getCreationTime]
+            set stringBuffer [::StringMaker new]
+            set lastAccess [$weblisketSession getLastAccessedTime]
+            $stringBuffer append [string cat [string cat "Time Since Last Access: " [jstr [jlong [expr {[$calendar getTimeInMillis] - $lastAccess}]]]] "<br/>\n"]
+            if {[expr {$role ne {}}]} {
+                $stringBuffer append "Auth: "
+                $stringBuffer append [my jget authenticated]
+                $stringBuffer append " UserName: "
+                $stringBuffer append [my jget sessionUserName]
+                $stringBuffer append " Role: "
+                $stringBuffer append [jstr $role]
+                $stringBuffer append "<br/>\n"
+                $stringBuffer append "Time Left: "
+                $stringBuffer appendlong [jlong [expr {[$role getSessionTimeout] - [jlong [expr {[$calendar getTimeInMillis] - $timeCreated}]]}]]
+                $stringBuffer append "<br/>\n"
+                $stringBuffer append "Inactivity Time Allowed: "
+                $stringBuffer appendlong [$role getSessionTimeout]
+                $stringBuffer append "<br/>\n"
+                $stringBuffer append "Inactivity Time Allowed: "
+                $stringBuffer appendlong [$role getSessionInactivityTimeout]
+                $stringBuffer append "<br/>\n"
             } else {
-                $stringBuffer->append("Role Is Not Set<br/>\n");
+                $stringBuffer append "Role Is Not Set<br/>\n"
             }
-            return $stringBuffer->toString();
-        } catch ($e) {
-            return "Error";
+            return [jstr $stringBuffer]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            return "Error"
         }
+    }
+    
+
+    method getRole {} {
+        return [my jget role]
+    }
+}
+jregisterclass {admin.taghelpers.AuthenticationHelper} ::AuthenticationHelper
+
+namespace eval ::AuthenticationHelper {
 }
 
-
-sub getRole {
-    my ($self) = @_;
-        return $self->{role};
-}
-
-use java::lang::Object ();
-use java::util::Calendar ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-# use javax::servlet::http::HttpServletRequest ();
-# use javax::servlet::jsp::PageContext ();
-# use javax::servlet::jsp::tagext::TagSupport ();
-use org::allbinary::business::user::UserInterface ();
-use org::allbinary::business::user::role::BasicUserRole ();
-use org::allbinary::business::user::role::UserRole ();
-use org::allbinary::business::user::role::UserRoleFactory ();
-use org::allbinary::data::tables::user::UserEntityFactory ();
-use org::allbinary::data::tables::user::UserEntityInterface ();
-use org::allbinary::globals::GLOBALS2 ();
-use org::allbinary::logic::communication::http::request::session::WeblisketSession ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::java::bool::BooleanFactory ();
-use org::allbinary::logic::java::bool::BooleanUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use admin::taghelpers::TagHelper ();
-
-1;
 

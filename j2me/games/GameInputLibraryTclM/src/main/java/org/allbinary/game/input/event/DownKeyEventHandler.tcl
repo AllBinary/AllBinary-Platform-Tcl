@@ -24,7 +24,8 @@ oo::class create ::DownKeyEventHandler {
 
 oo::define ::DownKeyEventHandler {
     method initDefaults_DownKeyEventHandler {} {
-        my jset playerInputIdFactory {}
+        my variable playerInputIdFactory
+        set playerInputIdFactory {}
     }
     method initFields_DownKeyEventHandler {} {
         my jset playerInputIdFactory [::LocalPlayerInputIdFactory::getInstance]

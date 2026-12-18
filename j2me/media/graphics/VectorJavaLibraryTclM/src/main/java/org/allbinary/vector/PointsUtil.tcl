@@ -29,9 +29,7 @@ oo::define ::PointsUtil {
     }
 
     constructor {} {
-        my initDefaults_PointsUtil
         next
-        my initFields_PointsUtil
     }
     
     

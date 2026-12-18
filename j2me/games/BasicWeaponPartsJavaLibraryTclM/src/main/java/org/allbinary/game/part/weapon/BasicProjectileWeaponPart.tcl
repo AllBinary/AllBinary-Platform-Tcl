@@ -24,7 +24,8 @@ oo::class create ::BasicProjectileWeaponPart {
 
 oo::define ::BasicProjectileWeaponPart {
     method initDefaults_BasicProjectileWeaponPart {} {
-        my jset weaponLayerCircularStaticPool {}
+        my variable weaponLayerCircularStaticPool
+        set weaponLayerCircularStaticPool {}
     }
     method initFields_BasicProjectileWeaponPart {} {
         
@@ -35,7 +36,6 @@ oo::define ::BasicProjectileWeaponPart {
     constructor {animationInterface sourceLayerInterface weaponLayerCircularStaticPool weaponProperties scoreableInterface relativeRelationship} {
         my initDefaults_BasicProjectileWeaponPart
         next $animationInterface $sourceLayerInterface $weaponProperties $scoreableInterface $relativeRelationship
-        my initFields_BasicProjectileWeaponPart
         my jset weaponLayerCircularStaticPool $weaponLayerCircularStaticPool
     }
     

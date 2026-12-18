@@ -23,10 +23,11 @@ oo::class create ::BasicEventHandler {
 
 oo::define ::BasicEventHandler {
     method initDefaults_BasicEventHandler {} {
-        my jset logUtil {}
-        my jset commonStrings {}
-        my jset eventStrings {}
-        my jset eventListenerInterfaceList {}
+        my variable logUtil commonStrings eventStrings eventListenerInterfaceList
+        set logUtil {}
+        set commonStrings {}
+        set eventStrings {}
+        set eventListenerInterfaceList {}
     }
     method initFields_BasicEventHandler {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -70,15 +71,17 @@ oo::define ::BasicEventHandler {
     
 
     method addListenerSingleThreaded {eventListenerInterface} {
-        if {[expr {![[my jget eventListenerInterfaceList] contains $eventListenerInterface]}]} {
-            [my jget eventListenerInterfaceList] add $eventListenerInterface
+        my variable eventListenerInterfaceList
+        if {[expr {![$eventListenerInterfaceList contains $eventListenerInterface]}]} {
+            $eventListenerInterfaceList add $eventListenerInterface
         }
     }
     
 
     method addListenerInterface {eventListenerInterface} {
-        if {[expr {![[my jget eventListenerInterfaceList] contains $eventListenerInterface]}]} {
-            [my jget eventListenerInterfaceList] add $eventListenerInterface
+        my variable eventListenerInterfaceList
+        if {[expr {![$eventListenerInterfaceList contains $eventListenerInterface]}]} {
+            $eventListenerInterfaceList add $eventListenerInterface
         }
     }
     
@@ -94,11 +97,12 @@ oo::define ::BasicEventHandler {
     
 
     method fireEvent {eventObject} {
+        my variable eventListenerInterfaceList
         set eventListenerInterface {}
         set index 0
-        while {[expr {$index < [[my jget eventListenerInterfaceList] size]}]} {
+        while {[expr {$index < [$eventListenerInterfaceList size]}]} {
             try {
-                set eventListenerInterface [[my jget eventListenerInterfaceList] get $index]
+                set eventListenerInterface [$eventListenerInterfaceList get $index]
                 my process $eventObject $eventListenerInterface
             } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
@@ -120,19 +124,20 @@ oo::define ::BasicEventHandler {
     
 
     method toString {} {
+        my variable commonStrings eventStrings eventListenerInterfaceList
         set stringBuffer [::StringMaker new]
-        $stringBuffer append [[my jget eventStrings] jget TOTAL_LISTENERS]
-        $stringBuffer appendint [[my jget eventListenerInterfaceList] size]
+        $stringBuffer append [$eventStrings jget TOTAL_LISTENERS]
+        $stringBuffer appendint [$eventListenerInterfaceList size]
         set eventListenerInterface {}
         set index 0
-        while {[expr {$index < [[my jget eventListenerInterfaceList] size]}]} {
+        while {[expr {$index < [$eventListenerInterfaceList size]}]} {
             try {
-                set eventListenerInterface [[my jget eventListenerInterfaceList] get $index]
-                $stringBuffer append [[my jget eventStrings] jget LISTENER_LABEL]
+                set eventListenerInterface [$eventListenerInterfaceList get $index]
+                $stringBuffer append [$eventStrings jget LISTENER_LABEL]
                 $stringBuffer append [jstr $eventListenerInterface]
             } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
-                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget TOSTRING] $e
+                [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget TOSTRING] $e
             }
             jpostincr index 1
         }

@@ -11,63 +11,66 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.control.contraints.display.browser
 
-# Java interface
-package org::allbinary::logic::control::contraints::display::browser::DisplayInBrowserContraintsInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub isMountable {
-    my ($self) = @_;
-    die "abstract method isMountable";
+if {[info object isa class ::DisplayInBrowserContraintsInterface]} {
+    oo::define ::DisplayInBrowserContraintsInterface superclass ::JObject
+} else {
+oo::class create ::DisplayInBrowserContraintsInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::DisplayInBrowserContraintsInterface {
+    method initDefaults_DisplayInBrowserContraintsInterface {} {
+    }
+    method initFields_DisplayInBrowserContraintsInterface {} {
+        return
+    }
+    
 
-sub isFrameable {
-    my ($self) = @_;
-    die "abstract method isFrameable";
+    method isMountable {} {
+        ::error [jexception AbstractMethodError isMountable]
+    }
+    
+
+    method isFrameable {} {
+        ::error [jexception AbstractMethodError isFrameable]
+    }
+    
+
+    method isQuickFrameable {} {
+        ::error [jexception AbstractMethodError isQuickFrameable]
+    }
+    
+
+    method setMountable {canBeMounted} {
+        ::error [jexception AbstractMethodError setMountable]
+    }
+    
+
+    method setFrameable {canBeFramed} {
+        ::error [jexception AbstractMethodError setFrameable]
+    }
+    
+
+    method setQuickFrameable {canBeQuickFramed} {
+        ::error [jexception AbstractMethodError setQuickFrameable]
+    }
+    
+
+    method setMountedLink {mountedLink} {
+        ::error [jexception AbstractMethodError setMountedLink]
+    }
+    
+
+    method getMountedLink {} {
+        ::error [jexception AbstractMethodError getMountedLink]
+    }
+}
+jregisterclass {org.allbinary.logic.control.contraints.display.browser.DisplayInBrowserContraintsInterface} ::DisplayInBrowserContraintsInterface
+
+namespace eval ::DisplayInBrowserContraintsInterface {
 }
 
-
-sub isQuickFrameable {
-    my ($self) = @_;
-    die "abstract method isQuickFrameable";
-}
-
-
-sub setMountable {
-    my ($self, $canBeMounted) = @_;
-    die "abstract method setMountable";
-}
-
-
-sub setFrameable {
-    my ($self, $canBeFramed) = @_;
-    die "abstract method setFrameable";
-}
-
-
-sub setQuickFrameable {
-    my ($self, $canBeQuickFramed) = @_;
-    die "abstract method setQuickFrameable";
-}
-
-
-sub setMountedLink {
-    my ($self, $mountedLink) = @_;
-    die "abstract method setMountedLink";
-}
-
-
-sub getMountedLink {
-    my ($self) = @_;
-    die "abstract method getMountedLink";
-}
-
-
-1;
 

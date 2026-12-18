@@ -29,9 +29,7 @@ oo::define ::PlatformBitmapBaseFactory {
     }
 
     constructor {} {
-        my initDefaults_PlatformBitmapBaseFactory
         next
-        my initFields_PlatformBitmapBaseFactory
     }
     
 

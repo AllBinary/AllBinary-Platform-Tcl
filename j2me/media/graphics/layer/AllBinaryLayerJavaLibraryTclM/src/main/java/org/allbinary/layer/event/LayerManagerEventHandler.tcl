@@ -24,9 +24,10 @@ oo::class create ::LayerManagerEventHandler {
 
 oo::define ::LayerManagerEventHandler {
     method initDefaults_LayerManagerEventHandler {} {
-        my jset list {}
-        my jset CREATE {}
-        my jset DELETE {}
+        my variable list CREATE DELETE
+        set list {}
+        set CREATE {}
+        set DELETE {}
     }
     method initFields_LayerManagerEventHandler {} {
         my jset list [::BasicArrayListD new]
@@ -44,8 +45,9 @@ oo::define ::LayerManagerEventHandler {
     
 
     method addListener {layerManagerEventListener} {
-        if {[expr {![[my jget list] contains $layerManagerEventListener]}]} {
-            [my jget list] add $layerManagerEventListener
+        my variable list
+        if {[expr {![$list contains $layerManagerEventListener]}]} {
+            $list add $layerManagerEventListener
         }
     }
     
@@ -63,9 +65,10 @@ oo::define ::LayerManagerEventHandler {
     
 
     method fireEvent {eventObject} {
-        for {set index [[my jget list] size]} {[expr {[jpreincr index -1] >= 0}]} {} {
+        my variable list
+        for {set index [$list size]} {[expr {[jpreincr index -1] >= 0}]} {} {
             try {
-                set layerManagerEventListener [[[my jget list] jget objectArray] get $index]
+                set layerManagerEventListener [[$list jget objectArray] get $index]
                 $layerManagerEventListener onCreateLayerManagerEvent $eventObject
             } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
@@ -77,9 +80,10 @@ oo::define ::LayerManagerEventHandler {
     
 
     method fireDeleteEvent {eventObject} {
-        for {set index [[my jget list] size]} {[expr {[jpreincr index -1] >= 0}]} {} {
+        my variable list
+        for {set index [$list size]} {[expr {[jpreincr index -1] >= 0}]} {} {
             try {
-                set layerManagerEventListener [[[my jget list] jget objectArray] get $index]
+                set layerManagerEventListener [[$list jget objectArray] get $index]
                 $layerManagerEventListener onDeleteLayerManagerEvent $eventObject
             } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]

@@ -11,52 +11,56 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tables.user.commerce.inventory.order
 
-# Java interface
-package org::allbinary::data::tables::user::commerce::inventory::order::OrderItemsEntityInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::data::tables::BasicDataTableInterface';
-
-
-
-sub setStatus {
-    my ($self, $orderId, $groupId, $status) = @_;
-    die "abstract method setStatus";
+if {[info object isa class ::OrderItemsEntityInterface]} {
+    oo::define ::OrderItemsEntityInterface superclass ::JObject
+} else {
+oo::class create ::OrderItemsEntityInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::OrderItemsEntityInterface {
+    method initDefaults_OrderItemsEntityInterface {} {
+    }
+    method initFields_OrderItemsEntityInterface {} {
+        return
+    }
+    
 
-sub isEverythingShipped {
-    my ($self, $orderId) = @_;
-    die "abstract method isEverythingShipped";
+    method setStatus {orderId groupId status} {
+        ::error [jexception AbstractMethodError setStatus]
+    }
+    
+
+    method isEverythingShipped {orderId} {
+        ::error [jexception AbstractMethodError isEverythingShipped]
+    }
+    
+
+    method getBasketReview {orderId} {
+        ::error [jexception AbstractMethodError getBasketReview]
+    }
+    
+    method insert {args} {
+        if {[llength $args] == 2} {
+            lassign $args userName order
+        ::error [jexception AbstractMethodError insert]
+            return
+        }
+        if {[llength $args] == 1} {
+            lassign $args values
+        ::error [jexception AbstractMethodError insert]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+}
+jregisterclass {org.allbinary.data.tables.user.commerce.inventory.order.OrderItemsEntityInterface} ::OrderItemsEntityInterface {::BasicDataTableInterface}
+
+namespace eval ::OrderItemsEntityInterface {
 }
 
-
-sub getBasketReview {
-    my ($self, $orderId) = @_;
-    die "abstract method getBasketReview";
-}
-
-
-sub insert {
-    my ($self, $userName, $order) = @_;
-    die "abstract method insert";
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub insert {
-    my ($self, $values) = @_;
-    die "abstract method insert";
-}
-
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::user::commerce::inventory::basket::BasketReview ();
-use org::allbinary::business::user::commerce::inventory::order::OrderInterface ();
-use org::allbinary::data::tables::BasicDataTableInterface ();
-
-1;
 

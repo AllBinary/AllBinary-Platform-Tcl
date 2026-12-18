@@ -30,9 +30,7 @@ oo::define ::SpecialRightGameInputProcessor {
     }
     
     constructor {collidableDestroyableDamageableLayer} {
-        my initDefaults_SpecialRightGameInputProcessor
         next $collidableDestroyableDamageableLayer
-        my initFields_SpecialRightGameInputProcessor
     }
     
 

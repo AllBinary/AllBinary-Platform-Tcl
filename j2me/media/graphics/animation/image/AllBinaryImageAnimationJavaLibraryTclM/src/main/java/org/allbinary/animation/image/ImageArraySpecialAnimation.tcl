@@ -24,9 +24,10 @@ oo::class create ::ImageArraySpecialAnimation {
 
 oo::define ::ImageArraySpecialAnimation {
     method initDefaults_ImageArraySpecialAnimation {} {
-        my jset timeDelayHelper {}
-        my jset loopCount 0
-        my jset loopCountTotal 0
+        my variable timeDelayHelper loopCount loopCountTotal
+        set timeDelayHelper {}
+        set loopCount 0
+        set loopCountTotal 0
     }
     method initFields_ImageArraySpecialAnimation {} {
         my jset timeDelayHelper [::TimeDelayHelper new 270]

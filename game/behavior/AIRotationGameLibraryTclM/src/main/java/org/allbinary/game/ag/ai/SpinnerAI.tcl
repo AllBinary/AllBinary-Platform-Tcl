@@ -24,8 +24,9 @@ oo::class create ::SpinnerAI {
 
 oo::define ::SpinnerAI {
     method initDefaults_SpinnerAI {} {
-        my jset isEven false
-        my jset direction {}
+        my variable isEven direction
+        set isEven false
+        set direction {}
     }
     method initFields_SpinnerAI {} {
         
@@ -36,13 +37,13 @@ oo::define ::SpinnerAI {
     constructor {direction ownerLayerInterface gameInput} {
         my initDefaults_SpinnerAI
         next $ownerLayerInterface $gameInput
-        my initFields_SpinnerAI
         my jset direction $direction
     }
     
 
     method processAI {allBinaryLayerManager} {
-        if {[my jget isEven]} {
+        my variable isEven
+        if {$isEven} {
             my [jsupermethod [self class] processKeyAI] [[my jget direction] get 0]
             my jset isEven false
         } else {

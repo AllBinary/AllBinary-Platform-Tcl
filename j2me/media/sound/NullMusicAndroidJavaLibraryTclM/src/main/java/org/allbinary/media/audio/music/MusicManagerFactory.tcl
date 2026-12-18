@@ -11,30 +11,34 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.media.audio.music
 
-package org::allbinary::media::audio::music::MusicManagerFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::MusicManagerFactory]} {
+    oo::define ::MusicManagerFactory superclass ::JObject
+} else {
+oo::class create ::MusicManagerFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::MusicManagerFactory {
+    method initDefaults_MusicManagerFactory {} {
+    }
+    method initFields_MusicManagerFactory {} {
+        return
+    }
 
-sub createMusicManager {
-    my ($class, $soundList) = @_;
-        return 'org::allbinary::media::audio::music::MusicManager'->new('org::allbinary::media::audio::music::MusicService', $soundList);
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.media.audio.music.MusicManagerFactory} ::MusicManagerFactory
+
+namespace eval ::MusicManagerFactory {
+    proc createMusicManager {soundList} {
+        return [::MusicManager new {::MusicService} $soundList]
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::media::audio::music::MusicManager ();
-
-1;
 

@@ -30,9 +30,7 @@ oo::define ::OpenGLESGL11ExtImageFactory {
     }
 
     constructor {} {
-        my initDefaults_OpenGLESGL11ExtImageFactory
         next
-        my initFields_OpenGLESGL11ExtImageFactory
     }
     
 

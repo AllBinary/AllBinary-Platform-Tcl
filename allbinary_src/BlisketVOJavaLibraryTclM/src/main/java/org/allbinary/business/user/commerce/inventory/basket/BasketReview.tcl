@@ -11,143 +11,129 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.inventory.basket
 
-package org::allbinary::business::user::commerce::inventory::basket::BasketReview;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{items} = 'org::allbinary::util::BasicArrayListD'->new();
+if {[info object isa class ::BasketReview]} {
+    oo::define ::BasketReview superclass ::JObject
+} else {
+oo::class create ::BasketReview {
+    superclass ::JObject
+}
 }
 
+oo::define ::BasketReview {
+    method initDefaults_BasketReview {} {
+        my variable items
+        set items {}
+    }
+    method initFields_BasketReview {} {
+        my jset items [::BasicArrayListD new]
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_BasketReview
+        next
+        my initFields_BasketReview
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
+    method isValid {} {
+        return true
+    }
+    
 
+    method addItem {item} {
+        [my jget items] add $item
+    }
+    
 
-sub isValid {
-    my ($self) = @_;
-        return 1;
-}
+    method getItems {} {
+        return [my jget items]
+    }
+    
 
-
-sub addItem {
-    my ($self, $item) = @_;
-        $self->{items}->add($item);
-}
-
-
-sub getItems {
-    my ($self) = @_;
-        return $self->{items};
-}
-
-
-sub removeItem {
-    my ($self, $id) = @_;
-        my $itemArray = $self->{items}->toArray();
-        my $size = scalar(@{$itemArray});
-        for (my $index = 0; $index < $size; $index++) {
-            my $item = $itemArray->[$index];
-            if ($item->getId()->compareTo($id) == 0) {
-                $self->{items}->remove($item);
+    method removeItem {id} {
+        my variable items
+        set itemArray [$items toArray]
+        set size [$itemArray length]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set item [$itemArray get $index]
+            if {[expr {[[$item getId] compareTo $id] == 0}]} {
+                $items remove $item
             }
         }
-}
+    }
+    
 
-
-sub adjustItem {
-    my ($self, $id, $num) = @_;
-        my $itemArray = $self->{items}->toArray();
-        my $size = scalar(@{$itemArray});
-        for (my $index = 0; $index < $size; $index++) {
-            my $item = $itemArray->[$index];
-            if ($item->getId()->compareTo($id) == 0) {
-                $item->setNumber($num);
+    method adjustItem {id num} {
+        set itemArray [[my jget items] toArray]
+        set size [$itemArray length]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set item [$itemArray get $index]
+            if {[expr {[[$item getId] compareTo $id] == 0}]} {
+                $item setNumber $num
             }
         }
-}
+    }
+    
 
-
-sub getTotalWeight {
-    my ($self) = @_;
-        my $weightFloat = 0.0;
-        my $itemArray = $self->{items}->toArray();
-        my $size = scalar(@{$itemArray});
-        for (my $index = 0; $index < $size; $index++) {
-            my $item = $itemArray->[$index];
-            $weightFloat += $item->getWeight();
+    method getTotalWeight {} {
+        set weightFloat 0.0
+        set itemArray [[my jget items] toArray]
+        set size [$itemArray length]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set item [$itemArray get $index]
+            set weightFloat [expr {$weightFloat + [junbox [$item getWeight] floatValue]}]
         }
-        return $weightFloat->toString();
-}
+        return [jstr $weightFloat]
+    }
+    
 
+    method getNumberOfItems {} {
+        return [[my jget items] size]
+    }
+    
 
-sub getNumberOfItems {
-    my ($self) = @_;
-        return $self->{items}->size();
-}
-
-
-sub getIds {
-    my ($self) = @_;
-        my $idSet = 'java::util::HashSet'->new();
-        my $itemArray = $self->{items}->toArray();
-        my $size = scalar(@{$itemArray});
-        for (my $index = 0; $index < $size; $index++) {
-            my $item = $itemArray->[$index];
-            $idSet->add($item->getId());
+    method getIds {} {
+        set idSet [::HashSet new]
+        set itemArray [[my jget items] toArray]
+        set size [$itemArray length]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set item [$itemArray get $index]
+            $idSet add [$item getId]
         }
-        return $idSet;
-}
+        return $idSet
+    }
+    
 
-
-sub getNumberOf {
-    my ($self, $id) = @_;
-        my $itemArray = $self->{items}->toArray();
-        my $size = scalar(@{$itemArray});
-        for (my $index = 0; $index < $size; $index++) {
-            my $item = $itemArray->[$index];
-            if ($item->getId()->compareTo($id) == 0) {
-                return $item->getNumber();
+    method getNumberOf {id} {
+        set itemArray [[my jget items] toArray]
+        set size [$itemArray length]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set item [$itemArray get $index]
+            if {[expr {[[$item getId] compareTo $id] == 0}]} {
+                return [$item getNumber]
             }
         }
-        return 0;
-}
+        return 0
+    }
+    
 
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-        my $node = $document->createElement($org::allbinary::business::user::commerce::inventory::basket::BasketData::BASKET);
-        my $itemArray = $self->{items}->toArray();
-        my $size = scalar(@{$itemArray});
-        for (my $index = 0; $index < $size; $index++) {
-            my $item = $itemArray->[$index];
-            $node->appendChild('org::allbinary::business::user::commerce::inventory::item::ItemView'->new($item, 'org::allbinary::util::BasicArrayListD'->new())->toXmlNode($document));
+    method toXmlNode {document} {
+        set node [$document createElement [::BasketData::staticGet_BASKET]]
+        set itemArray [[my jget items] toArray]
+        set size [$itemArray length]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set item [$itemArray get $index]
+            $node appendChild [[::ItemView new $item [::BasicArrayListD new]] toXmlNode $document]
         }
-        return $node;
+        return $node
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.inventory.basket.BasketReview} ::BasketReview
+
+namespace eval ::BasketReview {
 }
 
-use java::lang::Object ();
-# use java::util::HashSet ();
-# use java::util::Set ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::user::commerce::inventory::item::Item ();
-use org::allbinary::business::user::commerce::inventory::item::ItemView ();
-use org::allbinary::logic::StdUtil ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::business::user::commerce::inventory::basket::BasketData ();
-
-1;
 

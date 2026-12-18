@@ -30,9 +30,7 @@ oo::define ::DemoGameMidletEventHandler {
     }
     
     constructor {} {
-        my initDefaults_DemoGameMidletEventHandler
         next
-        my initFields_DemoGameMidletEventHandler
     }
     
     

@@ -23,8 +23,9 @@ oo::class create ::Sound {
 
 oo::define ::Sound {
     method initDefaults_Sound {} {
-        my jset resource {}
-        my jset player {}
+        my variable resource player
+        set resource {}
+        set player {}
     }
     method initFields_Sound {} {
         

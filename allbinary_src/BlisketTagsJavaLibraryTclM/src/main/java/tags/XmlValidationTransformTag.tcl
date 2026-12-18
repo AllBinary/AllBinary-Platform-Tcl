@@ -11,71 +11,70 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package tags
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TransformTag}
 
-package tags::XmlValidationTransformTag;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'tags::TransformTag';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::XmlValidationTransformTag]} {
+    oo::define ::XmlValidationTransformTag superclass ::TransformTag
+} else {
+oo::class create ::XmlValidationTransformTag {
+    superclass ::TransformTag
+}
 }
 
+oo::define ::XmlValidationTransformTag {
+    method initDefaults_XmlValidationTransformTag {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_XmlValidationTransformTag {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_XmlValidationTransformTag
+        next
+        my initFields_XmlValidationTransformTag
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
-}
-
-
-# throws Exception
-sub isValid {
-    my ($self) = @_;
+    method isValid {} {
         try {
-            my $helperClass = ref($self->getHelper());
-            my $method = $helperClass->getMethod($self->{commonStrings}->{IS_VALID}, undef);
-            my $result = $method->invoke($self->getHelper(), undef);
-            return $result;
-        } catch ($e) {
-            if ($tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{IS_VALID}, $e);
+            set helperClass [jclassname [my getHelper]]
+            set method [$helperClass getMethod [[my jget commonStrings] jget IS_VALID] {}]
+            set result [$method invoke [my getHelper] {}]
+            return [junbox $result booleanValue]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget IS_VALID] $e
             }
-            die $e;
+            ::error $e
         }
-}
+    }
+    
 
-
-# throws JspTagException
-sub doStartTag {
-    my ($self) = @_;
+    method doStartTag {} {
         try {
-            $self->setHelper();
-            if ($self->isValid()) {
-                $self->SUPER::doStartTag();
-                return $self->{EVAL_BODY_INCLUDE};
+            my setHelper
+            if {[my isValid]} {
+                my [jsupermethod [self class] doStartTag]
+                return [my jget EVAL_BODY_INCLUDE]
             } else {
-                $self->SUPER::doStartTag();
-                return $self->{SKIP_BODY};
+                my [jsupermethod [self class] doStartTag]
+                return [my jget SKIP_BODY]
             }
-        } catch ($e) {
-            'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagLicensingRedirect($self->{pageContext}, $e);
-            return $self->{SKIP_BODY};
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::AbResponseHandler::sendJspTagLicensingRedirect [my jget pageContext] $e
+            return [::TransformTag::staticGet_SKIP_BODY]
         }
+    }
+}
+jregisterclass {tags.XmlValidationTransformTag} ::XmlValidationTransformTag
+
+namespace eval ::XmlValidationTransformTag {
 }
 
-use java::lang::Object ();
-# use java::lang::reflect::Method ();
-# use javax::servlet::jsp::JspTagException ();
-use org::allbinary::logic::communication::http::request::AbResponseHandler ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-use tags::TransformTag ();
-
-1;
 

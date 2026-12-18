@@ -11,38 +11,44 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.graphics.j2me.workarea.color
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::JPanel}
 
-package org::allbinary::graphics::j2me::workarea::color::ColorChooser;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{jColorChooser1} = undef;
+if {[info object isa class ::ColorChooser]} {
+    oo::define ::ColorChooser superclass ::JPanel
+} else {
+oo::class create ::ColorChooser {
+    superclass ::JPanel
+}
 }
 
+oo::define ::ColorChooser {
+    method initDefaults_ColorChooser {} {
+        my variable jColorChooser1
+        set jColorChooser1 {}
+    }
+    method initFields_ColorChooser {} {
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_ColorChooser
+        next
+        my initComponents
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->initComponents();
-    return $self;
+    method initComponents {} {
+        my variable jColorChooser1
+        my jset jColorChooser1 [::JColorChooser new]
+        my setLayout [::BorderLayout new]
+        my add $jColorChooser1 [::BorderLayout::staticGet_CENTER]
+    }
+}
+jregisterclass {org.allbinary.graphics.j2me.workarea.color.ColorChooser} ::ColorChooser
+
+namespace eval ::ColorChooser {
 }
 
-
-sub initComponents {
-    my ($self) = @_;
-        $self->{jColorChooser1} = 'javax::swing::JColorChooser'->new();
-        $self->setLayout('java::awt::BorderLayout'->new());
-        $self->add($self->{jColorChooser1}, $org::allbinary::graphics::j2me::workarea::color::java::awt->{BorderLayout}->{CENTER});
-}
-
-use java::lang::Object ();
-
-1;
 

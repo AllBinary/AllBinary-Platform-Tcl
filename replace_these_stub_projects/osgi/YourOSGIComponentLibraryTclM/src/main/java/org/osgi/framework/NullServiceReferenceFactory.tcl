@@ -11,37 +11,56 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.osgi.framework
 
-package org::osgi::framework::NullServiceReferenceFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::osgi::framework::NullServiceReferenceFactory'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{NULL_SERVICE_REFERENCE} = 'org::osgi::framework::NullServiceReference'->new();
+if {[info object isa class ::NullServiceReferenceFactory]} {
+    oo::define ::NullServiceReferenceFactory superclass ::JObject
+} else {
+oo::class create ::NullServiceReferenceFactory {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+oo::define ::NullServiceReferenceFactory {
+    method initDefaults_NullServiceReferenceFactory {} {
+        my variable NULL_SERVICE_REFERENCE
+        set NULL_SERVICE_REFERENCE {}
+    }
+    method initFields_NullServiceReferenceFactory {} {
+        my jset NULL_SERVICE_REFERENCE [::NullServiceReference new]
+        return
+    }
+
+    constructor {} {
+        my initDefaults_NullServiceReferenceFactory
+        next
+        my initFields_NullServiceReferenceFactory
+    }
+    
+}
+jregisterclass {org.osgi.framework.NullServiceReferenceFactory} ::NullServiceReferenceFactory
+
+namespace eval ::NullServiceReferenceFactory {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::NullServiceReferenceFactory new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::NullServiceReferenceFactory::staticGet_instance]
+    }
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::osgi::framework::NullServiceReferenceFactory::instance;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::osgi::framework::NullServiceReference ();
-
-1;
 

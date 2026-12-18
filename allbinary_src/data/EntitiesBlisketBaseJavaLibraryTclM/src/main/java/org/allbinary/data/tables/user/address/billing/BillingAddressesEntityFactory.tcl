@@ -11,56 +11,70 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tables.user.address.billing
 
-package org::allbinary::data::tables::user::address::billing::BillingAddressesEntityFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::data::tables::user::address::billing::BillingAddressesEntityFactory'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::BillingAddressesEntityFactory]} {
+    oo::define ::BillingAddressesEntityFactory superclass ::JObject
+} else {
+oo::class create ::BillingAddressesEntityFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::BillingAddressesEntityFactory {
+    method initDefaults_BillingAddressesEntityFactory {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_BillingAddressesEntityFactory {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_BillingAddressesEntityFactory
+        next
+        my initFields_BillingAddressesEntityFactory
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::data::tables::user::address::billing::BillingAddressesEntityFactory::instance;
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($self, $userName) = @_;
+    method getInstance {userName} {
         try {
-            return 'org::allbinary::data::tables::user::address::billing::BillingAddressesEntity'->new($userName);
-        } catch ($e) {
-            if ($org::allbinary::data::tables::user::address::billing::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::user::address::billing::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{ENTITYFACTORYERROR})) {
-                my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-                $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{GET_INSTANCE}, $e);
+            return [::BillingAddressesEntity new $userName]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget ENTITYFACTORYERROR]]} {
+                set commonStrings [::CommonStrings::getInstance]
+                [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget GET_INSTANCE] $e
             }
-            return undef;
+            return {}
         }
+    }
+}
+jregisterclass {org.allbinary.data.tables.user.address.billing.BillingAddressesEntityFactory} ::BillingAddressesEntityFactory
+
+namespace eval ::BillingAddressesEntityFactory {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::BillingAddressesEntityFactory new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::BillingAddressesEntityFactory::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::data::tables::user::address::StreetAddressesEntity ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::data::tables::user::address::billing::BillingAddressesEntity ();
-
-1;
 

@@ -11,169 +11,202 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.system.loader
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ClassLoader}
 
-package org::allbinary::logic::system::loader::AbeClassLoader;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::system::loader::ClassLoader';
-
-tie our $classes, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap() };
-our $PATH;
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{abCryptUtil} = 'org::allbinary::logic::system::security::AbCryptUtil'->getInstance();
-    $self->{LOAD_CLASS} = "loadClass";
-    $self->{ENCRYPTED_EXTENSION} = 'org::allbinary::logic::io::path::AbPathData'->getInstance()->{EXTENSION_SEP} . "abc";
-    $self->{key} = undef;
+if {[info object isa class ::AbeClassLoader]} {
+    oo::define ::AbeClassLoader superclass ::ClassLoader
+} else {
+oo::class create ::AbeClassLoader {
+    superclass ::ClassLoader
+}
 }
 
+oo::define ::AbeClassLoader {
+    method initDefaults_AbeClassLoader {} {
+        my variable logUtil abCryptUtil LOAD_CLASS ENCRYPTED_EXTENSION key
+        set logUtil {}
+        set abCryptUtil {}
+        set LOAD_CLASS {}
+        set ENCRYPTED_EXTENSION {}
+        set key {}
+    }
+    method initFields_AbeClassLoader {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset abCryptUtil [::AbCryptUtil::getInstance]
+        my jset LOAD_CLASS "loadClass"
+        my jset ENCRYPTED_EXTENSION [string cat [[::AbPathData::getInstance] jget EXTENSION_SEP] "abc"]
+        
+        return
+    }
+    
+    constructor {parent key} {
+        my initDefaults_AbeClassLoader
+        next $parent
+        my initFields_AbeClassLoader
+        my jset key $key
+        ::AbeClassLoader::staticSet_PATH [string cat [::URLGLOBALS::getWebappPath] "WEB-INF/classes/"]
+    }
+    
 
-sub new {
-    my ($class, $parent, $key) = @_;
-    my $self = $class->SUPER::new($parent);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{key} = $key;
-        $org::allbinary::logic::system::loader::AbeClassLoader::PATH = $org::allbinary::logic::system::loader::org::allbinary->{globals}->{URLGLOBALS}->getWebappPath() . "WEB-INF/classes/";
-    return $self;
-}
-
-
-sub findLoadedClass1 {
-    my ($self, $name) = @_;
-        return $org::allbinary::logic::system::loader::AbeClassLoader::classes->get($name);
-}
-
-
-# throws ClassNotFoundException
-sub loadClass {
-    my ($self, $name) = @_;
-        return $self->loadClass($name, 0);
-}
-
-
-# throws ClassNotFoundException
-# Java overloaded method: Perl keeps the last definition
-sub loadClass {
-    my ($self, $name, $resolve) = @_;
-        my $loadedWith = "findLoadedClass1";
-        my $logBuffer = 'org::allbinary::logic::communication::log::LogBuffer'->new();
+    method findLoadedClass1 {name} {
+        return [[::AbeClassLoader::staticGet_classes] get $name]
+    }
+    
+    method loadClass {args} {
+        if {[llength $args] == 1} {
+            lassign $args name
+        return [my loadClass $name false]
+            return
+        }
+        if {[llength $args] == 2} {
+            lassign $args name resolve
+        my variable LOAD_CLASS
+        set loadedWith "findLoadedClass1"
+        set logBuffer [::LogBuffer new]
         try {
-            my $myClass = $self->findLoadedClass1($name);
-            if (!defined($myClass)) {
+            set myClass [my findLoadedClass1 $name]
+            if {[expr {$myClass eq {}}]} {
                 try {
-                    $loadedWith = "super.loadClass";
-                    my $normalClass = $self->SUPER::loadClass($name, $resolve);
-                    if (defined($normalClass)) {
-                        return $normalClass;
+                    set loadedWith "super.loadClass"
+                    set normalClass [my [jsupermethod [self class] loadClass] $name $resolve]
+                    if {[expr {$normalClass ne {}}]} {
+                        return $normalClass
                     }
-                } catch ($e) {
-                    $logBuffer->add('org::allbinary::logic::communication::log::LogFactory'->getInstance("Failed to Load Class: " . $name . "\nwith: " . $loadedWith, $self, $self->{LOAD_CLASS}, $e));
+                } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+                    $logBuffer add [::LogFactory::getInstance [string cat [string cat [string cat "Failed to Load Class: " $name] "\nwith: "] $loadedWith] [self] $LOAD_CLASS $e]
                 }
-                my $classBytes = $self->loadClassBytesFromFile($name);
-                if (!defined($classBytes)) {
-                    die ("My Bytes not loaded for: " . $name . "\nwith: " . "loadClassBytes");
+                set classBytes [my loadClassBytesFromFile $name]
+                if {[expr {$classBytes eq {}}]} {
+                    ::error [jexception ClassNotFoundException [string cat [string cat [string cat "My Bytes not loaded for: " $name] "\nwith: "] "loadClassBytes"]]
                 }
-                $myClass = $self->defineClass($name, $classBytes, 0, scalar(@{$classBytes}));
-                if (!defined($myClass)) {
-                    die ("My Class Not Defineable for: " . $name . "\nwith: " . "loadClassBytes");
+                set myClass [my defineClass $name $classBytes 0 [$classBytes length]]
+                if {[expr {$myClass eq {}}]} {
+                    ::error [jexception ClassNotFoundException [string cat [string cat [string cat "My Class Not Defineable for: " $name] "\nwith: "] "loadClassBytes"]]
                 }
-                $org::allbinary::logic::system::loader::AbeClassLoader::classes->put($name, $myClass);
+                [::AbeClassLoader::staticGet_classes] put $name $myClass
             } else {
-                $logBuffer->add('org::allbinary::logic::communication::log::LogFactory'->getInstanceF("Already Loaded: " . $name . "\nwith: " . $loadedWith, $self, $self->{LOAD_CLASS}));
+                $logBuffer add [::LogFactory::getInstanceF [string cat [string cat [string cat "Already Loaded: " $name] "\nwith: "] $loadedWith] [self] $LOAD_CLASS]
             }
-            $self->resolveClass($myClass);
-            return $myClass;
-        } catch ($e) {
-            if ($org::allbinary::logic::system::loader::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::system::loader::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{LOADERERROR})) {
-                $logBuffer->logAll();
-                $self->{logUtil}->put("Failure loading: " . $name . "\nwith: " . $loadedWith, $self, $self->{LOAD_CLASS}, $e);
+            my resolveClass $myClass
+            return $myClass
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget LOADERERROR]]} {
+                $logBuffer logAll
+                [my jget logUtil] put [string cat [string cat [string cat "Failure loading: " $name] "\nwith: "] $loadedWith] [self] $LOAD_CLASS $e
             }
-            return undef;
+            return {}
         }
-}
-
-
-sub loadClassBytesFromFile {
-    my ($self, $name) = @_;
-        my $in = undef;
-        my $cname = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-        try {
-            $cname = $org::allbinary::logic::system::loader::AbeClassLoader::PATH . join('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATORCHAR}, split(quotemeta("."), $name, -1)) . $self->{ENCRYPTED_EXTENSION};
-            $in = 'java::io::FileInputStream'->new($cname);
-            my $decrypted = $self->{abCryptUtil}->decrypt($in, $self->{key});
-            return $decrypted;
-        } catch ($e) {
-            if ($org::allbinary::logic::system::loader::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::system::loader::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{LOADERERROR})) {
-                $self->{logUtil}->put("(Before LogBuffer Output) Failure loading Encrypted: " . $name . " File: " . $cname, "AbeClassLoader", "loadClassBytes", $e);
-            }
-            'org::allbinary::logic::io::StreamUtil'->getInstance()->close($in);
+            return
         }
-        return undef;
-}
+        return [next {*}$args]
+    }
+    
+    
 
-
-# throws ClassNotFoundException
-sub oldLoadClass {
-    my ($self, $name, $resolve) = @_;
-        my $loadedWith = "findLoadedClass1";
+    method loadClassBytesFromFile {name} {
+        my variable logUtil
+        set in {}
+        set cname [[::StringUtil::getInstance] jget EMPTY_STRING]
         try {
-            my $myClass = $self->findLoadedClass1($name);
-            if (!defined($myClass)) {
+            set cname [string cat [string cat [::AbeClassLoader::staticGet_PATH] [jreplace $name [scan "." %c] [[::AbPathData::getInstance] jget SEPARATORCHAR]]] [my jget ENCRYPTED_EXTENSION]]
+            set in [::FileInputStream new $cname]
+            set decrypted [[my jget abCryptUtil] decrypt $in [my jget key]]
+            return $decrypted
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget LOADERERROR]]} {
+                $logUtil put [string cat [string cat [string cat "(Before LogBuffer Output) Failure loading Encrypted: " $name] " File: "] $cname] "AbeClassLoader" "loadClassBytes" $e
+            }
+            [::StreamUtil::getInstance] close $in
+        }
+        return {}
+    }
+    
+
+    method oldLoadClass {name resolve} {
+        my variable logUtil LOAD_CLASS
+        set loadedWith "findLoadedClass1"
+        try {
+            set myClass [my findLoadedClass1 $name]
+            if {[expr {$myClass eq {}}]} {
                 try {
-                    $loadedWith = "super.loadClass";
-                    my $normalClass = $self->SUPER::loadClass($name, $resolve);
-                    if (defined($normalClass)) {
-                        return $normalClass;
+                    set loadedWith "super.loadClass"
+                    set normalClass [my [jsupermethod [self class] loadClass] $name $resolve]
+                    if {[expr {$normalClass ne {}}]} {
+                        return $normalClass
                     }
-                } catch ($e) {
-                    if ($org::allbinary::logic::system::loader::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::system::loader::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{LOADER})) {
-                        $self->{logUtil}->putF("Failed Loaded Class: " . $name . " with: " . $loadedWith, $self, $self->{LOAD_CLASS});
+                } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+                    if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget LOADER]]} {
+                        $logUtil putF [string cat [string cat [string cat "Failed Loaded Class: " $name] " with: "] $loadedWith] [self] $LOAD_CLASS
                     }
                 }
-                $loadedWith = "loadClassBytes";
-                my $classBytes = $self->loadClassBytesFromFile($name);
-                if (!defined($classBytes)) {
-                    die ("Bytes not loaded for: " . $name);
+                set loadedWith "loadClassBytes"
+                set classBytes [my loadClassBytesFromFile $name]
+                if {[expr {$classBytes eq {}}]} {
+                    ::error [jexception ClassNotFoundException [string cat "Bytes not loaded for: " $name]]
                 }
-                $myClass = $self->defineClass($name, $classBytes, 0, scalar(@{$classBytes}));
-                if (!defined($myClass)) {
-                    die ("Class Not Defineable for: " . $name);
+                set myClass [my defineClass $name $classBytes 0 [$classBytes length]]
+                if {[expr {$myClass eq {}}]} {
+                    ::error [jexception ClassNotFoundException [string cat "Class Not Defineable for: " $name]]
                 }
-                $org::allbinary::logic::system::loader::AbeClassLoader::classes->put($name, $myClass);
+                [::AbeClassLoader::staticGet_classes] put $name $myClass
             } else {
-                if ($org::allbinary::logic::system::loader::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::system::loader::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{LOADER})) {
-                    $self->{logUtil}->putF("Already Loaded: " . $name . " with: " . $loadedWith, $self, $self->{LOAD_CLASS});
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget LOADER]]} {
+                    $logUtil putF [string cat [string cat [string cat "Already Loaded: " $name] " with: "] $loadedWith] [self] $LOAD_CLASS
                 }
             }
-            $self->resolveClass($myClass);
-            return $myClass;
-        } catch ($e) {
-            if ($org::allbinary::logic::system::loader::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::system::loader::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{LOADERERROR})) {
-                $self->{logUtil}->put("Failure loading: " . $name, "AbeClassLoader", $self->{LOAD_CLASS}, $e);
+            my resolveClass $myClass
+            return $myClass
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget LOADERERROR]]} {
+                $logUtil put [string cat "Failure loading: " $name] "AbeClassLoader" $LOAD_CLASS $e
             }
-            return undef;
+            return {}
         }
+    }
+}
+jregisterclass {org.allbinary.logic.system.loader.AbeClassLoader} ::AbeClassLoader
+
+namespace eval ::AbeClassLoader {
+    variable classesValue {}
+    variable classesSet 0
+    proc staticGet_classes {} {
+        variable classesValue
+        variable classesSet
+        if {!$classesSet} {
+            set classesSet 1
+            set classesValue [[::StdUtil::getInstance] createHashMap]
+        }
+        return $classesValue
+    }
+    proc staticSet_classes {value} {
+        variable classesValue
+        variable classesSet
+        set classesSet 1
+        set classesValue $value
+    }
+    variable PATHValue {}
+    variable PATHSet 0
+    proc staticGet_PATH {} {
+        variable PATHValue
+        variable PATHSet
+        if {!$PATHSet} {
+            set PATHSet 1
+            set PATHValue {}
+        }
+        return $PATHValue
+    }
+    proc staticSet_PATH {value} {
+        variable PATHValue
+        variable PATHSet
+        set PATHSet 1
+        set PATHValue $value
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use java::io::FileInputStream ();
-# use java::io::IOException ();
-# use java::util::Map ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogBuffer ();
-use org::allbinary::logic::communication::log::LogFactory ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::StreamUtil ();
-use org::allbinary::logic::io::path::AbPathData ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::system::security::AbCryptUtil ();
-use org::allbinary::logic::system::loader::ClassLoader ();
-
-1;
 

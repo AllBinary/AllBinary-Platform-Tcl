@@ -11,64 +11,73 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.time
 
-package org::allbinary::business::time::Time;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{timeLong} = undef;
+if {[info object isa class ::Time]} {
+    oo::define ::Time superclass ::JObject
+} else {
+oo::class create ::Time {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of Time takes " . scalar(@arguments) . " arguments";
+oo::define ::Time {
+    method initDefaults_Time {} {
+        my variable timeLong
+        set timeLong {}
+    }
+    method initFields_Time {} {
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_Time
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {String}]} {
+                lassign $jctorArgs time
+                lappend jctorCalls [list jctor_Time_1 {*}$jctorArgs]
+                next 
+                break
+            }
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {LONG}]} {
+                lassign $jctorArgs time
+                lappend jctorCalls [list jctor_Time_2 {*}$jctorArgs]
+                next 
+                break
+            }
+            ::error "No matching Time constructor for [llength $jctorArgs] arguments"
+        }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_Time_1 {time} {
+        my jset timeLong $time
+    }
+    
+    method jctor_Time_2 {time} {
+        my jset timeLong $time
+    }
+    
+
+    method getLong {} {
+        return [my jget timeLong]
+    }
+    
+
+    method getlong {} {
+        return [junbox [my jget timeLong] longValue]
+    }
+    
+
+    method toString {} {
+        return [jstr [my getLong]]
+    }
+}
+jregisterclass {org.allbinary.business.time.Time} ::Time
+
+namespace eval ::Time {
 }
 
-
-sub _new1 {
-    my ($class, $time) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{timeLong} = $time;
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $time) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{timeLong} = $time;
-    return $self;
-}
-
-
-sub getLong {
-    my ($self) = @_;
-        return $self->{timeLong};
-}
-
-
-sub getlong {
-    my ($self) = @_;
-        return int($self->{timeLong});
-}
-
-
-sub toString {
-    my ($self) = @_;
-        return $self->getLong()->toString();
-}
-
-use java::lang::Object ();
-
-1;
 

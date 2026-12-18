@@ -11,264 +11,260 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.quoterequest
 
-package org::allbinary::business::user::quoterequest::QuoteRequest;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{id} = undef;
-    $self->{userName} = undef;
-    $self->{projectInfo} = undef;
-    $self->{userComments} = undef;
-    $self->{budget} = undef;
-    $self->{timeFrame} = undef;
-    $self->{comments} = undef;
+if {[info object isa class ::QuoteRequest]} {
+    oo::define ::QuoteRequest superclass ::JObject
+} else {
+oo::class create ::QuoteRequest {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new2(@arguments) if scalar(@arguments) == 2;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of QuoteRequest takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new2 {
-    my ($class, $userName, $request) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        my $quoteRequestData = 'org::allbinary::business::quoterequest::QuoteRequestData'->getInstance();
-        $self->{id} = 'org::allbinary::data::generator::QuoteRequestIdGenerator'->new()->getNext();
-        $self->setUserName($userName);
-        $self->setProjectInfo($request->getParameter($quoteRequestData->{PROJECT_INFO}));
-        $self->setUserComments($request->getParameter($quoteRequestData->{CUSTOMER_COMMENTS}));
-        $self->setBudget($request->getParameter($quoteRequestData->{BUDGET}));
-        $self->setTimeFrame($request->getParameter($quoteRequestData->{TIMEFRAME}));
-        $self->setComments($request->getParameter($quoteRequestData->{COMMENTS}));
-        if ($org::allbinary::business::user::quoterequest::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::user::quoterequest::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPER})) {
-            $self->{logUtil}->putF("Created with: " . $self->toHashMap(), $self, $self->{commonStrings}->{CONSTRUCTOR});
+oo::define ::QuoteRequest {
+    method initDefaults_QuoteRequest {} {
+        my variable logUtil commonStrings id userName projectInfo userComments budget timeFrame comments
+        set logUtil {}
+        set commonStrings {}
+        set id {}
+        set userName {}
+        set projectInfo {}
+        set userComments {}
+        set budget {}
+        set timeFrame {}
+        set comments {}
+    }
+    method initFields_QuoteRequest {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        
+        
+        
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_QuoteRequest
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 2} {
+                lassign $jctorArgs userName request
+                lappend jctorCalls [list jctor_QuoteRequest_1 {*}$jctorArgs]
+                next 
+                my initFields_QuoteRequest
+                break
+            }
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs hashMap
+                lappend jctorCalls [list jctor_QuoteRequest_2 {*}$jctorArgs]
+                next 
+                my initFields_QuoteRequest
+                break
+            }
+            ::error "No matching QuoteRequest constructor for [llength $jctorArgs] arguments"
         }
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $hashMap) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        my $quoteRequestData = 'org::allbinary::business::quoterequest::QuoteRequestData'->getInstance();
-        $self->{id} = $hashMap->get($quoteRequestData->{ID});
-        $self->setUserName($hashMap->get($org::allbinary::business::user::UserData::USERNAME));
-        $self->setProjectInfo($hashMap->get($quoteRequestData->{PROJECT_INFO}));
-        $self->setUserComments($hashMap->get($quoteRequestData->{CUSTOMER_COMMENTS}));
-        $self->setBudget($hashMap->get($quoteRequestData->{BUDGET}));
-        $self->setTimeFrame($hashMap->get($quoteRequestData->{TIMEFRAME}));
-        $self->setComments($hashMap->get($quoteRequestData->{COMMENTS}));
-        if ($org::allbinary::business::user::quoterequest::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::user::quoterequest::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPER})) {
-            $self->{logUtil}->putF("Created with: " . $self->toHashMap(), $self, $self->{commonStrings}->{CONSTRUCTOR});
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_QuoteRequest_1 {userName request} {
+        set quoteRequestData [::QuoteRequestData::getInstance]
+        my jset id [[::QuoteRequestIdGenerator new] getNext]
+        my setUserName $userName
+        my setProjectInfo [$request getParameter [$quoteRequestData jget PROJECT_INFO]]
+        my setUserComments [$request getParameter [$quoteRequestData jget CUSTOMER_COMMENTS]]
+        my setBudget [$request getParameter [$quoteRequestData jget BUDGET]]
+        my setTimeFrame [$request getParameter [$quoteRequestData jget TIMEFRAME]]
+        my setComments [$request getParameter [$quoteRequestData jget COMMENTS]]
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPER]]} {
+            [my jget logUtil] putF [string cat "Created with: " [jstr [my toHashMap]]] [self] [[my jget commonStrings] jget CONSTRUCTOR]
         }
-    return $self;
-}
+    }
+    
+    method jctor_QuoteRequest_2 {hashMap} {
+        set quoteRequestData [::QuoteRequestData::getInstance]
+        my jset id [$hashMap get [$quoteRequestData jget ID]]
+        my setUserName [$hashMap get [::UserData::staticGet_USERNAME]]
+        my setProjectInfo [$hashMap get [$quoteRequestData jget PROJECT_INFO]]
+        my setUserComments [$hashMap get [$quoteRequestData jget CUSTOMER_COMMENTS]]
+        my setBudget [$hashMap get [$quoteRequestData jget BUDGET]]
+        my setTimeFrame [$hashMap get [$quoteRequestData jget TIMEFRAME]]
+        my setComments [$hashMap get [$quoteRequestData jget COMMENTS]]
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPER]]} {
+            [my jget logUtil] putF [string cat "Created with: " [jstr [my toHashMap]]] [self] [[my jget commonStrings] jget CONSTRUCTOR]
+        }
+    }
+    
 
-
-sub isValid {
-    my ($self) = @_;
+    method isValid {} {
+        my variable userName projectInfo userComments budget timeFrame comments
         try {
-            my $valid = 1;
-            if (!defined($self->{userName}) || length($self->{userName}) < 4 || length($self->{userName}) > 250) {
-                $valid = 0;
+            set valid true
+            if {[expr {[expr {[expr {$userName eq {}}] || [expr {[string length $userName] < 4}]}] || [expr {[string length $userName] > 250}]}]} {
+                set valid false
             }
-            if (!defined($self->{projectInfo}) || length($self->{projectInfo}) < 0 || length($self->{projectInfo}) > $org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB) {
-                $valid = 0;
+            if {[expr {[expr {[expr {$projectInfo eq {}}] || [expr {[string length $projectInfo] < 0}]}] || [expr {[string length $projectInfo] > [::AbSqlData::staticGet_MAXBLOB]}]}]} {
+                set valid false
             }
-            if (!defined($self->{userComments}) || length($self->{userComments}) < 0 || length($self->{userComments}) > $org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB) {
-                $valid = 0;
+            if {[expr {[expr {[expr {$userComments eq {}}] || [expr {[string length $userComments] < 0}]}] || [expr {[string length $userComments] > [::AbSqlData::staticGet_MAXBLOB]}]}]} {
+                set valid false
             }
-            if (!defined($self->{budget}) || length($self->{budget}) < 0 || length($self->{budget}) > $org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB) {
-                $valid = 0;
+            if {[expr {[expr {[expr {$budget eq {}}] || [expr {[string length $budget] < 0}]}] || [expr {[string length $budget] > [::AbSqlData::staticGet_MAXBLOB]}]}]} {
+                set valid false
             }
-            if (!defined($self->{timeFrame}) || length($self->{timeFrame}) < 0 || length($self->{timeFrame}) > $org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB) {
-                $valid = 0;
+            if {[expr {[expr {[expr {$timeFrame eq {}}] || [expr {[string length $timeFrame] < 0}]}] || [expr {[string length $timeFrame] > [::AbSqlData::staticGet_MAXBLOB]}]}]} {
+                set valid false
             }
-            if (!defined($self->{comments}) || length($self->{comments}) < 0 || length($self->{comments}) > $org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB) {
-                $valid = 0;
+            if {[expr {[expr {[expr {$comments eq {}}] || [expr {[string length $comments] < 0}]}] || [expr {[string length $comments] > [::AbSqlData::staticGet_MAXBLOB]}]}]} {
+                set valid false
             }
-            return $valid;
-        } catch ($e) {
-            if ($org::allbinary::business::user::quoterequest::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::user::quoterequest::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put("Failed to validate form", $self, $self->{commonStrings}->{IS_VALID}, $e);
+            return $valid
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                [my jget logUtil] put "Failed to validate form" [self] [[my jget commonStrings] jget IS_VALID] $e
             }
-            return 0;
+            return false
         }
-}
+    }
+    
 
-
-sub validationInfo {
-    my ($self) = @_;
+    method validationInfo {} {
+        my variable userName projectInfo userComments budget timeFrame comments
         try {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            if (!defined($self->{userName}) || length($self->{userName}) < 4 || length($self->{userName}) > 250) {
-                $stringBuffer->append("Please enter a User Name with more than 4 characters.<br>");
+            set stringBuffer [::StringMaker new]
+            if {[expr {[expr {[expr {$userName eq {}}] || [expr {[string length $userName] < 4}]}] || [expr {[string length $userName] > 250}]}]} {
+                $stringBuffer append "Please enter a User Name with more than 4 characters.<br>"
             }
-            if (!defined($self->{projectInfo}) || length($self->{projectInfo}) < 0 || length($self->{projectInfo}) > $org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB) {
-                $stringBuffer->append("Please enter Project Info with less than " . $org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB . " characters.<br>");
+            if {[expr {[expr {[expr {$projectInfo eq {}}] || [expr {[string length $projectInfo] < 0}]}] || [expr {[string length $projectInfo] > [::AbSqlData::staticGet_MAXBLOB]}]}]} {
+                $stringBuffer append [string cat [string cat "Please enter Project Info with less than " [jstr [::AbSqlData::staticGet_MAXBLOB]]] " characters.<br>"]
             }
-            if (!defined($self->{userComments}) || length($self->{userComments}) < 0 || length($self->{userComments}) > $org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB) {
-                $stringBuffer->append("Please enter User Comments with less than " . $org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB . " characters.<br>");
+            if {[expr {[expr {[expr {$userComments eq {}}] || [expr {[string length $userComments] < 0}]}] || [expr {[string length $userComments] > [::AbSqlData::staticGet_MAXBLOB]}]}]} {
+                $stringBuffer append [string cat [string cat "Please enter User Comments with less than " [jstr [::AbSqlData::staticGet_MAXBLOB]]] " characters.<br>"]
             }
-            if (!defined($self->{budget}) || length($self->{budget}) < 0 || length($self->{budget}) > $org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB) {
-                $stringBuffer->append("Please enter Budget with less than " . $org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB . " characters.<br>");
+            if {[expr {[expr {[expr {$budget eq {}}] || [expr {[string length $budget] < 0}]}] || [expr {[string length $budget] > [::AbSqlData::staticGet_MAXBLOB]}]}]} {
+                $stringBuffer append [string cat [string cat "Please enter Budget with less than " [jstr [::AbSqlData::staticGet_MAXBLOB]]] " characters.<br>"]
             }
-            if (!defined($self->{timeFrame}) || length($self->{timeFrame}) < 0 || length($self->{timeFrame}) > $org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB) {
-                $stringBuffer->append("Please enter time frame with less than " . $org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB . " characters.<br>");
+            if {[expr {[expr {[expr {$timeFrame eq {}}] || [expr {[string length $timeFrame] < 0}]}] || [expr {[string length $timeFrame] > [::AbSqlData::staticGet_MAXBLOB]}]}]} {
+                $stringBuffer append [string cat [string cat "Please enter time frame with less than " [jstr [::AbSqlData::staticGet_MAXBLOB]]] " characters.<br>"]
             }
-            if (!defined($self->{comments}) || length($self->{comments}) < 0 || length($self->{comments}) > $org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB) {
-                $stringBuffer->append("Please enter comments with less than " . $org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB . " characters.<br>");
+            if {[expr {[expr {[expr {$comments eq {}}] || [expr {[string length $comments] < 0}]}] || [expr {[string length $comments] > [::AbSqlData::staticGet_MAXBLOB]}]}]} {
+                $stringBuffer append [string cat [string cat "Please enter comments with less than " [jstr [::AbSqlData::staticGet_MAXBLOB]]] " characters.<br>"]
             }
-            return $stringBuffer->toString();
-        } catch ($e) {
-            if ($org::allbinary::business::user::quoterequest::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::user::quoterequest::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put("Failed to generate validation error info", $self, "validationInfo()", $e);
+            return [jstr $stringBuffer]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                [my jget logUtil] put "Failed to generate validation error info" [self] "validationInfo()" $e
             }
-            return "Error Validating Form";
+            return "Error Validating Form"
         }
-}
+    }
+    
 
+    method toVector {} {
+        set values [::BasicArrayListD new]
+        $values add [my jget id]
+        $values add [my jget userName]
+        $values add [my jget projectInfo]
+        $values add [my jget userComments]
+        $values add [my jget budget]
+        $values add [my jget timeFrame]
+        $values add [my jget comments]
+        set calendar [::Calendar::getInstance]
+        set time [jstringfrom [jstr [$calendar getTimeInMillis]]]
+        $values add $time
+        $values add $time
+        return $values
+    }
+    
 
-sub toVector {
-    my ($self) = @_;
-        my $values = 'org::allbinary::util::BasicArrayListD'->new();
-        $values->add($self->{id});
-        $values->add($self->{userName});
-        $values->add($self->{projectInfo});
-        $values->add($self->{userComments});
-        $values->add($self->{budget});
-        $values->add($self->{timeFrame});
-        $values->add($self->{comments});
-        my $calendar = 'java::util::Calendar'->getInstance();
-        my $time = ("" . $calendar->getTimeInMillis()->toString());
-        $values->add($time);
-        $values->add($time);
-        return $values;
-}
+    method toHashMap {} {
+        set quoteRequestData [::QuoteRequestData::getInstance]
+        set values [[::StdUtil::getInstance] createHashMap]
+        $values put [::UserData::staticGet_USERNAME] [my jget userName]
+        $values put [$quoteRequestData jget PROJECT_INFO] [my jget projectInfo]
+        $values put [$quoteRequestData jget CUSTOMER_COMMENTS] [my jget userComments]
+        $values put [$quoteRequestData jget BUDGET] [my jget budget]
+        $values put [$quoteRequestData jget TIMEFRAME] [my jget timeFrame]
+        $values put [$quoteRequestData jget COMMENTS] [my jget comments]
+        set calendar [::Calendar::getInstance]
+        set time [jstringfrom [jstr [$calendar getTimeInMillis]]]
+        $values put [[::EntryData::getInstance] jget LASTMODIFIED] $time
+        return $values
+    }
+    
 
+    method setUserName {value} {
+        my jset userName $value
+    }
+    
 
-sub toHashMap {
-    my ($self) = @_;
-        my $quoteRequestData = 'org::allbinary::business::quoterequest::QuoteRequestData'->getInstance();
-        my $values = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $values->put($org::allbinary::business::user::UserData::USERNAME, $self->{userName});
-        $values->put($quoteRequestData->{PROJECT_INFO}, $self->{projectInfo});
-        $values->put($quoteRequestData->{CUSTOMER_COMMENTS}, $self->{userComments});
-        $values->put($quoteRequestData->{BUDGET}, $self->{budget});
-        $values->put($quoteRequestData->{TIMEFRAME}, $self->{timeFrame});
-        $values->put($quoteRequestData->{COMMENTS}, $self->{comments});
-        my $calendar = 'java::util::Calendar'->getInstance();
-        my $time = ("" . $calendar->getTimeInMillis()->toString());
-        $values->put('org::allbinary::business::entry::EntryData'->getInstance()->{LASTMODIFIED}, $time);
-        return $values;
-}
+    method setProjectInfo {value} {
+        my jset projectInfo $value
+    }
+    
 
+    method setUserComments {value} {
+        my jset userComments $value
+    }
+    
 
-sub setUserName {
-    my ($self, $value) = @_;
-        $self->{userName} = $value;
-}
+    method setBudget {value} {
+        my jset budget $value
+    }
+    
 
+    method setTimeFrame {value} {
+        my jset timeFrame $value
+    }
+    
 
-sub setProjectInfo {
-    my ($self, $value) = @_;
-        $self->{projectInfo} = $value;
-}
-
-
-sub setUserComments {
-    my ($self, $value) = @_;
-        $self->{userComments} = $value;
-}
-
-
-sub setBudget {
-    my ($self, $value) = @_;
-        $self->{budget} = $value;
-}
-
-
-sub setTimeFrame {
-    my ($self, $value) = @_;
-        $self->{timeFrame} = $value;
-}
-
-
-sub setComments {
-    my ($self, $value) = @_;
-        $self->{comments} = $value;
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
-        if (!defined($self->{comments})) {
-            $self->{comments} = $stringUtil->{EMPTY_STRING};
+    method setComments {value} {
+        my variable comments
+        my jset comments $value
+        set stringUtil [::StringUtil::getInstance]
+        if {[expr {$comments eq {}}]} {
+            my jset comments [$stringUtil jget EMPTY_STRING]
         }
+    }
+    
+
+    method getUserName {} {
+        return [my jget userName]
+    }
+    
+
+    method getProjectInfo {} {
+        return [my jget projectInfo]
+    }
+    
+
+    method getUserComments {} {
+        return [my jget userComments]
+    }
+    
+
+    method getBudget {} {
+        return [my jget budget]
+    }
+    
+
+    method getTimeFrame {} {
+        return [my jget timeFrame]
+    }
+    
+
+    method getComments {} {
+        return [my jget comments]
+    }
+}
+jregisterclass {org.allbinary.business.user.quoterequest.QuoteRequest} ::QuoteRequest
+
+namespace eval ::QuoteRequest {
 }
 
-
-sub getUserName {
-    my ($self) = @_;
-        return $self->{userName};
-}
-
-
-sub getProjectInfo {
-    my ($self) = @_;
-        return $self->{projectInfo};
-}
-
-
-sub getUserComments {
-    my ($self) = @_;
-        return $self->{userComments};
-}
-
-
-sub getBudget {
-    my ($self) = @_;
-        return $self->{budget};
-}
-
-
-sub getTimeFrame {
-    my ($self) = @_;
-        return $self->{timeFrame};
-}
-
-
-sub getComments {
-    my ($self) = @_;
-        return $self->{comments};
-}
-
-use java::lang::Object ();
-use java::util::Calendar ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-# use javax::servlet::http::HttpServletRequest ();
-use org::allbinary::business::entry::EntryData ();
-use org::allbinary::business::quoterequest::QuoteRequestData ();
-use org::allbinary::business::user::UserData ();
-use org::allbinary::data::generator::QuoteRequestIdGenerator ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::sql::AbSqlData ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::string::CommonStrings ();
-
-1;
 

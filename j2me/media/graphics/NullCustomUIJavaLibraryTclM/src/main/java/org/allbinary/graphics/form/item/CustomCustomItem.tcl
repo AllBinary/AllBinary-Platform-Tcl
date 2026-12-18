@@ -12,8 +12,9 @@ oo::class create ::CustomCustomItem {
 
 oo::define ::CustomCustomItem {
     method initDefaults_CustomCustomItem {} {
-        my jset updateMyFontProcessor {}
-        my jset myFontProcessor {}
+        my variable updateMyFontProcessor myFontProcessor
+        set updateMyFontProcessor {}
+        set myFontProcessor {}
     }
     method initFields_CustomCustomItem {} {
         my jset updateMyFontProcessor [::UpdateMyFontProcessor new [self]]

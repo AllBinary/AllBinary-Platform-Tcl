@@ -29,9 +29,7 @@ oo::define ::LastKeyAIVisitorFactory {
     }
 
     constructor {} {
-        my initDefaults_LastKeyAIVisitorFactory
         next
-        my initFields_LastKeyAIVisitorFactory
     }
     
 }

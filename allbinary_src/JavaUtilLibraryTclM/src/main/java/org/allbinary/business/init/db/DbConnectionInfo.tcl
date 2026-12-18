@@ -11,187 +11,180 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.init.db
 
-package org::allbinary::business::init::db::DbConnectionInfo;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::business::init::db::DatabaseConnectionInfoInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{jdbcDriver} = undef;
-    $self->{name} = undef;
-    $self->{userName} = undef;
-    $self->{password} = undef;
-    $self->{schema} = undef;
-    $self->{server} = undef;
-    $self->{port} = undef;
-    $self->{url} = undef;
-    $self->{host} = undef;
-    $self->{SCHEMA_SEP} = "://";
-    $self->{USER_NAME_KEY} = "?user=";
-    $self->{PASSWORD_KEY} = "&password=";
+if {[info object isa class ::DbConnectionInfo]} {
+    oo::define ::DbConnectionInfo superclass ::JObject
+} else {
+oo::class create ::DbConnectionInfo {
+    superclass ::JObject
+}
 }
 
+oo::define ::DbConnectionInfo {
+    method initDefaults_DbConnectionInfo {} {
+        my variable jdbcDriver name userName password schema server port url host SCHEMA_SEP USER_NAME_KEY PASSWORD_KEY
+        set jdbcDriver {}
+        set name {}
+        set userName {}
+        set password {}
+        set schema {}
+        set server {}
+        set port {}
+        set url {}
+        set host {}
+        set SCHEMA_SEP {}
+        set USER_NAME_KEY {}
+        set PASSWORD_KEY {}
+    }
+    method initFields_DbConnectionInfo {} {
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        my jset SCHEMA_SEP "://"
+        my jset USER_NAME_KEY "?user="
+        my jset PASSWORD_KEY "&password="
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_DbConnectionInfo
+        next
+        my initFields_DbConnectionInfo
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
+    method updateUrl {} {
+        my updateHost
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [my getHost]
+        $stringBuffer append [my getName]
+        $stringBuffer append [my getUserNameKey]
+        $stringBuffer append [my getUserName]
+        $stringBuffer append [my getPasswordKey]
+        $stringBuffer append [my getPassword]
+        my jset url [jstr $stringBuffer]
+    }
+    
 
+    method getUrl {} {
+        return [my jget url]
+    }
+    
 
-sub updateUrl {
-    my ($self) = @_;
-        $self->updateHost();
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($self->getHost());
-        $stringBuffer->append($self->getName());
-        $stringBuffer->append($self->getUserNameKey());
-        $stringBuffer->append($self->getUserName());
-        $stringBuffer->append($self->getPasswordKey());
-        $stringBuffer->append($self->getPassword());
-        $self->{url} = $stringBuffer->toString();
-}
+    method getJdbcDriver {} {
+        return [my jget jdbcDriver]
+    }
+    
 
+    method getName {} {
+        return [my jget name]
+    }
+    
 
-sub getUrl {
-    my ($self) = @_;
-        return $self->{url};
-}
+    method getUserName {} {
+        return [my jget userName]
+    }
+    
 
+    method getPassword {} {
+        return [my jget password]
+    }
+    
 
-sub getJdbcDriver {
-    my ($self) = @_;
-        return $self->{jdbcDriver};
-}
-
-
-sub getName {
-    my ($self) = @_;
-        return $self->{name};
-}
-
-
-sub getUserName {
-    my ($self) = @_;
-        return $self->{userName};
-}
-
-
-sub getPassword {
-    my ($self) = @_;
-        return $self->{password};
-}
-
-
-sub updateHost {
-    my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($self->getSchema());
-        $stringBuffer->append($self->{SCHEMA_SEP});
-        $stringBuffer->append($self->getServer());
-        if (defined($self->getPort()) && $self->getPort()->length() > 1) {
-            $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{COLON});
-            $stringBuffer->append($self->getPort());
+    method updateHost {} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [my getSchema]
+        $stringBuffer append [my jget SCHEMA_SEP]
+        $stringBuffer append [my getServer]
+        if {[expr {[expr {[my getPort] ne {}}] && [expr {[string length [my getPort]] > 1}]}]} {
+            $stringBuffer append [[::CommonSeps::getInstance] jget COLON]
+            $stringBuffer append [my getPort]
         }
-        $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
-        $self->{host} = $stringBuffer->toString();
+        $stringBuffer append [[::AbPathData::getInstance] jget SEPARATOR]
+        my jset host [jstr $stringBuffer]
+    }
+    
+
+    method getHost {} {
+        return [my jget host]
+    }
+    
+
+    method getSchema {} {
+        return [my jget schema]
+    }
+    
+
+    method getServer {} {
+        return [my jget server]
+    }
+    
+
+    method getPort {} {
+        return [my jget port]
+    }
+    
+
+    method setJdbcDriver {value} {
+        my jset jdbcDriver $value
+    }
+    
+
+    method setName {value} {
+        my jset name $value
+        my updateUrl
+    }
+    
+
+    method setUserName {value} {
+        my jset userName $value
+        my updateUrl
+    }
+    
+
+    method setPassword {value} {
+        my jset password $value
+        my updateUrl
+    }
+    
+
+    method setSchema {value} {
+        my jset schema $value
+        my updateUrl
+    }
+    
+
+    method setServer {value} {
+        my jset server $value
+        my updateUrl
+    }
+    
+
+    method setPort {value} {
+        my jset port $value
+        my updateUrl
+    }
+    
+
+    method getUserNameKey {} {
+        return [my jget USER_NAME_KEY]
+    }
+    
+
+    method getPasswordKey {} {
+        return [my jget PASSWORD_KEY]
+    }
+}
+jregisterclass {org.allbinary.business.init.db.DbConnectionInfo} ::DbConnectionInfo {::DatabaseConnectionInfoInterface}
+
+namespace eval ::DbConnectionInfo {
 }
 
-
-sub getHost {
-    my ($self) = @_;
-        return $self->{host};
-}
-
-
-sub getSchema {
-    my ($self) = @_;
-        return $self->{schema};
-}
-
-
-sub getServer {
-    my ($self) = @_;
-        return $self->{server};
-}
-
-
-sub getPort {
-    my ($self) = @_;
-        return $self->{port};
-}
-
-
-sub setJdbcDriver {
-    my ($self, $value) = @_;
-        $self->{jdbcDriver} = $value;
-}
-
-
-sub setName {
-    my ($self, $value) = @_;
-        $self->{name} = $value;
-        $self->updateUrl();
-}
-
-
-sub setUserName {
-    my ($self, $value) = @_;
-        $self->{userName} = $value;
-        $self->updateUrl();
-}
-
-
-sub setPassword {
-    my ($self, $value) = @_;
-        $self->{password} = $value;
-        $self->updateUrl();
-}
-
-
-sub setSchema {
-    my ($self, $value) = @_;
-        $self->{schema} = $value;
-        $self->updateUrl();
-}
-
-
-sub setServer {
-    my ($self, $value) = @_;
-        $self->{server} = $value;
-        $self->updateUrl();
-}
-
-
-sub setPort {
-    my ($self, $value) = @_;
-        $self->{port} = $value;
-        $self->updateUrl();
-}
-
-
-sub getUserNameKey {
-    my ($self) = @_;
-        return $self->{USER_NAME_KEY};
-}
-
-
-sub getPasswordKey {
-    my ($self) = @_;
-        return $self->{PASSWORD_KEY};
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::io::path::AbPathData ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::business::init::db::DatabaseConnectionInfoInterface ();
-
-1;
 

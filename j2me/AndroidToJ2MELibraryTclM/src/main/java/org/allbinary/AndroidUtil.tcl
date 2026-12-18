@@ -11,42 +11,75 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary
 
-package org::allbinary::AndroidUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $NULL_ACTIVITY, 'java::lang::LazyStatic', sub { 'android::app::Activity'->new() };
-tie our $version, 'java::lang::LazyStatic', sub { int($android::os::Build::VERSION->{SDK}) };
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::AndroidUtil]} {
+    oo::define ::AndroidUtil superclass ::JObject
+} else {
+oo::class create ::AndroidUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::AndroidUtil {
+    method initDefaults_AndroidUtil {} {
+    }
+    method initFields_AndroidUtil {} {
+        return
+    }
 
-sub isMemoryRestrictive {
-    my ($class) = @_;
-        if ($org::allbinary::AndroidUtil::version < 30) {
-            return 1;
+    constructor {} {
+        next
+    }
+    
+    
+}
+jregisterclass {org.allbinary.AndroidUtil} ::AndroidUtil
+
+namespace eval ::AndroidUtil {
+    variable NULL_ACTIVITYValue {}
+    variable NULL_ACTIVITYSet 0
+    proc staticGet_NULL_ACTIVITY {} {
+        variable NULL_ACTIVITYValue
+        variable NULL_ACTIVITYSet
+        if {!$NULL_ACTIVITYSet} {
+            set NULL_ACTIVITYSet 1
+            set NULL_ACTIVITYValue [::Activity new]
         }
-        return 0;
+        return $NULL_ACTIVITYValue
+    }
+    proc staticSet_NULL_ACTIVITY {value} {
+        variable NULL_ACTIVITYValue
+        variable NULL_ACTIVITYSet
+        set NULL_ACTIVITYSet 1
+        set NULL_ACTIVITYValue $value
+    }
+    variable versionValue {}
+    variable versionSet 0
+    proc staticGet_version {} {
+        variable versionValue
+        variable versionSet
+        if {!$versionSet} {
+            set versionSet 1
+            set versionValue [string trim [[::Build::staticGet_VERSION] jget SDK]]
+        }
+        return $versionValue
+    }
+    proc staticSet_version {value} {
+        variable versionValue
+        variable versionSet
+        set versionSet 1
+        set versionValue $value
+    }
+    proc isMemoryRestrictive {} {
+        if {[expr {[::AndroidUtil::staticGet_version] < 30}]} {
+            return true
+        }
+        return false
+    }
+    proc isAndroid {} {
+        return true
+    }
 }
 
-
-sub isAndroid {
-    my ($class) = @_;
-        return 1;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use android::app::Activity ();
-# use android::os::Build ();
-
-1;
 

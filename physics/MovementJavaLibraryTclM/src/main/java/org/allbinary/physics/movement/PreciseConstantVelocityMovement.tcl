@@ -12,10 +12,11 @@ oo::class create ::PreciseConstantVelocityMovement {
 
 oo::define ::PreciseConstantVelocityMovement {
     method initDefaults_PreciseConstantVelocityMovement {} {
-        my jset accumulatedX 0
-        my jset accumulatedY 0
-        my jset accumulatedZ 0
-        my jset factorValue 0
+        my variable accumulatedX accumulatedY accumulatedZ factorValue
+        set accumulatedX 0
+        set accumulatedY 0
+        set accumulatedZ 0
+        set factorValue 0
     }
     method initFields_PreciseConstantVelocityMovement {} {
         
@@ -41,19 +42,20 @@ oo::define ::PreciseConstantVelocityMovement {
     
 
     method process {layer} {
+        my variable accumulatedX accumulatedY accumulatedZ factorValue
         set mathUtil [::MathUtil::getInstance]
         set velocityProperties [my getVelocityProperties]
-        my jset accumulatedX [jint [jlong [expr {[my jget accumulatedX] + [[$velocityProperties getVelocityXBasicDecimalP] getUnscaled]}]]]
-        my jset accumulatedY [jint [jlong [expr {[my jget accumulatedY] + [[$velocityProperties getVelocityYBasicDecimalP] getUnscaled]}]]]
-        my jset accumulatedZ [jint [jlong [expr {[my jget accumulatedZ] + [[$velocityProperties getVelocityZBasicDecimalP] getUnscaled]}]]]
-        $layer moveDXYZ [jdiv [my jget accumulatedX] [my jget factorValue]] [jdiv [my jget accumulatedY] [my jget factorValue]] [jdiv [my jget accumulatedZ] [my jget factorValue]]
-        if {[expr {[$mathUtil abs [my jget accumulatedX]] > [my jget factorValue]}]} {
+        my jset accumulatedX [jint [jlong [expr {$accumulatedX + [[$velocityProperties getVelocityXBasicDecimalP] getUnscaled]}]]]
+        my jset accumulatedY [jint [jlong [expr {$accumulatedY + [[$velocityProperties getVelocityYBasicDecimalP] getUnscaled]}]]]
+        my jset accumulatedZ [jint [jlong [expr {$accumulatedZ + [[$velocityProperties getVelocityZBasicDecimalP] getUnscaled]}]]]
+        $layer moveDXYZ [jdiv $accumulatedX $factorValue] [jdiv $accumulatedY $factorValue] [jdiv $accumulatedZ $factorValue]
+        if {[expr {[$mathUtil abs $accumulatedX] > $factorValue}]} {
             my jset accumulatedX 0
         }
-        if {[expr {[$mathUtil abs [my jget accumulatedY]] > [my jget factorValue]}]} {
+        if {[expr {[$mathUtil abs $accumulatedY] > $factorValue}]} {
             my jset accumulatedY 0
         }
-        if {[expr {[$mathUtil abs [my jget accumulatedZ]] > [my jget factorValue]}]} {
+        if {[expr {[$mathUtil abs $accumulatedZ] > $factorValue}]} {
             my jset accumulatedZ 0
         }
     }

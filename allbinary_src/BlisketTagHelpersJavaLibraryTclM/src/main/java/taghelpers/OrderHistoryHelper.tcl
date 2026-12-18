@@ -11,108 +11,112 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package taghelpers
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TagHelper}
 
-package taghelpers::OrderHistoryHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'admin::taghelpers::TagHelper';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{weblisketSession} = undef;
-    $self->{storeFrontInterface} = undef;
-    $self->{propertiesHashMap} = undef;
-    $self->{pageContext} = undef;
-    $self->{request} = undef;
-    $self->{streetAddress} = undef;
-    $self->{id} = undef;
-    $self->{groupId} = undef;
-    $self->{status} = undef;
-    $self->{newStatus} = undef;
+if {[info object isa class ::OrderHistoryHelper]} {
+    oo::define ::OrderHistoryHelper superclass ::TagHelper
+} else {
+oo::class create ::OrderHistoryHelper {
+    superclass ::TagHelper
+}
 }
 
-
-sub new {
-    my ($class, $propertiesHashMap, $pageContext) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{propertiesHashMap} = $propertiesHashMap;
-        $self->{pageContext} = $pageContext;
-        $self->{request} = $pageContext->getRequest();
-        my $storeName = $propertiesHashMap->get('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME});
-        $self->{newStatus} = $propertiesHashMap->get($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::STATUS);
-        if (defined($storeName)) {
-            $self->{storeFrontInterface} = 'org::allbinary::business::context::modules::storefront::StoreFrontFactory'->getInstance($storeName);
+oo::define ::OrderHistoryHelper {
+    method initDefaults_OrderHistoryHelper {} {
+        my variable logUtil weblisketSession storeFrontInterface propertiesHashMap pageContext request streetAddress id groupId status newStatus
+        set logUtil {}
+        set weblisketSession {}
+        set storeFrontInterface {}
+        set propertiesHashMap {}
+        set pageContext {}
+        set request {}
+        set streetAddress {}
+        set id {}
+        set groupId {}
+        set status {}
+        set newStatus {}
+    }
+    method initFields_OrderHistoryHelper {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {propertiesHashMap pageContext} {
+        my initDefaults_OrderHistoryHelper
+        next
+        my initFields_OrderHistoryHelper
+        my jset propertiesHashMap $propertiesHashMap
+        my jset pageContext $pageContext
+        my jset request [$pageContext getRequest]
+        set storeName [$propertiesHashMap get [[::StoreFrontData::getInstance] jget NAME]]
+        my jset newStatus [$propertiesHashMap get [::OrderHistoryData::staticGet_STATUS]]
+        if {[expr {$storeName ne {}}]} {
+            my jset storeFrontInterface [::StoreFrontFactory::getInstance $storeName]
         }
-        $self->getFormData();
-    return $self;
-}
-
-
-sub getFormData {
-    my ($self) = @_;
-        $self->{id} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::order::OrderData::ID);
-        $self->{groupId} = $self->{request}->getParameter($org::allbinary::business::user::commerce::shipping::ShippingMethodData::GROUP);
-        if (!defined($self->{newStatus})) {
-            $self->{newStatus} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::STATUS);
+        my getFormData
+    }
+    
+    method getFormData {args} {
+        if {[llength $args] == 0} {
+        my variable request newStatus
+        my jset id [$request getParameter [::OrderData::staticGet_ID]]
+        my jset groupId [$request getParameter [::ShippingMethodData::staticGet_GROUP]]
+        if {[expr {$newStatus eq {}}]} {
+            my jset newStatus [$request getParameter [::OrderHistoryData::staticGet_STATUS]]
         }
-}
+            return
+        }
+        return [next {*}$args]
+    }
+    
 
-
-sub setOrderStatus {
-    my ($self) = @_;
+    method setOrderStatus {} {
+        my variable logUtil id
         try {
-            my $success = "Status successfully set to: " . $self->{status};
-            my $orderReviewInterface = 'org::allbinary::business::user::commerce::inventory::order::OrderHistoryFactory'->getInstance($self->{id});
-            my $status = $orderReviewInterface->getStatus();
-            if (($status cmp $org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::CANCELLED) == 0) {
-                return "Order " . $self->{id} . " Already Cancelled<br/>";
-            } elsif (($status cmp $org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::SHIPPED) == 0) {
-                return "Order " . $self->{id} . " Already Shipped. You can't cancel a shipped order.<br/>";
-            } elsif (($status cmp $org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::PREPROCESSING) == 0) {
-                return "Order " . $self->{id} . " has been cancelled.<br/>";
-            } elsif (($status cmp $org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::PARTIALLYSHIPPED) == 0) {
-                return "Order " . $self->{id} . " Partially Shipped. You can cancel unshipped items, but not the whole order.<br/>";
-            } elsif (($status cmp $org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::PROCESSING) == 0) {
-                my $orderHistoryEntityInterface = 'org::allbinary::data::tables::user::commerce::inventory::order::OrderHistoryEntityFactory'->getInstance();
-                $orderHistoryEntityInterface->setStatus($self->{id}, $self->{newStatus});
-                return "Order " . $self->{id} . " has been cancelled.<br/>";
+            set success [string cat "Status successfully set to: " [my jget status]]
+            set orderReviewInterface [::OrderHistoryFactory::getInstance $id]
+            set status [$orderReviewInterface getStatus]
+            if {[expr {[jcompareto $status [::OrderHistoryData::staticGet_CANCELLED]] == 0}]} {
+                return [string cat [string cat "Order " $id] " Already Cancelled<br/>"]
+            } elseif {[expr {[jcompareto $status [::OrderHistoryData::staticGet_SHIPPED]] == 0}]} {
+                return [string cat [string cat "Order " $id] " Already Shipped. You can't cancel a shipped order.<br/>"]
+            } elseif {[expr {[jcompareto $status [::OrderHistoryData::staticGet_PREPROCESSING]] == 0}]} {
+                return [string cat [string cat "Order " $id] " has been cancelled.<br/>"]
+            } elseif {[expr {[jcompareto $status [::OrderHistoryData::staticGet_PARTIALLYSHIPPED]] == 0}]} {
+                return [string cat [string cat "Order " $id] " Partially Shipped. You can cancel unshipped items, but not the whole order.<br/>"]
+            } elseif {[expr {[jcompareto $status [::OrderHistoryData::staticGet_PROCESSING]] == 0}]} {
+                set orderHistoryEntityInterface [::OrderHistoryEntityFactory::getInstance]
+                $orderHistoryEntityInterface setStatus $id [my jget newStatus]
+                return [string cat [string cat "Order " $id] " has been cancelled.<br/>"]
             }
-            if ($taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "setOrderStatus()");
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "setOrderStatus()"
             }
-            return "Error Setting Order Status";
-        } catch ($e) {
-            my $error = "Failed to set order status";
-            if ($taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "setOrderStatus()", $e);
+            return "Error Setting Order Status"
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to set order status"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "setOrderStatus()" $e
             }
-            return $error . "<br/>" . "Exception: " . $e . "<br/>";
+            return [string cat [string cat [string cat [string cat $error "<br/>"] "Exception: "] [jstr $e]] "<br/>"]
         }
+    }
+}
+jregisterclass {taghelpers.OrderHistoryHelper} ::OrderHistoryHelper
+
+namespace eval ::OrderHistoryHelper {
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-# use javax::servlet::http::HttpServletRequest ();
-# use javax::servlet::jsp::PageContext ();
-use admin::taghelpers::TagHelper ();
-use org::allbinary::business::context::modules::storefront::StoreFrontData ();
-use org::allbinary::business::context::modules::storefront::StoreFrontFactory ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::business::user::address::StreetAddress ();
-use org::allbinary::business::user::commerce::inventory::order::OrderData ();
-use org::allbinary::business::user::commerce::inventory::order::OrderHistoryData ();
-use org::allbinary::business::user::commerce::inventory::order::OrderHistoryFactory ();
-use org::allbinary::business::user::commerce::inventory::order::OrderHistoryInterface ();
-use org::allbinary::business::user::commerce::shipping::ShippingMethodData ();
-use org::allbinary::data::tables::user::commerce::inventory::order::OrderHistoryEntityFactory ();
-use org::allbinary::data::tables::user::commerce::inventory::order::OrderHistoryEntityInterface ();
-use org::allbinary::logic::communication::http::request::session::WeblisketSession ();
-use org::allbinary::logic::communication::log::LogUtil ();
-
-1;
 

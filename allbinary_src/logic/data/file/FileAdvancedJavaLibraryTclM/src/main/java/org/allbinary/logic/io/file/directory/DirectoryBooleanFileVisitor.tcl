@@ -11,41 +11,48 @@
 # Created By: Travis Berthelot
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.logic.io.file.directory
 
-package org::allbinary::logic::io::file::directory::DirectoryBooleanFileVisitor;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::logic::util::visitor::VisitorInterface';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::DirectoryBooleanFileVisitor]} {
+    oo::define ::DirectoryBooleanFileVisitor superclass ::JObject
+} else {
+oo::class create ::DirectoryBooleanFileVisitor {
+    superclass ::JObject
+}
 }
 
-
-sub visit {
-    my ($self, $anyType) = @_;
-        return $self->visit($anyType);
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub visit {
-    my ($self, $file) = @_;
-        if ($file->isDirectory()) {
-            return 1;
+oo::define ::DirectoryBooleanFileVisitor {
+    method initDefaults_DirectoryBooleanFileVisitor {} {
+    }
+    method initFields_DirectoryBooleanFileVisitor {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+    method visit {args} {
+        if {[llength $args] == 1 && [joverload $args {Any}]} {
+            lassign $args anyType
+        return [my visit $anyType]
+            return
         }
-        return 0;
+        if {[llength $args] == 1 && [joverload $args {AbFile}]} {
+            lassign $args file
+        if {[$file isDirectory]} {
+            return true
+        }
+        return false
+            return
+        }
+        return [next {*}$args]
+    }
+    
+}
+jregisterclass {org.allbinary.logic.io.file.directory.DirectoryBooleanFileVisitor} ::DirectoryBooleanFileVisitor {::VisitorInterface}
+
+namespace eval ::DirectoryBooleanFileVisitor {
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::util::visitor::VisitorInterface ();
-
-1;
 

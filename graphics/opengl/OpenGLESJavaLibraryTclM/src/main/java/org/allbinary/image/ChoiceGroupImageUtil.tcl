@@ -29,9 +29,7 @@ oo::define ::ChoiceGroupImageUtil {
     }
 
     constructor {} {
-        my initDefaults_ChoiceGroupImageUtil
         next
-        my initFields_ChoiceGroupImageUtil
     }
     
     

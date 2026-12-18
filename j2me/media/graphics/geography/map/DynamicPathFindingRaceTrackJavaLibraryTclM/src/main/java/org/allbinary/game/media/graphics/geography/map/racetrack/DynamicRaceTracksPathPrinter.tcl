@@ -11,55 +11,52 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.game.media.graphics.geography.map.racetrack
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::RaceTracksPathPrinter}
 
-package org::allbinary::game::media::graphics::geography::map::racetrack::DynamicRaceTracksPathPrinter;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::media::graphics::geography::map::racetrack::RaceTracksPathPrinter';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::DynamicRaceTracksPathPrinter]} {
+    oo::define ::DynamicRaceTracksPathPrinter superclass ::RaceTracksPathPrinter
+} else {
+oo::class create ::DynamicRaceTracksPathPrinter {
+    superclass ::RaceTracksPathPrinter
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
-}
+oo::define ::DynamicRaceTracksPathPrinter {
+    method initDefaults_DynamicRaceTracksPathPrinter {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_DynamicRaceTracksPathPrinter {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
 
+    constructor {} {
+        my initDefaults_DynamicRaceTracksPathPrinter
+        next
+        my initFields_DynamicRaceTracksPathPrinter
+    }
+    
 
-sub printAllPaths {
-    my ($self, $raceTrackGeographicMapInterfaceFactoryInterface, $pathFindingInfo, $size) = @_;
+    method printAllPaths {raceTrackGeographicMapInterfaceFactoryInterface pathFindingInfo size} {
         try {
-            for (my $index = 0; $index < $size; $index++) {
-                my $geographicMapInterface = $raceTrackGeographicMapInterfaceFactoryInterface->getTrackInstance('org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt($index));
-                my $list = 'org::allbinary::media::graphics::geography::pathfinding::PathGenerator'->getInstance()->createList($geographicMapInterface, 'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackRoadsGeographicMapCellHistoryFactory'->getInstance(), $pathFindingInfo, 10);
-                print("Track " . $index, "\n");
-                $self->printPaths($list);
+            for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                set geographicMapInterface [$raceTrackGeographicMapInterfaceFactoryInterface getTrackInstance [[::SmallIntegerSingletonFactory::getInstance] getAt $index]]
+                set list [[::PathGenerator::getInstance] createList $geographicMapInterface [::RaceTrackRoadsGeographicMapCellHistoryFactory::getInstance] $pathFindingInfo 10]
+                puts [jstr [string cat "Track " [jstr $index]]]
+                my printPaths $list
             }
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{PROCESS}, $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set commonStrings [::CommonStrings::getInstance]
+            [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget PROCESS] $e
         }
+    }
+}
+jregisterclass {org.allbinary.game.media.graphics.geography.map.racetrack.DynamicRaceTracksPathPrinter} ::DynamicRaceTracksPathPrinter
+
+namespace eval ::DynamicRaceTracksPathPrinter {
 }
 
-use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapInterfaceFactoryInterface ();
-use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackRoadsGeographicMapCellHistoryFactory ();
-use org::allbinary::media::graphics::geography::map::racetrack::RaceTracksPathPrinter ();
-use org::allbinary::media::graphics::geography::pathfinding::PathFindingInfo ();
-use org::allbinary::media::graphics::geography::pathfinding::PathGenerator ();
-use java::lang::System ();
-
-1;
 

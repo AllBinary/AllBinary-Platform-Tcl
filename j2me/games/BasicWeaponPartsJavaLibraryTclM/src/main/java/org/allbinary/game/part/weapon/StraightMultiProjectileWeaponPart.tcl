@@ -24,9 +24,10 @@ oo::class create ::StraightMultiProjectileWeaponPart {
 
 oo::define ::StraightMultiProjectileWeaponPart {
     method initDefaults_StraightMultiProjectileWeaponPart {} {
-        my jset weaponLayerCircularStaticPool {}
-        my jset total 0
-        my jset noDecimalTrigTable {}
+        my variable weaponLayerCircularStaticPool total noDecimalTrigTable
+        set weaponLayerCircularStaticPool {}
+        set total 0
+        set noDecimalTrigTable {}
     }
     method initFields_StraightMultiProjectileWeaponPart {} {
         
@@ -46,6 +47,7 @@ oo::define ::StraightMultiProjectileWeaponPart {
     
 
     method processScore {allbinaryLayerManager angle otherAngle weaponProperties scoreableInterface} {
+        my variable total noDecimalTrigTable
         set sourceLayerInterface [my getOwnerLayerInterface]
         set reducedWidth [jdiv [jint [expr {[$sourceLayerInterface getWidth] * 8}]] 10]
         set halfWidth [expr {$reducedWidth >> 1}]
@@ -56,13 +58,13 @@ oo::define ::StraightMultiProjectileWeaponPart {
         set cosine 0
         set beamY 0
         set weaponLayer {}
-        set increment [jdiv $reducedWidth [jint [expr {[my jget total] - 1}]]]
+        set increment [jdiv $reducedWidth [jint [expr {$total - 1}]]]
         set next [expr {-$halfWidth}]
-        for {set index 0} {[expr {$index < [my jget total]}]} {jpostincr index 1} {
-            set sine [jlong [expr {$next * [[my jget noDecimalTrigTable] sin [jint $angle]]}]]
-            set beamX [jint [jdiv $sine [[my jget noDecimalTrigTable] jget SCALE]]]
-            set cosine [jlong [expr {$next * [[my jget noDecimalTrigTable] cos [jint $angle]]}]]
-            set beamY [expr {-[jint [jdiv $cosine [[my jget noDecimalTrigTable] jget SCALE]]]}]
+        for {set index 0} {[expr {$index < $total}]} {jpostincr index 1} {
+            set sine [jlong [expr {$next * [$noDecimalTrigTable sin [jint $angle]]}]]
+            set beamX [jint [jdiv $sine [$noDecimalTrigTable jget SCALE]]]
+            set cosine [jlong [expr {$next * [$noDecimalTrigTable cos [jint $angle]]}]]
+            set beamY [expr {-[jint [jdiv $cosine [$noDecimalTrigTable jget SCALE]]]}]
             set weaponLayer [[my jget weaponLayerCircularStaticPool] getInstanceWeaponLayer $sourceLayerInterface [jint [expr {$x + $beamX}]] [jint [expr {$y + $beamY}]] 0 [jint $angle] [jint $otherAngle] $weaponProperties $scoreableInterface]
             $allbinaryLayerManager append $weaponLayer
             set next [jint [expr {$next + $increment}]]

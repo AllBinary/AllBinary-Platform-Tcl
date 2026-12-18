@@ -29,9 +29,7 @@ oo::define ::OpenGLImageUtilBase {
     }
 
     constructor {} {
-        my initDefaults_OpenGLImageUtilBase
         next
-        my initFields_OpenGLImageUtilBase
     }
     
     method paint {args} {

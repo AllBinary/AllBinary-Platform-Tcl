@@ -24,10 +24,11 @@ oo::class create ::NumberTextFieldItemValidator {
 
 oo::define ::NumberTextFieldItemValidator {
     method initDefaults_NumberTextFieldItemValidator {} {
-        my jset textFieldItem {}
-        my jset min 0
-        my jset max 0
-        my jset maxChars 0
+        my variable textFieldItem min max maxChars
+        set textFieldItem {}
+        set min 0
+        set max 0
+        set maxChars 0
     }
     method initFields_NumberTextFieldItemValidator {} {
         
@@ -40,7 +41,6 @@ oo::define ::NumberTextFieldItemValidator {
     constructor {textFieldItem maxChars min max} {
         my initDefaults_NumberTextFieldItemValidator
         next
-        my initFields_NumberTextFieldItemValidator
         my jset textFieldItem $textFieldItem
         my jset min $min
         my jset max $max
@@ -59,12 +59,13 @@ oo::define ::NumberTextFieldItemValidator {
     
 
     method isValid {} {
+        my variable textFieldItem maxChars
         set result [[::BooleanFactory::getInstance] jget TRUE]
-        set string [[my jget textFieldItem] getString]
+        set string [$textFieldItem getString]
         set textLength [string length $string]
-        if {[expr {[expr {$textLength > 0}] && [expr {$textLength < [my jget maxChars]}]}]} {
+        if {[expr {[expr {$textLength > 0}] && [expr {$textLength < $maxChars}]}]} {
             try {
-                string trim [[my jget textFieldItem] getString]
+                string trim [$textFieldItem getString]
             } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
                 set result [[::BooleanFactory::getInstance] jget FALSE]
@@ -72,7 +73,7 @@ oo::define ::NumberTextFieldItemValidator {
         } else {
             if {[expr {$textLength < 1}]} {
                 set result [[::BooleanFactory::getInstance] jget FALSE]
-            } elseif {[expr {$textLength > [my jget maxChars]}]} {
+            } elseif {[expr {$textLength > $maxChars}]} {
                 set result [[::BooleanFactory::getInstance] jget FALSE]
             }
         }
@@ -81,16 +82,17 @@ oo::define ::NumberTextFieldItemValidator {
     
 
     method toList {} {
+        my variable textFieldItem maxChars
         set list [::BasicArrayListD new]
-        set string [[my jget textFieldItem] getString]
+        set string [$textFieldItem getString]
         set textLength [string length $string]
-        set label [[my jget textFieldItem] getLabel]
+        set label [$textFieldItem getLabel]
         set name [jsubstring $label 0 [jint [expr {[string length $label] - 2}]]]
         set smallIntegerSingletonFactory [::SmallIntegerSingletonFactory::getInstance]
         set stringMaker [::StringMaker new]
-        if {[expr {[expr {$textLength > 0}] && [expr {$textLength < [my jget maxChars]}]}]} {
+        if {[expr {[expr {$textLength > 0}] && [expr {$textLength < $maxChars}]}]} {
             try {
-                set number [$smallIntegerSingletonFactory createInstance [string trim [[my jget textFieldItem] getString]]]
+                set number [$smallIntegerSingletonFactory createInstance [string trim [$textFieldItem getString]]]
                 if {[expr {[junbox $number intValue] > [my jget min]}]} {
                     $stringMaker delete 0 [$stringMaker length]
                     $list add [jstr [[$stringMaker append $name] append " is to small"]]
@@ -107,7 +109,7 @@ oo::define ::NumberTextFieldItemValidator {
             if {[expr {$textLength < 1}]} {
                 $stringMaker delete 0 [$stringMaker length]
                 $list add [jstr [[$stringMaker append $name] append " is to short"]]
-            } elseif {[expr {$textLength > [my jget maxChars]}]} {
+            } elseif {[expr {$textLength > $maxChars}]} {
                 $stringMaker delete 0 [$stringMaker length]
                 $list add [jstr [[$stringMaker append $name] append " is to long"]]
             }

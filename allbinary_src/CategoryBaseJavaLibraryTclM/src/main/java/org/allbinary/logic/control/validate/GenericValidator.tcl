@@ -11,38 +11,41 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.control.validate
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ValidatorBase}
 
-package org::allbinary::logic::control::validate::GenericValidator;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::control::validate::ValidatorBase';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    return $self;
+if {[info object isa class ::GenericValidator]} {
+    oo::define ::GenericValidator superclass ::ValidatorBase
+} else {
+oo::class create ::GenericValidator {
+    superclass ::ValidatorBase
+}
 }
 
+oo::define ::GenericValidator {
+    method initDefaults_GenericValidator {} {
+    }
+    method initFields_GenericValidator {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
 
-sub toValidationInfoDoc {
-    my ($self) = @_;
-        return undef;
+    method toValidationInfoDoc {} {
+        return {}
+    }
+    
+
+    method toValidationInfoNode {document} {
+        return {}
+    }
+}
+jregisterclass {org.allbinary.logic.control.validate.GenericValidator} ::GenericValidator
+
+namespace eval ::GenericValidator {
 }
 
-
-sub toValidationInfoNode {
-    my ($self, $document) = @_;
-        return undef;
-}
-
-use java::lang::Object ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::logic::control::validate::ValidatorBase ();
-
-1;
 

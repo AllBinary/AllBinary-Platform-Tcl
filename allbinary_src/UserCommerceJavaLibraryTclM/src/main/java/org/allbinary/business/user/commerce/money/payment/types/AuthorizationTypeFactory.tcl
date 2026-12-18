@@ -11,43 +11,68 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.money.payment.types
 
-package org::allbinary::business::user::commerce::money::payment::types::AuthorizationTypeFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::business::user::commerce::money::payment::types::AuthorizationTypeFactory'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{NONE} = 'org::allbinary::business::user::commerce::money::payment::types::AuthorizationType'->new("None");
-    $self->{VOICE} = 'org::allbinary::business::user::commerce::money::payment::types::AuthorizationType'->new("Voice");
-    $self->{RETINAL} = 'org::allbinary::business::user::commerce::money::payment::types::AuthorizationType'->new("Retinal");
-    $self->{IMAGE} = 'org::allbinary::business::user::commerce::money::payment::types::AuthorizationType'->new("Image");
-    $self->{DNA} = 'org::allbinary::business::user::commerce::money::payment::types::AuthorizationType'->new("DNA");
-    $self->{PRINT} = 'org::allbinary::business::user::commerce::money::payment::types::AuthorizationType'->new("Print");
-    $self->{CHIP} = 'org::allbinary::business::user::commerce::money::payment::types::AuthorizationType'->new("Chip");
+if {[info object isa class ::AuthorizationTypeFactory]} {
+    oo::define ::AuthorizationTypeFactory superclass ::JObject
+} else {
+oo::class create ::AuthorizationTypeFactory {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+oo::define ::AuthorizationTypeFactory {
+    method initDefaults_AuthorizationTypeFactory {} {
+        my variable NONE VOICE RETINAL IMAGE DNA PRINT CHIP
+        set NONE {}
+        set VOICE {}
+        set RETINAL {}
+        set IMAGE {}
+        set DNA {}
+        set PRINT {}
+        set CHIP {}
+    }
+    method initFields_AuthorizationTypeFactory {} {
+        my jset NONE [::AuthorizationType new "None"]
+        my jset VOICE [::AuthorizationType new "Voice"]
+        my jset RETINAL [::AuthorizationType new "Retinal"]
+        my jset IMAGE [::AuthorizationType new "Image"]
+        my jset DNA [::AuthorizationType new "DNA"]
+        my jset PRINT [::AuthorizationType new "Print"]
+        my jset CHIP [::AuthorizationType new "Chip"]
+        return
+    }
+
+    constructor {} {
+        my initDefaults_AuthorizationTypeFactory
+        next
+        my initFields_AuthorizationTypeFactory
+    }
+    
+}
+jregisterclass {org.allbinary.business.user.commerce.money.payment.types.AuthorizationTypeFactory} ::AuthorizationTypeFactory
+
+namespace eval ::AuthorizationTypeFactory {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::AuthorizationTypeFactory new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::AuthorizationTypeFactory::staticGet_instance]
+    }
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::business::user::commerce::money::payment::types::AuthorizationTypeFactory::instance;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::business::user::commerce::money::payment::types::AuthorizationType ();
-
-1;
 

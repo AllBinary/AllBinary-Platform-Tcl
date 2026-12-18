@@ -29,9 +29,7 @@ oo::define ::DestroyableBaseBehavior {
     }
 
     constructor {} {
-        my initDefaults_DestroyableBaseBehavior
         next
-        my initFields_DestroyableBaseBehavior
     }
     
     

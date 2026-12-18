@@ -11,66 +11,64 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module
 
-package org::allbinary::input::automation::module::DefaultListModelHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{defaultListModel} = undef;
-    $self->{vector} = undef;
+if {[info object isa class ::DefaultListModelHelper]} {
+    oo::define ::DefaultListModelHelper superclass ::JObject
+} else {
+oo::class create ::DefaultListModelHelper {
+    superclass ::JObject
+}
 }
 
+oo::define ::DefaultListModelHelper {
+    method initDefaults_DefaultListModelHelper {} {
+        my variable defaultListModel vector
+        set defaultListModel {}
+        set vector {}
+    }
+    method initFields_DefaultListModelHelper {} {
+        
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_DefaultListModelHelper
+        next
+        my jset vector [::BasicArrayListD new]
+        my jset defaultListModel [::DefaultListModel new]
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{vector} = 'org::allbinary::util::BasicArrayListD'->new();
-        $self->{defaultListModel} = 'org::allbinary::input::automation::module::DefaultListModel'->new();
-    return $self;
-}
-
-
-sub initDefaultModelList {
-    my ($self) = @_;
-        $self->{defaultListModel} = 'org::allbinary::input::automation::module::DefaultListModel'->new();
-        my $size = $self->{vector}->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $moduleName = $self->{vector}->get($index);
-            $self->{defaultListModel}->addElement($moduleName);
+    method initDefaultModelList {} {
+        my variable defaultListModel vector
+        my jset defaultListModel [::DefaultListModel new]
+        set size [$vector size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set moduleName [$vector get $index]
+            $defaultListModel addElement $moduleName
         }
+    }
+    
+
+    method getListModel {} {
+        return [my jget defaultListModel]
+    }
+    
+
+    method add {string} {
+        [my jget vector] add $string
+    }
+    
+
+    method remove {string} {
+        [my jget vector] remove $string
+    }
+}
+jregisterclass {org.allbinary.input.automation.module.DefaultListModelHelper} ::DefaultListModelHelper
+
+namespace eval ::DefaultListModelHelper {
 }
 
-
-sub getListModel {
-    my ($self) = @_;
-        return $self->{defaultListModel};
-}
-
-
-sub add {
-    my ($self, $string) = @_;
-        $self->{vector}->add($string);
-}
-
-
-sub remove {
-    my ($self, $string) = @_;
-        $self->{vector}->remove($string);
-}
-
-use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-# use javax::swing ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::input::automation::module::DefaultListModel ();
-
-1;
 

@@ -11,23 +11,31 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.media.image.capture
 
-# Java interface
-package org::allbinary::input::media::image::capture::CapturedImageWorkerResultsListener;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::util::event::BasicEventListenerInterface';
-
-
-
-sub onCaptureEvent {
-    my ($self, $capturedimageworkerresultsevent) = @_;
-    die "abstract method onCaptureEvent";
+if {[info object isa class ::CapturedImageWorkerResultsListener]} {
+    oo::define ::CapturedImageWorkerResultsListener superclass ::JObject
+} else {
+oo::class create ::CapturedImageWorkerResultsListener {
+    superclass ::JObject
+}
 }
 
-use org::allbinary::logic::util::event::BasicEventListenerInterface ();
+oo::define ::CapturedImageWorkerResultsListener {
+    method initDefaults_CapturedImageWorkerResultsListener {} {
+    }
+    method initFields_CapturedImageWorkerResultsListener {} {
+        return
+    }
+    
 
-1;
+    method onCaptureEvent {capturedimageworkerresultsevent} {
+        ::error [jexception AbstractMethodError onCaptureEvent]
+    }
+}
+jregisterclass {org.allbinary.input.media.image.capture.CapturedImageWorkerResultsListener} ::CapturedImageWorkerResultsListener {::BasicEventListenerInterface}
+
+namespace eval ::CapturedImageWorkerResultsListener {
+}
+
 

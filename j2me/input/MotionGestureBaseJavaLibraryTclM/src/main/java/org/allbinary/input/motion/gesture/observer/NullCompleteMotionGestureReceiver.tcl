@@ -23,7 +23,8 @@ oo::class create ::NullCompleteMotionGestureReceiver {
 
 oo::define ::NullCompleteMotionGestureReceiver {
     method initDefaults_NullCompleteMotionGestureReceiver {} {
-        my jset logUtil {}
+        my variable logUtil
+        set logUtil {}
     }
     method initFields_NullCompleteMotionGestureReceiver {} {
         my jset logUtil [::LogUtil::getInstance]

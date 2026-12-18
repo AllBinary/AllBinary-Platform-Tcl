@@ -25,7 +25,8 @@ oo::class create ::GameStatisticsFactory {
 
 oo::define ::GameStatisticsFactory {
     method initDefaults_GameStatisticsFactory {} {
-        my jset stringBuffer {}
+        my variable stringBuffer
+        set stringBuffer {}
     }
     method initFields_GameStatisticsFactory {} {
         my jset stringBuffer [::StringMaker new]
@@ -41,11 +42,12 @@ oo::define ::GameStatisticsFactory {
     
 
     method add {string} {
-        if {[expr {[[my jget stringBuffer] length] > 12000}]} {
-            [my jget stringBuffer] delete 0 [[my jget stringBuffer] length]
-            [my jget stringBuffer] append "Old Stats Cleared"
+        my variable stringBuffer
+        if {[expr {[$stringBuffer length] > 12000}]} {
+            $stringBuffer delete 0 [$stringBuffer length]
+            $stringBuffer append "Old Stats Cleared"
         }
-        [my jget stringBuffer] append $string
+        $stringBuffer append $string
     }
     
 

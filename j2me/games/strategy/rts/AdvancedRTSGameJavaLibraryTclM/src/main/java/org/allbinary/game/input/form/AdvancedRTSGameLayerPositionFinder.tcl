@@ -30,9 +30,7 @@ oo::define ::AdvancedRTSGameLayerPositionFinder {
     
     
     constructor {} {
-        my initDefaults_AdvancedRTSGameLayerPositionFinder
         next
-        my initFields_AdvancedRTSGameLayerPositionFinder
     }
     
 

@@ -11,31 +11,32 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicTransformer}
 
-package org::allbinary::logic::visual::transform::ContextTransformer;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::visual::transform::BasicTransformer';
-
-
-
-sub new {
-    my ($class, $abeClientInformation, $transformInfoInterface) = @_;
-    my $self = $class->SUPER::new($abeClientInformation, $transformInfoInterface);
-        # super(...) made $self above
-        $self->setURIResolver('org::allbinary::data::tree::dom::ContextUriResolver'->new($self->getURIResolver()));
-    return $self;
+if {[info object isa class ::ContextTransformer]} {
+    oo::define ::ContextTransformer superclass ::BasicTransformer
+} else {
+oo::class create ::ContextTransformer {
+    superclass ::BasicTransformer
+}
 }
 
-use java::lang::Object ();
-# use javax::xml::transform::URIResolver ();
-use org::allbinary::data::tree::dom::BasicUriResolver ();
-use org::allbinary::data::tree::dom::ContextUriResolver ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::allbinary::logic::visual::transform::BasicTransformer ();
+oo::define ::ContextTransformer {
+    method initDefaults_ContextTransformer {} {
+    }
+    method initFields_ContextTransformer {} {
+        return
+    }
+    
+    constructor {abeClientInformation transformInfoInterface} {
+        next $abeClientInformation $transformInfoInterface
+        my setURIResolver [::ContextUriResolver new [my getURIResolver]]
+    }
+}
+jregisterclass {org.allbinary.logic.visual.transform.ContextTransformer} ::ContextTransformer
 
-1;
+namespace eval ::ContextTransformer {
+}
+
 

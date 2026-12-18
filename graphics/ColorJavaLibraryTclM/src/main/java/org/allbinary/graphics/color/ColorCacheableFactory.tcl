@@ -11,32 +11,35 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.graphics.color
 
-package org::allbinary::graphics::color::ColorCacheableFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::logic::util::cache::CacheableInterfaceFactoryInterface';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::ColorCacheableFactory]} {
+    oo::define ::ColorCacheableFactory superclass ::JObject
+} else {
+oo::class create ::ColorCacheableFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::ColorCacheableFactory {
+    method initDefaults_ColorCacheableFactory {} {
+    }
+    method initFields_ColorCacheableFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
 
-sub getInstance {
-    my ($self, $key) = @_;
-        return 'org::allbinary::graphics::color::ColorCacheable'->new($key);
+    method getInstance {key} {
+        return [::ColorCacheable new $key]
+    }
+}
+jregisterclass {org.allbinary.graphics.color.ColorCacheableFactory} ::ColorCacheableFactory {::CacheableInterfaceFactoryInterface}
+
+namespace eval ::ColorCacheableFactory {
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::util::cache::CacheableInterface ();
-use org::allbinary::logic::util::cache::CacheableInterfaceFactoryInterface ();
-use org::allbinary::graphics::color::ColorCacheable ();
-
-1;
 

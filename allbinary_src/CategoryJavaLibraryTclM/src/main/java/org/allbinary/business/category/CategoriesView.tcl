@@ -11,49 +11,49 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.category
 
-package org::allbinary::business::category::CategoriesView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::data::tree::dom::DomNodeInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{categoryInterface} = undef;
+if {[info object isa class ::CategoriesView]} {
+    oo::define ::CategoriesView superclass ::JObject
+} else {
+oo::class create ::CategoriesView {
+    superclass ::JObject
+}
 }
 
+oo::define ::CategoriesView {
+    method initDefaults_CategoriesView {} {
+        my variable categoryInterface
+        set categoryInterface {}
+    }
+    method initFields_CategoriesView {} {
+        
+        return
+    }
+    
+    constructor {categoryInterface} {
+        my initDefaults_CategoriesView
+        next
+        my jset categoryInterface $categoryInterface
+    }
+    
 
-sub new {
-    my ($class, $categoryInterface) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{categoryInterface} = $categoryInterface;
-    return $self;
-}
-
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-        my $node = 'org::allbinary::business::category::CategoryView'->new($self->{categoryInterface})->toXmlNode($document);
-        my $childArray = $self->{categoryInterface}->getChildNodes()->toArray();
-        my $size = scalar(@{$childArray});
-        for (my $i = 0; $i < $size; $i++) {
-            my $childCategoryInterface = $childArray->[$i];
-            my $childCategoryNode = 'org::allbinary::business::category::CategoriesView'->new($childCategoryInterface)->toXmlNode($document);
-            $node->appendChild($childCategoryNode);
+    method toXmlNode {document} {
+        my variable categoryInterface
+        set node [[::CategoryView new $categoryInterface] toXmlNode $document]
+        set childArray [[$categoryInterface getChildNodes] toArray]
+        set size [$childArray length]
+        for {set i 0} {[expr {$i < $size}]} {jpostincr i 1} {
+            set childCategoryInterface [$childArray get $i]
+            set childCategoryNode [[::CategoriesView new $childCategoryInterface] toXmlNode $document]
+            $node appendChild $childCategoryNode
         }
-        return $node;
+        return $node
+    }
+}
+jregisterclass {org.allbinary.business.category.CategoriesView} ::CategoriesView {::DomNodeInterface}
+
+namespace eval ::CategoriesView {
 }
 
-use java::lang::Object ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::business::category::CategoryView ();
-
-1;
 

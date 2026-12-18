@@ -30,9 +30,7 @@ oo::define ::FeaturedAnimationInterfaceFactoryInterfaceFactory {
     }
     
     constructor {} {
-        my initDefaults_FeaturedAnimationInterfaceFactoryInterfaceFactory
         next
-        my initFields_FeaturedAnimationInterfaceFactoryInterfaceFactory
     }
     
     

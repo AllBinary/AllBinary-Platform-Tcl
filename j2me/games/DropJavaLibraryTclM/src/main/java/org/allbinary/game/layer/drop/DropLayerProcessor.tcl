@@ -30,9 +30,7 @@ oo::define ::DropLayerProcessor {
     }
     
     constructor {} {
-        my initDefaults_DropLayerProcessor
         next
-        my initFields_DropLayerProcessor
     }
     
     

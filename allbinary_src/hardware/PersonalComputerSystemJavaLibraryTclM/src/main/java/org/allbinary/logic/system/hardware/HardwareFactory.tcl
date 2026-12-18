@@ -30,9 +30,7 @@ oo::define ::HardwareFactory {
     
     
     constructor {} {
-        my initDefaults_HardwareFactory
         next
-        my initFields_HardwareFactory
     }
     
 }

@@ -24,11 +24,12 @@ oo::class create ::HorizontaRotationManeuverAI {
 
 oo::define ::HorizontaRotationManeuverAI {
     method initDefaults_HorizontaRotationManeuverAI {} {
-        my jset circularIndexUtil {}
-        my jset currentSpeedDivisor 0
-        my jset rotationAnimationInterface {}
-        my jset baseVelocityInterface {}
-        my jset velocityInterface {}
+        my variable circularIndexUtil currentSpeedDivisor rotationAnimationInterface baseVelocityInterface velocityInterface
+        set circularIndexUtil {}
+        set currentSpeedDivisor 0
+        set rotationAnimationInterface {}
+        set baseVelocityInterface {}
+        set velocityInterface {}
     }
     method initFields_HorizontaRotationManeuverAI {} {
         my jset circularIndexUtil [::CircularIndexUtil::createInstanceAt 10 [::Integer::staticGet_MAX_VALUE]]
@@ -65,6 +66,7 @@ oo::define ::HorizontaRotationManeuverAI {
     
 
     method processAI {allBinaryLayerManager} {
+        my variable circularIndexUtil currentSpeedDivisor velocityInterface
         set rotationAnimationInterface [my jget rotationAnimationInterface]
         set angleIncrementInfo [[$rotationAnimationInterface getAngleInfoP] getAngleIncrementInfo]
         set frame [[my jget rotationAnimationInterface] getFrame]
@@ -79,12 +81,12 @@ oo::define ::HorizontaRotationManeuverAI {
             my accelerate
             my drop
         }
-        set index [[my jget circularIndexUtil] getIndex]
-        if {[expr {[expr {[jrem $index [my jget currentSpeedDivisor]] == 0}] && [expr {[jrem $index 2] == 0}]}]} {
+        set index [$circularIndexUtil getIndex]
+        if {[expr {[expr {[jrem $index $currentSpeedDivisor] == 0}] && [expr {[jrem $index 2] == 0}]}]} {
             my [jsupermethod [self class] processKeyAI] [::Canvas::staticGet_UP]
-            [my jget velocityInterface] limitMaxXYVelocity [jdiv [[my jget velocityInterface] getMaxForwardVelocity] [my jget currentSpeedDivisor]]
+            $velocityInterface limitMaxXYVelocity [jdiv [$velocityInterface getMaxForwardVelocity] $currentSpeedDivisor]
         }
-        [my jget circularIndexUtil] next
+        $circularIndexUtil next
         if {[expr {$frame == [junbox [$angleIncrementInfo jget LEFT_FRAME] intValue]}]} {
             my [jsupermethod [self class] processKeyAI] [::Canvas::staticGet_KEY_NUM0]
         } elseif {[expr {$frame == [junbox [$angleIncrementInfo jget RIGHT_FRAME] intValue]}]} {
@@ -94,23 +96,25 @@ oo::define ::HorizontaRotationManeuverAI {
     
 
     method reverse {} {
+        my variable baseVelocityInterface
         set rotationAnimationInterface [my jget rotationAnimationInterface]
         set angleIncrementInfo [[$rotationAnimationInterface getAngleInfoP] getAngleIncrementInfo]
         set frame [[my jget rotationAnimationInterface] getFrame]
         if {[expr {$frame == [junbox [$angleIncrementInfo jget LEFT_FRAME] intValue]}]} {
             set rotationAnimationInterfaceCompositeInterface [my getOwnerLayerInterface]
             $rotationAnimationInterfaceCompositeInterface setFrame [junbox [$angleIncrementInfo jget RIGHT_FRAME] intValue]
-            [my jget baseVelocityInterface] zero
+            $baseVelocityInterface zero
         } elseif {[expr {$frame == [junbox [$angleIncrementInfo jget RIGHT_FRAME] intValue]}]} {
             set rotationAnimationInterfaceCompositeInterface [my getOwnerLayerInterface]
             $rotationAnimationInterfaceCompositeInterface setFrame [junbox [$angleIncrementInfo jget LEFT_FRAME] intValue]
-            [my jget baseVelocityInterface] zero
+            $baseVelocityInterface zero
         }
     }
     
 
     method accelerate {} {
-        if {[expr {[my jget currentSpeedDivisor] > 1}]} {
+        my variable currentSpeedDivisor
+        if {[expr {$currentSpeedDivisor > 1}]} {
             my jpostinc currentSpeedDivisor -1
         }
     }

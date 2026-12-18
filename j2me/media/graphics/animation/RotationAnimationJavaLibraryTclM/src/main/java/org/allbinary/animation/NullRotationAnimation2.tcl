@@ -30,9 +30,7 @@ oo::define ::NullRotationAnimation2 {
     }
     
     constructor {} {
-        my initDefaults_NullRotationAnimation2
         next [::AngleInfo::getInstance [[::AngleFactory::getInstance] jget QUARTER_TOTAL_ANGLE]] [::CircularIndexUtil::createInstance 4] [::IndexedAnimationBehavior new 1 250]
-        my initFields_NullRotationAnimation2
     }
     
 

@@ -24,7 +24,8 @@ oo::class create ::OneRowSpriteIndexedAnimationFactory {
 
 oo::define ::OneRowSpriteIndexedAnimationFactory {
     method initDefaults_OneRowSpriteIndexedAnimationFactory {} {
-        my jset animationFactorySpriteScaleUtil {}
+        my variable animationFactorySpriteScaleUtil
+        set animationFactorySpriteScaleUtil {}
     }
     method initFields_OneRowSpriteIndexedAnimationFactory {} {
         my jset animationFactorySpriteScaleUtil [::AnimationFactorySpriteScaleUtil::getInstance]

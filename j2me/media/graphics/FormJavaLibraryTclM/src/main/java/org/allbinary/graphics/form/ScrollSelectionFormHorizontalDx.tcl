@@ -24,7 +24,8 @@ oo::class create ::ScrollSelectionFormHorizontalDx {
 
 oo::define ::ScrollSelectionFormHorizontalDx {
     method initDefaults_ScrollSelectionFormHorizontalDx {} {
-        my jset scrollSelectionForm {}
+        my variable scrollSelectionForm
+        set scrollSelectionForm {}
     }
     method initFields_ScrollSelectionFormHorizontalDx {} {
         
@@ -34,7 +35,6 @@ oo::define ::ScrollSelectionFormHorizontalDx {
     constructor {scrollSelectionForm} {
         my initDefaults_ScrollSelectionFormHorizontalDx
         next
-        my initFields_ScrollSelectionFormHorizontalDx
         my jset scrollSelectionForm $scrollSelectionForm
     }
     

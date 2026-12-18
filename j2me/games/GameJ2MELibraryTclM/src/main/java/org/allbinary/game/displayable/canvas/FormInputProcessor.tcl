@@ -24,14 +24,15 @@ oo::class create ::FormInputProcessor {
 
 oo::define ::FormInputProcessor {
     method initDefaults_FormInputProcessor {} {
-        my jset logUtil {}
-        my jset commonStrings {}
-        my jset gameKeyEventFactory {}
-        my jset downKeyEventHandler {}
-        my jset upGameKeyEventHandler {}
-        my jset inputFactory {}
-        my jset platformKeyFactory {}
-        my jset allBinaryGameCanvas {}
+        my variable logUtil commonStrings gameKeyEventFactory downKeyEventHandler upGameKeyEventHandler inputFactory platformKeyFactory allBinaryGameCanvas
+        set logUtil {}
+        set commonStrings {}
+        set gameKeyEventFactory {}
+        set downKeyEventHandler {}
+        set upGameKeyEventHandler {}
+        set inputFactory {}
+        set platformKeyFactory {}
+        set allBinaryGameCanvas {}
     }
     method initFields_FormInputProcessor {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -54,9 +55,10 @@ oo::define ::FormInputProcessor {
     
 
     method keyPressedByDevice {keyCode deviceId} {
+        my variable inputFactory
         try {
-            ::PreLogUtil::put [jstr [[[[[[::StringMaker new] append [[my jget inputFactory] jget KEY_CODE_LABEL]] appendint $keyCode] append [[::CommonSeps::getInstance] jget SPACE]] append [[my jget inputFactory] jget DEVICE_ID_LABEL]] appendint $deviceId]] [self] [[my jget gameInputStrings] jget KEY_PRESSED]
-            set input [[my jget inputFactory] getInstanceById $keyCode]
+            ::PreLogUtil::put [jstr [[[[[[::StringMaker new] append [$inputFactory jget KEY_CODE_LABEL]] appendint $keyCode] append [[::CommonSeps::getInstance] jget SPACE]] append [$inputFactory jget DEVICE_ID_LABEL]] appendint $deviceId]] [self] [[my jget gameInputStrings] jget KEY_PRESSED]
+            set input [$inputFactory getInstanceById $keyCode]
             set gameKeyEvent [[my jget gameKeyEventFactory] getInstanceForInput [my jget allBinaryGameCanvas] $input]
             [my jget downKeyEventHandler] fireEventForGameKeyEvent $gameKeyEvent
         } on error {e jcatchOptions} {
@@ -68,15 +70,16 @@ oo::define ::FormInputProcessor {
     method keyReleasedByDevice {args} {
         if {[llength $args] == 3} {
             lassign $args canvas keyCode deviceId
+        my variable upGameKeyEventHandler inputFactory
         try {
-            set input [[my jget inputFactory] getInstanceById $keyCode]
+            set input [$inputFactory getInstanceById $keyCode]
             if {[[my jget platformKeyFactory] isEnter $input]} {
-                ::PreLogUtil::put [jstr [[[[[[::StringMaker new] append [[my jget inputFactory] jget KEY_CODE_LABEL]] appendint $keyCode] append [[::CommonSeps::getInstance] jget SPACE]] append [[my jget inputFactory] jget DEVICE_ID_LABEL]] appendint $deviceId]] [self] [[my jget gameInputStrings] jget KEY_RELEASED]
+                ::PreLogUtil::put [jstr [[[[[[::StringMaker new] append [$inputFactory jget KEY_CODE_LABEL]] appendint $keyCode] append [[::CommonSeps::getInstance] jget SPACE]] append [$inputFactory jget DEVICE_ID_LABEL]] appendint $deviceId]] [self] [[my jget gameInputStrings] jget KEY_RELEASED]
                 set gameKey [[::GameKeyFactory::getInstance] jget KEY_NUM0]
                 set gameKeyEventSourceInterface $canvas
                 set gameKeyEvent [[my jget gameKeyEventFactory] getInstanceForInput $gameKeyEventSourceInterface $gameKey]
-                [my jget upGameKeyEventHandler] fireEvent $gameKeyEvent
-                [[my jget upGameKeyEventHandler] getInstanceForDevice $deviceId] fireEvent $gameKeyEvent
+                $upGameKeyEventHandler fireEvent $gameKeyEvent
+                [$upGameKeyEventHandler getInstanceForDevice $deviceId] fireEvent $gameKeyEvent
             }
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]

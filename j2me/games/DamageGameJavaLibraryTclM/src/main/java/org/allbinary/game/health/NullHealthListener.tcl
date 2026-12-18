@@ -29,9 +29,7 @@ oo::define ::NullHealthListener {
     }
 
     constructor {} {
-        my initDefaults_NullHealthListener
         next
-        my initFields_NullHealthListener
     }
     
 

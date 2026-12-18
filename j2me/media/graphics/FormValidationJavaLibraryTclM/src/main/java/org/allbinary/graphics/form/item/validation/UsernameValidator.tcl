@@ -30,9 +30,7 @@ oo::define ::UsernameValidator {
     }
     
     constructor {textFieldItem min max allowOnEmpty} {
-        my initDefaults_UsernameValidator
         next $textFieldItem $min $max $allowOnEmpty
-        my initFields_UsernameValidator
     }
 }
 jregisterclass {org.allbinary.graphics.form.item.validation.UsernameValidator} ::UsernameValidator

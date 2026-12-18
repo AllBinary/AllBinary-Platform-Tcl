@@ -30,9 +30,7 @@ oo::define ::EarlySoundsFactory {
     }
 
     constructor {} {
-        my initDefaults_EarlySoundsFactory
         next
-        my initFields_EarlySoundsFactory
     }
     
 

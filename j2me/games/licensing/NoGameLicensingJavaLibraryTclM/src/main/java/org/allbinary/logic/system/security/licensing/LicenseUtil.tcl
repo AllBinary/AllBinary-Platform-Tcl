@@ -29,9 +29,7 @@ oo::define ::LicenseUtil {
     }
 
     constructor {} {
-        my initDefaults_LicenseUtil
         next
-        my initFields_LicenseUtil
     }
     
     

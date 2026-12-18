@@ -11,44 +11,44 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.inventory.item
 
-package org::allbinary::business::user::commerce::inventory::item::ItemFactoryUnused;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::ItemFactoryUnused]} {
+    oo::define ::ItemFactoryUnused superclass ::JObject
+} else {
+oo::class create ::ItemFactoryUnused {
+    superclass ::JObject
+}
 }
 
+oo::define ::ItemFactoryUnused {
+    method initDefaults_ItemFactoryUnused {} {
+    }
+    method initFields_ItemFactoryUnused {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+    
+}
+jregisterclass {org.allbinary.business.user.commerce.inventory.item.ItemFactoryUnused} ::ItemFactoryUnused
 
-# throws MoneyException
-sub getInstance {
-    my ($class, $hashMap) = @_;
-        return 'org::allbinary::business::user::commerce::inventory::item::Item'->new($hashMap);
+namespace eval ::ItemFactoryUnused {
+    proc getInstance {args} {
+        if {[llength $args] == 1 && [joverload $args {HashMap}]} {return [getInstance_overload0 {*}$args]}
+        if {[llength $args] == 1 && [joverload $args {HttpServletRequest}]} {return [getInstance_overload1 {*}$args]}
+        if {[llength $args] ni {1 1}} {::error [jexception NoSuchMethodError "getInstance with [llength $args] arguments"]}
+        ::error "No matching overload for getInstance"
+    }
+    proc getInstance_overload0 {hashMap} {
+        return [::Item new $hashMap]
+    }
+    proc getInstance_overload1 {request} {
+        return [::Item new [[::RequestParams new $request] toHashMap]]
+    }
 }
 
-
-# throws Exception, MoneyException
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($class, $request) = @_;
-        return 'org::allbinary::business::user::commerce::inventory::item::Item'->new('org::allbinary::logic::communication::http::request::RequestParams'->new($request)->toHashMap());
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-# use javax::servlet::http::HttpServletRequest ();
-use org::allbinary::business::user::commerce::money::MoneyException ();
-use org::allbinary::data::tables::TableMappingInterface ();
-use org::allbinary::logic::communication::http::request::RequestParams ();
-use org::allbinary::business::user::commerce::inventory::item::Item ();
-
-1;
 

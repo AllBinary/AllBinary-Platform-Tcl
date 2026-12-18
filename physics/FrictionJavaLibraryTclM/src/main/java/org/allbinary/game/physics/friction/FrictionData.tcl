@@ -29,9 +29,7 @@ oo::define ::FrictionData {
     }
     
     constructor {} {
-        my initDefaults_FrictionData
         next
-        my initFields_FrictionData
     }
     
 }

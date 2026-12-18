@@ -29,9 +29,7 @@ oo::define ::PlatformAssetManager {
     }
 
     constructor {} {
-        my initDefaults_PlatformAssetManager
         next
-        my initFields_PlatformAssetManager
     }
     
     

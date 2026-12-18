@@ -24,7 +24,8 @@ oo::class create ::TileLayerItem {
 
 oo::define ::TileLayerItem {
     method initDefaults_TileLayerItem {} {
-        my jset tiledLayer {}
+        my variable tiledLayer
+        set tiledLayer {}
     }
     method initFields_TileLayerItem {} {
         
@@ -34,7 +35,6 @@ oo::define ::TileLayerItem {
     constructor {label tiledLayer layout altText backgroundBasicColor foregroundBasicColor} {
         my initDefaults_TileLayerItem
         next $label $backgroundBasicColor $foregroundBasicColor
-        my initFields_TileLayerItem
         my jset tiledLayer $tiledLayer
     }
     
@@ -74,8 +74,9 @@ oo::define ::TileLayerItem {
     
 
     method paintXY {graphics x y} {
-        [my jget tiledLayer] setPosition $x $y [[my jget tiledLayer] getZP]
-        [my jget tiledLayer] paint $graphics
+        my variable tiledLayer
+        $tiledLayer setPosition $x $y [$tiledLayer getZP]
+        $tiledLayer paint $graphics
     }
     
 

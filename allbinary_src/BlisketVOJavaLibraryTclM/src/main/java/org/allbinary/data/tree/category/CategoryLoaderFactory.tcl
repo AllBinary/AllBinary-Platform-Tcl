@@ -11,42 +11,44 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tree.category
 
-package org::allbinary::data::tree::category::CategoryLoaderFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::CategoryLoaderFactory]} {
+    oo::define ::CategoryLoaderFactory superclass ::JObject
+} else {
+oo::class create ::CategoryLoaderFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::CategoryLoaderFactory {
+    method initDefaults_CategoryLoaderFactory {} {
+    }
+    method initFields_CategoryLoaderFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.data.tree.category.CategoryLoaderFactory} ::CategoryLoaderFactory
 
-sub getInstance {
-    my ($class, $categoryFactoryInterface) = @_;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+namespace eval ::CategoryLoaderFactory {
+    proc getInstance {categoryFactoryInterface} {
+        set logUtil [::LogUtil::getInstance]
         try {
-            return 'org::allbinary::data::tree::category::CategoryLoader'->new($categoryFactoryInterface);
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            if ($org::allbinary::data::tree::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tree::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{ENTITYFACTORYERROR})) {
-                $logUtil->put($commonStrings->{EXCEPTION}, "CategoryNodeFactory", $commonStrings->{GET_INSTANCE}, $e);
+            return [::CategoryLoader new $categoryFactoryInterface]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set commonStrings [::CommonStrings::getInstance]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget ENTITYFACTORYERROR]]} {
+                $logUtil put [$commonStrings jget EXCEPTION] "CategoryNodeFactory" [$commonStrings jget GET_INSTANCE] $e
             }
-            return undef;
+            return {}
         }
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::business::category::CategoryFactoryInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::data::tree::category::CategoryLoader ();
-
-1;
 

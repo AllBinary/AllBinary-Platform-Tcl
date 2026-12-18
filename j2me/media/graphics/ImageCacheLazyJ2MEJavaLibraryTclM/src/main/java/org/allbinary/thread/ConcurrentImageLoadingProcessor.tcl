@@ -24,8 +24,9 @@ oo::class create ::ConcurrentImageLoadingProcessor {
 
 oo::define ::ConcurrentImageLoadingProcessor {
     method initDefaults_ConcurrentImageLoadingProcessor {} {
-        my jset logUtil {}
-        my jset runnable {}
+        my variable logUtil runnable
+        set logUtil {}
+        set runnable {}
     }
     method initFields_ConcurrentImageLoadingProcessor {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -42,8 +43,9 @@ oo::define ::ConcurrentImageLoadingProcessor {
     
     method runTask {args} {
         if {[llength $args] == 0} {
-        if {[expr {![[my jget runnable] isRunning]}]} {
-            [::ImageThreadPool::getInstance] runTask [my jget runnable]
+        my variable runnable
+        if {[expr {![$runnable isRunning]}]} {
+            [::ImageThreadPool::getInstance] runTask $runnable
         }
             return
         }
@@ -65,8 +67,9 @@ oo::class create ::ConcurrentImageLoadingProcessor_ImageCacheRunnable {
 
 oo::define ::ConcurrentImageLoadingProcessor_ImageCacheRunnable {
     method initDefaults_ConcurrentImageLoadingProcessor_ImageCacheRunnable {} {
-        my jset jouter {}
-        my jset imageCache {}
+        my variable jouter imageCache
+        set jouter {}
+        set imageCache {}
     }
     method initFields_ConcurrentImageLoadingProcessor_ImageCacheRunnable {} {
             
@@ -77,19 +80,19 @@ oo::define ::ConcurrentImageLoadingProcessor_ImageCacheRunnable {
     constructor {jouter imageCache} {
         my initDefaults_ConcurrentImageLoadingProcessor_ImageCacheRunnable
         next
-        my initFields_ConcurrentImageLoadingProcessor_ImageCacheRunnable
             my jset jouter $jouter
             my jset imageCache $imageCache
         }
         
 
         method run {} {
+        my variable imageCache
             set logUtil [::LogUtil::getInstance]
             try {
                 my setRunning true
-                [my jget imageCache] waitForLoadNow
-                [my jget imageCache] loadImages
-                [my jget imageCache] loadRemainingAnimations
+                $imageCache waitForLoadNow
+                $imageCache loadImages
+                $imageCache loadRemainingAnimations
                 my setRunning false
                 set progressCanvas [::ProgressCanvasFactory::getInstance]
                 if {[expr {![$progressCanvas jget inProgress]}]} {

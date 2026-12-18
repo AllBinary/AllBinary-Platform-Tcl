@@ -11,43 +11,45 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.context.modules.storefront
 
-package org::allbinary::business::context::modules::storefront::StoreFrontFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::StoreFrontFactory]} {
+    oo::define ::StoreFrontFactory superclass ::JObject
+} else {
+oo::class create ::StoreFrontFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::StoreFrontFactory {
+    method initDefaults_StoreFrontFactory {} {
+    }
+    method initFields_StoreFrontFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.business.context.modules.storefront.StoreFrontFactory} ::StoreFrontFactory
 
-sub getInstance {
-    my ($class, $storeName) = @_;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+namespace eval ::StoreFrontFactory {
+    proc getInstance {storeName} {
+        set logUtil [::LogUtil::getInstance]
         try {
-            my $storeFronts = 'org::allbinary::data::tables::context::module::storefronts::StoreFrontsEntityFactory'->getInstance()->getStoreFrontsEntityInstance();
-            return $storeFronts->getStoreFrontInterface($storeName);
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            if ($org::allbinary::business::context::modules::storefront::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::context::modules::storefront::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{FACTORYERROR})) {
-                $logUtil->put($commonStrings->{EXCEPTION}, "StoreFrontFactory", $commonStrings->{GET_INSTANCE}, $e);
+            set storeFronts [[::StoreFrontsEntityFactory::getInstance] getStoreFrontsEntityInstance]
+            return [$storeFronts getStoreFrontInterface $storeName]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set commonStrings [::CommonStrings::getInstance]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget FACTORYERROR]]} {
+                $logUtil put [$commonStrings jget EXCEPTION] "StoreFrontFactory" [$commonStrings jget GET_INSTANCE] $e
             }
-            return undef;
+            return {}
         }
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::data::tables::context::module::storefronts::StoreFrontsEntity ();
-use org::allbinary::data::tables::context::module::storefronts::StoreFrontsEntityFactory ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-
-1;
 

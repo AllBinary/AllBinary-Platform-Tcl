@@ -30,9 +30,7 @@ oo::define ::NoAccelerometerSensor {
     }
     
     constructor {} {
-        my initDefaults_NoAccelerometerSensor
         next
-        my initFields_NoAccelerometerSensor
     }
     
 

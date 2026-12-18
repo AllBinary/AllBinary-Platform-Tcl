@@ -23,9 +23,10 @@ oo::class create ::HighScoreCommands {
 
 oo::define ::HighScoreCommands {
     method initDefaults_HighScoreCommands {} {
-        my jset DISPLAY {}
-        my jset PERSONAL {}
-        my jset WORLD {}
+        my variable DISPLAY PERSONAL WORLD
+        set DISPLAY {}
+        set PERSONAL {}
+        set WORLD {}
     }
     method initFields_HighScoreCommands {} {
         my jset DISPLAY [::Command new "Scores" [[::StringUtil::getInstance] jget EMPTY_STRING] [::Command::staticGet_SCREEN] 1]

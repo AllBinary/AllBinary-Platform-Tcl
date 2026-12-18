@@ -29,9 +29,7 @@ oo::define ::RTSScrollSelectionFormFactory {
     }
 
     constructor {} {
-        my initDefaults_RTSScrollSelectionFormFactory
         next
-        my initFields_RTSScrollSelectionFormFactory
     }
     
 }

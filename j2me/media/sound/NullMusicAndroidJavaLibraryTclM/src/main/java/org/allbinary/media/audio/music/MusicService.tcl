@@ -11,23 +11,33 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.media.audio.music
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BaseMusicService}
 
-package org::allbinary::media::audio::music::MusicService;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::media::audio::music::BaseMusicService';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    return $self;
+if {[info object isa class ::MusicService]} {
+    oo::define ::MusicService superclass ::BaseMusicService
+} else {
+oo::class create ::MusicService {
+    superclass ::BaseMusicService
+}
 }
 
-use java::lang::Object ();
-use org::allbinary::media::audio::music::BaseMusicService ();
+oo::define ::MusicService {
+    method initDefaults_MusicService {} {
+    }
+    method initFields_MusicService {} {
+        return
+    }
 
-1;
+    constructor {} {
+        my initDefaults_MusicService
+        next
+        my initFields_MusicService
+    }
+}
+jregisterclass {org.allbinary.media.audio.music.MusicService} ::MusicService
+
+namespace eval ::MusicService {
+}
+
 

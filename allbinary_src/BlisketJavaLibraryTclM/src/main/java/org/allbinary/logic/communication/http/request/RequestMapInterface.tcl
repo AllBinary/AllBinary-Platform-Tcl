@@ -11,22 +11,31 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.http.request
 
-# Java interface
-package org::allbinary::logic::communication::http::request::RequestMapInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getRequestHashMap {
-    my ($self) = @_;
-    die "abstract method getRequestHashMap";
+if {[info object isa class ::RequestMapInterface]} {
+    oo::define ::RequestMapInterface superclass ::JObject
+} else {
+oo::class create ::RequestMapInterface {
+    superclass ::JObject
+}
 }
 
-use java::util::HashMap ();
+oo::define ::RequestMapInterface {
+    method initDefaults_RequestMapInterface {} {
+    }
+    method initFields_RequestMapInterface {} {
+        return
+    }
+    
 
-1;
+    method getRequestHashMap {} {
+        ::error [jexception AbstractMethodError getRequestHashMap]
+    }
+}
+jregisterclass {org.allbinary.logic.communication.http.request.RequestMapInterface} ::RequestMapInterface
+
+namespace eval ::RequestMapInterface {
+}
+
 

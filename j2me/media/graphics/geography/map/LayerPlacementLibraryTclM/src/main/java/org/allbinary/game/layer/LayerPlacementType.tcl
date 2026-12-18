@@ -23,7 +23,8 @@ oo::class create ::LayerPlacementType {
 
 oo::define ::LayerPlacementType {
     method initDefaults_LayerPlacementType {} {
-        my jset type 0
+        my variable type
+        set type 0
     }
     method initFields_LayerPlacementType {} {
         
@@ -33,7 +34,6 @@ oo::define ::LayerPlacementType {
     constructor {type} {
         my initDefaults_LayerPlacementType
         next
-        my initFields_LayerPlacementType
         my jset type $type
     }
     

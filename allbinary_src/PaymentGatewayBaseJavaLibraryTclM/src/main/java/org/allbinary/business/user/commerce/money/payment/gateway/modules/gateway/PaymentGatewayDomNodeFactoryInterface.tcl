@@ -11,23 +11,31 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.money.payment.gateway.modules.gateway
 
-# Java interface
-package org::allbinary::business::user::commerce::money::payment::gateway::modules::gateway::PaymentGatewayDomNodeFactoryInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getInstance {
-    my ($self, $paymentGatewayInterface) = @_;
-    die "abstract method getInstance";
+if {[info object isa class ::PaymentGatewayDomNodeFactoryInterface]} {
+    oo::define ::PaymentGatewayDomNodeFactoryInterface superclass ::JObject
+} else {
+oo::class create ::PaymentGatewayDomNodeFactoryInterface {
+    superclass ::JObject
+}
 }
 
-use org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayInterface ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
+oo::define ::PaymentGatewayDomNodeFactoryInterface {
+    method initDefaults_PaymentGatewayDomNodeFactoryInterface {} {
+    }
+    method initFields_PaymentGatewayDomNodeFactoryInterface {} {
+        return
+    }
+    
 
-1;
+    method getInstance {paymentGatewayInterface} {
+        ::error [jexception AbstractMethodError getInstance]
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.money.payment.gateway.modules.gateway.PaymentGatewayDomNodeFactoryInterface} ::PaymentGatewayDomNodeFactoryInterface
+
+namespace eval ::PaymentGatewayDomNodeFactoryInterface {
+}
+
 

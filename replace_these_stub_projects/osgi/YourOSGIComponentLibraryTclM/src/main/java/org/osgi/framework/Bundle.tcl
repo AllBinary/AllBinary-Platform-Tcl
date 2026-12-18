@@ -1,34 +1,43 @@
 # Generated Code Do Not Modify
+# package org.osgi.framework
 
-# Java interface
-package org::osgi::framework::Bundle;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getSymbolicName {
-    my ($self) = @_;
-    die "abstract method getSymbolicName";
+if {[info object isa class ::Bundle]} {
+    oo::define ::Bundle superclass ::JObject
+} else {
+oo::class create ::Bundle {
+    superclass ::JObject
+}
 }
 
+oo::define ::Bundle {
+    method initDefaults_Bundle {} {
+    }
+    method initFields_Bundle {} {
+        return
+    }
+    
 
-# throws BundleException
-sub start {
-    my ($self) = @_;
-    die "abstract method start";
+    method getSymbolicName {} {
+        ::error [jexception AbstractMethodError getSymbolicName]
+    }
+    
+    method start {args} {
+        if {[llength $args] == 0} {
+        ::error [jexception AbstractMethodError start]
+            return
+        }
+        if {[llength $args] == 1} {
+            lassign $args options
+        ::error [jexception AbstractMethodError start]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+}
+jregisterclass {org.osgi.framework.Bundle} ::Bundle
+
+namespace eval ::Bundle {
 }
 
-
-# throws BundleException
-# Java overloaded method: Perl keeps the last definition
-sub start {
-    my ($self, $options) = @_;
-    die "abstract method start";
-}
-
-
-1;
 

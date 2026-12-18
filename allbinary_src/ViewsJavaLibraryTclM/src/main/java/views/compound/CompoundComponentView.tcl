@@ -11,51 +11,51 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.compound
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::HttpStoreComponentView}
 
-package views::compound::CompoundComponentView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'views::business::context::modules::storefront::HttpStoreComponentView';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::CompoundComponentView]} {
+    oo::define ::CompoundComponentView superclass ::HttpStoreComponentView
+} else {
+oo::class create ::CompoundComponentView {
+    superclass ::HttpStoreComponentView
+}
 }
 
+oo::define ::CompoundComponentView {
+    method initDefaults_CompoundComponentView {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_CompoundComponentView {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    constructor {transformInfoInterface} {
+        my initDefaults_CompoundComponentView
+        next $transformInfoInterface
+        my initFields_CompoundComponentView
+    }
+    
 
-sub new {
-    my ($class, $transformInfoInterface) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface);
-    _init_fields($self);
-        # super(...) made $self above
-    return $self;
-}
-
-
-# throws Exception
-sub view {
-    my ($self) = @_;
+    method view {} {
         try {
-            my $success = 'org::allbinary::data::tree::dom::document::XmlDocumentHelper'->toString($self->getDoc());
-            my $result = 'views::compound::CompoundTransform'->new($self->getTransformInfoInterface())->translate($success);
-            return $result;
-        } catch ($e) {
-            if ($views::compound::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::compound::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "view()", $e);
+            set success [::XmlDocumentHelper::toString1 [my getDoc]]
+            set result [[::CompoundTransform new [my getTransformInfoInterface]] translate $success]
+            return $result
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "view()" $e
             }
-            die $e;
+            ::error $e
         }
+    }
+}
+jregisterclass {views.compound.CompoundComponentView} ::CompoundComponentView
+
+namespace eval ::CompoundComponentView {
 }
 
-use java::lang::Object ();
-use org::allbinary::data::tree::dom::document::XmlDocumentHelper ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use views::business::context::modules::storefront::HttpStoreComponentView ();
-use views::compound::CompoundTransform ();
-
-1;
 

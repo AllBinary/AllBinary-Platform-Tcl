@@ -11,31 +11,35 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.graphics.j2me.workarea.tools
 
-package org::allbinary::graphics::j2me::workarea::tools::SelectionToolFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::graphics::j2me::workarea::tools::GraphicsItemInterfaceFactoryInterface';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::SelectionToolFactory]} {
+    oo::define ::SelectionToolFactory superclass ::JObject
+} else {
+oo::class create ::SelectionToolFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::SelectionToolFactory {
+    method initDefaults_SelectionToolFactory {} {
+    }
+    method initFields_SelectionToolFactory {} {
+        return
+    }
 
-sub getInstance {
-    my ($self, $canvasJPanel) = @_;
-        return 'org::allbinary::graphics::j2me::workarea::tools::SelectionTool'->new($canvasJPanel);
+    constructor {} {
+        next
+    }
+    
+
+    method getInstance {canvasJPanel} {
+        return [::SelectionTool new $canvasJPanel]
+    }
+}
+jregisterclass {org.allbinary.graphics.j2me.workarea.tools.SelectionToolFactory} ::SelectionToolFactory {::GraphicsItemInterfaceFactoryInterface}
+
+namespace eval ::SelectionToolFactory {
 }
 
-use java::lang::Object ();
-use org::allbinary::graphics::j2me::workarea::canvas::CanvasJPanel ();
-use org::allbinary::graphics::j2me::workarea::tools::GraphicsItemInterfaceFactoryInterface ();
-use org::allbinary::graphics::j2me::workarea::tools::SelectionTool ();
-
-1;
 

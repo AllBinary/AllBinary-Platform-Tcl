@@ -24,10 +24,11 @@ oo::class create ::SystemProperties {
 
 oo::define ::SystemProperties {
     method initDefaults_SystemProperties {} {
-        my jset OS_NAME {}
-        my jset OS_ARCH {}
-        my jset OS_VERSION {}
-        my jset USER_HOME {}
+        my variable OS_NAME OS_ARCH OS_VERSION USER_HOME
+        set OS_NAME {}
+        set OS_ARCH {}
+        set OS_VERSION {}
+        set USER_HOME {}
     }
     method initFields_SystemProperties {} {
         my jset OS_NAME "os.name"

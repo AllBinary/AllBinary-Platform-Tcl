@@ -11,61 +11,61 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.context
 
-package org::allbinary::business::context::AbContext;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{propertiesHashMap} = undef;
-    $self->{pageContext} = undef;
+if {[info object isa class ::AbContext]} {
+    oo::define ::AbContext superclass ::JObject
+} else {
+oo::class create ::AbContext {
+    superclass ::JObject
+}
 }
 
-
-sub new {
-    my ($class, $propertiesHashMap, $pageContext) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        if ($org::allbinary::business::context::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::context::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("Properties HashMap: " . $propertiesHashMap->toString(), $self, $self->{commonStrings}->{CONSTRUCTOR});
+oo::define ::AbContext {
+    method initDefaults_AbContext {} {
+        my variable logUtil commonStrings propertiesHashMap pageContext
+        set logUtil {}
+        set commonStrings {}
+        set propertiesHashMap {}
+        set pageContext {}
+    }
+    method initFields_AbContext {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        
+        
+        return
+    }
+    
+    constructor {propertiesHashMap pageContext} {
+        my initDefaults_AbContext
+        next
+        my initFields_AbContext
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            [my jget logUtil] putF [string cat "Properties HashMap: " [jstr $propertiesHashMap]] [self] [[my jget commonStrings] jget CONSTRUCTOR]
         }
-        $self->{propertiesHashMap} = $propertiesHashMap;
-        $self->{pageContext} = $pageContext;
-    return $self;
+        my jset propertiesHashMap $propertiesHashMap
+        my jset pageContext $pageContext
+    }
+    
+
+    method getWeblisketSession {} {
+        return [::WeblisketSession new [my jget propertiesHashMap] [my jget pageContext]]
+    }
+    
+
+    method getPageContext {} {
+        return [my jget pageContext]
+    }
+    
+
+    method getPropertiesHashMap {} {
+        return [my jget propertiesHashMap]
+    }
+}
+jregisterclass {org.allbinary.business.context.AbContext} ::AbContext
+
+namespace eval ::AbContext {
 }
 
-
-sub getWeblisketSession {
-    my ($self) = @_;
-        return 'org::allbinary::logic::communication::http::request::session::WeblisketSession'->new($self->{propertiesHashMap}, $self->{pageContext});
-}
-
-
-sub getPageContext {
-    my ($self) = @_;
-        return $self->{pageContext};
-}
-
-
-sub getPropertiesHashMap {
-    my ($self) = @_;
-        return $self->{propertiesHashMap};
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::logic::communication::http::request::session::WeblisketSession ();
-use org::allbinary::logic::communication::http::request::session::WeblisketSessionInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-
-1;
 

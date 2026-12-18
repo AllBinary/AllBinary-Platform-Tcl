@@ -11,33 +11,34 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.data
 
-package org::allbinary::logic::visual::transform::data::TransformHttpRequestDocumentFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::TransformHttpRequestDocumentFactory]} {
+    oo::define ::TransformHttpRequestDocumentFactory superclass ::JObject
+} else {
+oo::class create ::TransformHttpRequestDocumentFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::TransformHttpRequestDocumentFactory {
+    method initDefaults_TransformHttpRequestDocumentFactory {} {
+    }
+    method initFields_TransformHttpRequestDocumentFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.logic.visual.transform.data.TransformHttpRequestDocumentFactory} ::TransformHttpRequestDocumentFactory
 
-# throws Exception
-sub getInstance {
-    my ($class, $pageContext, $weblisketSession) = @_;
-        return 'org::allbinary::logic::visual::transform::data::TransformHttpRequestDocument'->new($pageContext, $weblisketSession);
+namespace eval ::TransformHttpRequestDocumentFactory {
+    proc getInstance {pageContext weblisketSession} {
+        return [::TransformHttpRequestDocument new $pageContext $weblisketSession]
+    }
 }
 
-use java::lang::Object ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::logic::communication::http::request::session::WeblisketSession ();
-use org::allbinary::logic::visual::transform::data::TransformHttpRequestDocument ();
-
-1;
 

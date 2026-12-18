@@ -11,148 +11,141 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.robot
 
-# Java interface
-package org::allbinary::input::automation::robot::InputRobotInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getName {
-    my ($self) = @_;
-    die "abstract method getName";
+if {[info object isa class ::InputRobotInterface]} {
+    oo::define ::InputRobotInterface superclass ::JObject
+} else {
+oo::class create ::InputRobotInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::InputRobotInterface {
+    method initDefaults_InputRobotInterface {} {
+    }
+    method initFields_InputRobotInterface {} {
+        return
+    }
+    
 
-sub getHelpSet {
-    my ($self) = @_;
-    die "abstract method getHelpSet";
+    method getName {} {
+        ::error [jexception AbstractMethodError getName]
+    }
+    
+
+    method getHelpSet {} {
+        ::error [jexception AbstractMethodError getHelpSet]
+    }
+    
+
+    method createScreenCapture {screenRect} {
+        ::error [jexception AbstractMethodError createScreenCapture]
+    }
+    
+
+    method delay {ms} {
+        ::error [jexception AbstractMethodError delay]
+    }
+    
+
+    method getAutoDelay {} {
+        ::error [jexception AbstractMethodError getAutoDelay]
+    }
+    
+
+    method getPixelColor {x y} {
+        ::error [jexception AbstractMethodError getPixelColor]
+    }
+    
+
+    method isAutoWaitForIdle {} {
+        ::error [jexception AbstractMethodError isAutoWaitForIdle]
+    }
+    
+
+    method keyPress {keycode} {
+        ::error [jexception AbstractMethodError keyPress]
+    }
+    
+
+    method keyRelease {keycode} {
+        ::error [jexception AbstractMethodError keyRelease]
+    }
+    
+
+    method getMousePoint {} {
+        ::error [jexception AbstractMethodError getMousePoint]
+    }
+    
+    method mouseMove {args} {
+        if {[llength $args] == 2} {
+            lassign $args x y
+        ::error [jexception AbstractMethodError mouseMove]
+            return
+        }
+        if {[llength $args] == 1} {
+            lassign $args point
+        ::error [jexception AbstractMethodError mouseMove]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+
+    method mousePress {buttons} {
+        ::error [jexception AbstractMethodError mousePress]
+    }
+    
+
+    method mouseRelease {buttons} {
+        ::error [jexception AbstractMethodError mouseRelease]
+    }
+    
+
+    method mouseWheel {wheelAmt} {
+        ::error [jexception AbstractMethodError mouseWheel]
+    }
+    
+
+    method setAutoDelay {ms} {
+        ::error [jexception AbstractMethodError setAutoDelay]
+    }
+    
+
+    method setAutoWaitForIdle {isOn} {
+        ::error [jexception AbstractMethodError setAutoWaitForIdle]
+    }
+    
+
+    method toString {} {
+        ::error [jexception AbstractMethodError toString]
+    }
+    
+
+    method waitForIdle {} {
+        ::error [jexception AbstractMethodError waitForIdle]
+    }
+    
+    
+    method mouseMoveToTarget {args} {
+        if {[llength $args] == 1} {
+            lassign $args rectangle
+        ::error [jexception AbstractMethodError mouseMoveToTarget]
+            return
+        }
+        if {[llength $args] == 3} {
+            lassign $args rectangle x y
+        ::error [jexception AbstractMethodError mouseMoveToTarget]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+}
+jregisterclass {org.allbinary.input.automation.robot.InputRobotInterface} ::InputRobotInterface
+
+namespace eval ::InputRobotInterface {
 }
 
-
-sub createScreenCapture {
-    my ($self, $screenRect) = @_;
-    die "abstract method createScreenCapture";
-}
-
-
-sub delay {
-    my ($self, $ms) = @_;
-    die "abstract method delay";
-}
-
-
-sub getAutoDelay {
-    my ($self) = @_;
-    die "abstract method getAutoDelay";
-}
-
-
-sub getPixelColor {
-    my ($self, $x, $y) = @_;
-    die "abstract method getPixelColor";
-}
-
-
-sub isAutoWaitForIdle {
-    my ($self) = @_;
-    die "abstract method isAutoWaitForIdle";
-}
-
-
-sub keyPress {
-    my ($self, $keycode) = @_;
-    die "abstract method keyPress";
-}
-
-
-sub keyRelease {
-    my ($self, $keycode) = @_;
-    die "abstract method keyRelease";
-}
-
-
-sub getMousePoint {
-    my ($self) = @_;
-    die "abstract method getMousePoint";
-}
-
-
-sub mouseMove {
-    my ($self, $x, $y) = @_;
-    die "abstract method mouseMove";
-}
-
-
-sub mousePress {
-    my ($self, $buttons) = @_;
-    die "abstract method mousePress";
-}
-
-
-sub mouseRelease {
-    my ($self, $buttons) = @_;
-    die "abstract method mouseRelease";
-}
-
-
-sub mouseWheel {
-    my ($self, $wheelAmt) = @_;
-    die "abstract method mouseWheel";
-}
-
-
-sub setAutoDelay {
-    my ($self, $ms) = @_;
-    die "abstract method setAutoDelay";
-}
-
-
-sub setAutoWaitForIdle {
-    my ($self, $isOn) = @_;
-    die "abstract method setAutoWaitForIdle";
-}
-
-
-sub toString {
-    my ($self) = @_;
-    die "abstract method toString";
-}
-
-
-sub waitForIdle {
-    my ($self) = @_;
-    die "abstract method waitForIdle";
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub mouseMove {
-    my ($self, $point) = @_;
-    die "abstract method mouseMove";
-}
-
-
-# throws Exception
-sub mouseMoveToTarget {
-    my ($self, $rectangle) = @_;
-    die "abstract method mouseMoveToTarget";
-}
-
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub mouseMoveToTarget {
-    my ($self, $rectangle, $x, $y) = @_;
-    die "abstract method mouseMoveToTarget";
-}
-
-# use java::awt ();
-# use java::awt::image::BufferedImage ();
-# use javax::help::HelpSet ();
-
-1;
 

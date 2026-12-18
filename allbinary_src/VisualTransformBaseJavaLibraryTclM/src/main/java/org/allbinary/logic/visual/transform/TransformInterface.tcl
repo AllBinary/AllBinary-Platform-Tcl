@@ -11,44 +11,46 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform
 
-# Java interface
-package org::allbinary::logic::visual::transform::TransformInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::data::tree::dom::document::mapping::DomDocumentMappingInterface','org::allbinary::logic::visual::transform::info::CompositeTransformInfoInterface';
-
-
-
-sub getTypeId {
-    my ($self) = @_;
-    die "abstract method getTypeId";
+if {[info object isa class ::TransformInterface]} {
+    oo::define ::TransformInterface superclass ::JObject
+} else {
+oo::class create ::TransformInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::TransformInterface {
+    method initDefaults_TransformInterface {} {
+    }
+    method initFields_TransformInterface {} {
+        return
+    }
+    
 
-sub setTransformDocumentInterface {
-    my ($self, $viewDocumentInterface) = @_;
-    die "abstract method setTransformDocumentInterface";
+    method getTypeId {} {
+        ::error [jexception AbstractMethodError getTypeId]
+    }
+    
+
+    method setTransformDocumentInterface {viewDocumentInterface} {
+        ::error [jexception AbstractMethodError setTransformDocumentInterface]
+    }
+    
+
+    method getTransformDocumentInterface {} {
+        ::error [jexception AbstractMethodError getTransformDocumentInterface]
+    }
+    
+
+    method view {} {
+        ::error [jexception AbstractMethodError view]
+    }
+}
+jregisterclass {org.allbinary.logic.visual.transform.TransformInterface} ::TransformInterface {::DomDocumentMappingInterface ::CompositeTransformInfoInterface}
+
+namespace eval ::TransformInterface {
 }
 
-
-sub getTransformDocumentInterface {
-    my ($self) = @_;
-    die "abstract method getTransformDocumentInterface";
-}
-
-
-# throws Exception
-sub view {
-    my ($self) = @_;
-    die "abstract method view";
-}
-
-use org::allbinary::data::tree::dom::document::mapping::DomDocumentMappingInterface ();
-use org::allbinary::logic::visual::transform::data::TransformDocumentInterface ();
-use org::allbinary::logic::visual::transform::info::CompositeTransformInfoInterface ();
-
-1;
 

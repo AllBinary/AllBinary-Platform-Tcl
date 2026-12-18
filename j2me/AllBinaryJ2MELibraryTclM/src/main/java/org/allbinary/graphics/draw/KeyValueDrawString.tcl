@@ -23,11 +23,12 @@ oo::class create ::KeyValueDrawString {
 
 oo::define ::KeyValueDrawString {
     method initDefaults_KeyValueDrawString {} {
-        my jset myFontProcessor {}
-        my jset LABEL {}
-        my jset labelX 0
-        my jset valueX 0
-        my jset value {}
+        my variable myFontProcessor LABEL labelX valueX value
+        set myFontProcessor {}
+        set LABEL {}
+        set labelX 0
+        set valueX 0
+        set value {}
     }
     method initFields_KeyValueDrawString {} {
         my jset myFontProcessor [::UpdateMyFontProcessor new [self]]
@@ -48,7 +49,8 @@ oo::define ::KeyValueDrawString {
     
 
     method updateMeasurement {graphics} {
-        set labelWidth [jint [expr {[[$graphics getFont] stringWidth [my jget LABEL]] - [string length [my jget LABEL]]}]]
+        my variable LABEL
+        set labelWidth [jint [expr {[[$graphics getFont] stringWidth $LABEL] - [string length $LABEL]}]]
         my jset valueX [jint [expr {$labelWidth + [my jget labelX]}]]
         my jset myFontProcessor [::MyFontProcessor::getInstance]
     }

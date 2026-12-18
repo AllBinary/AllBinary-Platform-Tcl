@@ -11,91 +11,96 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tree.category
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::CategoryPrivateTree}
 
-package org::allbinary::data::tree::category::CategoryModifierTree;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::data::tree::category::CategoryPrivateTree','org::allbinary::data::tree::category::CategoryModifierTreeInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{directory} = 'org::allbinary::logic::io::file::directory::Directory'->getInstance();
+if {[info object isa class ::CategoryModifierTree]} {
+    oo::define ::CategoryModifierTree superclass ::CategoryPrivateTree
+} else {
+oo::class create ::CategoryModifierTree {
+    superclass ::CategoryPrivateTree
+}
 }
 
-
-sub new {
-    my ($class, $categoryFactoryInterface) = @_;
-    my $self = $class->SUPER::new($categoryFactoryInterface);
-    _init_fields($self);
-        # super(...) made $self above
-        if ($org::allbinary::data::tree::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tree::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{CATEGORY})) {
-            $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "CategoryModifierTree(CategoryFactoryInterface categoryFactoryInterface)");
+oo::define ::CategoryModifierTree {
+    method initDefaults_CategoryModifierTree {} {
+        my variable logUtil commonStrings directory
+        set logUtil {}
+        set commonStrings {}
+        set directory {}
+    }
+    method initFields_CategoryModifierTree {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset directory [::Directory::getInstance]
+        return
+    }
+    
+    constructor {categoryFactoryInterface} {
+        my initDefaults_CategoryModifierTree
+        next $categoryFactoryInterface
+        my initFields_CategoryModifierTree
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget CATEGORY]]} {
+            [my jget logUtil] putF [[my jget commonStrings] jget START] [self] "CategoryModifierTree(CategoryFactoryInterface categoryFactoryInterface)"
         }
-    return $self;
-}
+    }
+    
 
-
-sub insert {
-    my ($self, $parentCategoryInterface, $newChildCategoryInterface) = @_;
+    method insert {parentCategoryInterface newChildCategoryInterface} {
+        my variable logUtil
         try {
-            if ($org::allbinary::data::tree::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tree::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{CATEGORY})) {
-                $self->{logUtil}->putF("Inserting", $self, "insert()");
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget CATEGORY]]} {
+                $logUtil putF "Inserting" [self] "insert()"
             }
-            if ($parentCategoryInterface->isValid()) {
-                $parentCategoryInterface->addChild($newChildCategoryInterface);
-                my $directoryToBeCreatedAbPath = 'org::allbinary::logic::io::path::AbPath'->new($newChildCategoryInterface->getRootFilePath()->toString() . $newChildCategoryInterface->getPath()->toString(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-                $self->{directory}->create($directoryToBeCreatedAbPath);
-                if ($org::allbinary::data::tree::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tree::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{CATEGORY})) {
-                    $self->{logUtil}->putF("Saving", $self, "insert()");
+            if {[junbox [$parentCategoryInterface isValid] booleanValue]} {
+                $parentCategoryInterface addChild $newChildCategoryInterface
+                set directoryToBeCreatedAbPath [::AbPath new [string cat [jstr [$newChildCategoryInterface getRootFilePath]] [jstr [$newChildCategoryInterface getPath]]] [[::StringUtil::getInstance] jget EMPTY_STRING]]
+                [my jget directory] create $directoryToBeCreatedAbPath
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget CATEGORY]]} {
+                    $logUtil putF "Saving" [self] "insert()"
                 }
-                $self->save($parentCategoryInterface);
-                $self->save($newChildCategoryInterface);
+                my save $parentCategoryInterface
+                my save $newChildCategoryInterface
             } else {
-                die ("Will Not Add Null Category");
+                ::error [jexception Exception "Will Not Add Null Category"]
             }
-        } catch ($e) {
-            if ($org::allbinary::data::tree::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tree::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, "insert", $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $logUtil put [[my jget commonStrings] jget FAILURE] [self] "insert" $e
             }
         }
-}
-
-
-sub delete {
-    my ($self, $parentCategoryInterface, $existingChildCategoryInterface) = @_;
+    }
+    
+    method delete {args} {
+        if {[llength $args] == 2} {
+            lassign $args parentCategoryInterface existingChildCategoryInterface
+        my variable commonStrings
         try {
-            if ($parentCategoryInterface->isValid()) {
-                $parentCategoryInterface->addChild($existingChildCategoryInterface);
-                my $directoryToBeDeletedAbPath = 'org::allbinary::logic::io::path::AbPath'->new($existingChildCategoryInterface->getRootFilePath()->toString() . $existingChildCategoryInterface->getPath()->toString(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-                $self->delete($existingChildCategoryInterface);
-                $parentCategoryInterface->removeChild($existingChildCategoryInterface);
-                $self->save($parentCategoryInterface);
-                $self->{directory}->remove($directoryToBeDeletedAbPath);
+            if {[junbox [$parentCategoryInterface isValid] booleanValue]} {
+                $parentCategoryInterface addChild $existingChildCategoryInterface
+                set directoryToBeDeletedAbPath [::AbPath new [string cat [jstr [$existingChildCategoryInterface getRootFilePath]] [jstr [$existingChildCategoryInterface getPath]]] [[::StringUtil::getInstance] jget EMPTY_STRING]]
+                my delete $existingChildCategoryInterface
+                $parentCategoryInterface removeChild $existingChildCategoryInterface
+                my save $parentCategoryInterface
+                [my jget directory] remove $directoryToBeDeletedAbPath
             } else {
-                die ("Will Not Add Null Category");
+                ::error [jexception Exception "Will Not Add Null Category"]
             }
-        } catch ($e) {
-            if ($org::allbinary::data::tree::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tree::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, $self->{commonStrings}->{delete}, $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                [my jget logUtil] put [$commonStrings jget FAILURE] [self] [$commonStrings jget delete] $e
             }
         }
+            return
+        }
+        return [next {*}$args]
+    }
+}
+jregisterclass {org.allbinary.data.tree.category.CategoryModifierTree} ::CategoryModifierTree {::CategoryModifierTreeInterface}
+
+namespace eval ::CategoryModifierTree {
 }
 
-use java::lang::Object ();
-use org::allbinary::business::category::CategoryFactoryInterface ();
-use org::allbinary::business::category::CategoryInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::file::directory::Directory ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::data::tree::category::CategoryPrivateTree ();
-use org::allbinary::data::tree::category::CategoryModifierTreeInterface ();
-
-1;
 

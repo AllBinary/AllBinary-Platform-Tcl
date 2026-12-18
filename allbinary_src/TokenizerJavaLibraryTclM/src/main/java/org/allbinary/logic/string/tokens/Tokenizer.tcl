@@ -23,8 +23,9 @@ oo::class create ::Tokenizer {
 
 oo::define ::Tokenizer {
     method initDefaults_Tokenizer {} {
-        my jset sep {}
-        my jset endSep {}
+        my variable sep endSep
+        set sep {}
+        set endSep {}
     }
     method initFields_Tokenizer {} {
         
@@ -54,16 +55,17 @@ oo::define ::Tokenizer {
     
 
     method getInsideSep {string} {
+        my variable sep endSep
         set tokenList [::BasicArrayListD new]
         set index 0
         set size [string length $string]
         while {[expr {$index < $size}]} {
-            set index [jstringfind $string [my jget sep] first $index]
+            set index [jstringfind $string $sep first $index]
             if {[expr {$index != [expr {-1}]}]} {
-                set end [jstringfind $string [my jget endSep] first [jint [expr {$index + [string length [my jget sep]]}]]]
+                set end [jstringfind $string $endSep first [jint [expr {$index + [string length $sep]}]]]
                 if {[expr {$end != [expr {-1}]}]} {
-                    $tokenList add [jsubstring $string [jint [expr {$index + [string length [my jget sep]]}]] [jint [expr {$end - [jint [expr {[string length [my jget endSep]] - 1}]]}]]]
-                    set index [jint [expr {$end + [string length [my jget endSep]]}]]
+                    $tokenList add [jsubstring $string [jint [expr {$index + [string length $sep]}]] [jint [expr {$end - [jint [expr {[string length $endSep] - 1}]]}]]]
+                    set index [jint [expr {$end + [string length $endSep]}]]
                 } else {
                 }
             } else {
@@ -75,13 +77,14 @@ oo::define ::Tokenizer {
     
 
     method getTokensFromString {string tokenVector} {
+        my variable sep
         set index 0
         set end 0
         while {[expr {$index < [string length $string]}]} {
-            set end [jstringfind $string [my jget sep] first $index]
+            set end [jstringfind $string $sep first $index]
             if {[expr {$end != [expr {-1}]}]} {
                 $tokenVector add [jsubstring $string $index $end]
-                set index [jint [expr {$end + [string length [my jget sep]]}]]
+                set index [jint [expr {$end + [string length $sep]}]]
             } else {
                 $tokenVector add [jsubstring $string $index [string length $string]]
                 break

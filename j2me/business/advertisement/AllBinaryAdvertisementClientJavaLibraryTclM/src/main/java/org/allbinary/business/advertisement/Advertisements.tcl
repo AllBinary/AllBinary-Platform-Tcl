@@ -23,9 +23,10 @@ oo::class create ::Advertisements {
 
 oo::define ::Advertisements {
     method initDefaults_Advertisements {} {
-        my jset bannerList {}
-        my jset pageList {}
-        my jset myRandomFactory {}
+        my variable bannerList pageList myRandomFactory
+        set bannerList {}
+        set pageList {}
+        set myRandomFactory {}
     }
     method initFields_Advertisements {} {
         my jset bannerList [::BasicArrayListD new]
@@ -42,28 +43,31 @@ oo::define ::Advertisements {
     
 
     method addPage {advertisementProcessorInterface} {
-        if {[expr {![[my jget pageList] contains $advertisementProcessorInterface]}]} {
-            [my jget pageList] add $advertisementProcessorInterface
+        my variable pageList
+        if {[expr {![$pageList contains $advertisementProcessorInterface]}]} {
+            $pageList add $advertisementProcessorInterface
         }
     }
     
 
     method startRandomPage {} {
-        set size [[my jget pageList] size]
+        my variable pageList
+        set size [$pageList size]
         if {[expr {$size > 0}]} {
             set random [[my jget myRandomFactory] getAbsoluteNextInt $size]
-            set advertisementProcessorInterface [[[my jget pageList] jget objectArray] get $random]
+            set advertisementProcessorInterface [[$pageList jget objectArray] get $random]
             $advertisementProcessorInterface start
         }
     }
     
 
     method processRandomPage {} {
+        my variable pageList
         if {[[::LockedUtil::getInstance] isLocked]} {
-            set size [[my jget pageList] size]
+            set size [$pageList size]
             if {[expr {$size > 0}]} {
                 set random [[my jget myRandomFactory] getAbsoluteNextInt $size]
-                set advertisementProcessorInterface [[[my jget pageList] jget objectArray] get $random]
+                set advertisementProcessorInterface [[$pageList jget objectArray] get $random]
                 $advertisementProcessorInterface process
             }
         }
@@ -71,31 +75,35 @@ oo::define ::Advertisements {
     
 
     method stopAllPage {} {
-        for {set index [[my jget pageList] size]} {[expr {[jpreincr index -1] >= 0}]} {} {
-            set advertisementProcessorInterface [[[my jget pageList] jget objectArray] get $index]
+        my variable pageList
+        for {set index [$pageList size]} {[expr {[jpreincr index -1] >= 0}]} {} {
+            set advertisementProcessorInterface [[$pageList jget objectArray] get $index]
             $advertisementProcessorInterface stop
         }
     }
     
 
     method addBanner {advertisementProcessorInterface} {
-        if {[expr {![[my jget bannerList] contains $advertisementProcessorInterface]}]} {
-            [my jget bannerList] add $advertisementProcessorInterface
+        my variable bannerList
+        if {[expr {![$bannerList contains $advertisementProcessorInterface]}]} {
+            $bannerList add $advertisementProcessorInterface
         }
     }
     
 
     method startAll {} {
-        for {set index [[my jget bannerList] size]} {[expr {[jpreincr index -1] >= 0}]} {} {
-            set advertisementProcessorInterface [[[my jget bannerList] jget objectArray] get $index]
+        my variable bannerList
+        for {set index [$bannerList size]} {[expr {[jpreincr index -1] >= 0}]} {} {
+            set advertisementProcessorInterface [[$bannerList jget objectArray] get $index]
             $advertisementProcessorInterface start
         }
     }
     
 
     method stopAllBanner {} {
-        for {set index [[my jget bannerList] size]} {[expr {[jpreincr index -1] >= 0}]} {} {
-            set advertisementProcessorInterface [[[my jget bannerList] jget objectArray] get $index]
+        my variable bannerList
+        for {set index [$bannerList size]} {[expr {[jpreincr index -1] >= 0}]} {} {
+            set advertisementProcessorInterface [[$bannerList jget objectArray] get $index]
             $advertisementProcessorInterface stop
         }
     }

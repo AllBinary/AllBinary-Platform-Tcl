@@ -24,8 +24,9 @@ oo::class create ::AllBinaryArrayImageRotationAnimationFactory {
 
 oo::define ::AllBinaryArrayImageRotationAnimationFactory {
     method initDefaults_AllBinaryArrayImageRotationAnimationFactory {} {
-        my jset imageArray {}
-        my jset angleIncrement 0
+        my variable imageArray angleIncrement
+        set imageArray {}
+        set angleIncrement 0
     }
     method initFields_AllBinaryArrayImageRotationAnimationFactory {} {
         my jset imageArray [::NullImage::staticGet_NULL_IMAGE_ARRAY]

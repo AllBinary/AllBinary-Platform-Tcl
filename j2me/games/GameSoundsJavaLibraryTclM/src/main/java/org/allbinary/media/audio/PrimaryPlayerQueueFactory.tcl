@@ -29,9 +29,7 @@ oo::define ::PrimaryPlayerQueueFactory {
     }
 
     constructor {} {
-        my initDefaults_PrimaryPlayerQueueFactory
         next
-        my initFields_PrimaryPlayerQueueFactory
     }
     
 }

@@ -11,57 +11,73 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.logic.io.file
 
-package org::allbinary::logic::io::file::FileUtil2;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::io::file::FileUtil2'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{streamUtil} = 'org::allbinary::logic::io::StreamUtil'->getInstance();
+if {[info object isa class ::FileUtil2]} {
+    oo::define ::FileUtil2 superclass ::JObject
+} else {
+oo::class create ::FileUtil2 {
+    superclass ::JObject
+}
 }
 
+oo::define ::FileUtil2 {
+    method initDefaults_FileUtil2 {} {
+        my variable logUtil commonStrings streamUtil
+        set logUtil {}
+        set commonStrings {}
+        set streamUtil {}
+    }
+    method initFields_FileUtil2 {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset streamUtil [::StreamUtil::getInstance]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_FileUtil2
+        next
+        my initFields_FileUtil2
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::io::file::FileUtil2::instance;
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-sub loadFileAsList {
-    my ($self, $file, $max, $byteArray1) = @_;
-        my $inputStream = undef;
+    method loadFileAsList {file max byteArray1} {
+        my variable commonStrings
+        set inputStream {}
         try {
-            $inputStream = 'org::allbinary::logic::io::AbFileInputStream'->createFromAbFile($file);
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{ADD}, $e);
+            set inputStream [::AbFileInputStream::createFromAbFile $file]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget ADD] $e
         }
-        return 'org::allbinary::logic::io::file::SimpleFileUtil'->getInstance()->loadFileAsList($inputStream, $max, $byteArray1);
+        return [[::SimpleFileUtil::getInstance] loadFileAsList $inputStream $max $byteArray1]
+    }
+}
+jregisterclass {org.allbinary.logic.io.file.FileUtil2} ::FileUtil2
+
+namespace eval ::FileUtil2 {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::FileUtil2 new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::FileUtil2::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::AbFileInputStream ();
-use org::allbinary::logic::io::StreamUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::logic::io::file::SimpleFileUtil ();
-
-1;
 

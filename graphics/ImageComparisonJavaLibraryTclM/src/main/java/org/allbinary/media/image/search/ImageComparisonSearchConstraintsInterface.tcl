@@ -11,23 +11,31 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image.search
 
-# Java interface
-package org::allbinary::media::image::search::ImageComparisonSearchConstraintsInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getStatisticalMatchConstraintsVector {
-    my ($self) = @_;
-    die "abstract method getStatisticalMatchConstraintsVector";
+if {[info object isa class ::ImageComparisonSearchConstraintsInterface]} {
+    oo::define ::ImageComparisonSearchConstraintsInterface superclass ::JObject
+} else {
+oo::class create ::ImageComparisonSearchConstraintsInterface {
+    superclass ::JObject
+}
 }
 
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+oo::define ::ImageComparisonSearchConstraintsInterface {
+    method initDefaults_ImageComparisonSearchConstraintsInterface {} {
+    }
+    method initFields_ImageComparisonSearchConstraintsInterface {} {
+        return
+    }
+    
 
-1;
+    method getStatisticalMatchConstraintsVector {} {
+        ::error [jexception AbstractMethodError getStatisticalMatchConstraintsVector]
+    }
+}
+jregisterclass {org.allbinary.media.image.search.ImageComparisonSearchConstraintsInterface} ::ImageComparisonSearchConstraintsInterface
+
+namespace eval ::ImageComparisonSearchConstraintsInterface {
+}
+
 

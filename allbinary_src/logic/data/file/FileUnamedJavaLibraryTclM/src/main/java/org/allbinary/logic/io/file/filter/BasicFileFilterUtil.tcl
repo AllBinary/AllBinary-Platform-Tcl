@@ -11,37 +11,37 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.io.file.filter
 
-package org::allbinary::logic::io::file::filter::BasicFileFilterUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::BasicFileFilterUtil]} {
+    oo::define ::BasicFileFilterUtil superclass ::JObject
+} else {
+oo::class create ::BasicFileFilterUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::BasicFileFilterUtil {
+    method initDefaults_BasicFileFilterUtil {} {
+    }
+    method initFields_BasicFileFilterUtil {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.logic.io.file.filter.BasicFileFilterUtil} ::BasicFileFilterUtil
 
-sub getInstance {
-    my ($class, $extension) = @_;
-        my $vector = 'org::allbinary::util::BasicArrayListD'->new();
-        $vector->add($extension);
-        my $includeFileExtensionsBooleanFileVisitor = 'org::allbinary::logic::io::file::visitor::IncludeFileExtensionsBooleanFileVisitor'->new($vector);
-        return 'org::allbinary::logic::io::file::filter::VisitorFileFilter'->new($includeFileExtensionsBooleanFileVisitor);
+namespace eval ::BasicFileFilterUtil {
+    proc getInstance {extension} {
+        set vector [::BasicArrayListD new]
+        $vector add $extension
+        set includeFileExtensionsBooleanFileVisitor [::IncludeFileExtensionsBooleanFileVisitor new $vector]
+        return [::VisitorFileFilter new $includeFileExtensionsBooleanFileVisitor]
+    }
 }
 
-use java::lang::Object ();
-# use java::io::FileFilter ();
-use org::allbinary::logic::io::file::visitor::IncludeFileExtensionsBooleanFileVisitor ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::io::file::filter::VisitorFileFilter ();
-
-1;
 

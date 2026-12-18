@@ -31,9 +31,7 @@ oo::define ::GeologicalGameResources {
     
     
     constructor {} {
-        my initDefaults_GeologicalGameResources
         next
-        my initFields_GeologicalGameResources
         set ROOT "/resource"
         set SMALL "_20_by_20.png"
         set MEDIUM $SMALL

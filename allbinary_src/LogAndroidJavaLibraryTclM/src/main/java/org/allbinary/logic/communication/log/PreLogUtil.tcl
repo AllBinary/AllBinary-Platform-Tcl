@@ -11,58 +11,71 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.log
 
 #ActualPlatform
-package org::allbinary::logic::communication::log::PreLogUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $LABEL = "org.allbinary";
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::PreLogUtil]} {
+    oo::define ::PreLogUtil superclass ::JObject
+} else {
+oo::class create ::PreLogUtil {
+    superclass ::JObject
+}
 }
 
-
-sub put {
-    my ($class, $specialMessage, $anyType, $functionName) = @_;
-        'org::allbinary::logic::communication::log::PreLogUtil'->putOE($specialMessage, $anyType, $functionName, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT});
+oo::define ::PreLogUtil {
+    method initDefaults_PreLogUtil {} {
+    }
+    method initFields_PreLogUtil {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+    
+    
+    
 }
+jregisterclass {org.allbinary.logic.communication.log.PreLogUtil} ::PreLogUtil
 
-
-sub putOE {
-    my ($class, $specialMessage, $anyType, $functionName, $exception) = @_;
-        my $className = $org::allbinary::logic::communication::log::PreLogUtil::LABEL;
-        my $actualClassName = ref($anyType);
-        if (defined($actualClassName)) {
-            $className = $actualClassName;
+namespace eval ::PreLogUtil {
+    variable LABELValue {}
+    variable LABELSet 0
+    proc staticGet_LABEL {} {
+        variable LABELValue
+        variable LABELSet
+        if {!$LABELSet} {
+            set LABELSet 1
+            set LABELValue "org.allbinary"
         }
-        my $message = 'org::allbinary::logic::communication::log::LogFormatUtil'->getInstance()->get($className, $functionName, $specialMessage, $exception);
-        $org::allbinary::logic::communication::log::android::util->{Log}->i($org::allbinary::logic::communication::log::PreLogUtil::LABEL, $message);
+        return $LABELValue
+    }
+    proc staticSet_LABEL {value} {
+        variable LABELValue
+        variable LABELSet
+        set LABELSet 1
+        set LABELValue $value
+    }
+    proc put {specialMessage anyType functionName} {
+        ::PreLogUtil::putOE $specialMessage $anyType $functionName [[::NullUtil::getInstance] jget NULL_OBJECT]
+    }
+    proc putOE {specialMessage anyType functionName exception} {
+        set className [::PreLogUtil::staticGet_LABEL]
+        set actualClassName [jclassname $anyType]
+        if {[expr {$actualClassName ne {}}]} {
+            set className $actualClassName
+        }
+        set message [[::LogFormatUtil::getInstance] get $className $functionName $specialMessage $exception]
+        [[::android::staticGet_util] jget Log] i [::PreLogUtil::staticGet_LABEL] $message
+    }
+    proc putS {specialMessage className functionName} {
+        ::PreLogUtil::putSE $specialMessage $className $functionName [[::NullUtil::getInstance] jget NULL_OBJECT]
+    }
+    proc putSE {specialMessage className functionName exception} {
+        set message [[::LogFormatUtil::getInstance] get $className $functionName $specialMessage $exception]
+        [[::android::staticGet_util] jget Log] i $className $message
+    }
 }
 
-
-sub putS {
-    my ($class, $specialMessage, $className, $functionName) = @_;
-        'org::allbinary::logic::communication::log::PreLogUtil'->putSE($specialMessage, $className, $functionName, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT});
-}
-
-
-sub putSE {
-    my ($class, $specialMessage, $className, $functionName, $exception) = @_;
-        my $message = 'org::allbinary::logic::communication::log::LogFormatUtil'->getInstance()->get($className, $functionName, $specialMessage, $exception);
-        $org::allbinary::logic::communication::log::android::util->{Log}->i($className, $message);
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::communication::log::LogFormatUtil ();
-
-1;
 

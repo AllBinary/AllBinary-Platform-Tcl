@@ -24,8 +24,9 @@ oo::class create ::AllBinaryAdjustedSpriteRotationAnimation {
 
 oo::define ::AllBinaryAdjustedSpriteRotationAnimation {
     method initDefaults_AllBinaryAdjustedSpriteRotationAnimation {} {
-        my jset dx 0
-        my jset dy 0
+        my variable dx dy
+        set dx 0
+        set dy 0
     }
     method initFields_AllBinaryAdjustedSpriteRotationAnimation {} {
         
@@ -36,7 +37,6 @@ oo::define ::AllBinaryAdjustedSpriteRotationAnimation {
     constructor {sprite image dx dy animationBehavior} {
         my initDefaults_AllBinaryAdjustedSpriteRotationAnimation
         next $sprite $image $animationBehavior
-        my initFields_AllBinaryAdjustedSpriteRotationAnimation
         my jset dx $dx
         my jset dy $dy
     }

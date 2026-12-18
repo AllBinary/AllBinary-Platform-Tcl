@@ -11,59 +11,59 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.shipping.modules
 
-package org::allbinary::business::user::commerce::shipping::modules::BasicWeightShippingModule;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::business::user::commerce::shipping::modules::ShippingInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{name} = "Basic Shipping (5 to 7 working days)";
-    $self->{description} = "We will soon provide a variety of shipping methods.";
+if {[info object isa class ::BasicWeightShippingModule]} {
+    oo::define ::BasicWeightShippingModule superclass ::JObject
+} else {
+oo::class create ::BasicWeightShippingModule {
+    superclass ::JObject
+}
 }
 
+oo::define ::BasicWeightShippingModule {
+    method initDefaults_BasicWeightShippingModule {} {
+        my variable commonStrings name description
+        set commonStrings {}
+        set name {}
+        set description {}
+    }
+    method initFields_BasicWeightShippingModule {} {
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset name "Basic Shipping (5 to 7 working days)"
+        my jset description "We will soon provide a variety of shipping methods."
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_BasicWeightShippingModule
+        next
+        my initFields_BasicWeightShippingModule
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+    method getCost {order} {
+        set basket [$order getBasket]
+        set money [::Money new]
+        $money add [$basket getTotalWeight]
+        $money multiply 1
+        $money add "3.50"
+        return $money
+    }
+    
+
+    method getDescription {} {
+        return [my jget description]
+    }
+    
+
+    method getName {} {
+        return [my jget name]
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.shipping.modules.BasicWeightShippingModule} ::BasicWeightShippingModule {::ShippingInterface}
+
+namespace eval ::BasicWeightShippingModule {
 }
 
-
-sub getCost {
-    my ($self, $order) = @_;
-        my $basket = $order->getBasket();
-        my $money = 'org::allbinary::business::user::commerce::money::Money'->new();
-        $money->add($basket->getTotalWeight());
-        $money->multiply(1);
-        $money->add("3.50");
-        return $money;
-}
-
-
-sub getDescription {
-    my ($self) = @_;
-        return $self->{description};
-}
-
-
-sub getName {
-    my ($self) = @_;
-        return $self->{name};
-}
-
-use java::lang::Object ();
-use org::allbinary::business::user::commerce::inventory::basket::BasketInterface ();
-use org::allbinary::business::user::commerce::inventory::order::OrderInterface ();
-use org::allbinary::business::user::commerce::money::Money ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::business::user::commerce::shipping::modules::ShippingInterface ();
-
-1;
 

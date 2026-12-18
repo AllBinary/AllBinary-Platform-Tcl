@@ -23,7 +23,8 @@ oo::class create ::AbFile {
 
 oo::define ::AbFile {
     method initDefaults_AbFile {} {
-        my jset file {}
+        my variable file
+        set file {}
     }
     method initFields_AbFile {} {
         
@@ -38,7 +39,6 @@ oo::define ::AbFile {
     constructor {file} {
         my initDefaults_AbFile
         next
-        my initFields_AbFile
         my jset file $file
     }
     

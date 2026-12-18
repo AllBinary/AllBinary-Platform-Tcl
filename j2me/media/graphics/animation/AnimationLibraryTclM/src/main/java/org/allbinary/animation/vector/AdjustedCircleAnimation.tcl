@@ -24,8 +24,9 @@ oo::class create ::AdjustedCircleAnimation {
 
 oo::define ::AdjustedCircleAnimation {
     method initDefaults_AdjustedCircleAnimation {} {
-        my jset xAdjustment 0
-        my jset yAdjustment 0
+        my variable xAdjustment yAdjustment
+        set xAdjustment 0
+        set yAdjustment 0
     }
     method initFields_AdjustedCircleAnimation {} {
         
@@ -38,7 +39,6 @@ oo::define ::AdjustedCircleAnimation {
     constructor {width height basicColor} {
         my initDefaults_AdjustedCircleAnimation
         next $width $height $basicColor
-        my initFields_AdjustedCircleAnimation
     }
     
 
@@ -50,13 +50,14 @@ oo::define ::AdjustedCircleAnimation {
     method init {args} {
         if {[llength $args] == 1} {
             lassign $args innerWidth
+        my variable xAdjustment yAdjustment
         if {[::AndroidUtil::isAndroid]} {
             set widthPortion [jdiv [jint [expr {[jdiv $innerWidth 3] * 10}]] 7]
             my jset xAdjustment [expr {-[expr {[expr {[my jget width] >> 1}] - $widthPortion}]}]
-            my jset yAdjustment [my jget xAdjustment]
+            my jset yAdjustment $xAdjustment
         } else {
             my jset xAdjustment [expr {-[expr {[expr {[my jget width] >> 1}] - $innerWidth}]}]
-            my jset yAdjustment [my jget xAdjustment]
+            my jset yAdjustment $xAdjustment
         }
             return
         }

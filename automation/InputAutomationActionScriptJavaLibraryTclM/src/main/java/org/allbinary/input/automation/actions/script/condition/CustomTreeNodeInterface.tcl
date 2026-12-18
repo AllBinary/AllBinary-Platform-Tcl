@@ -11,23 +11,31 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.actions.script.condition
 
-# Java interface
-package org::allbinary::input::automation::actions::script::condition::CustomTreeNodeInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getJPopupMenu {
-    my ($self) = @_;
-    die "abstract method getJPopupMenu";
+if {[info object isa class ::CustomTreeNodeInterface]} {
+    oo::define ::CustomTreeNodeInterface superclass ::JObject
+} else {
+oo::class create ::CustomTreeNodeInterface {
+    superclass ::JObject
+}
 }
 
-# use javax::swing ();
-# use javax::swing::tree::MutableTreeNode ();
+oo::define ::CustomTreeNodeInterface {
+    method initDefaults_CustomTreeNodeInterface {} {
+    }
+    method initFields_CustomTreeNodeInterface {} {
+        return
+    }
+    
 
-1;
+    method getJPopupMenu {} {
+        ::error [jexception AbstractMethodError getJPopupMenu]
+    }
+}
+jregisterclass {org.allbinary.input.automation.actions.script.condition.CustomTreeNodeInterface} ::CustomTreeNodeInterface {::MutableTreeNode}
+
+namespace eval ::CustomTreeNodeInterface {
+}
+
 

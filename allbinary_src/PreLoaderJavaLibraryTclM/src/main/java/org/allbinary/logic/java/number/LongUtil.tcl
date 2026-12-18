@@ -11,41 +11,43 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.java.number
 
-package org::allbinary::logic::java::number::LongUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::LongUtil]} {
+    oo::define ::LongUtil superclass ::JObject
+} else {
+oo::class create ::LongUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::LongUtil {
+    method initDefaults_LongUtil {} {
+    }
+    method initFields_LongUtil {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.logic.java.number.LongUtil} ::LongUtil
 
-sub fillIn {
-    my ($class, $end) = @_;
-        my $frameStringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        if ($frameStringBuffer->length() < $org::allbinary::logic::java::number::LongData::MAX_LONG_LENGTH) {
-            my $commonPhoneStrings = 'org::allbinary::string::CommonPhoneStrings'->getInstance();
-            my $size = $org::allbinary::logic::java::number::LongData::MAX_LONG_LENGTH - $frameStringBuffer->length();
-            for (my $index = 0; $index < $size; $index++) {
-                $frameStringBuffer->append($commonPhoneStrings->{ZERO});
+namespace eval ::LongUtil {
+    proc fillIn {end} {
+        set frameStringBuffer [::StringMaker new]
+        if {[expr {[$frameStringBuffer length] < [::LongData::staticGet_MAX_LONG_LENGTH]}]} {
+            set commonPhoneStrings [::CommonPhoneStrings::getInstance]
+            set size [jint [expr {[::LongData::staticGet_MAX_LONG_LENGTH] - [$frameStringBuffer length]}]]
+            for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                $frameStringBuffer append [$commonPhoneStrings jget ZERO]
             }
         }
-        $frameStringBuffer->append($end);
-        return $frameStringBuffer->toString();
+        $frameStringBuffer append $end
+        return [jstr $frameStringBuffer]
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonPhoneStrings ();
-use org::allbinary::logic::java::number::LongData ();
-
-1;
 

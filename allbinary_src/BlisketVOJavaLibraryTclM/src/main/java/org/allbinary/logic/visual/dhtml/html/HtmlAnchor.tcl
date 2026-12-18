@@ -11,23 +11,30 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.dhtml.html
 
-package org::allbinary::logic::visual::dhtml::html::HtmlAnchor;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::HtmlAnchor]} {
+    oo::define ::HtmlAnchor superclass ::JObject
+} else {
+oo::class create ::HtmlAnchor {
+    superclass ::JObject
+}
 }
 
-use java::lang::Object ();
+oo::define ::HtmlAnchor {
+    method initDefaults_HtmlAnchor {} {
+    }
+    method initFields_HtmlAnchor {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+}
+jregisterclass {org.allbinary.logic.visual.dhtml.html.HtmlAnchor} ::HtmlAnchor
 
-1;
+namespace eval ::HtmlAnchor {
+}
+
 

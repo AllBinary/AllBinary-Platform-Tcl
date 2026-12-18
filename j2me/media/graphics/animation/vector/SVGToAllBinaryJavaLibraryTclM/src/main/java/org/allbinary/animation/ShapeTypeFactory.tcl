@@ -23,13 +23,14 @@ oo::class create ::ShapeTypeFactory {
 
 oo::define ::ShapeTypeFactory {
     method initDefaults_ShapeTypeFactory {} {
-        my jset KEY_LINE {}
-        my jset KEY_CIRCLE {}
-        my jset KEY_RECTANGLE {}
-        my jset KEY_RECT {}
-        my jset LINE {}
-        my jset CIRCLE {}
-        my jset RECTANGLE {}
+        my variable KEY_LINE KEY_CIRCLE KEY_RECTANGLE KEY_RECT LINE CIRCLE RECTANGLE
+        set KEY_LINE {}
+        set KEY_CIRCLE {}
+        set KEY_RECTANGLE {}
+        set KEY_RECT {}
+        set LINE {}
+        set CIRCLE {}
+        set RECTANGLE {}
     }
     method initFields_ShapeTypeFactory {} {
         my jset KEY_LINE "line"

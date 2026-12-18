@@ -23,7 +23,8 @@ oo::class create ::CharArrayFactory {
 
 oo::define ::CharArrayFactory {
     method initDefaults_CharArrayFactory {} {
-        my jset zeroCharArray {}
+        my variable zeroCharArray
+        set zeroCharArray {}
     }
     method initFields_CharArrayFactory {} {
         my jset zeroCharArray [jarray 0 0 {CHAR}]

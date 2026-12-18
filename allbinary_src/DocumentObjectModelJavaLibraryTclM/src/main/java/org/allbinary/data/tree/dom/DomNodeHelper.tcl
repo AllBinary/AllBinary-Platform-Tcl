@@ -11,80 +11,78 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tree.dom
 
-package org::allbinary::data::tree::dom::DomNodeHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::DomNodeHelper]} {
+    oo::define ::DomNodeHelper superclass ::JObject
+} else {
+oo::class create ::DomNodeHelper {
+    superclass ::JObject
+}
 }
 
+oo::define ::DomNodeHelper {
+    method initDefaults_DomNodeHelper {} {
+    }
+    method initFields_DomNodeHelper {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+    
+    
+    
+}
+jregisterclass {org.allbinary.data.tree.dom.DomNodeHelper} ::DomNodeHelper
 
-sub getFirstChildElement {
-    my ($class, $parentNode) = @_;
-        my $node = $parentNode->getFirstChild();
-        if (defined($node) && $node->getNodeType() != $org::w3c::dom::Node::ELEMENT_NODE) {
-            my $nodeList = $parentNode->getChildNodes();
-            for (my $index = 0; $index < $nodeList->getLength(); $index++) {
-                $node = $nodeList->item($index);
-                if ($node->getNodeType() == 1) {
-                    last;
+namespace eval ::DomNodeHelper {
+    proc getFirstChildElement {parentNode} {
+        set node [$parentNode getFirstChild]
+        if {[expr {[expr {$node ne {}}] && [expr {[$node getNodeType] != [::Node::staticGet_ELEMENT_NODE]}]}]} {
+            set nodeList [$parentNode getChildNodes]
+            for {set index 0} {[expr {$index < [$nodeList getLength]}]} {jpostincr index 1} {
+                set node [$nodeList item $index]
+                if {[expr {[$node getNodeType] == 1}]} {
+                    break
                 }
             }
         }
-        return $node;
-}
-
-
-sub getTextNodeValue {
-    my ($class, $node) = @_;
-        my $nodeTextNode = $node->getFirstChild();
-        if (defined($nodeTextNode)) {
-            return $nodeTextNode->getNodeValue();
+        return $node
+    }
+    proc getTextNodeValue {args} {
+        if {[llength $args] == 1} {return [getTextNodeValue_overload0 {*}$args]}
+        if {[llength $args] == 2} {return [getTextNodeValue_overload1 {*}$args]}
+        if {[llength $args] ni {1 2}} {::error [jexception NoSuchMethodError "getTextNodeValue with [llength $args] arguments"]}
+        ::error "No matching overload for getTextNodeValue"
+    }
+    proc getTextNodeValue_overload0 {node} {
+        set nodeTextNode [$node getFirstChild]
+        if {[expr {$nodeTextNode ne {}}]} {
+            return [$nodeTextNode getNodeValue]
         } else {
-            return 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+            return [[::StringUtil::getInstance] jget EMPTY_STRING]
         }
-}
-
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub getTextNodeValue {
-    my ($class, $nodeName, $nodeList) = @_;
-        my $node = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($nodeName, $nodeList);
-        return 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($node);
-}
-
-
-sub getTextNodesValue {
-    my ($class, $node) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        my $nodeList = $node->getChildNodes();
-        for (my $index = 0; $index < $nodeList->getLength(); $index++) {
-            my $nodeTextNode = $nodeList->item($index);
-            if ($nodeTextNode->getNodeType() == $org::w3c::dom::Node::TEXT_NODE) {
-                if (defined($nodeTextNode)) {
-                    $stringBuffer->append($nodeTextNode->getNodeValue());
+    }
+    proc getTextNodeValue_overload1 {nodeName nodeList} {
+        set node [::DomSearchHelper::getNode $nodeName $nodeList]
+        return [::DomNodeHelper::getTextNodeValue $node]
+    }
+    proc getTextNodesValue {node} {
+        set stringBuffer [::StringMaker new]
+        set nodeList [$node getChildNodes]
+        for {set index 0} {[expr {$index < [$nodeList getLength]}]} {jpostincr index 1} {
+            set nodeTextNode [$nodeList item $index]
+            if {[expr {[$nodeTextNode getNodeType] == [::Node::staticGet_TEXT_NODE]}]} {
+                if {[expr {$nodeTextNode ne {}}]} {
+                    $stringBuffer append [$nodeTextNode getNodeValue]
                 }
             }
         }
-        return $stringBuffer->toString();
+        return [jstr $stringBuffer]
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-
-1;
 

@@ -11,63 +11,62 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.string
 
-package org::allbinary::logic::string::SpecialCharacterUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::SpecialCharacterUtil]} {
+    oo::define ::SpecialCharacterUtil superclass ::JObject
+} else {
+oo::class create ::SpecialCharacterUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::SpecialCharacterUtil {
+    method initDefaults_SpecialCharacterUtil {} {
+    }
+    method initFields_SpecialCharacterUtil {} {
+        return
+    }
 
-sub getHashMap {
-    my ($class) = @_;
-        my $commonSeps = 'org::allbinary::string::CommonSeps'->getInstance();
-        my $commonPhoneStrings = 'org::allbinary::string::CommonPhoneStrings'->getInstance();
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $hashMap->put("!", $stringUtil->{EMPTY_STRING});
-        $hashMap->put("\@", $stringUtil->{EMPTY_STRING});
-        $hashMap->put($commonPhoneStrings->{POUND}, $stringUtil->{EMPTY_STRING});
-        $hashMap->put("\$", $stringUtil->{EMPTY_STRING});
-        $hashMap->put("%", $stringUtil->{EMPTY_STRING});
-        $hashMap->put("^", $stringUtil->{EMPTY_STRING});
-        $hashMap->put($commonSeps->{AMPERSAND}, $stringUtil->{EMPTY_STRING});
-        $hashMap->put($commonPhoneStrings->{STAR}, $stringUtil->{EMPTY_STRING});
-        $hashMap->put($commonSeps->{PARENTHESIS_OPEN}, $stringUtil->{EMPTY_STRING});
-        $hashMap->put($commonSeps->{PARENTHESIS_CLOSE}, $stringUtil->{EMPTY_STRING});
-        $hashMap->put($commonSeps->{DASH}, $stringUtil->{EMPTY_STRING});
-        $hashMap->put($commonSeps->{UNDERSCORE}, $stringUtil->{EMPTY_STRING});
-        $hashMap->put('org::allbinary::logic::math::MathData'->getInstance()->{PLUS}, $stringUtil->{EMPTY_STRING});
-        $hashMap->put($commonSeps->{EQUALS}, $stringUtil->{EMPTY_STRING});
-        $hashMap->put("\\", $stringUtil->{EMPTY_STRING});
-        $hashMap->put("|", $stringUtil->{EMPTY_STRING});
-        $hashMap->put('org::allbinary::logic::io::path::AbPathData'->getInstance()->{EXTENSION_SEP}, $stringUtil->{EMPTY_STRING});
-        $hashMap->put(",", $stringUtil->{EMPTY_STRING});
-        $hashMap->put("<", $stringUtil->{EMPTY_STRING});
-        $hashMap->put(">", $stringUtil->{EMPTY_STRING});
-        $hashMap->put("?", $stringUtil->{EMPTY_STRING});
-        $hashMap->put('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR}, $stringUtil->{EMPTY_STRING});
-        $hashMap->put("~", $stringUtil->{EMPTY_STRING});
-        $hashMap->put("`", $stringUtil->{EMPTY_STRING});
-        return $hashMap;
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.logic.string.SpecialCharacterUtil} ::SpecialCharacterUtil
+
+namespace eval ::SpecialCharacterUtil {
+    proc getHashMap {} {
+        set commonSeps [::CommonSeps::getInstance]
+        set commonPhoneStrings [::CommonPhoneStrings::getInstance]
+        set stringUtil [::StringUtil::getInstance]
+        set hashMap [[::StdUtil::getInstance] createHashMap]
+        $hashMap put "!" [$stringUtil jget EMPTY_STRING]
+        $hashMap put "@" [$stringUtil jget EMPTY_STRING]
+        $hashMap put [$commonPhoneStrings jget POUND] [$stringUtil jget EMPTY_STRING]
+        $hashMap put "\$" [$stringUtil jget EMPTY_STRING]
+        $hashMap put "%" [$stringUtil jget EMPTY_STRING]
+        $hashMap put "^" [$stringUtil jget EMPTY_STRING]
+        $hashMap put [$commonSeps jget AMPERSAND] [$stringUtil jget EMPTY_STRING]
+        $hashMap put [$commonPhoneStrings jget STAR] [$stringUtil jget EMPTY_STRING]
+        $hashMap put [$commonSeps jget PARENTHESIS_OPEN] [$stringUtil jget EMPTY_STRING]
+        $hashMap put [$commonSeps jget PARENTHESIS_CLOSE] [$stringUtil jget EMPTY_STRING]
+        $hashMap put [$commonSeps jget DASH] [$stringUtil jget EMPTY_STRING]
+        $hashMap put [$commonSeps jget UNDERSCORE] [$stringUtil jget EMPTY_STRING]
+        $hashMap put [[::MathData::getInstance] jget PLUS] [$stringUtil jget EMPTY_STRING]
+        $hashMap put [$commonSeps jget EQUALS] [$stringUtil jget EMPTY_STRING]
+        $hashMap put "\\" [$stringUtil jget EMPTY_STRING]
+        $hashMap put "|" [$stringUtil jget EMPTY_STRING]
+        $hashMap put [[::AbPathData::getInstance] jget EXTENSION_SEP] [$stringUtil jget EMPTY_STRING]
+        $hashMap put "," [$stringUtil jget EMPTY_STRING]
+        $hashMap put "<" [$stringUtil jget EMPTY_STRING]
+        $hashMap put ">" [$stringUtil jget EMPTY_STRING]
+        $hashMap put "?" [$stringUtil jget EMPTY_STRING]
+        $hashMap put [[::AbPathData::getInstance] jget SEPARATOR] [$stringUtil jget EMPTY_STRING]
+        $hashMap put "~" [$stringUtil jget EMPTY_STRING]
+        $hashMap put "`" [$stringUtil jget EMPTY_STRING]
+        return $hashMap
+    }
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::io::path::AbPathData ();
-use org::allbinary::logic::math::MathData ();
-use org::allbinary::string::CommonPhoneStrings ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::logic::string::StringUtil ();
-
-1;
 

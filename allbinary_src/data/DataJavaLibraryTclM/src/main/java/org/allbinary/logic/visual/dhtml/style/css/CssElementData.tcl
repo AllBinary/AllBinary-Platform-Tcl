@@ -11,37 +11,56 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.dhtml.style.css
 
-package org::allbinary::logic::visual::dhtml::style::css::CssElementData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::visual::dhtml::style::css::CssElementData'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{NAME} = "CSS_ELEMENT_NAME";
+if {[info object isa class ::CssElementData]} {
+    oo::define ::CssElementData superclass ::JObject
+} else {
+oo::class create ::CssElementData {
+    superclass ::JObject
+}
 }
 
+oo::define ::CssElementData {
+    method initDefaults_CssElementData {} {
+        my variable NAME
+        set NAME {}
+    }
+    method initFields_CssElementData {} {
+        my jset NAME "CSS_ELEMENT_NAME"
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_CssElementData
+        next
+        my initFields_CssElementData
+    }
+}
+jregisterclass {org.allbinary.logic.visual.dhtml.style.css.CssElementData} ::CssElementData
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::visual::dhtml::style::css::CssElementData::instance;
+namespace eval ::CssElementData {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::CssElementData new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::CssElementData::staticGet_instance]
+    }
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-
-1;
 

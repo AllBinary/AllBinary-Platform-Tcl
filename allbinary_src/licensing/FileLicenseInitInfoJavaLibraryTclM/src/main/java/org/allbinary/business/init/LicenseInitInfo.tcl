@@ -23,8 +23,9 @@ oo::class create ::LicenseInitInfo {
 
 oo::define ::LicenseInitInfo {
     method initDefaults_LicenseInitInfo {} {
-        my jset id {}
-        my jset serverVector {}
+        my variable id serverVector
+        set id {}
+        set serverVector {}
     }
     method initFields_LicenseInitInfo {} {
         my jset id [[::StringUtil::getInstance] jget EMPTY_STRING]

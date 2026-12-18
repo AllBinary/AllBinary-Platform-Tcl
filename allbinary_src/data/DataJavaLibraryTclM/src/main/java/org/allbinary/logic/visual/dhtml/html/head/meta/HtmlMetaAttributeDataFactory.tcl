@@ -11,40 +11,60 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.dhtml.html.head.meta
 
-package org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeDataFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeDataFactory'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{NAME} = 'org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeData'->new(0, "HTMLMETA_ATTRIBUTE_NAME");
-    $self->{HTTP_EQUIV} = 'org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeData'->new(1, "HTMLMETA_ATTRIBUTE_HTTPEQUIV");
-    $self->{CONTENT} = 'org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeData'->new(2, "HTMLMETA_ATTRIBUTE_CONTENT");
+if {[info object isa class ::HtmlMetaAttributeDataFactory]} {
+    oo::define ::HtmlMetaAttributeDataFactory superclass ::JObject
+} else {
+oo::class create ::HtmlMetaAttributeDataFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::HtmlMetaAttributeDataFactory {
+    method initDefaults_HtmlMetaAttributeDataFactory {} {
+        my variable NAME HTTP_EQUIV CONTENT
+        set NAME {}
+        set HTTP_EQUIV {}
+        set CONTENT {}
+    }
+    method initFields_HtmlMetaAttributeDataFactory {} {
+        my jset NAME [::HtmlMetaAttributeData new 0 "HTMLMETA_ATTRIBUTE_NAME"]
+        my jset HTTP_EQUIV [::HtmlMetaAttributeData new 1 "HTMLMETA_ATTRIBUTE_HTTPEQUIV"]
+        my jset CONTENT [::HtmlMetaAttributeData new 2 "HTMLMETA_ATTRIBUTE_CONTENT"]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_HtmlMetaAttributeDataFactory
+        next
+        my initFields_HtmlMetaAttributeDataFactory
+    }
+}
+jregisterclass {org.allbinary.logic.visual.dhtml.html.head.meta.HtmlMetaAttributeDataFactory} ::HtmlMetaAttributeDataFactory
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeDataFactory::instance;
+namespace eval ::HtmlMetaAttributeDataFactory {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::HtmlMetaAttributeDataFactory new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::HtmlMetaAttributeDataFactory::staticGet_instance]
+    }
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeData ();
-
-1;
 

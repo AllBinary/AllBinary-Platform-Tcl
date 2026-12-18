@@ -29,9 +29,7 @@ oo::define ::HealLayerFactory {
     }
 
     constructor {} {
-        my initDefaults_HealLayerFactory
         next
-        my initFields_HealLayerFactory
     }
     
 

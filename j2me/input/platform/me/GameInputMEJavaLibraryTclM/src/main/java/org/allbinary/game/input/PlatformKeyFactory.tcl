@@ -29,9 +29,7 @@ oo::define ::PlatformKeyFactory {
     }
 
     constructor {} {
-        my initDefaults_PlatformKeyFactory
         next
-        my initFields_PlatformKeyFactory
     }
     
     

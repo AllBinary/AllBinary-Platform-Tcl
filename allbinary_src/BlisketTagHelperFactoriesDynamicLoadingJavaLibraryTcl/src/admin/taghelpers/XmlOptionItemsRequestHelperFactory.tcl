@@ -11,37 +11,69 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.taghelpers
 
-package admin::taghelpers::XmlOptionItemsRequestHelperFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','admin::taghelpers::TagHelperFactoryInterface';
-
-our $CLASSNAME = "admin.taghelpers.XmlOptionItemsRequestHelper";
-our $FACTORYNAME = "XmlOptionHelperFactory";
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::XmlOptionItemsRequestHelperFactory]} {
+    oo::define ::XmlOptionItemsRequestHelperFactory superclass ::JObject
+} else {
+oo::class create ::XmlOptionItemsRequestHelperFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::XmlOptionItemsRequestHelperFactory {
+    method initDefaults_XmlOptionItemsRequestHelperFactory {} {
+    }
+    method initFields_XmlOptionItemsRequestHelperFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
 
-# throws LicensingException
-sub getInstance {
-    my ($self, $hashMap, $pageContext) = @_;
-        return 'admin::taghelpers::HelperFactory'->getInstance($FACTORYNAME, $CLASSNAME, $hashMap, $pageContext);
+    method getInstance {hashMap pageContext} {
+        return [::HelperFactory::getInstance [::XmlOptionItemsRequestHelperFactory::staticGet_FACTORYNAME] [::XmlOptionItemsRequestHelperFactory::staticGet_CLASSNAME] $hashMap $pageContext]
+    }
+}
+jregisterclass {admin.taghelpers.XmlOptionItemsRequestHelperFactory} ::XmlOptionItemsRequestHelperFactory {::TagHelperFactoryInterface}
+
+namespace eval ::XmlOptionItemsRequestHelperFactory {
+    variable CLASSNAMEValue {}
+    variable CLASSNAMESet 0
+    proc staticGet_CLASSNAME {} {
+        variable CLASSNAMEValue
+        variable CLASSNAMESet
+        if {!$CLASSNAMESet} {
+            set CLASSNAMESet 1
+            set CLASSNAMEValue "admin.taghelpers.XmlOptionItemsRequestHelper"
+        }
+        return $CLASSNAMEValue
+    }
+    proc staticSet_CLASSNAME {value} {
+        variable CLASSNAMEValue
+        variable CLASSNAMESet
+        set CLASSNAMESet 1
+        set CLASSNAMEValue $value
+    }
+    variable FACTORYNAMEValue {}
+    variable FACTORYNAMESet 0
+    proc staticGet_FACTORYNAME {} {
+        variable FACTORYNAMEValue
+        variable FACTORYNAMESet
+        if {!$FACTORYNAMESet} {
+            set FACTORYNAMESet 1
+            set FACTORYNAMEValue "XmlOptionHelperFactory"
+        }
+        return $FACTORYNAMEValue
+    }
+    proc staticSet_FACTORYNAME {value} {
+        variable FACTORYNAMEValue
+        variable FACTORYNAMESet
+        set FACTORYNAMESet 1
+        set FACTORYNAMEValue $value
+    }
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-use admin::taghelpers::TagHelperFactoryInterface ();
-use admin::taghelpers::HelperFactory ();
-
-1;
 

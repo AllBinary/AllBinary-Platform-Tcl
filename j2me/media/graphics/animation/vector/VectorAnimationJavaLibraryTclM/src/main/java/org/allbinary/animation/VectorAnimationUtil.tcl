@@ -30,9 +30,7 @@ oo::define ::VectorAnimationUtil {
     
     
     constructor {} {
-        my initDefaults_VectorAnimationUtil
         next
-        my initFields_VectorAnimationUtil
     }
     
 

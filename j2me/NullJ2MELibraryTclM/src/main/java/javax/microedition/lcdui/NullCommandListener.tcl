@@ -17,9 +17,7 @@ oo::define ::NullCommandListener {
     }
 
     constructor {} {
-        my initDefaults_NullCommandListener
         next
-        my initFields_NullCommandListener
     }
     
 

@@ -11,27 +11,36 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.game.skill
 
-# Java interface
-package org::allbinary::input::automation::module::game::skill::GameSkillPropertyInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getName {
-    my ($self) = @_;
-    die "abstract method getName";
+if {[info object isa class ::GameSkillPropertyInterface]} {
+    oo::define ::GameSkillPropertyInterface superclass ::JObject
+} else {
+oo::class create ::GameSkillPropertyInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::GameSkillPropertyInterface {
+    method initDefaults_GameSkillPropertyInterface {} {
+    }
+    method initFields_GameSkillPropertyInterface {} {
+        return
+    }
+    
 
-sub getValue {
-    my ($self) = @_;
-    die "abstract method getValue";
+    method getName {} {
+        ::error [jexception AbstractMethodError getName]
+    }
+    
+
+    method getValue {} {
+        ::error [jexception AbstractMethodError getValue]
+    }
+}
+jregisterclass {org.allbinary.input.automation.module.game.skill.GameSkillPropertyInterface} ::GameSkillPropertyInterface
+
+namespace eval ::GameSkillPropertyInterface {
 }
 
-
-1;
 

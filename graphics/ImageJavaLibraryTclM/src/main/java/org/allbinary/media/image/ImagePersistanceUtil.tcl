@@ -3,117 +3,127 @@
 # To change this template file, choose Tools | Templates 
 # and open the template in the editor.  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image
 
-package org::allbinary::media::image::ImagePersistanceUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::image::ImagePersistanceUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+if {[info object isa class ::ImagePersistanceUtil]} {
+    oo::define ::ImagePersistanceUtil superclass ::JObject
+} else {
+oo::class create ::ImagePersistanceUtil {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
+oo::define ::ImagePersistanceUtil {
+    method initDefaults_ImagePersistanceUtil {} {
+        my variable logUtil commonStrings
+        set logUtil {}
+        set commonStrings {}
+    }
+    method initFields_ImagePersistanceUtil {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        return
+    }
 
+    constructor {} {
+        my initDefaults_ImagePersistanceUtil
+        next
+        my initFields_ImagePersistanceUtil
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::media::image::ImagePersistanceUtil::instance;
-}
-
-
-# throws Exception
-sub saveWithBatik {
-    my ($self, $file, $bufferedImage) = @_;
-        my $batikPNGImageWriter = 'org::apache::batik::ext::awt::image::codec::png::PNGImageWriter'->new();
-        my $fileOutputStream = 'org::allbinary::logic::io::AbFileOutputStream'->createFromAbFile($file);
+    method saveWithBatik {file bufferedImage} {
+        set batikPNGImageWriter [::PNGImageWriter new]
+        set fileOutputStream [::AbFileOutputStream::createFromAbFile $file]
         try {
-            $batikPNGImageWriter->writeImage($bufferedImage, $fileOutputStream);
-        } catch ($exception) { die $exception; } finally {
-            $fileOutputStream->flush();
-            'org::allbinary::logic::io::StreamUtil'->getInstance()->close($fileOutputStream);
+            $batikPNGImageWriter writeImage $bufferedImage $fileOutputStream
+        } finally {
+            $fileOutputStream flush
+            [::StreamUtil::getInstance] close $fileOutputStream
         }
-        $self->{logUtil}->putF("Wrote Image: " . $file->getAbsolutePath(), $self, $self->{commonStrings}->{SAVE});
-}
-
-
-sub saveWithImageIO {
-    my ($self, $filePath, $bufferedImage) = @_;
-        $self->saveWithImageIO('java::io::File'->new($filePath), $bufferedImage);
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub saveWithImageIO {
-    my ($self, $file, $bufferedImage) = @_;
-        my $writer = undef;
-        my $ios = undef;
+        [my jget logUtil] putF [string cat "Wrote Image: " [$file getAbsolutePath]] [self] [[my jget commonStrings] jget SAVE]
+    }
+    
+    method saveWithImageIO {args} {
+        if {[llength $args] == 2 && [joverload $args {String BufferedImage}]} {
+            lassign $args filePath bufferedImage
+        my saveWithImageIO [::File new $filePath] $bufferedImage
+            return
+        }
+        if {[llength $args] == 2 && [joverload $args {File BufferedImage}]} {
+            lassign $args file bufferedImage
+        my variable logUtil commonStrings
+        set writer {}
+        set ios {}
         try {
-            my $iter = 'javax::imageio::ImageIO'->getImageWritersByFormatName("jpeg");
-            if (!$iter->hasNext()) {
-                $self->{logUtil}->putF("Unable to save image to jpeg file type.", $self, $self->{commonStrings}->{SAVE});
-                return;
+            set iter [::ImageIO::getImageWritersByFormatName "jpeg"]
+            if {[expr {![$iter hasNext]}]} {
+                $logUtil putF "Unable to save image to jpeg file type." [self] [$commonStrings jget SAVE]
+                return
             }
-            $writer = $iter->next();
-            $ios = 'javax::imageio::ImageIO'->createImageOutputStream($file);
-            $writer->setOutput($ios);
-            my $iwp = $writer->getDefaultWriteParam();
-            $iwp->setCompressionMode($javax::imageio::ImageWriteParam::MODE_EXPLICIT);
-            $iwp->setCompressionQuality(0.95);
-            $writer->write(undef, 'javax::imageio::IIOImage'->new($bufferedImage, undef, undef), $iwp);
-            $self->{logUtil}->putF("Wrote Image: " . $file->getAbsolutePath(), $self, $self->{commonStrings}->{SAVE});
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{SAVE}, $e);
+            set writer [$iter next]
+            set ios [::ImageIO::createImageOutputStream $file]
+            $writer setOutput $ios
+            set iwp [$writer getDefaultWriteParam]
+            $iwp setCompressionMode [::ImageWriteParam::staticGet_MODE_EXPLICIT]
+            $iwp setCompressionQuality 0.95
+            $writer write {} [::IIOImage new $bufferedImage {} {}] $iwp
+            $logUtil putF [string cat "Wrote Image: " [$file getAbsolutePath]] [self] [$commonStrings jget SAVE]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget SAVE] $e
         } finally {
             try {
-                if (defined($ios)) {
-                    $ios->flush();
+                if {[expr {$ios ne {}}]} {
+                    $ios flush
                     try {
-                        if (defined($ios)) {
-                            $self->{logUtil}->putF($ios->toString(), $ios, $self->{commonStrings}->{CLOSE});
-                            $ios->close();
+                        if {[expr {$ios ne {}}]} {
+                            $logUtil putF [jstr $ios] $ios [$commonStrings jget CLOSE]
+                            $ios close
                         }
-                    } catch ($e) {
-                        $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $ios, $self->{commonStrings}->{CLOSE}, $e);
+                    } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+                        $logUtil put [$commonStrings jget EXCEPTION] $ios [$commonStrings jget CLOSE] $e
                     }
                 }
-                if (defined($writer)) {
-                    $writer->dispose();
+                if {[expr {$writer ne {}}]} {
+                    $writer dispose
                 }
-            } catch ($e2) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{SAVE}, $e2);
+            } on error {e2 jcatchOptions} {
+            set e2 [jcaughtThrowable $e2 $jcatchOptions]
+                $logUtil put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget SAVE] $e2
             }
         }
+            return
+        }
+        return [next {*}$args]
+    }
+    
+}
+jregisterclass {org.allbinary.media.image.ImagePersistanceUtil} ::ImagePersistanceUtil
+
+namespace eval ::ImagePersistanceUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::ImagePersistanceUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::ImagePersistanceUtil::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use java::awt::image::BufferedImage ();
-use java::io::File ();
-# use java::io::IOException ();
-use java::util::Iterator ();
-# use javax::imageio::IIOImage ();
-# use javax::imageio::ImageIO ();
-# use javax::imageio::ImageWriteParam ();
-# use javax::imageio::ImageWriter ();
-# use javax::imageio::stream::ImageOutputStream ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::AbFileOutputStream ();
-use org::allbinary::logic::io::StreamUtil ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::string::CommonStrings ();
-use org::apache::batik::ext::awt::image::codec::png::PNGImageWriter ();
-
-1;
 

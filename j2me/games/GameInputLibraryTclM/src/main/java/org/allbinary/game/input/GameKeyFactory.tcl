@@ -23,30 +23,31 @@ oo::class create ::GameKeyFactory {
 
 oo::define ::GameKeyFactory {
     method initDefaults_GameKeyFactory {} {
-        my jset NONE {}
-        my jset UP {}
-        my jset DOWN {}
-        my jset LEFT {}
-        my jset RIGHT {}
-        my jset KEY_POUND {}
-        my jset KEY_STAR {}
-        my jset KEY_NUM0 {}
-        my jset KEY_NUM1 {}
-        my jset KEY_NUM2 {}
-        my jset KEY_NUM3 {}
-        my jset KEY_NUM4 {}
-        my jset KEY_NUM5 {}
-        my jset KEY_NUM6 {}
-        my jset KEY_NUM7 {}
-        my jset KEY_NUM8 {}
-        my jset KEY_NUM9 {}
-        my jset GAME_A {}
-        my jset GAME_B {}
-        my jset GAME_C {}
-        my jset GAME_D {}
-        my jset FIRE {}
-        my jset LEVEL_DOWN {}
-        my jset LEVEL_UP {}
+        my variable NONE UP DOWN LEFT RIGHT KEY_POUND KEY_STAR KEY_NUM0 KEY_NUM1 KEY_NUM2 KEY_NUM3 KEY_NUM4 KEY_NUM5 KEY_NUM6 KEY_NUM7 KEY_NUM8 KEY_NUM9 GAME_A GAME_B GAME_C GAME_D FIRE LEVEL_DOWN LEVEL_UP
+        set NONE {}
+        set UP {}
+        set DOWN {}
+        set LEFT {}
+        set RIGHT {}
+        set KEY_POUND {}
+        set KEY_STAR {}
+        set KEY_NUM0 {}
+        set KEY_NUM1 {}
+        set KEY_NUM2 {}
+        set KEY_NUM3 {}
+        set KEY_NUM4 {}
+        set KEY_NUM5 {}
+        set KEY_NUM6 {}
+        set KEY_NUM7 {}
+        set KEY_NUM8 {}
+        set KEY_NUM9 {}
+        set GAME_A {}
+        set GAME_B {}
+        set GAME_C {}
+        set GAME_D {}
+        set FIRE {}
+        set LEVEL_DOWN {}
+        set LEVEL_UP {}
     }
     method initFields_GameKeyFactory {} {
         my jset NONE [::GameKey new [jint [expr {[[::InputFactory::getInstance] jget MAX] - 1}]] "None"]

@@ -11,147 +11,157 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.dhtml.html.select
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::HtmlTag}
 
-package org::allbinary::logic::visual::dhtml::html::select::HtmlSelect;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::visual::dhtml::html::HtmlTag';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{END} = ">";
-    $self->{STARTSELECT} = "<SELECT ";
-    $self->{ENDSELECT} = "</SELECT>";
-    $self->{SIZE} = "SIZE=\"";
-    $self->{NAME} = "NAME=\"";
-    $self->{STARTOPTION} = "<OPTION";
-    $self->{SELETED} = "SELECTED";
-    $self->{ENDOPTION} = "</OPTION>";
-    $self->{before} = undef;
-    $self->{name} = undef;
-    $self->{after} = undef;
-    $self->{size} = undef;
-    $self->{selected} = undef;
-    $self->{options} = undef;
-    $self->{multiple} = "multiple";
-    $self->{isMultipleSelect} = 0;
+if {[info object isa class ::HtmlSelect]} {
+    oo::define ::HtmlSelect superclass ::HtmlTag
+} else {
+oo::class create ::HtmlSelect {
+    superclass ::HtmlTag
+}
 }
 
+oo::define ::HtmlSelect {
+    method initDefaults_HtmlSelect {} {
+        my variable END STARTSELECT ENDSELECT SIZE NAME STARTOPTION SELETED ENDOPTION before name after size selected options multiple isMultipleSelect
+        set END {}
+        set STARTSELECT {}
+        set ENDSELECT {}
+        set SIZE {}
+        set NAME {}
+        set STARTOPTION {}
+        set SELETED {}
+        set ENDOPTION {}
+        set before {}
+        set name {}
+        set after {}
+        set size {}
+        set selected {}
+        set options {}
+        set multiple {}
+        set isMultipleSelect false
+    }
+    method initFields_HtmlSelect {} {
+        my jset END ">"
+        my jset STARTSELECT "<SELECT "
+        my jset ENDSELECT "</SELECT>"
+        my jset SIZE "SIZE=\""
+        my jset NAME "NAME=\""
+        my jset STARTOPTION "<OPTION"
+        my jset SELETED "SELECTED"
+        my jset ENDOPTION "</OPTION>"
+        
+        
+        
+        
+        
+        
+        my jset multiple "multiple"
+        my jset isMultipleSelect false
+        return
+    }
+    
+    constructor {before size name after} {
+        my initDefaults_HtmlSelect
+        next
+        my initFields_HtmlSelect
+        my jset before $before
+        my jset size $size
+        my jset name $name
+        my jset after $after
+        my jset options [::BasicArrayListD new]
+    }
+    
 
-sub new {
-    my ($class, $before, $size, $name, $after) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{before} = $before;
-        $self->{size} = $size;
-        $self->{name} = $name;
-        $self->{after} = $after;
-        $self->{options} = 'org::allbinary::util::BasicArrayListD'->new();
-    return $self;
-}
+    method addOption {key} {
+        [my jget options] add $key
+    }
+    
 
-
-sub addOption {
-    my ($self, $key) = @_;
-        $self->{options}->add($key);
-}
-
-
-sub addOptions {
-    my ($self, $fileName) = @_;
+    method addOptions {fileName} {
         try {
-            my $lineReader = 'org::allbinary::logic::io::LineReader'->new($fileName);
-            while ($lineReader->hasNext()) {
-                my $option = $lineReader->next();
-                $self->addOption($option);
+            set lineReader [::LineReader new $fileName]
+            while {[$lineReader hasNext]} {
+                set option [$lineReader next]
+                my addOption $option
             }
-        } catch ($e) {
-            $self->addOption("Error");
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            my addOption "Error"
         }
-}
+    }
+    
 
+    method setSelected {selected} {
+        my jset selected $selected
+    }
+    
 
-sub setSelected {
-    my ($self, $selected) = @_;
-        $self->{selected} = $selected;
-}
+    method isMultiple {} {
+        return [my jget isMultipleSelect]
+    }
+    
 
+    method setMultiple {value} {
+        my jset isMultipleSelect $value
+    }
+    
 
-sub isMultiple {
-    my ($self) = @_;
-        return $self->{isMultipleSelect};
-}
-
-
-sub setMultiple {
-    my ($self, $value) = @_;
-        $self->{isMultipleSelect} = $value;
-}
-
-
-sub getOptions {
-    my ($self) = @_;
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
-        my $result = $stringUtil->{EMPTY_STRING};
-        my $optionsArray = $self->{options}->toArray();
-        my $optionsSize = scalar(@{$optionsArray});
-        for (my $i = 0; $i < $optionsSize; $i++) {
-            my $value = $optionsArray->[$i];
-            if (defined($value) && $value->compareTo($stringUtil->{EMPTY_STRING}) != 0) {
-                $result .= $self->{STARTOPTION};
-                $result .= $self->{END};
-                $result .= $value;
-                $result .= $self->{ENDOPTION};
+    method getOptions {} {
+        set stringUtil [::StringUtil::getInstance]
+        set result [$stringUtil jget EMPTY_STRING]
+        set optionsArray [[my jget options] toArray]
+        set optionsSize [$optionsArray length]
+        for {set i 0} {[expr {$i < $optionsSize}]} {jpostincr i 1} {
+            set value [$optionsArray get $i]
+            if {[expr {[expr {$value ne {}}] && [expr {[jcompareto $value [$stringUtil jget EMPTY_STRING]] != 0}]}]} {
+                set result [string cat $result [jstr [my jget STARTOPTION]]]
+                set result [string cat $result [jstr [my jget END]]]
+                set result [string cat $result [jstr $value]]
+                set result [string cat $result [jstr [my jget ENDOPTION]]]
             }
         }
-        return $result;
-}
+        return $result
+    }
+    
 
-
-sub toString {
-    my ($self) = @_;
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
-        my $result = $stringUtil->{EMPTY_STRING};
-        my $attributeKeys = $self->{otherAttributes}->keySet()->toArray();
-        my $attributeSize = scalar(@{$attributeKeys});
-        $result = $self->{before};
-        $result .= $self->{STARTSELECT};
-        $result .= $self->{NAME};
-        $result .= $self->{name};
-        $result .= "\" ";
-        $result .= $self->{SIZE};
-        $result .= $self->{size};
-        $result .= "\" ";
-        for (my $i = 0; $i < $attributeSize; $i++) {
-            my $key = $attributeKeys->[$i];
-            my $value = $self->{otherAttributes}->get($key);
-            if (defined($value) && $value->compareTo($stringUtil->{EMPTY_STRING}) != 0) {
-                $result .= $key;
-                $result .= "=\"";
-                $result .= $value;
-                $result .= "\" ";
+    method toString {} {
+        set stringUtil [::StringUtil::getInstance]
+        set result [$stringUtil jget EMPTY_STRING]
+        set attributeKeys [[[my jget otherAttributes] keySet] toArray]
+        set attributeSize [$attributeKeys length]
+        set result [my jget before]
+        set result [string cat $result [jstr [my jget STARTSELECT]]]
+        set result [string cat $result [jstr [my jget NAME]]]
+        set result [string cat $result [jstr [my jget name]]]
+        set result [string cat $result [jstr "\" "]]
+        set result [string cat $result [jstr [my jget SIZE]]]
+        set result [string cat $result [jstr [my jget size]]]
+        set result [string cat $result [jstr "\" "]]
+        for {set i 0} {[expr {$i < $attributeSize}]} {jpostincr i 1} {
+            set key [$attributeKeys get $i]
+            set value [[my jget otherAttributes] get $key]
+            if {[expr {[expr {$value ne {}}] && [expr {[jcompareto $value [$stringUtil jget EMPTY_STRING]] != 0}]}]} {
+                set result [string cat $result [jstr $key]]
+                set result [string cat $result [jstr "=\""]]
+                set result [string cat $result [jstr $value]]
+                set result [string cat $result [jstr "\" "]]
             }
         }
-        if ($self->isMultiple()) {
-            $result .= " " . $self->{multiple} . " ";
+        if {[my isMultiple]} {
+            set result [string cat $result [jstr [string cat [string cat " " [my jget multiple]] " "]]]
         }
-        $result .= $self->{END};
-        $result .= $self->getOptions();
-        $result .= $self->{ENDSELECT};
-        $result .= $self->{after};
-        return $result;
+        set result [string cat $result [jstr [my jget END]]]
+        set result [string cat $result [jstr [my getOptions]]]
+        set result [string cat $result [jstr [my jget ENDSELECT]]]
+        set result [string cat $result [jstr [my jget after]]]
+        return $result
+    }
+}
+jregisterclass {org.allbinary.logic.visual.dhtml.html.select.HtmlSelect} ::HtmlSelect
+
+namespace eval ::HtmlSelect {
 }
 
-use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::io::LineReader ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::visual::dhtml::html::HtmlTag ();
-
-1;
 

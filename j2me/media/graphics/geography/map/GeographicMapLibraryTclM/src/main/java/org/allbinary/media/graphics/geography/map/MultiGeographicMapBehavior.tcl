@@ -29,9 +29,7 @@ oo::define ::MultiGeographicMapBehavior {
     }
 
     constructor {} {
-        my initDefaults_MultiGeographicMapBehavior
         next
-        my initFields_MultiGeographicMapBehavior
     }
     
 

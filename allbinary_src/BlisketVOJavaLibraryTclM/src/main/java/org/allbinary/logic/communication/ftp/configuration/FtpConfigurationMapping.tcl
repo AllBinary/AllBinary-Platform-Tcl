@@ -11,66 +11,62 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.ftp.configuration
 
-package org::allbinary::logic::communication::ftp::configuration::FtpConfigurationMapping;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::data::tables::TableMappingInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{ftpConfigurationInterface} = undef;
+if {[info object isa class ::FtpConfigurationMapping]} {
+    oo::define ::FtpConfigurationMapping superclass ::JObject
+} else {
+oo::class create ::FtpConfigurationMapping {
+    superclass ::JObject
+}
 }
 
+oo::define ::FtpConfigurationMapping {
+    method initDefaults_FtpConfigurationMapping {} {
+        my variable ftpConfigurationInterface
+        set ftpConfigurationInterface {}
+    }
+    method initFields_FtpConfigurationMapping {} {
+        
+        return
+    }
+    
+    constructor {ftpConfigurationInterface} {
+        my initDefaults_FtpConfigurationMapping
+        next
+        my jset ftpConfigurationInterface $ftpConfigurationInterface
+    }
+    
 
-sub new {
-    my ($class, $ftpConfigurationInterface) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{ftpConfigurationInterface} = $ftpConfigurationInterface;
-    return $self;
+    method toHashMap {} {
+        my variable ftpConfigurationInterface
+        set hashMap [[::StdUtil::getInstance] createHashMap]
+        $hashMap put [::FtpConfigurationData::staticGet_SERVER] [$ftpConfigurationInterface getServer]
+        $hashMap put [::FtpConfigurationData::staticGet_USERNAME] [$ftpConfigurationInterface getUserName]
+        $hashMap put [::FtpConfigurationData::staticGet_PASSWORD] [$ftpConfigurationInterface getPassword]
+        $hashMap put [::FtpConfigurationData::staticGet_PATH] [$ftpConfigurationInterface getPath]
+        return $hashMap
+    }
+    
+
+    method getKey {} {
+        return [::FtpConfigurationData::staticGet_NAME]
+    }
+    
+
+    method toVector {} {
+        my variable ftpConfigurationInterface
+        set vector [::BasicArrayListD new]
+        $vector add [$ftpConfigurationInterface getServer]
+        $vector add [$ftpConfigurationInterface getUserName]
+        $vector add [$ftpConfigurationInterface getPassword]
+        $vector add [$ftpConfigurationInterface getPath]
+        return $vector
+    }
+}
+jregisterclass {org.allbinary.logic.communication.ftp.configuration.FtpConfigurationMapping} ::FtpConfigurationMapping {::TableMappingInterface}
+
+namespace eval ::FtpConfigurationMapping {
 }
 
-
-sub toHashMap {
-    my ($self) = @_;
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $hashMap->put($org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::SERVER, $self->{ftpConfigurationInterface}->getServer());
-        $hashMap->put($org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::USERNAME, $self->{ftpConfigurationInterface}->getUserName());
-        $hashMap->put($org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::PASSWORD, $self->{ftpConfigurationInterface}->getPassword());
-        $hashMap->put($org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::PATH, $self->{ftpConfigurationInterface}->getPath());
-        return $hashMap;
-}
-
-
-# throws Exception
-sub getKey {
-    my ($self) = @_;
-        return $org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::NAME;
-}
-
-
-# throws Exception
-sub toVector {
-    my ($self) = @_;
-        my $vector = 'org::allbinary::util::BasicArrayListD'->new();
-        $vector->add($self->{ftpConfigurationInterface}->getServer());
-        $vector->add($self->{ftpConfigurationInterface}->getUserName());
-        $vector->add($self->{ftpConfigurationInterface}->getPassword());
-        $vector->add($self->{ftpConfigurationInterface}->getPath());
-        return $vector;
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::data::tables::TableMappingInterface ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData ();
-
-1;
 

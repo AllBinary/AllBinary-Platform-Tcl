@@ -11,24 +11,47 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.tags
 
-package admin::tags::AbTagData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $PARENT = "TAG_PARENT";
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::AbTagData]} {
+    oo::define ::AbTagData superclass ::JObject
+} else {
+oo::class create ::AbTagData {
+    superclass ::JObject
+}
 }
 
-use java::lang::Object ();
+oo::define ::AbTagData {
+    method initDefaults_AbTagData {} {
+    }
+    method initFields_AbTagData {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+}
+jregisterclass {admin.tags.AbTagData} ::AbTagData
 
-1;
+namespace eval ::AbTagData {
+    variable PARENTValue {}
+    variable PARENTSet 0
+    proc staticGet_PARENT {} {
+        variable PARENTValue
+        variable PARENTSet
+        if {!$PARENTSet} {
+            set PARENTSet 1
+            set PARENTValue "TAG_PARENT"
+        }
+        return $PARENTValue
+    }
+    proc staticSet_PARENT {value} {
+        variable PARENTValue
+        variable PARENTSet
+        set PARENTSet 1
+        set PARENTValue $value
+    }
+}
+
 

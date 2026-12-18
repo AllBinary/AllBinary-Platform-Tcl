@@ -31,9 +31,7 @@ oo::define ::ScoreHudWidget {
     
     
     constructor {maxscore location direction bufferZone basicColor} {
-        my initDefaults_ScoreHudWidget
         next "Pts " $maxscore $location $direction $bufferZone $basicColor
-        my initFields_ScoreHudWidget
         my jset updateMaxHeight 14
     }
     

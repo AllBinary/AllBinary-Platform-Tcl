@@ -30,9 +30,7 @@ oo::define ::Memory {
     }
 
     constructor {} {
-        my initDefaults_Memory
         next
-        my initFields_Memory
     }
     
 }

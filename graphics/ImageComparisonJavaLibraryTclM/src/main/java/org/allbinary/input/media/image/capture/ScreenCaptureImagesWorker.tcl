@@ -11,89 +11,100 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.media.image.capture
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicEventHandler}
 
-package org::allbinary::input::media::image::capture::ScreenCaptureImagesWorker;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::util::event::handler::BasicEventHandler','org::allbinary::input::media::image::capture::CaptureWorkerInterface';
-
-our $index;
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{running} = 0;
-    $self->{screenScavangerRobot} = undef;
+if {[info object isa class ::ScreenCaptureImagesWorker]} {
+    oo::define ::ScreenCaptureImagesWorker superclass ::BasicEventHandler
+} else {
+oo::class create ::ScreenCaptureImagesWorker {
+    superclass ::BasicEventHandler
+}
 }
 
+oo::define ::ScreenCaptureImagesWorker {
+    method initDefaults_ScreenCaptureImagesWorker {} {
+        my variable logUtil commonStrings running screenScavangerRobot
+        set logUtil {}
+        set commonStrings {}
+        set running false
+        set screenScavangerRobot {}
+    }
+    method initFields_ScreenCaptureImagesWorker {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_ScreenCaptureImagesWorker
+        next
+        my initFields_ScreenCaptureImagesWorker
+        my jset screenScavangerRobot [::ScreenScavangerRobot new]
+        ::ScreenCaptureImagesWorker::staticSet_index [::ProcessingFrameIndexFactory::next]
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{screenScavangerRobot} = 'org::allbinary::input::media::image::capture::ScreenScavangerRobot'->new();
-        $org::allbinary::input::media::image::capture::ScreenCaptureImagesWorker::index = 'org::allbinary::input::media::image::capture::ProcessingFrameIndexFactory'->next();
-    return $self;
-}
+    method isRunning {} {
+        return [my jget running]
+    }
+    
 
+    method setRunning {running} {
+        my jset running $running
+    }
+    
 
-sub isRunning {
-    my ($self) = @_;
-        return $self->{running};
-}
+    method setThread {thread} {
+    }
+    
 
-
-sub setRunning {
-    my ($self, $running) = @_;
-        $self->{running} = $running;
-}
-
-
-# throws Exception
-sub setThread {
-    my ($self, $thread) = @_;
-}
-
-
-sub run {
-    my ($self) = @_;
+    method run {} {
+        my variable logUtil commonStrings
         try {
-            $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{RUN});
-            $self->setRunning(1);
-            my $timeHelper = 'org::allbinary::time::TimeDelayHelper'->new(1000);
-            while ($self->isRunning()) {
-                $timeHelper->setStartTimeTNT();
-                my $bufferedImage = $self->{screenScavangerRobot}->getScreenAsBufferedImages()->[0];
-                my $frame = $index;
-                $org::allbinary::input::media::image::capture::ScreenCaptureImagesWorker::index++;
-                'org::allbinary::input::media::image::capture::CapturedBufferedImagesCacheSingleton'->getInstance()->add('org::allbinary::media::image::cache::BufferedImageFrameCacheable'->new($bufferedImage, $frame));
-                my $capturedImageEvent = 'org::allbinary::input::media::image::capture::CapturedImageWorkerResultsEvent'->new($self, $frame, $bufferedImage);
-                $self->fireEvent($capturedImageEvent);
-                $self->{logUtil}->putF('org::allbinary::string::CommonLabels'->getInstance()->{ELAPSED} + $timeHelper->getElapsedTNT(), $self, $self->{commonStrings}->{RUN});
-                $self->setRunning(0);
+            $logUtil putF [$commonStrings jget START] [self] [$commonStrings jget RUN]
+            my setRunning true
+            set timeHelper [::TimeDelayHelper new 1000]
+            while {[my isRunning]} {
+                $timeHelper setStartTimeTNT
+                set bufferedImage [[[my jget screenScavangerRobot] getScreenAsBufferedImages] get 0]
+                set frame [::ScreenCaptureImagesWorker::staticGet_index]
+                jstaticinc ::ScreenCaptureImagesWorker index 1 true
+                [::CapturedBufferedImagesCacheSingleton::getInstance] add [::BufferedImageFrameCacheable new $bufferedImage $frame]
+                set capturedImageEvent [::CapturedImageWorkerResultsEvent new [self] $frame $bufferedImage]
+                my fireEvent $capturedImageEvent
+                $logUtil putF [string cat [[::CommonLabels::getInstance] jget ELAPSED] [jstr [$timeHelper getElapsedTNT]]] [self] [$commonStrings jget RUN]
+                my setRunning false
             }
-            $self->{logUtil}->putF($self->{commonStrings}->{END}, $self, $self->{commonStrings}->{RUN});
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{RUN}, $e);
+            $logUtil putF [$commonStrings jget END] [self] [$commonStrings jget RUN]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget RUN] $e
         }
+    }
+}
+jregisterclass {org.allbinary.input.media.image.capture.ScreenCaptureImagesWorker} ::ScreenCaptureImagesWorker {::CaptureWorkerInterface}
+
+namespace eval ::ScreenCaptureImagesWorker {
+    variable indexValue {}
+    variable indexSet 0
+    proc staticGet_index {} {
+        variable indexValue
+        variable indexSet
+        if {!$indexSet} {
+            set indexSet 1
+            set indexValue 0
+        }
+        return $indexValue
+    }
+    proc staticSet_index {value} {
+        variable indexValue
+        variable indexSet
+        set indexSet 1
+        set indexValue $value
+    }
 }
 
-use java::lang::Object ();
-# use java::awt::image::BufferedImage ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::util::event::handler::BasicEventHandler ();
-use org::allbinary::media::image::cache::BufferedImageFrameCacheable ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::time::TimeDelayHelper ();
-use org::allbinary::input::media::image::capture::CaptureWorkerInterface ();
-use org::allbinary::input::media::image::capture::ScreenScavangerRobot ();
-use org::allbinary::input::media::image::capture::ProcessingFrameIndexFactory ();
-use org::allbinary::input::media::image::capture::CapturedBufferedImagesCacheSingleton ();
-use org::allbinary::input::media::image::capture::CapturedImageWorkerResultsEvent ();
-
-1;
 

@@ -24,8 +24,9 @@ oo::class create ::NonPlayerTopViewCharacterBehavior {
 
 oo::define ::NonPlayerTopViewCharacterBehavior {
     method initDefaults_NonPlayerTopViewCharacterBehavior {} {
-        my jset geographicMapBehavior {}
-        my jset CLIFF {}
+        my variable geographicMapBehavior CLIFF
+        set geographicMapBehavior {}
+        set CLIFF {}
     }
     method initFields_NonPlayerTopViewCharacterBehavior {} {
         my jset geographicMapBehavior [::MultiGeographicMapBehavior new]

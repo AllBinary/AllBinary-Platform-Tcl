@@ -24,10 +24,11 @@ oo::class create ::AllBinaryGameLayerManager {
 
 oo::define ::AllBinaryGameLayerManager {
     method initDefaults_AllBinaryGameLayerManager {} {
-        my jset backgroundBasicColor {}
-        my jset foregroundBasicColor {}
-        my jset gameInfo {}
-        my jset playerGameInputCompositeInterface {}
+        my variable backgroundBasicColor foregroundBasicColor gameInfo playerGameInputCompositeInterface
+        set backgroundBasicColor {}
+        set foregroundBasicColor {}
+        set gameInfo {}
+        set playerGameInputCompositeInterface {}
     }
     method initFields_AllBinaryGameLayerManager {} {
         

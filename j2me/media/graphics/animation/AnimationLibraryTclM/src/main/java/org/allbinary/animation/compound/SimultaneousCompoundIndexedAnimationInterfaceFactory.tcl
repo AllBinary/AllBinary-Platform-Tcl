@@ -30,9 +30,7 @@ oo::define ::SimultaneousCompoundIndexedAnimationInterfaceFactory {
     }
     
     constructor {basicAnimationInterfaceFactoryInterfaceArray animationBehaviorFactory} {
-        my initDefaults_SimultaneousCompoundIndexedAnimationInterfaceFactory
         next $basicAnimationInterfaceFactoryInterfaceArray $animationBehaviorFactory
-        my initFields_SimultaneousCompoundIndexedAnimationInterfaceFactory
     }
     
 

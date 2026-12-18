@@ -24,7 +24,8 @@ oo::class create ::TerrainEvent {
 
 oo::define ::TerrainEvent {
     method initDefaults_TerrainEvent {} {
-        my jset basicTerrainInfo {}
+        my variable basicTerrainInfo
+        set basicTerrainInfo {}
     }
     method initFields_TerrainEvent {} {
         my jset basicTerrainInfo [::BasicTerrainInfo::staticGet_NULL_BASIC_TERRAIN_INFO]

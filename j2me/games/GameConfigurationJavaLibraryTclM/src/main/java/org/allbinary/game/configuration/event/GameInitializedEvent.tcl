@@ -24,8 +24,9 @@ oo::class create ::GameInitializedEvent {
 
 oo::define ::GameInitializedEvent {
     method initDefaults_GameInitializedEvent {} {
-        my jset resourceLoadingLevel {}
-        my jset level 0
+        my variable resourceLoadingLevel level
+        set resourceLoadingLevel {}
+        set level 0
     }
     method initFields_GameInitializedEvent {} {
         my jset resourceLoadingLevel [[::ResourceLoadingLevelFactory::getInstance] jget LEVEL]

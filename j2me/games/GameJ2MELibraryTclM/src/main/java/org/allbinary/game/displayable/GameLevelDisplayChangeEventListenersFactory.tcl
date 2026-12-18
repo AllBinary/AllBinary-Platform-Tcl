@@ -23,7 +23,8 @@ oo::class create ::GameLevelDisplayChangeEventListenersFactory {
 
 oo::define ::GameLevelDisplayChangeEventListenersFactory {
     method initDefaults_GameLevelDisplayChangeEventListenersFactory {} {
-        my jset list {}
+        my variable list
+        set list {}
     }
     method initFields_GameLevelDisplayChangeEventListenersFactory {} {
         my jset list [::BasicArrayListD new]
@@ -45,13 +46,14 @@ oo::define ::GameLevelDisplayChangeEventListenersFactory {
     
 
     method clear {} {
+        my variable list
         set displayChangeEventHandler [::DisplayChangeEventHandler::getInstance]
         set displayChangeEventListener {}
-        for {set index [[my jget list] size]} {[expr {[jpreincr index -1] >= 0}]} {} {
-            set displayChangeEventListener [[[my jget list] jget objectArray] get $index]
+        for {set index [$list size]} {[expr {[jpreincr index -1] >= 0}]} {} {
+            set displayChangeEventListener [[$list jget objectArray] get $index]
             $displayChangeEventHandler removeListener $displayChangeEventListener
         }
-        [my jget list] clear
+        $list clear
     }
 }
 jregisterclass {org.allbinary.game.displayable.GameLevelDisplayChangeEventListenersFactory} ::GameLevelDisplayChangeEventListenersFactory

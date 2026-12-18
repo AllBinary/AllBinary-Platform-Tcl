@@ -23,12 +23,13 @@ oo::class create ::CharacterSetData {
 
 oo::define ::CharacterSetData {
     method initDefaults_CharacterSetData {} {
-        my jset US_ASCII {}
-        my jset ISO_8859_1 {}
-        my jset UTF_8 {}
-        my jset UTF_16 {}
-        my jset UTF_16BE {}
-        my jset UTF_16LE {}
+        my variable US_ASCII ISO_8859_1 UTF_8 UTF_16 UTF_16BE UTF_16LE
+        set US_ASCII {}
+        set ISO_8859_1 {}
+        set UTF_8 {}
+        set UTF_16 {}
+        set UTF_16BE {}
+        set UTF_16LE {}
     }
     method initFields_CharacterSetData {} {
         my jset US_ASCII "US-ASCII"

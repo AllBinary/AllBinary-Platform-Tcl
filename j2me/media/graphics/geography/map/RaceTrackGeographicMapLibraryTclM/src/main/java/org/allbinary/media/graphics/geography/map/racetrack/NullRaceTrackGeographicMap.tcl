@@ -29,9 +29,7 @@ oo::define ::NullRaceTrackGeographicMap {
     }
 
     constructor {} {
-        my initDefaults_NullRaceTrackGeographicMap
         next
-        my initFields_NullRaceTrackGeographicMap
     }
     
 

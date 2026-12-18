@@ -23,7 +23,8 @@ oo::class create ::DemoLimitedCommandTextItemArrayFactory {
 
 oo::define ::DemoLimitedCommandTextItemArrayFactory {
     method initDefaults_DemoLimitedCommandTextItemArrayFactory {} {
-        my jset commandTextItemArrayFactory {}
+        my variable commandTextItemArrayFactory
+        set commandTextItemArrayFactory {}
     }
     method initFields_DemoLimitedCommandTextItemArrayFactory {} {
         my jset commandTextItemArrayFactory [::CommandTextItemArrayFactory new [::LimitCommandsVisitor new]]

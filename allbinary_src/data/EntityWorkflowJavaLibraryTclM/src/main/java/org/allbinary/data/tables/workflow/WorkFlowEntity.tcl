@@ -11,165 +11,163 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.data.tables.workflow
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AbSqlBean}
 
-package org::allbinary::data::tables::workflow::WorkFlowEntity;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::communication::sql::AbSqlBean','org::allbinary::data::tables::workflow::WorkFlowEntityInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{abeClientInformation} = 'org::allbinary::logic::system::security::licensing::ServiceClientInformationInterfaceFactory'->getInstance();
-    $self->{tableName} = "workflows";
-    $self->{METHOD_GET} = "get()";
-    $self->{METHOD_UPDATE} = "update";
+if {[info object isa class ::WorkFlowEntity]} {
+    oo::define ::WorkFlowEntity superclass ::AbSqlBean
+} else {
+oo::class create ::WorkFlowEntity {
+    superclass ::AbSqlBean
+}
 }
 
+oo::define ::WorkFlowEntity {
+    method initDefaults_WorkFlowEntity {} {
+        my variable logUtil abeClientInformation tableName METHOD_GET METHOD_UPDATE
+        set logUtil {}
+        set abeClientInformation {}
+        set tableName {}
+        set METHOD_GET {}
+        set METHOD_UPDATE {}
+    }
+    method initFields_WorkFlowEntity {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset abeClientInformation [::ServiceClientInformationInterfaceFactory::getInstance]
+        my jset tableName "workflows"
+        my jset METHOD_GET "get()"
+        my jset METHOD_UPDATE "update"
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_WorkFlowEntity
+        next [::UserDbInitInfo new]
+        my initFields_WorkFlowEntity
+        my setTableName [my jget tableName]
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new('org::allbinary::business::init::db::UserDbInitInfo'->new());
-    _init_fields($self);
-        # super(...) made $self above
-        $self->setTableName($self->{tableName});
-    return $self;
-}
-
-
-sub insert {
-    my ($self, $values) = @_;
+    method insert {values} {
+        my variable logUtil
         try {
-            $self->SUPER::insert($values);
-            if ($org::allbinary::data::tables::workflow::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::workflow::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->putF($self->{commonStrings}->{SUCCESS}, $self, $self->{INSERT});
+            my [jsupermethod [self class] insert] $values
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $logUtil putF [[my jget commonStrings] jget SUCCESS] [self] [my jget INSERT]
             }
-        } catch ($e) {
-            if ($org::allbinary::data::tables::workflow::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::workflow::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, $self->{INSERT}, $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $logUtil put [[my jget commonStrings] jget FAILURE] [self] [my jget INSERT] $e
             }
         }
-}
+    }
+    
 
-
-sub delete {
-    my ($self, $name, $storeName) = @_;
+    method delete {name storeName} {
+        my variable logUtil
         try {
-            my $keysAndValues = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-            $keysAndValues->put('org::allbinary::logic::control::workflow::WorkFlowData'->getInstance()->{NAME}, $name);
-            $keysAndValues->put('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}, $storeName);
-            $self->SUPER::deleteWhere($keysAndValues);
-            if ($org::allbinary::data::tables::workflow::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::workflow::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->putF($self->{commonStrings}->{SUCCESS}, $self, $self->{commonStrings}->{delete});
+            set keysAndValues [[::StdUtil::getInstance] createHashMap]
+            $keysAndValues put [[::WorkFlowData::getInstance] jget NAME] $name
+            $keysAndValues put [[::StoreFrontData::getInstance] jget NAME] $storeName
+            my [jsupermethod [self class] deleteWhere] $keysAndValues
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $logUtil putF [[my jget commonStrings] jget SUCCESS] [self] [[my jget commonStrings] jget delete]
             }
-        } catch ($e) {
-            if ($org::allbinary::data::tables::workflow::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::workflow::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, $self->{commonStrings}->{delete}, $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $logUtil put [[my jget commonStrings] jget FAILURE] [self] [[my jget commonStrings] jget delete] $e
             }
         }
-}
-
-
-# throws Exception, LicensingException
-sub get {
-    my ($self, $name, $storeName) = @_;
+    }
+    
+    method get {args} {
+        if {[llength $args] == 2} {
+            lassign $args name storeName
+        my variable logUtil METHOD_GET
         try {
-            my $keysAndValues = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-            $keysAndValues->put('org::allbinary::logic::control::workflow::WorkFlowData'->getInstance()->{NAME}, $name);
-            $keysAndValues->put('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}, $storeName);
-            my $hashMap = $self->SUPER::getRow($keysAndValues);
-            return 'org::allbinary::logic::control::workflow::DbWorkFlowFactory'->getInstance()->getInstance($self->{abeClientInformation}, $hashMap);
-        } catch ($e) {
-            if ($org::allbinary::data::tables::workflow::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::workflow::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, $self->{METHOD_GET}, $e);
+            set keysAndValues [[::StdUtil::getInstance] createHashMap]
+            $keysAndValues put [[::WorkFlowData::getInstance] jget NAME] $name
+            $keysAndValues put [[::StoreFrontData::getInstance] jget NAME] $storeName
+            set hashMap [my [jsupermethod [self class] getRow] $keysAndValues]
+            return [[::DbWorkFlowFactory::getInstance] getInstance [my jget abeClientInformation] $hashMap]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $logUtil put [[my jget commonStrings] jget FAILURE] [self] $METHOD_GET $e
             }
-            die $e;
+            ::error $e
         }
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub get {
-    my ($self, $storeName) = @_;
+            return
+        }
+        if {[llength $args] == 1} {
+            lassign $args storeName
         try {
-            my $workFlowsVector = 'org::allbinary::util::BasicArrayListD'->new();
-            my $keysAndValues = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-            $keysAndValues->put('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}, $storeName);
-            my $hashMapVector = $self->SUPER::getRows($keysAndValues);
-            my $size = $hashMapVector->size();
-            for (my $i = 0; $i < $size; $i++) {
-                my $workFlowHashMap = $hashMapVector->get($i);
-                if (defined($workFlowHashMap)) {
-                    $workFlowsVector->add('org::allbinary::logic::control::workflow::DbWorkFlowFactory'->getInstance()->getInstance($self->{abeClientInformation}, $workFlowHashMap));
+            set workFlowsVector [::BasicArrayListD new]
+            set keysAndValues [[::StdUtil::getInstance] createHashMap]
+            $keysAndValues put [[::StoreFrontData::getInstance] jget NAME] $storeName
+            set hashMapVector [my [jsupermethod [self class] getRows] $keysAndValues]
+            set size [$hashMapVector size]
+            for {set i 0} {[expr {$i < $size}]} {jpostincr i 1} {
+                set workFlowHashMap [$hashMapVector get $i]
+                if {[expr {$workFlowHashMap ne {}}]} {
+                    $workFlowsVector add [[::DbWorkFlowFactory::getInstance] getInstance [my jget abeClientInformation] $workFlowHashMap]
                 }
             }
-            return $workFlowsVector;
-        } catch ($e) {
-            if ($org::allbinary::data::tables::workflow::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::workflow::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, $self->{METHOD_GET}, $e);
+            return $workFlowsVector
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget FAILURE] [self] [my jget METHOD_GET] $e
             }
-            return undef;
+            return {}
         }
-}
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
 
-
-sub update {
-    my ($self, $updatedValues) = @_;
+    method update {updatedValues} {
         try {
-            my $wherekeysAndValues = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-            $wherekeysAndValues->put('org::allbinary::logic::control::workflow::WorkFlowData'->getInstance()->{NAME}, $updatedValues->get('org::allbinary::logic::control::workflow::WorkFlowData'->getInstance()->{NAME}));
-            $wherekeysAndValues->put('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}, $updatedValues->get('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}));
-            $self->SUPER::updateWhere($wherekeysAndValues, $updatedValues);
-        } catch ($e) {
-            if ($org::allbinary::data::tables::workflow::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::workflow::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, $self->{METHOD_UPDATE}, $e);
+            set wherekeysAndValues [[::StdUtil::getInstance] createHashMap]
+            $wherekeysAndValues put [[::WorkFlowData::getInstance] jget NAME] [$updatedValues get [[::WorkFlowData::getInstance] jget NAME]]
+            $wherekeysAndValues put [[::StoreFrontData::getInstance] jget NAME] [$updatedValues get [[::StoreFrontData::getInstance] jget NAME]]
+            my [jsupermethod [self class] updateWhere] $wherekeysAndValues $updatedValues
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget FAILURE] [self] [my jget METHOD_UPDATE] $e
             }
         }
+    }
+    
+
+    method createTableStatement {} {
+        set workFlowData [::WorkFlowData::getInstance]
+        set stringBuffer [::StringMaker new]
+        [[[[[[[[[[[[[[[[[$stringBuffer append [[my jget sqlStrings] jget CREATE_TABLE]] append [my jget tableName]] append [[my jget sqlStrings] jget START]] append [$workFlowData jget NAME]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [[::StoreFrontData::getInstance] jget NAME]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [::DynamicObjectData::staticGet_NAME]] append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]] append [$workFlowData jget DATA]] append [[my jget sqlTypeStrings] jget BLOB_NOT_NULL]] append [[::EntryData::getInstance] jget TIMECREATED]] append [[my jget sqlTypeStrings] jget MAX_BIG_INT_UNSIGNED_NOT_NULL]] append [[::EntryData::getInstance] jget LASTMODIFIED]] append [[my jget sqlTypeStrings] jget MAX_BIG_INT_UNSIGNED_NOT_NULL]] append [[my jget sqlStrings] jget PRIMARY_KEY]] append [$workFlowData jget NAME]] append [[my jget sqlStrings] jget END]
+        return [jstr $stringBuffer]
+    }
+    
+    method createTable {args} {
+        if {[llength $args] == 0} {
+        return [my [jsupermethod [self class] createTable] [my createTableStatement]]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+
+    method dropTable {} {
+        return [my [jsupermethod [self class] dropTable]]
+    }
+}
+jregisterclass {org.allbinary.data.tables.workflow.WorkFlowEntity} ::WorkFlowEntity {::WorkFlowEntityInterface}
+
+namespace eval ::WorkFlowEntity {
 }
 
-
-sub createTableStatement {
-    my ($self) = @_;
-        my $workFlowData = 'org::allbinary::logic::control::workflow::WorkFlowData'->getInstance();
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($self->{sqlStrings}->{CREATE_TABLE})->append($self->{tableName})->append($self->{sqlStrings}->{START})->append($workFlowData->{NAME})->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME})->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($org::allbinary::business::DynamicObjectData::NAME)->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($workFlowData->{DATA})->append($self->{sqlTypeStrings}->{BLOB_NOT_NULL})->append('org::allbinary::business::entry::EntryData'->getInstance()->{TIMECREATED})->append($self->{sqlTypeStrings}->{MAX_BIG_INT_UNSIGNED_NOT_NULL})->append('org::allbinary::business::entry::EntryData'->getInstance()->{LASTMODIFIED})->append($self->{sqlTypeStrings}->{MAX_BIG_INT_UNSIGNED_NOT_NULL})->append($self->{sqlStrings}->{PRIMARY_KEY})->append($workFlowData->{NAME})->append($self->{sqlStrings}->{END});
-        return $stringBuffer->toString();
-}
-
-
-sub createTable {
-    my ($self) = @_;
-        return $self->SUPER::createTable($self->createTableStatement());
-}
-
-
-sub dropTable {
-    my ($self) = @_;
-        return $self->SUPER::dropTable();
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::DynamicObjectData ();
-use org::allbinary::business::context::modules::storefront::StoreFrontData ();
-use org::allbinary::business::entry::EntryData ();
-use org::allbinary::business::init::db::UserDbInitInfo ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::sql::AbSqlBean ();
-use org::allbinary::logic::control::workflow::DbWorkFlowFactory ();
-use org::allbinary::logic::control::workflow::WorkFlowData ();
-use org::allbinary::logic::control::workflow::WorkFlowInterface ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-use org::allbinary::logic::system::security::licensing::ServiceClientInformationInterfaceFactory ();
-use org::allbinary::data::tables::workflow::WorkFlowEntityInterface ();
-
-1;
 

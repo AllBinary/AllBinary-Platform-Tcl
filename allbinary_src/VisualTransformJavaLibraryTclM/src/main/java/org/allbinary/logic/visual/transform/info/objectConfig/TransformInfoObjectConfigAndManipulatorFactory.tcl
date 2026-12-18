@@ -11,113 +11,121 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.info.objectConfig
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TransformInfoObjectConfigAndManipulatorFactoryBase}
 
-package org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigAndManipulatorFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigAndManipulatorFactoryBase';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigAndManipulatorFactory'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::TransformInfoObjectConfigAndManipulatorFactory]} {
+    oo::define ::TransformInfoObjectConfigAndManipulatorFactory superclass ::TransformInfoObjectConfigAndManipulatorFactoryBase
+} else {
+oo::class create ::TransformInfoObjectConfigAndManipulatorFactory {
+    superclass ::TransformInfoObjectConfigAndManipulatorFactoryBase
+}
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigAndManipulatorFactory::instance;
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
-}
-
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($self, $abeClientInformation, $transformInfoInterface, $objectConfigFileAbPath) = @_;
+oo::define ::TransformInfoObjectConfigAndManipulatorFactory {
+    method initDefaults_TransformInfoObjectConfigAndManipulatorFactory {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_TransformInfoObjectConfigAndManipulatorFactory {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_TransformInfoObjectConfigAndManipulatorFactory
+        next
+        my initFields_TransformInfoObjectConfigAndManipulatorFactory
+    }
+    
+    method getInstance {args} {
+        if {[llength $args] == 3 && [joverload $args {AbeClientInformationInterface TransformInfoInterface AbPath}]} {
+            lassign $args abeClientInformation transformInfoInterface objectConfigFileAbPath
         try {
-            my $data = 'org::allbinary::logic::control::crypt::file::CryptFileReader'->new('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'->getInstance()->{UNCRYPTED_EXTENSION}, 'org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'->getInstance()->{ENCRYPTED_EXTENSION})->get($objectConfigFileAbPath);
-            return $self->getInstance($abeClientInformation, $transformInfoInterface, 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create($data));
-        } catch ($e) {
-            if ($org::allbinary::logic::visual::transform::info::objectConfig::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::info::objectConfig::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                $self->{logUtil}->put("Could Not Load Object Config", __PACKAGE__->getInstance(), $self->{commonStrings}->{GET_INSTANCE}, $e);
+            set data [[::CryptFileReader new [[::TransformInfoObjectConfigData::getInstance] jget UNCRYPTED_EXTENSION] [[::TransformInfoObjectConfigData::getInstance] jget ENCRYPTED_EXTENSION]] get $objectConfigFileAbPath]
+            return [my getInstance $abeClientInformation $transformInfoInterface [::DomDocumentHelper::create $data]]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                [my jget logUtil] put "Could Not Load Object Config" [::TransformInfoObjectConfigAndManipulatorFactory::getInstance] [[my jget commonStrings] jget GET_INSTANCE] $e
             }
-            die $e;
+            ::error $e
         }
-}
-
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($self, $abeClientInformation, $transformInfoInterface) = @_;
+            return
+        }
+        if {[llength $args] == 2} {
+            lassign $args abeClientInformation transformInfoInterface
         try {
-            my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
-            if (defined($transformInfoInterface) && !$stringValidationUtil->isEmpty($transformInfoInterface->getStoreName())) {
-                return 'org::allbinary::logic::visual::transform::info::objectConfig::GenericStoreTransformInfoObjectConfig'->new($abeClientInformation, $transformInfoInterface);
+            set stringValidationUtil [::StringValidationUtil::getInstance]
+            if {[expr {[expr {$transformInfoInterface ne {}}] && [expr {![$stringValidationUtil isEmpty [$transformInfoInterface getStoreName]]}]}]} {
+                return [::GenericStoreTransformInfoObjectConfig new $abeClientInformation $transformInfoInterface]
             } else {
-                return 'org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfig'->new($transformInfoInterface);
+                return [::TransformInfoObjectConfig new $transformInfoInterface]
             }
-        } catch ($e) {
-            my $error = "Failed To Get Instance: ";
-            if (defined($transformInfoInterface)) {
-                $error = $error . $transformInfoInterface->getName();
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed To Get Instance: "
+            if {[expr {$transformInfoInterface ne {}}]} {
+                set error [string cat $error [$transformInfoInterface getName]]
             }
-            if ($org::allbinary::logic::visual::transform::info::objectConfig::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::info::objectConfig::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERFACTORYERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, __PACKAGE__->getInstance(), $self->{commonStrings}->{GET_INSTANCE}, $e);
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERFACTORYERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [::TransformInfoObjectConfigAndManipulatorFactory::getInstance] [[my jget commonStrings] jget GET_INSTANCE] $e
             }
-            die $e;
+            ::error $e
         }
-}
-
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($self, $abeClientInformation, $transformInfoInterface, $document) = @_;
+            return
+        }
+        if {[llength $args] == 3 && [joverload $args {AbeClientInformationInterface TransformInfoInterface Document}]} {
+            lassign $args abeClientInformation transformInfoInterface document
         try {
-            my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
-            if (defined($transformInfoInterface) && !$stringValidationUtil->isEmpty($transformInfoInterface->getStoreName())) {
-                return 'org::allbinary::logic::visual::transform::info::objectConfig::GenericStoreTransformInfoObjectConfig'->new($abeClientInformation, $transformInfoInterface, $document);
+            set stringValidationUtil [::StringValidationUtil::getInstance]
+            if {[expr {[expr {$transformInfoInterface ne {}}] && [expr {![$stringValidationUtil isEmpty [$transformInfoInterface getStoreName]]}]}]} {
+                return [::GenericStoreTransformInfoObjectConfig new $abeClientInformation $transformInfoInterface $document]
             } else {
-                return 'org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfig'->new($transformInfoInterface, $document);
+                return [::TransformInfoObjectConfig new $transformInfoInterface $document]
             }
-        } catch ($e) {
-            my $error = "Failed To Get Instance: ";
-            if (defined($transformInfoInterface)) {
-                $error = $error . $transformInfoInterface->getName();
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed To Get Instance: "
+            if {[expr {$transformInfoInterface ne {}}]} {
+                set error [string cat $error [$transformInfoInterface getName]]
             }
-            if ($org::allbinary::logic::visual::transform::info::objectConfig::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::info::objectConfig::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERFACTORYERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, __PACKAGE__->getInstance(), "getInstance(document)", $e);
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERFACTORYERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [::TransformInfoObjectConfigAndManipulatorFactory::getInstance] "getInstance(document)" $e
             }
-            die $e;
+            ::error $e
         }
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
+}
+jregisterclass {org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactory} ::TransformInfoObjectConfigAndManipulatorFactory
+
+namespace eval ::TransformInfoObjectConfigAndManipulatorFactory {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::TransformInfoObjectConfigAndManipulatorFactory new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::TransformInfoObjectConfigAndManipulatorFactory::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::control::crypt::file::CryptFileReader ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::w3c::dom::Document ();
-use org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigAndManipulatorFactoryBase ();
-use org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData ();
-use org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfig ();
-use org::allbinary::logic::visual::transform::info::objectConfig::GenericStoreTransformInfoObjectConfig ();
-
-1;
 

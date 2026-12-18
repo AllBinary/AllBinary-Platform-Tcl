@@ -23,7 +23,8 @@ oo::class create ::SolarisOperatingSystemFactory {
 
 oo::define ::SolarisOperatingSystemFactory {
     method initDefaults_SolarisOperatingSystemFactory {} {
-        my jset logUtil {}
+        my variable logUtil
+        set logUtil {}
     }
     method initFields_SolarisOperatingSystemFactory {} {
         my jset logUtil [::LogUtil::getInstance]

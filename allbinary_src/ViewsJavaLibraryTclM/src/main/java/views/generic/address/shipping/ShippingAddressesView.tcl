@@ -11,96 +11,87 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.generic.address.shipping
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::HttpStoreComponentView}
 
-package views::generic::address::shipping::ShippingAddressesView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'views::business::context::modules::storefront::HttpStoreComponentView','org::allbinary::data::tree::dom::DomNodeInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{request} = undef;
-    $self->{streetAddressList} = undef;
+if {[info object isa class ::ShippingAddressesView]} {
+    oo::define ::ShippingAddressesView superclass ::HttpStoreComponentView
+} else {
+oo::class create ::ShippingAddressesView {
+    superclass ::HttpStoreComponentView
+}
 }
 
+oo::define ::ShippingAddressesView {
+    method initDefaults_ShippingAddressesView {} {
+        my variable logUtil request streetAddressList
+        set logUtil {}
+        set request {}
+        set streetAddressList {}
+    }
+    method initFields_ShippingAddressesView {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        return
+    }
+    
+    constructor {transformInfoInterface} {
+        my initDefaults_ShippingAddressesView
+        next $transformInfoInterface
+        my initFields_ShippingAddressesView
+        set httpTransformInfoInterface [my getTransformInfoInterface]
+        my jset request [[$httpTransformInfoInterface getPageContext] getRequest]
+    }
+    
 
-sub new {
-    my ($class, $transformInfoInterface) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface);
-    _init_fields($self);
-        # super(...) made $self above
-        my $httpTransformInfoInterface = $self->getTransformInfoInterface();
-        $self->{request} = $httpTransformInfoInterface->getPageContext()->getRequest();
-    return $self;
-}
+    method getRequest {} {
+        return [my jget request]
+    }
+    
 
-
-sub getRequest {
-    my ($self) = @_;
-        return $self->{request};
-}
-
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
+    method toXmlNode {document} {
+        my variable streetAddressList
         try {
-            my $billingAddressesNode = $document->createElement($org::allbinary::business::user::address::ShippingAddressData::MULTIPLE);
-            my $size = $self->{streetAddressList}->size();
-            for (my $index = 0; $index < $size; $index++) {
-                my $streetAddress = $self->{streetAddressList}->get($index);
-                $billingAddressesNode->appendChild($streetAddress->toXmlNode($document));
+            set billingAddressesNode [$document createElement [::ShippingAddressData::staticGet_MULTIPLE]]
+            set size [$streetAddressList size]
+            for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                set streetAddress [$streetAddressList get $index]
+                $billingAddressesNode appendChild [$streetAddress toXmlNode $document]
             }
-            $billingAddressesNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $org::allbinary::business::user::address::StreetAddressData::NUMBEROFADDRESSES, $self->{streetAddressList}->size()->toString()));
-            return $billingAddressesNode;
-        } catch ($e) {
-            if ($views::generic::address::shipping::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::generic::address::shipping::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{XSLLOGGINGERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, "toXmlNode", $e);
+            $billingAddressesNode appendChild [::ModDomHelper::createNameValueNodes $document [::StreetAddressData::staticGet_NUMBEROFADDRESSES] [jstr [$streetAddressList size]]]
+            return $billingAddressesNode
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget XSLLOGGINGERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget FAILURE] [self] "toXmlNode" $e
             }
-            die $e;
+            ::error $e
         }
-}
+    }
+    
 
+    method addDomNodeInterfaces {} {
+        my addDomNodeInterface [self]
+    }
+    
 
-sub addDomNodeInterfaces {
-    my ($self) = @_;
-        $self->addDomNodeInterface($self);
-}
-
-
-# throws Exception
-sub view {
-    my ($self) = @_;
+    method view {} {
         try {
-            $self->addDomNodeInterfaces();
-            return $self->SUPER::view();
-        } catch ($e) {
-            if ($views::generic::address::shipping::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::generic::address::shipping::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "view()", $e);
+            my addDomNodeInterfaces
+            return [my [jsupermethod [self class] view]]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "view()" $e
             }
-            die $e;
+            ::error $e
         }
+    }
+}
+jregisterclass {views.generic.address.shipping.ShippingAddressesView} ::ShippingAddressesView {::DomNodeInterface}
+
+namespace eval ::ShippingAddressesView {
 }
 
-use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-# use javax::servlet::http::HttpServletRequest ();
-use org::allbinary::business::user::address::ShippingAddressData ();
-use org::allbinary::business::user::address::StreetAddress ();
-use org::allbinary::business::user::address::StreetAddressData ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::visual::transform::info::TransformInfoHttpInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use views::business::context::modules::storefront::HttpStoreComponentView ();
-
-1;
 

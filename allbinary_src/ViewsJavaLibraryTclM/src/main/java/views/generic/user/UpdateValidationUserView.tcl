@@ -11,113 +11,109 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.generic.user
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::HttpStoreComponentView}
 
-package views::generic::user::UpdateValidationUserView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'views::business::context::modules::storefront::HttpStoreComponentView','org::allbinary::logic::control::validate::ValidationComponentInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{user} = undef;
+if {[info object isa class ::UpdateValidationUserView]} {
+    oo::define ::UpdateValidationUserView superclass ::HttpStoreComponentView
+} else {
+oo::class create ::UpdateValidationUserView {
+    superclass ::HttpStoreComponentView
+}
 }
 
+oo::define ::UpdateValidationUserView {
+    method initDefaults_UpdateValidationUserView {} {
+        my variable logUtil user
+        set logUtil {}
+        set user {}
+    }
+    method initFields_UpdateValidationUserView {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        return
+    }
+    
+    constructor {transformInfoInterface} {
+        my initDefaults_UpdateValidationUserView
+        next $transformInfoInterface
+        my initFields_UpdateValidationUserView
+        my jset user [::NewUserFactory::getInstance $transformInfoInterface]
+    }
+    
 
-sub new {
-    my ($class, $transformInfoInterface) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{user} = 'org::allbinary::business::user::NewUserFactory'->getInstance($transformInfoInterface);
-    return $self;
-}
-
-
-sub isValid {
-    my ($self) = @_;
+    method isValid {} {
+        my variable logUtil user
         try {
-            if (!defined('org::allbinary::data::tables::user::UserEntityFactory'->getInstance()->getUser($self->{user}->getUserName()))) {
-                if ($views::generic::user::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::generic::user::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                    $self->{logUtil}->putF("User does not exist", $self, $self->{commonStrings}->{IS_VALID});
+            if {[expr {[[::UserEntityFactory::getInstance] getUser [$user getUserName]] eq {}}]} {
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                    $logUtil putF "User does not exist" [self] [[my jget commonStrings] jget IS_VALID]
                 }
-                return 0;
+                return false
             }
-            if ($self->{user}->isValid() == 0) {
-                return 0;
+            if {[expr {[$user isValid] == false}]} {
+                return false
             }
-            return 1;
-        } catch ($e) {
-            if ($views::generic::user::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::generic::user::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                $self->{logUtil}->put("Failed to validate", $self, $self->{commonStrings}->{IS_VALID}, $e);
+            return true
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                $logUtil put "Failed to validate" [self] [[my jget commonStrings] jget IS_VALID] $e
             }
-            return 0;
+            return false
         }
-}
+    }
+    
 
-
-sub validationInfo {
-    my ($self) = @_;
+    method validationInfo {} {
+        my variable logUtil user
         try {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            if (!defined('org::allbinary::data::tables::user::UserEntityFactory'->getInstance()->getUser($self->{user}->getUserName()))) {
-                if ($views::generic::user::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::generic::user::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                    $self->{logUtil}->putF("User does not exist", $self, "validationInfo()");
+            set stringBuffer [::StringMaker new]
+            if {[expr {[[::UserEntityFactory::getInstance] getUser [$user getUserName]] eq {}}]} {
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                    $logUtil putF "User does not exist" [self] "validationInfo()"
                 }
-                $stringBuffer->append("Unable to update user that does not exist.<br />");
+                $stringBuffer append "Unable to update user that does not exist.<br />"
             }
-            if ($self->{user}->isValid() == 0) {
-                $stringBuffer->append($self->{user}->validationInfo());
+            if {[expr {[$user isValid] == false}]} {
+                $stringBuffer append [$user validationInfo]
             }
-            return $stringBuffer->toString();
-        } catch ($e) {
-            if ($views::generic::user::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::generic::user::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                $self->{logUtil}->put("Failed to generate validation error info", $self, "validationInfo()", $e);
+            return [jstr $stringBuffer]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                $logUtil put "Failed to generate validation error info" [self] "validationInfo()" $e
             }
-            return "Error Getting Validation Info";
+            return "Error Getting Validation Info"
         }
+    }
+    
+
+    method toValidationInfoDoc {} {
+        return {}
+    }
+    
+
+    method toValidationInfoNode {document} {
+        return {}
+    }
+    
+    method view {args} {
+        if {[llength $args] == 0} {
+        return [[::ValidationOnlyTempUtil::getInstance] view [self]]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+
+    method getTransformInfoInterface {} {
+        return [my [jsupermethod [self class] getTransformInfoInterface]]
+    }
+}
+jregisterclass {views.generic.user.UpdateValidationUserView} ::UpdateValidationUserView {::ValidationComponentInterface}
+
+namespace eval ::UpdateValidationUserView {
 }
 
-
-sub toValidationInfoDoc {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub toValidationInfoNode {
-    my ($self, $document) = @_;
-        return undef;
-}
-
-
-# throws Exception
-sub view {
-    my ($self) = @_;
-        return $self->{views}->{ValidationOnlyTempUtil}->getInstance()->view($self);
-}
-
-
-# throws Exception
-sub getTransformInfoInterface {
-    my ($self) = @_;
-        return $self->SUPER::getTransformInfoInterface();
-}
-
-use java::lang::Object ();
-use org::allbinary::business::user::NewUserFactory ();
-use org::allbinary::business::user::UserInterface ();
-use org::allbinary::data::tables::user::UserEntityFactory ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::control::validate::ValidationComponentInterface ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use views::business::context::modules::storefront::HttpStoreComponentView ();
-
-1;
 

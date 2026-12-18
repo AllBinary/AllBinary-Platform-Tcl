@@ -11,58 +11,71 @@
 # Created By: Travis Berthelot
 # 
 # Generated Code Do Not Modify
+# package org.allbinary.graphics.displayable.screen
 
-package org::allbinary::graphics::displayable::screen::WebCommandProcessor;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::graphics::displayable::screen::WebCommandProcessor'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{aboutCommandProcessor} = 'org::allbinary::graphics::displayable::screen::AboutCommandProcessor'->getInstance();
-    $self->{list} = 'org::allbinary::util::BasicArrayListD'->new();
+if {[info object isa class ::WebCommandProcessor]} {
+    oo::define ::WebCommandProcessor superclass ::JObject
+} else {
+oo::class create ::WebCommandProcessor {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
+oo::define ::WebCommandProcessor {
+    method initDefaults_WebCommandProcessor {} {
+        my variable logUtil aboutCommandProcessor list
+        set logUtil {}
+        set aboutCommandProcessor {}
+        set list {}
+    }
+    method initFields_WebCommandProcessor {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset aboutCommandProcessor [::AboutCommandProcessor::getInstance]
+        my jset list [::BasicArrayListD new]
+        return
+    }
 
+    constructor {} {
+        my initDefaults_WebCommandProcessor
+        next
+        my initFields_WebCommandProcessor
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::graphics::displayable::screen::WebCommandProcessor::instance;
-}
-
-
-sub process {
-    my ($self, $midletCommandListener, $command, $canvas) = @_;
+    method process {midletCommandListener command canvas} {
         try {
-            'playn::core::PlayN'->openURL($self->{list}->removeAt(0));
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{PROCESS}, $e);
+            ::PlayN::openURL [[my jget list] removeAt 0]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set commonStrings [::CommonStrings::getInstance]
+            [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget PROCESS] $e
         }
+    }
+}
+jregisterclass {org.allbinary.graphics.displayable.screen.WebCommandProcessor} ::WebCommandProcessor
+
+namespace eval ::WebCommandProcessor {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::WebCommandProcessor new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::WebCommandProcessor::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Canvas ();
-use javax::microedition::lcdui::Command ();
-use javax::microedition::lcdui::CommandListener ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use playn::core::PlayN ();
-use org::allbinary::graphics::displayable::screen::AboutCommandProcessor ();
-
-1;
 

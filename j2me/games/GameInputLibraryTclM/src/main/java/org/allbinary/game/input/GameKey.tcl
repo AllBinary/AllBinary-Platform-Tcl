@@ -30,9 +30,7 @@ oo::define ::GameKey {
     }
     
     constructor {key name} {
-        my initDefaults_GameKey
         next $key $name
-        my initFields_GameKey
     }
     
 

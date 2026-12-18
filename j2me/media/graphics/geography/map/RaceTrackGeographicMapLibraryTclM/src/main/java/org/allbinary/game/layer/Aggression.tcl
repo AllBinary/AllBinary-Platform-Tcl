@@ -23,9 +23,10 @@ oo::class create ::Aggression {
 
 oo::define ::Aggression {
     method initDefaults_Aggression {} {
-        my jset ram {}
-        my jset projectile {}
-        my jset drops {}
+        my variable ram projectile drops
+        set ram {}
+        set projectile {}
+        set drops {}
     }
     method initFields_Aggression {} {
         my jset ram [[::SmallIntegerSingletonFactory::getInstance] getAt 0]

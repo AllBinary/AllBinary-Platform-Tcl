@@ -12,8 +12,9 @@ oo::class create ::TempExplosionWeaponLayer {
 
 oo::define ::TempExplosionWeaponLayer {
     method initDefaults_TempExplosionWeaponLayer {} {
-        my jset weaponProperties {}
-        my jset timeDelayHelper {}
+        my variable weaponProperties timeDelayHelper
+        set weaponProperties {}
+        set timeDelayHelper {}
     }
     method initFields_TempExplosionWeaponLayer {} {
         my jset weaponProperties [::WeaponProperties new [expr {-1}] [expr {-1}] 0 1000 [jshort 0]]

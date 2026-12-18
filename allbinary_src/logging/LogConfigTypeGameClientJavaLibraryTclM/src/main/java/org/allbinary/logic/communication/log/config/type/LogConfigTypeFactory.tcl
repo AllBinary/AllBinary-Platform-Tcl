@@ -23,9 +23,10 @@ oo::class create ::LogConfigTypeFactory {
 
 oo::define ::LogConfigTypeFactory {
     method initDefaults_LogConfigTypeFactory {} {
-        my jset NO_DESCRIPTION {}
-        my jset OS {}
-        my jset FACTORYERROR {}
+        my variable NO_DESCRIPTION OS FACTORYERROR
+        set NO_DESCRIPTION {}
+        set OS {}
+        set FACTORYERROR {}
     }
     method initFields_LogConfigTypeFactory {} {
         my jset NO_DESCRIPTION "No Description"

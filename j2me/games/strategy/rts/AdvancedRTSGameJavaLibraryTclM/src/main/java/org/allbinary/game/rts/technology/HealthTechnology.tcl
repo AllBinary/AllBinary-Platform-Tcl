@@ -23,8 +23,9 @@ oo::class create ::HealthTechnology {
 
 oo::define ::HealthTechnology {
     method initDefaults_HealthTechnology {} {
-        my jset level 0
-        my jset maxLevel 0
+        my variable level maxLevel
+        set level 0
+        set maxLevel 0
     }
     method initFields_HealthTechnology {} {
         
@@ -35,7 +36,6 @@ oo::define ::HealthTechnology {
     constructor {maxLevel} {
         my initDefaults_HealthTechnology
         next
-        my initFields_HealthTechnology
         my jset maxLevel $maxLevel
     }
     

@@ -11,45 +11,63 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.android.activity
 
-package org::allbinary::android::activity::NullProgressActivity;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::android::activity::ProgressActivityInterface';
-
-tie our $NULL_PROGRESS_ACTIVITY, 'java::lang::LazyStatic', sub { 'org::allbinary::android::activity::NullProgressActivity'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::NullProgressActivity]} {
+    oo::define ::NullProgressActivity superclass ::JObject
+} else {
+oo::class create ::NullProgressActivity {
+    superclass ::JObject
+}
 }
 
+oo::define ::NullProgressActivity {
+    method initDefaults_NullProgressActivity {} {
+    }
+    method initFields_NullProgressActivity {} {
+        return
+    }
 
-sub runOnUiThread {
-    my ($self, $action) = @_;
+    constructor {} {
+        next
+    }
+    
+
+    method runOnUiThread {action} {
+    }
+    
+
+    method onDismissTitleProgressBar {} {
+    }
+    
+
+    method onShowTitleProgressBar {value indeterminate} {
+    }
+    
+
+    method onTitleProgressBarSetProgress {value} {
+    }
+}
+jregisterclass {org.allbinary.android.activity.NullProgressActivity} ::NullProgressActivity {::ProgressActivityInterface}
+
+namespace eval ::NullProgressActivity {
+    variable NULL_PROGRESS_ACTIVITYValue {}
+    variable NULL_PROGRESS_ACTIVITYSet 0
+    proc staticGet_NULL_PROGRESS_ACTIVITY {} {
+        variable NULL_PROGRESS_ACTIVITYValue
+        variable NULL_PROGRESS_ACTIVITYSet
+        if {!$NULL_PROGRESS_ACTIVITYSet} {
+            set NULL_PROGRESS_ACTIVITYSet 1
+            set NULL_PROGRESS_ACTIVITYValue [::NullProgressActivity new]
+        }
+        return $NULL_PROGRESS_ACTIVITYValue
+    }
+    proc staticSet_NULL_PROGRESS_ACTIVITY {value} {
+        variable NULL_PROGRESS_ACTIVITYValue
+        variable NULL_PROGRESS_ACTIVITYSet
+        set NULL_PROGRESS_ACTIVITYSet 1
+        set NULL_PROGRESS_ACTIVITYValue $value
+    }
 }
 
-
-sub onDismissTitleProgressBar {
-    my ($self) = @_;
-}
-
-
-sub onShowTitleProgressBar {
-    my ($self, $value, $indeterminate) = @_;
-}
-
-
-sub onTitleProgressBarSetProgress {
-    my ($self, $value) = @_;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::android::activity::ProgressActivityInterface ();
-
-1;
 

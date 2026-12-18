@@ -11,120 +11,125 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.template.customizer.widgets.title
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TitleView}
 
-package org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleNotRequiredValidation;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleView','org::allbinary::logic::control::validate::ValidationInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::TitleNotRequiredValidation]} {
+    oo::define ::TitleNotRequiredValidation superclass ::TitleView
+} else {
+oo::class create ::TitleNotRequiredValidation {
+    superclass ::TitleView
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new0(@arguments) if scalar(@arguments) == 0;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of TitleNotRequiredValidation takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new0 {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        # super(...) made $self above
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $node) = @_;
-    my $self = $class->SUPER::new($node);
-    _init_fields($self);
-        # super(...) made $self above
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $hashMap) = @_;
-    my $self = $class->SUPER::new($hashMap);
-    _init_fields($self);
-        # super(...) made $self above
-    return $self;
-}
-
-
-sub isValid {
-    my ($self) = @_;
-        try {
-            if ($org::allbinary::logic::visual::transform::template::customizer::widgets::title::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::template::customizer::widgets::title::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{IS_VALID});
+oo::define ::TitleNotRequiredValidation {
+    method initDefaults_TitleNotRequiredValidation {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_TitleNotRequiredValidation {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_TitleNotRequiredValidation
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 0} {
+                lappend jctorCalls [list jctor_TitleNotRequiredValidation_1 {*}$jctorArgs]
+                next 
+                my initFields_TitleNotRequiredValidation
+                break
             }
-            my $valid = 1;
-            if (!'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isValidNotRequired($self->getTitle(), 0, 'org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleData'->getInstance()->{MAXLEN})) {
-                $valid = 0;
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {Node}]} {
+                lassign $jctorArgs node
+                lappend jctorCalls [list jctor_TitleNotRequiredValidation_2 {*}$jctorArgs]
+                next $node
+                my initFields_TitleNotRequiredValidation
+                break
             }
-            if ($org::allbinary::logic::visual::transform::template::customizer::widgets::title::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::template::customizer::widgets::title::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-                $stringBuffer->append("Title: ");
-                $stringBuffer->append($self->getTitle());
-                $stringBuffer->append("End: ");
-                $stringBuffer->appendboolean($valid);
-                $self->{logUtil}->putF($stringBuffer->toString(), $self, $self->{commonStrings}->{IS_VALID});
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {HashMap}]} {
+                lassign $jctorArgs hashMap
+                lappend jctorCalls [list jctor_TitleNotRequiredValidation_3 {*}$jctorArgs]
+                next $hashMap
+                my initFields_TitleNotRequiredValidation
+                break
             }
-            return $valid;
-        } catch ($e) {
-            if ($org::allbinary::logic::visual::transform::template::customizer::widgets::title::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::template::customizer::widgets::title::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                $self->{logUtil}->put("Failed to validate form", $self, $self->{commonStrings}->{IS_VALID}, $e);
-            }
-            return 0;
+            ::error "No matching TitleNotRequiredValidation constructor for [llength $jctorArgs] arguments"
         }
-}
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_TitleNotRequiredValidation_1 {} {
+        
+    }
+    
+    method jctor_TitleNotRequiredValidation_2 {node} {
+        
+    }
+    
+    method jctor_TitleNotRequiredValidation_3 {hashMap} {
+        
+    }
+    
 
-
-sub validationInfo {
-    my ($self) = @_;
+    method isValid {} {
+        my variable logUtil
         try {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $stringBuffer->append("Title is not valid.");
-            return $stringBuffer->toString();
-        } catch ($e) {
-            if ($org::allbinary::logic::visual::transform::template::customizer::widgets::title::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::template::customizer::widgets::title::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                $self->{logUtil}->put("Failed to generate validation error info", $self, "validationInfo()", $e);
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                $logUtil putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget IS_VALID]
             }
-            return "Error Validating Form";
+            set valid true
+            if {[expr {![[::StringValidationUtil::getInstance] isValidNotRequired [my getTitle] 0 [[::TitleData::getInstance] jget MAXLEN]]}]} {
+                set valid false
+            }
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                set stringBuffer [::StringMaker new]
+                $stringBuffer append "Title: "
+                $stringBuffer append [my getTitle]
+                $stringBuffer append "End: "
+                $stringBuffer appendboolean $valid
+                $logUtil putF [jstr $stringBuffer] [self] [[my jget commonStrings] jget IS_VALID]
+            }
+            return $valid
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                $logUtil put "Failed to validate form" [self] [[my jget commonStrings] jget IS_VALID] $e
+            }
+            return false
         }
+    }
+    
+
+    method validationInfo {} {
+        try {
+            set stringBuffer [::StringMaker new]
+            $stringBuffer append "Title is not valid."
+            return [jstr $stringBuffer]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                [my jget logUtil] put "Failed to generate validation error info" [self] "validationInfo()" $e
+            }
+            return "Error Validating Form"
+        }
+    }
+    
+
+    method toValidationInfoDoc {} {
+        return {}
+    }
+    
+
+    method toValidationInfoNode {document} {
+        return {}
+    }
+}
+jregisterclass {org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleNotRequiredValidation} ::TitleNotRequiredValidation {::ValidationInterface}
+
+namespace eval ::TitleNotRequiredValidation {
 }
 
-
-sub toValidationInfoDoc {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub toValidationInfoNode {
-    my ($self, $document) = @_;
-        return undef;
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::control::validate::ValidationInterface ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleView ();
-use org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleData ();
-
-1;
 

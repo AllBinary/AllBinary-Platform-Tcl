@@ -23,13 +23,14 @@ oo::class create ::VisibleCellPositionsSingleton {
 
 oo::define ::VisibleCellPositionsSingleton {
     method initDefaults_VisibleCellPositionsSingleton {} {
-        my jset stationaryVisibleCellPositions {}
-        my jset visibleCellPositions {}
-        my jset currentlyVisibleCellPositions {}
-        my jset ALL_VISIBLE_TILEDLAYER {}
-        my jset simpleTiledLayer {}
-        my jset paintSimpleTiledLayer {}
-        my jset currentIndex 0
+        my variable stationaryVisibleCellPositions visibleCellPositions currentlyVisibleCellPositions ALL_VISIBLE_TILEDLAYER simpleTiledLayer paintSimpleTiledLayer currentIndex
+        set stationaryVisibleCellPositions {}
+        set visibleCellPositions {}
+        set currentlyVisibleCellPositions {}
+        set ALL_VISIBLE_TILEDLAYER {}
+        set simpleTiledLayer {}
+        set paintSimpleTiledLayer {}
+        set currentIndex 0
     }
     method initFields_VisibleCellPositionsSingleton {} {
         my jset stationaryVisibleCellPositions [[::NullUtil::getInstance] jget NULL_SHORT_ARRAY_ARRAY]
@@ -57,9 +58,9 @@ oo::define ::VisibleCellPositionsSingleton {
         my jset currentIndex 0
         set rows [$simpleTiledLayer getRows]
         set columns [$simpleTiledLayer getColumns]
-        my jset stationaryVisibleCellPositions [jarrayof $rows {jarray $columns 0}]
-        my jset visibleCellPositions [jarrayof $rows {jarray $columns 0}]
-        my jset currentlyVisibleCellPositions [jarrayof $rows {jarray $columns 0}]
+        my jset stationaryVisibleCellPositions [jmatrix 0 {SHORT} $rows $columns]
+        my jset visibleCellPositions [jmatrix 0 {SHORT} $rows $columns]
+        my jset currentlyVisibleCellPositions [jmatrix 0 {SHORT} $rows $columns]
         my setSimpleTiledLayer $simpleTiledLayer
     }
     
@@ -96,18 +97,19 @@ oo::define ::VisibleCellPositionsSingleton {
     
 
     method update {} {
-        if {[expr {[my jget currentIndex] == 0}]} {
-            set temp [my jget currentlyVisibleCellPositions]
-            my jset currentlyVisibleCellPositions [my jget visibleCellPositions]
+        my variable visibleCellPositions currentlyVisibleCellPositions currentIndex
+        if {[expr {$currentIndex == 0}]} {
+            set temp $currentlyVisibleCellPositions
+            my jset currentlyVisibleCellPositions $visibleCellPositions
             my jset visibleCellPositions $temp
-            for {set index [jint [expr {[[my jget visibleCellPositions] length] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
-                for {set index2 [jint [expr {[[[my jget visibleCellPositions] get 0] length] - 1}]]} {[expr {$index2 >= 0}]} {jpostincr index2 -1} {
-                    [[my jget visibleCellPositions] get $index] set $index2 [[[my jget stationaryVisibleCellPositions] get $index] get $index2]
+            for {set index [jint [expr {[$visibleCellPositions length] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+                for {set index2 [jint [expr {[[$visibleCellPositions get 0] length] - 1}]]} {[expr {$index2 >= 0}]} {jpostincr index2 -1} {
+                    {*}[$visibleCellPositions rowCommand $index] set $index2 [{*}[[my jget stationaryVisibleCellPositions] rowCommand $index] get $index2]
                 }
             }
         }
         my jpostinc currentIndex 1
-        if {[expr {[my jget currentIndex] > 10}]} {
+        if {[expr {$currentIndex > 10}]} {
             my jset currentIndex 0
         }
     }
@@ -131,7 +133,7 @@ oo::define ::VisibleCellPositionsSingleton {
     
 
     method isVisible {cellPosition} {
-        if {[expr {[[[my jget visibleCellPositions] get [$cellPosition getRow]] get [$cellPosition getColumn]] > 0}]} {
+        if {[expr {[{*}[[my jget visibleCellPositions] rowCommand [$cellPosition getRow]] get [$cellPosition getColumn]] > 0}]} {
             return true
         } else {
             return false

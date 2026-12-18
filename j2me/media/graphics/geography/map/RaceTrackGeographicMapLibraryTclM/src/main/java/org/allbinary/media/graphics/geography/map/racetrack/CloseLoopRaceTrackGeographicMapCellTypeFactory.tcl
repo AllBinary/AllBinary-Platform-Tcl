@@ -31,9 +31,7 @@ oo::define ::CloseLoopRaceTrackGeographicMapCellTypeFactory {
     
     
     constructor {} {
-        my initDefaults_CloseLoopRaceTrackGeographicMapCellTypeFactory
         next
-        my initFields_CloseLoopRaceTrackGeographicMapCellTypeFactory
         my jset EMPTY_CELL_TYPE [[::EmptyRaceRaceTrackGeographicMapCellTypeFactory::getInstance] jget EMPTY_CELL_TYPE]
         my jset EASY_CELL_TYPE [my jget EMPTY_CELL_TYPE]
         my jset FINISH_LINE_ROAD_CELL_TYPE [my jget START_LINE_ROAD_CELL_TYPE]

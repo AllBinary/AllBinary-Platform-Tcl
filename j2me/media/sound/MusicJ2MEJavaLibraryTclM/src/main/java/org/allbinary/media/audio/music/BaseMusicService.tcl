@@ -11,22 +11,32 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.media.audio.music
 
-package org::allbinary::media::audio::music::BaseMusicService;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::BaseMusicService]} {
+    oo::define ::BaseMusicService superclass ::JObject
+} else {
+oo::class create ::BaseMusicService {
+    superclass ::JObject
+}
 }
 
-use java::lang::Object ();
+oo::define ::BaseMusicService {
+    method initDefaults_BaseMusicService {} {
+    }
+    method initFields_BaseMusicService {} {
+        return
+    }
 
-1;
+    constructor {} {
+        my initDefaults_BaseMusicService
+        next
+        my initFields_BaseMusicService
+    }
+}
+jregisterclass {org.allbinary.media.audio.music.BaseMusicService} ::BaseMusicService
+
+namespace eval ::BaseMusicService {
+}
+
 

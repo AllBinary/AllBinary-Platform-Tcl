@@ -29,9 +29,7 @@ oo::define ::NullOpenGLTextureProcessor {
     }
 
     constructor {} {
-        my initDefaults_NullOpenGLTextureProcessor
         next
-        my initFields_NullOpenGLTextureProcessor
     }
     
 }

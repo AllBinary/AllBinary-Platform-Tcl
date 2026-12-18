@@ -29,9 +29,7 @@ oo::define ::LocationPaintable {
     }
 
     constructor {} {
-        my initDefaults_LocationPaintable
         next
-        my initFields_LocationPaintable
     }
     
     

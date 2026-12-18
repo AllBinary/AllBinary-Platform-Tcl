@@ -11,149 +11,147 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.animation.image
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ImageBaseRotationAnimation}
 
-package org::allbinary::animation::image::AllBinaryHTMLImageRotationAnimation;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::animation::image::ImageBaseRotationAnimation';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{imageRotationUtil} = 'org::allbinary::media::image::ImageRotationUtil'->getInstance();
-    $self->{imageModifierUtil} = 'org::allbinary::media::image::ImageModifierUtil'->getInstanceOrCreate();
-    $self->{originalImage} = undef;
-    $self->{twoImages} = [(undef) x (2)];
-    $self->{canvasSurfaceArray} = [(undef) x (2)];
-    $self->{imageToShow} = undef;
-    $self->{bufferedImageIndex} = 0;
-    $self->{alphaProcessor} = 'org::allbinary::animation::image::AlphaBaseProcessor'->getInstance();
+if {[info object isa class ::AllBinaryHTMLImageRotationAnimation]} {
+    oo::define ::AllBinaryHTMLImageRotationAnimation superclass ::ImageBaseRotationAnimation
+} else {
+oo::class create ::AllBinaryHTMLImageRotationAnimation {
+    superclass ::ImageBaseRotationAnimation
+}
 }
 
+oo::define ::AllBinaryHTMLImageRotationAnimation {
+    method initDefaults_AllBinaryHTMLImageRotationAnimation {} {
+        my variable imageRotationUtil imageModifierUtil originalImage twoImages canvasSurfaceArray imageToShow bufferedImageIndex alphaProcessor
+        set imageRotationUtil {}
+        set imageModifierUtil {}
+        set originalImage {}
+        set twoImages {}
+        set canvasSurfaceArray {}
+        set imageToShow {}
+        set bufferedImageIndex 0
+        set alphaProcessor {}
+    }
+    method initFields_AllBinaryHTMLImageRotationAnimation {} {
+        my jset imageRotationUtil [::ImageRotationUtil::getInstance]
+        my jset imageModifierUtil [::ImageModifierUtil::getInstanceOrCreate]
+        
+        my jset twoImages [jarray 2 {} {ClassOrInterfaceType}]
+        my jset canvasSurfaceArray [jarray 2 {} {ClassOrInterfaceType}]
+        
+        
+        my jset alphaProcessor [::AlphaBaseProcessor::getInstance]
+        return
+    }
+    
+    constructor {originalImage image angleInfo totalAngle animationBehavior} {
+        my initDefaults_AllBinaryHTMLImageRotationAnimation
+        next $image $angleInfo $totalAngle $animationBehavior
+        my initFields_AllBinaryHTMLImageRotationAnimation
+        my jset originalImage $originalImage
+        my jset imageToShow $image
+        [my jget twoImages] set 0 $image
+        [my jget twoImages] set 1 [[::ImageCopyUtil::getInstance] createImage $image]
+        [my jget canvasSurfaceArray] set 0 [my getCanvasSurface [[my jget twoImages] get 0]]
+        [my jget canvasSurfaceArray] set 1 [my getCanvasSurface [[my jget twoImages] get 1]]
+    }
+    
 
-sub new {
-    my ($class, $originalImage, $image, $angleInfo, $totalAngle, $animationBehavior) = @_;
-    my $self = $class->SUPER::new($image, $angleInfo, $totalAngle, $animationBehavior);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{originalImage} = $originalImage;
-        $self->{imageToShow} = $image;
-        $self->{twoImages}->[0] = $image;
-        $self->{twoImages}->[1] = 'org::allbinary::media::image::ImageCopyUtil'->getInstance()->createImage($image);
-        $self->{canvasSurfaceArray}->[0] = $self->getCanvasSurface($self->{twoImages}->[0]);
-        $self->{canvasSurfaceArray}->[1] = $self->getCanvasSurface($self->{twoImages}->[1]);
-    return $self;
-}
-
-
-sub getCanvasSurface {
-    my ($self, $image) = @_;
-        my $htmlImage = $image;
-        my $canvasImage = $htmlImage->getImage();
-        my $playN = 'playn::core::PlayN'->getInstance();
-        my $htmlGraphics = $playN->graphics();
-        my $canvas = $htmlGraphics->get($canvasImage);
-        $canvas->translate($self->{originalImage}->getWidth() / 2, $self->{originalImage}->getHeight() / 2);
-        return $canvas;
-}
-
-
-sub setBasicColorP {
-    my ($self, $basicColor) = @_;
-        my $changed = 0;
-        if (!defined($self->getBasicColorP()) || int($self->getBasicColorP()) != int($basicColor)) {
-            $changed = 1;
+    method getCanvasSurface {image} {
+        my variable originalImage
+        set htmlImage $image
+        set canvasImage [$htmlImage getImage]
+        set playN [::PlayN::getInstance]
+        set htmlGraphics [$playN graphics]
+        set canvas [$htmlGraphics get $canvasImage]
+        $canvas translate [jdiv [$originalImage getWidth] 2] [jdiv [$originalImage getHeight] 2]
+        return $canvas
+    }
+    
+    method setBasicColorP {args} {
+        if {[llength $args] == 1} {
+            lassign $args basicColor
+        set changed false
+        if {[expr {[expr {[my getBasicColorP] eq {}}] || [expr {[junbox [my getBasicColorP] intValue] != [junbox $basicColor intValue]}]}]} {
+            set changed true
         }
-        $self->SUPER::setBasicColorP($basicColor);
-        if ($changed) {
-            $self->updateImage();
+        my [jsupermethod [self class] setBasicColorP] $basicColor
+        if {$changed} {
+            my updateImage
         }
-}
-
-
-sub setAlpha {
-    my ($self, $alpha) = @_;
-        my $changed = 0;
-        if ($self->{alphaP} != $alpha) {
-            $changed = 1;
+            return
         }
-        $self->SUPER::setAlpha($alpha);
-        if ($changed) {
-            $self->{alphaProcessor} = 'org::allbinary::animation::image::AlphaProcessor'->getInstance();
-            $self->updateImage();
+        return [next {*}$args]
+    }
+    
+    method setAlpha {args} {
+        if {[llength $args] == 1} {
+            lassign $args alpha
+        set changed false
+        if {[expr {[my jget alphaP] != $alpha}]} {
+            set changed true
         }
-}
+        my [jsupermethod [self class] setAlpha] $alpha
+        if {$changed} {
+            my jset alphaProcessor [::AlphaProcessor::getInstance]
+            my updateImage
+        }
+            return
+        }
+        return [next {*}$args]
+    }
+    
 
+    method nextRotation {} {
+        my [jsupermethod [self class] nextRotation]
+        my updateImage
+    }
+    
 
-sub nextRotation {
-    my ($self) = @_;
-        $self->SUPER::nextRotation();
-        $self->updateImage();
-}
+    method previousRotation {} {
+        my [jsupermethod [self class] previousRotation]
+        my updateImage
+    }
+    
 
+    method updateImage {} {
+        my variable imageRotationUtil originalImage twoImages bufferedImageIndex
+        set canvasSurface [[my jget canvasSurfaceArray] get $bufferedImageIndex]
+        $canvasSurface save
+        $imageRotationUtil rotateImageCanvasSurfaceClear $originalImage [$twoImages get $bufferedImageIndex] $canvasSurface [jint [expr {[jint [[my jget angleInfo] getAngle]] + 90}]]
+        [my jget alphaProcessor] setAlpha [my jget imageModifierUtil] $originalImage [$twoImages get $bufferedImageIndex] [my jget alphaP]
+        $imageRotationUtil drawImage $originalImage [my jget imageToShow] $canvasSurface
+        $canvasSurface restore
+        my swap
+    }
+    
 
-sub previousRotation {
-    my ($self) = @_;
-        $self->SUPER::previousRotation();
-        $self->updateImage();
-}
+    method setFrame {index} {
+        my [jsupermethod [self class] setFrame] $index
+        my updateImage
+    }
+    
 
-
-sub updateImage {
-    my ($self) = @_;
-        my $canvasSurface = $self->{canvasSurfaceArray}->[$self->{bufferedImageIndex}];
-        $canvasSurface->save();
-        $self->{imageRotationUtil}->rotateImageCanvasSurfaceClear($self->{originalImage}, $self->{twoImages}->[$self->{bufferedImageIndex}], $canvasSurface, $self->{angleInfo}->getAngle() + 90);
-        $self->{alphaProcessor}->setAlpha($self->{imageModifierUtil}, $self->{originalImage}, $self->{twoImages}->[$self->{bufferedImageIndex}], $self->{alphaP});
-        $self->{imageRotationUtil}->drawImage($self->{originalImage}, $self->{imageToShow}, $canvasSurface);
-        $canvasSurface->restore();
-        $self->swap();
-}
-
-
-sub setFrame {
-    my ($self, $index) = @_;
-        $self->SUPER::setFrame($index);
-        $self->updateImage();
-}
-
-
-sub swap {
-    my ($self) = @_;
-        $self->{imageToShow} = $self->{twoImages}->[$self->{bufferedImageIndex}];
-        if ($self->{bufferedImageIndex} == 0) {
-            $self->{bufferedImageIndex} = 1;
+    method swap {} {
+        my variable bufferedImageIndex
+        my jset imageToShow [[my jget twoImages] get $bufferedImageIndex]
+        if {[expr {$bufferedImageIndex == 0}]} {
+            my jset bufferedImageIndex 1
         } else {
-            $self->{bufferedImageIndex} = 0;
+            my jset bufferedImageIndex 0
         }
+    }
+    
+
+    method paintXY {graphics x y} {
+        $graphics drawImage [my jget imageToShow] $x $y [my jget anchor]
+    }
+}
+jregisterclass {org.allbinary.animation.image.AllBinaryHTMLImageRotationAnimation} ::AllBinaryHTMLImageRotationAnimation
+
+namespace eval ::AllBinaryHTMLImageRotationAnimation {
 }
 
-
-sub paintXY {
-    my ($self, $graphics, $x, $y) = @_;
-        $graphics->drawImage($self->{imageToShow}, $x, $y, $self->{anchor});
-}
-
-use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::animation::AnimationBehavior ();
-use org::allbinary::math::AngleInfo ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::media::image::ImageCopyUtil ();
-use org::allbinary::media::image::ImageModifierUtil ();
-use org::allbinary::media::image::ImageRotationUtil ();
-use org::microemu::device::playn::PlaynMutableImage ();
-use playn::core::Canvas ();
-use playn::core::ImageImpl ();
-use playn::core::PlayN ();
-use playn::html::HtmlGraphics ();
-use playn::html::HtmlImage ();
-use org::allbinary::animation::image::ImageBaseRotationAnimation ();
-use org::allbinary::animation::image::AlphaBaseProcessor ();
-use org::allbinary::animation::image::AlphaProcessor ();
-
-1;
 

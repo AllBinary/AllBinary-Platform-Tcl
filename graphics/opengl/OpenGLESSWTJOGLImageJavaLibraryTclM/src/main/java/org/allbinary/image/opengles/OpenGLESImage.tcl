@@ -11,129 +11,178 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.image.opengles
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Image}
 
 #OpenGLESSWTJOGLImageJavaLibrary
-package org::allbinary::image::opengles::OpenGLESImage;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'javax::microedition::lcdui::Image','org::allbinary::image::opengles::OpenGLSurfaceChangedInterface';
-
-tie our $NULL_OPENGL_IMAGE, 'java::lang::LazyStatic', sub { 'org::allbinary::image::opengles::OpenGLESImage'->new($javax::microedition::lcdui::NullImage::NULL_IMAGE, $org::allbinary::platform::graphics::PlatformBitmapBaseFactory::NULL_PLATFORM_BITMAP_BASE_FACTORY, $org::allbinary::platform::opengles::PlatformTextureBaseFactory::NULL_PLATFORM_TEXTURE_BASE_FACTORY) };
-tie our $texture2dList, 'java::lang::LazyStatic', sub { 'org::allbinary::util::BasicArrayListD'->new() };
-our $TYPE = 4;
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{textureFactory} = undef;
-    $self->{openGLBitmap} = undef;
-    $self->{imageProcessor} = 'org::allbinary::image::opengles::OpenGLESImageProcessor'->getInstance();
-    $self->{openGLESImageTranslate} = 'org::allbinary::image::opengles::OpenGLESImageTranslate'->getInstance();
-    $self->{openGLESImageProperties} = 'org::allbinary::image::opengles::OpenGLESImageProperties'->new();
+if {[info object isa class ::OpenGLESImage]} {
+    oo::define ::OpenGLESImage superclass ::Image
+} else {
+oo::class create ::OpenGLESImage {
+    superclass ::Image
+}
 }
 
-
-sub new {
-    my ($class, $image, $bitmapFactory, $textureFactory) = @_;
-    my $self = $class->SUPER::new($image->getName(), $javax::microedition::lcdui::PostLoadImageProcessor::NULL_POST_LOAD_IMAGE_PROCESSOR);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{openGLBitmap} = $bitmapFactory->createBitmap($image);
-        $self->{textureFactory} = $textureFactory;
-        'org::allbinary::image::opengles::OpenGLImageCacheFactory'->getInstance()->init($self);
-        $self->{platformImage} = 'javax::microedition::lcdui::OpenGLESPostLoadPlatformImage'->getInstance();
-    return $self;
-}
-
-
-sub getHeight {
-    my ($self) = @_;
-        return int(($self->{openGLBitmap}->getHeight() * $self->{openGLESImageProperties}->{scaleY2}));
-}
-
-
-sub getWidth {
-    my ($self) = @_;
-        return int(($self->{openGLBitmap}->getWidth() * $self->{openGLESImageProperties}->{scaleX2}));
-}
-
-
-# throws Exception
-sub set {
-    my ($self, $gl) = @_;
-        die ($self->{commonStrings}->{NOT_IMPLEMENTED});
-}
-
-
-sub initTexture {
-    my ($self, $gl) = @_;
-        if (!$org::allbinary::image::opengles::OpenGLESImage::texture2dList->contains($self)) {
-            $org::allbinary::image::opengles::OpenGLESImage::texture2dList->add($self);
-            my $textures = [(0) x (1)];
-            $gl->glEnable($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_2D);
-            if ($self->{openGLESImageProperties}->{textureID} != -1) {
-                $textures->[0] = $self->{openGLESImageProperties}->{textureID};
-                $gl->glDeleteTextures(1, $textures, 0);
-            }
-            $gl->glGenTextures(1, $textures, 0);
-            $self->{openGLESImageProperties}->{textureID} = $textures->[0];
-            $gl->glBindTexture($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_2D, $self->{openGLESImageProperties}->{textureID});
-            $gl->glTexParameterf($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_2D, $javax::microedition::khronos::opengles::GL10::GL_TEXTURE_MIN_FILTER, $javax::microedition::khronos::opengles::GL10::GL_NEAREST);
-            $gl->glTexParameterf($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_2D, $javax::microedition::khronos::opengles::GL10::GL_TEXTURE_WRAP_S, $javax::microedition::khronos::opengles::GL10::GL_CLAMP_TO_EDGE);
-            $gl->glTexParameterf($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_2D, $javax::microedition::khronos::opengles::GL10::GL_TEXTURE_WRAP_T, $javax::microedition::khronos::opengles::GL10::GL_CLAMP_TO_EDGE);
-            return 1;
+oo::define ::OpenGLESImage {
+    method initDefaults_OpenGLESImage {} {
+        my variable logUtil commonStrings textureFactory openGLBitmap imageProcessor openGLESImageTranslate openGLESImageProperties
+        set logUtil {}
+        set commonStrings {}
+        set textureFactory {}
+        set openGLBitmap {}
+        set imageProcessor {}
+        set openGLESImageTranslate {}
+        set openGLESImageProperties {}
+    }
+    method initFields_OpenGLESImage {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        
+        
+        my jset imageProcessor [::OpenGLESImageProcessor::getInstance]
+        my jset openGLESImageTranslate [::OpenGLESImageTranslate::getInstance]
+        my jset openGLESImageProperties [::OpenGLESImageProperties new]
+        return
+    }
+    
+    constructor {image bitmapFactory textureFactory} {
+        my initDefaults_OpenGLESImage
+        next [$image getName] [::PostLoadImageProcessor::staticGet_NULL_POST_LOAD_IMAGE_PROCESSOR]
+        my initFields_OpenGLESImage
+        my jset openGLBitmap [$bitmapFactory createBitmap $image]
+        my jset textureFactory $textureFactory
+        [::OpenGLImageCacheFactory::getInstance] init [self]
+        my jset platformImage [::OpenGLESPostLoadPlatformImage::getInstance]
+    }
+    
+    method getHeight {args} {
+        if {[llength $args] == 0} {
+        return [jint [expr {[[my jget openGLBitmap] getHeight] * [[my jget openGLESImageProperties] jget scaleY2]}]]
+            return
         }
-        return 0;
+        return [next {*}$args]
+    }
+    
+    method getWidth {args} {
+        if {[llength $args] == 0} {
+        return [jint [expr {[[my jget openGLBitmap] getWidth] * [[my jget openGLESImageProperties] jget scaleX2]}]]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    method set {args} {
+        if {[llength $args] == 1} {
+            lassign $args gl
+        ::error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+
+    method initTexture {gl} {
+        my variable openGLESImageProperties
+        if {[expr {![[::OpenGLESImage::staticGet_texture2dList] contains [self]]}]} {
+            [::OpenGLESImage::staticGet_texture2dList] add [self]
+            set textures [jarray 1 0 {INT}]
+            $gl glEnable [::GL10::staticGet_GL_TEXTURE_2D]
+            if {[expr {[$openGLESImageProperties jget textureID] != [expr {-1}]}]} {
+                $textures set 0 [$openGLESImageProperties jget textureID]
+                $gl glDeleteTextures 1 $textures 0
+            }
+            $gl glGenTextures 1 $textures 0
+            $openGLESImageProperties jset textureID [$textures get 0]
+            $gl glBindTexture [::GL10::staticGet_GL_TEXTURE_2D] [$openGLESImageProperties jget textureID]
+            $gl glTexParameterf [::GL10::staticGet_GL_TEXTURE_2D] [::GL10::staticGet_GL_TEXTURE_MIN_FILTER] [::GL10::staticGet_GL_NEAREST]
+            $gl glTexParameterf [::GL10::staticGet_GL_TEXTURE_2D] [::GL10::staticGet_GL_TEXTURE_WRAP_S] [::GL10::staticGet_GL_CLAMP_TO_EDGE]
+            $gl glTexParameterf [::GL10::staticGet_GL_TEXTURE_2D] [::GL10::staticGet_GL_TEXTURE_WRAP_T] [::GL10::staticGet_GL_CLAMP_TO_EDGE]
+            return true
+        }
+        return false
+    }
+    
+    method drawRegion {args} {
+        if {[llength $args] == 9} {
+            lassign $args gl viewHeight x_src y_src width height x y z
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    method draw {args} {
+        if {[llength $args] == 4} {
+            lassign $args gl x y z
+            return
+        }
+        return [next {*}$args]
+    }
+    
+
+    method getType {} {
+        return [::OpenGLESImage::staticGet_TYPE]
+    }
+    
+
+    method toString {} {
+        set graphicsStrings [::GraphicsStrings::getInstance]
+        return [jstr [[[[[::StringMaker new] append [my getName]] append [my [jsupermethod [self class] toString]]] append [$graphicsStrings jget OPACITY]] appendfloat [[my jget openGLESImageProperties] jget alphaf]]]
+    }
+}
+jregisterclass {org.allbinary.image.opengles.OpenGLESImage} ::OpenGLESImage {::OpenGLSurfaceChangedInterface}
+
+namespace eval ::OpenGLESImage {
+    variable NULL_OPENGL_IMAGEValue {}
+    variable NULL_OPENGL_IMAGESet 0
+    proc staticGet_NULL_OPENGL_IMAGE {} {
+        variable NULL_OPENGL_IMAGEValue
+        variable NULL_OPENGL_IMAGESet
+        if {!$NULL_OPENGL_IMAGESet} {
+            set NULL_OPENGL_IMAGESet 1
+            set NULL_OPENGL_IMAGEValue [::OpenGLESImage new [::NullImage::staticGet_NULL_IMAGE] [::PlatformBitmapBaseFactory::staticGet_NULL_PLATFORM_BITMAP_BASE_FACTORY] [::PlatformTextureBaseFactory::staticGet_NULL_PLATFORM_TEXTURE_BASE_FACTORY]]
+        }
+        return $NULL_OPENGL_IMAGEValue
+    }
+    proc staticSet_NULL_OPENGL_IMAGE {value} {
+        variable NULL_OPENGL_IMAGEValue
+        variable NULL_OPENGL_IMAGESet
+        set NULL_OPENGL_IMAGESet 1
+        set NULL_OPENGL_IMAGEValue $value
+    }
+    variable texture2dListValue {}
+    variable texture2dListSet 0
+    proc staticGet_texture2dList {} {
+        variable texture2dListValue
+        variable texture2dListSet
+        if {!$texture2dListSet} {
+            set texture2dListSet 1
+            set texture2dListValue [::BasicArrayListD new]
+        }
+        return $texture2dListValue
+    }
+    proc staticSet_texture2dList {value} {
+        variable texture2dListValue
+        variable texture2dListSet
+        set texture2dListSet 1
+        set texture2dListValue $value
+    }
+    variable TYPEValue {}
+    variable TYPESet 0
+    proc staticGet_TYPE {} {
+        variable TYPEValue
+        variable TYPESet
+        if {!$TYPESet} {
+            set TYPESet 1
+            set TYPEValue 4
+        }
+        return $TYPEValue
+    }
+    proc staticSet_TYPE {value} {
+        variable TYPEValue
+        variable TYPESet
+        set TYPESet 1
+        set TYPEValue $value
+    }
 }
 
-
-sub drawRegion {
-    my ($self, $gl, $viewHeight, $x_src, $y_src, $width, $height, $x, $y, $z) = @_;
-}
-
-
-sub draw {
-    my ($self, $gl, $x, $y, $z) = @_;
-}
-
-
-sub getType {
-    my ($self) = @_;
-        return $org::allbinary::image::opengles::OpenGLESImage::TYPE;
-}
-
-
-sub toString {
-    my ($self) = @_;
-        my $graphicsStrings = 'org::allbinary::graphics::GraphicsStrings'->getInstance();
-        return 'org::allbinary::logic::string::StringMaker'->new()->append($self->getName())->append($self->SUPER::toString())->append($graphicsStrings->{OPACITY})->appendfloat($self->{openGLESImageProperties}->{alphaf})->toString();
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use javax::microedition::khronos::opengles::GL ();
-use javax::microedition::khronos::opengles::GL10 ();
-use javax::microedition::lcdui::Image ();
-use javax::microedition::lcdui::NullImage ();
-use javax::microedition::lcdui::OpenGLESPostLoadPlatformImage ();
-use javax::microedition::lcdui::PostLoadImageProcessor ();
-use org::allbinary::graphics::GraphicsStrings ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::platform::graphics::PlatformBitmapBase ();
-use org::allbinary::platform::graphics::PlatformBitmapBaseFactory ();
-use org::allbinary::platform::opengles::PlatformTextureBaseFactory ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::image::opengles::OpenGLSurfaceChangedInterface ();
-use org::allbinary::image::opengles::OpenGLESImageProcessor ();
-use org::allbinary::image::opengles::OpenGLESImageTranslate ();
-use org::allbinary::image::opengles::OpenGLESImageProperties ();
-use org::allbinary::image::opengles::OpenGLImageCacheFactory ();
-
-1;
 

@@ -24,8 +24,9 @@ oo::class create ::AdjustedSpriteIndexedAnimation {
 
 oo::define ::AdjustedSpriteIndexedAnimation {
     method initDefaults_AdjustedSpriteIndexedAnimation {} {
-        my jset dx 0
-        my jset dy 0
+        my variable dx dy
+        set dx 0
+        set dy 0
     }
     method initFields_AdjustedSpriteIndexedAnimation {} {
         
@@ -36,7 +37,6 @@ oo::define ::AdjustedSpriteIndexedAnimation {
     constructor {sprite image basicColorArray dx dy animationBehavior} {
         my initDefaults_AdjustedSpriteIndexedAnimation
         next $sprite $image $basicColorArray $animationBehavior
-        my initFields_AdjustedSpriteIndexedAnimation
         my jset dx $dx
         my jset dy $dy
     }

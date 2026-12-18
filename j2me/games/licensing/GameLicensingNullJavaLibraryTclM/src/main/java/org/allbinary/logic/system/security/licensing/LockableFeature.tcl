@@ -23,7 +23,8 @@ oo::class create ::LockableFeature {
 
 oo::define ::LockableFeature {
     method initDefaults_LockableFeature {} {
-        my jset name {}
+        my variable name
+        set name {}
     }
     method initFields_LockableFeature {} {
         
@@ -33,7 +34,6 @@ oo::define ::LockableFeature {
     constructor {name} {
         my initDefaults_LockableFeature
         next
-        my initFields_LockableFeature
         my jset name $name
     }
     

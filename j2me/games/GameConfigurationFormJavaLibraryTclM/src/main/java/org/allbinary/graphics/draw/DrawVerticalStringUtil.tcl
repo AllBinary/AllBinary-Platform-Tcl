@@ -23,11 +23,12 @@ oo::class create ::DrawVerticalStringUtil {
 
 oo::define ::DrawVerticalStringUtil {
     method initDefaults_DrawVerticalStringUtil {} {
-        my jset EMPTY_STRING {}
-        my jset anchor 0
-        my jset charHeight 0
-        my jset offsetY 0
-        my jset offsetXArray {}
+        my variable EMPTY_STRING anchor charHeight offsetY offsetXArray
+        set EMPTY_STRING {}
+        set anchor 0
+        set charHeight 0
+        set offsetY 0
+        set offsetXArray {}
     }
     method initFields_DrawVerticalStringUtil {} {
         my jset EMPTY_STRING [[::StringUtil::getInstance] jget EMPTY_STRING]
@@ -47,17 +48,18 @@ oo::define ::DrawVerticalStringUtil {
     
 
     method updateMeasurement {graphics string} {
+        my variable charHeight offsetY
         set openGLFeatureUtil [::OpenGLFeatureUtil::getInstance]
         set font [$graphics getFont]
         my jset charHeight [$font getHeight]
         my jset offsetY 0
         if {[::J2MEUtil::isHTML]} {
-            my jset charHeight [jint [expr {[my jget charHeight] + 1}]]
+            my jset charHeight [jint [expr {$charHeight + 1}]]
         } elseif {[$openGLFeatureUtil isAnyThreed]} {
-            my jset charHeight [jint [expr {[my jget charHeight] + 2}]]
+            my jset charHeight [jint [expr {$charHeight + 2}]]
             if {[::AndroidUtil::isAndroid]} {
             } else {
-                my jset offsetY [jint [expr {2 + [jdiv [jint [expr {[my jget charHeight] * 2}]] 3]}]]
+                my jset offsetY [jint [expr {2 + [jdiv [jint [expr {$charHeight * 2}]] 3]}]]
             }
         }
         set size [string length $string]

@@ -29,9 +29,7 @@ oo::define ::GeographicMapCellPositionBaseFactory {
     }
 
     constructor {} {
-        my initDefaults_GeographicMapCellPositionBaseFactory
         next
-        my initFields_GeographicMapCellPositionBaseFactory
     }
     
 

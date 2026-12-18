@@ -23,9 +23,10 @@ oo::class create ::ThirdPartyMessageFactory {
 
 oo::define ::ThirdPartyMessageFactory {
     method initDefaults_ThirdPartyMessageFactory {} {
-        my jset AUTHORIZED {}
-        my jset NOT_AUTHORIZED {}
-        my jset LINKAGE_ERROR {}
+        my variable AUTHORIZED NOT_AUTHORIZED LINKAGE_ERROR
+        set AUTHORIZED {}
+        set NOT_AUTHORIZED {}
+        set LINKAGE_ERROR {}
     }
     method initFields_ThirdPartyMessageFactory {} {
         my jset AUTHORIZED "Authorized"

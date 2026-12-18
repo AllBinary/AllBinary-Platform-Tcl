@@ -23,7 +23,8 @@ oo::class create ::LayerCaptionResources {
 
 oo::define ::LayerCaptionResources {
     method initDefaults_LayerCaptionResources {} {
-        my jset RESOURCE {}
+        my variable RESOURCE
+        set RESOURCE {}
     }
     method initFields_LayerCaptionResources {} {
         my jset RESOURCE "/unit_message_bubbled_box.png"

@@ -11,91 +11,119 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.installer
 
-package org::allbinary::business::installer::InitializeCloud;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $CLOUD = "cloud/";
-our $CLOUD_UPDATE = "cloudupdate/";
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::InitializeCloud]} {
+    oo::define ::InitializeCloud superclass ::JObject
+} else {
+oo::class create ::InitializeCloud {
+    superclass ::JObject
+}
 }
 
+oo::define ::InitializeCloud {
+    method initDefaults_InitializeCloud {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_InitializeCloud {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_InitializeCloud
+        next
+        my initFields_InitializeCloud
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-sub initialize {
-    my ($self, $cloud, $overwriteNewer, $overwriteAll, $current, $total) = @_;
+    method initialize {cloud overwriteNewer overwriteAll current total} {
+        my variable logUtil
         try {
-            if ('org::allbinary::logic::io::AbIOSystem'->getInstance()->isType("com.vobject.appengine.java.io")) {
-                my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-                $stringBuffer->append('org::allbinary::globals::URLGLOBALS'->getWebappPath());
-                $stringBuffer->append($cloud);
-                $stringBuffer->append('org::allbinary::globals::PATH_GLOBALS'->getInstance()->{DATA_PATH});
-                my $path = 'org::allbinary::logic::io::path::AbPath'->new($stringBuffer->toString(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-                $stringBuffer->delete(0, $stringBuffer->length());
-                $stringBuffer->append('org::allbinary::globals::URLGLOBALS'->getWebappPath());
-                my $realPath = 'org::allbinary::logic::io::path::AbPath'->new($stringBuffer->toString(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-                my $file = 'org::allbinary::logic::io::file::AbFile'->createAbFileFromAbPath($path);
-                my $fileBasicArrayList = 'org::allbinary::logic::io::file::directory::Directory'->getInstance()->search($file, 1);
-                my $size = $fileBasicArrayList->size();
-                $stringBuffer->delete(0, $stringBuffer->length());
-                $stringBuffer->append("Searched: ");
-                $stringBuffer->append($path->toFileSystemString());
-                $stringBuffer->append(" BasicArrayList: ");
-                $stringBuffer->appendint($size);
-                my $portion = int($size / $total) + 1;
-                my $start = $portion * $current;
-                my $end = $start + $portion;
-                if ($end > $size) {
-                    $end = $size;
+            if {[[::AbIOSystem::getInstance] isType "com.vobject.appengine.java.io"]} {
+                set stringBuffer [::StringMaker new]
+                $stringBuffer append [::URLGLOBALS::getWebappPath]
+                $stringBuffer append $cloud
+                $stringBuffer append [[::PATH_GLOBALS::getInstance] jget DATA_PATH]
+                set path [::AbPath new [jstr $stringBuffer] [[::StringUtil::getInstance] jget EMPTY_STRING]]
+                $stringBuffer delete 0 [$stringBuffer length]
+                $stringBuffer append [::URLGLOBALS::getWebappPath]
+                set realPath [::AbPath new [jstr $stringBuffer] [[::StringUtil::getInstance] jget EMPTY_STRING]]
+                set file [::AbFile::createAbFileFromAbPath $path]
+                set fileBasicArrayList [[::Directory::getInstance] search $file true]
+                set size [$fileBasicArrayList size]
+                $stringBuffer delete 0 [$stringBuffer length]
+                $stringBuffer append "Searched: "
+                $stringBuffer append [$path toFileSystemString]
+                $stringBuffer append " BasicArrayList: "
+                $stringBuffer appendint $size
+                set portion [jint [expr {[jdiv $size $total] + 1}]]
+                set start [jint [expr {$portion * $current}]]
+                set end [jint [expr {$start + $portion}]]
+                if {[expr {$end > $size}]} {
+                    set end $size
                 }
-                $stringBuffer->append(" Section: ");
-                $stringBuffer->appendint($start);
-                $stringBuffer->append(" - ");
-                $stringBuffer->appendint($end);
-                $self->{logUtil}->putF($stringBuffer->toString(), $self, "initialize()");
-                my $nextFile = undef;
-                for (my $index = $start; $index < $end; $index++) {
-                    $nextFile = $fileBasicArrayList->get($index);
-                    if ($nextFile->isDirectory()) {
+                $stringBuffer append " Section: "
+                $stringBuffer appendint $start
+                $stringBuffer append " - "
+                $stringBuffer appendint $end
+                $logUtil putF [jstr $stringBuffer] [self] "initialize()"
+                set nextFile {}
+                for {set index $start} {[expr {$index < $end}]} {jpostincr index 1} {
+                    set nextFile [$fileBasicArrayList get $index]
+                    if {[$nextFile isDirectory]} {
                     } else {
-                        'org::allbinary::logic::io::file::FileUtil'->getInstance()->copyToCloud($nextFile, $path, $realPath, $cloud, $overwriteNewer, $overwriteAll);
+                        [::FileUtil::getInstance] copyToCloud $nextFile $path $realPath $cloud $overwriteNewer $overwriteAll
                     }
                 }
-                $self->{logUtil}->putF("Copied Files To Cloud", $self, "initialize()");
+                $logUtil putF "Copied Files To Cloud" [self] "initialize()"
             }
-            return 1;
-        } catch ($e) {
-            $self->{logUtil}->put("Unable to copy installer files into cloud", $self, "initialize()", $e);
-            return 0;
+            return true
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put "Unable to copy installer files into cloud" [self] "initialize()" $e
+            return false
         }
+    }
+}
+jregisterclass {org.allbinary.business.installer.InitializeCloud} ::InitializeCloud
+
+namespace eval ::InitializeCloud {
+    variable CLOUDValue {}
+    variable CLOUDSet 0
+    proc staticGet_CLOUD {} {
+        variable CLOUDValue
+        variable CLOUDSet
+        if {!$CLOUDSet} {
+            set CLOUDSet 1
+            set CLOUDValue "cloud/"
+        }
+        return $CLOUDValue
+    }
+    proc staticSet_CLOUD {value} {
+        variable CLOUDValue
+        variable CLOUDSet
+        set CLOUDSet 1
+        set CLOUDValue $value
+    }
+    variable CLOUD_UPDATEValue {}
+    variable CLOUD_UPDATESet 0
+    proc staticGet_CLOUD_UPDATE {} {
+        variable CLOUD_UPDATEValue
+        variable CLOUD_UPDATESet
+        if {!$CLOUD_UPDATESet} {
+            set CLOUD_UPDATESet 1
+            set CLOUD_UPDATEValue "cloudupdate/"
+        }
+        return $CLOUD_UPDATEValue
+    }
+    proc staticSet_CLOUD_UPDATE {value} {
+        variable CLOUD_UPDATEValue
+        variable CLOUD_UPDATESet
+        set CLOUD_UPDATESet 1
+        set CLOUD_UPDATEValue $value
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::globals::PATH_GLOBALS ();
-use org::allbinary::globals::URLGLOBALS ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::AbIOSystem ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::file::FileUtil ();
-use org::allbinary::logic::io::file::directory::Directory ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::util::BasicArrayList ();
-
-1;
 

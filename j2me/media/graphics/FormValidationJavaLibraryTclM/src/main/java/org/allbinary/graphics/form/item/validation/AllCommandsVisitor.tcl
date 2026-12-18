@@ -30,9 +30,7 @@ oo::define ::AllCommandsVisitor {
     }
     
     constructor {} {
-        my initDefaults_AllCommandsVisitor
         next
-        my initFields_AllCommandsVisitor
     }
     
 

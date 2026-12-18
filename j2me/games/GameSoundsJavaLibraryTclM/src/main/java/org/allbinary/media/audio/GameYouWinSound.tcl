@@ -31,9 +31,7 @@ oo::define ::GameYouWinSound {
     }
     
     constructor {} {
-        my initDefaults_GameYouWinSound
         next "resource:/wav/youwin.wav"
-        my initFields_GameYouWinSound
     }
     
 }

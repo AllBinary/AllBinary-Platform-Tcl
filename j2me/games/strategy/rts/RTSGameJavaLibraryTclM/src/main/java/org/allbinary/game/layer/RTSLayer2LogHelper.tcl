@@ -29,9 +29,7 @@ oo::define ::RTSLayer2LogHelper {
     }
 
     constructor {} {
-        my initDefaults_RTSLayer2LogHelper
         next
-        my initFields_RTSLayer2LogHelper
     }
     
     

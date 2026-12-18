@@ -29,9 +29,7 @@ oo::define ::UpDownVectorAIFactory {
     }
 
     constructor {} {
-        my initDefaults_UpDownVectorAIFactory
         next
-        my initFields_UpDownVectorAIFactory
     }
     
 

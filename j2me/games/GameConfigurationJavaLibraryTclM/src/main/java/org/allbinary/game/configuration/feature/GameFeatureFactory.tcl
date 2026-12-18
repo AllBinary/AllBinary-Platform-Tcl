@@ -23,22 +23,23 @@ oo::class create ::GameFeatureFactory {
 
 oo::define ::GameFeatureFactory {
     method initDefaults_GameFeatureFactory {} {
-        my jset SOUND {}
-        my jset MUSIC {}
-        my jset SCREEN_SHAKE {}
-        my jset POST_IMAGE_LOADING_MODIFICATION {}
-        my jset HEALTH_BARS {}
-        my jset DAMAGE_FLOATERS {}
-        my jset GAME_INPUT_LAYER_PROCESSOR {}
-        my jset ARTIFICIAL_INTELLEGENCE_PROCESSOR {}
-        my jset COLLIDABLE_INTERFACE_LAYER_PROCESSOR {}
-        my jset TICKABLE_LAYER_PROCESSOR {}
-        my jset CHEATING {}
-        my jset DROPPED_ITEMS {}
-        my jset DROPPED_ITEMS_FROM_DEATH {}
-        my jset TEST_DESTROYED_LAYER_PROCESSOR {}
-        my jset COLLISIONS_WITH_SOURCE {}
-        my jset COLLISIONS_FORCED_TWO_DIMENSIONAL {}
+        my variable SOUND MUSIC SCREEN_SHAKE POST_IMAGE_LOADING_MODIFICATION HEALTH_BARS DAMAGE_FLOATERS GAME_INPUT_LAYER_PROCESSOR ARTIFICIAL_INTELLEGENCE_PROCESSOR COLLIDABLE_INTERFACE_LAYER_PROCESSOR TICKABLE_LAYER_PROCESSOR CHEATING DROPPED_ITEMS DROPPED_ITEMS_FROM_DEATH TEST_DESTROYED_LAYER_PROCESSOR COLLISIONS_WITH_SOURCE COLLISIONS_FORCED_TWO_DIMENSIONAL
+        set SOUND {}
+        set MUSIC {}
+        set SCREEN_SHAKE {}
+        set POST_IMAGE_LOADING_MODIFICATION {}
+        set HEALTH_BARS {}
+        set DAMAGE_FLOATERS {}
+        set GAME_INPUT_LAYER_PROCESSOR {}
+        set ARTIFICIAL_INTELLEGENCE_PROCESSOR {}
+        set COLLIDABLE_INTERFACE_LAYER_PROCESSOR {}
+        set TICKABLE_LAYER_PROCESSOR {}
+        set CHEATING {}
+        set DROPPED_ITEMS {}
+        set DROPPED_ITEMS_FROM_DEATH {}
+        set TEST_DESTROYED_LAYER_PROCESSOR {}
+        set COLLISIONS_WITH_SOURCE {}
+        set COLLISIONS_FORCED_TWO_DIMENSIONAL {}
     }
     method initFields_GameFeatureFactory {} {
         my jset SOUND [::GameFeature new "Sound"]

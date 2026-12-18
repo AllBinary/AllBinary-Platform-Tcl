@@ -11,28 +11,115 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.globals
 
-package org::allbinary::globals::UrlGlobalsData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $NAME = "URLGLOBALS_NAME";
-our $WEBAPPPATH = "URLGLOBALS_WEBAPPPATH";
-our $TESTINGMODE = "URLGLOBALS_TESTINGMODE";
-our $TESTINGHTMLPATH = "URLGLOBALS_TESTINGHTMLPATH";
-our $MAINPATH = "URLGLOBALS_MAINPATH";
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::UrlGlobalsData]} {
+    oo::define ::UrlGlobalsData superclass ::JObject
+} else {
+oo::class create ::UrlGlobalsData {
+    superclass ::JObject
+}
 }
 
-use java::lang::Object ();
+oo::define ::UrlGlobalsData {
+    method initDefaults_UrlGlobalsData {} {
+    }
+    method initFields_UrlGlobalsData {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+}
+jregisterclass {org.allbinary.globals.UrlGlobalsData} ::UrlGlobalsData
 
-1;
+namespace eval ::UrlGlobalsData {
+    variable NAMEValue {}
+    variable NAMESet 0
+    proc staticGet_NAME {} {
+        variable NAMEValue
+        variable NAMESet
+        if {!$NAMESet} {
+            set NAMESet 1
+            set NAMEValue "URLGLOBALS_NAME"
+        }
+        return $NAMEValue
+    }
+    proc staticSet_NAME {value} {
+        variable NAMEValue
+        variable NAMESet
+        set NAMESet 1
+        set NAMEValue $value
+    }
+    variable WEBAPPPATHValue {}
+    variable WEBAPPPATHSet 0
+    proc staticGet_WEBAPPPATH {} {
+        variable WEBAPPPATHValue
+        variable WEBAPPPATHSet
+        if {!$WEBAPPPATHSet} {
+            set WEBAPPPATHSet 1
+            set WEBAPPPATHValue "URLGLOBALS_WEBAPPPATH"
+        }
+        return $WEBAPPPATHValue
+    }
+    proc staticSet_WEBAPPPATH {value} {
+        variable WEBAPPPATHValue
+        variable WEBAPPPATHSet
+        set WEBAPPPATHSet 1
+        set WEBAPPPATHValue $value
+    }
+    variable TESTINGMODEValue {}
+    variable TESTINGMODESet 0
+    proc staticGet_TESTINGMODE {} {
+        variable TESTINGMODEValue
+        variable TESTINGMODESet
+        if {!$TESTINGMODESet} {
+            set TESTINGMODESet 1
+            set TESTINGMODEValue "URLGLOBALS_TESTINGMODE"
+        }
+        return $TESTINGMODEValue
+    }
+    proc staticSet_TESTINGMODE {value} {
+        variable TESTINGMODEValue
+        variable TESTINGMODESet
+        set TESTINGMODESet 1
+        set TESTINGMODEValue $value
+    }
+    variable TESTINGHTMLPATHValue {}
+    variable TESTINGHTMLPATHSet 0
+    proc staticGet_TESTINGHTMLPATH {} {
+        variable TESTINGHTMLPATHValue
+        variable TESTINGHTMLPATHSet
+        if {!$TESTINGHTMLPATHSet} {
+            set TESTINGHTMLPATHSet 1
+            set TESTINGHTMLPATHValue "URLGLOBALS_TESTINGHTMLPATH"
+        }
+        return $TESTINGHTMLPATHValue
+    }
+    proc staticSet_TESTINGHTMLPATH {value} {
+        variable TESTINGHTMLPATHValue
+        variable TESTINGHTMLPATHSet
+        set TESTINGHTMLPATHSet 1
+        set TESTINGHTMLPATHValue $value
+    }
+    variable MAINPATHValue {}
+    variable MAINPATHSet 0
+    proc staticGet_MAINPATH {} {
+        variable MAINPATHValue
+        variable MAINPATHSet
+        if {!$MAINPATHSet} {
+            set MAINPATHSet 1
+            set MAINPATHValue "URLGLOBALS_MAINPATH"
+        }
+        return $MAINPATHValue
+    }
+    proc staticSet_MAINPATH {value} {
+        variable MAINPATHValue
+        variable MAINPATHSet
+        set MAINPATHSet 1
+        set MAINPATHValue $value
+    }
+}
+
 

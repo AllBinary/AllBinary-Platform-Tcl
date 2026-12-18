@@ -29,9 +29,7 @@ oo::define ::MidletIcon {
     }
 
     constructor {} {
-        my initDefaults_MidletIcon
         next
-        my initFields_MidletIcon
     }
 }
 jregisterclass {org.allbinary.midlet.MidletIcon} ::MidletIcon

@@ -11,52 +11,49 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.log
 
 #ActualPlatform
-package org::allbinary::logic::communication::log::LogFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::LogFactory]} {
+    oo::define ::LogFactory superclass ::JObject
+} else {
+oo::class create ::LogFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::LogFactory {
+    method initDefaults_LogFactory {} {
+    }
+    method initFields_LogFactory {} {
+        return
+    }
 
-sub getInstanceD {
-    my ($class) = @_;
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
-        my $nullUtil = 'org::allbinary::logic::NullUtil'->getInstance();
-        return 'org::allbinary::logic::communication::log::Log'->new($stringUtil->{EMPTY_STRING}, $nullUtil->{NULL_OBJECT}, $stringUtil->{EMPTY_STRING}, $nullUtil->{NULL_OBJECT});
+    constructor {} {
+        next
+    }
+    
+    
+    
+    
+}
+jregisterclass {org.allbinary.logic.communication.log.LogFactory} ::LogFactory
+
+namespace eval ::LogFactory {
+    proc getInstanceD {} {
+        set stringUtil [::StringUtil::getInstance]
+        set nullUtil [::NullUtil::getInstance]
+        return [::Log new [$stringUtil jget EMPTY_STRING] [$nullUtil jget NULL_OBJECT] [$stringUtil jget EMPTY_STRING] [$nullUtil jget NULL_OBJECT]]
+    }
+    proc getInstanceNoF {specialMessage anyType exception} {
+        return [::Log new $specialMessage $anyType [[::StringUtil::getInstance] jget EMPTY_STRING] $exception]
+    }
+    proc getInstance {specialMessage anyType functionName exception} {
+        return [::Log new $specialMessage $anyType $functionName $exception]
+    }
+    proc getInstanceF {specialMessage anyType functionName} {
+        return [::Log new $specialMessage $anyType $functionName [[::NullUtil::getInstance] jget NULL_OBJECT]]
+    }
 }
 
-
-sub getInstanceNoF {
-    my ($class, $specialMessage, $anyType, $exception) = @_;
-        return 'org::allbinary::logic::communication::log::Log'->new($specialMessage, $anyType, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, $exception);
-}
-
-
-sub getInstance {
-    my ($class, $specialMessage, $anyType, $functionName, $exception) = @_;
-        return 'org::allbinary::logic::communication::log::Log'->new($specialMessage, $anyType, $functionName, $exception);
-}
-
-
-sub getInstanceF {
-    my ($class, $specialMessage, $anyType, $functionName) = @_;
-        return 'org::allbinary::logic::communication::log::Log'->new($specialMessage, $anyType, $functionName, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT});
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::communication::log::Log ();
-
-1;
 

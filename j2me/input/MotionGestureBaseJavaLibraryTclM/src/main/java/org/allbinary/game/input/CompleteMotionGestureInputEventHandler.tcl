@@ -24,7 +24,8 @@ oo::class create ::CompleteMotionGestureInputEventHandler {
 
 oo::define ::CompleteMotionGestureInputEventHandler {
     method initDefaults_CompleteMotionGestureInputEventHandler {} {
-        my jset list {}
+        my variable list
+        set list {}
     }
     method initFields_CompleteMotionGestureInputEventHandler {} {
         my jset list [::BasicArrayListD new]
@@ -40,8 +41,9 @@ oo::define ::CompleteMotionGestureInputEventHandler {
     
 
     method addListener {completeMotionGestureInputEventListener} {
-        if {[expr {![[my jget list] contains $completeMotionGestureInputEventListener]}]} {
-            [my jget list] add $completeMotionGestureInputEventListener
+        my variable list
+        if {[expr {![$list contains $completeMotionGestureInputEventListener]}]} {
+            $list add $completeMotionGestureInputEventListener
         }
     }
     
@@ -59,9 +61,10 @@ oo::define ::CompleteMotionGestureInputEventHandler {
     
 
     method fireEvent {eventObject} {
-        for {set index [[my jget list] size]} {[expr {[jpreincr index -1] >= 0}]} {} {
+        my variable list
+        for {set index [$list size]} {[expr {[jpreincr index -1] >= 0}]} {} {
             try {
-                set completeMotionGestureInputEventListener [[[my jget list] jget objectArray] get $index]
+                set completeMotionGestureInputEventListener [[$list jget objectArray] get $index]
                 $completeMotionGestureInputEventListener onCompleteMotionGestureInputEvent $eventObject
             } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]

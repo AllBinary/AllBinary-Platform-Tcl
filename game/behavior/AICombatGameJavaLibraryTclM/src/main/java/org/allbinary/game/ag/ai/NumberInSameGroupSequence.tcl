@@ -23,17 +23,18 @@ oo::class create ::NumberInSameGroupSequence {
 
 oo::define ::NumberInSameGroupSequence {
     method initDefaults_NumberInSameGroupSequence {} {
-        my jset NUMBER_ON_SAME_TEAM_SEQUENCE_ZERO {}
-        my jset NUMBER_ON_SAME_TEAM_SEQUENCE_ONE {}
-        my jset NUMBER_ON_SAME_TEAM_SEQUENCE_TWO {}
-        my jset NUMBER_ON_SAME_TEAM_SEQUENCE_THREE {}
-        my jset NUMBER_ON_SAME_TEAM_SEQUENCE_FOUR {}
-        my jset NUMBER_ON_SAME_TEAM_SEQUENCE_FIVE {}
-        my jset NUMBER_ON_SAME_TEAM_SEQUENCE_SIX {}
-        my jset NUMBER_ON_SAME_TEAM_SEQUENCE_SEVEN {}
-        my jset NUMBER_ON_SAME_TEAM_SEQUENCE_EIGHT {}
-        my jset NUMBER_ON_SAME_TEAM_SEQUENCE_NINE {}
-        my jset NUMBER_ON_SAME_TEAM_SEQUENCE {}
+        my variable NUMBER_ON_SAME_TEAM_SEQUENCE_ZERO NUMBER_ON_SAME_TEAM_SEQUENCE_ONE NUMBER_ON_SAME_TEAM_SEQUENCE_TWO NUMBER_ON_SAME_TEAM_SEQUENCE_THREE NUMBER_ON_SAME_TEAM_SEQUENCE_FOUR NUMBER_ON_SAME_TEAM_SEQUENCE_FIVE NUMBER_ON_SAME_TEAM_SEQUENCE_SIX NUMBER_ON_SAME_TEAM_SEQUENCE_SEVEN NUMBER_ON_SAME_TEAM_SEQUENCE_EIGHT NUMBER_ON_SAME_TEAM_SEQUENCE_NINE NUMBER_ON_SAME_TEAM_SEQUENCE
+        set NUMBER_ON_SAME_TEAM_SEQUENCE_ZERO {}
+        set NUMBER_ON_SAME_TEAM_SEQUENCE_ONE {}
+        set NUMBER_ON_SAME_TEAM_SEQUENCE_TWO {}
+        set NUMBER_ON_SAME_TEAM_SEQUENCE_THREE {}
+        set NUMBER_ON_SAME_TEAM_SEQUENCE_FOUR {}
+        set NUMBER_ON_SAME_TEAM_SEQUENCE_FIVE {}
+        set NUMBER_ON_SAME_TEAM_SEQUENCE_SIX {}
+        set NUMBER_ON_SAME_TEAM_SEQUENCE_SEVEN {}
+        set NUMBER_ON_SAME_TEAM_SEQUENCE_EIGHT {}
+        set NUMBER_ON_SAME_TEAM_SEQUENCE_NINE {}
+        set NUMBER_ON_SAME_TEAM_SEQUENCE {}
     }
     method initFields_NumberInSameGroupSequence {} {
         
@@ -54,7 +55,6 @@ oo::define ::NumberInSameGroupSequence {
     constructor {} {
         my initDefaults_NumberInSameGroupSequence
         next
-        my initFields_NumberInSameGroupSequence
         set smallIntegerSingletonFactory [::SmallIntegerSingletonFactory::getInstance]
         my jset NUMBER_ON_SAME_TEAM_SEQUENCE_ZERO [$smallIntegerSingletonFactory getAt 100]
         my jset NUMBER_ON_SAME_TEAM_SEQUENCE_ONE [$smallIntegerSingletonFactory getAt 101]

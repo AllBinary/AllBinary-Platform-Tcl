@@ -23,8 +23,9 @@ oo::class create ::VehicleProperties {
 
 oo::define ::VehicleProperties {
     method initDefaults_VehicleProperties {} {
-        my jset velocityProperties {}
-        my jset vehicleFrictionProperties {}
+        my variable velocityProperties vehicleFrictionProperties
+        set velocityProperties {}
+        set vehicleFrictionProperties {}
     }
     method initFields_VehicleProperties {} {
         
@@ -35,7 +36,6 @@ oo::define ::VehicleProperties {
     constructor {velocityProperties vehicleFrictionProperties} {
         my initDefaults_VehicleProperties
         next
-        my initFields_VehicleProperties
         my jset velocityProperties $velocityProperties
         my jset vehicleFrictionProperties $vehicleFrictionProperties
     }

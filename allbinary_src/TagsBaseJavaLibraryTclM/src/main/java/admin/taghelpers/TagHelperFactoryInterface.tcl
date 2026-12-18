@@ -11,25 +11,31 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.taghelpers
 
-# Java interface
-package admin::taghelpers::TagHelperFactoryInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-# throws Exception, LicensingException
-sub getInstance {
-    my ($self, $hashMap, $pageContext) = @_;
-    die "abstract method getInstance";
+if {[info object isa class ::TagHelperFactoryInterface]} {
+    oo::define ::TagHelperFactoryInterface superclass ::JObject
+} else {
+oo::class create ::TagHelperFactoryInterface {
+    superclass ::JObject
+}
 }
 
-use java::util::HashMap ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
+oo::define ::TagHelperFactoryInterface {
+    method initDefaults_TagHelperFactoryInterface {} {
+    }
+    method initFields_TagHelperFactoryInterface {} {
+        return
+    }
+    
 
-1;
+    method getInstance {hashMap pageContext} {
+        ::error [jexception AbstractMethodError getInstance]
+    }
+}
+jregisterclass {admin.taghelpers.TagHelperFactoryInterface} ::TagHelperFactoryInterface
+
+namespace eval ::TagHelperFactoryInterface {
+}
+
 

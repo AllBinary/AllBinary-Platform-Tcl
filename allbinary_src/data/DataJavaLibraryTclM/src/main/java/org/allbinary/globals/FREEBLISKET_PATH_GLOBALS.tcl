@@ -11,75 +11,103 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.globals
 
-package org::allbinary::globals::FREEBLISKET_PATH_GLOBALS;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{INSTALLPATH} = undef;
-    $self->{XSLPATH} = undef;
-    $self->{TEMPLATEPATH} = "template" . 'org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR};
-    $self->{STYLEPATH} = $self->{TEMPLATEPATH} . "style" . 'org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR};
-    $self->{THEMEPATH} = $self->{STYLEPATH} . "theme" . 'org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR};
-    $self->{DBINITPATH} = $self->{PATH_GLOBALS}->getInstance()->{INIT_PATH} . "db" . 'org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR};
-    $self->{LINEDATAPATH} = $self->{PATH_GLOBALS}->getInstance()->{INIT_PATH} . "lineData" . 'org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR};
-    $self->{CONFIGURATIONPATH} = undef;
-    $self->{USERCONFIGURATIONPATH} = undef;
-    $self->{CONTEXTCONFIGURATIONPATH} = undef;
-    $self->{LICENSEERRORPAGE} = "LicensingError.jsp";
-    $self->{ERRORPAGE} = "Error.jsp";
+if {[info object isa class ::FREEBLISKET_PATH_GLOBALS]} {
+    oo::define ::FREEBLISKET_PATH_GLOBALS superclass ::JObject
+} else {
+oo::class create ::FREEBLISKET_PATH_GLOBALS {
+    superclass ::JObject
+}
 }
 
+oo::define ::FREEBLISKET_PATH_GLOBALS {
+    method initDefaults_FREEBLISKET_PATH_GLOBALS {} {
+        my variable INSTALLPATH XSLPATH TEMPLATEPATH STYLEPATH THEMEPATH DBINITPATH LINEDATAPATH CONFIGURATIONPATH USERCONFIGURATIONPATH CONTEXTCONFIGURATIONPATH LICENSEERRORPAGE ERRORPAGE
+        set INSTALLPATH {}
+        set XSLPATH {}
+        set TEMPLATEPATH {}
+        set STYLEPATH {}
+        set THEMEPATH {}
+        set DBINITPATH {}
+        set LINEDATAPATH {}
+        set CONFIGURATIONPATH {}
+        set USERCONFIGURATIONPATH {}
+        set CONTEXTCONFIGURATIONPATH {}
+        set LICENSEERRORPAGE {}
+        set ERRORPAGE {}
+    }
+    method initFields_FREEBLISKET_PATH_GLOBALS {} {
+        
+        
+        my jset TEMPLATEPATH [string cat "template" [[::AbPathData::getInstance] jget SEPARATOR]]
+        my jset STYLEPATH [string cat [string cat [my jget TEMPLATEPATH] "style"] [[::AbPathData::getInstance] jget SEPARATOR]]
+        my jset THEMEPATH [string cat [string cat [my jget STYLEPATH] "theme"] [[::AbPathData::getInstance] jget SEPARATOR]]
+        my jset DBINITPATH [string cat [string cat [[::PATH_GLOBALS::getInstance] jget INIT_PATH] "db"] [[::AbPathData::getInstance] jget SEPARATOR]]
+        my jset LINEDATAPATH [string cat [string cat [[::PATH_GLOBALS::getInstance] jget INIT_PATH] "lineData"] [[::AbPathData::getInstance] jget SEPARATOR]]
+        
+        
+        
+        my jset LICENSEERRORPAGE "LicensingError.jsp"
+        my jset ERRORPAGE "Error.jsp"
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_FREEBLISKET_PATH_GLOBALS
+        next
+        my initFields_FREEBLISKET_PATH_GLOBALS
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append "install"
+        $stringBuffer append [[::AbPathData::getInstance] jget SEPARATOR]
+        my jset INSTALLPATH [jstr $stringBuffer]
+        $stringBuffer delete 0 [$stringBuffer length]
+        $stringBuffer append [[::PATH_GLOBALS::getInstance] jget INIT_PATH]
+        $stringBuffer append "views"
+        $stringBuffer append [[::AbPathData::getInstance] jget SEPARATOR]
+        my jset XSLPATH [jstr $stringBuffer]
+        $stringBuffer delete 0 [$stringBuffer length]
+        $stringBuffer append [my jget XSLPATH]
+        $stringBuffer append "configuration"
+        $stringBuffer append [[::AbPathData::getInstance] jget SEPARATOR]
+        my jset CONFIGURATIONPATH [jstr $stringBuffer]
+        $stringBuffer delete 0 [$stringBuffer length]
+        $stringBuffer append [my jget CONFIGURATIONPATH]
+        $stringBuffer append "user"
+        $stringBuffer append [[::AbPathData::getInstance] jget SEPARATOR]
+        my jset USERCONFIGURATIONPATH [jstr $stringBuffer]
+        $stringBuffer delete 0 [$stringBuffer length]
+        $stringBuffer append [my jget CONFIGURATIONPATH]
+        $stringBuffer append "context"
+        $stringBuffer append [[::AbPathData::getInstance] jget SEPARATOR]
+        my jset CONTEXTCONFIGURATIONPATH [jstr $stringBuffer]
+        $stringBuffer delete 0 [$stringBuffer length]
+    }
+}
+jregisterclass {org.allbinary.globals.FREEBLISKET_PATH_GLOBALS} ::FREEBLISKET_PATH_GLOBALS
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::globals::FREEBLISKET_PATH_GLOBALS::instance;
+namespace eval ::FREEBLISKET_PATH_GLOBALS {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::FREEBLISKET_PATH_GLOBALS new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::FREEBLISKET_PATH_GLOBALS::staticGet_instance]
+    }
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append("install");
-        $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
-        $self->{INSTALLPATH} = $stringBuffer->toString();
-        $stringBuffer->delete(0, $stringBuffer->length());
-        $stringBuffer->append($self->{PATH_GLOBALS}->getInstance()->{INIT_PATH});
-        $stringBuffer->append("views");
-        $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
-        $self->{XSLPATH} = $stringBuffer->toString();
-        $stringBuffer->delete(0, $stringBuffer->length());
-        $stringBuffer->append($self->{XSLPATH});
-        $stringBuffer->append("configuration");
-        $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
-        $self->{CONFIGURATIONPATH} = $stringBuffer->toString();
-        $stringBuffer->delete(0, $stringBuffer->length());
-        $stringBuffer->append($self->{CONFIGURATIONPATH});
-        $stringBuffer->append("user");
-        $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
-        $self->{USERCONFIGURATIONPATH} = $stringBuffer->toString();
-        $stringBuffer->delete(0, $stringBuffer->length());
-        $stringBuffer->append($self->{CONFIGURATIONPATH});
-        $stringBuffer->append("context");
-        $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
-        $self->{CONTEXTCONFIGURATIONPATH} = $stringBuffer->toString();
-        $stringBuffer->delete(0, $stringBuffer->length());
-    return $self;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::logic::io::path::AbPathData ();
-use org::allbinary::logic::string::StringMaker ();
-
-1;
 

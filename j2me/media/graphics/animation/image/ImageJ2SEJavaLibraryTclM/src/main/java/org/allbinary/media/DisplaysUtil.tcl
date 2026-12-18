@@ -11,63 +11,75 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.media
 
-package org::allbinary::media::DisplaysUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::DisplaysUtil'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::DisplaysUtil]} {
+    oo::define ::DisplaysUtil superclass ::JObject
+} else {
+oo::class create ::DisplaysUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::DisplaysUtil {
+    method initDefaults_DisplaysUtil {} {
+    }
+    method initFields_DisplaysUtil {} {
+        return
+    }
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::media::DisplaysUtil::instance;
-}
+    constructor {} {
+        next
+    }
+    
+    
 
+    method getPrimaryScreenSize {} {
+        set dimension [[::Toolkit::getDefaultToolkit] getScreenSize]
+        return [::Rectangle new [[::PointFactory::getInstance] jget ZERO_ZERO] [$dimension jget width] [$dimension jget height]]
+    }
+    
 
-sub getPrimaryScreenSize {
-    my ($self) = @_;
-        my $dimension = 'java::awt::Toolkit'->getDefaultToolkit()->getScreenSize();
-        return 'org::allbinary::graphics::Rectangle'->new('org::allbinary::graphics::PointFactory'->getInstance()->{ZERO_ZERO}, $dimension->{width}, $dimension->{height});
-}
-
-
-sub getScreenSizesAsRectangleArray {
-    my ($self) = @_;
-        my $graphicsEnvironment = 'java::awt::GraphicsEnvironment'->getLocalGraphicsEnvironment();
-        my $graphicsDeviceArray = $graphicsEnvironment->getScreenDevices();
-        my $graphicsDevice = undef;
-        my $displayMode = undef;
-        my $rectangle = undef;
-        my $size = scalar(@{$graphicsDeviceArray});
-        my $rectangleArray = [(undef) x ($size)];
-        for (my $index = 0; $index < $size; $index++) {
-            $graphicsDevice = $graphicsDeviceArray->[$index];
-            $displayMode = $graphicsDevice->getDisplayMode();
-            $rectangle = 'org::allbinary::graphics::Rectangle'->new('org::allbinary::graphics::PointFactory'->getInstance()->{ZERO_ZERO}, $displayMode->getWidth(), $displayMode->getHeight());
-            $rectangleArray->[$index] = $rectangle;
+    method getScreenSizesAsRectangleArray {} {
+        set graphicsEnvironment [::GraphicsEnvironment::getLocalGraphicsEnvironment]
+        set graphicsDeviceArray [$graphicsEnvironment getScreenDevices]
+        set graphicsDevice {}
+        set displayMode {}
+        set rectangle {}
+        set size [$graphicsDeviceArray length]
+        set rectangleArray [jarray $size {} {ClassOrInterfaceType}]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set graphicsDevice [$graphicsDeviceArray get $index]
+            set displayMode [$graphicsDevice getDisplayMode]
+            set rectangle [::Rectangle new [[::PointFactory::getInstance] jget ZERO_ZERO] [$displayMode getWidth] [$displayMode getHeight]]
+            $rectangleArray set $index $rectangle
         }
-        return $rectangleArray;
+        return $rectangleArray
+    }
+}
+jregisterclass {org.allbinary.media.DisplaysUtil} ::DisplaysUtil
+
+namespace eval ::DisplaysUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::DisplaysUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::DisplaysUtil::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use java::awt::Dimension ();
-# use java::awt::DisplayMode ();
-# use java::awt::GraphicsDevice ();
-# use java::awt::GraphicsEnvironment ();
-# use java::awt::Toolkit ();
-use org::allbinary::graphics::PointFactory ();
-use org::allbinary::graphics::Rectangle ();
-
-1;
 

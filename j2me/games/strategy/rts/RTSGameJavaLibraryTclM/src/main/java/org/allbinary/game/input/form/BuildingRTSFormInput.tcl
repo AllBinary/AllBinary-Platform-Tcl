@@ -24,17 +24,18 @@ oo::class create ::BuildingRTSFormInput {
 
 oo::define ::BuildingRTSFormInput {
     method initDefaults_BuildingRTSFormInput {} {
-        my jset isUnitProducer false
-        my jset buildOnPathGameNotificationEvent {}
-        my jset spotTakenGameNotificationEvent {}
-        my jset selectBuildSpotGameNotificationEvent {}
-        my jset roadCollisionGameNotificationEvent {}
-        my jset noMoneyGameNotificationEvent {}
-        my jset buildingCollisionGameNotificationEvent {}
-        my jset structureToCloseCollisionGameNotificationEvent {}
-        my jset buildingGameNotificationEvent {}
-        my jset mapEdgeGameNotificationEvent {}
-        my jset dropCellPositionHistory {}
+        my variable isUnitProducer buildOnPathGameNotificationEvent spotTakenGameNotificationEvent selectBuildSpotGameNotificationEvent roadCollisionGameNotificationEvent noMoneyGameNotificationEvent buildingCollisionGameNotificationEvent structureToCloseCollisionGameNotificationEvent buildingGameNotificationEvent mapEdgeGameNotificationEvent dropCellPositionHistory
+        set isUnitProducer false
+        set buildOnPathGameNotificationEvent {}
+        set spotTakenGameNotificationEvent {}
+        set selectBuildSpotGameNotificationEvent {}
+        set roadCollisionGameNotificationEvent {}
+        set noMoneyGameNotificationEvent {}
+        set buildingCollisionGameNotificationEvent {}
+        set structureToCloseCollisionGameNotificationEvent {}
+        set buildingGameNotificationEvent {}
+        set mapEdgeGameNotificationEvent {}
+        set dropCellPositionHistory {}
     }
     method initFields_BuildingRTSFormInput {} {
         
@@ -210,16 +211,17 @@ oo::define ::BuildingRTSFormInput {
     
 
     method isBuildAttemptValid {rtsPlayerLayerInterface layerInterface} {
+        my variable dropCellPositionHistory
         set geographicMapCellPositionArea [$layerInterface jget geographicMapCellPositionAreaBase]
         set occupyList [$geographicMapCellPositionArea getOccupyingGeographicMapCellPositionList]
-        if {[[my jget dropCellPositionHistory] anyCellPositionWithDrop $occupyList]} {
+        if {[$dropCellPositionHistory anyCellPositionWithDrop $occupyList]} {
             $rtsPlayerLayerInterface add [::ErrorSound::getInstance]
             if {[expr {![$rtsPlayerLayerInterface implmentsArtificialIntelligenceCompositeInterface]}]} {
                 [::GameNotificationEventHandler::getInstance] fireEvent [my jget buildingCollisionGameNotificationEvent]
             }
             return false
         }
-        if {[expr {[my jget isUnitProducer] && [[my jget dropCellPositionHistory] anyCellPositionWithDrop [$geographicMapCellPositionArea getSurroundingGeographicMapCellPositionList]]}]} {
+        if {[expr {[my jget isUnitProducer] && [$dropCellPositionHistory anyCellPositionWithDrop [$geographicMapCellPositionArea getSurroundingGeographicMapCellPositionList]]}]} {
             $rtsPlayerLayerInterface add [::ErrorSound::getInstance]
             if {[expr {![$rtsPlayerLayerInterface implmentsArtificialIntelligenceCompositeInterface]}]} {
                 [::GameNotificationEventHandler::getInstance] fireEvent [my jget structureToCloseCollisionGameNotificationEvent]

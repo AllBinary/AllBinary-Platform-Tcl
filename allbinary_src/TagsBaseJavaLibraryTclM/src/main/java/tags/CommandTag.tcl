@@ -11,44 +11,48 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package tags
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::CustomTagSupport}
 
-package tags::CommandTag;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'tags::CustomTagSupport';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{tagStrings} = 'tags::TagStrings'->getInstance();
-    $self->{command} = undef;
+if {[info object isa class ::CommandTag]} {
+    oo::define ::CommandTag superclass ::CustomTagSupport
+} else {
+oo::class create ::CommandTag {
+    superclass ::CustomTagSupport
+}
 }
 
+oo::define ::CommandTag {
+    method initDefaults_CommandTag {} {
+        my variable tagStrings command
+        set tagStrings {}
+        set command {}
+    }
+    method initFields_CommandTag {} {
+        my jset tagStrings [::TagStrings::getInstance]
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_CommandTag
+        next
+        my initFields_CommandTag
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
+    method setCommand {command} {
+        my jset command $command
+    }
+    
+
+    method getCommand {} {
+        return [my jget command]
+    }
+}
+jregisterclass {tags.CommandTag} ::CommandTag
+
+namespace eval ::CommandTag {
 }
 
-
-sub setCommand {
-    my ($self, $command) = @_;
-        $self->{command} = $command;
-}
-
-
-sub getCommand {
-    my ($self) = @_;
-        return $self->{command};
-}
-
-use java::lang::Object ();
-use tags::CustomTagSupport ();
-use tags::TagStrings ();
-
-1;
 

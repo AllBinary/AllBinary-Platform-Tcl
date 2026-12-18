@@ -17,9 +17,7 @@ oo::define ::OpenGLGLU {
     }
 
     constructor {} {
-        my initDefaults_OpenGLGLU
         next
-        my initFields_OpenGLGLU
     }
     
     

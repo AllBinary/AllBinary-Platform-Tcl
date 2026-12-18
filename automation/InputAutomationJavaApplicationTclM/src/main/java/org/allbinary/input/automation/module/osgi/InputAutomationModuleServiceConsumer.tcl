@@ -11,28 +11,31 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.osgi
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::InputAutomationServiceConsumer}
 
-package org::allbinary::input::automation::module::osgi::InputAutomationModuleServiceConsumer;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::osgi::service::InputAutomationServiceConsumer';
-
-
-
-sub new {
-    my ($class, $bundleContext) = @_;
-    my $self = $class->SUPER::new('bundle::input::automation::module::InputAutomationModuleServiceInterface'->getName(), $bundleContext, 'org::allbinary::input::automation::module::osgi::InputAutomationModuleOSGIServiceVisitor'->new());
-        # super(...) made $self above
-    return $self;
+if {[info object isa class ::InputAutomationModuleServiceConsumer]} {
+    oo::define ::InputAutomationModuleServiceConsumer superclass ::InputAutomationServiceConsumer
+} else {
+oo::class create ::InputAutomationModuleServiceConsumer {
+    superclass ::InputAutomationServiceConsumer
+}
 }
 
-use java::lang::Object ();
-use org::osgi::framework::BundleContext ();
-use bundle::input::automation::module::InputAutomationModuleServiceInterface ();
-use org::allbinary::osgi::service::InputAutomationServiceConsumer ();
-use org::allbinary::input::automation::module::osgi::InputAutomationModuleOSGIServiceVisitor ();
+oo::define ::InputAutomationModuleServiceConsumer {
+    method initDefaults_InputAutomationModuleServiceConsumer {} {
+    }
+    method initFields_InputAutomationModuleServiceConsumer {} {
+        return
+    }
+    
+    constructor {bundleContext} {
+        next [{::InputAutomationModuleServiceInterface} getName] $bundleContext [::InputAutomationModuleOSGIServiceVisitor new]
+    }
+}
+jregisterclass {org.allbinary.input.automation.module.osgi.InputAutomationModuleServiceConsumer} ::InputAutomationModuleServiceConsumer
 
-1;
+namespace eval ::InputAutomationModuleServiceConsumer {
+}
+
 

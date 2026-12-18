@@ -11,55 +11,54 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.tags
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TableTag}
 
-package admin::tags::DownloadItemsTag;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'admin::tags::TableTag';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-        $self->setTagHelperFactory('admin::taghelpers::DownloadItemsHelperFactory'->new());
-        $self->setTagRequestHelperFactory('admin::taghelpers::DownloadItemsRequestHelperFactory'->new());
-    return $self;
+if {[info object isa class ::DownloadItemsTag]} {
+    oo::define ::DownloadItemsTag superclass ::TableTag
+} else {
+oo::class create ::DownloadItemsTag {
+    superclass ::TableTag
+}
 }
 
+oo::define ::DownloadItemsTag {
+    method initDefaults_DownloadItemsTag {} {
+    }
+    method initFields_DownloadItemsTag {} {
+        return
+    }
+    
+    constructor {} {
+        next
+        my setTagHelperFactory [::DownloadItemsHelperFactory new]
+        my setTagRequestHelperFactory [::DownloadItemsRequestHelperFactory new]
+    }
+    
 
-# throws JspTagException
-sub doStartTag {
-    my ($self) = @_;
+    method doStartTag {} {
         try {
-            if ($self->isEnabled()) {
-                if (defined($self->getCommand())) {
-                    if ($self->getCommand()->compareTo($admin::tags::org::allbinary->{globals}->{GLOBALS2}->{BACKUP}) != 0 && $self->getCommand()->compareTo($admin::tags::org::allbinary->{globals}->{GLOBALS2}->{RESTORE}) != 0 && $self->getCommand()->compareTo($self->{commonStrings}->{CREATE}) != 0 && $self->getCommand()->compareTo($self->{commonStrings}->{DROP}) != 0) {
-                        my $parentTag = $self->getParent();
-                        'admin::tags::ParentInventoryTagHelper'->getInstance()->isValid($self, $parentTag);
-                        $self->getPropertiesHashMap()->put($admin::tags::AbTagData::PARENT, $parentTag);
+            if {[my isEnabled]} {
+                if {[expr {[my getCommand] ne {}}]} {
+                    if {[expr {[expr {[expr {[expr {[[my getCommand] compareTo [::GLOBALS2::staticGet_BACKUP]] != 0}] && [expr {[[my getCommand] compareTo [::GLOBALS2::staticGet_RESTORE]] != 0}]}] && [expr {[[my getCommand] compareTo [[my jget commonStrings] jget CREATE]] != 0}]}] && [expr {[[my getCommand] compareTo [[my jget commonStrings] jget DROP]] != 0}]}]} {
+                        set parentTag [my getParent]
+                        [::ParentInventoryTagHelper::getInstance] isValid [self] $parentTag
+                        [my getPropertiesHashMap] put [::AbTagData::staticGet_PARENT] $parentTag
                     }
-                    return $self->SUPER::doStartTag();
+                    return [my [jsupermethod [self class] doStartTag]]
                 }
             }
-            return $self->{SKIP_BODY};
-        } catch ($e) {
-            'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagRedirect($self->{pageContext}, $e);
-            return $self->{SKIP_BODY};
+            return [::TableTag::staticGet_SKIP_BODY]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::AbResponseHandler::sendJspTagRedirect [my jget pageContext] $e
+            return [::TableTag::staticGet_SKIP_BODY]
         }
+    }
+}
+jregisterclass {admin.tags.DownloadItemsTag} ::DownloadItemsTag
+
+namespace eval ::DownloadItemsTag {
 }
 
-use java::lang::Object ();
-# use javax::servlet::jsp::JspTagException ();
-# use javax::servlet::jsp::tagext::Tag ();
-use admin::taghelpers::DownloadItemsHelperFactory ();
-use admin::taghelpers::DownloadItemsRequestHelperFactory ();
-use org::allbinary::logic::communication::http::request::AbResponseHandler ();
-use admin::tags::TableTag ();
-use admin::tags::ParentInventoryTagHelper ();
-use admin::tags::AbTagData ();
-
-1;
 

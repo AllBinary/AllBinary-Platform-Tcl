@@ -11,36 +11,38 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.log
 
-package org::allbinary::logic::communication::log::LogFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::LogFactory]} {
+    oo::define ::LogFactory superclass ::JObject
+} else {
+oo::class create ::LogFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::LogFactory {
+    method initDefaults_LogFactory {} {
+    }
+    method initFields_LogFactory {} {
+        return
+    }
 
-sub getInstance {
-    my ($class, $specialMessage, $anyType, $functionName, $exception) = @_;
-        return 'org::allbinary::logic::communication::log::Log'->new($specialMessage, $anyType, $functionName, $exception);
+    constructor {} {
+        next
+    }
+    
+    
+}
+jregisterclass {org.allbinary.logic.communication.log.LogFactory} ::LogFactory
+
+namespace eval ::LogFactory {
+    proc getInstance {specialMessage anyType functionName exception} {
+        return [::Log new $specialMessage $anyType $functionName $exception]
+    }
+    proc getInstanceF {specialMessage anyType functionName} {
+        return [::Log new $specialMessage $anyType $functionName [[::NullUtil::getInstance] jget NULL_OBJECT]]
+    }
 }
 
-
-sub getInstanceF {
-    my ($class, $specialMessage, $anyType, $functionName) = @_;
-        return 'org::allbinary::logic::communication::log::Log'->new($specialMessage, $anyType, $functionName, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT});
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::communication::log::Log ();
-
-1;
 

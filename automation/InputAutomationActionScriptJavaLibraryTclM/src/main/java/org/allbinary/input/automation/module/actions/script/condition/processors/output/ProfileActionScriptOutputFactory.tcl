@@ -11,40 +11,40 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.actions.script.condition.processors.output
 
-package org::allbinary::input::automation::module::actions::script::condition::processors::output::ProfileActionScriptOutputFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::ProfileActionScriptOutputFactory]} {
+    oo::define ::ProfileActionScriptOutputFactory superclass ::JObject
+} else {
+oo::class create ::ProfileActionScriptOutputFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::ProfileActionScriptOutputFactory {
+    method initDefaults_ProfileActionScriptOutputFactory {} {
+    }
+    method initFields_ProfileActionScriptOutputFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.input.automation.module.actions.script.condition.processors.output.ProfileActionScriptOutputFactory} ::ProfileActionScriptOutputFactory
 
-# throws Exception
-sub getInstance {
-    my ($class, $node) = @_;
-        my $profileActionScriptOutputInterface = undef;
-        if (defined('org::allbinary::data::tree::dom::DomSearchHelper'->getNodeNoThrow($org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData::NAME, $node->getChildNodes()))) {
-            $profileActionScriptOutputInterface = 'org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutput'->new($node);
+namespace eval ::ProfileActionScriptOutputFactory {
+    proc getInstance {node} {
+        set profileActionScriptOutputInterface {}
+        if {[expr {[::DomSearchHelper::getNodeNoThrow [::ImageActionScriptOutputData::staticGet_NAME] [$node getChildNodes]] ne {}}]} {
+            set profileActionScriptOutputInterface [::ImageActionScriptOutput new $node]
         } else {
-            die ("No Such ActionScript Output");
+            ::error [jexception Exception "No Such ActionScript Output"]
         }
-        return $profileActionScriptOutputInterface;
+        return $profileActionScriptOutputInterface
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::w3c::dom::Node ();
-use org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData ();
-use org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutput ();
-
-1;
 

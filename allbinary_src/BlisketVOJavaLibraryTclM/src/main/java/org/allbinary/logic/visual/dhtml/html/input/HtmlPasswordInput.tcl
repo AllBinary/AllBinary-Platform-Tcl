@@ -11,28 +11,33 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.dhtml.html.input
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::HtmlLengthInput}
 
-package org::allbinary::logic::visual::dhtml::html::input::HtmlPasswordInput;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::visual::dhtml::html::input::HtmlLengthInput';
-
-
-
-sub new {
-    my ($class, $before, $name, $value, $after) = @_;
-    my $self = $class->SUPER::new($before, 'org::allbinary::logic::visual::dhtml::html::input::HtmlInputData'->getInstance()->{PASSWORD}, $name, $value, $after);
-        # super(...) made $self above
-        $self->setSize(32);
-        $self->setMaxLength(128);
-    return $self;
+if {[info object isa class ::HtmlPasswordInput]} {
+    oo::define ::HtmlPasswordInput superclass ::HtmlLengthInput
+} else {
+oo::class create ::HtmlPasswordInput {
+    superclass ::HtmlLengthInput
+}
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::visual::dhtml::html::input::HtmlLengthInput ();
-use org::allbinary::logic::visual::dhtml::html::input::HtmlInputData ();
+oo::define ::HtmlPasswordInput {
+    method initDefaults_HtmlPasswordInput {} {
+    }
+    method initFields_HtmlPasswordInput {} {
+        return
+    }
+    
+    constructor {before name value after} {
+        next $before [[::HtmlInputData::getInstance] jget PASSWORD] $name $value $after
+        my setSize 32
+        my setMaxLength 128
+    }
+}
+jregisterclass {org.allbinary.logic.visual.dhtml.html.input.HtmlPasswordInput} ::HtmlPasswordInput
 
-1;
+namespace eval ::HtmlPasswordInput {
+}
+
 

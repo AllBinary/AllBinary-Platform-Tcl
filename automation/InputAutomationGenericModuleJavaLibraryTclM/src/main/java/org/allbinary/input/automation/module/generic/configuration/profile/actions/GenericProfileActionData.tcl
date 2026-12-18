@@ -11,25 +11,64 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.generic.configuration.profile.actions
 
-package org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $NAME = "GENERIC_CONFIGURATION_PROFILE_ACTION_NAME";
-our $SCRIPT = "GENERIC_CONFIGURATION_PROFILE_ACTION_SCRIPT";
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::GenericProfileActionData]} {
+    oo::define ::GenericProfileActionData superclass ::JObject
+} else {
+oo::class create ::GenericProfileActionData {
+    superclass ::JObject
+}
 }
 
-use java::lang::Object ();
+oo::define ::GenericProfileActionData {
+    method initDefaults_GenericProfileActionData {} {
+    }
+    method initFields_GenericProfileActionData {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+}
+jregisterclass {org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionData} ::GenericProfileActionData
 
-1;
+namespace eval ::GenericProfileActionData {
+    variable NAMEValue {}
+    variable NAMESet 0
+    proc staticGet_NAME {} {
+        variable NAMEValue
+        variable NAMESet
+        if {!$NAMESet} {
+            set NAMESet 1
+            set NAMEValue "GENERIC_CONFIGURATION_PROFILE_ACTION_NAME"
+        }
+        return $NAMEValue
+    }
+    proc staticSet_NAME {value} {
+        variable NAMEValue
+        variable NAMESet
+        set NAMESet 1
+        set NAMEValue $value
+    }
+    variable SCRIPTValue {}
+    variable SCRIPTSet 0
+    proc staticGet_SCRIPT {} {
+        variable SCRIPTValue
+        variable SCRIPTSet
+        if {!$SCRIPTSet} {
+            set SCRIPTSet 1
+            set SCRIPTValue "GENERIC_CONFIGURATION_PROFILE_ACTION_SCRIPT"
+        }
+        return $SCRIPTValue
+    }
+    proc staticSet_SCRIPT {value} {
+        variable SCRIPTValue
+        variable SCRIPTSet
+        set SCRIPTSet 1
+        set SCRIPTValue $value
+    }
+}
+
 

@@ -24,9 +24,10 @@ oo::class create ::PCClipWavPlayer {
 
 oo::define ::PCClipWavPlayer {
     method initDefaults_PCClipWavPlayer {} {
-        my jset logUtil {}
-        my jset audioInputStream {}
-        my jset clip {}
+        my variable logUtil audioInputStream clip
+        set logUtil {}
+        set audioInputStream {}
+        set clip {}
     }
     method initFields_PCClipWavPlayer {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -63,9 +64,10 @@ oo::define ::PCClipWavPlayer {
     
 
     method close2 {} {
-        [my jget clip] drain
-        [my jget clip] flush
-        [my jget clip] close
+        my variable clip
+        $clip drain
+        $clip flush
+        $clip close
     }
     
 
@@ -80,9 +82,10 @@ oo::define ::PCClipWavPlayer {
     
 
     method start2 {} {
-        [my jget clip] setFramePosition 0
-        [my jget clip] loop [my getLoopCount]
-        [my jget clip] start
+        my variable clip
+        $clip setFramePosition 0
+        $clip loop [my getLoopCount]
+        $clip start
         my [jsupermethod [self class] start]
     }
     
@@ -174,7 +177,8 @@ oo::class create ::PCClipWavPlayer_PCClipWavPlayer_Anon_close_1 {
 
 oo::define ::PCClipWavPlayer_PCClipWavPlayer_Anon_close_1 {
     method initDefaults_PCClipWavPlayer_PCClipWavPlayer_Anon_close_1 {} {
-        my jset jouter {}
+        my variable jouter
+        set jouter {}
     }
     method initFields_PCClipWavPlayer_PCClipWavPlayer_Anon_close_1 {} {
             
@@ -184,7 +188,6 @@ oo::define ::PCClipWavPlayer_PCClipWavPlayer_Anon_close_1 {
     constructor {jouter} {
         my initDefaults_PCClipWavPlayer_PCClipWavPlayer_Anon_close_1
             next
-            my initFields_PCClipWavPlayer_PCClipWavPlayer_Anon_close_1
             my jset jouter $jouter
         }
         
@@ -213,7 +216,8 @@ oo::class create ::PCClipWavPlayer_PCClipWavPlayer_Anon_start_1 {
 
 oo::define ::PCClipWavPlayer_PCClipWavPlayer_Anon_start_1 {
     method initDefaults_PCClipWavPlayer_PCClipWavPlayer_Anon_start_1 {} {
-        my jset jouter {}
+        my variable jouter
+        set jouter {}
     }
     method initFields_PCClipWavPlayer_PCClipWavPlayer_Anon_start_1 {} {
             
@@ -223,7 +227,6 @@ oo::define ::PCClipWavPlayer_PCClipWavPlayer_Anon_start_1 {
     constructor {jouter} {
         my initDefaults_PCClipWavPlayer_PCClipWavPlayer_Anon_start_1
             next
-            my initFields_PCClipWavPlayer_PCClipWavPlayer_Anon_start_1
             my jset jouter $jouter
         }
         
@@ -252,7 +255,8 @@ oo::class create ::PCClipWavPlayer_PCClipWavPlayer_Anon_stop_1 {
 
 oo::define ::PCClipWavPlayer_PCClipWavPlayer_Anon_stop_1 {
     method initDefaults_PCClipWavPlayer_PCClipWavPlayer_Anon_stop_1 {} {
-        my jset jouter {}
+        my variable jouter
+        set jouter {}
     }
     method initFields_PCClipWavPlayer_PCClipWavPlayer_Anon_stop_1 {} {
             
@@ -262,7 +266,6 @@ oo::define ::PCClipWavPlayer_PCClipWavPlayer_Anon_stop_1 {
     constructor {jouter} {
         my initDefaults_PCClipWavPlayer_PCClipWavPlayer_Anon_stop_1
             next
-            my initFields_PCClipWavPlayer_PCClipWavPlayer_Anon_stop_1
             my jset jouter $jouter
         }
         

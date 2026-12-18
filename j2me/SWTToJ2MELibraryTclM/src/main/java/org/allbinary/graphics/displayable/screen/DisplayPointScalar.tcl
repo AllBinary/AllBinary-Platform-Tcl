@@ -30,9 +30,7 @@ oo::define ::DisplayPointScalar {
     
     
     constructor {} {
-        my initDefaults_DisplayPointScalar
         next
-        my initFields_DisplayPointScalar
     }
     
 

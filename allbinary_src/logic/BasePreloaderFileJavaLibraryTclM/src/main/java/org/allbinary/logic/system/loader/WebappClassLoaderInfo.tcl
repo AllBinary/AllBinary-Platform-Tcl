@@ -29,9 +29,7 @@ oo::define ::WebappClassLoaderInfo {
     }
     
     constructor {} {
-        my initDefaults_WebappClassLoaderInfo
         next
-        my initFields_WebappClassLoaderInfo
     }
     
     

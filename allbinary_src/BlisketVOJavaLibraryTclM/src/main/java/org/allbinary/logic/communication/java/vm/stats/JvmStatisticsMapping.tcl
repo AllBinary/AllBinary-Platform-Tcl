@@ -11,73 +11,68 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.java.vm.stats
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::JvmStatistics}
 
-package org::allbinary::logic::communication::java::vm::stats::JvmStatisticsMapping;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::communication::java::vm::stats::JvmStatistics','org::allbinary::data::tables::TableMappingInterface';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-        # super(...) made $self above
-    return $self;
+if {[info object isa class ::JvmStatisticsMapping]} {
+    oo::define ::JvmStatisticsMapping superclass ::JvmStatistics
+} else {
+oo::class create ::JvmStatisticsMapping {
+    superclass ::JvmStatistics
+}
 }
 
+oo::define ::JvmStatisticsMapping {
+    method initDefaults_JvmStatisticsMapping {} {
+    }
+    method initFields_JvmStatisticsMapping {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
 
-sub toHashMap {
-    my ($self) = @_;
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $hashMap->put($org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::FREE_MEMORY_BYTES, $self->getFreeMemoryBytesString());
-        $hashMap->put($org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::FREE_MEMORY_KILOBYTES, $self->getFreeMemoryKilobytesString());
-        $hashMap->put($org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::FREE_MEMORY_MEGABYTES, $self->getFreeMemoryMegabytesString());
-        $hashMap->put($org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::MAX_MEMORY_BYTES, $self->getMaxMemoryBytesString());
-        $hashMap->put($org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::MAX_MEMORY_KILOBYTES, $self->getMaxMemoryKilobytesString());
-        $hashMap->put($org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::MAX_MEMORY_MEGABYTES, $self->getMaxMemoryMegabytesString());
-        $hashMap->put($org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::NUMBER_OF_THREADS, $self->getNumberOfThreadsString());
-        $hashMap->put($org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::TOTAL_MEMORY_BYTES, $self->getTotalMemoryBytesString());
-        $hashMap->put($org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::TOTAL_MEMORY_KILOBYTES, $self->getTotalMemoryKilobytesString());
-        $hashMap->put($org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::TOTAL_MEMORY_MEGABYTES, $self->getTotalMemoryMegabytesString());
-        return $hashMap;
+    method toHashMap {} {
+        set hashMap [[::StdUtil::getInstance] createHashMap]
+        $hashMap put [::JvmStatisticsData::staticGet_FREE_MEMORY_BYTES] [my getFreeMemoryBytesString]
+        $hashMap put [::JvmStatisticsData::staticGet_FREE_MEMORY_KILOBYTES] [my getFreeMemoryKilobytesString]
+        $hashMap put [::JvmStatisticsData::staticGet_FREE_MEMORY_MEGABYTES] [my getFreeMemoryMegabytesString]
+        $hashMap put [::JvmStatisticsData::staticGet_MAX_MEMORY_BYTES] [my getMaxMemoryBytesString]
+        $hashMap put [::JvmStatisticsData::staticGet_MAX_MEMORY_KILOBYTES] [my getMaxMemoryKilobytesString]
+        $hashMap put [::JvmStatisticsData::staticGet_MAX_MEMORY_MEGABYTES] [my getMaxMemoryMegabytesString]
+        $hashMap put [::JvmStatisticsData::staticGet_NUMBER_OF_THREADS] [my getNumberOfThreadsString]
+        $hashMap put [::JvmStatisticsData::staticGet_TOTAL_MEMORY_BYTES] [my getTotalMemoryBytesString]
+        $hashMap put [::JvmStatisticsData::staticGet_TOTAL_MEMORY_KILOBYTES] [my getTotalMemoryKilobytesString]
+        $hashMap put [::JvmStatisticsData::staticGet_TOTAL_MEMORY_MEGABYTES] [my getTotalMemoryMegabytesString]
+        return $hashMap
+    }
+    
+
+    method getKey {} {
+        return [::JvmStatisticsData::staticGet_NAME]
+    }
+    
+
+    method toVector {} {
+        set vector [::BasicArrayListD new]
+        $vector add [my getFreeMemoryBytesString]
+        $vector add [my getFreeMemoryKilobytesString]
+        $vector add [my getFreeMemoryMegabytesString]
+        $vector add [my getMaxMemoryBytesString]
+        $vector add [my getMaxMemoryKilobytesString]
+        $vector add [my getMaxMemoryMegabytesString]
+        $vector add [my getNumberOfThreadsString]
+        $vector add [my getTotalMemoryBytesString]
+        $vector add [my getTotalMemoryKilobytesString]
+        $vector add [my getTotalMemoryMegabytesString]
+        return $vector
+    }
+}
+jregisterclass {org.allbinary.logic.communication.java.vm.stats.JvmStatisticsMapping} ::JvmStatisticsMapping {::TableMappingInterface}
+
+namespace eval ::JvmStatisticsMapping {
 }
 
-
-# throws Exception
-sub getKey {
-    my ($self) = @_;
-        return $org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::NAME;
-}
-
-
-# throws Exception
-sub toVector {
-    my ($self) = @_;
-        my $vector = 'org::allbinary::util::BasicArrayListD'->new();
-        $vector->add($self->getFreeMemoryBytesString());
-        $vector->add($self->getFreeMemoryKilobytesString());
-        $vector->add($self->getFreeMemoryMegabytesString());
-        $vector->add($self->getMaxMemoryBytesString());
-        $vector->add($self->getMaxMemoryKilobytesString());
-        $vector->add($self->getMaxMemoryMegabytesString());
-        $vector->add($self->getNumberOfThreadsString());
-        $vector->add($self->getTotalMemoryBytesString());
-        $vector->add($self->getTotalMemoryKilobytesString());
-        $vector->add($self->getTotalMemoryMegabytesString());
-        return $vector;
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::data::tables::TableMappingInterface ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::java::vm::stats::JvmStatistics ();
-use org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData ();
-
-1;
 

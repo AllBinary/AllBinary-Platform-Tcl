@@ -23,7 +23,8 @@ oo::class create ::PickedUpLayerType {
 
 oo::define ::PickedUpLayerType {
     method initDefaults_PickedUpLayerType {} {
-        my jset name {}
+        my variable name
+        set name {}
     }
     method initFields_PickedUpLayerType {} {
         
@@ -33,7 +34,6 @@ oo::define ::PickedUpLayerType {
     constructor {name} {
         my initDefaults_PickedUpLayerType
         next
-        my initFields_PickedUpLayerType
         my jset name $name
     }
     

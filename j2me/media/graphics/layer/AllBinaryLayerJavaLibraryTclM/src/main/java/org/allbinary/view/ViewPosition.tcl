@@ -24,7 +24,8 @@ oo::class create ::ViewPosition {
 
 oo::define ::ViewPosition {
     method initDefaults_ViewPosition {} {
-        my jset allbinaryLayer {}
+        my variable allbinaryLayer
+        set allbinaryLayer {}
     }
     method initFields_ViewPosition {} {
         my jset allbinaryLayer [::AllBinaryLayer::staticGet_NULL_ALLBINARY_LAYER]

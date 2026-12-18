@@ -23,15 +23,16 @@ oo::class create ::BaseGameInitialization {
 
 oo::define ::BaseGameInitialization {
     method initDefaults_BaseGameInitialization {} {
-        my jset resourceInitializationArray {}
-        my jset portion 0
-        my jset initialized false
-        my jset EARLY_RESOURCES 0
-        my jset GAME_RESOURCES 0
-        my jset EARLY_CHANGABLE_RESOURCES 0
-        my jset GAME_CHANGABLE_RESOURCES 0
-        my jset gameInitialized false
-        my jset allLoaded false
+        my variable resourceInitializationArray portion initialized EARLY_RESOURCES GAME_RESOURCES EARLY_CHANGABLE_RESOURCES GAME_CHANGABLE_RESOURCES gameInitialized allLoaded
+        set resourceInitializationArray {}
+        set portion 0
+        set initialized false
+        set EARLY_RESOURCES 0
+        set GAME_RESOURCES 0
+        set EARLY_CHANGABLE_RESOURCES 0
+        set GAME_CHANGABLE_RESOURCES 0
+        set gameInitialized false
+        set allLoaded false
     }
     method initFields_BaseGameInitialization {} {
         
@@ -94,19 +95,20 @@ oo::define ::BaseGameInitialization {
     
 
     method resourceInitialization {level} {
+        my variable resourceInitializationArray EARLY_CHANGABLE_RESOURCES allLoaded
         set resourceLoadingLevelFactory [::ResourceLoadingLevelFactory::getInstance]
         if {[expr {[my resourceAnimationChange] && [expr {$level == [[$resourceLoadingLevelFactory jget LOAD_EARLY] getLevel]}]}]} {
             my clearResources
-            [[my jget resourceInitializationArray] get [my jget EARLY_CHANGABLE_RESOURCES]] init
+            [$resourceInitializationArray get $EARLY_CHANGABLE_RESOURCES] init
         }
         if {[expr {[my resourceAnimationChange] && [expr {$level == [[$resourceLoadingLevelFactory jget LOAD_ALL] getLevel]}]}]} {
-            if {[my jget allLoaded]} {
+            if {$allLoaded} {
                 my clearResources
             }
             if {[expr {[[[::FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance] getList] size] == 0}]} {
-                [[my jget resourceInitializationArray] get [my jget EARLY_CHANGABLE_RESOURCES]] init
+                [$resourceInitializationArray get $EARLY_CHANGABLE_RESOURCES] init
             }
-            [[my jget resourceInitializationArray] get [my jget GAME_CHANGABLE_RESOURCES]] init
+            [$resourceInitializationArray get [my jget GAME_CHANGABLE_RESOURCES]] init
             my jset allLoaded true
         }
     }

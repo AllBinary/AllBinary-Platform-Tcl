@@ -11,117 +11,117 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.generic.configuration.profile.actions.script
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::JPanel}
 
-package org::allbinary::input::automation::module::generic::configuration::profile::actions::script::ActionScriptItemJPanel;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{childActionScriptConditionJPanel} = undef;
-    $self->{newActionScriptConditionJPanel} = undef;
-    $self->{newActionScriptInputJPanel} = undef;
-    $self->{removeJPanel} = undef;
-    $self->{scriptItemJPanel} = undef;
+if {[info object isa class ::ActionScriptItemJPanel]} {
+    oo::define ::ActionScriptItemJPanel superclass ::JPanel
+} else {
+oo::class create ::ActionScriptItemJPanel {
+    superclass ::JPanel
+}
 }
 
+oo::define ::ActionScriptItemJPanel {
+    method initDefaults_ActionScriptItemJPanel {} {
+        my variable childActionScriptConditionJPanel newActionScriptConditionJPanel newActionScriptInputJPanel removeJPanel scriptItemJPanel
+        set childActionScriptConditionJPanel {}
+        set newActionScriptConditionJPanel {}
+        set newActionScriptInputJPanel {}
+        set removeJPanel {}
+        set scriptItemJPanel {}
+    }
+    method initFields_ActionScriptItemJPanel {} {
+        
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_ActionScriptItemJPanel
+        next
+        my initComponents
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->initComponents();
-    return $self;
+    method getNewActionScriptInputJPanel {} {
+        return [my jget newActionScriptInputJPanel]
+    }
+    
+
+    method setNewActionScriptInputJPanel {newActionScriptInputJPanel} {
+        my jset newActionScriptInputJPanel $newActionScriptInputJPanel
+    }
+    
+
+    method getRemoveJPanel {} {
+        return [my jget removeJPanel]
+    }
+    
+
+    method setRemoveJPanel {removeJPanel} {
+        my jset removeJPanel $removeJPanel
+    }
+    
+
+    method getScriptItemJPanel {} {
+        return [my jget scriptItemJPanel]
+    }
+    
+
+    method setScriptItemJPanel {scriptItemJPanel} {
+        my jset scriptItemJPanel $scriptItemJPanel
+    }
+    
+
+    method getNewActionScriptConditionJPanel {} {
+        return [my jget newActionScriptConditionJPanel]
+    }
+    
+
+    method setNewActionScriptConditionJPanel {newActionScriptConditionJPanel} {
+        my jset newActionScriptConditionJPanel $newActionScriptConditionJPanel
+    }
+    
+
+    method getChildActionScriptConditionJPanel {} {
+        return [my jget childActionScriptConditionJPanel]
+    }
+    
+
+    method setChildActionScriptConditionJPanel {childActionScriptConditionJPanel} {
+        my jset childActionScriptConditionJPanel $childActionScriptConditionJPanel
+    }
+    
+
+    method initComponents {} {
+        my variable childActionScriptConditionJPanel newActionScriptConditionJPanel newActionScriptInputJPanel removeJPanel scriptItemJPanel
+        my jset newActionScriptInputJPanel [::JPanel new]
+        my jset childActionScriptConditionJPanel [::JPanel new]
+        my jset newActionScriptConditionJPanel [::JPanel new]
+        my jset scriptItemJPanel [::JPanel new]
+        my jset removeJPanel [::JPanel new]
+        $newActionScriptInputJPanel setLayout [::GridLayout new 1 0]
+        set childActionScriptConditionJPanelLayout [::GroupLayout new $childActionScriptConditionJPanel]
+        $childActionScriptConditionJPanel setLayout $childActionScriptConditionJPanelLayout
+        $childActionScriptConditionJPanelLayout setHorizontalGroup [[$childActionScriptConditionJPanelLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGap 0 229 [::Short::staticGet_MAX_VALUE]]
+        $childActionScriptConditionJPanelLayout setVerticalGroup [[$childActionScriptConditionJPanelLayout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGap 0 8 [::Short::staticGet_MAX_VALUE]]
+        $newActionScriptConditionJPanel setLayout [::GridLayout new 1 0]
+        $scriptItemJPanel setLayout [::GridLayout new 1 1]
+        $removeJPanel setLayout [::GridLayout new 1 1]
+        $removeJPanel setMinimumSize [::Dimension new 30 20]
+        set layout [::GroupLayout new [self]]
+        my setLayout $layout
+        $layout setHorizontalGroup [[[[[$layout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGroup [[[[$layout createSequentialGroup] addComponent $scriptItemJPanel [::GroupLayout::staticGet_PREFERRED_SIZE] 167 [::GroupLayout::staticGet_PREFERRED_SIZE]] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED]] addComponent $removeJPanel [::GroupLayout::staticGet_DEFAULT_SIZE] 56 [::Short::staticGet_MAX_VALUE]]] addComponent $newActionScriptInputJPanel [::GroupLayout::staticGet_DEFAULT_SIZE] 229 [::Short::staticGet_MAX_VALUE]] addComponent $newActionScriptConditionJPanel [::GroupLayout::staticGet_DEFAULT_SIZE] 229 [::Short::staticGet_MAX_VALUE]] addComponent $childActionScriptConditionJPanel [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::Short::staticGet_MAX_VALUE]]
+        $layout setVerticalGroup [[$layout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGroup [[[[[[[[$layout createSequentialGroup] addGroup [[[$layout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addComponent $scriptItemJPanel [::GroupLayout::staticGet_DEFAULT_SIZE] 31 [::Short::staticGet_MAX_VALUE]] addComponent $removeJPanel [[::GroupLayout::staticGet_Alignment] jget TRAILING] [::GroupLayout::staticGet_DEFAULT_SIZE] 31 [::Short::staticGet_MAX_VALUE]]] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED]] addComponent $childActionScriptConditionJPanel [::GroupLayout::staticGet_PREFERRED_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_PREFERRED_SIZE]] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED]] addComponent $newActionScriptConditionJPanel [::GroupLayout::staticGet_PREFERRED_SIZE] 28 [::GroupLayout::staticGet_PREFERRED_SIZE]] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED]] addComponent $newActionScriptInputJPanel [::GroupLayout::staticGet_PREFERRED_SIZE] 30 [::GroupLayout::staticGet_PREFERRED_SIZE]]]
+    }
+}
+jregisterclass {org.allbinary.input.automation.module.generic.configuration.profile.actions.script.ActionScriptItemJPanel} ::ActionScriptItemJPanel
+
+namespace eval ::ActionScriptItemJPanel {
 }
 
-
-sub getNewActionScriptInputJPanel {
-    my ($self) = @_;
-        return $self->{newActionScriptInputJPanel};
-}
-
-
-sub setNewActionScriptInputJPanel {
-    my ($self, $newActionScriptInputJPanel) = @_;
-        $self->{newActionScriptInputJPanel} = $newActionScriptInputJPanel;
-}
-
-
-sub getRemoveJPanel {
-    my ($self) = @_;
-        return $self->{removeJPanel};
-}
-
-
-sub setRemoveJPanel {
-    my ($self, $removeJPanel) = @_;
-        $self->{removeJPanel} = $removeJPanel;
-}
-
-
-sub getScriptItemJPanel {
-    my ($self) = @_;
-        return $self->{scriptItemJPanel};
-}
-
-
-sub setScriptItemJPanel {
-    my ($self, $scriptItemJPanel) = @_;
-        $self->{scriptItemJPanel} = $scriptItemJPanel;
-}
-
-
-sub getNewActionScriptConditionJPanel {
-    my ($self) = @_;
-        return $self->{newActionScriptConditionJPanel};
-}
-
-
-sub setNewActionScriptConditionJPanel {
-    my ($self, $newActionScriptConditionJPanel) = @_;
-        $self->{newActionScriptConditionJPanel} = $newActionScriptConditionJPanel;
-}
-
-
-sub getChildActionScriptConditionJPanel {
-    my ($self) = @_;
-        return $self->{childActionScriptConditionJPanel};
-}
-
-
-sub setChildActionScriptConditionJPanel {
-    my ($self, $childActionScriptConditionJPanel) = @_;
-        $self->{childActionScriptConditionJPanel} = $childActionScriptConditionJPanel;
-}
-
-
-sub initComponents {
-    my ($self) = @_;
-        $self->{newActionScriptInputJPanel} = 'javax::swing::JPanel'->new();
-        $self->{childActionScriptConditionJPanel} = 'javax::swing::JPanel'->new();
-        $self->{newActionScriptConditionJPanel} = 'javax::swing::JPanel'->new();
-        $self->{scriptItemJPanel} = 'javax::swing::JPanel'->new();
-        $self->{removeJPanel} = 'javax::swing::JPanel'->new();
-        $self->{newActionScriptInputJPanel}->setLayout('java::awt::GridLayout'->new(1, 0));
-        my $childActionScriptConditionJPanelLayout = 'javax::swing::GroupLayout'->new($self->{childActionScriptConditionJPanel});
-        $self->{childActionScriptConditionJPanel}->setLayout($childActionScriptConditionJPanelLayout);
-        $childActionScriptConditionJPanelLayout->setHorizontalGroup($childActionScriptConditionJPanelLayout->createParallelGroup($org::allbinary::input::automation::module::generic::configuration::profile::actions::script::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGap(0, 229, 32767));
-        $childActionScriptConditionJPanelLayout->setVerticalGroup($childActionScriptConditionJPanelLayout->createParallelGroup($org::allbinary::input::automation::module::generic::configuration::profile::actions::script::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGap(0, 8, 32767));
-        $self->{newActionScriptConditionJPanel}->setLayout('java::awt::GridLayout'->new(1, 0));
-        $self->{scriptItemJPanel}->setLayout('java::awt::GridLayout'->new(1, 1));
-        $self->{removeJPanel}->setLayout('java::awt::GridLayout'->new(1, 1));
-        $self->{removeJPanel}->setMinimumSize('java::awt::Dimension'->new(30, 20));
-        my $layout = 'javax::swing::GroupLayout'->new($self);
-        $self->setLayout($layout);
-        $layout->setHorizontalGroup($layout->createParallelGroup($org::allbinary::input::automation::module::generic::configuration::profile::actions::script::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGroup($layout->createSequentialGroup()->addComponent($self->{scriptItemJPanel}, $org::allbinary::input::automation::module::generic::configuration::profile::actions::script::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, 167, $org::allbinary::input::automation::module::generic::configuration::profile::actions::script::javax::swing->{GroupLayout}->{PREFERRED_SIZE})->addPreferredGap($org::allbinary::input::automation::module::generic::configuration::profile::actions::script::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED})->addComponent($self->{removeJPanel}, $org::allbinary::input::automation::module::generic::configuration::profile::actions::script::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, 56, 32767))->addComponent($self->{newActionScriptInputJPanel}, $org::allbinary::input::automation::module::generic::configuration::profile::actions::script::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, 229, 32767)->addComponent($self->{newActionScriptConditionJPanel}, $org::allbinary::input::automation::module::generic::configuration::profile::actions::script::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, 229, 32767)->addComponent($self->{childActionScriptConditionJPanel}, $org::allbinary::input::automation::module::generic::configuration::profile::actions::script::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::input::automation::module::generic::configuration::profile::actions::script::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, 32767));
-        $layout->setVerticalGroup($layout->createParallelGroup($org::allbinary::input::automation::module::generic::configuration::profile::actions::script::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGroup($layout->createSequentialGroup()->addGroup($layout->createParallelGroup($org::allbinary::input::automation::module::generic::configuration::profile::actions::script::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addComponent($self->{scriptItemJPanel}, $org::allbinary::input::automation::module::generic::configuration::profile::actions::script::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, 31, 32767)->addComponent($self->{removeJPanel}, $org::allbinary::input::automation::module::generic::configuration::profile::actions::script::javax::swing->{GroupLayout}->{Alignment}->{TRAILING}, $org::allbinary::input::automation::module::generic::configuration::profile::actions::script::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, 31, 32767))->addPreferredGap($org::allbinary::input::automation::module::generic::configuration::profile::actions::script::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED})->addComponent($self->{childActionScriptConditionJPanel}, $org::allbinary::input::automation::module::generic::configuration::profile::actions::script::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, $org::allbinary::input::automation::module::generic::configuration::profile::actions::script::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::input::automation::module::generic::configuration::profile::actions::script::javax::swing->{GroupLayout}->{PREFERRED_SIZE})->addPreferredGap($org::allbinary::input::automation::module::generic::configuration::profile::actions::script::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED})->addComponent($self->{newActionScriptConditionJPanel}, $org::allbinary::input::automation::module::generic::configuration::profile::actions::script::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, 28, $org::allbinary::input::automation::module::generic::configuration::profile::actions::script::javax::swing->{GroupLayout}->{PREFERRED_SIZE})->addPreferredGap($org::allbinary::input::automation::module::generic::configuration::profile::actions::script::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED})->addComponent($self->{newActionScriptInputJPanel}, $org::allbinary::input::automation::module::generic::configuration::profile::actions::script::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, 30, $org::allbinary::input::automation::module::generic::configuration::profile::actions::script::javax::swing->{GroupLayout}->{PREFERRED_SIZE})));
-}
-
-use java::lang::Object ();
-
-1;
 

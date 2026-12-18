@@ -23,20 +23,21 @@ oo::class create ::ChoiceGroupImageFactory {
 
 oo::define ::ChoiceGroupImageFactory {
     method initDefaults_ChoiceGroupImageFactory {} {
-        my jset multiOff {}
-        my jset multiOn {}
-        my jset radioOff {}
-        my jset radioOn {}
-        my jset midpUtil {}
-        my jset imgMultiOffO {}
-        my jset imgMultiOnO {}
-        my jset imgRadioOffO {}
-        my jset imgRadioOnO {}
-        my jset imgMultiOff {}
-        my jset imgMultiOn {}
-        my jset imgRadioOff {}
-        my jset imgRadioOn {}
-        my jset imageArray {}
+        my variable multiOff multiOn radioOff radioOn midpUtil imgMultiOffO imgMultiOnO imgRadioOffO imgRadioOnO imgMultiOff imgMultiOn imgRadioOff imgRadioOn imageArray
+        set multiOff {}
+        set multiOn {}
+        set radioOff {}
+        set radioOn {}
+        set midpUtil {}
+        set imgMultiOffO {}
+        set imgMultiOnO {}
+        set imgRadioOffO {}
+        set imgRadioOnO {}
+        set imgMultiOff {}
+        set imgMultiOn {}
+        set imgRadioOff {}
+        set imgRadioOn {}
+        set imageArray {}
     }
     method initFields_ChoiceGroupImageFactory {} {
         my jset multiOff [jarrayfrom [list [jbyte [expr {-119}]] 80 78 71 13 10 26 10 0 0 0 13 73 72 68 82 0 0 0 10 0 0 0 11 2 3 0 0 0 59 0 [jbyte [expr {-12}]] [jbyte [expr {-117}]] 0 0 0 6 80 76 84 69 [jbyte [expr {-1}]] [jbyte [expr {-1}]] [jbyte [expr {-1}]] [jbyte [expr {-69}]] [jbyte [expr {-69}]] [jbyte [expr {-69}]] [jbyte [expr {-57}]] 75 [jbyte [expr {-33}]] [jbyte [expr {-8}]] 0 0 0 30 73 68 65 84 120 [jbyte [expr {-38}]] 99 96 96 96 96 12 101 [jbyte [expr {-8}]] [jbyte [expr {-51}]] [jbyte [expr {-32}]] [jbyte [expr {-64}]] 32 [jbyte [expr {-64}]] [jbyte [expr {-60}]] [jbyte [expr {-64}]] [jbyte [expr {-64}]] [jbyte [expr {-128}]] 11 51 [jbyte [expr {-122}]] 50 [jbyte [expr {-4}]] 6 0 63 116 3 1 53 [jbyte [expr {-108}]] 39 [jbyte [expr {-26}]] 0 0 0 0 73 69 78 68 [jbyte [expr {-82}]] 66 96 [jbyte [expr {-126}]]] {BYTE}]
@@ -70,14 +71,15 @@ oo::define ::ChoiceGroupImageFactory {
     
 
     method init {imageArray} {
+        my variable imgMultiOff imgMultiOn imgRadioOff imgRadioOn
         my jset imgMultiOff [$imageArray get 0]
-        [my jget imageArray] set 0 [my jget imgMultiOff]
+        [my jget imageArray] set 0 $imgMultiOff
         my jset imgMultiOn [$imageArray get 1]
-        [my jget imageArray] set 1 [my jget imgMultiOn]
+        [my jget imageArray] set 1 $imgMultiOn
         my jset imgRadioOff [$imageArray get 2]
-        [my jget imageArray] set 2 [my jget imgRadioOff]
+        [my jget imageArray] set 2 $imgRadioOff
         my jset imgRadioOn [$imageArray get 3]
-        [my jget imageArray] set 3 [my jget imgRadioOn]
+        [my jget imageArray] set 3 $imgRadioOn
     }
 }
 jregisterclass {javax.microedition.lcdui.ChoiceGroupImageFactory} ::ChoiceGroupImageFactory

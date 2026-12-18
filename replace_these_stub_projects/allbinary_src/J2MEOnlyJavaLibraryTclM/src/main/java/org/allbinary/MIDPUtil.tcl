@@ -30,9 +30,7 @@ oo::define ::MIDPUtil {
     }
 
     constructor {} {
-        my initDefaults_MIDPUtil
         next
-        my initFields_MIDPUtil
     }
     
     

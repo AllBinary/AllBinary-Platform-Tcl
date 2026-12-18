@@ -18,9 +18,7 @@ oo::define ::MultiPlayerGameFeatureFactory {
     
     
     constructor {} {
-        my initDefaults_MultiPlayerGameFeatureFactory
         next
-        my initFields_MultiPlayerGameFeatureFactory
     }
     
 

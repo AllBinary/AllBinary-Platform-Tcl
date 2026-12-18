@@ -24,9 +24,10 @@ oo::class create ::LineAnimation {
 
 oo::define ::LineAnimation {
     method initDefaults_LineAnimation {} {
-        my jset newLine {}
-        my jset tempLine {}
-        my jset line {}
+        my variable newLine tempLine line
+        set newLine {}
+        set tempLine {}
+        set line {}
     }
     method initFields_LineAnimation {} {
         my jset newLine [jmatrix 0 {INT} 2 2]
@@ -45,13 +46,14 @@ oo::define ::LineAnimation {
     method init {args} {
         if {[llength $args] == 2} {
             lassign $args x y
-        {*}[[my jget newLine] rowCommand 0] set 0 $x
-        {*}[[my jget newLine] rowCommand 0] set 1 $y
-        {*}[[my jget newLine] rowCommand 1] set 0 $x
-        {*}[[my jget newLine] rowCommand 1] set 1 $y
-        my jset tempLine [my jget line]
-        my jset line [my jget newLine]
-        my jset newLine [my jget tempLine]
+        my variable newLine tempLine line
+        {*}[$newLine rowCommand 0] set 0 $x
+        {*}[$newLine rowCommand 0] set 1 $y
+        {*}[$newLine rowCommand 1] set 0 $x
+        {*}[$newLine rowCommand 1] set 1 $y
+        my jset tempLine $line
+        my jset line $newLine
+        my jset newLine $tempLine
             return
         }
         return [next {*}$args]
@@ -59,13 +61,14 @@ oo::define ::LineAnimation {
     
 
     method setPosition {x y z} {
-        {*}[[my jget newLine] rowCommand 0] set 0 [{*}[[my jget line] rowCommand 1] get 0]
-        {*}[[my jget newLine] rowCommand 0] set 1 [{*}[[my jget line] rowCommand 1] get 1]
-        {*}[[my jget newLine] rowCommand 1] set 0 $x
-        {*}[[my jget newLine] rowCommand 1] set 1 $y
-        my jset tempLine [my jget line]
-        my jset line [my jget newLine]
-        my jset newLine [my jget tempLine]
+        my variable newLine tempLine line
+        {*}[$newLine rowCommand 0] set 0 [{*}[$line rowCommand 1] get 0]
+        {*}[$newLine rowCommand 0] set 1 [{*}[$line rowCommand 1] get 1]
+        {*}[$newLine rowCommand 1] set 0 $x
+        {*}[$newLine rowCommand 1] set 1 $y
+        my jset tempLine $line
+        my jset line $newLine
+        my jset newLine $tempLine
     }
     
 

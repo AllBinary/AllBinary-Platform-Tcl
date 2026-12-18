@@ -29,9 +29,7 @@ oo::define ::J2SEMath {
     }
 
     constructor {} {
-        my initDefaults_J2SEMath
         next
-        my initFields_J2SEMath
     }
     
     

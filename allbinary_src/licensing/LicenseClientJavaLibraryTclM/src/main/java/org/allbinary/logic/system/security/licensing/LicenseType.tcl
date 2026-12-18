@@ -11,42 +11,45 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.system.security.licensing
 
-package org::allbinary::logic::system::security::licensing::LicenseType;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{name} = undef;
+if {[info object isa class ::LicenseType]} {
+    oo::define ::LicenseType superclass ::JObject
+} else {
+oo::class create ::LicenseType {
+    superclass ::JObject
+}
 }
 
+oo::define ::LicenseType {
+    method initDefaults_LicenseType {} {
+        my variable name
+        set name {}
+    }
+    method initFields_LicenseType {} {
+        
+        return
+    }
+    
+    constructor {name} {
+        my initDefaults_LicenseType
+        next
+        my setName $name
+    }
+    
 
-sub new {
-    my ($class, $name) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->setName($name);
-    return $self;
+    method setName {name} {
+        my jset name $name
+    }
+    
+
+    method getName {} {
+        return [my jget name]
+    }
+}
+jregisterclass {org.allbinary.logic.system.security.licensing.LicenseType} ::LicenseType
+
+namespace eval ::LicenseType {
 }
 
-
-sub setName {
-    my ($self, $name) = @_;
-        $self->{name} = $name;
-}
-
-
-sub getName {
-    my ($self) = @_;
-        return $self->{name};
-}
-
-use java::lang::Object ();
-
-1;
 

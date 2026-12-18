@@ -24,10 +24,11 @@ oo::class create ::RTSLayerTextAnimation {
 
 oo::define ::RTSLayerTextAnimation {
     method initDefaults_RTSLayerTextAnimation {} {
-        my jset image {}
-        my jset text {}
-        my jset myFontProcessor {}
-        my jset fontHeight 0
+        my variable image text myFontProcessor fontHeight
+        set image {}
+        set text {}
+        set myFontProcessor {}
+        set fontHeight 0
     }
     method initFields_RTSLayerTextAnimation {} {
         

@@ -23,7 +23,8 @@ oo::class create ::HardwareFactory {
 
 oo::define ::HardwareFactory {
     method initDefaults_HardwareFactory {} {
-        my jset SINGLETON {}
+        my variable SINGLETON
+        set SINGLETON {}
     }
     method initFields_HardwareFactory {} {
         my jset SINGLETON [::NoHardware::getInstance]

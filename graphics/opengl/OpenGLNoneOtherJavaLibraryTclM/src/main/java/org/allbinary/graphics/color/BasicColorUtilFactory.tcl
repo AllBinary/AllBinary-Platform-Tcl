@@ -29,9 +29,7 @@ oo::define ::BasicColorUtilFactory {
     }
 
     constructor {} {
-        my initDefaults_BasicColorUtilFactory
         next
-        my initFields_BasicColorUtilFactory
     }
     
 }

@@ -11,45 +11,42 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.context.modules.storefront.statistics.users
 
-package org::allbinary::business::context::modules::storefront::statistics::users::StoreFrontUsersStatisticsView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::data::tree::dom::DomNodeInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{storeFrontUsersStatisticsInterface} = undef;
+if {[info object isa class ::StoreFrontUsersStatisticsView]} {
+    oo::define ::StoreFrontUsersStatisticsView superclass ::JObject
+} else {
+oo::class create ::StoreFrontUsersStatisticsView {
+    superclass ::JObject
+}
 }
 
+oo::define ::StoreFrontUsersStatisticsView {
+    method initDefaults_StoreFrontUsersStatisticsView {} {
+        my variable storeFrontUsersStatisticsInterface
+        set storeFrontUsersStatisticsInterface {}
+    }
+    method initFields_StoreFrontUsersStatisticsView {} {
+        
+        return
+    }
+    
+    constructor {storeFrontUsersStatisticsInterface} {
+        my initDefaults_StoreFrontUsersStatisticsView
+        next
+        my jset storeFrontUsersStatisticsInterface $storeFrontUsersStatisticsInterface
+    }
+    
 
-sub new {
-    my ($class, $storeFrontUsersStatisticsInterface) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{storeFrontUsersStatisticsInterface} = $storeFrontUsersStatisticsInterface;
-    return $self;
+    method toXmlNode {document} {
+        set hashMap [[my jget storeFrontUsersStatisticsInterface] toHashMap]
+        set node [::ModDomHelper::createNameValueNodes $document [[::StoreFrontUsersStatisticsData::getInstance] jget NAME] $hashMap]
+        return $node
+    }
+}
+jregisterclass {org.allbinary.business.context.modules.storefront.statistics.users.StoreFrontUsersStatisticsView} ::StoreFrontUsersStatisticsView {::DomNodeInterface}
+
+namespace eval ::StoreFrontUsersStatisticsView {
 }
 
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-        my $hashMap = $self->{storeFrontUsersStatisticsInterface}->toHashMap();
-        my $node = 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, 'org::allbinary::business::context::modules::storefront::statistics::users::StoreFrontUsersStatisticsData'->getInstance()->{NAME}, $hashMap);
-        return $node;
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::business::context::modules::storefront::statistics::users::StoreFrontUsersStatisticsData ();
-
-1;
 

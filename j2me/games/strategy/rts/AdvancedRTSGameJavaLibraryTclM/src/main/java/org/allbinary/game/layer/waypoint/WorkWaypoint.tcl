@@ -30,9 +30,7 @@ oo::define ::WorkWaypoint {
     }
     
     constructor {ownerLayer} {
-        my initDefaults_WorkWaypoint
         next $ownerLayer [::WorkSound::getInstance]
-        my initFields_WorkWaypoint
     }
     
     method visit {args} {

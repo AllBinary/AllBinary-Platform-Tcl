@@ -30,9 +30,7 @@ oo::define ::ImageArrayRotationAnimationCacheable {
     }
     
     constructor {anyType animationBehavior} {
-        my initDefaults_ImageArrayRotationAnimationCacheable
         next [$anyType getImageArray] [$anyType getAngleInfoP] [$anyType getTotalAngle] [$anyType getDx] [$anyType getDy] $animationBehavior
-        my initFields_ImageArrayRotationAnimationCacheable
     }
     
 

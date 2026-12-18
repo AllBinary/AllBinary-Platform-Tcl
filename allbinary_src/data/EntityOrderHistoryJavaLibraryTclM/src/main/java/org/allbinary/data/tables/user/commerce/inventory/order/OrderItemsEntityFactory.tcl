@@ -11,40 +11,44 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tables.user.commerce.inventory.order
 
-package org::allbinary::data::tables::user::commerce::inventory::order::OrderItemsEntityFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::OrderItemsEntityFactory]} {
+    oo::define ::OrderItemsEntityFactory superclass ::JObject
+} else {
+oo::class create ::OrderItemsEntityFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::OrderItemsEntityFactory {
+    method initDefaults_OrderItemsEntityFactory {} {
+    }
+    method initFields_OrderItemsEntityFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.data.tables.user.commerce.inventory.order.OrderItemsEntityFactory} ::OrderItemsEntityFactory
 
-sub getInstance {
-    my ($class) = @_;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+namespace eval ::OrderItemsEntityFactory {
+    proc getInstance {} {
+        set logUtil [::LogUtil::getInstance]
         try {
-            return 'org::allbinary::data::tables::user::commerce::inventory::order::OrderItemsEntity'->new();
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            if ($org::allbinary::data::tables::user::commerce::inventory::order::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::user::commerce::inventory::order::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{ENTITYFACTORYERROR})) {
-                $logUtil->put($commonStrings->{EXCEPTION}, "OrderItemsEntityFactory", $commonStrings->{GET_INSTANCE}, $e);
+            return [::OrderItemsEntity new]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set commonStrings [::CommonStrings::getInstance]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget ENTITYFACTORYERROR]]} {
+                $logUtil put [$commonStrings jget EXCEPTION] "OrderItemsEntityFactory" [$commonStrings jget GET_INSTANCE] $e
             }
-            return undef;
+            return {}
         }
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-
-1;
 

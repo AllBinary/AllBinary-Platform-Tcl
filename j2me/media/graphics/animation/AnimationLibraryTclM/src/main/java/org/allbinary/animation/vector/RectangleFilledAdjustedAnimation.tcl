@@ -24,8 +24,9 @@ oo::class create ::RectangleFilledAdjustedAnimation {
 
 oo::define ::RectangleFilledAdjustedAnimation {
     method initDefaults_RectangleFilledAdjustedAnimation {} {
-        my jset offsetX 0
-        my jset offsetY 0
+        my variable offsetX offsetY
+        set offsetX 0
+        set offsetY 0
     }
     method initFields_RectangleFilledAdjustedAnimation {} {
         
@@ -36,7 +37,6 @@ oo::define ::RectangleFilledAdjustedAnimation {
     constructor {width height offsetX offsetY basicColor} {
         my initDefaults_RectangleFilledAdjustedAnimation
         next $width $height $basicColor
-        my initFields_RectangleFilledAdjustedAnimation
         my jset offsetX $offsetX
         my jset offsetY $offsetY
         my setBasicColorP $basicColor

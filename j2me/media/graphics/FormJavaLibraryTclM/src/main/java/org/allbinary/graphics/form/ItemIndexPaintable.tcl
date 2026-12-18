@@ -29,9 +29,7 @@ oo::define ::ItemIndexPaintable {
     }
 
     constructor {} {
-        my initDefaults_ItemIndexPaintable
         next
-        my initFields_ItemIndexPaintable
     }
     
     

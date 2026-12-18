@@ -11,132 +11,141 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.io.file
 
-package org::allbinary::logic::io::file::FileLockUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::io::file::FileLockUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::FileLockUtil]} {
+    oo::define ::FileLockUtil superclass ::JObject
+} else {
+oo::class create ::FileLockUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::FileLockUtil {
+    method initDefaults_FileLockUtil {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_FileLockUtil {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_FileLockUtil
+        next
+        my initFields_FileLockUtil
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::io::file::FileLockUtil::instance;
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-# throws Exception
-sub getAll {
-    my ($self, $vector, $isReturnOnFailure) = @_;
-        my $fileLockVector = 'org::allbinary::util::BasicArrayListD'->new();
-        my $size = $vector->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $file = $vector->get($index);
-            my $fileLock = $self->getLock($file);
-            if (defined($fileLock)) {
-                $self->{logUtil}->putF("File Lock Obtained: " . $file->getAbsolutePath(), $self, "getAll");
-                $fileLockVector->add($fileLock);
-            } elsif ($isReturnOnFailure) {
-                $self->{logUtil}->putF("Total Locks Obtained: " . $fileLockVector->size(), $self, "getAll");
-                return $fileLockVector;
+    method getAll {vector isReturnOnFailure} {
+        my variable logUtil
+        set fileLockVector [::BasicArrayListD new]
+        set size [$vector size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set file [$vector get $index]
+            set fileLock [my getLock $file]
+            if {[expr {$fileLock ne {}}]} {
+                $logUtil putF [string cat "File Lock Obtained: " [$file getAbsolutePath]] [self] "getAll"
+                $fileLockVector add $fileLock
+            } elseif {$isReturnOnFailure} {
+                $logUtil putF [string cat "Total Locks Obtained: " [jstr [$fileLockVector size]]] [self] "getAll"
+                return $fileLockVector
             }
         }
-        $self->{logUtil}->putF("Total Locks Obtained: " . $fileLockVector->size(), $self, "getAll");
-        return $fileLockVector;
-}
+        $logUtil putF [string cat "Total Locks Obtained: " [jstr [$fileLockVector size]]] [self] "getAll"
+        return $fileLockVector
+    }
+    
 
+    method getAllPossible {vector} {
+        return [my getAll $vector false]
+    }
+    
 
-# throws Exception
-sub getAllPossible {
-    my ($self, $vector) = @_;
-        return $self->getAll($vector, 0);
-}
-
-
-# throws Exception
-sub getAllOrNone {
-    my ($self, $vector) = @_;
-        my $fileLockVector = $self->getAll($vector, 1);
-        if ($vector->size() != $fileLockVector->size()) {
-            return 'org::allbinary::util::BasicArrayListD'->new();
+    method getAllOrNone {vector} {
+        set fileLockVector [my getAll $vector true]
+        if {[expr {[$vector size] != [$fileLockVector size]}]} {
+            return [::BasicArrayListD new]
         } else {
-            return $fileLockVector;
+            return $fileLockVector
         }
-}
-
-
-# throws Exception
-sub getLock {
-    my ($self, $file) = @_;
+    }
+    
+    method getLock {args} {
+        if {[llength $args] == 1 && [joverload $args {AbFile}]} {
+            lassign $args file
         try {
-            return $self->getLock('org::allbinary::logic::io::AbFileOutputStream'->createFromAbFileAppend($file, 1));
-        } catch ($e) {
-            $self->{logUtil}->put("Exception returns null", $self, "getLock", $e);
-            return undef;
+            return [my getLock [::AbFileOutputStream::createFromAbFileAppend $file true]]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            [my jget logUtil] put "Exception returns null" [self] "getLock" $e
+            return {}
         } finally {
         }
-}
-
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub getLock {
-    my ($self, $fileOutputStream) = @_;
-        try {
-            my $fileLock = $self->getLock($fileOutputStream->getChannel());
-            return $fileLock;
-        } catch ($e) {
-            $self->{logUtil}->put("Exception returns null", $self, "getLock", $e);
-            return undef;
-        } finally {
-            $self->{logUtil}->putF("Finally - Closing FileOutputStream", $self, "getLock");
-            'org::allbinary::logic::io::StreamUtil'->getInstance()->close($fileOutputStream);
+            return
         }
-}
-
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub getLock {
-    my ($self, $fileChannel) = @_;
+        if {[llength $args] == 1 && [joverload $args {AbFileOutputStream}]} {
+            lassign $args fileOutputStream
+        my variable logUtil
         try {
-            my $fileLock = $fileChannel->tryLock();
-            return $fileLock;
-        } catch ($e) {
-            $self->{logUtil}->put("Exception returns null", $self, "getLock", $e);
-            return undef;
+            set fileLock [my getLock [$fileOutputStream getChannel]]
+            return $fileLock
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put "Exception returns null" [self] "getLock" $e
+            return {}
         } finally {
-            $self->{logUtil}->putF("Finally - Closing FileChannel", $self, "getLock");
-            $fileChannel->close();
+            $logUtil putF "Finally - Closing FileOutputStream" [self] "getLock"
+            [::StreamUtil::getInstance] close $fileOutputStream
         }
+            return
+        }
+        if {[llength $args] == 1 && [joverload $args {FileChannel}]} {
+            lassign $args fileChannel
+        my variable logUtil
+        try {
+            set fileLock [$fileChannel tryLock]
+            return $fileLock
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put "Exception returns null" [self] "getLock" $e
+            return {}
+        } finally {
+            $logUtil putF "Finally - Closing FileChannel" [self] "getLock"
+            $fileChannel close
+        }
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
+}
+jregisterclass {org.allbinary.logic.io.file.FileLockUtil} ::FileLockUtil
+
+namespace eval ::FileLockUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::FileLockUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::FileLockUtil::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use java::nio::channels::FileChannel ();
-# use java::nio::channels::FileLock ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::AbFileOutputStream ();
-use org::allbinary::logic::io::StreamUtil ();
-
-1;
 

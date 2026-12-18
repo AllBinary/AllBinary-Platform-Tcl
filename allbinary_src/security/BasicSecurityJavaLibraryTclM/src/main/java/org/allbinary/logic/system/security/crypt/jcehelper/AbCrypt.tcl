@@ -23,9 +23,10 @@ oo::class create ::AbCrypt {
 
 oo::define ::AbCrypt {
     method initDefaults_AbCrypt {} {
-        my jset tsUtil {}
-        my jset secretComposite {}
-        my jset algorithm {}
+        my variable tsUtil secretComposite algorithm
+        set tsUtil {}
+        set secretComposite {}
+        set algorithm {}
     }
     method initFields_AbCrypt {} {
         my jset tsUtil [::TsUtil::getInstance]
@@ -43,6 +44,7 @@ oo::define ::AbCrypt {
     
 
     method init {keyAsString} {
+        my variable algorithm
         set commonStrings [::CommonStrings::getInstance]
         try {
             try {
@@ -52,10 +54,10 @@ oo::define ::AbCrypt {
                 ::PreLogUtil::putOE [$commonStrings jget EXCEPTION] [self] [$commonStrings jget INIT] $e
             }
             set key [[my jget tsUtil] getByteArray $keyAsString]
-            set keySpec [[::KeySpecFactory::getInstance] getInstance [my jget algorithm] $key]
-            set keyFactory [::SecretKeyFactory::getInstance [my jget algorithm]]
+            set keySpec [[::KeySpecFactory::getInstance] getInstance $algorithm $key]
+            set keyFactory [::SecretKeyFactory::getInstance $algorithm]
             set secretKey [$keyFactory generateSecret $keySpec]
-            set cipher [::Cipher::getInstance [my jget algorithm]]
+            set cipher [::Cipher::getInstance $algorithm]
             my jset secretComposite [::SecretComposite new $secretKey $cipher $key]
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]

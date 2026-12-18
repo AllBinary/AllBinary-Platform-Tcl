@@ -30,9 +30,7 @@ oo::define ::GameFeature {
     }
     
     constructor {name} {
-        my initDefaults_GameFeature
         next $name
-        my initFields_GameFeature
     }
 }
 jregisterclass {org.allbinary.game.configuration.feature.GameFeature} ::GameFeature

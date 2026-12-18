@@ -23,8 +23,9 @@ oo::class create ::PlatformBitmapBase {
 
 oo::define ::PlatformBitmapBase {
     method initDefaults_PlatformBitmapBase {} {
-        my jset alpha 0
-        my jset basicColor {}
+        my variable alpha basicColor
+        set alpha 0
+        set basicColor {}
     }
     method initFields_PlatformBitmapBase {} {
         my jset alpha 255

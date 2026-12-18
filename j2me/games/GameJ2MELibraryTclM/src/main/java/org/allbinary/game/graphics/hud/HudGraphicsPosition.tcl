@@ -23,8 +23,9 @@ oo::class create ::HudGraphicsPosition {
 
 oo::define ::HudGraphicsPosition {
     method initDefaults_HudGraphicsPosition {} {
-        my jset anchor 0
-        my jset point {}
+        my variable anchor point
+        set anchor 0
+        set point {}
     }
     method initFields_HudGraphicsPosition {} {
         

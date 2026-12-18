@@ -11,147 +11,154 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.category
 
-package org::allbinary::business::category::CategoryAbstractFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::business::category::CategoryFactoryInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+if {[info object isa class ::CategoryAbstractFactory]} {
+    oo::define ::CategoryAbstractFactory superclass ::JObject
+} else {
+oo::class create ::CategoryAbstractFactory {
+    superclass ::JObject
+}
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-sub getRootInstance {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub getRootInstance {
-    my ($self, $categoryAbPath) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getRootInstanceFromNode {
-    my ($self, $node) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getInstance {
-    my ($self, $categoryName) = @_;
-        try {
-            if ($org::allbinary::business::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{CATEGORY})) {
-                $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "getInstance(String)");
-            }
-            my $categoryPropertiesFactoryInterface = 'org::allbinary::business::category::properties::CategoryPropertiesFactory'->new($categoryName);
-            return 'org::allbinary::business::category::Category'->new($categoryPropertiesFactoryInterface);
-        } catch ($e) {
-            if ($org::allbinary::business::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{ENTITYFACTORYERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "getInstance(String, int)", $e);
-            }
-            return undef;
+oo::define ::CategoryAbstractFactory {
+    method initDefaults_CategoryAbstractFactory {} {
+        my variable logUtil commonStrings
+        set logUtil {}
+        set commonStrings {}
+    }
+    method initFields_CategoryAbstractFactory {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_CategoryAbstractFactory
+        next
+        my initFields_CategoryAbstractFactory
+    }
+    
+    method getRootInstance {args} {
+        if {[llength $args] == 0} {
+        ::error [jexception RuntimeException {}]
+            return
         }
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($self, $rootCategoryInterface, $parentCategoryInterface, $categoryName) = @_;
-        try {
-            if ($org::allbinary::business::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{CATEGORY})) {
-                $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "getInstance(CategoryInterface, CategoryInterface, String)");
-            }
-            my $categoryPropertiesFactoryInterface = 'org::allbinary::business::category::properties::CategoryPropertiesFactory'->new($categoryName);
-            return 'org::allbinary::business::category::Category'->new($rootCategoryInterface, $parentCategoryInterface, $categoryPropertiesFactoryInterface);
-        } catch ($e) {
-            if ($org::allbinary::business::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{ENTITYFACTORYERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "getInstance(CategoryInterface, CategoryInterface , String, int)", $e);
-            }
-            return undef;
+        if {[llength $args] == 1} {
+            lassign $args categoryAbPath
+        ::error [jexception RuntimeException {}]
+            return
         }
-}
+        return [next {*}$args]
+    }
+    
+    
 
-
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($self, $node) = @_;
+    method getRootInstanceFromNode {node} {
+        ::error [jexception RuntimeException {}]
+    }
+    
+    method getInstance {args} {
+        if {[llength $args] == 1 && [joverload $args {String}]} {
+            lassign $args categoryName
+        my variable logUtil commonStrings
         try {
-            if ($org::allbinary::business::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{CATEGORY})) {
-                $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "getInstance(Node)");
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget CATEGORY]]} {
+                $logUtil putF [$commonStrings jget START] [self] "getInstance(String)"
             }
-            my $categoryPropertiesFactoryInterface = 'org::allbinary::business::category::properties::CategoryPropertiesFactory'->new($node);
-            return 'org::allbinary::business::category::Category'->new($categoryPropertiesFactoryInterface);
-        } catch ($e) {
-            if ($org::allbinary::business::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{ENTITYFACTORYERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "getInstance(Node, int)", $e);
+            set categoryPropertiesFactoryInterface [::CategoryPropertiesFactory new $categoryName]
+            return [::Category new $categoryPropertiesFactoryInterface]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget ENTITYFACTORYERROR]]} {
+                $logUtil put [$commonStrings jget EXCEPTION] [self] "getInstance(String, int)" $e
             }
-            return undef;
+            return {}
         }
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($self, $rootCategoryInterface, $parentCategoryInterface, $node) = @_;
+            return
+        }
+        if {[llength $args] == 3 && [joverload $args {CategoryInterface CategoryInterface String}]} {
+            lassign $args rootCategoryInterface parentCategoryInterface categoryName
+        my variable logUtil commonStrings
         try {
-            if ($org::allbinary::business::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{CATEGORY})) {
-                $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "getInstance(CategoryInterface, CategoryInterface, Node)");
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget CATEGORY]]} {
+                $logUtil putF [$commonStrings jget START] [self] "getInstance(CategoryInterface, CategoryInterface, String)"
             }
-            my $categoryPropertiesFactoryInterface = 'org::allbinary::business::category::properties::CategoryPropertiesFactory'->new($node);
-            return 'org::allbinary::business::category::Category'->new($rootCategoryInterface, $parentCategoryInterface, $categoryPropertiesFactoryInterface);
-        } catch ($e) {
-            if ($org::allbinary::business::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{ENTITYFACTORYERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "getInstance(CategoryInterface, CategoryInterface, Node, int)", $e);
+            set categoryPropertiesFactoryInterface [::CategoryPropertiesFactory new $categoryName]
+            return [::Category new $rootCategoryInterface $parentCategoryInterface $categoryPropertiesFactoryInterface]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget ENTITYFACTORYERROR]]} {
+                $logUtil put [$commonStrings jget EXCEPTION] [self] "getInstance(CategoryInterface, CategoryInterface , String, int)" $e
             }
-            return undef;
+            return {}
         }
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($self, $rootCategoryInterface, $parentCategoryInterface, $categoryPropertiesHashMap) = @_;
+            return
+        }
+        if {[llength $args] == 1 && [joverload $args {Node}]} {
+            lassign $args node
+        my variable logUtil commonStrings
         try {
-            if ($org::allbinary::business::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{CATEGORY})) {
-                $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "getInstance(CategoryInterface, CategoryInterface, HashMap)");
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget CATEGORY]]} {
+                $logUtil putF [$commonStrings jget START] [self] "getInstance(Node)"
             }
-            my $categoryPropertiesFactoryInterface = 'org::allbinary::business::category::properties::CategoryPropertiesFactory'->new($categoryPropertiesHashMap);
-            return 'org::allbinary::business::category::Category'->new($rootCategoryInterface, $parentCategoryInterface, $categoryPropertiesFactoryInterface);
-        } catch ($e) {
-            if ($org::allbinary::business::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{CATEGORYERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "getInstance(CategoryInterface, CategoryInterface, HashMap)", $e);
+            set categoryPropertiesFactoryInterface [::CategoryPropertiesFactory new $node]
+            return [::Category new $categoryPropertiesFactoryInterface]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget ENTITYFACTORYERROR]]} {
+                $logUtil put [$commonStrings jget EXCEPTION] [self] "getInstance(Node, int)" $e
             }
-            return undef;
+            return {}
         }
+            return
+        }
+        if {[llength $args] == 3 && [joverload $args {CategoryInterface CategoryInterface Node}]} {
+            lassign $args rootCategoryInterface parentCategoryInterface node
+        my variable logUtil commonStrings
+        try {
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget CATEGORY]]} {
+                $logUtil putF [$commonStrings jget START] [self] "getInstance(CategoryInterface, CategoryInterface, Node)"
+            }
+            set categoryPropertiesFactoryInterface [::CategoryPropertiesFactory new $node]
+            return [::Category new $rootCategoryInterface $parentCategoryInterface $categoryPropertiesFactoryInterface]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget ENTITYFACTORYERROR]]} {
+                $logUtil put [$commonStrings jget EXCEPTION] [self] "getInstance(CategoryInterface, CategoryInterface, Node, int)" $e
+            }
+            return {}
+        }
+            return
+        }
+        if {[llength $args] == 3 && [joverload $args {CategoryInterface CategoryInterface HashMap}]} {
+            lassign $args rootCategoryInterface parentCategoryInterface categoryPropertiesHashMap
+        my variable logUtil commonStrings
+        try {
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget CATEGORY]]} {
+                $logUtil putF [$commonStrings jget START] [self] "getInstance(CategoryInterface, CategoryInterface, HashMap)"
+            }
+            set categoryPropertiesFactoryInterface [::CategoryPropertiesFactory new $categoryPropertiesHashMap]
+            return [::Category new $rootCategoryInterface $parentCategoryInterface $categoryPropertiesFactoryInterface]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget CATEGORYERROR]]} {
+                $logUtil put [$commonStrings jget EXCEPTION] [self] "getInstance(CategoryInterface, CategoryInterface, HashMap)" $e
+            }
+            return {}
+        }
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
+    
+    
+}
+jregisterclass {org.allbinary.business.category.CategoryAbstractFactory} ::CategoryAbstractFactory {::CategoryFactoryInterface}
+
+namespace eval ::CategoryAbstractFactory {
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::business::category::properties::CategoryPropertiesFactory ();
-use org::allbinary::business::category::properties::CategoryPropertiesFactoryInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::string::CommonStrings ();
-use org::w3c::dom::Node ();
-use org::allbinary::business::category::CategoryFactoryInterface ();
-use org::allbinary::business::category::Category ();
-
-1;
 

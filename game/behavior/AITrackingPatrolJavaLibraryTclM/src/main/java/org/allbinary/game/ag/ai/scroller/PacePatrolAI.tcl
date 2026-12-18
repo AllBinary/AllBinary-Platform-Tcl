@@ -24,9 +24,10 @@ oo::class create ::PacePatrolAI {
 
 oo::define ::PacePatrolAI {
     method initDefaults_PacePatrolAI {} {
-        my jset trackingList {}
-        my jset firingDistance 0
-        my jset isFollowLimitedByTerrain false
+        my variable trackingList firingDistance isFollowLimitedByTerrain
+        set trackingList {}
+        set firingDistance 0
+        set isFollowLimitedByTerrain false
     }
     method initFields_PacePatrolAI {} {
         
@@ -45,11 +46,12 @@ oo::define ::PacePatrolAI {
     
 
     method processAI {allBinaryLayerManager} {
+        my variable isFollowLimitedByTerrain
         my update
         set direction [my setFiringDirectionForTargetIfInRange]
         set directionFactory [::DirectionFactory::getInstance]
         if {[expr {$direction eq [$directionFactory jget LEFT]}]} {
-            if {[expr {[expr {[my jget lastKeyDirection] != [my jget keyDirection]}] || [expr {![my jget isFollowLimitedByTerrain]}]}]} {
+            if {[expr {[expr {[my jget lastKeyDirection] != [my jget keyDirection]}] || [expr {!$isFollowLimitedByTerrain}]}]} {
                 my [jsupermethod [self class] processKeyAI] [::Canvas::staticGet_LEFT]
             }
             my jset keyDirection [::Canvas::staticGet_LEFT]
@@ -57,7 +59,7 @@ oo::define ::PacePatrolAI {
             my jset xTotalDistance 0
             my [jsupermethod [self class] processKeyAI] [::Canvas::staticGet_KEY_NUM1]
         } elseif {[expr {$direction eq [$directionFactory jget RIGHT]}]} {
-            if {[expr {[expr {[my jget lastKeyDirection] != [my jget keyDirection]}] || [expr {![my jget isFollowLimitedByTerrain]}]}]} {
+            if {[expr {[expr {[my jget lastKeyDirection] != [my jget keyDirection]}] || [expr {!$isFollowLimitedByTerrain}]}]} {
                 my [jsupermethod [self class] processKeyAI] [::Canvas::staticGet_RIGHT]
             }
             my jset keyDirection [::Canvas::staticGet_RIGHT]
@@ -71,15 +73,16 @@ oo::define ::PacePatrolAI {
     
 
     method setFiringDirectionForTargetIfInRange {} {
+        my variable trackingList
         set directionFactory [::DirectionFactory::getInstance]
         set ownerLayerInterface [my getOwnerLayerInterface]
         set direction [$directionFactory jget NOT_BORDERED_WITH]
         set lastTrackingEvent {}
         set lastTrackingLayerInterface {}
         set directionCompositeInterface {}
-        set size [[my jget trackingList] size]
+        set size [$trackingList size]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-            set lastTrackingEvent [[my jget trackingList] get 0]
+            set lastTrackingEvent [$trackingList get 0]
             set lastTrackingLayerInterface [$lastTrackingEvent getLayerInterface]
             set x [$lastTrackingLayerInterface getXP]
             set y [$lastTrackingLayerInterface getYP]
@@ -112,8 +115,9 @@ oo::define ::PacePatrolAI {
     
 
     method onMovement {trackingEvent} {
-        [my jget trackingList] clear
-        [my jget trackingList] add $trackingEvent
+        my variable trackingList
+        $trackingList clear
+        $trackingList add $trackingEvent
     }
     
 

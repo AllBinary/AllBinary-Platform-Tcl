@@ -11,119 +11,134 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.shipping
 
-package org::allbinary::business::user::commerce::shipping::ShippingMethodsFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $SHIPPINGMETHODSFILEPATHSTRING, 'java::lang::LazyStatic', sub { undef }, sub { __PACKAGE__->_static_initializer1(); };
-our $SHIPPINGMETHODSFILENAME = "shippingMethods.xml";
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{defaultShippingMethodInterface} = undef;
-    $self->{document} = undef;
-    $self->{shippingVector} = undef;
+if {[info object isa class ::ShippingMethodsFactory]} {
+    oo::define ::ShippingMethodsFactory superclass ::JObject
+} else {
+oo::class create ::ShippingMethodsFactory {
+    superclass ::JObject
+}
 }
 
-
-# Java static initializer
-sub _static_initializer1 {
-    our $_static_initialized1;
-    return if $_static_initialized1;
-    $_static_initialized1 = 1;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        my $sep = 'org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR};
-        $stringBuffer->append($sep);
-        $stringBuffer->append("generic");
-        $stringBuffer->append($sep);
-        $stringBuffer->append("shipping");
-        $stringBuffer->append($sep);
-        $SHIPPINGMETHODSFILEPATHSTRING = $stringBuffer->toString();
-}
-
-
-sub new {
-    my ($class, $abeClientInformation, $storeFrontInterface) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        my $sep = 'org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR};
-        $stringBuffer->append('org::allbinary::globals::URLGLOBALS'->getMainPath());
-        $stringBuffer->append('org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{XSLPATH});
-        $stringBuffer->append($storeFrontInterface->getName());
-        $stringBuffer->append($sep);
-        $stringBuffer->append($org::allbinary::business::user::commerce::shipping::ShippingMethodsFactory::SHIPPINGMETHODSFILEPATHSTRING);
-        my $abPath = 'org::allbinary::logic::io::path::AbPath'->new($stringBuffer->toString(), $SHIPPINGMETHODSFILENAME);
-        my $data = 'org::allbinary::logic::control::crypt::file::CryptFileReader'->new('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'->getInstance()->{UNCRYPTED_EXTENSION}, 'org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'->getInstance()->{ENCRYPTED_EXTENSION})->get($abPath);
-        $self->{document} = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create($data);
-        $self->{shippingVector} = 'org::allbinary::util::BasicArrayListD'->new();
-        my $nodeList = $self->{document}->getElementsByTagName($org::allbinary::business::user::commerce::shipping::ShippingMethodsData::NAME);
-        for (my $index = 0; $index < $nodeList->getLength(); $index++) {
-            my $node = $nodeList->item($index);
-            my $shippingMethodNodeChildren = $node->getChildNodes();
-            my $shippingMethodNameNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($org::allbinary::business::user::commerce::shipping::ShippingMethodData::NAME, $shippingMethodNodeChildren);
-            my $classNameNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($org::allbinary::business::DynamicObjectData::NAME, $shippingMethodNameNode->getChildNodes());
-            my $shippingMethodClassName = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($classNameNode);
-            my $shippingMethodInterface = 'org::allbinary::logic::system::loader::AbeFactory'->getInstance()->getInstance($abeClientInformation, $shippingMethodClassName);
-            $self->{shippingVector}->add($shippingMethodInterface);
-            my $defaultShippingMethodNameNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($org::allbinary::business::user::commerce::shipping::ShippingMethodData::DEFAULT, $shippingMethodNameNode->getChildNodes());
-            my $defaultShippingMethodNameNodeValue = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($defaultShippingMethodNameNode);
-            if (defined($defaultShippingMethodNameNodeValue) && ($defaultShippingMethodNameNodeValue cmp $org::allbinary::business::user::commerce::shipping::ShippingMethodData::DEFAULT) == 0) {
-                $self->{defaultShippingMethodInterface} = $shippingMethodInterface;
+oo::define ::ShippingMethodsFactory {
+    method initDefaults_ShippingMethodsFactory {} {
+        my variable defaultShippingMethodInterface document shippingVector
+        set defaultShippingMethodInterface {}
+        set document {}
+        set shippingVector {}
+    }
+    method initFields_ShippingMethodsFactory {} {
+        
+        
+        
+        return
+    }
+    
+    
+    constructor {abeClientInformation storeFrontInterface} {
+        my initDefaults_ShippingMethodsFactory
+        next
+        set stringBuffer [::StringMaker new]
+        set sep [[::AbPathData::getInstance] jget SEPARATOR]
+        $stringBuffer append [::URLGLOBALS::getMainPath]
+        $stringBuffer append [[::FREEBLISKET_PATH_GLOBALS::getInstance] jget XSLPATH]
+        $stringBuffer append [$storeFrontInterface getName]
+        $stringBuffer append $sep
+        $stringBuffer append [::ShippingMethodsFactory::staticGet_SHIPPINGMETHODSFILEPATHSTRING]
+        set abPath [::AbPath new [jstr $stringBuffer] [::ShippingMethodsFactory::staticGet_SHIPPINGMETHODSFILENAME]]
+        set data [[::CryptFileReader new [[::TransformInfoObjectConfigData::getInstance] jget UNCRYPTED_EXTENSION] [[::TransformInfoObjectConfigData::getInstance] jget ENCRYPTED_EXTENSION]] get $abPath]
+        my jset document [::DomDocumentHelper::create $data]
+        my jset shippingVector [::BasicArrayListD new]
+        set nodeList [[my jget document] getElementsByTagName [::ShippingMethodsData::staticGet_NAME]]
+        for {set index 0} {[expr {$index < [$nodeList getLength]}]} {jpostincr index 1} {
+            set node [$nodeList item $index]
+            set shippingMethodNodeChildren [$node getChildNodes]
+            set shippingMethodNameNode [::DomSearchHelper::getNode [::ShippingMethodData::staticGet_NAME] $shippingMethodNodeChildren]
+            set classNameNode [::DomSearchHelper::getNode [::DynamicObjectData::staticGet_NAME] [$shippingMethodNameNode getChildNodes]]
+            set shippingMethodClassName [::DomNodeHelper::getTextNodeValue $classNameNode]
+            set shippingMethodInterface [[::AbeFactory::getInstance] getInstance $abeClientInformation $shippingMethodClassName]
+            [my jget shippingVector] add $shippingMethodInterface
+            set defaultShippingMethodNameNode [::DomSearchHelper::getNode [::ShippingMethodData::staticGet_DEFAULT] [$shippingMethodNameNode getChildNodes]]
+            set defaultShippingMethodNameNodeValue [::DomNodeHelper::getTextNodeValue $defaultShippingMethodNameNode]
+            if {[expr {[expr {$defaultShippingMethodNameNodeValue ne {}}] && [expr {[jcompareto $defaultShippingMethodNameNodeValue [::ShippingMethodData::staticGet_DEFAULT]] == 0}]}]} {
+                my jset defaultShippingMethodInterface $shippingMethodInterface
             }
         }
-        if ($self->{shippingVector}->size() < 1) {
-            $self->{defaultShippingMethodInterface} = 'org::allbinary::business::user::commerce::shipping::modules::BasicWeightShippingModuleView'->new();
-            $self->{shippingVector}->add($self->{defaultShippingMethodInterface});
-            $self->{shippingVector}->add('org::allbinary::business::user::commerce::shipping::modules::NoShippingModuleView'->new());
+        if {[expr {[[my jget shippingVector] size] < 1}]} {
+            my jset defaultShippingMethodInterface [::BasicWeightShippingModuleView new]
+            [my jget shippingVector] add [my jget defaultShippingMethodInterface]
+            [my jget shippingVector] add [::NoShippingModuleView new]
         }
-    return $self;
+    }
+    
+
+    method getInstance {} {
+        return [my jget shippingVector]
+    }
+    
+
+    method getDefaultInstance {} {
+        return [my jget defaultShippingMethodInterface]
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.shipping.ShippingMethodsFactory} ::ShippingMethodsFactory
+
+namespace eval ::ShippingMethodsFactory {
+    variable SHIPPINGMETHODSFILEPATHSTRINGValue {}
+    variable SHIPPINGMETHODSFILEPATHSTRINGSet 0
+    proc staticGet_SHIPPINGMETHODSFILEPATHSTRING {} {
+        jclinit
+        variable SHIPPINGMETHODSFILEPATHSTRINGValue
+        variable SHIPPINGMETHODSFILEPATHSTRINGSet
+        if {!$SHIPPINGMETHODSFILEPATHSTRINGSet} {
+            set SHIPPINGMETHODSFILEPATHSTRINGSet 1
+            set SHIPPINGMETHODSFILEPATHSTRINGValue {}
+        }
+        return $SHIPPINGMETHODSFILEPATHSTRINGValue
+    }
+    proc staticSet_SHIPPINGMETHODSFILEPATHSTRING {value} {
+        jclinit
+        variable SHIPPINGMETHODSFILEPATHSTRINGValue
+        variable SHIPPINGMETHODSFILEPATHSTRINGSet
+        set SHIPPINGMETHODSFILEPATHSTRINGSet 1
+        set SHIPPINGMETHODSFILEPATHSTRINGValue $value
+    }
+    variable SHIPPINGMETHODSFILENAMEValue {}
+    variable SHIPPINGMETHODSFILENAMESet 0
+    proc staticGet_SHIPPINGMETHODSFILENAME {} {
+        jclinit
+        variable SHIPPINGMETHODSFILENAMEValue
+        variable SHIPPINGMETHODSFILENAMESet
+        if {!$SHIPPINGMETHODSFILENAMESet} {
+            set SHIPPINGMETHODSFILENAMESet 1
+            set SHIPPINGMETHODSFILENAMEValue "shippingMethods.xml"
+        }
+        return $SHIPPINGMETHODSFILENAMEValue
+    }
+    proc staticSet_SHIPPINGMETHODSFILENAME {value} {
+        jclinit
+        variable SHIPPINGMETHODSFILENAMEValue
+        variable SHIPPINGMETHODSFILENAMESet
+        set SHIPPINGMETHODSFILENAMESet 1
+        set SHIPPINGMETHODSFILENAMEValue $value
+    }
+    variable jclinitDone 0
+    proc jclinit {} {
+        variable jclinitDone
+        if {$jclinitDone} {return}
+        set jclinitDone 1
+        # Java static initializer
+        set stringBuffer [::StringMaker new]
+        set sep [[::AbPathData::getInstance] jget SEPARATOR]
+        $stringBuffer append $sep
+        $stringBuffer append "generic"
+        $stringBuffer append $sep
+        $stringBuffer append "shipping"
+        $stringBuffer append $sep
+        ::ShippingMethodsFactory::staticSet_SHIPPINGMETHODSFILEPATHSTRING [jstr $stringBuffer]
+        return
+    }
 }
 
-
-# throws Exception
-sub getInstance {
-    my ($self) = @_;
-        return $self->{shippingVector};
-}
-
-
-sub getDefaultInstance {
-    my ($self) = @_;
-        return $self->{defaultShippingMethodInterface};
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::DynamicObjectData ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::business::user::commerce::shipping::modules::BasicWeightShippingModuleView ();
-use org::allbinary::business::user::commerce::shipping::modules::NoShippingModuleView ();
-use org::allbinary::business::user::commerce::shipping::modules::ShippingInterface ();
-use org::allbinary::data::tree::dom::DomNodeHelper ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
-use org::allbinary::globals::FREEBLISKET_PATH_GLOBALS ();
-use org::allbinary::globals::URLGLOBALS ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::control::crypt::file::CryptFileReader ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::logic::io::path::AbPathData ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::system::loader::AbeFactory ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
-use org::allbinary::business::user::commerce::shipping::ShippingMethodsData ();
-use org::allbinary::business::user::commerce::shipping::ShippingMethodData ();
-
-1;
 

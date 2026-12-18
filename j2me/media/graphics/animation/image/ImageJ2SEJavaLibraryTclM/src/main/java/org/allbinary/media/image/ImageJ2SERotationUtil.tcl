@@ -11,129 +11,136 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image
 
-package org::allbinary::media::image::ImageJ2SERotationUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use POSIX ();
-use List::Util ();
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::image::ImageJ2SERotationUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{imageUtil} = 'org::allbinary::media::image::ImageUtil'->getInstance();
-    $self->{imageJ2SEUtil} = 'org::allbinary::media::image::ImageJ2SEUtil'->getInstance();
-    $self->{TWO_PIE} = 2 * $Math::PI;
+if {[info object isa class ::ImageJ2SERotationUtil]} {
+    oo::define ::ImageJ2SERotationUtil superclass ::JObject
+} else {
+oo::class create ::ImageJ2SERotationUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::ImageJ2SERotationUtil {
+    method initDefaults_ImageJ2SERotationUtil {} {
+        my variable imageUtil imageJ2SEUtil TWO_PIE
+        set imageUtil {}
+        set imageJ2SEUtil {}
+        set TWO_PIE 0.0
+    }
+    method initFields_ImageJ2SERotationUtil {} {
+        my jset imageUtil [::ImageUtil::getInstance]
+        my jset imageJ2SEUtil [::ImageJ2SEUtil::getInstance]
+        my jset TWO_PIE [expr {2.0 * [::Math::staticGet_PI]}]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_ImageJ2SERotationUtil
+        next
+        my initFields_ImageJ2SERotationUtil
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::media::image::ImageJ2SERotationUtil::instance;
-}
+    method getRotatedImage {bufferedImage totalAngle} {
+        return [my getRotatedImageRadians $bufferedImage [expr {[expr {[my jget TWO_PIE] * [expr {double($totalAngle)}]}] / 360.0}]]
+    }
+    
 
+    method getRotatedImageRadians {bufferedImage radians} {
+        set newBufferedImage [[my jget imageUtil] create [$bufferedImage getWidth {}] [$bufferedImage getHeight {}]]
+        return [my drawRotatedImageRadians $bufferedImage $newBufferedImage [$newBufferedImage createGraphics] $radians]
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
+    method drawRotatedImageRadians {bufferedImage newBufferedImage g radians} {
+        $g rotate $radians [expr {[$newBufferedImage getWidth {}] / 2}] [expr {[$newBufferedImage getHeight {}] / 2}]
+        $g drawImage $bufferedImage 0 0 [$bufferedImage getWidth {}] [$bufferedImage getHeight {}] {}
+        $g dispose
+        return $newBufferedImage
+    }
+    
 
+    method rotateImage {bufferedImage newBufferedImage totalAngle} {
+        set g [$newBufferedImage createGraphics]
+        $g setBackground [[my jget imageJ2SEUtil] jget TRANSPARENT_COLOR]
+        $g clearRect 0 0 [$newBufferedImage getWidth] [$newBufferedImage getHeight]
+        return [my drawRotatedImageRadians $bufferedImage $newBufferedImage $g [expr {[expr {[my jget TWO_PIE] * [expr {double($totalAngle)}]}] / 360.0}]]
+    }
+    
 
-sub getRotatedImage {
-    my ($self, $bufferedImage, $totalAngle) = @_;
-        return $self->getRotatedImageRadians($bufferedImage, $self->{TWO_PIE} * $totalAngle / 360.0);
-}
+    method createRotatedImage {bufferedImage newBufferedImage totalAngle} {
+        set g [$newBufferedImage createGraphics]
+        return [my drawRotatedImageRadians $bufferedImage $newBufferedImage $g [expr {[expr {[my jget TWO_PIE] * [expr {double($totalAngle)}]}] / 360.0}]]
+    }
+    
 
-
-sub getRotatedImageRadians {
-    my ($self, $bufferedImage, $radians) = @_;
-        my $newBufferedImage = $self->{imageUtil}->create($bufferedImage->getWidth(undef), $bufferedImage->getHeight(undef));
-        return $self->drawRotatedImageRadians($bufferedImage, $newBufferedImage, $newBufferedImage->createGraphics(), $radians);
-}
-
-
-sub drawRotatedImageRadians {
-    my ($self, $bufferedImage, $newBufferedImage, $g, $radians) = @_;
-        $g->rotate($radians, $newBufferedImage->getWidth(undef) / 2, $newBufferedImage->getHeight(undef) / 2);
-        $g->drawImage($bufferedImage, 0, 0, $bufferedImage->getWidth(undef), $bufferedImage->getHeight(undef), undef);
-        $g->dispose();
-        return $newBufferedImage;
-}
-
-
-sub rotateImage {
-    my ($self, $bufferedImage, $newBufferedImage, $totalAngle) = @_;
-        my $g = $newBufferedImage->createGraphics();
-        $g->setBackground($self->{imageJ2SEUtil}->{TRANSPARENT_COLOR});
-        $g->clearRect(0, 0, $newBufferedImage->getWidth(), $newBufferedImage->getHeight());
-        return $self->drawRotatedImageRadians($bufferedImage, $newBufferedImage, $g, $self->{TWO_PIE} * $totalAngle / 360.0);
-}
-
-
-sub createRotatedImage {
-    my ($self, $bufferedImage, $newBufferedImage, $totalAngle) = @_;
-        my $g = $newBufferedImage->createGraphics();
-        return $self->drawRotatedImageRadians($bufferedImage, $newBufferedImage, $g, $self->{TWO_PIE} * $totalAngle / 360.0);
-}
-
-
-sub getRotatedImages {
-    my ($self, $bufferedImage, $numberOfFrames, $totalAngle) = @_;
-        my $bufferedImageArray = [(undef) x ($numberOfFrames)];
-        my $arc = ($self->{TWO_PIE}) * $totalAngle / 360.0;
-        my $size = scalar(@{$bufferedImageArray});
-        for (my $index = 0; $index < $size; $index++) {
-            my $radians = ($arc / $size) * $index;
-            $bufferedImageArray->[$index] = $self->getRotatedImageRadians($bufferedImage, $radians);
+    method getRotatedImages {bufferedImage numberOfFrames totalAngle} {
+        set bufferedImageArray [jarray $numberOfFrames {} {ClassOrInterfaceType}]
+        set arc [expr {[expr {[my jget TWO_PIE] * [expr {double($totalAngle)}]}] / 360.0}]
+        set size [$bufferedImageArray length]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set radians [expr {[expr {$arc / [expr {double($size)}]}] * [expr {double($index)}]}]
+            $bufferedImageArray set $index [my getRotatedImageRadians $bufferedImage $radians]
         }
-        return $bufferedImageArray;
-}
+        return $bufferedImageArray
+    }
+    
 
-
-sub createSpriteImage {
-    my ($self, $bufferedImageArray) = @_;
-        my $columns = 9;
-        my $rows = 0;
-        my $size = scalar(@{$bufferedImageArray});
-        if ($size < $columns) {
-            $columns = $size;
+    method createSpriteImage {bufferedImageArray} {
+        set columns 9
+        set rows 0
+        set size [$bufferedImageArray length]
+        if {[expr {$size < $columns}]} {
+            set columns $size
         }
-        $rows = (int($size / $columns));
-        if ($size % $columns != 0) {
-            $rows++;
+        set rows [jdiv $size $columns]
+        if {[expr {[jrem $size $columns] != 0}]} {
+            jpostincr rows 1
         }
-        my $firstBufferedImage = $bufferedImageArray->[0];
-        my $bufferedImage = $self->{imageUtil}->create($firstBufferedImage->getWidth(undef) * $columns, $firstBufferedImage->getHeight(undef) * $rows);
-        my $g = $bufferedImage->createGraphics();
-        my $columnIndex = 0;
-        my $rowIndex = 0;
-        my $nextBufferedImage = undef;
-        for (my $index = 0; $index < $size; $index++) {
-            if (int($index / 9) != 0 && $index % 9 == 0) {
-                $rowIndex++;
-                $columnIndex = 0;
+        set firstBufferedImage [$bufferedImageArray get 0]
+        set bufferedImage [[my jget imageUtil] create [expr {[$firstBufferedImage getWidth {}] * $columns}] [expr {[$firstBufferedImage getHeight {}] * $rows}]]
+        set g [$bufferedImage createGraphics]
+        set columnIndex 0
+        set rowIndex 0
+        set nextBufferedImage {}
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            if {[expr {[expr {[jdiv $index 9] != 0}] && [expr {[jrem $index 9] == 0}]}]} {
+                jpostincr rowIndex 1
+                set columnIndex 0
             }
-            $nextBufferedImage = $bufferedImageArray->[$index];
-            $g->drawImage($nextBufferedImage, $nextBufferedImage->getWidth(undef) * $columnIndex, $nextBufferedImage->getHeight(undef) * $rowIndex, $nextBufferedImage->getWidth(undef), $nextBufferedImage->getHeight(undef), undef);
-            $columnIndex++;
+            set nextBufferedImage [$bufferedImageArray get $index]
+            $g drawImage $nextBufferedImage [expr {[$nextBufferedImage getWidth {}] * $columnIndex}] [expr {[$nextBufferedImage getHeight {}] * $rowIndex}] [$nextBufferedImage getWidth {}] [$nextBufferedImage getHeight {}] {}
+            jpostincr columnIndex 1
         }
-        $g->dispose();
-        return $bufferedImage;
+        $g dispose
+        return $bufferedImage
+    }
+}
+jregisterclass {org.allbinary.media.image.ImageJ2SERotationUtil} ::ImageJ2SERotationUtil
+
+namespace eval ::ImageJ2SERotationUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::ImageJ2SERotationUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::ImageJ2SERotationUtil::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use java::awt::Graphics2D ();
-# use java::awt::Image ();
-# use java::awt::image::BufferedImage ();
-use org::allbinary::media::image::ImageUtil ();
-use org::allbinary::media::image::ImageJ2SEUtil ();
-
-1;
 

@@ -29,9 +29,7 @@ oo::define ::CapitalEventHandlerFactory {
     }
 
     constructor {} {
-        my initDefaults_CapitalEventHandlerFactory
         next
-        my initFields_CapitalEventHandlerFactory
     }
     
     

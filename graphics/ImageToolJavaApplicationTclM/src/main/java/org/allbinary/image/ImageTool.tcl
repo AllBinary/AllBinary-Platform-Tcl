@@ -11,56 +11,77 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.image
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ARunnable}
 
-package org::allbinary::image::ImageTool;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::ImageTool]} {
+    oo::define ::ImageTool superclass ::JObject
+} else {
+oo::class create ::ImageTool {
+    superclass ::JObject
+}
 }
 
+oo::define ::ImageTool {
+    method initDefaults_ImageTool {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_ImageTool {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_ImageTool
+        next
+        my initFields_ImageTool
+    }
+    
+}
+jregisterclass {org.allbinary.image.ImageTool} ::ImageTool
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+namespace eval ::ImageTool {
+    proc main {args} {
+        ::EventQueue::invokeLater [::ImageTool_ImageTool_Anon_main_1 new]
+    }
 }
 
+if {[info object isa class ::ImageTool_ImageTool_Anon_main_1]} {
+    oo::define ::ImageTool_ImageTool_Anon_main_1 superclass ::ARunnable
+} else {
+oo::class create ::ImageTool_ImageTool_Anon_main_1 {
+    superclass ::ARunnable
+}
+}
 
-sub main {
-    my ($class, $args) = @_;
-        $org::allbinary::image::java::awt->{EventQueue}->invokeLater(do {
-            package org::allbinary::thread::ARunnable::AnonymousN65805 { our @ISA = ('org::allbinary::thread::ARunnable', 'java::lang::Object');
-            
+oo::define ::ImageTool_ImageTool_Anon_main_1 {
+    method initDefaults_ImageTool_ImageTool_Anon_main_1 {} {
+    }
+    method initFields_ImageTool_ImageTool_Anon_main_1 {} {
+        return
+    }
+        
+    constructor {} {
+            next
+        }
+        
 
-            sub run {
-                my ($self) = @_;
-                my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-                my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-                try {
-                    $logUtil->putF($commonStrings->{START}, $self, $commonStrings->{RUN});
-                    'org::allbinary::image::gui::ImageToolJFrame'->new()->setVisible(1);
-                } catch ($e) {
-                    $logUtil->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{RUN}, $e);
-                }
+        method run {} {
+            set logUtil [::LogUtil::getInstance]
+            set commonStrings [::CommonStrings::getInstance]
+            try {
+                $logUtil putF [$commonStrings jget START] [self] [$commonStrings jget RUN]
+                [::ImageToolJFrame new] setVisible true
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+                $logUtil put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget RUN] $e
             }
-            }
-            'org::allbinary::thread::ARunnable::AnonymousN65805'->can('new') ? 'org::allbinary::thread::ARunnable::AnonymousN65805'->new() : bless({}, 'org::allbinary::thread::ARunnable::AnonymousN65805')
-        });
+        }
+}
+jregisterclass {org.allbinary.image.ImageTool_ImageTool_Anon_main_1} ::ImageTool_ImageTool_Anon_main_1
+
+namespace eval ::ImageTool_ImageTool_Anon_main_1 {
 }
 
-use java::lang::Object ();
-use org::allbinary::thread::ARunnable ();
-use org::allbinary::image::gui::ImageToolJFrame ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-
-1;
 

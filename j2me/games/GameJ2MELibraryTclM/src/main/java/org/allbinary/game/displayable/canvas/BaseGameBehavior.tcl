@@ -30,9 +30,7 @@ oo::define ::BaseGameBehavior {
     }
 
     constructor {} {
-        my initDefaults_BaseGameBehavior
         next
-        my initFields_BaseGameBehavior
     }
     
     

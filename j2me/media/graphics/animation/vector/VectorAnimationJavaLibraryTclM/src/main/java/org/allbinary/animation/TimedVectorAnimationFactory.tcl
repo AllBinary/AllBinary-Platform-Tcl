@@ -29,9 +29,7 @@ oo::define ::TimedVectorAnimationFactory {
     }
 
     constructor {} {
-        my initDefaults_TimedVectorAnimationFactory
         next
-        my initFields_TimedVectorAnimationFactory
     }
     
 

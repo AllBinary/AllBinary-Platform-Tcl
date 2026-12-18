@@ -20,9 +20,7 @@ oo::define ::NullRotationAnimation {
     
     
     constructor {angleInfo circularIndexUtil animationBehavior} {
-        my initDefaults_NullRotationAnimation
         next $angleInfo $circularIndexUtil $animationBehavior
-        my initFields_NullRotationAnimation
     }
     
 

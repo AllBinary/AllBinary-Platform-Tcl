@@ -11,31 +11,52 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.android.input.motion
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::MotionEventProcessor}
 
-package org::allbinary::android::input::motion::NoMotionEventProcessor;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::android::input::motion::MotionEventProcessor';
-
-tie our $SINGLETON, 'java::lang::LazyStatic', sub { 'org::allbinary::android::input::motion::MotionEventProcessor'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    return $self;
+if {[info object isa class ::NoMotionEventProcessor]} {
+    oo::define ::NoMotionEventProcessor superclass ::MotionEventProcessor
+} else {
+oo::class create ::NoMotionEventProcessor {
+    superclass ::MotionEventProcessor
+}
 }
 
+oo::define ::NoMotionEventProcessor {
+    method initDefaults_NoMotionEventProcessor {} {
+    }
+    method initFields_NoMotionEventProcessor {} {
+        return
+    }
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::android::input::motion::NoMotionEventProcessor::SINGLETON;
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.android.input.motion.NoMotionEventProcessor} ::NoMotionEventProcessor
+
+namespace eval ::NoMotionEventProcessor {
+    variable SINGLETONValue {}
+    variable SINGLETONSet 0
+    proc staticGet_SINGLETON {} {
+        variable SINGLETONValue
+        variable SINGLETONSet
+        if {!$SINGLETONSet} {
+            set SINGLETONSet 1
+            set SINGLETONValue [::MotionEventProcessor new]
+        }
+        return $SINGLETONValue
+    }
+    proc staticSet_SINGLETON {value} {
+        variable SINGLETONValue
+        variable SINGLETONSet
+        set SINGLETONSet 1
+        set SINGLETONValue $value
+    }
+    proc getInstance {} {
+        return [::NoMotionEventProcessor::staticGet_SINGLETON]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::android::input::motion::MotionEventProcessor ();
-
-1;
 

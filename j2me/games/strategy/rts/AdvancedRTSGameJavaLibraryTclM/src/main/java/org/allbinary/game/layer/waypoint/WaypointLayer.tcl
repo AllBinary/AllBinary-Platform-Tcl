@@ -30,9 +30,7 @@ oo::define ::WaypointLayer {
     }
     
     constructor {remoteInfo parentLayer groupInterface rootName name animationInterfaceFactoryInterface proceduralAnimationInterfaceFactoryInterface rectangle x y} {
-        my initDefaults_WaypointLayer
         next $remoteInfo $parentLayer [::AdvancedRTSProperties::createProperties] $groupInterface $rootName $name [::Health new 1000] [::NullRTSFormInputFactory::getInstance] $animationInterfaceFactoryInterface $animationInterfaceFactoryInterface $animationInterfaceFactoryInterface $animationInterfaceFactoryInterface $animationInterfaceFactoryInterface $proceduralAnimationInterfaceFactoryInterface $rectangle $x $y [::TileLayerPositionIntoViewPosition new]
-        my initFields_WaypointLayer
         my setCollidableInferface [::CollidableWaypointBehavior new true]
         [my getWaypointBehavior] setWaypoint [::Waypoint new [self] [::AttackSound::getInstance]]
         my setAnimationInterface [my jget indexedButShouldBeRotationAnimationInterface]

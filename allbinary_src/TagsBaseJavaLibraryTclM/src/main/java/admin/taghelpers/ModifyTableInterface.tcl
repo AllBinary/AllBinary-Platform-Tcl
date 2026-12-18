@@ -11,36 +11,41 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.taghelpers
 
-# Java interface
-package admin::taghelpers::ModifyTableInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-# throws Exception
-sub insert {
-    my ($self) = @_;
-    die "abstract method insert";
+if {[info object isa class ::ModifyTableInterface]} {
+    oo::define ::ModifyTableInterface superclass ::JObject
+} else {
+oo::class create ::ModifyTableInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::ModifyTableInterface {
+    method initDefaults_ModifyTableInterface {} {
+    }
+    method initFields_ModifyTableInterface {} {
+        return
+    }
+    
 
-# throws Exception
-sub delete {
-    my ($self) = @_;
-    die "abstract method delete";
+    method insert {} {
+        ::error [jexception AbstractMethodError insert]
+    }
+    
+
+    method delete {} {
+        ::error [jexception AbstractMethodError delete]
+    }
+    
+
+    method update {} {
+        ::error [jexception AbstractMethodError update]
+    }
+}
+jregisterclass {admin.taghelpers.ModifyTableInterface} ::ModifyTableInterface
+
+namespace eval ::ModifyTableInterface {
 }
 
-
-# throws Exception
-sub update {
-    my ($self) = @_;
-    die "abstract method update";
-}
-
-
-1;
 

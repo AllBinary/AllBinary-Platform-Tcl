@@ -11,8 +11,9 @@ oo::class create ::OpenGLStrings {
 
 oo::define ::OpenGLStrings {
     method initDefaults_OpenGLStrings {} {
-        my jset GL_ERROR_LABEL {}
-        my jset SET {}
+        my variable GL_ERROR_LABEL SET
+        set GL_ERROR_LABEL {}
+        set SET {}
     }
     method initFields_OpenGLStrings {} {
         my jset GL_ERROR_LABEL "GLError: "

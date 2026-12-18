@@ -23,11 +23,12 @@ oo::class create ::RendererStrings {
 
 oo::define ::RendererStrings {
     method initDefaults_RendererStrings {} {
-        my jset ON_SURFACE_CREATED {}
-        my jset ON_SURFACE_CHANGED {}
-        my jset ON_DRAW_FRAME {}
-        my jset ON_DRAW_FRAME_THREED {}
-        my jset ON_DRAW_FRAME_2D {}
+        my variable ON_SURFACE_CREATED ON_SURFACE_CHANGED ON_DRAW_FRAME ON_DRAW_FRAME_THREED ON_DRAW_FRAME_2D
+        set ON_SURFACE_CREATED {}
+        set ON_SURFACE_CHANGED {}
+        set ON_DRAW_FRAME {}
+        set ON_DRAW_FRAME_THREED {}
+        set ON_DRAW_FRAME_2D {}
     }
     method initFields_RendererStrings {} {
         my jset ON_SURFACE_CREATED "onSurfaceCreated"

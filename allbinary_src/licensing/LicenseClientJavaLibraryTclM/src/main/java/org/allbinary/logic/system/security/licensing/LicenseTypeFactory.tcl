@@ -11,52 +11,71 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.system.security.licensing
 
-package org::allbinary::logic::system::security::licensing::LicenseTypeFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::system::security::licensing::LicenseTypeFactory'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{UNKNOWN} = 'org::allbinary::logic::system::security::licensing::LicenseType'->new('org::allbinary::string::CommonStrings'->getInstance()->{UNKNOWN});
-    $self->{DEMO} = 'org::allbinary::logic::system::security::licensing::LicenseType'->new("Demo");
-    $self->{NORMAL} = 'org::allbinary::logic::system::security::licensing::LicenseType'->new("Normal");
+if {[info object isa class ::LicenseTypeFactory]} {
+    oo::define ::LicenseTypeFactory superclass ::JObject
+} else {
+oo::class create ::LicenseTypeFactory {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
+oo::define ::LicenseTypeFactory {
+    method initDefaults_LicenseTypeFactory {} {
+        my variable UNKNOWN DEMO NORMAL
+        set UNKNOWN {}
+        set DEMO {}
+        set NORMAL {}
+    }
+    method initFields_LicenseTypeFactory {} {
+        my jset UNKNOWN [::LicenseType new [[::CommonStrings::getInstance] jget UNKNOWN]]
+        my jset DEMO [::LicenseType new "Demo"]
+        my jset NORMAL [::LicenseType new "Normal"]
+        return
+    }
 
+    constructor {} {
+        my initDefaults_LicenseTypeFactory
+        next
+        my initFields_LicenseTypeFactory
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::system::security::licensing::LicenseTypeFactory::instance;
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($self, $name) = @_;
-        if ($self->{DEMO}->getName()->compareTo($name) == 0) {
-            return $self->{DEMO};
-        } elsif ($self->{NORMAL}->getName()->compareTo($name) == 0) {
-            return $self->{NORMAL};
+    method getInstance {name} {
+        my variable DEMO NORMAL
+        if {[expr {[[$DEMO getName] compareTo $name] == 0}]} {
+            return $DEMO
+        } elseif {[expr {[[$NORMAL getName] compareTo $name] == 0}]} {
+            return $NORMAL
         }
-        return $self->{UNKNOWN};
+        return [my jget UNKNOWN]
+    }
+}
+jregisterclass {org.allbinary.logic.system.security.licensing.LicenseTypeFactory} ::LicenseTypeFactory
+
+namespace eval ::LicenseTypeFactory {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::LicenseTypeFactory new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::LicenseTypeFactory::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::system::security::licensing::LicenseType ();
-
-1;
 

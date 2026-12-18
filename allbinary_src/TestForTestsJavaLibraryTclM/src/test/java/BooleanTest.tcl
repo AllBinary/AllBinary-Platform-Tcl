@@ -1,23 +1,29 @@
 # Generated Code Do Not Modify
 
-package BooleanTest;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::BooleanTest]} {
+    oo::define ::BooleanTest superclass ::JObject
+} else {
+oo::class create ::BooleanTest {
+    superclass ::JObject
+}
 }
 
-use java::lang::Object ();
-use org::junit::jupiter::api::Assertions ();
-use org::junit::jupiter::api::DisplayName ();
-use org::junit::jupiter::api::Test ();
+oo::define ::BooleanTest {
+    method initDefaults_BooleanTest {} {
+    }
+    method initFields_BooleanTest {} {
+        return
+    }
 
-1;
+    constructor {} {
+        my initDefaults_BooleanTest
+        next
+        my initFields_BooleanTest
+    }
+}
+jregisterclass {BooleanTest} ::BooleanTest
+
+namespace eval ::BooleanTest {
+}
+
 

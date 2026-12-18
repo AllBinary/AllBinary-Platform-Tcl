@@ -30,9 +30,7 @@ oo::define ::CustomTextBox2 {
     }
     
     constructor {cmdListener label text maxSize constraints font backgroundBasicColor foregroundBasicColor} {
-        my initDefaults_CustomTextBox2
         next $cmdListener $label $text $maxSize $constraints $font $backgroundBasicColor $foregroundBasicColor
-        my initFields_CustomTextBox2
         [my getTextFieldItem] setFocus true
     }
 }

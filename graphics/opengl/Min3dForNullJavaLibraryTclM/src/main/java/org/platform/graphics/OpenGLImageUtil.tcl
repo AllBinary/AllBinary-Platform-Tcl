@@ -18,9 +18,7 @@ oo::define ::OpenGLImageUtil {
     }
 
     constructor {} {
-        my initDefaults_OpenGLImageUtil
         next
-        my initFields_OpenGLImageUtil
     }
     
 }

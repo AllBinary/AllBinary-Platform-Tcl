@@ -1,26 +1,33 @@
 # Generated Code Do Not Modify
+# package org.allbinary.device
 
-package org::allbinary::device::OpenGLESGraphicsFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::OpenGLESGraphicsFactory]} {
+    oo::define ::OpenGLESGraphicsFactory superclass ::JObject
+} else {
+oo::class create ::OpenGLESGraphicsFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::OpenGLESGraphicsFactory {
+    method initDefaults_OpenGLESGraphicsFactory {} {
+    }
+    method initFields_OpenGLESGraphicsFactory {} {
+        return
+    }
 
-sub getOpenGLESGraphicsInstance {
-    my ($self) = @_;
-        return undef;
+    constructor {} {
+        next
+    }
+    
+
+    method getOpenGLESGraphicsInstance {} {
+        return {}
+    }
+}
+jregisterclass {org.allbinary.device.OpenGLESGraphicsFactory} ::OpenGLESGraphicsFactory
+
+namespace eval ::OpenGLESGraphicsFactory {
 }
 
-use java::lang::Object ();
-
-1;
 

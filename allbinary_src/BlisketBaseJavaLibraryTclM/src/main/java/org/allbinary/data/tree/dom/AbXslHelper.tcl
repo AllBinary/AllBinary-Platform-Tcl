@@ -11,64 +11,78 @@
 # Created By: Travis Berthelot
 # 
 # Generated Code Do Not Modify
+# package org.allbinary.data.tree.dom
 
-package org::allbinary::data::tree::dom::AbXslHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::data::tree::dom::AbXslHelper'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::AbXslHelper]} {
+    oo::define ::AbXslHelper superclass ::JObject
+} else {
+oo::class create ::AbXslHelper {
+    superclass ::JObject
+}
 }
 
+oo::define ::AbXslHelper {
+    method initDefaults_AbXslHelper {} {
+    }
+    method initFields_AbXslHelper {} {
+        return
+    }
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::data::tree::dom::AbXslHelper::instance;
-}
-
-
-# throws Exception
-sub translate {
-    my ($self, $xslFile, $xmlFile) = @_;
-        return $self->translate($xslFile->getAbsolutePath(), $xmlFile->getAbsolutePath());
-}
-
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub translate {
-    my ($self, $xslPath, $xmlPath) = @_;
-        return $self->translate($xslPath->getPath(), $xmlPath->getPath());
-}
-
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub translate {
-    my ($self, $xsltFilePath, $xmlFilePath) = @_;
-        try {
-            my $outputStream = 'java::io::ByteArrayOutputStream'->new();
-            return 'org::allbinary::data::tree::dom::XslHelper'->getInstance()->translate('javax::xml::transform::stream::StreamSource'->new($xsltFilePath), 'javax::xml::transform::stream::StreamSource'->new($xmlFilePath), 'javax::xml::transform::stream::StreamResult'->new($outputStream))->toString();
-        } catch ($e) {
-            die $e;
+    constructor {} {
+        next
+    }
+    
+    
+    method translate {args} {
+        if {[llength $args] == 2 && [joverload $args {AbFile AbFile}]} {
+            lassign $args xslFile xmlFile
+        return [my translate [$xslFile getAbsolutePath] [$xmlFile getAbsolutePath]]
+            return
         }
+        if {[llength $args] == 2 && [joverload $args {AbPath AbPath}]} {
+            lassign $args xslPath xmlPath
+        return [my translate [$xslPath getPath] [$xmlPath getPath]]
+            return
+        }
+        if {[llength $args] == 2 && [joverload $args {String String}]} {
+            lassign $args xsltFilePath xmlFilePath
+        try {
+            set outputStream [::ByteArrayOutputStream new]
+            return [jstr [[::XslHelper::getInstance] translate [::StreamSource new $xsltFilePath] [::StreamSource new $xmlFilePath] [::StreamResult new $outputStream]]]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error $e
+        }
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
+}
+jregisterclass {org.allbinary.data.tree.dom.AbXslHelper} ::AbXslHelper
+
+namespace eval ::AbXslHelper {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::AbXslHelper new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::AbXslHelper::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use java::io::ByteArrayOutputStream ();
-# use javax::xml::transform::stream::StreamResult ();
-# use javax::xml::transform::stream::StreamSource ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::data::tree::dom::XslHelper ();
-
-1;
 

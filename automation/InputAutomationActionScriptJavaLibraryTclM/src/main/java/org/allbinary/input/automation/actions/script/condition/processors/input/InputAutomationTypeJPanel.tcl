@@ -11,56 +11,61 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.actions.script.condition.processors.input
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::JPanel}
 
-package org::allbinary::input::automation::actions::script::condition::processors::input::InputAutomationTypeJPanel;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{inputAutomationTypeJComboBox} = undef;
-    $self->{jLabel1} = undef;
+if {[info object isa class ::InputAutomationTypeJPanel]} {
+    oo::define ::InputAutomationTypeJPanel superclass ::JPanel
+} else {
+oo::class create ::InputAutomationTypeJPanel {
+    superclass ::JPanel
+}
 }
 
+oo::define ::InputAutomationTypeJPanel {
+    method initDefaults_InputAutomationTypeJPanel {} {
+        my variable inputAutomationTypeJComboBox jLabel1
+        set inputAutomationTypeJComboBox {}
+        set jLabel1 {}
+    }
+    method initFields_InputAutomationTypeJPanel {} {
+        
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_InputAutomationTypeJPanel
+        next
+        my initComponents
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->initComponents();
-    return $self;
+    method getInputAutomationTypeJComboBox {} {
+        return [my jget inputAutomationTypeJComboBox]
+    }
+    
+
+    method setInputAutomationTypeJComboBox {inputAutomationTypeJComboBox} {
+        my jset inputAutomationTypeJComboBox $inputAutomationTypeJComboBox
+    }
+    
+
+    method initComponents {} {
+        my variable inputAutomationTypeJComboBox jLabel1
+        my jset inputAutomationTypeJComboBox [::JComboBox new]
+        my jset jLabel1 [::JLabel new]
+        $inputAutomationTypeJComboBox setModel [::DefaultComboBoxModel new [jarrayfrom [list "DirectX" "DirectX 8" "Low Level" "Java Robot"] {ClassOrInterfaceType}]]
+        $jLabel1 setText "Input Type:"
+        set layout [::GroupLayout new [self]]
+        my setLayout $layout
+        $layout setHorizontalGroup [[$layout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGroup [[[[$layout createSequentialGroup] addComponent $jLabel1] addPreferredGap [[::LayoutStyle::staticGet_ComponentPlacement] jget RELATED]] addComponent $inputAutomationTypeJComboBox 0 98 [::Short::staticGet_MAX_VALUE]]]
+        $layout setVerticalGroup [[$layout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGroup [[[$layout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget BASELINE]] addComponent $jLabel1] addComponent $inputAutomationTypeJComboBox [::GroupLayout::staticGet_PREFERRED_SIZE] [::GroupLayout::staticGet_DEFAULT_SIZE] [::GroupLayout::staticGet_PREFERRED_SIZE]]]
+    }
+}
+jregisterclass {org.allbinary.input.automation.actions.script.condition.processors.input.InputAutomationTypeJPanel} ::InputAutomationTypeJPanel
+
+namespace eval ::InputAutomationTypeJPanel {
 }
 
-
-sub getInputAutomationTypeJComboBox {
-    my ($self) = @_;
-        return $self->{inputAutomationTypeJComboBox};
-}
-
-
-sub setInputAutomationTypeJComboBox {
-    my ($self, $inputAutomationTypeJComboBox) = @_;
-        $self->{inputAutomationTypeJComboBox} = $inputAutomationTypeJComboBox;
-}
-
-
-sub initComponents {
-    my ($self) = @_;
-        $self->{inputAutomationTypeJComboBox} = 'javax::swing::JComboBox'->new();
-        $self->{jLabel1} = 'javax::swing::JLabel'->new();
-        $self->{inputAutomationTypeJComboBox}->setModel('javax::swing::DefaultComboBoxModel'->new(["DirectX", "DirectX 8", "Low Level", "Java Robot"]));
-        $self->{jLabel1}->setText("Input Type:");
-        my $layout = 'javax::swing::GroupLayout'->new($self);
-        $self->setLayout($layout);
-        $layout->setHorizontalGroup($layout->createParallelGroup($org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGroup($layout->createSequentialGroup()->addComponent($self->{jLabel1})->addPreferredGap($org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{LayoutStyle}->{ComponentPlacement}->{RELATED})->addComponent($self->{inputAutomationTypeJComboBox}, 0, 98, 32767)));
-        $layout->setVerticalGroup($layout->createParallelGroup($org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGroup($layout->createParallelGroup($org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{GroupLayout}->{Alignment}->{BASELINE})->addComponent($self->{jLabel1})->addComponent($self->{inputAutomationTypeJComboBox}, $org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{GroupLayout}->{PREFERRED_SIZE}, $org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::input::automation::actions::script::condition::processors::input::javax::swing->{GroupLayout}->{PREFERRED_SIZE})));
-}
-
-use java::lang::Object ();
-
-1;
 

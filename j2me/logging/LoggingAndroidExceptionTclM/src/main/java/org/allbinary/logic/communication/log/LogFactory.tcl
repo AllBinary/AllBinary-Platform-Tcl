@@ -11,42 +11,43 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.log
 
 #ActualPlatform
-package org::allbinary::logic::communication::log::LogFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::LogFactory]} {
+    oo::define ::LogFactory superclass ::JObject
+} else {
+oo::class create ::LogFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::LogFactory {
+    method initDefaults_LogFactory {} {
+    }
+    method initFields_LogFactory {} {
+        return
+    }
 
-sub getInstance {
-    my ($class, $specialMessage, $anyType, $functionName, $exception) = @_;
-        return 'org::allbinary::logic::communication::log::Log'->new($specialMessage, $anyType, $functionName, $exception);
+    constructor {} {
+        next
+    }
+    
+    
+    
+}
+jregisterclass {org.allbinary.logic.communication.log.LogFactory} ::LogFactory
+
+namespace eval ::LogFactory {
+    proc getInstance {specialMessage anyType functionName exception} {
+        return [::Log new $specialMessage $anyType $functionName $exception]
+    }
+    proc getInstanceF {specialMessage anyType functionName} {
+        return {}
+    }
+    proc getInstanceSE {specialMessage className functionName exception} {
+        return [::LogFactory::getInstance $specialMessage $className $functionName $exception]
+    }
 }
 
-
-sub getInstanceF {
-    my ($class, $specialMessage, $anyType, $functionName) = @_;
-        return undef;
-}
-
-
-sub getInstanceSE {
-    my ($class, $specialMessage, $className, $functionName, $exception) = @_;
-        return 'org::allbinary::logic::communication::log::LogFactory'->getInstance($specialMessage, $className, $functionName, $exception);
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::communication::log::Log ();
-
-1;
 

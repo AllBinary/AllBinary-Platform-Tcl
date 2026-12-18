@@ -11,47 +11,51 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.advertisement.campaign
 
-# Java interface
-package org::allbinary::business::advertisement::campaign::AdvertisementCampaignInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getName {
-    my ($self) = @_;
-    die "abstract method getName";
+if {[info object isa class ::AdvertisementCampaignInterface]} {
+    oo::define ::AdvertisementCampaignInterface superclass ::JObject
+} else {
+oo::class create ::AdvertisementCampaignInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::AdvertisementCampaignInterface {
+    method initDefaults_AdvertisementCampaignInterface {} {
+    }
+    method initFields_AdvertisementCampaignInterface {} {
+        return
+    }
+    
 
-sub getComponent {
-    my ($self) = @_;
-    die "abstract method getComponent";
+    method getName {} {
+        ::error [jexception AbstractMethodError getName]
+    }
+    
+
+    method getComponent {} {
+        ::error [jexception AbstractMethodError getComponent]
+    }
+    
+
+    method setName {name} {
+        ::error [jexception AbstractMethodError setName]
+    }
+    
+
+    method setComponentName {name} {
+        ::error [jexception AbstractMethodError setComponentName]
+    }
+    
+
+    method search {advertisementSearchInterface} {
+        ::error [jexception AbstractMethodError search]
+    }
+}
+jregisterclass {org.allbinary.business.advertisement.campaign.AdvertisementCampaignInterface} ::AdvertisementCampaignInterface
+
+namespace eval ::AdvertisementCampaignInterface {
 }
 
-
-sub setName {
-    my ($self, $name) = @_;
-    die "abstract method setName";
-}
-
-
-sub setComponentName {
-    my ($self, $name) = @_;
-    die "abstract method setComponentName";
-}
-
-
-sub search {
-    my ($self, $advertisementSearchInterface) = @_;
-    die "abstract method search";
-}
-
-use org::allbinary::business::advertisement::AdvertisementsInterface ();
-use org::allbinary::business::advertisement::search::AdvertisementSearchInterface ();
-
-1;
 

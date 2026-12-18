@@ -11,84 +11,91 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.system.security.licensing
 
-package org::allbinary::logic::system::security::licensing::AbeNoLicense;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::logic::system::security::licensing::AbeLicenseInterface';
-
-tie our $abeNoLicense, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::system::security::licensing::AbeNoLicense'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{serverVector} = 'org::allbinary::util::BasicArrayListD'->new();
+if {[info object isa class ::AbeNoLicense]} {
+    oo::define ::AbeNoLicense superclass ::JObject
+} else {
+oo::class create ::AbeNoLicense {
+    superclass ::JObject
+}
 }
 
+oo::define ::AbeNoLicense {
+    method initDefaults_AbeNoLicense {} {
+        my variable serverVector
+        set serverVector {}
+    }
+    method initFields_AbeNoLicense {} {
+        my jset serverVector [::BasicArrayListD new]
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_AbeNoLicense
+        next
+        my initFields_AbeNoLicense
+    }
+    
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+    method hasKey {} {
+        return false
+    }
+    
+
+    method getKey {keyName} {
+        return [[::StringUtil::getInstance] jget EMPTY_STRING]
+    }
+    
+
+    method getLicenseId {} {
+        return [[::StringUtil::getInstance] jget EMPTY_STRING]
+    }
+    
+
+    method getSpecial {} {
+        return [[::StringUtil::getInstance] jget EMPTY_STRING]
+    }
+    
+
+    method getServers {} {
+        return [my jget serverVector]
+    }
+    
+
+    method isValid {} {
+        return false
+    }
+    
+
+    method getLicenseType {} {
+        return [[::LicenseTypeFactory::getInstance] jget UNKNOWN]
+    }
+}
+jregisterclass {org.allbinary.logic.system.security.licensing.AbeNoLicense} ::AbeNoLicense {::AbeLicenseInterface}
+
+namespace eval ::AbeNoLicense {
+    variable abeNoLicenseValue {}
+    variable abeNoLicenseSet 0
+    proc staticGet_abeNoLicense {} {
+        variable abeNoLicenseValue
+        variable abeNoLicenseSet
+        if {!$abeNoLicenseSet} {
+            set abeNoLicenseSet 1
+            set abeNoLicenseValue [::AbeNoLicense new]
+        }
+        return $abeNoLicenseValue
+    }
+    proc staticSet_abeNoLicense {value} {
+        variable abeNoLicenseValue
+        variable abeNoLicenseSet
+        set abeNoLicenseSet 1
+        set abeNoLicenseValue $value
+    }
+    proc getInstance {} {
+        return [::AbeNoLicense::staticGet_abeNoLicense]
+    }
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::system::security::licensing::AbeNoLicense::abeNoLicense;
-}
-
-
-sub hasKey {
-    my ($self) = @_;
-        return 0;
-}
-
-
-sub getKey {
-    my ($self, $keyName) = @_;
-        return 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-}
-
-
-sub getLicenseId {
-    my ($self) = @_;
-        return 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-}
-
-
-sub getSpecial {
-    my ($self) = @_;
-        return 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-}
-
-
-sub getServers {
-    my ($self) = @_;
-        return $self->{serverVector};
-}
-
-
-sub isValid {
-    my ($self) = @_;
-        return 0;
-}
-
-
-sub getLicenseType {
-    my ($self) = @_;
-        return 'org::allbinary::logic::system::security::licensing::LicenseTypeFactory'->getInstance()->{UNKNOWN};
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::system::security::licensing::AbeLicenseInterface ();
-use org::allbinary::logic::system::security::licensing::LicenseTypeFactory ();
-
-1;
 

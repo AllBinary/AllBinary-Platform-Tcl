@@ -11,51 +11,62 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.game.media.graphics.geography.map.racetrack
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasePathFindingInfoFactory}
 
-package org::allbinary::game::media::graphics::geography::map::racetrack::PathFindingInfoFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::media::graphics::geography::map::racetrack::BasePathFindingInfoFactory';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::media::graphics::geography::map::racetrack::PathFindingInfoFactory'->new() };
-
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::game::media::graphics::geography::map::racetrack::PathFindingInfoFactory::instance;
+if {[info object isa class ::PathFindingInfoFactory]} {
+    oo::define ::PathFindingInfoFactory superclass ::BasePathFindingInfoFactory
+} else {
+oo::class create ::PathFindingInfoFactory {
+    superclass ::BasePathFindingInfoFactory
+}
 }
 
+oo::define ::PathFindingInfoFactory {
+    method initDefaults_PathFindingInfoFactory {} {
+    }
+    method initFields_PathFindingInfoFactory {} {
+        return
+    }
+    
+    
+    constructor {} {
+        next
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    return $self;
+    method getInstancePathFindingInfo {geographicMapInterface graphArray} {
+        set commonStrings [::CommonStrings::getInstance]
+        ::PreLogUtil::put [$commonStrings jget START] [self] [$commonStrings jget GET_INSTANCE]
+        set pathFindingInfo [::PathFindingInfo new [::PathFindingNodeCostInfoFactoryBase new] [::BasicArrayListS new 1] [::BasicArrayListS new 1]]
+        [::RaceTrackRoadsGeographicMapCellHistoryFactory::getInstance] init
+        my init $geographicMapInterface $pathFindingInfo $graphArray
+        return $pathFindingInfo
+    }
+}
+jregisterclass {org.allbinary.game.media.graphics.geography.map.racetrack.PathFindingInfoFactory} ::PathFindingInfoFactory
+
+namespace eval ::PathFindingInfoFactory {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::PathFindingInfoFactory new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::PathFindingInfoFactory::staticGet_instance]
+    }
 }
 
-
-# throws Exception
-sub getInstancePathFindingInfo {
-    my ($self, $geographicMapInterface, $graphArray) = @_;
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        'org::allbinary::logic::communication::log::PreLogUtil'->put($commonStrings->{START}, $self, $commonStrings->{GET_INSTANCE});
-        my $pathFindingInfo = 'org::allbinary::media::graphics::geography::pathfinding::PathFindingInfo'->new('org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfoFactoryBase'->new(), 'org::allbinary::util::BasicArrayListS'->new(1), 'org::allbinary::util::BasicArrayListS'->new(1));
-        'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackRoadsGeographicMapCellHistoryFactory'->getInstance()->init();
-        $self->init($geographicMapInterface, $pathFindingInfo, $graphArray);
-        return $pathFindingInfo;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::racetrack::BasePathFindingInfoFactory ();
-use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackRoadsGeographicMapCellHistoryFactory ();
-use org::allbinary::media::graphics::geography::pathfinding::PathFindingInfo ();
-use org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfoFactoryBase ();
-use org::allbinary::util::BasicArrayListS ();
-
-1;
 

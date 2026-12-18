@@ -23,16 +23,17 @@ oo::class create ::PickedUpLayerTypeFactory {
 
 oo::define ::PickedUpLayerTypeFactory {
     method initDefaults_PickedUpLayerTypeFactory {} {
-        my jset NONE {}
-        my jset BEAM {}
-        my jset MINE {}
-        my jset PROJECTILE {}
-        my jset ENHANCEMENT {}
-        my jset MORPH {}
-        my jset PART {}
-        my jset HEAL {}
-        my jset LIFE {}
-        my jset POINTS {}
+        my variable NONE BEAM MINE PROJECTILE ENHANCEMENT MORPH PART HEAL LIFE POINTS
+        set NONE {}
+        set BEAM {}
+        set MINE {}
+        set PROJECTILE {}
+        set ENHANCEMENT {}
+        set MORPH {}
+        set PART {}
+        set HEAL {}
+        set LIFE {}
+        set POINTS {}
     }
     method initFields_PickedUpLayerTypeFactory {} {
         my jset NONE [::PickedUpLayerType new [[::StringUtil::getInstance] jget NULL_STRING]]

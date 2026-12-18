@@ -11,339 +11,322 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.admin.inventory.download
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::DownloadableInventoryItemView}
 
-package views::admin::inventory::download::UpdateFileValidationView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'views::admin::inventory::download::DownloadableInventoryItemView','org::allbinary::logic::control::validate::ValidationComponentInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+if {[info object isa class ::UpdateFileValidationView]} {
+    oo::define ::UpdateFileValidationView superclass ::DownloadableInventoryItemView
+} else {
+oo::class create ::UpdateFileValidationView {
+    superclass ::DownloadableInventoryItemView
+}
 }
 
-
-sub new {
-    my ($class, $transformInfoInterface) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface);
-    _init_fields($self);
-        # super(...) made $self above
-    return $self;
-}
-
-
-sub isValid {
-    my ($self) = @_;
+oo::define ::UpdateFileValidationView {
+    method initDefaults_UpdateFileValidationView {} {
+        my variable logUtil commonStrings
+        set logUtil {}
+        set commonStrings {}
+    }
+    method initFields_UpdateFileValidationView {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        return
+    }
+    
+    constructor {transformInfoInterface} {
+        my initDefaults_UpdateFileValidationView
+        next $transformInfoInterface
+        my initFields_UpdateFileValidationView
+    }
+    
+    method isValid {args} {
+        if {[llength $args] == 0} {
+        my variable logUtil commonStrings
         try {
-            my $command = $self->getRequestHashMap()->get($org::allbinary::globals::GLOBALS2::ADMINCOMMAND);
-            if ('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($command) || ($command cmp $self->{commonStrings}->{UPDATE}) != 0) {
-                if ($views::admin::inventory::download::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::admin::inventory::download::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                    $self->{logUtil}->putF("Invalid AdminCommand=" . $command, $self, $self->{commonStrings}->{IS_VALID});
+            set command [[my getRequestHashMap] get [::GLOBALS2::staticGet_ADMINCOMMAND]]
+            if {[expr {[[::StringValidationUtil::getInstance] isEmpty $command] || [expr {[jcompareto $command [$commonStrings jget UPDATE]] != 0}]}]} {
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                    $logUtil putF [string cat "Invalid AdminCommand=" $command] [self] [$commonStrings jget IS_VALID]
                 }
-                return 0;
+                return false
             }
             try {
-                my $inventoryEntity = 'org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory'->getInstance()->getInventoryEntityInstance();
-                $self->{itemInterface} = $inventoryEntity->getItem($self->{id});
-            } catch ($e) {
-                if ($views::admin::inventory::download::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::admin::inventory::download::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                    $self->{logUtil}->put("Existing Item With MoneyException", $self, $self->{commonStrings}->{IS_VALID}, $e);
+                set inventoryEntity [[::InventoryEntityFactory::getInstance] getInventoryEntityInstance]
+                my jset itemInterface [$inventoryEntity getItem [my jget id]]
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                    $logUtil put "Existing Item With MoneyException" [self] [$commonStrings jget IS_VALID] $e
                 }
             }
-            if (!defined($self->{itemInterface})) {
-                if ($views::admin::inventory::download::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::admin::inventory::download::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                    $self->{logUtil}->putF("Item Does Not Exist", $self, $self->{commonStrings}->{IS_VALID});
+            if {[expr {[my jget itemInterface] eq {}}]} {
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                    $logUtil putF "Item Does Not Exist" [self] [$commonStrings jget IS_VALID]
                 }
-                return 0;
+                return false
             }
-            if ('org::allbinary::business::user::commerce::inventory::item::BasicItemValidation'->new($self->{itemInterface})->isValid() == 0) {
-                if ($views::admin::inventory::download::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::admin::inventory::download::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                    $self->{logUtil}->putF("BasicItem is not valid", $self, $self->{commonStrings}->{IS_VALID});
+            if {[expr {[[::BasicItemValidation new [my jget itemInterface]] isValid] == false}]} {
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                    $logUtil putF "BasicItem is not valid" [self] [$commonStrings jget IS_VALID]
                 }
-                return 0;
+                return false
             }
-            my $storeFrontInterface = 'org::allbinary::business::context::modules::storefront::StoreFrontFactory'->getInstance($self->getWeblisketSession()->getStoreName());
-            my $fullCategory = 'org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::globals::URLGLOBALS'->getWebappPath())->append($storeFrontInterface->getCurrentHostNamePath())->append($self->{itemInterface}->getCategory())->toString();
-            my $categoryFile = 'org::allbinary::logic::io::file::AbFile'->createAbFile($fullCategory);
-            if (!$categoryFile->isDirectory()) {
-                if ($views::admin::inventory::download::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::admin::inventory::download::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                    $self->{logUtil}->putF("Category Does Not Exist: " . $fullCategory, $self, $self->{commonStrings}->{IS_VALID});
+            set storeFrontInterface [::StoreFrontFactory::getInstance [[my getWeblisketSession] getStoreName]]
+            set fullCategory [jstr [[[[::StringMaker new] append [::URLGLOBALS::getWebappPath]] append [$storeFrontInterface getCurrentHostNamePath]] append [[my jget itemInterface] getCategory]]]
+            set categoryFile [::AbFile::createAbFile $fullCategory]
+            if {[expr {![$categoryFile isDirectory]}]} {
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                    $logUtil putF [string cat "Category Does Not Exist: " $fullCategory] [self] [$commonStrings jget IS_VALID]
                 }
-                return 0;
+                return false
             }
-            my $downloadableFileObject = $self->getRequestHashMap()->get($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::FILE);
-            if ('org::allbinary::logic::communication::http::file::upload::HttpFileUploadUtil'->getInstance()->isValid($downloadableFileObject)) {
-                my $fileItem = $downloadableFileObject;
-                my $fileName = $fileItem->getName();
-                my $size = $fileItem->getSize();
-                'org::allbinary::logic::communication::http::file::upload::HttpFileUploadUtil'->log($fileItem);
-                if ($self->isValid($fileName, $size) == 0) {
-                    return 0;
+            set downloadableFileObject [[my getRequestHashMap] get [::DownloadItemData::staticGet_FILE]]
+            if {[[::HttpFileUploadUtil::getInstance] isValid $downloadableFileObject]} {
+                set fileItem $downloadableFileObject
+                set fileName [$fileItem getName]
+                set size [$fileItem getSize]
+                ::HttpFileUploadUtil::log $fileItem
+                if {[expr {[my isValid $fileName $size] eq false}]} {
+                    return false
                 } else {
-                    $self->processFile($fileItem);
-                    $self->getRequestHashMap()->put($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::SIZE, ("" . ($size)));
+                    my processFile $fileItem
+                    [my getRequestHashMap] put [::DownloadItemData::staticGet_SIZE] [jstr $size]
                 }
             } else {
-                $self->getRequestHashMap()->remove($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::FILE);
+                [my getRequestHashMap] remove [::DownloadItemData::staticGet_FILE]
             }
-            my $licenseFileObject = $self->getRequestHashMap()->get($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::LICENSE_FILE);
-            if ('org::allbinary::logic::communication::http::file::upload::HttpFileUploadUtil'->getInstance()->isValid($licenseFileObject)) {
-                my $fileItem = $licenseFileObject;
-                my $fileName = $fileItem->getName();
-                my $size = $fileItem->getSize();
-                'org::allbinary::logic::communication::http::file::upload::HttpFileUploadUtil'->log($fileItem);
-                if ($self->isValid($fileName, $size) == 0) {
+            set licenseFileObject [[my getRequestHashMap] get [::DownloadItemData::staticGet_LICENSE_FILE]]
+            if {[[::HttpFileUploadUtil::getInstance] isValid $licenseFileObject]} {
+                set fileItem $licenseFileObject
+                set fileName [$fileItem getName]
+                set size [$fileItem getSize]
+                ::HttpFileUploadUtil::log $fileItem
+                if {[expr {[my isValid $fileName $size] eq false}]} {
                 } else {
-                    $self->processFile($fileItem);
+                    my processFile $fileItem
                 }
             } else {
-                $self->getRequestHashMap()->remove($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::LICENSE_FILE);
+                [my getRequestHashMap] remove [::DownloadItemData::staticGet_LICENSE_FILE]
             }
-            my $extraFilesObject = $self->getRequestHashMap()->get($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::EXTRA_FILES);
-            if ('org::allbinary::logic::communication::http::file::upload::HttpFileUploadUtil'->getInstance()->isValid($extraFilesObject)) {
-                my $fileItem = $extraFilesObject;
-                my $fileName = $fileItem->getName();
-                my $size = $fileItem->getSize();
-                'org::allbinary::logic::communication::http::file::upload::HttpFileUploadUtil'->log($fileItem);
-                if ($self->isValid($fileName, $size) == 0) {
+            set extraFilesObject [[my getRequestHashMap] get [::DownloadItemData::staticGet_EXTRA_FILES]]
+            if {[[::HttpFileUploadUtil::getInstance] isValid $extraFilesObject]} {
+                set fileItem $extraFilesObject
+                set fileName [$fileItem getName]
+                set size [$fileItem getSize]
+                ::HttpFileUploadUtil::log $fileItem
+                if {[expr {[my isValid $fileName $size] eq false}]} {
                 } else {
-                    $self->processFile($fileItem);
-                    $self->unzip($fileItem);
+                    my processFile $fileItem
+                    my unzip $fileItem
                 }
             } else {
-                $self->getRequestHashMap()->remove($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::EXTRA_FILES);
+                [my getRequestHashMap] remove [::DownloadItemData::staticGet_EXTRA_FILES]
             }
-            my $hashMap = $self->getRequestHashMap();
-            $hashMap->put($self->{basicItemData}->{ID}, $self->{itemInterface}->getId());
-            my $licenseObject = $hashMap->get($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::LICENSE_FILE);
-            if (defined($licenseObject)) {
-                $hashMap->put($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::LICENSE_FILE, ($licenseObject)->getName());
+            set hashMap [my getRequestHashMap]
+            $hashMap put [[my jget basicItemData] jget ID] [[my jget itemInterface] getId]
+            set licenseObject [$hashMap get [::DownloadItemData::staticGet_LICENSE_FILE]]
+            if {[expr {$licenseObject ne {}}]} {
+                $hashMap put [::DownloadItemData::staticGet_LICENSE_FILE] [$licenseObject getName]
             } else {
-                $hashMap->put($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::LICENSE_FILE, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+                $hashMap put [::DownloadItemData::staticGet_LICENSE_FILE] [[::StringUtil::getInstance] jget EMPTY_STRING]
             }
-            my $fileObject = $hashMap->get($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::FILE);
-            if (defined($fileObject)) {
-                $hashMap->put($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::FILE, ($fileObject)->getName());
+            set fileObject [$hashMap get [::DownloadItemData::staticGet_FILE]]
+            if {[expr {$fileObject ne {}}]} {
+                $hashMap put [::DownloadItemData::staticGet_FILE] [$fileObject getName]
             } else {
-                $hashMap->put($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::FILE, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+                $hashMap put [::DownloadItemData::staticGet_FILE] [[::StringUtil::getInstance] jget EMPTY_STRING]
             }
-            $self->{downloadableItem} = 'org::allbinary::business::user::commerce::inventory::item::download::DownloadableItem'->new($hashMap);
-            my $downloadableItemValidation = 'org::allbinary::business::user::commerce::inventory::item::download::DownloadableItemValidation'->new($self->{downloadableItem});
-            if ($downloadableItemValidation->isValid() == 0) {
-                if ($views::admin::inventory::download::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::admin::inventory::download::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                    $self->{logUtil}->putF("DownloadableItem is not valid", $self, $self->{commonStrings}->{IS_VALID});
+            my jset downloadableItem [::DownloadableItem new $hashMap]
+            set downloadableItemValidation [::DownloadableItemValidation new [my jget downloadableItem]]
+            if {[expr {[$downloadableItemValidation isValid] == false}]} {
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                    $logUtil putF "DownloadableItem is not valid" [self] [$commonStrings jget IS_VALID]
                 }
-                return 0;
+                return false
             }
-            return 1;
-        } catch ($e) {
-            if ($views::admin::inventory::download::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::admin::inventory::download::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                $self->{logUtil}->put("Exception in validation", $self, $self->{commonStrings}->{IS_VALID}, $e);
+            return true
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                $logUtil put "Exception in validation" [self] [$commonStrings jget IS_VALID] $e
             }
-            return 0;
+            return false
         }
-}
-
-
-sub toValidationInfoDoc {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub toValidationInfoNode {
-    my ($self, $document) = @_;
-        return undef;
-}
-
-
-sub validationInfo {
-    my ($self) = @_;
-        try {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            my $command = $self->getRequestHashMap()->get($org::allbinary::globals::GLOBALS2::ADMINCOMMAND);
-            if ('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($command) || ($command cmp $self->{commonStrings}->{UPDATE}) != 0) {
-                return 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-            }
-            if (!defined($self->{itemInterface})) {
-                my $ITEM_NOT_FOUND = "Item Does Not Exist";
-                if ($views::admin::inventory::download::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::admin::inventory::download::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                    $self->{logUtil}->putF($ITEM_NOT_FOUND, $self, "validationInfo()");
-                }
-                return $ITEM_NOT_FOUND;
-            }
-            my $basicItemValidation = 'org::allbinary::business::user::commerce::inventory::item::BasicItemValidation'->new($self->{itemInterface});
-            if ($basicItemValidation->isValid() == 0) {
-                $stringBuffer->append($basicItemValidation->validationInfo());
-                $stringBuffer->append("<br/>");
-            }
-            my $storeFrontInterface = 'org::allbinary::business::context::modules::storefront::StoreFrontFactory'->getInstance($self->getWeblisketSession()->getStoreName());
-            my $fullCategory = 'org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::globals::URLGLOBALS'->getWebappPath())->append($storeFrontInterface->getCurrentHostNamePath())->append($self->{itemInterface}->getCategory())->toString();
-            if ($views::admin::inventory::download::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::admin::inventory::download::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                $self->{logUtil}->putF("Category: " . $fullCategory, $self, "validationInfo()");
-            }
-            my $categoryFile = 'org::allbinary::logic::io::file::AbFile'->createAbFile($fullCategory);
-            if (!$categoryFile->isDirectory()) {
-                $stringBuffer->append("Category ");
-                $stringBuffer->append($self->{itemInterface}->getCategory());
-                $stringBuffer->append(" does not exist.");
-                $stringBuffer->append("<br />");
-            }
-            my $downloadableFileObject = $self->getRequestHashMap()->get($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::FILE);
-            if ('org::allbinary::logic::communication::http::file::upload::HttpFileUploadUtil'->getInstance()->isValid($downloadableFileObject)) {
-                my $fileItem = $downloadableFileObject;
-                my $fileName = $fileItem->getName();
-                my $size = $fileItem->getSize();
-                $self->validationInfo($stringBuffer, $fileName, $size);
-            } else {
-                $stringBuffer->append("Download File Missing");
-                $stringBuffer->append("<br/>");
-            }
-            my $licenseFileObject = $self->getRequestHashMap()->get($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::LICENSE_FILE);
-            if ('org::allbinary::logic::communication::http::file::upload::HttpFileUploadUtil'->getInstance()->isValid($licenseFileObject)) {
-                my $fileItem = $licenseFileObject;
-                my $fileName = $fileItem->getName();
-                my $size = $fileItem->getSize();
-                $self->validationInfo($stringBuffer, $fileName, $size);
-            } else {
-            }
-            my $extraFilesObject = $self->getRequestHashMap()->get($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::EXTRA_FILES);
-            if ('org::allbinary::logic::communication::http::file::upload::HttpFileUploadUtil'->getInstance()->isValid($extraFilesObject)) {
-                my $fileItem = $extraFilesObject;
-                my $fileName = $fileItem->getName();
-                my $size = $fileItem->getSize();
-                $self->validationInfo($stringBuffer, $fileName, $size);
-            } else {
-            }
-            if (defined($self->{downloadableItem})) {
-                my $downloadableItemValidation = 'org::allbinary::business::user::commerce::inventory::item::download::DownloadableItemValidation'->new($self->{downloadableItem});
-                if ($downloadableItemValidation->isValid() == 0) {
-                    my $log = $downloadableItemValidation->validationInfo();
-                    if ($views::admin::inventory::download::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::admin::inventory::download::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                        $self->{logUtil}->putF($log, $self, $self->{commonStrings}->{IS_VALID});
-                    }
-                    $stringBuffer->append($log);
-                    $stringBuffer->append("<br/>");
-                }
-            }
-            return $stringBuffer->toString();
-        } catch ($e) {
-            if ($views::admin::inventory::download::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::admin::inventory::download::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                $self->{logUtil}->put("Failed to generate validation error info", $self, "validationInfo()", $e);
-            }
-            return "Error Getting Validation Info";
+            return
         }
-}
-
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub isValid {
-    my ($self, $fileName, $size) = @_;
-        my $fileData = 'org::allbinary::logic::io::file::FileData'->getInstance();
-        if ($size > $fileData->{MINDOWNLOADABLEFILESIZE}) {
-            if ($size < $fileData->{MAXDOWNLOADABLEFILESIZE}) {
-                if (!'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isValidRequired($fileName, $fileData->{MINLEN}, $fileData->{MAXLEN})) {
-                    if ($views::admin::inventory::download::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::admin::inventory::download::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-                        $stringBuffer->append("File name is not valid: ");
-                        $stringBuffer->append($fileName);
-                        $self->{logUtil}->putF($stringBuffer->toString(), $self, $self->{commonStrings}->{IS_VALID});
+        if {[llength $args] == 2} {
+            lassign $args fileName size
+        my variable logUtil commonStrings
+        set fileData [::FileData::getInstance]
+        if {[expr {$size > [$fileData jget MINDOWNLOADABLEFILESIZE]}]} {
+            if {[expr {$size < [$fileData jget MAXDOWNLOADABLEFILESIZE]}]} {
+                if {[expr {![[::StringValidationUtil::getInstance] isValidRequired $fileName [$fileData jget MINLEN] [$fileData jget MAXLEN]]}]} {
+                    if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                        set stringBuffer [::StringMaker new]
+                        $stringBuffer append "File name is not valid: "
+                        $stringBuffer append $fileName
+                        $logUtil putF [jstr $stringBuffer] [self] [$commonStrings jget IS_VALID]
                     }
-                    return 0;
+                    return false
                 } else {
                 }
             } else {
-                if ($views::admin::inventory::download::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::admin::inventory::download::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                    my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-                    $stringBuffer->append("File Size To Large: ");
-                    $stringBuffer->appendlong($size);
-                    $stringBuffer->append(">");
-                    $stringBuffer->appendint(int($fileData->{MAXDOWNLOADABLEFILESIZE}));
-                    $self->{logUtil}->putF($stringBuffer->toString(), $self, $self->{commonStrings}->{IS_VALID});
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                    set stringBuffer [::StringMaker new]
+                    $stringBuffer append "File Size To Large: "
+                    $stringBuffer appendlong $size
+                    $stringBuffer append ">"
+                    $stringBuffer appendint [$fileData jget MAXDOWNLOADABLEFILESIZE]
+                    $logUtil putF [jstr $stringBuffer] [self] [$commonStrings jget IS_VALID]
                 }
-                return 0;
+                return false
             }
         } else {
-            if ($views::admin::inventory::download::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::admin::inventory::download::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-                $stringBuffer->append("File Size To Small: ");
-                $stringBuffer->appendlong($size);
-                $stringBuffer->append(">");
-                $stringBuffer->appendint(int($fileData->{MINDOWNLOADABLEFILESIZE}));
-                $self->{logUtil}->putF($stringBuffer->toString(), $self, $self->{commonStrings}->{IS_VALID});
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                set stringBuffer [::StringMaker new]
+                $stringBuffer append "File Size To Small: "
+                $stringBuffer appendlong $size
+                $stringBuffer append ">"
+                $stringBuffer appendint [$fileData jget MINDOWNLOADABLEFILESIZE]
+                $logUtil putF [jstr $stringBuffer] [self] [$commonStrings jget IS_VALID]
             }
-            return 0;
+            return false
         }
-        return 1;
-}
+        return true
+            return
+        }
+        return [next {*}$args]
+    }
+    
 
+    method toValidationInfoDoc {} {
+        return {}
+    }
+    
 
-# Java overloaded method: Perl keeps the last definition
-sub validationInfo {
-    my ($self, $stringBuffer, $fileName, $size) = @_;
-        my $fileData = 'org::allbinary::logic::io::file::FileData'->getInstance();
-        if ($size > $fileData->{MINDOWNLOADABLEFILESIZE}) {
-            if ($size < $fileData->{MAXDOWNLOADABLEFILESIZE}) {
-                if (!'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isValidRequired($fileName, $fileData->{MINLEN}, $fileData->{MAXLEN})) {
-                    $stringBuffer->append("File Name must be more than ");
-                    $stringBuffer->appendint(int($fileData->{MINLEN}));
-                    $stringBuffer->append(" and less than ");
-                    $stringBuffer->appendint(int($fileData->{MAXLEN}));
-                    $stringBuffer->append(" characters in length: ");
-                    $stringBuffer->append($fileName);
-                    $stringBuffer->append("<br/>");
+    method toValidationInfoNode {document} {
+        return {}
+    }
+    
+    method validationInfo {args} {
+        if {[llength $args] == 0} {
+        my variable logUtil commonStrings
+        try {
+            set stringBuffer [::StringMaker new]
+            set command [[my getRequestHashMap] get [::GLOBALS2::staticGet_ADMINCOMMAND]]
+            if {[expr {[[::StringValidationUtil::getInstance] isEmpty $command] || [expr {[jcompareto $command [$commonStrings jget UPDATE]] != 0}]}]} {
+                return [[::StringUtil::getInstance] jget EMPTY_STRING]
+            }
+            if {[expr {[my jget itemInterface] eq {}}]} {
+                set ITEM_NOT_FOUND "Item Does Not Exist"
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                    $logUtil putF $ITEM_NOT_FOUND [self] "validationInfo()"
+                }
+                return $ITEM_NOT_FOUND
+            }
+            set basicItemValidation [::BasicItemValidation new [my jget itemInterface]]
+            if {[expr {[$basicItemValidation isValid] == false}]} {
+                $stringBuffer append [$basicItemValidation validationInfo]
+                $stringBuffer append "<br/>"
+            }
+            set storeFrontInterface [::StoreFrontFactory::getInstance [[my getWeblisketSession] getStoreName]]
+            set fullCategory [jstr [[[[::StringMaker new] append [::URLGLOBALS::getWebappPath]] append [$storeFrontInterface getCurrentHostNamePath]] append [[my jget itemInterface] getCategory]]]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                $logUtil putF [string cat "Category: " $fullCategory] [self] "validationInfo()"
+            }
+            set categoryFile [::AbFile::createAbFile $fullCategory]
+            if {[expr {![$categoryFile isDirectory]}]} {
+                $stringBuffer append "Category "
+                $stringBuffer append [[my jget itemInterface] getCategory]
+                $stringBuffer append " does not exist."
+                $stringBuffer append "<br />"
+            }
+            set downloadableFileObject [[my getRequestHashMap] get [::DownloadItemData::staticGet_FILE]]
+            if {[[::HttpFileUploadUtil::getInstance] isValid $downloadableFileObject]} {
+                set fileItem $downloadableFileObject
+                set fileName [$fileItem getName]
+                set size [$fileItem getSize]
+                my validationInfo $stringBuffer $fileName $size
+            } else {
+                $stringBuffer append "Download File Missing"
+                $stringBuffer append "<br/>"
+            }
+            set licenseFileObject [[my getRequestHashMap] get [::DownloadItemData::staticGet_LICENSE_FILE]]
+            if {[[::HttpFileUploadUtil::getInstance] isValid $licenseFileObject]} {
+                set fileItem $licenseFileObject
+                set fileName [$fileItem getName]
+                set size [$fileItem getSize]
+                my validationInfo $stringBuffer $fileName $size
+            } else {
+            }
+            set extraFilesObject [[my getRequestHashMap] get [::DownloadItemData::staticGet_EXTRA_FILES]]
+            if {[[::HttpFileUploadUtil::getInstance] isValid $extraFilesObject]} {
+                set fileItem $extraFilesObject
+                set fileName [$fileItem getName]
+                set size [$fileItem getSize]
+                my validationInfo $stringBuffer $fileName $size
+            } else {
+            }
+            if {[expr {[my jget downloadableItem] ne {}}]} {
+                set downloadableItemValidation [::DownloadableItemValidation new [my jget downloadableItem]]
+                if {[expr {[$downloadableItemValidation isValid] == false}]} {
+                    set log [$downloadableItemValidation validationInfo]
+                    if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                        $logUtil putF $log [self] [$commonStrings jget IS_VALID]
+                    }
+                    $stringBuffer append $log
+                    $stringBuffer append "<br/>"
+                }
+            }
+            return [jstr $stringBuffer]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                $logUtil put "Failed to generate validation error info" [self] "validationInfo()" $e
+            }
+            return "Error Getting Validation Info"
+        }
+            return
+        }
+        if {[llength $args] == 3} {
+            lassign $args stringBuffer fileName size
+        set fileData [::FileData::getInstance]
+        if {[expr {$size > [$fileData jget MINDOWNLOADABLEFILESIZE]}]} {
+            if {[expr {$size < [$fileData jget MAXDOWNLOADABLEFILESIZE]}]} {
+                if {[expr {![[::StringValidationUtil::getInstance] isValidRequired $fileName [$fileData jget MINLEN] [$fileData jget MAXLEN]]}]} {
+                    $stringBuffer append "File Name must be more than "
+                    $stringBuffer appendint [$fileData jget MINLEN]
+                    $stringBuffer append " and less than "
+                    $stringBuffer appendint [$fileData jget MAXLEN]
+                    $stringBuffer append " characters in length: "
+                    $stringBuffer append $fileName
+                    $stringBuffer append "<br/>"
                 } else {
                 }
             } else {
-                $stringBuffer->append("File Is Not The Right Size. ");
-                $stringBuffer->appendint(int($fileData->{MINDOWNLOADABLEFILESIZE}));
-                $stringBuffer->append("< >");
-                $stringBuffer->appendint(int($fileData->{MAXDOWNLOADABLEFILESIZE}));
-                $stringBuffer->append("<br/>");
+                $stringBuffer append "File Is Not The Right Size. "
+                $stringBuffer appendint [$fileData jget MINDOWNLOADABLEFILESIZE]
+                $stringBuffer append "< >"
+                $stringBuffer appendint [$fileData jget MAXDOWNLOADABLEFILESIZE]
+                $stringBuffer append "<br/>"
             }
         }
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
+    
+
+    method getTransformInfoInterface {} {
+        return [my [jsupermethod [self class] getTransformInfoInterface]]
+    }
+}
+jregisterclass {views.admin.inventory.download.UpdateFileValidationView} ::UpdateFileValidationView {::ValidationComponentInterface}
+
+namespace eval ::UpdateFileValidationView {
 }
 
-
-# throws Exception
-sub getTransformInfoInterface {
-    my ($self) = @_;
-        return $self->SUPER::getTransformInfoInterface();
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::business::context::modules::storefront::StoreFrontFactory ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::business::user::commerce::inventory::item::BasicItemData ();
-use org::allbinary::business::user::commerce::inventory::item::BasicItemValidation ();
-use org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData ();
-use org::allbinary::business::user::commerce::inventory::item::download::DownloadableItem ();
-use org::allbinary::business::user::commerce::inventory::item::download::DownloadableItemValidation ();
-use org::allbinary::business::user::commerce::money::MoneyException ();
-use org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntity ();
-use org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory ();
-use org::allbinary::globals::GLOBALS2 ();
-use org::allbinary::globals::URLGLOBALS ();
-use org::allbinary::logic::communication::http::file::upload::HttpFileUploadUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::control::validate::ValidationComponentInterface ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::file::FileData ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::allbinary::string::CommonStrings ();
-use org::apache::commons::fileupload::FileItem ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use views::admin::inventory::download::DownloadableInventoryItemView ();
-
-1;
 

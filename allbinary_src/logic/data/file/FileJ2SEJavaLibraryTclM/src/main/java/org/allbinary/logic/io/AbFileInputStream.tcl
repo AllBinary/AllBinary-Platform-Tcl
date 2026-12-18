@@ -30,9 +30,7 @@ oo::define ::AbFileInputStream {
     }
     
     constructor {name} {
-        my initDefaults_AbFileInputStream
         next $name
-        my initFields_AbFileInputStream
     }
     
     

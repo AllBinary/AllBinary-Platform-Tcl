@@ -30,9 +30,7 @@ oo::define ::CaptionAnimationHelperBase {
     }
 
     constructor {} {
-        my initDefaults_CaptionAnimationHelperBase
         next
-        my initFields_CaptionAnimationHelperBase
     }
     
 

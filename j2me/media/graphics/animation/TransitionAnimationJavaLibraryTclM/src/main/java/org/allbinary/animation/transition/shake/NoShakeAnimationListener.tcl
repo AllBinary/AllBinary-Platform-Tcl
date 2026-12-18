@@ -30,9 +30,7 @@ oo::define ::NoShakeAnimationListener {
     }
 
     constructor {} {
-        my initDefaults_NoShakeAnimationListener
         next
-        my initFields_NoShakeAnimationListener
     }
 }
 jregisterclass {org.allbinary.animation.transition.shake.NoShakeAnimationListener} ::NoShakeAnimationListener

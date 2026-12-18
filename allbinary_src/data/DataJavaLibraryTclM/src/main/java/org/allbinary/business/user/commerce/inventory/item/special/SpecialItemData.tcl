@@ -11,24 +11,64 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.inventory.item.special
 
-package org::allbinary::business::user::commerce::inventory::item::special::SpecialItemData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $START_TIME = "SPECIALITEM_START_TIME";
-our $END_TIME = "SPECIALITEM_END_TIME";
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::SpecialItemData]} {
+    oo::define ::SpecialItemData superclass ::JObject
+} else {
+oo::class create ::SpecialItemData {
+    superclass ::JObject
+}
 }
 
-use java::lang::Object ();
+oo::define ::SpecialItemData {
+    method initDefaults_SpecialItemData {} {
+    }
+    method initFields_SpecialItemData {} {
+        return
+    }
 
-1;
+    constructor {} {
+        next
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.inventory.item.special.SpecialItemData} ::SpecialItemData
+
+namespace eval ::SpecialItemData {
+    variable START_TIMEValue {}
+    variable START_TIMESet 0
+    proc staticGet_START_TIME {} {
+        variable START_TIMEValue
+        variable START_TIMESet
+        if {!$START_TIMESet} {
+            set START_TIMESet 1
+            set START_TIMEValue "SPECIALITEM_START_TIME"
+        }
+        return $START_TIMEValue
+    }
+    proc staticSet_START_TIME {value} {
+        variable START_TIMEValue
+        variable START_TIMESet
+        set START_TIMESet 1
+        set START_TIMEValue $value
+    }
+    variable END_TIMEValue {}
+    variable END_TIMESet 0
+    proc staticGet_END_TIME {} {
+        variable END_TIMEValue
+        variable END_TIMESet
+        if {!$END_TIMESet} {
+            set END_TIMESet 1
+            set END_TIMEValue "SPECIALITEM_END_TIME"
+        }
+        return $END_TIMEValue
+    }
+    proc staticSet_END_TIME {value} {
+        variable END_TIMEValue
+        variable END_TIMESet
+        set END_TIMESet 1
+        set END_TIMEValue $value
+    }
+}
+
 

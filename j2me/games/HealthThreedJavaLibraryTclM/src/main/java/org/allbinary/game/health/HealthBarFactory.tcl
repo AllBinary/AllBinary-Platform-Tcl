@@ -11,41 +11,41 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.game.health
 
-package org::allbinary::game::health::HealthBarFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::HealthBarFactory]} {
+    oo::define ::HealthBarFactory superclass ::JObject
+} else {
+oo::class create ::HealthBarFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::HealthBarFactory {
+    method initDefaults_HealthBarFactory {} {
+    }
+    method initFields_HealthBarFactory {} {
+        return
+    }
 
-# throws Exception
-sub getInstance {
-    my ($self, $layerInterface, $healthInterface, $location, $direction) = @_;
-        if ('org::allbinary::graphics::opengles::OpenGLFeatureUtil'->getInstance()->isAnyThreed()) {
-            my $featuredAnimationInterfaceFactoryInterfaceFactory = 'org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory'->getInstance();
-            my $healthBarAnimationInterfaceFactory = $featuredAnimationInterfaceFactoryInterfaceFactory->get($org::allbinary::game::health::Health::NAME);
-            return 'org::allbinary::game::health::HealthBar'->new($layerInterface, $healthInterface, $healthBarAnimationInterfaceFactory->getInstanceByLocation($layerInterface, $location), $direction);
+    constructor {} {
+        next
+    }
+    
+
+    method getInstance {layerInterface healthInterface location direction} {
+        if {[[::OpenGLFeatureUtil::getInstance] isAnyThreed]} {
+            set featuredAnimationInterfaceFactoryInterfaceFactory [::FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance]
+            set healthBarAnimationInterfaceFactory [$featuredAnimationInterfaceFactoryInterfaceFactory get [::Health::staticGet_NAME]]
+            return [::HealthBar new $layerInterface $healthInterface [$healthBarAnimationInterfaceFactory getInstanceByLocation $layerInterface $location] $direction]
         } else {
-            return 'org::allbinary::game::health::HealthBar'->new($layerInterface, $healthInterface, 'org::allbinary::game::health::HealthBarTwodAnimation'->new($layerInterface, $location), $direction);
+            return [::HealthBar new $layerInterface $healthInterface [::HealthBarTwodAnimation new $layerInterface $location] $direction]
         }
+    }
+}
+jregisterclass {org.allbinary.game.health.HealthBarFactory} ::HealthBarFactory
+
+namespace eval ::HealthBarFactory {
 }
 
-use java::lang::Object ();
-use org::allbinary::graphics::opengles::OpenGLFeatureUtil ();
-use org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::game::health::HealthBar ();
-use org::allbinary::game::health::HealthBarTwodAnimation ();
-use org::allbinary::game::health::Health ();
-
-1;
 

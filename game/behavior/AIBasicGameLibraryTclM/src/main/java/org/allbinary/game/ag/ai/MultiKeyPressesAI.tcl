@@ -24,8 +24,9 @@ oo::class create ::MultiKeyPressesAI {
 
 oo::define ::MultiKeyPressesAI {
     method initDefaults_MultiKeyPressesAI {} {
-        my jset toggleTimeHelper {}
-        my jset gameTickTimeDelayHelper {}
+        my variable toggleTimeHelper gameTickTimeDelayHelper
+        set toggleTimeHelper {}
+        set gameTickTimeDelayHelper {}
     }
     method initFields_MultiKeyPressesAI {} {
         my jset toggleTimeHelper [::TimeDelayHelper new 600]

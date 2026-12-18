@@ -24,7 +24,8 @@ oo::class create ::RunnableCanvasRefreshHelper {
 
 oo::define ::RunnableCanvasRefreshHelper {
     method initDefaults_RunnableCanvasRefreshHelper {} {
-        my jset runnableCanvas {}
+        my variable runnableCanvas
+        set runnableCanvas {}
     }
     method initFields_RunnableCanvasRefreshHelper {} {
         
@@ -34,7 +35,6 @@ oo::define ::RunnableCanvasRefreshHelper {
     constructor {runnableCanvas} {
         my initDefaults_RunnableCanvasRefreshHelper
         next
-        my initFields_RunnableCanvasRefreshHelper
         my jset runnableCanvas $runnableCanvas
     }
     

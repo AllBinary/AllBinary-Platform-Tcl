@@ -23,7 +23,8 @@ oo::class create ::AnimationFactoryImageScaleUtil {
 
 oo::define ::AnimationFactoryImageScaleUtil {
     method initDefaults_AnimationFactoryImageScaleUtil {} {
-        my jset imageScaleUtil {}
+        my variable imageScaleUtil
+        set imageScaleUtil {}
     }
     method initFields_AnimationFactoryImageScaleUtil {} {
         my jset imageScaleUtil [::ImageJ2MEScaleUtil::getInstance]

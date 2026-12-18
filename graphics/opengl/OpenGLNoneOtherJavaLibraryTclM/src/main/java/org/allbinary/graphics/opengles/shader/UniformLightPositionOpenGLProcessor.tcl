@@ -30,9 +30,7 @@ oo::define ::UniformLightPositionOpenGLProcessor {
     }
     
     constructor {shaderComposite handleIndex} {
-        my initDefaults_UniformLightPositionOpenGLProcessor
         next
-        my initFields_UniformLightPositionOpenGLProcessor
     }
     
     method process {args} {

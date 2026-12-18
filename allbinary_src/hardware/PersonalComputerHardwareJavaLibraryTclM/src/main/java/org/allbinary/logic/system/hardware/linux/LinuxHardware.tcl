@@ -11,306 +11,307 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.system.hardware.linux
 
-package org::allbinary::logic::system::hardware::linux::LinuxHardware;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::logic::system::hardware::HardwareInterface';
-
-our $PCIFILE = "/proc/pci";
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{componentInterfaceVector} = undef;
-    $self->{videoInterfaceVector} = undef;
-    $self->{hardDriveControllerInterfaceVector} = undef;
-    $self->{cpuInterfaceVector} = undef;
-    $self->{usbInterfaceVector} = undef;
-    $self->{ethernetInterfaceVector} = undef;
-    $self->{multimediaInterfaceVector} = undef;
-    $self->{fireWireInterfaceVector} = undef;
-    $self->{bridgeInterfaceVector} = undef;
-    $self->{hardDriveInterfaceVector} = undef;
-    $self->{macInterfaceVector} = undef;
-    $self->{monitorInterfaceVector} = undef;
-    $self->{NAME} = "Linux Hardware Profile";
-    $self->{MINHARDWARE} = 5;
+if {[info object isa class ::LinuxHardware]} {
+    oo::define ::LinuxHardware superclass ::JObject
+} else {
+oo::class create ::LinuxHardware {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new0(@arguments) if scalar(@arguments) == 0;
-    die "No constructor of LinuxHardware takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new1 {
-    my ($class, $path) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->init($path);
-    return $self;
-}
-
-
-sub _new0 {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->init($PCIFILE);
-        if ($self->{componentInterfaceVector}->size() < $self->{MINHARDWARE}) {
-            die ("Not Enough Data For A Valid License On Linux");
-        }
-        my $cpu = 'org::allbinary::logic::system::hardware::components::linux::Cpu'->new();
-        if (defined($cpu)) {
-            $self->{cpuInterfaceVector}->add($cpu);
-            $self->{componentInterfaceVector}->add($cpu);
-        }
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{OS})) {
-            $self->{logUtil}->putF("Hardware Data: " . $self->toString(), $self, $self->{commonStrings}->{CONSTRUCTOR});
-        }
-    return $self;
-}
-
-
-# throws Exception
-sub init {
-    my ($self, $filePath) = @_;
-        my $lineNumberReader = undef;
-        try {
-            $self->init($lineNumberReader, $filePath);
-        } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{OS})) {
-                $self->{logUtil}->put("Hardware Data: " . $self->toString(), $self, $self->{commonStrings}->{CONSTRUCTOR}, $e);
+oo::define ::LinuxHardware {
+    method initDefaults_LinuxHardware {} {
+        my variable logUtil commonStrings componentInterfaceVector videoInterfaceVector hardDriveControllerInterfaceVector cpuInterfaceVector usbInterfaceVector ethernetInterfaceVector multimediaInterfaceVector fireWireInterfaceVector bridgeInterfaceVector hardDriveInterfaceVector macInterfaceVector monitorInterfaceVector NAME MINHARDWARE
+        set logUtil {}
+        set commonStrings {}
+        set componentInterfaceVector {}
+        set videoInterfaceVector {}
+        set hardDriveControllerInterfaceVector {}
+        set cpuInterfaceVector {}
+        set usbInterfaceVector {}
+        set ethernetInterfaceVector {}
+        set multimediaInterfaceVector {}
+        set fireWireInterfaceVector {}
+        set bridgeInterfaceVector {}
+        set hardDriveInterfaceVector {}
+        set macInterfaceVector {}
+        set monitorInterfaceVector {}
+        set NAME {}
+        set MINHARDWARE 0
+    }
+    method initFields_LinuxHardware {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        my jset NAME "Linux Hardware Profile"
+        my jset MINHARDWARE 5
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_LinuxHardware
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs path
+                lappend jctorCalls [list jctor_LinuxHardware_1 {*}$jctorArgs]
+                next 
+                my initFields_LinuxHardware
+                break
             }
-            die $e;
+            if {[llength $jctorArgs] == 0} {
+                lappend jctorCalls [list jctor_LinuxHardware_2 {*}$jctorArgs]
+                next 
+                my initFields_LinuxHardware
+                break
+            }
+            ::error "No matching LinuxHardware constructor for [llength $jctorArgs] arguments"
         }
-}
-
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub init {
-    my ($self, $lineNumberReader, $filePath) = @_;
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_LinuxHardware_1 {path} {
+        my init $path
+    }
+    
+    method jctor_LinuxHardware_2 {} {
+        my init [::LinuxHardware::staticGet_PCIFILE]
+        if {[expr {[[my jget componentInterfaceVector] size] < [my jget MINHARDWARE]}]} {
+            ::error [jexception Exception "Not Enough Data For A Valid License On Linux"]
+        }
+        set cpu [::Cpu new]
+        if {[expr {$cpu ne {}}]} {
+            [my jget cpuInterfaceVector] add $cpu
+            [my jget componentInterfaceVector] add $cpu
+        }
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget OS]]} {
+            [my jget logUtil] putF [string cat "Hardware Data: " [jstr [self]]] [self] [[my jget commonStrings] jget CONSTRUCTOR]
+        }
+    }
+    
+    method init {args} {
+        if {[llength $args] == 1} {
+            lassign $args filePath
+        set lineNumberReader {}
         try {
-            $self->{componentInterfaceVector} = 'org::allbinary::util::BasicArrayListD'->new();
-            $self->{videoInterfaceVector} = 'org::allbinary::util::BasicArrayListD'->new();
-            $self->{hardDriveControllerInterfaceVector} = 'org::allbinary::util::BasicArrayListD'->new();
-            $self->{cpuInterfaceVector} = 'org::allbinary::util::BasicArrayListD'->new();
-            $self->{usbInterfaceVector} = 'org::allbinary::util::BasicArrayListD'->new();
-            $self->{ethernetInterfaceVector} = 'org::allbinary::util::BasicArrayListD'->new();
-            $self->{multimediaInterfaceVector} = 'org::allbinary::util::BasicArrayListD'->new();
-            $self->{fireWireInterfaceVector} = 'org::allbinary::util::BasicArrayListD'->new();
-            $self->{bridgeInterfaceVector} = 'org::allbinary::util::BasicArrayListD'->new();
-            $self->{hardDriveInterfaceVector} = 'org::allbinary::util::BasicArrayListD'->new();
-            $self->{macInterfaceVector} = 'org::allbinary::util::BasicArrayListD'->new();
-            $self->{monitorInterfaceVector} = 'org::allbinary::util::BasicArrayListD'->new();
-            my $pciFile = 'java::io::FileReader'->new($filePath);
-            $lineNumberReader = 'java::io::LineNumberReader'->new($pciFile);
-            if (!defined($lineNumberReader)) {
-                my $fileVector = 'org::allbinary::logic::io::file::directory::SubDirectory'->getInstance()->search($filePath, 'org::allbinary::logic::io::file::AbFile'->createAbFile('org::allbinary::logic::io::file::FilePathData'->getInstance()->{PATH_START}));
-                if (!$fileVector->isEmpty()) {
-                    my $file = $fileVector->get(0);
-                    $lineNumberReader = 'java::io::LineNumberReader'->new('java::io::FileReader'->new($file->getPath()));
+            my init $lineNumberReader $filePath
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget OS]]} {
+                [my jget logUtil] put [string cat "Hardware Data: " [jstr [self]]] [self] [[my jget commonStrings] jget CONSTRUCTOR] $e
+            }
+            ::error $e
+        }
+            return
+        }
+        if {[llength $args] == 2} {
+            lassign $args lineNumberReader filePath
+        my variable logUtil commonStrings componentInterfaceVector
+        try {
+            my jset componentInterfaceVector [::BasicArrayListD new]
+            my jset videoInterfaceVector [::BasicArrayListD new]
+            my jset hardDriveControllerInterfaceVector [::BasicArrayListD new]
+            my jset cpuInterfaceVector [::BasicArrayListD new]
+            my jset usbInterfaceVector [::BasicArrayListD new]
+            my jset ethernetInterfaceVector [::BasicArrayListD new]
+            my jset multimediaInterfaceVector [::BasicArrayListD new]
+            my jset fireWireInterfaceVector [::BasicArrayListD new]
+            my jset bridgeInterfaceVector [::BasicArrayListD new]
+            my jset hardDriveInterfaceVector [::BasicArrayListD new]
+            my jset macInterfaceVector [::BasicArrayListD new]
+            my jset monitorInterfaceVector [::BasicArrayListD new]
+            set pciFile [::FileReader new $filePath]
+            set lineNumberReader [::LineNumberReader new $pciFile]
+            if {[expr {$lineNumberReader eq {}}]} {
+                set fileVector [[::SubDirectory::getInstance] search $filePath [::AbFile::createAbFile [[::FilePathData::getInstance] jget PATH_START]]]
+                if {[expr {![$fileVector isEmpty]}]} {
+                    set file [$fileVector get 0]
+                    set lineNumberReader [::LineNumberReader new [::FileReader new [$file getPath]]]
                 }
-                if (!defined($lineNumberReader)) {
-                    die ("No Linux File Data");
+                if {[expr {$lineNumberReader eq {}}]} {
+                    ::error [jexception Exception "No Linux File Data"]
                 }
             }
-            if (defined($lineNumberReader)) {
-                if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{OS})) {
-                    $self->{logUtil}->putF("PCI File Found", $self, $self->{commonStrings}->{CONSTRUCTOR});
+            if {[expr {$lineNumberReader ne {}}]} {
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget OS]]} {
+                    $logUtil putF "PCI File Found" [self] [$commonStrings jget CONSTRUCTOR]
                 }
-                my $nextLine = $lineNumberReader->readLine();
-                while (defined($nextLine)) {
-                    if ($self->isNextHardware($nextLine)) {
-                        last;
+                set nextLine [$lineNumberReader readLine]
+                while {[expr {$nextLine ne {}}]} {
+                    if {[my isNextHardware $nextLine]} {
+                        break
                     }
-                    $nextLine = $lineNumberReader->readLine();
+                    set nextLine [$lineNumberReader readLine]
                 }
-                while ($self->isNextHardware($nextLine)) {
-                    my $componentData = 'org::allbinary::logic::string::StringMaker'->new();
-                    if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{OS})) {
-                        $self->{logUtil}->putF("Found Hardware Device: " . $self->{componentInterfaceVector}->size(), $self, $self->{commonStrings}->{CONSTRUCTOR});
+                while {[my isNextHardware $nextLine]} {
+                    set componentData [::StringMaker new]
+                    if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget OS]]} {
+                        $logUtil putF [string cat "Found Hardware Device: " [jstr [$componentInterfaceVector size]]] [self] [$commonStrings jget CONSTRUCTOR]
                     }
-                    $componentData->append($nextLine);
-                    $componentData->append('org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE});
-                    $nextLine = $lineNumberReader->readLine();
-                    my $componentType = 'org::allbinary::logic::system::hardware::linux::PCComponentFactory'->getInstance()->getComponentType($nextLine);
-                    while (1) {
-                        $componentData->append($nextLine);
-                        $componentData->append('org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE});
-                        $nextLine = $lineNumberReader->readLine();
-                        if (!defined($nextLine) || $self->isNextHardware($nextLine)) {
-                            last;
+                    $componentData append $nextLine
+                    $componentData append [[::CommonSeps::getInstance] jget NEW_LINE]
+                    set nextLine [$lineNumberReader readLine]
+                    set componentType [[::PCComponentFactory::getInstance] getComponentType $nextLine]
+                    while {true} {
+                        $componentData append $nextLine
+                        $componentData append [[::CommonSeps::getInstance] jget NEW_LINE]
+                        set nextLine [$lineNumberReader readLine]
+                        if {[expr {[expr {$nextLine eq {}}] || [my isNextHardware $nextLine]}]} {
+                            break
                         }
                     }
-                    my $componentInterface = 'org::allbinary::logic::system::hardware::linux::PCComponentFactory'->getInstance()->getInstance($componentType, $componentData->toString());
-                    if (defined($componentInterface)) {
-                        $self->{componentInterfaceVector}->add($componentInterface);
+                    set componentInterface [[::PCComponentFactory::getInstance] getInstance $componentType [jstr $componentData]]
+                    if {[expr {$componentInterface ne {}}]} {
+                        $componentInterfaceVector add $componentInterface
                     }
                 }
             } else {
-                if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{OS})) {
-                    $self->{logUtil}->putF("Could not load PCI File", $self, $self->{commonStrings}->{CONSTRUCTOR});
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget OS]]} {
+                    $logUtil putF "Could not load PCI File" [self] [$commonStrings jget CONSTRUCTOR]
                 }
             }
-            $lineNumberReader->close();
-        } catch ($exception) { die $exception; } finally {
-            if (defined($lineNumberReader)) {
-                $lineNumberReader->close();
+            $lineNumberReader close
+        } finally {
+            if {[expr {$lineNumberReader ne {}}]} {
+                $lineNumberReader close
             }
         }
-}
-
-
-sub getMultimedia {
-    my ($self, $index) = @_;
-        return $self->{multimediaInterfaceVector}->get($index);
-}
-
-
-sub getBridge {
-    my ($self, $index) = @_;
-        return $self->{bridgeInterfaceVector}->get($index);
-}
-
-
-sub getCpu {
-    my ($self, $index) = @_;
-        return $self->{cpuInterfaceVector}->get($index);
-}
-
-
-sub getEthernet {
-    my ($self, $index) = @_;
-        return $self->{ethernetInterfaceVector}->get($index);
-}
-
-
-sub getFireWire {
-    my ($self, $index) = @_;
-        return $self->{fireWireInterfaceVector}->get($index);
-}
-
-
-sub getHardDriveController {
-    my ($self, $index) = @_;
-        return $self->{hardDriveControllerInterfaceVector}->get($index);
-}
-
-
-sub getHardDrive {
-    my ($self, $index) = @_;
-        return $self->{hardDriveInterfaceVector}->get($index);
-}
-
-
-sub getMachineAccessControlAddress {
-    my ($self, $index) = @_;
-        return $self->{macInterfaceVector}->get($index);
-}
-
-
-sub getMonitor {
-    my ($self, $index) = @_;
-        return $self->{monitorInterfaceVector}->get($index);
-}
-
-
-sub getUsb {
-    my ($self, $index) = @_;
-        return $self->{usbInterfaceVector}->get($index);
-}
-
-
-sub getVideo {
-    my ($self, $index) = @_;
-        return $self->{videoInterfaceVector}->get($index);
-}
-
-
-sub getComponent {
-    my ($self, $index) = @_;
-        return $self->{componentInterfaceVector}->get($index);
-}
-
-
-sub toString {
-    my ($self) = @_;
-        my $hardwareBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        my $size = $self->{componentInterfaceVector}->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $componentInterface = $self->{componentInterfaceVector}->get($index);
-            $hardwareBuffer->append("Component ");
-            $hardwareBuffer->appendint($index);
-            $hardwareBuffer->append(": \n");
-            $hardwareBuffer->append($componentInterface->toString());
-            $hardwareBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE});
+            return
         }
-        return $hardwareBuffer->toString();
-}
+        return [next {*}$args]
+    }
+    
+    
 
+    method getMultimedia {index} {
+        return [[my jget multimediaInterfaceVector] get $index]
+    }
+    
 
-sub compareTo {
-    my ($self, $hardwareInterface) = @_;
-        return 1;
-}
+    method getBridge {index} {
+        return [[my jget bridgeInterfaceVector] get $index]
+    }
+    
 
+    method getCpu {index} {
+        return [[my jget cpuInterfaceVector] get $index]
+    }
+    
 
-sub difference {
-    my ($self, $hardwareInterface) = @_;
-        return 'org::allbinary::logic::StdUtil'->getInstance()->{NULL_TABLE};
-}
+    method getEthernet {index} {
+        return [[my jget ethernetInterfaceVector] get $index]
+    }
+    
 
+    method getFireWire {index} {
+        return [[my jget fireWireInterfaceVector] get $index]
+    }
+    
 
-sub isNextHardware {
-    my ($self, $nextLine) = @_;
-        if (defined($nextLine)) {
-            my $index = index($nextLine, "Bus");
-            if ($index >= 0 && $index < 4) {
-                return 1;
+    method getHardDriveController {index} {
+        return [[my jget hardDriveControllerInterfaceVector] get $index]
+    }
+    
+
+    method getHardDrive {index} {
+        return [[my jget hardDriveInterfaceVector] get $index]
+    }
+    
+
+    method getMachineAccessControlAddress {index} {
+        return [[my jget macInterfaceVector] get $index]
+    }
+    
+
+    method getMonitor {index} {
+        return [[my jget monitorInterfaceVector] get $index]
+    }
+    
+
+    method getUsb {index} {
+        return [[my jget usbInterfaceVector] get $index]
+    }
+    
+
+    method getVideo {index} {
+        return [[my jget videoInterfaceVector] get $index]
+    }
+    
+
+    method getComponent {index} {
+        return [[my jget componentInterfaceVector] get $index]
+    }
+    
+
+    method toString {} {
+        my variable componentInterfaceVector
+        set hardwareBuffer [::StringMaker new]
+        set size [$componentInterfaceVector size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set componentInterface [$componentInterfaceVector get $index]
+            $hardwareBuffer append "Component "
+            $hardwareBuffer appendint $index
+            $hardwareBuffer append ": \n"
+            $hardwareBuffer append [jstr $componentInterface]
+            $hardwareBuffer append [[::CommonSeps::getInstance] jget NEW_LINE]
+        }
+        return [jstr $hardwareBuffer]
+    }
+    
+
+    method compareTo {hardwareInterface} {
+        return true
+    }
+    
+
+    method difference {hardwareInterface} {
+        return [[::StdUtil::getInstance] jget NULL_TABLE]
+    }
+    
+
+    method isNextHardware {nextLine} {
+        if {[expr {$nextLine ne {}}]} {
+            set index [jstringfind $nextLine "Bus" first]
+            if {[expr {[expr {$index >= 0}] && [expr {$index < 4}]}]} {
+                return true
             }
         }
-        return 0;
+        return false
+    }
+}
+jregisterclass {org.allbinary.logic.system.hardware.linux.LinuxHardware} ::LinuxHardware {::HardwareInterface}
+
+namespace eval ::LinuxHardware {
+    variable PCIFILEValue {}
+    variable PCIFILESet 0
+    proc staticGet_PCIFILE {} {
+        variable PCIFILEValue
+        variable PCIFILESet
+        if {!$PCIFILESet} {
+            set PCIFILESet 1
+            set PCIFILEValue "/proc/pci"
+        }
+        return $PCIFILEValue
+    }
+    proc staticSet_PCIFILE {value} {
+        variable PCIFILEValue
+        variable PCIFILESet
+        set PCIFILESet 1
+        set PCIFILEValue $value
+    }
 }
 
-use java::lang::Object ();
-# use java::io::FileReader ();
-# use java::io::LineNumberReader ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::file::FilePathData ();
-use org::allbinary::logic::io::file::directory::SubDirectory ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::system::hardware::HardwareInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::BridgeInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::CpuInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::EthernetInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::FireWireInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::HardDriveControllerInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::HardDriveInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::HardwareComponentInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::MachineAccessControlAddressInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::MediaInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::MonitorInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::UsbInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::VideoInterface ();
-use org::allbinary::logic::system::hardware::components::linux::Cpu ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::logic::system::hardware::linux::PCComponentFactory ();
-
-1;
 

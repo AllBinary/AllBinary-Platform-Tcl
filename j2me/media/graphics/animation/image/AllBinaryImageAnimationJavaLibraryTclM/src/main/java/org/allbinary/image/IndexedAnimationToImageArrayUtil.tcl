@@ -29,9 +29,7 @@ oo::define ::IndexedAnimationToImageArrayUtil {
     }
 
     constructor {} {
-        my initDefaults_IndexedAnimationToImageArrayUtil
         next
-        my initFields_IndexedAnimationToImageArrayUtil
     }
     
 }

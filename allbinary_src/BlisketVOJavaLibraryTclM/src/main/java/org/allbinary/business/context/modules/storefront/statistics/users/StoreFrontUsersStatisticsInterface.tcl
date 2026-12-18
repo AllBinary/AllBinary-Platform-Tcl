@@ -11,30 +11,37 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.context.modules.storefront.statistics.users
 
 #import org.allbinary.business.user.commerce.money.Money;
-# Java interface
-package org::allbinary::business::context::modules::storefront::statistics::users::StoreFrontUsersStatisticsInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::data::tables::TableMappingInterface';
-
-
-
-sub getNumberOfUsers {
-    my ($self) = @_;
-    die "abstract method getNumberOfUsers";
+if {[info object isa class ::StoreFrontUsersStatisticsInterface]} {
+    oo::define ::StoreFrontUsersStatisticsInterface superclass ::JObject
+} else {
+oo::class create ::StoreFrontUsersStatisticsInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::StoreFrontUsersStatisticsInterface {
+    method initDefaults_StoreFrontUsersStatisticsInterface {} {
+    }
+    method initFields_StoreFrontUsersStatisticsInterface {} {
+        return
+    }
+    
 
-sub getNumberOfUsersByRole {
-    my ($self, $role) = @_;
-    die "abstract method getNumberOfUsersByRole";
+    method getNumberOfUsers {} {
+        ::error [jexception AbstractMethodError getNumberOfUsers]
+    }
+    
+
+    method getNumberOfUsersByRole {role} {
+        ::error [jexception AbstractMethodError getNumberOfUsersByRole]
+    }
+}
+jregisterclass {org.allbinary.business.context.modules.storefront.statistics.users.StoreFrontUsersStatisticsInterface} ::StoreFrontUsersStatisticsInterface {::TableMappingInterface}
+
+namespace eval ::StoreFrontUsersStatisticsInterface {
 }
 
-use org::allbinary::data::tables::TableMappingInterface ();
-
-1;
 

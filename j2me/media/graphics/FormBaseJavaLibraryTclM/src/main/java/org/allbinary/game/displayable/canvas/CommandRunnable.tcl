@@ -23,10 +23,11 @@ oo::class create ::CommandRunnable {
 
 oo::define ::CommandRunnable {
     method initDefaults_CommandRunnable {} {
-        my jset logUtil {}
-        my jset commonStrings {}
-        my jset commandFormInputProcessor {}
-        my jset command {}
+        my variable logUtil commonStrings commandFormInputProcessor command
+        set logUtil {}
+        set commonStrings {}
+        set commandFormInputProcessor {}
+        set command {}
     }
     method initFields_CommandRunnable {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -46,15 +47,16 @@ oo::define ::CommandRunnable {
     
 
     method run {} {
+        my variable logUtil commonStrings
         try {
-            [my jget logUtil] putF [[my jget commonStrings] jget START_RUNNABLE] [self] [[my jget commonStrings] jget RUN]
+            $logUtil putF [$commonStrings jget START_RUNNABLE] [self] [$commonStrings jget RUN]
             set canvas [[my jget commandFormInputProcessor] getCanvas]
             set commandListener [$canvas getCustomCommandListener]
             $commandListener commandAction [my jget command] $canvas
-            [my jget logUtil] putF [[my jget commonStrings] jget END_RUNNABLE] [self] [[my jget commonStrings] jget RUN]
+            $logUtil putF [$commonStrings jget END_RUNNABLE] [self] [$commonStrings jget RUN]
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
-            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget RUN] $e
+            $logUtil put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget RUN] $e
         }
     }
 }

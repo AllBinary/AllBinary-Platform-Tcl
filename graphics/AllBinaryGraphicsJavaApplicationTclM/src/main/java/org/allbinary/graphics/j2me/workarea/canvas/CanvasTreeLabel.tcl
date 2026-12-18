@@ -11,36 +11,40 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.graphics.j2me.workarea.canvas
 
-package org::allbinary::graphics::j2me::workarea::canvas::CanvasTreeLabel;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{label} = undef;
+if {[info object isa class ::CanvasTreeLabel]} {
+    oo::define ::CanvasTreeLabel superclass ::JObject
+} else {
+oo::class create ::CanvasTreeLabel {
+    superclass ::JObject
+}
 }
 
+oo::define ::CanvasTreeLabel {
+    method initDefaults_CanvasTreeLabel {} {
+        my variable label
+        set label {}
+    }
+    method initFields_CanvasTreeLabel {} {
+        
+        return
+    }
+    
+    constructor {str} {
+        my initDefaults_CanvasTreeLabel
+        next
+        my jset label $str
+    }
+    
 
-sub new {
-    my ($class, $str) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{label} = $str;
-    return $self;
+    method toString {} {
+        return [my jget label]
+    }
+}
+jregisterclass {org.allbinary.graphics.j2me.workarea.canvas.CanvasTreeLabel} ::CanvasTreeLabel
+
+namespace eval ::CanvasTreeLabel {
 }
 
-
-sub toString {
-    my ($self) = @_;
-        return $self->{label};
-}
-
-use java::lang::Object ();
-
-1;
 

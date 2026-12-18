@@ -30,9 +30,7 @@ oo::define ::AccelerometerSensorUpdateProcessor {
     }
 
     constructor {} {
-        my initDefaults_AccelerometerSensorUpdateProcessor
         next
-        my initFields_AccelerometerSensorUpdateProcessor
     }
     
 

@@ -11,88 +11,113 @@
 # Created By: Travis Berthelot
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.log
 
 #ActualPlatform
-package org::allbinary::logic::communication::log::LogUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::communication::log::LogUtil'->new() };
-our $LOG_SUCCESS = "org.allbinary: ";
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logFormatUtil} = 'org::allbinary::logic::communication::log::LogFormatUtil'->getInstance();
+if {[info object isa class ::LogUtil]} {
+    oo::define ::LogUtil superclass ::JObject
+} else {
+oo::class create ::LogUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::LogUtil {
+    method initDefaults_LogUtil {} {
+        my variable logFormatUtil
+        set logFormatUtil {}
+    }
+    method initFields_LogUtil {} {
+        my jset logFormatUtil [::LogFormatUtil::getInstance]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_LogUtil
+        next
+        my initFields_LogUtil
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::communication::log::LogUtil::instance;
-}
+    method putL {log} {
+        set specialMessage [$log getSpecialMessage]
+        set anyType [$log getObject]
+        set functionName [$log getFunctionName]
+        set exception [$log getThrowable]
+        my put $specialMessage $anyType $functionName $exception
+    }
+    
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-sub putL {
-    my ($self, $log) = @_;
-        my $specialMessage = $log->getSpecialMessage();
-        my $anyType = $log->getObject();
-        my $functionName = $log->getFunctionName();
-        my $exception = $log->getThrowable();
-        $self->put($specialMessage, $anyType, $functionName, $exception);
-}
-
-
-sub putF {
-    my ($self, $specialMessage, $anyType, $functionName) = @_;
-        my $className = 'org::allbinary::string::CommonStrings'->getInstance()->{EMPTY};
-        if (defined(ref($anyType))) {
-            $className = ("" . 'org::allbinary::logic::string::StringMaker'->new()->append(ref($anyType))->append('org::allbinary::string::CommonSeps'->getInstance()->{COLON})->append(sprintf("%x", 'org::allbinary::logic::TsUtil'->getInstance()->hashCode($anyType)))->toString());
+    method putF {specialMessage anyType functionName} {
+        set className [[::CommonStrings::getInstance] jget EMPTY]
+        if {[expr {[jclassname $anyType] ne {}}]} {
+            set className [jstringfrom [jstr [[[[::StringMaker new] append [jclassname $anyType]] append [[::CommonSeps::getInstance] jget COLON]] append [::Integer::toHexString [[::TsUtil::getInstance] hashCode1 $anyType]]]]]
         }
-        my $message = $self->{logFormatUtil}->getS($className, $functionName, $specialMessage);
-        print($org::allbinary::logic::communication::log::LogUtil::LOG_SUCCESS);
-        print($message, "\n");
-}
+        set message [[my jget logFormatUtil] getS $className $functionName $specialMessage]
+        puts [jstr [::LogUtil::staticGet_LOG_SUCCESS]]
+        puts [jstr $message]
+    }
+    
 
+    method putFS {specialMessage className functionName} {
+        set className [jstringfrom [jstr [[[[::StringMaker new] append $className] append [[::CommonSeps::getInstance] jget COLON]] append [::Integer::toHexString [[::TsUtil::getInstance] hashCode1 [my jget anyType]]]]]]
+        set message [[my jget logFormatUtil] getS $className $functionName $specialMessage]
+        puts [jstr [::LogUtil::staticGet_LOG_SUCCESS]]
+        puts [jstr $message]
+    }
+    
 
-sub putFS {
-    my ($self, $specialMessage, $className, $functionName) = @_;
-        $className = ("" . 'org::allbinary::logic::string::StringMaker'->new()->append($className)->append('org::allbinary::string::CommonSeps'->getInstance()->{COLON})->append(sprintf("%x", 'org::allbinary::logic::TsUtil'->getInstance()->hashCode($self->{anyType})))->toString());
-        my $message = $self->{logFormatUtil}->getS($className, $functionName, $specialMessage);
-        print($org::allbinary::logic::communication::log::LogUtil::LOG_SUCCESS);
-        print($message, "\n");
-}
-
-
-sub put {
-    my ($self, $specialMessage, $anyType, $functionName, $exception) = @_;
-        my $className = 'org::allbinary::string::CommonStrings'->getInstance()->{EMPTY};
-        if (defined(ref($anyType))) {
-            $className = ("" . 'org::allbinary::logic::string::StringMaker'->new()->append(ref($anyType))->append('org::allbinary::string::CommonSeps'->getInstance()->{COLON})->append(sprintf("%x", 'org::allbinary::logic::TsUtil'->getInstance()->hashCode($anyType)))->toString());
+    method put {specialMessage anyType functionName exception} {
+        set className [[::CommonStrings::getInstance] jget EMPTY]
+        if {[expr {[jclassname $anyType] ne {}}]} {
+            set className [jstringfrom [jstr [[[[::StringMaker new] append [jclassname $anyType]] append [[::CommonSeps::getInstance] jget COLON]] append [::Integer::toHexString [[::TsUtil::getInstance] hashCode1 $anyType]]]]]
         }
-        my $message = $self->{logFormatUtil}->get($className, $functionName, $specialMessage, $exception);
-        print($org::allbinary::logic::communication::log::LogUtil::LOG_SUCCESS);
-        print($message, "\n");
+        set message [[my jget logFormatUtil] get $className $functionName $specialMessage $exception]
+        puts [jstr [::LogUtil::staticGet_LOG_SUCCESS]]
+        puts [jstr $message]
+    }
+}
+jregisterclass {org.allbinary.logic.communication.log.LogUtil} ::LogUtil
+
+namespace eval ::LogUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::LogUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    variable LOG_SUCCESSValue {}
+    variable LOG_SUCCESSSet 0
+    proc staticGet_LOG_SUCCESS {} {
+        variable LOG_SUCCESSValue
+        variable LOG_SUCCESSSet
+        if {!$LOG_SUCCESSSet} {
+            set LOG_SUCCESSSet 1
+            set LOG_SUCCESSValue "org.allbinary: "
+        }
+        return $LOG_SUCCESSValue
+    }
+    proc staticSet_LOG_SUCCESS {value} {
+        variable LOG_SUCCESSValue
+        variable LOG_SUCCESSSet
+        set LOG_SUCCESSSet 1
+        set LOG_SUCCESSValue $value
+    }
+    proc getInstance {} {
+        return [::LogUtil::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::logic::TsUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::log::LogFormatUtil ();
-use java::lang::System ();
-
-1;
 

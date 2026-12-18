@@ -30,9 +30,7 @@ oo::define ::LayerManagerNoDebug {
     }
 
     constructor {} {
-        my initDefaults_LayerManagerNoDebug
         next
-        my initFields_LayerManagerNoDebug
     }
     
 }

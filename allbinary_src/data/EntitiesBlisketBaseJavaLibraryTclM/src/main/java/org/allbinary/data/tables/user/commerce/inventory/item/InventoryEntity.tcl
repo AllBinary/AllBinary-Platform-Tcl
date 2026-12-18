@@ -11,217 +11,219 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tables.user.commerce.inventory.item
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AbSqlBean}
 
-package org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntity;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::communication::sql::AbSqlBean','org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{basicItemData} = 'org::allbinary::business::user::commerce::inventory::item::BasicItemData'->getInstance();
-    $self->{tableName} = "basicinventory";
+if {[info object isa class ::InventoryEntity]} {
+    oo::define ::InventoryEntity superclass ::AbSqlBean
+} else {
+oo::class create ::InventoryEntity {
+    superclass ::AbSqlBean
+}
 }
 
+oo::define ::InventoryEntity {
+    method initDefaults_InventoryEntity {} {
+        my variable logUtil basicItemData tableName
+        set logUtil {}
+        set basicItemData {}
+        set tableName {}
+    }
+    method initFields_InventoryEntity {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset basicItemData [::BasicItemData::getInstance]
+        my jset tableName "basicinventory"
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_InventoryEntity
+        next [::InventoryDbInitInfo new]
+        my initFields_InventoryEntity
+        my setTableName [my jget tableName]
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new('org::allbinary::business::init::db::InventoryDbInitInfo'->new());
-    _init_fields($self);
-        # super(...) made $self above
-        $self->setTableName($self->{tableName});
-    return $self;
-}
-
-
-sub insert {
-    my ($self, $values) = @_;
+    method insert {values} {
+        my variable logUtil
         try {
-            $self->SUPER::insert($values);
-            if ($org::allbinary::data::tables::user::commerce::inventory::item::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::user::commerce::inventory::item::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->putF($self->{commonStrings}->{SUCCESS}, $self, $self->{INSERT});
+            my [jsupermethod [self class] insert] $values
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $logUtil putF [[my jget commonStrings] jget SUCCESS] [self] [my jget INSERT]
             }
-        } catch ($e) {
-            if ($org::allbinary::data::tables::user::commerce::inventory::item::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::user::commerce::inventory::item::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, $self->{INSERT}, $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $logUtil put [[my jget commonStrings] jget FAILURE] [self] [my jget INSERT] $e
             }
         }
-}
-
-
-sub delete {
-    my ($self, $value) = @_;
+    }
+    
+    method delete {args} {
+        if {[llength $args] == 1} {
+            lassign $args value
+        my variable logUtil
         try {
-            $self->SUPER::deleteWhere($self->{basicItemData}->{ID}, $value);
-            if ($org::allbinary::data::tables::user::commerce::inventory::item::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::user::commerce::inventory::item::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->putF($self->{commonStrings}->{SUCCESS}, $self, $self->{commonStrings}->{delete});
+            my [jsupermethod [self class] deleteWhere] [[my jget basicItemData] jget ID] $value
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $logUtil putF [[my jget commonStrings] jget SUCCESS] [self] [[my jget commonStrings] jget delete]
             }
-        } catch ($e) {
-            if ($org::allbinary::data::tables::user::commerce::inventory::item::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::user::commerce::inventory::item::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, $self->{commonStrings}->{delete}, $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $logUtil put [[my jget commonStrings] jget FAILURE] [self] [[my jget commonStrings] jget delete] $e
             }
         }
-}
-
-
-# throws Exception
-sub getItems {
-    my ($self, $storeFrontInterface) = @_;
-        if ($org::allbinary::data::tables::user::commerce::inventory::item::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::user::commerce::inventory::item::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-            $self->{logUtil}->putF("Getting Items For: " . $storeFrontInterface->getName(), $self, "getItems");
+            return
         }
-        my $itemVector = 'org::allbinary::util::BasicArrayListD'->new();
-        my $keysAndValues = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        my $itemHashMapVector = $self->SUPER::getRows($keysAndValues);
-        my $size = $itemHashMapVector->size();
-        for (my $i = 0; $i < $size; $i++) {
-            my $itemHashMap = $itemHashMapVector->get($i);
-            if (defined($itemHashMap)) {
-                my $category = $itemHashMap->get($self->{basicItemData}->{CATEGORY});
-                if (!'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($category) && (index($category, $storeFrontInterface->getCategoryPath()) == 0)) {
-                    $itemVector->add('org::allbinary::business::user::commerce::inventory::item::BasicItem'->new($itemHashMap));
+        return [next {*}$args]
+    }
+    
+
+    method getItems {storeFrontInterface} {
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+            [my jget logUtil] putF [string cat "Getting Items For: " [$storeFrontInterface getName]] [self] "getItems"
+        }
+        set itemVector [::BasicArrayListD new]
+        set keysAndValues [[::StdUtil::getInstance] createHashMap]
+        set itemHashMapVector [my [jsupermethod [self class] getRows] $keysAndValues]
+        set size [$itemHashMapVector size]
+        for {set i 0} {[expr {$i < $size}]} {jpostincr i 1} {
+            set itemHashMap [$itemHashMapVector get $i]
+            if {[expr {$itemHashMap ne {}}]} {
+                set category [$itemHashMap get [[my jget basicItemData] jget CATEGORY]]
+                if {[expr {[expr {![[::StringValidationUtil::getInstance] isEmpty $category]}] && [jstartswith $category [$storeFrontInterface getCategoryPath]]}]} {
+                    $itemVector add [::BasicItem new $itemHashMap]
                 }
             }
         }
-        return $itemVector;
-}
+        return $itemVector
+    }
+    
 
-
-# throws MoneyException
-sub getItem {
-    my ($self, $id) = @_;
-        my $keysAndValues = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $keysAndValues->put($self->{basicItemData}->{ID}, $id);
-        my $itemHashMap = $self->SUPER::getRow($keysAndValues);
-        if (defined($itemHashMap)) {
-            return 'org::allbinary::business::user::commerce::inventory::item::BasicItem'->new($itemHashMap);
+    method getItem {id} {
+        set keysAndValues [[::StdUtil::getInstance] createHashMap]
+        $keysAndValues put [[my jget basicItemData] jget ID] $id
+        set itemHashMap [my [jsupermethod [self class] getRow] $keysAndValues]
+        if {[expr {$itemHashMap ne {}}]} {
+            return [::BasicItem new $itemHashMap]
         } else {
-            return undef;
+            return {}
         }
+    }
+    
+    method getWeight {args} {
+        if {[llength $args] == 1} {
+            lassign $args id
+        my variable basicItemData
+        return [my [jsupermethod [self class] getField] [$basicItemData jget ID] $id [$basicItemData jget WEIGHT]]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+
+    method createTableStatement {} {
+        my variable basicItemData
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [[my jget sqlStrings] jget CREATE_TABLE]
+        $stringBuffer append [my jget tableName]
+        $stringBuffer append [[my jget sqlStrings] jget START]
+        $stringBuffer append [$basicItemData jget ID]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_BIG_INT_UNSIGNED_NOT_NULL]
+        $stringBuffer append [$basicItemData jget NUMBER]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_BIG_INT_UNSIGNED_NOT_NULL]
+        $stringBuffer append [$basicItemData jget INBASKETS]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_BIG_INT_UNSIGNED_NOT_NULL]
+        $stringBuffer append [$basicItemData jget WEIGHT]
+        $stringBuffer append " VARCHAR(20) NOT NULL,"
+        $stringBuffer append [[::EntryData::getInstance] jget ENABLE]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]
+        $stringBuffer append [$basicItemData jget NEWORUSED]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]
+        $stringBuffer append [$basicItemData jget SUMMARY]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]
+        $stringBuffer append [$basicItemData jget DISTRIBUTOR]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]
+        $stringBuffer append [$basicItemData jget IDUSEDBYDISTRIBUTOR]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]
+        $stringBuffer append [$basicItemData jget PRODUCEDBY]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]
+        $stringBuffer append [$basicItemData jget PRODUCTIONDATE]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]
+        $stringBuffer append [$basicItemData jget STARTPRODUCTIONDATE]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]
+        $stringBuffer append [$basicItemData jget DESCRIPTION]
+        $stringBuffer append [[my jget sqlTypeStrings] jget BLOB_NOT_NULL]
+        $stringBuffer append [$basicItemData jget KEYWORDS]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]
+        $stringBuffer append [$basicItemData jget CATEGORY]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]
+        $stringBuffer append [$basicItemData jget TYPE]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]
+        $stringBuffer append [$basicItemData jget SMALLIMAGE]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]
+        $stringBuffer append [$basicItemData jget MEDIUMIMAGE]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]
+        $stringBuffer append [$basicItemData jget LARGEIMAGE]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_CHAR_COLUMN_NOT_NULL]
+        $stringBuffer append [[::EntryData::getInstance] jget LASTMODIFIED]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_BIG_INT_UNSIGNED_NOT_NULL]
+        $stringBuffer append [[::EntryData::getInstance] jget TIMECREATED]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_BIG_INT_UNSIGNED_NOT_NULL]
+        $stringBuffer append [$basicItemData jget PRICE]
+        $stringBuffer append " VARCHAR(20) NOT NULL,"
+        $stringBuffer append [$basicItemData jget COMMENT]
+        $stringBuffer append [[my jget sqlTypeStrings] jget BLOB_NOT_NULL]
+        $stringBuffer append [$basicItemData jget CUSTOMS]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_BIG_INT_UNSIGNED_NOT_NULL]
+        $stringBuffer append [$basicItemData jget DOWNLOADS]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_BIG_INT_UNSIGNED_NOT_NULL]
+        $stringBuffer append [$basicItemData jget GROUPS]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_BIG_INT_UNSIGNED_NOT_NULL]
+        $stringBuffer append [$basicItemData jget OPTIONS]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_BIG_INT_UNSIGNED_NOT_NULL]
+        $stringBuffer append [$basicItemData jget PERMISSIONS]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_BIG_INT_UNSIGNED_NOT_NULL]
+        $stringBuffer append [$basicItemData jget SPECIALS]
+        $stringBuffer append [[my jget sqlTypeStrings] jget MAX_BIG_INT_UNSIGNED_NOT_NULL]
+        $stringBuffer append [[my jget sqlStrings] jget PRIMARY_KEY]
+        $stringBuffer append [$basicItemData jget ID]
+        $stringBuffer append [[my jget sqlStrings] jget END]
+        return [jstr $stringBuffer]
+    }
+    
+    method createTable {args} {
+        if {[llength $args] == 0} {
+        return [my [jsupermethod [self class] createTable] [my createTableStatement]]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+
+    method update {updatedValues} {
+        my variable basicItemData
+        my [jsupermethod [self class] updateWhere] [$basicItemData jget ID] [$updatedValues get [$basicItemData jget ID]] $updatedValues
+    }
+    
+
+    method dropTable {} {
+        return [my [jsupermethod [self class] dropTable]]
+    }
+    
+    method deleteWhere {args} {
+        if {[llength $args] == 2} {
+            lassign $args key value
+        my [jsupermethod [self class] deleteWhere] $key $value
+            return
+        }
+        return [next {*}$args]
+    }
+}
+jregisterclass {org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntity} ::InventoryEntity {::InventoryEntityInterface}
+
+namespace eval ::InventoryEntity {
 }
 
-
-sub getWeight {
-    my ($self, $id) = @_;
-        return $self->SUPER::getField($self->{basicItemData}->{ID}, $id, $self->{basicItemData}->{WEIGHT});
-}
-
-
-sub createTableStatement {
-    my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($self->{sqlStrings}->{CREATE_TABLE});
-        $stringBuffer->append($self->{tableName});
-        $stringBuffer->append($self->{sqlStrings}->{START});
-        $stringBuffer->append($self->{basicItemData}->{ID});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_BIG_INT_UNSIGNED_NOT_NULL});
-        $stringBuffer->append($self->{basicItemData}->{NUMBER});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_BIG_INT_UNSIGNED_NOT_NULL});
-        $stringBuffer->append($self->{basicItemData}->{INBASKETS});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_BIG_INT_UNSIGNED_NOT_NULL});
-        $stringBuffer->append($self->{basicItemData}->{WEIGHT});
-        $stringBuffer->append(" VARCHAR(20) NOT NULL,");
-        $stringBuffer->append('org::allbinary::business::entry::EntryData'->getInstance()->{ENABLE});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
-        $stringBuffer->append($self->{basicItemData}->{NEWORUSED});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
-        $stringBuffer->append($self->{basicItemData}->{SUMMARY});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
-        $stringBuffer->append($self->{basicItemData}->{DISTRIBUTOR});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
-        $stringBuffer->append($self->{basicItemData}->{IDUSEDBYDISTRIBUTOR});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
-        $stringBuffer->append($self->{basicItemData}->{PRODUCEDBY});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
-        $stringBuffer->append($self->{basicItemData}->{PRODUCTIONDATE});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
-        $stringBuffer->append($self->{basicItemData}->{STARTPRODUCTIONDATE});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
-        $stringBuffer->append($self->{basicItemData}->{DESCRIPTION});
-        $stringBuffer->append($self->{sqlTypeStrings}->{BLOB_NOT_NULL});
-        $stringBuffer->append($self->{basicItemData}->{KEYWORDS});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
-        $stringBuffer->append($self->{basicItemData}->{CATEGORY});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
-        $stringBuffer->append($self->{basicItemData}->{TYPE});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
-        $stringBuffer->append($self->{basicItemData}->{SMALLIMAGE});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
-        $stringBuffer->append($self->{basicItemData}->{MEDIUMIMAGE});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
-        $stringBuffer->append($self->{basicItemData}->{LARGEIMAGE});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
-        $stringBuffer->append('org::allbinary::business::entry::EntryData'->getInstance()->{LASTMODIFIED});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_BIG_INT_UNSIGNED_NOT_NULL});
-        $stringBuffer->append('org::allbinary::business::entry::EntryData'->getInstance()->{TIMECREATED});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_BIG_INT_UNSIGNED_NOT_NULL});
-        $stringBuffer->append($self->{basicItemData}->{PRICE});
-        $stringBuffer->append(" VARCHAR(20) NOT NULL,");
-        $stringBuffer->append($self->{basicItemData}->{COMMENT});
-        $stringBuffer->append($self->{sqlTypeStrings}->{BLOB_NOT_NULL});
-        $stringBuffer->append($self->{basicItemData}->{CUSTOMS});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_BIG_INT_UNSIGNED_NOT_NULL});
-        $stringBuffer->append($self->{basicItemData}->{DOWNLOADS});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_BIG_INT_UNSIGNED_NOT_NULL});
-        $stringBuffer->append($self->{basicItemData}->{GROUPS});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_BIG_INT_UNSIGNED_NOT_NULL});
-        $stringBuffer->append($self->{basicItemData}->{OPTIONS});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_BIG_INT_UNSIGNED_NOT_NULL});
-        $stringBuffer->append($self->{basicItemData}->{PERMISSIONS});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_BIG_INT_UNSIGNED_NOT_NULL});
-        $stringBuffer->append($self->{basicItemData}->{SPECIALS});
-        $stringBuffer->append($self->{sqlTypeStrings}->{MAX_BIG_INT_UNSIGNED_NOT_NULL});
-        $stringBuffer->append($self->{sqlStrings}->{PRIMARY_KEY});
-        $stringBuffer->append($self->{basicItemData}->{ID});
-        $stringBuffer->append($self->{sqlStrings}->{END});
-        return $stringBuffer->toString();
-}
-
-
-sub createTable {
-    my ($self) = @_;
-        return $self->SUPER::createTable($self->createTableStatement());
-}
-
-
-sub update {
-    my ($self, $updatedValues) = @_;
-        $self->SUPER::updateWhere($self->{basicItemData}->{ID}, $updatedValues->get($self->{basicItemData}->{ID}), $updatedValues);
-}
-
-
-sub dropTable {
-    my ($self) = @_;
-        return $self->SUPER::dropTable();
-}
-
-
-sub deleteWhere {
-    my ($self, $key, $value) = @_;
-        $self->SUPER::deleteWhere($key, $value);
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::business::entry::EntryData ();
-use org::allbinary::business::init::db::InventoryDbInitInfo ();
-use org::allbinary::business::user::commerce::inventory::item::BasicItem ();
-use org::allbinary::business::user::commerce::inventory::item::BasicItemData ();
-use org::allbinary::business::user::commerce::inventory::item::ItemInterface ();
-use org::allbinary::business::user::commerce::money::MoneyException ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::sql::AbSqlBean ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityInterface ();
-
-1;
 

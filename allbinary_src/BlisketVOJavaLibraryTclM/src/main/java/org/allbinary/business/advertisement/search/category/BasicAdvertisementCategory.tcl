@@ -11,37 +11,40 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.advertisement.search.category
 
-package org::allbinary::business::advertisement::search::category::BasicAdvertisementCategory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::business::advertisement::search::category::AdvertisementCategoryInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{categoryId} = undef;
+if {[info object isa class ::BasicAdvertisementCategory]} {
+    oo::define ::BasicAdvertisementCategory superclass ::JObject
+} else {
+oo::class create ::BasicAdvertisementCategory {
+    superclass ::JObject
+}
 }
 
+oo::define ::BasicAdvertisementCategory {
+    method initDefaults_BasicAdvertisementCategory {} {
+        my variable categoryId
+        set categoryId {}
+    }
+    method initFields_BasicAdvertisementCategory {} {
+        
+        return
+    }
+    
+    constructor {categoryId} {
+        my initDefaults_BasicAdvertisementCategory
+        next
+        my jset categoryId $categoryId
+    }
+    
 
-sub new {
-    my ($class, $categoryId) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{categoryId} = $categoryId;
-    return $self;
+    method toString {} {
+        return [my jget categoryId]
+    }
+}
+jregisterclass {org.allbinary.business.advertisement.search.category.BasicAdvertisementCategory} ::BasicAdvertisementCategory {::AdvertisementCategoryInterface}
+
+namespace eval ::BasicAdvertisementCategory {
 }
 
-
-sub toString {
-    my ($self) = @_;
-        return $self->{categoryId};
-}
-
-use java::lang::Object ();
-use org::allbinary::business::advertisement::search::category::AdvertisementCategoryInterface ();
-
-1;
 

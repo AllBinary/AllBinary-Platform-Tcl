@@ -31,9 +31,7 @@ oo::define ::TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory {
     
     
     constructor {name} {
-        my initDefaults_TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory
         next $name [[::StdUtil::getInstance] createHashtable] [[::StdUtil::getInstance] createHashtable] [[::StdUtil::getInstance] createHashtable]
-        my initFields_TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory
     }
     
     method init {args} {

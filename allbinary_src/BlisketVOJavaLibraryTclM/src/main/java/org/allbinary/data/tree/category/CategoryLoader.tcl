@@ -11,190 +11,190 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tree.category
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::CategoryModifierTree}
 
-package org::allbinary::data::tree::category::CategoryLoader;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::data::tree::category::CategoryModifierTree','org::allbinary::data::tree::category::CategoryLoaderInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::CategoryLoader]} {
+    oo::define ::CategoryLoader superclass ::CategoryModifierTree
+} else {
+oo::class create ::CategoryLoader {
+    superclass ::CategoryModifierTree
+}
 }
 
-
-sub new {
-    my ($class, $categoryFactoryInterface) = @_;
-    my $self = $class->SUPER::new($categoryFactoryInterface);
-    _init_fields($self);
-        # super(...) made $self above
-        if ($org::allbinary::data::tree::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tree::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{CATEGORY})) {
-            $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "CategoryLoader(CategoryFactoryInterface categoryFactoryInterface)");
+oo::define ::CategoryLoader {
+    method initDefaults_CategoryLoader {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_CategoryLoader {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    constructor {categoryFactoryInterface} {
+        my initDefaults_CategoryLoader
+        next $categoryFactoryInterface
+        my initFields_CategoryLoader
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget CATEGORY]]} {
+            [my jget logUtil] putF [[my jget commonStrings] jget START] [self] "CategoryLoader(CategoryFactoryInterface categoryFactoryInterface)"
         }
-    return $self;
-}
+    }
+    
 
-
-sub getDoc {
-    my ($self, $categoryInterface) = @_;
+    method getDoc {categoryInterface} {
+        my variable logUtil
         try {
-            if (defined($categoryInterface->getProperties()->getPath($categoryInterface->getHierarchy()))) {
-                if ($categoryInterface->getHierarchy()->getLevel() == 1) {
-                    my $rootAbFile = 'org::allbinary::logic::io::file::AbFile'->createAbFileFromAbPath($categoryInterface->getRootFilePath());
-                    if (!$rootAbFile->isDirectory()) {
-                        $rootAbFile->mkdirs();
-                        if (!$rootAbFile->isDirectory()) {
-                            die ("Could Not Create Directory");
+            if {[expr {[[$categoryInterface getProperties] getPath [$categoryInterface getHierarchy]] ne {}}]} {
+                if {[expr {[[$categoryInterface getHierarchy] getLevel] == 1}]} {
+                    set rootAbFile [::AbFile::createAbFileFromAbPath [$categoryInterface getRootFilePath]]
+                    if {[expr {![$rootAbFile isDirectory]}]} {
+                        $rootAbFile mkdirs
+                        if {[expr {![$rootAbFile isDirectory]}]} {
+                            ::error [jexception Exception "Could Not Create Directory"]
                         }
-                        $self->save($categoryInterface);
+                        my save $categoryInterface
                     }
                 }
-                my $fileAbPath = $categoryInterface->getFilePath();
-                my $cryptFileReader = 'org::allbinary::logic::control::crypt::file::CryptFileReader'->new('org::allbinary::business::category::CategoryData'->getInstance()->{UNCRYPTED_EXTENSION}, 'org::allbinary::business::category::CategoryData'->getInstance()->{ENCRYPTED_EXTENSION});
-                my $document = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create($cryptFileReader->get($fileAbPath));
-                return $document;
+                set fileAbPath [$categoryInterface getFilePath]
+                set cryptFileReader [::CryptFileReader new [[::CategoryData::getInstance] jget UNCRYPTED_EXTENSION] [[::CategoryData::getInstance] jget ENCRYPTED_EXTENSION]]
+                set document [::DomDocumentHelper::create [$cryptFileReader get $fileAbPath]]
+                return $document
             } else {
-                die ("Null Category");
+                ::error [jexception Exception "Null Category"]
             }
-        } catch ($e) {
-            if ($org::allbinary::data::tree::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tree::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
                 try {
-                    $categoryInterface->log();
-                } catch ($e2) {
-                    $self->{logUtil}->put("Could Not Log Category", $self, "getDoc", $e);
+                    $categoryInterface log
+                } on error {e2 jcatchOptions} {
+            set e2 [jcaughtThrowable $e2 $jcatchOptions]
+                    $logUtil put "Could Not Log Category" [self] "getDoc" $e
                 }
-                $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, "getDoc", $e);
+                $logUtil put [[my jget commonStrings] jget FAILURE] [self] "getDoc" $e
             }
-            return undef;
+            return {}
         }
-}
-
-
-sub get {
-    my ($self, $categoryInterface) = @_;
+    }
+    
+    method get {args} {
+        if {[llength $args] == 1 && [joverload $args {CategoryInterface}]} {
+            lassign $args categoryInterface
         try {
-            my $document = $self->getDoc($categoryInterface);
-            my $categoryNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode('org::allbinary::business::category::CategoryData'->getInstance()->{NAME}, $document->getChildNodes());
-            return $self->addProperties($categoryInterface, $categoryNode->getChildNodes());
-        } catch ($e) {
-            if ($org::allbinary::data::tree::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tree::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, $self->{commonStrings}->{GET}, $e);
+            set document [my getDoc $categoryInterface]
+            set categoryNode [::DomSearchHelper::getNode [[::CategoryData::getInstance] jget NAME] [$document getChildNodes]]
+            return [my addProperties $categoryInterface [$categoryNode getChildNodes]]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget FAILURE] [self] [[my jget commonStrings] jget GET] $e
             }
-            return undef;
+            return {}
         }
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub get {
-    my ($self, $document) = @_;
+            return
+        }
+        if {[llength $args] == 1 && [joverload $args {Document}]} {
+            lassign $args document
         try {
-            my $categoryNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode('org::allbinary::business::category::CategoryData'->getInstance()->{NAME}, $document->getChildNodes());
-            my $loadedCategoryInterface = $self->{categoryFactoryInterface}->getRootInstanceFromNode($categoryNode);
-            return $self->addProperties($loadedCategoryInterface, $categoryNode->getChildNodes());
-        } catch ($e) {
-            if ($org::allbinary::data::tree::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tree::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, $self->{commonStrings}->{GET}, $e);
+            set categoryNode [::DomSearchHelper::getNode [[::CategoryData::getInstance] jget NAME] [$document getChildNodes]]
+            set loadedCategoryInterface [[my jget categoryFactoryInterface] getRootInstanceFromNode $categoryNode]
+            return [my addProperties $loadedCategoryInterface [$categoryNode getChildNodes]]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget FAILURE] [self] [[my jget commonStrings] jget GET] $e
             }
-            return undef;
+            return {}
         }
-}
-
-
-sub getAll {
-    my ($self, $categoryInterface) = @_;
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
+    method getAll {args} {
+        if {[llength $args] == 1 && [joverload $args {CategoryInterface}]} {
+            lassign $args categoryInterface
         try {
-            my $document = $self->getDoc($categoryInterface);
-            return $self->getAll($document);
-        } catch ($e) {
-            if ($org::allbinary::data::tree::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tree::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, $self->{commonStrings}->{GET}, $e);
+            set document [my getDoc $categoryInterface]
+            return [my getAll $document]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget FAILURE] [self] [[my jget commonStrings] jget GET] $e
             }
-            return undef;
+            return {}
         }
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub getAll {
-    my ($self, $document) = @_;
+            return
+        }
+        if {[llength $args] == 1 && [joverload $args {Document}]} {
+            lassign $args document
         try {
-            my $categoryNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode('org::allbinary::business::category::CategoryData'->getInstance()->{NAME}, $document->getChildNodes());
-            my $loadedCategoryInterface = $self->{categoryFactoryInterface}->getRootInstanceFromNode($categoryNode);
-            return $self->addProperties($loadedCategoryInterface, $categoryNode->getChildNodes());
-        } catch ($e) {
-            if ($org::allbinary::data::tree::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tree::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, $self->{commonStrings}->{GET}, $e);
+            set categoryNode [::DomSearchHelper::getNode [[::CategoryData::getInstance] jget NAME] [$document getChildNodes]]
+            set loadedCategoryInterface [[my jget categoryFactoryInterface] getRootInstanceFromNode $categoryNode]
+            return [my addProperties $loadedCategoryInterface [$categoryNode getChildNodes]]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget FAILURE] [self] [[my jget commonStrings] jget GET] $e
             }
-            return undef;
+            return {}
         }
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub getAll {
-    my ($self, $parentCategoryInterface, $categoryNodeList) = @_;
+            return
+        }
+        if {[llength $args] == 2} {
+            lassign $args parentCategoryInterface categoryNodeList
         try {
-            if (defined($categoryNodeList)) {
-                for (my $index = 0; $index < $categoryNodeList->getLength(); $index++) {
-                    my $categoryNode = $categoryNodeList->item($index);
-                    if (defined($categoryNode) && $categoryNode->getNodeName()->compareTo('org::allbinary::business::category::CategoryData'->getInstance()->{NAME}) == 0) {
-                        my $categoryInterface = $self->{categoryFactoryInterface}->getInstance($parentCategoryInterface->getHierarchy()->getRoot(), $parentCategoryInterface, $categoryNode);
-                        $parentCategoryInterface->addChild($categoryInterface);
+            if {[expr {$categoryNodeList ne {}}]} {
+                for {set index 0} {[expr {$index < [$categoryNodeList getLength]}]} {jpostincr index 1} {
+                    set categoryNode [$categoryNodeList item $index]
+                    if {[expr {[expr {$categoryNode ne {}}] && [expr {[[$categoryNode getNodeName] compareTo [[::CategoryData::getInstance] jget NAME]] == 0}]}]} {
+                        set categoryInterface [[my jget categoryFactoryInterface] getInstance [[$parentCategoryInterface getHierarchy] getRoot] $parentCategoryInterface $categoryNode]
+                        $parentCategoryInterface addChild $categoryInterface
                     }
                 }
             }
-            return $parentCategoryInterface;
-        } catch ($e) {
-            if ($org::allbinary::data::tree::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tree::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, $self->{commonStrings}->{GET}, $e);
+            return $parentCategoryInterface
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget FAILURE] [self] [[my jget commonStrings] jget GET] $e
             }
-            return undef;
+            return {}
         }
-}
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
+    
 
-
-sub addProperties {
-    my ($self, $loadedCategoryInterface, $categoryNodeList) = @_;
+    method addProperties {loadedCategoryInterface categoryNodeList} {
         try {
-            if (defined($categoryNodeList)) {
-                for (my $index = 0; $index < $categoryNodeList->getLength(); $index++) {
-                    my $categoryNode = $categoryNodeList->item($index);
-                    if (defined($categoryNode) && $categoryNode->getNodeName()->compareTo('org::allbinary::business::category::CategoryData'->getInstance()->{NAME}) == 0) {
-                        my $categoryPropertiesInterface = 'org::allbinary::business::category::properties::CategoryProperties'->new($categoryNode);
-                        $loadedCategoryInterface->addChildProperty($categoryPropertiesInterface);
+            if {[expr {$categoryNodeList ne {}}]} {
+                for {set index 0} {[expr {$index < [$categoryNodeList getLength]}]} {jpostincr index 1} {
+                    set categoryNode [$categoryNodeList item $index]
+                    if {[expr {[expr {$categoryNode ne {}}] && [expr {[[$categoryNode getNodeName] compareTo [[::CategoryData::getInstance] jget NAME]] == 0}]}]} {
+                        set categoryPropertiesInterface [::CategoryProperties new $categoryNode]
+                        $loadedCategoryInterface addChildProperty $categoryPropertiesInterface
                     }
                 }
             }
-            return $loadedCategoryInterface;
-        } catch ($e) {
-            if ($org::allbinary::data::tree::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tree::category::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, $self->{commonStrings}->{GET}, $e);
+            return $loadedCategoryInterface
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget FAILURE] [self] [[my jget commonStrings] jget GET] $e
             }
-            return undef;
+            return {}
         }
+    }
+}
+jregisterclass {org.allbinary.data.tree.category.CategoryLoader} ::CategoryLoader {::CategoryLoaderInterface}
+
+namespace eval ::CategoryLoader {
 }
 
-use java::lang::Object ();
-use org::allbinary::business::category::CategoryData ();
-use org::allbinary::business::category::CategoryFactoryInterface ();
-use org::allbinary::business::category::CategoryInterface ();
-use org::allbinary::business::category::properties::CategoryProperties ();
-use org::allbinary::business::category::properties::CategoryPropertiesInterface ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::control::crypt::file::CryptFileReader ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
-use org::allbinary::data::tree::category::CategoryModifierTree ();
-use org::allbinary::data::tree::category::CategoryLoaderInterface ();
-
-1;
 

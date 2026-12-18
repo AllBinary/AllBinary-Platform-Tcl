@@ -11,7 +11,8 @@ oo::class create ::MathUtil {
 
 oo::define ::MathUtil {
     method initDefaults_MathUtil {} {
-        my jset ACCURACY 0
+        my variable ACCURACY
+        set ACCURACY 0
     }
     method initFields_MathUtil {} {
         my jset ACCURACY 100

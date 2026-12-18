@@ -23,8 +23,9 @@ oo::class create ::RendererStateFactory {
 
 oo::define ::RendererStateFactory {
     method initDefaults_RendererStateFactory {} {
-        my jset loaded false
-        my jset surfaceChanged false
+        my variable loaded surfaceChanged
+        set loaded false
+        set surfaceChanged false
     }
     method initFields_RendererStateFactory {} {
         my jset loaded false

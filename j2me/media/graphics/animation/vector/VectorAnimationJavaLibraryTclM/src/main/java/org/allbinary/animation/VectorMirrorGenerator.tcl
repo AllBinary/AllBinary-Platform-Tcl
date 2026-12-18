@@ -23,8 +23,9 @@ oo::class create ::VectorMirrorGenerator {
 
 oo::define ::VectorMirrorGenerator {
     method initDefaults_VectorMirrorGenerator {} {
-        my jset logUtil {}
-        my jset vectorAnimationUtil {}
+        my variable logUtil vectorAnimationUtil
+        set logUtil {}
+        set vectorAnimationUtil {}
     }
     method initFields_VectorMirrorGenerator {} {
         my jset logUtil [::LogUtil::getInstance]

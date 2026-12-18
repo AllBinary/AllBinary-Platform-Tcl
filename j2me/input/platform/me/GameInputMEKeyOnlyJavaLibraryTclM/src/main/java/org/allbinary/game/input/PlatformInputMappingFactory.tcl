@@ -23,8 +23,9 @@ oo::class create ::PlatformInputMappingFactory {
 
 oo::define ::PlatformInputMappingFactory {
     method initDefaults_PlatformInputMappingFactory {} {
-        my jset logUtil {}
-        my jset inputToGameKeyMapping {}
+        my variable logUtil inputToGameKeyMapping
+        set logUtil {}
+        set inputToGameKeyMapping {}
     }
     method initFields_PlatformInputMappingFactory {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -41,8 +42,9 @@ oo::define ::PlatformInputMappingFactory {
     
 
     method getPersistentInputMappingInstance {} {
+        my variable inputToGameKeyMapping
         try {
-            if {[expr {[my jget inputToGameKeyMapping] eq [::PersistentInputMapping::getNullInstance]}]} {
+            if {[expr {$inputToGameKeyMapping eq [::PersistentInputMapping::getNullInstance]}]} {
                 my jset inputToGameKeyMapping [::NormalJ2MEGameInputMapping new]
             }
         } on error {e jcatchOptions} {
@@ -50,7 +52,7 @@ oo::define ::PlatformInputMappingFactory {
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget GET_INSTANCE] $e
         }
-        return [my jget inputToGameKeyMapping]
+        return $inputToGameKeyMapping
     }
 }
 jregisterclass {org.allbinary.game.input.PlatformInputMappingFactory} ::PlatformInputMappingFactory

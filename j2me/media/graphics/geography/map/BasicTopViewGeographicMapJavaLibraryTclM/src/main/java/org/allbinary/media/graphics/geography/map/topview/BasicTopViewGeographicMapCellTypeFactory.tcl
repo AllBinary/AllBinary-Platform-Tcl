@@ -24,14 +24,15 @@ oo::class create ::BasicTopViewGeographicMapCellTypeFactory {
 
 oo::define ::BasicTopViewGeographicMapCellTypeFactory {
     method initDefaults_BasicTopViewGeographicMapCellTypeFactory {} {
-        my jset BLOCK_CELL_TYPE {}
-        my jset OFF_MAP_CELL_TYPE {}
-        my jset FLOOR_CELL_TYPE {}
-        my jset DOOR_CELL_TYPE {}
-        my jset STAIRS_UP_CELL_TYPE {}
-        my jset STAIRS_DOWN_CELL_TYPE {}
-        my jset OTHER_CELL_TYPE {}
-        my jset maxTileId 0
+        my variable BLOCK_CELL_TYPE OFF_MAP_CELL_TYPE FLOOR_CELL_TYPE DOOR_CELL_TYPE STAIRS_UP_CELL_TYPE STAIRS_DOWN_CELL_TYPE OTHER_CELL_TYPE maxTileId
+        set BLOCK_CELL_TYPE {}
+        set OFF_MAP_CELL_TYPE {}
+        set FLOOR_CELL_TYPE {}
+        set DOOR_CELL_TYPE {}
+        set STAIRS_UP_CELL_TYPE {}
+        set STAIRS_DOWN_CELL_TYPE {}
+        set OTHER_CELL_TYPE {}
+        set maxTileId 0
     }
     method initFields_BasicTopViewGeographicMapCellTypeFactory {} {
         
@@ -48,7 +49,6 @@ oo::define ::BasicTopViewGeographicMapCellTypeFactory {
     constructor {tileTypeToTileIdsMap maxTileId} {
         my initDefaults_BasicTopViewGeographicMapCellTypeFactory
         next
-        my initFields_BasicTopViewGeographicMapCellTypeFactory
         set commonStrings [::CommonStrings::getInstance]
         [my jget logUtil] putF [$commonStrings jget START] [self] [$commonStrings jget CONSTRUCTOR]
         my jset maxTileId $maxTileId

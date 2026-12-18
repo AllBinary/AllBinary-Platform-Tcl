@@ -11,31 +11,51 @@
 # Created By: Travis Berthelot
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.logic.system.security.licensing
 
-package org::allbinary::logic::system::security::licensing::ServiceClientInformationInterfaceFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::system::security::licensing::TestClientInformation'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::ServiceClientInformationInterfaceFactory]} {
+    oo::define ::ServiceClientInformationInterfaceFactory superclass ::JObject
+} else {
+oo::class create ::ServiceClientInformationInterfaceFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::ServiceClientInformationInterfaceFactory {
+    method initDefaults_ServiceClientInformationInterfaceFactory {} {
+    }
+    method initFields_ServiceClientInformationInterfaceFactory {} {
+        return
+    }
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::system::security::licensing::ServiceClientInformationInterfaceFactory::instance;
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory} ::ServiceClientInformationInterfaceFactory
+
+namespace eval ::ServiceClientInformationInterfaceFactory {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::TestClientInformation new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::ServiceClientInformationInterfaceFactory::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::logic::system::security::licensing::TestClientInformation ();
-
-1;
 

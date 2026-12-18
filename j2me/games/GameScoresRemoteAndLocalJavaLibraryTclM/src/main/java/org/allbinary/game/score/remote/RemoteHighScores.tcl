@@ -11,136 +11,137 @@
 # Created By: Travis Berthelot
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.score.remote
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::HighScores}
 
-package org::allbinary::game::score::remote::RemoteHighScores;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::score::HighScores';
-
-tie our $hashTable, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::StdUtil'->getInstance()->createHashtable() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{enumerationUtil} = 'org::allbinary::util::EnumerationUtil'->getInstance();
-    $self->{abeClientInformation} = undef;
-    $self->{softwareInformation} = undef;
-    $self->{ascending} = undef;
-    $self->{ASCENDING} = "ASCENDING";
+if {[info object isa class ::RemoteHighScores]} {
+    oo::define ::RemoteHighScores superclass ::HighScores
+} else {
+oo::class create ::RemoteHighScores {
+    superclass ::HighScores
+}
 }
 
-
-sub new {
-    my ($class, $abeClientInformation, $softwareInformation, $gameInfo, $heading, $columnTwoHeading, $ascending, $preload) = @_;
-    my $self = $class->SUPER::new($gameInfo->toString(), $heading, $columnTwoHeading);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{abeClientInformation} = $abeClientInformation;
-        $self->{softwareInformation} = $softwareInformation;
-        $self->setAscending($ascending);
-        if ($preload) {
-            'org::allbinary::game::score::remote::RemoteHighScoresProcessorFactory'->getInstance()->process($self, $self->{abeClientInformation}, $gameInfo);
+oo::define ::RemoteHighScores {
+    method initDefaults_RemoteHighScores {} {
+        my variable logUtil enumerationUtil abeClientInformation softwareInformation ascending ASCENDING
+        set logUtil {}
+        set enumerationUtil {}
+        set abeClientInformation {}
+        set softwareInformation {}
+        set ascending {}
+        set ASCENDING {}
+    }
+    method initFields_RemoteHighScores {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset enumerationUtil [::EnumerationUtil::getInstance]
+        
+        
+        
+        my jset ASCENDING "ASCENDING"
+        return
+    }
+    
+    constructor {abeClientInformation softwareInformation gameInfo heading columnTwoHeading ascending preload} {
+        my initDefaults_RemoteHighScores
+        next [jstr $gameInfo] $heading $columnTwoHeading
+        my initFields_RemoteHighScores
+        my jset abeClientInformation $abeClientInformation
+        my jset softwareInformation $softwareInformation
+        my setAscending $ascending
+        if {$preload} {
+            [::RemoteHighScoresProcessorFactory::getInstance] process [self] [my jget abeClientInformation] $gameInfo
         }
-    return $self;
-}
+    }
+    
+    
+    
 
+    method addHighScore {newHighScore} {
+        [::RemoteHighScoresSubmissionProcessorFactory::getInstance] process [self] [my jget abeClientInformation] $newHighScore
+    }
+    
 
-sub getInstance {
-    my ($class, $abeClientInformation, $softwareInformation, $gameInfo, $heading, $columnTwoHeading, $isAscending) = @_;
-        return 'org::allbinary::game::score::remote::RemoteHighScores'->getInstancePreload($abeClientInformation, $softwareInformation, $gameInfo, $heading, $columnTwoHeading, $isAscending, 1);
-}
-
-
-sub getInstancePreload {
-    my ($class, $abeClientInformation, $softwareInformation, $gameInfo, $heading, $columnTwoHeading, $isAscending, $preload) = @_;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-        try {
-            my $highScores = $org::allbinary::game::score::remote::RemoteHighScores::hashTable->get($gameInfo);
-            if (!defined($highScores)) {
-                $highScores = 'org::allbinary::game::score::remote::RemoteHighScores'->new($abeClientInformation, $softwareInformation, $gameInfo, $heading, $columnTwoHeading, $isAscending, $preload);
-                $org::allbinary::game::score::remote::RemoteHighScores::hashTable->put($gameInfo, $highScores);
-            }
-            return $highScores;
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            $logUtil->put($commonStrings->{EXCEPTION}, 'org::allbinary::game::score::RemoteErrorHighScoresSingletonFactory'->getInstance(), $commonStrings->{GET_INSTANCE}, $e);
-            return 'org::allbinary::game::score::RemoteErrorHighScoresSingletonFactory'->getInstance();
-        }
-}
-
-
-sub addHighScore {
-    my ($self, $newHighScore) = @_;
-        'org::allbinary::game::score::remote::RemoteHighScoresSubmissionProcessorFactory'->getInstance()->process($self, $self->{abeClientInformation}, $newHighScore);
-}
-
-
-sub update {
-    my ($self, $hashtable) = @_;
-        $self->getList()->clear();
-        my $vector = $hashtable->get('org::allbinary::game::score::remote::RemoteHighScoresData'->getInstance()->{HIGH_SCORES});
-        if (defined($vector)) {
-            my $size = $vector->size();
-            for (my $index = 0; $index < $size; $index++) {
-                my $highScoreVector = $vector->get($index);
-                my $displayName = $highScoreVector->get(0);
-                my $score = $highScoreVector->get(1);
-                my $longScore = int($score);
-                my $highScore = 'org::allbinary::game::score::HighScore'->new(-1, $displayName, undef, $longScore);
-                $self->getList()->add($highScore);
+    method update {hashtable} {
+        my variable enumerationUtil
+        [my getList] clear
+        set vector [$hashtable get [[::RemoteHighScoresData::getInstance] jget HIGH_SCORES]]
+        if {[expr {$vector ne {}}]} {
+            set size [$vector size]
+            for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                set highScoreVector [$vector get $index]
+                set displayName [$highScoreVector get 0]
+                set score [$highScoreVector get 1]
+                set longScore [string trim $score]
+                set highScore [::HighScore new [expr {-1}] $displayName {} $longScore]
+                [my getList] add $highScore
             }
         } else {
-            my $NEXT_ELEMENT = 'org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonLabels'->getInstance()->{NEXT})->append("Element: ")->toString();
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            my $enumeration = $hashtable->elements();
-            my $nextElement = undef;
-            while ($self->{enumerationUtil}->hasMoreElements($enumeration)) {
-                $nextElement = $self->{enumerationUtil}->nextElement($enumeration);
-                $self->{logUtil}->putF($NEXT_ELEMENT . $nextElement, $self, $commonStrings->{PROCESS});
+            set NEXT_ELEMENT [jstr [[[::StringMaker new] append [[::CommonLabels::getInstance] jget NEXT]] append "Element: "]]
+            set commonStrings [::CommonStrings::getInstance]
+            set enumeration [$hashtable elements]
+            set nextElement {}
+            while {[$enumerationUtil hasMoreElements $enumeration]} {
+                set nextElement [$enumerationUtil nextElement $enumeration]
+                [my jget logUtil] putF [string cat $NEXT_ELEMENT [jstr $nextElement]] [self] [$commonStrings jget PROCESS]
             }
         }
+    }
+    
+
+    method setAscending {ascending} {
+        my jset ascending $ascending
+    }
+    
+
+    method getAscending {} {
+        return [my jget ascending]
+    }
+    
+
+    method getSoftwareInformation {} {
+        return [my jget softwareInformation]
+    }
+}
+jregisterclass {org.allbinary.game.score.remote.RemoteHighScores} ::RemoteHighScores
+
+namespace eval ::RemoteHighScores {
+    variable hashTableValue {}
+    variable hashTableSet 0
+    proc staticGet_hashTable {} {
+        variable hashTableValue
+        variable hashTableSet
+        if {!$hashTableSet} {
+            set hashTableSet 1
+            set hashTableValue [[::StdUtil::getInstance] createHashtable]
+        }
+        return $hashTableValue
+    }
+    proc staticSet_hashTable {value} {
+        variable hashTableValue
+        variable hashTableSet
+        set hashTableSet 1
+        set hashTableValue $value
+    }
+    proc getInstance {abeClientInformation softwareInformation gameInfo heading columnTwoHeading isAscending} {
+        return [::RemoteHighScores::getInstancePreload $abeClientInformation $softwareInformation $gameInfo $heading $columnTwoHeading $isAscending true]
+    }
+    proc getInstancePreload {abeClientInformation softwareInformation gameInfo heading columnTwoHeading isAscending preload} {
+        set logUtil [::LogUtil::getInstance]
+        try {
+            set highScores [[::RemoteHighScores::staticGet_hashTable] get $gameInfo]
+            if {[expr {$highScores eq {}}]} {
+                set highScores [::RemoteHighScores new $abeClientInformation $softwareInformation $gameInfo $heading $columnTwoHeading $isAscending $preload]
+                [::RemoteHighScores::staticGet_hashTable] put $gameInfo $highScores
+            }
+            return $highScores
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set commonStrings [::CommonStrings::getInstance]
+            $logUtil put [$commonStrings jget EXCEPTION] [::RemoteErrorHighScoresSingletonFactory::getInstance] [$commonStrings jget GET_INSTANCE] $e
+            return [::RemoteErrorHighScoresSingletonFactory::getInstance]
+        }
+    }
 }
 
-
-sub setAscending {
-    my ($self, $ascending) = @_;
-        $self->{ascending} = $ascending;
-}
-
-
-sub getAscending {
-    my ($self) = @_;
-        return $self->{ascending};
-}
-
-
-sub getSoftwareInformation {
-    my ($self) = @_;
-        return $self->{softwareInformation};
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use java::util::Enumeration ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::game::GameInfo ();
-use org::allbinary::game::score::HighScore ();
-use org::allbinary::game::score::HighScores ();
-use org::allbinary::game::score::RemoteErrorHighScoresSingletonFactory ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::system::SoftwareInformation ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::util::EnumerationUtil ();
-use org::allbinary::game::score::remote::RemoteHighScoresProcessorFactory ();
-use org::allbinary::game::score::remote::RemoteHighScoresSubmissionProcessorFactory ();
-use org::allbinary::game::score::remote::RemoteHighScoresData ();
-
-1;
 

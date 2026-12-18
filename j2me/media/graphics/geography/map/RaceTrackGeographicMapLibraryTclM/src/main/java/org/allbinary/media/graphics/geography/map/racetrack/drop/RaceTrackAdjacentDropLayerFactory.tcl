@@ -23,8 +23,9 @@ oo::class create ::RaceTrackAdjacentDropLayerFactory {
 
 oo::define ::RaceTrackAdjacentDropLayerFactory {
     method initDefaults_RaceTrackAdjacentDropLayerFactory {} {
-        my jset list {}
-        my jset basicArrayListUtil {}
+        my variable list basicArrayListUtil
+        set list {}
+        set basicArrayListUtil {}
     }
     method initFields_RaceTrackAdjacentDropLayerFactory {} {
         my jset list [::BasicArrayListD new]

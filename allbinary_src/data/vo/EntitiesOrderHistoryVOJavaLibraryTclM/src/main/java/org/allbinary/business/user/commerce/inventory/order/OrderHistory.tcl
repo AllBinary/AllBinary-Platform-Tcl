@@ -11,335 +11,307 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.inventory.order
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Order}
 
-package org::allbinary::business::user::commerce::inventory::order::OrderHistory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::business::user::commerce::inventory::order::Order','org::allbinary::business::user::commerce::inventory::order::OrderHistoryInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{userName} = undef;
-    $self->{shippingAddress} = undef;
-    $self->{billingAddress} = undef;
-    $self->{payment} = undef;
-    $self->{shipDate} = undef;
-    $self->{orderDate} = undef;
-    $self->{transDate} = undef;
-    $self->{cancelDate} = undef;
-    $self->{status} = undef;
-    $self->{subTotal} = undef;
-    $self->{shippingCost} = undef;
-    $self->{taxes} = undef;
-    $self->{total} = undef;
+if {[info object isa class ::OrderHistory]} {
+    oo::define ::OrderHistory superclass ::Order
+} else {
+oo::class create ::OrderHistory {
+    superclass ::Order
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new2(@arguments) if scalar(@arguments) == 2;
-    return $class->_new2(@arguments) if scalar(@arguments) == 2;
-    die "No constructor of OrderHistory takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new1 {
-    my ($class, $basketInterface) = @_;
-    my $self = $class->SUPER::new($basketInterface);
-    _init_fields($self);
-        # super(...) made $self above
-    return $self;
-}
-
-
-sub _new2 {
-    my ($class, $basketInterface, $orderHistory) = @_;
-    my $self = $class->SUPER::new($orderHistory->getStoreName(), $basketInterface, $orderHistory->getId(), $orderHistory->getShippingMethod(), $orderHistory->getSpecial(), $orderHistory->getPaymentMethod());
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{userName} = $orderHistory->getUserName();
-        $self->{shippingAddress} = $orderHistory->getShippingAddress();
-        $self->{billingAddress} = $orderHistory->getBillingAddress();
-        $self->{payment} = $orderHistory->getPaymentInfo();
-        $self->{shipDate} = $orderHistory->getShipDate();
-        $self->{orderDate} = $orderHistory->getOrderDate();
-        $self->{transDate} = $orderHistory->getTransDate();
-        $self->{cancelDate} = $orderHistory->getCancelDate();
-        $self->{status} = $orderHistory->getStatus();
-        $self->{subTotal} = $orderHistory->getSubTotal();
-        $self->{shippingCost} = $orderHistory->getShippingCost();
-        $self->{taxes} = $orderHistory->getTaxes();
-        $self->{total} = $orderHistory->getTotal();
-        $self->SUPER::setUserComments($orderHistory->getUserComments());
-        $self->SUPER::setUserCancelComments($orderHistory->getUserCancelComments());
-        $self->SUPER::setStoreComments($orderHistory->getStoreComments());
-        $self->SUPER::setStoreCancelComments($orderHistory->getStoreCancelComments());
-    return $self;
-}
-
-
-sub _new2 {
-    my ($class, $basketInterface, $orderHistoryHashMap) = @_;
-    my $self = $class->SUPER::new($orderHistoryHashMap->get('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}), $basketInterface, $orderHistoryHashMap->get($org::allbinary::business::user::commerce::inventory::order::OrderData::ID), $orderHistoryHashMap->get($org::allbinary::business::user::commerce::shipping::ShippingMethodData::NAME), $orderHistoryHashMap->get('org::allbinary::business::entry::EntryData'->getInstance()->{SPECIAL}), $orderHistoryHashMap->get($org::allbinary::business::user::commerce::money::payment::PaymentData::METHOD));
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{shippingAddress} = 'org::allbinary::business::user::address::StreetAddress'->new($orderHistoryHashMap->get($org::allbinary::business::user::address::ShippingAddressData::NAME), $orderHistoryHashMap->get($org::allbinary::business::user::address::ShippingAddressData::STREET), $orderHistoryHashMap->get($org::allbinary::business::user::address::ShippingAddressData::CITY), $orderHistoryHashMap->get($org::allbinary::business::user::address::ShippingAddressData::STATE), $orderHistoryHashMap->get($org::allbinary::business::user::address::ShippingAddressData::CODE), $orderHistoryHashMap->get($org::allbinary::business::user::address::ShippingAddressData::COUNTRY));
-        $self->{billingAddress} = 'org::allbinary::business::user::address::StreetAddress'->new($orderHistoryHashMap->get($org::allbinary::business::user::address::BillingAddressData::NAME), $orderHistoryHashMap->get($org::allbinary::business::user::address::BillingAddressData::STREET), $orderHistoryHashMap->get($org::allbinary::business::user::address::BillingAddressData::CITY), $orderHistoryHashMap->get($org::allbinary::business::user::address::BillingAddressData::STATE), $orderHistoryHashMap->get($org::allbinary::business::user::address::BillingAddressData::CODE), $orderHistoryHashMap->get($org::allbinary::business::user::address::BillingAddressData::COUNTRY));
-        $self->{payment} = 'org::allbinary::business::user::commerce::money::payment::Payment'->new($orderHistoryHashMap);
-        $self->{userName} = $orderHistoryHashMap->get($org::allbinary::business::user::UserData::USERNAME);
-        $self->{orderDate} = $orderHistoryHashMap->get($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::ORDERDATE);
-        $self->{shipDate} = $orderHistoryHashMap->get($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::SHIPPEDDATE);
-        $self->{transDate} = $orderHistoryHashMap->get($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::TRANSDATE);
-        $self->{cancelDate} = $orderHistoryHashMap->get($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::CANCELDATE);
-        $self->{status} = $orderHistoryHashMap->get($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::STATUS);
-        $self->{subTotal} = 'org::allbinary::business::user::commerce::money::Money'->new($orderHistoryHashMap->get($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::SUBTOTAL));
-        $self->{total} = 'org::allbinary::business::user::commerce::money::Money'->new($orderHistoryHashMap->get($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::TOTAL));
-        $self->{shippingCost} = 'org::allbinary::business::user::commerce::money::Money'->new($orderHistoryHashMap->get($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::SHIPPINGCOST));
-        $self->{taxes} = 'org::allbinary::business::user::commerce::money::Money'->new($orderHistoryHashMap->get($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::TAX));
-        $self->SUPER::setUserComments($orderHistoryHashMap->get($org::allbinary::business::user::commerce::inventory::order::OrderData::CUSTOMERCOMMENT));
-        $self->SUPER::setUserCancelComments($orderHistoryHashMap->get($org::allbinary::business::user::commerce::inventory::order::OrderData::CUSTOMERCANCELCOMMENT));
-        $self->SUPER::setStoreComments($orderHistoryHashMap->get($org::allbinary::business::user::commerce::inventory::order::OrderData::STORECOMMENT));
-        $self->SUPER::setStoreCancelComments($orderHistoryHashMap->get($org::allbinary::business::user::commerce::inventory::order::OrderData::STORECANCELCOMMENT));
-    return $self;
-}
-
-
-sub setUserName {
-    my ($self, $value) = @_;
-        $self->{userName} = $value;
-}
-
-
-sub setDefaultShippingAddress {
-    my ($self, $shippingAddress) = @_;
-        $self->{shippingAddress} = $shippingAddress;
-}
-
-
-sub setBillingAddress {
-    my ($self, $billingAddress) = @_;
-        $self->{billingAddress} = $billingAddress;
-}
-
-
-sub setPaymentInfo {
-    my ($self, $payment) = @_;
-        $self->{payment} = $payment;
-}
-
-
-sub setShipDate {
-    my ($self, $value) = @_;
-        $self->{shipDate} = $value;
-}
-
-
-sub setOrderDate {
-    my ($self, $value) = @_;
-        $self->{orderDate} = $value;
-}
-
-
-sub setTransDate {
-    my ($self, $value) = @_;
-        $self->{transDate} = $value;
-}
-
-
-sub setCancelDate {
-    my ($self, $value) = @_;
-        $self->{cancelDate} = $value;
-}
-
-
-sub setStatus {
-    my ($self, $value) = @_;
-        $self->{status} = $value;
-}
-
-
-sub setSubTotal {
-    my ($self, $value) = @_;
-        $self->{subTotal} = $value;
-}
-
-
-sub setShippingCost {
-    my ($self, $value) = @_;
-        $self->{shippingCost} = $value;
-}
-
-
-sub setTaxes {
-    my ($self, $value) = @_;
-        $self->{taxes} = $value;
-}
-
-
-sub setTotal {
-    my ($self, $value) = @_;
-        $self->{total} = $value;
-}
-
-
-sub getUserName {
-    my ($self) = @_;
-        return $self->{userName};
-}
-
-
-sub getShippingAddress {
-    my ($self) = @_;
-        return $self->{shippingAddress};
-}
-
-
-sub getBillingAddress {
-    my ($self) = @_;
-        return $self->{billingAddress};
-}
-
-
-sub getPaymentInfo {
-    my ($self) = @_;
-        return $self->{payment};
-}
-
-
-sub getShipDate {
-    my ($self) = @_;
-        return $self->{shipDate};
-}
-
-
-sub getOrderDate {
-    my ($self) = @_;
-        return $self->{orderDate};
-}
-
-
-sub getTransDate {
-    my ($self) = @_;
-        return $self->{transDate};
-}
-
-
-sub getCancelDate {
-    my ($self) = @_;
-        return $self->{cancelDate};
-}
-
-
-sub getStatus {
-    my ($self) = @_;
-        return $self->{status};
-}
-
-
-sub getSubTotal {
-    my ($self) = @_;
-        return $self->{subTotal};
-}
-
-
-sub getShippingCost {
-    my ($self) = @_;
-        return $self->{shippingCost};
-}
-
-
-sub getTaxes {
-    my ($self) = @_;
-        return $self->{taxes};
-}
-
-
-sub getTotal {
-    my ($self) = @_;
-        return $self->{total};
-}
-
-
-sub toHashMap {
-    my ($self) = @_;
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $hashMap->put($org::allbinary::business::user::UserData::USERNAME, $self->{userName});
-        $hashMap->put($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::ORDERDATE, $self->{orderDate});
-        $hashMap->put($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::SHIPPEDDATE, $self->{shipDate});
-        $hashMap->put($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::TRANSDATE, $self->{transDate});
-        $hashMap->put($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::CANCELDATE, $self->{cancelDate});
-        $hashMap->put($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::ORDERDATEFORMATTED, 'java::util::Date'->new(int($self->{orderDate}))->toString());
-        $hashMap->put($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::SHIPPEDDATEFORMATTED, 'java::util::Date'->new(int($self->{shipDate}))->toString());
-        $hashMap->put($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::TRANSDATEFORMATTED, 'java::util::Date'->new(int($self->{transDate}))->toString());
-        $hashMap->put($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::CANCELDATEFORMATTED, 'java::util::Date'->new(int($self->{cancelDate}))->toString());
-        $hashMap->put($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::STATUS, $self->{status});
-        $hashMap->put($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::SUBTOTAL, $self->{subTotal}->toString());
-        $hashMap->put($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::TOTAL, $self->{total}->toString());
-        $hashMap->put($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::SHIPPINGCOST, $self->{shippingCost}->toString());
-        $hashMap->put($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::TAX, $self->{taxes}->toString());
-        return $hashMap;
-}
-
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-        my $hashMap = $self->toHashMap();
-        my $keySet = $hashMap->keySet();
-        my $keyArray = $keySet->toArray();
-        my $size = scalar(@{$keyArray});
-        my $node = $document->createElement($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::ORDERHISTORY);
-        $node->appendChild($self->SUPER::toXmlNode($document));
-        my $billingAddressNode = $document->createElement($org::allbinary::business::user::address::BillingAddressData::BILLINGADDRESS);
-        $billingAddressNode->appendChild($self->{billingAddress}->toXmlNode($document));
-        my $shippingAddressNode = $document->createElement($org::allbinary::business::user::address::ShippingAddressData::SHIPPINGADDRESS);
-        $shippingAddressNode->appendChild($self->{shippingAddress}->toXmlNode($document));
-        $node->appendChild($billingAddressNode);
-        $node->appendChild($shippingAddressNode);
-        $node->appendChild($self->{payment}->toXmlNode($document));
-        for (my $i = 0; $i < $size; $i++) {
-            my $name = $keyArray->[$i];
-            my $value = $hashMap->get($name);
-            $value = 'org::allbinary::logic::string::StringUtil'->getInstance()->getNonNull($value);
-            $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $name, $value));
+oo::define ::OrderHistory {
+    method initDefaults_OrderHistory {} {
+        my variable userName shippingAddress billingAddress payment shipDate orderDate transDate cancelDate status subTotal shippingCost taxes total
+        set userName {}
+        set shippingAddress {}
+        set billingAddress {}
+        set payment {}
+        set shipDate {}
+        set orderDate {}
+        set transDate {}
+        set cancelDate {}
+        set status {}
+        set subTotal {}
+        set shippingCost {}
+        set taxes {}
+        set total {}
+    }
+    method initFields_OrderHistory {} {
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_OrderHistory
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs basketInterface
+                lappend jctorCalls [list jctor_OrderHistory_1 {*}$jctorArgs]
+                next $basketInterface
+                break
+            }
+            if {[llength $jctorArgs] == 2 && [joverload $jctorArgs {BasketInterface OrderHistory}]} {
+                lassign $jctorArgs basketInterface orderHistory
+                lappend jctorCalls [list jctor_OrderHistory_2 {*}$jctorArgs]
+                next [$orderHistory getStoreName] $basketInterface [$orderHistory getId] [$orderHistory getShippingMethod] [$orderHistory getSpecial] [$orderHistory getPaymentMethod]
+                break
+            }
+            if {[llength $jctorArgs] == 2 && [joverload $jctorArgs {BasketInterface HashMap}]} {
+                lassign $jctorArgs basketInterface orderHistoryHashMap
+                lappend jctorCalls [list jctor_OrderHistory_3 {*}$jctorArgs]
+                next [$orderHistoryHashMap get [[::StoreFrontData::getInstance] jget NAME]] $basketInterface [$orderHistoryHashMap get [::OrderData::staticGet_ID]] [$orderHistoryHashMap get [::ShippingMethodData::staticGet_NAME]] [$orderHistoryHashMap get [[::EntryData::getInstance] jget SPECIAL]] [$orderHistoryHashMap get [::PaymentData::staticGet_METHOD]]
+                break
+            }
+            ::error "No matching OrderHistory constructor for [llength $jctorArgs] arguments"
         }
-        return $node;
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_OrderHistory_1 {basketInterface} {
+        
+    }
+    
+    method jctor_OrderHistory_2 {basketInterface orderHistory} {
+        
+        my jset userName [$orderHistory getUserName]
+        my jset shippingAddress [$orderHistory getShippingAddress]
+        my jset billingAddress [$orderHistory getBillingAddress]
+        my jset payment [$orderHistory getPaymentInfo]
+        my jset shipDate [$orderHistory getShipDate]
+        my jset orderDate [$orderHistory getOrderDate]
+        my jset transDate [$orderHistory getTransDate]
+        my jset cancelDate [$orderHistory getCancelDate]
+        my jset status [$orderHistory getStatus]
+        my jset subTotal [$orderHistory getSubTotal]
+        my jset shippingCost [$orderHistory getShippingCost]
+        my jset taxes [$orderHistory getTaxes]
+        my jset total [$orderHistory getTotal]
+        my [jsupermethod [self class] setUserComments] [$orderHistory getUserComments]
+        my [jsupermethod [self class] setUserCancelComments] [$orderHistory getUserCancelComments]
+        my [jsupermethod [self class] setStoreComments] [$orderHistory getStoreComments]
+        my [jsupermethod [self class] setStoreCancelComments] [$orderHistory getStoreCancelComments]
+    }
+    
+    method jctor_OrderHistory_3 {basketInterface orderHistoryHashMap} {
+        
+        my jset shippingAddress [::StreetAddress new [$orderHistoryHashMap get [::ShippingAddressData::staticGet_NAME]] [$orderHistoryHashMap get [::ShippingAddressData::staticGet_STREET]] [$orderHistoryHashMap get [::ShippingAddressData::staticGet_CITY]] [$orderHistoryHashMap get [::ShippingAddressData::staticGet_STATE]] [$orderHistoryHashMap get [::ShippingAddressData::staticGet_CODE]] [$orderHistoryHashMap get [::ShippingAddressData::staticGet_COUNTRY]]]
+        my jset billingAddress [::StreetAddress new [$orderHistoryHashMap get [::BillingAddressData::staticGet_NAME]] [$orderHistoryHashMap get [::BillingAddressData::staticGet_STREET]] [$orderHistoryHashMap get [::BillingAddressData::staticGet_CITY]] [$orderHistoryHashMap get [::BillingAddressData::staticGet_STATE]] [$orderHistoryHashMap get [::BillingAddressData::staticGet_CODE]] [$orderHistoryHashMap get [::BillingAddressData::staticGet_COUNTRY]]]
+        my jset payment [::Payment new $orderHistoryHashMap]
+        my jset userName [$orderHistoryHashMap get [::UserData::staticGet_USERNAME]]
+        my jset orderDate [$orderHistoryHashMap get [::OrderHistoryData::staticGet_ORDERDATE]]
+        my jset shipDate [$orderHistoryHashMap get [::OrderHistoryData::staticGet_SHIPPEDDATE]]
+        my jset transDate [$orderHistoryHashMap get [::OrderHistoryData::staticGet_TRANSDATE]]
+        my jset cancelDate [$orderHistoryHashMap get [::OrderHistoryData::staticGet_CANCELDATE]]
+        my jset status [$orderHistoryHashMap get [::OrderHistoryData::staticGet_STATUS]]
+        my jset subTotal [::Money new [$orderHistoryHashMap get [::OrderHistoryData::staticGet_SUBTOTAL]]]
+        my jset total [::Money new [$orderHistoryHashMap get [::OrderHistoryData::staticGet_TOTAL]]]
+        my jset shippingCost [::Money new [$orderHistoryHashMap get [::OrderHistoryData::staticGet_SHIPPINGCOST]]]
+        my jset taxes [::Money new [$orderHistoryHashMap get [::OrderHistoryData::staticGet_TAX]]]
+        my [jsupermethod [self class] setUserComments] [$orderHistoryHashMap get [::OrderData::staticGet_CUSTOMERCOMMENT]]
+        my [jsupermethod [self class] setUserCancelComments] [$orderHistoryHashMap get [::OrderData::staticGet_CUSTOMERCANCELCOMMENT]]
+        my [jsupermethod [self class] setStoreComments] [$orderHistoryHashMap get [::OrderData::staticGet_STORECOMMENT]]
+        my [jsupermethod [self class] setStoreCancelComments] [$orderHistoryHashMap get [::OrderData::staticGet_STORECANCELCOMMENT]]
+    }
+    
+
+    method setUserName {value} {
+        my jset userName $value
+    }
+    
+
+    method setDefaultShippingAddress {shippingAddress} {
+        my jset shippingAddress $shippingAddress
+    }
+    
+
+    method setBillingAddress {billingAddress} {
+        my jset billingAddress $billingAddress
+    }
+    
+
+    method setPaymentInfo {payment} {
+        my jset payment $payment
+    }
+    
+
+    method setShipDate {value} {
+        my jset shipDate $value
+    }
+    
+
+    method setOrderDate {value} {
+        my jset orderDate $value
+    }
+    
+
+    method setTransDate {value} {
+        my jset transDate $value
+    }
+    
+
+    method setCancelDate {value} {
+        my jset cancelDate $value
+    }
+    
+
+    method setStatus {value} {
+        my jset status $value
+    }
+    
+
+    method setSubTotal {value} {
+        my jset subTotal $value
+    }
+    
+
+    method setShippingCost {value} {
+        my jset shippingCost $value
+    }
+    
+
+    method setTaxes {value} {
+        my jset taxes $value
+    }
+    
+
+    method setTotal {value} {
+        my jset total $value
+    }
+    
+
+    method getUserName {} {
+        return [my jget userName]
+    }
+    
+
+    method getShippingAddress {} {
+        return [my jget shippingAddress]
+    }
+    
+
+    method getBillingAddress {} {
+        return [my jget billingAddress]
+    }
+    
+
+    method getPaymentInfo {} {
+        return [my jget payment]
+    }
+    
+
+    method getShipDate {} {
+        return [my jget shipDate]
+    }
+    
+
+    method getOrderDate {} {
+        return [my jget orderDate]
+    }
+    
+
+    method getTransDate {} {
+        return [my jget transDate]
+    }
+    
+
+    method getCancelDate {} {
+        return [my jget cancelDate]
+    }
+    
+
+    method getStatus {} {
+        return [my jget status]
+    }
+    
+
+    method getSubTotal {} {
+        return [my jget subTotal]
+    }
+    
+
+    method getShippingCost {} {
+        return [my jget shippingCost]
+    }
+    
+
+    method getTaxes {} {
+        return [my jget taxes]
+    }
+    
+
+    method getTotal {} {
+        return [my jget total]
+    }
+    
+
+    method toHashMap {} {
+        my variable shipDate orderDate transDate cancelDate
+        set hashMap [[::StdUtil::getInstance] createHashMap]
+        $hashMap put [::UserData::staticGet_USERNAME] [my jget userName]
+        $hashMap put [::OrderHistoryData::staticGet_ORDERDATE] $orderDate
+        $hashMap put [::OrderHistoryData::staticGet_SHIPPEDDATE] $shipDate
+        $hashMap put [::OrderHistoryData::staticGet_TRANSDATE] $transDate
+        $hashMap put [::OrderHistoryData::staticGet_CANCELDATE] $cancelDate
+        $hashMap put [::OrderHistoryData::staticGet_ORDERDATEFORMATTED] [jstr [::Date new [junbox $orderDate longValue]]]
+        $hashMap put [::OrderHistoryData::staticGet_SHIPPEDDATEFORMATTED] [jstr [::Date new [junbox $shipDate longValue]]]
+        $hashMap put [::OrderHistoryData::staticGet_TRANSDATEFORMATTED] [jstr [::Date new [junbox $transDate longValue]]]
+        $hashMap put [::OrderHistoryData::staticGet_CANCELDATEFORMATTED] [jstr [::Date new [junbox $cancelDate longValue]]]
+        $hashMap put [::OrderHistoryData::staticGet_STATUS] [my jget status]
+        $hashMap put [::OrderHistoryData::staticGet_SUBTOTAL] [jstr [my jget subTotal]]
+        $hashMap put [::OrderHistoryData::staticGet_TOTAL] [jstr [my jget total]]
+        $hashMap put [::OrderHistoryData::staticGet_SHIPPINGCOST] [jstr [my jget shippingCost]]
+        $hashMap put [::OrderHistoryData::staticGet_TAX] [jstr [my jget taxes]]
+        return $hashMap
+    }
+    
+
+    method toXmlNode {document} {
+        set hashMap [my toHashMap]
+        set keySet [$hashMap keySet]
+        set keyArray [$keySet toArray]
+        set size [$keyArray length]
+        set node [$document createElement [::OrderHistoryData::staticGet_ORDERHISTORY]]
+        $node appendChild [my [jsupermethod [self class] toXmlNode] $document]
+        set billingAddressNode [$document createElement [::BillingAddressData::staticGet_BILLINGADDRESS]]
+        $billingAddressNode appendChild [[my jget billingAddress] toXmlNode $document]
+        set shippingAddressNode [$document createElement [::ShippingAddressData::staticGet_SHIPPINGADDRESS]]
+        $shippingAddressNode appendChild [[my jget shippingAddress] toXmlNode $document]
+        $node appendChild $billingAddressNode
+        $node appendChild $shippingAddressNode
+        $node appendChild [[my jget payment] toXmlNode $document]
+        for {set i 0} {[expr {$i < $size}]} {jpostincr i 1} {
+            set name [$keyArray get $i]
+            set value [$hashMap get $name]
+            set value [[::StringUtil::getInstance] getNonNull $value]
+            $node appendChild [::ModDomHelper::createNameValueNodes $document $name $value]
+        }
+        return $node
+    }
+    
+
+    method getPaymentMethod {} {
+        return [my [jsupermethod [self class] getPaymentMethod]]
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.inventory.order.OrderHistory} ::OrderHistory {::OrderHistoryInterface}
+
+namespace eval ::OrderHistory {
 }
 
-
-sub getPaymentMethod {
-    my ($self) = @_;
-        return $self->SUPER::getPaymentMethod();
-}
-
-use java::lang::Object ();
-use java::util::Date ();
-use java::util::HashMap ();
-# use java::util::Set ();
-use org::allbinary::business::context::modules::storefront::StoreFrontData ();
-use org::allbinary::business::entry::EntryData ();
-use org::allbinary::business::user::UserData ();
-use org::allbinary::business::user::address::BillingAddressData ();
-use org::allbinary::business::user::address::ShippingAddressData ();
-use org::allbinary::business::user::address::StreetAddress ();
-use org::allbinary::business::user::commerce::inventory::basket::BasketInterface ();
-use org::allbinary::business::user::commerce::money::Money ();
-use org::allbinary::business::user::commerce::money::MoneyException ();
-use org::allbinary::business::user::commerce::money::payment::Payment ();
-use org::allbinary::business::user::commerce::money::payment::PaymentData ();
-use org::allbinary::business::user::commerce::shipping::ShippingMethodData ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::string::StringUtil ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::business::user::commerce::inventory::order::Order ();
-use org::allbinary::business::user::commerce::inventory::order::OrderHistoryInterface ();
-use org::allbinary::business::user::commerce::inventory::order::OrderData ();
-use org::allbinary::business::user::commerce::inventory::order::OrderHistoryData ();
-
-1;
 

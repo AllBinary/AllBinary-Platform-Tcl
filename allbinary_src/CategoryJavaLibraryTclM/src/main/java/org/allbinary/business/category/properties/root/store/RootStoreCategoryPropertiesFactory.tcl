@@ -11,90 +11,98 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.category.properties.root.store
 
-package org::allbinary::business::category::properties::root::store::RootStoreCategoryPropertiesFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::business::category::properties::CategoryPropertiesFactoryInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{categoryPropertiesInterface} = undef;
+if {[info object isa class ::RootStoreCategoryPropertiesFactory]} {
+    oo::define ::RootStoreCategoryPropertiesFactory superclass ::JObject
+} else {
+oo::class create ::RootStoreCategoryPropertiesFactory {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new2(@arguments) if scalar(@arguments) == 2;
-    return $class->_new2(@arguments) if scalar(@arguments) == 2;
-    return $class->_new2(@arguments) if scalar(@arguments) == 2;
-    die "No constructor of RootStoreCategoryPropertiesFactory takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new1 {
-    my ($class, $transformInfoInterface) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{categoryPropertiesInterface} = 'org::allbinary::business::category::properties::root::store::RootStoreCategoryProperties'->new($transformInfoInterface);
-    return $self;
-}
-
-
-sub _new2 {
-    my ($class, $transformInfoInterface, $abPath) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{categoryPropertiesInterface} = 'org::allbinary::business::category::properties::root::store::RootStoreCategoryProperties'->new($transformInfoInterface, $abPath);
-    return $self;
-}
-
-
-sub _new2 {
-    my ($class, $transformInfoInterface, $node) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{categoryPropertiesInterface} = 'org::allbinary::business::category::properties::root::store::RootStoreCategoryProperties'->new($transformInfoInterface, $node);
-    return $self;
-}
-
-
-sub _new2 {
-    my ($class, $transformInfoInterface, $categoryPropertiesHashMap) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{categoryPropertiesInterface} = 'org::allbinary::business::category::properties::root::store::RootStoreCategoryProperties'->new($transformInfoInterface, $categoryPropertiesHashMap);
-    return $self;
-}
-
-
-sub getInstance {
-    my ($self) = @_;
-        try {
-            return $self->{categoryPropertiesInterface};
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            if ($org::allbinary::business::category::properties::root::store::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::category::properties::root::store::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{ENTITYFACTORYERROR})) {
-                $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{GET_INSTANCE}, $e);
+oo::define ::RootStoreCategoryPropertiesFactory {
+    method initDefaults_RootStoreCategoryPropertiesFactory {} {
+        my variable logUtil categoryPropertiesInterface
+        set logUtil {}
+        set categoryPropertiesInterface {}
+    }
+    method initFields_RootStoreCategoryPropertiesFactory {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_RootStoreCategoryPropertiesFactory
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs transformInfoInterface
+                lappend jctorCalls [list jctor_RootStoreCategoryPropertiesFactory_1 {*}$jctorArgs]
+                next 
+                my initFields_RootStoreCategoryPropertiesFactory
+                break
             }
-            return undef;
+            if {[llength $jctorArgs] == 2 && [joverload $jctorArgs {TransformInfoInterface AbPath}]} {
+                lassign $jctorArgs transformInfoInterface abPath
+                lappend jctorCalls [list jctor_RootStoreCategoryPropertiesFactory_2 {*}$jctorArgs]
+                next 
+                my initFields_RootStoreCategoryPropertiesFactory
+                break
+            }
+            if {[llength $jctorArgs] == 2 && [joverload $jctorArgs {TransformInfoInterface Node}]} {
+                lassign $jctorArgs transformInfoInterface node
+                lappend jctorCalls [list jctor_RootStoreCategoryPropertiesFactory_3 {*}$jctorArgs]
+                next 
+                my initFields_RootStoreCategoryPropertiesFactory
+                break
+            }
+            if {[llength $jctorArgs] == 2 && [joverload $jctorArgs {TransformInfoInterface HashMap}]} {
+                lassign $jctorArgs transformInfoInterface categoryPropertiesHashMap
+                lappend jctorCalls [list jctor_RootStoreCategoryPropertiesFactory_4 {*}$jctorArgs]
+                next 
+                my initFields_RootStoreCategoryPropertiesFactory
+                break
+            }
+            ::error "No matching RootStoreCategoryPropertiesFactory constructor for [llength $jctorArgs] arguments"
         }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_RootStoreCategoryPropertiesFactory_1 {transformInfoInterface} {
+        my jset categoryPropertiesInterface [::RootStoreCategoryProperties new $transformInfoInterface]
+    }
+    
+    method jctor_RootStoreCategoryPropertiesFactory_2 {transformInfoInterface abPath} {
+        my jset categoryPropertiesInterface [::RootStoreCategoryProperties new $transformInfoInterface $abPath]
+    }
+    
+    method jctor_RootStoreCategoryPropertiesFactory_3 {transformInfoInterface node} {
+        my jset categoryPropertiesInterface [::RootStoreCategoryProperties new $transformInfoInterface $node]
+    }
+    
+    method jctor_RootStoreCategoryPropertiesFactory_4 {transformInfoInterface categoryPropertiesHashMap} {
+        my jset categoryPropertiesInterface [::RootStoreCategoryProperties new $transformInfoInterface $categoryPropertiesHashMap]
+    }
+    
+
+    method getInstance {} {
+        try {
+            return [my jget categoryPropertiesInterface]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set commonStrings [::CommonStrings::getInstance]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget ENTITYFACTORYERROR]]} {
+                [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget GET_INSTANCE] $e
+            }
+            return {}
+        }
+    }
+}
+jregisterclass {org.allbinary.business.category.properties.root.store.RootStoreCategoryPropertiesFactory} ::RootStoreCategoryPropertiesFactory {::CategoryPropertiesFactoryInterface}
+
+namespace eval ::RootStoreCategoryPropertiesFactory {
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::business::category::properties::CategoryPropertiesFactoryInterface ();
-use org::allbinary::business::category::properties::CategoryPropertiesInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::allbinary::string::CommonStrings ();
-use org::w3c::dom::Node ();
-use org::allbinary::business::category::properties::root::store::RootStoreCategoryProperties ();
-
-1;
 

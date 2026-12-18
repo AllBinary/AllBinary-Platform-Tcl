@@ -24,10 +24,11 @@ oo::class create ::GameCanvasRunnable {
 
 oo::define ::GameCanvasRunnable {
     method initDefaults_GameCanvasRunnable {} {
-        my jset logUtil {}
-        my jset gameTickDisplayInfoSingleton {}
-        my jset allBinaryGameCanvas {}
-        my jset gameTickTimeDelayHelper {}
+        my variable logUtil gameTickDisplayInfoSingleton allBinaryGameCanvas gameTickTimeDelayHelper
+        set logUtil {}
+        set gameTickDisplayInfoSingleton {}
+        set allBinaryGameCanvas {}
+        set gameTickTimeDelayHelper {}
     }
     method initFields_GameCanvasRunnable {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -46,10 +47,11 @@ oo::define ::GameCanvasRunnable {
     
     method run {args} {
         if {[llength $args] == 0} {
+        my variable allBinaryGameCanvas
         try {
-            [[my jget allBinaryGameCanvas] getLoopTimeHelperP] setStartTime [[my jget gameTickTimeDelayHelper] setStartTime]
+            [$allBinaryGameCanvas getLoopTimeHelperP] setStartTime [[my jget gameTickTimeDelayHelper] setStartTime]
             [my jget gameTickDisplayInfoSingleton] update
-            [my jget allBinaryGameCanvas] processGame
+            $allBinaryGameCanvas processGame
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]

@@ -11,23 +11,31 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.generator
 
-# Java interface
-package org::allbinary::data::generator::IdGeneratorInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-# throws IOException
-sub getNext {
-    my ($self) = @_;
-    die "abstract method getNext";
+if {[info object isa class ::IdGeneratorInterface]} {
+    oo::define ::IdGeneratorInterface superclass ::JObject
+} else {
+oo::class create ::IdGeneratorInterface {
+    superclass ::JObject
+}
 }
 
-# use java::io::IOException ();
+oo::define ::IdGeneratorInterface {
+    method initDefaults_IdGeneratorInterface {} {
+    }
+    method initFields_IdGeneratorInterface {} {
+        return
+    }
+    
 
-1;
+    method getNext {} {
+        ::error [jexception AbstractMethodError getNext]
+    }
+}
+jregisterclass {org.allbinary.data.generator.IdGeneratorInterface} ::IdGeneratorInterface
+
+namespace eval ::IdGeneratorInterface {
+}
+
 

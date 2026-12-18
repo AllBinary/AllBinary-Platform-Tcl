@@ -23,7 +23,8 @@ oo::class create ::CollisionHelper {
 
 oo::define ::CollisionHelper {
     method initDefaults_CollisionHelper {} {
-        my jset sourceLayerInterface {}
+        my variable sourceLayerInterface
+        set sourceLayerInterface {}
     }
     method initFields_CollisionHelper {} {
         
@@ -33,7 +34,6 @@ oo::define ::CollisionHelper {
     constructor {sourceLayerInterface} {
         my initDefaults_CollisionHelper
         next
-        my initFields_CollisionHelper
         my jset sourceLayerInterface $sourceLayerInterface
     }
     

@@ -23,7 +23,8 @@ oo::class create ::OpenGLImageSpecificFactory {
 
 oo::define ::OpenGLImageSpecificFactory {
     method initDefaults_OpenGLImageSpecificFactory {} {
-        my jset updating false
+        my variable updating
+        set updating false
     }
     method initFields_OpenGLImageSpecificFactory {} {
         my jset updating false

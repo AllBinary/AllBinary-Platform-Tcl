@@ -17,9 +17,7 @@ oo::define ::OpenGLThreadUtil {
     }
 
     constructor {} {
-        my initDefaults_OpenGLThreadUtil
         next
-        my initFields_OpenGLThreadUtil
     }
     
     

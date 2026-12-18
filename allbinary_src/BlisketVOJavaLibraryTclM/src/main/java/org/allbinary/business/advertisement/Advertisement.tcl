@@ -11,198 +11,184 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.advertisement
 
-package org::allbinary::business::advertisement::Advertisement;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::business::advertisement::AdvertisementInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{artist} = undef;
-    $self->{artistLink} = undef;
-    $self->{title} = undef;
-    $self->{dateAdded} = undef;
-    $self->{directory} = undef;
-    $self->{framedLink} = undef;
-    $self->{rank} = 0;
-    $self->{listPrice} = undef;
-    $self->{ourPrice} = undef;
-    $self->{image} = undef;
-    $self->{product} = undef;
-    $self->{thumbnail} = undef;
-    $self->{displayInBrowserContraintsInterface} = undef;
+if {[info object isa class ::Advertisement]} {
+    oo::define ::Advertisement superclass ::JObject
+} else {
+oo::class create ::Advertisement {
+    superclass ::JObject
+}
 }
 
+oo::define ::Advertisement {
+    method initDefaults_Advertisement {} {
+        my variable artist artistLink title dateAdded directory framedLink rank listPrice ourPrice image product thumbnail displayInBrowserContraintsInterface
+        set artist {}
+        set artistLink {}
+        set title {}
+        set dateAdded {}
+        set directory {}
+        set framedLink {}
+        set rank 0
+        set listPrice {}
+        set ourPrice {}
+        set image {}
+        set product {}
+        set thumbnail {}
+        set displayInBrowserContraintsInterface {}
+    }
+    method initFields_Advertisement {} {
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_Advertisement
+        next
+        my jset displayInBrowserContraintsInterface {}
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{displayInBrowserContraintsInterface} = undef;
-    return $self;
+    method getArtist {} {
+        return [my jget artist]
+    }
+    
+
+    method setArtist {artist} {
+        my jset artist $artist
+    }
+    
+
+    method getArtistLink {} {
+        return [my jget artistLink]
+    }
+    
+
+    method setArtistLink {artistLink} {
+        my jset artistLink $artistLink
+    }
+    
+
+    method getTitle {} {
+        return [my jget title]
+    }
+    
+
+    method setTitle {title} {
+        my jset title $title
+    }
+    
+
+    method getDateAdded {} {
+        return [my jget dateAdded]
+    }
+    
+
+    method setDateAdded {dateAdded} {
+        my jset dateAdded $dateAdded
+    }
+    
+
+    method getDirectory {} {
+        return [my jget directory]
+    }
+    
+
+    method setDirectory {directory} {
+        my jset directory $directory
+    }
+    
+
+    method getFramedLink {} {
+        return [my jget framedLink]
+    }
+    
+
+    method setFramedLink {framedLink} {
+        my jset framedLink $framedLink
+    }
+    
+
+    method getListPrice {} {
+        return [my jget listPrice]
+    }
+    
+
+    method setListPrice {listPrice} {
+        my jset listPrice $listPrice
+    }
+    
+
+    method getOurPrice {} {
+        return [my jget ourPrice]
+    }
+    
+
+    method setOurPrice {ourPrice} {
+        my jset ourPrice $ourPrice
+    }
+    
+
+    method getRank {} {
+        return [my jget rank]
+    }
+    
+
+    method setRank {rank} {
+        my jset rank $rank
+    }
+    
+
+    method getImage {} {
+        return [my jget image]
+    }
+    
+
+    method setImage {image} {
+        my jset image $image
+    }
+    
+
+    method getProduct {} {
+        return [my jget product]
+    }
+    
+
+    method setProduct {product} {
+        my jset product $product
+    }
+    
+
+    method getThumbnail {} {
+        return [my jget thumbnail]
+    }
+    
+
+    method setThumbnail {thumbnail} {
+        my jset thumbnail $thumbnail
+    }
+    
+
+    method getDisplayInBrowserContraintsInterface {} {
+        return [my jget displayInBrowserContraintsInterface]
+    }
+}
+jregisterclass {org.allbinary.business.advertisement.Advertisement} ::Advertisement {::AdvertisementInterface}
+
+namespace eval ::Advertisement {
 }
 
-
-sub getArtist {
-    my ($self) = @_;
-        return $self->{artist};
-}
-
-
-sub setArtist {
-    my ($self, $artist) = @_;
-        $self->{artist} = $artist;
-}
-
-
-sub getArtistLink {
-    my ($self) = @_;
-        return $self->{artistLink};
-}
-
-
-sub setArtistLink {
-    my ($self, $artistLink) = @_;
-        $self->{artistLink} = $artistLink;
-}
-
-
-sub getTitle {
-    my ($self) = @_;
-        return $self->{title};
-}
-
-
-sub setTitle {
-    my ($self, $title) = @_;
-        $self->{title} = $title;
-}
-
-
-sub getDateAdded {
-    my ($self) = @_;
-        return $self->{dateAdded};
-}
-
-
-sub setDateAdded {
-    my ($self, $dateAdded) = @_;
-        $self->{dateAdded} = $dateAdded;
-}
-
-
-sub getDirectory {
-    my ($self) = @_;
-        return $self->{directory};
-}
-
-
-sub setDirectory {
-    my ($self, $directory) = @_;
-        $self->{directory} = $directory;
-}
-
-
-sub getFramedLink {
-    my ($self) = @_;
-        return $self->{framedLink};
-}
-
-
-sub setFramedLink {
-    my ($self, $framedLink) = @_;
-        $self->{framedLink} = $framedLink;
-}
-
-
-sub getListPrice {
-    my ($self) = @_;
-        return $self->{listPrice};
-}
-
-
-sub setListPrice {
-    my ($self, $listPrice) = @_;
-        $self->{listPrice} = $listPrice;
-}
-
-
-sub getOurPrice {
-    my ($self) = @_;
-        return $self->{ourPrice};
-}
-
-
-sub setOurPrice {
-    my ($self, $ourPrice) = @_;
-        $self->{ourPrice} = $ourPrice;
-}
-
-
-sub getRank {
-    my ($self) = @_;
-        return $self->{rank};
-}
-
-
-sub setRank {
-    my ($self, $rank) = @_;
-        $self->{rank} = $rank;
-}
-
-
-sub getImage {
-    my ($self) = @_;
-        return $self->{image};
-}
-
-
-sub setImage {
-    my ($self, $image) = @_;
-        $self->{image} = $image;
-}
-
-
-sub getProduct {
-    my ($self) = @_;
-        return $self->{product};
-}
-
-
-sub setProduct {
-    my ($self, $product) = @_;
-        $self->{product} = $product;
-}
-
-
-sub getThumbnail {
-    my ($self) = @_;
-        return $self->{thumbnail};
-}
-
-
-sub setThumbnail {
-    my ($self, $thumbnail) = @_;
-        $self->{thumbnail} = $thumbnail;
-}
-
-
-sub getDisplayInBrowserContraintsInterface {
-    my ($self) = @_;
-        return $self->{displayInBrowserContraintsInterface};
-}
-
-use java::lang::Object ();
-use org::allbinary::business::advertisement::image::AdvertisementImageInterface ();
-use org::allbinary::business::advertisement::product::AdvertisementProductInterface ();
-use org::allbinary::business::advertisement::thumbnail::AdvertisementThumbnailInterface ();
-use org::allbinary::business::user::commerce::money::Money ();
-use org::allbinary::logic::control::contraints::display::browser::DisplayInBrowserContraintsInterface ();
-use org::allbinary::business::advertisement::AdvertisementInterface ();
-
-1;
 

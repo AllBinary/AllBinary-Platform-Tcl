@@ -11,47 +11,51 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package tags.admin.payment.gateways
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::StoreValidationTransformTag}
 
-package tags::admin::payment::gateways::ViewExistingTag;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'tags::StoreValidationTransformTag';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    return $self;
+if {[info object isa class ::ViewExistingTag]} {
+    oo::define ::ViewExistingTag superclass ::StoreValidationTransformTag
+} else {
+oo::class create ::ViewExistingTag {
+    superclass ::StoreValidationTransformTag
+}
 }
 
+oo::define ::ViewExistingTag {
+    method initDefaults_ViewExistingTag {} {
+    }
+    method initFields_ViewExistingTag {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
 
-# throws JspTagException
-sub doStartTag {
-    my ($self) = @_;
+    method doStartTag {} {
         try {
-            if (defined($self->getCommand())) {
-                if ($self->getCommand()->compareTo($tags::admin::payment::gateways::org::allbinary->{globals}->{GLOBALS2}->{VIEW}) == 0) {
-                    $self->setName("Validation User View");
-                    $self->setObjectFile("views.admin.payment.gateways.SelectExistingValidationView");
+            if {[expr {[my getCommand] ne {}}]} {
+                if {[expr {[[my getCommand] compareTo [::GLOBALS2::staticGet_VIEW]] == 0}]} {
+                    my setName "Validation User View"
+                    my setObjectFile "views.admin.payment.gateways.SelectExistingValidationView"
                 } else {
-                    die ("No Such View Command: " . $self->getCommand());
+                    ::error [jexception Exception [string cat "No Such View Command: " [jstr [my getCommand]]]]
                 }
-                return $self->SUPER::doStartTag();
+                return [my [jsupermethod [self class] doStartTag]]
             }
-            die ("Command Null");
-        } catch ($e) {
-            'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagRedirect($self->{pageContext}, $e);
-            return $self->{SKIP_BODY};
+            ::error [jexception Exception "Command Null"]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::AbResponseHandler::sendJspTagRedirect [my jget pageContext] $e
+            return [::StoreValidationTransformTag::staticGet_SKIP_BODY]
         }
+    }
+}
+jregisterclass {tags.admin.payment.gateways.ViewExistingTag} ::ViewExistingTag
+
+namespace eval ::ViewExistingTag {
 }
 
-use java::lang::Object ();
-# use javax::servlet::jsp::JspTagException ();
-use org::allbinary::logic::communication::http::request::AbResponseHandler ();
-use tags::StoreValidationTransformTag ();
-
-1;
 

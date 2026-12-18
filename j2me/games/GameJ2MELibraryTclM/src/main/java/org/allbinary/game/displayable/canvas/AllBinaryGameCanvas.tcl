@@ -24,85 +24,86 @@ oo::class create ::AllBinaryGameCanvas {
 
 oo::define ::AllBinaryGameCanvas {
     method initDefaults_AllBinaryGameCanvas {} {
-        my jset basicColorFactory {}
-        my jset basicSetColorUtil {}
-        my jset touchFeatureFactory {}
-        my jset openGLFeatureFactory {}
-        my jset touchButtonFactory {}
-        my jset gameAdStateFactory {}
-        my jset gameStrings {}
-        my jset gameInputStrings {}
-        my jset gameStateFactory {}
-        my jset gameTickTimeDelayHelper {}
-        my jset gameTickDisplayInfoSingleton {}
-        my jset gameRunnable {}
-        my jset gamePauseRunnable {}
-        my jset formUtil {}
-        my jset myFormUtil {}
-        my jset updateMyFontProcessor {}
-        my jset myFontProcessor {}
-        my jset gameSpecificPaintable {}
-        my jset sensorGameUpdateProcessor {}
-        my jset endGameInfo {}
-        my jset startIntermissionInterface {}
-        my jset endLevelIntermissionInterface {}
-        my jset gameLayerManager {}
-        my jset gameState {}
-        my jset gameOver false
-        my jset initialized false
-        my jset gameStateTimeHelper {}
-        my jset highScoresHelper {}
-        my jset highScoreSubmitted false
-        my jset realHighScoresPaintable {}
-        my jset highScoresPaintable {}
-        my jset localPlayerGameInputList {}
-        my jset isCheating false
-        my jset hashtable {}
-        my jset isSingleKeyRepeatableProcessing false
-        my jset gameInitializationInterfaceFactoryInterface {}
-        my jset touchButtonsPaintable {}
-        my jset touchPaintable {}
-        my jset cheatProcessor {}
-        my jset gameInputProcessor {}
-        my jset endGameProcessor {}
-        my jset realEndGameProcessor {}
-        my jset startIntermissionProcessor {}
-        my jset realStartIntermissionProcessor {}
-        my jset endGamePaintable {}
-        my jset endGameStatePaintable {}
-        my jset nonBotPaintable {}
-        my jset intermissionPaintable {}
-        my jset startIntermissionPaintable {}
-        my jset mainStateProcessor {}
-        my jset processGameProcessor {}
-        my jset highScoresFactoryInterface {}
-        my jset startLevel 0
-        my jset mainMenuInputProcessor {}
-        my jset popupMenuInputProcessor {}
-        my jset menuInputProcessor {}
-        my jset menuForm {}
-        my jset formPaintable {}
-        my jset openMenuPaintable {}
-        my jset menuPaintable {}
-        my jset currentTouchInputFactory {}
-        my jset colorFillPaintable {}
-        my jset baseGameStatistics {}
-        my jset primaryPlayerQueue {}
-        my jset secondaryPlayerQueue {}
-        my jset BUILD_GAME {}
-        my jset gameTypeFactory {}
-        my jset screenCapture {}
-        my jset basicMotionGesturesHandler {}
-        my jset gameKeyEventHandler {}
-        my jset gameBehavior {}
-        my jset menuBehavior {}
-        my jset progressPaintable {}
-        my jset fontHeightP 0
-        my jset gameCanvasStartListener {}
-        my jset rawGameInputProcessor {}
-        my jset rawInputProcessor {}
-        my jset inputProcessor {}
-        my jset YIELD_SLEEP 0
+        my variable basicColorFactory basicSetColorUtil touchFeatureFactory openGLFeatureFactory touchButtonFactory gameAdStateFactory gameStrings gameInputStrings gameStateFactory gameTickTimeDelayHelper gameTickDisplayInfoSingleton gameRunnable gamePauseRunnable formUtil myFormUtil updateMyFontProcessor myFontProcessor gameSpecificPaintable sensorGameUpdateProcessor endGameInfo startIntermissionInterface endLevelIntermissionInterface gameLayerManager gameState gameOver initialized gameStateTimeHelper highScoresHelper highScoreSubmitted realHighScoresPaintable highScoresPaintable localPlayerGameInputList isCheating hashtable isSingleKeyRepeatableProcessing gameInitializationInterfaceFactoryInterface touchButtonsPaintable touchPaintable cheatProcessor gameInputProcessor endGameProcessor realEndGameProcessor startIntermissionProcessor realStartIntermissionProcessor endGamePaintable endGameStatePaintable nonBotPaintable intermissionPaintable startIntermissionPaintable mainStateProcessor processGameProcessor highScoresFactoryInterface startLevel mainMenuInputProcessor popupMenuInputProcessor menuInputProcessor menuForm formPaintable openMenuPaintable menuPaintable currentTouchInputFactory colorFillPaintable baseGameStatistics primaryPlayerQueue secondaryPlayerQueue BUILD_GAME gameTypeFactory screenCapture basicMotionGesturesHandler gameKeyEventHandler gameBehavior menuBehavior progressPaintable fontHeightP gameCanvasStartListener rawGameInputProcessor rawInputProcessor inputProcessor YIELD_SLEEP
+        set basicColorFactory {}
+        set basicSetColorUtil {}
+        set touchFeatureFactory {}
+        set openGLFeatureFactory {}
+        set touchButtonFactory {}
+        set gameAdStateFactory {}
+        set gameStrings {}
+        set gameInputStrings {}
+        set gameStateFactory {}
+        set gameTickTimeDelayHelper {}
+        set gameTickDisplayInfoSingleton {}
+        set gameRunnable {}
+        set gamePauseRunnable {}
+        set formUtil {}
+        set myFormUtil {}
+        set updateMyFontProcessor {}
+        set myFontProcessor {}
+        set gameSpecificPaintable {}
+        set sensorGameUpdateProcessor {}
+        set endGameInfo {}
+        set startIntermissionInterface {}
+        set endLevelIntermissionInterface {}
+        set gameLayerManager {}
+        set gameState {}
+        set gameOver false
+        set initialized false
+        set gameStateTimeHelper {}
+        set highScoresHelper {}
+        set highScoreSubmitted false
+        set realHighScoresPaintable {}
+        set highScoresPaintable {}
+        set localPlayerGameInputList {}
+        set isCheating false
+        set hashtable {}
+        set isSingleKeyRepeatableProcessing false
+        set gameInitializationInterfaceFactoryInterface {}
+        set touchButtonsPaintable {}
+        set touchPaintable {}
+        set cheatProcessor {}
+        set gameInputProcessor {}
+        set endGameProcessor {}
+        set realEndGameProcessor {}
+        set startIntermissionProcessor {}
+        set realStartIntermissionProcessor {}
+        set endGamePaintable {}
+        set endGameStatePaintable {}
+        set nonBotPaintable {}
+        set intermissionPaintable {}
+        set startIntermissionPaintable {}
+        set mainStateProcessor {}
+        set processGameProcessor {}
+        set highScoresFactoryInterface {}
+        set startLevel 0
+        set mainMenuInputProcessor {}
+        set popupMenuInputProcessor {}
+        set menuInputProcessor {}
+        set menuForm {}
+        set formPaintable {}
+        set openMenuPaintable {}
+        set menuPaintable {}
+        set currentTouchInputFactory {}
+        set colorFillPaintable {}
+        set baseGameStatistics {}
+        set primaryPlayerQueue {}
+        set secondaryPlayerQueue {}
+        set BUILD_GAME {}
+        set gameTypeFactory {}
+        set screenCapture {}
+        set basicMotionGesturesHandler {}
+        set gameKeyEventHandler {}
+        set gameBehavior {}
+        set menuBehavior {}
+        set progressPaintable {}
+        set fontHeightP 0
+        set gameCanvasStartListener {}
+        set rawGameInputProcessor {}
+        set rawInputProcessor {}
+        set inputProcessor {}
+        set YIELD_SLEEP 0
     }
     method initFields_AllBinaryGameCanvas {} {
         my jset basicColorFactory [::BasicColorFactory::getInstance]
@@ -211,12 +212,13 @@ oo::define ::AllBinaryGameCanvas {
     method updateMeasurement {args} {
         if {[llength $args] == 1} {
             lassign $args graphics
+        my variable myFormUtil
         try {
             set font [$graphics getFont]
             [my jget logUtil] putF [jstr [[[[[[::StringMaker new] append [[my jget commonStrings] jget START]] append [[my jget canvasStrings] jget FD_WIDTH]] appendint [::MyFontProcessor::defaultCharWidth $font]] append [[my jget canvasStrings] jget FD_HEIGHT]] appendint [$font getHeight]]] [self] [[my jget canvasStrings] jget UPDATE_MEASUREMENT]
             my jset fontHeightP [$font getHeight]
-            [my jget myFormUtil] updateMeasurement $graphics
-            set popupMenuRectangle [[my jget myFormUtil] getPopupMenuRectangle]
+            $myFormUtil updateMeasurement $graphics
+            set popupMenuRectangle [$myFormUtil getPopupMenuRectangle]
             set basicPopupMenuPaintable [my getOpenMenuPaintable]
             $basicPopupMenuPaintable init $popupMenuRectangle
             if {[expr {[my getPopupMenuInputProcessor] ne [::NoMenuInputProcessor::getInstance]}]} {
@@ -270,11 +272,12 @@ oo::define ::AllBinaryGameCanvas {
     
 
     method updateMenuFromEvent {displayChangeEvent} {
+        my variable currentTouchInputFactory
         set formType [[::FormTypeFactory::getInstance] getFormType]
         set rectangle [[my jget formUtil] createFormRectangle]
         [my jget menuForm] init $rectangle $formType
-        if {[expr {[my jget currentTouchInputFactory] ne [::NoButtonsTouchInputFactory::getInstance]}]} {
-            [my jget touchButtonFactory] toggle [my isPaused] [[my jget currentTouchInputFactory] getList]
+        if {[expr {$currentTouchInputFactory ne [::NoButtonsTouchInputFactory::getInstance]}]} {
+            [my jget touchButtonFactory] toggle [my isPaused] [$currentTouchInputFactory getList]
         }
         my jset myFontProcessor [my jget updateMyFontProcessor]
     }
@@ -294,11 +297,12 @@ oo::define ::AllBinaryGameCanvas {
     
 
     method initPopupMenu {} {
+        my variable gameLayerManager
         if {[expr {[my jget popupMenuInputProcessor] eq [::NoMenuInputProcessor::getInstance]}]} {
             set features [::Features::getInstance]
             set popupMenuRectangle [[my jget myFormUtil] getPopupMenuRectangle]
             if {[$features isFeature [[my jget touchFeatureFactory] jget TOUCH_ENABLED]]} {
-                my setOpenMenuPaintable [::BasicPopupMenuPaintable new $popupMenuRectangle [[my jget gameLayerManager] getBackgroundBasicColor] [[my jget gameLayerManager] getForegroundBasicColor]]
+                my setOpenMenuPaintable [::BasicPopupMenuPaintable new $popupMenuRectangle [$gameLayerManager getBackgroundBasicColor] [$gameLayerManager getForegroundBasicColor]]
                 my setPopupMenuInputProcessor [::PopupMenuInputProcessor new [::BasicArrayListD new] [expr {-1}] [self] $popupMenuRectangle]
             }
         } else {
@@ -320,13 +324,14 @@ oo::define ::AllBinaryGameCanvas {
     
 
     method initMenu2 {} {
+        my variable gameLayerManager
         my closeMenu
         set formType [[::FormTypeFactory::getInstance] getFormType]
         set gameLimitedCommandTextItemArrayFactory [::GameLimitedCommandTextItemArrayFactory::getInstance]
         set commandTextItemArrayFactory [$gameLimitedCommandTextItemArrayFactory getCommandTextItemArrayFactory]
-        set items [$commandTextItemArrayFactory getInstance [my getCommandStack] [[my jget gameLayerManager] getBackgroundBasicColor] [[my jget gameLayerManager] getForegroundBasicColor]]
+        set items [$commandTextItemArrayFactory getInstance [my getCommandStack] [$gameLayerManager getBackgroundBasicColor] [$gameLayerManager getForegroundBasicColor]]
         set rectangle [[my jget formUtil] createFormRectangle]
-        my setMenuForm [::CommandCurrentSelectionFormFactory::getInstance [[::StringUtil::getInstance] jget EMPTY_STRING] $items $rectangle $formType 25 false [[my jget gameLayerManager] getBackgroundBasicColor] [[my jget gameLayerManager] getForegroundBasicColor]]
+        my setMenuForm [::CommandCurrentSelectionFormFactory::getInstance [[::StringUtil::getInstance] jget EMPTY_STRING] $items $rectangle $formType 25 false [$gameLayerManager getBackgroundBasicColor] [$gameLayerManager getForegroundBasicColor]]
         set scrollSelectionForm [my getMenuForm]
         set features [::Features::getInstance]
         if {[$features isFeature [[my jget touchFeatureFactory] jget TOUCH_ENABLED]]} {
@@ -356,11 +361,12 @@ oo::define ::AllBinaryGameCanvas {
     
 
     method updateMenu2 {} {
+        my variable gameLayerManager
         set scrollSelectionForm [my getMenuForm]
         $scrollSelectionForm deleteAll
         set gameLimitedCommandTextItemArrayFactory [::GameLimitedCommandTextItemArrayFactory::getInstance]
         set commandTextItemArrayFactory [$gameLimitedCommandTextItemArrayFactory getCommandTextItemArrayFactory]
-        set items [$commandTextItemArrayFactory getInstance [my getCommandStack] [[my jget gameLayerManager] getBackgroundBasicColor] [[my jget gameLayerManager] getForegroundBasicColor]]
+        set items [$commandTextItemArrayFactory getInstance [my getCommandStack] [$gameLayerManager getBackgroundBasicColor] [$gameLayerManager getForegroundBasicColor]]
         set size [$items length]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
             $scrollSelectionForm append [$items get $index]
@@ -414,11 +420,12 @@ oo::define ::AllBinaryGameCanvas {
     
 
     method popupMenu2 {} {
+        my variable mainMenuInputProcessor
         [my jget primaryPlayerQueue] add [::SelectSound::getInstance]
         my setMenuPaintable [my getFormPaintable]
-        my setMenuInputProcessor [my jget mainMenuInputProcessor]
-        [my jget basicMotionGesturesHandler] addListenerInterface [my jget mainMenuInputProcessor]
-        [my jget gameKeyEventHandler] addListener [my jget mainMenuInputProcessor]
+        my setMenuInputProcessor $mainMenuInputProcessor
+        [my jget basicMotionGesturesHandler] addListenerInterface $mainMenuInputProcessor
+        [my jget gameKeyEventHandler] addListener $mainMenuInputProcessor
     }
     
 
@@ -444,22 +451,25 @@ oo::define ::AllBinaryGameCanvas {
     
 
     method closeMenu2 {} {
+        my variable mainMenuInputProcessor
         my setMenuPaintable [my getOpenMenuPaintable]
-        [my jget basicMotionGesturesHandler] removeListener [my jget mainMenuInputProcessor]
-        [my jget gameKeyEventHandler] removeListener [my jget mainMenuInputProcessor]
+        [my jget basicMotionGesturesHandler] removeListener $mainMenuInputProcessor
+        [my jget gameKeyEventHandler] removeListener $mainMenuInputProcessor
         my setMenuInputProcessor [my getPopupMenuInputProcessor]
     }
     
 
     method open {} {
-        [my jget basicMotionGesturesHandler] addListenerInterface [my jget menuInputProcessor]
-        [my jget gameKeyEventHandler] addListener [my jget menuInputProcessor]
+        my variable menuInputProcessor
+        [my jget basicMotionGesturesHandler] addListenerInterface $menuInputProcessor
+        [my jget gameKeyEventHandler] addListener $menuInputProcessor
     }
     
 
     method close {} {
-        [my jget basicMotionGesturesHandler] removeListener [my jget menuInputProcessor]
-        [my jget gameKeyEventHandler] removeListener [my jget menuInputProcessor]
+        my variable menuInputProcessor
+        [my jget basicMotionGesturesHandler] removeListener $menuInputProcessor
+        [my jget gameKeyEventHandler] removeListener $menuInputProcessor
         [my jget primaryPlayerQueue] clear
         [my jget secondaryPlayerQueue] clear
     }
@@ -486,6 +496,7 @@ oo::define ::AllBinaryGameCanvas {
     method init {args} {
         if {[llength $args] == 2} {
             lassign $args gameLayerManager buffered
+        my variable isCheating cheatProcessor
         [my jget gameStateTimeHelper] setStartTimeTNT
         my setHighScoreSubmitted false
         my setLayerManager $gameLayerManager
@@ -500,7 +511,7 @@ oo::define ::AllBinaryGameCanvas {
         if {[$features isFeature [[::GameFeatureFactory::getInstance] jget CHEATING]]} {
             my jset isCheating true
             my jset cheatProcessor [::CheatGameInputProcessor new [self]]
-            [my jget gameKeyEventHandler] addListener [my jget cheatProcessor]
+            [my jget gameKeyEventHandler] addListener $cheatProcessor
         } else {
             my jset isCheating false
             my jset cheatProcessor [::NoPlayerGameInput::getInstance]
@@ -520,6 +531,7 @@ oo::define ::AllBinaryGameCanvas {
     
 
     method notifyIntermission {enable} {
+        my variable startIntermissionProcessor
         if {$enable} {
             my jset startIntermissionProcessor [my jget realStartIntermissionProcessor]
         } else {
@@ -562,10 +574,11 @@ oo::define ::AllBinaryGameCanvas {
     
 
     method initApp {abeClientInformation} {
+        my variable sensorGameUpdateProcessor gameLayerManager
         my initConfigurable $abeClientInformation
         my processorInit
-        [my jget sensorGameUpdateProcessor] process [my jget gameLayerManager]
-        [my jget sensorGameUpdateProcessor] sendNotifications [my jget gameLayerManager]
+        $sensorGameUpdateProcessor process $gameLayerManager
+        $sensorGameUpdateProcessor sendNotifications $gameLayerManager
         my initTouch
     }
     
@@ -582,10 +595,11 @@ oo::define ::AllBinaryGameCanvas {
     
 
     method updateCurrentTouchInputFactory {nextTouchInput} {
-        if {[expr {$nextTouchInput ne [my jget currentTouchInputFactory]}]} {
+        my variable currentTouchInputFactory
+        if {[expr {$nextTouchInput ne $currentTouchInputFactory}]} {
             my jset currentTouchInputFactory $nextTouchInput
-            ::PreLogUtil::put [jstr [my jget currentTouchInputFactory]] [self] [[my jget gameInputStrings] jget UDPATE_CURRENT_TOUCH_INPUT_FACTORY]
-            [my jget touchButtonFactory] toggle [my isPaused] [[my jget currentTouchInputFactory] getList]
+            ::PreLogUtil::put [jstr $currentTouchInputFactory] [self] [[my jget gameInputStrings] jget UDPATE_CURRENT_TOUCH_INPUT_FACTORY]
+            [my jget touchButtonFactory] toggle [my isPaused] [$currentTouchInputFactory getList]
         }
     }
     
@@ -644,6 +658,7 @@ oo::define ::AllBinaryGameCanvas {
     
 
     method itemStateChanged {item} {
+        my variable sensorGameUpdateProcessor gameLayerManager
         try {
             set itemLabel [$item getLabel]
             [my jget logUtil] putF [jstr [[[::StringMaker new] append [[my jget commonLabels] jget ITEM_LABEL]] append $itemLabel]] [self] "itemStateChanged"
@@ -655,10 +670,10 @@ oo::define ::AllBinaryGameCanvas {
                     $gameFeatureUtil updateMultiple $item
                 }
             }
-            [my jget sensorGameUpdateProcessor] process [my jget gameLayerManager]
+            $sensorGameUpdateProcessor process $gameLayerManager
             my updateTouch
             my updateScreenButtonPaintable
-            [my jget sensorGameUpdateProcessor] sendNotifications [my jget gameLayerManager]
+            $sensorGameUpdateProcessor sendNotifications $gameLayerManager
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "itemStateChanged" $e
@@ -675,13 +690,14 @@ oo::define ::AllBinaryGameCanvas {
     
 
     method updateScreenButtonPaintable2 {} {
+        my variable touchFeatureFactory
         set features [::Features::getInstance]
-        if {[$features isFeature [[my jget touchFeatureFactory] jget AUTO_HIDE_SHOW_SCREEN_BUTTONS]]} {
+        if {[$features isFeature [$touchFeatureFactory jget AUTO_HIDE_SHOW_SCREEN_BUTTONS]]} {
             my setTouchPaintableP [my getTouchButtonsPaintable]
             my setStartLevel [[[my jget gameLayerManager] getGameInfo] getCurrentLevel]
-        } elseif {[$features isFeature [[my jget touchFeatureFactory] jget SHOW_SCREEN_BUTTONS]]} {
+        } elseif {[$features isFeature [$touchFeatureFactory jget SHOW_SCREEN_BUTTONS]]} {
             my setTouchPaintableP [my getTouchButtonsPaintable]
-        } elseif {[$features isFeature [[my jget touchFeatureFactory] jget HIDE_SCREEN_BUTTONS]]} {
+        } elseif {[$features isFeature [$touchFeatureFactory jget HIDE_SCREEN_BUTTONS]]} {
             my setTouchPaintableP [::NullPaintable::getInstance]
         } else {
             my setTouchPaintableP [::NullPaintable::getInstance]
@@ -738,7 +754,8 @@ oo::define ::AllBinaryGameCanvas {
     
 
     method setGameState {gameState} {
-        [my jget logUtil] putF [jstr [[[::StringMaker new] append [[my jget gameStrings] jget GAME_STATE]] append [[my jget stringUtil] toString1 $gameState]]] [self] [[my jget gameStrings] jget SET_GAME_STATE]
+        my variable gameStrings
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append [$gameStrings jget GAME_STATE]] append [[my jget stringUtil] toString1 $gameState]]] [self] [$gameStrings jget SET_GAME_STATE]
         my jset gameState $gameState
         [my jget gameStateTimeHelper] setStartTimeTNT
         my updateEndGameProcessor
@@ -748,9 +765,10 @@ oo::define ::AllBinaryGameCanvas {
     
 
     method updateGameState {} {
+        my variable gameState
         set gameAdState [[my jget gameAdStateFactory] getCurrentInstance]
-        $gameAdState processAdState [my jget gameState] [[[my jget gameLayerManager] getGameInfo] getGameType]
-        if {[expr {[my jget gameState] ne [[my jget gameStateFactory] jget PLAYING_GAME_STATE]}]} {
+        $gameAdState processAdState $gameState [[[my jget gameLayerManager] getGameInfo] getGameType]
+        if {[expr {$gameState ne [[my jget gameStateFactory] jget PLAYING_GAME_STATE]}]} {
             $gameAdState processPageAdState
         }
     }
@@ -777,9 +795,10 @@ oo::define ::AllBinaryGameCanvas {
     
 
     method removeAllGameKeyInputListeners2 {} {
+        my variable localPlayerGameInputList
         [my jget logUtil] putF "Remove PlayerInput Listeners" [self] "removeAllGameKeyInputListeners"
-        for {set index [jint [expr {[[my jget localPlayerGameInputList] size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
-            set playerGameInput [[my jget localPlayerGameInputList] get $index]
+        for {set index [jint [expr {[$localPlayerGameInputList size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+            set playerGameInput [$localPlayerGameInputList get $index]
             my removeKeyInputListener $playerGameInput
             $playerGameInput removeNonAIInputGameKeyEvents
         }
@@ -800,7 +819,8 @@ oo::define ::AllBinaryGameCanvas {
     
 
     method updateEndGameProcessor2 {} {
-        if {[expr {[expr {[my getGameState] eq [[my jget gameStateFactory] jget SHOW_END_RESULT_GAME_STATE]}] || [expr {[my getGameState] eq [[my jget gameStateFactory] jget SHOW_HIGH_SCORE_GAME_STATE]}]}]} {
+        my variable gameStateFactory
+        if {[expr {[expr {[my getGameState] eq [$gameStateFactory jget SHOW_END_RESULT_GAME_STATE]}] || [expr {[my getGameState] eq [$gameStateFactory jget SHOW_HIGH_SCORE_GAME_STATE]}]}]} {
             my setEndGameProcessor [my jget realEndGameProcessor]
         } else {
             my setEndGameProcessor [::Processor::getInstance]
@@ -841,15 +861,16 @@ oo::define ::AllBinaryGameCanvas {
     
 
     method buildGame {portion} {
-        [my jget screenCapture] endRecording
-        [my jget screenCapture] startRecording
+        my variable gameLayerManager BUILD_GAME screenCapture
+        $screenCapture endRecording
+        $screenCapture startRecording
         set progressCanvas [::ProgressCanvasFactory::getInstance]
         set features [::Features::getInstance]
         $progressCanvas addNormalPortion $portion "Generic Build"
         my removeAllGameKeyInputListenersOnBuild
         my updateTouch
         $progressCanvas addNormalPortion $portion "High Scores"
-        [my jget highScoresFactoryInterface] fetchHighScores [[my jget gameLayerManager] getGameInfo] [my jget highScoresHelper]
+        [my jget highScoresFactoryInterface] fetchHighScores [$gameLayerManager getGameInfo] [my jget highScoresHelper]
         my setHighScoresPaintable [::NullPaintable::getInstance]
         $progressCanvas addNormalPortion $portion "Finishing."
         [my getEndGameInfoP] update [[my getLayerManager] getGameInfo] [self]
@@ -873,22 +894,23 @@ oo::define ::AllBinaryGameCanvas {
             my setInitialized true
         }
         if {[expr {[my getCustomCommandListener] == [::NullCommandListener::staticGet_NULL_COMMAND_LISTENER]}]} {
-            [my jget logUtil] putF "Show Game Paintable in DemoCanvas Thread" [self] [my jget BUILD_GAME]
+            [my jget logUtil] putF "Show Game Paintable in DemoCanvas Thread" [self] $BUILD_GAME
             [my jget gameCanvasStartListener] showGamePaintable
         } else {
-            [my jget logUtil] putF "No GameCanvasStartListener" [self] [my jget BUILD_GAME]
+            [my jget logUtil] putF "No GameCanvasStartListener" [self] $BUILD_GAME
         }
-        [my jget colorFillPaintable] setBasicColorP [[my jget gameLayerManager] getBackgroundBasicColor]
+        [my jget colorFillPaintable] setBasicColorP [$gameLayerManager getBackgroundBasicColor]
         [my jget gameBehavior] buildGame [self]
     }
     
 
     method buildGame2 {} {
-        ::PreLogUtil::put [jstr [[[::StringMaker new] append [[my jget gameInputStrings] jget ENABLE_PLAYER_GAME_INPUTS]] appendint [[my jget localPlayerGameInputList] size]]] [self] [my jget BUILD_GAME]
+        my variable gameInputStrings localPlayerGameInputList BUILD_GAME
+        ::PreLogUtil::put [jstr [[[::StringMaker new] append [$gameInputStrings jget ENABLE_PLAYER_GAME_INPUTS]] appendint [$localPlayerGameInputList size]]] [self] $BUILD_GAME
         set playerGameInput {}
-        for {set index [jint [expr {[[my jget localPlayerGameInputList] size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
-            set playerGameInput [[my jget localPlayerGameInputList] get $index]
-            ::PreLogUtil::put [jstr [[[::StringMaker new] append [[my jget gameInputStrings] jget ENABLE_PLAYER_GAME_INPUT]] append [jstr $playerGameInput]]] [self] [my jget BUILD_GAME]
+        for {set index [jint [expr {[$localPlayerGameInputList size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+            set playerGameInput [$localPlayerGameInputList get $index]
+            ::PreLogUtil::put [jstr [[[::StringMaker new] append [$gameInputStrings jget ENABLE_PLAYER_GAME_INPUT]] append [jstr $playerGameInput]]] [self] $BUILD_GAME
             $playerGameInput removeNonAIInputGameKeyEvents
             my addKeyInputListener $playerGameInput
         }
@@ -918,8 +940,9 @@ oo::define ::AllBinaryGameCanvas {
     
 
     method getLoadStateHashtable {} {
-        [my jget logUtil] putF [jstr [[[::StringMaker new] append [[my jget commonLabels] jget START_LABEL]] append [[my jget stringUtil] toString1 [my jget hashtable]]]] [self] "getLoadStateHashtable"
-        return [my jget hashtable]
+        my variable hashtable
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append [[my jget commonLabels] jget START_LABEL]] append [[my jget stringUtil] toString1 $hashtable]]] [self] "getLoadStateHashtable"
+        return $hashtable
     }
     
 
@@ -1073,20 +1096,21 @@ oo::define ::AllBinaryGameCanvas {
     
 
     method notifyDonePainting {} {
-        set jmonitorN127566 [self]
-        ::JThreads::enter $jmonitorN127566
+        set jmonitorN127644 [self]
+        ::JThreads::enter $jmonitorN127644
         try {
             [my jget threadObjectUtil] notifyObject [self]
-        } finally {::JThreads::leave $jmonitorN127566}
+        } finally {::JThreads::leave $jmonitorN127644}
     }
     
 
     method shouldWait {} {
+        my variable openGLFeatureFactory
         set features [::Features::getInstance]
         if {[::AndroidUtil::isAndroid]} {
-        } elseif {[$features isFeature [[my jget openGLFeatureFactory] jget OPENGL_2D]]} {
+        } elseif {[$features isFeature [$openGLFeatureFactory jget OPENGL_2D]]} {
         } else {
-            if {[$features isDefault [[my jget openGLFeatureFactory] jget OPENGL]]} {
+            if {[$features isDefault [$openGLFeatureFactory jget OPENGL]]} {
                 set openGLImageSpecificFactory [::OpenGLImageSpecificFactory::getInstance]
                 while {[$openGLImageSpecificFactory jget updating]} {
                     ::Thread::sleep [my jget YIELD_SLEEP]
@@ -1097,6 +1121,7 @@ oo::define ::AllBinaryGameCanvas {
     
     method run {args} {
         if {[llength $args] == 0} {
+        my variable YIELD_SLEEP
         try {
             [my jget logUtil] putF [[my jget commonStrings] jget START_RUNNABLE] [self] [[my jget commonStrings] jget RUN]
             set progressCanvas [::ProgressCanvasFactory::getInstance]
@@ -1104,12 +1129,12 @@ oo::define ::AllBinaryGameCanvas {
             my setCurrentThread
             my setRunning true
             if {[expr {[my getCustomCommandListener] == [::NullCommandListener::staticGet_NULL_COMMAND_LISTENER]}]} {
-                ::Thread::sleep [my jget YIELD_SLEEP]
+                ::Thread::sleep $YIELD_SLEEP
             }
             my shouldWait
             my threadInit
             if {[expr {[my getCustomCommandListener] == [::NullCommandListener::staticGet_NULL_COMMAND_LISTENER]}]} {
-                ::Thread::sleep [my jget YIELD_SLEEP]
+                ::Thread::sleep $YIELD_SLEEP
             }
             my open
             set gameAdState [[my jget gameAdStateFactory] getCurrentInstance]
@@ -1128,10 +1153,11 @@ oo::define ::AllBinaryGameCanvas {
     
 
     method run2 {} {
+        my variable openGLFeatureFactory
         set features [::Features::getInstance]
-        if {[expr {[$features isDefault [[my jget openGLFeatureFactory] jget OPENGL_AS_GAME_THREAD]] || [::J2MEUtil::isHTML]}]} {
-            if {[$features isDefault [[my jget openGLFeatureFactory] jget OPENGL_AS_GAME_THREAD]]} {
-                [my jget logUtil] putF [[[my jget openGLFeatureFactory] jget OPENGL_AS_GAME_THREAD] getName] [self] [[my jget commonStrings] jget RUN]
+        if {[expr {[$features isDefault [$openGLFeatureFactory jget OPENGL_AS_GAME_THREAD]] || [::J2MEUtil::isHTML]}]} {
+            if {[$features isDefault [$openGLFeatureFactory jget OPENGL_AS_GAME_THREAD]]} {
+                [my jget logUtil] putF [[$openGLFeatureFactory jget OPENGL_AS_GAME_THREAD] getName] [self] [[my jget commonStrings] jget RUN]
             }
             if {[::J2MEUtil::isHTML]} {
                 [my jget logUtil] putF [[::GraphicsStrings::getInstance] jget HTML] [self] [[my jget commonStrings] jget RUN]
@@ -1140,8 +1166,8 @@ oo::define ::AllBinaryGameCanvas {
             $currentDisplayableFactory setRunnable [my jget gameRunnable]
             $currentDisplayableFactory setDisplayable [self]
             [::OpenGLThreadUtil::getInstance] onResume
-        } elseif {[$features isDefault [[my jget openGLFeatureFactory] jget OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS]]} {
-            [my jget logUtil] putF [[[my jget openGLFeatureFactory] jget OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS] getName] [self] [[my jget commonStrings] jget RUN]
+        } elseif {[$features isDefault [$openGLFeatureFactory jget OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS]]} {
+            [my jget logUtil] putF [[$openGLFeatureFactory jget OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS] getName] [self] [[my jget commonStrings] jget RUN]
             [::OpenGLThreadUtil::getInstance] onResume
             while {[my isRunning]} {
                 my run3
@@ -1187,9 +1213,10 @@ oo::define ::AllBinaryGameCanvas {
     
 
     method end {} {
+        my variable baseGameStatistics
         [my jget screenCapture] endRecording
-        [my jget baseGameStatistics] add [jstr [[[::StringMaker new] append [jstr [my jget baseGameStatistics]]] append [[::CommonSeps::getInstance] jget NEW_LINE]]]
-        [my jget baseGameStatistics] init
+        $baseGameStatistics add [jstr [[[::StringMaker new] append [jstr $baseGameStatistics]] append [[::CommonSeps::getInstance] jget NEW_LINE]]]
+        $baseGameStatistics init
         [my jget gameKeyEventHandler] removeListener [my jget cheatProcessor]
         my close
         my removeAllGameKeyInputListeners
@@ -1221,8 +1248,9 @@ oo::define ::AllBinaryGameCanvas {
     
 
     method setHighScore2 {abeClientInformation name score autoSubmit isLast} {
+        my variable gameLayerManager
         set highScore [my createHighScore $score]
-        set textBox [::HighScoreTextBox new [my jget highScoresFactoryInterface] [my jget highScoresHelper] $abeClientInformation [[my jget gameLayerManager] getGameInfo] [my getCustomCommandListener] $name $highScore [[my jget gameLayerManager] getBackgroundBasicColor] [[my jget gameLayerManager] getForegroundBasicColor]]
+        set textBox [::HighScoreTextBox new [my jget highScoresFactoryInterface] [my jget highScoresHelper] $abeClientInformation [$gameLayerManager getGameInfo] [my getCustomCommandListener] $name $highScore [$gameLayerManager getBackgroundBasicColor] [$gameLayerManager getForegroundBasicColor]]
         if {$isLast} {
             [my getCustomCommandListener] commandAction [[::GameCommandsFactory::getInstance] jget SET_MENU_DISPLAYABLE] $textBox
         }
@@ -1318,12 +1346,13 @@ oo::define ::AllBinaryGameCanvas {
     
 
     method clearPlayerGameInputList {} {
+        my variable localPlayerGameInputList
         set playerGameInput {}
-        for {set index [jint [expr {[[my jget localPlayerGameInputList] size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
-            set playerGameInput [[my jget localPlayerGameInputList] get $index]
+        for {set index [jint [expr {[$localPlayerGameInputList size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+            set playerGameInput [$localPlayerGameInputList get $index]
             [my jget gameKeyEventHandler] removeListener $playerGameInput
         }
-        [my jget localPlayerGameInputList] clear
+        $localPlayerGameInputList clear
     }
     
 

@@ -11,24 +11,31 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tree.dom
 
-# Java interface
-package org::allbinary::data::tree::dom::DomNodeInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-    die "abstract method toXmlNode";
+if {[info object isa class ::DomNodeInterface]} {
+    oo::define ::DomNodeInterface superclass ::JObject
+} else {
+oo::class create ::DomNodeInterface {
+    superclass ::JObject
+}
 }
 
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
+oo::define ::DomNodeInterface {
+    method initDefaults_DomNodeInterface {} {
+    }
+    method initFields_DomNodeInterface {} {
+        return
+    }
+    
 
-1;
+    method toXmlNode {document} {
+        ::error [jexception AbstractMethodError toXmlNode]
+    }
+}
+jregisterclass {org.allbinary.data.tree.dom.DomNodeInterface} ::DomNodeInterface
+
+namespace eval ::DomNodeInterface {
+}
+
 

@@ -18,9 +18,7 @@ oo::define ::CollisionThreedProcessor {
     }
 
     constructor {} {
-        my initDefaults_CollisionThreedProcessor
         next
-        my initFields_CollisionThreedProcessor
     }
     
 

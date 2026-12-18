@@ -23,10 +23,11 @@ oo::class create ::ShakeEventFactory {
 
 oo::define ::ShakeEventFactory {
     method initDefaults_ShakeEventFactory {} {
-        my jset MICRO {}
-        my jset SMALL {}
-        my jset MEDIUM {}
-        my jset LARGE {}
+        my variable MICRO SMALL MEDIUM LARGE
+        set MICRO {}
+        set SMALL {}
+        set MEDIUM {}
+        set LARGE {}
     }
     method initFields_ShakeEventFactory {} {
         my jset MICRO [::ShakeEvent new]

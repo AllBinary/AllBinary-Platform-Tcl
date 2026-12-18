@@ -29,9 +29,7 @@ oo::define ::CustomGameMenuUtil {
     }
 
     constructor {} {
-        my initDefaults_CustomGameMenuUtil
         next
-        my initFields_CustomGameMenuUtil
     }
     
 }

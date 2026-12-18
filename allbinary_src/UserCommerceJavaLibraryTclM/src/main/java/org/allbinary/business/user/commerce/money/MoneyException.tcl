@@ -11,23 +11,31 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.money
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Exception}
 
-package org::allbinary::business::user::commerce::money::MoneyException;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    return $self;
+if {[info object isa class ::MoneyException]} {
+    oo::define ::MoneyException superclass ::Exception
+} else {
+oo::class create ::MoneyException {
+    superclass ::Exception
+}
 }
 
-use java::lang::Object ();
+oo::define ::MoneyException {
+    method initDefaults_MoneyException {} {
+    }
+    method initFields_MoneyException {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.money.MoneyException} ::MoneyException
 
-1;
+namespace eval ::MoneyException {
+}
+
 

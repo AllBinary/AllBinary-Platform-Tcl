@@ -11,41 +11,56 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.graphics.j2me.workarea.tools
 
-package org::allbinary::graphics::j2me::workarea::tools::PointsUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::graphics::j2me::workarea::tools::PointsUtil'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::PointsUtil]} {
+    oo::define ::PointsUtil superclass ::JObject
+} else {
+oo::class create ::PointsUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::PointsUtil {
+    method initDefaults_PointsUtil {} {
+    }
+    method initFields_PointsUtil {} {
+        return
+    }
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::graphics::j2me::workarea::tools::PointsUtil::instance;
+    constructor {} {
+        next
+    }
+    
+    
+
+    method doTransforms {pointVector angle fulcrumPoint} {
+        return [[::VectorRotationGenerator::getInstance] getListAtAngle [$fulcrumPoint getX] [$fulcrumPoint getY] $pointVector [[::AngleFactory::getInstance] getAt [junbox $angle intValue]]]
+    }
+}
+jregisterclass {org.allbinary.graphics.j2me.workarea.tools.PointsUtil} ::PointsUtil
+
+namespace eval ::PointsUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::PointsUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::PointsUtil::staticGet_instance]
+    }
 }
 
-
-# throws Exception
-sub doTransforms {
-    my ($self, $pointVector, $angle, $fulcrumPoint) = @_;
-        return 'org::allbinary::animation::VectorRotationGenerator'->getInstance()->getListAtAngle($fulcrumPoint->getX(), $fulcrumPoint->getY(), $pointVector, 'org::allbinary::math::AngleFactory'->getInstance()->getAt(int($angle)));
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::animation::VectorRotationGenerator ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::math::AngleFactory ();
-use org::allbinary::util::BasicArrayList ();
-
-1;
 

@@ -24,7 +24,8 @@ oo::class create ::CommonGameInitialization {
 
 oo::define ::CommonGameInitialization {
     method initDefaults_CommonGameInitialization {} {
-        my jset commonStrings {}
+        my variable commonStrings
+        set commonStrings {}
     }
     method initFields_CommonGameInitialization {} {
         my jset commonStrings [::CommonStrings::getInstance]

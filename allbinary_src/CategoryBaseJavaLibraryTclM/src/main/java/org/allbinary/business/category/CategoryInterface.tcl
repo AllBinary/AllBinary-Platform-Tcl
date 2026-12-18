@@ -11,113 +11,103 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.category
 
-# Java interface
-package org::allbinary::business::category::CategoryInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::data::tables::TableMappingInterface','org::allbinary::logic::control::validate::ValidationInterface';
-
-
-
-sub getChildNodes {
-    my ($self) = @_;
-    die "abstract method getChildNodes";
+if {[info object isa class ::CategoryInterface]} {
+    oo::define ::CategoryInterface superclass ::JObject
+} else {
+oo::class create ::CategoryInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::CategoryInterface {
+    method initDefaults_CategoryInterface {} {
+    }
+    method initFields_CategoryInterface {} {
+        return
+    }
+    
 
-sub addChildProperty {
-    my ($self, $categoryPropertiesInterface) = @_;
-    die "abstract method addChildProperty";
+    method getChildNodes {} {
+        ::error [jexception AbstractMethodError getChildNodes]
+    }
+    
+
+    method addChildProperty {categoryPropertiesInterface} {
+        ::error [jexception AbstractMethodError addChildProperty]
+    }
+    
+    method addChild {args} {
+        if {[llength $args] == 1} {
+            lassign $args categoryInterface
+        ::error [jexception AbstractMethodError addChild]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+
+    method removeChild {categoryInterface} {
+        ::error [jexception AbstractMethodError removeChild]
+    }
+    
+
+    method isLeaf {} {
+        ::error [jexception AbstractMethodError isLeaf]
+    }
+    
+
+    method getProperties {} {
+        ::error [jexception AbstractMethodError getProperties]
+    }
+    
+
+    method setProperties {categoryPropertiesInterface} {
+        ::error [jexception AbstractMethodError setProperties]
+    }
+    
+
+    method getHierarchy {} {
+        ::error [jexception AbstractMethodError getHierarchy]
+    }
+    
+
+    method setHierarchy {categoryHierarchyInterface} {
+        ::error [jexception AbstractMethodError setHierarchy]
+    }
+    
+    method getPath {args} {
+        if {[llength $args] == 0} {
+        ::error [jexception AbstractMethodError getPath]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+
+    method getFilePath {} {
+        ::error [jexception AbstractMethodError getFilePath]
+    }
+    
+
+    method getWebAppPath {} {
+        ::error [jexception AbstractMethodError getWebAppPath]
+    }
+    
+
+    method getRootFilePath {} {
+        ::error [jexception AbstractMethodError getRootFilePath]
+    }
+    
+
+    method log {} {
+        ::error [jexception AbstractMethodError log]
+    }
+}
+jregisterclass {org.allbinary.business.category.CategoryInterface} ::CategoryInterface {::TableMappingInterface ::ValidationInterface}
+
+namespace eval ::CategoryInterface {
 }
 
-
-sub addChild {
-    my ($self, $categoryInterface) = @_;
-    die "abstract method addChild";
-}
-
-
-sub removeChild {
-    my ($self, $categoryInterface) = @_;
-    die "abstract method removeChild";
-}
-
-
-# throws Exception
-sub isLeaf {
-    my ($self) = @_;
-    die "abstract method isLeaf";
-}
-
-
-sub getProperties {
-    my ($self) = @_;
-    die "abstract method getProperties";
-}
-
-
-sub setProperties {
-    my ($self, $categoryPropertiesInterface) = @_;
-    die "abstract method setProperties";
-}
-
-
-sub getHierarchy {
-    my ($self) = @_;
-    die "abstract method getHierarchy";
-}
-
-
-sub setHierarchy {
-    my ($self, $categoryHierarchyInterface) = @_;
-    die "abstract method setHierarchy";
-}
-
-
-# throws Exception
-sub getPath {
-    my ($self) = @_;
-    die "abstract method getPath";
-}
-
-
-# throws Exception
-sub getFilePath {
-    my ($self) = @_;
-    die "abstract method getFilePath";
-}
-
-
-# throws Exception
-sub getWebAppPath {
-    my ($self) = @_;
-    die "abstract method getWebAppPath";
-}
-
-
-# throws Exception
-sub getRootFilePath {
-    my ($self) = @_;
-    die "abstract method getRootFilePath";
-}
-
-
-# throws Exception
-sub log {
-    my ($self) = @_;
-    die "abstract method log";
-}
-
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::category::hierarchy::CategoryHierarchyInterface ();
-use org::allbinary::business::category::properties::CategoryPropertiesInterface ();
-use org::allbinary::data::tables::TableMappingInterface ();
-use org::allbinary::logic::control::validate::ValidationInterface ();
-use org::allbinary::logic::io::path::AbPath ();
-
-1;
 

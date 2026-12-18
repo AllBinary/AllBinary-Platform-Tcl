@@ -11,29 +11,35 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.subscription
 
-package org::allbinary::business::user::subscription::Subscription;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::Subscription]} {
+    oo::define ::Subscription superclass ::JObject
+} else {
+oo::class create ::Subscription {
+    superclass ::JObject
+}
 }
 
+oo::define ::Subscription {
+    method initDefaults_Subscription {} {
+    }
+    method initFields_Subscription {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
 
-sub isSubscribed {
-    my ($self) = @_;
-        return 1;
+    method isSubscribed {} {
+        return true
+    }
+}
+jregisterclass {org.allbinary.business.user.subscription.Subscription} ::Subscription
+
+namespace eval ::Subscription {
 }
 
-use java::lang::Object ();
-
-1;
 

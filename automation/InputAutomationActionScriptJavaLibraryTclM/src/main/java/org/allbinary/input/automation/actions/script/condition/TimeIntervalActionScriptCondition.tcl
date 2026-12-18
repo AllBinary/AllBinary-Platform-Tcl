@@ -11,141 +11,149 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.actions.script.condition
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicProfileActionScriptCondition}
 
-package org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptCondition;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::input::automation::actions::script::condition::BasicProfileActionScriptCondition','org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptConditionInterface';
-
-our $NAME = "Time Interval";
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{timeIntervalActionScriptConditionJPanel} = undef;
-    $self->{timeHelper} = undef;
+if {[info object isa class ::TimeIntervalActionScriptCondition]} {
+    oo::define ::TimeIntervalActionScriptCondition superclass ::BasicProfileActionScriptCondition
+} else {
+oo::class create ::TimeIntervalActionScriptCondition {
+    superclass ::BasicProfileActionScriptCondition
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new0(@arguments) if scalar(@arguments) == 0;
-    die "No constructor of TimeIntervalActionScriptCondition takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new1 {
-    my ($class, $node) = @_;
-    my $self = $class->SUPER::new($org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptCondition::NAME, $node);
-    _init_fields($self);
-        # super(...) made $self above
-        my $actionNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptConditionData::NAME, $node->getChildNodes());
-        if (defined($actionNode)) {
-            my $nodeList = $actionNode->getChildNodes();
-            for (my $index = 0; $index < $nodeList->getLength(); $index++) {
-                my $childNode = $nodeList->item($index);
-                if ($childNode->getNodeName()->compareTo($org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptConditionData::TIME) == 0) {
-                    my $interval = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($childNode);
-                    $self->setTimeDelayHelper('org::allbinary::time::TimeDelayHelper'->new(("" . ($interval))));
+oo::define ::TimeIntervalActionScriptCondition {
+    method initDefaults_TimeIntervalActionScriptCondition {} {
+        my variable logUtil timeIntervalActionScriptConditionJPanel timeHelper
+        set logUtil {}
+        set timeIntervalActionScriptConditionJPanel {}
+        set timeHelper {}
+    }
+    method initFields_TimeIntervalActionScriptCondition {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_TimeIntervalActionScriptCondition
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs node
+                lappend jctorCalls [list jctor_TimeIntervalActionScriptCondition_1 {*}$jctorArgs]
+                next [::TimeIntervalActionScriptCondition::staticGet_NAME] $node
+                my initFields_TimeIntervalActionScriptCondition
+                break
+            }
+            if {[llength $jctorArgs] == 0} {
+                lappend jctorCalls [list jctor_TimeIntervalActionScriptCondition_2 {*}$jctorArgs]
+                next [::TimeIntervalActionScriptCondition::staticGet_NAME]
+                my initFields_TimeIntervalActionScriptCondition
+                break
+            }
+            ::error "No matching TimeIntervalActionScriptCondition constructor for [llength $jctorArgs] arguments"
+        }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_TimeIntervalActionScriptCondition_1 {node} {
+        
+        set actionNode [::DomSearchHelper::getNode [::TimeIntervalActionScriptConditionData::staticGet_NAME] [$node getChildNodes]]
+        if {[expr {$actionNode ne {}}]} {
+            set nodeList [$actionNode getChildNodes]
+            for {set index 0} {[expr {$index < [$nodeList getLength]}]} {jpostincr index 1} {
+                set childNode [$nodeList item $index]
+                if {[expr {[[$childNode getNodeName] compareTo [::TimeIntervalActionScriptConditionData::staticGet_TIME]] == 0}]} {
+                    set interval [::DomNodeHelper::getTextNodeValue $childNode]
+                    my setTimeDelayHelper [::TimeDelayHelper new [jstr $interval]]
                 } else {
-                    die ("Time Interval Action Script Condition Unknown Node");
+                    ::error [jexception Exception "Time Interval Action Script Condition Unknown Node"]
                 }
             }
         } else {
-            die ("Time Interval Action Script Condition Node Null");
+            ::error [jexception Exception "Time Interval Action Script Condition Node Null"]
         }
-        $self->init();
-    return $self;
-}
+        my init
+    }
+    
+    method jctor_TimeIntervalActionScriptCondition_2 {} {
+        
+        my setTimeDelayHelper [::TimeDelayHelper new 0]
+        my init
+    }
+    
 
+    method init {} {
+        my jset timeIntervalActionScriptConditionJPanel [::TimeIntervalActionScriptConditionJPanel new [self]]
+    }
+    
 
-sub _new0 {
-    my ($class) = @_;
-    my $self = $class->SUPER::new($org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptCondition::NAME);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->setTimeDelayHelper('org::allbinary::time::TimeDelayHelper'->new(0));
-        $self->init();
-    return $self;
-}
+    method showDialog {} {
+        [[my jget timeIntervalActionScriptConditionJPanel] getTimeIntervalActionJDialog] setVisible true
+    }
+    
 
+    method toHashMap {} {
+        set hashMap [[::StdUtil::getInstance] createHashMap]
+        $hashMap put [::TimeIntervalActionScriptConditionData::staticGet_TIME] [jstr [[my jget timeHelper] jget delay]]
+        [my jget logUtil] putF [string cat "HashMap: " [jstr $hashMap]] [self] "toHashMap()"
+        return $hashMap
+    }
+    
 
-sub init {
-    my ($self) = @_;
-        $self->{timeIntervalActionScriptConditionJPanel} = 'org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptConditionJPanel'->new($self);
-}
+    method toXmlNode {document} {
+        set node [my [jsupermethod [self class] toXmlNode] $document]
+        $node appendChild [::ModDomHelper::createNodeWithValueNodes $document [::TimeIntervalActionScriptConditionData::staticGet_NAME] [my toHashMap]]
+        return $node
+    }
+    
 
+    method log {} {
+        [my jget logUtil] putF [string cat "Time Interval: " [jstr [[my jget timeHelper] jget delay]]] [self] "log"
+    }
+    
 
-sub showDialog {
-    my ($self) = @_;
-        $self->{timeIntervalActionScriptConditionJPanel}->getTimeIntervalActionJDialog()->setVisible(1);
-}
+    method getTimeDelayHelper {} {
+        return [my jget timeHelper]
+    }
+    
 
+    method setTimeDelayHelper {timeHelper} {
+        my jset timeHelper $timeHelper
+    }
+    
 
-sub toHashMap {
-    my ($self) = @_;
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $hashMap->put($org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptConditionData::TIME, ("" . ($self->{timeHelper}->{delay})));
-        $self->{logUtil}->putF("HashMap: " . $hashMap->toString(), $self, "toHashMap()");
-        return $hashMap;
-}
-
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-        my $node = $self->SUPER::toXmlNode($document);
-        $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNodeWithValueNodes($document, $org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptConditionData::NAME, $self->toHashMap()));
-        return $node;
-}
-
-
-sub log {
-    my ($self) = @_;
-        $self->{logUtil}->putF("Time Interval: " . $self->{timeHelper}->{delay}, $self, "log");
-}
-
-
-sub getTimeDelayHelper {
-    my ($self) = @_;
-        return $self->{timeHelper};
-}
-
-
-sub setTimeDelayHelper {
-    my ($self, $timeHelper) = @_;
-        $self->{timeHelper} = $timeHelper;
-}
-
-
-# throws Exception
-sub shouldProcess {
-    my ($self, $frame) = @_;
-        my $timeHelper = $self->getTimeDelayHelper();
-        if ($timeHelper->isTimeTNT()) {
-            $timeHelper->setStartTimeTNT();
-            return $self->SUPER::shouldProcess($frame);
+    method shouldProcess {frame} {
+        set timeHelper [my getTimeDelayHelper]
+        if {[$timeHelper isTimeTNT]} {
+            $timeHelper setStartTimeTNT
+            return [my [jsupermethod [self class] shouldProcess] $frame]
         }
-        return 0;
+        return false
+    }
+}
+jregisterclass {org.allbinary.input.automation.actions.script.condition.TimeIntervalActionScriptCondition} ::TimeIntervalActionScriptCondition {::TimeIntervalActionScriptConditionInterface}
+
+namespace eval ::TimeIntervalActionScriptCondition {
+    variable NAMEValue {}
+    variable NAMESet 0
+    proc staticGet_NAME {} {
+        variable NAMEValue
+        variable NAMESet
+        if {!$NAMESet} {
+            set NAMESet 1
+            set NAMEValue "Time Interval"
+        }
+        return $NAMEValue
+    }
+    proc staticSet_NAME {value} {
+        variable NAMEValue
+        variable NAMESet
+        set NAMESet 1
+        set NAMEValue $value
+    }
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::data::tree::dom::DomNodeHelper ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::time::TimeDelayHelper ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
-use org::allbinary::input::automation::actions::script::condition::BasicProfileActionScriptCondition ();
-use org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptConditionInterface ();
-use org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptConditionData ();
-use org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptConditionJPanel ();
-
-1;
 

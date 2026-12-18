@@ -11,66 +11,60 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.inventory.item
 
-package org::allbinary::business::user::commerce::inventory::item::ItemView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{itemInterface} = undef;
-    $self->{vector} = undef;
+if {[info object isa class ::ItemView]} {
+    oo::define ::ItemView superclass ::JObject
+} else {
+oo::class create ::ItemView {
+    superclass ::JObject
+}
 }
 
+oo::define ::ItemView {
+    method initDefaults_ItemView {} {
+        my variable itemInterface vector
+        set itemInterface {}
+        set vector {}
+    }
+    method initFields_ItemView {} {
+        
+        
+        return
+    }
+    
+    constructor {itemInterface vector} {
+        my initDefaults_ItemView
+        next
+        my jset itemInterface $itemInterface
+        my jset vector $vector
+    }
+    
 
-sub new {
-    my ($class, $itemInterface, $vector) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{itemInterface} = $itemInterface;
-        $self->{vector} = $vector;
-    return $self;
-}
-
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-        my $hashMap = $self->{itemInterface}->toHashMap();
-        my $keySet = $hashMap->keySet();
-        my $node = $document->createElement($org::allbinary::business::user::commerce::inventory::item::ItemData::ITEM);
-        my $basicItemView = 'org::allbinary::business::user::commerce::inventory::item::BasicItemView'->new($self->{itemInterface}, $self->{vector});
-        $node->appendChild($basicItemView->toXmlNode($document));
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
-        my $nameArray = $keySet->toArray();
-        my $size = scalar(@{$nameArray});
-        for (my $index = 0; $index < $size; $index++) {
-            my $name = $nameArray->[$index];
-            my $value = $hashMap->get($name);
-            $value = $stringUtil->getNonNull($value);
-            $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $name, $value));
+    method toXmlNode {document} {
+        my variable itemInterface
+        set hashMap [$itemInterface toHashMap]
+        set keySet [$hashMap keySet]
+        set node [$document createElement [::ItemData::staticGet_ITEM]]
+        set basicItemView [::BasicItemView new $itemInterface [my jget vector]]
+        $node appendChild [$basicItemView toXmlNode $document]
+        set stringUtil [::StringUtil::getInstance]
+        set nameArray [$keySet toArray]
+        set size [$nameArray length]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set name [$nameArray get $index]
+            set value [$hashMap get $name]
+            set value [$stringUtil getNonNull $value]
+            $node appendChild [::ModDomHelper::createNameValueNodes $document $name $value]
         }
-        my $shippingAddressNode = $document->createElement($org::allbinary::business::user::address::StreetAddressData::NAME);
-        $shippingAddressNode->appendChild($self->{itemInterface}->getShippingAddress()->toXmlNode($document));
-        return $node;
+        set shippingAddressNode [$document createElement [::StreetAddressData::staticGet_NAME]]
+        $shippingAddressNode appendChild [[$itemInterface getShippingAddress] toXmlNode $document]
+        return $node
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.inventory.item.ItemView} ::ItemView
+
+namespace eval ::ItemView {
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-# use java::util::Set ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::user::address::StreetAddressData ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::logic::string::StringUtil ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::business::user::commerce::inventory::item::ItemData ();
-use org::allbinary::business::user::commerce::inventory::item::BasicItemView ();
-
-1;
 

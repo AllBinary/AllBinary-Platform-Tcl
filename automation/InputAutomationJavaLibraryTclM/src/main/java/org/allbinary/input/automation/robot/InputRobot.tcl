@@ -11,195 +11,190 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.robot
 
-package org::allbinary::input::automation::robot::InputRobot;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::input::automation::robot::InputRobotInterface';
-
-our $NAME = "Java Robot";
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{robot} = undef;
+if {[info object isa class ::InputRobot]} {
+    oo::define ::InputRobot superclass ::JObject
+} else {
+oo::class create ::InputRobot {
+    superclass ::JObject
+}
 }
 
+oo::define ::InputRobot {
+    method initDefaults_InputRobot {} {
+        my variable logUtil robot
+        set logUtil {}
+        set robot {}
+    }
+    method initFields_InputRobot {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        return
+    }
+    
+    constructor {graphicsDevice} {
+        my initDefaults_InputRobot
+        next
+        my initFields_InputRobot
+        my jset robot [::Robot new $graphicsDevice]
+    }
+    
 
-sub new {
-    my ($class, $graphicsDevice) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{robot} = 'org::allbinary::input::automation::robot::Robot'->new($graphicsDevice);
-    return $self;
+    method getName {} {
+        return [::InputRobot::staticGet_NAME]
+    }
+    
+
+    method getHelpSet {} {
+        return {}
+    }
+    
+
+    method getMousePoint {} {
+        set point [[::MouseInfo::getPointerInfo] getLocation]
+        return $point
+    }
+    
+    method mouseMoveToTarget {args} {
+        if {[llength $args] == 3} {
+            lassign $args rectangle x y
+        set point [::PointHelper::getCenterPoint $rectangle]
+        [my jget robot] mouseMove [expr {[$point jget x] + $x}] [expr {[$point jget y] + $y}]
+        set message [jstr [[[[[[[::StringMaker new] append "Moved Mouse To: x: "] appendint [$point jget x]] append " y: "] appendint [$point jget y]] append " in the middle of: "] append [[::StringUtil::getInstance] toString1 $rectangle]]]
+        [my jget logUtil] putF $message [self] "moveMouseToTarget"
+            return
+        }
+        if {[llength $args] == 1} {
+            lassign $args rectangle
+        my mouseMoveToTarget $rectangle 0 0
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    method mouseMove {args} {
+        if {[llength $args] == 1} {
+            lassign $args point
+        my mouseMove [$point jget x] [$point jget y]
+            return
+        }
+        if {[llength $args] == 2 && [joverload $args {INT INT}]} {
+            lassign $args x y
+        [my jget robot] mouseMove $x $y
+        set message [jstr [[[[[::StringMaker new] append "Moved Mouse To: x: "] appendint $x] append " y: "] appendint $y]]
+        [my jget logUtil] putF $message [self] "moveMouse"
+            return
+        }
+        if {[llength $args] == 2 && [joverload $args {Integer Integer}]} {
+            lassign $args x y
+        [my jget robot] mouseMove $x $y
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
+    
+
+    method createScreenCapture {screenRect} {
+        return [[my jget robot] createScreenCapture $screenRect]
+    }
+    
+
+    method delay {ms} {
+        [my jget robot] delay $ms
+    }
+    
+
+    method getAutoDelay {} {
+        return [[my jget robot] getAutoDelay]
+    }
+    
+
+    method getPixelColor {x y} {
+        return [[my jget robot] getPixelColor $x $y]
+    }
+    
+
+    method isAutoWaitForIdle {} {
+        return [[my jget robot] isAutoWaitForIdle]
+    }
+    
+
+    method keyPress {keycode} {
+        [my jget robot] keyPress $keycode
+    }
+    
+
+    method keyRelease {keycode} {
+        [my jget robot] keyRelease $keycode
+    }
+    
+    
+
+    method mousePress {buttons} {
+        [my jget robot] mousePress $buttons
+    }
+    
+
+    method mouseRelease {buttons} {
+        [my jget robot] mouseRelease $buttons
+    }
+    
+
+    method mouseWheel {wheelAmt} {
+        [my jget robot] mouseWheel $wheelAmt
+    }
+    
+
+    method setAutoDelay {ms} {
+        [my jget robot] setAutoDelay $ms
+    }
+    
+
+    method setAutoWaitForIdle {isOn} {
+        [my jget robot] setAutoWaitForIdle $isOn
+    }
+    
+
+    method toString {} {
+        return [jstr [my jget robot]]
+    }
+    
+
+    method waitForIdle {} {
+        [my jget robot] waitForIdle
+    }
+    
+
+    method on {} {
+    }
+    
+
+    method off {} {
+    }
+}
+jregisterclass {org.allbinary.input.automation.robot.InputRobot} ::InputRobot {::InputRobotInterface}
+
+namespace eval ::InputRobot {
+    variable NAMEValue {}
+    variable NAMESet 0
+    proc staticGet_NAME {} {
+        variable NAMEValue
+        variable NAMESet
+        if {!$NAMESet} {
+            set NAMESet 1
+            set NAMEValue "Java Robot"
+        }
+        return $NAMEValue
+    }
+    proc staticSet_NAME {value} {
+        variable NAMEValue
+        variable NAMESet
+        set NAMESet 1
+        set NAMEValue $value
+    }
 }
 
-
-sub getName {
-    my ($self) = @_;
-        return $org::allbinary::input::automation::robot::InputRobot::NAME;
-}
-
-
-sub getHelpSet {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub getMousePoint {
-    my ($self) = @_;
-        my $point = 'org::allbinary::input::automation::robot::MouseInfo'->getPointerInfo()->getLocation();
-        return $point;
-}
-
-
-# throws Exception
-sub mouseMoveToTarget {
-    my ($self, $rectangle, $x, $y) = @_;
-        my $point = 'org::allbinary::input::automation::PointHelper'->getCenterPoint($rectangle);
-        $self->{robot}->mouseMove($point->{x} + $x, $point->{y} + $y);
-        my $message = 'org::allbinary::logic::string::StringMaker'->new()->append("Moved Mouse To: x: ")->appendint(int($point->{x}))->append(" y: ")->appendint(int($point->{y}))->append(" in the middle of: ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($rectangle))->toString();
-        $self->{logUtil}->putF($message, $self, "moveMouseToTarget");
-}
-
-
-sub mouseMove {
-    my ($self, $point) = @_;
-        $self->mouseMove($point->{x}, $point->{y});
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub mouseMove {
-    my ($self, $x, $y) = @_;
-        $self->{robot}->mouseMove($x, $y);
-        my $message = 'org::allbinary::logic::string::StringMaker'->new()->append("Moved Mouse To: x: ")->appendint($x)->append(" y: ")->appendint($y)->toString();
-        $self->{logUtil}->putF($message, $self, "moveMouse");
-}
-
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub mouseMoveToTarget {
-    my ($self, $rectangle) = @_;
-        $self->mouseMoveToTarget($rectangle, 0, 0);
-}
-
-
-sub createScreenCapture {
-    my ($self, $screenRect) = @_;
-        return $self->{robot}->createScreenCapture($screenRect);
-}
-
-
-sub delay {
-    my ($self, $ms) = @_;
-        $self->{robot}->delay($ms);
-}
-
-
-sub getAutoDelay {
-    my ($self) = @_;
-        return $self->{robot}->getAutoDelay();
-}
-
-
-sub getPixelColor {
-    my ($self, $x, $y) = @_;
-        return $self->{robot}->getPixelColor($x, $y);
-}
-
-
-sub isAutoWaitForIdle {
-    my ($self) = @_;
-        return $self->{robot}->isAutoWaitForIdle();
-}
-
-
-sub keyPress {
-    my ($self, $keycode) = @_;
-        $self->{robot}->keyPress($keycode);
-}
-
-
-sub keyRelease {
-    my ($self, $keycode) = @_;
-        $self->{robot}->keyRelease($keycode);
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub mouseMove {
-    my ($self, $x, $y) = @_;
-        $self->{robot}->mouseMove($x, $y);
-}
-
-
-sub mousePress {
-    my ($self, $buttons) = @_;
-        $self->{robot}->mousePress($buttons);
-}
-
-
-sub mouseRelease {
-    my ($self, $buttons) = @_;
-        $self->{robot}->mouseRelease($buttons);
-}
-
-
-sub mouseWheel {
-    my ($self, $wheelAmt) = @_;
-        $self->{robot}->mouseWheel($wheelAmt);
-}
-
-
-sub setAutoDelay {
-    my ($self, $ms) = @_;
-        $self->{robot}->setAutoDelay($ms);
-}
-
-
-sub setAutoWaitForIdle {
-    my ($self, $isOn) = @_;
-        $self->{robot}->setAutoWaitForIdle($isOn);
-}
-
-
-sub toString {
-    my ($self) = @_;
-        return $self->{robot}->toString();
-}
-
-
-sub waitForIdle {
-    my ($self) = @_;
-        $self->{robot}->waitForIdle();
-}
-
-
-sub on {
-    my ($self) = @_;
-}
-
-
-sub off {
-    my ($self) = @_;
-}
-
-use java::lang::Object ();
-# use java::awt ();
-# use java::awt::image::BufferedImage ();
-# use javax::help::HelpSet ();
-use org::allbinary::input::automation::PointHelper ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::input::automation::robot::InputRobotInterface ();
-use org::allbinary::input::automation::robot::Robot ();
-use org::allbinary::input::automation::robot::MouseInfo ();
-
-1;
 

@@ -11,39 +11,46 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.control.contraints.size
 
-# Java interface
-package org::allbinary::logic::control::contraints::size::TwoDimensionalConstraintInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getHeight {
-    my ($self) = @_;
-    die "abstract method getHeight";
+if {[info object isa class ::TwoDimensionalConstraintInterface]} {
+    oo::define ::TwoDimensionalConstraintInterface superclass ::JObject
+} else {
+oo::class create ::TwoDimensionalConstraintInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::TwoDimensionalConstraintInterface {
+    method initDefaults_TwoDimensionalConstraintInterface {} {
+    }
+    method initFields_TwoDimensionalConstraintInterface {} {
+        return
+    }
+    
 
-sub getWidth {
-    my ($self) = @_;
-    die "abstract method getWidth";
+    method getHeight {} {
+        ::error [jexception AbstractMethodError getHeight]
+    }
+    
+
+    method getWidth {} {
+        ::error [jexception AbstractMethodError getWidth]
+    }
+    
+
+    method setHeight {heightSizeConstraintInterface} {
+        ::error [jexception AbstractMethodError setHeight]
+    }
+    
+
+    method setWidth {widthSizeConstraintInterface} {
+        ::error [jexception AbstractMethodError setWidth]
+    }
+}
+jregisterclass {org.allbinary.logic.control.contraints.size.TwoDimensionalConstraintInterface} ::TwoDimensionalConstraintInterface
+
+namespace eval ::TwoDimensionalConstraintInterface {
 }
 
-
-sub setHeight {
-    my ($self, $heightSizeConstraintInterface) = @_;
-    die "abstract method setHeight";
-}
-
-
-sub setWidth {
-    my ($self, $widthSizeConstraintInterface) = @_;
-    die "abstract method setWidth";
-}
-
-
-1;
 

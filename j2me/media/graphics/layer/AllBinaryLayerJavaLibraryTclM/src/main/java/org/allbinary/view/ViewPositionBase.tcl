@@ -30,9 +30,7 @@ oo::define ::ViewPositionBase {
     }
     
     constructor {x y z} {
-        my initDefaults_ViewPositionBase
         next $x $y $z
-        my initFields_ViewPositionBase
     }
     
 

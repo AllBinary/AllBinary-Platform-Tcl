@@ -24,8 +24,9 @@ oo::class create ::VelocityProperties {
 
 oo::define ::VelocityProperties {
     method initDefaults_VelocityProperties {} {
-        my jset maxForwardVelocity 0
-        my jset maxReverseVelocity 0
+        my variable maxForwardVelocity maxReverseVelocity
+        set maxForwardVelocity 0
+        set maxReverseVelocity 0
     }
     method initFields_VelocityProperties {} {
         
@@ -36,7 +37,6 @@ oo::define ::VelocityProperties {
     constructor {maxForwardVelocity maxReverseVelocity} {
         my initDefaults_VelocityProperties
         next
-        my initFields_VelocityProperties
         my setMaxForwardVelocity $maxForwardVelocity
         my setMaxReverseVelocity $maxReverseVelocity
     }

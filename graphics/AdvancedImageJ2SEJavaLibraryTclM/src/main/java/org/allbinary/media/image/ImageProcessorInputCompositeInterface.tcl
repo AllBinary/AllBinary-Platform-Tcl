@@ -11,27 +11,36 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image
 
-# Java interface
-package org::allbinary::media::image::ImageProcessorInputCompositeInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getImageProcessorInput {
-    my ($self) = @_;
-    die "abstract method getImageProcessorInput";
+if {[info object isa class ::ImageProcessorInputCompositeInterface]} {
+    oo::define ::ImageProcessorInputCompositeInterface superclass ::JObject
+} else {
+oo::class create ::ImageProcessorInputCompositeInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::ImageProcessorInputCompositeInterface {
+    method initDefaults_ImageProcessorInputCompositeInterface {} {
+    }
+    method initFields_ImageProcessorInputCompositeInterface {} {
+        return
+    }
+    
 
-sub setImageProcessorInput {
-    my ($self, $imageProcessorInput) = @_;
-    die "abstract method setImageProcessorInput";
+    method getImageProcessorInput {} {
+        ::error [jexception AbstractMethodError getImageProcessorInput]
+    }
+    
+
+    method setImageProcessorInput {imageProcessorInput} {
+        ::error [jexception AbstractMethodError setImageProcessorInput]
+    }
+}
+jregisterclass {org.allbinary.media.image.ImageProcessorInputCompositeInterface} ::ImageProcessorInputCompositeInterface
+
+namespace eval ::ImageProcessorInputCompositeInterface {
 }
 
-
-1;
 

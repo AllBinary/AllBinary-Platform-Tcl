@@ -17,9 +17,7 @@ oo::define ::V {
     }
 
     constructor {} {
-        my initDefaults_V
         next
-        my initFields_V
     }
     
 

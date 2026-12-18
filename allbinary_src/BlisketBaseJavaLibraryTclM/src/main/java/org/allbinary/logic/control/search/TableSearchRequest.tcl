@@ -11,113 +11,103 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.control.search
 
-package org::allbinary::logic::control::search::TableSearchRequest;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{xslFile} = undef;
-    $self->{pageName} = undef;
-    $self->{contentType} = undef;
-    $self->{keywords} = undef;
-    $self->{searchParams} = undef;
+if {[info object isa class ::TableSearchRequest]} {
+    oo::define ::TableSearchRequest superclass ::JObject
+} else {
+oo::class create ::TableSearchRequest {
+    superclass ::JObject
+}
 }
 
+oo::define ::TableSearchRequest {
+    method initDefaults_TableSearchRequest {} {
+        my variable xslFile pageName contentType keywords searchParams
+        set xslFile {}
+        set pageName {}
+        set contentType {}
+        set keywords {}
+        set searchParams {}
+    }
+    method initFields_TableSearchRequest {} {
+        
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {keywords searchParams xslFile contentType} {
+        my initDefaults_TableSearchRequest
+        next
+        my jset keywords $keywords
+        my jset searchParams $searchParams
+        my jset xslFile $xslFile
+        my jset pageName [my jget pageName]
+        my jset contentType $contentType
+    }
+    
 
-sub new {
-    my ($class, $keywords, $searchParams, $xslFile, $contentType) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{keywords} = $keywords;
-        $self->{searchParams} = $searchParams;
-        $self->{xslFile} = $xslFile;
-        $self->{pageName} = $self->{pageName};
-        $self->{contentType} = $contentType;
-    return $self;
+    method setKeywords {value} {
+        my jset keywords $value
+    }
+    
+
+    method setParams {searchParams} {
+        my jset searchParams $searchParams
+    }
+    
+
+    method setXslFile {value} {
+        my jset xslFile $value
+    }
+    
+
+    method setFileBaseName {value} {
+        my jset pageName $value
+    }
+    
+
+    method setContentType {value} {
+        my jset contentType $value
+    }
+    
+
+    method getKeywords {} {
+        return [my jget keywords]
+    }
+    
+
+    method getParams {} {
+        return [my jget searchParams]
+    }
+    
+
+    method getXslFile {} {
+        set path [string cat [string cat [::URLGLOBALS::getMainPath] [[::FREEBLISKET_PATH_GLOBALS::getInstance] jget XSLPATH]] [my jget xslFile]]
+        return $path
+    }
+    
+
+    method getFileBaseName {} {
+        return [my jget pageName]
+    }
+    
+
+    method getContentType {} {
+        return [my jget contentType]
+    }
+    
+
+    method getFileBaseNameNode {document} {
+        return [::ModDomHelper::createNameValueNodes $document [::SearchData::staticGet_FILENAME] [my getFileBaseName]]
+    }
+}
+jregisterclass {org.allbinary.logic.control.search.TableSearchRequest} ::TableSearchRequest
+
+namespace eval ::TableSearchRequest {
 }
 
-
-sub setKeywords {
-    my ($self, $value) = @_;
-        $self->{keywords} = $value;
-}
-
-
-sub setParams {
-    my ($self, $searchParams) = @_;
-        $self->{searchParams} = $searchParams;
-}
-
-
-sub setXslFile {
-    my ($self, $value) = @_;
-        $self->{xslFile} = $value;
-}
-
-
-sub setFileBaseName {
-    my ($self, $value) = @_;
-        $self->{pageName} = $value;
-}
-
-
-sub setContentType {
-    my ($self, $value) = @_;
-        $self->{contentType} = $value;
-}
-
-
-sub getKeywords {
-    my ($self) = @_;
-        return $self->{keywords};
-}
-
-
-sub getParams {
-    my ($self) = @_;
-        return $self->{searchParams};
-}
-
-
-# throws Exception
-sub getXslFile {
-    my ($self) = @_;
-        my $path = 'org::allbinary::globals::URLGLOBALS'->getMainPath() + 'org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{XSLPATH} . $self->{xslFile};
-        return $path;
-}
-
-
-sub getFileBaseName {
-    my ($self) = @_;
-        return $self->{pageName};
-}
-
-
-sub getContentType {
-    my ($self) = @_;
-        return $self->{contentType};
-}
-
-
-# throws Exception
-sub getFileBaseNameNode {
-    my ($self, $document) = @_;
-        return 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $org::allbinary::logic::control::search::SearchData::FILENAME, $self->getFileBaseName());
-}
-
-use java::lang::Object ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::globals::FREEBLISKET_PATH_GLOBALS ();
-use org::allbinary::globals::URLGLOBALS ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::logic::control::search::SearchData ();
-
-1;
 

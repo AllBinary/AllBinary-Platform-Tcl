@@ -23,10 +23,11 @@ oo::class create ::VectorExplosionGenerator {
 
 oo::define ::VectorExplosionGenerator {
     method initDefaults_VectorExplosionGenerator {} {
-        my jset RANDOM {}
-        my jset ROTATION {}
-        my jset vectorAnimationUtil {}
-        my jset randomRotationFactory {}
+        my variable RANDOM ROTATION vectorAnimationUtil randomRotationFactory
+        set RANDOM {}
+        set ROTATION {}
+        set vectorAnimationUtil {}
+        set randomRotationFactory {}
     }
     method initFields_VectorExplosionGenerator {} {
         my jset RANDOM [::VectorExplosionType new]

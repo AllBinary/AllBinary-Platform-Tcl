@@ -23,7 +23,8 @@ oo::class create ::GameDifficultyFactory {
 
 oo::define ::GameDifficultyFactory {
     method initDefaults_GameDifficultyFactory {} {
-        my jset level 0
+        my variable level
+        set level 0
     }
     method initFields_GameDifficultyFactory {} {
         my jset level 0

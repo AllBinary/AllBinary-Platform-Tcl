@@ -11,140 +11,131 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.game.ai.path
 
-package org::allbinary::game::ai::path::BasicAIProcessor;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{name} = undef;
-    $self->{geographicMapCellHistory} = undef;
-    $self->{geographicMapCellPositionBasicArrayList} = undef;
-    $self->{geographicMapCellPathHistoryInfo} = undef;
-    $self->{basicAI} = undef;
-    $self->{geographicMapDirectionUtil} = 'org::allbinary::media::graphics::geography::map::GeographicMapDirectionUtil'->getInstance();
+if {[info object isa class ::BasicAIProcessor]} {
+    oo::define ::BasicAIProcessor superclass ::JObject
+} else {
+oo::class create ::BasicAIProcessor {
+    superclass ::JObject
+}
 }
 
+oo::define ::BasicAIProcessor {
+    method initDefaults_BasicAIProcessor {} {
+        my variable name geographicMapCellHistory geographicMapCellPositionBasicArrayList geographicMapCellPathHistoryInfo basicAI geographicMapDirectionUtil
+        set name {}
+        set geographicMapCellHistory {}
+        set geographicMapCellPositionBasicArrayList {}
+        set geographicMapCellPathHistoryInfo {}
+        set basicAI {}
+        set geographicMapDirectionUtil {}
+    }
+    method initFields_BasicAIProcessor {} {
+        
+        
+        
+        
+        
+        my jset geographicMapDirectionUtil [::GeographicMapDirectionUtil::getInstance]
+        return
+    }
+    
+    constructor {name geographicMapCellHistory geographicMapCellPathHistoryInfo chosenPathList angleInfo seed} {
+        my initDefaults_BasicAIProcessor
+        next
+        my initFields_BasicAIProcessor
+        my jset name $name
+        my jset geographicMapCellHistory $geographicMapCellHistory
+        my jset geographicMapCellPositionBasicArrayList $chosenPathList
+        my jset geographicMapCellPathHistoryInfo $geographicMapCellPathHistoryInfo
+        my setName $name
+        my setNewPath $geographicMapCellHistory $chosenPathList
+        my jset basicAI [::BasicDirectionAIHelper new [my getName] $angleInfo]
+    }
+    
 
-sub new {
-    my ($class, $name, $geographicMapCellHistory, $geographicMapCellPathHistoryInfo, $chosenPathList, $angleInfo, $seed) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{name} = $name;
-        $self->{geographicMapCellHistory} = $geographicMapCellHistory;
-        $self->{geographicMapCellPositionBasicArrayList} = $chosenPathList;
-        $self->{geographicMapCellPathHistoryInfo} = $geographicMapCellPathHistoryInfo;
-        $self->setName($name);
-        $self->setNewPath($geographicMapCellHistory, $chosenPathList);
-        $self->{basicAI} = 'org::allbinary::game::ai::path::BasicDirectionAIHelper'->new($self->getName(), $angleInfo);
-    return $self;
-}
+    method setNewPath {geographicMapCellHistory chosenPathList} {
+        my setGeographicMapCellHistory $geographicMapCellHistory
+        my jset geographicMapCellPositionBasicArrayList $chosenPathList
+        my init
+    }
+    
 
+    method init {} {
+        my variable geographicMapCellPositionBasicArrayList geographicMapCellPathHistoryInfo
+        my jset geographicMapCellPathHistoryInfo [::GeographicMapCellPathHistoryInfo new]
+        $geographicMapCellPathHistoryInfo setPreviousOnPathGeographicMapCellPosition [$geographicMapCellPositionBasicArrayList get [jint [expr {[$geographicMapCellPositionBasicArrayList size] - 1}]]]
+        $geographicMapCellPathHistoryInfo setNextOnPathGeographicMapCellPosition [$geographicMapCellPositionBasicArrayList get [jint [expr {[$geographicMapCellPositionBasicArrayList size] - 1}]]]
+        my update
+    }
+    
 
-sub setNewPath {
-    my ($self, $geographicMapCellHistory, $chosenPathList) = @_;
-        $self->setGeographicMapCellHistory($geographicMapCellHistory);
-        $self->{geographicMapCellPositionBasicArrayList} = $chosenPathList;
-        $self->init();
-}
-
-
-sub init {
-    my ($self) = @_;
-        $self->{geographicMapCellPathHistoryInfo} = 'org::allbinary::media::graphics::geography::pathfinding::GeographicMapCellPathHistoryInfo'->new();
-        $self->{geographicMapCellPathHistoryInfo}->setPreviousOnPathGeographicMapCellPosition($self->{geographicMapCellPositionBasicArrayList}->get($self->{geographicMapCellPositionBasicArrayList}->size() - 1));
-        $self->{geographicMapCellPathHistoryInfo}->setNextOnPathGeographicMapCellPosition($self->{geographicMapCellPositionBasicArrayList}->get($self->{geographicMapCellPositionBasicArrayList}->size() - 1));
-        $self->update();
-}
-
-
-# throws Exception
-sub goTowardNextChosenOnPathPosition {
-    my ($self, $currentGeographicMapCellPosition) = @_;
-        my $keyDirection = -1;
-        my $goToGeographicMapCellPosition = $self->{geographicMapCellPathHistoryInfo}->getNextChosenOnPathGeographicMapCellPosition();
-        my $geographicMapDirectionData = $self->{geographicMapDirectionUtil}->getDirectionFromCellPositionToAdjacentCellPosition($currentGeographicMapCellPosition, $goToGeographicMapCellPosition);
-        if ($geographicMapDirectionData == 'org::allbinary::direction::DirectionFactory'->getInstance()->{NOT_BORDERED_WITH}) {
-            $geographicMapDirectionData = $self->{geographicMapDirectionUtil}->getDirectionFromCellPositionToCellPosition($currentGeographicMapCellPosition, $goToGeographicMapCellPosition);
+    method goTowardNextChosenOnPathPosition {currentGeographicMapCellPosition} {
+        my variable geographicMapDirectionUtil
+        set keyDirection [expr {-1}]
+        set goToGeographicMapCellPosition [[my jget geographicMapCellPathHistoryInfo] getNextChosenOnPathGeographicMapCellPosition]
+        set geographicMapDirectionData [$geographicMapDirectionUtil getDirectionFromCellPositionToAdjacentCellPosition $currentGeographicMapCellPosition $goToGeographicMapCellPosition]
+        if {[expr {$geographicMapDirectionData eq [[::DirectionFactory::getInstance] jget NOT_BORDERED_WITH]}]} {
+            set geographicMapDirectionData [$geographicMapDirectionUtil getDirectionFromCellPositionToCellPosition $currentGeographicMapCellPosition $goToGeographicMapCellPosition]
         }
-        $keyDirection = $self->{basicAI}->getAIKeyPressedFromDirection($geographicMapDirectionData);
-        return $keyDirection;
-}
+        set keyDirection [[my jget basicAI] getAIKeyPressedFromDirection $geographicMapDirectionData]
+        return $keyDirection
+    }
+    
 
+    method update {} {
+        my variable geographicMapCellPathHistoryInfo
+        $geographicMapCellPathHistoryInfo setNextUnvisitedOnPathGeographicMapCellPosition [[my getGeographicMapCellHistory] getFirstUnvisited]
+        $geographicMapCellPathHistoryInfo setNextChosenOnPathGeographicMapCellPosition [$geographicMapCellPathHistoryInfo getNextUnvisitedOnPathGeographicMapCellPosition]
+    }
+    
 
-sub update {
-    my ($self) = @_;
-        $self->{geographicMapCellPathHistoryInfo}->setNextUnvisitedOnPathGeographicMapCellPosition($self->getGeographicMapCellHistory()->getFirstUnvisited());
-        $self->{geographicMapCellPathHistoryInfo}->setNextChosenOnPathGeographicMapCellPosition($self->{geographicMapCellPathHistoryInfo}->getNextUnvisitedOnPathGeographicMapCellPosition());
-}
-
-
-# throws Exception
-sub processAI {
-    my ($self, $myManager, $currentGeographicMapCellPosition) = @_;
-        my $keyDirection = -1;
-        if ($self->{geographicMapCellPositionBasicArrayList}->contains($currentGeographicMapCellPosition)) {
-            $self->update();
-            $keyDirection = $self->goTowardNextChosenOnPathPosition($currentGeographicMapCellPosition);
-            $self->{geographicMapCellPathHistoryInfo}->setPreviousOnPathGeographicMapCellPosition($currentGeographicMapCellPosition);
+    method processAI {myManager currentGeographicMapCellPosition} {
+        set keyDirection [expr {-1}]
+        if {[[my jget geographicMapCellPositionBasicArrayList] contains $currentGeographicMapCellPosition]} {
+            my update
+            set keyDirection [my goTowardNextChosenOnPathPosition $currentGeographicMapCellPosition]
+            [my jget geographicMapCellPathHistoryInfo] setPreviousOnPathGeographicMapCellPosition $currentGeographicMapCellPosition
         } else {
-            $keyDirection = $self->goTowardNextChosenOnPathPosition($currentGeographicMapCellPosition);
+            set keyDirection [my goTowardNextChosenOnPathPosition $currentGeographicMapCellPosition]
         }
-        return $keyDirection;
+        return $keyDirection
+    }
+    
+
+    method getName {} {
+        return [my jget name]
+    }
+    
+
+    method setName {name} {
+        my jset name $name
+    }
+    
+
+    method getGeographicMapCellPathHistoryInfo {} {
+        return [my jget geographicMapCellPathHistoryInfo]
+    }
+    
+
+    method setGeographicMapCellPathHistoryInfo {geographicMapCellPathHistoryInfo} {
+        my jset geographicMapCellPathHistoryInfo $geographicMapCellPathHistoryInfo
+    }
+    
+
+    method getGeographicMapCellHistory {} {
+        return [my jget geographicMapCellHistory]
+    }
+    
+
+    method setGeographicMapCellHistory {geographicMapCellHistory} {
+        my jset geographicMapCellHistory $geographicMapCellHistory
+    }
+}
+jregisterclass {org.allbinary.game.ai.path.BasicAIProcessor} ::BasicAIProcessor
+
+namespace eval ::BasicAIProcessor {
 }
 
-
-sub getName {
-    my ($self) = @_;
-        return $self->{name};
-}
-
-
-sub setName {
-    my ($self, $name) = @_;
-        $self->{name} = $name;
-}
-
-
-sub getGeographicMapCellPathHistoryInfo {
-    my ($self) = @_;
-        return $self->{geographicMapCellPathHistoryInfo};
-}
-
-
-sub setGeographicMapCellPathHistoryInfo {
-    my ($self, $geographicMapCellPathHistoryInfo) = @_;
-        $self->{geographicMapCellPathHistoryInfo} = $geographicMapCellPathHistoryInfo;
-}
-
-
-sub getGeographicMapCellHistory {
-    my ($self) = @_;
-        return $self->{geographicMapCellHistory};
-}
-
-
-sub setGeographicMapCellHistory {
-    my ($self, $geographicMapCellHistory) = @_;
-        $self->{geographicMapCellHistory} = $geographicMapCellHistory;
-}
-
-use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::direction::Direction ();
-use org::allbinary::direction::DirectionFactory ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::math::AngleInfo ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellHistory ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::map::GeographicMapDirectionUtil ();
-use org::allbinary::media::graphics::geography::pathfinding::GeographicMapCellPathHistoryInfo ();
-use org::allbinary::game::ai::path::BasicDirectionAIHelper ();
-
-1;
 

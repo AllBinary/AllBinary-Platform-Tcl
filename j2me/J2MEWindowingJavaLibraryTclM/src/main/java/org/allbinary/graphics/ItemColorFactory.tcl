@@ -23,13 +23,14 @@ oo::class create ::ItemColorFactory {
 
 oo::define ::ItemColorFactory {
     method initDefaults_ItemColorFactory {} {
-        my jset INVERT_PAINT 0
-        my jset PAINT 0
-        my jset TEXT_FIELD_NO_FOCUS 0
+        my variable INVERT_PAINT PAINT TEXT_FIELD_NO_FOCUS
+        set INVERT_PAINT 0
+        set PAINT 0
+        set TEXT_FIELD_NO_FOCUS 0
     }
     method initFields_ItemColorFactory {} {
-        my jset INVERT_PAINT 0xFF000000
-        my jset PAINT 0xFFe07718
+        my jset INVERT_PAINT [jint 0xFF000000]
+        my jset PAINT [jint 0xFFe07718]
         my jset TEXT_FIELD_NO_FOCUS 0x7F7F7F
         return
     }

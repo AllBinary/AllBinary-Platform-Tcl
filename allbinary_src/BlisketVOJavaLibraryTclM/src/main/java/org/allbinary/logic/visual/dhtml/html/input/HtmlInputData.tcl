@@ -11,44 +11,72 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.dhtml.html.input
 
-package org::allbinary::logic::visual::dhtml::html::input::HtmlInputData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::visual::dhtml::html::input::HtmlInputData'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{TEXT} = "text";
-    $self->{RADIO} = "radio";
-    $self->{CHECKBOX} = "checkbox";
-    $self->{HIDDEN} = "hidden";
-    $self->{IMAGE} = "image";
-    $self->{PASSWORD} = "password";
-    $self->{RESET} = "reset";
-    $self->{SUBMIT} = "submit";
-    $self->{TYPES} = [$self->{TEXT}, $self->{RADIO}, $self->{CHECKBOX}, $self->{HIDDEN}, $self->{IMAGE}, $self->{PASSWORD}, $self->{RADIO}, $self->{RESET}, $self->{SUBMIT}];
+if {[info object isa class ::HtmlInputData]} {
+    oo::define ::HtmlInputData superclass ::JObject
+} else {
+oo::class create ::HtmlInputData {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+oo::define ::HtmlInputData {
+    method initDefaults_HtmlInputData {} {
+        my variable TEXT RADIO CHECKBOX HIDDEN IMAGE PASSWORD RESET SUBMIT TYPES
+        set TEXT {}
+        set RADIO {}
+        set CHECKBOX {}
+        set HIDDEN {}
+        set IMAGE {}
+        set PASSWORD {}
+        set RESET {}
+        set SUBMIT {}
+        set TYPES {}
+    }
+    method initFields_HtmlInputData {} {
+        my jset TEXT "text"
+        my jset RADIO "radio"
+        my jset CHECKBOX "checkbox"
+        my jset HIDDEN "hidden"
+        my jset IMAGE "image"
+        my jset PASSWORD "password"
+        my jset RESET "reset"
+        my jset SUBMIT "submit"
+        my jset TYPES [jarrayfrom [list [my jget TEXT] [my jget RADIO] [my jget CHECKBOX] [my jget HIDDEN] [my jget IMAGE] [my jget PASSWORD] [my jget RADIO] [my jget RESET] [my jget SUBMIT]] {ClassOrInterfaceType}]
+        return
+    }
+
+    constructor {} {
+        my initDefaults_HtmlInputData
+        next
+        my initFields_HtmlInputData
+    }
+    
+}
+jregisterclass {org.allbinary.logic.visual.dhtml.html.input.HtmlInputData} ::HtmlInputData
+
+namespace eval ::HtmlInputData {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::HtmlInputData new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::HtmlInputData::staticGet_instance]
+    }
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::visual::dhtml::html::input::HtmlInputData::instance;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-
-1;
 

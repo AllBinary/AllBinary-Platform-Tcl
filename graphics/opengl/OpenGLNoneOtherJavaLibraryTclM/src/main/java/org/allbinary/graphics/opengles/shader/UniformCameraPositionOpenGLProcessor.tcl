@@ -30,9 +30,7 @@ oo::define ::UniformCameraPositionOpenGLProcessor {
     }
     
     constructor {shaderComposite handleIndex} {
-        my initDefaults_UniformCameraPositionOpenGLProcessor
         next
-        my initFields_UniformCameraPositionOpenGLProcessor
     }
     
     method process {args} {

@@ -11,49 +11,47 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.actions.script.condition.processors.input
 
-package org::allbinary::input::automation::actions::script::condition::processors::input::MouseInputAutomationProcessor;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use Time::HiRes ();
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::MouseInputAutomationProcessor]} {
+    oo::define ::MouseInputAutomationProcessor superclass ::JObject
+} else {
+oo::class create ::MouseInputAutomationProcessor {
+    superclass ::JObject
+}
 }
 
+oo::define ::MouseInputAutomationProcessor {
+    method initDefaults_MouseInputAutomationProcessor {} {
+    }
+    method initFields_MouseInputAutomationProcessor {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.input.automation.actions.script.condition.processors.input.MouseInputAutomationProcessor} ::MouseInputAutomationProcessor
 
-# throws Exception
-sub process {
-    my ($class, $mouseActionScriptInputInterface) = @_;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        $logUtil->putF('org::allbinary::logic::string::StringMaker'->new()->append("Start - Processing Mouse Input at: ")->append($mouseActionScriptInputInterface->getPoint()->toString())->append(" clicks: ")->appendint(int($mouseActionScriptInputInterface->getButtonClicks()))->toString(), "MouseInputAutomationProcessor", $commonStrings->{PROCESS});
-        my $inputRobotInterface = $mouseActionScriptInputInterface->getInputRobotInterface();
-        if ($mouseActionScriptInputInterface->getPoint()->{x} != -1 && $mouseActionScriptInputInterface->getPoint()->{y} != -1) {
-            $inputRobotInterface->mouseMove($mouseActionScriptInputInterface->getPoint());
+namespace eval ::MouseInputAutomationProcessor {
+    proc process {mouseActionScriptInputInterface} {
+        set logUtil [::LogUtil::getInstance]
+        set commonStrings [::CommonStrings::getInstance]
+        $logUtil putF [jstr [[[[[::StringMaker new] append "Start - Processing Mouse Input at: "] append [jstr [$mouseActionScriptInputInterface getPoint]]] append " clicks: "] appendint [$mouseActionScriptInputInterface getButtonClicks]]] "MouseInputAutomationProcessor" [$commonStrings jget PROCESS]
+        set inputRobotInterface [$mouseActionScriptInputInterface getInputRobotInterface]
+        if {[expr {[expr {[[$mouseActionScriptInputInterface getPoint] jget x] != [expr {-1}]}] && [expr {[[$mouseActionScriptInputInterface getPoint] jget y] != [expr {-1}]}]}]} {
+            $inputRobotInterface mouseMove [$mouseActionScriptInputInterface getPoint]
         }
-        Time::HiRes::sleep(($mouseActionScriptInputInterface->getTime()) / 1000);
-        if ($mouseActionScriptInputInterface->getButtonClicks() != 0) {
-            $inputRobotInterface->mousePress($mouseActionScriptInputInterface->getButtonClicks());
-            Time::HiRes::sleep(($mouseActionScriptInputInterface->getTime()) / 1000);
-            $inputRobotInterface->mouseRelease($mouseActionScriptInputInterface->getButtonClicks());
+        ::Thread::sleep [$mouseActionScriptInputInterface getTime]
+        if {[expr {[$mouseActionScriptInputInterface getButtonClicks] != 0}]} {
+            $inputRobotInterface mousePress [$mouseActionScriptInputInterface getButtonClicks]
+            ::Thread::sleep [$mouseActionScriptInputInterface getTime]
+            $inputRobotInterface mouseRelease [$mouseActionScriptInputInterface getButtonClicks]
         }
-        Time::HiRes::sleep(($mouseActionScriptInputInterface->getTime()) / 1000);
+        ::Thread::sleep [$mouseActionScriptInputInterface getTime]
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::input::automation::robot::InputRobotInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonStrings ();
-use java::lang::Thread ();
-
-1;
 

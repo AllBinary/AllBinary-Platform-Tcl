@@ -11,132 +11,143 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.http.file.upload.media
 
-package org::allbinary::logic::communication::http::file::upload::media::UploadMediaSingleton;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $uploadMedia = undef;
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{readerFileTypesHashMap} = undef;
-    $self->{writerFileTypesHashMap} = undef;
+if {[info object isa class ::UploadMediaSingleton]} {
+    oo::define ::UploadMediaSingleton superclass ::JObject
+} else {
+oo::class create ::UploadMediaSingleton {
+    superclass ::JObject
+}
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{readerFileTypesHashMap} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $self->{writerFileTypesHashMap} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        my $hashMap = 'org::allbinary::logic::visual::media::MediaData'->toHashMap();
-        my $set = $hashMap->keySet();
-        my $mediaDataNameArray = $set->toArray();
-        my $size = scalar(@{$mediaDataNameArray});
-        for (my $index = 0; $index < $size; $index++) {
-            my $mediaDataName = $mediaDataNameArray->[$index];
-            my $mediaData = $hashMap->get($mediaDataName);
-            $self->{readerFileTypesHashMap}->put($mediaData->getName(), $mediaData->getType());
+oo::define ::UploadMediaSingleton {
+    method initDefaults_UploadMediaSingleton {} {
+        my variable logUtil commonStrings readerFileTypesHashMap writerFileTypesHashMap
+        set logUtil {}
+        set commonStrings {}
+        set readerFileTypesHashMap {}
+        set writerFileTypesHashMap {}
+    }
+    method initFields_UploadMediaSingleton {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_UploadMediaSingleton
+        next
+        my initFields_UploadMediaSingleton
+        my jset readerFileTypesHashMap [[::StdUtil::getInstance] createHashMap]
+        my jset writerFileTypesHashMap [[::StdUtil::getInstance] createHashMap]
+        set hashMap [::MediaData::toHashMap]
+        set set [$hashMap keySet]
+        set mediaDataNameArray [$set toArray]
+        set size [$mediaDataNameArray length]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set mediaDataName [$mediaDataNameArray get $index]
+            set mediaData [$hashMap get $mediaDataName]
+            [my jget readerFileTypesHashMap] put [$mediaData getName] [$mediaData getType]
         }
-        my $mediaIOUtil = 'org::allbinary::logic::visual::media::MediaIOUtil'->getInstance();
-        my $RESIZABLE_MEDIA = 'org::allbinary::logic::visual::media::MediaTypeData'->getInstance()->{RESIZABLE_MEDIA};
-        my $readerFileTypes = $mediaIOUtil->getReaderFormatNames();
-        for (my $index = 0; $index < scalar(@{$readerFileTypes}); $index++) {
-            $self->{readerFileTypesHashMap}->put($readerFileTypes->[$index], $RESIZABLE_MEDIA);
+        set mediaIOUtil [::MediaIOUtil::getInstance]
+        set RESIZABLE_MEDIA [[::MediaTypeData::getInstance] jget RESIZABLE_MEDIA]
+        set readerFileTypes [$mediaIOUtil getReaderFormatNames]
+        for {set index 0} {[expr {$index < [$readerFileTypes length]}]} {jpostincr index 1} {
+            [my jget readerFileTypesHashMap] put [$readerFileTypes get $index] $RESIZABLE_MEDIA
         }
-        my $writerFileTypes = $mediaIOUtil->getWriterFormatNames();
-        for (my $index = 0; $index < scalar(@{$writerFileTypes}); $index++) {
-            $self->{writerFileTypesHashMap}->put($writerFileTypes->[$index], $RESIZABLE_MEDIA);
+        set writerFileTypes [$mediaIOUtil getWriterFormatNames]
+        for {set index 0} {[expr {$index < [$writerFileTypes length]}]} {jpostincr index 1} {
+            [my jget writerFileTypesHashMap] put [$writerFileTypes get $index] $RESIZABLE_MEDIA
         }
-        if ($org::allbinary::logic::communication::http::file::upload::media::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::http::file::upload::media::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{HTTPREQUEST})) {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $stringBuffer->append("Supported Media Readers: ");
-            $stringBuffer->append($self->{readerFileTypesHashMap}->toString());
-            $stringBuffer->append(" Writers: ");
-            $stringBuffer->append($self->{writerFileTypesHashMap}->toString());
-            $self->{logUtil}->putF($stringBuffer->toString(), $self, $self->{commonStrings}->{CONSTRUCTOR});
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget HTTPREQUEST]]} {
+            set stringBuffer [::StringMaker new]
+            $stringBuffer append "Supported Media Readers: "
+            $stringBuffer append [jstr [my jget readerFileTypesHashMap]]
+            $stringBuffer append " Writers: "
+            $stringBuffer append [jstr [my jget writerFileTypesHashMap]]
+            [my jget logUtil] putF [jstr $stringBuffer] [self] [[my jget commonStrings] jget CONSTRUCTOR]
         }
-    return $self;
-}
+    }
+    
+    
 
+    method isReaderSupported {mediaFileType} {
+        return [[my jget readerFileTypesHashMap] containsKey $mediaFileType]
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        if (!defined($org::allbinary::logic::communication::http::file::upload::media::UploadMediaSingleton::uploadMedia)) {
-            $org::allbinary::logic::communication::http::file::upload::media::UploadMediaSingleton::uploadMedia = 'org::allbinary::logic::communication::http::file::upload::media::UploadMediaSingleton'->new();
+    method isWriterSupported {mediaFileType} {
+        return [[my jget readerFileTypesHashMap] containsKey $mediaFileType]
+    }
+    
+
+    method isSupported {mediaFileType} {
+        return [expr {[my isReaderSupported $mediaFileType] && [my isWriterSupported $mediaFileType]}]
+    }
+    
+    method isMedia {args} {
+        if {[llength $args] == 2} {
+            lassign $args mediaFileType aMediaType
+        return [expr {[my isReaderMedia $mediaFileType $aMediaType] && [my isWriterMedia $mediaFileType $aMediaType]}]
+            return
         }
-        return $org::allbinary::logic::communication::http::file::upload::media::UploadMediaSingleton::uploadMedia;
-}
-
-
-sub isReaderSupported {
-    my ($self, $mediaFileType) = @_;
-        return $self->{readerFileTypesHashMap}->containsKey($mediaFileType);
-}
-
-
-sub isWriterSupported {
-    my ($self, $mediaFileType) = @_;
-        return $self->{readerFileTypesHashMap}->containsKey($mediaFileType);
-}
-
-
-sub isSupported {
-    my ($self, $mediaFileType) = @_;
-        return $self->isReaderSupported($mediaFileType) && $self->isWriterSupported($mediaFileType);
-}
-
-
-sub isMedia {
-    my ($self, $mediaFileType, $aMediaType) = @_;
-        return $self->isReaderMedia($mediaFileType, $aMediaType) && $self->isWriterMedia($mediaFileType, $aMediaType);
-}
-
-
-sub isReaderMedia {
-    my ($self, $mediaFileType, $aMediaType) = @_;
-        return $self->isMedia($mediaFileType, $aMediaType, $self->{readerFileTypesHashMap});
-}
-
-
-sub isWriterMedia {
-    my ($self, $mediaFileType, $aMediaType) = @_;
-        return $self->isMedia($mediaFileType, $aMediaType, $self->{writerFileTypesHashMap});
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub isMedia {
-    my ($self, $mediaFileType, $aMediaType, $hashMap) = @_;
-        if ($hashMap->containsKey($mediaFileType)) {
-            my $mediaType = $hashMap->get($mediaFileType);
-            if (($mediaType cmp $aMediaType) == 0) {
-                return 1;
+        if {[llength $args] == 3} {
+            lassign $args mediaFileType aMediaType hashMap
+        if {[$hashMap containsKey $mediaFileType]} {
+            set mediaType [$hashMap get $mediaFileType]
+            if {[expr {[jcompareto $mediaType $aMediaType] == 0}]} {
+                return true
             } else {
-                return 0;
+                return false
             }
         } else {
-            return 0;
+            return false
         }
+            return
+        }
+        return [next {*}$args]
+    }
+    
+
+    method isReaderMedia {mediaFileType aMediaType} {
+        return [my isMedia $mediaFileType $aMediaType [my jget readerFileTypesHashMap]]
+    }
+    
+
+    method isWriterMedia {mediaFileType aMediaType} {
+        return [my isMedia $mediaFileType $aMediaType [my jget writerFileTypesHashMap]]
+    }
+    
+}
+jregisterclass {org.allbinary.logic.communication.http.file.upload.media.UploadMediaSingleton} ::UploadMediaSingleton
+
+namespace eval ::UploadMediaSingleton {
+    variable uploadMediaValue {}
+    variable uploadMediaSet 0
+    proc staticGet_uploadMedia {} {
+        variable uploadMediaValue
+        variable uploadMediaSet
+        if {!$uploadMediaSet} {
+            set uploadMediaSet 1
+            set uploadMediaValue {}
+        }
+        return $uploadMediaValue
+    }
+    proc staticSet_uploadMedia {value} {
+        variable uploadMediaValue
+        variable uploadMediaSet
+        set uploadMediaSet 1
+        set uploadMediaValue $value
+    }
+    proc getInstance {} {
+        if {[expr {[::UploadMediaSingleton::staticGet_uploadMedia] eq {}}]} {
+            ::UploadMediaSingleton::staticSet_uploadMedia [::UploadMediaSingleton new]
+        }
+        return [::UploadMediaSingleton::staticGet_uploadMedia]
+    }
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-# use java::util::Set ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::visual::media::MediaData ();
-use org::allbinary::logic::visual::media::MediaIOUtil ();
-use org::allbinary::logic::visual::media::MediaTypeData ();
-use org::allbinary::string::CommonStrings ();
-
-1;
 

@@ -30,9 +30,7 @@ oo::define ::EnumerationUtil {
     }
 
     constructor {} {
-        my initDefaults_EnumerationUtil
         next
-        my initFields_EnumerationUtil
     }
     
     

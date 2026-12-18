@@ -24,22 +24,23 @@ oo::class create ::DiveAndDirectionalTrackingAI {
 
 oo::define ::DiveAndDirectionalTrackingAI {
     method initDefaults_DiveAndDirectionalTrackingAI {} {
-        my jset mathUtil {}
-        my jset directionFactory {}
-        my jset gameTickTimeDelayHelper {}
-        my jset timeDelayHelper {}
-        my jset list {}
-        my jset directionalInterface {}
-        my jset velocityInterface {}
-        my jset directionToKeyMap {}
-        my jset initialDropped false
-        my jset diveP false
-        my jset directionOfTarget {}
-        my jset MIN_DISTANCE 0
-        my jset lastTrackingLayerInterface {}
-        my jset artificialIntelligenceInterface {}
-        my jset aiVistor {}
-        my jset lastDirection {}
+        my variable mathUtil directionFactory gameTickTimeDelayHelper timeDelayHelper list directionalInterface velocityInterface directionToKeyMap initialDropped diveP directionOfTarget MIN_DISTANCE lastTrackingLayerInterface artificialIntelligenceInterface aiVistor lastDirection
+        set mathUtil {}
+        set directionFactory {}
+        set gameTickTimeDelayHelper {}
+        set timeDelayHelper {}
+        set list {}
+        set directionalInterface {}
+        set velocityInterface {}
+        set directionToKeyMap {}
+        set initialDropped false
+        set diveP false
+        set directionOfTarget {}
+        set MIN_DISTANCE 0
+        set lastTrackingLayerInterface {}
+        set artificialIntelligenceInterface {}
+        set aiVistor {}
+        set lastDirection {}
     }
     method initFields_DiveAndDirectionalTrackingAI {} {
         my jset mathUtil [::MathUtil::getInstance]
@@ -102,43 +103,44 @@ oo::define ::DiveAndDirectionalTrackingAI {
     
 
     method target {allBinaryLayerManager} {
-        if {[expr {[[my jget list] size] == 0}]} {
+        my variable mathUtil list initialDropped directionOfTarget MIN_DISTANCE lastTrackingLayerInterface
+        if {[expr {[$list size] == 0}]} {
             return
         }
-        set lastTrackingEvent [[my jget list] removeAt 0]
+        set lastTrackingEvent [$list removeAt 0]
         my jset lastTrackingLayerInterface [$lastTrackingEvent getLayerInterface]
-        set layerInterface [my jget lastTrackingLayerInterface]
+        set layerInterface $lastTrackingLayerInterface
         set ownerLayerInterface [my getOwnerLayerInterface]
         set groupArray [$layerInterface getGroupInterface]
         set ownerGroupArray [$ownerLayerInterface getGroupInterface]
         if {[expr {$groupArray eq $ownerGroupArray}]} {
             return
         }
-        set x [[my jget lastTrackingLayerInterface] getXP]
-        set y [[my jget lastTrackingLayerInterface] getYP]
+        set x [$lastTrackingLayerInterface getXP]
+        set y [$lastTrackingLayerInterface getYP]
         set yDistance [jint [expr {[jint [expr {[$ownerLayerInterface getYP] - $y}]] - [$ownerLayerInterface getHeight]}]]
         set xDistance [jint [expr {[jint [expr {[$ownerLayerInterface getXP] - $x}]] - [$ownerLayerInterface getWidth]}]]
         set directionFactory [::DirectionFactory::getInstance]
-        if {[expr {[[my jget mathUtil] abs $yDistance] > [[my jget mathUtil] abs $xDistance]}]} {
-            if {[expr {$yDistance > [my jget MIN_DISTANCE]}]} {
+        if {[expr {[$mathUtil abs $yDistance] > [$mathUtil abs $xDistance]}]} {
+            if {[expr {$yDistance > $MIN_DISTANCE}]} {
                 my jset directionOfTarget [$directionFactory jget UP]
-            } elseif {[expr {$yDistance < [expr {-[my jget MIN_DISTANCE]}]}]} {
+            } elseif {[expr {$yDistance < [expr {-$MIN_DISTANCE}]}]} {
                 my jset directionOfTarget [$directionFactory jget DOWN]
             }
         } else {
-            if {[expr {$xDistance > [my jget MIN_DISTANCE]}]} {
+            if {[expr {$xDistance > $MIN_DISTANCE}]} {
                 my jset directionOfTarget [$directionFactory jget LEFT]
-            } elseif {[expr {$xDistance < [expr {-[my jget MIN_DISTANCE]}]}]} {
+            } elseif {[expr {$xDistance < [expr {-$MIN_DISTANCE}]}]} {
                 my jset directionOfTarget [$directionFactory jget RIGHT]
             }
         }
-        if {[expr {[expr {![my jget initialDropped]}] && [expr {[my jget directionOfTarget] ne [$directionFactory jget NOT_BORDERED_WITH]}]}]} {
+        if {[expr {[expr {!$initialDropped}] && [expr {$directionOfTarget ne [$directionFactory jget NOT_BORDERED_WITH]}]}]} {
             my drop
         }
-        if {[my jget initialDropped]} {
-            if {[expr {[expr {[my jget directionOfTarget] eq [$directionFactory jget UP]}] || [expr {[my jget directionOfTarget] eq [$directionFactory jget DOWN]}]}]} {
+        if {$initialDropped} {
+            if {[expr {[expr {$directionOfTarget eq [$directionFactory jget UP]}] || [expr {$directionOfTarget eq [$directionFactory jget DOWN]}]}]} {
                 my verticalTargeting $x
-            } elseif {[expr {[expr {[my jget directionOfTarget] eq [$directionFactory jget LEFT]}] || [expr {[my jget directionOfTarget] eq [$directionFactory jget RIGHT]}]}]} {
+            } elseif {[expr {[expr {$directionOfTarget eq [$directionFactory jget LEFT]}] || [expr {$directionOfTarget eq [$directionFactory jget RIGHT]}]}]} {
                 my horizontalTargeting $y
             } else {
                 [my jget artificialIntelligenceInterface] processAI $allBinaryLayerManager
@@ -230,26 +232,27 @@ oo::define ::DiveAndDirectionalTrackingAI {
     
 
     method isBeyondTarget {} {
-        if {[expr {[my jget directionOfTarget] eq [[my jget directionFactory] jget DOWN]}]} {
-            if {[expr {[[my getOwnerLayerInterface] getYP] > [jint [expr {[[my jget lastTrackingLayerInterface] getYP] + [my jget MIN_DISTANCE]}]]}]} {
+        my variable directionFactory directionOfTarget MIN_DISTANCE lastTrackingLayerInterface
+        if {[expr {$directionOfTarget eq [$directionFactory jget DOWN]}]} {
+            if {[expr {[[my getOwnerLayerInterface] getYP] > [jint [expr {[$lastTrackingLayerInterface getYP] + $MIN_DISTANCE}]]}]} {
                 return true
             } else {
                 return false
             }
-        } elseif {[expr {[my jget directionOfTarget] eq [[my jget directionFactory] jget UP]}]} {
-            if {[expr {[[my getOwnerLayerInterface] getYP] < [jint [expr {[[my jget lastTrackingLayerInterface] getYP] + [my jget MIN_DISTANCE]}]]}]} {
+        } elseif {[expr {$directionOfTarget eq [$directionFactory jget UP]}]} {
+            if {[expr {[[my getOwnerLayerInterface] getYP] < [jint [expr {[$lastTrackingLayerInterface getYP] + $MIN_DISTANCE}]]}]} {
                 return true
             } else {
                 return false
             }
-        } elseif {[expr {[my jget directionOfTarget] eq [[my jget directionFactory] jget RIGHT]}]} {
-            if {[expr {[[my getOwnerLayerInterface] getXP] > [jint [expr {[[my jget lastTrackingLayerInterface] getXP] + [my jget MIN_DISTANCE]}]]}]} {
+        } elseif {[expr {$directionOfTarget eq [$directionFactory jget RIGHT]}]} {
+            if {[expr {[[my getOwnerLayerInterface] getXP] > [jint [expr {[$lastTrackingLayerInterface getXP] + $MIN_DISTANCE}]]}]} {
                 return true
             } else {
                 return false
             }
-        } elseif {[expr {[my jget directionOfTarget] eq [[my jget directionFactory] jget LEFT]}]} {
-            if {[expr {[[my getOwnerLayerInterface] getXP] < [jint [expr {[[my jget lastTrackingLayerInterface] getXP] + [my jget MIN_DISTANCE]}]]}]} {
+        } elseif {[expr {$directionOfTarget eq [$directionFactory jget LEFT]}]} {
+            if {[expr {[[my getOwnerLayerInterface] getXP] < [jint [expr {[$lastTrackingLayerInterface getXP] + $MIN_DISTANCE}]]}]} {
                 return true
             } else {
                 return false
@@ -288,6 +291,7 @@ oo::define ::DiveAndDirectionalTrackingAI {
     
 
     method setLastKey {lastKey} {
+        my variable lastDirection
         my [jsupermethod [self class] setLastKey] $lastKey
         if {[expr {[my getLastKey] == [::Canvas::staticGet_LEFT]}]} {
             my jset lastDirection [[::DirectionFactory::getInstance] jget LEFT]

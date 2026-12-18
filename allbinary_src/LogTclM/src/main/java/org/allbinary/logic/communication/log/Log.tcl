@@ -23,11 +23,12 @@ oo::class create ::Log {
 
 oo::define ::Log {
     method initDefaults_Log {} {
-        my jset logFormatUtil {}
-        my jset specialMessage {}
-        my jset anyType {}
-        my jset functionName {}
-        my jset exception {}
+        my variable logFormatUtil specialMessage anyType functionName exception
+        set logFormatUtil {}
+        set specialMessage {}
+        set anyType {}
+        set functionName {}
+        set exception {}
     }
     method initFields_Log {} {
         my jset logFormatUtil [::LogFormatUtil::getInstance]

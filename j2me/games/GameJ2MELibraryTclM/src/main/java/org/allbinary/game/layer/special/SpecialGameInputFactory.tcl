@@ -29,9 +29,7 @@ oo::define ::SpecialGameInputFactory {
     }
 
     constructor {} {
-        my initDefaults_SpecialGameInputFactory
         next
-        my initFields_SpecialGameInputFactory
     }
 }
 jregisterclass {org.allbinary.game.layer.special.SpecialGameInputFactory} ::SpecialGameInputFactory

@@ -11,151 +11,138 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.system.security.licensing
 
-package org::allbinary::logic::system::security::licensing::AbeClientLicense;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use Scalar::Util ();
-use parent -norequire,'java::lang::Object','org::allbinary::logic::system::security::licensing::AbeLicenseInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{hashtable} = undef;
-    $self->{id} = undef;
-    $self->{servers} = undef;
-    $self->{special} = undef;
-    $self->{licenseType} = undef;
+if {[info object isa class ::AbeClientLicense]} {
+    oo::define ::AbeClientLicense superclass ::JObject
+} else {
+oo::class create ::AbeClientLicense {
+    superclass ::JObject
+}
 }
 
-
-sub new {
-    my ($class, $hashtable) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{hashtable} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashtable();
-        my $abeClientInformationData = 'org::allbinary::logic::system::security::licensing::AbeClientInformationData'->getInstance();
-        my $keyValue = $hashtable->get($abeClientInformationData->{KEY});
-        if (defined($keyValue)) {
-            if ((Scalar::Util::blessed($keyValue) && $keyValue->isa('String'))) {
-                $self->{hashtable}->put($abeClientInformationData->{KEY}, $keyValue);
+oo::define ::AbeClientLicense {
+    method initDefaults_AbeClientLicense {} {
+        my variable hashtable id servers special licenseType
+        set hashtable {}
+        set id {}
+        set servers {}
+        set special {}
+        set licenseType {}
+    }
+    method initFields_AbeClientLicense {} {
+        
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {hashtable} {
+        my initDefaults_AbeClientLicense
+        next
+        my jset hashtable [[::StdUtil::getInstance] createHashtable]
+        set abeClientInformationData [::AbeClientInformationData::getInstance]
+        set keyValue [$hashtable get [$abeClientInformationData jget KEY]]
+        if {[expr {$keyValue ne {}}]} {
+            if {[jinstanceof $keyValue ::String]} {
+                [my jget hashtable] put [$abeClientInformationData jget KEY] $keyValue
             }
         }
-        $self->{id} = $hashtable->get($abeClientInformationData->{LICENSEID});
-        my $vector = $hashtable->get($abeClientInformationData->{LICENSESERVERS});
-        $self->{servers} = 'org::allbinary::util::BasicArrayListD'->new();
-        my $size = $vector->size();
-        for (my $index = 0; $index < $size; $index++) {
-            $self->{servers}->add($vector->get($index));
+        my jset id [$hashtable get [$abeClientInformationData jget LICENSEID]]
+        set vector [$hashtable get [$abeClientInformationData jget LICENSESERVERS]]
+        my jset servers [::BasicArrayListD new]
+        set size [$vector size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            [my jget servers] add [$vector get $index]
         }
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
-        $self->setSpecial($stringUtil->getNonNull($hashtable->get($abeClientInformationData->{SPECIAL})));
-        my $licenseTypeString = $stringUtil->getNonNull($hashtable->get($abeClientInformationData->{LICENSE_TYPE}));
-        $self->{licenseType} = 'org::allbinary::logic::system::security::licensing::LicenseTypeFactory'->getInstance()->getInstance($licenseTypeString);
-    return $self;
+        set stringUtil [::StringUtil::getInstance]
+        my setSpecial [$stringUtil getNonNull [$hashtable get [$abeClientInformationData jget SPECIAL]]]
+        set licenseTypeString [$stringUtil getNonNull [$hashtable get [$abeClientInformationData jget LICENSE_TYPE]]]
+        my jset licenseType [[::LicenseTypeFactory::getInstance] getInstance $licenseTypeString]
+    }
+    
+    
+
+    method hasKey {} {
+        return [my isValid]
+    }
+    
+
+    method getKey {keyName} {
+        return [[my jget hashtable] get $keyName]
+    }
+    
+
+    method getLicenseId {} {
+        return [my jget id]
+    }
+    
+
+    method getServers {} {
+        return [my jget servers]
+    }
+    
+
+    method isValid {} {
+        set stringValidationUtil [::StringValidationUtil::getInstance]
+        if {[expr {![$stringValidationUtil isEmpty [my getKey [[::AbeClientInformationData::getInstance] jget KEY]]]}]} {
+            return true
+        }
+        return false
+    }
+    
+
+    method toString {} {
+        set stringBuffer [::StringMaker new]
+        set BREAK "<br/>"
+        $stringBuffer append "License Id: "
+        $stringBuffer append [my getLicenseId]
+        $stringBuffer append $BREAK
+        $stringBuffer append "Is Valid: "
+        $stringBuffer appendboolean [my isValid]
+        $stringBuffer append $BREAK
+        $stringBuffer append "Keys: "
+        $stringBuffer append [jstr [my jget hashtable]]
+        $stringBuffer append $BREAK
+        set serverVector [my getServers]
+        set size [$serverVector size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set nextServerString [$serverVector get $index]
+            $stringBuffer append "Server: "
+            $stringBuffer append $nextServerString
+            $stringBuffer append $BREAK
+        }
+        return [jstr $stringBuffer]
+    }
+    
+
+    method setSpecial {special} {
+        my jset special $special
+    }
+    
+
+    method getSpecial {} {
+        return [my jget special]
+    }
+    
+
+    method getLicenseType {} {
+        return [my jget licenseType]
+    }
 }
+jregisterclass {org.allbinary.logic.system.security.licensing.AbeClientLicense} ::AbeClientLicense {::AbeLicenseInterface}
 
-
-sub hasRequiredKeys {
-    my ($class, $resultHashtable) = @_;
-        my $abeClientInformationData = 'org::allbinary::logic::system::security::licensing::AbeClientInformationData'->getInstance();
-        if ($resultHashtable->containsKey($abeClientInformationData->{LICENSEID}) && $resultHashtable->containsKey($abeClientInformationData->{LICENSESERVERS}) && $resultHashtable->containsKey($abeClientInformationData->{KEY}) && $resultHashtable->containsKey($abeClientInformationData->{LICENSE_TYPE})) {
-            return 1;
+namespace eval ::AbeClientLicense {
+    proc hasRequiredKeys {resultHashtable} {
+        set abeClientInformationData [::AbeClientInformationData::getInstance]
+        if {[expr {[expr {[expr {[$resultHashtable containsKey [$abeClientInformationData jget LICENSEID]] && [$resultHashtable containsKey [$abeClientInformationData jget LICENSESERVERS]]}] && [$resultHashtable containsKey [$abeClientInformationData jget KEY]]}] && [$resultHashtable containsKey [$abeClientInformationData jget LICENSE_TYPE]]}]} {
+            return true
         } else {
-            return 0;
+            return false
         }
+    }
 }
 
-
-sub hasKey {
-    my ($self) = @_;
-        return $self->isValid();
-}
-
-
-sub getKey {
-    my ($self, $keyName) = @_;
-        return $self->{hashtable}->get($keyName);
-}
-
-
-sub getLicenseId {
-    my ($self) = @_;
-        return $self->{id};
-}
-
-
-sub getServers {
-    my ($self) = @_;
-        return $self->{servers};
-}
-
-
-sub isValid {
-    my ($self) = @_;
-        my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
-        if (!$stringValidationUtil->isEmpty($self->getKey('org::allbinary::logic::system::security::licensing::AbeClientInformationData'->getInstance()->{KEY}))) {
-            return 1;
-        }
-        return 0;
-}
-
-
-sub toString {
-    my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        my $BREAK = "<br/>";
-        $stringBuffer->append("License Id: ");
-        $stringBuffer->append($self->getLicenseId());
-        $stringBuffer->append($BREAK);
-        $stringBuffer->append("Is Valid: ");
-        $stringBuffer->appendboolean($self->isValid());
-        $stringBuffer->append($BREAK);
-        $stringBuffer->append("Keys: ");
-        $stringBuffer->append($self->{hashtable}->toString());
-        $stringBuffer->append($BREAK);
-        my $serverVector = $self->getServers();
-        my $size = $serverVector->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $nextServerString = $serverVector->get($index);
-            $stringBuffer->append("Server: ");
-            $stringBuffer->append($nextServerString);
-            $stringBuffer->append($BREAK);
-        }
-        return $stringBuffer->toString();
-}
-
-
-sub setSpecial {
-    my ($self, $special) = @_;
-        $self->{special} = $special;
-}
-
-
-sub getSpecial {
-    my ($self) = @_;
-        return $self->{special};
-}
-
-
-sub getLicenseType {
-    my ($self) = @_;
-        return $self->{licenseType};
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::system::security::licensing::AbeLicenseInterface ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationData ();
-use org::allbinary::logic::system::security::licensing::LicenseTypeFactory ();
-
-1;
 

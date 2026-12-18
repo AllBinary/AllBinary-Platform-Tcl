@@ -11,120 +11,121 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image.analysis
 
-package org::allbinary::media::image::analysis::ImageAnalysis;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::image::analysis::ImageAnalysis'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::ImageAnalysis]} {
+    oo::define ::ImageAnalysis superclass ::JObject
+} else {
+oo::class create ::ImageAnalysis {
+    superclass ::JObject
+}
 }
 
+oo::define ::ImageAnalysis {
+    method initDefaults_ImageAnalysis {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_ImageAnalysis {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_ImageAnalysis
+        next
+        my initFields_ImageAnalysis
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::media::image::analysis::ImageAnalysis::instance;
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-# throws Exception
-sub process {
-    my ($self, $bufferedImageArray, $colorRangeInterface) = @_;
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        $self->{logUtil}->putF('org::allbinary::string::CommonLabels'->getInstance()->{START} . $colorRangeInterface->toString(), $self, $commonStrings->{PROCESS});
-        my $imageAnalysisResultsArray = [(undef) x (scalar(@{$bufferedImageArray}))];
-        for (my $index = 0; $index < scalar(@{$bufferedImageArray}); $index++) {
-            $imageAnalysisResultsArray->[$index] = 'org::allbinary::media::image::analysis::ImageAnalysis'->process($bufferedImageArray->[$index], $colorRangeInterface);
+    method process {bufferedImageArray colorRangeInterface} {
+        set commonStrings [::CommonStrings::getInstance]
+        [my jget logUtil] putF [string cat [[::CommonLabels::getInstance] jget START] [jstr $colorRangeInterface]] [self] [$commonStrings jget PROCESS]
+        set imageAnalysisResultsArray [jarray [$bufferedImageArray length] {} {ClassOrInterfaceType}]
+        for {set index 0} {[expr {$index < [$bufferedImageArray length]}]} {jpostincr index 1} {
+            $imageAnalysisResultsArray set $index [::ImageAnalysis::process [$bufferedImageArray get $index] $colorRangeInterface]
         }
-        return $imageAnalysisResultsArray;
+        return $imageAnalysisResultsArray
+    }
+    
+    
+    
 }
+jregisterclass {org.allbinary.media.image.analysis.ImageAnalysis} ::ImageAnalysis
 
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub process {
-    my ($class, $bufferedImage, $colorRangeInterface) = @_;
-        my $imageAnalysisResults = 'org::allbinary::media::image::analysis::ImageAnalysisResults'->new();
-        my $redTotal = 0;
-        my $greenTotal = 0;
-        my $blueTotal = 0;
-        for (my $indexY = 0; $indexY < $bufferedImage->getHeight(); $indexY++) {
-            for (my $indexX = 0; $indexX < $bufferedImage->getWidth(); $indexX++) {
-                my $keyInteger = ("" . ($bufferedImage->getRGB($indexX, $indexY)));
-                my $colorCacheable = 'org::allbinary::graphics::color::ColorCacheFactory'->getInstance()->get($keyInteger);
-                my $color = $colorCacheable->getColor();
-                'org::allbinary::media::image::analysis::ImageAnalysis'->processColorRangeResults($imageAnalysisResults, $colorRangeInterface, $color);
-                'org::allbinary::media::image::analysis::ImageAnalysis'->processImageColorResults($imageAnalysisResults->getImageColorResults(), $colorRangeInterface, $color);
-                $redTotal += $color->getRed();
-                $greenTotal += $color->getGreen();
-                $blueTotal += $color->getBlue();
+namespace eval ::ImageAnalysis {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::ImageAnalysis new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::ImageAnalysis::staticGet_instance]
+    }
+    proc process {bufferedImage colorRangeInterface} {
+        set imageAnalysisResults [::ImageAnalysisResults new]
+        set redTotal 0
+        set greenTotal 0
+        set blueTotal 0
+        for {set indexY 0} {[expr {$indexY < [$bufferedImage getHeight]}]} {jpostincr indexY 1} {
+            for {set indexX 0} {[expr {$indexX < [$bufferedImage getWidth]}]} {jpostincr indexX 1} {
+                set keyInteger [jstr [$bufferedImage getRGB $indexX $indexY]]
+                set colorCacheable [[::ColorCacheFactory::getInstance] get $keyInteger]
+                set color [$colorCacheable getColor]
+                ::ImageAnalysis::processColorRangeResults $imageAnalysisResults $colorRangeInterface $color
+                ::ImageAnalysis::processImageColorResults [$imageAnalysisResults getImageColorResults] $colorRangeInterface $color
+                set redTotal [jlong [expr {$redTotal + [$color getRed]}]]
+                set greenTotal [jlong [expr {$greenTotal + [$color getGreen]}]]
+                set blueTotal [jlong [expr {$blueTotal + [$color getBlue]}]]
             }
         }
-        my $totalPixels = $imageAnalysisResults->getImageColorRangeResults()->getTotalPixelsChecked();
-        my $colorAverage = $imageAnalysisResults->getImageColorResults()->getColorAverage();
-        $colorAverage->setAvgRed($redTotal / $totalPixels);
-        $colorAverage->setAvgGreen($greenTotal / $totalPixels);
-        $colorAverage->setAvgBlue($blueTotal / $totalPixels);
-        return $imageAnalysisResults;
-}
-
-
-sub processColorRangeResults {
-    my ($class, $imageAnalysisResults, $colorRangeInterface, $color) = @_;
-        if ($colorRangeInterface->isInRange($color)) {
-            $imageAnalysisResults->getImageColorRangeResults()->addMatchingPixelsChecked();
+        set totalPixels [[$imageAnalysisResults getImageColorRangeResults] getTotalPixelsChecked]
+        set colorAverage [[$imageAnalysisResults getImageColorResults] getColorAverage]
+        $colorAverage setAvgRed [expr {[expr {double($redTotal)}] / [expr {double($totalPixels)}]}]
+        $colorAverage setAvgGreen [expr {[expr {double($greenTotal)}] / [expr {double($totalPixels)}]}]
+        $colorAverage setAvgBlue [expr {[expr {double($blueTotal)}] / [expr {double($totalPixels)}]}]
+        return $imageAnalysisResults
+    }
+    proc processColorRangeResults {imageAnalysisResults colorRangeInterface color} {
+        if {[$colorRangeInterface isInRange $color]} {
+            [$imageAnalysisResults getImageColorRangeResults] addMatchingPixelsChecked
         } else {
         }
-        $imageAnalysisResults->getImageColorRangeResults()->addTotalPixelsChecked();
+        [$imageAnalysisResults getImageColorRangeResults] addTotalPixelsChecked
+    }
+    proc processImageColorResults {imageColorResults colorRangeInterface color} {
+        if {[expr {[$color getRed] < [[$imageColorResults getColorRange] getMinRed]}]} {
+            [$imageColorResults getColorRange] setMinRed [$color getRed]
+        }
+        if {[expr {[$color getGreen] < [[$imageColorResults getColorRange] getMinGreen]}]} {
+            [$imageColorResults getColorRange] setMinGreen [$color getGreen]
+        }
+        if {[expr {[$color getBlue] < [[$imageColorResults getColorRange] getMinBlue]}]} {
+            [$imageColorResults getColorRange] setMinBlue [$color getBlue]
+        }
+        if {[expr {[$color getRed] > [[$imageColorResults getColorRange] getMaxRed]}]} {
+            [$imageColorResults getColorRange] setMaxRed [$color getRed]
+        }
+        if {[expr {[$color getGreen] > [[$imageColorResults getColorRange] getMaxGreen]}]} {
+            [$imageColorResults getColorRange] setMaxGreen [$color getGreen]
+        }
+        if {[expr {[$color getBlue] > [[$imageColorResults getColorRange] getMaxBlue]}]} {
+            [$imageColorResults getColorRange] setMaxBlue [$color getBlue]
+        }
+    }
 }
 
-
-sub processImageColorResults {
-    my ($class, $imageColorResults, $colorRangeInterface, $color) = @_;
-        if ($color->getRed() < $imageColorResults->getColorRange()->getMinRed()) {
-            $imageColorResults->getColorRange()->setMinRed($color->getRed());
-        }
-        if ($color->getGreen() < $imageColorResults->getColorRange()->getMinGreen()) {
-            $imageColorResults->getColorRange()->setMinGreen($color->getGreen());
-        }
-        if ($color->getBlue() < $imageColorResults->getColorRange()->getMinBlue()) {
-            $imageColorResults->getColorRange()->setMinBlue($color->getBlue());
-        }
-        if ($color->getRed() > $imageColorResults->getColorRange()->getMaxRed()) {
-            $imageColorResults->getColorRange()->setMaxRed($color->getRed());
-        }
-        if ($color->getGreen() > $imageColorResults->getColorRange()->getMaxGreen()) {
-            $imageColorResults->getColorRange()->setMaxGreen($color->getGreen());
-        }
-        if ($color->getBlue() > $imageColorResults->getColorRange()->getMaxBlue()) {
-            $imageColorResults->getColorRange()->setMaxBlue($color->getBlue());
-        }
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use java::awt ();
-# use java::awt::image::BufferedImage ();
-use org::allbinary::graphics::color::ColorCacheFactory ();
-use org::allbinary::graphics::color::ColorCacheable ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::media::image::analysis::ImageAnalysisResults ();
-
-1;
 

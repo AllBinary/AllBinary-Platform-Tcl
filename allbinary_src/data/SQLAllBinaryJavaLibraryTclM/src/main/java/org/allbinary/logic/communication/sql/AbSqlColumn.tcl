@@ -11,156 +11,163 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.sql
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AbSqlTable}
 
-package org::allbinary::logic::communication::sql::AbSqlColumn;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::communication::sql::AbSqlTable';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{LARGEST_INT_VALUE_IN_COLUMN} = "\nLargest Int Value in column: ";
-    $self->{METHOD_GET_LARGETS_INTEGER_IN_COLUMN} = "getLargestIntegerInColumn";
-    $self->{METHOD_GET_COLUMN} = "getColumn";
-    $self->{METHOD_GET_COLUMN_WHERE} = "getColumnWhere";
-    $self->{INVALID_RESULT} = "-1";
+if {[info object isa class ::AbSqlColumn]} {
+    oo::define ::AbSqlColumn superclass ::AbSqlTable
+} else {
+oo::class create ::AbSqlColumn {
+    superclass ::AbSqlTable
+}
 }
 
+oo::define ::AbSqlColumn {
+    method initDefaults_AbSqlColumn {} {
+        my variable logUtil LARGEST_INT_VALUE_IN_COLUMN METHOD_GET_LARGETS_INTEGER_IN_COLUMN METHOD_GET_COLUMN METHOD_GET_COLUMN_WHERE INVALID_RESULT
+        set logUtil {}
+        set LARGEST_INT_VALUE_IN_COLUMN {}
+        set METHOD_GET_LARGETS_INTEGER_IN_COLUMN {}
+        set METHOD_GET_COLUMN {}
+        set METHOD_GET_COLUMN_WHERE {}
+        set INVALID_RESULT {}
+    }
+    method initFields_AbSqlColumn {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset LARGEST_INT_VALUE_IN_COLUMN "\nLargest Int Value in column: "
+        my jset METHOD_GET_LARGETS_INTEGER_IN_COLUMN "getLargestIntegerInColumn"
+        my jset METHOD_GET_COLUMN "getColumn"
+        my jset METHOD_GET_COLUMN_WHERE "getColumnWhere"
+        my jset INVALID_RESULT "-1"
+        return
+    }
+    
+    constructor {databaseConnectionInfoInterface} {
+        my initDefaults_AbSqlColumn
+        next $databaseConnectionInfoInterface
+        my initFields_AbSqlColumn
+    }
+    
 
-sub new {
-    my ($class, $databaseConnectionInfoInterface) = @_;
-    my $self = $class->SUPER::new($databaseConnectionInfoInterface);
-    _init_fields($self);
-        # super(...) made $self above
-    return $self;
-}
-
-
-sub getLargestIntegerInColumnWhere {
-    my ($self, $columnName, $key, $value) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($self->{sqlStrings}->{SELECT});
-        $stringBuffer->append($columnName);
-        $stringBuffer->append($self->{sqlStrings}->{FROM});
-        $stringBuffer->append($self->getTableName());
-        $stringBuffer->append($self->{sqlStrings}->{WHERE});
-        $stringBuffer->append($key);
-        $stringBuffer->append($self->{sqlStrings}->{EQUAL_QUOTE});
-        $stringBuffer->append($value);
-        $stringBuffer->append($self->{sqlStrings}->{CLOSE_QUOTE});
-        my $sqlStatement = $stringBuffer->toString();
+    method getLargestIntegerInColumnWhere {columnName key value} {
+        my variable logUtil METHOD_GET_LARGETS_INTEGER_IN_COLUMN
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [[my jget sqlStrings] jget SELECT]
+        $stringBuffer append $columnName
+        $stringBuffer append [[my jget sqlStrings] jget FROM]
+        $stringBuffer append [my getTableName]
+        $stringBuffer append [[my jget sqlStrings] jget WHERE]
+        $stringBuffer append $key
+        $stringBuffer append [[my jget sqlStrings] jget EQUAL_QUOTE]
+        $stringBuffer append $value
+        $stringBuffer append [[my jget sqlStrings] jget CLOSE_QUOTE]
+        set sqlStatement [jstr $stringBuffer]
         try {
-            my $largest = 0;
-            my $rset = $self->executeSQLStatement($sqlStatement);
-            while ($rset->next()) {
-                my $intValue = $rset->getInt($columnName);
-                if ($intValue > $largest) {
-                    $largest = $intValue;
+            set largest 0
+            set rset [my executeSQLStatement $sqlStatement]
+            while {[$rset next]} {
+                set intValue [$rset getInt $columnName]
+                if {[expr {$intValue > $largest}]} {
+                    set largest $intValue
                 }
             }
-            my $largestAsString = $largest->toString();
-            if ($org::allbinary::logic::communication::sql::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::sql::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $stringBuffer->delete(0, $stringBuffer->length());
-                $stringBuffer->append($self->{sqlStrings}->{SQL_STATEMENT_LABEL});
-                $stringBuffer->append($sqlStatement);
-                $stringBuffer->append($self->{LARGEST_INT_VALUE_IN_COLUMN});
-                $stringBuffer->append($largestAsString);
-                $self->{logUtil}->putF($stringBuffer->toString(), $self, $self->{METHOD_GET_LARGETS_INTEGER_IN_COLUMN});
+            set largestAsString [jstr $largest]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $stringBuffer delete 0 [$stringBuffer length]
+                $stringBuffer append [[my jget sqlStrings] jget SQL_STATEMENT_LABEL]
+                $stringBuffer append $sqlStatement
+                $stringBuffer append [my jget LARGEST_INT_VALUE_IN_COLUMN]
+                $stringBuffer append $largestAsString
+                $logUtil putF [jstr $stringBuffer] [self] $METHOD_GET_LARGETS_INTEGER_IN_COLUMN
             }
-            return $largestAsString;
-        } catch ($e) {
-            if ($org::allbinary::logic::communication::sql::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::sql::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGINGERROR})) {
-                $self->{logUtil}->put($self->{FAILED_SQL_STATEMENT} . $sqlStatement, $self, $self->{METHOD_GET_LARGETS_INTEGER_IN_COLUMN}, $e);
+            return $largestAsString
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGINGERROR]]} {
+                $logUtil put [string cat [jstr [my jget FAILED_SQL_STATEMENT]] $sqlStatement] [self] $METHOD_GET_LARGETS_INTEGER_IN_COLUMN $e
             }
-            return $self->{INVALID_RESULT};
+            return [my jget INVALID_RESULT]
         }
-}
+    }
+    
 
-
-sub getColumn {
-    my ($self, $columnName) = @_;
-        my $column = 'org::allbinary::util::BasicArrayListD'->new();
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($self->{sqlStrings}->{SELECT});
-        $stringBuffer->append($columnName);
-        $stringBuffer->append($self->{sqlStrings}->{FROM});
-        $stringBuffer->append($self->getTableName());
-        my $sqlStatement = $stringBuffer->toString();
+    method getColumn {columnName} {
+        my variable logUtil METHOD_GET_COLUMN
+        set column [::BasicArrayListD new]
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [[my jget sqlStrings] jget SELECT]
+        $stringBuffer append $columnName
+        $stringBuffer append [[my jget sqlStrings] jget FROM]
+        $stringBuffer append [my getTableName]
+        set sqlStatement [jstr $stringBuffer]
         try {
-            my $rset = $self->executeSQLStatement($sqlStatement);
-            while ($rset->next()) {
-                my $field = $rset->getObject($columnName)->toString();
-                $column->add($field);
+            set rset [my executeSQLStatement $sqlStatement]
+            while {[$rset next]} {
+                set field [jstr [$rset getObject $columnName]]
+                $column add $field
             }
-            if ($org::allbinary::logic::communication::sql::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::sql::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $stringBuffer->delete(0, $stringBuffer->length());
-                $stringBuffer->append($self->{sqlStrings}->{SQL_STATEMENT_LABEL});
-                $stringBuffer->append($sqlStatement);
-                $stringBuffer->append($self->{sqlStrings}->{COLUMN_VALUE});
-                $stringBuffer->append($column->toString());
-                $self->{logUtil}->putF($stringBuffer->toString(), $self, $self->{METHOD_GET_COLUMN});
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $stringBuffer delete 0 [$stringBuffer length]
+                $stringBuffer append [[my jget sqlStrings] jget SQL_STATEMENT_LABEL]
+                $stringBuffer append $sqlStatement
+                $stringBuffer append [[my jget sqlStrings] jget COLUMN_VALUE]
+                $stringBuffer append [jstr $column]
+                $logUtil putF [jstr $stringBuffer] [self] $METHOD_GET_COLUMN
             }
-            return $column;
-        } catch ($e) {
-            if ($org::allbinary::logic::communication::sql::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::sql::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGINGERROR})) {
-                $self->{logUtil}->put($self->{FAILED_SQL_STATEMENT} . $sqlStatement, $self, $self->{METHOD_GET_COLUMN}, $e);
+            return $column
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGINGERROR]]} {
+                $logUtil put [string cat [jstr [my jget FAILED_SQL_STATEMENT]] $sqlStatement] [self] $METHOD_GET_COLUMN $e
             }
-            return $column;
+            return $column
         }
-}
+    }
+    
 
-
-sub getColumnWhere {
-    my ($self, $columnName, $key, $value) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($self->{sqlStrings}->{SELECT});
-        $stringBuffer->append($columnName);
-        $stringBuffer->append($self->{sqlStrings}->{FROM});
-        $stringBuffer->append($self->getTableName());
-        $stringBuffer->append($self->{sqlStrings}->{WHERE});
-        $stringBuffer->append($key);
-        $stringBuffer->append($self->{sqlStrings}->{EQUAL_QUOTE});
-        $stringBuffer->append($value);
-        $stringBuffer->append($self->{sqlStrings}->{CLOSE_QUOTE});
-        my $sqlStatement = $stringBuffer->toString();
-        my $column = 'org::allbinary::util::BasicArrayListD'->new();
-        my $rset = undef;
-        my $field = undef;
+    method getColumnWhere {columnName key value} {
+        my variable logUtil METHOD_GET_COLUMN_WHERE
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [[my jget sqlStrings] jget SELECT]
+        $stringBuffer append $columnName
+        $stringBuffer append [[my jget sqlStrings] jget FROM]
+        $stringBuffer append [my getTableName]
+        $stringBuffer append [[my jget sqlStrings] jget WHERE]
+        $stringBuffer append $key
+        $stringBuffer append [[my jget sqlStrings] jget EQUAL_QUOTE]
+        $stringBuffer append $value
+        $stringBuffer append [[my jget sqlStrings] jget CLOSE_QUOTE]
+        set sqlStatement [jstr $stringBuffer]
+        set column [::BasicArrayListD new]
+        set rset {}
+        set field {}
         try {
-            $rset = $self->executeSQLStatement($sqlStatement);
-            while ($rset->next()) {
-                $field = $rset->getObject($columnName)->toString();
-                $column->add($field);
+            set rset [my executeSQLStatement $sqlStatement]
+            while {[$rset next]} {
+                set field [jstr [$rset getObject $columnName]]
+                $column add $field
             }
-            if ($org::allbinary::logic::communication::sql::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::sql::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $stringBuffer->delete(0, $stringBuffer->length());
-                $stringBuffer->append($self->{sqlStrings}->{SQL_STATEMENT_LABEL});
-                $stringBuffer->append($sqlStatement);
-                $stringBuffer->append($self->{sqlStrings}->{COLUMN_VALUE});
-                $stringBuffer->append($column->toString());
-                $self->{logUtil}->putF($stringBuffer->toString(), $self, $self->{METHOD_GET_COLUMN_WHERE});
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                $stringBuffer delete 0 [$stringBuffer length]
+                $stringBuffer append [[my jget sqlStrings] jget SQL_STATEMENT_LABEL]
+                $stringBuffer append $sqlStatement
+                $stringBuffer append [[my jget sqlStrings] jget COLUMN_VALUE]
+                $stringBuffer append [jstr $column]
+                $logUtil putF [jstr $stringBuffer] [self] $METHOD_GET_COLUMN_WHERE
             }
-            return $column;
-        } catch ($e) {
-            if ($org::allbinary::logic::communication::sql::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::sql::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGINGERROR})) {
-                $self->{logUtil}->put($self->{FAILED_SQL_STATEMENT} . $sqlStatement, $self, $self->{METHOD_GET_COLUMN_WHERE}, $e);
+            return $column
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGINGERROR]]} {
+                $logUtil put [string cat [jstr [my jget FAILED_SQL_STATEMENT]] $sqlStatement] [self] $METHOD_GET_COLUMN_WHERE $e
             }
-            return $column;
+            return $column
         }
+    }
+}
+jregisterclass {org.allbinary.logic.communication.sql.AbSqlColumn} ::AbSqlColumn
+
+namespace eval ::AbSqlColumn {
 }
 
-use java::lang::Object ();
-# use java::sql::ResultSet ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::init::db::DbConnectionInfo ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::communication::sql::AbSqlTable ();
-
-1;
 

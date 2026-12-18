@@ -11,23 +11,30 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.dhtml.html
 
-package org::allbinary::logic::visual::dhtml::html::HtmlButton;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::HtmlButton]} {
+    oo::define ::HtmlButton superclass ::JObject
+} else {
+oo::class create ::HtmlButton {
+    superclass ::JObject
+}
 }
 
-use java::lang::Object ();
+oo::define ::HtmlButton {
+    method initDefaults_HtmlButton {} {
+    }
+    method initFields_HtmlButton {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+}
+jregisterclass {org.allbinary.logic.visual.dhtml.html.HtmlButton} ::HtmlButton
 
-1;
+namespace eval ::HtmlButton {
+}
+
 

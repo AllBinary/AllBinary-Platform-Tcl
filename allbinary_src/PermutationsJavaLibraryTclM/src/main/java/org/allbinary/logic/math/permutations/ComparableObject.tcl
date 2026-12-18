@@ -29,9 +29,7 @@ oo::define ::ComparableObject {
     }
 
     constructor {} {
-        my initDefaults_ComparableObject
         next
-        my initFields_ComparableObject
     }
     
 

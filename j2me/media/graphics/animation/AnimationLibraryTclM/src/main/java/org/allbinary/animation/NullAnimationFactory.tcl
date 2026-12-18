@@ -24,8 +24,9 @@ oo::class create ::NullAnimationFactory {
 
 oo::define ::NullAnimationFactory {
     method initDefaults_NullAnimationFactory {} {
-        my jset NULL_ANIMATION {}
-        my jset EMPTY_ARRAY {}
+        my variable NULL_ANIMATION EMPTY_ARRAY
+        set NULL_ANIMATION {}
+        set EMPTY_ARRAY {}
     }
     method initFields_NullAnimationFactory {} {
         my jset NULL_ANIMATION [::NullAnimationFactory_NullAnimationFactory_Anon_NULL_ANIMATION_1 new]
@@ -112,9 +113,7 @@ oo::define ::NullAnimationFactory_NullAnimationFactory_Anon_NULL_ANIMATION_1 {
     }
         
     constructor {} {
-        my initDefaults_NullAnimationFactory_NullAnimationFactory_Anon_NULL_ANIMATION_1
             next
-            my initFields_NullAnimationFactory_NullAnimationFactory_Anon_NULL_ANIMATION_1
         }
         
 

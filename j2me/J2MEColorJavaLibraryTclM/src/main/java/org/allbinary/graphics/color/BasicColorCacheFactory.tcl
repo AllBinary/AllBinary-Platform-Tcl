@@ -23,7 +23,8 @@ oo::class create ::BasicColorCacheFactory {
 
 oo::define ::BasicColorCacheFactory {
     method initDefaults_BasicColorCacheFactory {} {
-        my jset hashtable {}
+        my variable hashtable
+        set hashtable {}
     }
     method initFields_BasicColorCacheFactory {} {
         my jset hashtable [[::StdUtil::getInstance] createHashtable]
@@ -44,10 +45,11 @@ oo::define ::BasicColorCacheFactory {
     
 
     method getAndOrCreate {integer} {
-        set basicColor [[my jget hashtable] get $integer]
+        my variable hashtable
+        set basicColor [$hashtable get $integer]
         if {[expr {$basicColor eq {}}]} {
             set basicColor [[::BasicColorFactory::getInstance] createInstance [junbox $integer intValue]]
-            [my jget hashtable] put $integer $basicColor
+            $hashtable put $integer $basicColor
         }
         return $basicColor
     }

@@ -11,93 +11,88 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.business.context
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::HttpStoreComponentView}
 
-package views::business::context::RootContextView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'views::business::context::modules::storefront::HttpStoreComponentView','org::allbinary::logic::visual::transform::template::TransformTemplateInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::RootContextView]} {
+    oo::define ::RootContextView superclass ::HttpStoreComponentView
+} else {
+oo::class create ::RootContextView {
+    superclass ::HttpStoreComponentView
+}
 }
 
-
-sub new {
-    my ($class, $transformInfoInterface) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface);
-    _init_fields($self);
-        # super(...) made $self above
-        if ($views::business::context::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("View Name: " . $transformInfoInterface->getName(), $self, "RootContextView()");
+oo::define ::RootContextView {
+    method initDefaults_RootContextView {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_RootContextView {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    constructor {transformInfoInterface} {
+        my initDefaults_RootContextView
+        next $transformInfoInterface
+        my initFields_RootContextView
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            [my jget logUtil] putF [string cat "View Name: " [$transformInfoInterface getName]] [self] "RootContextView()"
         }
-    return $self;
-}
+    }
+    
 
-
-# throws Exception
-sub view {
-    my ($self) = @_;
+    method view {} {
+        my variable logUtil
         try {
-            if ($views::business::context::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                $self->{logUtil}->putF("View Name: " . $self->getTransformInfoInterface()->getName(), $self, "view()");
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                $logUtil putF [string cat "View Name: " [[my getTransformInfoInterface] getName]] [self] "view()"
             }
-            my $viewName = $self->getName();
-            my $componentInterface = 'org::allbinary::logic::visual::transform::TransformFactory'->getInstance()->getInstance($self->{abeClientInformation}, $viewName, $self->getTransformInfoInterface());
-            return $componentInterface->view();
-        } catch ($e) {
-            if ($views::business::context::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "view()", $e);
+            set viewName [my getName]
+            set componentInterface [[::TransformFactory::getInstance] getInstance [my jget abeClientInformation] $viewName [my getTransformInfoInterface]]
+            return [$componentInterface view]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "view()" $e
             }
-            die $e;
+            ::error $e
         }
-}
+    }
+    
 
-
-# throws Exception
-sub getName {
-    my ($self) = @_;
+    method getName {} {
+        my variable logUtil
         try {
-            my $objectConfig = 'views::business::context::modules::storefront::customizer::template::objectConfig::NoTemplateTransformInfoObjectConfig'->new($self->getTransformInfoInterface(), $self->getTransformInfoInterface()->getObjectConfigInterface()->toXmlDoc());
-            my $componentsVector = $objectConfig->getTransforms();
-            if ($componentsVector->size() == 0) {
-                die ("Template View Not Set - No Components");
+            set objectConfig [::NoTemplateTransformInfoObjectConfig new [my getTransformInfoInterface] [[[my getTransformInfoInterface] getObjectConfigInterface] toXmlDoc]]
+            set componentsVector [$objectConfig getTransforms]
+            if {[expr {[$componentsVector size] == 0}]} {
+                ::error [jexception Exception "Template View Not Set - No Components"]
             }
-            if ($componentsVector->size() > 1) {
-                die ("To Many Root Template Views: " . $componentsVector->size());
+            if {[expr {[$componentsVector size] > 1}]} {
+                ::error [jexception Exception [string cat "To Many Root Template Views: " [jstr [$componentsVector size]]]]
             }
-            my $transformInfoInterface = $componentsVector->get(0);
-            my $viewName = $transformInfoInterface->getName();
-            if ($views::business::context::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                $self->{logUtil}->putF("Root Template With View Name: " . $viewName, $self, "getName()");
+            set transformInfoInterface [$componentsVector get 0]
+            set viewName [$transformInfoInterface getName]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                $logUtil putF [string cat "Root Template With View Name: " $viewName] [self] "getName()"
             }
-            if ('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($viewName)) {
-                die ("Template View Not Set - No View Name");
+            if {[[::StringValidationUtil::getInstance] isEmpty $viewName]} {
+                ::error [jexception Exception "Template View Not Set - No View Name"]
             }
-            return $viewName;
-        } catch ($e) {
-            if ($views::business::context::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "getName()", $e);
+            return $viewName
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "getName()" $e
             }
-            die $e;
+            ::error $e
         }
+    }
+}
+jregisterclass {views.business.context.RootContextView} ::RootContextView {::TransformTemplateInterface}
+
+namespace eval ::RootContextView {
 }
 
-use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::logic::visual::transform::TransformFactory ();
-use org::allbinary::logic::visual::transform::TransformInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfo ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::allbinary::logic::visual::transform::template::TransformTemplateInterface ();
-use views::business::context::modules::storefront::HttpStoreComponentView ();
-use views::business::context::modules::storefront::customizer::template::objectConfig::NoTemplateTransformInfoObjectConfig ();
-
-1;
 

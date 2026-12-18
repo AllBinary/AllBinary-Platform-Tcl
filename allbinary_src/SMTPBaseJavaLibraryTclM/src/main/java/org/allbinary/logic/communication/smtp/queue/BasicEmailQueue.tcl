@@ -11,112 +11,143 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.smtp.queue
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicQueue}
 
-package org::allbinary::logic::communication::smtp::queue::BasicEmailQueue;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::util::queue::BasicQueue','org::allbinary::logic::communication::smtp::queue::EmailQueueInterface';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::communication::smtp::queue::BasicEmailQueue'->new() };
-our $basicEmailQueue = undef;
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::BasicEmailQueue]} {
+    oo::define ::BasicEmailQueue superclass ::BasicQueue
+} else {
+oo::class create ::BasicEmailQueue {
+    superclass ::BasicQueue
+}
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
-}
-
-
-sub getInstance {
-    my ($class) = @_;
-        if (!defined($org::allbinary::logic::communication::smtp::queue::BasicEmailQueue::basicEmailQueue)) {
-            $org::allbinary::logic::communication::smtp::queue::BasicEmailQueue::basicEmailQueue = 'org::allbinary::logic::communication::smtp::queue::BasicEmailQueue'->new();
+oo::define ::BasicEmailQueue {
+    method initDefaults_BasicEmailQueue {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_BasicEmailQueue {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_BasicEmailQueue
+        next
+        my initFields_BasicEmailQueue
+    }
+    
+    
+    method offer {args} {
+        if {[llength $args] == 1 && [joverload $args {EmailInterface}]} {
+            lassign $args emailInterface
+        my offer $emailInterface
+        my post $emailInterface
+        return true
+            return
         }
-        return $org::allbinary::logic::communication::smtp::queue::BasicEmailQueue::basicEmailQueue;
-}
-
-
-# throws Exception
-sub offer {
-    my ($self, $emailInterface) = @_;
-        $self->offer($emailInterface);
-        $self->post($emailInterface);
-        return 1;
-}
-
-
-sub remove {
-    my ($self, $emailInterface) = @_;
-        $self->remove($emailInterface);
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub remove {
-    my ($self) = @_;
-        return undef;
-}
-
-
-# throws Exception
-sub post {
-    my ($self, $emailInterface) = @_;
-        if ($self->send($emailInterface)) {
-            $self->remove($emailInterface);
-            $self->processAllUnsent();
+        return [next {*}$args]
+    }
+    
+    method remove {args} {
+        if {[llength $args] == 1} {
+            lassign $args emailInterface
+        my remove $emailInterface
+            return
         }
-}
+        if {[llength $args] == 0} {
+        return {}
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
 
+    method post {emailInterface} {
+        if {[my send $emailInterface]} {
+            my remove $emailInterface
+            my processAllUnsent
+        }
+    }
+    
 
-# throws Exception
-sub processAllUnsent {
-    my ($self) = @_;
-        my $size = $self->{queueVector}->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $emailInterface = $self->{queueVector}->get($index);
-            if ($self->send($emailInterface)) {
-                $self->remove($emailInterface);
-                $self->processAllUnsent();
+    method processAllUnsent {} {
+        set size [[my jget queueVector] size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set emailInterface [[my jget queueVector] get $index]
+            if {[my send $emailInterface]} {
+                my remove $emailInterface
+                my processAllUnsent
             }
         }
-}
+    }
+    
 
-
-sub send {
-    my ($self, $emailInterface) = @_;
+    method send {emailInterface} {
+        my variable logUtil
         try {
-            if ($org::allbinary::logic::communication::smtp::queue::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::smtp::queue::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{EMAILLOGGING})) {
-                $self->{logUtil}->putF("Sending: " . $emailInterface->log(), $self, "send");
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget EMAILLOGGING]]} {
+                $logUtil putF [string cat "Sending: " [$emailInterface log]] [self] "send"
             }
-            'javax::mail::Transport'->send($emailInterface->getMimeMessage());
-            if ($org::allbinary::logic::communication::smtp::queue::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::smtp::queue::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{EMAILLOGGING})) {
-                $self->{logUtil}->putF("Email Send Debug: " . $emailInterface->getDebugInfo(), $self, "send");
+            ::Transport::send [$emailInterface getMimeMessage]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget EMAILLOGGING]]} {
+                $logUtil putF [string cat "Email Send Debug: " [$emailInterface getDebugInfo]] [self] "send"
             }
-            return 1;
-        } catch ($e) {
-            if ($org::allbinary::logic::communication::smtp::queue::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::smtp::queue::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{EMAILLOGGING})) {
-                $self->{logUtil}->put("Failed Email Send Debug: " . $emailInterface->getDebugInfo(), $self, "send", $e);
+            return true
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget EMAILLOGGING]]} {
+                $logUtil put [string cat "Failed Email Send Debug: " [$emailInterface getDebugInfo]] [self] "send" $e
             }
-            return 0;
+            return false
         }
+    }
+}
+jregisterclass {org.allbinary.logic.communication.smtp.queue.BasicEmailQueue} ::BasicEmailQueue {::EmailQueueInterface}
+
+namespace eval ::BasicEmailQueue {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::BasicEmailQueue new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    variable basicEmailQueueValue {}
+    variable basicEmailQueueSet 0
+    proc staticGet_basicEmailQueue {} {
+        variable basicEmailQueueValue
+        variable basicEmailQueueSet
+        if {!$basicEmailQueueSet} {
+            set basicEmailQueueSet 1
+            set basicEmailQueueValue {}
+        }
+        return $basicEmailQueueValue
+    }
+    proc staticSet_basicEmailQueue {value} {
+        variable basicEmailQueueValue
+        variable basicEmailQueueSet
+        set basicEmailQueueSet 1
+        set basicEmailQueueValue $value
+    }
+    proc getInstance {} {
+        if {[expr {[::BasicEmailQueue::staticGet_basicEmailQueue] eq {}}]} {
+            ::BasicEmailQueue::staticSet_basicEmailQueue [::BasicEmailQueue new]
+        }
+        return [::BasicEmailQueue::staticGet_basicEmailQueue]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use javax::mail::Transport ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::smtp::EmailInterface ();
-use org::allbinary::logic::util::queue::BasicQueue ();
-use org::allbinary::logic::communication::smtp::queue::EmailQueueInterface ();
-
-1;
 

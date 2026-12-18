@@ -23,9 +23,10 @@ oo::class create ::CustomTextBoxIndexedAnimationFactory {
 
 oo::define ::CustomTextBoxIndexedAnimationFactory {
     method initDefaults_CustomTextBoxIndexedAnimationFactory {} {
-        my jset logUtil {}
-        my jset scaleProperties {}
-        my jset maxLength 0
+        my variable logUtil scaleProperties maxLength
+        set logUtil {}
+        set scaleProperties {}
+        set maxLength 0
     }
     method initFields_CustomTextBoxIndexedAnimationFactory {} {
         my jset logUtil [::LogUtil::getInstance]

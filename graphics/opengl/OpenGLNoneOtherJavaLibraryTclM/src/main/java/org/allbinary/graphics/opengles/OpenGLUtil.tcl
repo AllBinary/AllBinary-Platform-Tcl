@@ -17,9 +17,7 @@ oo::define ::OpenGLUtil {
     }
 
     constructor {} {
-        my initDefaults_OpenGLUtil
         next
-        my initFields_OpenGLUtil
     }
     
     

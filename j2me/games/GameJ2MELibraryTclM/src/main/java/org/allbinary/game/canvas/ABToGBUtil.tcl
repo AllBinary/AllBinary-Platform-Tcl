@@ -23,8 +23,9 @@ oo::class create ::ABToGBUtil {
 
 oo::define ::ABToGBUtil {
     method initDefaults_ABToGBUtil {} {
-        my jset abCanvas {}
-        my jset allBinaryGameLayerManager {}
+        my variable abCanvas allBinaryGameLayerManager
+        set abCanvas {}
+        set allBinaryGameLayerManager {}
     }
     method initFields_ABToGBUtil {} {
         my jset abCanvas [::NullCanvas::staticGet_NULL_CANVAS]

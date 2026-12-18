@@ -29,9 +29,7 @@ oo::define ::HorizontalManeuverAIFactory {
     }
 
     constructor {} {
-        my initDefaults_HorizontalManeuverAIFactory
         next
-        my initFields_HorizontalManeuverAIFactory
     }
     
 

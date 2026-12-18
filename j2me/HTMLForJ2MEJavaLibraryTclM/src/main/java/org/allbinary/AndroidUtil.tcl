@@ -11,35 +11,38 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary
 
-package org::allbinary::AndroidUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::AndroidUtil]} {
+    oo::define ::AndroidUtil superclass ::JObject
+} else {
+oo::class create ::AndroidUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::AndroidUtil {
+    method initDefaults_AndroidUtil {} {
+    }
+    method initFields_AndroidUtil {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+    
+}
+jregisterclass {org.allbinary.AndroidUtil} ::AndroidUtil
 
-sub isMemoryRestrictive {
-    my ($class) = @_;
-        return 0;
+namespace eval ::AndroidUtil {
+    proc isMemoryRestrictive {} {
+        return false
+    }
+    proc isAndroid {} {
+        return false
+    }
 }
 
-
-sub isAndroid {
-    my ($class) = @_;
-        return 0;
-}
-
-use java::lang::Object ();
-
-1;
 

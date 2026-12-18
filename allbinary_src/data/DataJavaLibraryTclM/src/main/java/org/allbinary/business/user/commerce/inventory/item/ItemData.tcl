@@ -11,23 +11,47 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.inventory.item
 
-package org::allbinary::business::user::commerce::inventory::item::ItemData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $ITEM = "ITEM";
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::ItemData]} {
+    oo::define ::ItemData superclass ::JObject
+} else {
+oo::class create ::ItemData {
+    superclass ::JObject
+}
 }
 
-use java::lang::Object ();
+oo::define ::ItemData {
+    method initDefaults_ItemData {} {
+    }
+    method initFields_ItemData {} {
+        return
+    }
 
-1;
+    constructor {} {
+        next
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.inventory.item.ItemData} ::ItemData
+
+namespace eval ::ItemData {
+    variable ITEMValue {}
+    variable ITEMSet 0
+    proc staticGet_ITEM {} {
+        variable ITEMValue
+        variable ITEMSet
+        if {!$ITEMSet} {
+            set ITEMSet 1
+            set ITEMValue "ITEM"
+        }
+        return $ITEMValue
+    }
+    proc staticSet_ITEM {value} {
+        variable ITEMValue
+        variable ITEMSet
+        set ITEMSet 1
+        set ITEMValue $value
+    }
+}
+
 

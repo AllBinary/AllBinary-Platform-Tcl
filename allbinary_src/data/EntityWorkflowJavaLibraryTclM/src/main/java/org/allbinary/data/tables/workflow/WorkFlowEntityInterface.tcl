@@ -11,54 +11,56 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tables.workflow
 
-# Java interface
-package org::allbinary::data::tables::workflow::WorkFlowEntityInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::data::tables::BasicDataTableInterface';
-
-
-
-sub get {
-    my ($self, $storeName) = @_;
-    die "abstract method get";
+if {[info object isa class ::WorkFlowEntityInterface]} {
+    oo::define ::WorkFlowEntityInterface superclass ::JObject
+} else {
+oo::class create ::WorkFlowEntityInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::WorkFlowEntityInterface {
+    method initDefaults_WorkFlowEntityInterface {} {
+    }
+    method initFields_WorkFlowEntityInterface {} {
+        return
+    }
+    
+    method get {args} {
+        if {[llength $args] == 1} {
+            lassign $args storeName
+        ::error [jexception AbstractMethodError get]
+            return
+        }
+        if {[llength $args] == 2} {
+            lassign $args name storeName
+        ::error [jexception AbstractMethodError get]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
 
-# throws Exception, LicensingException
-# Java overloaded method: Perl keeps the last definition
-sub get {
-    my ($self, $name, $storeName) = @_;
-    die "abstract method get";
+    method delete {name storeName} {
+        ::error [jexception AbstractMethodError delete]
+    }
+    
+
+    method insert {values} {
+        ::error [jexception AbstractMethodError insert]
+    }
+    
+
+    method update {updatedValues} {
+        ::error [jexception AbstractMethodError update]
+    }
+}
+jregisterclass {org.allbinary.data.tables.workflow.WorkFlowEntityInterface} ::WorkFlowEntityInterface {::BasicDataTableInterface}
+
+namespace eval ::WorkFlowEntityInterface {
 }
 
-
-sub delete {
-    my ($self, $name, $storeName) = @_;
-    die "abstract method delete";
-}
-
-
-sub insert {
-    my ($self, $values) = @_;
-    die "abstract method insert";
-}
-
-
-sub update {
-    my ($self, $updatedValues) = @_;
-    die "abstract method update";
-}
-
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::data::tables::BasicDataTableInterface ();
-use org::allbinary::logic::control::workflow::WorkFlowInterface ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-
-1;
 

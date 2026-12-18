@@ -30,9 +30,7 @@ oo::define ::OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer {
     }
     
     constructor {} {
-        my initDefaults_OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer
         next [::OptimizedAllBinaryCollisionLayerManager new]
-        my initFields_OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer
     }
     
 

@@ -29,9 +29,7 @@ oo::define ::FontDebugFactory {
     }
 
     constructor {} {
-        my initDefaults_FontDebugFactory
         next
-        my initFields_FontDebugFactory
     }
     
     

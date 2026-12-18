@@ -11,39 +11,41 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.dhtml.html.input
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::HtmlValueInput}
 
-package org::allbinary::logic::visual::dhtml::html::input::HtmlRadioInput;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::visual::dhtml::html::input::HtmlValueInput';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{CHECKED} = "checked";
+if {[info object isa class ::HtmlRadioInput]} {
+    oo::define ::HtmlRadioInput superclass ::HtmlValueInput
+} else {
+oo::class create ::HtmlRadioInput {
+    superclass ::HtmlValueInput
+}
 }
 
+oo::define ::HtmlRadioInput {
+    method initDefaults_HtmlRadioInput {} {
+        my variable CHECKED
+        set CHECKED {}
+    }
+    method initFields_HtmlRadioInput {} {
+        my jset CHECKED "checked"
+        return
+    }
+    
+    constructor {before name value after} {
+        my initDefaults_HtmlRadioInput
+        next $before [[::HtmlInputData::getInstance] jget RADIO] $name $value $after
+        my initFields_HtmlRadioInput
+    }
+    
 
-sub new {
-    my ($class, $before, $name, $value, $after) = @_;
-    my $self = $class->SUPER::new($before, 'org::allbinary::logic::visual::dhtml::html::input::HtmlInputData'->getInstance()->{RADIO}, $name, $value, $after);
-    _init_fields($self);
-        # super(...) made $self above
-    return $self;
+    method setSelected {} {
+        my [jsupermethod [self class] addAttribute] [my jget CHECKED] [[::BooleanFactory::getInstance] jget TRUE_STRING]
+    }
+}
+jregisterclass {org.allbinary.logic.visual.dhtml.html.input.HtmlRadioInput} ::HtmlRadioInput
+
+namespace eval ::HtmlRadioInput {
 }
 
-
-sub setSelected {
-    my ($self) = @_;
-        $self->SUPER::addAttribute($self->{CHECKED}, 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{TRUE_STRING});
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::java::bool::BooleanFactory ();
-use org::allbinary::logic::visual::dhtml::html::input::HtmlValueInput ();
-use org::allbinary::logic::visual::dhtml::html::input::HtmlInputData ();
-
-1;
 

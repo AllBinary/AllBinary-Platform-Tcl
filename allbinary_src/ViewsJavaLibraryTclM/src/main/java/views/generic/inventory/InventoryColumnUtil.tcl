@@ -11,61 +11,74 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.generic.inventory
 
-package views::generic::inventory::InventoryColumnUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'views::generic::inventory::InventoryColumnUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{basicItemData} = 'org::allbinary::business::user::commerce::inventory::item::BasicItemData'->getInstance();
+if {[info object isa class ::InventoryColumnUtil]} {
+    oo::define ::InventoryColumnUtil superclass ::JObject
+} else {
+oo::class create ::InventoryColumnUtil {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
+oo::define ::InventoryColumnUtil {
+    method initDefaults_InventoryColumnUtil {} {
+        my variable logUtil basicItemData
+        set logUtil {}
+        set basicItemData {}
+    }
+    method initFields_InventoryColumnUtil {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset basicItemData [::BasicItemData::getInstance]
+        return
+    }
 
+    constructor {} {
+        my initDefaults_InventoryColumnUtil
+        next
+        my initFields_InventoryColumnUtil
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $views::generic::inventory::InventoryColumnUtil::instance;
-}
-
-
-sub getColumnWhereLike {
-    my ($self, $inventoryEntity, $category, $column) = @_;
-        $self->{logUtil}->putF("Start Category: " . $category, $self, "getKeywords");
-        my $keywords = 'org::allbinary::util::BasicArrayListD'->new();
-        my $vectorOfHashMaps = $inventoryEntity->getAllRows();
-        my $size = $vectorOfHashMaps->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $hashMap = $vectorOfHashMaps->get($index);
-            my $categoryName = $hashMap->get($self->{basicItemData}->{CATEGORY});
-            if (!'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($categoryName) && (index($categoryName, $category) == 0)) {
-                $keywords->add($hashMap->get($column));
+    method getColumnWhereLike {inventoryEntity category column} {
+        [my jget logUtil] putF [string cat "Start Category: " $category] [self] "getKeywords"
+        set keywords [::BasicArrayListD new]
+        set vectorOfHashMaps [$inventoryEntity getAllRows]
+        set size [$vectorOfHashMaps size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set hashMap [$vectorOfHashMaps get $index]
+            set categoryName [$hashMap get [[my jget basicItemData] jget CATEGORY]]
+            if {[expr {[expr {![[::StringValidationUtil::getInstance] isEmpty $categoryName]}] && [jstartswith $categoryName $category]}]} {
+                $keywords add [$hashMap get $column]
             }
         }
-        return $keywords;
+        return $keywords
+    }
+}
+jregisterclass {views.generic.inventory.InventoryColumnUtil} ::InventoryColumnUtil
+
+namespace eval ::InventoryColumnUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::InventoryColumnUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::InventoryColumnUtil::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::user::commerce::inventory::item::BasicItemData ();
-use org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntity ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringValidationUtil ();
-
-1;
 

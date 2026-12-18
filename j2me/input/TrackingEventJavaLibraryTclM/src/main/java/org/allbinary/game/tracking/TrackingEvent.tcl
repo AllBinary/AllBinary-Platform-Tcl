@@ -24,7 +24,8 @@ oo::class create ::TrackingEvent {
 
 oo::define ::TrackingEvent {
     method initDefaults_TrackingEvent {} {
-        my jset layerInterface {}
+        my variable layerInterface
+        set layerInterface {}
     }
     method initFields_TrackingEvent {} {
         my jset layerInterface [::AllBinaryLayer::staticGet_NULL_ALLBINARY_LAYER]

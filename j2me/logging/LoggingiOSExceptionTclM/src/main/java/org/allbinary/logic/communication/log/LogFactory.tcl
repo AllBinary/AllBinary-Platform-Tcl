@@ -11,40 +11,56 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.log
 
 #ActualPlatform
-package org::allbinary::logic::communication::log::LogFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $LOG, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::communication::log::Log'->new('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}) };
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::LogFactory]} {
+    oo::define ::LogFactory superclass ::JObject
+} else {
+oo::class create ::LogFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::LogFactory {
+    method initDefaults_LogFactory {} {
+    }
+    method initFields_LogFactory {} {
+        return
+    }
 
-sub getInstance {
-    my ($class, $specialMessage, $anyType, $functionName, $exception) = @_;
-        return 'org::allbinary::logic::communication::log::Log'->new($specialMessage, $anyType, $functionName, $exception);
+    constructor {} {
+        next
+    }
+    
+    
+}
+jregisterclass {org.allbinary.logic.communication.log.LogFactory} ::LogFactory
+
+namespace eval ::LogFactory {
+    variable LOGValue {}
+    variable LOGSet 0
+    proc staticGet_LOG {} {
+        variable LOGValue
+        variable LOGSet
+        if {!$LOGSet} {
+            set LOGSet 1
+            set LOGValue [::Log new [[::StringUtil::getInstance] jget EMPTY_STRING] [[::NullUtil::getInstance] jget NULL_OBJECT] [[::StringUtil::getInstance] jget EMPTY_STRING] [[::NullUtil::getInstance] jget NULL_OBJECT]]
+        }
+        return $LOGValue
+    }
+    proc staticSet_LOG {value} {
+        variable LOGValue
+        variable LOGSet
+        set LOGSet 1
+        set LOGValue $value
+    }
+    proc getInstance {specialMessage anyType functionName exception} {
+        return [::Log new $specialMessage $anyType $functionName $exception]
+    }
+    proc getInstanceF {specialMessage anyType functionName} {
+        return [::LogFactory::staticGet_LOG]
+    }
 }
 
-
-sub getInstanceF {
-    my ($class, $specialMessage, $anyType, $functionName) = @_;
-        return $org::allbinary::logic::communication::log::LogFactory::LOG;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::communication::log::Log ();
-
-1;
 

@@ -23,7 +23,8 @@ oo::class create ::PointFactory {
 
 oo::define ::PointFactory {
     method initDefaults_PointFactory {} {
-        my jset ZERO_ZERO {}
+        my variable ZERO_ZERO
+        set ZERO_ZERO {}
     }
     method initFields_PointFactory {} {
         my jset ZERO_ZERO [my createXYZ 0 0 0]

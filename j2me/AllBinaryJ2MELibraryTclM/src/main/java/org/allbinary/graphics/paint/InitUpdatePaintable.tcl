@@ -30,9 +30,7 @@ oo::define ::InitUpdatePaintable {
     }
     
     constructor {} {
-        my initDefaults_InitUpdatePaintable
         next
-        my initFields_InitUpdatePaintable
     }
     
 

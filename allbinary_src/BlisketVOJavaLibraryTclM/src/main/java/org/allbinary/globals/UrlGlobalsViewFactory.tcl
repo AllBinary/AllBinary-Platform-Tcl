@@ -11,42 +11,44 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.globals
 
-package org::allbinary::globals::UrlGlobalsViewFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::UrlGlobalsViewFactory]} {
+    oo::define ::UrlGlobalsViewFactory superclass ::JObject
+} else {
+oo::class create ::UrlGlobalsViewFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::UrlGlobalsViewFactory {
+    method initDefaults_UrlGlobalsViewFactory {} {
+    }
+    method initFields_UrlGlobalsViewFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.globals.UrlGlobalsViewFactory} ::UrlGlobalsViewFactory
 
-sub getInstance {
-    my ($class) = @_;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+namespace eval ::UrlGlobalsViewFactory {
+    proc getInstance {} {
+        set logUtil [::LogUtil::getInstance]
         try {
-            return 'org::allbinary::globals::UrlGlobalsView'->new();
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            if ($org::allbinary::globals::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::globals::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{FACTORYERROR})) {
-                $logUtil->put($commonStrings->{EXCEPTION}, "GlobalsViewFactory", $commonStrings->{GET_INSTANCE}, $e);
+            return [::UrlGlobalsView new]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set commonStrings [::CommonStrings::getInstance]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget FACTORYERROR]]} {
+                $logUtil put [$commonStrings jget EXCEPTION] "GlobalsViewFactory" [$commonStrings jget GET_INSTANCE] $e
             }
-            return undef;
+            return {}
         }
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::globals::UrlGlobalsView ();
-
-1;
 

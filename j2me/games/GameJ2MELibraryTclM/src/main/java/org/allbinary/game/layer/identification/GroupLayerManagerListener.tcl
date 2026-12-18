@@ -24,8 +24,9 @@ oo::class create ::GroupLayerManagerListener {
 
 oo::define ::GroupLayerManagerListener {
     method initDefaults_GroupLayerManagerListener {} {
-        my jset logUtil {}
-        my jset list {}
+        my variable logUtil list
+        set logUtil {}
+        set list {}
     }
     method initFields_GroupLayerManagerListener {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -43,10 +44,11 @@ oo::define ::GroupLayerManagerListener {
     
 
     method clear {} {
+        my variable list
         set groupList {}
-        set size [[my jget list] size]
+        set size [$list size]
         for {set index [jint [expr {$size - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
-            set groupList [[[my jget list] jget objectArray] get $index]
+            set groupList [[$list jget objectArray] get $index]
             $groupList clear
         }
     }
@@ -135,8 +137,9 @@ oo::define ::GroupLayerManagerListener {
     method init {args} {
         if {[llength $args] == 1} {
             lassign $args total
-        while {[expr {[[my jget list] size] <= [jint [expr {$total + 1}]]}]} {
-            [my jget list] add [::BasicArrayListD new]
+        my variable list
+        while {[expr {[$list size] <= [jint [expr {$total + 1}]]}]} {
+            $list add [::BasicArrayListD new]
         }
             return
         }
@@ -184,13 +187,14 @@ oo::define ::GroupLayerManagerListener {
     
 
     method log {} {
+        my variable list
         set stringBuffer [::StringMaker new]
         set GROUP "Group: "
         set SPACE [[::CommonSeps::getInstance] jget SPACE]
         set TOTAL_LABEL [[::CommonLabels::getInstance] jget TOTAL_LABEL]
-        set size [[my jget list] size]
+        set size [$list size]
         for {set index [jint [expr {$size - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
-            set groupList [[[my jget list] jget objectArray] get $index]
+            set groupList [[$list jget objectArray] get $index]
             $stringBuffer append $GROUP
             $stringBuffer appendint $index
             $stringBuffer append $SPACE

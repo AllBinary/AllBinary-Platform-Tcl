@@ -23,8 +23,9 @@ oo::class create ::GDResources {
 
 oo::define ::GDResources {
     method initDefaults_GDResources {} {
-        my jset resourceStringArray {}
-        my jset currentLayoutRequiredTotal 0
+        my variable resourceStringArray currentLayoutRequiredTotal
+        set resourceStringArray {}
+        set currentLayoutRequiredTotal 0
     }
     method initFields_GDResources {} {
         my jset resourceStringArray [jarrayfrom [list ] {ClassOrInterfaceType}]

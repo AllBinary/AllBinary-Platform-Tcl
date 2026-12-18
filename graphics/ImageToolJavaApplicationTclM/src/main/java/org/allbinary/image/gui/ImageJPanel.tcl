@@ -11,60 +11,65 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.image.gui
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::JPanel}
 
-package org::allbinary::image::gui::ImageJPanel;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{canvasStrings} = 'org::allbinary::graphics::displayable::CanvasStrings'->getInstance();
-    $self->{isDrawn} = 0;
-    $self->{bufferedImage} = undef;
+if {[info object isa class ::ImageJPanel]} {
+    oo::define ::ImageJPanel superclass ::JPanel
+} else {
+oo::class create ::ImageJPanel {
+    superclass ::JPanel
+}
 }
 
+oo::define ::ImageJPanel {
+    method initDefaults_ImageJPanel {} {
+        my variable logUtil commonStrings canvasStrings isDrawn bufferedImage
+        set logUtil {}
+        set commonStrings {}
+        set canvasStrings {}
+        set isDrawn false
+        set bufferedImage {}
+    }
+    method initFields_ImageJPanel {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset canvasStrings [::CanvasStrings::getInstance]
+        my jset isDrawn false
+        
+        return
+    }
+    
+    constructor {bufferedImage} {
+        my initDefaults_ImageJPanel
+        next
+        my initFields_ImageJPanel
+        my initComponents
+        my jset bufferedImage $bufferedImage
+        my setSize [[my jget bufferedImage] getWidth {}] [[my jget bufferedImage] getHeight {}]
+    }
+    
 
-sub new {
-    my ($class, $bufferedImage) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->initComponents();
-        $self->{bufferedImage} = $bufferedImage;
-        $self->setSize($self->{bufferedImage}->getWidth(undef), $self->{bufferedImage}->getHeight(undef));
-    return $self;
-}
-
-
-sub paint {
-    my ($self, $graphics) = @_;
-        if (!$self->{isDrawn}) {
-            $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{canvasStrings}->{PAINT});
-            $graphics->drawImage($self->{bufferedImage}, 0, 0, $self->{bufferedImage}->getWidth(undef), $self->{bufferedImage}->getHeight(undef), undef);
-            $self->{isDrawn} = 1;
+    method paint {graphics} {
+        my variable isDrawn bufferedImage
+        if {[expr {!$isDrawn}]} {
+            [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget canvasStrings] jget PAINT]
+            $graphics drawImage $bufferedImage 0 0 [$bufferedImage getWidth {}] [$bufferedImage getHeight {}] {}
+            my jset isDrawn true
         }
+    }
+    
+
+    method initComponents {} {
+        set layout [::GroupLayout new [self]]
+        my setLayout $layout
+        $layout setHorizontalGroup [[$layout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGap 0 400 [::Short::staticGet_MAX_VALUE]]
+        $layout setVerticalGroup [[$layout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGap 0 300 [::Short::staticGet_MAX_VALUE]]
+    }
+}
+jregisterclass {org.allbinary.image.gui.ImageJPanel} ::ImageJPanel
+
+namespace eval ::ImageJPanel {
 }
 
-
-sub initComponents {
-    my ($self) = @_;
-        my $layout = 'javax::swing::GroupLayout'->new($self);
-        $self->setLayout($layout);
-        $layout->setHorizontalGroup($layout->createParallelGroup($org::allbinary::image::gui::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGap(0, 400, 32767));
-        $layout->setVerticalGroup($layout->createParallelGroup($org::allbinary::image::gui::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGap(0, 300, 32767));
-}
-
-use java::lang::Object ();
-# use java::awt ();
-# use java::awt::image::BufferedImage ();
-use org::allbinary::graphics::displayable::CanvasStrings ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-
-1;
 

@@ -24,8 +24,9 @@ oo::class create ::RectangleAnimation {
 
 oo::define ::RectangleAnimation {
     method initDefaults_RectangleAnimation {} {
-        my jset width 0
-        my jset height 0
+        my variable width height
+        set width 0
+        set height 0
     }
     method initFields_RectangleAnimation {} {
         
@@ -36,7 +37,6 @@ oo::define ::RectangleAnimation {
     constructor {width height basicColor} {
         my initDefaults_RectangleAnimation
         next
-        my initFields_RectangleAnimation
         my jset width $width
         my jset height $height
         my setBasicColorP $basicColor

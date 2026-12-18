@@ -23,9 +23,10 @@ oo::class create ::Health {
 
 oo::define ::Health {
     method initDefaults_Health {} {
-        my jset health 0
-        my jset maxHealth 0
-        my jset healthListenerInterface {}
+        my variable health maxHealth healthListenerInterface
+        set health 0
+        set maxHealth 0
+        set healthListenerInterface {}
     }
     method initFields_Health {} {
         
@@ -102,6 +103,7 @@ oo::define ::Health {
     
 
     method setHealth {health} {
+        my variable healthListenerInterface
         if {[expr {$health > [my getMaxHealth]}]} {
             my jset health [my getMaxHealth]
         } elseif {[expr {$health < 0}]} {
@@ -109,8 +111,8 @@ oo::define ::Health {
         } else {
             my jset health $health
         }
-        if {[expr {[my jget healthListenerInterface] ne {}}]} {
-            [my jget healthListenerInterface] onHealthChange
+        if {[expr {$healthListenerInterface ne {}}]} {
+            $healthListenerInterface onHealthChange
         }
     }
     

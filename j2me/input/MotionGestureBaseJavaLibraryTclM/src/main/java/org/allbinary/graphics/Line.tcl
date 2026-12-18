@@ -23,10 +23,11 @@ oo::class create ::Line {
 
 oo::define ::Line {
     method initDefaults_Line {} {
-        my jset p1 {}
-        my jset p2 {}
-        my jset deltaX 0.0
-        my jset deltaY 0.0
+        my variable p1 p2 deltaX deltaY
+        set p1 {}
+        set p2 {}
+        set deltaX 0.0
+        set deltaY 0.0
     }
     method initFields_Line {} {
         
@@ -39,7 +40,6 @@ oo::define ::Line {
     constructor {p1 p2} {
         my initDefaults_Line
         next
-        my initFields_Line
         my jset p1 [[::PointFactory::getInstance] jget ZERO_ZERO]
         my jset p2 [my jget p1]
         my setP1 $p1

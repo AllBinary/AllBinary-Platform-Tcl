@@ -17,9 +17,7 @@ oo::define ::OpenGLESNullGraphicsFactory {
     }
 
     constructor {} {
-        my initDefaults_OpenGLESNullGraphicsFactory
         next
-        my initFields_OpenGLESNullGraphicsFactory
     }
     
 }

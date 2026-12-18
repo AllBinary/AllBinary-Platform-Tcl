@@ -11,43 +11,61 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.android
 
-package org::allbinary::android::AndroidInfoFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::android::AndroidInfoFactory'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{version} = int($android::os::Build::VERSION->{SDK});
+if {[info object isa class ::AndroidInfoFactory]} {
+    oo::define ::AndroidInfoFactory superclass ::JObject
+} else {
+oo::class create ::AndroidInfoFactory {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+oo::define ::AndroidInfoFactory {
+    method initDefaults_AndroidInfoFactory {} {
+        my variable version
+        set version 0
+    }
+    method initFields_AndroidInfoFactory {} {
+        my jset version [string trim [[::Build::staticGet_VERSION] jget SDK]]
+        return
+    }
+
+    constructor {} {
+        my initDefaults_AndroidInfoFactory
+        next
+        my initFields_AndroidInfoFactory
+    }
+    
+    
+
+    method getVersion {} {
+        return [my jget version]
+    }
+}
+jregisterclass {org.allbinary.android.AndroidInfoFactory} ::AndroidInfoFactory
+
+namespace eval ::AndroidInfoFactory {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::AndroidInfoFactory new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::AndroidInfoFactory::staticGet_instance]
+    }
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::android::AndroidInfoFactory::instance;
-}
-
-
-sub getVersion {
-    my ($self) = @_;
-        return $self->{version};
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use android::os::Build ();
-
-1;
 

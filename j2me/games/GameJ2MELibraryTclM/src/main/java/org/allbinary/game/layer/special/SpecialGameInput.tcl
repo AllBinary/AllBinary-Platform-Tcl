@@ -29,9 +29,7 @@ oo::define ::SpecialGameInput {
     }
 
     constructor {} {
-        my initDefaults_SpecialGameInput
         next
-        my initFields_SpecialGameInput
     }
     
 

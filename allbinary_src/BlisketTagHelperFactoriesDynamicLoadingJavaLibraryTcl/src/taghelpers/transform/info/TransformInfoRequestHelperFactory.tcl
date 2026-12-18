@@ -11,37 +11,69 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package taghelpers.transform.info
 
-package taghelpers::transform::info::TransformInfoRequestHelperFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','admin::taghelpers::TagHelperFactoryInterface';
-
-our $CLASSNAME = "taghelpers.transform.info.TransformInfoRequestHelper";
-our $FACTORYNAME = "TransformInfoRequestHelperFactory";
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::TransformInfoRequestHelperFactory]} {
+    oo::define ::TransformInfoRequestHelperFactory superclass ::JObject
+} else {
+oo::class create ::TransformInfoRequestHelperFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::TransformInfoRequestHelperFactory {
+    method initDefaults_TransformInfoRequestHelperFactory {} {
+    }
+    method initFields_TransformInfoRequestHelperFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
 
-# throws LicensingException
-sub getInstance {
-    my ($self, $hashMap, $pageContext) = @_;
-        return 'admin::taghelpers::HelperFactory'->getInstance($FACTORYNAME, $CLASSNAME, $hashMap, $pageContext);
+    method getInstance {hashMap pageContext} {
+        return [::HelperFactory::getInstance [::TransformInfoRequestHelperFactory::staticGet_FACTORYNAME] [::TransformInfoRequestHelperFactory::staticGet_CLASSNAME] $hashMap $pageContext]
+    }
+}
+jregisterclass {taghelpers.transform.info.TransformInfoRequestHelperFactory} ::TransformInfoRequestHelperFactory {::TagHelperFactoryInterface}
+
+namespace eval ::TransformInfoRequestHelperFactory {
+    variable CLASSNAMEValue {}
+    variable CLASSNAMESet 0
+    proc staticGet_CLASSNAME {} {
+        variable CLASSNAMEValue
+        variable CLASSNAMESet
+        if {!$CLASSNAMESet} {
+            set CLASSNAMESet 1
+            set CLASSNAMEValue "taghelpers.transform.info.TransformInfoRequestHelper"
+        }
+        return $CLASSNAMEValue
+    }
+    proc staticSet_CLASSNAME {value} {
+        variable CLASSNAMEValue
+        variable CLASSNAMESet
+        set CLASSNAMESet 1
+        set CLASSNAMEValue $value
+    }
+    variable FACTORYNAMEValue {}
+    variable FACTORYNAMESet 0
+    proc staticGet_FACTORYNAME {} {
+        variable FACTORYNAMEValue
+        variable FACTORYNAMESet
+        if {!$FACTORYNAMESet} {
+            set FACTORYNAMESet 1
+            set FACTORYNAMEValue "TransformInfoRequestHelperFactory"
+        }
+        return $FACTORYNAMEValue
+    }
+    proc staticSet_FACTORYNAME {value} {
+        variable FACTORYNAMEValue
+        variable FACTORYNAMESet
+        set FACTORYNAMESet 1
+        set FACTORYNAMEValue $value
+    }
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-use admin::taghelpers::TagHelperFactoryInterface ();
-use admin::taghelpers::HelperFactory ();
-
-1;
 

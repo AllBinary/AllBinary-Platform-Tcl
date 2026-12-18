@@ -24,8 +24,9 @@ oo::class create ::ImageCache {
 
 oo::define ::ImageCache {
     method initDefaults_ImageCache {} {
-        my jset commonStrings {}
-        my jset tsUtil {}
+        my variable commonStrings tsUtil
+        set commonStrings {}
+        set tsUtil {}
     }
     method initFields_ImageCache {} {
         my jset commonStrings [::CommonStrings::getInstance]
@@ -88,6 +89,7 @@ oo::define ::ImageCache {
     
 
     method getWithKey {key} {
+        my variable commonStrings tsUtil
         set image [my getImage $key]
         if {[expr {$image eq [::NullImage::staticGet_NULL_IMAGE]}]} {
             set resourceUtil [::ResourceUtil::getInstance]
@@ -99,11 +101,11 @@ oo::define ::ImageCache {
                 set image [my createImageFromInputStream $key $resourceInputStream]
             } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
-                [my jget logUtil] put "Exception: Trying Again After GC" [self] [[my jget commonStrings] jget GET] $e
-                [my jget logUtil] putF [jstr [[[::StringMaker new] append "InputStream: "] append [[::StringUtil::getInstance] toString1 $resourceInputStream]]] [self] [[my jget commonStrings] jget GET]
-                [my jget tsUtil] gc
-                [my jget tsUtil] gc
-                [my jget logUtil] putF [::Memory::getInfo] [self] [[my jget commonStrings] jget GET]
+                [my jget logUtil] put "Exception: Trying Again After GC" [self] [$commonStrings jget GET] $e
+                [my jget logUtil] putF [jstr [[[::StringMaker new] append "InputStream: "] append [[::StringUtil::getInstance] toString1 $resourceInputStream]]] [self] [$commonStrings jget GET]
+                $tsUtil gc
+                $tsUtil gc
+                [my jget logUtil] putF [::Memory::getInfo] [self] [$commonStrings jget GET]
                 ::Thread::sleep 100
                 set image [my createImageFromInputStream $key $resourceInputStream]
             }

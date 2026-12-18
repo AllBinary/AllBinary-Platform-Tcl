@@ -24,11 +24,12 @@ oo::class create ::HighScoresCanvasLevelChangeInputProcessor {
 
 oo::define ::HighScoresCanvasLevelChangeInputProcessor {
     method initDefaults_HighScoresCanvasLevelChangeInputProcessor {} {
-        my jset displayInfoSingleton {}
-        my jset INSTRUCTIONS {}
-        my jset myFontProcessor {}
-        my jset anchor 0
-        my jset fontHeight 0
+        my variable displayInfoSingleton INSTRUCTIONS myFontProcessor anchor fontHeight
+        set displayInfoSingleton {}
+        set INSTRUCTIONS {}
+        set myFontProcessor {}
+        set anchor 0
+        set fontHeight 0
     }
     method initFields_HighScoresCanvasLevelChangeInputProcessor {} {
         my jset displayInfoSingleton [::DisplayInfoSingleton::getInstance]
@@ -84,10 +85,11 @@ oo::define ::HighScoresCanvasLevelChangeInputProcessor {
     
 
     method paint {graphics} {
+        my variable INSTRUCTIONS
         [my jget myFontProcessor] process $graphics
         set width [[my jget displayInfoSingleton] getLastWidth]
-        set topScoresWidth [expr {[[$graphics getFont] stringWidth [my jget INSTRUCTIONS]] >> 1}]
-        $graphics drawString [my jget INSTRUCTIONS] [jint [expr {[expr {$width >> 1}] - $topScoresWidth}]] [jint [expr {[my jget fontHeight] * 2}]] [my jget anchor]
+        set topScoresWidth [expr {[[$graphics getFont] stringWidth $INSTRUCTIONS] >> 1}]
+        $graphics drawString $INSTRUCTIONS [jint [expr {[expr {$width >> 1}] - $topScoresWidth}]] [jint [expr {[my jget fontHeight] * 2}]] [my jget anchor]
     }
 }
 jregisterclass {org.allbinary.game.score.HighScoresCanvasLevelChangeInputProcessor} ::HighScoresCanvasLevelChangeInputProcessor {::UpdateMyFontInterface}

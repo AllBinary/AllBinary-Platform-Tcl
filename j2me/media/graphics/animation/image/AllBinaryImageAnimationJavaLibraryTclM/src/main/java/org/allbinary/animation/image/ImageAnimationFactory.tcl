@@ -31,9 +31,7 @@ oo::define ::ImageAnimationFactory {
     
     
     constructor {image width height dx dy animationBehaviorFactory} {
-        my initDefaults_ImageAnimationFactory
         next $image [::PrimitiveIntUtil::getArrayInstance] $width $height $dx $dy $animationBehaviorFactory
-        my initFields_ImageAnimationFactory
     }
     
 

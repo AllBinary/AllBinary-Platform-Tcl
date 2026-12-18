@@ -23,10 +23,11 @@ oo::class create ::TrackballMotionGestureFactory {
 
 oo::define ::TrackballMotionGestureFactory {
     method initDefaults_TrackballMotionGestureFactory {} {
-        my jset LEFT {}
-        my jset RIGHT {}
-        my jset UP {}
-        my jset DOWN {}
+        my variable LEFT RIGHT UP DOWN
+        set LEFT {}
+        set RIGHT {}
+        set UP {}
+        set DOWN {}
     }
     method initFields_TrackballMotionGestureFactory {} {
         
@@ -40,7 +41,6 @@ oo::define ::TrackballMotionGestureFactory {
     constructor {} {
         my initDefaults_TrackballMotionGestureFactory
         next
-        my initFields_TrackballMotionGestureFactory
         set MAX [[::InputFactory::getInstance] jget MAX]
         my jset LEFT [::MotionGestureInput new [jint [expr {$MAX - 26}]] "L Trackball"]
         my jset RIGHT [::MotionGestureInput new [jint [expr {$MAX - 27}]] "R Trackball"]

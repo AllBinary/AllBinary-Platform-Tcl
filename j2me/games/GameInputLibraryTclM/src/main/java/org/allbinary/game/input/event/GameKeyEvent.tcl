@@ -24,11 +24,12 @@ oo::class create ::GameKeyEvent {
 
 oo::define ::GameKeyEvent {
     method initDefaults_GameKeyEvent {} {
-        my jset sourceId 0
-        my jset repeated false
-        my jset key 0
-        my jset gameActionKey 0
-        my jset originalKey 0
+        my variable sourceId repeated key gameActionKey originalKey
+        set sourceId 0
+        set repeated false
+        set key 0
+        set gameActionKey 0
+        set originalKey 0
     }
     method initFields_GameKeyEvent {} {
         
@@ -43,7 +44,6 @@ oo::define ::GameKeyEvent {
     constructor {anyType sourceId originalKey gameActionKey key repeated} {
         my initDefaults_GameKeyEvent
         next $anyType
-        my initFields_GameKeyEvent
         my jset sourceId $sourceId
         my setOriginalKey $originalKey
         my jset key $key

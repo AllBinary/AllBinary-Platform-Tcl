@@ -24,7 +24,8 @@ oo::class create ::InputMappingEvent {
 
 oo::define ::InputMappingEvent {
     method initDefaults_InputMappingEvent {} {
-        my jset inputToGameKeyMapping {}
+        my variable inputToGameKeyMapping
+        set inputToGameKeyMapping {}
     }
     method initFields_InputMappingEvent {} {
         my jset inputToGameKeyMapping [::InputToGameKeyMapping::getNullInstance]

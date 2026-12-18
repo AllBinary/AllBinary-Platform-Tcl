@@ -29,9 +29,7 @@ oo::define ::SpinnerAIFactory {
     }
 
     constructor {} {
-        my initDefaults_SpinnerAIFactory
         next
-        my initFields_SpinnerAIFactory
     }
     
 

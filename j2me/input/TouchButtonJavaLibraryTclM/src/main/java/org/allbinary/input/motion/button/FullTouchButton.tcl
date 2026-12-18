@@ -31,9 +31,7 @@ oo::define ::FullTouchButton {
     
     
     constructor {touchButtonInput animationInterface hintAnimationInterface rawRectangle cellPosition xBorder yBorder} {
-        my initDefaults_FullTouchButton
         next $touchButtonInput $animationInterface $hintAnimationInterface $rawRectangle $cellPosition $xBorder $yBorder
-        my initFields_FullTouchButton
     }
     
 

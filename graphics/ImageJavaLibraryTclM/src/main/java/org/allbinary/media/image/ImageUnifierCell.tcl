@@ -11,56 +11,58 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image
 
-package org::allbinary::media::image::ImageUnifierCell;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{width} = undef;
-    $self->{height} = undef;
+if {[info object isa class ::ImageUnifierCell]} {
+    oo::define ::ImageUnifierCell superclass ::JObject
+} else {
+oo::class create ::ImageUnifierCell {
+    superclass ::JObject
+}
 }
 
+oo::define ::ImageUnifierCell {
+    method initDefaults_ImageUnifierCell {} {
+        my variable width height
+        set width {}
+        set height {}
+    }
+    method initFields_ImageUnifierCell {} {
+        
+        
+        return
+    }
+    
+    constructor {width height} {
+        my initDefaults_ImageUnifierCell
+        next
+        my setWidth $width
+        my setHeight $height
+    }
+    
 
-sub new {
-    my ($class, $width, $height) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->setWidth($width);
-        $self->setHeight($height);
-    return $self;
+    method getWidth {} {
+        return [my jget width]
+    }
+    
+
+    method setWidth {width} {
+        my jset width $width
+    }
+    
+
+    method getHeight {} {
+        return [my jget height]
+    }
+    
+
+    method setHeight {height} {
+        my jset height $height
+    }
+}
+jregisterclass {org.allbinary.media.image.ImageUnifierCell} ::ImageUnifierCell
+
+namespace eval ::ImageUnifierCell {
 }
 
-
-sub getWidth {
-    my ($self) = @_;
-        return $self->{width};
-}
-
-
-sub setWidth {
-    my ($self, $width) = @_;
-        $self->{width} = $width;
-}
-
-
-sub getHeight {
-    my ($self) = @_;
-        return $self->{height};
-}
-
-
-sub setHeight {
-    my ($self, $height) = @_;
-        $self->{height} = $height;
-}
-
-use java::lang::Object ();
-
-1;
 

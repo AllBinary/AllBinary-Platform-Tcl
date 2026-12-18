@@ -24,7 +24,8 @@ oo::class create ::SaveGameForm {
 
 oo::define ::SaveGameForm {
     method initDefaults_SaveGameForm {} {
-        my jset meUtil {}
+        my variable meUtil
+        set meUtil {}
     }
     method initFields_SaveGameForm {} {
         my jset meUtil [::MIDPUtil::getInstance]

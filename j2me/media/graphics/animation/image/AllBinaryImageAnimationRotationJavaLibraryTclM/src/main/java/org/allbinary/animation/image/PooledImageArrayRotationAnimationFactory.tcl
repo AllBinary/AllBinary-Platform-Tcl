@@ -24,8 +24,9 @@ oo::class create ::PooledImageArrayRotationAnimationFactory {
 
 oo::define ::PooledImageArrayRotationAnimationFactory {
     method initDefaults_PooledImageArrayRotationAnimationFactory {} {
-        my jset allBinaryImageRotationAnimationInfo {}
-        my jset animationBehaviorFactory {}
+        my variable allBinaryImageRotationAnimationInfo animationBehaviorFactory
+        set allBinaryImageRotationAnimationInfo {}
+        set animationBehaviorFactory {}
     }
     method initFields_PooledImageArrayRotationAnimationFactory {} {
         my jset allBinaryImageRotationAnimationInfo [[::NullUtil::getInstance] jget NULL_OBJECT]

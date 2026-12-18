@@ -24,8 +24,9 @@ oo::class create ::HackRotationSpriteIndexedAnimation {
 
 oo::define ::HackRotationSpriteIndexedAnimation {
     method initDefaults_HackRotationSpriteIndexedAnimation {} {
-        my jset sprite {}
-        my jset image {}
+        my variable sprite image
+        set sprite {}
+        set image {}
     }
     method initFields_HackRotationSpriteIndexedAnimation {} {
         
@@ -36,7 +37,6 @@ oo::define ::HackRotationSpriteIndexedAnimation {
     constructor {sprite image angleInfo animationBehavior} {
         my initDefaults_HackRotationSpriteIndexedAnimation
         next $angleInfo [::CircularIndexUtil::createInstance [jdiv 360 [jint [[$angleInfo getAngleIncrementInfo] getAngleIncrement]]]] $animationBehavior
-        my initFields_HackRotationSpriteIndexedAnimation
         my jset sprite $sprite
         my jset image $image
     }

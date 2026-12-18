@@ -23,22 +23,23 @@ oo::class create ::RTSGameStrings {
 
 oo::define ::RTSGameStrings {
     method initDefaults_RTSGameStrings {} {
-        my jset DRAG_TO_SPOT {}
-        my jset NOT_YOURS {}
-        my jset NEW_UNIT {}
-        my jset NEW_WAYPOINT {}
-        my jset BUILDING {}
-        my jset UPGRADE {}
-        my jset DOWNGRADE {}
-        my jset NO_MONEY {}
-        my jset SPOT_TAKEN {}
-        my jset BUILDING_COLLISION {}
-        my jset STRUCTURE_TO_CLOSE {}
-        my jset MAP_EDGE {}
-        my jset ROAD_COLLISION {}
-        my jset SELECT_BUILD_SPOT {}
-        my jset BUILD_ON_PATH {}
-        my jset DRAGGABLE {}
+        my variable DRAG_TO_SPOT NOT_YOURS NEW_UNIT NEW_WAYPOINT BUILDING UPGRADE DOWNGRADE NO_MONEY SPOT_TAKEN BUILDING_COLLISION STRUCTURE_TO_CLOSE MAP_EDGE ROAD_COLLISION SELECT_BUILD_SPOT BUILD_ON_PATH DRAGGABLE
+        set DRAG_TO_SPOT {}
+        set NOT_YOURS {}
+        set NEW_UNIT {}
+        set NEW_WAYPOINT {}
+        set BUILDING {}
+        set UPGRADE {}
+        set DOWNGRADE {}
+        set NO_MONEY {}
+        set SPOT_TAKEN {}
+        set BUILDING_COLLISION {}
+        set STRUCTURE_TO_CLOSE {}
+        set MAP_EDGE {}
+        set ROAD_COLLISION {}
+        set SELECT_BUILD_SPOT {}
+        set BUILD_ON_PATH {}
+        set DRAGGABLE {}
     }
     method initFields_RTSGameStrings {} {
         my jset DRAG_TO_SPOT "Please Drag"

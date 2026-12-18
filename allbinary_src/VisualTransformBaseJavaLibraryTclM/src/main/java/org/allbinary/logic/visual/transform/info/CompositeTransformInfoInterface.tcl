@@ -11,22 +11,31 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.info
 
-# Java interface
-package org::allbinary::logic::visual::transform::info::CompositeTransformInfoInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-# throws Exception
-sub getTransformInfoInterface {
-    my ($self) = @_;
-    die "abstract method getTransformInfoInterface";
+if {[info object isa class ::CompositeTransformInfoInterface]} {
+    oo::define ::CompositeTransformInfoInterface superclass ::JObject
+} else {
+oo::class create ::CompositeTransformInfoInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::CompositeTransformInfoInterface {
+    method initDefaults_CompositeTransformInfoInterface {} {
+    }
+    method initFields_CompositeTransformInfoInterface {} {
+        return
+    }
+    
 
-1;
+    method getTransformInfoInterface {} {
+        ::error [jexception AbstractMethodError getTransformInfoInterface]
+    }
+}
+jregisterclass {org.allbinary.logic.visual.transform.info.CompositeTransformInfoInterface} ::CompositeTransformInfoInterface
+
+namespace eval ::CompositeTransformInfoInterface {
+}
+
 

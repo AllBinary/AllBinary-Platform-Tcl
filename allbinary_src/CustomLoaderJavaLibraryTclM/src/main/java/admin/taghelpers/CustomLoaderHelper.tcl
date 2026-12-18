@@ -11,77 +11,83 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.taghelpers
 
-package admin::taghelpers::CustomLoaderHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+if {[info object isa class ::CustomLoaderHelper]} {
+    oo::define ::CustomLoaderHelper superclass ::JObject
+} else {
+oo::class create ::CustomLoaderHelper {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new2(@arguments) if scalar(@arguments) == 2;
-    return $class->_new0(@arguments) if scalar(@arguments) == 0;
-    die "No constructor of CustomLoaderHelper takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new2 {
-    my ($class, $hashMap, $pageContext) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-sub _new0 {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-# throws Exception
-sub getWebappPath {
-    my ($self) = @_;
-        try {
-            return $admin::taghelpers::org::allbinary->{globals}->{URLGLOBALS}->getWebappPath();
-        } catch ($e) {
-            return undef;
+oo::define ::CustomLoaderHelper {
+    method initDefaults_CustomLoaderHelper {} {
+        my variable logUtil commonStrings
+        set logUtil {}
+        set commonStrings {}
+    }
+    method initFields_CustomLoaderHelper {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_CustomLoaderHelper
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 2} {
+                lassign $jctorArgs hashMap pageContext
+                lappend jctorCalls [list jctor_CustomLoaderHelper_1 {*}$jctorArgs]
+                next 
+                my initFields_CustomLoaderHelper
+                break
+            }
+            if {[llength $jctorArgs] == 0} {
+                lappend jctorCalls [list jctor_CustomLoaderHelper_2 {*}$jctorArgs]
+                next 
+                my initFields_CustomLoaderHelper
+                break
+            }
+            ::error "No matching CustomLoaderHelper constructor for [llength $jctorArgs] arguments"
         }
-}
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_CustomLoaderHelper_1 {hashMap pageContext} {
+    }
+    
+    method jctor_CustomLoaderHelper_2 {} {
+    }
+    
 
-
-# throws Exception
-sub setWebappPath {
-    my ($self, $path) = @_;
+    method getWebappPath {} {
         try {
-            my $urlGlobals = 'org::allbinary::globals::AppUrlGlobals'->new();
-            $urlGlobals->setWebappPath($path);
-            'org::allbinary::globals::URLGLOBALS'->init($urlGlobals);
-        } catch ($e) {
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "setWebappPath()", $e);
+            return [::URLGLOBALS::getWebappPath]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            return {}
+        }
+    }
+    
+
+    method setWebappPath {path} {
+        try {
+            set urlGlobals [::AppUrlGlobals new]
+            $urlGlobals setWebappPath $path
+            ::URLGLOBALS::init $urlGlobals
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "setWebappPath()" $e
             }
         }
+    }
+}
+jregisterclass {admin.taghelpers.CustomLoaderHelper} ::CustomLoaderHelper
+
+namespace eval ::CustomLoaderHelper {
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::globals::AppUrlGlobals ();
-use org::allbinary::globals::URLGLOBALS ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-
-1;
 

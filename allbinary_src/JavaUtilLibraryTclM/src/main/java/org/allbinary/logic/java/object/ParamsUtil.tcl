@@ -11,39 +11,43 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.java.anyType
 
-package org::allbinary::logic::java::anyType::ParamsUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::ParamsUtil]} {
+    oo::define ::ParamsUtil superclass ::JObject
+} else {
+oo::class create ::ParamsUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::ParamsUtil {
+    method initDefaults_ParamsUtil {} {
+    }
+    method initFields_ParamsUtil {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.logic.java.anyType.ParamsUtil} ::ParamsUtil
 
-sub viewParams {
-    my ($class, $params) = @_;
-        if (defined($params)) {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            for (my $index = 0; $index < scalar(@{$params}); $index++) {
-                $stringBuffer->append(" ");
-                $stringBuffer->append($params->[$index]->getName());
+namespace eval ::ParamsUtil {
+    proc viewParams {params} {
+        if {[expr {$params ne {}}]} {
+            set stringBuffer [::StringMaker new]
+            for {set index 0} {[expr {$index < [$params length]}]} {jpostincr index 1} {
+                $stringBuffer append " "
+                $stringBuffer append [[$params get $index] getName]
             }
-            return $stringBuffer->toString();
+            return [jstr $stringBuffer]
         } else {
-            return "Params Null";
+            return "Params Null"
         }
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::string::StringMaker ();
-
-1;
 

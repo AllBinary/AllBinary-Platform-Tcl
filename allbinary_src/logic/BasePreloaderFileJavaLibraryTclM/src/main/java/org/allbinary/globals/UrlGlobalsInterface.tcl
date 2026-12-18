@@ -29,9 +29,7 @@ oo::define ::UrlGlobalsInterface {
     }
 
     constructor {} {
-        my initDefaults_UrlGlobalsInterface
         next
-        my initFields_UrlGlobalsInterface
     }
     
 

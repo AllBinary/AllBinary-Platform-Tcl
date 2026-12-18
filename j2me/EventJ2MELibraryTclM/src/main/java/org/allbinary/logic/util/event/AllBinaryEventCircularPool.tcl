@@ -30,9 +30,7 @@ oo::define ::AllBinaryEventCircularPool {
     }
     
     constructor {max} {
-        my initDefaults_AllBinaryEventCircularPool
         next
-        my initFields_AllBinaryEventCircularPool
         my jset OBJECT_ARRAY [jarray $max {} {ClassOrInterfaceType}]
         my jset circularIndexUtil [::CircularIndexUtil::createInstance $max]
     }

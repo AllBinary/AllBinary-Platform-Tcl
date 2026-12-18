@@ -30,9 +30,7 @@ oo::define ::SensorFeature {
     }
     
     constructor {name} {
-        my initDefaults_SensorFeature
         next $name
-        my initFields_SensorFeature
     }
 }
 jregisterclass {org.allbinary.game.configuration.feature.SensorFeature} ::SensorFeature

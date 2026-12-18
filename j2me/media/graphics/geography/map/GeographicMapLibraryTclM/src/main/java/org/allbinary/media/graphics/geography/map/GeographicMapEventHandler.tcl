@@ -24,7 +24,8 @@ oo::class create ::GeographicMapEventHandler {
 
 oo::define ::GeographicMapEventHandler {
     method initDefaults_GeographicMapEventHandler {} {
-        my jset list {}
+        my variable list
+        set list {}
     }
     method initFields_GeographicMapEventHandler {} {
         my jset list [::BasicArrayListD new]
@@ -40,8 +41,9 @@ oo::define ::GeographicMapEventHandler {
     
 
     method addListener {gameLayer} {
-        if {[expr {![[my jget list] contains $gameLayer]}]} {
-            [my jget list] add $gameLayer
+        my variable list
+        if {[expr {![$list contains $gameLayer]}]} {
+            $list add $gameLayer
         }
     }
     
@@ -59,9 +61,10 @@ oo::define ::GeographicMapEventHandler {
     
     method fireEvent {args} {
         if {[llength $args] == 0} {
-        for {set index [[my jget list] size]} {[expr {[jpreincr index -1] >= 0}]} {} {
+        my variable list
+        for {set index [$list size]} {[expr {[jpreincr index -1] >= 0}]} {} {
             try {
-                set gameLayer [[my jget list] get $index]
+                set gameLayer [$list get $index]
                 $gameLayer move
             } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]

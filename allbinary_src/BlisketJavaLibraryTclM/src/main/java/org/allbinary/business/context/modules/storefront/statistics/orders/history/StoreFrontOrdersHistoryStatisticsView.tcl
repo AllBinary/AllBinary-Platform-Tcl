@@ -11,45 +11,42 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.context.modules.storefront.statistics.orders.history
 
-package org::allbinary::business::context::modules::storefront::statistics::orders::history::StoreFrontOrdersHistoryStatisticsView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::data::tree::dom::DomNodeInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{storeFrontOrdersHistoryStatisticsInterface} = undef;
+if {[info object isa class ::StoreFrontOrdersHistoryStatisticsView]} {
+    oo::define ::StoreFrontOrdersHistoryStatisticsView superclass ::JObject
+} else {
+oo::class create ::StoreFrontOrdersHistoryStatisticsView {
+    superclass ::JObject
+}
 }
 
+oo::define ::StoreFrontOrdersHistoryStatisticsView {
+    method initDefaults_StoreFrontOrdersHistoryStatisticsView {} {
+        my variable storeFrontOrdersHistoryStatisticsInterface
+        set storeFrontOrdersHistoryStatisticsInterface {}
+    }
+    method initFields_StoreFrontOrdersHistoryStatisticsView {} {
+        
+        return
+    }
+    
+    constructor {storeFrontOrdersHistoryStatisticsInterface} {
+        my initDefaults_StoreFrontOrdersHistoryStatisticsView
+        next
+        my jset storeFrontOrdersHistoryStatisticsInterface $storeFrontOrdersHistoryStatisticsInterface
+    }
+    
 
-sub new {
-    my ($class, $storeFrontOrdersHistoryStatisticsInterface) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{storeFrontOrdersHistoryStatisticsInterface} = $storeFrontOrdersHistoryStatisticsInterface;
-    return $self;
+    method toXmlNode {document} {
+        set hashMap [[my jget storeFrontOrdersHistoryStatisticsInterface] toHashMap]
+        set node [::ModDomHelper::createNameValueNodes $document [[::StoreFrontOrdersHistoryStatisticsData::getInstance] jget NAME] $hashMap]
+        return $node
+    }
+}
+jregisterclass {org.allbinary.business.context.modules.storefront.statistics.orders.history.StoreFrontOrdersHistoryStatisticsView} ::StoreFrontOrdersHistoryStatisticsView {::DomNodeInterface}
+
+namespace eval ::StoreFrontOrdersHistoryStatisticsView {
 }
 
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-        my $hashMap = $self->{storeFrontOrdersHistoryStatisticsInterface}->toHashMap();
-        my $node = 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, 'org::allbinary::business::context::modules::storefront::statistics::orders::history::StoreFrontOrdersHistoryStatisticsData'->getInstance()->{NAME}, $hashMap);
-        return $node;
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::business::context::modules::storefront::statistics::orders::history::StoreFrontOrdersHistoryStatisticsData ();
-
-1;
 

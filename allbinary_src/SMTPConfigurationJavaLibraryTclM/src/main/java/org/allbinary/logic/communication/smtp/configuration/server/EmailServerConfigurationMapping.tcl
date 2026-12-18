@@ -11,62 +11,57 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.smtp.configuration.server
 
-package org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationMapping;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::data::tables::TableMappingInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{emailServerConfigurationInterface} = undef;
+if {[info object isa class ::EmailServerConfigurationMapping]} {
+    oo::define ::EmailServerConfigurationMapping superclass ::JObject
+} else {
+oo::class create ::EmailServerConfigurationMapping {
+    superclass ::JObject
+}
 }
 
+oo::define ::EmailServerConfigurationMapping {
+    method initDefaults_EmailServerConfigurationMapping {} {
+        my variable emailServerConfigurationInterface
+        set emailServerConfigurationInterface {}
+    }
+    method initFields_EmailServerConfigurationMapping {} {
+        
+        return
+    }
+    
+    constructor {emailServerConfigurationInterface} {
+        my initDefaults_EmailServerConfigurationMapping
+        next
+        my jset emailServerConfigurationInterface $emailServerConfigurationInterface
+    }
+    
 
-sub new {
-    my ($class, $emailServerConfigurationInterface) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{emailServerConfigurationInterface} = $emailServerConfigurationInterface;
-    return $self;
+    method toHashMap {} {
+        my variable emailServerConfigurationInterface
+        set hashMap [[::StdUtil::getInstance] createHashMap]
+        $hashMap put [::EmailServerConfigurationData::staticGet_SERVER] [$emailServerConfigurationInterface getSmtpServer]
+        $hashMap put [::EmailServerConfigurationData::staticGet_ACCOUNT] [$emailServerConfigurationInterface getAccountName]
+        $hashMap put [::EmailServerConfigurationData::staticGet_PASSWORD] [$emailServerConfigurationInterface getPassword]
+        return $hashMap
+    }
+    
+
+    method getKey {} {
+        return [::EmailServerConfigurationData::staticGet_NAME]
+    }
+    
+
+    method toVector {} {
+        set vector [::BasicArrayListD new]
+        $vector add [[my jget emailServerConfigurationInterface] getSmtpServer]
+        return $vector
+    }
+}
+jregisterclass {org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfigurationMapping} ::EmailServerConfigurationMapping {::TableMappingInterface}
+
+namespace eval ::EmailServerConfigurationMapping {
 }
 
-
-sub toHashMap {
-    my ($self) = @_;
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $hashMap->put($org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData::SERVER, $self->{emailServerConfigurationInterface}->getSmtpServer());
-        $hashMap->put($org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData::ACCOUNT, $self->{emailServerConfigurationInterface}->getAccountName());
-        $hashMap->put($org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData::PASSWORD, $self->{emailServerConfigurationInterface}->getPassword());
-        return $hashMap;
-}
-
-
-# throws Exception
-sub getKey {
-    my ($self) = @_;
-        return $org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData::NAME;
-}
-
-
-# throws Exception
-sub toVector {
-    my ($self) = @_;
-        my $vector = 'org::allbinary::util::BasicArrayListD'->new();
-        $vector->add($self->{emailServerConfigurationInterface}->getSmtpServer());
-        return $vector;
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::data::tables::TableMappingInterface ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData ();
-
-1;
 

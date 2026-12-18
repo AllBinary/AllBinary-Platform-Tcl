@@ -23,7 +23,8 @@ oo::class create ::AxisMathVectorUtil {
 
 oo::define ::AxisMathVectorUtil {
     method initDefaults_AxisMathVectorUtil {} {
-        my jset noDecimalTrigTable {}
+        my variable noDecimalTrigTable
+        set noDecimalTrigTable {}
     }
     method initFields_AxisMathVectorUtil {} {
         my jset noDecimalTrigTable [::NoDecimalTrigTable::getInstance]

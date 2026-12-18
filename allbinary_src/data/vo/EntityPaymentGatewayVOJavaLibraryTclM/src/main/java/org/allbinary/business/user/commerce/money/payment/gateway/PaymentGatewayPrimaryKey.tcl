@@ -11,74 +11,72 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.money.payment.gateway
 
-package org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayPrimaryKey;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{storeName} = undef;
-    $self->{name} = undef;
+if {[info object isa class ::PaymentGatewayPrimaryKey]} {
+    oo::define ::PaymentGatewayPrimaryKey superclass ::JObject
+} else {
+oo::class create ::PaymentGatewayPrimaryKey {
+    superclass ::JObject
+}
 }
 
+oo::define ::PaymentGatewayPrimaryKey {
+    method initDefaults_PaymentGatewayPrimaryKey {} {
+        my variable storeName name
+        set storeName {}
+        set name {}
+    }
+    method initFields_PaymentGatewayPrimaryKey {} {
+        
+        
+        return
+    }
+    
+    constructor {storeName gatewayName} {
+        my initDefaults_PaymentGatewayPrimaryKey
+        next
+        my setStoreName $storeName
+        my setName $gatewayName
+    }
+    
 
-sub new {
-    my ($class, $storeName, $gatewayName) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->setStoreName($storeName);
-        $self->setName($gatewayName);
-    return $self;
+    method getStoreName {} {
+        return [my jget storeName]
+    }
+    
+
+    method setStoreName {storeName} {
+        my jset storeName $storeName
+    }
+    
+
+    method getName {} {
+        return [my jget name]
+    }
+    
+
+    method setName {name} {
+        my jset name $name
+    }
+    
+
+    method toString {} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [{::PaymentGatewayPrimaryKey} getName]
+        $stringBuffer append [{::StoreFront} getName]
+        $stringBuffer append " ="
+        $stringBuffer append [my getStoreName]
+        $stringBuffer append [[::CommonSeps::getInstance] jget SPACE]
+        $stringBuffer append [{::PaymentGateway} getName]
+        $stringBuffer append "="
+        $stringBuffer append [my getName]
+        return [jstr $stringBuffer]
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayPrimaryKey} ::PaymentGatewayPrimaryKey {::Serializable}
+
+namespace eval ::PaymentGatewayPrimaryKey {
 }
 
-
-sub getStoreName {
-    my ($self) = @_;
-        return $self->{storeName};
-}
-
-
-sub setStoreName {
-    my ($self, $storeName) = @_;
-        $self->{storeName} = $storeName;
-}
-
-
-sub getName {
-    my ($self) = @_;
-        return $self->{name};
-}
-
-
-sub setName {
-    my ($self, $name) = @_;
-        $self->{name} = $name;
-}
-
-
-sub toString {
-    my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayPrimaryKey'->getName());
-        $stringBuffer->append('org::allbinary::business::context::modules::storefront::StoreFront'->getName());
-        $stringBuffer->append(" =");
-        $stringBuffer->append($self->getStoreName());
-        $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE});
-        $stringBuffer->append('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGateway'->getName());
-        $stringBuffer->append("=");
-        $stringBuffer->append($self->getName());
-        return $stringBuffer->toString();
-}
-
-use java::lang::Object ();
-use org::allbinary::business::context::modules::storefront::StoreFront ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonSeps ();
-
-1;
 

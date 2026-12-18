@@ -23,11 +23,12 @@ oo::class create ::ExitRunnable {
 
 oo::define ::ExitRunnable {
     method initDefaults_ExitRunnable {} {
-        my jset logUtil {}
-        my jset commonStrings {}
-        my jset midlet {}
-        my jset processor {}
-        my jset isProgress false
+        my variable logUtil commonStrings midlet processor isProgress
+        set logUtil {}
+        set commonStrings {}
+        set midlet {}
+        set processor {}
+        set isProgress false
     }
     method initFields_ExitRunnable {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -49,21 +50,22 @@ oo::define ::ExitRunnable {
     
 
     method run {} {
+        my variable logUtil commonStrings midlet processor
         try {
-            [my jget logUtil] putF [[my jget commonStrings] jget START_RUNNABLE] [self] [[my jget commonStrings] jget RUN]
-            [my jget midlet] destroyAppInRunnable false [my jget isProgress]
-            [my jget midlet] setDisplay [::NullCanvas::staticGet_NULL_CANVAS]
-            [my jget midlet] notifyDestroyed
-            [my jget logUtil] putF [[my jget commonStrings] jget END_RUNNABLE] [self] [[my jget commonStrings] jget RUN]
-            [my jget processor] process
+            $logUtil putF [$commonStrings jget START_RUNNABLE] [self] [$commonStrings jget RUN]
+            $midlet destroyAppInRunnable false [my jget isProgress]
+            $midlet setDisplay [::NullCanvas::staticGet_NULL_CANVAS]
+            $midlet notifyDestroyed
+            $logUtil putF [$commonStrings jget END_RUNNABLE] [self] [$commonStrings jget RUN]
+            $processor process
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
-            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget RUN] $e
+            $logUtil put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget RUN] $e
             try {
-                [my jget processor] process
+                $processor process
             } on error {e2 jcatchOptions} {
             set e2 [jcaughtThrowable $e2 $jcatchOptions]
-                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget RUN] $e
+                $logUtil put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget RUN] $e
             }
         }
     }

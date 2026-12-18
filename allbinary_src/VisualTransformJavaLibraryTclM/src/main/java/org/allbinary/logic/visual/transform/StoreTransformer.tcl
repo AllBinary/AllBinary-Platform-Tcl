@@ -11,31 +11,32 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicTransformer}
 
-package org::allbinary::logic::visual::transform::StoreTransformer;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::visual::transform::BasicTransformer';
-
-
-
-sub new {
-    my ($class, $abeClientInformation, $transformInfoInterface) = @_;
-    my $self = $class->SUPER::new($abeClientInformation, $transformInfoInterface);
-        # super(...) made $self above
-        $self->setURIResolver('org::allbinary::data::tree::dom::StoreUriResolver'->new($self->getTransformInfoInterface(), $self->getURIResolver()));
-    return $self;
+if {[info object isa class ::StoreTransformer]} {
+    oo::define ::StoreTransformer superclass ::BasicTransformer
+} else {
+oo::class create ::StoreTransformer {
+    superclass ::BasicTransformer
+}
 }
 
-use java::lang::Object ();
-# use javax::xml::transform::URIResolver ();
-use org::allbinary::data::tree::dom::BasicUriResolver ();
-use org::allbinary::data::tree::dom::StoreUriResolver ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::allbinary::logic::visual::transform::BasicTransformer ();
+oo::define ::StoreTransformer {
+    method initDefaults_StoreTransformer {} {
+    }
+    method initFields_StoreTransformer {} {
+        return
+    }
+    
+    constructor {abeClientInformation transformInfoInterface} {
+        next $abeClientInformation $transformInfoInterface
+        my setURIResolver [::StoreUriResolver new [my getTransformInfoInterface] [my getURIResolver]]
+    }
+}
+jregisterclass {org.allbinary.logic.visual.transform.StoreTransformer} ::StoreTransformer
 
-1;
+namespace eval ::StoreTransformer {
+}
+
 

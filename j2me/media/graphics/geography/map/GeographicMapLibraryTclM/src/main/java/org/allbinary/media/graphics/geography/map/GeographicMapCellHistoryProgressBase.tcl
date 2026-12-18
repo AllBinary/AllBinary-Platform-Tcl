@@ -30,9 +30,7 @@ oo::define ::GeographicMapCellHistoryProgressBase {
     
     
     constructor {} {
-        my initDefaults_GeographicMapCellHistoryProgressBase
         next
-        my initFields_GeographicMapCellHistoryProgressBase
     }
     
 

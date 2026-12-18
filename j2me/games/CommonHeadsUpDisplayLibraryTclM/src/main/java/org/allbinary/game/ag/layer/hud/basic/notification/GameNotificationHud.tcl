@@ -24,8 +24,9 @@ oo::class create ::GameNotificationHud {
 
 oo::define ::GameNotificationHud {
     method initDefaults_GameNotificationHud {} {
-        my jset METHOD_NAME {}
-        my jset lastGameNotificationEvent {}
+        my variable METHOD_NAME lastGameNotificationEvent
+        set METHOD_NAME {}
+        set lastGameNotificationEvent {}
     }
     method initFields_GameNotificationHud {} {
         my jset METHOD_NAME "onGameNotificationEvent"
@@ -46,7 +47,8 @@ oo::define ::GameNotificationHud {
     
 
     method onGameNotificationEvent {gameNotificationEvent} {
-        if {[expr {[my jget lastGameNotificationEvent] ne $gameNotificationEvent}]} {
+        my variable lastGameNotificationEvent
+        if {[expr {$lastGameNotificationEvent ne $gameNotificationEvent}]} {
             my jset lastGameNotificationEvent $gameNotificationEvent
             [my jget logUtil] putF [$gameNotificationEvent getString] [self] [my jget METHOD_NAME]
         }

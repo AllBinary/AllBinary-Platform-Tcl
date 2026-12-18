@@ -25,7 +25,8 @@ oo::class create ::AbeClientInformation {
 
 oo::define ::AbeClientInformation {
     method initDefaults_AbeClientInformation {} {
-        my jset logUtil {}
+        my variable logUtil
+        set logUtil {}
     }
     method initFields_AbeClientInformation {} {
         my jset logUtil [::LogUtil::getInstance]

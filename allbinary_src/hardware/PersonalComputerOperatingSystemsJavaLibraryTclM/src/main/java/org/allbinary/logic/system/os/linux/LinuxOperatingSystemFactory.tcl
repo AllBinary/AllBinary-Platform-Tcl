@@ -23,7 +23,8 @@ oo::class create ::LinuxOperatingSystemFactory {
 
 oo::define ::LinuxOperatingSystemFactory {
     method initDefaults_LinuxOperatingSystemFactory {} {
-        my jset logUtil {}
+        my variable logUtil
+        set logUtil {}
     }
     method initFields_LinuxOperatingSystemFactory {} {
         my jset logUtil [::LogUtil::getInstance]

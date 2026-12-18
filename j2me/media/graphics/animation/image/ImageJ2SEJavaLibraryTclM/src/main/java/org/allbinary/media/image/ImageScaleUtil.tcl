@@ -11,97 +11,104 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image
 
-package org::allbinary::media::image::ImageScaleUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::image::ImageScaleUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{imageUtil} = 'org::allbinary::media::image::ImageUtil'->getInstance();
-    $self->{imageJ2SEUtil} = 'org::allbinary::media::image::ImageJ2SEUtil'->getInstance();
-    $self->{imageCreationUtil} = 'org::allbinary::media::image::ImageCreationUtil'->getInstance();
+if {[info object isa class ::ImageScaleUtil]} {
+    oo::define ::ImageScaleUtil superclass ::JObject
+} else {
+oo::class create ::ImageScaleUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::ImageScaleUtil {
+    method initDefaults_ImageScaleUtil {} {
+        my variable imageUtil imageJ2SEUtil imageCreationUtil
+        set imageUtil {}
+        set imageJ2SEUtil {}
+        set imageCreationUtil {}
+    }
+    method initFields_ImageScaleUtil {} {
+        my jset imageUtil [::ImageUtil::getInstance]
+        my jset imageJ2SEUtil [::ImageJ2SEUtil::getInstance]
+        my jset imageCreationUtil [::ImageCreationUtil::getInstance]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_ImageScaleUtil
+        next
+        my initFields_ImageScaleUtil
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::media::image::ImageScaleUtil::instance;
-}
+    method createImage2 {imageCache originalImage scaleNominatorX scaleDenominatorX scaleNominatorY scaleDenominatorY cached} {
+        return [my createImage3 $imageCache $originalImage $scaleNominatorX $scaleDenominatorX $scaleNominatorY $scaleDenominatorY $cached true]
+    }
+    
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-# throws Exception
-sub createImage2 {
-    my ($self, $imageCache, $originalImage, $scaleNominatorX, $scaleDenominatorX, $scaleNominatorY, $scaleDenominatorY, $cached) = @_;
-        return $self->createImage3($imageCache, $originalImage, $scaleNominatorX, $scaleDenominatorX, $scaleNominatorY, $scaleDenominatorY, $cached, 1);
-}
-
-
-# throws Exception
-sub createImage3 {
-    my ($self, $imageCache, $originalImage, $scaleNominatorX, $scaleDenominatorX, $scaleNominatorY, $scaleDenominatorY, $cached, $mutable) = @_;
-        my $width = $originalImage->getWidth();
-        my $height = $originalImage->getHeight();
-        my $scaleX = $scaleNominatorX / $scaleDenominatorX;
-        my $scaleY = $scaleNominatorY / $scaleDenominatorY;
-        my $image = undef;
-        if ($cached) {
-            $image = $imageCache->get(ref($self), int(($width * $scaleX)), int(($height * $scaleY)));
+    method createImage3 {imageCache originalImage scaleNominatorX scaleDenominatorX scaleNominatorY scaleDenominatorY cached mutable} {
+        set width [$originalImage getWidth]
+        set height [$originalImage getHeight]
+        set scaleX [expr {$scaleNominatorX / $scaleDenominatorX}]
+        set scaleY [expr {$scaleNominatorY / $scaleDenominatorY}]
+        set image {}
+        if {$cached} {
+            set image [$imageCache get [jclassname [self]] [jint [jd2i [expr {[expr {double($width)}] * $scaleX}]]] [jint [jd2i [expr {[expr {double($height)}] * $scaleY}]]]]
         } else {
-            $image = $imageCache->get("createImage", int(($width * $scaleX)), int(($height * $scaleY)));
+            set image [$imageCache get "createImage" [jint [jd2i [expr {[expr {double($width)}] * $scaleX}]]] [jint [jd2i [expr {[expr {double($height)}] * $scaleY}]]]]
         }
-        $self->scale($originalImage, $image, $scaleX, $scaleY, 1);
-        return $image;
+        my scale $originalImage $image $scaleX $scaleY true
+        return $image
+    }
+    
+
+    method scale2 {originalImage originalImageArray ximageToShowArray unused scaleX scaleY maxScaleX maxScaleY} {
+        if {[expr {[expr {[expr {$maxScaleX * [expr {double([$originalImage getWidth])}]}] > [expr {double([[$originalImageArray get 0] getWidth])}]}] || [expr {[expr {$maxScaleY * [expr {double([$originalImage getHeight])}]}] > [expr {double([[$originalImageArray get 0] getHeight])}]}]}]} {
+            $originalImageArray set 0 [[my jget imageCreationUtil] createImage [$originalImage getWidth] [$originalImage getHeight] $maxScaleX $maxScaleY]
+        }
+        my scale $originalImage [$originalImageArray get 0] $scaleX $scaleY false
+    }
+    
+
+    method scale {originalImage newMaxSizeImage scaleX scaleY clear} {
+        my variable imageUtil
+        set bufferedImage [$imageUtil getBufferedImage $originalImage]
+        set newBufferedImage [$imageUtil getBufferedImage $newMaxSizeImage]
+        set at [::AffineTransform::getScaleInstance $scaleX $scaleY]
+        set g [$newBufferedImage createGraphics]
+        if {$clear} {
+            $g setBackground [[my jget imageJ2SEUtil] jget TRANSPARENT_COLOR]
+            $g clearRect 0 0 [$newBufferedImage getWidth] [$newBufferedImage getHeight]
+        }
+        $g drawRenderedImage $bufferedImage $at
+        $g dispose
+    }
+}
+jregisterclass {org.allbinary.media.image.ImageScaleUtil} ::ImageScaleUtil
+
+namespace eval ::ImageScaleUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::ImageScaleUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::ImageScaleUtil::staticGet_instance]
+    }
 }
 
-
-# throws Exception
-sub scale2 {
-    my ($self, $originalImage, $originalImageArray, $ximageToShowArray, $unused, $scaleX, $scaleY, $maxScaleX, $maxScaleY) = @_;
-        if ($maxScaleX * $originalImage->getWidth() > $originalImageArray->[0]->getWidth() || $maxScaleY * $originalImage->getHeight() > $originalImageArray->[0]->getHeight()) {
-            $originalImageArray->[0] = $self->{imageCreationUtil}->createImage($originalImage->getWidth(), $originalImage->getHeight(), $maxScaleX, $maxScaleY);
-        }
-        $self->scale($originalImage, $originalImageArray->[0], $scaleX, $scaleY, 0);
-}
-
-
-sub scale {
-    my ($self, $originalImage, $newMaxSizeImage, $scaleX, $scaleY, $clear) = @_;
-        my $bufferedImage = $self->{imageUtil}->getBufferedImage($originalImage);
-        my $newBufferedImage = $self->{imageUtil}->getBufferedImage($newMaxSizeImage);
-        my $at = 'java::awt::geom::AffineTransform'->getScaleInstance($scaleX, $scaleY);
-        my $g = $newBufferedImage->createGraphics();
-        if ($clear) {
-            $g->setBackground($self->{imageJ2SEUtil}->{TRANSPARENT_COLOR});
-            $g->clearRect(0, 0, $newBufferedImage->getWidth(), $newBufferedImage->getHeight());
-        }
-        $g->drawRenderedImage($bufferedImage, $at);
-        $g->dispose();
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use java::awt::Graphics2D ();
-# use java::awt::geom::AffineTransform ();
-# use java::awt::image::BufferedImage ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::image::ImageCache ();
-use org::allbinary::media::image::ImageUtil ();
-use org::allbinary::media::image::ImageJ2SEUtil ();
-use org::allbinary::media::image::ImageCreationUtil ();
-
-1;
 

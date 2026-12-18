@@ -1,13 +1,24 @@
 # Generated Code Do Not Modify
+# package org.osgi.framework
 
-# Java interface
-package org::osgi::framework::BundleActivator;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
+if {[info object isa class ::BundleActivator]} {
+    oo::define ::BundleActivator superclass ::JObject
+} else {
+oo::class create ::BundleActivator {
+    superclass ::JObject
+}
+}
 
+oo::define ::BundleActivator {
+    method initDefaults_BundleActivator {} {
+    }
+    method initFields_BundleActivator {} {
+        return
+    }
+}
+jregisterclass {org.osgi.framework.BundleActivator} ::BundleActivator
 
+namespace eval ::BundleActivator {
+}
 
-1;
 

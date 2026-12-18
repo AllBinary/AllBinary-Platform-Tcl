@@ -11,30 +11,36 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.smtp.queue
 
-# Java interface
-package org::allbinary::logic::communication::smtp::queue::EmailQueueInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-# throws Exception
-sub offer {
-    my ($self, $emailInterface) = @_;
-    die "abstract method offer";
+if {[info object isa class ::EmailQueueInterface]} {
+    oo::define ::EmailQueueInterface superclass ::JObject
+} else {
+oo::class create ::EmailQueueInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::EmailQueueInterface {
+    method initDefaults_EmailQueueInterface {} {
+    }
+    method initFields_EmailQueueInterface {} {
+        return
+    }
+    
 
-# throws Exception
-sub remove {
-    my ($self) = @_;
-    die "abstract method remove";
+    method offer {emailInterface} {
+        ::error [jexception AbstractMethodError offer]
+    }
+    
+
+    method remove {} {
+        ::error [jexception AbstractMethodError remove]
+    }
+}
+jregisterclass {org.allbinary.logic.communication.smtp.queue.EmailQueueInterface} ::EmailQueueInterface
+
+namespace eval ::EmailQueueInterface {
 }
 
-use org::allbinary::logic::communication::smtp::EmailInterface ();
-
-1;
 

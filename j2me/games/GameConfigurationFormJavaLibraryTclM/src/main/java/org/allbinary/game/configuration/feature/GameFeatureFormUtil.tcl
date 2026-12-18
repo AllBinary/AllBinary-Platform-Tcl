@@ -23,8 +23,9 @@ oo::class create ::GameFeatureFormUtil {
 
 oo::define ::GameFeatureFormUtil {
     method initDefaults_GameFeatureFormUtil {} {
-        my jset logUtil {}
-        my jset meUtil {}
+        my variable logUtil meUtil
+        set logUtil {}
+        set meUtil {}
     }
     method initFields_GameFeatureFormUtil {} {
         my jset logUtil [::LogUtil::getInstance]

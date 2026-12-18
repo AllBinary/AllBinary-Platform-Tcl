@@ -24,7 +24,8 @@ oo::class create ::ViewPositionEventHandler {
 
 oo::define ::ViewPositionEventHandler {
     method initDefaults_ViewPositionEventHandler {} {
-        my jset list {}
+        my variable list
+        set list {}
     }
     method initFields_ViewPositionEventHandler {} {
         my jset list [::BasicArrayListD new]
@@ -40,8 +41,9 @@ oo::define ::ViewPositionEventHandler {
     
 
     method addListener {layerInterface} {
-        if {[expr {![[my jget list] contains $layerInterface]}]} {
-            [my jget list] add $layerInterface
+        my variable list
+        if {[expr {![$list contains $layerInterface]}]} {
+            $list add $layerInterface
         }
     }
     
@@ -59,9 +61,10 @@ oo::define ::ViewPositionEventHandler {
     
 
     method fireEvent {eventObject} {
-        for {set index [[my jget list] size]} {[expr {[jpreincr index -1] >= 0}]} {} {
+        my variable list
+        for {set index [$list size]} {[expr {[jpreincr index -1] >= 0}]} {} {
             try {
-                set layerInterface [[[my jget list] jget objectArray] get $index]
+                set layerInterface [[$list jget objectArray] get $index]
                 $layerInterface onChangeEvent $eventObject
             } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]

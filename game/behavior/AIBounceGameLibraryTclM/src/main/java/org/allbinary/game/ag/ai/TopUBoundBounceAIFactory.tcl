@@ -29,9 +29,7 @@ oo::define ::TopUBoundBounceAIFactory {
     }
 
     constructor {} {
-        my initDefaults_TopUBoundBounceAIFactory
         next
-        my initFields_TopUBoundBounceAIFactory
     }
     
 

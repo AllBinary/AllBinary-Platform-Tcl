@@ -11,39 +11,42 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.generator
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::UniqueIdGenerator}
 
-package org::allbinary::data::generator::OrderHistoryIdGenerator;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::data::generator::UniqueIdGenerator';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{IDFILE} = "orderhistoryId";
+if {[info object isa class ::OrderHistoryIdGenerator]} {
+    oo::define ::OrderHistoryIdGenerator superclass ::UniqueIdGenerator
+} else {
+oo::class create ::OrderHistoryIdGenerator {
+    superclass ::UniqueIdGenerator
+}
 }
 
+oo::define ::OrderHistoryIdGenerator {
+    method initDefaults_OrderHistoryIdGenerator {} {
+        my variable IDFILE
+        set IDFILE {}
+    }
+    method initFields_OrderHistoryIdGenerator {} {
+        my jset IDFILE "orderhistoryId"
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_OrderHistoryIdGenerator
+        next
+        my initFields_OrderHistoryIdGenerator
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [::URLGLOBALS::getMainPath]
+        $stringBuffer append [[::PATH_GLOBALS::getInstance] jget INIT_PATH]
+        $stringBuffer append [my jget IDFILE]
+        $stringBuffer append [::UniqueIdGenerator::staticGet_EXT]
+        my [jsupermethod [self class] setFile] [jstr $stringBuffer] [my jget IDFILE]
+    }
+}
+jregisterclass {org.allbinary.data.generator.OrderHistoryIdGenerator} ::OrderHistoryIdGenerator
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append('org::allbinary::globals::URLGLOBALS'->getMainPath());
-        $stringBuffer->append('org::allbinary::globals::PATH_GLOBALS'->getInstance()->{INIT_PATH});
-        $stringBuffer->append($self->{IDFILE});
-        $stringBuffer->append($org::allbinary::data::generator::UniqueIdGenerator::EXT);
-        $self->SUPER::setFile($stringBuffer->toString(), $self->{IDFILE});
-    return $self;
+namespace eval ::OrderHistoryIdGenerator {
 }
 
-use java::lang::Object ();
-use org::allbinary::globals::PATH_GLOBALS ();
-use org::allbinary::globals::URLGLOBALS ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::data::generator::UniqueIdGenerator ();
-
-1;
 

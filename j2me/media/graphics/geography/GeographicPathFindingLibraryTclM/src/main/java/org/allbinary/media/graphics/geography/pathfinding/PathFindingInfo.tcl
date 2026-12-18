@@ -23,10 +23,11 @@ oo::class create ::PathFindingInfo {
 
 oo::define ::PathFindingInfo {
     method initDefaults_PathFindingInfo {} {
-        my jset pathFinder {}
-        my jset startPathFindingNodeList {}
-        my jset endPathFindingNodeList {}
-        my jset pathFindingNodeCostInfoFactoryInterface {}
+        my variable pathFinder startPathFindingNodeList endPathFindingNodeList pathFindingNodeCostInfoFactoryInterface
+        set pathFinder {}
+        set startPathFindingNodeList {}
+        set endPathFindingNodeList {}
+        set pathFindingNodeCostInfoFactoryInterface {}
     }
     method initFields_PathFindingInfo {} {
         my jset pathFinder [::GeographicPathFinderBase::staticGet_NULL_GEOGRAPHIC_PATH_FINDER_BASE]

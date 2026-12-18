@@ -30,9 +30,7 @@ oo::define ::TouchButtonAndroidResources {
     }
 
     constructor {} {
-        my initDefaults_TouchButtonAndroidResources
         next
-        my initFields_TouchButtonAndroidResources
     }
     
 

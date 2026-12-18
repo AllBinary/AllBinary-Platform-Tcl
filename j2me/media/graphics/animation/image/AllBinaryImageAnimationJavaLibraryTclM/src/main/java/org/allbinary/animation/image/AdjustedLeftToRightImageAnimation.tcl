@@ -24,8 +24,9 @@ oo::class create ::AdjustedLeftToRightImageAnimation {
 
 oo::define ::AdjustedLeftToRightImageAnimation {
     method initDefaults_AdjustedLeftToRightImageAnimation {} {
-        my jset dx 0
-        my jset dy 0
+        my variable dx dy
+        set dx 0
+        set dy 0
     }
     method initFields_AdjustedLeftToRightImageAnimation {} {
         
@@ -36,7 +37,6 @@ oo::define ::AdjustedLeftToRightImageAnimation {
     constructor {image sequenceArray dx dy animationBehavior} {
         my initDefaults_AdjustedLeftToRightImageAnimation
         next $image $sequenceArray $animationBehavior
-        my initFields_AdjustedLeftToRightImageAnimation
         my init $dx $dy
     }
     

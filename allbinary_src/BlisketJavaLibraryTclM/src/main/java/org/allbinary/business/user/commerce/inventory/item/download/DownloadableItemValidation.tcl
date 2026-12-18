@@ -11,185 +11,186 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.inventory.item.download
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Validation}
 
-package org::allbinary::business::user::commerce::inventory::item::download::DownloadableItemValidation;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::control::validate::Validation';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{downloadableItem} = undef;
+if {[info object isa class ::DownloadableItemValidation]} {
+    oo::define ::DownloadableItemValidation superclass ::Validation
+} else {
+oo::class create ::DownloadableItemValidation {
+    superclass ::Validation
+}
 }
 
+oo::define ::DownloadableItemValidation {
+    method initDefaults_DownloadableItemValidation {} {
+        my variable logUtil downloadableItem
+        set logUtil {}
+        set downloadableItem {}
+    }
+    method initFields_DownloadableItemValidation {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        return
+    }
+    
+    constructor {downloadableItem} {
+        my initDefaults_DownloadableItemValidation
+        next
+        my initFields_DownloadableItemValidation
+        my jset downloadableItem $downloadableItem
+    }
+    
 
-sub new {
-    my ($class, $downloadableItem) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{downloadableItem} = $downloadableItem;
-    return $self;
-}
-
-
-sub isValid {
-    my ($self) = @_;
+    method isValid {} {
+        my variable downloadableItem
         try {
-            if (!defined($self->{downloadableItem}->getId()) || $self->{downloadableItem}->getId()->length() < 1 || $self->{downloadableItem}->getId()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM) {
-                return 0;
+            if {[expr {[expr {[expr {[$downloadableItem getId] eq {}}] || [expr {[[$downloadableItem getId] length] < 1}]}] || [expr {[[$downloadableItem getId] length] > [::AbSqlData::staticGet_MAXNUM]}]}]} {
+                return false
             }
-            if (defined($self->{downloadableItem}->getId()) && !'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isNumber($self->{downloadableItem}->getId())) {
-                return 0;
+            if {[expr {[expr {[$downloadableItem getId] ne {}}] && [expr {![[::StringValidationUtil::getInstance] isNumber [$downloadableItem getId]]}]}]} {
+                return false
             }
-            if (!defined($self->{downloadableItem}->getSystem()) || $self->{downloadableItem}->getSystem()->length() < 1 || $self->{downloadableItem}->getSystem()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING) {
-                return 0;
+            if {[expr {[expr {[expr {[$downloadableItem getSystem] eq {}}] || [expr {[[$downloadableItem getSystem] length] < 1}]}] || [expr {[[$downloadableItem getSystem] length] > [::AbSqlData::staticGet_MAXSTRING]}]}]} {
+                return false
             }
-            if (!defined($self->{downloadableItem}->getPlatform()) || $self->{downloadableItem}->getPlatform()->length() < 1 || $self->{downloadableItem}->getPlatform()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING) {
-                return 0;
+            if {[expr {[expr {[expr {[$downloadableItem getPlatform] eq {}}] || [expr {[[$downloadableItem getPlatform] length] < 1}]}] || [expr {[[$downloadableItem getPlatform] length] > [::AbSqlData::staticGet_MAXSTRING]}]}]} {
+                return false
             }
-            if (!defined($self->{downloadableItem}->getSpecialName()) || $self->{downloadableItem}->getSpecialName()->length() < 0 || $self->{downloadableItem}->getSpecialName()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING) {
-                return 0;
+            if {[expr {[expr {[expr {[$downloadableItem getSpecialName] eq {}}] || [expr {[[$downloadableItem getSpecialName] length] < 0}]}] || [expr {[[$downloadableItem getSpecialName] length] > [::AbSqlData::staticGet_MAXSTRING]}]}]} {
+                return false
             }
-            if (!defined($self->{downloadableItem}->getVersion()) || $self->{downloadableItem}->getVersion()->length() < 1 || $self->{downloadableItem}->getVersion()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING) {
-                return 0;
+            if {[expr {[expr {[expr {[$downloadableItem getVersion] eq {}}] || [expr {[[$downloadableItem getVersion] length] < 1}]}] || [expr {[[$downloadableItem getVersion] length] > [::AbSqlData::staticGet_MAXSTRING]}]}]} {
+                return false
             }
-            if (!defined($self->{downloadableItem}->getChanges()) || $self->{downloadableItem}->getChanges()->length() < 1 || $self->{downloadableItem}->getChanges()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB) {
-                return 0;
+            if {[expr {[expr {[expr {[$downloadableItem getChanges] eq {}}] || [expr {[[$downloadableItem getChanges] length] < 1}]}] || [expr {[[$downloadableItem getChanges] length] > [::AbSqlData::staticGet_MAXBLOB]}]}]} {
+                return false
             }
-            if (!defined($self->{downloadableItem}->getSize())) {
-                return 0;
+            if {[expr {[$downloadableItem getSize] eq {}}]} {
+                return false
             } else {
-                my $size = $self->{downloadableItem}->getSize()->toString();
-                if (length($size) < 1 || length($size) > $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM) {
-                    return 0;
+                set size [jstr [$downloadableItem getSize]]
+                if {[expr {[expr {[string length $size] < 1}] || [expr {[string length $size] > [::AbSqlData::staticGet_MAXNUM]}]}]} {
+                    return false
                 }
             }
-            if (!defined($self->{downloadableItem}->getValidTime())) {
-                return 0;
+            if {[expr {[$downloadableItem getValidTime] eq {}}]} {
+                return false
             } else {
-                my $size = $self->{downloadableItem}->getValidTime()->toString();
-                if (length($size) < 1 || length($size) > $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM) {
-                    return 0;
+                set size [jstr [$downloadableItem getValidTime]]
+                if {[expr {[expr {[string length $size] < 1}] || [expr {[string length $size] > [::AbSqlData::staticGet_MAXNUM]}]}]} {
+                    return false
                 }
             }
-            if (!defined($self->{downloadableItem}->getRetries())) {
-                return 0;
+            if {[expr {[$downloadableItem getRetries] eq {}}]} {
+                return false
             } else {
-                my $size = $self->{downloadableItem}->getRetries()->toString();
-                if (length($size) < 1 || length($size) > $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM) {
-                    return 0;
+                set size [jstr [$downloadableItem getRetries]]
+                if {[expr {[expr {[string length $size] < 1}] || [expr {[string length $size] > [::AbSqlData::staticGet_MAXNUM]}]}]} {
+                    return false
                 }
             }
-            return 1;
-        } catch ($e) {
-            if ($org::allbinary::business::user::commerce::inventory::item::download::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::user::commerce::inventory::item::download::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put("Failed to validate form", $self, $self->{commonStrings}->{IS_VALID}, $e);
+            return true
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                [my jget logUtil] put "Failed to validate form" [self] [[my jget commonStrings] jget IS_VALID] $e
             }
-            return 0;
+            return false
         }
-}
+    }
+    
 
-
-sub validationInfo {
-    my ($self) = @_;
+    method validationInfo {} {
+        my variable downloadableItem
         try {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            if (!defined($self->{downloadableItem}->getId()) || $self->{downloadableItem}->getId()->length() < 1 || $self->{downloadableItem}->getId()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM) {
-                $stringBuffer->append("Id is invalid. Must be number < ");
-                $stringBuffer->appendint(int($org::allbinary::logic::communication::sql::AbSqlData::MAXNUM));
-                $stringBuffer->append(" and > 0 digits.<br/>");
+            set stringBuffer [::StringMaker new]
+            if {[expr {[expr {[expr {[$downloadableItem getId] eq {}}] || [expr {[[$downloadableItem getId] length] < 1}]}] || [expr {[[$downloadableItem getId] length] > [::AbSqlData::staticGet_MAXNUM]}]}]} {
+                $stringBuffer append "Id is invalid. Must be number < "
+                $stringBuffer appendint [::AbSqlData::staticGet_MAXNUM]
+                $stringBuffer append " and > 0 digits.<br/>"
             }
-            if (defined($self->{downloadableItem}->getId()) && !'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isNumber($self->{downloadableItem}->getId())) {
-                $stringBuffer->append("Id is invalid. Must be > 0.<br/>");
+            if {[expr {[expr {[$downloadableItem getId] ne {}}] && [expr {![[::StringValidationUtil::getInstance] isNumber [$downloadableItem getId]]}]}]} {
+                $stringBuffer append "Id is invalid. Must be > 0.<br/>"
             }
-            if (!defined($self->{downloadableItem}->getSystem()) || $self->{downloadableItem}->getSystem()->length() < 1 || $self->{downloadableItem}->getSystem()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING) {
-                $stringBuffer->append("System value is invalid. Must be < ");
-                $stringBuffer->appendint(int($org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING));
-                $stringBuffer->append(" and > 0 characters long.<br/>");
+            if {[expr {[expr {[expr {[$downloadableItem getSystem] eq {}}] || [expr {[[$downloadableItem getSystem] length] < 1}]}] || [expr {[[$downloadableItem getSystem] length] > [::AbSqlData::staticGet_MAXSTRING]}]}]} {
+                $stringBuffer append "System value is invalid. Must be < "
+                $stringBuffer appendint [::AbSqlData::staticGet_MAXSTRING]
+                $stringBuffer append " and > 0 characters long.<br/>"
             }
-            if (!defined($self->{downloadableItem}->getPlatform()) || $self->{downloadableItem}->getPlatform()->length() < 1 || $self->{downloadableItem}->getPlatform()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING) {
-                $stringBuffer->append("Platform value is invalid. Must be < ");
-                $stringBuffer->appendint(int($org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING));
-                $stringBuffer->append(" and > 0 characters long.<br/>");
+            if {[expr {[expr {[expr {[$downloadableItem getPlatform] eq {}}] || [expr {[[$downloadableItem getPlatform] length] < 1}]}] || [expr {[[$downloadableItem getPlatform] length] > [::AbSqlData::staticGet_MAXSTRING]}]}]} {
+                $stringBuffer append "Platform value is invalid. Must be < "
+                $stringBuffer appendint [::AbSqlData::staticGet_MAXSTRING]
+                $stringBuffer append " and > 0 characters long.<br/>"
             }
-            if (!defined($self->{downloadableItem}->getSpecialName()) || $self->{downloadableItem}->getSpecialName()->length() < 0 || $self->{downloadableItem}->getSpecialName()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING) {
-                $stringBuffer->append("Special Name value is invalid. Must be < ");
-                $stringBuffer->appendint(int($org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING));
-                $stringBuffer->append(" and > 0 characters long.<br/>");
+            if {[expr {[expr {[expr {[$downloadableItem getSpecialName] eq {}}] || [expr {[[$downloadableItem getSpecialName] length] < 0}]}] || [expr {[[$downloadableItem getSpecialName] length] > [::AbSqlData::staticGet_MAXSTRING]}]}]} {
+                $stringBuffer append "Special Name value is invalid. Must be < "
+                $stringBuffer appendint [::AbSqlData::staticGet_MAXSTRING]
+                $stringBuffer append " and > 0 characters long.<br/>"
             }
-            if (!defined($self->{downloadableItem}->getVersion()) || $self->{downloadableItem}->getVersion()->length() < 1 || $self->{downloadableItem}->getVersion()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING) {
-                $stringBuffer->append("Version value is invalid. Must be < ");
-                $stringBuffer->appendint(int($org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING));
-                $stringBuffer->append(" and > 0 characters long.<br/>");
+            if {[expr {[expr {[expr {[$downloadableItem getVersion] eq {}}] || [expr {[[$downloadableItem getVersion] length] < 1}]}] || [expr {[[$downloadableItem getVersion] length] > [::AbSqlData::staticGet_MAXSTRING]}]}]} {
+                $stringBuffer append "Version value is invalid. Must be < "
+                $stringBuffer appendint [::AbSqlData::staticGet_MAXSTRING]
+                $stringBuffer append " and > 0 characters long.<br/>"
             }
-            if (!defined($self->{downloadableItem}->getChanges()) || $self->{downloadableItem}->getChanges()->length() < 0 || $self->{downloadableItem}->getChanges()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB) {
-                $stringBuffer->append("Changes value is invalid. Must be < ");
-                $stringBuffer->appendint(int($org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB));
-                $stringBuffer->append(" and >= 0 characters long.<br/>");
+            if {[expr {[expr {[expr {[$downloadableItem getChanges] eq {}}] || [expr {[[$downloadableItem getChanges] length] < 0}]}] || [expr {[[$downloadableItem getChanges] length] > [::AbSqlData::staticGet_MAXBLOB]}]}]} {
+                $stringBuffer append "Changes value is invalid. Must be < "
+                $stringBuffer appendint [::AbSqlData::staticGet_MAXBLOB]
+                $stringBuffer append " and >= 0 characters long.<br/>"
             }
-            if (!defined($self->{downloadableItem}->getSize())) {
-                $stringBuffer->append("File Size is null");
+            if {[expr {[$downloadableItem getSize] eq {}}]} {
+                $stringBuffer append "File Size is null"
             } else {
-                my $size = $self->{downloadableItem}->getSize()->toString();
-                if (length($size) < 1 || length($size) > $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM) {
-                    $stringBuffer->append("File Size is invalid. Must be number < ");
-                    $stringBuffer->appendint(int($org::allbinary::logic::communication::sql::AbSqlData::MAXNUM));
-                    $stringBuffer->append(" and > 0 digits.<br/>");
+                set size [jstr [$downloadableItem getSize]]
+                if {[expr {[expr {[string length $size] < 1}] || [expr {[string length $size] > [::AbSqlData::staticGet_MAXNUM]}]}]} {
+                    $stringBuffer append "File Size is invalid. Must be number < "
+                    $stringBuffer appendint [::AbSqlData::staticGet_MAXNUM]
+                    $stringBuffer append " and > 0 digits.<br/>"
                 }
             }
-            if (!defined($self->{downloadableItem}->getValidTime())) {
-                $stringBuffer->append("Valid Time is null");
+            if {[expr {[$downloadableItem getValidTime] eq {}}]} {
+                $stringBuffer append "Valid Time is null"
             } else {
-                my $size = $self->{downloadableItem}->getValidTime()->toString();
-                if (length($size) < 1 || length($size) > $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM) {
-                    $stringBuffer->append("Valid Time is invalid. Must be number < ");
-                    $stringBuffer->appendint(int($org::allbinary::logic::communication::sql::AbSqlData::MAXNUM));
-                    $stringBuffer->append(" and > 0 digits.<br/>");
+                set size [jstr [$downloadableItem getValidTime]]
+                if {[expr {[expr {[string length $size] < 1}] || [expr {[string length $size] > [::AbSqlData::staticGet_MAXNUM]}]}]} {
+                    $stringBuffer append "Valid Time is invalid. Must be number < "
+                    $stringBuffer appendint [::AbSqlData::staticGet_MAXNUM]
+                    $stringBuffer append " and > 0 digits.<br/>"
                 }
             }
-            if (!defined($self->{downloadableItem}->getRetries())) {
-                $stringBuffer->append("Retries is null");
+            if {[expr {[$downloadableItem getRetries] eq {}}]} {
+                $stringBuffer append "Retries is null"
             } else {
-                my $size = $self->{downloadableItem}->getRetries()->toString();
-                if (length($size) < 1 || length($size) > $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM) {
-                    $stringBuffer->append("Retries is invalid. Must be number < ");
-                    $stringBuffer->appendint(int($org::allbinary::logic::communication::sql::AbSqlData::MAXNUM));
-                    $stringBuffer->append(" and > 0 digits.<br/>");
+                set size [jstr [$downloadableItem getRetries]]
+                if {[expr {[expr {[string length $size] < 1}] || [expr {[string length $size] > [::AbSqlData::staticGet_MAXNUM]}]}]} {
+                    $stringBuffer append "Retries is invalid. Must be number < "
+                    $stringBuffer appendint [::AbSqlData::staticGet_MAXNUM]
+                    $stringBuffer append " and > 0 digits.<br/>"
                 }
             }
-            return $stringBuffer->toString();
-        } catch ($e) {
-            if ($org::allbinary::business::user::commerce::inventory::item::download::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::user::commerce::inventory::item::download::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put("Failed to generate validation error info", $self, "validationInfo()", $e);
+            return [jstr $stringBuffer]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                [my jget logUtil] put "Failed to generate validation error info" [self] "validationInfo()" $e
             }
-            return "Error Validating Form";
+            return "Error Validating Form"
         }
+    }
+    
+
+    method toValidationInfoDoc {} {
+        return {}
+    }
+    
+
+    method toValidationInfoNode {document} {
+        return {}
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.inventory.item.download.DownloadableItemValidation} ::DownloadableItemValidation
+
+namespace eval ::DownloadableItemValidation {
 }
 
-
-sub toValidationInfoDoc {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub toValidationInfoNode {
-    my ($self, $document) = @_;
-        return undef;
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::sql::AbSqlData ();
-use org::allbinary::logic::control::validate::Validation ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-
-1;
 

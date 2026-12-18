@@ -30,9 +30,7 @@ oo::define ::AllBinaryVibration {
     }
     
     constructor {} {
-        my initDefaults_AllBinaryVibration
         next
-        my initFields_AllBinaryVibration
     }
     
     

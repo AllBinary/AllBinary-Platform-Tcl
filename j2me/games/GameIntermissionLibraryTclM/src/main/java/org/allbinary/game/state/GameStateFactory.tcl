@@ -23,11 +23,12 @@ oo::class create ::GameStateFactory {
 
 oo::define ::GameStateFactory {
     method initDefaults_GameStateFactory {} {
-        my jset index 0
-        my jset NO_GAME_STATE {}
-        my jset PLAYING_GAME_STATE {}
-        my jset SHOW_END_RESULT_GAME_STATE {}
-        my jset SHOW_HIGH_SCORE_GAME_STATE {}
+        my variable index NO_GAME_STATE PLAYING_GAME_STATE SHOW_END_RESULT_GAME_STATE SHOW_HIGH_SCORE_GAME_STATE
+        set index 0
+        set NO_GAME_STATE {}
+        set PLAYING_GAME_STATE {}
+        set SHOW_END_RESULT_GAME_STATE {}
+        set SHOW_HIGH_SCORE_GAME_STATE {}
     }
     method initFields_GameStateFactory {} {
         my jset index 0

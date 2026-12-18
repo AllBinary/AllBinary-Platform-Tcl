@@ -11,115 +11,120 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.taghelpers
 
-package admin::taghelpers::InventoryItemViewParentTagHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use Scalar::Util ();
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'admin::taghelpers::InventoryItemViewParentTagHelper'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::InventoryItemViewParentTagHelper]} {
+    oo::define ::InventoryItemViewParentTagHelper superclass ::JObject
+} else {
+oo::class create ::InventoryItemViewParentTagHelper {
+    superclass ::JObject
+}
 }
 
+oo::define ::InventoryItemViewParentTagHelper {
+    method initDefaults_InventoryItemViewParentTagHelper {} {
+    }
+    method initFields_InventoryItemViewParentTagHelper {} {
+        return
+    }
 
-sub getInstance {
-    my ($class) = @_;
-        return $admin::taghelpers::InventoryItemViewParentTagHelper::instance;
-}
+    constructor {} {
+        next
+    }
+    
+    
 
-
-# throws Exception
-sub getInventoryItemView {
-    my ($self, $inventoryTag) = @_;
-        if (defined($inventoryTag)) {
-            $self->checkForValidationViewHelper($inventoryTag->getHelper());
-            my $validationViewHelper = $inventoryTag->getHelper();
-            my $viewObject = $validationViewHelper->getViewObject();
-            if ($viewObject->getTypeId() != $views::admin::inventory::InventoryItemView::TYPE_ID) {
-                my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-                $stringBuffer->append("Must have ");
-                $stringBuffer->append("InventoryItemView and not: ");
-                $stringBuffer->append(ref($inventoryTag->getHelper()));
-                die ($stringBuffer->toString());
+    method getInventoryItemView {inventoryTag} {
+        if {[expr {$inventoryTag ne {}}]} {
+            my checkForValidationViewHelper [$inventoryTag getHelper]
+            set validationViewHelper [$inventoryTag getHelper]
+            set viewObject [$validationViewHelper getViewObject]
+            if {[expr {[$viewObject getTypeId] != [::InventoryItemView::staticGet_TYPE_ID]}]} {
+                set stringBuffer [::StringMaker new]
+                $stringBuffer append "Must have "
+                $stringBuffer append "InventoryItemView and not: "
+                $stringBuffer append [jclassname [$inventoryTag getHelper]]
+                ::error [jexception Exception [jstr $stringBuffer]]
             }
-            return $viewObject;
+            return $viewObject
         } else {
-            die ("Must have parent tag.");
+            ::error [jexception Exception "Must have parent tag."]
         }
-}
+    }
+    
 
-
-# throws Exception
-sub getDownloadableInventoryItemView {
-    my ($self, $inventoryTag) = @_;
-        if (defined($inventoryTag)) {
-            $self->checkForValidationViewHelper($inventoryTag->getHelper());
-            my $validationViewHelper = $inventoryTag->getHelper();
-            my $viewObject = $validationViewHelper->getViewObject();
-            if ($viewObject->getTypeId() != $views::admin::inventory::download::DownloadableInventoryItemView::TYPE_ID) {
-                my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-                $stringBuffer->append("Must have ");
-                $stringBuffer->append("DownloadableInventoryItemView and not: ");
-                $stringBuffer->append(ref($inventoryTag->getHelper()));
-                die ($stringBuffer->toString());
+    method getDownloadableInventoryItemView {inventoryTag} {
+        if {[expr {$inventoryTag ne {}}]} {
+            my checkForValidationViewHelper [$inventoryTag getHelper]
+            set validationViewHelper [$inventoryTag getHelper]
+            set viewObject [$validationViewHelper getViewObject]
+            if {[expr {[$viewObject getTypeId] != [::DownloadableInventoryItemView::staticGet_TYPE_ID]}]} {
+                set stringBuffer [::StringMaker new]
+                $stringBuffer append "Must have "
+                $stringBuffer append "DownloadableInventoryItemView and not: "
+                $stringBuffer append [jclassname [$inventoryTag getHelper]]
+                ::error [jexception Exception [jstr $stringBuffer]]
             }
-            return $viewObject;
+            return $viewObject
         } else {
-            die ("Must have parent tag.");
+            ::error [jexception Exception "Must have parent tag."]
         }
-}
+    }
+    
 
-
-# throws Exception
-sub getRequestMapInterface {
-    my ($self, $inventoryTag) = @_;
-        if (defined($inventoryTag)) {
-            $self->checkForValidationViewHelper($inventoryTag->getHelper());
-            my $validationViewHelper = $inventoryTag->getHelper();
-            my $viewObject = $validationViewHelper->getViewObject();
-            if ($viewObject->getTypeId() != $views::admin::inventory::InventoryItemView::TYPE_ID && $viewObject->getTypeId() != $views::admin::inventory::download::DownloadableInventoryItemView::TYPE_ID) {
-                my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-                $stringBuffer->append("Must have ");
-                $stringBuffer->append("specific TYPE_ID and not: ");
-                $stringBuffer->append(ref($inventoryTag->getHelper()));
-                die ($stringBuffer->toString());
+    method getRequestMapInterface {inventoryTag} {
+        if {[expr {$inventoryTag ne {}}]} {
+            my checkForValidationViewHelper [$inventoryTag getHelper]
+            set validationViewHelper [$inventoryTag getHelper]
+            set viewObject [$validationViewHelper getViewObject]
+            if {[expr {[expr {[$viewObject getTypeId] != [::InventoryItemView::staticGet_TYPE_ID]}] && [expr {[$viewObject getTypeId] != [::DownloadableInventoryItemView::staticGet_TYPE_ID]}]}]} {
+                set stringBuffer [::StringMaker new]
+                $stringBuffer append "Must have "
+                $stringBuffer append "specific TYPE_ID and not: "
+                $stringBuffer append [jclassname [$inventoryTag getHelper]]
+                ::error [jexception Exception [jstr $stringBuffer]]
             }
-            return $viewObject;
+            return $viewObject
         } else {
-            die ("Must have parent tag.");
+            ::error [jexception Exception "Must have parent tag."]
         }
+    }
+    
+
+    method checkForValidationViewHelper {helperObject} {
+        if {[expr {![jinstanceof $helperObject ::ValidationViewHelper]}]} {
+            set stringBuffer [::StringMaker new]
+            $stringBuffer append "Must have "
+            $stringBuffer append "ValidationViewHelper"
+            $stringBuffer append "and not: "
+            $stringBuffer append [jclassname $helperObject]
+            ::error [jexception Exception [jstr $stringBuffer]]
+        }
+    }
+}
+jregisterclass {admin.taghelpers.InventoryItemViewParentTagHelper} ::InventoryItemViewParentTagHelper
+
+namespace eval ::InventoryItemViewParentTagHelper {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::InventoryItemViewParentTagHelper new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::InventoryItemViewParentTagHelper::staticGet_instance]
+    }
 }
 
-
-# throws Exception
-sub checkForValidationViewHelper {
-    my ($self, $helperObject) = @_;
-        if (!((Scalar::Util::blessed($helperObject) && $helperObject->isa('taghelpers::ValidationViewHelper')))) {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $stringBuffer->append("Must have ");
-            $stringBuffer->append("ValidationViewHelper");
-            $stringBuffer->append("and not: ");
-            $stringBuffer->append(ref($helperObject));
-            die ($stringBuffer->toString());
-        }
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::logic::communication::http::request::RequestMapInterface ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::visual::transform::TransformInterface ();
-use taghelpers::ValidationViewHelper ();
-use tags::HelperTag ();
-use views::admin::inventory::InventoryItemView ();
-use views::admin::inventory::download::DownloadableInventoryItemView ();
-
-1;
 

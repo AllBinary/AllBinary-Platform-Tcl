@@ -23,7 +23,8 @@ oo::class create ::J2MEKeyFactory {
 
 oo::define ::J2MEKeyFactory {
     method initDefaults_J2MEKeyFactory {} {
-        my jset gameKeyFactory {}
+        my variable gameKeyFactory
+        set gameKeyFactory {}
     }
     method initFields_J2MEKeyFactory {} {
         my jset gameKeyFactory [::GameKeyFactory::getInstance]
@@ -39,7 +40,8 @@ oo::define ::J2MEKeyFactory {
     
 
     method init {} {
-        set gameKeyArray [jarrayfrom [list [[my jget gameKeyFactory] jget DOWN] [[my jget gameKeyFactory] jget FIRE] [[my jget gameKeyFactory] jget GAME_A] [[my jget gameKeyFactory] jget GAME_B] [[my jget gameKeyFactory] jget GAME_C] [[my jget gameKeyFactory] jget GAME_D] [[my jget gameKeyFactory] jget KEY_NUM0] [[my jget gameKeyFactory] jget KEY_NUM1] [[my jget gameKeyFactory] jget KEY_NUM2] [[my jget gameKeyFactory] jget KEY_NUM3] [[my jget gameKeyFactory] jget KEY_NUM4] [[my jget gameKeyFactory] jget KEY_NUM5] [[my jget gameKeyFactory] jget KEY_NUM6] [[my jget gameKeyFactory] jget KEY_NUM7] [[my jget gameKeyFactory] jget KEY_NUM8] [[my jget gameKeyFactory] jget KEY_NUM9] [[my jget gameKeyFactory] jget KEY_POUND] [[my jget gameKeyFactory] jget KEY_STAR] [[my jget gameKeyFactory] jget LEFT] [[my jget gameKeyFactory] jget LEVEL_DOWN] [[my jget gameKeyFactory] jget LEVEL_UP] [[my jget gameKeyFactory] jget NONE] [[my jget gameKeyFactory] jget RIGHT] [[my jget gameKeyFactory] jget UP]] {ClassOrInterfaceType}]
+        my variable gameKeyFactory
+        set gameKeyArray [jarrayfrom [list [$gameKeyFactory jget DOWN] [$gameKeyFactory jget FIRE] [$gameKeyFactory jget GAME_A] [$gameKeyFactory jget GAME_B] [$gameKeyFactory jget GAME_C] [$gameKeyFactory jget GAME_D] [$gameKeyFactory jget KEY_NUM0] [$gameKeyFactory jget KEY_NUM1] [$gameKeyFactory jget KEY_NUM2] [$gameKeyFactory jget KEY_NUM3] [$gameKeyFactory jget KEY_NUM4] [$gameKeyFactory jget KEY_NUM5] [$gameKeyFactory jget KEY_NUM6] [$gameKeyFactory jget KEY_NUM7] [$gameKeyFactory jget KEY_NUM8] [$gameKeyFactory jget KEY_NUM9] [$gameKeyFactory jget KEY_POUND] [$gameKeyFactory jget KEY_STAR] [$gameKeyFactory jget LEFT] [$gameKeyFactory jget LEVEL_DOWN] [$gameKeyFactory jget LEVEL_UP] [$gameKeyFactory jget NONE] [$gameKeyFactory jget RIGHT] [$gameKeyFactory jget UP]] {ClassOrInterfaceType}]
         set inputFactory [::InputFactory::getInstance]
         for {set index [$gameKeyArray length]} {[expr {[jpreincr index -1] >= 0}]} {} {
             $inputFactory add [[$gameKeyArray get $index] getId] [$gameKeyArray get $index]

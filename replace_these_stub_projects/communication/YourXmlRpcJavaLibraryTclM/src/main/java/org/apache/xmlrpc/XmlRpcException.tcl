@@ -18,9 +18,7 @@ oo::define ::XmlRpcException {
     }
     
     constructor {code message} {
-        my initDefaults_XmlRpcException
         next $message
-        my initFields_XmlRpcException
     }
 }
 jregisterclass {org.apache.xmlrpc.XmlRpcException} ::XmlRpcException

@@ -30,9 +30,7 @@ oo::define ::TsUtil {
     }
 
     constructor {} {
-        my initDefaults_TsUtil
         next
-        my initFields_TsUtil
     }
     
     
@@ -61,12 +59,12 @@ oo::define ::TsUtil {
     method getRecord {anyType recordId} {
         set recordStore $anyType
         set data {}
-        set jmonitorN74612 [self]
-        ::JThreads::enter $jmonitorN74612
+        set jmonitorN75427 [self]
+        ::JThreads::enter $jmonitorN75427
         try {
             set data [jarray [$recordStore getRecordSize $recordId] 0 {BYTE}]
             $recordStore getRecord $recordId $data 0
-        } finally {::JThreads::leave $jmonitorN74612}
+        } finally {::JThreads::leave $jmonitorN75427}
         return [expr {[expr {[$data length] < 1}] ? [[::NullUtil::getInstance] jget NULL_BYTE_ARRAY] : $data}]
     }
     

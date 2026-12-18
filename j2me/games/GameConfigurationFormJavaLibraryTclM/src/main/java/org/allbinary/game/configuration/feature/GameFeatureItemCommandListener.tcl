@@ -23,8 +23,9 @@ oo::class create ::GameFeatureItemCommandListener {
 
 oo::define ::GameFeatureItemCommandListener {
     method initDefaults_GameFeatureItemCommandListener {} {
-        my jset logUtil {}
-        my jset gameOptionsForm {}
+        my variable logUtil gameOptionsForm
+        set logUtil {}
+        set gameOptionsForm {}
     }
     method initFields_GameFeatureItemCommandListener {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -41,16 +42,17 @@ oo::define ::GameFeatureItemCommandListener {
     
 
     method commandAction {command item} {
+        my variable logUtil
         try {
             set itemLabel [$item getLabel]
-            [my jget logUtil] putF [jstr [[[::StringMaker new] append [[::CommonLabels::getInstance] jget ITEM_LABEL]] append $itemLabel]] [self] [[::MidletStrings::getInstance] jget COMMAND_ACTION]
+            $logUtil putF [jstr [[[::StringMaker new] append [[::CommonLabels::getInstance] jget ITEM_LABEL]] append $itemLabel]] [self] [[::MidletStrings::getInstance] jget COMMAND_ACTION]
             if {[jinstanceof $item ::GameConfigurationGauge]} {
                 [::GameConfigurationUtil::getInstance] change [my jget gameOptionsForm] $item
             }
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
-            [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [[::MidletStrings::getInstance] jget COMMAND_ACTION] $e
+            $logUtil put [$commonStrings jget EXCEPTION] [self] [[::MidletStrings::getInstance] jget COMMAND_ACTION] $e
         }
     }
 }

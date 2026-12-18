@@ -11,133 +11,118 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.servlet.file
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::HttpServlet}
 
-package org::allbinary::servlet::file::DownloadFileServlet;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{DOWNLOAD} = "download";
-    $self->{DEFAULT_BUFFER_SIZE} = 16384;
+if {[info object isa class ::DownloadFileServlet]} {
+    oo::define ::DownloadFileServlet superclass ::HttpServlet
+} else {
+oo::class create ::DownloadFileServlet {
+    superclass ::HttpServlet
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
-}
+oo::define ::DownloadFileServlet {
+    method initDefaults_DownloadFileServlet {} {
+        my variable logUtil commonStrings DOWNLOAD DEFAULT_BUFFER_SIZE
+        set logUtil {}
+        set commonStrings {}
+        set DOWNLOAD {}
+        set DEFAULT_BUFFER_SIZE 0
+    }
+    method initFields_DownloadFileServlet {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset DOWNLOAD "download"
+        my jset DEFAULT_BUFFER_SIZE 16384
+        return
+    }
 
+    constructor {} {
+        my initDefaults_DownloadFileServlet
+        next
+        my initFields_DownloadFileServlet
+    }
+    
 
-# throws ServletException, IOException
-sub processRequest {
-    my ($self, $request, $response) = @_;
-        my $inputStream = undef;
+    method processRequest {request response} {
+        my variable DOWNLOAD
+        set inputStream {}
         try {
-            'org::allbinary::servlet::BlisketServletUtil'->getInstance()->init($request);
-            my $requestPath = $request->getRequestURI();
-            if (!defined($requestPath)) {
-                $response->sendError($javax::servlet::http::HttpServletResponse::SC_NOT_FOUND);
-                return;
+            [::BlisketServletUtil::getInstance] init $request
+            set requestPath [$request getRequestURI]
+            if {[expr {$requestPath eq {}}]} {
+                $response sendError [::HttpServletResponse::staticGet_SC_NOT_FOUND]
+                return
             }
-            my $beginIndex = index($requestPath, $self->{DOWNLOAD});
-            my $filePath = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-            if ($beginIndex >= 0) {
-                $filePath = substr($requestPath, $beginIndex + length($self->{DOWNLOAD}));
+            set beginIndex [jstringfind $requestPath $DOWNLOAD first]
+            set filePath [[::StringUtil::getInstance] jget EMPTY_STRING]
+            if {[expr {$beginIndex >= 0}]} {
+                set filePath [jsubstring $requestPath [jint [expr {$beginIndex + [string length $DOWNLOAD]}]]]
             } else {
-                $response->sendError($javax::servlet::http::HttpServletResponse::SC_NOT_FOUND);
+                $response sendError [::HttpServletResponse::staticGet_SC_NOT_FOUND]
             }
-            my $file = 'org::allbinary::logic::io::file::AbFile'->createAbFile('org::allbinary::globals::URLGLOBALS'->getWebappPath() . $filePath);
-            if (!$file->exists()) {
-                $response->sendError($javax::servlet::http::HttpServletResponse::SC_NOT_FOUND);
-                return;
+            set file [::AbFile::createAbFile [string cat [::URLGLOBALS::getWebappPath] $filePath]]
+            if {[expr {![$file exists]}]} {
+                $response sendError [::HttpServletResponse::staticGet_SC_NOT_FOUND]
+                return
             }
-            my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-            my $authenticationHelper = 'admin::taghelpers::AuthenticationHelperFactory'->new()->getInstance($hashMap, $request);
-            if ($authenticationHelper->isAuthenticated()) {
-                if ('admin::taghelpers::AuthenticationHelperUtil'->getInstance()->isAuthorized($authenticationHelper, $filePath)) {
-                    $inputStream = 'org::allbinary::logic::io::CloudStreamUtil'->getInstance()->getFile($file);
-                    my $contentType = $self->getServletContext()->getMimeType($file->getName());
-                    if (!defined($contentType)) {
-                        $contentType = "application/octet-stream";
+            set hashMap [[::StdUtil::getInstance] createHashMap]
+            set authenticationHelper [[::AuthenticationHelperFactory new] getInstance $hashMap $request]
+            if {[$authenticationHelper isAuthenticated]} {
+                if {[[::AuthenticationHelperUtil::getInstance] isAuthorized $authenticationHelper $filePath]} {
+                    set inputStream [[::CloudStreamUtil::getInstance] getFile $file]
+                    set contentType [[my getServletContext] getMimeType [$file getName]]
+                    if {[expr {$contentType eq {}}]} {
+                        set contentType "application/octet-stream"
                     }
-                    $response->reset();
-                    $response->setBufferSize($self->{DEFAULT_BUFFER_SIZE});
-                    $response->setContentType($contentType);
-                    $response->setHeader("Content-Length", ("" . ($file->length())));
-                    my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-                    $stringBuffer->append("attachment; filename=\"");
-                    $stringBuffer->append($file->getName());
-                    $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{QUOTE});
-                    $response->setHeader("Content-Disposition", $stringBuffer->toString());
-                    'org::allbinary::logic::io::StreamUtil'->getInstance()->get($inputStream, $response->getOutputStream(), [(0) x (16348)]);
+                    $response reset
+                    $response setBufferSize [my jget DEFAULT_BUFFER_SIZE]
+                    $response setContentType $contentType
+                    $response setHeader "Content-Length" [jstr [$file length]]
+                    set stringBuffer [::StringMaker new]
+                    $stringBuffer append "attachment; filename=\""
+                    $stringBuffer append [$file getName]
+                    $stringBuffer append [[::CommonSeps::getInstance] jget QUOTE]
+                    $response setHeader "Content-Disposition" [jstr $stringBuffer]
+                    [::StreamUtil::getInstance] get $inputStream [$response getOutputStream] [jarray 16348 0 {BYTE}]
                 } else {
-                    $response->sendError($javax::servlet::http::HttpServletResponse::SC_UNAUTHORIZED, "You are not Authorized");
+                    $response sendError [::HttpServletResponse::staticGet_SC_UNAUTHORIZED] "You are not Authorized"
                 }
             } else {
-                $response->sendError($javax::servlet::http::HttpServletResponse::SC_UNAUTHORIZED, "Please Login");
+                $response sendError [::HttpServletResponse::staticGet_SC_UNAUTHORIZED] "Please Login"
             }
-        } catch ($e) {
-            if ($org::allbinary::servlet::file::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::servlet::file::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "processRequest()", $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "processRequest()" $e
             }
-            $response->sendError($javax::servlet::http::HttpServletResponse::SC_NOT_FOUND);
+            $response sendError [::HttpServletResponse::staticGet_SC_NOT_FOUND]
         } finally {
-            'org::allbinary::logic::io::StreamUtil'->getInstance()->close($response->getOutputStream());
-            if (!'org::allbinary::logic::io::StreamUtil'->getInstance()->close($inputStream)) {
+            [::StreamUtil::getInstance] close [$response getOutputStream]
+            if {[expr {![[::StreamUtil::getInstance] close $inputStream]}]} {
             }
         }
+    }
+    
+
+    method doGet {request response} {
+        my processRequest $request $response
+    }
+    
+
+    method doPost {request response} {
+        my processRequest $request $response
+    }
+    
+
+    method getServletInfo {} {
+        return "Serves Up Cloud Files"
+    }
+}
+jregisterclass {org.allbinary.servlet.file.DownloadFileServlet} ::DownloadFileServlet
+
+namespace eval ::DownloadFileServlet {
 }
 
-
-# throws ServletException, IOException
-sub doGet {
-    my ($self, $request, $response) = @_;
-        $self->processRequest($request, $response);
-}
-
-
-# throws ServletException, IOException
-sub doPost {
-    my ($self, $request, $response) = @_;
-        $self->processRequest($request, $response);
-}
-
-
-sub getServletInfo {
-    my ($self) = @_;
-        return "Serves Up Cloud Files";
-}
-
-use java::lang::Object ();
-# use java::io::IOException ();
-# use java::io::InputStream ();
-use java::util::HashMap ();
-# use javax::servlet::ServletException ();
-# use javax::servlet::http::HttpServlet ();
-# use javax::servlet::http::HttpServletRequest ();
-# use javax::servlet::http::HttpServletResponse ();
-use admin::taghelpers::AuthenticationHelper ();
-use admin::taghelpers::AuthenticationHelperFactory ();
-use admin::taghelpers::AuthenticationHelperUtil ();
-use org::allbinary::globals::URLGLOBALS ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::CloudStreamUtil ();
-use org::allbinary::logic::io::StreamUtil ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::servlet::BlisketServletUtil ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::string::CommonStrings ();
-
-1;
 

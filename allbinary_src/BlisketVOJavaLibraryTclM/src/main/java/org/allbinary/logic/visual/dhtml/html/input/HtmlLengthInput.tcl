@@ -11,48 +11,54 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.dhtml.html.input
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::HtmlValueInput}
 
-package org::allbinary::logic::visual::dhtml::html::input::HtmlLengthInput;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::visual::dhtml::html::input::HtmlValueInput';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{MAXLENGTH} = "MAXLENGTH";
-    $self->{SIZE} = "SIZE";
-    $self->{length} = undef;
-    $self->{size} = undef;
+if {[info object isa class ::HtmlLengthInput]} {
+    oo::define ::HtmlLengthInput superclass ::HtmlValueInput
+} else {
+oo::class create ::HtmlLengthInput {
+    superclass ::HtmlValueInput
+}
 }
 
+oo::define ::HtmlLengthInput {
+    method initDefaults_HtmlLengthInput {} {
+        my variable MAXLENGTH SIZE length size
+        set MAXLENGTH {}
+        set SIZE {}
+        set length {}
+        set size {}
+    }
+    method initFields_HtmlLengthInput {} {
+        my jset MAXLENGTH "MAXLENGTH"
+        my jset SIZE "SIZE"
+        
+        
+        return
+    }
+    
+    constructor {before type name value after} {
+        my initDefaults_HtmlLengthInput
+        next $before $type $name $value $after
+        my initFields_HtmlLengthInput
+    }
+    
 
-sub new {
-    my ($class, $before, $type, $name, $value, $after) = @_;
-    my $self = $class->SUPER::new($before, $type, $name, $value, $after);
-    _init_fields($self);
-        # super(...) made $self above
-    return $self;
+    method setMaxLength {length} {
+        my jset length [jstringfrom [jstr $length]]
+        my addAttribute [my jget MAXLENGTH] [my jget length]
+    }
+    
+
+    method setSize {size} {
+        my jset size [jstringfrom [jstr $size]]
+        my addAttribute [my jget MAXLENGTH] [my jget size]
+    }
+}
+jregisterclass {org.allbinary.logic.visual.dhtml.html.input.HtmlLengthInput} ::HtmlLengthInput
+
+namespace eval ::HtmlLengthInput {
 }
 
-
-sub setMaxLength {
-    my ($self, $length) = @_;
-        scalar(@{$self}) = ("" . $length);
-        $self->addAttribute($self->{MAXLENGTH}, scalar(@{$self}));
-}
-
-
-sub setSize {
-    my ($self, $size) = @_;
-        $self->{size} = ("" . $size);
-        $self->addAttribute($self->{MAXLENGTH}, $self->{size});
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::visual::dhtml::html::input::HtmlValueInput ();
-
-1;
 

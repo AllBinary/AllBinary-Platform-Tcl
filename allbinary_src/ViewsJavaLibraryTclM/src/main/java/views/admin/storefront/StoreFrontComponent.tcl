@@ -11,55 +11,55 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.admin.storefront
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::HttpStoreComponentView}
 
-package views::admin::storefront::StoreFrontComponent;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'views::business::context::modules::storefront::HttpStoreComponentView';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{newStoreFrontInterface} = undef;
+if {[info object isa class ::StoreFrontComponent]} {
+    oo::define ::StoreFrontComponent superclass ::HttpStoreComponentView
+} else {
+oo::class create ::StoreFrontComponent {
+    superclass ::HttpStoreComponentView
+}
 }
 
-
-sub new {
-    my ($class, $transformInfoInterface) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{newStoreFrontInterface} = 'org::allbinary::business::context::modules::storefront::StoreFront'->new($self->getPageContext()->getRequest());
-        if (!defined($self->{newStoreFrontInterface}->getName())) {
-            $self->{newStoreFrontInterface}->setName($self->getWeblisketSession()->getStoreName());
+oo::define ::StoreFrontComponent {
+    method initDefaults_StoreFrontComponent {} {
+        my variable logUtil newStoreFrontInterface
+        set logUtil {}
+        set newStoreFrontInterface {}
+    }
+    method initFields_StoreFrontComponent {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        return
+    }
+    
+    constructor {transformInfoInterface} {
+        my initDefaults_StoreFrontComponent
+        next $transformInfoInterface
+        my initFields_StoreFrontComponent
+        my jset newStoreFrontInterface [::StoreFront new [[my getPageContext] getRequest]]
+        if {[expr {[[my jget newStoreFrontInterface] getName] eq {}}]} {
+            [my jget newStoreFrontInterface] setName [[my getWeblisketSession] getStoreName]
         }
-    return $self;
-}
+    }
+    
 
-
-# throws Exception
-sub view {
-    my ($self) = @_;
+    method view {} {
         try {
-            return $self->SUPER::view();
-        } catch ($e) {
-            if ($views::admin::storefront::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::admin::storefront::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "view", $e);
+            return [my [jsupermethod [self class] view]]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "view" $e
             }
-            die $e;
+            ::error $e
         }
+    }
+}
+jregisterclass {views.admin.storefront.StoreFrontComponent} ::StoreFrontComponent
+
+namespace eval ::StoreFrontComponent {
 }
 
-use java::lang::Object ();
-# use javax::servlet::http::HttpServletRequest ();
-use org::allbinary::business::context::modules::storefront::StoreFront ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use views::business::context::modules::storefront::HttpStoreComponentView ();
-
-1;
 

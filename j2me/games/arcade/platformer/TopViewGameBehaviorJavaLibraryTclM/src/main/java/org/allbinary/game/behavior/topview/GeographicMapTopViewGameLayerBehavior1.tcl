@@ -24,12 +24,13 @@ oo::class create ::GeographicMapTopViewGameLayerBehavior1 {
 
 oo::define ::GeographicMapTopViewGameLayerBehavior1 {
     method initDefaults_GeographicMapTopViewGameLayerBehavior1 {} {
-        my jset logUtil {}
-        my jset gravityUtil {}
-        my jset geographicMapBehavior {}
-        my jset autoStepBlocks false
-        my jset offsetY 0
-        my jset previousGeographicMapCellPosition {}
+        my variable logUtil gravityUtil geographicMapBehavior autoStepBlocks offsetY previousGeographicMapCellPosition
+        set logUtil {}
+        set gravityUtil {}
+        set geographicMapBehavior {}
+        set autoStepBlocks false
+        set offsetY 0
+        set previousGeographicMapCellPosition {}
     }
     method initFields_GeographicMapTopViewGameLayerBehavior1 {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -52,11 +53,12 @@ oo::define ::GeographicMapTopViewGameLayerBehavior1 {
     method gravity {args} {
         if {[llength $args] == 4} {
             lassign $args velocityProperties geographicMapInterfaceArray geographicMapCellTypeArray geographicMapCellPosition
+        my variable gravityUtil
         if {[expr {$geographicMapCellPosition ne [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]}]} {
             [my jget geographicMapBehavior] getCellTypeAt $geographicMapInterfaceArray $geographicMapCellTypeArray $geographicMapCellPosition
             set hasSolidBlock [my hasSolidBlock $geographicMapInterfaceArray $geographicMapCellTypeArray]
             if {[expr {!$hasSolidBlock}]} {
-                [my jget gravityUtil] process $velocityProperties [[my jget gravityUtil] jget GAME_GRAVITY_VELOCITY]
+                $gravityUtil process $velocityProperties [$gravityUtil jget GAME_GRAVITY_VELOCITY]
                 $velocityProperties limitXYToForwardAndReverseMaxVelocity
                 my gravity
             } else {
@@ -90,8 +92,9 @@ oo::define ::GeographicMapTopViewGameLayerBehavior1 {
     
 
     method getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation {geographicMapInterfaceArray geographicMapCellTypeArray velocityProperties layer x y} {
+        my variable previousGeographicMapCellPosition
         set geographicMapCellPosition [my getPosition $geographicMapInterfaceArray $layer $x $y]
-        if {[expr {[expr {[my jget previousGeographicMapCellPosition] ne $geographicMapCellPosition}] && [expr {$geographicMapCellPosition ne [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]}]}]} {
+        if {[expr {[expr {$previousGeographicMapCellPosition ne $geographicMapCellPosition}] && [expr {$geographicMapCellPosition ne [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]}]}]} {
             set possibleStepGeographicMapCellPosition $geographicMapCellPosition
             set tiledLayer [[$geographicMapInterfaceArray get 0] getAllBinaryTiledLayer]
             if {[expr {[expr {[expr {[expr {[$possibleStepGeographicMapCellPosition getColumn] > 0}] && [expr {[$possibleStepGeographicMapCellPosition getRow] > 0}]}] && [expr {[$possibleStepGeographicMapCellPosition getColumn] < [$tiledLayer getColumns]}]}] && [expr {[$possibleStepGeographicMapCellPosition getRow] < [$tiledLayer getRows]}]}]} {

@@ -29,9 +29,7 @@ oo::define ::GeologicalResourceInfoHudPaintableSingleton {
     }
 
     constructor {} {
-        my initDefaults_GeologicalResourceInfoHudPaintableSingleton
         next
-        my initFields_GeologicalResourceInfoHudPaintableSingleton
     }
     
 }

@@ -23,7 +23,8 @@ oo::class create ::MirrorMotionGestureEventUtil {
 
 oo::define ::MirrorMotionGestureEventUtil {
     method initDefaults_MirrorMotionGestureEventUtil {} {
-        my jset motionEventCircularPool {}
+        my variable motionEventCircularPool
+        set motionEventCircularPool {}
     }
     method initFields_MirrorMotionGestureEventUtil {} {
         
@@ -33,7 +34,6 @@ oo::define ::MirrorMotionGestureEventUtil {
     constructor {} {
         my initDefaults_MirrorMotionGestureEventUtil
         next
-        my initFields_MirrorMotionGestureEventUtil
         my jset motionEventCircularPool [::MotionEventCircularPool::createPool [::Integer::staticGet_MAX_VALUE]]
     }
     

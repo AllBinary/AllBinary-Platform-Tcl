@@ -11,37 +11,56 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation
 
-package org::allbinary::input::automation::PointFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $pointArray = [map { [(undef) x (3000)] } 1 .. (3000)];
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::PointFactory]} {
+    oo::define ::PointFactory superclass ::JObject
+} else {
+oo::class create ::PointFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::PointFactory {
+    method initDefaults_PointFactory {} {
+    }
+    method initFields_PointFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.input.automation.PointFactory} ::PointFactory
 
-sub getInstance {
-    my ($class, $x, $y) = @_;
-        my $point = $org::allbinary::input::automation::PointFactory::pointArray->[$x]->[$y];
-        if (!defined($point)) {
-            $org::allbinary::input::automation::PointFactory::pointArray->[$x]->[$y] = 'org::allbinary::input::automation::Point'->new($x, $y);
-            $point = $org::allbinary::input::automation::PointFactory::pointArray->[$x]->[$y];
+namespace eval ::PointFactory {
+    variable pointArrayValue {}
+    variable pointArraySet 0
+    proc staticGet_pointArray {} {
+        variable pointArrayValue
+        variable pointArraySet
+        if {!$pointArraySet} {
+            set pointArraySet 1
+            set pointArrayValue [jarrayof 3000 {jarray 3000 {}}]
         }
-        return $point;
+        return $pointArrayValue
+    }
+    proc staticSet_pointArray {value} {
+        variable pointArrayValue
+        variable pointArraySet
+        set pointArraySet 1
+        set pointArrayValue $value
+    }
+    proc getInstance {x y} {
+        set point [{*}[[::PointFactory::staticGet_pointArray] rowCommand $x] get $y]
+        if {[expr {$point eq {}}]} {
+            {*}[[::PointFactory::staticGet_pointArray] rowCommand $x] set $y [::Point new $x $y]
+            set point [{*}[[::PointFactory::staticGet_pointArray] rowCommand $x] get $y]
+        }
+        return $point
+    }
 }
 
-use java::lang::Object ();
-# use java::awt ();
-use org::allbinary::input::automation::Point ();
-
-1;
 

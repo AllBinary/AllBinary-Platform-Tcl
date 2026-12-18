@@ -30,9 +30,7 @@ oo::define ::MultitouchReleaseHelper {
     }
     
     constructor {touchButtonRecognizer} {
-        my initDefaults_MultitouchReleaseHelper
         next $touchButtonRecognizer
-        my initFields_MultitouchReleaseHelper
     }
     
 

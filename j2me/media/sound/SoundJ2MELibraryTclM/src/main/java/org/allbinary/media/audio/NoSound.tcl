@@ -31,9 +31,7 @@ oo::define ::NoSound {
     
     
     constructor {} {
-        my initDefaults_NoSound
         next [[::StringUtil::getInstance] jget EMPTY_STRING]
-        my initFields_NoSound
         my setPlayerP [::NoPlayer::staticGet_NO_PLAYER]
     }
 }

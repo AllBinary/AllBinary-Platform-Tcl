@@ -23,8 +23,9 @@ oo::class create ::BaseCircularPool {
 
 oo::define ::BaseCircularPool {
     method initDefaults_BaseCircularPool {} {
-        my jset circularIndexUtil {}
-        my jset OBJECT_ARRAY {}
+        my variable circularIndexUtil OBJECT_ARRAY
+        set circularIndexUtil {}
+        set OBJECT_ARRAY {}
     }
     method initFields_BaseCircularPool {} {
         my jset circularIndexUtil [::CircularIndexUtil::staticGet_NULL_CIRCULAR_INDEX_UTIL]
@@ -40,15 +41,17 @@ oo::define ::BaseCircularPool {
     
 
     method getNextInstance {} {
-        set anyType [[my jget OBJECT_ARRAY] get [[my jget circularIndexUtil] getIndex]]
-        [my jget circularIndexUtil] next
+        my variable circularIndexUtil
+        set anyType [[my jget OBJECT_ARRAY] get [$circularIndexUtil getIndex]]
+        $circularIndexUtil next
         return $anyType
     }
     
 
     method init {allBinaryObjectFactoryInterface} {
-        [my jget circularIndexUtil] setIndex 0
-        set size [[my jget circularIndexUtil] getSize]
+        my variable circularIndexUtil
+        $circularIndexUtil setIndex 0
+        set size [$circularIndexUtil getSize]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
             [my jget OBJECT_ARRAY] set $index [$allBinaryObjectFactoryInterface getInstance]
         }

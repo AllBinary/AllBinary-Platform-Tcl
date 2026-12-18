@@ -24,8 +24,9 @@ oo::class create ::UpDownVectorAI {
 
 oo::define ::UpDownVectorAI {
     method initDefaults_UpDownVectorAI {} {
-        my jset velocityInterface {}
-        my jset index 0
+        my variable velocityInterface index
+        set velocityInterface {}
+        set index 0
     }
     method initFields_UpDownVectorAI {} {
         
@@ -44,14 +45,15 @@ oo::define ::UpDownVectorAI {
     
 
     method processAI {allBinaryLayerManager} {
+        my variable velocityInterface index
         set y [jint [expr {[[my getOwnerLayerInterface] getHeight] * 270}]]
-        if {[expr {[my jget index] < 5}]} {
-            set basicDecimal [[my jget velocityInterface] getVelocityYBasicDecimalP]
+        if {[expr {$index < 5}]} {
+            set basicDecimal [$velocityInterface getVelocityYBasicDecimalP]
             $basicDecimal setint 0
             $basicDecimal addint $y
             my jpostinc index 1
-        } elseif {[expr {[my jget index] < 10}]} {
-            set basicDecimal [[my jget velocityInterface] getVelocityYBasicDecimalP]
+        } elseif {[expr {$index < 10}]} {
+            set basicDecimal [$velocityInterface getVelocityYBasicDecimalP]
             $basicDecimal setint 0
             $basicDecimal subtractint $y
             my jpostinc index 1

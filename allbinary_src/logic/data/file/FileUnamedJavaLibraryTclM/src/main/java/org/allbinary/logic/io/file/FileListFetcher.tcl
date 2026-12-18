@@ -11,162 +11,181 @@
 # Created By: Travis Berthelot
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.logic.io.file
 
-package org::allbinary::logic::io::file::FileListFetcher;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::io::file::FileListFetcher'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{subDirectory} = 'org::allbinary::logic::io::file::directory::SubDirectory'->getInstance();
+if {[info object isa class ::FileListFetcher]} {
+    oo::define ::FileListFetcher superclass ::JObject
+} else {
+oo::class create ::FileListFetcher {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
+oo::define ::FileListFetcher {
+    method initDefaults_FileListFetcher {} {
+        my variable subDirectory
+        set subDirectory {}
+    }
+    method initFields_FileListFetcher {} {
+        my jset subDirectory [::SubDirectory::getInstance]
+        return
+    }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::io::file::FileListFetcher::instance;
-}
-
-
-sub getFiles {
-    my ($self, $path) = @_;
+    constructor {} {
+        my initDefaults_FileListFetcher
+        next
+        my initFields_FileListFetcher
+    }
+    
+    
+    method getFiles {args} {
+        if {[llength $args] == 1} {
+            lassign $args path
         try {
-            my $files = $self->{subDirectory}->search('org::allbinary::logic::io::file::AbFile'->createAbFile($path));
-            return $files;
-        } catch ($e) {
-            print(STDERR $e, "\n");
-            print("Error: " . $e . "\nMsg: " . ("" . $e), "\n");
+            set files [[my jget subDirectory] search [::AbFile::createAbFile $path]]
+            return $files
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $e printStackTrace
+            puts [jstr [string cat [string cat [string cat "Error: " [jstr $e]] "\nMsg: "] [$e getMessage]]]
         }
-        return undef;
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub getFiles {
-    my ($self, $path, $includeExtensions) = @_;
+        return {}
+            return
+        }
+        if {[llength $args] == 2 && [joverload $args {String array_ClassOrInterfaceType}]} {
+            lassign $args path includeExtensions
         try {
-            my $includeExtensionBasicArrayList = 'org::allbinary::util::BasicArrayListD'->new();
-            my $size = scalar(@{$includeExtensions});
-            for (my $index = 0; $index < $size; $index++) {
-                $includeExtensionBasicArrayList->add($includeExtensions->[$index]);
+            set includeExtensionBasicArrayList [::BasicArrayListD new]
+            set size [$includeExtensions length]
+            for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                $includeExtensionBasicArrayList add [$includeExtensions get $index]
             }
-            my $visitorFileFilter = 'org::allbinary::logic::io::file::filter::VisitorFileFilter'->new('org::allbinary::logic::io::file::directory::DirectoryOrIncludeFileExtensionBooleanFileVisitor'->new($includeExtensionBasicArrayList));
-            my $files = $self->{subDirectory}->search($visitorFileFilter, 'org::allbinary::logic::io::file::AbFile'->createAbFile($path));
-            return $files;
-        } catch ($e) {
-            print(STDERR $e, "\n");
-            print("Error: " . $e . "\nMsg: " . ("" . $e), "\n");
+            set visitorFileFilter [::VisitorFileFilter new [::DirectoryOrIncludeFileExtensionBooleanFileVisitor new $includeExtensionBasicArrayList]]
+            set files [[my jget subDirectory] search $visitorFileFilter [::AbFile::createAbFile $path]]
+            return $files
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $e printStackTrace
+            puts [jstr [string cat [string cat [string cat "Error: " [jstr $e]] "\nMsg: "] [$e getMessage]]]
         }
-        return undef;
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub getFiles {
-    my ($self, $path, $includeExtension) = @_;
-        try {
-            my $includeExtensionBasicArrayList = 'org::allbinary::util::BasicArrayListD'->new();
-            $includeExtensionBasicArrayList->add($includeExtension);
-            my $visitorFileFilter = 'org::allbinary::logic::io::file::filter::VisitorFileFilter'->new('org::allbinary::logic::io::file::directory::DirectoryOrIncludeFileExtensionBooleanFileVisitor'->new($includeExtensionBasicArrayList));
-            my $files = $self->{subDirectory}->search($visitorFileFilter, 'org::allbinary::logic::io::file::AbFile'->createAbFile($path));
-            return $files;
-        } catch ($e) {
-            print(STDERR $e, "\n");
-            print("Error: " . $e . "\nMsg: " . ("" . $e), "\n");
+        return {}
+            return
         }
-        return undef;
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub getFiles {
-    my ($self, $path, $pathIncludes, $includeExtension) = @_;
+        if {[llength $args] == 2 && [joverload $args {String String}]} {
+            lassign $args path includeExtension
         try {
-            my $includeExtensionBasicArrayList = 'org::allbinary::util::BasicArrayListD'->new();
-            $includeExtensionBasicArrayList->add($includeExtension);
-            my $visitorFileFilter = 'org::allbinary::logic::io::file::filter::VisitorFileFilter'->new('org::allbinary::logic::io::file::directory::DirectoryOrIncludeFileExtensionBooleanFileVisitor'->new($includeExtensionBasicArrayList, $pathIncludes));
-            my $files = $self->{subDirectory}->search($visitorFileFilter, 'org::allbinary::logic::io::file::AbFile'->createAbFile($path));
-            return $files;
-        } catch ($e) {
-            print(STDERR $e, "\n");
-            print("Error: " . $e . "\nMsg: " . ("" . $e), "\n");
+            set includeExtensionBasicArrayList [::BasicArrayListD new]
+            $includeExtensionBasicArrayList add $includeExtension
+            set visitorFileFilter [::VisitorFileFilter new [::DirectoryOrIncludeFileExtensionBooleanFileVisitor new $includeExtensionBasicArrayList]]
+            set files [[my jget subDirectory] search $visitorFileFilter [::AbFile::createAbFile $path]]
+            return $files
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $e printStackTrace
+            puts [jstr [string cat [string cat [string cat "Error: " [jstr $e]] "\nMsg: "] [$e getMessage]]]
         }
-        return undef;
-}
-
-
-sub getTrackedFiles {
-    my ($self, $path, $includeExtensions) = @_;
+        return {}
+            return
+        }
+        if {[llength $args] == 3} {
+            lassign $args path pathIncludes includeExtension
         try {
-            my $includeExtensionBasicArrayList = 'org::allbinary::util::BasicArrayListD'->new();
-            my $size = scalar(@{$includeExtensions});
-            for (my $index = 0; $index < $size; $index++) {
-                $includeExtensionBasicArrayList->add($includeExtensions->[$index]);
+            set includeExtensionBasicArrayList [::BasicArrayListD new]
+            $includeExtensionBasicArrayList add $includeExtension
+            set visitorFileFilter [::VisitorFileFilter new [::DirectoryOrIncludeFileExtensionBooleanFileVisitor new $includeExtensionBasicArrayList $pathIncludes]]
+            set files [[my jget subDirectory] search $visitorFileFilter [::AbFile::createAbFile $path]]
+            return $files
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $e printStackTrace
+            puts [jstr [string cat [string cat [string cat "Error: " [jstr $e]] "\nMsg: "] [$e getMessage]]]
+        }
+        return {}
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
+    
+    
+    method getTrackedFiles {args} {
+        if {[llength $args] == 2 && [joverload $args {String array_ClassOrInterfaceType}]} {
+            lassign $args path includeExtensions
+        try {
+            set includeExtensionBasicArrayList [::BasicArrayListD new]
+            set size [$includeExtensions length]
+            for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                $includeExtensionBasicArrayList add [$includeExtensions get $index]
             }
-            my $visitorFileFilter = 'org::allbinary::logic::io::file::filter::VisitorFileFilter'->new('org::allbinary::logic::io::file::directory::DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor'->new($includeExtensionBasicArrayList));
-            my $files = $self->{subDirectory}->search($visitorFileFilter, 'org::allbinary::logic::io::file::AbFile'->createAbFile($path));
-            return $files;
-        } catch ($e) {
-            print(STDERR $e, "\n");
-            print("Error: " . $e . "\nMsg: " . ("" . $e), "\n");
+            set visitorFileFilter [::VisitorFileFilter new [::DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor new $includeExtensionBasicArrayList]]
+            set files [[my jget subDirectory] search $visitorFileFilter [::AbFile::createAbFile $path]]
+            return $files
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $e printStackTrace
+            puts [jstr [string cat [string cat [string cat "Error: " [jstr $e]] "\nMsg: "] [$e getMessage]]]
         }
-        return undef;
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub getTrackedFiles {
-    my ($self, $path, $includeExtension) = @_;
+        return {}
+            return
+        }
+        if {[llength $args] == 2 && [joverload $args {String String}]} {
+            lassign $args path includeExtension
         try {
-            my $includeExtensionBasicArrayList = 'org::allbinary::util::BasicArrayListD'->new();
-            $includeExtensionBasicArrayList->add($includeExtension);
-            my $visitorFileFilter = 'org::allbinary::logic::io::file::filter::VisitorFileFilter'->new('org::allbinary::logic::io::file::directory::DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor'->new($includeExtensionBasicArrayList));
-            my $files = $self->{subDirectory}->search($visitorFileFilter, 'org::allbinary::logic::io::file::AbFile'->createAbFile($path));
-            return $files;
-        } catch ($e) {
-            print(STDERR $e, "\n");
-            print("Error: " . $e . "\nMsg: " . ("" . $e), "\n");
+            set includeExtensionBasicArrayList [::BasicArrayListD new]
+            $includeExtensionBasicArrayList add $includeExtension
+            set visitorFileFilter [::VisitorFileFilter new [::DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor new $includeExtensionBasicArrayList]]
+            set files [[my jget subDirectory] search $visitorFileFilter [::AbFile::createAbFile $path]]
+            return $files
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $e printStackTrace
+            puts [jstr [string cat [string cat [string cat "Error: " [jstr $e]] "\nMsg: "] [$e getMessage]]]
         }
-        return undef;
-}
+        return {}
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
 
-
-sub getDirectories {
-    my ($self, $path) = @_;
+    method getDirectories {path} {
         try {
-            my $visitorFileFilter = 'org::allbinary::logic::io::file::filter::VisitorFileFilter'->new('org::allbinary::logic::io::file::directory::DirectoryBooleanFileVisitor'->new());
-            my $files = $self->{subDirectory}->search($visitorFileFilter, 'org::allbinary::logic::io::file::AbFile'->createAbFile($path));
-            return $files;
-        } catch ($e) {
-            print(STDERR $e, "\n");
-            print("Error: " . $e . "\nMsg: " . ("" . $e), "\n");
+            set visitorFileFilter [::VisitorFileFilter new [::DirectoryBooleanFileVisitor new]]
+            set files [[my jget subDirectory] search $visitorFileFilter [::AbFile::createAbFile $path]]
+            return $files
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $e printStackTrace
+            puts [jstr [string cat [string cat [string cat "Error: " [jstr $e]] "\nMsg: "] [$e getMessage]]]
         }
-        return undef;
+        return {}
+    }
+}
+jregisterclass {org.allbinary.logic.io.file.FileListFetcher} ::FileListFetcher
+
+namespace eval ::FileListFetcher {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::FileListFetcher new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::FileListFetcher::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::logic::io::file::directory::DirectoryBooleanFileVisitor ();
-use org::allbinary::logic::io::file::directory::DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor ();
-use org::allbinary::logic::io::file::directory::DirectoryOrIncludeFileExtensionBooleanFileVisitor ();
-use org::allbinary::logic::io::file::directory::SubDirectory ();
-use org::allbinary::logic::io::file::filter::VisitorFileFilter ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::io::file::AbFile ();
-use java::lang::System ();
-
-1;
 

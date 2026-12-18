@@ -11,41 +11,71 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.init.db
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::DbInitInfo}
 
-package org::allbinary::business::init::db::LogDbInitInfo;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::business::init::db::DbInitInfo';
-
-our $INITFILE = "logdbinitdata.dat";
-
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new0(@arguments) if scalar(@arguments) == 0;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of LogDbInitInfo takes " . scalar(@arguments) . " arguments";
+if {[info object isa class ::LogDbInitInfo]} {
+    oo::define ::LogDbInitInfo superclass ::DbInitInfo
+} else {
+oo::class create ::LogDbInitInfo {
+    superclass ::DbInitInfo
+}
 }
 
+oo::define ::LogDbInitInfo {
+    method initDefaults_LogDbInitInfo {} {
+    }
+    method initFields_LogDbInitInfo {} {
+        return
+    }
+    
+    constructor {args} {
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 0} {
+                lappend jctorCalls [list jctor_LogDbInitInfo_1 {*}$jctorArgs]
+                next [::LogDbInitInfo::staticGet_INITFILE] true
+                break
+            }
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs read
+                lappend jctorCalls [list jctor_LogDbInitInfo_2 {*}$jctorArgs]
+                next [::LogDbInitInfo::staticGet_INITFILE] $read
+                break
+            }
+            ::error "No matching LogDbInitInfo constructor for [llength $jctorArgs] arguments"
+        }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_LogDbInitInfo_1 {} {
+        
+    }
+    
+    method jctor_LogDbInitInfo_2 {read} {
+        
+    }
+}
+jregisterclass {org.allbinary.business.init.db.LogDbInitInfo} ::LogDbInitInfo
 
-sub _new0 {
-    my ($class) = @_;
-    my $self = $class->SUPER::new($INITFILE, 1);
-        # super(...) made $self above
-    return $self;
+namespace eval ::LogDbInitInfo {
+    variable INITFILEValue {}
+    variable INITFILESet 0
+    proc staticGet_INITFILE {} {
+        variable INITFILEValue
+        variable INITFILESet
+        if {!$INITFILESet} {
+            set INITFILESet 1
+            set INITFILEValue "logdbinitdata.dat"
+        }
+        return $INITFILEValue
+    }
+    proc staticSet_INITFILE {value} {
+        variable INITFILEValue
+        variable INITFILESet
+        set INITFILESet 1
+        set INITFILEValue $value
+    }
 }
 
-
-sub _new1 {
-    my ($class, $read) = @_;
-    my $self = $class->SUPER::new($INITFILE, $read);
-        # super(...) made $self above
-    return $self;
-}
-
-use java::lang::Object ();
-use org::allbinary::business::init::db::DbInitInfo ();
-
-1;
 

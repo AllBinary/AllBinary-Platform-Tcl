@@ -11,65 +11,112 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.graphics.j2me.workarea
 
-package org::allbinary::graphics::j2me::workarea::WorkAreaDom;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $WORKAREA = "workArea";
-our $NAME = "name";
-our $FRAMES = "frames";
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{name} = undef;
-    $self->{canvasNodeList} = undef;
+if {[info object isa class ::WorkAreaDom]} {
+    oo::define ::WorkAreaDom superclass ::JObject
+} else {
+oo::class create ::WorkAreaDom {
+    superclass ::JObject
+}
 }
 
-
-sub new {
-    my ($class, $document) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        my $workAreaNodeList = $document->getElementsByTagName($WORKAREA);
-        if (defined($workAreaNodeList)) {
-            my $numberOfworkAreas = $workAreaNodeList->getLength();
-            if ($numberOfworkAreas == 1) {
-                my $numberOfNodes = $workAreaNodeList->getLength();
-                my $nameNode = 'org::allbinary::dom::DomHelper'->getInstance()->searchNodeList($NAME, $workAreaNodeList->item(0)->getChildNodes());
-                my $nameTextNode = $nameNode->getFirstChild();
-                $self->{name} = $nameTextNode->getNodeValue();
+oo::define ::WorkAreaDom {
+    method initDefaults_WorkAreaDom {} {
+        my variable name canvasNodeList
+        set name {}
+        set canvasNodeList {}
+    }
+    method initFields_WorkAreaDom {} {
+        
+        
+        return
+    }
+    
+    constructor {document} {
+        my initDefaults_WorkAreaDom
+        next
+        set workAreaNodeList [$document getElementsByTagName [::WorkAreaDom::staticGet_WORKAREA]]
+        if {[expr {$workAreaNodeList ne {}}]} {
+            set numberOfworkAreas [$workAreaNodeList getLength]
+            if {[expr {$numberOfworkAreas == 1}]} {
+                set numberOfNodes [$workAreaNodeList getLength]
+                set nameNode [[::DomHelper::getInstance] searchNodeList [::WorkAreaDom::staticGet_NAME] [[$workAreaNodeList item 0] getChildNodes]]
+                set nameTextNode [$nameNode getFirstChild]
+                my jset name [$nameTextNode getNodeValue]
             } else {
-                die ("Wrong Number of WorkAreas: " . $numberOfworkAreas);
+                ::error [jexception Exception [string cat "Wrong Number of WorkAreas: " [jstr $numberOfworkAreas]]]
             }
-            $self->{canvasNodeList} = 'org::allbinary::dom::DomHelper'->getInstance()->getChildrenWithoutTextNodes($org::allbinary::graphics::j2me::workarea::WorkAreaDom::FRAMES, $workAreaNodeList->item(0)->getChildNodes());
+            my jset canvasNodeList [[::DomHelper::getInstance] getChildrenWithoutTextNodes [::WorkAreaDom::staticGet_FRAMES] [[$workAreaNodeList item 0] getChildNodes]]
         } else {
-            die ("workArea Node Not Found");
+            ::error [jexception Exception "workArea Node Not Found"]
         }
-    return $self;
+    }
+    
+
+    method getName {} {
+        return [my jget name]
+    }
+    
+
+    method getCanvasNodes {} {
+        return [my jget canvasNodeList]
+    }
+}
+jregisterclass {org.allbinary.graphics.j2me.workarea.WorkAreaDom} ::WorkAreaDom
+
+namespace eval ::WorkAreaDom {
+    variable WORKAREAValue {}
+    variable WORKAREASet 0
+    proc staticGet_WORKAREA {} {
+        variable WORKAREAValue
+        variable WORKAREASet
+        if {!$WORKAREASet} {
+            set WORKAREASet 1
+            set WORKAREAValue "workArea"
+        }
+        return $WORKAREAValue
+    }
+    proc staticSet_WORKAREA {value} {
+        variable WORKAREAValue
+        variable WORKAREASet
+        set WORKAREASet 1
+        set WORKAREAValue $value
+    }
+    variable NAMEValue {}
+    variable NAMESet 0
+    proc staticGet_NAME {} {
+        variable NAMEValue
+        variable NAMESet
+        if {!$NAMESet} {
+            set NAMESet 1
+            set NAMEValue "name"
+        }
+        return $NAMEValue
+    }
+    proc staticSet_NAME {value} {
+        variable NAMEValue
+        variable NAMESet
+        set NAMESet 1
+        set NAMEValue $value
+    }
+    variable FRAMESValue {}
+    variable FRAMESSet 0
+    proc staticGet_FRAMES {} {
+        variable FRAMESValue
+        variable FRAMESSet
+        if {!$FRAMESSet} {
+            set FRAMESSet 1
+            set FRAMESValue "frames"
+        }
+        return $FRAMESValue
+    }
+    proc staticSet_FRAMES {value} {
+        variable FRAMESValue
+        variable FRAMESSet
+        set FRAMESSet 1
+        set FRAMESValue $value
+    }
 }
 
-
-sub getName {
-    my ($self) = @_;
-        return $self->{name};
-}
-
-
-sub getCanvasNodes {
-    my ($self) = @_;
-        return $self->{canvasNodeList};
-}
-
-use java::lang::Object ();
-use org::allbinary::dom::DomHelper ();
-use org::allbinary::util::BasicArrayList ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
-
-1;
 

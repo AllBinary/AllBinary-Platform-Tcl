@@ -11,46 +11,49 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.money.payment.types
 
-package org::allbinary::business::user::commerce::money::payment::types::TransactionType;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{name} = undef;
+if {[info object isa class ::TransactionType]} {
+    oo::define ::TransactionType superclass ::JObject
+} else {
+oo::class create ::TransactionType {
+    superclass ::JObject
+}
 }
 
+oo::define ::TransactionType {
+    method initDefaults_TransactionType {} {
+        my variable name
+        set name {}
+    }
+    method initFields_TransactionType {} {
+        
+        return
+    }
+    
+    constructor {name} {
+        my initDefaults_TransactionType
+        next
+        my jset name $name
+    }
+    
 
-sub new {
-    my ($class, $name) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{name} = $name;
-    return $self;
-}
-
-
-sub isEqual {
-    my ($self, $transactionType) = @_;
-        if (($self->toString() cmp $transactionType->toString()) == 0) {
-            return 1;
+    method isEqual {transactionType} {
+        if {[expr {[jcompareto [jstr [self]] [jstr $transactionType]] == 0}]} {
+            return true
         } else {
-            return 0;
+            return false
         }
+    }
+    
+
+    method toString {} {
+        return [my jget name]
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.money.payment.types.TransactionType} ::TransactionType
+
+namespace eval ::TransactionType {
 }
 
-
-sub toString {
-    my ($self) = @_;
-        return $self->{name};
-}
-
-use java::lang::Object ();
-
-1;
 

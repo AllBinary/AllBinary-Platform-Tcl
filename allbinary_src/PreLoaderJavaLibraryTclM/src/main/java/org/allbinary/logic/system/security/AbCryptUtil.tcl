@@ -11,58 +11,71 @@
 # Created By: Travis Berthelot 
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.system.security
 
-package org::allbinary::logic::system::security::AbCryptUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::system::security::AbCryptUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{streamUtil} = 'org::allbinary::logic::io::StreamUtil'->getInstance();
+if {[info object isa class ::AbCryptUtil]} {
+    oo::define ::AbCryptUtil superclass ::JObject
+} else {
+oo::class create ::AbCryptUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::AbCryptUtil {
+    method initDefaults_AbCryptUtil {} {
+        my variable streamUtil
+        set streamUtil {}
+    }
+    method initFields_AbCryptUtil {} {
+        my jset streamUtil [::StreamUtil::getInstance]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_AbCryptUtil
+        next
+        my initFields_AbCryptUtil
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::system::security::AbCryptUtil::instance;
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-# throws Exception
-sub decrypt {
-    my ($self, $inputStream, $key) = @_;
-        my $outputStream = undef;
+    method decrypt {inputStream key} {
+        my variable streamUtil
+        set outputStream {}
         try {
-            $outputStream = $self->{streamUtil}->get($inputStream, 'java::io::ByteArrayOutputStream'->new(), [(0) x (16384)]);
-            my $abCrypt = 'org::allbinary::logic::system::security::crypt::jcehelper::AbCrypt'->new('org::allbinary::logic::system::security::crypt::jcehelper::KeySpecFactory'->getInstance()->{DESEDE});
-            $abCrypt->init($key);
-            return $abCrypt->decrypt($outputStream->toByteArray());
-        } catch ($exception) { die $exception; } finally {
-            $self->{streamUtil}->close($outputStream);
-            $self->{streamUtil}->close($inputStream);
+            set outputStream [$streamUtil get $inputStream [::ByteArrayOutputStream new] [jarray 16384 0 {BYTE}]]
+            set abCrypt [::AbCrypt new [[::KeySpecFactory::getInstance] jget DESEDE]]
+            $abCrypt init $key
+            return [$abCrypt decrypt [$outputStream toByteArray]]
+        } finally {
+            $streamUtil close $outputStream
+            $streamUtil close $inputStream
         }
+    }
+}
+jregisterclass {org.allbinary.logic.system.security.AbCryptUtil} ::AbCryptUtil
+
+namespace eval ::AbCryptUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::AbCryptUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::AbCryptUtil::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use java::io::ByteArrayOutputStream ();
-# use java::io::InputStream ();
-use org::allbinary::logic::io::StreamUtil ();
-use org::allbinary::logic::system::security::crypt::jcehelper::AbCrypt ();
-use org::allbinary::logic::system::security::crypt::jcehelper::KeySpecFactory ();
-
-1;
 

@@ -23,7 +23,8 @@ oo::class create ::CustomItemUtil {
 
 oo::define ::CustomItemUtil {
     method initDefaults_CustomItemUtil {} {
-        my jset CUSTOM_ITEM_ARRAY {}
+        my variable CUSTOM_ITEM_ARRAY
+        set CUSTOM_ITEM_ARRAY {}
     }
     method initFields_CustomItemUtil {} {
         my jset CUSTOM_ITEM_ARRAY [jarray 0 {} {ClassOrInterfaceType}]

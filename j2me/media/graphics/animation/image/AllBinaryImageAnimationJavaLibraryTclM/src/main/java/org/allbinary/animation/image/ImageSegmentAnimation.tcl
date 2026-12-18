@@ -24,12 +24,13 @@ oo::class create ::ImageSegmentAnimation {
 
 oo::define ::ImageSegmentAnimation {
     method initDefaults_ImageSegmentAnimation {} {
-        my jset startX 0
-        my jset startY 0
-        my jset drawWidth 0
-        my jset drawHeight 0
-        my jset circularIndexUtil {}
-        my jset sequenceArray {}
+        my variable startX startY drawWidth drawHeight circularIndexUtil sequenceArray
+        set startX 0
+        set startY 0
+        set drawWidth 0
+        set drawHeight 0
+        set circularIndexUtil {}
+        set sequenceArray {}
     }
     method initFields_ImageSegmentAnimation {} {
         
@@ -44,7 +45,6 @@ oo::define ::ImageSegmentAnimation {
     constructor {image sequenceArray animationBehavior} {
         my initDefaults_ImageSegmentAnimation
         next $image $animationBehavior
-        my initFields_ImageSegmentAnimation
         my jset startX 0
         my jset startY 0
         my jset drawWidth [[my getImage] getWidth]

@@ -30,9 +30,7 @@ oo::define ::CollidableInterfaceLayerProcessor {
     }
     
     constructor {} {
-        my initDefaults_CollidableInterfaceLayerProcessor
         next [::CollidableInterfaceLayerManager new]
-        my initFields_CollidableInterfaceLayerProcessor
     }
     
 

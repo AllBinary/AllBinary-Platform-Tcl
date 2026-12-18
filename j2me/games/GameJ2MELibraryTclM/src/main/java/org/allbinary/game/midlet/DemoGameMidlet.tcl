@@ -30,9 +30,7 @@ oo::define ::DemoGameMidlet {
     }
     
     constructor {clientInformationFactory} {
-        my initDefaults_DemoGameMidlet
         next $clientInformationFactory
-        my initFields_DemoGameMidlet
     }
     
 

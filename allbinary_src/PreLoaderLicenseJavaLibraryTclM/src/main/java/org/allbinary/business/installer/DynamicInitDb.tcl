@@ -11,45 +11,56 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.installer
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::InitDb}
 
 #Warning you must have sql root access
-package org::allbinary::business::installer::DynamicInitDb;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::business::installer::InitDb';
-
-
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new2(@arguments) if scalar(@arguments) == 2;
-    die "No constructor of DynamicInitDb takes " . scalar(@arguments) . " arguments";
+if {[info object isa class ::DynamicInitDb]} {
+    oo::define ::DynamicInitDb superclass ::InitDb
+} else {
+oo::class create ::DynamicInitDb {
+    superclass ::InitDb
+}
 }
 
+oo::define ::DynamicInitDb {
+    method initDefaults_DynamicInitDb {} {
+    }
+    method initFields_DynamicInitDb {} {
+        return
+    }
+    
+    constructor {args} {
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs abeClientInformation
+                lappend jctorCalls [list jctor_DynamicInitDb_1 {*}$jctorArgs]
+                next 
+                break
+            }
+            if {[llength $jctorArgs] == 2} {
+                lassign $jctorArgs abeClientInformation databaseConnectionInfoInterface
+                lappend jctorCalls [list jctor_DynamicInitDb_2 {*}$jctorArgs]
+                next 
+                break
+            }
+            ::error "No matching DynamicInitDb constructor for [llength $jctorArgs] arguments"
+        }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_DynamicInitDb_1 {abeClientInformation} {
+        my setHelper [::InitDbHelperFactory::getInstance $abeClientInformation]
+    }
+    
+    method jctor_DynamicInitDb_2 {abeClientInformation databaseConnectionInfoInterface} {
+        my setHelper [::InitDbHelperFactory::getInstance $abeClientInformation $databaseConnectionInfoInterface]
+    }
+}
+jregisterclass {org.allbinary.business.installer.DynamicInitDb} ::DynamicInitDb
 
-sub _new1 {
-    my ($class, $abeClientInformation) = @_;
-    my $self = $class->SUPER::new();
-        $self->setHelper('org::allbinary::business::init::db::InitDbHelperFactory'->getInstance($abeClientInformation));
-    return $self;
+namespace eval ::DynamicInitDb {
 }
 
-
-sub _new2 {
-    my ($class, $abeClientInformation, $databaseConnectionInfoInterface) = @_;
-    my $self = $class->SUPER::new();
-        $self->setHelper('org::allbinary::business::init::db::InitDbHelperFactory'->getInstance($abeClientInformation, $databaseConnectionInfoInterface));
-    return $self;
-}
-
-use java::lang::Object ();
-use org::allbinary::business::init::db::DatabaseConnectionInfoInterface ();
-use org::allbinary::business::init::db::InitDbHelperFactory ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-use org::allbinary::business::installer::InitDb ();
-
-1;
 

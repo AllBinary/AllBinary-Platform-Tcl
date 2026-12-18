@@ -23,9 +23,10 @@ oo::class create ::ReverseVelocityBoundsVisitor {
 
 oo::define ::ReverseVelocityBoundsVisitor {
     method initDefaults_ReverseVelocityBoundsVisitor {} {
-        my jset logUtil {}
-        my jset velocityInterface {}
-        my jset layerInterface {}
+        my variable logUtil velocityInterface layerInterface
+        set logUtil {}
+        set velocityInterface {}
+        set layerInterface {}
     }
     method initFields_ReverseVelocityBoundsVisitor {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -55,29 +56,33 @@ oo::define ::ReverseVelocityBoundsVisitor {
     
 
     method minX {} {
-        if {[expr {[[[my jget velocityInterface] getVelocityXBasicDecimalP] getUnscaled] < 0}]} {
-            [[my jget velocityInterface] getVelocityXBasicDecimalP] multiplyint [expr {-1}]
+        my variable velocityInterface
+        if {[expr {[[$velocityInterface getVelocityXBasicDecimalP] getUnscaled] < 0}]} {
+            [$velocityInterface getVelocityXBasicDecimalP] multiplyint [expr {-1}]
         }
     }
     
 
     method maxX {} {
-        if {[expr {[[[my jget velocityInterface] getVelocityXBasicDecimalP] getUnscaled] > 0}]} {
-            [[my jget velocityInterface] getVelocityXBasicDecimalP] multiplyint [expr {-1}]
+        my variable velocityInterface
+        if {[expr {[[$velocityInterface getVelocityXBasicDecimalP] getUnscaled] > 0}]} {
+            [$velocityInterface getVelocityXBasicDecimalP] multiplyint [expr {-1}]
         }
     }
     
 
     method minY {} {
-        if {[expr {[[[my jget velocityInterface] getVelocityYBasicDecimalP] getUnscaled] < 0}]} {
-            [[my jget velocityInterface] getVelocityYBasicDecimalP] multiplyint [expr {-1}]
+        my variable velocityInterface
+        if {[expr {[[$velocityInterface getVelocityYBasicDecimalP] getUnscaled] < 0}]} {
+            [$velocityInterface getVelocityYBasicDecimalP] multiplyint [expr {-1}]
         }
     }
     
 
     method maxY {} {
-        if {[expr {[[[my jget velocityInterface] getVelocityYBasicDecimalP] getUnscaled] > 0}]} {
-            [[my jget velocityInterface] getVelocityYBasicDecimalP] multiplyint [expr {-1}]
+        my variable velocityInterface
+        if {[expr {[[$velocityInterface getVelocityYBasicDecimalP] getUnscaled] > 0}]} {
+            [$velocityInterface getVelocityYBasicDecimalP] multiplyint [expr {-1}]
         }
     }
 }

@@ -11,179 +11,186 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.sql
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AbSqlRow}
 
-package org::allbinary::logic::communication::sql::AbSqlBean;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::communication::sql::AbSqlRow';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{METHOD_GET_FIELD} = "getField";
-    $self->{METHOD_IS_SUBSET_OF_ENTRY} = "isSubsetOfEntry";
+if {[info object isa class ::AbSqlBean]} {
+    oo::define ::AbSqlBean superclass ::AbSqlRow
+} else {
+oo::class create ::AbSqlBean {
+    superclass ::AbSqlRow
+}
 }
 
-
-sub new {
-    my ($class, $databaseConnectionInfoInterface) = @_;
-    my $self = $class->SUPER::new($databaseConnectionInfoInterface);
-    _init_fields($self);
-        # super(...) made $self above
-    return $self;
-}
-
-
-sub getField {
-    my ($self, $key, $value, $requestedField) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($self->{sqlStrings}->{SELECT});
-        $stringBuffer->append($requestedField);
-        $stringBuffer->append($self->{sqlStrings}->{FROM});
-        $stringBuffer->append($self->getTableName());
-        $stringBuffer->append($self->{sqlStrings}->{WHERE});
-        $stringBuffer->append($key);
-        $stringBuffer->append($self->{sqlStrings}->{EQUAL_QUOTE});
-        $stringBuffer->append($value);
-        $stringBuffer->append($self->{sqlStrings}->{CLOSE_QUOTE});
-        my $sqlStatement = $stringBuffer->toString();
+oo::define ::AbSqlBean {
+    method initDefaults_AbSqlBean {} {
+        my variable logUtil METHOD_GET_FIELD METHOD_IS_SUBSET_OF_ENTRY
+        set logUtil {}
+        set METHOD_GET_FIELD {}
+        set METHOD_IS_SUBSET_OF_ENTRY {}
+    }
+    method initFields_AbSqlBean {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset METHOD_GET_FIELD "getField"
+        my jset METHOD_IS_SUBSET_OF_ENTRY "isSubsetOfEntry"
+        return
+    }
+    
+    constructor {databaseConnectionInfoInterface} {
+        my initDefaults_AbSqlBean
+        next $databaseConnectionInfoInterface
+        my initFields_AbSqlBean
+    }
+    
+    method getField {args} {
+        if {[llength $args] == 3} {
+            lassign $args key value requestedField
+        my variable logUtil METHOD_GET_FIELD
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [[my jget sqlStrings] jget SELECT]
+        $stringBuffer append $requestedField
+        $stringBuffer append [[my jget sqlStrings] jget FROM]
+        $stringBuffer append [my getTableName]
+        $stringBuffer append [[my jget sqlStrings] jget WHERE]
+        $stringBuffer append $key
+        $stringBuffer append [[my jget sqlStrings] jget EQUAL_QUOTE]
+        $stringBuffer append $value
+        $stringBuffer append [[my jget sqlStrings] jget CLOSE_QUOTE]
+        set sqlStatement [jstr $stringBuffer]
         try {
-            my $field = $self->{stringUtil}->{EMPTY_STRING};
-            my $rset = $self->executeSQLStatement($sqlStatement);
-            while ($rset->next()) {
-                $field = $rset->getString($requestedField);
-                if ($org::allbinary::logic::communication::sql::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::sql::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                    $stringBuffer->delete(0, $stringBuffer->length());
-                    $stringBuffer->append($self->{sqlStrings}->{SQL_STATEMENT_LABEL});
-                    $stringBuffer->append($sqlStatement);
-                    $stringBuffer->append($self->{sqlStrings}->{FIELD_VALUE});
-                    $stringBuffer->append($field);
-                    $self->{logUtil}->putF($stringBuffer->toString(), $self, $self->{METHOD_GET_FIELD});
+            set field [[my jget stringUtil] jget EMPTY_STRING]
+            set rset [my executeSQLStatement $sqlStatement]
+            while {[$rset next]} {
+                set field [$rset getString $requestedField]
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                    $stringBuffer delete 0 [$stringBuffer length]
+                    $stringBuffer append [[my jget sqlStrings] jget SQL_STATEMENT_LABEL]
+                    $stringBuffer append $sqlStatement
+                    $stringBuffer append [[my jget sqlStrings] jget FIELD_VALUE]
+                    $stringBuffer append $field
+                    $logUtil putF [jstr $stringBuffer] [self] $METHOD_GET_FIELD
                 }
-                return $field;
+                return $field
             }
-            return undef;
-        } catch ($e) {
-            if ($org::allbinary::logic::communication::sql::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::sql::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGINGERROR})) {
-                $self->{logUtil}->put($self->{FAILED_SQL_STATEMENT} . $sqlStatement, $self, $self->{METHOD_GET_FIELD}, $e);
+            return {}
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGINGERROR]]} {
+                $logUtil put [string cat [jstr [my jget FAILED_SQL_STATEMENT]] $sqlStatement] [self] $METHOD_GET_FIELD $e
             }
-            return $self->{FAILED_SQL_STATEMENT} . $sqlStatement;
+            return [string cat [jstr [my jget FAILED_SQL_STATEMENT]] $sqlStatement]
         }
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub getField {
-    my ($self, $keysAndValues, $requestedField) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($self->{sqlStrings}->{SELECT});
-        $stringBuffer->append($requestedField);
-        $stringBuffer->append($self->{sqlStrings}->{FROM});
-        $stringBuffer->append($self->getTableName());
-        $stringBuffer->append($self->{sqlStrings}->{WHERE});
-        try {
-            my $field = $self->{stringUtil}->{EMPTY_STRING};
-            my $set = $keysAndValues->keySet();
-            my $keyArray = $set->toArray();
-            my $size = scalar(@{$keyArray});
-            my $key = undef;
-            my $value = undef;
-            for (my $i = 0; $i < $size; $i++) {
-                $key = $keyArray->[$i];
-                $value = ("" . $keysAndValues->get($key));
-                $stringBuffer->append($key);
-                $stringBuffer->append($self->{sqlStrings}->{EQUAL_QUOTE});
-                $stringBuffer->append($value);
-                $stringBuffer->append($self->{sqlStrings}->{CLOSE_QUOTE});
-                if ($i < $size - 1) {
-                    $stringBuffer->append($self->{sqlStrings}->{AND});
-                }
-            }
-            my $sqlStatement = $stringBuffer->toString();
-            my $rset = $self->executeSQLStatement($sqlStatement);
-            while ($rset->next()) {
-                $field = $rset->getString($requestedField);
-                if ($org::allbinary::logic::communication::sql::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::sql::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                    $stringBuffer->delete(0, $stringBuffer->length());
-                    $stringBuffer->append($self->{sqlStrings}->{SQL_STATEMENT_LABEL});
-                    $stringBuffer->append($sqlStatement);
-                    $stringBuffer->append($self->{sqlStrings}->{FIELD_VALUE});
-                    $stringBuffer->append($field);
-                    $self->{logUtil}->putF($stringBuffer->toString(), $self, $self->{METHOD_GET_FIELD});
-                }
-                return $field;
-            }
-            return undef;
-        } catch ($e) {
-            my $sqlStatement = $stringBuffer->toString();
-            if ($org::allbinary::logic::communication::sql::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::sql::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGINGERROR})) {
-                $self->{logUtil}->put($self->{FAILED_SQL_STATEMENT} . $sqlStatement, $self, $self->{METHOD_GET_FIELD}, $e);
-            }
-            return $self->{FAILED_SQL_STATEMENT} . $sqlStatement;
+            return
         }
-}
-
-
-sub isSubsetOfEntry {
-    my ($self, $key, $value, $columnsAndValues) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($self->{sqlStrings}->{SELECT});
+        if {[llength $args] == 2} {
+            lassign $args keysAndValues requestedField
+        my variable logUtil METHOD_GET_FIELD
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [[my jget sqlStrings] jget SELECT]
+        $stringBuffer append $requestedField
+        $stringBuffer append [[my jget sqlStrings] jget FROM]
+        $stringBuffer append [my getTableName]
+        $stringBuffer append [[my jget sqlStrings] jget WHERE]
         try {
-            my $keyArray = $columnsAndValues->keySet()->toArray();
-            my $size = scalar(@{$keyArray});
-            $stringBuffer->append($self->{commonSeps}->{SPACE});
-            $stringBuffer->append($key);
-            for (my $i = 0; $i < $size; $i++) {
-                $stringBuffer->append($self->{commonSeps}->{SPACE});
-                $stringBuffer->append($keyArray->[$i]->toString());
+            set field [[my jget stringUtil] jget EMPTY_STRING]
+            set set [$keysAndValues keySet]
+            set keyArray [$set toArray]
+            set size [$keyArray length]
+            set key {}
+            set value {}
+            for {set i 0} {[expr {$i < $size}]} {jpostincr i 1} {
+                set key [$keyArray get $i]
+                set value [jstringfrom [$keysAndValues get $key]]
+                $stringBuffer append $key
+                $stringBuffer append [[my jget sqlStrings] jget EQUAL_QUOTE]
+                $stringBuffer append $value
+                $stringBuffer append [[my jget sqlStrings] jget CLOSE_QUOTE]
+                if {[expr {$i < [jint [expr {$size - 1}]]}]} {
+                    $stringBuffer append [[my jget sqlStrings] jget AND]
+                }
             }
-            $stringBuffer->append($self->{sqlStrings}->{FROM});
-            $stringBuffer->append($self->getTableName());
-            $stringBuffer->append($self->{sqlStrings}->{WHERE});
-            $stringBuffer->append($key);
-            $stringBuffer->append($self->{sqlStrings}->{EQUAL_QUOTE});
-            $stringBuffer->append($value);
-            $stringBuffer->append($self->{sqlStrings}->{CLOSE_QUOTE});
-            my $sqlStatement = $stringBuffer->toString();
-            my $rset = $self->executeSQLStatement($sqlStatement);
-            my $columnName = undef;
-            my $field = undef;
-            while ($rset->next()) {
-                my $keyArray2 = $columnsAndValues->keySet()->toArray();
-                my $size2 = scalar(@{$keyArray2});
-                for (my $i = 0; $i < $size2; $i++) {
-                    $columnName = $keyArray2->[$i]->toString();
-                    $field = $rset->getObject($columnName)->toString();
-                    if (($field cmp $columnsAndValues->get($columnName)) != 0) {
-                        return $org::allbinary::logic::communication::sql::org::allbinary->{globals}->{GLOBALS2}->{NOTASUBSET};
+            set sqlStatement [jstr $stringBuffer]
+            set rset [my executeSQLStatement $sqlStatement]
+            while {[$rset next]} {
+                set field [$rset getString $requestedField]
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                    $stringBuffer delete 0 [$stringBuffer length]
+                    $stringBuffer append [[my jget sqlStrings] jget SQL_STATEMENT_LABEL]
+                    $stringBuffer append $sqlStatement
+                    $stringBuffer append [[my jget sqlStrings] jget FIELD_VALUE]
+                    $stringBuffer append $field
+                    $logUtil putF [jstr $stringBuffer] [self] $METHOD_GET_FIELD
+                }
+                return $field
+            }
+            return {}
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set sqlStatement [jstr $stringBuffer]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGINGERROR]]} {
+                $logUtil put [string cat [jstr [my jget FAILED_SQL_STATEMENT]] $sqlStatement] [self] $METHOD_GET_FIELD $e
+            }
+            return [string cat [jstr [my jget FAILED_SQL_STATEMENT]] $sqlStatement]
+        }
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
+
+    method isSubsetOfEntry {key value columnsAndValues} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [[my jget sqlStrings] jget SELECT]
+        try {
+            set keyArray [[$columnsAndValues keySet] toArray]
+            set size [$keyArray length]
+            $stringBuffer append [[my jget commonSeps] jget SPACE]
+            $stringBuffer append $key
+            for {set i 0} {[expr {$i < $size}]} {jpostincr i 1} {
+                $stringBuffer append [[my jget commonSeps] jget SPACE]
+                $stringBuffer append [jstr [$keyArray get $i]]
+            }
+            $stringBuffer append [[my jget sqlStrings] jget FROM]
+            $stringBuffer append [my getTableName]
+            $stringBuffer append [[my jget sqlStrings] jget WHERE]
+            $stringBuffer append $key
+            $stringBuffer append [[my jget sqlStrings] jget EQUAL_QUOTE]
+            $stringBuffer append $value
+            $stringBuffer append [[my jget sqlStrings] jget CLOSE_QUOTE]
+            set sqlStatement [jstr $stringBuffer]
+            set rset [my executeSQLStatement $sqlStatement]
+            set columnName {}
+            set field {}
+            while {[$rset next]} {
+                set keyArray2 [[$columnsAndValues keySet] toArray]
+                set size2 [$keyArray2 length]
+                for {set i 0} {[expr {$i < $size2}]} {jpostincr i 1} {
+                    set columnName [jstr [$keyArray2 get $i]]
+                    set field [jstr [$rset getObject $columnName]]
+                    if {[expr {[jcompareto $field [$columnsAndValues get $columnName]] != 0}]} {
+                        return [::GLOBALS2::staticGet_NOTASUBSET]
                     }
                 }
             }
-            if ($rset->getRow() != 1) {
-                return $org::allbinary::logic::communication::sql::org::allbinary->{globals}->{GLOBALS2}->{NOTASUBSET};
+            if {[expr {[$rset getRow] != 1}]} {
+                return [::GLOBALS2::staticGet_NOTASUBSET]
             } else {
-                return $org::allbinary::logic::communication::sql::org::allbinary->{globals}->{GLOBALS2}->{ISASUBSET};
+                return [::GLOBALS2::staticGet_ISASUBSET]
             }
-        } catch ($e) {
-            my $sqlStatement = $stringBuffer->toString();
-            if ($org::allbinary::logic::communication::sql::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::sql::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGINGERROR})) {
-                $self->{logUtil}->put($self->{FAILED_SQL_STATEMENT} . $sqlStatement, $self, $self->{METHOD_IS_SUBSET_OF_ENTRY}, $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set sqlStatement [jstr $stringBuffer]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGINGERROR]]} {
+                [my jget logUtil] put [string cat [jstr [my jget FAILED_SQL_STATEMENT]] $sqlStatement] [self] [my jget METHOD_IS_SUBSET_OF_ENTRY] $e
             }
-            return $self->{FAILED_SQL_STATEMENT} . $sqlStatement;
+            return [string cat [jstr [my jget FAILED_SQL_STATEMENT]] $sqlStatement]
         }
+    }
+}
+jregisterclass {org.allbinary.logic.communication.sql.AbSqlBean} ::AbSqlBean
+
+namespace eval ::AbSqlBean {
 }
 
-use java::lang::Object ();
-# use java::sql::ResultSet ();
-use java::util::HashMap ();
-# use java::util::Set ();
-use org::allbinary::business::init::db::DbConnectionInfo ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::communication::sql::AbSqlRow ();
-
-1;
 

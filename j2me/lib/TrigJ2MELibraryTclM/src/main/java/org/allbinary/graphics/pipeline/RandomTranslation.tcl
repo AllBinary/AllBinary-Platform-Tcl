@@ -29,9 +29,7 @@ oo::define ::RandomTranslation {
     }
 
     constructor {} {
-        my initDefaults_RandomTranslation
         next
-        my initFields_RandomTranslation
     }
     
 }

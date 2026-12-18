@@ -23,8 +23,9 @@ oo::class create ::HighScoreCommandsBaseFactory {
 
 oo::define ::HighScoreCommandsBaseFactory {
     method initDefaults_HighScoreCommandsBaseFactory {} {
-        my jset logUtil {}
-        my jset HIGH_SCORE_COMMANDS {}
+        my variable logUtil HIGH_SCORE_COMMANDS
+        set logUtil {}
+        set HIGH_SCORE_COMMANDS {}
     }
     method initFields_HighScoreCommandsBaseFactory {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -41,8 +42,9 @@ oo::define ::HighScoreCommandsBaseFactory {
     
 
     method isHighScoreCommand {command} {
-        for {set index [jint [expr {[[my jget HIGH_SCORE_COMMANDS] length] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
-            if {[expr {$command eq [[my jget HIGH_SCORE_COMMANDS] get $index]}]} {
+        my variable HIGH_SCORE_COMMANDS
+        for {set index [jint [expr {[$HIGH_SCORE_COMMANDS length] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+            if {[expr {$command eq [$HIGH_SCORE_COMMANDS get $index]}]} {
                 return true
             }
         }
@@ -51,8 +53,9 @@ oo::define ::HighScoreCommandsBaseFactory {
     
 
     method getIndex {command} {
-        for {set index [jint [expr {[[my jget HIGH_SCORE_COMMANDS] length] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
-            if {[expr {$command eq [[my jget HIGH_SCORE_COMMANDS] get $index]}]} {
+        my variable HIGH_SCORE_COMMANDS
+        for {set index [jint [expr {[$HIGH_SCORE_COMMANDS length] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+            if {[expr {$command eq [$HIGH_SCORE_COMMANDS get $index]}]} {
                 return $index
             }
         }

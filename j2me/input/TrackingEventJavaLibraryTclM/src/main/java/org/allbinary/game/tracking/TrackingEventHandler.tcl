@@ -31,9 +31,7 @@ oo::define ::TrackingEventHandler {
     
     
     constructor {} {
-        my initDefaults_TrackingEventHandler
         next
-        my initFields_TrackingEventHandler
     }
     
 

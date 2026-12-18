@@ -4,175 +4,1145 @@
 # aapt tool from the resource data it found.  It 
 # should not be modified by hand.  
 # Generated Code Do Not Modify
+# package org.allbinary.game.testgamedemo
 
-package org::allbinary::game::testgamedemo::R;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::R]} {
+    oo::define ::R superclass ::JObject
+} else {
+oo::class create ::R {
+    superclass ::JObject
 }
-{
-    package org::allbinary::game::testgamedemo::attr;
-    use strict;
-    use warnings;
-    use feature 'try';
-    no warnings 'experimental::try';
-    use parent -norequire,'java::lang::Object';
-    
+}
 
-    sub new {
-        my ($class) = @_;
-        my $self = bless({}, $class);
-        return $self;
+oo::define ::R {
+    method initDefaults_R {} {
     }
+    method initFields_R {} {
+        return
     }
 
-{
-    package org::allbinary::game::testgamedemo::drawable;
-    use strict;
-    use warnings;
-    use feature 'try';
-    no warnings 'experimental::try';
-    use parent -norequire,'java::lang::Object';
-    
-    our $testgamedemo_icon = 0x7f020000;
-    our $testgamedemo_wait_256_by_256 = 0x7f020001;
-
-    sub new {
-        my ($class) = @_;
-        my $self = bless({}, $class);
-        return $self;
+    constructor {} {
+        next
     }
-    }
+}
+jregisterclass {org.allbinary.game.testgamedemo.R} ::R
 
-{
-    package org::allbinary::game::testgamedemo::id;
-    use strict;
-    use warnings;
-    use feature 'try';
-    no warnings 'experimental::try';
-    use parent -norequire,'java::lang::Object';
-    
-    our $ad_area_bottom = 0x7f060002;
-    our $ad_area_left = 0x7f060003;
-    our $ad_area_right = 0x7f060004;
-    our $ad_area_top = 0x7f060001;
-    our $testgamedemo = 0x7f060000;
-    our $testgamedemo_gl = 0x7f060005;
+namespace eval ::R {
+}
 
-    sub new {
-        my ($class) = @_;
-        my $self = bless({}, $class);
-        return $self;
+if {[info object isa class ::R_attr]} {
+    oo::define ::R_attr superclass ::JObject
+} else {
+oo::class create ::R_attr {
+    superclass ::JObject
+}
+}
+
+oo::define ::R_attr {
+    method initDefaults_R_attr {} {
     }
+    method initFields_R_attr {} {
+        return
     }
 
-{
-    package org::allbinary::game::testgamedemo::layout;
-    use strict;
-    use warnings;
-    use feature 'try';
-    no warnings 'experimental::try';
-    use parent -norequire,'java::lang::Object';
-    
-    our $testgamedemo_ad_overlay_layout = 0x7f030000;
-    our $testgamedemo_gl_layout = 0x7f030001;
-    our $testgamedemo_layout = 0x7f030002;
-
-    sub new {
-        my ($class) = @_;
-        my $self = bless({}, $class);
-        return $self;
+    constructor {} {
+        my initDefaults_R_attr
+        next
+        my initFields_R_attr
     }
-    }
+}
+jregisterclass {org.allbinary.game.testgamedemo.R_attr} ::R_attr
 
-{
-    package org::allbinary::game::testgamedemo::raw;
-    use strict;
-    use warnings;
-    use feature 'try';
-    no warnings 'experimental::try';
-    use parent -norequire,'java::lang::Object';
-    
-    our $error = 0x7f040000;
-    our $licenseinitdata = 0x7f040001;
-    our $partner = 0x7f040002;
-    our $select = 0x7f040003;
-    our $test = 0x7f040004;
-    our $testgamedemo_wait_256_by_256 = 0x7f040005;
-    our $ouya_a = 0x7f040012;
-    our $ouya_key = 0x7f040013;
-    our $ouya_o = 0x7f040014;
-    our $ouya_u = 0x7f040015;
-    our $ouya_y = 0x7f040016;
-    our $touch_button_128_by_128 = 0x7f040026;
-    our $touch_button_64_by_64 = 0x7f040027;
-    our $touch_button_create_128_by_128 = 0x7f040028;
-    our $touch_button_create_64_by_64 = 0x7f040029;
-    our $touch_button_down_arrow_128_by_128 = 0x7f04002a;
-    our $touch_button_down_arrow_64_by_64 = 0x7f04002b;
-    our $touch_button_generic_action_128_by_128 = 0x7f04002c;
-    our $touch_button_generic_action_64_by_64 = 0x7f04002d;
-    our $touch_button_join_128_by_128 = 0x7f04002e;
-    our $touch_button_join_64_by_64 = 0x7f04002f;
-    our $touch_button_leave_128_by_128 = 0x7f040030;
-    our $touch_button_leave_64_by_64 = 0x7f040031;
-    our $touch_button_login_128_by_128 = 0x7f040032;
-    our $touch_button_login_64_by_64 = 0x7f040033;
-    our $touch_button_next_128_by_128 = 0x7f040034;
-    our $touch_button_next_64_by_64 = 0x7f040035;
-    our $touch_button_refresh_128_by_128 = 0x7f040036;
-    our $touch_button_refresh_64_by_64 = 0x7f040037;
-    our $touch_button_start_128_by_128 = 0x7f040038;
-    our $touch_button_start_64_by_64 = 0x7f040039;
-    our $touch_button_add_local_player_128_by_128 = 0x7f040038;
-    our $touch_button_add_local_player_64_by_64 = 0x7f040039;
-    our $touch_button_strafe_left_arrow_128_by_128 = 0x7f04003a;
-    our $touch_button_strafe_left_arrow_64_by_64 = 0x7f04003b;
-    our $touch_button_strafe_right_arrow_128_by_128 = 0x7f04003c;
-    our $touch_button_strafe_right_arrow_64_by_64 = 0x7f04003d;
-    our $touch_button_turn_left_arrow_128_by_128 = 0x7f04003e;
-    our $touch_button_turn_left_arrow_64_by_64 = 0x7f04003f;
-    our $touch_button_turn_right_arrow_128_by_128 = 0x7f040040;
-    our $touch_button_turn_right_arrow_64_by_64 = 0x7f040041;
-    our $touch_button_up_arrow_128_by_128 = 0x7f040042;
-    our $touch_button_up_arrow_64_by_64 = 0x7f040043;
-    our $touch_button_generic_action_arrow_64_by_64 = 0x7f040009;
+namespace eval ::R_attr {
+}
 
-    sub new {
-        my ($class) = @_;
-        my $self = bless({}, $class);
-        return $self;
+if {[info object isa class ::R_drawable]} {
+    oo::define ::R_drawable superclass ::JObject
+} else {
+oo::class create ::R_drawable {
+    superclass ::JObject
+}
+}
+
+oo::define ::R_drawable {
+    method initDefaults_R_drawable {} {
     }
+    method initFields_R_drawable {} {
+        return
     }
 
-{
-    package org::allbinary::game::testgamedemo::string;
-    use strict;
-    use warnings;
-    use feature 'try';
-    no warnings 'experimental::try';
-    use parent -norequire,'java::lang::Object';
-    
-    our $progressbar_in_title_string = 0x7f050001;
-    our $testgamedemo_app_name = 0x7f050000;
-
-    sub new {
-        my ($class) = @_;
-        my $self = bless({}, $class);
-        return $self;
+    constructor {} {
+        next
     }
+}
+jregisterclass {org.allbinary.game.testgamedemo.R_drawable} ::R_drawable
+
+namespace eval ::R_drawable {
+        variable testgamedemo_iconValue {}
+    variable testgamedemo_iconSet 0
+    proc staticGet_testgamedemo_icon {} {
+        variable testgamedemo_iconValue
+        variable testgamedemo_iconSet
+        if {!$testgamedemo_iconSet} {
+            set testgamedemo_iconSet 1
+            set testgamedemo_iconValue [jint 0x7f020000]
+        }
+        return $testgamedemo_iconValue
+    }
+    proc staticSet_testgamedemo_icon {value} {
+        variable testgamedemo_iconValue
+        variable testgamedemo_iconSet
+        set testgamedemo_iconSet 1
+        set testgamedemo_iconValue $value
+    }
+        variable testgamedemo_wait_256_by_256Value {}
+    variable testgamedemo_wait_256_by_256Set 0
+    proc staticGet_testgamedemo_wait_256_by_256 {} {
+        variable testgamedemo_wait_256_by_256Value
+        variable testgamedemo_wait_256_by_256Set
+        if {!$testgamedemo_wait_256_by_256Set} {
+            set testgamedemo_wait_256_by_256Set 1
+            set testgamedemo_wait_256_by_256Value [jint 0x7f020001]
+        }
+        return $testgamedemo_wait_256_by_256Value
+    }
+    proc staticSet_testgamedemo_wait_256_by_256 {value} {
+        variable testgamedemo_wait_256_by_256Value
+        variable testgamedemo_wait_256_by_256Set
+        set testgamedemo_wait_256_by_256Set 1
+        set testgamedemo_wait_256_by_256Value $value
+    }
+}
+
+if {[info object isa class ::R_id]} {
+    oo::define ::R_id superclass ::JObject
+} else {
+oo::class create ::R_id {
+    superclass ::JObject
+}
+}
+
+oo::define ::R_id {
+    method initDefaults_R_id {} {
+    }
+    method initFields_R_id {} {
+        return
     }
 
+    constructor {} {
+        next
+    }
+}
+jregisterclass {org.allbinary.game.testgamedemo.R_id} ::R_id
 
-use java::lang::Object ();
+namespace eval ::R_id {
+        variable ad_area_bottomValue {}
+    variable ad_area_bottomSet 0
+    proc staticGet_ad_area_bottom {} {
+        variable ad_area_bottomValue
+        variable ad_area_bottomSet
+        if {!$ad_area_bottomSet} {
+            set ad_area_bottomSet 1
+            set ad_area_bottomValue [jint 0x7f060002]
+        }
+        return $ad_area_bottomValue
+    }
+    proc staticSet_ad_area_bottom {value} {
+        variable ad_area_bottomValue
+        variable ad_area_bottomSet
+        set ad_area_bottomSet 1
+        set ad_area_bottomValue $value
+    }
+        variable ad_area_leftValue {}
+    variable ad_area_leftSet 0
+    proc staticGet_ad_area_left {} {
+        variable ad_area_leftValue
+        variable ad_area_leftSet
+        if {!$ad_area_leftSet} {
+            set ad_area_leftSet 1
+            set ad_area_leftValue [jint 0x7f060003]
+        }
+        return $ad_area_leftValue
+    }
+    proc staticSet_ad_area_left {value} {
+        variable ad_area_leftValue
+        variable ad_area_leftSet
+        set ad_area_leftSet 1
+        set ad_area_leftValue $value
+    }
+        variable ad_area_rightValue {}
+    variable ad_area_rightSet 0
+    proc staticGet_ad_area_right {} {
+        variable ad_area_rightValue
+        variable ad_area_rightSet
+        if {!$ad_area_rightSet} {
+            set ad_area_rightSet 1
+            set ad_area_rightValue [jint 0x7f060004]
+        }
+        return $ad_area_rightValue
+    }
+    proc staticSet_ad_area_right {value} {
+        variable ad_area_rightValue
+        variable ad_area_rightSet
+        set ad_area_rightSet 1
+        set ad_area_rightValue $value
+    }
+        variable ad_area_topValue {}
+    variable ad_area_topSet 0
+    proc staticGet_ad_area_top {} {
+        variable ad_area_topValue
+        variable ad_area_topSet
+        if {!$ad_area_topSet} {
+            set ad_area_topSet 1
+            set ad_area_topValue [jint 0x7f060001]
+        }
+        return $ad_area_topValue
+    }
+    proc staticSet_ad_area_top {value} {
+        variable ad_area_topValue
+        variable ad_area_topSet
+        set ad_area_topSet 1
+        set ad_area_topValue $value
+    }
+        variable testgamedemoValue {}
+    variable testgamedemoSet 0
+    proc staticGet_testgamedemo {} {
+        variable testgamedemoValue
+        variable testgamedemoSet
+        if {!$testgamedemoSet} {
+            set testgamedemoSet 1
+            set testgamedemoValue [jint 0x7f060000]
+        }
+        return $testgamedemoValue
+    }
+    proc staticSet_testgamedemo {value} {
+        variable testgamedemoValue
+        variable testgamedemoSet
+        set testgamedemoSet 1
+        set testgamedemoValue $value
+    }
+        variable testgamedemo_glValue {}
+    variable testgamedemo_glSet 0
+    proc staticGet_testgamedemo_gl {} {
+        variable testgamedemo_glValue
+        variable testgamedemo_glSet
+        if {!$testgamedemo_glSet} {
+            set testgamedemo_glSet 1
+            set testgamedemo_glValue [jint 0x7f060005]
+        }
+        return $testgamedemo_glValue
+    }
+    proc staticSet_testgamedemo_gl {value} {
+        variable testgamedemo_glValue
+        variable testgamedemo_glSet
+        set testgamedemo_glSet 1
+        set testgamedemo_glValue $value
+    }
+}
 
-1;
+if {[info object isa class ::R_layout]} {
+    oo::define ::R_layout superclass ::JObject
+} else {
+oo::class create ::R_layout {
+    superclass ::JObject
+}
+}
+
+oo::define ::R_layout {
+    method initDefaults_R_layout {} {
+    }
+    method initFields_R_layout {} {
+        return
+    }
+
+    constructor {} {
+        next
+    }
+}
+jregisterclass {org.allbinary.game.testgamedemo.R_layout} ::R_layout
+
+namespace eval ::R_layout {
+        variable testgamedemo_ad_overlay_layoutValue {}
+    variable testgamedemo_ad_overlay_layoutSet 0
+    proc staticGet_testgamedemo_ad_overlay_layout {} {
+        variable testgamedemo_ad_overlay_layoutValue
+        variable testgamedemo_ad_overlay_layoutSet
+        if {!$testgamedemo_ad_overlay_layoutSet} {
+            set testgamedemo_ad_overlay_layoutSet 1
+            set testgamedemo_ad_overlay_layoutValue [jint 0x7f030000]
+        }
+        return $testgamedemo_ad_overlay_layoutValue
+    }
+    proc staticSet_testgamedemo_ad_overlay_layout {value} {
+        variable testgamedemo_ad_overlay_layoutValue
+        variable testgamedemo_ad_overlay_layoutSet
+        set testgamedemo_ad_overlay_layoutSet 1
+        set testgamedemo_ad_overlay_layoutValue $value
+    }
+        variable testgamedemo_gl_layoutValue {}
+    variable testgamedemo_gl_layoutSet 0
+    proc staticGet_testgamedemo_gl_layout {} {
+        variable testgamedemo_gl_layoutValue
+        variable testgamedemo_gl_layoutSet
+        if {!$testgamedemo_gl_layoutSet} {
+            set testgamedemo_gl_layoutSet 1
+            set testgamedemo_gl_layoutValue [jint 0x7f030001]
+        }
+        return $testgamedemo_gl_layoutValue
+    }
+    proc staticSet_testgamedemo_gl_layout {value} {
+        variable testgamedemo_gl_layoutValue
+        variable testgamedemo_gl_layoutSet
+        set testgamedemo_gl_layoutSet 1
+        set testgamedemo_gl_layoutValue $value
+    }
+        variable testgamedemo_layoutValue {}
+    variable testgamedemo_layoutSet 0
+    proc staticGet_testgamedemo_layout {} {
+        variable testgamedemo_layoutValue
+        variable testgamedemo_layoutSet
+        if {!$testgamedemo_layoutSet} {
+            set testgamedemo_layoutSet 1
+            set testgamedemo_layoutValue [jint 0x7f030002]
+        }
+        return $testgamedemo_layoutValue
+    }
+    proc staticSet_testgamedemo_layout {value} {
+        variable testgamedemo_layoutValue
+        variable testgamedemo_layoutSet
+        set testgamedemo_layoutSet 1
+        set testgamedemo_layoutValue $value
+    }
+}
+
+if {[info object isa class ::R_raw]} {
+    oo::define ::R_raw superclass ::JObject
+} else {
+oo::class create ::R_raw {
+    superclass ::JObject
+}
+}
+
+oo::define ::R_raw {
+    method initDefaults_R_raw {} {
+    }
+    method initFields_R_raw {} {
+        return
+    }
+
+    constructor {} {
+        next
+    }
+}
+jregisterclass {org.allbinary.game.testgamedemo.R_raw} ::R_raw
+
+namespace eval ::R_raw {
+        variable errorValue {}
+    variable errorSet 0
+    proc staticGet_error {} {
+        variable errorValue
+        variable errorSet
+        if {!$errorSet} {
+            set errorSet 1
+            set errorValue [jint 0x7f040000]
+        }
+        return $errorValue
+    }
+    proc staticSet_error {value} {
+        variable errorValue
+        variable errorSet
+        set errorSet 1
+        set errorValue $value
+    }
+        variable licenseinitdataValue {}
+    variable licenseinitdataSet 0
+    proc staticGet_licenseinitdata {} {
+        variable licenseinitdataValue
+        variable licenseinitdataSet
+        if {!$licenseinitdataSet} {
+            set licenseinitdataSet 1
+            set licenseinitdataValue [jint 0x7f040001]
+        }
+        return $licenseinitdataValue
+    }
+    proc staticSet_licenseinitdata {value} {
+        variable licenseinitdataValue
+        variable licenseinitdataSet
+        set licenseinitdataSet 1
+        set licenseinitdataValue $value
+    }
+        variable partnerValue {}
+    variable partnerSet 0
+    proc staticGet_partner {} {
+        variable partnerValue
+        variable partnerSet
+        if {!$partnerSet} {
+            set partnerSet 1
+            set partnerValue [jint 0x7f040002]
+        }
+        return $partnerValue
+    }
+    proc staticSet_partner {value} {
+        variable partnerValue
+        variable partnerSet
+        set partnerSet 1
+        set partnerValue $value
+    }
+        variable selectValue {}
+    variable selectSet 0
+    proc staticGet_select {} {
+        variable selectValue
+        variable selectSet
+        if {!$selectSet} {
+            set selectSet 1
+            set selectValue [jint 0x7f040003]
+        }
+        return $selectValue
+    }
+    proc staticSet_select {value} {
+        variable selectValue
+        variable selectSet
+        set selectSet 1
+        set selectValue $value
+    }
+        variable testValue {}
+    variable testSet 0
+    proc staticGet_test {} {
+        variable testValue
+        variable testSet
+        if {!$testSet} {
+            set testSet 1
+            set testValue [jint 0x7f040004]
+        }
+        return $testValue
+    }
+    proc staticSet_test {value} {
+        variable testValue
+        variable testSet
+        set testSet 1
+        set testValue $value
+    }
+        variable testgamedemo_wait_256_by_256Value {}
+    variable testgamedemo_wait_256_by_256Set 0
+    proc staticGet_testgamedemo_wait_256_by_256 {} {
+        variable testgamedemo_wait_256_by_256Value
+        variable testgamedemo_wait_256_by_256Set
+        if {!$testgamedemo_wait_256_by_256Set} {
+            set testgamedemo_wait_256_by_256Set 1
+            set testgamedemo_wait_256_by_256Value [jint 0x7f040005]
+        }
+        return $testgamedemo_wait_256_by_256Value
+    }
+    proc staticSet_testgamedemo_wait_256_by_256 {value} {
+        variable testgamedemo_wait_256_by_256Value
+        variable testgamedemo_wait_256_by_256Set
+        set testgamedemo_wait_256_by_256Set 1
+        set testgamedemo_wait_256_by_256Value $value
+    }
+        variable ouya_aValue {}
+    variable ouya_aSet 0
+    proc staticGet_ouya_a {} {
+        variable ouya_aValue
+        variable ouya_aSet
+        if {!$ouya_aSet} {
+            set ouya_aSet 1
+            set ouya_aValue [jint 0x7f040012]
+        }
+        return $ouya_aValue
+    }
+    proc staticSet_ouya_a {value} {
+        variable ouya_aValue
+        variable ouya_aSet
+        set ouya_aSet 1
+        set ouya_aValue $value
+    }
+        variable ouya_keyValue {}
+    variable ouya_keySet 0
+    proc staticGet_ouya_key {} {
+        variable ouya_keyValue
+        variable ouya_keySet
+        if {!$ouya_keySet} {
+            set ouya_keySet 1
+            set ouya_keyValue [jint 0x7f040013]
+        }
+        return $ouya_keyValue
+    }
+    proc staticSet_ouya_key {value} {
+        variable ouya_keyValue
+        variable ouya_keySet
+        set ouya_keySet 1
+        set ouya_keyValue $value
+    }
+        variable ouya_oValue {}
+    variable ouya_oSet 0
+    proc staticGet_ouya_o {} {
+        variable ouya_oValue
+        variable ouya_oSet
+        if {!$ouya_oSet} {
+            set ouya_oSet 1
+            set ouya_oValue [jint 0x7f040014]
+        }
+        return $ouya_oValue
+    }
+    proc staticSet_ouya_o {value} {
+        variable ouya_oValue
+        variable ouya_oSet
+        set ouya_oSet 1
+        set ouya_oValue $value
+    }
+        variable ouya_uValue {}
+    variable ouya_uSet 0
+    proc staticGet_ouya_u {} {
+        variable ouya_uValue
+        variable ouya_uSet
+        if {!$ouya_uSet} {
+            set ouya_uSet 1
+            set ouya_uValue [jint 0x7f040015]
+        }
+        return $ouya_uValue
+    }
+    proc staticSet_ouya_u {value} {
+        variable ouya_uValue
+        variable ouya_uSet
+        set ouya_uSet 1
+        set ouya_uValue $value
+    }
+        variable ouya_yValue {}
+    variable ouya_ySet 0
+    proc staticGet_ouya_y {} {
+        variable ouya_yValue
+        variable ouya_ySet
+        if {!$ouya_ySet} {
+            set ouya_ySet 1
+            set ouya_yValue [jint 0x7f040016]
+        }
+        return $ouya_yValue
+    }
+    proc staticSet_ouya_y {value} {
+        variable ouya_yValue
+        variable ouya_ySet
+        set ouya_ySet 1
+        set ouya_yValue $value
+    }
+        variable touch_button_128_by_128Value {}
+    variable touch_button_128_by_128Set 0
+    proc staticGet_touch_button_128_by_128 {} {
+        variable touch_button_128_by_128Value
+        variable touch_button_128_by_128Set
+        if {!$touch_button_128_by_128Set} {
+            set touch_button_128_by_128Set 1
+            set touch_button_128_by_128Value [jint 0x7f040026]
+        }
+        return $touch_button_128_by_128Value
+    }
+    proc staticSet_touch_button_128_by_128 {value} {
+        variable touch_button_128_by_128Value
+        variable touch_button_128_by_128Set
+        set touch_button_128_by_128Set 1
+        set touch_button_128_by_128Value $value
+    }
+        variable touch_button_64_by_64Value {}
+    variable touch_button_64_by_64Set 0
+    proc staticGet_touch_button_64_by_64 {} {
+        variable touch_button_64_by_64Value
+        variable touch_button_64_by_64Set
+        if {!$touch_button_64_by_64Set} {
+            set touch_button_64_by_64Set 1
+            set touch_button_64_by_64Value [jint 0x7f040027]
+        }
+        return $touch_button_64_by_64Value
+    }
+    proc staticSet_touch_button_64_by_64 {value} {
+        variable touch_button_64_by_64Value
+        variable touch_button_64_by_64Set
+        set touch_button_64_by_64Set 1
+        set touch_button_64_by_64Value $value
+    }
+        variable touch_button_create_128_by_128Value {}
+    variable touch_button_create_128_by_128Set 0
+    proc staticGet_touch_button_create_128_by_128 {} {
+        variable touch_button_create_128_by_128Value
+        variable touch_button_create_128_by_128Set
+        if {!$touch_button_create_128_by_128Set} {
+            set touch_button_create_128_by_128Set 1
+            set touch_button_create_128_by_128Value [jint 0x7f040028]
+        }
+        return $touch_button_create_128_by_128Value
+    }
+    proc staticSet_touch_button_create_128_by_128 {value} {
+        variable touch_button_create_128_by_128Value
+        variable touch_button_create_128_by_128Set
+        set touch_button_create_128_by_128Set 1
+        set touch_button_create_128_by_128Value $value
+    }
+        variable touch_button_create_64_by_64Value {}
+    variable touch_button_create_64_by_64Set 0
+    proc staticGet_touch_button_create_64_by_64 {} {
+        variable touch_button_create_64_by_64Value
+        variable touch_button_create_64_by_64Set
+        if {!$touch_button_create_64_by_64Set} {
+            set touch_button_create_64_by_64Set 1
+            set touch_button_create_64_by_64Value [jint 0x7f040029]
+        }
+        return $touch_button_create_64_by_64Value
+    }
+    proc staticSet_touch_button_create_64_by_64 {value} {
+        variable touch_button_create_64_by_64Value
+        variable touch_button_create_64_by_64Set
+        set touch_button_create_64_by_64Set 1
+        set touch_button_create_64_by_64Value $value
+    }
+        variable touch_button_down_arrow_128_by_128Value {}
+    variable touch_button_down_arrow_128_by_128Set 0
+    proc staticGet_touch_button_down_arrow_128_by_128 {} {
+        variable touch_button_down_arrow_128_by_128Value
+        variable touch_button_down_arrow_128_by_128Set
+        if {!$touch_button_down_arrow_128_by_128Set} {
+            set touch_button_down_arrow_128_by_128Set 1
+            set touch_button_down_arrow_128_by_128Value [jint 0x7f04002a]
+        }
+        return $touch_button_down_arrow_128_by_128Value
+    }
+    proc staticSet_touch_button_down_arrow_128_by_128 {value} {
+        variable touch_button_down_arrow_128_by_128Value
+        variable touch_button_down_arrow_128_by_128Set
+        set touch_button_down_arrow_128_by_128Set 1
+        set touch_button_down_arrow_128_by_128Value $value
+    }
+        variable touch_button_down_arrow_64_by_64Value {}
+    variable touch_button_down_arrow_64_by_64Set 0
+    proc staticGet_touch_button_down_arrow_64_by_64 {} {
+        variable touch_button_down_arrow_64_by_64Value
+        variable touch_button_down_arrow_64_by_64Set
+        if {!$touch_button_down_arrow_64_by_64Set} {
+            set touch_button_down_arrow_64_by_64Set 1
+            set touch_button_down_arrow_64_by_64Value [jint 0x7f04002b]
+        }
+        return $touch_button_down_arrow_64_by_64Value
+    }
+    proc staticSet_touch_button_down_arrow_64_by_64 {value} {
+        variable touch_button_down_arrow_64_by_64Value
+        variable touch_button_down_arrow_64_by_64Set
+        set touch_button_down_arrow_64_by_64Set 1
+        set touch_button_down_arrow_64_by_64Value $value
+    }
+        variable touch_button_generic_action_128_by_128Value {}
+    variable touch_button_generic_action_128_by_128Set 0
+    proc staticGet_touch_button_generic_action_128_by_128 {} {
+        variable touch_button_generic_action_128_by_128Value
+        variable touch_button_generic_action_128_by_128Set
+        if {!$touch_button_generic_action_128_by_128Set} {
+            set touch_button_generic_action_128_by_128Set 1
+            set touch_button_generic_action_128_by_128Value [jint 0x7f04002c]
+        }
+        return $touch_button_generic_action_128_by_128Value
+    }
+    proc staticSet_touch_button_generic_action_128_by_128 {value} {
+        variable touch_button_generic_action_128_by_128Value
+        variable touch_button_generic_action_128_by_128Set
+        set touch_button_generic_action_128_by_128Set 1
+        set touch_button_generic_action_128_by_128Value $value
+    }
+        variable touch_button_generic_action_64_by_64Value {}
+    variable touch_button_generic_action_64_by_64Set 0
+    proc staticGet_touch_button_generic_action_64_by_64 {} {
+        variable touch_button_generic_action_64_by_64Value
+        variable touch_button_generic_action_64_by_64Set
+        if {!$touch_button_generic_action_64_by_64Set} {
+            set touch_button_generic_action_64_by_64Set 1
+            set touch_button_generic_action_64_by_64Value [jint 0x7f04002d]
+        }
+        return $touch_button_generic_action_64_by_64Value
+    }
+    proc staticSet_touch_button_generic_action_64_by_64 {value} {
+        variable touch_button_generic_action_64_by_64Value
+        variable touch_button_generic_action_64_by_64Set
+        set touch_button_generic_action_64_by_64Set 1
+        set touch_button_generic_action_64_by_64Value $value
+    }
+        variable touch_button_join_128_by_128Value {}
+    variable touch_button_join_128_by_128Set 0
+    proc staticGet_touch_button_join_128_by_128 {} {
+        variable touch_button_join_128_by_128Value
+        variable touch_button_join_128_by_128Set
+        if {!$touch_button_join_128_by_128Set} {
+            set touch_button_join_128_by_128Set 1
+            set touch_button_join_128_by_128Value [jint 0x7f04002e]
+        }
+        return $touch_button_join_128_by_128Value
+    }
+    proc staticSet_touch_button_join_128_by_128 {value} {
+        variable touch_button_join_128_by_128Value
+        variable touch_button_join_128_by_128Set
+        set touch_button_join_128_by_128Set 1
+        set touch_button_join_128_by_128Value $value
+    }
+        variable touch_button_join_64_by_64Value {}
+    variable touch_button_join_64_by_64Set 0
+    proc staticGet_touch_button_join_64_by_64 {} {
+        variable touch_button_join_64_by_64Value
+        variable touch_button_join_64_by_64Set
+        if {!$touch_button_join_64_by_64Set} {
+            set touch_button_join_64_by_64Set 1
+            set touch_button_join_64_by_64Value [jint 0x7f04002f]
+        }
+        return $touch_button_join_64_by_64Value
+    }
+    proc staticSet_touch_button_join_64_by_64 {value} {
+        variable touch_button_join_64_by_64Value
+        variable touch_button_join_64_by_64Set
+        set touch_button_join_64_by_64Set 1
+        set touch_button_join_64_by_64Value $value
+    }
+        variable touch_button_leave_128_by_128Value {}
+    variable touch_button_leave_128_by_128Set 0
+    proc staticGet_touch_button_leave_128_by_128 {} {
+        variable touch_button_leave_128_by_128Value
+        variable touch_button_leave_128_by_128Set
+        if {!$touch_button_leave_128_by_128Set} {
+            set touch_button_leave_128_by_128Set 1
+            set touch_button_leave_128_by_128Value [jint 0x7f040030]
+        }
+        return $touch_button_leave_128_by_128Value
+    }
+    proc staticSet_touch_button_leave_128_by_128 {value} {
+        variable touch_button_leave_128_by_128Value
+        variable touch_button_leave_128_by_128Set
+        set touch_button_leave_128_by_128Set 1
+        set touch_button_leave_128_by_128Value $value
+    }
+        variable touch_button_leave_64_by_64Value {}
+    variable touch_button_leave_64_by_64Set 0
+    proc staticGet_touch_button_leave_64_by_64 {} {
+        variable touch_button_leave_64_by_64Value
+        variable touch_button_leave_64_by_64Set
+        if {!$touch_button_leave_64_by_64Set} {
+            set touch_button_leave_64_by_64Set 1
+            set touch_button_leave_64_by_64Value [jint 0x7f040031]
+        }
+        return $touch_button_leave_64_by_64Value
+    }
+    proc staticSet_touch_button_leave_64_by_64 {value} {
+        variable touch_button_leave_64_by_64Value
+        variable touch_button_leave_64_by_64Set
+        set touch_button_leave_64_by_64Set 1
+        set touch_button_leave_64_by_64Value $value
+    }
+        variable touch_button_login_128_by_128Value {}
+    variable touch_button_login_128_by_128Set 0
+    proc staticGet_touch_button_login_128_by_128 {} {
+        variable touch_button_login_128_by_128Value
+        variable touch_button_login_128_by_128Set
+        if {!$touch_button_login_128_by_128Set} {
+            set touch_button_login_128_by_128Set 1
+            set touch_button_login_128_by_128Value [jint 0x7f040032]
+        }
+        return $touch_button_login_128_by_128Value
+    }
+    proc staticSet_touch_button_login_128_by_128 {value} {
+        variable touch_button_login_128_by_128Value
+        variable touch_button_login_128_by_128Set
+        set touch_button_login_128_by_128Set 1
+        set touch_button_login_128_by_128Value $value
+    }
+        variable touch_button_login_64_by_64Value {}
+    variable touch_button_login_64_by_64Set 0
+    proc staticGet_touch_button_login_64_by_64 {} {
+        variable touch_button_login_64_by_64Value
+        variable touch_button_login_64_by_64Set
+        if {!$touch_button_login_64_by_64Set} {
+            set touch_button_login_64_by_64Set 1
+            set touch_button_login_64_by_64Value [jint 0x7f040033]
+        }
+        return $touch_button_login_64_by_64Value
+    }
+    proc staticSet_touch_button_login_64_by_64 {value} {
+        variable touch_button_login_64_by_64Value
+        variable touch_button_login_64_by_64Set
+        set touch_button_login_64_by_64Set 1
+        set touch_button_login_64_by_64Value $value
+    }
+        variable touch_button_next_128_by_128Value {}
+    variable touch_button_next_128_by_128Set 0
+    proc staticGet_touch_button_next_128_by_128 {} {
+        variable touch_button_next_128_by_128Value
+        variable touch_button_next_128_by_128Set
+        if {!$touch_button_next_128_by_128Set} {
+            set touch_button_next_128_by_128Set 1
+            set touch_button_next_128_by_128Value [jint 0x7f040034]
+        }
+        return $touch_button_next_128_by_128Value
+    }
+    proc staticSet_touch_button_next_128_by_128 {value} {
+        variable touch_button_next_128_by_128Value
+        variable touch_button_next_128_by_128Set
+        set touch_button_next_128_by_128Set 1
+        set touch_button_next_128_by_128Value $value
+    }
+        variable touch_button_next_64_by_64Value {}
+    variable touch_button_next_64_by_64Set 0
+    proc staticGet_touch_button_next_64_by_64 {} {
+        variable touch_button_next_64_by_64Value
+        variable touch_button_next_64_by_64Set
+        if {!$touch_button_next_64_by_64Set} {
+            set touch_button_next_64_by_64Set 1
+            set touch_button_next_64_by_64Value [jint 0x7f040035]
+        }
+        return $touch_button_next_64_by_64Value
+    }
+    proc staticSet_touch_button_next_64_by_64 {value} {
+        variable touch_button_next_64_by_64Value
+        variable touch_button_next_64_by_64Set
+        set touch_button_next_64_by_64Set 1
+        set touch_button_next_64_by_64Value $value
+    }
+        variable touch_button_refresh_128_by_128Value {}
+    variable touch_button_refresh_128_by_128Set 0
+    proc staticGet_touch_button_refresh_128_by_128 {} {
+        variable touch_button_refresh_128_by_128Value
+        variable touch_button_refresh_128_by_128Set
+        if {!$touch_button_refresh_128_by_128Set} {
+            set touch_button_refresh_128_by_128Set 1
+            set touch_button_refresh_128_by_128Value [jint 0x7f040036]
+        }
+        return $touch_button_refresh_128_by_128Value
+    }
+    proc staticSet_touch_button_refresh_128_by_128 {value} {
+        variable touch_button_refresh_128_by_128Value
+        variable touch_button_refresh_128_by_128Set
+        set touch_button_refresh_128_by_128Set 1
+        set touch_button_refresh_128_by_128Value $value
+    }
+        variable touch_button_refresh_64_by_64Value {}
+    variable touch_button_refresh_64_by_64Set 0
+    proc staticGet_touch_button_refresh_64_by_64 {} {
+        variable touch_button_refresh_64_by_64Value
+        variable touch_button_refresh_64_by_64Set
+        if {!$touch_button_refresh_64_by_64Set} {
+            set touch_button_refresh_64_by_64Set 1
+            set touch_button_refresh_64_by_64Value [jint 0x7f040037]
+        }
+        return $touch_button_refresh_64_by_64Value
+    }
+    proc staticSet_touch_button_refresh_64_by_64 {value} {
+        variable touch_button_refresh_64_by_64Value
+        variable touch_button_refresh_64_by_64Set
+        set touch_button_refresh_64_by_64Set 1
+        set touch_button_refresh_64_by_64Value $value
+    }
+        variable touch_button_start_128_by_128Value {}
+    variable touch_button_start_128_by_128Set 0
+    proc staticGet_touch_button_start_128_by_128 {} {
+        variable touch_button_start_128_by_128Value
+        variable touch_button_start_128_by_128Set
+        if {!$touch_button_start_128_by_128Set} {
+            set touch_button_start_128_by_128Set 1
+            set touch_button_start_128_by_128Value [jint 0x7f040038]
+        }
+        return $touch_button_start_128_by_128Value
+    }
+    proc staticSet_touch_button_start_128_by_128 {value} {
+        variable touch_button_start_128_by_128Value
+        variable touch_button_start_128_by_128Set
+        set touch_button_start_128_by_128Set 1
+        set touch_button_start_128_by_128Value $value
+    }
+        variable touch_button_start_64_by_64Value {}
+    variable touch_button_start_64_by_64Set 0
+    proc staticGet_touch_button_start_64_by_64 {} {
+        variable touch_button_start_64_by_64Value
+        variable touch_button_start_64_by_64Set
+        if {!$touch_button_start_64_by_64Set} {
+            set touch_button_start_64_by_64Set 1
+            set touch_button_start_64_by_64Value [jint 0x7f040039]
+        }
+        return $touch_button_start_64_by_64Value
+    }
+    proc staticSet_touch_button_start_64_by_64 {value} {
+        variable touch_button_start_64_by_64Value
+        variable touch_button_start_64_by_64Set
+        set touch_button_start_64_by_64Set 1
+        set touch_button_start_64_by_64Value $value
+    }
+        variable touch_button_add_local_player_128_by_128Value {}
+    variable touch_button_add_local_player_128_by_128Set 0
+    proc staticGet_touch_button_add_local_player_128_by_128 {} {
+        variable touch_button_add_local_player_128_by_128Value
+        variable touch_button_add_local_player_128_by_128Set
+        if {!$touch_button_add_local_player_128_by_128Set} {
+            set touch_button_add_local_player_128_by_128Set 1
+            set touch_button_add_local_player_128_by_128Value [jint 0x7f040038]
+        }
+        return $touch_button_add_local_player_128_by_128Value
+    }
+    proc staticSet_touch_button_add_local_player_128_by_128 {value} {
+        variable touch_button_add_local_player_128_by_128Value
+        variable touch_button_add_local_player_128_by_128Set
+        set touch_button_add_local_player_128_by_128Set 1
+        set touch_button_add_local_player_128_by_128Value $value
+    }
+        variable touch_button_add_local_player_64_by_64Value {}
+    variable touch_button_add_local_player_64_by_64Set 0
+    proc staticGet_touch_button_add_local_player_64_by_64 {} {
+        variable touch_button_add_local_player_64_by_64Value
+        variable touch_button_add_local_player_64_by_64Set
+        if {!$touch_button_add_local_player_64_by_64Set} {
+            set touch_button_add_local_player_64_by_64Set 1
+            set touch_button_add_local_player_64_by_64Value [jint 0x7f040039]
+        }
+        return $touch_button_add_local_player_64_by_64Value
+    }
+    proc staticSet_touch_button_add_local_player_64_by_64 {value} {
+        variable touch_button_add_local_player_64_by_64Value
+        variable touch_button_add_local_player_64_by_64Set
+        set touch_button_add_local_player_64_by_64Set 1
+        set touch_button_add_local_player_64_by_64Value $value
+    }
+        variable touch_button_strafe_left_arrow_128_by_128Value {}
+    variable touch_button_strafe_left_arrow_128_by_128Set 0
+    proc staticGet_touch_button_strafe_left_arrow_128_by_128 {} {
+        variable touch_button_strafe_left_arrow_128_by_128Value
+        variable touch_button_strafe_left_arrow_128_by_128Set
+        if {!$touch_button_strafe_left_arrow_128_by_128Set} {
+            set touch_button_strafe_left_arrow_128_by_128Set 1
+            set touch_button_strafe_left_arrow_128_by_128Value [jint 0x7f04003a]
+        }
+        return $touch_button_strafe_left_arrow_128_by_128Value
+    }
+    proc staticSet_touch_button_strafe_left_arrow_128_by_128 {value} {
+        variable touch_button_strafe_left_arrow_128_by_128Value
+        variable touch_button_strafe_left_arrow_128_by_128Set
+        set touch_button_strafe_left_arrow_128_by_128Set 1
+        set touch_button_strafe_left_arrow_128_by_128Value $value
+    }
+        variable touch_button_strafe_left_arrow_64_by_64Value {}
+    variable touch_button_strafe_left_arrow_64_by_64Set 0
+    proc staticGet_touch_button_strafe_left_arrow_64_by_64 {} {
+        variable touch_button_strafe_left_arrow_64_by_64Value
+        variable touch_button_strafe_left_arrow_64_by_64Set
+        if {!$touch_button_strafe_left_arrow_64_by_64Set} {
+            set touch_button_strafe_left_arrow_64_by_64Set 1
+            set touch_button_strafe_left_arrow_64_by_64Value [jint 0x7f04003b]
+        }
+        return $touch_button_strafe_left_arrow_64_by_64Value
+    }
+    proc staticSet_touch_button_strafe_left_arrow_64_by_64 {value} {
+        variable touch_button_strafe_left_arrow_64_by_64Value
+        variable touch_button_strafe_left_arrow_64_by_64Set
+        set touch_button_strafe_left_arrow_64_by_64Set 1
+        set touch_button_strafe_left_arrow_64_by_64Value $value
+    }
+        variable touch_button_strafe_right_arrow_128_by_128Value {}
+    variable touch_button_strafe_right_arrow_128_by_128Set 0
+    proc staticGet_touch_button_strafe_right_arrow_128_by_128 {} {
+        variable touch_button_strafe_right_arrow_128_by_128Value
+        variable touch_button_strafe_right_arrow_128_by_128Set
+        if {!$touch_button_strafe_right_arrow_128_by_128Set} {
+            set touch_button_strafe_right_arrow_128_by_128Set 1
+            set touch_button_strafe_right_arrow_128_by_128Value [jint 0x7f04003c]
+        }
+        return $touch_button_strafe_right_arrow_128_by_128Value
+    }
+    proc staticSet_touch_button_strafe_right_arrow_128_by_128 {value} {
+        variable touch_button_strafe_right_arrow_128_by_128Value
+        variable touch_button_strafe_right_arrow_128_by_128Set
+        set touch_button_strafe_right_arrow_128_by_128Set 1
+        set touch_button_strafe_right_arrow_128_by_128Value $value
+    }
+        variable touch_button_strafe_right_arrow_64_by_64Value {}
+    variable touch_button_strafe_right_arrow_64_by_64Set 0
+    proc staticGet_touch_button_strafe_right_arrow_64_by_64 {} {
+        variable touch_button_strafe_right_arrow_64_by_64Value
+        variable touch_button_strafe_right_arrow_64_by_64Set
+        if {!$touch_button_strafe_right_arrow_64_by_64Set} {
+            set touch_button_strafe_right_arrow_64_by_64Set 1
+            set touch_button_strafe_right_arrow_64_by_64Value [jint 0x7f04003d]
+        }
+        return $touch_button_strafe_right_arrow_64_by_64Value
+    }
+    proc staticSet_touch_button_strafe_right_arrow_64_by_64 {value} {
+        variable touch_button_strafe_right_arrow_64_by_64Value
+        variable touch_button_strafe_right_arrow_64_by_64Set
+        set touch_button_strafe_right_arrow_64_by_64Set 1
+        set touch_button_strafe_right_arrow_64_by_64Value $value
+    }
+        variable touch_button_turn_left_arrow_128_by_128Value {}
+    variable touch_button_turn_left_arrow_128_by_128Set 0
+    proc staticGet_touch_button_turn_left_arrow_128_by_128 {} {
+        variable touch_button_turn_left_arrow_128_by_128Value
+        variable touch_button_turn_left_arrow_128_by_128Set
+        if {!$touch_button_turn_left_arrow_128_by_128Set} {
+            set touch_button_turn_left_arrow_128_by_128Set 1
+            set touch_button_turn_left_arrow_128_by_128Value [jint 0x7f04003e]
+        }
+        return $touch_button_turn_left_arrow_128_by_128Value
+    }
+    proc staticSet_touch_button_turn_left_arrow_128_by_128 {value} {
+        variable touch_button_turn_left_arrow_128_by_128Value
+        variable touch_button_turn_left_arrow_128_by_128Set
+        set touch_button_turn_left_arrow_128_by_128Set 1
+        set touch_button_turn_left_arrow_128_by_128Value $value
+    }
+        variable touch_button_turn_left_arrow_64_by_64Value {}
+    variable touch_button_turn_left_arrow_64_by_64Set 0
+    proc staticGet_touch_button_turn_left_arrow_64_by_64 {} {
+        variable touch_button_turn_left_arrow_64_by_64Value
+        variable touch_button_turn_left_arrow_64_by_64Set
+        if {!$touch_button_turn_left_arrow_64_by_64Set} {
+            set touch_button_turn_left_arrow_64_by_64Set 1
+            set touch_button_turn_left_arrow_64_by_64Value [jint 0x7f04003f]
+        }
+        return $touch_button_turn_left_arrow_64_by_64Value
+    }
+    proc staticSet_touch_button_turn_left_arrow_64_by_64 {value} {
+        variable touch_button_turn_left_arrow_64_by_64Value
+        variable touch_button_turn_left_arrow_64_by_64Set
+        set touch_button_turn_left_arrow_64_by_64Set 1
+        set touch_button_turn_left_arrow_64_by_64Value $value
+    }
+        variable touch_button_turn_right_arrow_128_by_128Value {}
+    variable touch_button_turn_right_arrow_128_by_128Set 0
+    proc staticGet_touch_button_turn_right_arrow_128_by_128 {} {
+        variable touch_button_turn_right_arrow_128_by_128Value
+        variable touch_button_turn_right_arrow_128_by_128Set
+        if {!$touch_button_turn_right_arrow_128_by_128Set} {
+            set touch_button_turn_right_arrow_128_by_128Set 1
+            set touch_button_turn_right_arrow_128_by_128Value [jint 0x7f040040]
+        }
+        return $touch_button_turn_right_arrow_128_by_128Value
+    }
+    proc staticSet_touch_button_turn_right_arrow_128_by_128 {value} {
+        variable touch_button_turn_right_arrow_128_by_128Value
+        variable touch_button_turn_right_arrow_128_by_128Set
+        set touch_button_turn_right_arrow_128_by_128Set 1
+        set touch_button_turn_right_arrow_128_by_128Value $value
+    }
+        variable touch_button_turn_right_arrow_64_by_64Value {}
+    variable touch_button_turn_right_arrow_64_by_64Set 0
+    proc staticGet_touch_button_turn_right_arrow_64_by_64 {} {
+        variable touch_button_turn_right_arrow_64_by_64Value
+        variable touch_button_turn_right_arrow_64_by_64Set
+        if {!$touch_button_turn_right_arrow_64_by_64Set} {
+            set touch_button_turn_right_arrow_64_by_64Set 1
+            set touch_button_turn_right_arrow_64_by_64Value [jint 0x7f040041]
+        }
+        return $touch_button_turn_right_arrow_64_by_64Value
+    }
+    proc staticSet_touch_button_turn_right_arrow_64_by_64 {value} {
+        variable touch_button_turn_right_arrow_64_by_64Value
+        variable touch_button_turn_right_arrow_64_by_64Set
+        set touch_button_turn_right_arrow_64_by_64Set 1
+        set touch_button_turn_right_arrow_64_by_64Value $value
+    }
+        variable touch_button_up_arrow_128_by_128Value {}
+    variable touch_button_up_arrow_128_by_128Set 0
+    proc staticGet_touch_button_up_arrow_128_by_128 {} {
+        variable touch_button_up_arrow_128_by_128Value
+        variable touch_button_up_arrow_128_by_128Set
+        if {!$touch_button_up_arrow_128_by_128Set} {
+            set touch_button_up_arrow_128_by_128Set 1
+            set touch_button_up_arrow_128_by_128Value [jint 0x7f040042]
+        }
+        return $touch_button_up_arrow_128_by_128Value
+    }
+    proc staticSet_touch_button_up_arrow_128_by_128 {value} {
+        variable touch_button_up_arrow_128_by_128Value
+        variable touch_button_up_arrow_128_by_128Set
+        set touch_button_up_arrow_128_by_128Set 1
+        set touch_button_up_arrow_128_by_128Value $value
+    }
+        variable touch_button_up_arrow_64_by_64Value {}
+    variable touch_button_up_arrow_64_by_64Set 0
+    proc staticGet_touch_button_up_arrow_64_by_64 {} {
+        variable touch_button_up_arrow_64_by_64Value
+        variable touch_button_up_arrow_64_by_64Set
+        if {!$touch_button_up_arrow_64_by_64Set} {
+            set touch_button_up_arrow_64_by_64Set 1
+            set touch_button_up_arrow_64_by_64Value [jint 0x7f040043]
+        }
+        return $touch_button_up_arrow_64_by_64Value
+    }
+    proc staticSet_touch_button_up_arrow_64_by_64 {value} {
+        variable touch_button_up_arrow_64_by_64Value
+        variable touch_button_up_arrow_64_by_64Set
+        set touch_button_up_arrow_64_by_64Set 1
+        set touch_button_up_arrow_64_by_64Value $value
+    }
+        variable touch_button_generic_action_arrow_64_by_64Value {}
+    variable touch_button_generic_action_arrow_64_by_64Set 0
+    proc staticGet_touch_button_generic_action_arrow_64_by_64 {} {
+        variable touch_button_generic_action_arrow_64_by_64Value
+        variable touch_button_generic_action_arrow_64_by_64Set
+        if {!$touch_button_generic_action_arrow_64_by_64Set} {
+            set touch_button_generic_action_arrow_64_by_64Set 1
+            set touch_button_generic_action_arrow_64_by_64Value [jint 0x7f040009]
+        }
+        return $touch_button_generic_action_arrow_64_by_64Value
+    }
+    proc staticSet_touch_button_generic_action_arrow_64_by_64 {value} {
+        variable touch_button_generic_action_arrow_64_by_64Value
+        variable touch_button_generic_action_arrow_64_by_64Set
+        set touch_button_generic_action_arrow_64_by_64Set 1
+        set touch_button_generic_action_arrow_64_by_64Value $value
+    }
+}
+
+if {[info object isa class ::R_string]} {
+    oo::define ::R_string superclass ::JObject
+} else {
+oo::class create ::R_string {
+    superclass ::JObject
+}
+}
+
+oo::define ::R_string {
+    method initDefaults_R_string {} {
+    }
+    method initFields_R_string {} {
+        return
+    }
+
+    constructor {} {
+        next
+    }
+}
+jregisterclass {org.allbinary.game.testgamedemo.R_string} ::R_string
+
+namespace eval ::R_string {
+        variable progressbar_in_title_stringValue {}
+    variable progressbar_in_title_stringSet 0
+    proc staticGet_progressbar_in_title_string {} {
+        variable progressbar_in_title_stringValue
+        variable progressbar_in_title_stringSet
+        if {!$progressbar_in_title_stringSet} {
+            set progressbar_in_title_stringSet 1
+            set progressbar_in_title_stringValue [jint 0x7f050001]
+        }
+        return $progressbar_in_title_stringValue
+    }
+    proc staticSet_progressbar_in_title_string {value} {
+        variable progressbar_in_title_stringValue
+        variable progressbar_in_title_stringSet
+        set progressbar_in_title_stringSet 1
+        set progressbar_in_title_stringValue $value
+    }
+        variable testgamedemo_app_nameValue {}
+    variable testgamedemo_app_nameSet 0
+    proc staticGet_testgamedemo_app_name {} {
+        variable testgamedemo_app_nameValue
+        variable testgamedemo_app_nameSet
+        if {!$testgamedemo_app_nameSet} {
+            set testgamedemo_app_nameSet 1
+            set testgamedemo_app_nameValue [jint 0x7f050000]
+        }
+        return $testgamedemo_app_nameValue
+    }
+    proc staticSet_testgamedemo_app_name {value} {
+        variable testgamedemo_app_nameValue
+        variable testgamedemo_app_nameSet
+        set testgamedemo_app_nameSet 1
+        set testgamedemo_app_nameValue $value
+    }
+}
+
 

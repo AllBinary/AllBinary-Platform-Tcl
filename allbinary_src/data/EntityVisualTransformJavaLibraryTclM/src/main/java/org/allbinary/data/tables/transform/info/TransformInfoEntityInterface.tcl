@@ -11,61 +11,60 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tables.transform.info
 
-# Java interface
-package org::allbinary::data::tables::transform::info::TransformInfoEntityInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::data::tables::BasicDataTableInterface';
-
-
-
-# throws Exception
-sub get {
-    my ($self, $name, $propertiesHashMap, $pageContext) = @_;
-    die "abstract method get";
+if {[info object isa class ::TransformInfoEntityInterface]} {
+    oo::define ::TransformInfoEntityInterface superclass ::JObject
+} else {
+oo::class create ::TransformInfoEntityInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::TransformInfoEntityInterface {
+    method initDefaults_TransformInfoEntityInterface {} {
+    }
+    method initFields_TransformInfoEntityInterface {} {
+        return
+    }
+    
+    method get {args} {
+        if {[llength $args] == 3} {
+            lassign $args name propertiesHashMap pageContext
+        ::error [jexception AbstractMethodError get]
+            return
+        }
+        return [next {*}$args]
+    }
+    
 
-# throws Exception
-sub getObjectConfigs {
-    my ($self, $storeName) = @_;
-    die "abstract method getObjectConfigs";
+    method getObjectConfigs {storeName} {
+        ::error [jexception AbstractMethodError getObjectConfigs]
+    }
+    
+
+    method getNames {storeName} {
+        ::error [jexception AbstractMethodError getNames]
+    }
+    
+
+    method delete {name} {
+        ::error [jexception AbstractMethodError delete]
+    }
+    
+
+    method insert {values} {
+        ::error [jexception AbstractMethodError insert]
+    }
+    
+
+    method update {updatedValues} {
+        ::error [jexception AbstractMethodError update]
+    }
+}
+jregisterclass {org.allbinary.data.tables.transform.info.TransformInfoEntityInterface} ::TransformInfoEntityInterface {::BasicDataTableInterface}
+
+namespace eval ::TransformInfoEntityInterface {
 }
 
-
-# throws Exception
-sub getNames {
-    my ($self, $storeName) = @_;
-    die "abstract method getNames";
-}
-
-
-sub delete {
-    my ($self, $name) = @_;
-    die "abstract method delete";
-}
-
-
-sub insert {
-    my ($self, $values) = @_;
-    die "abstract method insert";
-}
-
-
-sub update {
-    my ($self, $updatedValues) = @_;
-    die "abstract method update";
-}
-
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::data::tables::BasicDataTableInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-
-1;
 

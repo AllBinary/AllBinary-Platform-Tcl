@@ -29,9 +29,7 @@ oo::define ::DiveAndDirectionalTrackingAIFactory {
     }
 
     constructor {} {
-        my initDefaults_DiveAndDirectionalTrackingAIFactory
         next
-        my initFields_DiveAndDirectionalTrackingAIFactory
     }
     
 

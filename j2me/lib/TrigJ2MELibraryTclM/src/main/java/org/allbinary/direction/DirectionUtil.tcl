@@ -23,8 +23,9 @@ oo::class create ::DirectionUtil {
 
 oo::define ::DirectionUtil {
     method initDefaults_DirectionUtil {} {
-        my jset directionArray {}
-        my jset directionArray2 {}
+        my variable directionArray directionArray2
+        set directionArray {}
+        set directionArray2 {}
     }
     method initFields_DirectionUtil {} {
         my jset directionArray [jarray 10 {} {ClassOrInterfaceType}]

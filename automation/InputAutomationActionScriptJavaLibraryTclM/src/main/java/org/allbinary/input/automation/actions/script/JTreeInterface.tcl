@@ -1,25 +1,34 @@
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.actions.script
 
-# Java interface
-package org::allbinary::input::automation::actions::script::JTreeInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub updateJTree {
-    my ($self) = @_;
-    die "abstract method updateJTree";
+if {[info object isa class ::JTreeInterface]} {
+    oo::define ::JTreeInterface superclass ::JObject
+} else {
+oo::class create ::JTreeInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::JTreeInterface {
+    method initDefaults_JTreeInterface {} {
+    }
+    method initFields_JTreeInterface {} {
+        return
+    }
+    
 
-sub getActionScriptJTree {
-    my ($self) = @_;
-    die "abstract method getActionScriptJTree";
+    method updateJTree {} {
+        ::error [jexception AbstractMethodError updateJTree]
+    }
+    
+
+    method getActionScriptJTree {} {
+        ::error [jexception AbstractMethodError getActionScriptJTree]
+    }
+}
+jregisterclass {org.allbinary.input.automation.actions.script.JTreeInterface} ::JTreeInterface
+
+namespace eval ::JTreeInterface {
 }
 
-
-1;
 

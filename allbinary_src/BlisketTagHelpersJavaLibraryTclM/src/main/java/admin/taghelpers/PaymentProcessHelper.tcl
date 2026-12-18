@@ -11,44 +11,42 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.taghelpers
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TagHelper}
 
-package admin::taghelpers::PaymentProcessHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'admin::taghelpers::TagHelper';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{paymentProcessorComponent} = undef;
+if {[info object isa class ::PaymentProcessHelper]} {
+    oo::define ::PaymentProcessHelper superclass ::TagHelper
+} else {
+oo::class create ::PaymentProcessHelper {
+    superclass ::TagHelper
+}
 }
 
+oo::define ::PaymentProcessHelper {
+    method initDefaults_PaymentProcessHelper {} {
+        my variable paymentProcessorComponent
+        set paymentProcessorComponent {}
+    }
+    method initFields_PaymentProcessHelper {} {
+        
+        return
+    }
+    
+    constructor {propertiesHashMap pageContext} {
+        my initDefaults_PaymentProcessHelper
+        next
+        set transformInfoInterface [::TransformInfoHttpFactory::getInstance $propertiesHashMap $pageContext]
+        my jset paymentProcessorComponent [::PaymentProcessorComponent new $transformInfoInterface]
+    }
+    
 
-sub new {
-    my ($class, $propertiesHashMap, $pageContext) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        my $transformInfoInterface = 'org::allbinary::logic::visual::transform::info::TransformInfoHttpFactory'->getInstance($propertiesHashMap, $pageContext);
-        $self->{paymentProcessorComponent} = 'views::admin::payment::PaymentProcessorComponent'->new($transformInfoInterface);
-    return $self;
+    method process {} {
+        return [[my jget paymentProcessorComponent] view]
+    }
+}
+jregisterclass {admin.taghelpers.PaymentProcessHelper} ::PaymentProcessHelper
+
+namespace eval ::PaymentProcessHelper {
 }
 
-
-# throws Exception
-sub process {
-    my ($self) = @_;
-        return $self->{paymentProcessorComponent}->view();
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::logic::visual::transform::info::TransformInfoHttpFactory ();
-use org::allbinary::logic::visual::transform::info::TransformInfoHttpInterface ();
-use views::admin::payment::PaymentProcessorComponent ();
-use admin::taghelpers::TagHelper ();
-
-1;
 

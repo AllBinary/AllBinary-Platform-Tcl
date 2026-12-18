@@ -11,38 +11,60 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.audio.music
 
-package org::allbinary::media::audio::music::MusicStrings;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::audio::music::MusicStrings'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{SONG_EXTRA} = "SONG";
-    $self->{LEFT_VOLUME} = "LEFT_VOLUME";
-    $self->{RIGHT_VOLUME} = "RIGHT_VOLUME";
+if {[info object isa class ::MusicStrings]} {
+    oo::define ::MusicStrings superclass ::JObject
+} else {
+oo::class create ::MusicStrings {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+oo::define ::MusicStrings {
+    method initDefaults_MusicStrings {} {
+        my variable SONG_EXTRA LEFT_VOLUME RIGHT_VOLUME
+        set SONG_EXTRA {}
+        set LEFT_VOLUME {}
+        set RIGHT_VOLUME {}
+    }
+    method initFields_MusicStrings {} {
+        my jset SONG_EXTRA "SONG"
+        my jset LEFT_VOLUME "LEFT_VOLUME"
+        my jset RIGHT_VOLUME "RIGHT_VOLUME"
+        return
+    }
+
+    constructor {} {
+        my initDefaults_MusicStrings
+        next
+        my initFields_MusicStrings
+    }
+    
+}
+jregisterclass {org.allbinary.media.audio.music.MusicStrings} ::MusicStrings
+
+namespace eval ::MusicStrings {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::MusicStrings new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::MusicStrings::staticGet_instance]
+    }
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::media::audio::music::MusicStrings::instance;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-
-1;
 

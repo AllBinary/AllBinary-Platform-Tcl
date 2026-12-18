@@ -24,7 +24,8 @@ oo::class create ::SimultaneousCompoundRotationAnimation {
 
 oo::define ::SimultaneousCompoundRotationAnimation {
     method initDefaults_SimultaneousCompoundRotationAnimation {} {
-        my jset animationInterfaceArray {}
+        my variable animationInterfaceArray
+        set animationInterfaceArray {}
     }
     method initFields_SimultaneousCompoundRotationAnimation {} {
         
@@ -34,14 +35,14 @@ oo::define ::SimultaneousCompoundRotationAnimation {
     constructor {animationInterfaceArray animationBehavior} {
         my initDefaults_SimultaneousCompoundRotationAnimation
         next [::AngleInfo::getInstance [[::AngleFactory::getInstance] jget QUARTER_TOTAL_ANGLE]] [::CircularIndexUtil::createInstance 4] $animationBehavior
-        my initFields_SimultaneousCompoundRotationAnimation
         my jset animationInterfaceArray $animationInterfaceArray
     }
     
 
     method setFrame {frameIndex} {
-        for {set index [[my jget animationInterfaceArray] length]} {[expr {[jpreincr index -1] >= 0}]} {} {
-            [[my jget animationInterfaceArray] get $index] setFrame $frameIndex
+        my variable animationInterfaceArray
+        for {set index [$animationInterfaceArray length]} {[expr {[jpreincr index -1] >= 0}]} {} {
+            [$animationInterfaceArray get $index] setFrame $frameIndex
         }
     }
     
@@ -62,29 +63,33 @@ oo::define ::SimultaneousCompoundRotationAnimation {
     
 
     method previousFrame {} {
-        for {set index [[my jget animationInterfaceArray] length]} {[expr {[jpreincr index -1] >= 0}]} {} {
-            [[my jget animationInterfaceArray] get $index] previousFrame
+        my variable animationInterfaceArray
+        for {set index [$animationInterfaceArray length]} {[expr {[jpreincr index -1] >= 0}]} {} {
+            [$animationInterfaceArray get $index] previousFrame
         }
     }
     
 
     method nextFrame {} {
-        for {set index [[my jget animationInterfaceArray] length]} {[expr {[jpreincr index -1] >= 0}]} {} {
-            [[my jget animationInterfaceArray] get $index] nextFrame
+        my variable animationInterfaceArray
+        for {set index [$animationInterfaceArray length]} {[expr {[jpreincr index -1] >= 0}]} {} {
+            [$animationInterfaceArray get $index] nextFrame
         }
     }
     
 
     method previousRotation {} {
-        for {set index [[my jget animationInterfaceArray] length]} {[expr {[jpreincr index -1] >= 0}]} {} {
-            [[my jget animationInterfaceArray] get $index] previousRotation
+        my variable animationInterfaceArray
+        for {set index [$animationInterfaceArray length]} {[expr {[jpreincr index -1] >= 0}]} {} {
+            [$animationInterfaceArray get $index] previousRotation
         }
     }
     
 
     method nextRotation {} {
-        for {set index [[my jget animationInterfaceArray] length]} {[expr {[jpreincr index -1] >= 0}]} {} {
-            [[my jget animationInterfaceArray] get $index] nextRotation
+        my variable animationInterfaceArray
+        for {set index [$animationInterfaceArray length]} {[expr {[jpreincr index -1] >= 0}]} {} {
+            [$animationInterfaceArray get $index] nextRotation
         }
     }
     
@@ -99,29 +104,33 @@ oo::define ::SimultaneousCompoundRotationAnimation {
     
 
     method paintXY {graphics x y} {
-        for {set index [[my jget animationInterfaceArray] length]} {[expr {[jpreincr index -1] >= 0}]} {} {
-            [[my jget animationInterfaceArray] get $index] paintXY $graphics $x $y
+        my variable animationInterfaceArray
+        for {set index [$animationInterfaceArray length]} {[expr {[jpreincr index -1] >= 0}]} {} {
+            [$animationInterfaceArray get $index] paintXY $graphics $x $y
         }
     }
     
 
     method paintThreedXYZ {graphics x y z} {
-        for {set index [[my jget animationInterfaceArray] length]} {[expr {[jpreincr index -1] >= 0}]} {} {
-            [[my jget animationInterfaceArray] get $index] paintThreedXYZ $graphics $x $y $z
+        my variable animationInterfaceArray
+        for {set index [$animationInterfaceArray length]} {[expr {[jpreincr index -1] >= 0}]} {} {
+            [$animationInterfaceArray get $index] paintThreedXYZ $graphics $x $y $z
         }
     }
     
 
     method setFrameByDirection {direction} {
-        for {set index [[my jget animationInterfaceArray] length]} {[expr {[jpreincr index -1] >= 0}]} {} {
-            [[my jget animationInterfaceArray] get $index] setFrameByDirection $direction
+        my variable animationInterfaceArray
+        for {set index [$animationInterfaceArray length]} {[expr {[jpreincr index -1] >= 0}]} {} {
+            [$animationInterfaceArray get $index] setFrameByDirection $direction
         }
     }
     
 
     method setFrameToAngle {angle} {
-        for {set index [[my jget animationInterfaceArray] length]} {[expr {[jpreincr index -1] >= 0}]} {} {
-            [[my jget animationInterfaceArray] get $index] setFrameToAngle $angle
+        my variable animationInterfaceArray
+        for {set index [$animationInterfaceArray length]} {[expr {[jpreincr index -1] >= 0}]} {} {
+            [$animationInterfaceArray get $index] setFrameToAngle $angle
         }
     }
     
@@ -132,8 +141,9 @@ oo::define ::SimultaneousCompoundRotationAnimation {
     
 
     method adjustFrame {angle} {
-        for {set index [[my jget animationInterfaceArray] length]} {[expr {[jpreincr index -1] >= 0}]} {} {
-            [[my jget animationInterfaceArray] get $index] adjustFrame $angle
+        my variable animationInterfaceArray
+        for {set index [$animationInterfaceArray length]} {[expr {[jpreincr index -1] >= 0}]} {} {
+            [$animationInterfaceArray get $index] adjustFrame $angle
         }
     }
     
@@ -152,11 +162,16 @@ oo::define ::SimultaneousCompoundRotationAnimation {
         my jset animationInterfaceArray $animationInterfaceArray
     }
     
-
-    method set {gl} {
-        for {set index [[my jget animationInterfaceArray] length]} {[expr {[jpreincr index -1] >= 0}]} {} {
-            [[my jget animationInterfaceArray] get $index] set $gl
+    method set {args} {
+        if {[llength $args] == 1} {
+            lassign $args gl
+        my variable animationInterfaceArray
+        for {set index [$animationInterfaceArray length]} {[expr {[jpreincr index -1] >= 0}]} {} {
+            [$animationInterfaceArray get $index] set $gl
         }
+            return
+        }
+        return [next {*}$args]
     }
 }
 jregisterclass {org.allbinary.animation.compound.SimultaneousCompoundRotationAnimation} ::SimultaneousCompoundRotationAnimation

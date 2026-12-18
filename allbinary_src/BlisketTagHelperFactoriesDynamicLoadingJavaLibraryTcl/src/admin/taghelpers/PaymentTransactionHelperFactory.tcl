@@ -11,37 +11,69 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.taghelpers
 
-package admin::taghelpers::PaymentTransactionHelperFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','admin::taghelpers::TagHelperFactoryInterface';
-
-our $CLASSNAME = "admin.taghelpers.PaymentTransactionHelper";
-our $FACTORYNAME = "PaymentTransactionFactory";
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::PaymentTransactionHelperFactory]} {
+    oo::define ::PaymentTransactionHelperFactory superclass ::JObject
+} else {
+oo::class create ::PaymentTransactionHelperFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::PaymentTransactionHelperFactory {
+    method initDefaults_PaymentTransactionHelperFactory {} {
+    }
+    method initFields_PaymentTransactionHelperFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
 
-# throws LicensingException
-sub getInstance {
-    my ($self, $hashMap, $pageContext) = @_;
-        return 'admin::taghelpers::HelperFactory'->getInstance($FACTORYNAME, $CLASSNAME, $hashMap, $pageContext);
+    method getInstance {hashMap pageContext} {
+        return [::HelperFactory::getInstance [::PaymentTransactionHelperFactory::staticGet_FACTORYNAME] [::PaymentTransactionHelperFactory::staticGet_CLASSNAME] $hashMap $pageContext]
+    }
+}
+jregisterclass {admin.taghelpers.PaymentTransactionHelperFactory} ::PaymentTransactionHelperFactory {::TagHelperFactoryInterface}
+
+namespace eval ::PaymentTransactionHelperFactory {
+    variable CLASSNAMEValue {}
+    variable CLASSNAMESet 0
+    proc staticGet_CLASSNAME {} {
+        variable CLASSNAMEValue
+        variable CLASSNAMESet
+        if {!$CLASSNAMESet} {
+            set CLASSNAMESet 1
+            set CLASSNAMEValue "admin.taghelpers.PaymentTransactionHelper"
+        }
+        return $CLASSNAMEValue
+    }
+    proc staticSet_CLASSNAME {value} {
+        variable CLASSNAMEValue
+        variable CLASSNAMESet
+        set CLASSNAMESet 1
+        set CLASSNAMEValue $value
+    }
+    variable FACTORYNAMEValue {}
+    variable FACTORYNAMESet 0
+    proc staticGet_FACTORYNAME {} {
+        variable FACTORYNAMEValue
+        variable FACTORYNAMESet
+        if {!$FACTORYNAMESet} {
+            set FACTORYNAMESet 1
+            set FACTORYNAMEValue "PaymentTransactionFactory"
+        }
+        return $FACTORYNAMEValue
+    }
+    proc staticSet_FACTORYNAME {value} {
+        variable FACTORYNAMEValue
+        variable FACTORYNAMESet
+        set FACTORYNAMESet 1
+        set FACTORYNAMEValue $value
+    }
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-use admin::taghelpers::TagHelperFactoryInterface ();
-use admin::taghelpers::HelperFactory ();
-
-1;
 

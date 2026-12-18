@@ -23,7 +23,8 @@ oo::class create ::BasePathFindingInfoFactory {
 
 oo::define ::BasePathFindingInfoFactory {
     method initDefaults_BasePathFindingInfoFactory {} {
-        my jset logUtil {}
+        my variable logUtil
+        set logUtil {}
     }
     method initFields_BasePathFindingInfoFactory {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -72,12 +73,13 @@ oo::class create ::BasePathFindingInfoFactory_RaceTrackGeographicMapCellPosition
 
 oo::define ::BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor {
     method initDefaults_BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor {} {
-        my jset startLineId 0
-        my jset finishLineId 0
-        my jset pathFindingInfoFactory {}
-        my jset geographicMapInterface {}
-        my jset pathFindingInfo {}
-        my jset mapArray {}
+        my variable startLineId finishLineId pathFindingInfoFactory geographicMapInterface pathFindingInfo mapArray
+        set startLineId 0
+        set finishLineId 0
+        set pathFindingInfoFactory {}
+        set geographicMapInterface {}
+        set pathFindingInfo {}
+        set mapArray {}
     }
     method initFields_BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor {} {
                 
@@ -92,7 +94,6 @@ oo::define ::BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactor
     constructor {pathFindingInfoFactory geographicMapInterface pathFindingInfo mapArray} {
         my initDefaults_BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor
         next
-        my initFields_BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor
                 my jset pathFindingInfoFactory $pathFindingInfoFactory
                 my jset geographicMapInterface $geographicMapInterface
                 my jset pathFindingInfo $pathFindingInfo
@@ -107,7 +108,7 @@ oo::define ::BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactor
                 set row [$cellPosition getRow]
                 set column [$cellPosition getColumn]
                 try {
-                    set cellTypeId [[[my jget mapArray] get $row] get $column]
+                    set cellTypeId [{*}[[my jget mapArray] rowCommand $row] get $column]
                     set geographicCellType [[my jget geographicMapInterface] getCellTypeFromMapCellTypeInt $cellTypeId]
                     if {[expr {$geographicCellType == [my jget startLineId]}]} {
                         [my jget pathFindingInfoFactory] addStartPathFindingNode [my jget pathFindingInfo] $cellPosition

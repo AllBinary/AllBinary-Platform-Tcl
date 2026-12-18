@@ -24,7 +24,8 @@ oo::class create ::MineLayer {
 
 oo::define ::MineLayer {
     method initDefaults_MineLayer {} {
-        my jset viewPositionEventHandler {}
+        my variable viewPositionEventHandler
+        set viewPositionEventHandler {}
     }
     method initFields_MineLayer {} {
         my jset viewPositionEventHandler [::ViewPositionEventHandler::getInstance]

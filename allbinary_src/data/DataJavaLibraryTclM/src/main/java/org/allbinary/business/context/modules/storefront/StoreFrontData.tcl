@@ -11,69 +11,122 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.context.modules.storefront
 
-package org::allbinary::business::context::modules::storefront::StoreFrontData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::business::context::modules::storefront::StoreFrontData'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{CANCEL} = "Cancel Store Front";
-    $self->{SELECT} = "Select Store Front";
-    $self->{INSTALL} = "Install Store Front";
-    $self->{INSTALL_COMPLETE} = "Install Store Front Complete";
-    $self->{NAME} = "STOREFRONT_NAME";
-    $self->{CURRENTHOSTNAME} = "STOREFRONT_CURRENTHOSTNAME";
-    $self->{CURRENTHOSTNAMEPATH} = "STOREFRONT_CURRENTHOSTNAMEPATH";
-    $self->{CURRENTHOMEHOSTNAME} = "STOREFRONT_CURRENTHOMEHOSTNAME";
-    $self->{CURRENTHOMEHOSTNAMEPATH} = "STOREFRONT_CURRENTHOMEHOSTNAMEPATH";
-    $self->{HOMEHOSTNAME} = "STOREFRONT_HOMEHOSTNAME";
-    $self->{HOMEHOSTNAMEPATH} = "STOREFRONT_HOMEHOSTNAMEPATH";
-    $self->{HOSTNAME} = "STOREFRONT_HOSTNAME";
-    $self->{HOSTNAMEPATH} = "STOREFRONT_HOSTNAMEPATH";
-    $self->{TESTHOMEHOSTNAME} = "STOREFRONT_TESTHOMEHOSTNAME";
-    $self->{TESTHOMEHOSTNAMEPATH} = "STOREFRONT_TESTHOMEHOSTNAMEPATH";
-    $self->{TESTHOSTNAME} = "STOREFRONT_TESTHOSTNAME";
-    $self->{TESTHOSTNAMEPATH} = "STOREFRONT_TESTHOSTNAMEPATH";
-    $self->{IMAGEPATH} = "STOREFRONT_IMAGEPATH";
-    $self->{STATICPATH} = "STOREFRONT_STATICPATH";
-    $self->{CATEGORYPATH} = "STOREFRONT_CATEGORYPATH";
-    $self->{INVENTORYCONTROL} = "STOREFRONT_INVENTORYCONTROL";
-    $self->{CONFIGURATION} = "STOREFRONT_CONFIGURATION";
-    $self->{SUBSTORES} = "STOREFRONT_SUBSTORES";
-    $self->{TAGLOCATION} = "STOREFRONT_TAGLOCATION";
-    $self->{PACKAGELOCATION} = "STOREFRONT_PACKAGELOCATION";
-    $self->{FTP} = "STOREFRONT_FTP";
-    $self->{FTPPATH} = "STOREFRONT_FTPPATH";
-    $self->{FTPUSERNAME} = "STOREFRONT_FTPUSERNAME";
-    $self->{FTPPASSWORD} = "STOREFRONT_FTPPASSWORD";
-    $self->{TESTFTP} = "STOREFRONT_TESTFTP";
-    $self->{TESTFTPPATH} = "STOREFRONT_TESTFTPPATH";
-    $self->{TESTFTPUSERNAME} = "STOREFRONT_TESTFTPUSERNAME";
-    $self->{TESTFTPPASSWORD} = "STOREFRONT_TESTFTPPASSWORD";
-    $self->{SELECTSTORENAME} = "STOREFRONT_SELECTSTORENAME";
+if {[info object isa class ::StoreFrontData]} {
+    oo::define ::StoreFrontData superclass ::JObject
+} else {
+oo::class create ::StoreFrontData {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+oo::define ::StoreFrontData {
+    method initDefaults_StoreFrontData {} {
+        my variable CANCEL SELECT INSTALL INSTALL_COMPLETE NAME CURRENTHOSTNAME CURRENTHOSTNAMEPATH CURRENTHOMEHOSTNAME CURRENTHOMEHOSTNAMEPATH HOMEHOSTNAME HOMEHOSTNAMEPATH HOSTNAME HOSTNAMEPATH TESTHOMEHOSTNAME TESTHOMEHOSTNAMEPATH TESTHOSTNAME TESTHOSTNAMEPATH IMAGEPATH STATICPATH CATEGORYPATH INVENTORYCONTROL CONFIGURATION SUBSTORES TAGLOCATION PACKAGELOCATION FTP FTPPATH FTPUSERNAME FTPPASSWORD TESTFTP TESTFTPPATH TESTFTPUSERNAME TESTFTPPASSWORD SELECTSTORENAME
+        set CANCEL {}
+        set SELECT {}
+        set INSTALL {}
+        set INSTALL_COMPLETE {}
+        set NAME {}
+        set CURRENTHOSTNAME {}
+        set CURRENTHOSTNAMEPATH {}
+        set CURRENTHOMEHOSTNAME {}
+        set CURRENTHOMEHOSTNAMEPATH {}
+        set HOMEHOSTNAME {}
+        set HOMEHOSTNAMEPATH {}
+        set HOSTNAME {}
+        set HOSTNAMEPATH {}
+        set TESTHOMEHOSTNAME {}
+        set TESTHOMEHOSTNAMEPATH {}
+        set TESTHOSTNAME {}
+        set TESTHOSTNAMEPATH {}
+        set IMAGEPATH {}
+        set STATICPATH {}
+        set CATEGORYPATH {}
+        set INVENTORYCONTROL {}
+        set CONFIGURATION {}
+        set SUBSTORES {}
+        set TAGLOCATION {}
+        set PACKAGELOCATION {}
+        set FTP {}
+        set FTPPATH {}
+        set FTPUSERNAME {}
+        set FTPPASSWORD {}
+        set TESTFTP {}
+        set TESTFTPPATH {}
+        set TESTFTPUSERNAME {}
+        set TESTFTPPASSWORD {}
+        set SELECTSTORENAME {}
+    }
+    method initFields_StoreFrontData {} {
+        my jset CANCEL "Cancel Store Front"
+        my jset SELECT "Select Store Front"
+        my jset INSTALL "Install Store Front"
+        my jset INSTALL_COMPLETE "Install Store Front Complete"
+        my jset NAME "STOREFRONT_NAME"
+        my jset CURRENTHOSTNAME "STOREFRONT_CURRENTHOSTNAME"
+        my jset CURRENTHOSTNAMEPATH "STOREFRONT_CURRENTHOSTNAMEPATH"
+        my jset CURRENTHOMEHOSTNAME "STOREFRONT_CURRENTHOMEHOSTNAME"
+        my jset CURRENTHOMEHOSTNAMEPATH "STOREFRONT_CURRENTHOMEHOSTNAMEPATH"
+        my jset HOMEHOSTNAME "STOREFRONT_HOMEHOSTNAME"
+        my jset HOMEHOSTNAMEPATH "STOREFRONT_HOMEHOSTNAMEPATH"
+        my jset HOSTNAME "STOREFRONT_HOSTNAME"
+        my jset HOSTNAMEPATH "STOREFRONT_HOSTNAMEPATH"
+        my jset TESTHOMEHOSTNAME "STOREFRONT_TESTHOMEHOSTNAME"
+        my jset TESTHOMEHOSTNAMEPATH "STOREFRONT_TESTHOMEHOSTNAMEPATH"
+        my jset TESTHOSTNAME "STOREFRONT_TESTHOSTNAME"
+        my jset TESTHOSTNAMEPATH "STOREFRONT_TESTHOSTNAMEPATH"
+        my jset IMAGEPATH "STOREFRONT_IMAGEPATH"
+        my jset STATICPATH "STOREFRONT_STATICPATH"
+        my jset CATEGORYPATH "STOREFRONT_CATEGORYPATH"
+        my jset INVENTORYCONTROL "STOREFRONT_INVENTORYCONTROL"
+        my jset CONFIGURATION "STOREFRONT_CONFIGURATION"
+        my jset SUBSTORES "STOREFRONT_SUBSTORES"
+        my jset TAGLOCATION "STOREFRONT_TAGLOCATION"
+        my jset PACKAGELOCATION "STOREFRONT_PACKAGELOCATION"
+        my jset FTP "STOREFRONT_FTP"
+        my jset FTPPATH "STOREFRONT_FTPPATH"
+        my jset FTPUSERNAME "STOREFRONT_FTPUSERNAME"
+        my jset FTPPASSWORD "STOREFRONT_FTPPASSWORD"
+        my jset TESTFTP "STOREFRONT_TESTFTP"
+        my jset TESTFTPPATH "STOREFRONT_TESTFTPPATH"
+        my jset TESTFTPUSERNAME "STOREFRONT_TESTFTPUSERNAME"
+        my jset TESTFTPPASSWORD "STOREFRONT_TESTFTPPASSWORD"
+        my jset SELECTSTORENAME "STOREFRONT_SELECTSTORENAME"
+        return
+    }
+
+    constructor {} {
+        my initDefaults_StoreFrontData
+        next
+        my initFields_StoreFrontData
+    }
+    
+}
+jregisterclass {org.allbinary.business.context.modules.storefront.StoreFrontData} ::StoreFrontData
+
+namespace eval ::StoreFrontData {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::StoreFrontData new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::StoreFrontData::staticGet_instance]
+    }
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::business::context::modules::storefront::StoreFrontData::instance;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-
-1;
 

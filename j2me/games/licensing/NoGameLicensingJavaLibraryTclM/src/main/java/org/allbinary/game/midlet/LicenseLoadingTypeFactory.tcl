@@ -23,10 +23,11 @@ oo::class create ::LicenseLoadingTypeFactory {
 
 oo::define ::LicenseLoadingTypeFactory {
     method initDefaults_LicenseLoadingTypeFactory {} {
-        my jset INITIAL_LOADING {}
-        my jset GAME_START {}
-        my jset LOGIN {}
-        my jset OTHER {}
+        my variable INITIAL_LOADING GAME_START LOGIN OTHER
+        set INITIAL_LOADING {}
+        set GAME_START {}
+        set LOGIN {}
+        set OTHER {}
     }
     method initFields_LicenseLoadingTypeFactory {} {
         my jset INITIAL_LOADING [::LicenseLoadingType new "Initial Loading"]

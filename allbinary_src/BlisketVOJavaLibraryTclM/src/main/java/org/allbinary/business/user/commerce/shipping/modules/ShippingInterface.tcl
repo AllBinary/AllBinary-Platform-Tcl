@@ -11,35 +11,41 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.shipping.modules
 
-# Java interface
-package org::allbinary::business::user::commerce::shipping::modules::ShippingInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getCost {
-    my ($self, $order) = @_;
-    die "abstract method getCost";
+if {[info object isa class ::ShippingInterface]} {
+    oo::define ::ShippingInterface superclass ::JObject
+} else {
+oo::class create ::ShippingInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::ShippingInterface {
+    method initDefaults_ShippingInterface {} {
+    }
+    method initFields_ShippingInterface {} {
+        return
+    }
+    
 
-sub getName {
-    my ($self) = @_;
-    die "abstract method getName";
+    method getCost {order} {
+        ::error [jexception AbstractMethodError getCost]
+    }
+    
+
+    method getName {} {
+        ::error [jexception AbstractMethodError getName]
+    }
+    
+
+    method getDescription {} {
+        ::error [jexception AbstractMethodError getDescription]
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.shipping.modules.ShippingInterface} ::ShippingInterface
+
+namespace eval ::ShippingInterface {
 }
 
-
-sub getDescription {
-    my ($self) = @_;
-    die "abstract method getDescription";
-}
-
-use org::allbinary::business::user::commerce::inventory::order::OrderInterface ();
-use org::allbinary::business::user::commerce::money::Money ();
-
-1;
 

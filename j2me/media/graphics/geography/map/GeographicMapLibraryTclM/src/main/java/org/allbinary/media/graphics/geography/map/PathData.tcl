@@ -23,7 +23,8 @@ oo::class create ::PathData {
 
 oo::define ::PathData {
     method initDefaults_PathData {} {
-        my jset OFFSET 0
+        my variable OFFSET
+        set OFFSET 0
     }
     method initFields_PathData {} {
         my jset OFFSET 400

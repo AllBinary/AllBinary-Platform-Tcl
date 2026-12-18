@@ -23,195 +23,196 @@ oo::class create ::CommonDataFileStrings {
 
 oo::define ::CommonDataFileStrings {
     method initDefaults_CommonDataFileStrings {} {
-        my jset XML {}
-        my jset _XML {}
-        my jset JSON {}
-        my jset _JSON {}
-        my jset XSL {}
-        my jset _XSL {}
-        my jset JAVA {}
-        my jset _JAVA {}
-        my jset KT {}
-        my jset _KT {}
-        my jset TS {}
-        my jset _TS {}
-        my jset JS {}
-        my jset _JS {}
-        my jset CPP {}
-        my jset _CPP {}
-        my jset H {}
-        my jset _H {}
-        my jset PY {}
-        my jset _PY {}
-        my jset GO {}
-        my jset _GO {}
-        my jset CS {}
-        my jset _CS {}
-        my jset ADB {}
-        my jset _ADB {}
-        my jset ADS {}
-        my jset _ADS {}
-        my jset ADA {}
-        my jset _ADA {}
-        my jset RUST {}
-        my jset _RUST {}
-        my jset C {}
-        my jset _C {}
-        my jset CSHARP {}
-        my jset _CSHARP {}
-        my jset ERL {}
-        my jset _ERL {}
-        my jset HS {}
-        my jset _HS {}
-        my jset HX {}
-        my jset _HX {}
-        my jset LUA {}
-        my jset _LUA {}
-        my jset PAS {}
-        my jset _PAS {}
-        my jset ML {}
-        my jset _ML {}
-        my jset PL {}
-        my jset _PL {}
-        my jset RB {}
-        my jset _RB {}
-        my jset ZIG {}
-        my jset _ZIG {}
-        my jset PM {}
-        my jset _PM {}
-        my jset KTS {}
-        my jset _KTS {}
-        my jset CBL {}
-        my jset _CBL {}
-        my jset COB {}
-        my jset _COB {}
-        my jset F90 {}
-        my jset _F90 {}
-        my jset F {}
-        my jset _F {}
-        my jset DART {}
-        my jset _DART {}
-        my jset EX {}
-        my jset _EX {}
-        my jset EXS {}
-        my jset _EXS {}
-        my jset M {}
-        my jset _M {}
-        my jset SWIFT {}
-        my jset _SWIFT {}
-        my jset ASM {}
-        my jset _ASM {}
-        my jset S {}
-        my jset _S {}
-        my jset NIM {}
-        my jset _NIM {}
-        my jset VALA {}
-        my jset _VALA {}
-        my jset LISP {}
-        my jset _LISP {}
-        my jset RKT {}
-        my jset _RKT {}
-        my jset SCM {}
-        my jset _SCM {}
-        my jset AS {}
-        my jset _AS {}
-        my jset OBX {}
-        my jset _OBX {}
-        my jset SCALA {}
-        my jset _SCALA {}
-        my jset GROOVY {}
-        my jset _GROOVY {}
-        my jset JL {}
-        my jset _JL {}
-        my jset TCL {}
-        my jset _TCL {}
-        my jset WREN {}
-        my jset _WREN {}
-        my jset JANET {}
-        my jset _JANET {}
-        my jset GR {}
-        my jset _GR {}
-        my jset ELM {}
-        my jset _ELM {}
-        my jset KOTLIN {}
-        my jset TYPESCRIPT {}
-        my jset JAVASCRIPT {}
-        my jset C_PLUS_PLUS {}
-        my jset PYTHON {}
-        my jset C_SHARP {}
-        my jset RUST_NAME {}
-        my jset RUBY {}
-        my jset PERL {}
-        my jset OBJECT_PASCAL {}
-        my jset OCAML {}
-        my jset HASKELL {}
-        my jset HAXE {}
-        my jset ERLANG {}
-        my jset COBOL {}
-        my jset FORTRAN {}
-        my jset ELIXIR {}
-        my jset OBJECTIVE_C {}
-        my jset RACKET {}
-        my jset SCHEME {}
-        my jset ACTIONSCRIPT {}
-        my jset OBERON_PLUS {}
-        my jset JULIA {}
-        my jset GRAIN {}
-        my jset CPLUSPLUS {}
-        my jset GOLANG {}
-        my jset CSHARP_ALIAS {}
-        my jset C23 {}
-        my jset PASCAL {}
-        my jset OBJECT_PASCAL_ALIAS {}
-        my jset OBJC {}
-        my jset OBJECTIVE_C_ALIAS {}
-        my jset ASSEMBLY {}
-        my jset COMMON_LISP {}
-        my jset OBERON {}
-        my jset OBERON_PLUS_ALIAS {}
-        my jset KT_SHORT_NAME {}
-        my jset TS_SHORT_NAME {}
-        my jset JS_SHORT_NAME {}
-        my jset CPP_SHORT_NAME {}
-        my jset PY_SHORT_NAME {}
-        my jset GO_SHORT_NAME {}
-        my jset CS_SHORT_NAME {}
-        my jset ADA_SHORT_NAME {}
-        my jset RUST_SHORT_NAME {}
-        my jset LUA_SHORT_NAME {}
-        my jset C_SHORT_NAME {}
-        my jset ZIG_SHORT_NAME {}
-        my jset RB_SHORT_NAME {}
-        my jset PL_SHORT_NAME {}
-        my jset PAS_SHORT_NAME {}
-        my jset ML_SHORT_NAME {}
-        my jset HS_SHORT_NAME {}
-        my jset HX_SHORT_NAME {}
-        my jset ERL_SHORT_NAME {}
-        my jset CBL_SHORT_NAME {}
-        my jset F90_SHORT_NAME {}
-        my jset DART_SHORT_NAME {}
-        my jset EX_SHORT_NAME {}
-        my jset OBJC_SHORT_NAME {}
-        my jset SWIFT_SHORT_NAME {}
-        my jset ASM_SHORT_NAME {}
-        my jset NIM_SHORT_NAME {}
-        my jset VALA_SHORT_NAME {}
-        my jset LISP_SHORT_NAME {}
-        my jset RKT_SHORT_NAME {}
-        my jset SCM_SHORT_NAME {}
-        my jset AS_SHORT_NAME {}
-        my jset OBX_SHORT_NAME {}
-        my jset SCALA_SHORT_NAME {}
-        my jset GROOVY_SHORT_NAME {}
-        my jset JL_SHORT_NAME {}
-        my jset TCL_SHORT_NAME {}
-        my jset WREN_SHORT_NAME {}
-        my jset JANET_SHORT_NAME {}
-        my jset GR_SHORT_NAME {}
-        my jset ELM_SHORT_NAME {}
-        my jset UNCRYPTED_EXTENSION {}
-        my jset ENCRYPTED_EXTENSION {}
+        my variable XML _XML JSON _JSON XSL _XSL JAVA _JAVA KT _KT TS _TS JS _JS CPP _CPP H _H PY _PY GO _GO CS _CS ADB _ADB ADS _ADS ADA _ADA RUST _RUST C _C CSHARP _CSHARP ERL _ERL HS _HS HX _HX LUA _LUA PAS _PAS ML _ML PL _PL RB _RB ZIG _ZIG PM _PM KTS _KTS CBL _CBL COB _COB F90 _F90 F _F DART _DART EX _EX EXS _EXS M _M SWIFT _SWIFT ASM _ASM S _S NIM _NIM VALA _VALA LISP _LISP RKT _RKT SCM _SCM AS _AS OBX _OBX SCALA _SCALA GROOVY _GROOVY JL _JL TCL _TCL WREN _WREN JANET _JANET GR _GR ELM _ELM KOTLIN TYPESCRIPT JAVASCRIPT C_PLUS_PLUS PYTHON C_SHARP RUST_NAME RUBY PERL OBJECT_PASCAL OCAML HASKELL HAXE ERLANG COBOL FORTRAN ELIXIR OBJECTIVE_C RACKET SCHEME ACTIONSCRIPT OBERON_PLUS JULIA GRAIN CPLUSPLUS GOLANG CSHARP_ALIAS C23 PASCAL OBJECT_PASCAL_ALIAS OBJC OBJECTIVE_C_ALIAS ASSEMBLY COMMON_LISP OBERON OBERON_PLUS_ALIAS KT_SHORT_NAME TS_SHORT_NAME JS_SHORT_NAME CPP_SHORT_NAME PY_SHORT_NAME GO_SHORT_NAME CS_SHORT_NAME ADA_SHORT_NAME RUST_SHORT_NAME LUA_SHORT_NAME C_SHORT_NAME ZIG_SHORT_NAME RB_SHORT_NAME PL_SHORT_NAME PAS_SHORT_NAME ML_SHORT_NAME HS_SHORT_NAME HX_SHORT_NAME ERL_SHORT_NAME CBL_SHORT_NAME F90_SHORT_NAME DART_SHORT_NAME EX_SHORT_NAME OBJC_SHORT_NAME SWIFT_SHORT_NAME ASM_SHORT_NAME NIM_SHORT_NAME VALA_SHORT_NAME LISP_SHORT_NAME RKT_SHORT_NAME SCM_SHORT_NAME AS_SHORT_NAME OBX_SHORT_NAME SCALA_SHORT_NAME GROOVY_SHORT_NAME JL_SHORT_NAME TCL_SHORT_NAME WREN_SHORT_NAME JANET_SHORT_NAME GR_SHORT_NAME ELM_SHORT_NAME UNCRYPTED_EXTENSION ENCRYPTED_EXTENSION
+        set XML {}
+        set _XML {}
+        set JSON {}
+        set _JSON {}
+        set XSL {}
+        set _XSL {}
+        set JAVA {}
+        set _JAVA {}
+        set KT {}
+        set _KT {}
+        set TS {}
+        set _TS {}
+        set JS {}
+        set _JS {}
+        set CPP {}
+        set _CPP {}
+        set H {}
+        set _H {}
+        set PY {}
+        set _PY {}
+        set GO {}
+        set _GO {}
+        set CS {}
+        set _CS {}
+        set ADB {}
+        set _ADB {}
+        set ADS {}
+        set _ADS {}
+        set ADA {}
+        set _ADA {}
+        set RUST {}
+        set _RUST {}
+        set C {}
+        set _C {}
+        set CSHARP {}
+        set _CSHARP {}
+        set ERL {}
+        set _ERL {}
+        set HS {}
+        set _HS {}
+        set HX {}
+        set _HX {}
+        set LUA {}
+        set _LUA {}
+        set PAS {}
+        set _PAS {}
+        set ML {}
+        set _ML {}
+        set PL {}
+        set _PL {}
+        set RB {}
+        set _RB {}
+        set ZIG {}
+        set _ZIG {}
+        set PM {}
+        set _PM {}
+        set KTS {}
+        set _KTS {}
+        set CBL {}
+        set _CBL {}
+        set COB {}
+        set _COB {}
+        set F90 {}
+        set _F90 {}
+        set F {}
+        set _F {}
+        set DART {}
+        set _DART {}
+        set EX {}
+        set _EX {}
+        set EXS {}
+        set _EXS {}
+        set M {}
+        set _M {}
+        set SWIFT {}
+        set _SWIFT {}
+        set ASM {}
+        set _ASM {}
+        set S {}
+        set _S {}
+        set NIM {}
+        set _NIM {}
+        set VALA {}
+        set _VALA {}
+        set LISP {}
+        set _LISP {}
+        set RKT {}
+        set _RKT {}
+        set SCM {}
+        set _SCM {}
+        set AS {}
+        set _AS {}
+        set OBX {}
+        set _OBX {}
+        set SCALA {}
+        set _SCALA {}
+        set GROOVY {}
+        set _GROOVY {}
+        set JL {}
+        set _JL {}
+        set TCL {}
+        set _TCL {}
+        set WREN {}
+        set _WREN {}
+        set JANET {}
+        set _JANET {}
+        set GR {}
+        set _GR {}
+        set ELM {}
+        set _ELM {}
+        set KOTLIN {}
+        set TYPESCRIPT {}
+        set JAVASCRIPT {}
+        set C_PLUS_PLUS {}
+        set PYTHON {}
+        set C_SHARP {}
+        set RUST_NAME {}
+        set RUBY {}
+        set PERL {}
+        set OBJECT_PASCAL {}
+        set OCAML {}
+        set HASKELL {}
+        set HAXE {}
+        set ERLANG {}
+        set COBOL {}
+        set FORTRAN {}
+        set ELIXIR {}
+        set OBJECTIVE_C {}
+        set RACKET {}
+        set SCHEME {}
+        set ACTIONSCRIPT {}
+        set OBERON_PLUS {}
+        set JULIA {}
+        set GRAIN {}
+        set CPLUSPLUS {}
+        set GOLANG {}
+        set CSHARP_ALIAS {}
+        set C23 {}
+        set PASCAL {}
+        set OBJECT_PASCAL_ALIAS {}
+        set OBJC {}
+        set OBJECTIVE_C_ALIAS {}
+        set ASSEMBLY {}
+        set COMMON_LISP {}
+        set OBERON {}
+        set OBERON_PLUS_ALIAS {}
+        set KT_SHORT_NAME {}
+        set TS_SHORT_NAME {}
+        set JS_SHORT_NAME {}
+        set CPP_SHORT_NAME {}
+        set PY_SHORT_NAME {}
+        set GO_SHORT_NAME {}
+        set CS_SHORT_NAME {}
+        set ADA_SHORT_NAME {}
+        set RUST_SHORT_NAME {}
+        set LUA_SHORT_NAME {}
+        set C_SHORT_NAME {}
+        set ZIG_SHORT_NAME {}
+        set RB_SHORT_NAME {}
+        set PL_SHORT_NAME {}
+        set PAS_SHORT_NAME {}
+        set ML_SHORT_NAME {}
+        set HS_SHORT_NAME {}
+        set HX_SHORT_NAME {}
+        set ERL_SHORT_NAME {}
+        set CBL_SHORT_NAME {}
+        set F90_SHORT_NAME {}
+        set DART_SHORT_NAME {}
+        set EX_SHORT_NAME {}
+        set OBJC_SHORT_NAME {}
+        set SWIFT_SHORT_NAME {}
+        set ASM_SHORT_NAME {}
+        set NIM_SHORT_NAME {}
+        set VALA_SHORT_NAME {}
+        set LISP_SHORT_NAME {}
+        set RKT_SHORT_NAME {}
+        set SCM_SHORT_NAME {}
+        set AS_SHORT_NAME {}
+        set OBX_SHORT_NAME {}
+        set SCALA_SHORT_NAME {}
+        set GROOVY_SHORT_NAME {}
+        set JL_SHORT_NAME {}
+        set TCL_SHORT_NAME {}
+        set WREN_SHORT_NAME {}
+        set JANET_SHORT_NAME {}
+        set GR_SHORT_NAME {}
+        set ELM_SHORT_NAME {}
+        set UNCRYPTED_EXTENSION {}
+        set ENCRYPTED_EXTENSION {}
     }
     method initFields_CommonDataFileStrings {} {
         my jset XML "xml"

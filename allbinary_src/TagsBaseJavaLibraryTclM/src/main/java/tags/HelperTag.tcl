@@ -11,66 +11,69 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package tags
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::PropertiesTag}
 
-package tags::HelperTag;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'tags::PropertiesTag';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{tagHelperFactoryInterface} = undef;
-    $self->{anyType} = undef;
+if {[info object isa class ::HelperTag]} {
+    oo::define ::HelperTag superclass ::PropertiesTag
+} else {
+oo::class create ::HelperTag {
+    superclass ::PropertiesTag
+}
 }
 
-
-sub new {
-    my ($class, $tagHelperFactoryInterface) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        if ($tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{JSPTAG})) {
-            $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{CONSTRUCTOR});
+oo::define ::HelperTag {
+    method initDefaults_HelperTag {} {
+        my variable logUtil tagHelperFactoryInterface anyType
+        set logUtil {}
+        set tagHelperFactoryInterface {}
+        set anyType {}
+    }
+    method initFields_HelperTag {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        return
+    }
+    
+    constructor {tagHelperFactoryInterface} {
+        my initDefaults_HelperTag
+        next
+        my initFields_HelperTag
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget JSPTAG]]} {
+            [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget CONSTRUCTOR]
         }
-        $self->{tagHelperFactoryInterface} = $tagHelperFactoryInterface;
-    return $self;
-}
+        my jset tagHelperFactoryInterface $tagHelperFactoryInterface
+    }
+    
 
-
-# throws Exception
-sub setHelper {
-    my ($self) = @_;
-        if (!defined($self->{anyType})) {
-            if ($tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{JSPTAG})) {
-                $self->{logUtil}->putF("Creating TagHelper with: \n" . $self->getPropertiesHashMap()->toString(), $self, "doStartTag");
+    method setHelper {} {
+        my variable anyType
+        if {[expr {$anyType eq {}}]} {
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget JSPTAG]]} {
+                [my jget logUtil] putF [string cat "Creating TagHelper with: \n" [jstr [my getPropertiesHashMap]]] [self] "doStartTag"
             }
-            $self->{anyType} = $self->{tagHelperFactoryInterface}->getInstance($self->getPropertiesHashMap(), $self->{pageContext});
+            my jset anyType [[my jget tagHelperFactoryInterface] getInstance [my getPropertiesHashMap] [my jget pageContext]]
         }
-}
+    }
+    
 
+    method getHelper {} {
+        return [my jget anyType]
+    }
+    
 
-sub getHelper {
-    my ($self) = @_;
-        return $self->{anyType};
-}
-
-
-sub doEndTag {
-    my ($self) = @_;
-        if ($tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{JSPTAG})) {
-            $self->{logUtil}->putF("Tag Ended", $self, "doEndTag");
+    method doEndTag {} {
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget JSPTAG]]} {
+            [my jget logUtil] putF "Tag Ended" [self] "doEndTag"
         }
-        $self->{anyType} = undef;
-        return $self->SUPER::doEndTag();
+        my jset anyType {}
+        return [my [jsupermethod [self class] doEndTag]]
+    }
+}
+jregisterclass {tags.HelperTag} ::HelperTag
+
+namespace eval ::HelperTag {
 }
 
-use java::lang::Object ();
-use admin::taghelpers::TagHelperFactoryInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use tags::PropertiesTag ();
-
-1;
 

@@ -23,12 +23,13 @@ oo::class create ::GameConfigurationUtil {
 
 oo::define ::GameConfigurationUtil {
     method initDefaults_GameConfigurationUtil {} {
-        my jset logUtil {}
-        my jset commonStrings {}
-        my jset GAUGE_UPDATE {}
-        my jset FROM {}
-        my jset TO {}
-        my jset COMPETITION_VALUE 0
+        my variable logUtil commonStrings GAUGE_UPDATE FROM TO COMPETITION_VALUE
+        set logUtil {}
+        set commonStrings {}
+        set GAUGE_UPDATE {}
+        set FROM {}
+        set TO {}
+        set COMPETITION_VALUE 0
     }
     method initFields_GameConfigurationUtil {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -119,10 +120,11 @@ oo::define ::GameConfigurationUtil {
     
 
     method updateCompetitionValue {} {
+        my variable COMPETITION_VALUE
         [my jget logUtil] putF [[my jget commonStrings] jget START] [self] "updateCompetitionValue"
         set gameConfigurationCentral [::GameConfigurationCentral::getInstance]
         my jset COMPETITION_VALUE [jint [expr {[jint [expr {[jint [expr {[junbox [[$gameConfigurationCentral jget COLLIDE_DAMAGE] getValue] intValue] + [junbox [[$gameConfigurationCentral jget ATTACK_CHALLENGE_LEVEL] getValue] intValue]}]] + [junbox [[$gameConfigurationCentral jget DURABILITY_CHALLENGE_LEVEL] getValue] intValue]}]] + [junbox [[$gameConfigurationCentral jget SPEED_CHALLENGE_LEVEL] getValue] intValue]}]]
-        my jset COMPETITION_VALUE [expr {[my jget COMPETITION_VALUE] >> 2}]
+        my jset COMPETITION_VALUE [expr {$COMPETITION_VALUE >> 2}]
     }
     
 

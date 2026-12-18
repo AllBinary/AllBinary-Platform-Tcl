@@ -11,44 +11,44 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.admin.inventory.listings
 
-package views::admin::inventory::listings::InventoryViewFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::InventoryViewFactory]} {
+    oo::define ::InventoryViewFactory superclass ::JObject
+} else {
+oo::class create ::InventoryViewFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::InventoryViewFactory {
+    method initDefaults_InventoryViewFactory {} {
+    }
+    method initFields_InventoryViewFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {views.admin.inventory.listings.InventoryViewFactory} ::InventoryViewFactory
 
-# throws LicensingException
-sub getInstance {
-    my ($class, $searchRequest) = @_;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+namespace eval ::InventoryViewFactory {
+    proc getInstance {searchRequest} {
+        set logUtil [::LogUtil::getInstance]
         try {
-            return 'views::generic::inventory::InventorySearch'->new($searchRequest);
-        } catch ($e) {
-            if ($views::admin::inventory::listings::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::admin::inventory::listings::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERFACTORYERROR})) {
-                my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-                $logUtil->put($commonStrings->{EXCEPTION}, "InventoryViewFactory", "getInstance(SearchRequest)", $e);
+            return [::InventorySearch new $searchRequest]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERFACTORYERROR]]} {
+                set commonStrings [::CommonStrings::getInstance]
+                $logUtil put [$commonStrings jget EXCEPTION] "InventoryViewFactory" "getInstance(SearchRequest)" $e
             }
-            return undef;
+            return {}
         }
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::control::search::SearchRequest ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-use org::allbinary::string::CommonStrings ();
-use views::generic::inventory::InventorySearch ();
-
-1;
 

@@ -29,9 +29,7 @@ oo::define ::TerrainEventFactory {
     }
     
     constructor {} {
-        my initDefaults_TerrainEventFactory
         next
-        my initFields_TerrainEventFactory
     }
     
 

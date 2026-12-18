@@ -1,231 +1,342 @@
 # Generated Code Do Not Modify
+# package org.allbinary.game.input
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ActivityFractureUtil}
 
-package org::allbinary::game::input::AndroidKeyFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::android::ActivityFractureUtil';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{UNKNOWN} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_UNKNOWN, "UNKNOWN");
-    $self->{KEYCODE_BUTTON_L1} = $self->{UNKNOWN};
-    $self->{KEYCODE_BUTTON_R1} = $self->{UNKNOWN};
-    $self->{KEYCODE_BUTTON_THUMBR} = $self->{UNKNOWN};
-    $self->{KEYCODE_BUTTON_THUMBL} = $self->{UNKNOWN};
-    $self->{KEYCODE_BUTTON_START} = $self->{UNKNOWN};
-    $self->{KEYCODE_BUTTON_MODE} = $self->{UNKNOWN};
-    $self->{KEYCODE_BUTTON_B} = $self->{UNKNOWN};
-    $self->{KEYCODE_BUTTON_A} = $self->{UNKNOWN};
-    $self->{KEYCODE_BUTTON_X} = $self->{UNKNOWN};
-    $self->{KEYCODE_BUTTON_Y} = $self->{UNKNOWN};
-    $self->{KEYCODE_BUTTON_L2} = $self->{UNKNOWN};
-    $self->{KEYCODE_BUTTON_R2} = $self->{UNKNOWN};
-    $self->{KEYCODE_BUTTON_SELECT} = $self->{UNKNOWN};
-    $self->{KEYCODE_BUTTON_C} = $self->{UNKNOWN};
-    $self->{KEYCODE_BUTTON_Z} = $self->{UNKNOWN};
-    $self->{KEYCODE_BUTTON_1} = $self->{UNKNOWN};
-    $self->{KEYCODE_BUTTON_10} = $self->{UNKNOWN};
-    $self->{KEYCODE_BUTTON_11} = $self->{UNKNOWN};
-    $self->{KEYCODE_BUTTON_12} = $self->{UNKNOWN};
-    $self->{KEYCODE_BUTTON_13} = $self->{UNKNOWN};
-    $self->{KEYCODE_BUTTON_14} = $self->{UNKNOWN};
-    $self->{KEYCODE_BUTTON_15} = $self->{UNKNOWN};
-    $self->{KEYCODE_BUTTON_16} = $self->{UNKNOWN};
-    $self->{KEYCODE_BUTTON_2} = $self->{UNKNOWN};
-    $self->{KEYCODE_BUTTON_3} = $self->{UNKNOWN};
-    $self->{KEYCODE_BUTTON_4} = $self->{UNKNOWN};
-    $self->{KEYCODE_BUTTON_5} = $self->{UNKNOWN};
-    $self->{KEYCODE_BUTTON_6} = $self->{UNKNOWN};
-    $self->{KEYCODE_BUTTON_7} = $self->{UNKNOWN};
-    $self->{KEYCODE_BUTTON_8} = $self->{UNKNOWN};
-    $self->{KEYCODE_BUTTON_9} = $self->{UNKNOWN};
-    $self->{SOFT_LEFT} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_SOFT_LEFT, "SOFT_LEFT");
-    $self->{SOFT_RIGHT} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_SOFT_RIGHT, "SOFT_RIGHT");
-    $self->{HOME} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_HOME, "HOME");
-    $self->{BACK} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_BACK, "BACK");
-    $self->{CALL} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_CALL, "CALL");
-    $self->{ENDCALL} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_ENDCALL, "ENDCALL");
-    $self->{ZERO} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_0, 'org::allbinary::string::CommonPhoneStrings'->getInstance()->{ZERO});
-    $self->{ONE} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_1, 'org::allbinary::string::CommonPhoneStrings'->getInstance()->{ONE});
-    $self->{TWO} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_2, 'org::allbinary::string::CommonPhoneStrings'->getInstance()->{TWO});
-    $self->{THREE} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_3, 'org::allbinary::string::CommonPhoneStrings'->getInstance()->{THREE});
-    $self->{FOUR} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_4, 'org::allbinary::string::CommonPhoneStrings'->getInstance()->{FOUR});
-    $self->{FIVE} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_5, 'org::allbinary::string::CommonPhoneStrings'->getInstance()->{FIVE});
-    $self->{SIX} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_6, 'org::allbinary::string::CommonPhoneStrings'->getInstance()->{SIX});
-    $self->{SEVEN} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_7, 'org::allbinary::string::CommonPhoneStrings'->getInstance()->{SEVEN});
-    $self->{EIGHT} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_8, 'org::allbinary::string::CommonPhoneStrings'->getInstance()->{EIGHT});
-    $self->{NINE} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_9, 'org::allbinary::string::CommonPhoneStrings'->getInstance()->{NINE});
-    $self->{STAR} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_STAR, 'org::allbinary::string::CommonPhoneStrings'->getInstance()->{STAR});
-    $self->{POUND} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_POUND, 'org::allbinary::string::CommonPhoneStrings'->getInstance()->{POUND});
-    $self->{DPAD_UP} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_DPAD_UP, "UP");
-    $self->{DPAD_DOWN} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_DPAD_DOWN, "DOWN");
-    $self->{DPAD_LEFT} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_DPAD_LEFT, "LEFT");
-    $self->{DPAD_RIGHT} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_DPAD_RIGHT, "RIGHT");
-    $self->{DPAD_CENTER} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_DPAD_CENTER, "CENTER");
-    $self->{VOLUME_UP} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_VOLUME_UP, "VOLUME_UP");
-    $self->{VOLUME_DOWN} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_VOLUME_DOWN, "VOLUME_DOWN");
-    $self->{POWER} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_POWER, "POWER");
-    $self->{CAMERA} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_CAMERA, "CAMERA");
-    $self->{CLEAR} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_CLEAR, "CLEAR");
-    $self->{A} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_A, "A");
-    $self->{B} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_B, "B");
-    $self->{C} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_C, "C");
-    $self->{D} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_D, "D");
-    $self->{E} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_E, "E");
-    $self->{F} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_F, "F");
-    $self->{G} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_G, "G");
-    $self->{H} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_H, "H");
-    $self->{I} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_I, "I");
-    $self->{J} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_J, "J");
-    $self->{K} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_K, "K");
-    $self->{L} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_L, "L");
-    $self->{M} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_M, "M");
-    $self->{N} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_N, "N");
-    $self->{O} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_O, "O");
-    $self->{P} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_P, "P");
-    $self->{Q} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_Q, "Q");
-    $self->{R} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_R, "R");
-    $self->{S} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_S, "S");
-    $self->{T} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_T, "T");
-    $self->{U} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_U, "U");
-    $self->{V} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_V, "V");
-    $self->{W} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_W, "W");
-    $self->{X} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_X, "X");
-    $self->{Y} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_Y, "Y");
-    $self->{Z} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_Z, "Z");
-    $self->{COMMA} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_COMMA, "COMMA");
-    $self->{PERIOD} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_PERIOD, 'org::allbinary::logic::io::path::AbPathData'->getInstance()->{EXTENSION_SEP});
-    $self->{ALT_LEFT} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_ALT_LEFT, "ALT_LEFT");
-    $self->{ALT_RIGHT} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_ALT_RIGHT, "ALT_RIGHT");
-    $self->{SHIFT_LEFT} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_SHIFT_LEFT, "SHIFT_LEFT");
-    $self->{SHIFT_RIGHT} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_SHIFT_RIGHT, "SHIFT_RIGHT");
-    $self->{TAB} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_TAB, "TAB");
-    $self->{SPACE} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_SPACE, "SPACE");
-    $self->{SYM} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_SYM, "SYM");
-    $self->{EXPLORER} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_EXPLORER, "EXPLORER");
-    $self->{ENVELOPE} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_ENVELOPE, "ENVELOPE");
-    $self->{ENTER} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_ENTER, "ENTER");
-    $self->{DEL} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_DEL, "DEL");
-    $self->{GRAVE} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_GRAVE, "GRAVE");
-    $self->{MINUS} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_MINUS, "MINUS");
-    $self->{EQUALS} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_EQUALS, "EQUALS");
-    $self->{LEFT_BRACKET} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_LEFT_BRACKET, "LEFT_BRACKET");
-    $self->{RIGHT_BRACKET} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_RIGHT_BRACKET, "RIGHT_BRACKET");
-    $self->{BACKSLASH} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_BACKSLASH, "BACKSLASH");
-    $self->{SEMICOLON} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_SEMICOLON, "SEMICOLON");
-    $self->{APOSTROPHE} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_APOSTROPHE, "APOSTROPHE");
-    $self->{SLASH} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_SLASH, "SLASH");
-    $self->{AT} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_AT, "AT");
-    $self->{NUM} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_NUM, "NUM");
-    $self->{HEADSETHOOK} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_HEADSETHOOK, "HEADSETHOOK");
-    $self->{FOCUS} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_FOCUS, "FOCUS");
-    $self->{PLUS} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_PLUS, "PLUS");
-    $self->{MENU} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_MENU, "MENU");
-    $self->{NOTIFICATION} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_NOTIFICATION, "NOTIFICATION");
-    $self->{SEARCH} = 'org::allbinary::game::input::AndroidGameKey'->new($android::view::KeyEvent::KEYCODE_SEARCH, "SEARCH");
+if {[info object isa class ::AndroidKeyFactory]} {
+    oo::define ::AndroidKeyFactory superclass ::ActivityFractureUtil
+} else {
+oo::class create ::AndroidKeyFactory {
+    superclass ::ActivityFractureUtil
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
-}
+oo::define ::AndroidKeyFactory {
+    method initDefaults_AndroidKeyFactory {} {
+        my variable logUtil UNKNOWN KEYCODE_BUTTON_L1 KEYCODE_BUTTON_R1 KEYCODE_BUTTON_THUMBR KEYCODE_BUTTON_THUMBL KEYCODE_BUTTON_START KEYCODE_BUTTON_MODE KEYCODE_BUTTON_B KEYCODE_BUTTON_A KEYCODE_BUTTON_X KEYCODE_BUTTON_Y KEYCODE_BUTTON_L2 KEYCODE_BUTTON_R2 KEYCODE_BUTTON_SELECT KEYCODE_BUTTON_C KEYCODE_BUTTON_Z KEYCODE_BUTTON_1 KEYCODE_BUTTON_10 KEYCODE_BUTTON_11 KEYCODE_BUTTON_12 KEYCODE_BUTTON_13 KEYCODE_BUTTON_14 KEYCODE_BUTTON_15 KEYCODE_BUTTON_16 KEYCODE_BUTTON_2 KEYCODE_BUTTON_3 KEYCODE_BUTTON_4 KEYCODE_BUTTON_5 KEYCODE_BUTTON_6 KEYCODE_BUTTON_7 KEYCODE_BUTTON_8 KEYCODE_BUTTON_9 SOFT_LEFT SOFT_RIGHT HOME BACK CALL ENDCALL ZERO ONE TWO THREE FOUR FIVE SIX SEVEN EIGHT NINE STAR POUND DPAD_UP DPAD_DOWN DPAD_LEFT DPAD_RIGHT DPAD_CENTER VOLUME_UP VOLUME_DOWN POWER CAMERA CLEAR A B C D E F G H I J K L M N O P Q R S T U V W X Y Z COMMA PERIOD ALT_LEFT ALT_RIGHT SHIFT_LEFT SHIFT_RIGHT TAB SPACE SYM EXPLORER ENVELOPE ENTER DEL GRAVE MINUS EQUALS LEFT_BRACKET RIGHT_BRACKET BACKSLASH SEMICOLON APOSTROPHE SLASH AT NUM HEADSETHOOK FOCUS PLUS MENU NOTIFICATION SEARCH
+        set logUtil {}
+        set UNKNOWN {}
+        set KEYCODE_BUTTON_L1 {}
+        set KEYCODE_BUTTON_R1 {}
+        set KEYCODE_BUTTON_THUMBR {}
+        set KEYCODE_BUTTON_THUMBL {}
+        set KEYCODE_BUTTON_START {}
+        set KEYCODE_BUTTON_MODE {}
+        set KEYCODE_BUTTON_B {}
+        set KEYCODE_BUTTON_A {}
+        set KEYCODE_BUTTON_X {}
+        set KEYCODE_BUTTON_Y {}
+        set KEYCODE_BUTTON_L2 {}
+        set KEYCODE_BUTTON_R2 {}
+        set KEYCODE_BUTTON_SELECT {}
+        set KEYCODE_BUTTON_C {}
+        set KEYCODE_BUTTON_Z {}
+        set KEYCODE_BUTTON_1 {}
+        set KEYCODE_BUTTON_10 {}
+        set KEYCODE_BUTTON_11 {}
+        set KEYCODE_BUTTON_12 {}
+        set KEYCODE_BUTTON_13 {}
+        set KEYCODE_BUTTON_14 {}
+        set KEYCODE_BUTTON_15 {}
+        set KEYCODE_BUTTON_16 {}
+        set KEYCODE_BUTTON_2 {}
+        set KEYCODE_BUTTON_3 {}
+        set KEYCODE_BUTTON_4 {}
+        set KEYCODE_BUTTON_5 {}
+        set KEYCODE_BUTTON_6 {}
+        set KEYCODE_BUTTON_7 {}
+        set KEYCODE_BUTTON_8 {}
+        set KEYCODE_BUTTON_9 {}
+        set SOFT_LEFT {}
+        set SOFT_RIGHT {}
+        set HOME {}
+        set BACK {}
+        set CALL {}
+        set ENDCALL {}
+        set ZERO {}
+        set ONE {}
+        set TWO {}
+        set THREE {}
+        set FOUR {}
+        set FIVE {}
+        set SIX {}
+        set SEVEN {}
+        set EIGHT {}
+        set NINE {}
+        set STAR {}
+        set POUND {}
+        set DPAD_UP {}
+        set DPAD_DOWN {}
+        set DPAD_LEFT {}
+        set DPAD_RIGHT {}
+        set DPAD_CENTER {}
+        set VOLUME_UP {}
+        set VOLUME_DOWN {}
+        set POWER {}
+        set CAMERA {}
+        set CLEAR {}
+        set A {}
+        set B {}
+        set C {}
+        set D {}
+        set E {}
+        set F {}
+        set G {}
+        set H {}
+        set I {}
+        set J {}
+        set K {}
+        set L {}
+        set M {}
+        set N {}
+        set O {}
+        set P {}
+        set Q {}
+        set R {}
+        set S {}
+        set T {}
+        set U {}
+        set V {}
+        set W {}
+        set X {}
+        set Y {}
+        set Z {}
+        set COMMA {}
+        set PERIOD {}
+        set ALT_LEFT {}
+        set ALT_RIGHT {}
+        set SHIFT_LEFT {}
+        set SHIFT_RIGHT {}
+        set TAB {}
+        set SPACE {}
+        set SYM {}
+        set EXPLORER {}
+        set ENVELOPE {}
+        set ENTER {}
+        set DEL {}
+        set GRAVE {}
+        set MINUS {}
+        set EQUALS {}
+        set LEFT_BRACKET {}
+        set RIGHT_BRACKET {}
+        set BACKSLASH {}
+        set SEMICOLON {}
+        set APOSTROPHE {}
+        set SLASH {}
+        set AT {}
+        set NUM {}
+        set HEADSETHOOK {}
+        set FOCUS {}
+        set PLUS {}
+        set MENU {}
+        set NOTIFICATION {}
+        set SEARCH {}
+    }
+    method initFields_AndroidKeyFactory {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset UNKNOWN [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_UNKNOWN] "UNKNOWN"]
+        my jset KEYCODE_BUTTON_L1 [my jget UNKNOWN]
+        my jset KEYCODE_BUTTON_R1 [my jget UNKNOWN]
+        my jset KEYCODE_BUTTON_THUMBR [my jget UNKNOWN]
+        my jset KEYCODE_BUTTON_THUMBL [my jget UNKNOWN]
+        my jset KEYCODE_BUTTON_START [my jget UNKNOWN]
+        my jset KEYCODE_BUTTON_MODE [my jget UNKNOWN]
+        my jset KEYCODE_BUTTON_B [my jget UNKNOWN]
+        my jset KEYCODE_BUTTON_A [my jget UNKNOWN]
+        my jset KEYCODE_BUTTON_X [my jget UNKNOWN]
+        my jset KEYCODE_BUTTON_Y [my jget UNKNOWN]
+        my jset KEYCODE_BUTTON_L2 [my jget UNKNOWN]
+        my jset KEYCODE_BUTTON_R2 [my jget UNKNOWN]
+        my jset KEYCODE_BUTTON_SELECT [my jget UNKNOWN]
+        my jset KEYCODE_BUTTON_C [my jget UNKNOWN]
+        my jset KEYCODE_BUTTON_Z [my jget UNKNOWN]
+        my jset KEYCODE_BUTTON_1 [my jget UNKNOWN]
+        my jset KEYCODE_BUTTON_10 [my jget UNKNOWN]
+        my jset KEYCODE_BUTTON_11 [my jget UNKNOWN]
+        my jset KEYCODE_BUTTON_12 [my jget UNKNOWN]
+        my jset KEYCODE_BUTTON_13 [my jget UNKNOWN]
+        my jset KEYCODE_BUTTON_14 [my jget UNKNOWN]
+        my jset KEYCODE_BUTTON_15 [my jget UNKNOWN]
+        my jset KEYCODE_BUTTON_16 [my jget UNKNOWN]
+        my jset KEYCODE_BUTTON_2 [my jget UNKNOWN]
+        my jset KEYCODE_BUTTON_3 [my jget UNKNOWN]
+        my jset KEYCODE_BUTTON_4 [my jget UNKNOWN]
+        my jset KEYCODE_BUTTON_5 [my jget UNKNOWN]
+        my jset KEYCODE_BUTTON_6 [my jget UNKNOWN]
+        my jset KEYCODE_BUTTON_7 [my jget UNKNOWN]
+        my jset KEYCODE_BUTTON_8 [my jget UNKNOWN]
+        my jset KEYCODE_BUTTON_9 [my jget UNKNOWN]
+        my jset SOFT_LEFT [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_SOFT_LEFT] "SOFT_LEFT"]
+        my jset SOFT_RIGHT [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_SOFT_RIGHT] "SOFT_RIGHT"]
+        my jset HOME [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_HOME] "HOME"]
+        my jset BACK [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_BACK] "BACK"]
+        my jset CALL [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_CALL] "CALL"]
+        my jset ENDCALL [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_ENDCALL] "ENDCALL"]
+        my jset ZERO [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_0] [[::CommonPhoneStrings::getInstance] jget ZERO]]
+        my jset ONE [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_1] [[::CommonPhoneStrings::getInstance] jget ONE]]
+        my jset TWO [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_2] [[::CommonPhoneStrings::getInstance] jget TWO]]
+        my jset THREE [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_3] [[::CommonPhoneStrings::getInstance] jget THREE]]
+        my jset FOUR [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_4] [[::CommonPhoneStrings::getInstance] jget FOUR]]
+        my jset FIVE [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_5] [[::CommonPhoneStrings::getInstance] jget FIVE]]
+        my jset SIX [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_6] [[::CommonPhoneStrings::getInstance] jget SIX]]
+        my jset SEVEN [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_7] [[::CommonPhoneStrings::getInstance] jget SEVEN]]
+        my jset EIGHT [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_8] [[::CommonPhoneStrings::getInstance] jget EIGHT]]
+        my jset NINE [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_9] [[::CommonPhoneStrings::getInstance] jget NINE]]
+        my jset STAR [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_STAR] [[::CommonPhoneStrings::getInstance] jget STAR]]
+        my jset POUND [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_POUND] [[::CommonPhoneStrings::getInstance] jget POUND]]
+        my jset DPAD_UP [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_DPAD_UP] "UP"]
+        my jset DPAD_DOWN [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_DPAD_DOWN] "DOWN"]
+        my jset DPAD_LEFT [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_DPAD_LEFT] "LEFT"]
+        my jset DPAD_RIGHT [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_DPAD_RIGHT] "RIGHT"]
+        my jset DPAD_CENTER [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_DPAD_CENTER] "CENTER"]
+        my jset VOLUME_UP [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_VOLUME_UP] "VOLUME_UP"]
+        my jset VOLUME_DOWN [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_VOLUME_DOWN] "VOLUME_DOWN"]
+        my jset POWER [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_POWER] "POWER"]
+        my jset CAMERA [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_CAMERA] "CAMERA"]
+        my jset CLEAR [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_CLEAR] "CLEAR"]
+        my jset A [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_A] "A"]
+        my jset B [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_B] "B"]
+        my jset C [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_C] "C"]
+        my jset D [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_D] "D"]
+        my jset E [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_E] "E"]
+        my jset F [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_F] "F"]
+        my jset G [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_G] "G"]
+        my jset H [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_H] "H"]
+        my jset I [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_I] "I"]
+        my jset J [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_J] "J"]
+        my jset K [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_K] "K"]
+        my jset L [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_L] "L"]
+        my jset M [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_M] "M"]
+        my jset N [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_N] "N"]
+        my jset O [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_O] "O"]
+        my jset P [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_P] "P"]
+        my jset Q [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_Q] "Q"]
+        my jset R [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_R] "R"]
+        my jset S [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_S] "S"]
+        my jset T [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_T] "T"]
+        my jset U [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_U] "U"]
+        my jset V [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_V] "V"]
+        my jset W [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_W] "W"]
+        my jset X [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_X] "X"]
+        my jset Y [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_Y] "Y"]
+        my jset Z [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_Z] "Z"]
+        my jset COMMA [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_COMMA] "COMMA"]
+        my jset PERIOD [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_PERIOD] [[::AbPathData::getInstance] jget EXTENSION_SEP]]
+        my jset ALT_LEFT [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_ALT_LEFT] "ALT_LEFT"]
+        my jset ALT_RIGHT [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_ALT_RIGHT] "ALT_RIGHT"]
+        my jset SHIFT_LEFT [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_SHIFT_LEFT] "SHIFT_LEFT"]
+        my jset SHIFT_RIGHT [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_SHIFT_RIGHT] "SHIFT_RIGHT"]
+        my jset TAB [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_TAB] "TAB"]
+        my jset SPACE [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_SPACE] "SPACE"]
+        my jset SYM [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_SYM] "SYM"]
+        my jset EXPLORER [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_EXPLORER] "EXPLORER"]
+        my jset ENVELOPE [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_ENVELOPE] "ENVELOPE"]
+        my jset ENTER [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_ENTER] "ENTER"]
+        my jset DEL [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_DEL] "DEL"]
+        my jset GRAVE [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_GRAVE] "GRAVE"]
+        my jset MINUS [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_MINUS] "MINUS"]
+        my jset EQUALS [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_EQUALS] "EQUALS"]
+        my jset LEFT_BRACKET [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_LEFT_BRACKET] "LEFT_BRACKET"]
+        my jset RIGHT_BRACKET [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_RIGHT_BRACKET] "RIGHT_BRACKET"]
+        my jset BACKSLASH [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_BACKSLASH] "BACKSLASH"]
+        my jset SEMICOLON [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_SEMICOLON] "SEMICOLON"]
+        my jset APOSTROPHE [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_APOSTROPHE] "APOSTROPHE"]
+        my jset SLASH [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_SLASH] "SLASH"]
+        my jset AT [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_AT] "AT"]
+        my jset NUM [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_NUM] "NUM"]
+        my jset HEADSETHOOK [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_HEADSETHOOK] "HEADSETHOOK"]
+        my jset FOCUS [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_FOCUS] "FOCUS"]
+        my jset PLUS [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_PLUS] "PLUS"]
+        my jset MENU [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_MENU] "MENU"]
+        my jset NOTIFICATION [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_NOTIFICATION] "NOTIFICATION"]
+        my jset SEARCH [::AndroidGameKey new [::KeyEvent::staticGet_KEYCODE_SEARCH] "SEARCH"]
+        return
+    }
 
-
-sub init {
-    my ($self) = @_;
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        $self->{logUtil}->putF("Start/End", $self, $commonStrings->{INIT});
-}
-
-
-sub isSubmission {
-    my ($self, $input) = @_;
-        if ($input == $self->{ENTER}) {
-            return 1;
-        } elsif ($input == $self->{DPAD_CENTER}) {
-            return 1;
+    constructor {} {
+        my initDefaults_AndroidKeyFactory
+        next
+        my initFields_AndroidKeyFactory
+    }
+    
+    method init {args} {
+        if {[llength $args] == 0} {
+        set commonStrings [::CommonStrings::getInstance]
+        [my jget logUtil] putF "Start/End" [self] [$commonStrings jget INIT]
+            return
         }
-        return 0;
-}
+        return [next {*}$args]
+    }
+    
 
-
-sub isDelete {
-    my ($self, $input) = @_;
-        return 0;
-}
-
-
-sub isBackSpace {
-    my ($self, $input) = @_;
-        if ($input == $self->{DEL}) {
-            return 1;
+    method isSubmission {input} {
+        if {[expr {$input eq [my jget ENTER]}]} {
+            return true
+        } elseif {[expr {$input eq [my jget DPAD_CENTER]}]} {
+            return true
         }
-        return 0;
-}
+        return false
+    }
+    
 
+    method isDelete {input} {
+        return false
+    }
+    
 
-sub isLeft {
-    my ($self, $input) = @_;
-        if ($input == $self->{DPAD_LEFT}) {
-            return 1;
+    method isBackSpace {input} {
+        if {[expr {$input eq [my jget DEL]}]} {
+            return true
         }
-        return 0;
-}
+        return false
+    }
+    
 
-
-sub isRight {
-    my ($self, $input) = @_;
-        if ($input == $self->{DPAD_RIGHT}) {
-            return 1;
+    method isLeft {input} {
+        if {[expr {$input eq [my jget DPAD_LEFT]}]} {
+            return true
         }
-        return 0;
-}
+        return false
+    }
+    
 
-
-sub isUp {
-    my ($self, $input) = @_;
-        if ($input == $self->{DPAD_UP}) {
-            return 1;
+    method isRight {input} {
+        if {[expr {$input eq [my jget DPAD_RIGHT]}]} {
+            return true
         }
-        return 0;
-}
+        return false
+    }
+    
 
-
-sub isDown {
-    my ($self, $input) = @_;
-        if ($input == $self->{DPAD_DOWN}) {
-            return 1;
+    method isUp {input} {
+        if {[expr {$input eq [my jget DPAD_UP]}]} {
+            return true
         }
-        return 0;
-}
+        return false
+    }
+    
 
-
-sub isEnter {
-    my ($self, $input) = @_;
-        if ($input == $self->{DPAD_CENTER}) {
-            return 1;
-        } elsif ($input == $self->{ENTER}) {
-            return 1;
-        } elsif ($input == $self->{CALL}) {
-            return 1;
+    method isDown {input} {
+        if {[expr {$input eq [my jget DPAD_DOWN]}]} {
+            return true
         }
-        return 0;
+        return false
+    }
+    
+
+    method isEnter {input} {
+        if {[expr {$input eq [my jget DPAD_CENTER]}]} {
+            return true
+        } elseif {[expr {$input eq [my jget ENTER]}]} {
+            return true
+        } elseif {[expr {$input eq [my jget CALL]}]} {
+            return true
+        }
+        return false
+    }
+}
+jregisterclass {org.allbinary.game.input.AndroidKeyFactory} ::AndroidKeyFactory
+
+namespace eval ::AndroidKeyFactory {
 }
 
-use java::lang::Object ();
-# use android::view::KeyEvent ();
-use org::allbinary::android::ActivityFractureUtil ();
-use org::allbinary::string::CommonPhoneStrings ();
-use org::allbinary::logic::io::path::AbPathData ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::game::input::AndroidGameKey ();
-
-1;
 

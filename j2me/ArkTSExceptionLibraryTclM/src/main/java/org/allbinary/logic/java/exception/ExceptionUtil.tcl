@@ -11,53 +11,72 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.logic.java.exception
 
 #ActualPlatform
-package org::allbinary::logic::java::exception::ExceptionUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { ("ExceptionUtil") };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{PRETEND_EXCEPTION} = ("Not Really An Exception");
-    $self->{NONE} = "No Stack Trace";
+if {[info object isa class ::ExceptionUtil]} {
+    oo::define ::ExceptionUtil superclass ::JObject
+} else {
+oo::class create ::ExceptionUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::ExceptionUtil {
+    method initDefaults_ExceptionUtil {} {
+        my variable PRETEND_EXCEPTION NONE
+        set PRETEND_EXCEPTION {}
+        set NONE {}
+    }
+    method initFields_ExceptionUtil {} {
+        my jset PRETEND_EXCEPTION [jexception Exception "Not Really An Exception"]
+        my jset NONE "No Stack Trace"
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_ExceptionUtil
+        next
+        my initFields_ExceptionUtil
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::java::exception::ExceptionUtil::instance;
+    method getStackTrace {e} {
+        if {true} {
+        }
+        if {true} {
+        }
+        if {true} {
+        }
+        if {true} {
+        }
+        return [my jget NONE]
+    }
+}
+jregisterclass {org.allbinary.logic.java.exception.ExceptionUtil} ::ExceptionUtil
+
+namespace eval ::ExceptionUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::ExceptionUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::ExceptionUtil::staticGet_instance]
+    }
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-sub getStackTrace {
-    my ($self, $e) = @_;
-        if (1) {
-        }
-        if (1) {
-        }
-        if (1) {
-        }
-        if (1) {
-        }
-        return $self->{NONE};
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-
-1;
 

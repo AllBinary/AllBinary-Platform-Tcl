@@ -30,9 +30,7 @@ oo::define ::DisplayChangeEvent {
     }
     
     constructor {anyType} {
-        my initDefaults_DisplayChangeEvent
         next $anyType
-        my initFields_DisplayChangeEvent
     }
 }
 jregisterclass {org.allbinary.graphics.displayable.event.DisplayChangeEvent} ::DisplayChangeEvent

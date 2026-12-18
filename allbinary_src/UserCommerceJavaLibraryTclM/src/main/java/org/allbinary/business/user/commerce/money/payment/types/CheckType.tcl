@@ -11,29 +11,35 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.money.payment.types
 
-package org::allbinary::business::user::commerce::money::payment::types::CheckType;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{types} = ["Check", "Money Order", "Cashiers Check"];
+if {[info object isa class ::CheckType]} {
+    oo::define ::CheckType superclass ::JObject
+} else {
+oo::class create ::CheckType {
+    superclass ::JObject
+}
 }
 
+oo::define ::CheckType {
+    method initDefaults_CheckType {} {
+        my variable types
+        set types {}
+    }
+    method initFields_CheckType {} {
+        my jset types [jarrayfrom [list "Check" "Money Order" "Cashiers Check"] {ClassOrInterfaceType}]
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_CheckType
+        next
+        my initFields_CheckType
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.money.payment.types.CheckType} ::CheckType
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+namespace eval ::CheckType {
 }
 
-use java::lang::Object ();
-
-1;
 

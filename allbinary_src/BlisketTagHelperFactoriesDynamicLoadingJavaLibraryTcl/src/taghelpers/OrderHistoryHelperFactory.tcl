@@ -11,36 +11,68 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package taghelpers
 
-package taghelpers::OrderHistoryHelperFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $CLASSNAME = "taghelpers.OrderHistoryHelper";
-our $FACTORYNAME = "taghelpers.OrderHistoryHelperFactory";
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::OrderHistoryHelperFactory]} {
+    oo::define ::OrderHistoryHelperFactory superclass ::JObject
+} else {
+oo::class create ::OrderHistoryHelperFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::OrderHistoryHelperFactory {
+    method initDefaults_OrderHistoryHelperFactory {} {
+    }
+    method initFields_OrderHistoryHelperFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {taghelpers.OrderHistoryHelperFactory} ::OrderHistoryHelperFactory
 
-# throws LicensingException
-sub getInstance {
-    my ($class, $hashMap, $pageContext) = @_;
-        return 'admin::taghelpers::HelperFactory'->getInstance($FACTORYNAME, $CLASSNAME, $hashMap, $pageContext);
+namespace eval ::OrderHistoryHelperFactory {
+    variable CLASSNAMEValue {}
+    variable CLASSNAMESet 0
+    proc staticGet_CLASSNAME {} {
+        variable CLASSNAMEValue
+        variable CLASSNAMESet
+        if {!$CLASSNAMESet} {
+            set CLASSNAMESet 1
+            set CLASSNAMEValue "taghelpers.OrderHistoryHelper"
+        }
+        return $CLASSNAMEValue
+    }
+    proc staticSet_CLASSNAME {value} {
+        variable CLASSNAMEValue
+        variable CLASSNAMESet
+        set CLASSNAMESet 1
+        set CLASSNAMEValue $value
+    }
+    variable FACTORYNAMEValue {}
+    variable FACTORYNAMESet 0
+    proc staticGet_FACTORYNAME {} {
+        variable FACTORYNAMEValue
+        variable FACTORYNAMESet
+        if {!$FACTORYNAMESet} {
+            set FACTORYNAMESet 1
+            set FACTORYNAMEValue "taghelpers.OrderHistoryHelperFactory"
+        }
+        return $FACTORYNAMEValue
+    }
+    proc staticSet_FACTORYNAME {value} {
+        variable FACTORYNAMEValue
+        variable FACTORYNAMESet
+        set FACTORYNAMESet 1
+        set FACTORYNAMEValue $value
+    }
+    proc getInstance {hashMap pageContext} {
+        return [::HelperFactory::getInstance [::OrderHistoryHelperFactory::staticGet_FACTORYNAME] [::OrderHistoryHelperFactory::staticGet_CLASSNAME] $hashMap $pageContext]
+    }
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-use admin::taghelpers::HelperFactory ();
-
-1;
 

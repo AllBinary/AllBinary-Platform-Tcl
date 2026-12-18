@@ -29,9 +29,7 @@ oo::define ::ScrollSelectionFormNoneFactory {
     }
 
     constructor {} {
-        my initDefaults_ScrollSelectionFormNoneFactory
         next
-        my initFields_ScrollSelectionFormNoneFactory
     }
     
 }

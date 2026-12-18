@@ -11,44 +11,59 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.servlet
 
-package org::allbinary::servlet::BlisketServletUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::servlet::BlisketServletUtil'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::BlisketServletUtil]} {
+    oo::define ::BlisketServletUtil superclass ::JObject
+} else {
+oo::class create ::BlisketServletUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::BlisketServletUtil {
+    method initDefaults_BlisketServletUtil {} {
+    }
+    method initFields_BlisketServletUtil {} {
+        return
+    }
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::servlet::BlisketServletUtil::instance;
+    constructor {} {
+        next
+    }
+    
+    
+
+    method init {request} {
+        set urlGlobals [::AppUrlGlobals new]
+        $urlGlobals setWebappPath [[$request getServletContext] getRealPath [[::AbPathData::getInstance] jget SEPARATOR]]
+        ::URLGLOBALS::init $urlGlobals
+        ::WebappClassLoaderInfo::setLoader [::ClassLoader::getSystemClassLoader]
+    }
+}
+jregisterclass {org.allbinary.servlet.BlisketServletUtil} ::BlisketServletUtil
+
+namespace eval ::BlisketServletUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::BlisketServletUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::BlisketServletUtil::staticGet_instance]
+    }
 }
 
-
-sub init {
-    my ($self, $request) = @_;
-        my $urlGlobals = 'org::allbinary::globals::AppUrlGlobals'->new();
-        $urlGlobals->setWebappPath($request->getServletContext()->getRealPath('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR}));
-        'org::allbinary::globals::URLGLOBALS'->init($urlGlobals);
-        'org::allbinary::logic::system::loader::WebappClassLoaderInfo'->setLoader(ref($self)->getClassLoader());
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use javax::servlet::http::HttpServletRequest ();
-use org::allbinary::globals::AppUrlGlobals ();
-use org::allbinary::globals::URLGLOBALS ();
-use org::allbinary::logic::io::path::AbPathData ();
-use org::allbinary::logic::system::loader::WebappClassLoaderInfo ();
-
-1;
 

@@ -24,7 +24,8 @@ oo::class create ::EndGamePaintable {
 
 oo::define ::EndGamePaintable {
     method initDefaults_EndGamePaintable {} {
-        my jset gameCanvas {}
+        my variable gameCanvas
+        set gameCanvas {}
     }
     method initFields_EndGamePaintable {} {
         
@@ -34,7 +35,6 @@ oo::define ::EndGamePaintable {
     constructor {gameCanvas} {
         my initDefaults_EndGamePaintable
         next
-        my initFields_EndGamePaintable
         my jset gameCanvas $gameCanvas
     }
     

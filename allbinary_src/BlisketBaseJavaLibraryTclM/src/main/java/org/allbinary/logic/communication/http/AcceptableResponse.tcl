@@ -11,37 +11,41 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.http
 
-package org::allbinary::logic::communication::http::AcceptableResponse;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+if {[info object isa class ::AcceptableResponse]} {
+    oo::define ::AcceptableResponse superclass ::JObject
+} else {
+oo::class create ::AcceptableResponse {
+    superclass ::JObject
+}
 }
 
+oo::define ::AcceptableResponse {
+    method initDefaults_AcceptableResponse {} {
+        my variable logUtil commonStrings
+        set logUtil {}
+        set commonStrings {}
+    }
+    method initFields_AcceptableResponse {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        return
+    }
+    
+    constructor {candidate tagName index} {
+        my initDefaults_AcceptableResponse
+        next
+        my initFields_AcceptableResponse
+        [my jget logUtil] putF $tagName [self] [[my jget commonStrings] jget CONSTRUCTOR]
+        set acceptableResponseUtil [::AcceptableResponseUtil::getInstance]
+        [$acceptableResponseUtil jget candidateVector] addAt $index $candidate
+        [$acceptableResponseUtil jget tagNameVector] addAt $index $tagName
+    }
+}
+jregisterclass {org.allbinary.logic.communication.http.AcceptableResponse} ::AcceptableResponse
 
-sub new {
-    my ($class, $candidate, $tagName, $index) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{logUtil}->putF($tagName, $self, $self->{commonStrings}->{CONSTRUCTOR});
-        my $acceptableResponseUtil = 'org::allbinary::logic::communication::http::AcceptableResponseUtil'->getInstance();
-        $acceptableResponseUtil->{candidateVector}->addAt($index, $candidate);
-        $acceptableResponseUtil->{tagNameVector}->addAt($index, $tagName);
-    return $self;
+namespace eval ::AcceptableResponse {
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::http::AcceptableResponseUtil ();
-
-1;
 

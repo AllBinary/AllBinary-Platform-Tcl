@@ -11,31 +11,35 @@
 # Created By: Travis Berthelot 
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.graphics
 
-package org::allbinary::graphics::OpenGLBitmapConfig;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{bitmapConfig} = undef;
+if {[info object isa class ::OpenGLBitmapConfig]} {
+    oo::define ::OpenGLBitmapConfig superclass ::JObject
+} else {
+oo::class create ::OpenGLBitmapConfig {
+    superclass ::JObject
+}
 }
 
+oo::define ::OpenGLBitmapConfig {
+    method initDefaults_OpenGLBitmapConfig {} {
+        my variable bitmapConfig
+        set bitmapConfig {}
+    }
+    method initFields_OpenGLBitmapConfig {} {
+        
+        return
+    }
+    
+    constructor {bitmapConfig} {
+        my initDefaults_OpenGLBitmapConfig
+        next
+        my jset bitmapConfig $bitmapConfig
+    }
+}
+jregisterclass {org.allbinary.graphics.OpenGLBitmapConfig} ::OpenGLBitmapConfig
 
-sub new {
-    my ($class, $bitmapConfig) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{bitmapConfig} = $bitmapConfig;
-    return $self;
+namespace eval ::OpenGLBitmapConfig {
 }
 
-use java::lang::Object ();
-# use android::graphics::Bitmap ();
-
-1;
 

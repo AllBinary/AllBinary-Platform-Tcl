@@ -24,8 +24,9 @@ oo::class create ::GameDifficultyOptions {
 
 oo::define ::GameDifficultyOptions {
     method initDefaults_GameDifficultyOptions {} {
-        my jset meUtil {}
-        my jset list {}
+        my variable meUtil list
+        set meUtil {}
+        set list {}
     }
     method initFields_GameDifficultyOptions {} {
         my jset meUtil [::MIDPUtil::getInstance]

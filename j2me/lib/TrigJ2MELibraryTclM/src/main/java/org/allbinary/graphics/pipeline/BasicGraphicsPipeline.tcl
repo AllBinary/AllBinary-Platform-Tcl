@@ -23,8 +23,9 @@ oo::class create ::BasicGraphicsPipeline {
 
 oo::define ::BasicGraphicsPipeline {
     method initDefaults_BasicGraphicsPipeline {} {
-        my jset pointBasicArrayList {}
-        my jset noDecimalTrigTable {}
+        my variable pointBasicArrayList noDecimalTrigTable
+        set pointBasicArrayList {}
+        set noDecimalTrigTable {}
     }
     method initFields_BasicGraphicsPipeline {} {
         
@@ -50,12 +51,13 @@ oo::define ::BasicGraphicsPipeline {
     
 
     method translate {x y} {
+        my variable pointBasicArrayList
         set newBasicArrayList [::BasicArrayListD new]
-        set size [[my jget pointBasicArrayList] size]
+        set size [$pointBasicArrayList size]
         set pointFactory [::PointFactory::getInstance]
         set secondPoint {}
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-            set secondPoint [[[my jget pointBasicArrayList] jget objectArray] get $index]
+            set secondPoint [[$pointBasicArrayList jget objectArray] get $index]
             if {[expr {[$secondPoint getX] != 1000}]} {
                 $newBasicArrayList add [$pointFactory createXY [jint [expr {[$secondPoint getX] + $x}]] [jint [expr {[$secondPoint getY] + $y}]]]
             } else {
@@ -72,6 +74,7 @@ oo::define ::BasicGraphicsPipeline {
     
 
     method rotate {angle} {
+        my variable pointBasicArrayList noDecimalTrigTable
         set newBasicArrayList [::BasicArrayListD new]
         set secondPoint {}
         set y 0
@@ -79,14 +82,14 @@ oo::define ::BasicGraphicsPipeline {
         set secondY 0
         set point {}
         set pointFactory [::PointFactory::getInstance]
-        set size [[my jget pointBasicArrayList] size]
+        set size [$pointBasicArrayList size]
         set sin 0
         set cos 0
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-            set secondPoint [[[my jget pointBasicArrayList] jget objectArray] get $index]
+            set secondPoint [[$pointBasicArrayList jget objectArray] get $index]
             if {[expr {[$secondPoint getX] != 1000}]} {
-                set sin [[my jget noDecimalTrigTable] sin $angle]
-                set cos [[my jget noDecimalTrigTable] cos $angle]
+                set sin [$noDecimalTrigTable sin $angle]
+                set cos [$noDecimalTrigTable cos $angle]
                 set y [jlong [expr {[$secondPoint getY] * $sin}]]
                 set secondX [jlong [expr {[jlong [expr {[$secondPoint getX] * $cos}]] - $y}]]
                 set secondY [jlong [expr {[jlong [expr {[$secondPoint getX] * $sin}]] + [jlong [expr {[$secondPoint getY] * $cos}]]}]]
@@ -101,15 +104,16 @@ oo::define ::BasicGraphicsPipeline {
     
 
     method mirror {width} {
+        my variable pointBasicArrayList
         set pointFactory [::PointFactory::getInstance]
         set halfWidth [expr {$width >> 1}]
         set newBasicArrayList [::BasicArrayListD new]
         set secondPoint {}
         set newX 0
         set point {}
-        set size [[my jget pointBasicArrayList] size]
+        set size [$pointBasicArrayList size]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-            set secondPoint [[[my jget pointBasicArrayList] jget objectArray] get $index]
+            set secondPoint [[$pointBasicArrayList jget objectArray] get $index]
             if {[expr {[$secondPoint getX] != 1000}]} {
                 set newX 0
                 if {[expr {[$secondPoint getX] > $halfWidth}]} {

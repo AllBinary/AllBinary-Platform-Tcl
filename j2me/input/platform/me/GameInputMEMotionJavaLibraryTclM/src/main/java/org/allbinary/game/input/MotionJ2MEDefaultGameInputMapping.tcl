@@ -30,9 +30,7 @@ oo::define ::MotionJ2MEDefaultGameInputMapping {
     }
     
     constructor {} {
-        my initDefaults_MotionJ2MEDefaultGameInputMapping
         next [[::GamePersistanceStrings::getInstance] jget DEFAULT_INPUT_MAPPING_RECORD_ID]
-        my initFields_MotionJ2MEDefaultGameInputMapping
         set inputToGameKeyMapping [my getInputMapping]
         set gameKeyFactory [::GameKeyFactory::getInstance]
         $inputToGameKeyMapping add [$gameKeyFactory jget UP] [$gameKeyFactory jget KEY_NUM2]

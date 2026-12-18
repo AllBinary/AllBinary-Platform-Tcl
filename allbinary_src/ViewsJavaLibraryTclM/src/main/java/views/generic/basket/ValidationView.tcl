@@ -11,61 +11,56 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.generic.basket
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasketView}
 
-package views::generic::basket::ValidationView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'views::generic::basket::BasketView','org::allbinary::logic::control::validate::ValidationComponentInterface';
-
-
-
-sub new {
-    my ($class, $transformInfoInterface) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface);
-        # super(...) made $self above
-    return $self;
+if {[info object isa class ::ValidationView]} {
+    oo::define ::ValidationView superclass ::BasketView
+} else {
+oo::class create ::ValidationView {
+    superclass ::BasketView
+}
 }
 
+oo::define ::ValidationView {
+    method initDefaults_ValidationView {} {
+    }
+    method initFields_ValidationView {} {
+        return
+    }
+    
+    constructor {transformInfoInterface} {
+        next $transformInfoInterface
+    }
+    
 
-sub isValid {
-    my ($self) = @_;
-        return 1;
+    method isValid {} {
+        return true
+    }
+    
+
+    method toValidationInfoDoc {} {
+        return {}
+    }
+    
+
+    method toValidationInfoNode {document} {
+        return {}
+    }
+    
+
+    method validationInfo {} {
+        return [::MESSAGES::staticGet_CONTACTADMIN]
+    }
+    
+
+    method getTransformInfoInterface {} {
+        return [my [jsupermethod [self class] getTransformInfoInterface]]
+    }
+}
+jregisterclass {views.generic.basket.ValidationView} ::ValidationView {::ValidationComponentInterface}
+
+namespace eval ::ValidationView {
 }
 
-
-sub toValidationInfoDoc {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub toValidationInfoNode {
-    my ($self, $document) = @_;
-        return undef;
-}
-
-
-sub validationInfo {
-    my ($self) = @_;
-        return $org::allbinary::globals::MESSAGES::CONTACTADMIN;
-}
-
-
-# throws Exception
-sub getTransformInfoInterface {
-    my ($self) = @_;
-        return $self->SUPER::getTransformInfoInterface();
-}
-
-use java::lang::Object ();
-use org::allbinary::globals::MESSAGES ();
-use org::allbinary::logic::control::validate::ValidationComponentInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use views::generic::basket::BasketView ();
-
-1;
 

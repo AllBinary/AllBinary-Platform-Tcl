@@ -11,64 +11,66 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.system.security.licensing
 
-# Java interface
-package org::allbinary::logic::system::security::licensing::AbeLicenseInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub hasKey {
-    my ($self) = @_;
-    die "abstract method hasKey";
+if {[info object isa class ::AbeLicenseInterface]} {
+    oo::define ::AbeLicenseInterface superclass ::JObject
+} else {
+oo::class create ::AbeLicenseInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::AbeLicenseInterface {
+    method initDefaults_AbeLicenseInterface {} {
+    }
+    method initFields_AbeLicenseInterface {} {
+        return
+    }
+    
 
-sub getKey {
-    my ($self, $keyName) = @_;
-    die "abstract method getKey";
+    method hasKey {} {
+        ::error [jexception AbstractMethodError hasKey]
+    }
+    
+
+    method getKey {keyName} {
+        ::error [jexception AbstractMethodError getKey]
+    }
+    
+
+    method getLicenseId {} {
+        ::error [jexception AbstractMethodError getLicenseId]
+    }
+    
+
+    method getServers {} {
+        ::error [jexception AbstractMethodError getServers]
+    }
+    
+
+    method getSpecial {} {
+        ::error [jexception AbstractMethodError getSpecial]
+    }
+    
+
+    method getLicenseType {} {
+        ::error [jexception AbstractMethodError getLicenseType]
+    }
+    
+
+    method isValid {} {
+        ::error [jexception AbstractMethodError isValid]
+    }
+    
+
+    method toString {} {
+        ::error [jexception AbstractMethodError toString]
+    }
+}
+jregisterclass {org.allbinary.logic.system.security.licensing.AbeLicenseInterface} ::AbeLicenseInterface
+
+namespace eval ::AbeLicenseInterface {
 }
 
-
-sub getLicenseId {
-    my ($self) = @_;
-    die "abstract method getLicenseId";
-}
-
-
-sub getServers {
-    my ($self) = @_;
-    die "abstract method getServers";
-}
-
-
-sub getSpecial {
-    my ($self) = @_;
-    die "abstract method getSpecial";
-}
-
-
-sub getLicenseType {
-    my ($self) = @_;
-    die "abstract method getLicenseType";
-}
-
-
-sub isValid {
-    my ($self) = @_;
-    die "abstract method isValid";
-}
-
-
-sub toString {
-    my ($self) = @_;
-    die "abstract method toString";
-}
-
-use org::allbinary::util::BasicArrayList ();
-
-1;
 

@@ -18,9 +18,7 @@ oo::define ::BouncyCastleProvider {
     }
     
     constructor {} {
-        my initDefaults_BouncyCastleProvider
         next [::BouncyCastleProvider::staticGet_PROVIDER_NAME] 1.41 [::BouncyCastleProvider::staticGet_info]
-        my initFields_BouncyCastleProvider
     }
     
 

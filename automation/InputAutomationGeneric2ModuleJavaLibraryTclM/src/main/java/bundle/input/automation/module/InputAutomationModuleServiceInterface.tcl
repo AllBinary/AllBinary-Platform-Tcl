@@ -11,24 +11,31 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package bundle.input.automation.module
 
-# Java interface
-package bundle::input::automation::module::InputAutomationModuleServiceInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::osgi::OSGIServiceInterface';
-
-
-
-sub getInputAutomationModuleInterfaceArray {
-    my ($self) = @_;
-    die "abstract method getInputAutomationModuleInterfaceArray";
+if {[info object isa class ::InputAutomationModuleServiceInterface]} {
+    oo::define ::InputAutomationModuleServiceInterface superclass ::JObject
+} else {
+oo::class create ::InputAutomationModuleServiceInterface {
+    superclass ::JObject
+}
 }
 
-use org::allbinary::input::automation::module::InputAutomationModuleFactoryInterface ();
-use org::allbinary::osgi::OSGIServiceInterface ();
+oo::define ::InputAutomationModuleServiceInterface {
+    method initDefaults_InputAutomationModuleServiceInterface {} {
+    }
+    method initFields_InputAutomationModuleServiceInterface {} {
+        return
+    }
+    
 
-1;
+    method getInputAutomationModuleInterfaceArray {} {
+        ::error [jexception AbstractMethodError getInputAutomationModuleInterfaceArray]
+    }
+}
+jregisterclass {bundle.input.automation.module.InputAutomationModuleServiceInterface} ::InputAutomationModuleServiceInterface {::OSGIServiceInterface}
+
+namespace eval ::InputAutomationModuleServiceInterface {
+}
+
 

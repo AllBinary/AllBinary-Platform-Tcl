@@ -24,7 +24,8 @@ oo::class create ::ScreenRepaintProcessor {
 
 oo::define ::ScreenRepaintProcessor {
     method initDefaults_ScreenRepaintProcessor {} {
-        my jset displayable {}
+        my variable displayable
+        set displayable {}
     }
     method initFields_ScreenRepaintProcessor {} {
         
@@ -34,7 +35,6 @@ oo::define ::ScreenRepaintProcessor {
     constructor {displayable} {
         my initDefaults_ScreenRepaintProcessor
         next
-        my initFields_ScreenRepaintProcessor
         my jset displayable $displayable
     }
     

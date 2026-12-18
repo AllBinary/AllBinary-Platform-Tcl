@@ -11,49 +11,64 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.android.input
 
-package org::allbinary::android::input::VirtualKeyboard;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $NULL_VIRTUAL_KEYBOARD, 'java::lang::LazyStatic', sub { 'org::allbinary::android::input::VirtualKeyboard'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::VirtualKeyboard]} {
+    oo::define ::VirtualKeyboard superclass ::JObject
+} else {
+oo::class create ::VirtualKeyboard {
+    superclass ::JObject
+}
 }
 
+oo::define ::VirtualKeyboard {
+    method initDefaults_VirtualKeyboard {} {
+    }
+    method initFields_VirtualKeyboard {} {
+        return
+    }
 
-sub onEvent {
-    my ($self, $eventObject) = @_;
-        'org::allbinary::logic::communication::log::ForcedLogUtil'->log('org::allbinary::logic::util::event::EventStrings'->getInstance()->{PERFORMANCE_MESSAGE}, $self);
+    constructor {} {
+        next
+    }
+    
+
+    method onEvent {eventObject} {
+        ::ForcedLogUtil::log [[::EventStrings::getInstance] jget PERFORMANCE_MESSAGE] [self]
+    }
+    
+
+    method onVirtualKeyboardEvent {virtualKeyboardEvent} {
+    }
+    
+
+    method forceHide {} {
+    }
+    
+
+    method hide {} {
+    }
+}
+jregisterclass {org.allbinary.android.input.VirtualKeyboard} ::VirtualKeyboard
+
+namespace eval ::VirtualKeyboard {
+    variable NULL_VIRTUAL_KEYBOARDValue {}
+    variable NULL_VIRTUAL_KEYBOARDSet 0
+    proc staticGet_NULL_VIRTUAL_KEYBOARD {} {
+        variable NULL_VIRTUAL_KEYBOARDValue
+        variable NULL_VIRTUAL_KEYBOARDSet
+        if {!$NULL_VIRTUAL_KEYBOARDSet} {
+            set NULL_VIRTUAL_KEYBOARDSet 1
+            set NULL_VIRTUAL_KEYBOARDValue [::VirtualKeyboard new]
+        }
+        return $NULL_VIRTUAL_KEYBOARDValue
+    }
+    proc staticSet_NULL_VIRTUAL_KEYBOARD {value} {
+        variable NULL_VIRTUAL_KEYBOARDValue
+        variable NULL_VIRTUAL_KEYBOARDSet
+        set NULL_VIRTUAL_KEYBOARDSet 1
+        set NULL_VIRTUAL_KEYBOARDValue $value
+    }
 }
 
-
-sub onVirtualKeyboardEvent {
-    my ($self, $virtualKeyboardEvent) = @_;
-}
-
-
-sub forceHide {
-    my ($self) = @_;
-}
-
-
-sub hide {
-    my ($self) = @_;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::input::event::VirtualKeyboardEvent ();
-use org::allbinary::logic::communication::log::ForcedLogUtil ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
-use org::allbinary::logic::util::event::EventStrings ();
-
-1;
 

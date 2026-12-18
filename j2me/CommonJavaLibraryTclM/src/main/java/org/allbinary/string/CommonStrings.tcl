@@ -23,58 +23,59 @@ oo::class create ::CommonStrings {
 
 oo::define ::CommonStrings {
     method initDefaults_CommonStrings {} {
-        my jset EMPTY {}
-        my jset CREATE_IMAGE {}
-        my jset PLEASE_WAIT {}
-        my jset PLEASE_WAIT_FOR_SERVER {}
-        my jset PERIODS {}
-        my jset LOADING {}
-        my jset CONSTRUCTOR {}
-        my jset START {}
-        my jset END {}
-        my jset EXCEPTION {}
-        my jset EXCEPTION_LABEL {}
-        my jset CLEANUP {}
-        my jset INIT {}
-        my jset CLOSE {}
-        my jset UP {}
-        my jset DOWN {}
-        my jset LEFT {}
-        my jset RIGHT {}
-        my jset DIRECTION_NAME {}
-        my jset CREATE {}
-        my jset REMOVE {}
-        my jset UPDATE {}
-        my jset DELETE {}
-        my jset delete {}
-        my jset LOAD {}
-        my jset SAVE {}
-        my jset ADD {}
-        my jset DROP {}
-        my jset INSERT {}
-        my jset VISIT {}
-        my jset START_METHOD_NAME {}
-        my jset END_METHOD_NAME {}
-        my jset GET {}
-        my jset PROCESS {}
-        my jset GET_INSTANCE {}
-        my jset GET_LIST {}
-        my jset RUN {}
-        my jset START_RUNNABLE {}
-        my jset RUNNING {}
-        my jset END_RUNNABLE {}
-        my jset DISABLE {}
-        my jset ENABLE {}
-        my jset SUCCESS {}
-        my jset FAILURE {}
-        my jset NOT_IMPLEMENTED {}
-        my jset UNKNOWN {}
-        my jset ON_EVENT {}
-        my jset IS_VALID {}
-        my jset TOSTRING {}
-        my jset ADD_LISTENER {}
-        my jset REMOVE_LISTENER {}
-        my jset SIZE {}
+        my variable EMPTY CREATE_IMAGE PLEASE_WAIT PLEASE_WAIT_FOR_SERVER PERIODS LOADING CONSTRUCTOR START END EXCEPTION EXCEPTION_LABEL CLEANUP INIT CLOSE UP DOWN LEFT RIGHT DIRECTION_NAME CREATE REMOVE UPDATE DELETE delete LOAD SAVE ADD DROP INSERT VISIT START_METHOD_NAME END_METHOD_NAME GET PROCESS GET_INSTANCE GET_LIST RUN START_RUNNABLE RUNNING END_RUNNABLE DISABLE ENABLE SUCCESS FAILURE NOT_IMPLEMENTED UNKNOWN ON_EVENT IS_VALID TOSTRING ADD_LISTENER REMOVE_LISTENER SIZE
+        set EMPTY {}
+        set CREATE_IMAGE {}
+        set PLEASE_WAIT {}
+        set PLEASE_WAIT_FOR_SERVER {}
+        set PERIODS {}
+        set LOADING {}
+        set CONSTRUCTOR {}
+        set START {}
+        set END {}
+        set EXCEPTION {}
+        set EXCEPTION_LABEL {}
+        set CLEANUP {}
+        set INIT {}
+        set CLOSE {}
+        set UP {}
+        set DOWN {}
+        set LEFT {}
+        set RIGHT {}
+        set DIRECTION_NAME {}
+        set CREATE {}
+        set REMOVE {}
+        set UPDATE {}
+        set DELETE {}
+        set delete {}
+        set LOAD {}
+        set SAVE {}
+        set ADD {}
+        set DROP {}
+        set INSERT {}
+        set VISIT {}
+        set START_METHOD_NAME {}
+        set END_METHOD_NAME {}
+        set GET {}
+        set PROCESS {}
+        set GET_INSTANCE {}
+        set GET_LIST {}
+        set RUN {}
+        set START_RUNNABLE {}
+        set RUNNING {}
+        set END_RUNNABLE {}
+        set DISABLE {}
+        set ENABLE {}
+        set SUCCESS {}
+        set FAILURE {}
+        set NOT_IMPLEMENTED {}
+        set UNKNOWN {}
+        set ON_EVENT {}
+        set IS_VALID {}
+        set TOSTRING {}
+        set ADD_LISTENER {}
+        set REMOVE_LISTENER {}
+        set SIZE {}
     }
     method initFields_CommonStrings {} {
         my jset EMPTY "Empty"

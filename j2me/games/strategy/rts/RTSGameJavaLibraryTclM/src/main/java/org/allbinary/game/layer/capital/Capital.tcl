@@ -23,7 +23,8 @@ oo::class create ::Capital {
 
 oo::define ::Capital {
     method initDefaults_Capital {} {
-        my jset value 0
+        my variable value
+        set value 0
     }
     method initFields_Capital {} {
         
@@ -33,7 +34,6 @@ oo::define ::Capital {
     constructor {} {
         my initDefaults_Capital
         next
-        my initFields_Capital
     }
     
 

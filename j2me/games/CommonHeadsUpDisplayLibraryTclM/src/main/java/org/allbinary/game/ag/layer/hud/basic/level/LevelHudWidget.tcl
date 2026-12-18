@@ -24,13 +24,14 @@ oo::class create ::LevelHudWidget {
 
 oo::define ::LevelHudWidget {
     method initDefaults_LevelHudWidget {} {
-        my jset level 0
-        my jset maxlevel 0
-        my jset levelString {}
-        my jset levelNumberCharArray {}
-        my jset levelNumberTotalDigits 0
-        my jset offset 0
-        my jset primitiveLongUtil {}
+        my variable level maxlevel levelString levelNumberCharArray levelNumberTotalDigits offset primitiveLongUtil
+        set level 0
+        set maxlevel 0
+        set levelString {}
+        set levelNumberCharArray {}
+        set levelNumberTotalDigits 0
+        set offset 0
+        set primitiveLongUtil {}
     }
     method initFields_LevelHudWidget {} {
         
@@ -59,16 +60,18 @@ oo::define ::LevelHudWidget {
     
 
     method updateMeasurement {graphics} {
+        my variable levelString
         set font [$graphics getFont]
         my jset updateMaxWidth [jint [expr {[$font getSize] * 4}]]
-        my jset offset [jint [expr {[$font charsWidth [my jget levelString] 0 [[my jget levelString] length]] + [$font getSize]}]]
+        my jset offset [jint [expr {[$font charsWidth $levelString 0 [$levelString length]] + [$font getSize]}]]
         my [jsupermethod [self class] updateMeasurement] $graphics
     }
     
     method update {args} {
         if {[llength $args] == 0} {
-        my jset levelNumberCharArray [[my jget primitiveLongUtil] getCharArray [my jget level]]
-        my jset levelNumberTotalDigits [[my jget primitiveLongUtil] getCurrentTotalDigits]
+        my variable primitiveLongUtil
+        my jset levelNumberCharArray [$primitiveLongUtil getCharArray [my jget level]]
+        my jset levelNumberTotalDigits [$primitiveLongUtil getCurrentTotalDigits]
             return
         }
         return [next {*}$args]
@@ -88,8 +91,9 @@ oo::define ::LevelHudWidget {
     
 
     method previousLevel {} {
+        my variable level
         my jpostinc level -1
-        if {[expr {[my jget level] < 0}]} {
+        if {[expr {$level < 0}]} {
             my jset level 0
         }
         my update
@@ -106,7 +110,8 @@ oo::define ::LevelHudWidget {
     
 
     method paint {graphics} {
-        my [jsupermethod [self class] paintDX] $graphics [my jget levelString] 0 [[my jget levelString] length] [my jget levelNumberCharArray] 0 [my jget levelNumberTotalDigits] [my jget offset]
+        my variable levelString
+        my [jsupermethod [self class] paintDX] $graphics $levelString 0 [$levelString length] [my jget levelNumberCharArray] 0 [my jget levelNumberTotalDigits] [my jget offset]
     }
     
 

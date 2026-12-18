@@ -29,9 +29,7 @@ oo::define ::FileFactory {
     }
 
     constructor {} {
-        my initDefaults_FileFactory
         next
-        my initFields_FileFactory
     }
     
     

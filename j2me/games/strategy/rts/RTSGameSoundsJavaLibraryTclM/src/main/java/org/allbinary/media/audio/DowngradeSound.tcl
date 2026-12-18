@@ -29,9 +29,7 @@ oo::define ::DowngradeSound {
     }
     
     constructor {} {
-        my initDefaults_DowngradeSound
         next "resource:/wav/downgrade.wav"
-        my initFields_DowngradeSound
     }
     
 }

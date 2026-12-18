@@ -11,76 +11,86 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::InputAutomationModuleFactoryInterface}
 
-package org::allbinary::input::automation::module::AbstractInputAutomationFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::input::automation::module::InputAutomationModuleFactoryInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{name} = undef;
-    $self->{jPanel} = undef;
-    $self->{helpSet} = undef;
+if {[info object isa class ::AbstractInputAutomationFactory]} {
+    oo::define ::AbstractInputAutomationFactory superclass ::InputAutomationModuleFactoryInterface
+} else {
+oo::class create ::AbstractInputAutomationFactory {
+    superclass ::InputAutomationModuleFactoryInterface
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new3(@arguments) if scalar(@arguments) == 3;
-    return $class->_new2(@arguments) if scalar(@arguments) == 2;
-    die "No constructor of AbstractInputAutomationFactory takes " . scalar(@arguments) . " arguments";
+oo::define ::AbstractInputAutomationFactory {
+    method initDefaults_AbstractInputAutomationFactory {} {
+        my variable name jPanel helpSet
+        set name {}
+        set jPanel {}
+        set helpSet {}
+    }
+    method initFields_AbstractInputAutomationFactory {} {
+        
+        
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_AbstractInputAutomationFactory
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 3} {
+                lassign $jctorArgs name jPanel helpSet
+                lappend jctorCalls [list jctor_AbstractInputAutomationFactory_1 {*}$jctorArgs]
+                next 
+                break
+            }
+            if {[llength $jctorArgs] == 2} {
+                lassign $jctorArgs name jPanel
+                lappend jctorCalls [list jctor_AbstractInputAutomationFactory_2 {*}$jctorArgs]
+                next 
+                break
+            }
+            ::error "No matching AbstractInputAutomationFactory constructor for [llength $jctorArgs] arguments"
+        }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_AbstractInputAutomationFactory_1 {name jPanel helpSet} {
+        my jset name $name
+        my jset jPanel $jPanel
+        my jset helpSet $helpSet
+    }
+    
+    method jctor_AbstractInputAutomationFactory_2 {name jPanel} {
+        my jset name $name
+        my jset jPanel $jPanel
+        set url [[jclassname [self]] getResource "/help/Help.hs"]
+        my jset helpSet [[::JavaHelpUtil::getInstance] getHelpSet $url]
+    }
+    
+
+    method getName {} {
+        return [my jget name]
+    }
+    
+
+    method getConfigurationJPanel {} {
+        return [my jget jPanel]
+    }
+    
+    method getHelpSet {args} {
+        if {[llength $args] == 0} {
+        return [my jget helpSet]
+            return
+        }
+        return [next {*}$args]
+    }
+}
+jregisterclass {org.allbinary.input.automation.module.AbstractInputAutomationFactory} ::AbstractInputAutomationFactory
+
+namespace eval ::AbstractInputAutomationFactory {
 }
 
-
-sub _new3 {
-    my ($class, $name, $jPanel, $helpSet) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{name} = $name;
-        $self->{jPanel} = $jPanel;
-        $self->{helpSet} = $helpSet;
-    return $self;
-}
-
-
-sub _new2 {
-    my ($class, $name, $jPanel) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{name} = $name;
-        $self->{jPanel} = $jPanel;
-        my $url = ref($self)->getResource("/help/Help.hs");
-        $self->{helpSet} = 'org::allbinary::logic::java::help::JavaHelpUtil'->getInstance()->getHelpSet($url);
-    return $self;
-}
-
-
-sub getName {
-    my ($self) = @_;
-        return $self->{name};
-}
-
-
-sub getConfigurationJPanel {
-    my ($self) = @_;
-        return $self->{jPanel};
-}
-
-
-sub getHelpSet {
-    my ($self) = @_;
-        return $self->{helpSet};
-}
-
-use java::lang::Object ();
-# use java::net::URL ();
-# use javax::help::HelpSet ();
-# use javax::swing ();
-use org::allbinary::logic::java::help::JavaHelpUtil ();
-use org::allbinary::input::automation::module::InputAutomationModuleFactoryInterface ();
-
-1;
 

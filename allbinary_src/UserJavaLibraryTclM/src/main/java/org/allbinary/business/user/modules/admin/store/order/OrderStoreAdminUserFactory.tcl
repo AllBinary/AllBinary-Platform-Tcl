@@ -11,42 +11,44 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.modules.admin.store.order
 
-package org::allbinary::business::user::modules::admin::store::order::OrderStoreAdminUserFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::business::user::UserFactoryInterface';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::OrderStoreAdminUserFactory]} {
+    oo::define ::OrderStoreAdminUserFactory superclass ::JObject
+} else {
+oo::class create ::OrderStoreAdminUserFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::OrderStoreAdminUserFactory {
+    method initDefaults_OrderStoreAdminUserFactory {} {
+    }
+    method initFields_OrderStoreAdminUserFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+    method getInstance {args} {
+        if {[llength $args] == 0} {
+        return [::OrderStoreAdminUser new]
+            return
+        }
+        if {[llength $args] == 1} {
+            lassign $args hashMap
+        return [::OrderStoreAdminUser new $hashMap]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+}
+jregisterclass {org.allbinary.business.user.modules.admin.store.order.OrderStoreAdminUserFactory} ::OrderStoreAdminUserFactory {::UserFactoryInterface}
 
-# throws Exception
-sub getInstance {
-    my ($self) = @_;
-        return 'org::allbinary::business::user::modules::admin::store::order::OrderStoreAdminUser'->new();
+namespace eval ::OrderStoreAdminUserFactory {
 }
 
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($self, $hashMap) = @_;
-        return 'org::allbinary::business::user::modules::admin::store::order::OrderStoreAdminUser'->new($hashMap);
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::business::user::UserFactoryInterface ();
-use org::allbinary::business::user::UserInterface ();
-use org::allbinary::business::user::modules::admin::store::order::OrderStoreAdminUser ();
-
-1;
 

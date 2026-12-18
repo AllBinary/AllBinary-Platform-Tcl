@@ -29,9 +29,7 @@ oo::define ::ItemIndexDx {
     }
 
     constructor {} {
-        my initDefaults_ItemIndexDx
         next
-        my initFields_ItemIndexDx
     }
     
     

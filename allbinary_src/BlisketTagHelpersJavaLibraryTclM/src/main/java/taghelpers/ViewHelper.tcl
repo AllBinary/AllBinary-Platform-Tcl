@@ -11,116 +11,109 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package taghelpers
 
-package taghelpers::ViewHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::logic::visual::transform::TransformInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{abeClientInformation} = 'org::allbinary::logic::system::security::licensing::ServiceClientInformationInterfaceFactory'->getInstance();
-    $self->{componentInterface} = undef;
-    $self->{NO_TYPE} = 0;
+if {[info object isa class ::ViewHelper]} {
+    oo::define ::ViewHelper superclass ::JObject
+} else {
+oo::class create ::ViewHelper {
+    superclass ::JObject
+}
 }
 
+oo::define ::ViewHelper {
+    method initDefaults_ViewHelper {} {
+        my variable logUtil commonStrings abeClientInformation componentInterface NO_TYPE
+        set logUtil {}
+        set commonStrings {}
+        set abeClientInformation {}
+        set componentInterface {}
+        set NO_TYPE 0
+    }
+    method initFields_ViewHelper {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset abeClientInformation [::ServiceClientInformationInterfaceFactory::getInstance]
+        
+        my jset NO_TYPE 0
+        return
+    }
+    
+    constructor {hashMap pageContext} {
+        my initDefaults_ViewHelper
+        next
+        my initFields_ViewHelper
+        my jset componentInterface [[::TransformFactory::getInstance] getInstance [my jget abeClientInformation] $hashMap $pageContext]
+    }
+    
 
-sub new {
-    my ($class, $hashMap, $pageContext) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{componentInterface} = 'org::allbinary::logic::visual::transform::TransformFactory'->getInstance()->getInstance($self->{abeClientInformation}, $hashMap, $pageContext);
-    return $self;
-}
+    method getTypeId {} {
+        return [my jget NO_TYPE]
+    }
+    
 
-
-sub getTypeId {
-    my ($self) = @_;
-        return $self->{NO_TYPE};
-}
-
-
-# throws Exception
-sub view {
-    my ($self) = @_;
+    method view {} {
+        my variable componentInterface
         try {
-            return $self->{componentInterface}->view();
-        } catch ($e) {
-            my $error = "Failed to View: ";
-            if (defined($self->{componentInterface})) {
-                $error .= ref($self->{componentInterface});
+            return [$componentInterface view]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to View: "
+            if {[expr {$componentInterface ne {}}]} {
+                set error [string cat $error [jstr [jclassname $componentInterface]]]
             } else {
-                $error .= "Unknown";
+                set error [string cat $error [jstr "Unknown"]]
             }
-            if ($taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "view()", $e);
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "view()" $e
             }
-            die $e;
+            ::error $e
         }
-}
+    }
+    
 
-
-# throws Exception
-sub toXmlDoc {
-    my ($self) = @_;
+    method toXmlDoc {} {
+        my variable componentInterface
         try {
-            die ("Hmm: " . $self->{componentInterface}->getTransformDocumentInterface()->getDoc());
-        } catch ($e) {
-            my $error = "Failed to View: ";
-            if (defined($self->{componentInterface})) {
-                $error .= ref($self->{componentInterface});
+            ::error [jexception Exception [string cat "Hmm: " [jstr [[$componentInterface getTransformDocumentInterface] getDoc]]]]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to View: "
+            if {[expr {$componentInterface ne {}}]} {
+                set error [string cat $error [jstr [jclassname $componentInterface]]]
             } else {
-                $error .= "Unknown";
+                set error [string cat $error [jstr "Unknown"]]
             }
-            if ($taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "view()", $e);
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "view()" $e
             }
-            die $e;
+            ::error $e
         }
+    }
+    
+
+    method getViewObject {} {
+        return [my jget componentInterface]
+    }
+    
+
+    method getTransformInfoInterface {} {
+        return [[my jget componentInterface] getTransformInfoInterface]
+    }
+    
+
+    method getTransformDocumentInterface {} {
+        return {}
+    }
+    
+
+    method setTransformDocumentInterface {viewDocumentInterface} {
+        return
+    }
+}
+jregisterclass {taghelpers.ViewHelper} ::ViewHelper {::TransformInterface}
+
+namespace eval ::ViewHelper {
 }
 
-
-sub getViewObject {
-    my ($self) = @_;
-        return $self->{componentInterface};
-}
-
-
-# throws Exception
-sub getTransformInfoInterface {
-    my ($self) = @_;
-        return $self->{componentInterface}->getTransformInfoInterface();
-}
-
-
-sub getTransformDocumentInterface {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub setTransformDocumentInterface {
-    my ($self, $viewDocumentInterface) = @_;
-        return;
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::system::security::licensing::ServiceClientInformationInterfaceFactory ();
-use org::allbinary::logic::visual::transform::TransformFactory ();
-use org::allbinary::logic::visual::transform::TransformInterface ();
-use org::allbinary::logic::visual::transform::data::TransformDocumentInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::allbinary::string::CommonStrings ();
-use org::w3c::dom::Document ();
-
-1;
 

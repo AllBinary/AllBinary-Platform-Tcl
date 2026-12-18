@@ -24,8 +24,9 @@ oo::class create ::RaceTrackGeographicMapCellType {
 
 oo::define ::RaceTrackGeographicMapCellType {
     method initDefaults_RaceTrackGeographicMapCellType {} {
-        my jset name {}
-        my jset travelCost 0
+        my variable name travelCost
+        set name {}
+        set travelCost 0
     }
     method initFields_RaceTrackGeographicMapCellType {} {
         
@@ -36,7 +37,6 @@ oo::define ::RaceTrackGeographicMapCellType {
     constructor {name type travelCost reset} {
         my initDefaults_RaceTrackGeographicMapCellType
         next $type $reset
-        my initFields_RaceTrackGeographicMapCellType
         my jset name $name
         my jset travelCost $travelCost
     }

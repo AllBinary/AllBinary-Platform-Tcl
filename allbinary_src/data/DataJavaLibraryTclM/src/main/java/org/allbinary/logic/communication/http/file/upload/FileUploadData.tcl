@@ -11,38 +11,60 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.http.file.upload
 
-package org::allbinary::logic::communication::http::file::upload::FileUploadData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::communication::http::file::upload::FileUploadData'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{FILE} = "download_file_permissions.xml";
-    $self->{UPLOAD_TO_FILE_PATH} = "FILE_UPLOAD_UPLOAD_TO_FILE_PATH";
-    $self->{FILE_DATA} = "FILE_UPLOAD_FILE_DATA";
+if {[info object isa class ::FileUploadData]} {
+    oo::define ::FileUploadData superclass ::JObject
+} else {
+oo::class create ::FileUploadData {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+oo::define ::FileUploadData {
+    method initDefaults_FileUploadData {} {
+        my variable FILE UPLOAD_TO_FILE_PATH FILE_DATA
+        set FILE {}
+        set UPLOAD_TO_FILE_PATH {}
+        set FILE_DATA {}
+    }
+    method initFields_FileUploadData {} {
+        my jset FILE "download_file_permissions.xml"
+        my jset UPLOAD_TO_FILE_PATH "FILE_UPLOAD_UPLOAD_TO_FILE_PATH"
+        my jset FILE_DATA "FILE_UPLOAD_FILE_DATA"
+        return
+    }
+
+    constructor {} {
+        my initDefaults_FileUploadData
+        next
+        my initFields_FileUploadData
+    }
+    
+}
+jregisterclass {org.allbinary.logic.communication.http.file.upload.FileUploadData} ::FileUploadData
+
+namespace eval ::FileUploadData {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::FileUploadData new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::FileUploadData::staticGet_instance]
+    }
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::communication::http::file::upload::FileUploadData::instance;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-
-1;
 

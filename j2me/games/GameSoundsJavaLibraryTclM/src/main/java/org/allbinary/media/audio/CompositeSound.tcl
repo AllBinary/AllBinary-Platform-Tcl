@@ -30,9 +30,7 @@ oo::define ::CompositeSound {
     }
     
     constructor {resource} {
-        my initDefaults_CompositeSound
         next $resource
-        my initFields_CompositeSound
     }
     
 

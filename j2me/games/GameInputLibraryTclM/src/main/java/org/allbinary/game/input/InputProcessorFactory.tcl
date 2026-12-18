@@ -23,7 +23,8 @@ oo::class create ::InputProcessorFactory {
 
 oo::define ::InputProcessorFactory {
     method initDefaults_InputProcessorFactory {} {
-        my jset inputProcessor {}
+        my variable inputProcessor
+        set inputProcessor {}
     }
     method initFields_InputProcessorFactory {} {
         my jset inputProcessor [::InputProcessor new]

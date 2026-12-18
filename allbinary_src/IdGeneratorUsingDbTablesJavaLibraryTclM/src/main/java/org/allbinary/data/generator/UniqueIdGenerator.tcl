@@ -11,83 +11,96 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.generator
 
-package org::allbinary::data::generator::UniqueIdGenerator;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::data::generator::IdGeneratorInterface';
-
-our $EXT = ".unq";
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{idGeneratorEntity} = undef;
-    $self->{name} = undef;
+if {[info object isa class ::UniqueIdGenerator]} {
+    oo::define ::UniqueIdGenerator superclass ::JObject
+} else {
+oo::class create ::UniqueIdGenerator {
+    superclass ::JObject
+}
 }
 
+oo::define ::UniqueIdGenerator {
+    method initDefaults_UniqueIdGenerator {} {
+        my variable logUtil idGeneratorEntity name
+        set logUtil {}
+        set idGeneratorEntity {}
+        set name {}
+    }
+    method initFields_UniqueIdGenerator {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_UniqueIdGenerator
+        next
+        my initFields_UniqueIdGenerator
+        my jset idGeneratorEntity [::IdGeneratorEntityFactory::getInstance]
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{idGeneratorEntity} = 'org::allbinary::data::tables::generator::IdGeneratorEntityFactory'->getInstance();
-    return $self;
-}
-
-
-sub initialize {
-    my ($self, $value) = @_;
+    method initialize {value} {
         try {
-            my $vector = 'org::allbinary::util::BasicArrayListD'->new();
-            $vector->add($self->{name});
-            $vector->add(("" . ($value))->toString());
-            $self->{idGeneratorEntity}->insert($vector);
-        } catch ($e) {
-            if ($org::allbinary::data::generator::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::generator::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{IDLOGGING})) {
-                my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-                $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, "initialize", $e);
+            set vector [::BasicArrayListD new]
+            $vector add [my jget name]
+            $vector add [jstr [jstr $value]]
+            [my jget idGeneratorEntity] insert $vector
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget IDLOGGING]]} {
+                set commonStrings [::CommonStrings::getInstance]
+                [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] "initialize" $e
             }
         }
-}
+    }
+    
 
+    method setFile {filePathName name} {
+        my jset name $name
+    }
+    
 
-# throws Exception
-sub setFile {
-    my ($self, $filePathName, $name) = @_;
-        $self->{name} = $name;
-}
-
-
-# throws IOException
-sub getNext {
-    my ($self) = @_;
+    method getNext {} {
+        my variable idGeneratorEntity name
         try {
-            my $idLong = $self->{idGeneratorEntity}->get($self->{name});
-            my $newValue = ("" . (int($idLong) + 1));
-            $self->{idGeneratorEntity}->update($self->{name}, $newValue);
-            return ("" . ($idLong));
-        } catch ($e) {
-            if ($org::allbinary::data::generator::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::generator::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{IDLOGGING})) {
-                my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-                $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, "getNext", $e);
+            set idLong [$idGeneratorEntity get $name]
+            set newValue [jstr [jlong [expr {[junbox $idLong longValue] + 1}]]]
+            $idGeneratorEntity update $name $newValue
+            return [jstr $idLong]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget IDLOGGING]]} {
+                set commonStrings [::CommonStrings::getInstance]
+                [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] "getNext" $e
             }
-            return "Error";
+            return "Error"
         }
+    }
+}
+jregisterclass {org.allbinary.data.generator.UniqueIdGenerator} ::UniqueIdGenerator {::IdGeneratorInterface}
+
+namespace eval ::UniqueIdGenerator {
+    variable EXTValue {}
+    variable EXTSet 0
+    proc staticGet_EXT {} {
+        variable EXTValue
+        variable EXTSet
+        if {!$EXTSet} {
+            set EXTSet 1
+            set EXTValue ".unq"
+        }
+        return $EXTValue
+    }
+    proc staticSet_EXT {value} {
+        variable EXTValue
+        variable EXTSet
+        set EXTSet 1
+        set EXTValue $value
+    }
 }
 
-use java::lang::Object ();
-# use java::io::IOException ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::data::tables::generator::IdGeneratorEntity ();
-use org::allbinary::data::tables::generator::IdGeneratorEntityFactory ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::data::generator::IdGeneratorInterface ();
-
-1;
 

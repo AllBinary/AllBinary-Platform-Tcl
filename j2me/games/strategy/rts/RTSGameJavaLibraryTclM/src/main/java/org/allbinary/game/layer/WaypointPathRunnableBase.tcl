@@ -23,11 +23,12 @@ oo::class create ::WaypointPathRunnableBase {
 
 oo::define ::WaypointPathRunnableBase {
     method initDefaults_WaypointPathRunnableBase {} {
-        my jset layerDistanceUtil {}
-        my jset pathFindingLayer {}
-        my jset targetPathFindingLayer {}
-        my jset priorityP 0
-        my jset runningP false
+        my variable layerDistanceUtil pathFindingLayer targetPathFindingLayer priorityP runningP
+        set layerDistanceUtil {}
+        set pathFindingLayer {}
+        set targetPathFindingLayer {}
+        set priorityP 0
+        set runningP false
     }
     method initFields_WaypointPathRunnableBase {} {
         my jset layerDistanceUtil [::LayerDistanceUtil::getInstance]

@@ -23,8 +23,9 @@ oo::class create ::WaypointCellPositionHistory {
 
 oo::define ::WaypointCellPositionHistory {
     method initDefaults_WaypointCellPositionHistory {} {
-        my jset positionList {}
-        my jset layerList {}
+        my variable positionList layerList
+        set positionList {}
+        set layerList {}
     }
     method initFields_WaypointCellPositionHistory {} {
         my jset positionList [::BasicArrayListD new]
@@ -54,21 +55,23 @@ oo::define ::WaypointCellPositionHistory {
     
 
     method remove {cellPosition} {
-        set index [[my jget positionList] indexOf $cellPosition]
+        my variable positionList
+        set index [$positionList indexOf $cellPosition]
         if {[expr {$index >= 0}]} {
-            [my jget positionList] removeAt $index
+            $positionList removeAt $index
             [my jget layerList] removeAt $index
         }
     }
     
 
     method removeLayer {layerInterface} {
+        my variable layerList
         set index 0
         while {[expr {$index != [expr {-1}]}]} {
-            set index [[my jget layerList] indexOf $layerInterface]
+            set index [$layerList indexOf $layerInterface]
             if {[expr {$index >= 0}]} {
                 [my jget positionList] removeAt $index
-                [my jget layerList] removeAt $index
+                $layerList removeAt $index
             }
         }
     }

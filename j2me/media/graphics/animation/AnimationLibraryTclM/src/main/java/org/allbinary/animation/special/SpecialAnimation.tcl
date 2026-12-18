@@ -31,9 +31,7 @@ oo::define ::SpecialAnimation {
     
     
     constructor {animationBehavior} {
-        my initDefaults_SpecialAnimation
         next $animationBehavior
-        my initFields_SpecialAnimation
     }
     
 

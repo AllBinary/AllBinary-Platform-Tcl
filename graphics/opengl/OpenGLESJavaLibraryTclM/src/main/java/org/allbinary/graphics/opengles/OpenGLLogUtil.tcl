@@ -11,9 +11,10 @@ oo::class create ::OpenGLLogUtil {
 
 oo::define ::OpenGLLogUtil {
     method initDefaults_OpenGLLogUtil {} {
-        my jset MAX_TEXTURE {}
-        my jset LOG_ERROR {}
-        my jset IMAGE {}
+        my variable MAX_TEXTURE LOG_ERROR IMAGE
+        set MAX_TEXTURE {}
+        set LOG_ERROR {}
+        set IMAGE {}
     }
     method initFields_OpenGLLogUtil {} {
         my jset MAX_TEXTURE " Max Texture Size: "

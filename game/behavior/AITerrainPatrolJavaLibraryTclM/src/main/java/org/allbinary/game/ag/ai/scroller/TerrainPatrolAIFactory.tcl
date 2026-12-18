@@ -29,9 +29,7 @@ oo::define ::TerrainPatrolAIFactory {
     }
 
     constructor {} {
-        my initDefaults_TerrainPatrolAIFactory
         next
-        my initFields_TerrainPatrolAIFactory
     }
     
 

@@ -11,155 +11,194 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.image.gui
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::JPanel ::Thread}
 
-package org::allbinary::image::gui::CreateIconImagesJPanel;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::media::image::ImageProcessorInputCompositeInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{imageProcessorInput} = undef;
-    $self->{aboveJButton} = undef;
+if {[info object isa class ::CreateIconImagesJPanel]} {
+    oo::define ::CreateIconImagesJPanel superclass ::JPanel
+} else {
+oo::class create ::CreateIconImagesJPanel {
+    superclass ::JPanel
+}
 }
 
-
-sub new {
-    my ($class, $imageProcessorInput) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        # super(...) made $self above
-        $self->initComponents();
-        $self->{imageProcessorInput} = $imageProcessorInput;
-        my $numberStringArray = [(undef) x (101)];
-        $numberStringArray->[0] = ("" . (-1));
-        for (my $index = 1; $index < 100; $index++) {
-            $numberStringArray->[$index] = ("" . ($index));
+oo::define ::CreateIconImagesJPanel {
+    method initDefaults_CreateIconImagesJPanel {} {
+        my variable logUtil commonStrings imageProcessorInput aboveJButton
+        set logUtil {}
+        set commonStrings {}
+        set imageProcessorInput {}
+        set aboveJButton {}
+    }
+    method initFields_CreateIconImagesJPanel {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        
+        
+        return
+    }
+    
+    constructor {imageProcessorInput} {
+        my initDefaults_CreateIconImagesJPanel
+        next
+        my initFields_CreateIconImagesJPanel
+        my initComponents
+        my jset imageProcessorInput $imageProcessorInput
+        set numberStringArray [jarray 101 {} {ClassOrInterfaceType}]
+        $numberStringArray set 0 [jstr [expr {-1}]]
+        for {set index 1} {[expr {$index < 100}]} {jpostincr index 1} {
+            $numberStringArray set $index [jstr $index]
         }
-        my $araster = $self->{imageProcessorInput}->getBufferedImageArray()->[0]->getAlphaRaster();
-        if (!defined($araster)) {
-            print("there is no Alpha channel!!!!!!!!!", "\n");
+        set araster [[[[my jget imageProcessorInput] getBufferedImageArray] get 0] getAlphaRaster]
+        if {[expr {$araster eq {}}]} {
+            puts [jstr "there is no Alpha channel!!!!!!!!!"]
         } else {
-            print("Alpha channel found !", "\n");
+            puts [jstr "Alpha channel found !"]
         }
-    return $self;
+    }
+    
+
+    method process {} {
+        [::CreateIconImagesJPanel_CreateIconImagesJPanel_Anon_process_1 new [self]] start
+    }
+    
+
+    method getImageProcessorInput {} {
+        return [my jget imageProcessorInput]
+    }
+    
+
+    method setImageProcessorInput {imageProcessorInput} {
+        my jset imageProcessorInput $imageProcessorInput
+    }
+    
+
+    method initComponents {} {
+        my variable aboveJButton
+        my jset aboveJButton [::JButton new]
+        $aboveJButton setText "Process"
+        $aboveJButton addActionListener [::CreateIconImagesJPanel_CreateIconImagesJPanel_Anon_initComponents_1 new [self]]
+        set layout [::GroupLayout new [self]]
+        my setLayout $layout
+        $layout setHorizontalGroup [[$layout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGroup [[[$layout createSequentialGroup] addComponent $aboveJButton] addGap 0 335 [::Short::staticGet_MAX_VALUE]]]
+        $layout setVerticalGroup [[$layout createParallelGroup [[::GroupLayout::staticGet_Alignment] jget LEADING]] addGroup [[[[$layout createSequentialGroup] addContainerGap] addComponent $aboveJButton] addContainerGap 286 [::Short::staticGet_MAX_VALUE]]]
+    }
+    
+
+    method aboveJButtonActionPerformed {evt} {
+        my process
+    }
+}
+jregisterclass {org.allbinary.image.gui.CreateIconImagesJPanel} ::CreateIconImagesJPanel {::ImageProcessorInputCompositeInterface}
+
+namespace eval ::CreateIconImagesJPanel {
 }
 
+if {[info object isa class ::CreateIconImagesJPanel_CreateIconImagesJPanel_Anon_process_1]} {
+    oo::define ::CreateIconImagesJPanel_CreateIconImagesJPanel_Anon_process_1 superclass ::Thread
+} else {
+oo::class create ::CreateIconImagesJPanel_CreateIconImagesJPanel_Anon_process_1 {
+    superclass ::Thread
+}
+}
 
-sub process {
-    my ($self) = @_;
-        do {
-            package java::lang::Thread::AnonymousN66679 { our @ISA = ('java::lang::Thread', 'java::lang::Object');
+oo::define ::CreateIconImagesJPanel_CreateIconImagesJPanel_Anon_process_1 {
+    method initDefaults_CreateIconImagesJPanel_CreateIconImagesJPanel_Anon_process_1 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_CreateIconImagesJPanel_CreateIconImagesJPanel_Anon_process_1 {} {
             
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_CreateIconImagesJPanel_CreateIconImagesJPanel_Anon_process_1
+            next
+            my jset jouter $jouter
+        }
+        
 
-            sub run {
-                my ($self) = @_;
-                my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-                try {
-                    my $imageUtil = 'org::allbinary::media::image::ImageUtil'->getInstance();
-                    my $stringMaker = 'org::allbinary::logic::string::StringMaker'->new();
-                    my $imageProcessorInput = $self->getImageProcessorInput();
-                    my $files = $imageProcessorInput->getFiles();
-                    my $iconWidthList = 'org::allbinary::util::BasicArrayListD'->new();
-                    my $iconHeightList = 'org::allbinary::util::BasicArrayListD'->new();
-                    $iconWidthList->add(864);
-                    $iconHeightList->add(864);
-                    my $ANDROID = "android-icon-";
-                    my $IOS = "ios-icon-";
-                    my $size = $iconWidthList->size();
-                    my $width = 0;
-                    my $height = 0;
-                    for (my $index2 = 0; $index2 < $size; $index2++) {
-                        $width = int(($iconWidthList->get($index2)));
-                        $height = int(($iconHeightList->get($index2)));
-                        my $generatedBufferedImageArray = $imageUtil->createBufferedImage3($imageProcessorInput->getBufferedImageArray(), $width, $height, 1);
-                        my $imagePersistanceUtil = 'org::allbinary::media::image::ImagePersistanceUtil'->getInstance();
-                        for (my $index = 0; $index < scalar(@{$generatedBufferedImageArray}); $index++) {
-                            my $filePath = $files->[$index]->getAbsolutePath();
-                            my $endIndex = rindex($filePath, "\\");
-                            my $path = substr($filePath, 0, ($endIndex + 1) - (0));
-                            $stringMaker->delete(0, $stringMaker->length());
-                            $stringMaker->append($path)->append($ANDROID)->appendint($width)->append('org::allbinary::graphics::displayable::CanvasStrings'->getInstance()->{_PNG});
-                            my $newFilePath = $stringMaker->toString();
-                            $imagePersistanceUtil->saveWithBatik('org::allbinary::logic::io::file::AbFile'->createAbFile($newFilePath), $generatedBufferedImageArray->[$index]);
-                            $stringMaker->delete(0, $stringMaker->length());
-                            $stringMaker->append($path)->append($IOS)->appendint($width)->append('org::allbinary::graphics::displayable::CanvasStrings'->getInstance()->{_PNG});
-                            $newFilePath = $stringMaker->toString();
-                            $imagePersistanceUtil->saveWithBatik('org::allbinary::logic::io::file::AbFile'->createAbFile($newFilePath), $generatedBufferedImageArray->[$index]);
-                        }
+        method run {} {
+        my variable jouter
+            set logUtil [::LogUtil::getInstance]
+            try {
+                set imageUtil [::ImageUtil::getInstance]
+                set stringMaker [::StringMaker new]
+                set imageProcessorInput [$jouter getImageProcessorInput]
+                set files [$imageProcessorInput getFiles]
+                set iconWidthList [::BasicArrayListD new]
+                set iconHeightList [::BasicArrayListD new]
+                $iconWidthList add 864
+                $iconHeightList add 864
+                set ANDROID "android-icon-"
+                set IOS "ios-icon-"
+                set size [$iconWidthList size]
+                set width 0
+                set height 0
+                for {set index2 0} {[expr {$index2 < $size}]} {jpostincr index2 1} {
+                    set width [junbox [$iconWidthList get $index2] intValue]
+                    set height [junbox [$iconHeightList get $index2] intValue]
+                    set generatedBufferedImageArray [$imageUtil createBufferedImage3 [$imageProcessorInput getBufferedImageArray] $width $height true]
+                    set imagePersistanceUtil [::ImagePersistanceUtil::getInstance]
+                    for {set index 0} {[expr {$index < [$generatedBufferedImageArray length]}]} {jpostincr index 1} {
+                        set filePath [[$files get $index] getAbsolutePath]
+                        set endIndex [jstringfind $filePath [jchar [scan "\\" %c]] last]
+                        set path [jsubstring $filePath 0 [jint [expr {$endIndex + 1}]]]
+                        $stringMaker delete 0 [$stringMaker length]
+                        [[[$stringMaker append $path] append $ANDROID] appendint $width] append [[::CanvasStrings::getInstance] jget _PNG]
+                        set newFilePath [jstr $stringMaker]
+                        $imagePersistanceUtil saveWithBatik [::AbFile::createAbFile $newFilePath] [$generatedBufferedImageArray get $index]
+                        $stringMaker delete 0 [$stringMaker length]
+                        [[[$stringMaker append $path] append $IOS] appendint $width] append [[::CanvasStrings::getInstance] jget _PNG]
+                        set newFilePath [jstr $stringMaker]
+                        $imagePersistanceUtil saveWithBatik [::AbFile::createAbFile $newFilePath] [$generatedBufferedImageArray get $index]
                     }
-                    $self->getParent()->repaint();
-                } catch ($e) {
-                    $logUtil->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{RUN}, $e);
                 }
+                [$jouter getParent] repaint
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+                $logUtil put [[$jouter jget commonStrings] jget EXCEPTION] [self] [[$jouter jget commonStrings] jget RUN] $e
             }
-            }
-            'java::lang::Thread::AnonymousN66679'->can('new') ? 'java::lang::Thread::AnonymousN66679'->new() : bless({}, 'java::lang::Thread::AnonymousN66679')
-        }->start();
+        }
+}
+jregisterclass {org.allbinary.image.gui.CreateIconImagesJPanel_CreateIconImagesJPanel_Anon_process_1} ::CreateIconImagesJPanel_CreateIconImagesJPanel_Anon_process_1
+
+namespace eval ::CreateIconImagesJPanel_CreateIconImagesJPanel_Anon_process_1 {
 }
 
-
-sub getImageProcessorInput {
-    my ($self) = @_;
-        return $self->{imageProcessorInput};
+if {[info object isa class ::CreateIconImagesJPanel_CreateIconImagesJPanel_Anon_initComponents_1]} {
+    oo::define ::CreateIconImagesJPanel_CreateIconImagesJPanel_Anon_initComponents_1 superclass ::JObject
+} else {
+oo::class create ::CreateIconImagesJPanel_CreateIconImagesJPanel_Anon_initComponents_1 {
+    superclass ::JObject
+}
 }
 
-
-sub setImageProcessorInput {
-    my ($self, $imageProcessorInput) = @_;
-        $self->{imageProcessorInput} = $imageProcessorInput;
-}
-
-
-sub initComponents {
-    my ($self) = @_;
-        $self->{aboveJButton} = 'javax::swing::JButton'->new();
-        $self->{aboveJButton}->setText("Process");
-        $self->{aboveJButton}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN68821 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+oo::define ::CreateIconImagesJPanel_CreateIconImagesJPanel_Anon_initComponents_1 {
+    method initDefaults_CreateIconImagesJPanel_CreateIconImagesJPanel_Anon_initComponents_1 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_CreateIconImagesJPanel_CreateIconImagesJPanel_Anon_initComponents_1 {} {
             
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_CreateIconImagesJPanel_CreateIconImagesJPanel_Anon_initComponents_1
+        next
+            my jset jouter $jouter
+        }
+        
 
-            sub actionPerformed {
-                my ($self, $evt) = @_;
-                $self->aboveJButtonActionPerformed($evt);
-            }
-            }
-            'java::awt::event::ActionListener::AnonymousN68821'->can('new') ? 'java::awt::event::ActionListener::AnonymousN68821'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN68821')
-        });
-        my $layout = 'javax::swing::GroupLayout'->new($self);
-        $self->setLayout($layout);
-        $layout->setHorizontalGroup($layout->createParallelGroup($org::allbinary::image::gui::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGroup($layout->createSequentialGroup()->addComponent($self->{aboveJButton})->addGap(0, 335, 32767)));
-        $layout->setVerticalGroup($layout->createParallelGroup($org::allbinary::image::gui::javax::swing->{GroupLayout}->{Alignment}->{LEADING})->addGroup($layout->createSequentialGroup()->addContainerGap()->addComponent($self->{aboveJButton})->addContainerGap(286, 32767)));
+        method actionPerformed {evt} {
+            [my jget jouter] aboveJButtonActionPerformed $evt
+        }
+}
+jregisterclass {org.allbinary.image.gui.CreateIconImagesJPanel_CreateIconImagesJPanel_Anon_initComponents_1} ::CreateIconImagesJPanel_CreateIconImagesJPanel_Anon_initComponents_1 {::ActionListener}
+
+namespace eval ::CreateIconImagesJPanel_CreateIconImagesJPanel_Anon_initComponents_1 {
 }
 
-
-sub aboveJButtonActionPerformed {
-    my ($self, $evt) = @_;
-        $self->process();
-}
-
-use java::lang::Object ();
-# use java::awt::image::BufferedImage ();
-# use java::awt::image::Raster ();
-use java::io::File ();
-use org::allbinary::graphics::displayable::CanvasStrings ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::media::image::ImagePersistanceUtil ();
-use org::allbinary::media::image::ImageProcessorInput ();
-use org::allbinary::media::image::ImageProcessorInputCompositeInterface ();
-use org::allbinary::media::image::ImageUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use java::lang::System ();
-use java::lang::Thread ();
-
-1;
 

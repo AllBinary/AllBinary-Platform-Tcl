@@ -24,9 +24,10 @@ oo::class create ::LivesHudWidget {
 
 oo::define ::LivesHudWidget {
     method initDefaults_LivesHudWidget {} {
-        my jset lifeInterface {}
-        my jset xArray {}
-        my jset animationInterface {}
+        my variable lifeInterface xArray animationInterface
+        set lifeInterface {}
+        set xArray {}
+        set animationInterface {}
     }
     method initFields_LivesHudWidget {} {
         
@@ -38,7 +39,6 @@ oo::define ::LivesHudWidget {
     constructor {animationInterface lifeInterface location direction} {
         my initDefaults_LivesHudWidget
         next $location $direction 2 [[::BasicColorFactory::getInstance] jget WHITE]
-        my initFields_LivesHudWidget
         my jset lifeInterface $lifeInterface
         set size [jint [[my getLifeInterface] getMaxlives]]
         my jset xArray [jarray $size 0 {INT}]

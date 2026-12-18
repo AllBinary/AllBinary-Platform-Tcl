@@ -24,7 +24,8 @@ oo::class create ::MultipleScrollSelectionFormRectPaintable {
 
 oo::define ::MultipleScrollSelectionFormRectPaintable {
     method initDefaults_MultipleScrollSelectionFormRectPaintable {} {
-        my jset multipleScrollSelectionForm {}
+        my variable multipleScrollSelectionForm
+        set multipleScrollSelectionForm {}
     }
     method initFields_MultipleScrollSelectionFormRectPaintable {} {
         
@@ -34,7 +35,6 @@ oo::define ::MultipleScrollSelectionFormRectPaintable {
     constructor {multipleScrollSelectionForm} {
         my initDefaults_MultipleScrollSelectionFormRectPaintable
         next
-        my initFields_MultipleScrollSelectionFormRectPaintable
         my jset multipleScrollSelectionForm $multipleScrollSelectionForm
     }
     

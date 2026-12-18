@@ -11,100 +11,98 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.theme
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Validation}
 
-package org::allbinary::logic::visual::theme::ThemesValidation;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::control::validate::Validation','org::allbinary::data::tree::dom::DomNodeInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{themeVector} = undef;
+if {[info object isa class ::ThemesValidation]} {
+    oo::define ::ThemesValidation superclass ::Validation
+} else {
+oo::class create ::ThemesValidation {
+    superclass ::Validation
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new0(@arguments) if scalar(@arguments) == 0;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of ThemesValidation takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new0 {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{themeVector} = 'org::allbinary::util::BasicArrayListD'->new();
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $node) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $hashMap) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
-}
-
-
-sub isValid {
-    my ($self) = @_;
-        return 1;
-}
-
-
-sub validationInfo {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub toValidationInfoDoc {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub toValidationInfoNode {
-    my ($self, $document) = @_;
-        return undef;
-}
-
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-        my $node = $document->createElement('org::allbinary::logic::visual::theme::ThemesData'->getInstance()->{NAME});
-        my $size = $self->{themeVector}->size();
-        for (my $i = 0; $i < $size; $i++) {
-            my $themeDomNodeInterface = $self->{themeVector}->get($i);
-            $node->appendChild($themeDomNodeInterface->toXmlNode($document));
+oo::define ::ThemesValidation {
+    method initDefaults_ThemesValidation {} {
+        my variable themeVector
+        set themeVector {}
+    }
+    method initFields_ThemesValidation {} {
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_ThemesValidation
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 0} {
+                lappend jctorCalls [list jctor_ThemesValidation_1 {*}$jctorArgs]
+                next 
+                break
+            }
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {Node}]} {
+                lassign $jctorArgs node
+                lappend jctorCalls [list jctor_ThemesValidation_2 {*}$jctorArgs]
+                next 
+                break
+            }
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {HashMap}]} {
+                lassign $jctorArgs hashMap
+                lappend jctorCalls [list jctor_ThemesValidation_3 {*}$jctorArgs]
+                next 
+                break
+            }
+            ::error "No matching ThemesValidation constructor for [llength $jctorArgs] arguments"
         }
-        return $node;
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_ThemesValidation_1 {} {
+        my jset themeVector [::BasicArrayListD new]
+    }
+    
+    method jctor_ThemesValidation_2 {node} {
+    }
+    
+    method jctor_ThemesValidation_3 {hashMap} {
+    }
+    
+
+    method isValid {} {
+        return true
+    }
+    
+
+    method validationInfo {} {
+        return {}
+    }
+    
+
+    method toValidationInfoDoc {} {
+        return {}
+    }
+    
+
+    method toValidationInfoNode {document} {
+        return {}
+    }
+    
+
+    method toXmlNode {document} {
+        my variable themeVector
+        set node [$document createElement [[::ThemesData::getInstance] jget NAME]]
+        set size [$themeVector size]
+        for {set i 0} {[expr {$i < $size}]} {jpostincr i 1} {
+            set themeDomNodeInterface [$themeVector get $i]
+            $node appendChild [$themeDomNodeInterface toXmlNode $document]
+        }
+        return $node
+    }
+}
+jregisterclass {org.allbinary.logic.visual.theme.ThemesValidation} ::ThemesValidation {::DomNodeInterface}
+
+namespace eval ::ThemesValidation {
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::control::validate::Validation ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::logic::visual::theme::ThemesData ();
-
-1;
 

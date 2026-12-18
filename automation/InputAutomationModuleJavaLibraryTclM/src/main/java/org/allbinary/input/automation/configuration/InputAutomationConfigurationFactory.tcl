@@ -11,81 +11,88 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.configuration
 
-package org::allbinary::input::automation::configuration::InputAutomationConfigurationFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::input::automation::configuration::InputAutomationConfigurationFactory'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{inputAutomationConfiguration} = undef;
+if {[info object isa class ::InputAutomationConfigurationFactory]} {
+    oo::define ::InputAutomationConfigurationFactory superclass ::JObject
+} else {
+oo::class create ::InputAutomationConfigurationFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::InputAutomationConfigurationFactory {
+    method initDefaults_InputAutomationConfigurationFactory {} {
+        my variable logUtil inputAutomationConfiguration
+        set logUtil {}
+        set inputAutomationConfiguration {}
+    }
+    method initFields_InputAutomationConfigurationFactory {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset inputAutomationConfiguration {}
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_InputAutomationConfigurationFactory
+        next
+        my initFields_InputAutomationConfigurationFactory
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::input::automation::configuration::InputAutomationConfigurationFactory::instance;
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-# throws Exception
-sub init {
-    my ($self, $abeClientInformation) = @_;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        my $INPUT_AUTOMATION_CONFIGURATION = "InputAutomationConfiguration";
-        my $file = 'org::allbinary::input::automation::configuration::InputAutomationConfiguration'->getFile();
-        if ($file->isFile()) {
-            $logUtil->putF("LoadingConfiguration", $INPUT_AUTOMATION_CONFIGURATION, $commonStrings->{INIT});
-            my $jaxbContext = 'javax::xml::bind::JAXBContext'->newInstance('org::allbinary::input::automation::configuration::InputAutomationConfiguration');
-            my $unmarshaller = $jaxbContext->createUnmarshaller();
-            my $root = $unmarshaller->unmarshal('javax::xml::transform::stream::StreamSource'->new('java::io::FileInputStream'->new($file)), 'org::allbinary::input::automation::configuration::InputAutomationConfiguration');
-            $self->{inputAutomationConfiguration} = $root->getValue();
-            my $inputAutomationModuleConfigurationList = $self->{inputAutomationConfiguration}->getInputAutomationModuleConfigurationList();
-            $logUtil->putF("isInstalled: " . $self->{inputAutomationConfiguration}->isInstalled() . " inputAutomationModuleConfigurationList: " . $inputAutomationModuleConfigurationList, $INPUT_AUTOMATION_CONFIGURATION, $commonStrings->{INIT});
-            if (defined($inputAutomationModuleConfigurationList)) {
-                my $size = $inputAutomationModuleConfigurationList->size();
-                my $inputAutomationModuleConfiguration = undef;
-                for (my $index = 0; $index < $size; $index++) {
-                    $inputAutomationModuleConfiguration = $inputAutomationModuleConfigurationList->get($index);
-                    $inputAutomationModuleConfiguration->init($abeClientInformation);
+    method init {abeClientInformation} {
+        my variable inputAutomationConfiguration
+        set logUtil [::LogUtil::getInstance]
+        set commonStrings [::CommonStrings::getInstance]
+        set INPUT_AUTOMATION_CONFIGURATION "InputAutomationConfiguration"
+        set file [::InputAutomationConfiguration::getFile]
+        if {[$file isFile]} {
+            $logUtil putF "LoadingConfiguration" $INPUT_AUTOMATION_CONFIGURATION [$commonStrings jget INIT]
+            set jaxbContext [::JAXBContext::newInstance {::InputAutomationConfiguration}]
+            set unmarshaller [$jaxbContext createUnmarshaller]
+            set root [$unmarshaller unmarshal [::StreamSource new [::FileInputStream new $file]] {::InputAutomationConfiguration}]
+            my jset inputAutomationConfiguration [$root getValue]
+            set inputAutomationModuleConfigurationList [$inputAutomationConfiguration getInputAutomationModuleConfigurationList]
+            $logUtil putF [string cat [string cat [string cat "isInstalled: " [jstr [$inputAutomationConfiguration isInstalled]]] " inputAutomationModuleConfigurationList: "] [jstr $inputAutomationModuleConfigurationList]] $INPUT_AUTOMATION_CONFIGURATION [$commonStrings jget INIT]
+            if {[expr {$inputAutomationModuleConfigurationList ne {}}]} {
+                set size [$inputAutomationModuleConfigurationList size]
+                set inputAutomationModuleConfiguration {}
+                for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                    set inputAutomationModuleConfiguration [$inputAutomationModuleConfigurationList get $index]
+                    $inputAutomationModuleConfiguration init $abeClientInformation
                 }
             }
-            $logUtil->putF("LoadedConfiguration", $INPUT_AUTOMATION_CONFIGURATION, $commonStrings->{INIT});
+            $logUtil putF "LoadedConfiguration" $INPUT_AUTOMATION_CONFIGURATION [$commonStrings jget INIT]
         } else {
-            $logUtil->putF("New Configuration", $INPUT_AUTOMATION_CONFIGURATION, $commonStrings->{INIT});
-            $self->{inputAutomationConfiguration} = 'org::allbinary::input::automation::configuration::InputAutomationConfiguration'->new();
+            $logUtil putF "New Configuration" $INPUT_AUTOMATION_CONFIGURATION [$commonStrings jget INIT]
+            my jset inputAutomationConfiguration [::InputAutomationConfiguration new]
         }
+    }
+}
+jregisterclass {org.allbinary.input.automation.configuration.InputAutomationConfigurationFactory} ::InputAutomationConfigurationFactory
+
+namespace eval ::InputAutomationConfigurationFactory {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::InputAutomationConfigurationFactory new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::InputAutomationConfigurationFactory::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use java::io::File ();
-# use java::io::FileInputStream ();
-# use java::util::List ();
-# use javax::xml::bind::JAXBContext ();
-# use javax::xml::bind::JAXBElement ();
-# use javax::xml::bind::Unmarshaller ();
-# use javax::xml::transform::stream::StreamSource ();
-use org::allbinary::input::automation::module::configuration::InputAutomationModuleConfiguration ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::input::automation::configuration::InputAutomationConfiguration ();
-
-1;
 

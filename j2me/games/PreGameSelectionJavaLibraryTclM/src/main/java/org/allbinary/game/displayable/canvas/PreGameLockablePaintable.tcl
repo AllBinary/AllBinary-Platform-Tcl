@@ -24,8 +24,9 @@ oo::class create ::PreGameLockablePaintable {
 
 oo::define ::PreGameLockablePaintable {
     method initDefaults_PreGameLockablePaintable {} {
-        my jset halfWidth 0
-        my jset paintableForm {}
+        my variable halfWidth paintableForm
+        set halfWidth 0
+        set paintableForm {}
     }
     method initFields_PreGameLockablePaintable {} {
         
@@ -36,7 +37,6 @@ oo::define ::PreGameLockablePaintable {
     constructor {paintableForm lockedIndex} {
         my initDefaults_PreGameLockablePaintable
         next $lockedIndex
-        my initFields_PreGameLockablePaintable
         my jset paintableForm $paintableForm
         my jset halfWidth [jdiv [[[::GameFeatureImageCacheFactory::getInstance] getWithKey [[::LockedResources::getInstance] jget LOCKED_DEMO_GAME_FEATURE_RESOURCE]] getWidth] 2]
     }

@@ -11,17 +11,26 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.control.contraints.size
 
-# Java interface
-package org::allbinary::logic::control::contraints::size::SizeConstraintInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::control::contraints::MinMaxIntConstraintInterface';
+if {[info object isa class ::SizeConstraintInterface]} {
+    oo::define ::SizeConstraintInterface superclass ::JObject
+} else {
+oo::class create ::SizeConstraintInterface {
+    superclass ::JObject
+}
+}
 
+oo::define ::SizeConstraintInterface {
+    method initDefaults_SizeConstraintInterface {} {
+    }
+    method initFields_SizeConstraintInterface {} {
+        return
+    }
+}
+jregisterclass {org.allbinary.logic.control.contraints.size.SizeConstraintInterface} ::SizeConstraintInterface {::MinMaxIntConstraintInterface}
 
-use org::allbinary::logic::control::contraints::MinMaxIntConstraintInterface ();
+namespace eval ::SizeConstraintInterface {
+}
 
-1;
 

@@ -11,42 +11,61 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tables.advertisement.sales
 
-package org::allbinary::data::tables::advertisement::sales::AffiliateSalesEntityFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $CLASSNAME = "org.allbinary.data.tables.AffiliatesSalesEntity";
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::AffiliateSalesEntityFactory]} {
+    oo::define ::AffiliateSalesEntityFactory superclass ::JObject
+} else {
+oo::class create ::AffiliateSalesEntityFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::AffiliateSalesEntityFactory {
+    method initDefaults_AffiliateSalesEntityFactory {} {
+    }
+    method initFields_AffiliateSalesEntityFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.data.tables.advertisement.sales.AffiliateSalesEntityFactory} ::AffiliateSalesEntityFactory
 
-sub getInstance {
-    my ($class) = @_;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-        try {
-            return 'org::allbinary::data::tables::advertisement::sales::AffiliateSalesEntity'->new();
-        } catch ($e) {
-            if ($org::allbinary::data::tables::advertisement::sales::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::advertisement::sales::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{ENTITYFACTORYERROR})) {
-                my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-                $logUtil->put($commonStrings->{EXCEPTION}, "AffiliateEntityFactory", $commonStrings->{GET_INSTANCE}, $e);
-            }
-            return undef;
+namespace eval ::AffiliateSalesEntityFactory {
+    variable CLASSNAMEValue {}
+    variable CLASSNAMESet 0
+    proc staticGet_CLASSNAME {} {
+        variable CLASSNAMEValue
+        variable CLASSNAMESet
+        if {!$CLASSNAMESet} {
+            set CLASSNAMESet 1
+            set CLASSNAMEValue "org.allbinary.data.tables.AffiliatesSalesEntity"
         }
+        return $CLASSNAMEValue
+    }
+    proc staticSet_CLASSNAME {value} {
+        variable CLASSNAMEValue
+        variable CLASSNAMESet
+        set CLASSNAMESet 1
+        set CLASSNAMEValue $value
+    }
+    proc getInstance {} {
+        set logUtil [::LogUtil::getInstance]
+        try {
+            return [::AffiliateSalesEntity new]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget ENTITYFACTORYERROR]]} {
+                set commonStrings [::CommonStrings::getInstance]
+                $logUtil put [$commonStrings jget EXCEPTION] "AffiliateEntityFactory" [$commonStrings jget GET_INSTANCE] $e
+            }
+            return {}
+        }
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::data::tables::advertisement::sales::AffiliateSalesEntity ();
-
-1;
 

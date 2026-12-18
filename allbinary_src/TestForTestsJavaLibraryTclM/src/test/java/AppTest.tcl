@@ -1,44 +1,45 @@
 # Generated Code Do Not Modify
 
-package AppTest;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::AppTest]} {
+    oo::define ::AppTest superclass ::JObject
+} else {
+oo::class create ::AppTest {
+    superclass ::JObject
+}
 }
 
+oo::define ::AppTest {
+    method initDefaults_AppTest {} {
+    }
+    method initFields_AppTest {} {
+        return
+    }
 
-sub testAddition {
-    my ($self) = @_;
-        'org::junit::jupiter::api::Assertions'->assertEquals(2, 1 + 1);
+    constructor {} {
+        next
+    }
+    
+
+    method testAddition {} {
+        ::Assertions::assertEquals 2 [jint [expr {1 + 1}]]
+    }
+    
+
+    method testStringEquality {} {
+        set expected "Hello World!"
+        set actual "Hello World!"
+        ::Assertions::assertEquals $expected $actual
+    }
+    
+
+    method testBooleanAssertions {} {
+        ::Assertions::assertTrue true
+        ::Assertions::assertFalse false
+    }
+}
+jregisterclass {AppTest} ::AppTest
+
+namespace eval ::AppTest {
 }
 
-
-sub testStringEquality {
-    my ($self) = @_;
-        my $expected = "Hello World!";
-        my $actual = "Hello World!";
-        'org::junit::jupiter::api::Assertions'->assertEquals($expected, $actual);
-}
-
-
-sub testBooleanAssertions {
-    my ($self) = @_;
-        'org::junit::jupiter::api::Assertions'->assertTrue(1);
-        'org::junit::jupiter::api::Assertions'->assertFalse(0);
-}
-
-use java::lang::Object ();
-use org::junit::jupiter::api::Assertions ();
-use org::junit::jupiter::api::DisplayName ();
-use org::junit::jupiter::api::Test ();
-
-1;
 

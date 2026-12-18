@@ -12,7 +12,8 @@ oo::class create ::FontDebugBase {
 
 oo::define ::FontDebugBase {
     method initDefaults_FontDebugBase {} {
-        my jset SET_FONT {}
+        my variable SET_FONT
+        set SET_FONT {}
     }
     method initFields_FontDebugBase {} {
         my jset SET_FONT "setFont"

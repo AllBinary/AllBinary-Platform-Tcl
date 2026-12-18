@@ -23,8 +23,9 @@ oo::class create ::GravityUtil {
 
 oo::define ::GravityUtil {
     method initDefaults_GravityUtil {} {
-        my jset GAME_GRAVITY_VELOCITY 0
-        my jset MAX_GAME_VELOCITY 0
+        my variable GAME_GRAVITY_VELOCITY MAX_GAME_VELOCITY
+        set GAME_GRAVITY_VELOCITY 0
+        set MAX_GAME_VELOCITY 0
     }
     method initFields_GravityUtil {} {
         my jset GAME_GRAVITY_VELOCITY 1800

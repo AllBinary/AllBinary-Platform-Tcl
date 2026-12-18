@@ -24,8 +24,9 @@ oo::class create ::StdUtil {
 
 oo::define ::StdUtil {
     method initDefaults_StdUtil {} {
-        my jset EMPTY_VECTOR {}
-        my jset NULL_TABLE {}
+        my variable EMPTY_VECTOR NULL_TABLE
+        set EMPTY_VECTOR {}
+        set NULL_TABLE {}
     }
     method initFields_StdUtil {} {
         my jset EMPTY_VECTOR [my createVector]

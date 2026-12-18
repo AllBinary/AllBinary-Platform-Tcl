@@ -23,13 +23,14 @@ oo::class create ::Layer {
 
 oo::define ::Layer {
     method initDefaults_Layer {} {
-        my jset logUtil {}
-        my jset x 0
-        my jset y 0
-        my jset z 0
-        my jset width 0
-        my jset height 0
-        my jset visible false
+        my variable logUtil x y z width height visible
+        set logUtil {}
+        set x 0
+        set y 0
+        set z 0
+        set width 0
+        set height 0
+        set visible false
     }
     method initFields_Layer {} {
         my jset logUtil [::LogUtil::getInstance]

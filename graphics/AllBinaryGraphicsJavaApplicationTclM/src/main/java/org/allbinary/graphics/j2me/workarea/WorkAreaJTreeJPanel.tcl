@@ -11,400 +11,530 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.graphics.j2me.workarea
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::JPanel ::MouseAdapter ::MouseAdapter ::MouseAdapter ::MouseAdapter ::MouseAdapter}
 
-package org::allbinary::graphics::j2me::workarea::WorkAreaJTreeJPanel;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use Scalar::Util ();
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{rootTreeNode} = undef;
-    $self->{workAreaJTree} = undef;
-    $self->{highlightedBasicArrayList} = undef;
-    $self->{copyJMenuItem} = undef;
-    $self->{deleteJMenuItem} = undef;
-    $self->{itemJPopupMenu} = undef;
-    $self->{itemJScrollPane1} = undef;
-    $self->{rotateJMenuItem} = undef;
-    $self->{workAreaPropertiesJPanel} = undef;
+if {[info object isa class ::WorkAreaJTreeJPanel]} {
+    oo::define ::WorkAreaJTreeJPanel superclass ::JPanel
+} else {
+oo::class create ::WorkAreaJTreeJPanel {
+    superclass ::JPanel
+}
 }
 
+oo::define ::WorkAreaJTreeJPanel {
+    method initDefaults_WorkAreaJTreeJPanel {} {
+        my variable logUtil commonStrings rootTreeNode workAreaJTree highlightedBasicArrayList copyJMenuItem deleteJMenuItem itemJPopupMenu itemJScrollPane1 rotateJMenuItem workAreaPropertiesJPanel
+        set logUtil {}
+        set commonStrings {}
+        set rootTreeNode {}
+        set workAreaJTree {}
+        set highlightedBasicArrayList {}
+        set copyJMenuItem {}
+        set deleteJMenuItem {}
+        set itemJPopupMenu {}
+        set itemJScrollPane1 {}
+        set rotateJMenuItem {}
+        set workAreaPropertiesJPanel {}
+    }
+    method initFields_WorkAreaJTreeJPanel {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {workAreaName} {
+        my initDefaults_WorkAreaJTreeJPanel
+        next
+        my initFields_WorkAreaJTreeJPanel
+        my initComponents
+        my jset rootTreeNode [::DefaultMutableTreeNode new $workAreaName]
+        [my jget workAreaPropertiesJPanel] removeAll
+        my updateTree
+        my jset highlightedBasicArrayList [::BasicArrayListD new]
+    }
+    
 
-sub new {
-    my ($class, $workAreaName) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->initComponents();
-        $self->{rootTreeNode} = 'javax::swing::tree::DefaultMutableTreeNode'->new($workAreaName);
-        $self->{workAreaPropertiesJPanel}->removeAll();
-        $self->updateTree();
-        $self->{highlightedBasicArrayList} = 'org::allbinary::util::BasicArrayListD'->new();
-    return $self;
-}
+    method add {treeNode} {
+        [my jget rootTreeNode] add $treeNode
+    }
+    
 
-
-sub add {
-    my ($self, $treeNode) = @_;
-        $self->{rootTreeNode}->add($treeNode);
-}
-
-
-sub updateTree {
-    my ($self) = @_;
-        $self->{workAreaJTree} = 'org::allbinary::graphics::j2me::workarea::JTree'->new($self->{rootTreeNode});
-        $self->{workAreaJTree}->addMouseListener(do {
-            package java::awt::event::MouseAdapter::AnonymousN66641 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
-            
-
-            sub mousePressed {
-                my ($self, $evt) = @_;
-                $self->workAreaJTreeMousePressed($evt);
-            }
-            }
-            'java::awt::event::MouseAdapter::AnonymousN66641'->can('new') ? 'java::awt::event::MouseAdapter::AnonymousN66641'->new() : bless({}, 'java::awt::event::MouseAdapter::AnonymousN66641')
-        });
-        $self->{workAreaPropertiesJPanel}->removeAll();
-        $self->{workAreaPropertiesJPanel}->add($self->{workAreaJTree});
-}
-
-
-sub getNode {
-    my ($self, $treePathArray) = @_;
-        my $basicArrayList = 'org::allbinary::util::BasicArrayListD'->new();
-        if (defined($treePathArray)) {
-            for (my $index = 0; $index < scalar(@{$treePathArray}); $index++) {
-                $basicArrayList->add($self->getNode($treePathArray->[$index]));
-            }
-        }
-        return $basicArrayList;
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub getNode {
-    my ($self, $treePath) = @_;
-        if (defined($treePath)) {
-            my $obj = $treePath->getPath();
-            if (defined($obj)) {
-                my $node = $obj->[scalar(@{$obj}) - 1];
-                return $node;
+    method updateTree {} {
+        my variable workAreaJTree workAreaPropertiesJPanel
+        my jset workAreaJTree [::JTree new [my jget rootTreeNode]]
+        $workAreaJTree addMouseListener [::WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_updateTree_1 new [self]]
+        $workAreaPropertiesJPanel removeAll
+        $workAreaPropertiesJPanel add $workAreaJTree
+    }
+    
+    method getNode {args} {
+        if {[llength $args] == 1 && [joverload $args {array_ClassOrInterfaceType}]} {
+            lassign $args treePathArray
+        set basicArrayList [::BasicArrayListD new]
+        if {[expr {$treePathArray ne {}}]} {
+            for {set index 0} {[expr {$index < [$treePathArray length]}]} {jpostincr index 1} {
+                $basicArrayList add [my getNode [$treePathArray get $index]]
             }
         }
-        return undef;
-}
-
-
-# throws Exception
-sub deselectAll {
-    my ($self) = @_;
-        my $size = $self->{highlightedBasicArrayList}->size();
-        $self->{logUtil}->putF("size: " . $size, $self, "deselectAll");
-        for (my $index = 0; $index < $size; $index++) {
-            my $node = $self->{highlightedBasicArrayList}->get($index);
-            'org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService'->fire('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEvent'->new('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventSource'->new($org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService::DESELECT, $node)));
+        return $basicArrayList
+            return
         }
-        $self->{highlightedBasicArrayList}->clear();
-}
+        if {[llength $args] == 1 && [joverload $args {TreePath}]} {
+            lassign $args treePath
+        if {[expr {$treePath ne {}}]} {
+            set obj [$treePath getPath]
+            if {[expr {$obj ne {}}]} {
+                set node [$obj get [jint [expr {[$obj length] - 1}]]]
+                return $node
+            }
+        }
+        return {}
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
 
+    method deselectAll {} {
+        my variable highlightedBasicArrayList
+        set size [$highlightedBasicArrayList size]
+        [my jget logUtil] putF [string cat "size: " [jstr $size]] [self] "deselectAll"
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set node [$highlightedBasicArrayList get $index]
+            ::MyGraphicItemEventService::fire [::MyGraphicItemEvent new [::MyGraphicItemEventSource new [::MyGraphicItemEventService::staticGet_DESELECT] $node]]
+        }
+        $highlightedBasicArrayList clear
+    }
+    
 
-# throws Exception
-sub selectGraphicItem {
-    my ($self, $node) = @_;
-        $self->{highlightedBasicArrayList}->add($node);
-        'org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService'->fire('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEvent'->new('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventSource'->new($org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService::SELECT, $node)));
-}
+    method selectGraphicItem {node} {
+        [my jget highlightedBasicArrayList] add $node
+        ::MyGraphicItemEventService::fire [::MyGraphicItemEvent new [::MyGraphicItemEventSource new [::MyGraphicItemEventService::staticGet_SELECT] $node]]
+    }
+    
 
+    method removeGraphicItem {node} {
+        ::MyGraphicItemEventService::fire [::MyGraphicItemEvent new [::MyGraphicItemEventSource new [::MyGraphicItemEventService::staticGet_DELETE] $node]]
+    }
+    
 
-# throws Exception
-sub removeGraphicItem {
-    my ($self, $node) = @_;
-        'org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService'->fire('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEvent'->new('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventSource'->new($org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService::DELETE, $node)));
-}
+    method removeCanvas {node} {
+        ::MyCanvasEventService::fire [::MyCanvasEvent new [::MyCanvasEventSource new [::MyCanvasEventService::staticGet_DELETE] $node]]
+    }
+    
 
-
-# throws Exception
-sub removeCanvas {
-    my ($self, $node) = @_;
-        'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService'->fire('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEvent'->new('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventSource'->new($org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService::DELETE, $node)));
-}
-
-
-# throws Exception
-sub remove {
-    my ($self, $treePath) = @_;
-        my $node = $self->getNode($treePath);
-        if (defined($node)) {
-            if ((Scalar::Util::blessed($node->getUserObject()) && $node->getUserObject()->isa('org::allbinary::graphics::j2me::workarea::canvas::CanvasTreeLabel'))) {
-                $self->removeCanvas($node);
+    method remove {treePath} {
+        set node [my getNode $treePath]
+        if {[expr {$node ne {}}]} {
+            if {[jinstanceof [$node getUserObject] ::CanvasTreeLabel]} {
+                my removeCanvas $node
             } else {
-                $self->removeGraphicItem($node);
+                my removeGraphicItem $node
             }
         }
-        my $parent = $node->getParent();
-        $parent->remove($node);
-}
-
-
-# throws Exception
-sub copy {
-    my ($self) = @_;
-        my $treePath = $self->{workAreaJTree}->getSelectionPath();
-        $self->copy($treePath);
-        $self->updateTree();
-        $self->expand();
-        $self->repaint();
-}
-
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub copy {
-    my ($self, $treePath) = @_;
-        my $node = $self->getNode($treePath);
-        if (defined($node)) {
-            if ((Scalar::Util::blessed($node->getUserObject()) && $node->getUserObject()->isa('org::allbinary::graphics::j2me::workarea::canvas::CanvasTreeLabel'))) {
-                'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService'->fire('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEvent'->new('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventSource'->new($org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService::DUPLICATE, $node)));
+        set parent [$node getParent]
+        $parent remove $node
+    }
+    
+    method copy {args} {
+        if {[llength $args] == 0} {
+        set treePath [[my jget workAreaJTree] getSelectionPath]
+        my copy $treePath
+        my updateTree
+        my expand
+        my repaint
+            return
+        }
+        if {[llength $args] == 1} {
+            lassign $args treePath
+        set node [my getNode $treePath]
+        if {[expr {$node ne {}}]} {
+            if {[jinstanceof [$node getUserObject] ::CanvasTreeLabel]} {
+                ::MyCanvasEventService::fire [::MyCanvasEvent new [::MyCanvasEventSource new [::MyCanvasEventService::staticGet_DUPLICATE] $node]]
             } else {
-                'org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService'->fire('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEvent'->new('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventSource'->new($org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService::DUPLICATE, $node)));
+                ::MyGraphicItemEventService::fire [::MyGraphicItemEvent new [::MyGraphicItemEventSource new [::MyGraphicItemEventService::staticGet_DUPLICATE] $node]]
             }
         }
-}
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
 
-
-# throws Exception
-sub rotate {
-    my ($self, $treePath, $angle) = @_;
-        my $node = $self->getNode($treePath);
-        if (defined($node)) {
-            if ((Scalar::Util::blessed($node->getUserObject()) && $node->getUserObject()->isa('org::allbinary::graphics::j2me::workarea::canvas::CanvasTreeLabel'))) {
-                'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService'->fire('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEvent'->new('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventSource'->new($org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService::ROTATE, $angle, $node)));
+    method rotate {treePath angle} {
+        set node [my getNode $treePath]
+        if {[expr {$node ne {}}]} {
+            if {[jinstanceof [$node getUserObject] ::CanvasTreeLabel]} {
+                ::MyCanvasEventService::fire [::MyCanvasEvent new [::MyCanvasEventSource new [::MyCanvasEventService::staticGet_ROTATE] $angle $node]]
             } else {
-                'org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService'->fire('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEvent'->new('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventSource'->new($org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService::ROTATE, $angle, $node)));
+                ::MyGraphicItemEventService::fire [::MyGraphicItemEvent new [::MyGraphicItemEventSource new [::MyGraphicItemEventService::staticGet_ROTATE] $angle $node]]
             }
         }
-}
+    }
+    
 
+    method getRootTreeNode {} {
+        return [my jget rootTreeNode]
+    }
+    
+    method expand {args} {
+        if {[llength $args] == 0} {
+        my variable workAreaJTree
+        $workAreaJTree expandRow 0
+        $workAreaJTree expandRow 1
+            return
+        }
+        if {[llength $args] == 1} {
+            lassign $args treePath
+        [my jget workAreaJTree] expandPath $treePath
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
 
-sub getRootTreeNode {
-    my ($self) = @_;
-        return $self->{rootTreeNode};
-}
+    method initComponents {} {
+        my variable copyJMenuItem deleteJMenuItem itemJPopupMenu itemJScrollPane1 rotateJMenuItem workAreaPropertiesJPanel
+        my jset itemJPopupMenu [::JPopupMenu new]
+        my jset deleteJMenuItem [::JMenuItem new]
+        my jset copyJMenuItem [::JMenuItem new]
+        my jset rotateJMenuItem [::JMenuItem new]
+        my jset itemJScrollPane1 [::JScrollPane new]
+        my jset workAreaPropertiesJPanel [::JPanel new]
+        $itemJPopupMenu addPopupMenuListener [::WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_1 new [self]]
+        $deleteJMenuItem setText "Delete"
+        $deleteJMenuItem addMouseListener [::WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_2 new [self]]
+        $itemJPopupMenu add $deleteJMenuItem
+        $copyJMenuItem setText "Copy"
+        $copyJMenuItem addMouseListener [::WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_3 new [self]]
+        $itemJPopupMenu add $copyJMenuItem
+        $rotateJMenuItem setText "Rotate 45*"
+        $rotateJMenuItem addMouseListener [::WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_4 new [self]]
+        $itemJPopupMenu add $rotateJMenuItem
+        my setLayout [::GridLayout new 1 1]
+        $workAreaPropertiesJPanel addMouseListener [::WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_5 new [self]]
+        $workAreaPropertiesJPanel setLayout [::GridLayout new 1 0]
+        $itemJScrollPane1 setViewportView $workAreaPropertiesJPanel
+        my add $itemJScrollPane1
+    }
+    
 
-
-sub expand {
-    my ($self) = @_;
-        $self->{workAreaJTree}->expandRow(0);
-        $self->{workAreaJTree}->expandRow(1);
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub expand {
-    my ($self, $treePath) = @_;
-        $self->{workAreaJTree}->expandPath($treePath);
-}
-
-
-sub initComponents {
-    my ($self) = @_;
-        $self->{itemJPopupMenu} = 'javax::swing::JPopupMenu'->new();
-        $self->{deleteJMenuItem} = 'javax::swing::JMenuItem'->new();
-        $self->{copyJMenuItem} = 'javax::swing::JMenuItem'->new();
-        $self->{rotateJMenuItem} = 'javax::swing::JMenuItem'->new();
-        $self->{itemJScrollPane1} = 'javax::swing::JScrollPane'->new();
-        $self->{workAreaPropertiesJPanel} = 'javax::swing::JPanel'->new();
-        $self->{itemJPopupMenu}->addPopupMenuListener(do {
-            package javax::swing::event::PopupMenuListener::AnonymousN69955 { our @ISA = ('javax::swing::event::PopupMenuListener', 'java::lang::Object');
-            
-
-            sub popupMenuCanceled {
-                my ($self, $evt) = @_;
-            }
-            
-
-            sub popupMenuWillBecomeInvisible {
-                my ($self, $evt) = @_;
-                $self->itemJPopupMenuPopupMenuWillBecomeInvisible($evt);
-            }
-            
-
-            sub popupMenuWillBecomeVisible {
-                my ($self, $evt) = @_;
-                $self->itemJPopupMenuPopupMenuWillBecomeVisible($evt);
-            }
-            }
-            'javax::swing::event::PopupMenuListener::AnonymousN69955'->can('new') ? 'javax::swing::event::PopupMenuListener::AnonymousN69955'->new() : bless({}, 'javax::swing::event::PopupMenuListener::AnonymousN69955')
-        });
-        $self->{deleteJMenuItem}->setText("Delete");
-        $self->{deleteJMenuItem}->addMouseListener(do {
-            package java::awt::event::MouseAdapter::AnonymousN70299 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
-            
-
-            sub mousePressed {
-                my ($self, $evt) = @_;
-                $self->deleteJMenuItemMousePressed($evt);
-            }
-            }
-            'java::awt::event::MouseAdapter::AnonymousN70299'->can('new') ? 'java::awt::event::MouseAdapter::AnonymousN70299'->new() : bless({}, 'java::awt::event::MouseAdapter::AnonymousN70299')
-        });
-        $self->{itemJPopupMenu}->add($self->{deleteJMenuItem});
-        $self->{copyJMenuItem}->setText("Copy");
-        $self->{copyJMenuItem}->addMouseListener(do {
-            package java::awt::event::MouseAdapter::AnonymousN70523 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
-            
-
-            sub mousePressed {
-                my ($self, $evt) = @_;
-                $self->copyJMenuItemMousePressed($evt);
-            }
-            }
-            'java::awt::event::MouseAdapter::AnonymousN70523'->can('new') ? 'java::awt::event::MouseAdapter::AnonymousN70523'->new() : bless({}, 'java::awt::event::MouseAdapter::AnonymousN70523')
-        });
-        $self->{itemJPopupMenu}->add($self->{copyJMenuItem});
-        $self->{rotateJMenuItem}->setText("Rotate 45*");
-        $self->{rotateJMenuItem}->addMouseListener(do {
-            package java::awt::event::MouseAdapter::AnonymousN70747 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
-            
-
-            sub mousePressed {
-                my ($self, $evt) = @_;
-                $self->rotateJMenuItemMousePressed($evt);
-            }
-            }
-            'java::awt::event::MouseAdapter::AnonymousN70747'->can('new') ? 'java::awt::event::MouseAdapter::AnonymousN70747'->new() : bless({}, 'java::awt::event::MouseAdapter::AnonymousN70747')
-        });
-        $self->{itemJPopupMenu}->add($self->{rotateJMenuItem});
-        $self->setLayout('java::awt::GridLayout'->new(1, 1));
-        $self->{workAreaPropertiesJPanel}->addMouseListener(do {
-            package java::awt::event::MouseAdapter::AnonymousN70995 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
-            
-
-            sub mousePressed {
-                my ($self, $evt) = @_;
-                $self->workAreaPropertiesJPanelMousePressed($evt);
-            }
-            }
-            'java::awt::event::MouseAdapter::AnonymousN70995'->can('new') ? 'java::awt::event::MouseAdapter::AnonymousN70995'->new() : bless({}, 'java::awt::event::MouseAdapter::AnonymousN70995')
-        });
-        $self->{workAreaPropertiesJPanel}->setLayout('java::awt::GridLayout'->new(1, 0));
-        $self->{itemJScrollPane1}->setViewportView($self->{workAreaPropertiesJPanel});
-        $self->add($self->{itemJScrollPane1});
-}
-
-
-sub rotateJMenuItemMousePressed {
-    my ($self, $evt) = @_;
+    method rotateJMenuItemMousePressed {evt} {
         try {
-            my $treePath = $self->{workAreaJTree}->getSelectionPath();
-            $self->rotate($treePath, 45);
-            $self->updateTree();
-            $self->expand();
-            $self->repaint();
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "rotateJMenuItemMousePressed", $e);
+            set treePath [[my jget workAreaJTree] getSelectionPath]
+            my rotate $treePath 45
+            my updateTree
+            my expand
+            my repaint
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "rotateJMenuItemMousePressed" $e
         }
-}
+    }
+    
 
-
-sub workAreaJTreeMousePressed {
-    my ($self, $evt) = @_;
+    method workAreaJTreeMousePressed {evt} {
+        my variable itemJPopupMenu
         try {
-            my $selectedTreePathArray = $self->{workAreaJTree}->getSelectionPaths();
-            my $list = $self->getNode($selectedTreePathArray);
-            if ($list->size() > 0) {
-                if (($evt->getModifiers() & $evt->{BUTTON3_MASK}) == $evt->{BUTTON3_MASK}) {
-                    for (my $index = 0; $index < scalar(@{$selectedTreePathArray}); $index++) {
-                        my $defaultMutableTreeNode = $list->get($index);
-                        if ((Scalar::Util::blessed($defaultMutableTreeNode->getUserObject()) && $defaultMutableTreeNode->getUserObject()->isa('org::allbinary::graphics::j2me::workarea::canvas::CanvasTreeLabel'))) {
-                            $self->{itemJPopupMenu}->show($self, $evt->getX(), $evt->getY());
+            set selectedTreePathArray [[my jget workAreaJTree] getSelectionPaths]
+            set list [my getNode $selectedTreePathArray]
+            if {[expr {[$list size] > 0}]} {
+                if {[expr {[expr {[$evt getModifiers] & [$evt jget BUTTON3_MASK]}] == [$evt jget BUTTON3_MASK]}]} {
+                    for {set index 0} {[expr {$index < [$selectedTreePathArray length]}]} {jpostincr index 1} {
+                        set defaultMutableTreeNode [$list get $index]
+                        if {[jinstanceof [$defaultMutableTreeNode getUserObject] ::CanvasTreeLabel]} {
+                            $itemJPopupMenu show [self] [$evt getX] [$evt getY]
                         } else {
-                            $self->{itemJPopupMenu}->show($self, $evt->getX(), $evt->getY());
+                            $itemJPopupMenu show [self] [$evt getX] [$evt getY]
                         }
                     }
                 }
-                if (($evt->getModifiers() & $evt->{BUTTON1_MASK}) == $evt->{BUTTON1_MASK}) {
-                    $self->deselectAll();
-                    for (my $index = 0; $index < scalar(@{$selectedTreePathArray}); $index++) {
-                        my $defaultMutableTreeNode = $list->get($index);
-                        if ((Scalar::Util::blessed($defaultMutableTreeNode->getUserObject()) && $defaultMutableTreeNode->getUserObject()->isa('org::allbinary::graphics::j2me::workarea::canvas::CanvasTreeLabel'))) {
-                            'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService'->fire('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEvent'->new('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventSource'->new($org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService::SELECT, $defaultMutableTreeNode)));
+                if {[expr {[expr {[$evt getModifiers] & [$evt jget BUTTON1_MASK]}] == [$evt jget BUTTON1_MASK]}]} {
+                    my deselectAll
+                    for {set index 0} {[expr {$index < [$selectedTreePathArray length]}]} {jpostincr index 1} {
+                        set defaultMutableTreeNode [$list get $index]
+                        if {[jinstanceof [$defaultMutableTreeNode getUserObject] ::CanvasTreeLabel]} {
+                            ::MyCanvasEventService::fire [::MyCanvasEvent new [::MyCanvasEventSource new [::MyCanvasEventService::staticGet_SELECT] $defaultMutableTreeNode]]
                         } else {
-                            $self->selectGraphicItem($defaultMutableTreeNode);
+                            my selectGraphicItem $defaultMutableTreeNode
                         }
                     }
                 }
             }
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "workAreaJTreeMousePressed", $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "workAreaJTreeMousePressed" $e
         }
-}
+    }
+    
 
+    method itemJPopupMenuPopupMenuWillBecomeInvisible {evt} {
+    }
+    
 
-sub itemJPopupMenuPopupMenuWillBecomeInvisible {
-    my ($self, $evt) = @_;
-}
+    method itemJPopupMenuPopupMenuWillBecomeVisible {evt} {
+    }
+    
 
-
-sub itemJPopupMenuPopupMenuWillBecomeVisible {
-    my ($self, $evt) = @_;
-}
-
-
-sub copyJMenuItemMousePressed {
-    my ($self, $evt) = @_;
+    method copyJMenuItemMousePressed {evt} {
         try {
-            $self->copy();
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "copyJMenuItemMousePressed", $e);
+            my copy
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "copyJMenuItemMousePressed" $e
         }
-}
+    }
+    
 
-
-sub deleteJMenuItemMousePressed {
-    my ($self, $evt) = @_;
+    method deleteJMenuItemMousePressed {evt} {
         try {
-            my $selectedTreePathArray = $self->{workAreaJTree}->getSelectionPaths();
-            for (my $index = 0; $index < scalar(@{$selectedTreePathArray}); $index++) {
-                my $treePath = $selectedTreePathArray->[$index];
-                $self->remove($treePath);
-                $self->updateTree();
-                $self->expand();
-                $self->repaint();
+            set selectedTreePathArray [[my jget workAreaJTree] getSelectionPaths]
+            for {set index 0} {[expr {$index < [$selectedTreePathArray length]}]} {jpostincr index 1} {
+                set treePath [$selectedTreePathArray get $index]
+                my remove $treePath
+                my updateTree
+                my expand
+                my repaint
             }
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "deleteJMenuItemMousePressed", $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "deleteJMenuItemMousePressed" $e
+        }
+    }
+    
+
+    method workAreaPropertiesJPanelMousePressed {evt} {
+    }
+}
+jregisterclass {org.allbinary.graphics.j2me.workarea.WorkAreaJTreeJPanel} ::WorkAreaJTreeJPanel
+
+namespace eval ::WorkAreaJTreeJPanel {
+}
+
+if {[info object isa class ::WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_updateTree_1]} {
+    oo::define ::WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_updateTree_1 superclass ::MouseAdapter
+} else {
+oo::class create ::WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_updateTree_1 {
+    superclass ::MouseAdapter
+}
+}
+
+oo::define ::WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_updateTree_1 {
+    method initDefaults_WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_updateTree_1 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_updateTree_1 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_updateTree_1
+            next
+            my jset jouter $jouter
+        }
+        
+
+        method mousePressed {evt} {
+            [my jget jouter] workAreaJTreeMousePressed $evt
         }
 }
+jregisterclass {org.allbinary.graphics.j2me.workarea.WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_updateTree_1} ::WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_updateTree_1
 
-
-sub workAreaPropertiesJPanelMousePressed {
-    my ($self, $evt) = @_;
+namespace eval ::WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_updateTree_1 {
 }
 
-use java::lang::Object ();
-# use javax::swing ();
-# use javax::swing::tree::DefaultMutableTreeNode ();
-# use javax::swing::tree::MutableTreeNode ();
-# use javax::swing::tree::TreePath ();
-use org::allbinary::graphics::j2me::workarea::canvas::CanvasTreeLabel ();
-use org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEvent ();
-use org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService ();
-use org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventSource ();
-use org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEvent ();
-use org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService ();
-use org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventSource ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::graphics::j2me::workarea::JTree ();
+if {[info object isa class ::WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_1]} {
+    oo::define ::WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_1 superclass ::JObject
+} else {
+oo::class create ::WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_1 {
+    superclass ::JObject
+}
+}
 
-1;
+oo::define ::WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_1 {
+    method initDefaults_WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_1 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_1 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_1
+        next
+            my jset jouter $jouter
+        }
+        
+
+        method popupMenuCanceled {evt} {
+        }
+        
+
+        method popupMenuWillBecomeInvisible {evt} {
+            [my jget jouter] itemJPopupMenuPopupMenuWillBecomeInvisible $evt
+        }
+        
+
+        method popupMenuWillBecomeVisible {evt} {
+            [my jget jouter] itemJPopupMenuPopupMenuWillBecomeVisible $evt
+        }
+}
+jregisterclass {org.allbinary.graphics.j2me.workarea.WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_1} ::WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_1 {::PopupMenuListener}
+
+namespace eval ::WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_1 {
+}
+
+if {[info object isa class ::WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_2]} {
+    oo::define ::WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_2 superclass ::MouseAdapter
+} else {
+oo::class create ::WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_2 {
+    superclass ::MouseAdapter
+}
+}
+
+oo::define ::WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_2 {
+    method initDefaults_WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_2 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_2 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_2
+            next
+            my jset jouter $jouter
+        }
+        
+
+        method mousePressed {evt} {
+            [my jget jouter] deleteJMenuItemMousePressed $evt
+        }
+}
+jregisterclass {org.allbinary.graphics.j2me.workarea.WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_2} ::WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_2
+
+namespace eval ::WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_2 {
+}
+
+if {[info object isa class ::WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_3]} {
+    oo::define ::WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_3 superclass ::MouseAdapter
+} else {
+oo::class create ::WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_3 {
+    superclass ::MouseAdapter
+}
+}
+
+oo::define ::WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_3 {
+    method initDefaults_WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_3 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_3 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_3
+            next
+            my jset jouter $jouter
+        }
+        
+
+        method mousePressed {evt} {
+            [my jget jouter] copyJMenuItemMousePressed $evt
+        }
+}
+jregisterclass {org.allbinary.graphics.j2me.workarea.WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_3} ::WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_3
+
+namespace eval ::WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_3 {
+}
+
+if {[info object isa class ::WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_4]} {
+    oo::define ::WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_4 superclass ::MouseAdapter
+} else {
+oo::class create ::WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_4 {
+    superclass ::MouseAdapter
+}
+}
+
+oo::define ::WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_4 {
+    method initDefaults_WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_4 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_4 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_4
+            next
+            my jset jouter $jouter
+        }
+        
+
+        method mousePressed {evt} {
+            [my jget jouter] rotateJMenuItemMousePressed $evt
+        }
+}
+jregisterclass {org.allbinary.graphics.j2me.workarea.WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_4} ::WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_4
+
+namespace eval ::WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_4 {
+}
+
+if {[info object isa class ::WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_5]} {
+    oo::define ::WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_5 superclass ::MouseAdapter
+} else {
+oo::class create ::WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_5 {
+    superclass ::MouseAdapter
+}
+}
+
+oo::define ::WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_5 {
+    method initDefaults_WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_5 {} {
+        my variable jouter
+        set jouter {}
+    }
+    method initFields_WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_5 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_5
+            next
+            my jset jouter $jouter
+        }
+        
+
+        method mousePressed {evt} {
+            [my jget jouter] workAreaPropertiesJPanelMousePressed $evt
+        }
+}
+jregisterclass {org.allbinary.graphics.j2me.workarea.WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_5} ::WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_5
+
+namespace eval ::WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_5 {
+}
+
 

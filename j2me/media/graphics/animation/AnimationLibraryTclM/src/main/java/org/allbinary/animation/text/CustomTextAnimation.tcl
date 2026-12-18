@@ -24,12 +24,13 @@ oo::class create ::CustomTextAnimation {
 
 oo::define ::CustomTextAnimation {
     method initDefaults_CustomTextAnimation {} {
-        my jset fontDebugFactory {}
-        my jset fontSize 0
-        my jset font {}
-        my jset lastText {}
-        my jset hasChanged false
-        my jset textWidth 0
+        my variable fontDebugFactory fontSize font lastText hasChanged textWidth
+        set fontDebugFactory {}
+        set fontSize 0
+        set font {}
+        set lastText {}
+        set hasChanged false
+        set textWidth 0
     }
     method initFields_CustomTextAnimation {} {
         my jset fontDebugFactory [::FontDebugFactory::getInstance]
@@ -51,11 +52,12 @@ oo::define ::CustomTextAnimation {
     
 
     method paintXY {graphics x y} {
+        my variable fontDebugFactory
         [my jget myFontProcessor] process $graphics
         set existingFont [$graphics getFont]
-        [my jget fontDebugFactory] setFont [my jget font] $graphics
+        $fontDebugFactory setFont [my jget font] $graphics
         my [jsupermethod [self class] paintXYNoUpdate] $graphics $x $y
-        [my jget fontDebugFactory] setFont $existingFont $graphics
+        $fontDebugFactory setFont $existingFont $graphics
     }
     
 
@@ -74,7 +76,8 @@ oo::define ::CustomTextAnimation {
     
 
     method setText {text} {
-        if {[expr {[my jget lastText] ne $text}]} {
+        my variable lastText
+        if {[expr {$lastText ne $text}]} {
             my jset hasChanged true
             my jset lastText $text
             my [jsupermethod [self class] setText] $text
@@ -88,11 +91,12 @@ oo::define ::CustomTextAnimation {
     
 
     method getWidth {} {
-        if {[my jget hasChanged]} {
+        my variable hasChanged textWidth
+        if {$hasChanged} {
             my jset textWidth [[my jget font] stringWidth [[my jget textArrayP] get 0]]
             my jset hasChanged false
         }
-        return [my jget textWidth]
+        return $textWidth
     }
     
 

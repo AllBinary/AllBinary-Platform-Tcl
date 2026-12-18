@@ -11,115 +11,136 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.username
 
-package org::allbinary::business::user::username::UserName;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::business::user::username::UserName'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{userName} = undef;
+if {[info object isa class ::UserName]} {
+    oo::define ::UserName superclass ::JObject
+} else {
+oo::class create ::UserName {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new0(@arguments) if scalar(@arguments) == 0;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of UserName takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::business::user::username::UserName::instance;
-}
-
-
-sub _new0 {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $hashMap) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{userName} = $hashMap->get($org::allbinary::business::user::UserData::USERNAME);
-    return $self;
-}
-
-
-sub isValid {
-    my ($self) = @_;
-        try {
-            return $self->isValid($self->{userName});
-        } catch ($e) {
-            if ($org::allbinary::business::user::username::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::user::username::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put("Failed to validate form", $self, "isUserNameValid()", $e);
+oo::define ::UserName {
+    method initDefaults_UserName {} {
+        my variable logUtil userName
+        set logUtil {}
+        set userName {}
+    }
+    method initFields_UserName {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        return
+    }
+    
+    
+    constructor {args} {
+        my initDefaults_UserName
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 0} {
+                lappend jctorCalls [list jctor_UserName_1 {*}$jctorArgs]
+                next 
+                my initFields_UserName
+                break
             }
-            return 0;
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs hashMap
+                lappend jctorCalls [list jctor_UserName_2 {*}$jctorArgs]
+                next 
+                my initFields_UserName
+                break
+            }
+            ::error "No matching UserName constructor for [llength $jctorArgs] arguments"
         }
-}
-
-
-sub get {
-    my ($self) = @_;
-        return $self->{userName};
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub isValid {
-    my ($self, $aUserName) = @_;
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_UserName_1 {} {
+    }
+    
+    method jctor_UserName_2 {hashMap} {
+        my jset userName [$hashMap get [::UserData::staticGet_USERNAME]]
+    }
+    
+    method isValid {args} {
+        if {[llength $args] == 0} {
         try {
-            my $booleanFactory = 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance();
-            my $valid = $booleanFactory->{TRUE};
-            if ($org::allbinary::business::user::username::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::user::username::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VALIDATION})) {
-                $self->{logUtil}->putF("UserName: " . $aUserName, $self, $commonStrings->{IS_VALID});
+            return [my isValid [my jget userName]]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                [my jget logUtil] put "Failed to validate form" [self] "isUserNameValid()" $e
             }
-            if (!'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isValidRequired($aUserName, 5, $org::allbinary::business::user::UserData::MAXLEN)) {
-                if ($org::allbinary::business::user::username::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::user::username::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VALIDATION})) {
-                    $self->{logUtil}->putF("UserName is invalid", $self, $commonStrings->{IS_VALID});
+            return false
+        }
+            return
+        }
+        if {[llength $args] == 1} {
+            lassign $args aUserName
+        my variable logUtil
+        set commonStrings [::CommonStrings::getInstance]
+        try {
+            set booleanFactory [::BooleanFactory::getInstance]
+            set valid [$booleanFactory jget TRUE]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VALIDATION]]} {
+                $logUtil putF [string cat "UserName: " $aUserName] [self] [$commonStrings jget IS_VALID]
+            }
+            if {[expr {![[::StringValidationUtil::getInstance] isValidRequired $aUserName 5 [::UserData::staticGet_MAXLEN]]}]} {
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VALIDATION]]} {
+                    $logUtil putF "UserName is invalid" [self] [$commonStrings jget IS_VALID]
                 }
-                $valid = $booleanFactory->{FALSE};
+                set valid [$booleanFactory jget FALSE]
             }
-            return $valid;
-        } catch ($e) {
-            if ($org::allbinary::business::user::username::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::user::username::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put("Failed to validate form", $self, $commonStrings->{IS_VALID}, $e);
+            return $valid
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put "Failed to validate form" [self] [$commonStrings jget IS_VALID] $e
             }
-            return 0;
+            return false
         }
+            return
+        }
+        return [next {*}$args]
+    }
+    
+
+    method get {} {
+        return [my jget userName]
+    }
+    
+    
+}
+jregisterclass {org.allbinary.business.user.username.UserName} ::UserName
+
+namespace eval ::UserName {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::UserName new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::UserName::staticGet_instance]
+    }
+    proc getValidationInfo {aUserName} {
+        if {[expr {![[::StringValidationUtil::getInstance] isValidRequired $aUserName 5 [::UserData::staticGet_MAXLEN]]}]} {
+            return "Please enter a User Name with more than 5 characters.<br/>"
+        }
+        return [[::StringUtil::getInstance] jget EMPTY_STRING]
+    }
 }
 
-
-sub getValidationInfo {
-    my ($class, $aUserName) = @_;
-        if (!'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isValidRequired($aUserName, 5, $org::allbinary::business::user::UserData::MAXLEN)) {
-            return "Please enter a User Name with more than 5 characters.<br/>";
-        }
-        return 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use java::util::HashMap ();
-use org::allbinary::business::user::UserData ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::java::bool::BooleanFactory ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::string::CommonStrings ();
-
-1;
 

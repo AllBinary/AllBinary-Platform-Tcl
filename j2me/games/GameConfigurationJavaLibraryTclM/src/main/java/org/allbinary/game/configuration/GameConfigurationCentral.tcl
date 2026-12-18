@@ -23,23 +23,24 @@ oo::class create ::GameConfigurationCentral {
 
 oo::define ::GameConfigurationCentral {
     method initDefaults_GameConfigurationCentral {} {
-        my jset logUtil {}
-        my jset SCALE {}
-        my jset ORIENTATION {}
-        my jset SENSOR_UPDATE_RATE {}
-        my jset VIBRATION {}
-        my jset CHALLENGE_LEVEL {}
-        my jset COLLIDE_DAMAGE {}
-        my jset DURABILITY_CHALLENGE_LEVEL {}
-        my jset SPEED_CHALLENGE_LEVEL {}
-        my jset ATTACK_CHALLENGE_LEVEL {}
-        my jset CONTROL_LEVEL {}
-        my jset PLAYER_INPUT_WAIT {}
-        my jset SPEED {}
-        my jset SOUND_VOLUME {}
-        my jset MAX_GAME_OBJECTS {}
-        my jset MAX_LAYERS {}
-        my jset gameControlFidelity 0
+        my variable logUtil SCALE ORIENTATION SENSOR_UPDATE_RATE VIBRATION CHALLENGE_LEVEL COLLIDE_DAMAGE DURABILITY_CHALLENGE_LEVEL SPEED_CHALLENGE_LEVEL ATTACK_CHALLENGE_LEVEL CONTROL_LEVEL PLAYER_INPUT_WAIT SPEED SOUND_VOLUME MAX_GAME_OBJECTS MAX_LAYERS gameControlFidelity
+        set logUtil {}
+        set SCALE {}
+        set ORIENTATION {}
+        set SENSOR_UPDATE_RATE {}
+        set VIBRATION {}
+        set CHALLENGE_LEVEL {}
+        set COLLIDE_DAMAGE {}
+        set DURABILITY_CHALLENGE_LEVEL {}
+        set SPEED_CHALLENGE_LEVEL {}
+        set ATTACK_CHALLENGE_LEVEL {}
+        set CONTROL_LEVEL {}
+        set PLAYER_INPUT_WAIT {}
+        set SPEED {}
+        set SOUND_VOLUME {}
+        set MAX_GAME_OBJECTS {}
+        set MAX_LAYERS {}
+        set gameControlFidelity 0
     }
     method initFields_GameConfigurationCentral {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -87,6 +88,7 @@ oo::define ::GameConfigurationCentral {
     
 
     method load {abeClientInformation} {
+        my variable logUtil SCALE
         set commonStrings [::CommonStrings::getInstance]
         try {
             set smallIntegerSingletonFactory [::SmallIntegerSingletonFactory::getInstance]
@@ -96,15 +98,15 @@ oo::define ::GameConfigurationCentral {
             set list [$keyValuePersistance getIds]
             if {[expr {[$list size] > 0}]} {
                 set hashtable [$keyValuePersistance get 0]
-                set anyType [[my jget SCALE] getName]
+                set anyType [$SCALE getName]
                 set value [$hashtable get $anyType]
-                [my jget SCALE] setValue [$smallIntegerSingletonFactory getAt [junbox [jstr $value] intValue]]
+                $SCALE setValue [$smallIntegerSingletonFactory getAt [junbox [jstr $value] intValue]]
             } else {
-                [my jget logUtil] putF "No Game Configuration To Load" [self] [$commonStrings jget LOAD]
+                $logUtil putF "No Game Configuration To Load" [self] [$commonStrings jget LOAD]
             }
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
-            [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget LOAD] $e
+            $logUtil put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget LOAD] $e
         }
     }
     
@@ -120,60 +122,61 @@ oo::define ::GameConfigurationCentral {
     
 
     method toString {} {
+        my variable SCALE ORIENTATION SENSOR_UPDATE_RATE VIBRATION CHALLENGE_LEVEL COLLIDE_DAMAGE DURABILITY_CHALLENGE_LEVEL SPEED_CHALLENGE_LEVEL ATTACK_CHALLENGE_LEVEL CONTROL_LEVEL SPEED MAX_GAME_OBJECTS MAX_LAYERS
         set stringBuffer [::StringMaker new]
         set commonStrings [::CommonSeps::getInstance]
         $stringBuffer append [$commonStrings jget COMMA_SEP]
-        $stringBuffer append [[my jget SCALE] getName]
+        $stringBuffer append [$SCALE getName]
         $stringBuffer append [$commonStrings jget EQUALS]
-        $stringBuffer appendint [junbox [[my jget SCALE] getValue] intValue]
+        $stringBuffer appendint [junbox [$SCALE getValue] intValue]
         $stringBuffer append [$commonStrings jget COMMA_SEP]
-        $stringBuffer append [[my jget ORIENTATION] getName]
+        $stringBuffer append [$ORIENTATION getName]
         $stringBuffer append [$commonStrings jget EQUALS]
-        $stringBuffer appendint [junbox [[my jget ORIENTATION] getValue] intValue]
+        $stringBuffer appendint [junbox [$ORIENTATION getValue] intValue]
         $stringBuffer append [$commonStrings jget COMMA_SEP]
-        $stringBuffer append [[my jget SENSOR_UPDATE_RATE] getName]
+        $stringBuffer append [$SENSOR_UPDATE_RATE getName]
         $stringBuffer append [$commonStrings jget EQUALS]
-        $stringBuffer appendint [junbox [[my jget SENSOR_UPDATE_RATE] getValue] intValue]
+        $stringBuffer appendint [junbox [$SENSOR_UPDATE_RATE getValue] intValue]
         $stringBuffer append [$commonStrings jget COMMA_SEP]
-        $stringBuffer append [[my jget VIBRATION] getName]
+        $stringBuffer append [$VIBRATION getName]
         $stringBuffer append [$commonStrings jget EQUALS]
-        $stringBuffer appendint [junbox [[my jget VIBRATION] getValue] intValue]
+        $stringBuffer appendint [junbox [$VIBRATION getValue] intValue]
         $stringBuffer append [$commonStrings jget COMMA_SEP]
-        $stringBuffer append [[my jget CHALLENGE_LEVEL] getName]
+        $stringBuffer append [$CHALLENGE_LEVEL getName]
         $stringBuffer append [$commonStrings jget EQUALS]
-        $stringBuffer appendint [junbox [[my jget CHALLENGE_LEVEL] getValue] intValue]
+        $stringBuffer appendint [junbox [$CHALLENGE_LEVEL getValue] intValue]
         $stringBuffer append [$commonStrings jget COMMA_SEP]
-        $stringBuffer append [[my jget COLLIDE_DAMAGE] getName]
+        $stringBuffer append [$COLLIDE_DAMAGE getName]
         $stringBuffer append [$commonStrings jget EQUALS]
-        $stringBuffer appendint [junbox [[my jget COLLIDE_DAMAGE] getValue] intValue]
+        $stringBuffer appendint [junbox [$COLLIDE_DAMAGE getValue] intValue]
         $stringBuffer append [$commonStrings jget COMMA_SEP]
-        $stringBuffer append [[my jget DURABILITY_CHALLENGE_LEVEL] getName]
+        $stringBuffer append [$DURABILITY_CHALLENGE_LEVEL getName]
         $stringBuffer append [$commonStrings jget EQUALS]
-        $stringBuffer appendint [junbox [[my jget DURABILITY_CHALLENGE_LEVEL] getValue] intValue]
+        $stringBuffer appendint [junbox [$DURABILITY_CHALLENGE_LEVEL getValue] intValue]
         $stringBuffer append [$commonStrings jget COMMA_SEP]
-        $stringBuffer append [[my jget SPEED_CHALLENGE_LEVEL] getName]
+        $stringBuffer append [$SPEED_CHALLENGE_LEVEL getName]
         $stringBuffer append [$commonStrings jget EQUALS]
-        $stringBuffer appendint [junbox [[my jget SPEED_CHALLENGE_LEVEL] getValue] intValue]
+        $stringBuffer appendint [junbox [$SPEED_CHALLENGE_LEVEL getValue] intValue]
         $stringBuffer append [$commonStrings jget COMMA_SEP]
-        $stringBuffer append [[my jget ATTACK_CHALLENGE_LEVEL] getName]
+        $stringBuffer append [$ATTACK_CHALLENGE_LEVEL getName]
         $stringBuffer append [$commonStrings jget EQUALS]
-        $stringBuffer appendint [junbox [[my jget ATTACK_CHALLENGE_LEVEL] getValue] intValue]
+        $stringBuffer appendint [junbox [$ATTACK_CHALLENGE_LEVEL getValue] intValue]
         $stringBuffer append [$commonStrings jget COMMA_SEP]
-        $stringBuffer append [[my jget CONTROL_LEVEL] getName]
+        $stringBuffer append [$CONTROL_LEVEL getName]
         $stringBuffer append [$commonStrings jget EQUALS]
-        $stringBuffer appendint [junbox [[my jget CONTROL_LEVEL] getValue] intValue]
+        $stringBuffer appendint [junbox [$CONTROL_LEVEL getValue] intValue]
         $stringBuffer append [$commonStrings jget COMMA_SEP]
-        $stringBuffer append [[my jget SPEED] getName]
+        $stringBuffer append [$SPEED getName]
         $stringBuffer append [$commonStrings jget EQUALS]
-        $stringBuffer appendint [junbox [[my jget SPEED] getValue] intValue]
+        $stringBuffer appendint [junbox [$SPEED getValue] intValue]
         $stringBuffer append [$commonStrings jget COMMA_SEP]
-        $stringBuffer append [[my jget MAX_GAME_OBJECTS] getName]
+        $stringBuffer append [$MAX_GAME_OBJECTS getName]
         $stringBuffer append [$commonStrings jget EQUALS]
-        $stringBuffer appendint [junbox [[my jget MAX_GAME_OBJECTS] getValue] intValue]
+        $stringBuffer appendint [junbox [$MAX_GAME_OBJECTS getValue] intValue]
         $stringBuffer append [$commonStrings jget COMMA_SEP]
-        $stringBuffer append [[my jget MAX_LAYERS] getName]
+        $stringBuffer append [$MAX_LAYERS getName]
         $stringBuffer append [$commonStrings jget EQUALS]
-        $stringBuffer appendint [junbox [[my jget MAX_LAYERS] getValue] intValue]
+        $stringBuffer appendint [junbox [$MAX_LAYERS getValue] intValue]
         return [jstr $stringBuffer]
     }
 }

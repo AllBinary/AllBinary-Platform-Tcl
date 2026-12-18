@@ -11,224 +11,233 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.init
 
-package org::allbinary::business::init::InitInfo;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::business::init::InitInfo'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{TESTING} = "TESTING";
-    $self->{MAINPATH} = "MAINPATH";
-    $self->{TESTHTMLPATH} = "TESTHTMLPATH";
-    $self->{testing} = undef;
-    $self->{mainPath} = undef;
-    $self->{testHtmlPath} = undef;
-    $self->{hasRead} = 0;
+if {[info object isa class ::InitInfo]} {
+    oo::define ::InitInfo superclass ::JObject
+} else {
+oo::class create ::InitInfo {
+    superclass ::JObject
+}
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::business::init::InitInfo::instance;
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-# throws InitException
-sub set {
-    my ($self) = @_;
+oo::define ::InitInfo {
+    method initDefaults_InitInfo {} {
+        my variable TESTING MAINPATH TESTHTMLPATH testing mainPath testHtmlPath hasRead
+        set TESTING {}
+        set MAINPATH {}
+        set TESTHTMLPATH {}
+        set testing {}
+        set mainPath {}
+        set testHtmlPath {}
+        set hasRead false
+    }
+    method initFields_InitInfo {} {
+        my jset TESTING "TESTING"
+        my jset MAINPATH "MAINPATH"
+        my jset TESTHTMLPATH "TESTHTMLPATH"
+        my jset testing {}
+        my jset mainPath {}
+        my jset testHtmlPath {}
+        my jset hasRead false
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_InitInfo
+        next
+        my initFields_InitInfo
+    }
+    
+    method set {args} {
+        if {[llength $args] == 0} {
         try {
-            my $initInfoEntity = 'org::allbinary::business::init::InitInfoEntity'->new();
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADER})) {
-                'org::allbinary::logic::communication::log::PreLogUtil'->put("created entity", "InitInfo", "set()");
+            set initInfoEntity [::InitInfoEntity new]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget PRELOADER]]} {
+                ::PreLogUtil::put "created entity" "InitInfo" "set()"
             }
-            if (!$initInfoEntity->is()) {
-                if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADER})) {
-                    'org::allbinary::logic::communication::log::PreLogUtil'->put("adding", "InitInfo", "set()");
+            if {[expr {![$initInfoEntity is]}]} {
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget PRELOADER]]} {
+                    ::PreLogUtil::put "adding" "InitInfo" "set()"
                 }
-                $initInfoEntity->add();
+                $initInfoEntity add
             } else {
-                if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADER})) {
-                    'org::allbinary::logic::communication::log::PreLogUtil'->put("update", "InitInfo", "set()");
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget PRELOADER]]} {
+                    ::PreLogUtil::put "update" "InitInfo" "set()"
                 }
-                $initInfoEntity->update();
+                $initInfoEntity update
             }
-            $self->{hasRead} = 0;
-        } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADERERROR})) {
-                'org::allbinary::logic::communication::log::PreLogUtil'->putOE("error", "InitInfo", "set()", $e);
+            my jset hasRead false
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget PRELOADERERROR]]} {
+                ::PreLogUtil::putOE "error" "InitInfo" "set()" $e
             }
         }
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub set {
-    my ($self, $hashMap) = @_;
+            return
+        }
+        if {[llength $args] == 1} {
+            lassign $args hashMap
         try {
-            $self->{testing} = $hashMap->get($self->{TESTING});
-            $self->{mainPath} = 'org::allbinary::logic::io::path::AbPath'->new($hashMap->get($self->{MAINPATH}), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-            $self->{testHtmlPath} = 'org::allbinary::logic::io::path::AbPath'->new($hashMap->get($self->{TESTHTMLPATH}), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-        } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADERERROR})) {
-                'org::allbinary::logic::communication::log::PreLogUtil'->putOE("error", "InitInfo", "set()", $e);
+            my jset testing [$hashMap get [my jget TESTING]]
+            my jset mainPath [::AbPath new [$hashMap get [my jget MAINPATH]] [[::StringUtil::getInstance] jget EMPTY_STRING]]
+            my jset testHtmlPath [::AbPath new [$hashMap get [my jget TESTHTMLPATH]] [[::StringUtil::getInstance] jget EMPTY_STRING]]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget PRELOADERERROR]]} {
+                ::PreLogUtil::putOE "error" "InitInfo" "set()" $e
             }
         }
-}
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
 
-
-sub get {
-    my ($self) = @_;
+    method get {} {
         try {
-            $self->{testing} = undef;
-            $self->{mainPath} = undef;
-            $self->{testHtmlPath} = undef;
-            my $initInfoEntity = 'org::allbinary::business::init::InitInfoEntity'->new();
-            $initInfoEntity->get();
-        } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADERERROR})) {
-                'org::allbinary::logic::communication::log::PreLogUtil'->putOE("error", "InitInfo", "set()", $e);
+            my jset testing {}
+            my jset mainPath {}
+            my jset testHtmlPath {}
+            set initInfoEntity [::InitInfoEntity new]
+            $initInfoEntity get
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget PRELOADERERROR]]} {
+                ::PreLogUtil::putOE "error" "InitInfo" "set()" $e
             }
-            return;
+            return
         }
-}
+    }
+    
 
+    method setHasRead {value} {
+        my jset hasRead $value
+    }
+    
 
-sub setHasRead {
-    my ($self, $value) = @_;
-        $self->{hasRead} = $value;
-}
-
-
-sub updateIfNeeded {
-    my ($self) = @_;
+    method updateIfNeeded {} {
+        my variable hasRead
         try {
-            if (!$self->{hasRead}) {
-                $self->{hasRead} = 1;
-                $self->get();
+            if {[expr {!$hasRead}]} {
+                my jset hasRead true
+                my get
             }
-        } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADERERROR})) {
-                'org::allbinary::logic::communication::log::PreLogUtil'->putOE("error", "InitInfo", "updateIfNeeded()", $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget PRELOADERERROR]]} {
+                ::PreLogUtil::putOE "error" "InitInfo" "updateIfNeeded()" $e
             }
-            return;
+            return
         }
-}
+    }
+    
 
-
-sub isTesting {
-    my ($self) = @_;
+    method isTesting {} {
         try {
-            $self->updateIfNeeded();
-            return 'org::allbinary::logic::java::bool::BooleanUtil'->getInstance()->getFromString($self->{testing});
-        } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADERERROR})) {
-                'org::allbinary::logic::communication::log::PreLogUtil'->putOE("error", "InitInfo", "updateIfNeeded()", $e);
+            my updateIfNeeded
+            return [[::BooleanUtil::getInstance] getFromString [my jget testing]]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget PRELOADERERROR]]} {
+                ::PreLogUtil::putOE "error" "InitInfo" "updateIfNeeded()" $e
             }
-            return 0;
+            return false
         }
-}
+    }
+    
 
+    method getTesting {} {
+        my updateIfNeeded
+        return [my jget testing]
+    }
+    
 
-sub getTesting {
-    my ($self) = @_;
-        $self->updateIfNeeded();
-        return $self->{testing};
-}
-
-
-sub getTestHtmlPath {
-    my ($self) = @_;
-        $self->updateIfNeeded();
-        if (defined($self->{testHtmlPath})) {
-            return $self->{testHtmlPath}->toString();
+    method getTestHtmlPath {} {
+        my variable testHtmlPath
+        my updateIfNeeded
+        if {[expr {$testHtmlPath ne {}}]} {
+            return [jstr $testHtmlPath]
         } else {
-            return undef;
+            return {}
         }
-}
+    }
+    
 
-
-sub getMainPath {
-    my ($self) = @_;
-        $self->updateIfNeeded();
-        if (defined($self->{mainPath})) {
-            return $self->{mainPath}->toString();
+    method getMainPath {} {
+        my variable mainPath
+        my updateIfNeeded
+        if {[expr {$mainPath ne {}}]} {
+            return [jstr $mainPath]
         } else {
-            return undef;
+            return {}
         }
+    }
+    
+
+    method setTesting {value} {
+        my jset testing $value
+    }
+    
+
+    method setTestHtmlPath {value} {
+        my jset testHtmlPath $value
+    }
+    
+
+    method setMainPath {value} {
+        my jset mainPath $value
+    }
+    
+
+    method isMainPathValid {abPath} {
+        return true
+    }
+    
+
+    method isTestHtmlPathValid {abPath} {
+        return true
+    }
+    
+
+    method isTestingValid {testing} {
+        return [[::BooleanUtil::getInstance] isStringBoolean $testing]
+    }
+    
+
+    method toHashMap {} {
+        set hashMap [[::StdUtil::getInstance] createHashMap]
+        $hashMap put [my jget TESTING] [my getTesting]
+        $hashMap put [my jget MAINPATH] [my getMainPath]
+        $hashMap put [my jget TESTHTMLPATH] [my getTestHtmlPath]
+        return $hashMap
+    }
+}
+jregisterclass {org.allbinary.business.init.InitInfo} ::InitInfo
+
+namespace eval ::InitInfo {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::InitInfo new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::InitInfo::staticGet_instance]
+    }
 }
 
-
-sub setTesting {
-    my ($self, $value) = @_;
-        $self->{testing} = $value;
-}
-
-
-sub setTestHtmlPath {
-    my ($self, $value) = @_;
-        $self->{testHtmlPath} = $value;
-}
-
-
-sub setMainPath {
-    my ($self, $value) = @_;
-        $self->{mainPath} = $value;
-}
-
-
-sub isMainPathValid {
-    my ($self, $abPath) = @_;
-        return 1;
-}
-
-
-sub isTestHtmlPathValid {
-    my ($self, $abPath) = @_;
-        return 1;
-}
-
-
-# throws Exception
-sub isTestingValid {
-    my ($self, $testing) = @_;
-        return 'org::allbinary::logic::java::bool::BooleanUtil'->getInstance()->isStringBoolean($testing);
-}
-
-
-sub toHashMap {
-    my ($self) = @_;
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $hashMap->put($self->{TESTING}, $self->getTesting());
-        $hashMap->put($self->{MAINPATH}, $self->getMainPath());
-        $hashMap->put($self->{TESTHTMLPATH}, $self->getTestHtmlPath());
-        return $hashMap;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use java::util::HashMap ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::logic::java::bool::BooleanUtil ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::business::init::InitInfoEntity ();
-
-1;
 

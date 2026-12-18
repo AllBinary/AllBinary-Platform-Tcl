@@ -25,12 +25,13 @@ oo::class create ::OpenGLImageCache {
 
 oo::define ::OpenGLImageCache {
     method initDefaults_OpenGLImageCache {} {
-        my jset imageCache {}
-        my jset preResourceImageUtil {}
-        my jset gl {}
-        my jset lock {}
-        my jset list {}
-        my jset renderer {}
+        my variable imageCache preResourceImageUtil gl lock list renderer
+        set imageCache {}
+        set preResourceImageUtil {}
+        set gl {}
+        set lock {}
+        set list {}
+        set renderer {}
     }
     method initFields_OpenGLImageCache {} {
         my jset imageCache [::ImageCacheFactory::getInstance]
@@ -56,17 +57,18 @@ oo::define ::OpenGLImageCache {
     method update {args} {
         if {[llength $args] == 1} {
             lassign $args gl
+        my variable list
         my jset gl $gl
-        set jmonitorN77463 [my jget lock]
-        ::JThreads::enter $jmonitorN77463
+        set jmonitorN77568 [my jget lock]
+        ::JThreads::enter $jmonitorN77568
         try {
-            for {set index [jint [expr {[[my jget list] size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
-                set openGLESImage [[[my jget list] jget objectArray] get $index]
+            for {set index [jint [expr {[$list size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+                set openGLESImage [[$list jget objectArray] get $index]
                 if {[expr {$openGLESImage ne [::OpenGLESImage::staticGet_NULL_OPENGL_IMAGE]}]} {
                     $openGLESImage set $gl
                 }
             }
-        } finally {::JThreads::leave $jmonitorN77463}
+        } finally {::JThreads::leave $jmonitorN77568}
             return
         }
         return [next {*}$args]
@@ -86,13 +88,13 @@ oo::define ::OpenGLImageCache {
         set height $textureSize
         set image2 [[my jget imageCache] get $caller $width $height]
         set image [[my jget preResourceImageUtil] encapsulate $image2]
-        set jmonitorN78127 [my jget lock]
-        ::JThreads::enter $jmonitorN78127
+        set jmonitorN78232 [my jget lock]
+        ::JThreads::enter $jmonitorN78232
         try {
             if {[expr {$image ne [::NullImage::staticGet_NULL_IMAGE]}]} {
                 [my jget list] add $image
             }
-        } finally {::JThreads::leave $jmonitorN78127}
+        } finally {::JThreads::leave $jmonitorN78232}
         return $image
             return
         }
@@ -104,13 +106,13 @@ oo::define ::OpenGLImageCache {
             lassign $args key inputStream
         set cachedImage [[my jget imageCache] getWithKey $key]
         set image [[my jget preResourceImageUtil] encapsulate $cachedImage]
-        set jmonitorN78476 [my jget lock]
-        ::JThreads::enter $jmonitorN78476
+        set jmonitorN78581 [my jget lock]
+        ::JThreads::enter $jmonitorN78581
         try {
             if {[expr {$image ne [::NullImage::staticGet_NULL_IMAGE]}]} {
                 [my jget list] add $image
             }
-        } finally {::JThreads::leave $jmonitorN78476}
+        } finally {::JThreads::leave $jmonitorN78581}
         return $image
             return
         }
@@ -125,15 +127,16 @@ oo::define ::OpenGLImageCache {
     method init {args} {
         if {[llength $args] == 1} {
             lassign $args image
+        my variable list
         try {
-            set jmonitorN78748 [my jget lock]
-            ::JThreads::enter $jmonitorN78748
+            set jmonitorN78853 [my jget lock]
+            ::JThreads::enter $jmonitorN78853
             try {
-                if {[[my jget list] contains $image]} {
+                if {[$list contains $image]} {
                     ::error [jexception RuntimeException {}]
                 }
-                [my jget list] add $image
-            } finally {::JThreads::leave $jmonitorN78748}
+                $list add $image
+            } finally {::JThreads::leave $jmonitorN78853}
             [my jget renderer] add $image
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]

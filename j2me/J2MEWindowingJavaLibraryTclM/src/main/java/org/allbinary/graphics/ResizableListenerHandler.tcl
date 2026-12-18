@@ -29,9 +29,7 @@ oo::define ::ResizableListenerHandler {
     }
 
     constructor {} {
-        my initDefaults_ResizableListenerHandler
         next
-        my initFields_ResizableListenerHandler
     }
     
     

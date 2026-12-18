@@ -11,73 +11,66 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.category.properties
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::CategoryPropertiesView}
 
-package org::allbinary::business::category::properties::CategoryPropertiesValidationView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::business::category::properties::CategoryPropertiesView','org::allbinary::logic::control::validate::ValidationInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::CategoryPropertiesValidationView]} {
+    oo::define ::CategoryPropertiesValidationView superclass ::CategoryPropertiesView
+} else {
+oo::class create ::CategoryPropertiesValidationView {
+    superclass ::CategoryPropertiesView
+}
 }
 
+oo::define ::CategoryPropertiesValidationView {
+    method initDefaults_CategoryPropertiesValidationView {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_CategoryPropertiesValidationView {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    constructor {categoryPropertiesInterface} {
+        my initDefaults_CategoryPropertiesValidationView
+        next $categoryPropertiesInterface
+        my initFields_CategoryPropertiesValidationView
+    }
+    
 
-sub new {
-    my ($class, $categoryPropertiesInterface) = @_;
-    my $self = $class->SUPER::new($categoryPropertiesInterface);
-    _init_fields($self);
-        # super(...) made $self above
-    return $self;
-}
+    method isValid {} {
+        return [[my jget categoryPropertiesInterface] isValid]
+    }
+    
 
-
-# throws Exception
-sub isValid {
-    my ($self) = @_;
-        return $self->{categoryPropertiesInterface}->isValid();
-}
-
-
-# throws Exception
-sub validationInfo {
-    my ($self) = @_;
+    method validationInfo {} {
         try {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $stringBuffer->append($self->{categoryPropertiesInterface}->validationInfo());
-            return $stringBuffer->toString();
-        } catch ($e) {
-            if ($org::allbinary::business::category::properties::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::category::properties::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                $self->{logUtil}->put("Failed to generate validation info error", $self, "validationInfo()", $e);
+            set stringBuffer [::StringMaker new]
+            $stringBuffer append [[my jget categoryPropertiesInterface] validationInfo]
+            return [jstr $stringBuffer]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                [my jget logUtil] put "Failed to generate validation info error" [self] "validationInfo()" $e
             }
-            return "Error Validating Data";
+            return "Error Validating Data"
         }
+    }
+    
+
+    method toValidationInfoDoc {} {
+        return {}
+    }
+    
+
+    method toValidationInfoNode {document} {
+        return {}
+    }
+}
+jregisterclass {org.allbinary.business.category.properties.CategoryPropertiesValidationView} ::CategoryPropertiesValidationView {::ValidationInterface}
+
+namespace eval ::CategoryPropertiesValidationView {
 }
 
-
-# throws Exception
-sub toValidationInfoDoc {
-    my ($self) = @_;
-        return undef;
-}
-
-
-# throws Exception
-sub toValidationInfoNode {
-    my ($self, $document) = @_;
-        return undef;
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::control::validate::ValidationInterface ();
-use org::allbinary::logic::string::StringMaker ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::business::category::properties::CategoryPropertiesView ();
-
-1;
 

@@ -24,8 +24,9 @@ oo::class create ::VectorAnimation {
 
 oo::define ::VectorAnimation {
     method initDefaults_VectorAnimation {} {
-        my jset currentPoints {}
-        my jset circularIndexUtil {}
+        my variable currentPoints circularIndexUtil
+        set currentPoints {}
+        set circularIndexUtil {}
     }
     method initFields_VectorAnimation {} {
         my jset currentPoints [[::NullUtil::getInstance] jget NULL_INT_ARRAY_ARRAY_ARRAY]

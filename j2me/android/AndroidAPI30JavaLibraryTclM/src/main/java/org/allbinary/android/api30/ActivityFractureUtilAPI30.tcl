@@ -11,45 +11,60 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.android.api30
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ActivityFractureUtilAPI5}
 
-package org::allbinary::android::api30::ActivityFractureUtilAPI30;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::android::api5::ActivityFractureUtilAPI5';
-
-tie our $instance30, 'java::lang::LazyStatic', sub { 'org::allbinary::android::api30::ActivityFractureUtilAPI30'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    return $self;
+if {[info object isa class ::ActivityFractureUtilAPI30]} {
+    oo::define ::ActivityFractureUtilAPI30 superclass ::ActivityFractureUtilAPI5
+} else {
+oo::class create ::ActivityFractureUtilAPI30 {
+    superclass ::ActivityFractureUtilAPI5
+}
 }
 
+oo::define ::ActivityFractureUtilAPI30 {
+    method initDefaults_ActivityFractureUtilAPI30 {} {
+    }
+    method initFields_ActivityFractureUtilAPI30 {} {
+        return
+    }
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::android::api30::ActivityFractureUtilAPI30::instance30;
+    constructor {} {
+        next
+    }
+    
+    
+
+    method setFullScreen {activity} {
+        set window [$activity getWindow]
+        set windowInsetsController [::WindowCompat::getInsetsController $window [$window getDecorView]]
+        $windowInsetsController hide [[::WindowInsetsCompat::staticGet_Type] systemBars]
+        $windowInsetsController setSystemBarsBehavior [::WindowInsetsControllerCompat::staticGet_BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE]
+    }
+}
+jregisterclass {org.allbinary.android.api30.ActivityFractureUtilAPI30} ::ActivityFractureUtilAPI30
+
+namespace eval ::ActivityFractureUtilAPI30 {
+    variable instance30Value {}
+    variable instance30Set 0
+    proc staticGet_instance30 {} {
+        variable instance30Value
+        variable instance30Set
+        if {!$instance30Set} {
+            set instance30Set 1
+            set instance30Value [::ActivityFractureUtilAPI30 new]
+        }
+        return $instance30Value
+    }
+    proc staticSet_instance30 {value} {
+        variable instance30Value
+        variable instance30Set
+        set instance30Set 1
+        set instance30Value $value
+    }
+    proc getInstance {} {
+        return [::ActivityFractureUtilAPI30::staticGet_instance30]
+    }
 }
 
-
-sub setFullScreen {
-    my ($self, $activity) = @_;
-        my $window = $activity->getWindow();
-        my $windowInsetsController = 'androidx::core::view::WindowCompat'->getInsetsController($window, $window->getDecorView());
-        $windowInsetsController->hide($androidx::core::view::WindowInsetsCompat::Type->systemBars());
-        $windowInsetsController->setSystemBarsBehavior($androidx::core::view::WindowInsetsControllerCompat::BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use android::app::Activity ();
-# use android::view::Window ();
-use androidx::core::view::WindowCompat ();
-use androidx::core::view::WindowInsetsCompat ();
-use androidx::core::view::WindowInsetsControllerCompat ();
-use org::allbinary::android::api5::ActivityFractureUtilAPI5 ();
-
-1;
 

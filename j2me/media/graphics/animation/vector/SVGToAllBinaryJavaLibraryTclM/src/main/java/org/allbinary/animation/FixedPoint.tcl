@@ -11,7 +11,8 @@ oo::class create ::FixedPoint {
 
 oo::define ::FixedPoint {
     method initDefaults_FixedPoint {} {
-        my jset ONE 0
+        my variable ONE
+        set ONE 0
     }
     method initFields_FixedPoint {} {
         my jset ONE [jint [expr {1 << 16}]]

@@ -11,38 +11,41 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tables
 
-# Java interface
-package org::allbinary::data::tables::TableMappingInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-# throws Exception
-sub getKey {
-    my ($self) = @_;
-    die "abstract method getKey";
+if {[info object isa class ::TableMappingInterface]} {
+    oo::define ::TableMappingInterface superclass ::JObject
+} else {
+oo::class create ::TableMappingInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::TableMappingInterface {
+    method initDefaults_TableMappingInterface {} {
+    }
+    method initFields_TableMappingInterface {} {
+        return
+    }
+    
 
-# throws Exception
-sub toVector {
-    my ($self) = @_;
-    die "abstract method toVector";
+    method getKey {} {
+        ::error [jexception AbstractMethodError getKey]
+    }
+    
+
+    method toVector {} {
+        ::error [jexception AbstractMethodError toVector]
+    }
+    
+
+    method toHashMap {} {
+        ::error [jexception AbstractMethodError toHashMap]
+    }
+}
+jregisterclass {org.allbinary.data.tables.TableMappingInterface} ::TableMappingInterface
+
+namespace eval ::TableMappingInterface {
 }
 
-
-# throws Exception
-sub toHashMap {
-    my ($self) = @_;
-    die "abstract method toHashMap";
-}
-
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-
-1;
 

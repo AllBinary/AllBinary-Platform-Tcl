@@ -11,36 +11,39 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.android.input.motion
 
-package org::allbinary::android::input::motion::GameInputMotionEventProcessorFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::GameInputMotionEventProcessorFactory]} {
+    oo::define ::GameInputMotionEventProcessorFactory superclass ::JObject
+} else {
+oo::class create ::GameInputMotionEventProcessorFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::GameInputMotionEventProcessorFactory {
+    method initDefaults_GameInputMotionEventProcessorFactory {} {
+    }
+    method initFields_GameInputMotionEventProcessorFactory {} {
+        return
+    }
 
-sub getInstance {
-    my ($class) = @_;
-        my $SDK_VERSION = 'org::allbinary::android::AndroidInfoFactory'->getInstance()->getVersion();
-        if ($SDK_VERSION <= 4) {
-            return 'org::allbinary::android::input::motion::api1::GameInputMotionEventProcessorAPI1'->getInstance();
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.android.input.motion.GameInputMotionEventProcessorFactory} ::GameInputMotionEventProcessorFactory
+
+namespace eval ::GameInputMotionEventProcessorFactory {
+    proc getInstance {} {
+        set SDK_VERSION [[::AndroidInfoFactory::getInstance] getVersion]
+        if {[expr {$SDK_VERSION <= 4}]} {
+            return [::GameInputMotionEventProcessorAPI1::getInstance]
         } else {
-            return 'org::allbinary::android::input::motion::api5::GameInputMotionEventProcessorAPI5'->getInstance();
+            return [::GameInputMotionEventProcessorAPI5::getInstance]
         }
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::android::AndroidInfoFactory ();
-use org::allbinary::android::input::motion::api1::GameInputMotionEventProcessorAPI1 ();
-use org::allbinary::android::input::motion::api5::GameInputMotionEventProcessorAPI5 ();
-
-1;
 

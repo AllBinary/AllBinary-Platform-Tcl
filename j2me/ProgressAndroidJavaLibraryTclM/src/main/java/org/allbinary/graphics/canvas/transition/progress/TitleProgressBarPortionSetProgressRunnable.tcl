@@ -11,46 +11,48 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.graphics.canvas.transition.progress
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ProgressRunnable}
 
-package org::allbinary::graphics::canvas::transition::progress::TitleProgressBarPortionSetProgressRunnable;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::graphics::canvas::transition::progress::ProgressRunnable';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::TitleProgressBarPortionSetProgressRunnable]} {
+    oo::define ::TitleProgressBarPortionSetProgressRunnable superclass ::ProgressRunnable
+} else {
+oo::class create ::TitleProgressBarPortionSetProgressRunnable {
+    superclass ::ProgressRunnable
+}
 }
 
+oo::define ::TitleProgressBarPortionSetProgressRunnable {
+    method initDefaults_TitleProgressBarPortionSetProgressRunnable {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_TitleProgressBarPortionSetProgressRunnable {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    constructor {midletActivity progressCanvas} {
+        my initDefaults_TitleProgressBarPortionSetProgressRunnable
+        next $midletActivity $progressCanvas
+        my initFields_TitleProgressBarPortionSetProgressRunnable
+    }
+    
 
-sub new {
-    my ($class, $midletActivity, $progressCanvas) = @_;
-    my $self = $class->SUPER::new($midletActivity, $progressCanvas);
-    _init_fields($self);
-        # super(...) made $self above
-    return $self;
-}
-
-
-sub run {
-    my ($self) = @_;
+    method run {} {
         try {
-            my $progressCanvas = $self->{progressCanvas};
-            $self->{midletActivity}->onSetProgress(int(($self->{progressCanvas}->getValue() + $self->{progressCanvas}->getMaxValue() / $progressCanvas->getPortion())), $self->{progressCanvas}->getText());
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{RUN}, $e);
+            set progressCanvas [my jget progressCanvas]
+            [my jget midletActivity] onSetProgress [jint [jd2i [expr {[[my jget progressCanvas] getValue] + [expr {[[my jget progressCanvas] getMaxValue] / [expr {double([$progressCanvas getPortion])}]}]}]]] [[my jget progressCanvas] getText]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set commonStrings [::CommonStrings::getInstance]
+            [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget RUN] $e
         }
+    }
+}
+jregisterclass {org.allbinary.graphics.canvas.transition.progress.TitleProgressBarPortionSetProgressRunnable} ::TitleProgressBarPortionSetProgressRunnable
+
+namespace eval ::TitleProgressBarPortionSetProgressRunnable {
 }
 
-use java::lang::Object ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::log::LogUtil ();
-# use android::app::Activity ();
-use org::allbinary::graphics::canvas::transition::progress::ProgressRunnable ();
-
-1;
 

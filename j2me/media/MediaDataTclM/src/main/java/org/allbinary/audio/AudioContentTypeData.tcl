@@ -23,7 +23,8 @@ oo::class create ::AudioContentTypeData {
 
 oo::define ::AudioContentTypeData {
     method initDefaults_AudioContentTypeData {} {
-        my jset name {}
+        my variable name
+        set name {}
     }
     method initFields_AudioContentTypeData {} {
         
@@ -33,7 +34,6 @@ oo::define ::AudioContentTypeData {
     constructor {name} {
         my initDefaults_AudioContentTypeData
         next
-        my initFields_AudioContentTypeData
         my jset name $name
     }
     

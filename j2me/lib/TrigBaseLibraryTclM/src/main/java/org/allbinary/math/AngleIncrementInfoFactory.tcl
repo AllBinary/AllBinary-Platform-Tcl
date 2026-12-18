@@ -23,7 +23,8 @@ oo::class create ::AngleIncrementInfoFactory {
 
 oo::define ::AngleIncrementInfoFactory {
     method initDefaults_AngleIncrementInfoFactory {} {
-        my jset angleIncrementInfo {}
+        my variable angleIncrementInfo
+        set angleIncrementInfo {}
     }
     method initFields_AngleIncrementInfoFactory {} {
         my jset angleIncrementInfo [jarray [jint [[::AngleFactory::getInstance] jget TOTAL_ANGLE]] {} {ClassOrInterfaceType}]

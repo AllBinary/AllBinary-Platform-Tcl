@@ -24,9 +24,10 @@ oo::class create ::TerrainPatrolAI {
 
 oo::define ::TerrainPatrolAI {
     method initDefaults_TerrainPatrolAI {} {
-        my jset terrainEventListener {}
-        my jset DOWN {}
-        my jset CLIFF {}
+        my variable terrainEventListener DOWN CLIFF
+        set terrainEventListener {}
+        set DOWN {}
+        set CLIFF {}
     }
     method initFields_TerrainPatrolAI {} {
         my jset terrainEventListener [::TerrainEventListener new]

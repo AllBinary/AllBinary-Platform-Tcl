@@ -11,98 +11,91 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.advertisement.search
 
-# Java interface
-package org::allbinary::business::advertisement::search::AdvertisementSearchInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getWebSite {
-    my ($self) = @_;
-    die "abstract method getWebSite";
+if {[info object isa class ::AdvertisementSearchInterface]} {
+    oo::define ::AdvertisementSearchInterface superclass ::JObject
+} else {
+oo::class create ::AdvertisementSearchInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::AdvertisementSearchInterface {
+    method initDefaults_AdvertisementSearchInterface {} {
+    }
+    method initFields_AdvertisementSearchInterface {} {
+        return
+    }
+    
 
-sub getCategory {
-    my ($self) = @_;
-    die "abstract method getCategory";
+    method getWebSite {} {
+        ::error [jexception AbstractMethodError getWebSite]
+    }
+    
+
+    method getCategory {} {
+        ::error [jexception AbstractMethodError getCategory]
+    }
+    
+
+    method getSizeConstraints {} {
+        ::error [jexception AbstractMethodError getSizeConstraints]
+    }
+    
+
+    method getPricingConstraints {} {
+        ::error [jexception AbstractMethodError getPricingConstraints]
+    }
+    
+
+    method getPageNumber {} {
+        ::error [jexception AbstractMethodError getPageNumber]
+    }
+    
+
+    method getProductsPerPage {} {
+        ::error [jexception AbstractMethodError getProductsPerPage]
+    }
+    
+
+    method getSearchParams {} {
+        ::error [jexception AbstractMethodError getSearchParams]
+    }
+    
+
+    method setCategory {advertisementCategoryInterface} {
+        ::error [jexception AbstractMethodError setCategory]
+    }
+    
+
+    method setSizeConstraints {twoDimensionConstraintsInterface} {
+        ::error [jexception AbstractMethodError setSizeConstraints]
+    }
+    
+
+    method setPricingConstraints {priceConstraintInterface} {
+        ::error [jexception AbstractMethodError setPricingConstraints]
+    }
+    
+
+    method setPageNumber {pageNumber} {
+        ::error [jexception AbstractMethodError setPageNumber]
+    }
+    
+
+    method setProductsPerPage {productsPerPage} {
+        ::error [jexception AbstractMethodError setProductsPerPage]
+    }
+    
+
+    method setSearchParams {columnAndKeywordHashMap} {
+        ::error [jexception AbstractMethodError setSearchParams]
+    }
+}
+jregisterclass {org.allbinary.business.advertisement.search.AdvertisementSearchInterface} ::AdvertisementSearchInterface
+
+namespace eval ::AdvertisementSearchInterface {
 }
 
-
-sub getSizeConstraints {
-    my ($self) = @_;
-    die "abstract method getSizeConstraints";
-}
-
-
-sub getPricingConstraints {
-    my ($self) = @_;
-    die "abstract method getPricingConstraints";
-}
-
-
-sub getPageNumber {
-    my ($self) = @_;
-    die "abstract method getPageNumber";
-}
-
-
-sub getProductsPerPage {
-    my ($self) = @_;
-    die "abstract method getProductsPerPage";
-}
-
-
-sub getSearchParams {
-    my ($self) = @_;
-    die "abstract method getSearchParams";
-}
-
-
-sub setCategory {
-    my ($self, $advertisementCategoryInterface) = @_;
-    die "abstract method setCategory";
-}
-
-
-sub setSizeConstraints {
-    my ($self, $twoDimensionConstraintsInterface) = @_;
-    die "abstract method setSizeConstraints";
-}
-
-
-sub setPricingConstraints {
-    my ($self, $priceConstraintInterface) = @_;
-    die "abstract method setPricingConstraints";
-}
-
-
-sub setPageNumber {
-    my ($self, $pageNumber) = @_;
-    die "abstract method setPageNumber";
-}
-
-
-sub setProductsPerPage {
-    my ($self, $productsPerPage) = @_;
-    die "abstract method setProductsPerPage";
-}
-
-
-sub setSearchParams {
-    my ($self, $columnAndKeywordHashMap) = @_;
-    die "abstract method setSearchParams";
-}
-
-use java::util::HashMap ();
-use org::allbinary::business::advertisement::search::category::AdvertisementCategoryInterface ();
-use org::allbinary::business::advertisement::search::website::AdvertisementWebsiteInterface ();
-use org::allbinary::logic::control::contraints::price::PriceConstraintInterface ();
-use org::allbinary::logic::control::contraints::size::TwoDimensionalConstraintInterface ();
-
-1;
 

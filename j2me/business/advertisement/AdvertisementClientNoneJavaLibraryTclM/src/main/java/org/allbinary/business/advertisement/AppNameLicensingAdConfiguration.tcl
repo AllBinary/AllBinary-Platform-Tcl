@@ -18,9 +18,7 @@ oo::define ::AppNameLicensingAdConfiguration {
     }
     
     constructor {} {
-        my initDefaults_AppNameLicensingAdConfiguration
         next [jarrayfrom [list [[::StringUtil::getInstance] jget EMPTY_STRING] [[::StringUtil::getInstance] jget EMPTY_STRING] [[::StringUtil::getInstance] jget EMPTY_STRING]] {ClassOrInterfaceType}]
-        my initFields_AppNameLicensingAdConfiguration
     }
 }
 jregisterclass {org.allbinary.business.advertisement.AppNameLicensingAdConfiguration} ::AppNameLicensingAdConfiguration

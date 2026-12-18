@@ -11,91 +11,100 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image
 
-package org::allbinary::media::image::ImageCompleteUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::image::ImageCompleteUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{timeDelayHelper} = 'org::allbinary::time::TimeDelayHelper'->new(18000);
-    $self->{allTimeDelayHelper} = 'org::allbinary::time::TimeDelayHelper'->new(120000);
+if {[info object isa class ::ImageCompleteUtil]} {
+    oo::define ::ImageCompleteUtil superclass ::JObject
+} else {
+oo::class create ::ImageCompleteUtil {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
+oo::define ::ImageCompleteUtil {
+    method initDefaults_ImageCompleteUtil {} {
+        my variable timeDelayHelper allTimeDelayHelper
+        set timeDelayHelper {}
+        set allTimeDelayHelper {}
+    }
+    method initFields_ImageCompleteUtil {} {
+        my jset timeDelayHelper [::TimeDelayHelper new 18000]
+        my jset allTimeDelayHelper [::TimeDelayHelper new 120000]
+        return
+    }
 
+    constructor {} {
+        my initDefaults_ImageCompleteUtil
+        next
+        my initFields_ImageCompleteUtil
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::media::image::ImageCompleteUtil::instance;
-}
+    method waitForImage {image name} {
+        my variable timeDelayHelper
+        $timeDelayHelper setStartTime
+        my waitForATime $image $name $timeDelayHelper
+    }
+    
 
-
-# throws Exception
-sub waitForImage {
-    my ($self, $image, $name) = @_;
-        $self->{timeDelayHelper}->setStartTime();
-        $self->waitForATime($image, $name, $self->{timeDelayHelper});
-}
-
-
-# throws Exception
-sub isReady {
-    my ($self, $image, $name, $timeDelayHelper) = @_;
-        my $playnImage = $image;
-        if (!$playnImage->getImage()->isReady() && $playnImage->getImage()->width() + $playnImage->getImage()->height() == 0) {
-            if ($timeDelayHelper->isTime()) {
-                die ("isReady: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " . $name);
+    method isReady {image name timeDelayHelper} {
+        set playnImage $image
+        if {[expr {[expr {![[$playnImage getImage] isReady]}] && [expr {[expr {[[$playnImage getImage] width] + [[$playnImage getImage] height]}] == 0}]}]} {
+            if {[$timeDelayHelper isTime]} {
+                ::error [jexception Exception [string cat "isReady: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " $name]]
             }
-            return 0;
+            return false
         }
-        return 1;
-}
+        return true
+    }
+    
 
-
-# throws Exception
-sub waitForATime {
-    my ($self, $image, $name, $timeDelayHelper) = @_;
-        my $playnImage = $image;
-        while (!$playnImage->getImage()->isReady() && $playnImage->getImage()->width() + $playnImage->getImage()->height() == 0) {
-            if ($timeDelayHelper->isTime()) {
-                die ("waitFor: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " . $name);
+    method waitForATime {image name timeDelayHelper} {
+        set playnImage $image
+        while {[expr {[expr {![[$playnImage getImage] isReady]}] && [expr {[expr {[[$playnImage getImage] width] + [[$playnImage getImage] height]}] == 0}]}]} {
+            if {[$timeDelayHelper isTime]} {
+                ::error [jexception Exception [string cat "waitFor: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " $name]]
             }
         }
-}
+    }
+    
 
-
-# throws Exception
-sub waitForAll {
-    my ($self) = @_;
-        $self->{allTimeDelayHelper}->setStartTime();
-        my $hashtable = 'org::allbinary::image::GameFeatureImageCacheFactory'->getInstance()->getHashtable();
-        my $objectArray = 'org::allbinary::util::HashtableUtil'->getInstance()->getKeysAsArray($hashtable);
-        my $size = scalar(@{$objectArray});
-        'org::allbinary::logic::communication::log::PreLogUtil'->put("Total: " . $size, $self, "waitForAll");
-        for (my $index = 0; $index < $size; $index++) {
-            $self->waitForATime($hashtable->get($objectArray->[$index]), $objectArray->[$index], $self->{allTimeDelayHelper});
+    method waitForAll {} {
+        my variable allTimeDelayHelper
+        $allTimeDelayHelper setStartTime
+        set hashtable [[::GameFeatureImageCacheFactory::getInstance] getHashtable]
+        set objectArray [[::HashtableUtil::getInstance] getKeysAsArray $hashtable]
+        set size [$objectArray length]
+        ::PreLogUtil::put [string cat "Total: " [jstr $size]] [self] "waitForAll"
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            my waitForATime [$hashtable get [$objectArray get $index]] [$objectArray get $index] $allTimeDelayHelper
         }
+    }
+}
+jregisterclass {org.allbinary.media.image.ImageCompleteUtil} ::ImageCompleteUtil
+
+namespace eval ::ImageCompleteUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::ImageCompleteUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::ImageCompleteUtil::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::image::GameFeatureImageCacheFactory ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::time::TimeDelayHelper ();
-use org::allbinary::util::HashtableUtil ();
-use org::microemu::device::playn::PlaynImage ();
-
-1;
 

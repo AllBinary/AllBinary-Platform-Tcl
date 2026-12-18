@@ -11,25 +11,47 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.java.number
 
-package org::allbinary::logic::java::number::LongData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $MAX_LONG_LENGTH, 'java::lang::LazyStatic', sub { length(9223372036854775807->toString()) };
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::LongData]} {
+    oo::define ::LongData superclass ::JObject
+} else {
+oo::class create ::LongData {
+    superclass ::JObject
+}
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
+oo::define ::LongData {
+    method initDefaults_LongData {} {
+    }
+    method initFields_LongData {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+}
+jregisterclass {org.allbinary.logic.java.number.LongData} ::LongData
 
-1;
+namespace eval ::LongData {
+    variable MAX_LONG_LENGTHValue {}
+    variable MAX_LONG_LENGTHSet 0
+    proc staticGet_MAX_LONG_LENGTH {} {
+        variable MAX_LONG_LENGTHValue
+        variable MAX_LONG_LENGTHSet
+        if {!$MAX_LONG_LENGTHSet} {
+            set MAX_LONG_LENGTHSet 1
+            set MAX_LONG_LENGTHValue [string length [jstr [::Long::staticGet_MAX_VALUE]]]
+        }
+        return $MAX_LONG_LENGTHValue
+    }
+    proc staticSet_MAX_LONG_LENGTH {value} {
+        variable MAX_LONG_LENGTHValue
+        variable MAX_LONG_LENGTHSet
+        set MAX_LONG_LENGTHSet 1
+        set MAX_LONG_LENGTHValue $value
+    }
+}
+
 

@@ -23,10 +23,11 @@ oo::class create ::OperatingSystemFactory {
 
 oo::define ::OperatingSystemFactory {
     method initDefaults_OperatingSystemFactory {} {
-        my jset logUtil {}
-        my jset commonStrings {}
-        my jset genericOperatingSystem {}
-        my jset hasDetected false
+        my variable logUtil commonStrings genericOperatingSystem hasDetected
+        set logUtil {}
+        set commonStrings {}
+        set genericOperatingSystem {}
+        set hasDetected false
     }
     method initFields_OperatingSystemFactory {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -45,42 +46,43 @@ oo::define ::OperatingSystemFactory {
     
 
     method getOperatingSystemInstance {} {
+        my variable logUtil commonStrings genericOperatingSystem hasDetected
         try {
             set operatingSystems [::OperatingSystems::getInstance]
             set systemProperties [::SystemProperties::getInstance]
             set osName [$systemProperties getName]
             set osArch [$systemProperties getArch]
             set osVersion [$systemProperties getVersion]
-            if {[expr {![my jget hasDetected]}]} {
-                [my jget logUtil] putF [string cat "osName: " $osName] [self] [[my jget commonStrings] jget GET_INSTANCE]
+            if {[expr {!$hasDetected}]} {
+                $logUtil putF [string cat "osName: " $osName] [self] [$commonStrings jget GET_INSTANCE]
                 my jset hasDetected true
                 if {[expr {[jstringfind $osName [$operatingSystems jget LINUX] first] >= 0}]} {
                     if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget FACTORYERROR]]} {
-                        [my jget logUtil] putF "Found a Linux OS" [self] [[my jget commonStrings] jget GET_INSTANCE]
+                        $logUtil putF "Found a Linux OS" [self] [$commonStrings jget GET_INSTANCE]
                     }
                     my jset genericOperatingSystem [[::LinuxOperatingSystemFactory::getInstance] getOperatingSystemInstance]
                 } elseif {[expr {[jstringfind $osName [$operatingSystems jget WINDOWS] first] >= 0}]} {
                     if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget FACTORYERROR]]} {
-                        [my jget logUtil] putF "Found a Windows OS" [self] [[my jget commonStrings] jget GET_INSTANCE]
+                        $logUtil putF "Found a Windows OS" [self] [$commonStrings jget GET_INSTANCE]
                     }
                     my jset genericOperatingSystem [[::WindowsOperatingSystemFactory::getInstance] getOperatingSystemInstance]
                 } elseif {[expr {[jstringfind $osName [$operatingSystems jget SOLARIS] first] >= 0}]} {
                     if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget FACTORYERROR]]} {
-                        [my jget logUtil] putF "Found a Solaris OS" [self] [[my jget commonStrings] jget GET_INSTANCE]
+                        $logUtil putF "Found a Solaris OS" [self] [$commonStrings jget GET_INSTANCE]
                     }
                     my jset genericOperatingSystem [[::SolarisOperatingSystemFactory::getInstance] getOperatingSystemInstance]
                 } else {
                     ::error [jexception Exception [jstr [[[::StringMaker new] append "OS Not Supported: "] append $osName]]]
                 }
-                set log [::LogFactory::getInstanceF [jstr [[[::StringMaker new] append "OperatingSystem Info: "] append [[::StringUtil::getInstance] toString1 [my jget genericOperatingSystem]]]] [self] [[my jget commonStrings] jget GET_INSTANCE]]
+                set log [::LogFactory::getInstanceF [jstr [[[::StringMaker new] append "OperatingSystem Info: "] append [[::StringUtil::getInstance] toString1 $genericOperatingSystem]]] [self] [$commonStrings jget GET_INSTANCE]]
                 puts [jstr [jstr $log]]
-                [my jget logUtil] putL $log
+                $logUtil putL $log
             }
-            return [my jget genericOperatingSystem]
+            return $genericOperatingSystem
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
             if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget FACTORYERROR]]} {
-                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget GET_INSTANCE] $e
+                $logUtil put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget GET_INSTANCE] $e
             }
             return [::NoOperatingSystem::staticGet_NO_OPERATING_SYSTEM]
         }

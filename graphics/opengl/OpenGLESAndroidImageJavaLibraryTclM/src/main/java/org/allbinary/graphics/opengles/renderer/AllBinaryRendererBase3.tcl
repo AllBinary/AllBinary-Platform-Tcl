@@ -11,51 +11,51 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.graphics.opengles.renderer
 
-package org::allbinary::graphics::opengles::renderer::AllBinaryRendererBase3;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{list} = 'org::allbinary::util::BasicArrayListD'->new();
+if {[info object isa class ::AllBinaryRendererBase3]} {
+    oo::define ::AllBinaryRendererBase3 superclass ::JObject
+} else {
+oo::class create ::AllBinaryRendererBase3 {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
+oo::define ::AllBinaryRendererBase3 {
+    method initDefaults_AllBinaryRendererBase3 {} {
+        my variable list
+        set list {}
+    }
+    method initFields_AllBinaryRendererBase3 {} {
+        my jset list [::BasicArrayListD new]
+        return
+    }
 
+    constructor {} {
+        my initDefaults_AllBinaryRendererBase3
+        next
+        my initFields_AllBinaryRendererBase3
+    }
+    
 
-# throws Exception
-sub update {
-    my ($self, $gl) = @_;
-        while ($self->{list}->size() > 0) {
-            my $openGLESImage = $self->{list}->removeAt(0);
-            if (defined($openGLESImage)) {
-                $openGLESImage->set($gl);
+    method update {gl} {
+        my variable list
+        while {[expr {[$list size] > 0}]} {
+            set openGLESImage [$list removeAt 0]
+            if {[expr {$openGLESImage ne {}}]} {
+                $openGLESImage set $gl
             }
         }
+    }
+    
+
+    method add {image} {
+        [my jget list] add $image
+    }
+}
+jregisterclass {org.allbinary.graphics.opengles.renderer.AllBinaryRendererBase3} ::AllBinaryRendererBase3
+
+namespace eval ::AllBinaryRendererBase3 {
 }
 
-
-sub add {
-    my ($self, $image) = @_;
-        $self->{list}->add($image);
-}
-
-use java::lang::Object ();
-use javax::microedition::khronos::opengles::GL10 ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::image::opengles::OpenGLESImage ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-
-1;
 

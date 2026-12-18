@@ -29,9 +29,7 @@ oo::define ::ABSystemWrapper {
     }
 
     constructor {} {
-        my initDefaults_ABSystemWrapper
         next
-        my initFields_ABSystemWrapper
     }
     
     

@@ -29,9 +29,7 @@ oo::define ::AnimationBehaviorFactory {
     }
 
     constructor {} {
-        my initDefaults_AnimationBehaviorFactory
         next
-        my initFields_AnimationBehaviorFactory
     }
     
     

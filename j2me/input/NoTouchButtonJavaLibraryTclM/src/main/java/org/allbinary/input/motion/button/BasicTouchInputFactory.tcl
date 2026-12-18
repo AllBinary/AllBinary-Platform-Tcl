@@ -23,20 +23,21 @@ oo::class create ::BasicTouchInputFactory {
 
 oo::define ::BasicTouchInputFactory {
     method initDefaults_BasicTouchInputFactory {} {
-        my jset logUtil {}
-        my jset SPECIAL_BUTTON_SIX {}
-        my jset SPECIAL_BUTTON_FIVE {}
-        my jset SPECIAL_BUTTON_FOUR {}
-        my jset SPECIAL_BUTTON_THREE {}
-        my jset SPECIAL_BUTTON_TWO {}
-        my jset SPECIAL_BUTTON_ONE {}
-        my jset UP {}
-        my jset LEFT {}
-        my jset RIGHT {}
-        my jset DOWN {}
-        my jset NONE {}
-        my jset initialized false
-        my jset list {}
+        my variable logUtil SPECIAL_BUTTON_SIX SPECIAL_BUTTON_FIVE SPECIAL_BUTTON_FOUR SPECIAL_BUTTON_THREE SPECIAL_BUTTON_TWO SPECIAL_BUTTON_ONE UP LEFT RIGHT DOWN NONE initialized list
+        set logUtil {}
+        set SPECIAL_BUTTON_SIX {}
+        set SPECIAL_BUTTON_FIVE {}
+        set SPECIAL_BUTTON_FOUR {}
+        set SPECIAL_BUTTON_THREE {}
+        set SPECIAL_BUTTON_TWO {}
+        set SPECIAL_BUTTON_ONE {}
+        set UP {}
+        set LEFT {}
+        set RIGHT {}
+        set DOWN {}
+        set NONE {}
+        set initialized false
+        set list {}
     }
     method initFields_BasicTouchInputFactory {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -65,19 +66,20 @@ oo::define ::BasicTouchInputFactory {
     
 
     method init {inputToGameKeyMapping} {
-        if {[expr {![my jget initialized]}]} {
+        my variable initialized list
+        if {[expr {!$initialized}]} {
             my jset initialized true
-            [my jget list] add [my jget UP]
-            [my jget list] add [my jget LEFT]
-            [my jget list] add [my jget RIGHT]
-            [my jget list] add [my jget DOWN]
-            [my jget list] add [my jget SPECIAL_BUTTON_TWO]
-            [my jget list] add [my jget SPECIAL_BUTTON_FOUR]
-            [my jget list] add [my jget SPECIAL_BUTTON_THREE]
-            [my jget list] add [my jget SPECIAL_BUTTON_ONE]
-            [my jget list] add [my jget SPECIAL_BUTTON_FIVE]
-            [my jget list] add [my jget SPECIAL_BUTTON_SIX]
-            my updateAllList [my jget list] $inputToGameKeyMapping
+            $list add [my jget UP]
+            $list add [my jget LEFT]
+            $list add [my jget RIGHT]
+            $list add [my jget DOWN]
+            $list add [my jget SPECIAL_BUTTON_TWO]
+            $list add [my jget SPECIAL_BUTTON_FOUR]
+            $list add [my jget SPECIAL_BUTTON_THREE]
+            $list add [my jget SPECIAL_BUTTON_ONE]
+            $list add [my jget SPECIAL_BUTTON_FIVE]
+            $list add [my jget SPECIAL_BUTTON_SIX]
+            my updateAllList $list $inputToGameKeyMapping
         }
     }
     

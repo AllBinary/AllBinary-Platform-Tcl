@@ -11,56 +11,73 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.graphics.color
 
-package org::allbinary::graphics::color::ColorCacheFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
+if {[info object isa class ::ColorCacheFactory]} {
+    oo::define ::ColorCacheFactory superclass ::JObject
+} else {
+oo::class create ::ColorCacheFactory {
+    superclass ::JObject
+}
+}
 
-tie our $cacheInterface, 'java::lang::LazyStatic', sub { undef }, sub { __PACKAGE__->_static_initializer1(); };
+oo::define ::ColorCacheFactory {
+    method initDefaults_ColorCacheFactory {} {
+    }
+    method initFields_ColorCacheFactory {} {
+        return
+    }
+    
+    
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.graphics.color.ColorCacheFactory} ::ColorCacheFactory
 
-
-# Java static initializer
-sub _static_initializer1 {
-    our $_static_initialized1;
-    return if $_static_initialized1;
-    $_static_initialized1 = 1;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        my $STATIC_BLOCK = "Static Block";
-        try {
-            $logUtil->putF($commonStrings->{START}, 'org::allbinary::graphics::color::ColorCacheFactory', $STATIC_BLOCK);
-            $org::allbinary::graphics::color::ColorCacheFactory::cacheInterface = 'org::allbinary::logic::util::cache::AutomaticCacheInterfaceFactory'->getInstance('org::allbinary::graphics::color::ColorCacheableFactory'->new(), 'org::allbinary::logic::util::cache::CacheTypeFactory'->getInstance()->{CACHE}, 'org::allbinary::logic::util::cache::CachePolicyFactory'->getInstance()->{THIRTY_MINUTES_TEN_THOUSAND_MAX});
-            $logUtil->putF($commonStrings->{END}, 'org::allbinary::graphics::color::ColorCacheFactory', $STATIC_BLOCK);
-        } catch ($e) {
-            $logUtil->put($commonStrings->{EXCEPTION}, 'org::allbinary::graphics::color::ColorCacheFactory', $STATIC_BLOCK, $e);
+namespace eval ::ColorCacheFactory {
+    variable cacheInterfaceValue {}
+    variable cacheInterfaceSet 0
+    proc staticGet_cacheInterface {} {
+        jclinit
+        variable cacheInterfaceValue
+        variable cacheInterfaceSet
+        if {!$cacheInterfaceSet} {
+            set cacheInterfaceSet 1
+            set cacheInterfaceValue {}
         }
+        return $cacheInterfaceValue
+    }
+    proc staticSet_cacheInterface {value} {
+        jclinit
+        variable cacheInterfaceValue
+        variable cacheInterfaceSet
+        set cacheInterfaceSet 1
+        set cacheInterfaceValue $value
+    }
+    variable jclinitDone 0
+    proc jclinit {} {
+        variable jclinitDone
+        if {$jclinitDone} {return}
+        set jclinitDone 1
+        # Java static initializer
+        set logUtil [::LogUtil::getInstance]
+        set commonStrings [::CommonStrings::getInstance]
+        set STATIC_BLOCK "Static Block"
+        try {
+            $logUtil putF [$commonStrings jget START] {::ColorCacheFactory} $STATIC_BLOCK
+            ::ColorCacheFactory::staticSet_cacheInterface [::AutomaticCacheInterfaceFactory::getInstance [::ColorCacheableFactory new] [[::CacheTypeFactory::getInstance] jget CACHE] [[::CachePolicyFactory::getInstance] jget THIRTY_MINUTES_TEN_THOUSAND_MAX]]
+            $logUtil putF [$commonStrings jget END] {::ColorCacheFactory} $STATIC_BLOCK
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put [$commonStrings jget EXCEPTION] {::ColorCacheFactory} $STATIC_BLOCK $e
+        }
+        return
+    }
+    proc getInstance {} {
+        return [::ColorCacheFactory::staticGet_cacheInterface]
+    }
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
-}
-
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::graphics::color::ColorCacheFactory::cacheInterface;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::util::cache::AutomaticCacheInterface ();
-use org::allbinary::logic::util::cache::AutomaticCacheInterfaceFactory ();
-use org::allbinary::logic::util::cache::CachePolicyFactory ();
-use org::allbinary::logic::util::cache::CacheTypeFactory ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::graphics::color::ColorCacheableFactory ();
-
-1;
 

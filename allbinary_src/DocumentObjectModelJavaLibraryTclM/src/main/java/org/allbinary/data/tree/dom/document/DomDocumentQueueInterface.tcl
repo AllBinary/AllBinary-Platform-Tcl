@@ -11,30 +11,36 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tree.dom.document
 
-# Java interface
-package org::allbinary::data::tree::dom::document::DomDocumentQueueInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-# throws Exception
-sub offer {
-    my ($self, $domDocumentMappingInterface) = @_;
-    die "abstract method offer";
+if {[info object isa class ::DomDocumentQueueInterface]} {
+    oo::define ::DomDocumentQueueInterface superclass ::JObject
+} else {
+oo::class create ::DomDocumentQueueInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::DomDocumentQueueInterface {
+    method initDefaults_DomDocumentQueueInterface {} {
+    }
+    method initFields_DomDocumentQueueInterface {} {
+        return
+    }
+    
 
-# throws Exception
-sub remove {
-    my ($self) = @_;
-    die "abstract method remove";
+    method offer {domDocumentMappingInterface} {
+        ::error [jexception AbstractMethodError offer]
+    }
+    
+
+    method remove {} {
+        ::error [jexception AbstractMethodError remove]
+    }
+}
+jregisterclass {org.allbinary.data.tree.dom.document.DomDocumentQueueInterface} ::DomDocumentQueueInterface
+
+namespace eval ::DomDocumentQueueInterface {
 }
 
-use org::allbinary::data::tree::dom::document::mapping::DomDocumentMappingInterface ();
-
-1;
 

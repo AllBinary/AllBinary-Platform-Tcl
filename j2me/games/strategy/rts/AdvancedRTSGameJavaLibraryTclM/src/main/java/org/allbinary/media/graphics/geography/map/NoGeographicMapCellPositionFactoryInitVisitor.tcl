@@ -29,9 +29,7 @@ oo::define ::NoGeographicMapCellPositionFactoryInitVisitor {
     }
 
     constructor {} {
-        my initDefaults_NoGeographicMapCellPositionFactoryInitVisitor
         next
-        my initFields_NoGeographicMapCellPositionFactoryInitVisitor
     }
     
 

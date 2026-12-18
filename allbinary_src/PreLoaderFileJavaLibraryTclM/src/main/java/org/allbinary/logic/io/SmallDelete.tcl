@@ -11,88 +11,94 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.io
 
-package org::allbinary::logic::io::SmallDelete;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{fileName} = undef;
-    $self->{string} = undef;
+if {[info object isa class ::SmallDelete]} {
+    oo::define ::SmallDelete superclass ::JObject
+} else {
+oo::class create ::SmallDelete {
+    superclass ::JObject
+}
 }
 
+oo::define ::SmallDelete {
+    method initDefaults_SmallDelete {} {
+        my variable logUtil commonStrings fileName string
+        set logUtil {}
+        set commonStrings {}
+        set fileName {}
+        set string {}
+    }
+    method initFields_SmallDelete {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        
+        
+        return
+    }
+    
+    constructor {fileName} {
+        my initDefaults_SmallDelete
+        next
+        my initFields_SmallDelete
+        my jset fileName $fileName
+        my jset string [[::AbFileSystem::getInstance] readAsString $fileName]
+    }
+    
 
-sub new {
-    my ($class, $fileName) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{fileName} = $fileName;
-        $self->{string} = 'org::allbinary::logic::io::file::AbFileSystem'->getInstance()->readAsString($fileName);
-    return $self;
-}
-
-
-sub deleteAtStart {
-    my ($self, $start, $end) = @_;
+    method deleteAtStart {start end} {
+        my variable string
         try {
-            my $beginIndex = 0;
-            my $endIndex = 0;
-            $beginIndex = index($self->{string}, $start);
-            $endIndex = index($self->{string}, $end);
-            if ($endIndex > $beginIndex && $beginIndex >= 0 && $endIndex >= 0 && $beginIndex < 10 && $endIndex < 525) {
-                my $text = substr($self->{string}, $endIndex, (length($self->{string})) - ($endIndex));
-                my $idFile = 'java::io::FileOutputStream'->new($self->{fileName});
-                my $idOutData = 'java::io::DataOutputStream'->new($idFile);
-                $idOutData->writeBytes($text);
-                return 1;
+            set beginIndex 0
+            set endIndex 0
+            set beginIndex [jstringfind $string $start first]
+            set endIndex [jstringfind $string $end first]
+            if {[expr {[expr {[expr {[expr {[expr {$endIndex > $beginIndex}] && [expr {$beginIndex >= 0}]}] && [expr {$endIndex >= 0}]}] && [expr {$beginIndex < 10}]}] && [expr {$endIndex < 525}]}]} {
+                set text [jsubstring $string $endIndex [string length $string]]
+                set idFile [::FileOutputStream new [my jget fileName]]
+                set idOutData [::DataOutputStream new $idFile]
+                $idOutData writeBytes $text
+                return true
             }
-            return 0;
-        } catch ($e) {
-            if ($org::allbinary::logic::io::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::io::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{IDLOGGING})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "deleteAtStart", $e);
+            return false
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget IDLOGGING]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "deleteAtStart" $e
             }
-            return 0;
+            return false
         }
-}
+    }
+    
 
-
-sub deleteBetween {
-    my ($self, $start, $end, $newText) = @_;
+    method deleteBetween {start end newText} {
+        my variable string
         try {
-            my $beginIndex = 0;
-            my $endIndex = 0;
-            $beginIndex = index($self->{string}, $start);
-            $endIndex = index($self->{string}, $end);
-            if ($endIndex > $beginIndex && $beginIndex >= 0 && $endIndex >= 0 && $beginIndex < 50 && $endIndex < 425) {
-                my $newStart = substr($self->{string}, 0, ($beginIndex) - (0));
-                my $text = substr($self->{string}, $endIndex + length($end), (length($self->{string})) - ($endIndex + length($end)));
-                my $idFile = 'java::io::FileOutputStream'->new($self->{fileName});
-                my $idOutData = 'java::io::DataOutputStream'->new($idFile);
-                $idOutData->writeBytes($newStart . $newText . $text);
-                return 1;
+            set beginIndex 0
+            set endIndex 0
+            set beginIndex [jstringfind $string $start first]
+            set endIndex [jstringfind $string $end first]
+            if {[expr {[expr {[expr {[expr {[expr {$endIndex > $beginIndex}] && [expr {$beginIndex >= 0}]}] && [expr {$endIndex >= 0}]}] && [expr {$beginIndex < 50}]}] && [expr {$endIndex < 425}]}]} {
+                set newStart [jsubstring $string 0 $beginIndex]
+                set text [jsubstring $string [jint [expr {$endIndex + [string length $end]}]] [string length $string]]
+                set idFile [::FileOutputStream new [my jget fileName]]
+                set idOutData [::DataOutputStream new $idFile]
+                $idOutData writeBytes [string cat [string cat $newStart $newText] $text]
+                return true
             }
-            return 0;
-        } catch ($e) {
-            if ($org::allbinary::logic::io::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::io::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{IDLOGGING})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "deleteAtStart", $e);
+            return false
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget IDLOGGING]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "deleteAtStart" $e
             }
-            return 0;
+            return false
         }
+    }
+}
+jregisterclass {org.allbinary.logic.io.SmallDelete} ::SmallDelete
+
+namespace eval ::SmallDelete {
 }
 
-use java::lang::Object ();
-# use java::io::DataOutputStream ();
-# use java::io::FileOutputStream ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::file::AbFileSystem ();
-use org::allbinary::string::CommonStrings ();
-
-1;
 

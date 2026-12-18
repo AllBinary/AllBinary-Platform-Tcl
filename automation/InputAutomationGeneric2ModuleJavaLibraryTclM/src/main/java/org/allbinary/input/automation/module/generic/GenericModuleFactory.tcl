@@ -11,45 +11,55 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.generic
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AbstractInputAutomationFactory}
 
-package org::allbinary::input::automation::module::generic::GenericModuleFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::input::automation::module::AbstractInputAutomationFactory';
-
-tie our $NAME, 'java::lang::LazyStatic', sub { "Generic" . $org::allbinary::input::automation::module::InputAutomationModuleData::MODULE_NAME_END };
-
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new($NAME, 'org::allbinary::input::automation::module::generic::configuration::GenericModuleConfigurationJPanel'->new());
-        # super(...) made $self above
-    return $self;
+if {[info object isa class ::GenericModuleFactory]} {
+    oo::define ::GenericModuleFactory superclass ::AbstractInputAutomationFactory
+} else {
+oo::class create ::GenericModuleFactory {
+    superclass ::AbstractInputAutomationFactory
+}
 }
 
+oo::define ::GenericModuleFactory {
+    method initDefaults_GenericModuleFactory {} {
+    }
+    method initFields_GenericModuleFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next [::GenericModuleFactory::staticGet_NAME] [::GenericModuleConfigurationJPanel new]
+    }
+    
 
-# throws Exception
-sub getInstance {
-    my ($self) = @_;
-        my $genericProfile = ($self->getConfigurationJPanel())->getSelectedGenericProfile();
-        my $inputAutomationActionInterface = 'org::allbinary::input::automation::module::generic::GenericInputAutomationAction'->new();
-        return 'org::allbinary::input::automation::module::generic::GenericInputAutomationWorker'->new($inputAutomationActionInterface, $genericProfile, 'org::allbinary::input::automation::module::generic::constraints::NoMotionRectangleConstraints'->new(), 'org::allbinary::input::automation::module::generic::constraints::NoImageComparatorConstraints'->new());
+    method getInstance {} {
+        set genericProfile [[my getConfigurationJPanel] getSelectedGenericProfile]
+        set inputAutomationActionInterface [::GenericInputAutomationAction new]
+        return [::GenericInputAutomationWorker new $inputAutomationActionInterface $genericProfile [::NoMotionRectangleConstraints new] [::NoImageComparatorConstraints new]]
+    }
+}
+jregisterclass {org.allbinary.input.automation.module.generic.GenericModuleFactory} ::GenericModuleFactory
+
+namespace eval ::GenericModuleFactory {
+    variable NAMEValue {}
+    variable NAMESet 0
+    proc staticGet_NAME {} {
+        variable NAMEValue
+        variable NAMESet
+        if {!$NAMESet} {
+            set NAMESet 1
+            set NAMEValue [string cat "Generic" [::InputAutomationModuleData::staticGet_MODULE_NAME_END]]
+        }
+        return $NAMEValue
+    }
+    proc staticSet_NAME {value} {
+        variable NAMEValue
+        variable NAMESet
+        set NAMESet 1
+        set NAMEValue $value
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::input::automation::module::AbstractInputAutomationFactory ();
-use org::allbinary::input::automation::module::InputAutomationActionInterface ();
-use org::allbinary::input::automation::module::InputAutomationModuleData ();
-use org::allbinary::input::automation::module::generic::configuration::GenericModuleConfigurationJPanel ();
-use org::allbinary::input::automation::module::generic::configuration::profile::GenericProfile ();
-use org::allbinary::input::automation::module::generic::constraints::NoImageComparatorConstraints ();
-use org::allbinary::input::automation::module::generic::constraints::NoMotionRectangleConstraints ();
-use org::allbinary::thread::RunnableInterface ();
-use org::allbinary::input::automation::module::generic::GenericInputAutomationAction ();
-use org::allbinary::input::automation::module::generic::GenericInputAutomationWorker ();
-
-1;
 

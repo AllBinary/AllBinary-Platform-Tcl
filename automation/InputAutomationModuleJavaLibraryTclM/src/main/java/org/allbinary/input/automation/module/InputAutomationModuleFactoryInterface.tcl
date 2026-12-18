@@ -11,50 +11,50 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module
 
-package org::allbinary::input::automation::module::InputAutomationModuleFactoryInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::InputAutomationModuleFactoryInterface]} {
+    oo::define ::InputAutomationModuleFactoryInterface superclass ::JObject
+} else {
+oo::class create ::InputAutomationModuleFactoryInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::InputAutomationModuleFactoryInterface {
+    method initDefaults_InputAutomationModuleFactoryInterface {} {
+    }
+    method initFields_InputAutomationModuleFactoryInterface {} {
+        return
+    }
 
-sub getName {
-    my ($self) = @_;
-        return undef;
+    constructor {} {
+        next
+    }
+    
+
+    method getName {} {
+        return {}
+    }
+    
+
+    method getConfigurationJPanel {} {
+        return {}
+    }
+    
+
+    method getHelpSet {} {
+        return {}
+    }
+    
+
+    method getInstance {} {
+        return {}
+    }
+}
+jregisterclass {org.allbinary.input.automation.module.InputAutomationModuleFactoryInterface} ::InputAutomationModuleFactoryInterface
+
+namespace eval ::InputAutomationModuleFactoryInterface {
 }
 
-
-sub getConfigurationJPanel {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub getHelpSet {
-    my ($self) = @_;
-        return undef;
-}
-
-
-# throws Exception
-sub getInstance {
-    my ($self) = @_;
-        return undef;
-}
-
-use java::lang::Object ();
-# use javax::help::HelpSet ();
-# use javax::swing ();
-use org::allbinary::thread::RunnableInterface ();
-
-1;
 

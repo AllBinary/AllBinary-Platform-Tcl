@@ -11,27 +11,36 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.game
 
-# Java interface
-package org::allbinary::input::automation::module::game::MagicCharacterGameObjectInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getHitPointGameObjectInterface {
-    my ($self) = @_;
-    die "abstract method getHitPointGameObjectInterface";
+if {[info object isa class ::MagicCharacterGameObjectInterface]} {
+    oo::define ::MagicCharacterGameObjectInterface superclass ::JObject
+} else {
+oo::class create ::MagicCharacterGameObjectInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::MagicCharacterGameObjectInterface {
+    method initDefaults_MagicCharacterGameObjectInterface {} {
+    }
+    method initFields_MagicCharacterGameObjectInterface {} {
+        return
+    }
+    
 
-sub getMagicGameObjectInterface {
-    my ($self) = @_;
-    die "abstract method getMagicGameObjectInterface";
+    method getHitPointGameObjectInterface {} {
+        ::error [jexception AbstractMethodError getHitPointGameObjectInterface]
+    }
+    
+
+    method getMagicGameObjectInterface {} {
+        ::error [jexception AbstractMethodError getMagicGameObjectInterface]
+    }
+}
+jregisterclass {org.allbinary.input.automation.module.game.MagicCharacterGameObjectInterface} ::MagicCharacterGameObjectInterface
+
+namespace eval ::MagicCharacterGameObjectInterface {
 }
 
-
-1;
 

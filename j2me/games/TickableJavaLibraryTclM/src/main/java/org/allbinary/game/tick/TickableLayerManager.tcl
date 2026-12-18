@@ -30,9 +30,7 @@ oo::define ::TickableLayerManager {
     }
     
     constructor {} {
-        my initDefaults_TickableLayerManager
         next [::LayerManagerNoDebug::getInstance]
-        my initFields_TickableLayerManager
     }
 }
 jregisterclass {org.allbinary.game.tick.TickableLayerManager} ::TickableLayerManager

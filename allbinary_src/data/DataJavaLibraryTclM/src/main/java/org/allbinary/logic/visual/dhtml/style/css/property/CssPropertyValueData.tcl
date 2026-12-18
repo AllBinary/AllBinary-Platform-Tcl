@@ -11,37 +11,56 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.dhtml.style.css.property
 
-package org::allbinary::logic::visual::dhtml::style::css::property::CssPropertyValueData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::visual::dhtml::style::css::property::CssPropertyValueData'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{NAME} = "CSS_PROPERTY_VALUE";
+if {[info object isa class ::CssPropertyValueData]} {
+    oo::define ::CssPropertyValueData superclass ::JObject
+} else {
+oo::class create ::CssPropertyValueData {
+    superclass ::JObject
+}
 }
 
+oo::define ::CssPropertyValueData {
+    method initDefaults_CssPropertyValueData {} {
+        my variable NAME
+        set NAME {}
+    }
+    method initFields_CssPropertyValueData {} {
+        my jset NAME "CSS_PROPERTY_VALUE"
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_CssPropertyValueData
+        next
+        my initFields_CssPropertyValueData
+    }
+}
+jregisterclass {org.allbinary.logic.visual.dhtml.style.css.property.CssPropertyValueData} ::CssPropertyValueData
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::visual::dhtml::style::css::property::CssPropertyValueData::instance;
+namespace eval ::CssPropertyValueData {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::CssPropertyValueData new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::CssPropertyValueData::staticGet_instance]
+    }
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-
-1;
 

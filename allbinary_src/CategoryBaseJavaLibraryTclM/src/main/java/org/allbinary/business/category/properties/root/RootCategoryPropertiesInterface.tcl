@@ -11,30 +11,36 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.category.properties.root
 
-# Java interface
-package org::allbinary::business::category::properties::root::RootCategoryPropertiesInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-# throws Exception
-sub setRootFilePath {
-    my ($self, $value) = @_;
-    die "abstract method setRootFilePath";
+if {[info object isa class ::RootCategoryPropertiesInterface]} {
+    oo::define ::RootCategoryPropertiesInterface superclass ::JObject
+} else {
+oo::class create ::RootCategoryPropertiesInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::RootCategoryPropertiesInterface {
+    method initDefaults_RootCategoryPropertiesInterface {} {
+    }
+    method initFields_RootCategoryPropertiesInterface {} {
+        return
+    }
+    
 
-# throws Exception
-sub getRootFilePath {
-    my ($self) = @_;
-    die "abstract method getRootFilePath";
+    method setRootFilePath {value} {
+        ::error [jexception AbstractMethodError setRootFilePath]
+    }
+    
+
+    method getRootFilePath {} {
+        ::error [jexception AbstractMethodError getRootFilePath]
+    }
+}
+jregisterclass {org.allbinary.business.category.properties.root.RootCategoryPropertiesInterface} ::RootCategoryPropertiesInterface
+
+namespace eval ::RootCategoryPropertiesInterface {
 }
 
-use org::allbinary::logic::io::path::AbPath ();
-
-1;
 

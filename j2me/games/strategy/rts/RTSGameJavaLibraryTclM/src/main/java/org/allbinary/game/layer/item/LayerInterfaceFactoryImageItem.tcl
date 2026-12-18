@@ -24,8 +24,9 @@ oo::class create ::LayerInterfaceFactoryImageItem {
 
 oo::define ::LayerInterfaceFactoryImageItem {
     method initDefaults_LayerInterfaceFactoryImageItem {} {
-        my jset animationArray {}
-        my jset layerInterfaceFactoryInterface {}
+        my variable animationArray layerInterfaceFactoryInterface
+        set animationArray {}
+        set layerInterfaceFactoryInterface {}
     }
     method initFields_LayerInterfaceFactoryImageItem {} {
         
@@ -36,7 +37,6 @@ oo::define ::LayerInterfaceFactoryImageItem {
     constructor {label img layout altText basicColor animationArray layerInterfaceFactoryInterface} {
         my initDefaults_LayerInterfaceFactoryImageItem
         next $label $img $layout $altText $basicColor 0
-        my initFields_LayerInterfaceFactoryImageItem
         my jset animationArray $animationArray
         my jset layerInterfaceFactoryInterface $layerInterfaceFactoryInterface
     }
@@ -48,9 +48,10 @@ oo::define ::LayerInterfaceFactoryImageItem {
     
 
     method paintXY {graphics x y} {
+        my variable animationArray
         my [jsupermethod [self class] paintXY] $graphics $x $y
-        for {set index [[my jget animationArray] length]} {[expr {[jpreincr index -1] >= 0}]} {} {
-            [[my jget animationArray] get $index] paintXY $graphics $x $y
+        for {set index [$animationArray length]} {[expr {[jpreincr index -1] >= 0}]} {} {
+            [$animationArray get $index] paintXY $graphics $x $y
         }
     }
 }

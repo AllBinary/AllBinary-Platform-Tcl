@@ -11,30 +11,35 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package admin.taghelpers
 
-package admin::taghelpers::TagHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','admin::taghelpers::TagHelperInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+if {[info object isa class ::TagHelper]} {
+    oo::define ::TagHelper superclass ::JObject
+} else {
+oo::class create ::TagHelper {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+oo::define ::TagHelper {
+    method initDefaults_TagHelper {} {
+        my variable commonStrings
+        set commonStrings {}
+    }
+    method initFields_TagHelper {} {
+        my jset commonStrings [::CommonStrings::getInstance]
+        return
+    }
+
+    constructor {} {
+        my initDefaults_TagHelper
+        next
+        my initFields_TagHelper
+    }
+}
+jregisterclass {admin.taghelpers.TagHelper} ::TagHelper {::TagHelperInterface}
+
+namespace eval ::TagHelper {
 }
 
-use java::lang::Object ();
-use org::allbinary::string::CommonStrings ();
-use admin::taghelpers::TagHelperInterface ();
-
-1;
 

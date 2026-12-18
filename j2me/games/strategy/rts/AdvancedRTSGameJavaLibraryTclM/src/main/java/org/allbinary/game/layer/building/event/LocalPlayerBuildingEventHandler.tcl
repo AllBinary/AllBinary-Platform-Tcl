@@ -29,9 +29,7 @@ oo::define ::LocalPlayerBuildingEventHandler {
     }
     
     constructor {} {
-        my initDefaults_LocalPlayerBuildingEventHandler
         next
-        my initFields_LocalPlayerBuildingEventHandler
     }
     
     

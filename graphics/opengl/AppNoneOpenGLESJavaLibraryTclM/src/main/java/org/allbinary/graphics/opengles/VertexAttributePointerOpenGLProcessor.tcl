@@ -11,39 +11,57 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.graphics.opengles
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ObjectThreedOpenGLProcessor}
 
-package org::allbinary::graphics::opengles::VertexAttributePointerOpenGLProcessor;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::graphics::threed::min3d::renderer::processor::ObjectThreedOpenGLProcessor';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::graphics::opengles::VertexAttributePointerOpenGLProcessor'->new() };
-
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::graphics::opengles::VertexAttributePointerOpenGLProcessor::instance;
+if {[info object isa class ::VertexAttributePointerOpenGLProcessor]} {
+    oo::define ::VertexAttributePointerOpenGLProcessor superclass ::ObjectThreedOpenGLProcessor
+} else {
+oo::class create ::VertexAttributePointerOpenGLProcessor {
+    superclass ::ObjectThreedOpenGLProcessor
+}
 }
 
+oo::define ::VertexAttributePointerOpenGLProcessor {
+    method initDefaults_VertexAttributePointerOpenGLProcessor {} {
+    }
+    method initFields_VertexAttributePointerOpenGLProcessor {} {
+        return
+    }
+    
+    
+    constructor {} {
+        next
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    return $self;
+    method process {gl anyType} {
+        ::error [jexception RuntimeException {}]
+    }
+}
+jregisterclass {org.allbinary.graphics.opengles.VertexAttributePointerOpenGLProcessor} ::VertexAttributePointerOpenGLProcessor
+
+namespace eval ::VertexAttributePointerOpenGLProcessor {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::VertexAttributePointerOpenGLProcessor new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::VertexAttributePointerOpenGLProcessor::staticGet_instance]
+    }
 }
 
-
-sub process {
-    my ($self, $gl, $anyType) = @_;
-        die ("RuntimeException");
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use javax::microedition::khronos::opengles::GL10 ();
-use org::allbinary::graphics::threed::min3d::renderer::processor::ObjectThreedOpenGLProcessor ();
-
-1;
 

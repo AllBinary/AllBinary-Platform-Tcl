@@ -30,9 +30,7 @@ oo::define ::SingleLayerLayerManager {
     }
     
     constructor {} {
-        my initDefaults_SingleLayerLayerManager
         next [::LayerManagerNoDebug::getInstance]
-        my initFields_SingleLayerLayerManager
     }
 }
 jregisterclass {org.allbinary.layer.SingleLayerLayerManager} ::SingleLayerLayerManager

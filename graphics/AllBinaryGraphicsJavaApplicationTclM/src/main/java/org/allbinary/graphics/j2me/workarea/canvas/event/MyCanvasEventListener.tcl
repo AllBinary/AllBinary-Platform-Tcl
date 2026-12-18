@@ -11,60 +11,61 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.graphics.j2me.workarea.canvas.event
 
-# Java interface
-package org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventListener;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub delete {
-    my ($self, $evt) = @_;
-    die "abstract method delete";
+if {[info object isa class ::MyCanvasEventListener]} {
+    oo::define ::MyCanvasEventListener superclass ::JObject
+} else {
+oo::class create ::MyCanvasEventListener {
+    superclass ::JObject
+}
 }
 
+oo::define ::MyCanvasEventListener {
+    method initDefaults_MyCanvasEventListener {} {
+    }
+    method initFields_MyCanvasEventListener {} {
+        return
+    }
+    
 
-# throws Exception
-sub duplicate {
-    my ($self, $evt) = @_;
-    die "abstract method duplicate";
+    method delete {evt} {
+        ::error [jexception AbstractMethodError delete]
+    }
+    
+
+    method duplicate {evt} {
+        ::error [jexception AbstractMethodError duplicate]
+    }
+    
+
+    method select {evt} {
+        ::error [jexception AbstractMethodError select]
+    }
+    
+
+    method rotate {evt} {
+        ::error [jexception AbstractMethodError rotate]
+    }
+    
+
+    method explode {evt} {
+        ::error [jexception AbstractMethodError explode]
+    }
+    
+
+    method autoExplode {evt} {
+        ::error [jexception AbstractMethodError autoExplode]
+    }
+    
+
+    method center {evt} {
+        ::error [jexception AbstractMethodError center]
+    }
+}
+jregisterclass {org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEventListener} ::MyCanvasEventListener
+
+namespace eval ::MyCanvasEventListener {
 }
 
-
-sub select {
-    my ($self, $evt) = @_;
-    die "abstract method select";
-}
-
-
-sub rotate {
-    my ($self, $evt) = @_;
-    die "abstract method rotate";
-}
-
-
-sub explode {
-    my ($self, $evt) = @_;
-    die "abstract method explode";
-}
-
-
-# throws Exception
-sub autoExplode {
-    my ($self, $evt) = @_;
-    die "abstract method autoExplode";
-}
-
-
-# throws Exception
-sub center {
-    my ($self, $evt) = @_;
-    die "abstract method center";
-}
-
-
-1;
 

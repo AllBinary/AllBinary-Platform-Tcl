@@ -11,34 +11,33 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicTransformer}
 
-package org::allbinary::logic::visual::transform::TransformInfoCustomUriTransformer;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::visual::transform::BasicTransformer';
-
-
-
-sub new {
-    my ($class, $abeClientInformation, $transformInfoInterface) = @_;
-    my $self = $class->SUPER::new($abeClientInformation, $transformInfoInterface);
-        # super(...) made $self above
-        my $transformInfoObjectConfigInterface = 'org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigAndManipulatorFactory'->getInstance()->getInstance($abeClientInformation, $transformInfoInterface);
-        $self->setURIResolver('org::allbinary::data::tree::dom::CustomUriResolver'->new($transformInfoObjectConfigInterface->getImportUriPath(), $self->getURIResolver()));
-    return $self;
+if {[info object isa class ::TransformInfoCustomUriTransformer]} {
+    oo::define ::TransformInfoCustomUriTransformer superclass ::BasicTransformer
+} else {
+oo::class create ::TransformInfoCustomUriTransformer {
+    superclass ::BasicTransformer
+}
 }
 
-use java::lang::Object ();
-# use javax::xml::transform::URIResolver ();
-use org::allbinary::data::tree::dom::BasicUriResolver ();
-use org::allbinary::data::tree::dom::CustomUriResolver ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigAndManipulatorFactory ();
-use org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigInterface ();
-use org::allbinary::logic::visual::transform::BasicTransformer ();
+oo::define ::TransformInfoCustomUriTransformer {
+    method initDefaults_TransformInfoCustomUriTransformer {} {
+    }
+    method initFields_TransformInfoCustomUriTransformer {} {
+        return
+    }
+    
+    constructor {abeClientInformation transformInfoInterface} {
+        next $abeClientInformation $transformInfoInterface
+        set transformInfoObjectConfigInterface [[::TransformInfoObjectConfigAndManipulatorFactory::getInstance] getInstance $abeClientInformation $transformInfoInterface]
+        my setURIResolver [::CustomUriResolver new [$transformInfoObjectConfigInterface getImportUriPath] [my getURIResolver]]
+    }
+}
+jregisterclass {org.allbinary.logic.visual.transform.TransformInfoCustomUriTransformer} ::TransformInfoCustomUriTransformer
 
-1;
+namespace eval ::TransformInfoCustomUriTransformer {
+}
+
 

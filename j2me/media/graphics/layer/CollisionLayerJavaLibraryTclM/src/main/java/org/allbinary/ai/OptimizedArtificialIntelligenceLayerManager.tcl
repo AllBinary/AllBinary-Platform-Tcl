@@ -30,9 +30,7 @@ oo::define ::OptimizedArtificialIntelligenceLayerManager {
     }
     
     constructor {} {
-        my initDefaults_OptimizedArtificialIntelligenceLayerManager
         next [::LayerManagerNoDebug::getInstance]
-        my initFields_OptimizedArtificialIntelligenceLayerManager
     }
 }
 jregisterclass {org.allbinary.ai.OptimizedArtificialIntelligenceLayerManager} ::OptimizedArtificialIntelligenceLayerManager

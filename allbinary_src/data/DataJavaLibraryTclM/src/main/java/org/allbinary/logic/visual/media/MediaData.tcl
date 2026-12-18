@@ -11,98 +11,104 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.media
 
-package org::allbinary::logic::visual::media::MediaData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $hashMap, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{name} = undef;
-    $self->{type} = undef;
-    $self->{extension} = undef;
+if {[info object isa class ::MediaData]} {
+    oo::define ::MediaData superclass ::JObject
+} else {
+oo::class create ::MediaData {
+    superclass ::JObject
+}
 }
 
+oo::define ::MediaData {
+    method initDefaults_MediaData {} {
+        my variable name type extension
+        set name {}
+        set type {}
+        set extension {}
+    }
+    method initFields_MediaData {} {
+        
+        
+        
+        return
+    }
+    
+    constructor {a_Name} {
+        my initDefaults_MediaData
+        next
+        my jset name $a_Name
+        my jset extension [string cat "." [my jget name]]
+        my jset type [[::MediaTypeData::getInstance] jget NOT_RESIZABLE_MEDIA]
+        [::MediaData::staticGet_hashMap] put $a_Name [self]
+    }
+    
 
-sub new {
-    my ($class, $a_Name) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{name} = $a_Name;
-        $self->{extension} = "." . $self->{name};
-        $self->{type} = 'org::allbinary::logic::visual::media::MediaTypeData'->getInstance()->{NOT_RESIZABLE_MEDIA};
-        $org::allbinary::logic::visual::media::MediaData::hashMap->put($a_Name, $self);
-    return $self;
-}
+    method getName {} {
+        return [my jget name]
+    }
+    
 
+    method getType {} {
+        return [my jget type]
+    }
+    
 
-sub getName {
-    my ($self) = @_;
-        return $self->{name};
-}
+    method getExtension {} {
+        return [my jget extension]
+    }
+    
 
-
-sub getType {
-    my ($self) = @_;
-        return $self->{type};
-}
-
-
-sub getExtension {
-    my ($self) = @_;
-        return $self->{extension};
-}
-
-
-sub isConvertableTo {
-    my ($self, $mediaData) = @_;
-        if ($self == 'org::allbinary::logic::visual::media::MediaDataFactory'->getInstance()->{GIF} && $mediaData == 'org::allbinary::logic::visual::media::MediaDataFactory'->getInstance()->{JPG}) {
-            return 1;
+    method isConvertableTo {mediaData} {
+        if {[expr {[expr {[self] == [[::MediaDataFactory::getInstance] jget GIF]}] && [expr {$mediaData eq [[::MediaDataFactory::getInstance] jget JPG]}]}]} {
+            return true
         }
-        return 0;
+        return false
+    }
+    
+
+    method toString {} {
+        return [my getName]
+    }
+    
+    
+    
 }
+jregisterclass {org.allbinary.logic.visual.media.MediaData} ::MediaData
 
-
-sub toString {
-    my ($self) = @_;
-        return $self->getName();
-}
-
-
-# throws Exception
-sub get {
-    my ($class, $a_Name) = @_;
-        my $mediaData = $org::allbinary::logic::visual::media::MediaData::hashMap->get($a_Name);
-        if (defined($mediaData)) {
-            return $mediaData;
+namespace eval ::MediaData {
+    variable hashMapValue {}
+    variable hashMapSet 0
+    proc staticGet_hashMap {} {
+        variable hashMapValue
+        variable hashMapSet
+        if {!$hashMapSet} {
+            set hashMapSet 1
+            set hashMapValue [[::StdUtil::getInstance] createHashMap]
+        }
+        return $hashMapValue
+    }
+    proc staticSet_hashMap {value} {
+        variable hashMapValue
+        variable hashMapSet
+        set hashMapSet 1
+        set hashMapValue $value
+    }
+    proc get {a_Name} {
+        set mediaData [[::MediaData::staticGet_hashMap] get $a_Name]
+        if {[expr {$mediaData ne {}}]} {
+            return $mediaData
         } else {
-            die ("No Such MediaData");
+            ::error [jexception Exception "No Such MediaData"]
         }
+    }
+    proc getDefault {} {
+        return [[::MediaDataFactory::getInstance] jget JPG]
+    }
+    proc toHashMap {} {
+        return [::MediaData::staticGet_hashMap]
+    }
 }
 
-
-sub getDefault {
-    my ($class) = @_;
-        return 'org::allbinary::logic::visual::media::MediaDataFactory'->getInstance()->{JPG};
-}
-
-
-sub toHashMap {
-    my ($class) = @_;
-        return $org::allbinary::logic::visual::media::MediaData::hashMap;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use java::util::HashMap ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::visual::media::MediaTypeData ();
-use org::allbinary::logic::visual::media::MediaDataFactory ();
-
-1;
 

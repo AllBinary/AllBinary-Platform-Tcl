@@ -11,54 +11,55 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.template.customizer.widgets.logo
 
-package org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoImageFileUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{directory} = 'org::allbinary::logic::io::file::directory::Directory'->getInstance();
-    $self->{fileName} = undef;
-    $self->{imageFileAbPath} = undef;
+if {[info object isa class ::LogoImageFileUtil]} {
+    oo::define ::LogoImageFileUtil superclass ::JObject
+} else {
+oo::class create ::LogoImageFileUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::LogoImageFileUtil {
+    method initDefaults_LogoImageFileUtil {} {
+        my variable directory fileName imageFileAbPath
+        set directory {}
+        set fileName {}
+        set imageFileAbPath {}
+    }
+    method initFields_LogoImageFileUtil {} {
+        my jset directory [::Directory::getInstance]
+        
+        
+        return
+    }
+    
+    constructor {imageAbPath imageFile} {
+        my initDefaults_LogoImageFileUtil
+        next
+        my initFields_LogoImageFileUtil
+        my jset fileName $imageFile
+        my jset imageFileAbPath $imageAbPath
+    }
+    
 
-sub new {
-    my ($class, $imageAbPath, $imageFile) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{fileName} = $imageFile;
-        $self->{imageFileAbPath} = $imageAbPath;
-    return $self;
-}
-
-
-# throws Exception
-sub saveFiles {
-    my ($self, $fileItem) = @_;
-        if (!defined($self->{fileName})) {
-            die ("Image File Name Was Null");
+    method saveFiles {fileItem} {
+        my variable fileName imageFileAbPath
+        if {[expr {$fileName eq {}}]} {
+            ::error [jexception Exception "Image File Name Was Null"]
         }
-        if (!$self->{directory}->create($self->{imageFileAbPath})) {
-            die ("Unable to save file to non creatable directory");
+        if {[expr {![[my jget directory] create $imageFileAbPath]}]} {
+            ::error [jexception Exception "Unable to save file to non creatable directory"]
         }
-        my $originalImageFile = 'org::allbinary::logic::io::file::AbFile'->createAbFile($self->{imageFileAbPath}->toString() . $self->{fileName});
-        $originalImageFile->createNewFile();
-        'org::allbinary::logic::io::file::FileUtil'->getInstance()->write('java::io::ByteArrayInputStream'->new($fileItem->get()), $originalImageFile);
+        set originalImageFile [::AbFile::createAbFile [string cat [jstr $imageFileAbPath] $fileName]]
+        $originalImageFile createNewFile
+        [::FileUtil::getInstance] write [::ByteArrayInputStream new [$fileItem get]] $originalImageFile
+    }
+}
+jregisterclass {org.allbinary.logic.visual.transform.template.customizer.widgets.logo.LogoImageFileUtil} ::LogoImageFileUtil
+
+namespace eval ::LogoImageFileUtil {
 }
 
-use java::lang::Object ();
-# use java::io::ByteArrayInputStream ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::file::FileUtil ();
-use org::allbinary::logic::io::file::directory::Directory ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::apache::commons::fileupload::FileItem ();
-
-1;
 

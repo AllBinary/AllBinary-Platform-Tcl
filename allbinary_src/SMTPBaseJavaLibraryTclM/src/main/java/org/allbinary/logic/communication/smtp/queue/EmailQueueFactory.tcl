@@ -11,32 +11,51 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.smtp.queue
 
-package org::allbinary::logic::communication::smtp::queue::EmailQueueFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $emailQueueInterface, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::communication::smtp::queue::BasicEmailQueue'->getInstance() };
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::EmailQueueFactory]} {
+    oo::define ::EmailQueueFactory superclass ::JObject
+} else {
+oo::class create ::EmailQueueFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::EmailQueueFactory {
+    method initDefaults_EmailQueueFactory {} {
+    }
+    method initFields_EmailQueueFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.logic.communication.smtp.queue.EmailQueueFactory} ::EmailQueueFactory
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::communication::smtp::queue::EmailQueueFactory::emailQueueInterface;
+namespace eval ::EmailQueueFactory {
+    variable emailQueueInterfaceValue {}
+    variable emailQueueInterfaceSet 0
+    proc staticGet_emailQueueInterface {} {
+        variable emailQueueInterfaceValue
+        variable emailQueueInterfaceSet
+        if {!$emailQueueInterfaceSet} {
+            set emailQueueInterfaceSet 1
+            set emailQueueInterfaceValue [::BasicEmailQueue::getInstance]
+        }
+        return $emailQueueInterfaceValue
+    }
+    proc staticSet_emailQueueInterface {value} {
+        variable emailQueueInterfaceValue
+        variable emailQueueInterfaceSet
+        set emailQueueInterfaceSet 1
+        set emailQueueInterfaceValue $value
+    }
+    proc getInstance {} {
+        return [::EmailQueueFactory::staticGet_emailQueueInterface]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::logic::communication::smtp::queue::BasicEmailQueue ();
-
-1;
 

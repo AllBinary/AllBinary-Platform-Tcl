@@ -29,9 +29,7 @@ oo::define ::SelectBuildingSound {
     }
     
     constructor {} {
-        my initDefaults_SelectBuildingSound
         next "resource:/wav/select_building.wav"
-        my initFields_SelectBuildingSound
     }
     
 }

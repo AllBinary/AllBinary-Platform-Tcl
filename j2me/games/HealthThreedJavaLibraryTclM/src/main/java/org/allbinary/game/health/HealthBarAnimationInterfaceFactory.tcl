@@ -11,55 +11,49 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.game.health
 
-package org::allbinary::game::health::HealthBarAnimationInterfaceFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::animation::AnimationInterfaceFactoryInterface','org::allbinary::animation::ProceduralAnimationInterfaceFactoryInterface';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::HealthBarAnimationInterfaceFactory]} {
+    oo::define ::HealthBarAnimationInterfaceFactory superclass ::JObject
+} else {
+oo::class create ::HealthBarAnimationInterfaceFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::HealthBarAnimationInterfaceFactory {
+    method initDefaults_HealthBarAnimationInterfaceFactory {} {
+    }
+    method initFields_HealthBarAnimationInterfaceFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
 
-# throws Exception
-sub getInstanceByLocation {
-    my ($self, $layerInterface, $location) = @_;
-        return 'org::allbinary::game::health::HealthBarThreedAnimation'->new($layerInterface, $location);
+    method getInstanceByLocation {layerInterface location} {
+        return [::HealthBarThreedAnimation new $layerInterface $location]
+    }
+    
+
+    method getInstance {instanceId} {
+        return {}
+    }
+    
+
+    method getInstanceAnimation {animationInterface} {
+        return {}
+    }
+    
+
+    method setInitialScale {scaleProperties} {
+    }
+}
+jregisterclass {org.allbinary.game.health.HealthBarAnimationInterfaceFactory} ::HealthBarAnimationInterfaceFactory {::AnimationInterfaceFactoryInterface ::ProceduralAnimationInterfaceFactoryInterface}
+
+namespace eval ::HealthBarAnimationInterfaceFactory {
 }
 
-
-# throws Exception
-sub getInstance {
-    my ($self, $instanceId) = @_;
-        return undef;
-}
-
-
-# throws Exception
-sub getInstanceAnimation {
-    my ($self, $animationInterface) = @_;
-        return undef;
-}
-
-
-sub setInitialScale {
-    my ($self, $scaleProperties) = @_;
-}
-
-use java::lang::Object ();
-use org::allbinary::animation::Animation ();
-use org::allbinary::animation::AnimationInterfaceFactoryInterface ();
-use org::allbinary::animation::ProceduralAnimationInterfaceFactoryInterface ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::media::ScaleProperties ();
-use org::allbinary::game::health::HealthBarThreedAnimation ();
-
-1;
 

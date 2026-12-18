@@ -24,9 +24,10 @@ oo::class create ::CharacterFrictionProperties {
 
 oo::define ::CharacterFrictionProperties {
     method initDefaults_CharacterFrictionProperties {} {
-        my jset WATER_FRICTION_NOMINATOR 0
-        my jset AIR_FRICTION_NOMINATOR 0
-        my jset COLLISION_FRICTION_NOMINATOR 0
+        my variable WATER_FRICTION_NOMINATOR AIR_FRICTION_NOMINATOR COLLISION_FRICTION_NOMINATOR
+        set WATER_FRICTION_NOMINATOR 0
+        set AIR_FRICTION_NOMINATOR 0
+        set COLLISION_FRICTION_NOMINATOR 0
     }
     method initFields_CharacterFrictionProperties {} {
         
@@ -38,7 +39,6 @@ oo::define ::CharacterFrictionProperties {
     constructor {airFriction waterFriction collisionFriction} {
         my initDefaults_CharacterFrictionProperties
         next
-        my initFields_CharacterFrictionProperties
         my jset AIR_FRICTION_NOMINATOR [jint [expr {[::FrictionData::getFrictionDenominator] - $airFriction}]]
         my jset COLLISION_FRICTION_NOMINATOR [jint [expr {[::FrictionData::getFrictionDenominator] - $collisionFriction}]]
         my jset WATER_FRICTION_NOMINATOR [jint [expr {[::FrictionData::getFrictionDenominator] - $waterFriction}]]

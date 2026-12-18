@@ -23,7 +23,8 @@ oo::class create ::BasicPlatormGeographicMapCellType {
 
 oo::define ::BasicPlatormGeographicMapCellType {
     method initDefaults_BasicPlatormGeographicMapCellType {} {
-        my jset types {}
+        my variable types
+        set types {}
     }
     method initFields_BasicPlatormGeographicMapCellType {} {
         
@@ -34,7 +35,6 @@ oo::define ::BasicPlatormGeographicMapCellType {
     constructor {types} {
         my initDefaults_BasicPlatormGeographicMapCellType
         next
-        my initFields_BasicPlatormGeographicMapCellType
         set size [$types size]
         set typeArray [jarray $size 0 {INT}]
         set typeAsInteger {}
@@ -55,9 +55,10 @@ oo::define ::BasicPlatormGeographicMapCellType {
     
 
     method hasType {type} {
-        set size [[my jget types] length]
+        my variable types
+        set size [$types length]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-            if {[expr {[[my jget types] get $index] == $type}]} {
+            if {[expr {[$types get $index] == $type}]} {
                 return true
             }
         }

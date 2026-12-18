@@ -11,83 +11,84 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.actions.script.condition.processors.input
 
-# Java interface
-package org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::input::automation::actions::script::condition::processors::input::ProfileActionScriptInputInterface';
-
-
-
-sub getDelayBetweenKeys {
-    my ($self) = @_;
-    die "abstract method getDelayBetweenKeys";
+if {[info object isa class ::KeyboardActionScriptInputInterface]} {
+    oo::define ::KeyboardActionScriptInputInterface superclass ::JObject
+} else {
+oo::class create ::KeyboardActionScriptInputInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::KeyboardActionScriptInputInterface {
+    method initDefaults_KeyboardActionScriptInputInterface {} {
+    }
+    method initFields_KeyboardActionScriptInputInterface {} {
+        return
+    }
+    
 
-sub getKeyArray {
-    my ($self) = @_;
-    die "abstract method getKeyArray";
+    method getDelayBetweenKeys {} {
+        ::error [jexception AbstractMethodError getDelayBetweenKeys]
+    }
+    
+
+    method getKeyArray {} {
+        ::error [jexception AbstractMethodError getKeyArray]
+    }
+    
+
+    method isPress {} {
+        ::error [jexception AbstractMethodError isPress]
+    }
+    
+
+    method isRelease {} {
+        ::error [jexception AbstractMethodError isRelease]
+    }
+    
+
+    method isNormal {} {
+        ::error [jexception AbstractMethodError isNormal]
+    }
+    
+
+    method setPress {press} {
+        ::error [jexception AbstractMethodError setPress]
+    }
+    
+
+    method setRelease {release} {
+        ::error [jexception AbstractMethodError setRelease]
+    }
+    
+
+    method setNormal {} {
+        ::error [jexception AbstractMethodError setNormal]
+    }
+    
+    method getText {args} {
+        if {[llength $args] == 0} {
+        ::error [jexception AbstractMethodError getText]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+
+    method setText {text} {
+        ::error [jexception AbstractMethodError setText]
+    }
+    
+
+    method log {} {
+        ::error [jexception AbstractMethodError log]
+    }
+}
+jregisterclass {org.allbinary.input.automation.actions.script.condition.processors.input.KeyboardActionScriptInputInterface} ::KeyboardActionScriptInputInterface {::ProfileActionScriptInputInterface}
+
+namespace eval ::KeyboardActionScriptInputInterface {
 }
 
-
-sub isPress {
-    my ($self) = @_;
-    die "abstract method isPress";
-}
-
-
-sub isRelease {
-    my ($self) = @_;
-    die "abstract method isRelease";
-}
-
-
-sub isNormal {
-    my ($self) = @_;
-    die "abstract method isNormal";
-}
-
-
-sub setPress {
-    my ($self, $press) = @_;
-    die "abstract method setPress";
-}
-
-
-sub setRelease {
-    my ($self, $release) = @_;
-    die "abstract method setRelease";
-}
-
-
-sub setNormal {
-    my ($self) = @_;
-    die "abstract method setNormal";
-}
-
-
-sub getText {
-    my ($self) = @_;
-    die "abstract method getText";
-}
-
-
-sub setText {
-    my ($self, $text) = @_;
-    die "abstract method setText";
-}
-
-
-sub log {
-    my ($self) = @_;
-    die "abstract method log";
-}
-
-use org::allbinary::input::automation::actions::script::condition::processors::input::ProfileActionScriptInputInterface ();
-
-1;
 

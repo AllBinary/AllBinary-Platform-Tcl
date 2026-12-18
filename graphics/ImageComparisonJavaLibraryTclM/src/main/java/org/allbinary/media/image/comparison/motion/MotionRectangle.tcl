@@ -11,68 +11,65 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image.comparison.motion
 
-package org::allbinary::media::image::comparison::motion::MotionRectangle;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{rectangle} = undef;
-    $self->{pixelDeltaVector} = undef;
+if {[info object isa class ::MotionRectangle]} {
+    oo::define ::MotionRectangle superclass ::JObject
+} else {
+oo::class create ::MotionRectangle {
+    superclass ::JObject
+}
 }
 
+oo::define ::MotionRectangle {
+    method initDefaults_MotionRectangle {} {
+        my variable rectangle pixelDeltaVector
+        set rectangle {}
+        set pixelDeltaVector {}
+    }
+    method initFields_MotionRectangle {} {
+        
+        
+        return
+    }
+    
+    constructor {rectangle} {
+        my initDefaults_MotionRectangle
+        next
+        my setRectangle $rectangle
+        my setPixelDeltaVector [::BasicArrayListD new]
+    }
+    
 
-sub new {
-    my ($class, $rectangle) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->setRectangle($rectangle);
-        $self->setPixelDeltaVector('org::allbinary::util::BasicArrayListD'->new());
-    return $self;
+    method getRectangle {} {
+        return [my jget rectangle]
+    }
+    
+
+    method setRectangle {rectangle} {
+        my jset rectangle $rectangle
+    }
+    
+
+    method getPixelDeltaVector {} {
+        return [my jget pixelDeltaVector]
+    }
+    
+
+    method setPixelDeltaVector {pixelDeltaVector} {
+        my jset pixelDeltaVector $pixelDeltaVector
+    }
+    
+
+    method clone {} {
+        set motionRectangle [::MotionRectangle new [[my getRectangle] clone]]
+        $motionRectangle setPixelDeltaVector [[my getPixelDeltaVector] clone]
+        return $motionRectangle
+    }
+}
+jregisterclass {org.allbinary.media.image.comparison.motion.MotionRectangle} ::MotionRectangle {::Cloneable}
+
+namespace eval ::MotionRectangle {
 }
 
-
-sub getRectangle {
-    my ($self) = @_;
-        return $self->{rectangle};
-}
-
-
-sub setRectangle {
-    my ($self, $rectangle) = @_;
-        $self->{rectangle} = $rectangle;
-}
-
-
-sub getPixelDeltaVector {
-    my ($self) = @_;
-        return $self->{pixelDeltaVector};
-}
-
-
-sub setPixelDeltaVector {
-    my ($self, $pixelDeltaVector) = @_;
-        $self->{pixelDeltaVector} = $pixelDeltaVector;
-}
-
-
-sub clone {
-    my ($self) = @_;
-        my $motionRectangle = 'org::allbinary::media::image::comparison::motion::MotionRectangle'->new($self->getRectangle()->clone());
-        $motionRectangle->setPixelDeltaVector($self->getPixelDeltaVector()->clone());
-        return $motionRectangle;
-}
-
-use java::lang::Object ();
-# use java::awt::Rectangle ();
-use java::util::Vector ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-
-1;
 

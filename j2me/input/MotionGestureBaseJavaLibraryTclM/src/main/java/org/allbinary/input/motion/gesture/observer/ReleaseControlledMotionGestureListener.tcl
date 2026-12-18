@@ -23,12 +23,13 @@ oo::class create ::ReleaseControlledMotionGestureListener {
 
 oo::define ::ReleaseControlledMotionGestureListener {
     method initDefaults_ReleaseControlledMotionGestureListener {} {
-        my jset logUtil {}
-        my jset commonStrings {}
-        my jset currentMotionGesture {}
-        my jset isMouseGestureOccurring false
-        my jset motionGestureCollection {}
-        my jset signed {}
+        my variable logUtil commonStrings currentMotionGesture isMouseGestureOccurring motionGestureCollection signed
+        set logUtil {}
+        set commonStrings {}
+        set currentMotionGesture {}
+        set isMouseGestureOccurring false
+        set motionGestureCollection {}
+        set signed {}
     }
     method initFields_ReleaseControlledMotionGestureListener {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -106,13 +107,14 @@ oo::define ::ReleaseControlledMotionGestureListener {
     
 
     method released {ev} {
+        my variable isMouseGestureOccurring motionGestureCollection
         try {
-            if {[expr {[my jget isMouseGestureOccurring] == false}]} {
+            if {[expr {$isMouseGestureOccurring == false}]} {
                 return
             }
             my jset isMouseGestureOccurring false
-            [my jget signed] onMotionGestureCompleted [my jget motionGestureCollection]
-            [my jget motionGestureCollection] clear
+            [my jget signed] onMotionGestureCompleted $motionGestureCollection
+            $motionGestureCollection clear
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [jstr [[[::StringMaker new] append [[my jget commonStrings] jget EXCEPTION_LABEL]] append [[::StringUtil::getInstance] toString1 [$ev getMotionGesture]]]] [self] "release" $e
@@ -121,6 +123,7 @@ oo::define ::ReleaseControlledMotionGestureListener {
     
 
     method onMotionGestureEvent {ev} {
+        my variable currentMotionGesture
         if {[expr {[my jget isMouseGestureOccurring] == false}]} {
             return
         }
@@ -130,7 +133,7 @@ oo::define ::ReleaseControlledMotionGestureListener {
         } elseif {[expr {$motionGestureInput eq [[::TouchMotionGestureFactory::getInstance] jget RELEASED]}]} {
             my released $ev
         } else {
-            if {[expr {[my jget currentMotionGesture] ne $motionGestureInput}]} {
+            if {[expr {$currentMotionGesture ne $motionGestureInput}]} {
                 my jset currentMotionGesture $motionGestureInput
                 [my jget motionGestureCollection] add [$ev getMotionGesture]
             }

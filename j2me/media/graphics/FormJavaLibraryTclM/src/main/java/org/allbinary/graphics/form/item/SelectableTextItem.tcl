@@ -30,9 +30,7 @@ oo::define ::SelectableTextItem {
     }
     
     constructor {label layout altText backgroundBasicColor foregroundBasicColor} {
-        my initDefaults_SelectableTextItem
         next $label $layout $altText $backgroundBasicColor $foregroundBasicColor
-        my initFields_SelectableTextItem
     }
     
 

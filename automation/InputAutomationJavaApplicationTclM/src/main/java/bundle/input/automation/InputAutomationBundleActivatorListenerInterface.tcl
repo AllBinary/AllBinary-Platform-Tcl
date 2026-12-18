@@ -11,29 +11,36 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package bundle.input.automation
 
-# Java interface
-package bundle::input::automation::InputAutomationBundleActivatorListenerInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-# throws Exception
-sub registerAsService {
-    my ($self) = @_;
-    die "abstract method registerAsService";
+if {[info object isa class ::InputAutomationBundleActivatorListenerInterface]} {
+    oo::define ::InputAutomationBundleActivatorListenerInterface superclass ::JObject
+} else {
+oo::class create ::InputAutomationBundleActivatorListenerInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::InputAutomationBundleActivatorListenerInterface {
+    method initDefaults_InputAutomationBundleActivatorListenerInterface {} {
+    }
+    method initFields_InputAutomationBundleActivatorListenerInterface {} {
+        return
+    }
+    
 
-# throws Exception
-sub useServices {
-    my ($self) = @_;
-    die "abstract method useServices";
+    method registerAsService {} {
+        ::error [jexception AbstractMethodError registerAsService]
+    }
+    
+
+    method useServices {} {
+        ::error [jexception AbstractMethodError useServices]
+    }
+}
+jregisterclass {bundle.input.automation.InputAutomationBundleActivatorListenerInterface} ::InputAutomationBundleActivatorListenerInterface
+
+namespace eval ::InputAutomationBundleActivatorListenerInterface {
 }
 
-
-1;
 

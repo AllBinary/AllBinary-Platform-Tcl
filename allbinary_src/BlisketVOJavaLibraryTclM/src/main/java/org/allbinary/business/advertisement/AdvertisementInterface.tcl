@@ -11,158 +11,141 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.advertisement
 
-# Java interface
-package org::allbinary::business::advertisement::AdvertisementInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getArtist {
-    my ($self) = @_;
-    die "abstract method getArtist";
+if {[info object isa class ::AdvertisementInterface]} {
+    oo::define ::AdvertisementInterface superclass ::JObject
+} else {
+oo::class create ::AdvertisementInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::AdvertisementInterface {
+    method initDefaults_AdvertisementInterface {} {
+    }
+    method initFields_AdvertisementInterface {} {
+        return
+    }
+    
 
-sub getArtistLink {
-    my ($self) = @_;
-    die "abstract method getArtistLink";
+    method getArtist {} {
+        ::error [jexception AbstractMethodError getArtist]
+    }
+    
+
+    method getArtistLink {} {
+        ::error [jexception AbstractMethodError getArtistLink]
+    }
+    
+
+    method getTitle {} {
+        ::error [jexception AbstractMethodError getTitle]
+    }
+    
+
+    method getDateAdded {} {
+        ::error [jexception AbstractMethodError getDateAdded]
+    }
+    
+
+    method getDirectory {} {
+        ::error [jexception AbstractMethodError getDirectory]
+    }
+    
+
+    method getFramedLink {} {
+        ::error [jexception AbstractMethodError getFramedLink]
+    }
+    
+
+    method getListPrice {} {
+        ::error [jexception AbstractMethodError getListPrice]
+    }
+    
+
+    method getOurPrice {} {
+        ::error [jexception AbstractMethodError getOurPrice]
+    }
+    
+
+    method getRank {} {
+        ::error [jexception AbstractMethodError getRank]
+    }
+    
+
+    method getImage {} {
+        ::error [jexception AbstractMethodError getImage]
+    }
+    
+
+    method getProduct {} {
+        ::error [jexception AbstractMethodError getProduct]
+    }
+    
+
+    method getThumbnail {} {
+        ::error [jexception AbstractMethodError getThumbnail]
+    }
+    
+
+    method getDisplayInBrowserContraintsInterface {} {
+        ::error [jexception AbstractMethodError getDisplayInBrowserContraintsInterface]
+    }
+    
+
+    method setArtist {artist} {
+        ::error [jexception AbstractMethodError setArtist]
+    }
+    
+
+    method setArtistLink {artistLink} {
+        ::error [jexception AbstractMethodError setArtistLink]
+    }
+    
+
+    method setTitle {title} {
+        ::error [jexception AbstractMethodError setTitle]
+    }
+    
+
+    method setDateAdded {dateAdded} {
+        ::error [jexception AbstractMethodError setDateAdded]
+    }
+    
+
+    method setDirectory {directory} {
+        ::error [jexception AbstractMethodError setDirectory]
+    }
+    
+
+    method setFramedLink {framedLink} {
+        ::error [jexception AbstractMethodError setFramedLink]
+    }
+    
+
+    method setRank {rank} {
+        ::error [jexception AbstractMethodError setRank]
+    }
+    
+
+    method setImage {AdvertisementImageInterface} {
+        ::error [jexception AbstractMethodError setImage]
+    }
+    
+
+    method setProduct {AdvertisementProductInterface} {
+        ::error [jexception AbstractMethodError setProduct]
+    }
+    
+
+    method setThumbnail {AdvertisementThumbnailInterface} {
+        ::error [jexception AbstractMethodError setThumbnail]
+    }
+}
+jregisterclass {org.allbinary.business.advertisement.AdvertisementInterface} ::AdvertisementInterface
+
+namespace eval ::AdvertisementInterface {
 }
 
-
-sub getTitle {
-    my ($self) = @_;
-    die "abstract method getTitle";
-}
-
-
-sub getDateAdded {
-    my ($self) = @_;
-    die "abstract method getDateAdded";
-}
-
-
-sub getDirectory {
-    my ($self) = @_;
-    die "abstract method getDirectory";
-}
-
-
-sub getFramedLink {
-    my ($self) = @_;
-    die "abstract method getFramedLink";
-}
-
-
-sub getListPrice {
-    my ($self) = @_;
-    die "abstract method getListPrice";
-}
-
-
-sub getOurPrice {
-    my ($self) = @_;
-    die "abstract method getOurPrice";
-}
-
-
-sub getRank {
-    my ($self) = @_;
-    die "abstract method getRank";
-}
-
-
-sub getImage {
-    my ($self) = @_;
-    die "abstract method getImage";
-}
-
-
-sub getProduct {
-    my ($self) = @_;
-    die "abstract method getProduct";
-}
-
-
-sub getThumbnail {
-    my ($self) = @_;
-    die "abstract method getThumbnail";
-}
-
-
-sub getDisplayInBrowserContraintsInterface {
-    my ($self) = @_;
-    die "abstract method getDisplayInBrowserContraintsInterface";
-}
-
-
-sub setArtist {
-    my ($self, $artist) = @_;
-    die "abstract method setArtist";
-}
-
-
-sub setArtistLink {
-    my ($self, $artistLink) = @_;
-    die "abstract method setArtistLink";
-}
-
-
-sub setTitle {
-    my ($self, $title) = @_;
-    die "abstract method setTitle";
-}
-
-
-sub setDateAdded {
-    my ($self, $dateAdded) = @_;
-    die "abstract method setDateAdded";
-}
-
-
-sub setDirectory {
-    my ($self, $directory) = @_;
-    die "abstract method setDirectory";
-}
-
-
-sub setFramedLink {
-    my ($self, $framedLink) = @_;
-    die "abstract method setFramedLink";
-}
-
-
-sub setRank {
-    my ($self, $rank) = @_;
-    die "abstract method setRank";
-}
-
-
-sub setImage {
-    my ($self, $AdvertisementImageInterface) = @_;
-    die "abstract method setImage";
-}
-
-
-sub setProduct {
-    my ($self, $AdvertisementProductInterface) = @_;
-    die "abstract method setProduct";
-}
-
-
-sub setThumbnail {
-    my ($self, $AdvertisementThumbnailInterface) = @_;
-    die "abstract method setThumbnail";
-}
-
-use org::allbinary::business::advertisement::image::AdvertisementImageInterface ();
-use org::allbinary::business::advertisement::product::AdvertisementProductInterface ();
-use org::allbinary::business::advertisement::thumbnail::AdvertisementThumbnailInterface ();
-use org::allbinary::business::user::commerce::money::Money ();
-use org::allbinary::logic::control::contraints::display::browser::DisplayInBrowserContraintsInterface ();
-
-1;
 

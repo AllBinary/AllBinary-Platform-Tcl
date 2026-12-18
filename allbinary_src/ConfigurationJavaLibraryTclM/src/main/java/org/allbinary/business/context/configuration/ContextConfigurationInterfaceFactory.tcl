@@ -11,62 +11,72 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.context.configuration
 
-package org::allbinary::business::context::configuration::ContextConfigurationInterfaceFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::business::context::configuration::ContextConfigurationInterfaceFactory'->new() };
-
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::business::context::configuration::ContextConfigurationInterfaceFactory::instance;
+if {[info object isa class ::ContextConfigurationInterfaceFactory]} {
+    oo::define ::ContextConfigurationInterfaceFactory superclass ::JObject
+} else {
+oo::class create ::ContextConfigurationInterfaceFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::ContextConfigurationInterfaceFactory {
+    method initDefaults_ContextConfigurationInterfaceFactory {} {
+    }
+    method initFields_ContextConfigurationInterfaceFactory {} {
+        return
+    }
+    
+    
+    constructor {} {
+        next
+    }
+    
+    method getInstance {args} {
+        if {[llength $args] == 1 && [joverload $args {Document}]} {
+            lassign $args document
+        set contextConfigurationData [::ContextConfigurationData::getInstance]
+        set contextConfigurationNode [::DomSearchHelper::getNode [$contextConfigurationData jget NAME] [$document getChildNodes]]
+        return [[::ContextConfigurationView new $contextConfigurationNode] getContextConfigurationInterface]
+            return
+        }
+        if {[llength $args] == 1 && [joverload $args {String}]} {
+            lassign $args contextName
+        set abPath [::ContextConfigurationPathUtil::getAbPath $contextName]
+        set contextConfigurationData [::ContextConfigurationData::getInstance]
+        set documentString [[::CryptFileReader new [$contextConfigurationData jget UNCRYPTED_EXTENSION] [$contextConfigurationData jget ENCRYPTED_EXTENSION]] get $abPath]
+        set document [::DomDocumentHelper::create $documentString]
+        return [my getInstance $document]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+}
+jregisterclass {org.allbinary.business.context.configuration.ContextConfigurationInterfaceFactory} ::ContextConfigurationInterfaceFactory
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+namespace eval ::ContextConfigurationInterfaceFactory {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::ContextConfigurationInterfaceFactory new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::ContextConfigurationInterfaceFactory::staticGet_instance]
+    }
 }
 
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($self, $document) = @_;
-        my $contextConfigurationData = 'org::allbinary::business::context::configuration::ContextConfigurationData'->getInstance();
-        my $contextConfigurationNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($contextConfigurationData->{NAME}, $document->getChildNodes());
-        return 'org::allbinary::business::context::configuration::ContextConfigurationView'->new($contextConfigurationNode)->getContextConfigurationInterface();
-}
-
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($self, $contextName) = @_;
-        my $abPath = 'org::allbinary::business::context::configuration::ContextConfigurationPathUtil'->getAbPath($contextName);
-        my $contextConfigurationData = 'org::allbinary::business::context::configuration::ContextConfigurationData'->getInstance();
-        my $documentString = 'org::allbinary::logic::control::crypt::file::CryptFileReader'->new($contextConfigurationData->{UNCRYPTED_EXTENSION}, $contextConfigurationData->{ENCRYPTED_EXTENSION})->get($abPath);
-        my $document = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create($documentString);
-        return $self->getInstance($document);
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
-use org::allbinary::logic::control::crypt::file::CryptFileReader ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::business::context::configuration::ContextConfigurationData ();
-use org::allbinary::business::context::configuration::ContextConfigurationView ();
-use org::allbinary::business::context::configuration::ContextConfigurationPathUtil ();
-
-1;
 

@@ -23,8 +23,9 @@ oo::class create ::ImageRotationUtil {
 
 oo::define ::ImageRotationUtil {
     method initDefaults_ImageRotationUtil {} {
-        my jset imageSwtRotationUtil {}
-        my jset features {}
+        my variable imageSwtRotationUtil features
+        set imageSwtRotationUtil {}
+        set features {}
     }
     method initFields_ImageRotationUtil {} {
         my jset imageSwtRotationUtil [::ImageSwtRotationUtil::getInstance]

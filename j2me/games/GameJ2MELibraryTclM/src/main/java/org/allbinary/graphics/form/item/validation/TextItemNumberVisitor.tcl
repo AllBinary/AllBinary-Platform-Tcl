@@ -24,7 +24,8 @@ oo::class create ::TextItemNumberVisitor {
 
 oo::define ::TextItemNumberVisitor {
     method initDefaults_TextItemNumberVisitor {} {
-        my jset logUtil {}
+        my variable logUtil
+        set logUtil {}
     }
     method initFields_TextItemNumberVisitor {} {
         my jset logUtil [::LogUtil::getInstance]

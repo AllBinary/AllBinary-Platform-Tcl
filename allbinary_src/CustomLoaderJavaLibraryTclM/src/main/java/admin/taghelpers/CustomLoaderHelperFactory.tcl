@@ -11,48 +11,80 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.taghelpers
 
-package admin::taghelpers::CustomLoaderHelperFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','admin::taghelpers::TagHelperFactoryInterface';
-
-our $CLASSNAME = "admin.taghelpers.CustomLoaderHelper";
-our $FACTORYNAME = "CustomLoaderHelperFactory";
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::CustomLoaderHelperFactory]} {
+    oo::define ::CustomLoaderHelperFactory superclass ::JObject
+} else {
+oo::class create ::CustomLoaderHelperFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::CustomLoaderHelperFactory {
+    method initDefaults_CustomLoaderHelperFactory {} {
+    }
+    method initFields_CustomLoaderHelperFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+    method getInstance {args} {
+        if {[llength $args] == 2} {
+            lassign $args hashMap pageContext
+        set abeClientInformation [::ServiceClientInformationInterfaceFactory::getInstance]
+        return [::HelperFactory::getInstance $abeClientInformation [::CustomLoaderHelperFactory::staticGet_FACTORYNAME] [::CustomLoaderHelperFactory::staticGet_CLASSNAME] $hashMap $pageContext]
+            return
+        }
+        if {[llength $args] == 1} {
+            lassign $args abeClientInformation
+        return [::HelperFactory::getInstance $abeClientInformation [::CustomLoaderHelperFactory::staticGet_FACTORYNAME] [::CustomLoaderHelperFactory::staticGet_CLASSNAME]]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+}
+jregisterclass {admin.taghelpers.CustomLoaderHelperFactory} ::CustomLoaderHelperFactory {::TagHelperFactoryInterface}
 
-# throws LicensingException
-sub getInstance {
-    my ($self, $hashMap, $pageContext) = @_;
-        my $abeClientInformation = 'org::allbinary::logic::system::security::licensing::ServiceClientInformationInterfaceFactory'->getInstance();
-        return 'admin::taghelpers::HelperFactory'->getInstance($abeClientInformation, $FACTORYNAME, $CLASSNAME, $hashMap, $pageContext);
+namespace eval ::CustomLoaderHelperFactory {
+    variable CLASSNAMEValue {}
+    variable CLASSNAMESet 0
+    proc staticGet_CLASSNAME {} {
+        variable CLASSNAMEValue
+        variable CLASSNAMESet
+        if {!$CLASSNAMESet} {
+            set CLASSNAMESet 1
+            set CLASSNAMEValue "admin.taghelpers.CustomLoaderHelper"
+        }
+        return $CLASSNAMEValue
+    }
+    proc staticSet_CLASSNAME {value} {
+        variable CLASSNAMEValue
+        variable CLASSNAMESet
+        set CLASSNAMESet 1
+        set CLASSNAMEValue $value
+    }
+    variable FACTORYNAMEValue {}
+    variable FACTORYNAMESet 0
+    proc staticGet_FACTORYNAME {} {
+        variable FACTORYNAMEValue
+        variable FACTORYNAMESet
+        if {!$FACTORYNAMESet} {
+            set FACTORYNAMESet 1
+            set FACTORYNAMEValue "CustomLoaderHelperFactory"
+        }
+        return $FACTORYNAMEValue
+    }
+    proc staticSet_FACTORYNAME {value} {
+        variable FACTORYNAMEValue
+        variable FACTORYNAMESet
+        set FACTORYNAMESet 1
+        set FACTORYNAMEValue $value
+    }
 }
 
-
-# throws LicensingException
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($self, $abeClientInformation) = @_;
-        return 'admin::taghelpers::HelperFactory'->getInstance($abeClientInformation, $FACTORYNAME, $admin::taghelpers::CustomLoaderHelperFactory::CLASSNAME);
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-use org::allbinary::logic::system::security::licensing::ServiceClientInformationInterfaceFactory ();
-use admin::taghelpers::TagHelperFactoryInterface ();
-use admin::taghelpers::HelperFactory ();
-
-1;
 

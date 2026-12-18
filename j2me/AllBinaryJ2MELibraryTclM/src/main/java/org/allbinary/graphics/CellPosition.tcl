@@ -24,9 +24,10 @@ oo::class create ::CellPosition {
 
 oo::define ::CellPosition {
     method initDefaults_CellPosition {} {
-        my jset id 0
-        my jset column 0
-        my jset row 0
+        my variable id column row
+        set id 0
+        set column 0
+        set row 0
     }
     method initFields_CellPosition {} {
         
@@ -38,7 +39,6 @@ oo::define ::CellPosition {
     constructor {column row columns rows} {
         my initDefaults_CellPosition
         next
-        my initFields_CellPosition
         my jset column $column
         my jset row $row
         my jset id [jint [expr {[jint [expr {$row * $columns}]] + $column}]]

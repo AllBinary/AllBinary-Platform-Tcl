@@ -23,10 +23,11 @@ oo::class create ::LicenseInitInfoUtil {
 
 oo::define ::LicenseInitInfoUtil {
     method initDefaults_LicenseInitInfoUtil {} {
-        my jset INITFILENAME {}
-        my jset ABOUT {}
-        my jset PRIVACY_POLICY {}
-        my jset OFFICIAL_ALLBINARY_SERVICES_SERVER {}
+        my variable INITFILENAME ABOUT PRIVACY_POLICY OFFICIAL_ALLBINARY_SERVICES_SERVER
+        set INITFILENAME {}
+        set ABOUT {}
+        set PRIVACY_POLICY {}
+        set OFFICIAL_ALLBINARY_SERVICES_SERVER {}
     }
     method initFields_LicenseInitInfoUtil {} {
         my jset INITFILENAME "licenseinitdata.dat"

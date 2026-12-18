@@ -11,75 +11,73 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.animation.image
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AllBinaryFlickerAndroidImageRotationAnimation}
 
-package org::allbinary::animation::image::AllBinaryAdjustedAndroidImageRotationAnimation;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::animation::image::AllBinaryFlickerAndroidImageRotationAnimation';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{dx} = 0;
-    $self->{dy} = 0;
+if {[info object isa class ::AllBinaryAdjustedAndroidImageRotationAnimation]} {
+    oo::define ::AllBinaryAdjustedAndroidImageRotationAnimation superclass ::AllBinaryFlickerAndroidImageRotationAnimation
+} else {
+oo::class create ::AllBinaryAdjustedAndroidImageRotationAnimation {
+    superclass ::AllBinaryFlickerAndroidImageRotationAnimation
+}
 }
 
+oo::define ::AllBinaryAdjustedAndroidImageRotationAnimation {
+    method initDefaults_AllBinaryAdjustedAndroidImageRotationAnimation {} {
+        my variable dx dy
+        set dx 0
+        set dy 0
+    }
+    method initFields_AllBinaryAdjustedAndroidImageRotationAnimation {} {
+        
+        
+        return
+    }
+    
+    constructor {originalImage image angleInfo totalAngle dx dy animationBehavior} {
+        my initDefaults_AllBinaryAdjustedAndroidImageRotationAnimation
+        next $originalImage $image $angleInfo $totalAngle $animationBehavior
+        my init $dx $dy
+    }
+    
+    method init {args} {
+        if {[llength $args] == 2} {
+            lassign $args dx dy
+        my jset dx $dx
+        my jset dy $dy
+            return
+        }
+        return [next {*}$args]
+    }
+    
 
-sub new {
-    my ($class, $originalImage, $image, $angleInfo, $totalAngle, $dx, $dy, $animationBehavior) = @_;
-    my $self = $class->SUPER::new($originalImage, $image, $angleInfo, $totalAngle, $animationBehavior);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->init($dx, $dy);
-    return $self;
+    method setDx {dx} {
+        my jset dx $dx
+    }
+    
+
+    method getDx {} {
+        return [my jget dx]
+    }
+    
+
+    method setDy {dy} {
+        my jset dy $dy
+    }
+    
+
+    method getDy {} {
+        return [my jget dy]
+    }
+    
+
+    method paintXY {graphics x y} {
+        my [jsupermethod [self class] paintXY] $graphics [jint [expr {$x + [my jget dx]}]] [jint [expr {$y + [my jget dy]}]]
+    }
+}
+jregisterclass {org.allbinary.animation.image.AllBinaryAdjustedAndroidImageRotationAnimation} ::AllBinaryAdjustedAndroidImageRotationAnimation
+
+namespace eval ::AllBinaryAdjustedAndroidImageRotationAnimation {
 }
 
-
-# throws Exception
-sub init {
-    my ($self, $dx, $dy) = @_;
-        $self->{dx} = $dx;
-        $self->{dy} = $dy;
-}
-
-
-sub setDx {
-    my ($self, $dx) = @_;
-        $self->{dx} = $dx;
-}
-
-
-sub getDx {
-    my ($self) = @_;
-        return $self->{dx};
-}
-
-
-sub setDy {
-    my ($self, $dy) = @_;
-        $self->{dy} = $dy;
-}
-
-
-sub getDy {
-    my ($self) = @_;
-        return $self->{dy};
-}
-
-
-sub paintXY {
-    my ($self, $graphics, $x, $y) = @_;
-        $self->SUPER::paintXY($graphics, $x + $self->{dx}, $y + $self->{dy});
-}
-
-use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::animation::AnimationBehavior ();
-use org::allbinary::math::AngleInfo ();
-use org::allbinary::animation::image::AllBinaryFlickerAndroidImageRotationAnimation ();
-
-1;
 

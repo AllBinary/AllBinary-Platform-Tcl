@@ -30,9 +30,7 @@ oo::define ::GameFeatureCanvas {
     }
     
     constructor {} {
-        my initDefaults_GameFeatureCanvas
         next
-        my initFields_GameFeatureCanvas
     }
     
 

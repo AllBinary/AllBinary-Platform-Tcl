@@ -29,9 +29,7 @@ oo::define ::ShaderManagerFactory {
     }
 
     constructor {} {
-        my initDefaults_ShaderManagerFactory
         next
-        my initFields_ShaderManagerFactory
     }
     
     

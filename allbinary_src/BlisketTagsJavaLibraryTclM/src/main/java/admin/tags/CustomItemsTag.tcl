@@ -11,28 +11,33 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.tags
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TableTag}
 
-package admin::tags::CustomItemsTag;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'admin::tags::TableTag';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-        $self->setTagHelperFactory('admin::taghelpers::CustomItemsHelperFactory'->new());
-        $self->setTagRequestHelperFactory('admin::taghelpers::CustomItemsRequestHelperFactory'->new());
-    return $self;
+if {[info object isa class ::CustomItemsTag]} {
+    oo::define ::CustomItemsTag superclass ::TableTag
+} else {
+oo::class create ::CustomItemsTag {
+    superclass ::TableTag
+}
 }
 
-use java::lang::Object ();
-use admin::taghelpers::CustomItemsHelperFactory ();
-use admin::taghelpers::CustomItemsRequestHelperFactory ();
-use admin::tags::TableTag ();
+oo::define ::CustomItemsTag {
+    method initDefaults_CustomItemsTag {} {
+    }
+    method initFields_CustomItemsTag {} {
+        return
+    }
+    
+    constructor {} {
+        next
+        my setTagHelperFactory [::CustomItemsHelperFactory new]
+        my setTagRequestHelperFactory [::CustomItemsRequestHelperFactory new]
+    }
+}
+jregisterclass {admin.tags.CustomItemsTag} ::CustomItemsTag
 
-1;
+namespace eval ::CustomItemsTag {
+}
+
 

@@ -23,8 +23,9 @@ oo::class create ::OrientationToGameKeyEvent {
 
 oo::define ::OrientationToGameKeyEvent {
     method initDefaults_OrientationToGameKeyEvent {} {
-        my jset allBinaryGyroSensor {}
-        my jset MIN 0
+        my variable allBinaryGyroSensor MIN
+        set allBinaryGyroSensor {}
+        set MIN 0
     }
     method initFields_OrientationToGameKeyEvent {} {
         

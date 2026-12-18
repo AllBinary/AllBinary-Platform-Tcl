@@ -24,9 +24,10 @@ oo::class create ::NoZBasicConstantVelocityMovement {
 
 oo::define ::NoZBasicConstantVelocityMovement {
     method initDefaults_NoZBasicConstantVelocityMovement {} {
-        my jset velocityProperties {}
-        my jset speedBasicDecimal {}
-        my jset axisMathVectorUtil {}
+        my variable velocityProperties speedBasicDecimal axisMathVectorUtil
+        set velocityProperties {}
+        set speedBasicDecimal {}
+        set axisMathVectorUtil {}
     }
     method initFields_NoZBasicConstantVelocityMovement {} {
         
@@ -56,15 +57,17 @@ oo::define ::NoZBasicConstantVelocityMovement {
     
 
     method moveOutsideRadius {layer radius angle otherAngle} {
+        my variable axisMathVectorUtil
         set scaleFactorValue [[my jget speedBasicDecimal] getScaledFactorValue]
-        set xVector [jint [jdiv [[my jget axisMathVectorUtil] calculateX $radius $angle] $scaleFactorValue]]
-        set yVector [jint [jdiv [[my jget axisMathVectorUtil] calculateY $radius $angle] $scaleFactorValue]]
+        set xVector [jint [jdiv [$axisMathVectorUtil calculateX $radius $angle] $scaleFactorValue]]
+        set yVector [jint [jdiv [$axisMathVectorUtil calculateY $radius $angle] $scaleFactorValue]]
         $layer moveDXYZ $xVector $yVector 0
     }
     
 
     method process {layer} {
-        $layer moveDXYZ [[[my jget velocityProperties] getVelocityXBasicDecimalP] getScaled] [[[my jget velocityProperties] getVelocityYBasicDecimalP] getScaled] 0
+        my variable velocityProperties
+        $layer moveDXYZ [[$velocityProperties getVelocityXBasicDecimalP] getScaled] [[$velocityProperties getVelocityYBasicDecimalP] getScaled] 0
     }
     
 

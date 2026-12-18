@@ -11,171 +11,185 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.money
 
-package org::allbinary::business::user::commerce::money::Money;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{units} = undef;
-    $self->{DEFAULT_CURRENCY} = "USD";
+if {[info object isa class ::Money]} {
+    oo::define ::Money superclass ::JObject
+} else {
+oo::class create ::Money {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new0(@arguments) if scalar(@arguments) == 0;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of Money takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new1 {
-    my ($class, $money) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{units} = $money->getUnits();
-    return $self;
-}
-
-
-sub _new0 {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{units} = 0;
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $usDollarStr) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        if (defined($usDollarStr) && 'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isNumber($usDollarStr)) {
-            $self->{units} = $self->convertUsdToUnits($usDollarStr);
-        }
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $units) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{units} = $units;
-    return $self;
-}
-
-
-sub isValid {
-    my ($self) = @_;
-        if (defined($self->{units}) && int($self->{units}) > 0 && int($self->{units}) < 9223372036854775807) {
-            return 1;
-        } else {
-            return 0;
-        }
-}
-
-
-sub add {
-    my ($self, $moreMoney) = @_;
-        $self->add($moreMoney->toString());
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub add {
-    my ($self, $usDollarStr) = @_;
-        $self->{units} = int($self->{units}) + $self->convertUsdToUnits($usDollarStr);
-}
-
-
-sub subtract {
-    my ($self, $usDollarStr) = @_;
-        $self->{units} = int($self->{units}) - $self->convertUsdToUnits($usDollarStr);
-}
-
-
-sub multiply {
-    my ($self, $multiplier) = @_;
-        $self->{units} = int(int($self->{units}) * $multiplier);
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub multiply {
-    my ($self, $multiplier) = @_;
-        $self->{units} = int($self->{units}) * $multiplier;
-}
-
-
-sub convertUnitsTo {
-    my ($self, $currency) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        if (($currency cmp $self->{DEFAULT_CURRENCY}) == 0) {
-            my $dollar = int($self->{units}) / 100;
-            my $cents = int($self->{units}) - ($dollar * 100);
-            $stringBuffer->append($dollar->toString());
-            $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{EXTENSION_SEP});
-            if ($cents < 10) {
-                $stringBuffer->append('org::allbinary::string::CommonPhoneStrings'->getInstance()->{ZERO});
+oo::define ::Money {
+    method initDefaults_Money {} {
+        my variable units DEFAULT_CURRENCY
+        set units {}
+        set DEFAULT_CURRENCY {}
+    }
+    method initFields_Money {} {
+        
+        my jset DEFAULT_CURRENCY "USD"
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_Money
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {Money}]} {
+                lassign $jctorArgs money
+                lappend jctorCalls [list jctor_Money_1 {*}$jctorArgs]
+                next 
+                my initFields_Money
+                break
             }
-            $stringBuffer->append($cents->toString());
+            if {[llength $jctorArgs] == 0} {
+                lappend jctorCalls [list jctor_Money_2 {*}$jctorArgs]
+                next 
+                my initFields_Money
+                break
+            }
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {String}]} {
+                lassign $jctorArgs usDollarStr
+                lappend jctorCalls [list jctor_Money_3 {*}$jctorArgs]
+                next 
+                my initFields_Money
+                break
+            }
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {LONG}]} {
+                lassign $jctorArgs units
+                lappend jctorCalls [list jctor_Money_4 {*}$jctorArgs]
+                next 
+                my initFields_Money
+                break
+            }
+            ::error "No matching Money constructor for [llength $jctorArgs] arguments"
         }
-        return $stringBuffer->toString();
-}
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_Money_1 {money} {
+        my jset units [$money getUnits]
+    }
+    
+    method jctor_Money_2 {} {
+        my jset units 0
+    }
+    
+    method jctor_Money_3 {usDollarStr} {
+        if {[expr {[expr {$usDollarStr ne {}}] && [[::StringValidationUtil::getInstance] isNumber $usDollarStr]}]} {
+            my jset units [my convertUsdToUnits $usDollarStr]
+        }
+    }
+    
+    method jctor_Money_4 {units} {
+        my jset units $units
+    }
+    
 
-
-sub convertUsdToUnits {
-    my ($self, $usDollarStr) = @_;
-        my $localUnit = 0;
-        my $index = index($usDollarStr, 'org::allbinary::logic::io::path::AbPathData'->getInstance()->{EXTENSION_SEP});
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
-        my $dollarStr = $stringUtil->{EMPTY_STRING};
-        my $centsStr = $stringUtil->{EMPTY_STRING};
-        if ($index < 1) {
-            $dollarStr = ("" . $usDollarStr);
-            $centsStr = "00";
+    method isValid {} {
+        my variable units
+        if {[expr {[expr {[expr {$units ne {}}] && [expr {[junbox $units longValue] > 0}]}] && [expr {[junbox $units longValue] < [::Long::staticGet_MAX_VALUE]}]}]} {
+            return true
         } else {
-            $dollarStr = ("" . substr($usDollarStr, 0, ($index) - (0)));
-            $centsStr = ("" . substr($usDollarStr, $index + 1));
+            return false
         }
-        $localUnit = int(int($dollarStr) * 100);
-        $localUnit += int($centsStr);
-        return $localUnit;
+    }
+    
+    method add {args} {
+        if {[llength $args] == 1 && [joverload $args {Money}]} {
+            lassign $args moreMoney
+        my add [jstr $moreMoney]
+            return
+        }
+        if {[llength $args] == 1 && [joverload $args {String}]} {
+            lassign $args usDollarStr
+        my variable units
+        my jset units [jlong [expr {[junbox $units longValue] + [my convertUsdToUnits $usDollarStr]}]]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
+
+    method subtract {usDollarStr} {
+        my variable units
+        my jset units [jlong [expr {[junbox $units longValue] - [my convertUsdToUnits $usDollarStr]}]]
+    }
+    
+    method multiply {args} {
+        if {[llength $args] == 1 && [joverload $args {Float}]} {
+            lassign $args multiplier
+        my variable units
+        my jset units [junbox [expr {[expr {double([junbox $units longValue])}] * [junbox $multiplier floatValue]}] longValue]
+            return
+        }
+        if {[llength $args] == 1 && [joverload $args {INT}]} {
+            lassign $args multiplier
+        my variable units
+        my jset units [jlong [expr {[junbox $units longValue] * $multiplier}]]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
+
+    method convertUnitsTo {currency} {
+        my variable units
+        set stringBuffer [::StringMaker new]
+        if {[expr {[jcompareto $currency [my jget DEFAULT_CURRENCY]] == 0}]} {
+            set dollar [jdiv [junbox $units longValue] 100]
+            set cents [jlong [expr {[junbox $units longValue] - [jlong [expr {$dollar * 100}]]}]]
+            $stringBuffer append [jstr $dollar]
+            $stringBuffer append [[::AbPathData::getInstance] jget EXTENSION_SEP]
+            if {[expr {$cents < 10}]} {
+                $stringBuffer append [[::CommonPhoneStrings::getInstance] jget ZERO]
+            }
+            $stringBuffer append [jstr $cents]
+        }
+        return [jstr $stringBuffer]
+    }
+    
+
+    method convertUsdToUnits {usDollarStr} {
+        set localUnit 0
+        set index [jstringfind $usDollarStr [[::AbPathData::getInstance] jget EXTENSION_SEP] first]
+        set stringUtil [::StringUtil::getInstance]
+        set dollarStr [$stringUtil jget EMPTY_STRING]
+        set centsStr [$stringUtil jget EMPTY_STRING]
+        if {[expr {$index < 1}]} {
+            set dollarStr [jstringfrom $usDollarStr]
+            set centsStr "00"
+        } else {
+            set dollarStr [jstringfrom [jsubstring $usDollarStr 0 $index]]
+            set centsStr [jstringfrom [jsubstring $usDollarStr [jint [expr {$index + 1}]]]]
+        }
+        set localUnit [junbox [jlong [expr {[junbox $dollarStr longValue] * 100}]] longValue]
+        set localUnit [jlong [expr {$localUnit + [junbox $centsStr longValue]}]]
+        return $localUnit
+    }
+    
+
+    method getUnits {} {
+        return [junbox [my jget units] longValue]
+    }
+    
+
+    method getUnitsLong {} {
+        return [my jget units]
+    }
+    
+
+    method toString {} {
+        return [jstringfrom [my convertUnitsTo [my jget DEFAULT_CURRENCY]]]
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.money.Money} ::Money
+
+namespace eval ::Money {
 }
 
-
-sub getUnits {
-    my ($self) = @_;
-        return int($self->{units});
-}
-
-
-sub getUnitsLong {
-    my ($self) = @_;
-        return $self->{units};
-}
-
-
-sub toString {
-    my ($self) = @_;
-        return ("" . $self->convertUnitsTo($self->{DEFAULT_CURRENCY}));
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::io::path::AbPathData ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::string::CommonPhoneStrings ();
-
-1;
 

@@ -23,9 +23,10 @@ oo::class create ::AbstractArrayListPool {
 
 oo::define ::AbstractArrayListPool {
     method initDefaults_AbstractArrayListPool {} {
-        my jset commonStrings {}
-        my jset buffers {}
-        my jset cacheableInterfaceFactoryInterface {}
+        my variable commonStrings buffers cacheableInterfaceFactoryInterface
+        set commonStrings {}
+        set buffers {}
+        set cacheableInterfaceFactoryInterface {}
     }
     method initFields_AbstractArrayListPool {} {
         my jset commonStrings [::CommonStrings::getInstance]

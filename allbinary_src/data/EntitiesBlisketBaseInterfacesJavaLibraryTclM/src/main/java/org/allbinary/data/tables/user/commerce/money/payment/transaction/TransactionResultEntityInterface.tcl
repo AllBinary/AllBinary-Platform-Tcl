@@ -11,36 +11,49 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tables.user.commerce.money.payment.transaction
 
-# Java interface
-package org::allbinary::data::tables::user::commerce::money::payment::transaction::TransactionResultEntityInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::data::tables::BasicDataTableInterface';
-
-
-
-sub getTransactionResultInterface {
-    my ($self, $orderNumber) = @_;
-    die "abstract method getTransactionResultInterface";
+if {[info object isa class ::TransactionResultEntityInterface]} {
+    oo::define ::TransactionResultEntityInterface superclass ::JObject
+} else {
+oo::class create ::TransactionResultEntityInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::TransactionResultEntityInterface {
+    method initDefaults_TransactionResultEntityInterface {} {
+    }
+    method initFields_TransactionResultEntityInterface {} {
+        return
+    }
+    
 
-sub remove {
-    my ($self, $userName, $orderNumber) = @_;
-    die "abstract method remove";
+    method getTransactionResultInterface {orderNumber} {
+        ::error [jexception AbstractMethodError getTransactionResultInterface]
+    }
+    
+    method remove {args} {
+        if {[llength $args] == 2} {
+            lassign $args userName orderNumber
+        ::error [jexception AbstractMethodError remove]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    method add {args} {
+        if {[llength $args] == 3} {
+            lassign $args userName orderNumber resultInterface
+        ::error [jexception AbstractMethodError add]
+            return
+        }
+        return [next {*}$args]
+    }
+}
+jregisterclass {org.allbinary.data.tables.user.commerce.money.payment.transaction.TransactionResultEntityInterface} ::TransactionResultEntityInterface {::BasicDataTableInterface}
+
+namespace eval ::TransactionResultEntityInterface {
 }
 
-
-sub add {
-    my ($self, $userName, $orderNumber, $resultInterface) = @_;
-    die "abstract method add";
-}
-
-use org::allbinary::business::user::commerce::money::payment::gateway::transaction::TransactionResultInterface ();
-use org::allbinary::data::tables::BasicDataTableInterface ();
-
-1;
 

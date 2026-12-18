@@ -23,7 +23,8 @@ oo::class create ::NumberStringHudFactory {
 
 oo::define ::NumberStringHudFactory {
     method initDefaults_NumberStringHudFactory {} {
-        my jset NULL_NUMBER_STRING_HUD {}
+        my variable NULL_NUMBER_STRING_HUD
+        set NULL_NUMBER_STRING_HUD {}
     }
     method initFields_NumberStringHudFactory {} {
         my jset NULL_NUMBER_STRING_HUD [my createHud]

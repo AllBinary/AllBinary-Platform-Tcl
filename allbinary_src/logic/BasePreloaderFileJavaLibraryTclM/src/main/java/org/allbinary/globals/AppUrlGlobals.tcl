@@ -25,7 +25,8 @@ oo::class create ::AppUrlGlobals {
 
 oo::define ::AppUrlGlobals {
     method initDefaults_AppUrlGlobals {} {
-        my jset path {}
+        my variable path
+        set path {}
     }
     method initFields_AppUrlGlobals {} {
         my jset path [[::StringUtil::getInstance] jget EMPTY_STRING]

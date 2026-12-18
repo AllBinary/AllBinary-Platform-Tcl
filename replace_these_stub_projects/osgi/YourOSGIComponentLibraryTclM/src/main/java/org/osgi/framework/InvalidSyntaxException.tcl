@@ -1,20 +1,31 @@
 # Generated Code Do Not Modify
+# package org.osgi.framework
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Exception}
 
-package org::osgi::framework::InvalidSyntaxException;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    return $self;
+if {[info object isa class ::InvalidSyntaxException]} {
+    oo::define ::InvalidSyntaxException superclass ::Exception
+} else {
+oo::class create ::InvalidSyntaxException {
+    superclass ::Exception
+}
 }
 
-use java::lang::Object ();
+oo::define ::InvalidSyntaxException {
+    method initDefaults_InvalidSyntaxException {} {
+    }
+    method initFields_InvalidSyntaxException {} {
+        return
+    }
 
-1;
+    constructor {} {
+        my initDefaults_InvalidSyntaxException
+        next
+        my initFields_InvalidSyntaxException
+    }
+}
+jregisterclass {org.osgi.framework.InvalidSyntaxException} ::InvalidSyntaxException
+
+namespace eval ::InvalidSyntaxException {
+}
+
 

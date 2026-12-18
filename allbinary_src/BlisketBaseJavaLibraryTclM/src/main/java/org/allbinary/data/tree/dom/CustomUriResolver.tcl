@@ -11,84 +11,78 @@
 # Created By: Travis Berthelot
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.data.tree.dom
 
-package org::allbinary::data::tree::dom::CustomUriResolver;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{uriResolverStrings} = 'org::allbinary::data::tree::dom::URIResolverStrings'->getInstance();
-    $self->{path} = undef;
-    $self->{basicURIResolver} = undef;
+if {[info object isa class ::CustomUriResolver]} {
+    oo::define ::CustomUriResolver superclass ::JObject
+} else {
+oo::class create ::CustomUriResolver {
+    superclass ::JObject
+}
 }
 
+oo::define ::CustomUriResolver {
+    method initDefaults_CustomUriResolver {} {
+        my variable logUtil uriResolverStrings path basicURIResolver
+        set logUtil {}
+        set uriResolverStrings {}
+        set path {}
+        set basicURIResolver {}
+    }
+    method initFields_CustomUriResolver {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset uriResolverStrings [::URIResolverStrings::getInstance]
+        
+        
+        return
+    }
+    
+    constructor {path basicURIResolver} {
+        my initDefaults_CustomUriResolver
+        next
+        my initFields_CustomUriResolver
+        my jset path $path
+        my jset basicURIResolver $basicURIResolver
+    }
+    
 
-sub new {
-    my ($class, $path, $basicURIResolver) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{path} = $path;
-        $self->{basicURIResolver} = $basicURIResolver;
-    return $self;
-}
-
-
-# throws TransformerException
-sub resolve {
-    my ($self, $href, $base) = @_;
+    method resolve {href base} {
+        my variable uriResolverStrings
         try {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $stringBuffer->append($self->{path});
-            $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
-            $stringBuffer->append($href);
-            my $fileAbPath = 'org::allbinary::logic::io::path::AbFilePath'->new($stringBuffer->toString());
-            if ($org::allbinary::data::tree::dom::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tree::dom::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{XMLLOGGING})) {
-                $stringBuffer->delete(0, $stringBuffer->length());
-                $stringBuffer->append($self->{uriResolverStrings}->{ATTEMPT});
-                $stringBuffer->append($href);
-                $stringBuffer->append($self->{uriResolverStrings}->{BASE});
-                $stringBuffer->append($base);
-                $stringBuffer->append($self->{uriResolverStrings}->{NEW_PATH});
-                $stringBuffer->append($fileAbPath->toString());
-                $stringBuffer->append($self->{uriResolverStrings}->{NOTE});
-                $stringBuffer->append('org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{XSLPATH});
-                $stringBuffer->append($self->{uriResolverStrings}->{URL_GLOBAL});
-                $stringBuffer->append($self->{uriResolverStrings}->{REQUIRED_EXTENSION});
-                $stringBuffer->append($self->{basicURIResolver}->getExtension());
+            set stringBuffer [::StringMaker new]
+            $stringBuffer append [my jget path]
+            $stringBuffer append [[::AbPathData::getInstance] jget SEPARATOR]
+            $stringBuffer append $href
+            set fileAbPath [::AbFilePath new [jstr $stringBuffer]]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget XMLLOGGING]]} {
+                $stringBuffer delete 0 [$stringBuffer length]
+                $stringBuffer append [$uriResolverStrings jget ATTEMPT]
+                $stringBuffer append $href
+                $stringBuffer append [$uriResolverStrings jget BASE]
+                $stringBuffer append $base
+                $stringBuffer append [$uriResolverStrings jget NEW_PATH]
+                $stringBuffer append [jstr $fileAbPath]
+                $stringBuffer append [$uriResolverStrings jget NOTE]
+                $stringBuffer append [[::FREEBLISKET_PATH_GLOBALS::getInstance] jget XSLPATH]
+                $stringBuffer append [$uriResolverStrings jget URL_GLOBAL]
+                $stringBuffer append [$uriResolverStrings jget REQUIRED_EXTENSION]
+                $stringBuffer append [[my jget basicURIResolver] getExtension]
             }
-            return 'javax::xml::transform::stream::StreamSource'->new('org::allbinary::logic::control::crypt::file::CryptFileReader'->new('org::allbinary::logic::visual::transform::info::template::TransformInfoTemplateData'->getInstance()->{UNCRYPTED_EXTENSION}, 'org::allbinary::logic::visual::transform::info::template::TransformInfoTemplateData'->getInstance()->{ENCRYPTED_EXTENSION})->getInputStream($fileAbPath));
-        } catch ($e) {
-            die $e;
+            return [::StreamSource new [[::CryptFileReader new [[::TransformInfoTemplateData::getInstance] jget UNCRYPTED_EXTENSION] [[::TransformInfoTemplateData::getInstance] jget ENCRYPTED_EXTENSION]] getInputStream $fileAbPath]]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error $e
         }
+    }
+    
+
+    method toString {} {
+        return [my jget path]
+    }
+}
+jregisterclass {org.allbinary.data.tree.dom.CustomUriResolver} ::CustomUriResolver {::URIResolver}
+
+namespace eval ::CustomUriResolver {
 }
 
-
-sub toString {
-    my ($self) = @_;
-        return $self->{path};
-}
-
-use java::lang::Object ();
-# use javax::xml::transform::Source ();
-# use javax::xml::transform::TransformerException ();
-# use javax::xml::transform::URIResolver ();
-# use javax::xml::transform::stream::StreamSource ();
-use org::allbinary::globals::FREEBLISKET_PATH_GLOBALS ();
-use org::allbinary::globals::URLGLOBALS ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::control::crypt::file::CryptFileReader ();
-use org::allbinary::logic::io::path::AbFilePath ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::logic::io::path::AbPathData ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::visual::transform::info::template::TransformInfoTemplateData ();
-use org::allbinary::data::tree::dom::URIResolverStrings ();
-
-1;
 

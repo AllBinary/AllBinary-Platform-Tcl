@@ -24,25 +24,26 @@ oo::class create ::ImageCache {
 
 oo::define ::ImageCache {
     method initDefaults_ImageCache {} {
-        my jset tsUtil {}
-        my jset concurrentImageLoadingProcessor {}
-        my jset commonStrings {}
-        my jset commonSeps {}
-        my jset resourceUtil {}
-        my jset gameGlobalsFactory {}
-        my jset gdResources {}
-        my jset loadNowList {}
-        my jset loadSoonList {}
-        my jset loadList {}
-        my jset loadAfterList {}
-        my jset lock {}
-        my jset firstTime false
-        my jset totalLoaded 0
-        my jset progressEnded false
-        my jset hasAnyLazyAnimationFactories false
-        my jset processor {}
-        my jset endProcessor {}
-        my jset LOAD_IMAGE_FOR_ANIMATION {}
+        my variable tsUtil concurrentImageLoadingProcessor commonStrings commonSeps resourceUtil gameGlobalsFactory gdResources loadNowList loadSoonList loadList loadAfterList lock firstTime totalLoaded progressEnded hasAnyLazyAnimationFactories processor endProcessor LOAD_IMAGE_FOR_ANIMATION
+        set tsUtil {}
+        set concurrentImageLoadingProcessor {}
+        set commonStrings {}
+        set commonSeps {}
+        set resourceUtil {}
+        set gameGlobalsFactory {}
+        set gdResources {}
+        set loadNowList {}
+        set loadSoonList {}
+        set loadList {}
+        set loadAfterList {}
+        set lock {}
+        set firstTime false
+        set totalLoaded 0
+        set progressEnded false
+        set hasAnyLazyAnimationFactories false
+        set processor {}
+        set endProcessor {}
+        set LOAD_IMAGE_FOR_ANIMATION {}
     }
     method initFields_ImageCache {} {
         my jset tsUtil [::TsUtil::getInstance]
@@ -75,6 +76,7 @@ oo::define ::ImageCache {
     
 
     method firstProcess {} {
+        my variable commonStrings processor endProcessor
         set logUtil [::LogUtil::getInstance]
         set isHTML [::J2MEUtil::isHTML]
         if {$isHTML} {
@@ -87,7 +89,7 @@ oo::define ::ImageCache {
                 my runTask
             } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
-                $logUtil putF [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget END_METHOD_NAME]
+                $logUtil putF [$commonStrings jget EXCEPTION] [self] [$commonStrings jget END_METHOD_NAME]
             }
         }
     }
@@ -102,7 +104,8 @@ oo::define ::ImageCache {
     
 
     method waitForLoadNow {} {
-        if {[my jget firstTime]} {
+        my variable firstTime
+        if {$firstTime} {
             set abToGBUtil [::ABToGBUtil::getInstance]
             set abCanvas [$abToGBUtil jget abCanvas]
             while {[expr {[expr {[[my jget loadNowList] isEmpty] && [expr {[expr {![$abCanvas isInitialized]}] || [expr {[$abCanvas isInitialized] && [my jget hasAnyLazyAnimationFactories]}]}]}] && [expr {![my jget progressEnded]}]}]} {
@@ -114,56 +117,57 @@ oo::define ::ImageCache {
     
 
     method loadImageForAnimation {} {
+        my variable loadNowList loadSoonList loadAfterList lock firstTime
         set lazyImageRotationAnimation {}
-        set jmonitorN94898 [my jget lock]
-        ::JThreads::enter $jmonitorN94898
+        set jmonitorN95053 $lock
+        ::JThreads::enter $jmonitorN95053
         try {
-            if {[[my jget loadNowList] isEmpty]} {
+            if {[$loadNowList isEmpty]} {
                 [my jget endProcessor] process
-                if {[[my jget loadSoonList] isEmpty]} {
-                    if {[[my jget loadAfterList] isEmpty]} {
-                        if {[my jget firstTime]} {
+                if {[$loadSoonList isEmpty]} {
+                    if {[$loadAfterList isEmpty]} {
+                        if {$firstTime} {
                         } elseif {[[my jget gameGlobalsFactory] jget newCanvas]} {
                         } else {
                             my loadNextImage
                         }
                         return
                     } else {
-                        set lazyImageRotationAnimation [[my jget loadAfterList] get 0]
+                        set lazyImageRotationAnimation [$loadAfterList get 0]
                         if {[my loadImageForLazyAnimation $lazyImageRotationAnimation]} {
-                            [my jget loadAfterList] remove $lazyImageRotationAnimation
+                            $loadAfterList remove $lazyImageRotationAnimation
                         }
                     }
                 } else {
-                    set lazyImageRotationAnimation [[my jget loadSoonList] get 0]
+                    set lazyImageRotationAnimation [$loadSoonList get 0]
                     if {[my loadImageForLazyAnimation $lazyImageRotationAnimation]} {
-                        [my jget loadSoonList] remove $lazyImageRotationAnimation
+                        $loadSoonList remove $lazyImageRotationAnimation
                     }
                 }
                 return
             }
-            set lazyImageRotationAnimation [[my jget loadNowList] get 0]
-        } finally {::JThreads::leave $jmonitorN94898}
+            set lazyImageRotationAnimation [$loadNowList get 0]
+        } finally {::JThreads::leave $jmonitorN95053}
         if {[my loadImageForLazyAnimation $lazyImageRotationAnimation]} {
-            set jmonitorN95468 [my jget lock]
-            ::JThreads::enter $jmonitorN95468
+            set jmonitorN95623 $lock
+            ::JThreads::enter $jmonitorN95623
             try {
-                [my jget loadNowList] remove $lazyImageRotationAnimation
-            } finally {::JThreads::leave $jmonitorN95468}
+                $loadNowList remove $lazyImageRotationAnimation
+            } finally {::JThreads::leave $jmonitorN95623}
             if {[expr {[$lazyImageRotationAnimation jget layoutIndex] != 0}]} {
                 set list [my getAssociated $lazyImageRotationAnimation]
-                set jmonitorN95617 [my jget lock]
-                ::JThreads::enter $jmonitorN95617
+                set jmonitorN95772 $lock
+                ::JThreads::enter $jmonitorN95772
                 try {
                     set size [$list size]
                     if {[expr {$size > 0}]} {
-                        [my jget loadSoonList] addAllList $list
+                        $loadSoonList addAllList $list
                     }
-                } finally {::JThreads::leave $jmonitorN95617}
+                } finally {::JThreads::leave $jmonitorN95772}
             }
             set progressCanvas [::ProgressCanvasFactory::getInstance]
             set isHTML [::J2MEUtil::isHTML]
-            if {[expr {[[my jget loadNowList] isEmpty] && [expr {[expr {!$isHTML}] || [my jget firstTime]}]}]} {
+            if {[expr {[$loadNowList isEmpty] && [expr {[expr {!$isHTML}] || $firstTime}]}]} {
                 $progressCanvas endFromInitialLazyLoadingComplete
             } else {
                 if {[expr {[jrem [my jget totalLoaded] 10] == 0}]} {
@@ -190,18 +194,19 @@ oo::define ::ImageCache {
     
 
     method loadRemainingAnimations {} {
-        while {[expr {[expr {![[my jget loadAfterList] isEmpty]}] || [expr {![[my jget loadNowList] isEmpty]}]}]} {
-            while {[expr {![[my jget loadNowList] isEmpty]}]} {
+        my variable loadNowList loadAfterList
+        while {[expr {[expr {![$loadAfterList isEmpty]}] || [expr {![$loadNowList isEmpty]}]}]} {
+            while {[expr {![$loadNowList isEmpty]}]} {
                 my loadImageForAnimation
             }
             set lazyImageRotationAnimation {}
-            set jmonitorN96394 [my jget lock]
-            ::JThreads::enter $jmonitorN96394
+            set jmonitorN96549 [my jget lock]
+            ::JThreads::enter $jmonitorN96549
             try {
-                if {[expr {![[my jget loadAfterList] isEmpty]}]} {
-                    set lazyImageRotationAnimation [[my jget loadAfterList] removeAt 0]
+                if {[expr {![$loadAfterList isEmpty]}]} {
+                    set lazyImageRotationAnimation [$loadAfterList removeAt 0]
                 }
-            } finally {::JThreads::leave $jmonitorN96394}
+            } finally {::JThreads::leave $jmonitorN96549}
             if {[expr {$lazyImageRotationAnimation ne {}}]} {
                 my loadImageForLazyAnimation $lazyImageRotationAnimation
             }
@@ -220,15 +225,16 @@ oo::define ::ImageCache {
     
 
     method loadNextImage {} {
+        my variable loadList
         set image {}
-        set jmonitorN96877 [my jget lock]
-        ::JThreads::enter $jmonitorN96877
+        set jmonitorN97032 [my jget lock]
+        ::JThreads::enter $jmonitorN97032
         try {
-            if {[expr {[[my jget loadList] size] == 0}]} {
+            if {[expr {[$loadList size] == 0}]} {
                 return
             }
-            set image [[my jget loadList] removeAt 0]
-        } finally {::JThreads::leave $jmonitorN96877}
+            set image [$loadList removeAt 0]
+        } finally {::JThreads::leave $jmonitorN97032}
         my loadImage $image
     }
     
@@ -305,6 +311,7 @@ oo::define ::ImageCache {
     
 
     method getWithKey {key} {
+        my variable tsUtil commonStrings
         set image [my getImage $key]
         if {[expr {$image eq [::NullImage::staticGet_NULL_IMAGE]}]} {
             set inputStream {}
@@ -312,11 +319,11 @@ oo::define ::ImageCache {
                 set image [my createImageFromInputStream $key $inputStream]
             } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
-                [my jget logUtil] put "Exception: Trying Again After GC" [self] [[my jget commonStrings] jget GET] $e
-                [my jget logUtil] putF [jstr [[[::StringMaker new] append "InputStream: "] append [[::StringUtil::getInstance] toString1 $inputStream]]] [self] [[my jget commonStrings] jget GET]
-                [my jget tsUtil] gc
-                [my jget tsUtil] gc
-                [my jget logUtil] putF [::Memory::getInfo] [self] [[my jget commonStrings] jget GET]
+                [my jget logUtil] put "Exception: Trying Again After GC" [self] [$commonStrings jget GET] $e
+                [my jget logUtil] putF [jstr [[[::StringMaker new] append "InputStream: "] append [[::StringUtil::getInstance] toString1 $inputStream]]] [self] [$commonStrings jget GET]
+                $tsUtil gc
+                $tsUtil gc
+                [my jget logUtil] putF [::Memory::getInfo] [self] [$commonStrings jget GET]
                 ::Thread::sleep 100
                 set image [my createImageFromInputStream $key $inputStream]
             }
@@ -359,11 +366,11 @@ oo::define ::ImageCache {
         set width [[$gdLazyResources jget imageResourceWidthArray] get $index]
         set height [[$gdLazyResources jget imageResourceHeightArray] get $index]
         set image [my createImageLater $key $width $height]
-        set jmonitorN100453 [my jget lock]
-        ::JThreads::enter $jmonitorN100453
+        set jmonitorN100608 [my jget lock]
+        ::JThreads::enter $jmonitorN100608
         try {
             [my jget loadList] add $image
-        } finally {::JThreads::leave $jmonitorN100453}
+        } finally {::JThreads::leave $jmonitorN100608}
         return $image
             return
         }
@@ -377,34 +384,35 @@ oo::define ::ImageCache {
     
 
     method getAssociated {lazyImageRotationAnimation} {
+        my variable loadAfterList
         set list [::BasicArrayListD new]
-        set jmonitorN100829 [my jget lock]
-        ::JThreads::enter $jmonitorN100829
+        set jmonitorN100984 [my jget lock]
+        ::JThreads::enter $jmonitorN100984
         try {
             set lazyImageRotationAnimation2 {}
-            set size [[my jget loadAfterList] size]
+            set size [$loadAfterList size]
             for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-                set lazyImageRotationAnimation2 [[my jget loadAfterList] get $index]
+                set lazyImageRotationAnimation2 [$loadAfterList get $index]
                 if {[expr {[$lazyImageRotationAnimation2 jget instanceId] == [$lazyImageRotationAnimation jget instanceId]}]} {
                     $list add $lazyImageRotationAnimation2
                 }
             }
             set size2 [$list size]
             for {set index 0} {[expr {$index < $size2}]} {jpostincr index 1} {
-                [my jget loadAfterList] remove [$list get $index]
+                $loadAfterList remove [$list get $index]
             }
-        } finally {::JThreads::leave $jmonitorN100829}
+        } finally {::JThreads::leave $jmonitorN100984}
         return $list
     }
     
     method add {args} {
         if {[llength $args] == 1} {
             lassign $args lazyImageRotationAnimation
-        set jmonitorN101384 [my jget lock]
-        ::JThreads::enter $jmonitorN101384
+        set jmonitorN101539 [my jget lock]
+        ::JThreads::enter $jmonitorN101539
         try {
             [my jget loadAfterList] add $lazyImageRotationAnimation
-        } finally {::JThreads::leave $jmonitorN101384}
+        } finally {::JThreads::leave $jmonitorN101539}
             return
         }
         return [next {*}$args]
@@ -412,14 +420,15 @@ oo::define ::ImageCache {
     
 
     method insertFirst {lazyImageRotationAnimation} {
-        if {[[my jget loadNowList] contains $lazyImageRotationAnimation]} {
+        my variable loadNowList
+        if {[$loadNowList contains $lazyImageRotationAnimation]} {
         } else {
-            set jmonitorN101534 [my jget lock]
-            ::JThreads::enter $jmonitorN101534
+            set jmonitorN101689 [my jget lock]
+            ::JThreads::enter $jmonitorN101689
             try {
-                [my jget loadNowList] add $lazyImageRotationAnimation
+                $loadNowList add $lazyImageRotationAnimation
                 [my jget loadAfterList] remove $lazyImageRotationAnimation
-            } finally {::JThreads::leave $jmonitorN101534}
+            } finally {::JThreads::leave $jmonitorN101689}
         }
         my runTask
     }
@@ -436,7 +445,8 @@ oo::define ::ImageCache {
     
 
     method initProgress {} {
-        if {[my jget firstTime]} {
+        my variable firstTime
+        if {$firstTime} {
             my jset firstTime false
         }
     }
@@ -478,7 +488,8 @@ oo::class create ::ImageCache_NotHTMLProcessor {
 
 oo::define ::ImageCache_NotHTMLProcessor {
     method initDefaults_ImageCache_NotHTMLProcessor {} {
-        my jset jouter {}
+        my variable jouter
+        set jouter {}
     }
     method initFields_ImageCache_NotHTMLProcessor {} {
             
@@ -496,7 +507,6 @@ oo::define ::ImageCache_NotHTMLProcessor {
     constructor {jouter} {
         my initDefaults_ImageCache_NotHTMLProcessor
         next
-        my initFields_ImageCache_NotHTMLProcessor
             my jset jouter $jouter
         }
 }
@@ -515,7 +525,8 @@ oo::class create ::ImageCache_NotHTMLEndProcessor {
 
 oo::define ::ImageCache_NotHTMLEndProcessor {
     method initDefaults_ImageCache_NotHTMLEndProcessor {} {
-        my jset jouter {}
+        my variable jouter
+        set jouter {}
     }
     method initFields_ImageCache_NotHTMLEndProcessor {} {
             
@@ -534,7 +545,6 @@ oo::define ::ImageCache_NotHTMLEndProcessor {
     constructor {jouter} {
         my initDefaults_ImageCache_NotHTMLEndProcessor
         next
-        my initFields_ImageCache_NotHTMLEndProcessor
             my jset jouter $jouter
         }
 }
@@ -553,7 +563,8 @@ oo::class create ::ImageCache_HTMLEndProcessor {
 
 oo::define ::ImageCache_HTMLEndProcessor {
     method initDefaults_ImageCache_HTMLEndProcessor {} {
-        my jset jouter {}
+        my variable jouter
+        set jouter {}
     }
     method initFields_ImageCache_HTMLEndProcessor {} {
             
@@ -562,14 +573,15 @@ oo::define ::ImageCache_HTMLEndProcessor {
         
         method process {args} {
         if {[llength $args] == 0} {
-            set size [[[my jget jouter] jget gdResources] jget currentLayoutRequiredTotal]
+        my variable jouter
+            set size [[$jouter jget gdResources] jget currentLayoutRequiredTotal]
             if {[expr {$size == 0}]} {
                 set progressCanvas [::ProgressCanvasFactory::getInstance]
                 $progressCanvas endIfPaintedSinceStart
-            } elseif {[expr {[[my jget jouter] jget totalLoaded] > [jdiv $size 12]}]} {
+            } elseif {[expr {[$jouter jget totalLoaded] > [jdiv $size 12]}]} {
                 set progressCanvas [::ProgressCanvasFactory::getInstance]
                 $progressCanvas endIfPaintedSinceStart
-                [my jget jouter] jset endProcessor [::ImageCache_NotHTMLEndProcessor new [my jget jouter]]
+                $jouter jset endProcessor [::ImageCache_NotHTMLEndProcessor new $jouter]
             }
             return
         }
@@ -579,7 +591,6 @@ oo::define ::ImageCache_HTMLEndProcessor {
     constructor {jouter} {
         my initDefaults_ImageCache_HTMLEndProcessor
         next
-        my initFields_ImageCache_HTMLEndProcessor
             my jset jouter $jouter
         }
 }
@@ -598,7 +609,8 @@ oo::class create ::ImageCache_FirstProcessor {
 
 oo::define ::ImageCache_FirstProcessor {
     method initDefaults_ImageCache_FirstProcessor {} {
-        my jset jouter {}
+        my variable jouter
+        set jouter {}
     }
     method initFields_ImageCache_FirstProcessor {} {
             
@@ -616,7 +628,6 @@ oo::define ::ImageCache_FirstProcessor {
     constructor {jouter} {
         my initDefaults_ImageCache_FirstProcessor
         next
-        my initFields_ImageCache_FirstProcessor
             my jset jouter $jouter
         }
 }

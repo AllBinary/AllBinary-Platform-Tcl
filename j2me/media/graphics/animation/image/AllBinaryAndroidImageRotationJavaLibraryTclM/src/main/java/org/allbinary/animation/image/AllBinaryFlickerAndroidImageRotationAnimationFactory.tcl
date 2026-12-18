@@ -11,76 +11,67 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.animation.image
 
-package org::allbinary::animation::image::AllBinaryFlickerAndroidImageRotationAnimationFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::animation::AnimationInterfaceFactoryInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{image} = $javax::microedition::lcdui::NullImage::NULL_IMAGE;
-    $self->{angleIncrement} = undef;
-    $self->{animationBehaviorFactory} = undef;
+if {[info object isa class ::AllBinaryFlickerAndroidImageRotationAnimationFactory]} {
+    oo::define ::AllBinaryFlickerAndroidImageRotationAnimationFactory superclass ::JObject
+} else {
+oo::class create ::AllBinaryFlickerAndroidImageRotationAnimationFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::AllBinaryFlickerAndroidImageRotationAnimationFactory {
+    method initDefaults_AllBinaryFlickerAndroidImageRotationAnimationFactory {} {
+        my variable image angleIncrement animationBehaviorFactory
+        set image {}
+        set angleIncrement 0
+        set animationBehaviorFactory {}
+    }
+    method initFields_AllBinaryFlickerAndroidImageRotationAnimationFactory {} {
+        my jset image [::NullImage::staticGet_NULL_IMAGE]
+        
+        
+        return
+    }
+    
+    constructor {image width height angleIncrement animationBehaviorFactory} {
+        my initDefaults_AllBinaryFlickerAndroidImageRotationAnimationFactory
+        next
+        my initFields_AllBinaryFlickerAndroidImageRotationAnimationFactory
+        my setImage $image
+        my jset angleIncrement $angleIncrement
+        my jset animationBehaviorFactory $animationBehaviorFactory
+    }
+    
 
-sub new {
-    my ($class, $image, $width, $height, $angleIncrement, $animationBehaviorFactory) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->setImage($image);
-        $self->{angleIncrement} = $angleIncrement;
-        $self->{animationBehaviorFactory} = $animationBehaviorFactory;
-    return $self;
+    method getInstance {instanceId} {
+        set image [[::ImageCopyUtil::getInstance] createImage [my getImage]]
+        return [::AllBinaryFlickerAndroidImageRotationAnimation new [my getImage] $image [::AngleInfo::getInstance [my jget angleIncrement]] [[::AngleFactory::getInstance] jget TOTAL_ANGLE] [[my jget animationBehaviorFactory] getOrCreateInstance]]
+    }
+    
+
+    method getAngleIncrement {} {
+        return [my jget angleIncrement]
+    }
+    
+
+    method setImage {image} {
+        my jset image $image
+    }
+    
+
+    method getImage {} {
+        return [my jget image]
+    }
+    
+
+    method setInitialScale {scaleProperties} {
+    }
+}
+jregisterclass {org.allbinary.animation.image.AllBinaryFlickerAndroidImageRotationAnimationFactory} ::AllBinaryFlickerAndroidImageRotationAnimationFactory {::AnimationInterfaceFactoryInterface}
+
+namespace eval ::AllBinaryFlickerAndroidImageRotationAnimationFactory {
 }
 
-
-# throws Exception
-sub getInstance {
-    my ($self, $instanceId) = @_;
-        my $image = 'org::allbinary::media::image::ImageCopyUtil'->getInstance()->createImage($self->getImage());
-        return 'org::allbinary::animation::image::AllBinaryFlickerAndroidImageRotationAnimation'->new($self->getImage(), $image, 'org::allbinary::math::AngleInfo'->getInstance($self->{angleIncrement}), 'org::allbinary::math::AngleFactory'->getInstance()->{TOTAL_ANGLE}, $self->{animationBehaviorFactory}->getOrCreateInstance());
-}
-
-
-sub getAngleIncrement {
-    my ($self) = @_;
-        return $self->{angleIncrement};
-}
-
-
-sub setImage {
-    my ($self, $image) = @_;
-        $self->{image} = $image;
-}
-
-
-sub getImage {
-    my ($self) = @_;
-        return $self->{image};
-}
-
-
-sub setInitialScale {
-    my ($self, $scaleProperties) = @_;
-}
-
-use java::lang::Object ();
-use javax::microedition::lcdui::Image ();
-use javax::microedition::lcdui::NullImage ();
-use org::allbinary::animation::Animation ();
-use org::allbinary::animation::AnimationBehaviorFactory ();
-use org::allbinary::animation::AnimationInterfaceFactoryInterface ();
-use org::allbinary::logic::communication::log::ForcedLogUtil ();
-use org::allbinary::media::image::ImageCopyUtil ();
-use org::allbinary::math::AngleFactory ();
-use org::allbinary::math::AngleInfo ();
-use org::allbinary::media::ScaleProperties ();
-use org::allbinary::animation::image::AllBinaryFlickerAndroidImageRotationAnimation ();
-
-1;
 

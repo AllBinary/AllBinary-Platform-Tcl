@@ -31,9 +31,7 @@ oo::define ::TouchButtonTurnLeftResource {
     
     
     constructor {} {
-        my initDefaults_TouchButtonTurnLeftResource
         next "/touch_button_turn_left_arrow_64_by_64.png" "/touch_button_turn_left_arrow_hint_64_by_64.png"
-        my initFields_TouchButtonTurnLeftResource
     }
 }
 jregisterclass {org.allbinary.input.motion.button.TouchButtonTurnLeftResource} ::TouchButtonTurnLeftResource

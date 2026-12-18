@@ -24,12 +24,13 @@ oo::class create ::AllBinaryVisualDebugVibration {
 
 oo::define ::AllBinaryVisualDebugVibration {
     method initDefaults_AllBinaryVisualDebugVibration {} {
-        my jset displayInfoSingleton {}
-        my jset timeDelayHelper {}
-        my jset VIBRATING {}
-        my jset myFontProcessor {}
-        my jset anchor 0
-        my jset width 0
+        my variable displayInfoSingleton timeDelayHelper VIBRATING myFontProcessor anchor width
+        set displayInfoSingleton {}
+        set timeDelayHelper {}
+        set VIBRATING {}
+        set myFontProcessor {}
+        set anchor 0
+        set width 0
     }
     method initFields_AllBinaryVisualDebugVibration {} {
         my jset displayInfoSingleton [::DisplayInfoSingleton::getInstance]
@@ -65,8 +66,9 @@ oo::define ::AllBinaryVisualDebugVibration {
     
 
     method paint {graphics} {
-        if {[[my jget timeDelayHelper] isTimeTNT]} {
-            [my jget timeDelayHelper] jset delay [::Integer::staticGet_MAX_VALUE]
+        my variable timeDelayHelper
+        if {[$timeDelayHelper isTimeTNT]} {
+            $timeDelayHelper jset delay [::Integer::staticGet_MAX_VALUE]
             [my jget myFontProcessor] process $graphics
             $graphics drawString [my jget VIBRATING] [jint [expr {[[my jget displayInfoSingleton] getLastHalfWidth] - [expr {[my jget width] >> 1}]}]] 0 [my jget anchor]
         }

@@ -24,8 +24,9 @@ oo::class create ::SWTBlackPaintable {
 
 oo::define ::SWTBlackPaintable {
     method initDefaults_SWTBlackPaintable {} {
-        my jset basicSetColorUtil {}
-        my jset BLACK {}
+        my variable basicSetColorUtil BLACK
+        set basicSetColorUtil {}
+        set BLACK {}
     }
     method initFields_SWTBlackPaintable {} {
         my jset basicSetColorUtil [::BasicColorSetUtil::getInstance]

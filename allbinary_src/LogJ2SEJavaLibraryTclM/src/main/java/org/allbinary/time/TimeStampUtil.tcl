@@ -24,7 +24,8 @@ oo::class create ::TimeStampUtil {
 
 oo::define ::TimeStampUtil {
     method initDefaults_TimeStampUtil {} {
-        my jset simpleDataFormat {}
+        my variable simpleDataFormat
+        set simpleDataFormat {}
     }
     method initFields_TimeStampUtil {} {
         my jset simpleDataFormat [::SimpleDateFormat new "yyyy-MM-dd HH:mm:ss.SSS"]

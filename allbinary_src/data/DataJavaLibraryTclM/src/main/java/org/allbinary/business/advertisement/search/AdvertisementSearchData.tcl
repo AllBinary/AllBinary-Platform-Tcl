@@ -11,40 +11,62 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.advertisement.search
 
-package org::allbinary::business::advertisement::search::AdvertisementSearchData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::business::advertisement::search::AdvertisementSearchData'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{TITLE} = "AFFILIATE_TITLE";
-    $self->{PRICE} = "AFFILIATE_PRICE";
-    $self->{RELEVANCY} = "AFFILIATE_RELEVANCY";
-    $self->{POPULARITY} = "AFFILIATE_POPULARITY";
+if {[info object isa class ::AdvertisementSearchData]} {
+    oo::define ::AdvertisementSearchData superclass ::JObject
+} else {
+oo::class create ::AdvertisementSearchData {
+    superclass ::JObject
+}
 }
 
+oo::define ::AdvertisementSearchData {
+    method initDefaults_AdvertisementSearchData {} {
+        my variable TITLE PRICE RELEVANCY POPULARITY
+        set TITLE {}
+        set PRICE {}
+        set RELEVANCY {}
+        set POPULARITY {}
+    }
+    method initFields_AdvertisementSearchData {} {
+        my jset TITLE "AFFILIATE_TITLE"
+        my jset PRICE "AFFILIATE_PRICE"
+        my jset RELEVANCY "AFFILIATE_RELEVANCY"
+        my jset POPULARITY "AFFILIATE_POPULARITY"
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_AdvertisementSearchData
+        next
+        my initFields_AdvertisementSearchData
+    }
+}
+jregisterclass {org.allbinary.business.advertisement.search.AdvertisementSearchData} ::AdvertisementSearchData
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::business::advertisement::search::AdvertisementSearchData::instance;
+namespace eval ::AdvertisementSearchData {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::AdvertisementSearchData new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::AdvertisementSearchData::staticGet_instance]
+    }
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-
-1;
 

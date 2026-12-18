@@ -23,9 +23,10 @@ oo::class create ::ImageModifierUtil {
 
 oo::define ::ImageModifierUtil {
     method initDefaults_ImageModifierUtil {} {
-        my jset logUtil {}
-        my jset imageCopyUtil {}
-        my jset features {}
+        my variable logUtil imageCopyUtil features
+        set logUtil {}
+        set imageCopyUtil {}
+        set features {}
     }
     method initFields_ImageModifierUtil {} {
         my jset logUtil [::LogUtil::getInstance]

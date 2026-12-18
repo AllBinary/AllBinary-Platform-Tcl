@@ -24,8 +24,9 @@ oo::class create ::GestureOnlyMotionRecognizer {
 
 oo::define ::GestureOnlyMotionRecognizer {
     method initDefaults_GestureOnlyMotionRecognizer {} {
-        my jset motionGestureRecognizer {}
-        my jset id 0
+        my variable motionGestureRecognizer id
+        set motionGestureRecognizer {}
+        set id 0
     }
     method initFields_GestureOnlyMotionRecognizer {} {
         
@@ -36,7 +37,6 @@ oo::define ::GestureOnlyMotionRecognizer {
     constructor {} {
         my initDefaults_GestureOnlyMotionRecognizer
         next
-        my initFields_GestureOnlyMotionRecognizer
         my jset id [jstaticinc ::GestureOnlyMotionRecognizer index 1 true]
         my jset motionGestureRecognizer [::MotionGestureRecognizer new [my jget id]]
     }

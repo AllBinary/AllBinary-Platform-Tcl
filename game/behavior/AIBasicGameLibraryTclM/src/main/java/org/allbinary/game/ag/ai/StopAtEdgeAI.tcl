@@ -30,9 +30,7 @@ oo::define ::StopAtEdgeAI {
     }
     
     constructor {ownerLayerInterface gameInput} {
-        my initDefaults_StopAtEdgeAI
         next $ownerLayerInterface $gameInput
-        my initFields_StopAtEdgeAI
     }
     
 

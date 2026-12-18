@@ -29,9 +29,7 @@ oo::define ::DebugFactory {
     }
 
     constructor {} {
-        my initDefaults_DebugFactory
         next
-        my initFields_DebugFactory
     }
     
 }

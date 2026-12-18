@@ -11,394 +11,374 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.money.payment
 
-package org::allbinary::business::user::commerce::money::payment::Payment;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::business::user::commerce::money::payment::PaymentInterface','org::allbinary::data::tree::dom::DomNodeInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{name} = undef;
-    $self->{expiration} = undef;
-    $self->{encryption} = undef;
-    $self->{number} = undef;
-    $self->{id} = undef;
-    $self->{type} = undef;
-    $self->{tenderType} = undef;
-    $self->{transactionType} = undef;
-    $self->{aba} = undef;
-    $self->{account} = undef;
-    $self->{accountType} = undef;
-    $self->{authorizationCode} = undef;
-    $self->{checkNumber} = undef;
-    $self->{checkType} = undef;
-    $self->{driversLicense} = undef;
-    $self->{magneticInkCheckReader} = undef;
-    $self->{isDefault} = 0;
+if {[info object isa class ::Payment]} {
+    oo::define ::Payment superclass ::JObject
+} else {
+oo::class create ::Payment {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new0(@arguments) if scalar(@arguments) == 0;
-    die "No constructor of Payment takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new1 {
-    my ($class, $payment) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{name} = $payment->get($org::allbinary::business::user::commerce::money::payment::PaymentData::NAME);
-        $self->{type} = $payment->get($org::allbinary::business::user::commerce::money::payment::PaymentData::TYPE);
-        $self->{expiration} = $payment->get($org::allbinary::business::user::commerce::money::payment::PaymentData::EXPIRATION);
-        $self->{encryption} = $payment->get('org::allbinary::business::entry::EntryData'->getInstance()->{ENCRYPTION});
-        $self->{number} = 'org::allbinary::logic::control::crypt::SuperCrypt'->new(int($self->{encryption}))->decrypt($payment->get($org::allbinary::business::user::commerce::money::payment::PaymentData::NUMBER));
-        $self->{id} = $payment->get($org::allbinary::business::user::commerce::money::payment::PaymentData::ID);
-        my $def = $payment->get('org::allbinary::business::entry::EntryData'->getInstance()->{DEFAULT});
-        if (defined($def) && ($def cmp 'org::allbinary::business::entry::EntryData'->getInstance()->{DEFAULT}) == 0) {
-            $self->{isDefault} = 1;
+oo::define ::Payment {
+    method initDefaults_Payment {} {
+        my variable name expiration encryption number id type tenderType transactionType aba account accountType authorizationCode checkNumber checkType driversLicense magneticInkCheckReader isDefault
+        set name {}
+        set expiration {}
+        set encryption {}
+        set number {}
+        set id {}
+        set type {}
+        set tenderType {}
+        set transactionType {}
+        set aba {}
+        set account {}
+        set accountType {}
+        set authorizationCode {}
+        set checkNumber {}
+        set checkType {}
+        set driversLicense {}
+        set magneticInkCheckReader {}
+        set isDefault false
+    }
+    method initFields_Payment {} {
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        my jset isDefault false
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_Payment
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {HashMap}]} {
+                lassign $jctorArgs payment
+                lappend jctorCalls [list jctor_Payment_1 {*}$jctorArgs]
+                next 
+                my initFields_Payment
+                break
+            }
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {ServletRequest}]} {
+                lassign $jctorArgs request
+                lappend jctorCalls [list jctor_Payment_2 {*}$jctorArgs]
+                next 
+                my initFields_Payment
+                break
+            }
+            if {[llength $jctorArgs] == 0} {
+                lappend jctorCalls [list jctor_Payment_3 {*}$jctorArgs]
+                next 
+                my initFields_Payment
+                break
+            }
+            ::error "No matching Payment constructor for [llength $jctorArgs] arguments"
+        }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_Payment_1 {payment} {
+        my jset name [$payment get [::PaymentData::staticGet_NAME]]
+        my jset type [$payment get [::PaymentData::staticGet_TYPE]]
+        my jset expiration [$payment get [::PaymentData::staticGet_EXPIRATION]]
+        my jset encryption [$payment get [[::EntryData::getInstance] jget ENCRYPTION]]
+        my jset number [[::SuperCrypt new [junbox [my jget encryption] intValue]] decrypt [$payment get [::PaymentData::staticGet_NUMBER]]]
+        my jset id [$payment get [::PaymentData::staticGet_ID]]
+        set def [$payment get [[::EntryData::getInstance] jget DEFAULT]]
+        if {[expr {[expr {$def ne {}}] && [expr {[jcompareto $def [[::EntryData::getInstance] jget DEFAULT]] == 0}]}]} {
+            my jset isDefault true
         } else {
-            $self->{isDefault} = 0;
+            my jset isDefault false
         }
-        $self->{tenderType} = $payment->get($org::allbinary::business::user::commerce::money::payment::PaymentData::TENDERTYPE);
-        $self->{transactionType} = $payment->get($org::allbinary::business::user::commerce::money::payment::PaymentData::TRANSACTIONTYPE);
-        $self->{aba} = $payment->get($org::allbinary::business::user::commerce::money::payment::PaymentData::ABA);
-        $self->{account} = $payment->get($org::allbinary::business::user::commerce::money::payment::PaymentData::ACCOUNT);
-        $self->{accountType} = $payment->get($org::allbinary::business::user::commerce::money::payment::PaymentData::ACCOUNTTYPE);
-        $self->{authorizationCode} = $payment->get($org::allbinary::business::user::commerce::money::payment::PaymentData::AUTHORIZATIONCODE);
-        $self->{checkNumber} = $payment->get($org::allbinary::business::user::commerce::money::payment::PaymentData::CHECKNUMBER);
-        $self->{checkType} = $payment->get($org::allbinary::business::user::commerce::money::payment::PaymentData::CHECKTYPE);
-        $self->{driversLicense} = $payment->get($org::allbinary::business::user::commerce::money::payment::PaymentData::DRIVERSLICENSE);
-        $self->{magneticInkCheckReader} = $payment->get($org::allbinary::business::user::commerce::money::payment::PaymentData::MAGNETICINKCHECKREADER);
-    return $self;
-}
+        my jset tenderType [$payment get [::PaymentData::staticGet_TENDERTYPE]]
+        my jset transactionType [$payment get [::PaymentData::staticGet_TRANSACTIONTYPE]]
+        my jset aba [$payment get [::PaymentData::staticGet_ABA]]
+        my jset account [$payment get [::PaymentData::staticGet_ACCOUNT]]
+        my jset accountType [$payment get [::PaymentData::staticGet_ACCOUNTTYPE]]
+        my jset authorizationCode [$payment get [::PaymentData::staticGet_AUTHORIZATIONCODE]]
+        my jset checkNumber [$payment get [::PaymentData::staticGet_CHECKNUMBER]]
+        my jset checkType [$payment get [::PaymentData::staticGet_CHECKTYPE]]
+        my jset driversLicense [$payment get [::PaymentData::staticGet_DRIVERSLICENSE]]
+        my jset magneticInkCheckReader [$payment get [::PaymentData::staticGet_MAGNETICINKCHECKREADER]]
+    }
+    
+    method jctor_Payment_2 {request} {
+        my jset name [$request getParameter [::PaymentData::staticGet_NAME]]
+        my jset type [$request getParameter [::PaymentData::staticGet_TYPE]]
+        my jset expiration [$request getParameter [::PaymentData::staticGet_EXPIRATION]]
+        my jset number [$request getParameter [::PaymentData::staticGet_NUMBER]]
+        my jset tenderType [$request getParameter [::PaymentData::staticGet_TENDERTYPE]]
+        my jset transactionType [$request getParameter [::PaymentData::staticGet_TRANSACTIONTYPE]]
+        my jset aba [$request getParameter [::PaymentData::staticGet_ABA]]
+        my jset account [$request getParameter [::PaymentData::staticGet_ACCOUNT]]
+        my jset accountType [$request getParameter [::PaymentData::staticGet_ACCOUNTTYPE]]
+        my jset authorizationCode [$request getParameter [::PaymentData::staticGet_AUTHORIZATIONCODE]]
+        my jset checkNumber [$request getParameter [::PaymentData::staticGet_CHECKNUMBER]]
+        my jset checkType [$request getParameter [::PaymentData::staticGet_CHECKTYPE]]
+        my jset driversLicense [$request getParameter [::PaymentData::staticGet_DRIVERSLICENSE]]
+        my jset magneticInkCheckReader [$request getParameter [::PaymentData::staticGet_MAGNETICINKCHECKREADER]]
+    }
+    
+    method jctor_Payment_3 {} {
+    }
+    
 
-
-sub _new1 {
-    my ($class, $request) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{name} = $request->getParameter($org::allbinary::business::user::commerce::money::payment::PaymentData::NAME);
-        $self->{type} = $request->getParameter($org::allbinary::business::user::commerce::money::payment::PaymentData::TYPE);
-        $self->{expiration} = $request->getParameter($org::allbinary::business::user::commerce::money::payment::PaymentData::EXPIRATION);
-        $self->{number} = $request->getParameter($org::allbinary::business::user::commerce::money::payment::PaymentData::NUMBER);
-        $self->{tenderType} = $request->getParameter($org::allbinary::business::user::commerce::money::payment::PaymentData::TENDERTYPE);
-        $self->{transactionType} = $request->getParameter($org::allbinary::business::user::commerce::money::payment::PaymentData::TRANSACTIONTYPE);
-        $self->{aba} = $request->getParameter($org::allbinary::business::user::commerce::money::payment::PaymentData::ABA);
-        $self->{account} = $request->getParameter($org::allbinary::business::user::commerce::money::payment::PaymentData::ACCOUNT);
-        $self->{accountType} = $request->getParameter($org::allbinary::business::user::commerce::money::payment::PaymentData::ACCOUNTTYPE);
-        $self->{authorizationCode} = $request->getParameter($org::allbinary::business::user::commerce::money::payment::PaymentData::AUTHORIZATIONCODE);
-        $self->{checkNumber} = $request->getParameter($org::allbinary::business::user::commerce::money::payment::PaymentData::CHECKNUMBER);
-        $self->{checkType} = $request->getParameter($org::allbinary::business::user::commerce::money::payment::PaymentData::CHECKTYPE);
-        $self->{driversLicense} = $request->getParameter($org::allbinary::business::user::commerce::money::payment::PaymentData::DRIVERSLICENSE);
-        $self->{magneticInkCheckReader} = $request->getParameter($org::allbinary::business::user::commerce::money::payment::PaymentData::MAGNETICINKCHECKREADER);
-    return $self;
-}
-
-
-sub _new0 {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-sub isValid {
-    my ($self) = @_;
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
-        my $aFalse = 0;
-        if (!defined($self->{name}) || ($self->{name} cmp $stringUtil->{EMPTY_STRING}) == 0) {
-            return $aFalse;
+    method isValid {} {
+        my variable name expiration number type
+        set stringUtil [::StringUtil::getInstance]
+        set aFalse false
+        if {[expr {[expr {$name eq {}}] || [expr {[jcompareto $name [$stringUtil jget EMPTY_STRING]] == 0}]}]} {
+            return $aFalse
         }
-        if (!defined($self->{type}) || ($self->{type} cmp $stringUtil->{EMPTY_STRING}) == 0) {
-            return $aFalse;
+        if {[expr {[expr {$type eq {}}] || [expr {[jcompareto $type [$stringUtil jget EMPTY_STRING]] == 0}]}]} {
+            return $aFalse
         }
-        if (!defined($self->{expiration}) || ($self->{expiration} cmp $stringUtil->{EMPTY_STRING}) == 0) {
-            return $aFalse;
+        if {[expr {[expr {$expiration eq {}}] || [expr {[jcompareto $expiration [$stringUtil jget EMPTY_STRING]] == 0}]}]} {
+            return $aFalse
         }
-        if (!defined($self->{number}) || ($self->{number} cmp $stringUtil->{EMPTY_STRING}) == 0) {
-            return $aFalse;
+        if {[expr {[expr {$number eq {}}] || [expr {[jcompareto $number [$stringUtil jget EMPTY_STRING]] == 0}]}]} {
+            return $aFalse
         }
-        if (length($self->{number}) > $org::allbinary::business::user::commerce::money::payment::org::allbinary->{business}->{user}->{commerce}->{money}->{payment}->{types}->{CreditCardType}->{MAXLEN}) {
-            return $aFalse;
+        if {[expr {[string length $number] > [::CreditCardType::staticGet_MAXLEN]}]} {
+            return $aFalse
         }
-        return 1;
-}
+        return true
+    }
+    
 
+    method setTenderType {value} {
+        my jset tenderType $value
+    }
+    
 
-sub setTenderType {
-    my ($self, $value) = @_;
-        $self->{tenderType} = $value;
-}
+    method setTransactionType {value} {
+        my jset transactionType $value
+    }
+    
 
+    method setAuthorizationCode {value} {
+        my jset authorizationCode $value
+    }
+    
 
-sub setTransactionType {
-    my ($self, $value) = @_;
-        $self->{transactionType} = $value;
-}
+    method setCheckType {value} {
+        my jset checkType $value
+    }
+    
 
+    method setCheckNumber {value} {
+        my jset checkNumber $value
+    }
+    
 
-sub setAuthorizationCode {
-    my ($self, $value) = @_;
-        $self->{authorizationCode} = $value;
-}
+    method setDriversLicense {value} {
+        my jset driversLicense $value
+    }
+    
 
+    method setMagneticInkCheckReader {value} {
+        my jset magneticInkCheckReader $value
+    }
+    
 
-sub setCheckType {
-    my ($self, $value) = @_;
-        $self->{checkType} = $value;
-}
+    method setAba {value} {
+        my jset aba $value
+    }
+    
 
+    method setAccountType {value} {
+        my jset accountType $value
+    }
+    
 
-sub setCheckNumber {
-    my ($self, $value) = @_;
-        $self->{checkNumber} = $value;
-}
+    method setName {value} {
+        my jset name $value
+    }
+    
 
+    method setType {value} {
+        my jset type $value
+    }
+    
 
-sub setDriversLicense {
-    my ($self, $value) = @_;
-        $self->{driversLicense} = $value;
-}
+    method setExpiration {value} {
+        my jset expiration $value
+    }
+    
 
+    method setNumber {value} {
+        my jset number $value
+    }
+    
 
-sub setMagneticInkCheckReader {
-    my ($self, $value) = @_;
-        $self->{magneticInkCheckReader} = $value;
-}
+    method getId {} {
+        return [my jget id]
+    }
+    
 
+    method getName {} {
+        return [my jget name]
+    }
+    
 
-sub setAba {
-    my ($self, $value) = @_;
-        $self->{aba} = $value;
-}
+    method getType {} {
+        return [my jget type]
+    }
+    
 
+    method getExpiration {} {
+        return [my jget expiration]
+    }
+    
 
-sub setAccountType {
-    my ($self, $value) = @_;
-        $self->{accountType} = $value;
-}
+    method getEncryption {} {
+        return [my jget encryption]
+    }
+    
 
+    method getNumber {} {
+        return [my jget number]
+    }
+    
 
-sub setName {
-    my ($self, $value) = @_;
-        $self->{name} = $value;
-}
+    method getTenderType {} {
+        return [my jget tenderType]
+    }
+    
 
+    method getTransactionType {} {
+        return [my jget transactionType]
+    }
+    
 
-sub setType {
-    my ($self, $value) = @_;
-        $self->{type} = $value;
-}
+    method getAba {} {
+        return [my jget aba]
+    }
+    
 
+    method getAccount {} {
+        return [my jget account]
+    }
+    
 
-sub setExpiration {
-    my ($self, $value) = @_;
-        $self->{expiration} = $value;
-}
+    method getAccountType {} {
+        return [my jget accountType]
+    }
+    
 
+    method getAuthorizationCode {} {
+        return [my jget authorizationCode]
+    }
+    
 
-sub setNumber {
-    my ($self, $value) = @_;
-        $self->{number} = $value;
-}
+    method getCheckNumber {} {
+        return [my jget checkNumber]
+    }
+    
 
+    method getCheckType {} {
+        return [my jget checkType]
+    }
+    
 
-sub getId {
-    my ($self) = @_;
-        return $self->{id};
-}
+    method getDriversLicense {} {
+        return [my jget driversLicense]
+    }
+    
 
+    method getMagneticInkCheckReader {} {
+        return [my jget magneticInkCheckReader]
+    }
+    
 
-sub getName {
-    my ($self) = @_;
-        return $self->{name};
-}
-
-
-sub getType {
-    my ($self) = @_;
-        return $self->{type};
-}
-
-
-sub getExpiration {
-    my ($self) = @_;
-        return $self->{expiration};
-}
-
-
-sub getEncryption {
-    my ($self) = @_;
-        return $self->{encryption};
-}
-
-
-sub getNumber {
-    my ($self) = @_;
-        return $self->{number};
-}
-
-
-sub getTenderType {
-    my ($self) = @_;
-        return $self->{tenderType};
-}
-
-
-sub getTransactionType {
-    my ($self) = @_;
-        return $self->{transactionType};
-}
-
-
-sub getAba {
-    my ($self) = @_;
-        return $self->{aba};
-}
-
-
-sub getAccount {
-    my ($self) = @_;
-        return $self->{account};
-}
-
-
-sub getAccountType {
-    my ($self) = @_;
-        return $self->{accountType};
-}
-
-
-sub getAuthorizationCode {
-    my ($self) = @_;
-        return $self->{authorizationCode};
-}
-
-
-sub getCheckNumber {
-    my ($self) = @_;
-        return $self->{checkNumber};
-}
-
-
-sub getCheckType {
-    my ($self) = @_;
-        return $self->{checkType};
-}
-
-
-sub getDriversLicense {
-    my ($self) = @_;
-        return $self->{driversLicense};
-}
-
-
-sub getMagneticInkCheckReader {
-    my ($self) = @_;
-        return $self->{magneticInkCheckReader};
-}
-
-
-sub getLastFour {
-    my ($self) = @_;
-        if (length($self->{number}) > $org::allbinary::business::user::commerce::money::payment::PaymentData::MIN && length($self->{number}) <= $org::allbinary::business::user::commerce::money::payment::PaymentData::MAX) {
-            return substr($self->{number}, length($self->{number}) - 4);
+    method getLastFour {} {
+        my variable number
+        if {[expr {[expr {[string length $number] > [::PaymentData::staticGet_MIN]}] && [expr {[string length $number] <= [::PaymentData::staticGet_MAX]}]}]} {
+            return [jsubstring $number [jint [expr {[string length $number] - 4}]]]
         } else {
-            return "Invalid #";
+            return "Invalid #"
         }
-}
+    }
+    
 
+    method isDefault {} {
+        return [my jget isDefault]
+    }
+    
 
-sub isDefault {
-    my ($self) = @_;
-        return $self->{isDefault};
-}
-
-
-sub toHashMap {
-    my ($self) = @_;
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $hashMap->put($org::allbinary::business::user::commerce::money::payment::PaymentData::NAME, $self->{name});
-        $hashMap->put($org::allbinary::business::user::commerce::money::payment::PaymentData::TYPE, $self->{type});
-        $hashMap->put($org::allbinary::business::user::commerce::money::payment::PaymentData::EXPIRATION, $self->{expiration});
-        $hashMap->put($org::allbinary::business::user::commerce::money::payment::PaymentData::NUMBER, $self->getLastFour());
-        $hashMap->put($org::allbinary::business::user::commerce::money::payment::PaymentData::TENDERTYPE, $self->{tenderType});
-        $hashMap->put($org::allbinary::business::user::commerce::money::payment::PaymentData::TRANSACTIONTYPE, $self->{transactionType});
-        $hashMap->put($org::allbinary::business::user::commerce::money::payment::PaymentData::ABA, $self->{aba});
-        $hashMap->put($org::allbinary::business::user::commerce::money::payment::PaymentData::ACCOUNT, $self->{account});
-        $hashMap->put($org::allbinary::business::user::commerce::money::payment::PaymentData::ACCOUNTTYPE, $self->{accountType});
-        $hashMap->put($org::allbinary::business::user::commerce::money::payment::PaymentData::AUTHORIZATIONCODE, $self->{authorizationCode});
-        $hashMap->put($org::allbinary::business::user::commerce::money::payment::PaymentData::CHECKNUMBER, $self->{checkNumber});
-        $hashMap->put($org::allbinary::business::user::commerce::money::payment::PaymentData::DRIVERSLICENSE, $self->{driversLicense});
-        $hashMap->put($org::allbinary::business::user::commerce::money::payment::PaymentData::MAGNETICINKCHECKREADER, $self->{magneticInkCheckReader});
-        if ($self->{isDefault}) {
-            $hashMap->put('org::allbinary::business::entry::EntryData'->getInstance()->{DEFAULT}, 'org::allbinary::business::entry::EntryData'->getInstance()->{DEFAULT});
+    method toHashMap {} {
+        set hashMap [[::StdUtil::getInstance] createHashMap]
+        $hashMap put [::PaymentData::staticGet_NAME] [my jget name]
+        $hashMap put [::PaymentData::staticGet_TYPE] [my jget type]
+        $hashMap put [::PaymentData::staticGet_EXPIRATION] [my jget expiration]
+        $hashMap put [::PaymentData::staticGet_NUMBER] [my getLastFour]
+        $hashMap put [::PaymentData::staticGet_TENDERTYPE] [my jget tenderType]
+        $hashMap put [::PaymentData::staticGet_TRANSACTIONTYPE] [my jget transactionType]
+        $hashMap put [::PaymentData::staticGet_ABA] [my jget aba]
+        $hashMap put [::PaymentData::staticGet_ACCOUNT] [my jget account]
+        $hashMap put [::PaymentData::staticGet_ACCOUNTTYPE] [my jget accountType]
+        $hashMap put [::PaymentData::staticGet_AUTHORIZATIONCODE] [my jget authorizationCode]
+        $hashMap put [::PaymentData::staticGet_CHECKNUMBER] [my jget checkNumber]
+        $hashMap put [::PaymentData::staticGet_DRIVERSLICENSE] [my jget driversLicense]
+        $hashMap put [::PaymentData::staticGet_MAGNETICINKCHECKREADER] [my jget magneticInkCheckReader]
+        if {[my jget isDefault]} {
+            $hashMap put [[::EntryData::getInstance] jget DEFAULT] [[::EntryData::getInstance] jget DEFAULT]
         } else {
-            $hashMap->put('org::allbinary::business::entry::EntryData'->getInstance()->{DEFAULT}, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+            $hashMap put [[::EntryData::getInstance] jget DEFAULT] [[::StringUtil::getInstance] jget EMPTY_STRING]
         }
-        return $hashMap;
+        return $hashMap
+    }
+    
+
+    method toXmlNode {document} {
+        set hashMap [my toHashMap]
+        set node [::ModDomHelper::createNameValueNodes $document [::PaymentData::staticGet_PAYMENT] $hashMap]
+        return $node
+    }
+    
+
+    method toXmlDoc {} {
+        return {}
+    }
+    
+
+    method view {} {
+        return {}
+    }
+    
+
+    method toValidationInfoDoc {} {
+        return {}
+    }
+    
+
+    method toValidationInfoNode {document} {
+        return {}
+    }
+    
+
+    method validationInfo {} {
+        return {}
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.money.payment.Payment} ::Payment {::PaymentInterface ::DomNodeInterface}
+
+namespace eval ::Payment {
 }
 
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-        my $hashMap = $self->toHashMap();
-        my $node = 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $org::allbinary::business::user::commerce::money::payment::PaymentData::PAYMENT, $hashMap);
-        return $node;
-}
-
-
-sub toXmlDoc {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub view {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub toValidationInfoDoc {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub toValidationInfoNode {
-    my ($self, $document) = @_;
-        return undef;
-}
-
-
-sub validationInfo {
-    my ($self) = @_;
-        return undef;
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-# use javax::servlet::ServletRequest ();
-use org::allbinary::business::entry::EntryData ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::control::crypt::SuperCrypt ();
-use org::allbinary::logic::string::StringUtil ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::business::user::commerce::money::payment::PaymentInterface ();
-use org::allbinary::business::user::commerce::money::payment::PaymentData ();
-
-1;
 

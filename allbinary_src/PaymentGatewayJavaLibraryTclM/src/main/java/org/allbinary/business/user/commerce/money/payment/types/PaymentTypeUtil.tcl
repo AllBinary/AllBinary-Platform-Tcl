@@ -11,169 +11,174 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.money.payment.types
 
-package org::allbinary::business::user::commerce::money::payment::types::PaymentTypeUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::business::user::commerce::money::payment::types::PaymentTypeUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{PAYMENTGATEWAYFILEPATHSTRING} = undef;
-    $self->{SHIPPINGMETHODSFILENAME} = "paymentGatewayTypes.xml";
-    $self->{defaultName} = undef;
-    $self->{paymentTypeVector} = 'org::allbinary::util::BasicArrayListD'->new();
+if {[info object isa class ::PaymentTypeUtil]} {
+    oo::define ::PaymentTypeUtil superclass ::JObject
+} else {
+oo::class create ::PaymentTypeUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::PaymentTypeUtil {
+    method initDefaults_PaymentTypeUtil {} {
+        my variable logUtil commonStrings PAYMENTGATEWAYFILEPATHSTRING SHIPPINGMETHODSFILENAME defaultName paymentTypeVector
+        set logUtil {}
+        set commonStrings {}
+        set PAYMENTGATEWAYFILEPATHSTRING {}
+        set SHIPPINGMETHODSFILENAME {}
+        set defaultName {}
+        set paymentTypeVector {}
+    }
+    method initFields_PaymentTypeUtil {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        
+        my jset SHIPPINGMETHODSFILENAME "paymentGatewayTypes.xml"
+        my jset defaultName {}
+        my jset paymentTypeVector [::BasicArrayListD new]
+        return
+    }
+    
+    
+    
+    constructor {} {
+        my initDefaults_PaymentTypeUtil
+        next
+        my initFields_PaymentTypeUtil
+        set stringBuffer [::StringMaker new]
+        set sep [[::AbPathData::getInstance] jget SEPARATOR]
+        $stringBuffer append $sep
+        $stringBuffer append "generic"
+        $stringBuffer append $sep
+        $stringBuffer append "user"
+        $stringBuffer append $sep
+        $stringBuffer append "commerce"
+        $stringBuffer append $sep
+        $stringBuffer append "money"
+        $stringBuffer append $sep
+        $stringBuffer append "payment"
+        $stringBuffer append $sep
+        $stringBuffer append "gateway"
+        $stringBuffer append $sep
+        my jset PAYMENTGATEWAYFILEPATHSTRING [jstr $stringBuffer]
+    }
+    
 
-{ # Java static initializer
-}
+    method add {paymentType} {
+        [my jget paymentTypeVector] add $paymentType
+    }
+    
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::business::user::commerce::money::payment::types::PaymentTypeUtil::instance;
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        my $sep = 'org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR};
-        $stringBuffer->append($sep);
-        $stringBuffer->append("generic");
-        $stringBuffer->append($sep);
-        $stringBuffer->append("user");
-        $stringBuffer->append($sep);
-        $stringBuffer->append("commerce");
-        $stringBuffer->append($sep);
-        $stringBuffer->append("money");
-        $stringBuffer->append($sep);
-        $stringBuffer->append("payment");
-        $stringBuffer->append($sep);
-        $stringBuffer->append("gateway");
-        $stringBuffer->append($sep);
-        $self->{PAYMENTGATEWAYFILEPATHSTRING} = $stringBuffer->toString();
-    return $self;
-}
-
-
-sub add {
-    my ($self, $paymentType) = @_;
-        $self->{paymentTypeVector}->add($paymentType);
-}
-
-
-# throws Exception
-sub get {
-    my ($self, $paymentTypeString) = @_;
-        my $size = $self->{paymentTypeVector}->size();
-        for (my $i = 0; $i < $size; $i++) {
-            my $paymentType = $self->{paymentTypeVector}->get($i);
-            if ($paymentType->getBasicPaymentType()->getName()->compareTo($paymentTypeString) == 0) {
-                return $paymentType;
+    method get {paymentTypeString} {
+        my variable paymentTypeVector
+        set size [$paymentTypeVector size]
+        for {set i 0} {[expr {$i < $size}]} {jpostincr i 1} {
+            set paymentType [$paymentTypeVector get $i]
+            if {[expr {[[[$paymentType getBasicPaymentType] getName] compareTo $paymentTypeString] == 0}]} {
+                return $paymentType
             }
         }
-        die ("Unknown PaymentType: " . $paymentTypeString);
-}
+        ::error [jexception Exception [string cat "Unknown PaymentType: " $paymentTypeString]]
+    }
+    
 
-
-# throws Exception
-sub initDefault {
-    my ($self, $storeName) = @_;
-        if ($org::allbinary::business::user::commerce::money::payment::types::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::user::commerce::money::payment::types::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{PAYMENT})) {
-            $self->{logUtil}->putF("initDefault Payment: " . $self->{defaultName}, $self, "initDefault");
+    method initDefault {storeName} {
+        my variable logUtil defaultName
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget PAYMENT]]} {
+            $logUtil putF [string cat "initDefault Payment: " $defaultName] [self] "initDefault"
         }
-        if ('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($self->{defaultName})) {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $stringBuffer->append('org::allbinary::globals::URLGLOBALS'->getMainPath());
-            $stringBuffer->append('org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{XSLPATH});
-            $stringBuffer->append($storeName);
-            $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
-            $stringBuffer->append($self->{PAYMENTGATEWAYFILEPATHSTRING});
-            my $abPath = 'org::allbinary::logic::io::path::AbPath'->new($stringBuffer->toString(), $self->{SHIPPINGMETHODSFILENAME});
-            my $data = 'org::allbinary::logic::control::crypt::file::CryptFileReader'->new('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'->getInstance()->{UNCRYPTED_EXTENSION}, 'org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'->getInstance()->{ENCRYPTED_EXTENSION})->get($abPath);
-            my $document = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create($data);
-            my $nodeList = $document->getElementsByTagName($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewaysData::NAME);
-            for (my $index = 0; $index < $nodeList->getLength(); $index++) {
-                my $node = $nodeList->item($index);
-                my $defaultPaymentGatewayNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode('org::allbinary::business::entry::EntryData'->getInstance()->{DEFAULT}, $node->getChildNodes());
-                my $defaultPaymentGatewayNodeValue = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($defaultPaymentGatewayNode);
-                if ($org::allbinary::business::user::commerce::money::payment::types::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::user::commerce::money::payment::types::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{PAYMENT})) {
-                    $self->{logUtil}->putF("DefaultPaymentGatewayNodeValue: " . $defaultPaymentGatewayNodeValue, $self, "initDefault");
+        if {[[::StringValidationUtil::getInstance] isEmpty $defaultName]} {
+            set stringBuffer [::StringMaker new]
+            $stringBuffer append [::URLGLOBALS::getMainPath]
+            $stringBuffer append [[::FREEBLISKET_PATH_GLOBALS::getInstance] jget XSLPATH]
+            $stringBuffer append $storeName
+            $stringBuffer append [[::AbPathData::getInstance] jget SEPARATOR]
+            $stringBuffer append [my jget PAYMENTGATEWAYFILEPATHSTRING]
+            set abPath [::AbPath new [jstr $stringBuffer] [my jget SHIPPINGMETHODSFILENAME]]
+            set data [[::CryptFileReader new [[::TransformInfoObjectConfigData::getInstance] jget UNCRYPTED_EXTENSION] [[::TransformInfoObjectConfigData::getInstance] jget ENCRYPTED_EXTENSION]] get $abPath]
+            set document [::DomDocumentHelper::create $data]
+            set nodeList [$document getElementsByTagName [::PaymentGatewaysData::staticGet_NAME]]
+            for {set index 0} {[expr {$index < [$nodeList getLength]}]} {jpostincr index 1} {
+                set node [$nodeList item $index]
+                set defaultPaymentGatewayNode [::DomSearchHelper::getNode [[::EntryData::getInstance] jget DEFAULT] [$node getChildNodes]]
+                set defaultPaymentGatewayNodeValue [::DomNodeHelper::getTextNodeValue $defaultPaymentGatewayNode]
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget PAYMENT]]} {
+                    $logUtil putF [string cat "DefaultPaymentGatewayNodeValue: " $defaultPaymentGatewayNodeValue] [self] "initDefault"
                 }
-                if (!'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($defaultPaymentGatewayNodeValue)) {
-                    $self->{defaultName} = $defaultPaymentGatewayNodeValue;
+                if {[expr {![[::StringValidationUtil::getInstance] isEmpty $defaultPaymentGatewayNodeValue]}]} {
+                    my jset defaultName $defaultPaymentGatewayNodeValue
                 }
             }
         }
-}
+    }
+    
 
-
-# throws Exception
-sub getDefault {
-    my ($self, $storeName) = @_;
-        if ($org::allbinary::business::user::commerce::money::payment::types::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::user::commerce::money::payment::types::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{PAYMENT})) {
-            $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "getDefault");
+    method getDefault {storeName} {
+        my variable defaultName
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget PAYMENT]]} {
+            [my jget logUtil] putF [[my jget commonStrings] jget START] [self] "getDefault"
         }
-        $self->initDefault($storeName);
-        if (!'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($self->{defaultName})) {
-            return $self->get($self->{defaultName});
+        my initDefault $storeName
+        if {[expr {![[::StringValidationUtil::getInstance] isEmpty $defaultName]}]} {
+            return [my get $defaultName]
         }
-        die ("No Default: " . $self->{defaultName});
-}
+        ::error [jexception Exception [string cat "No Default: " $defaultName]]
+    }
+    
 
+    method isContain {paymentType} {
+        return [[my jget paymentTypeVector] contains $paymentType]
+    }
+    
 
-sub isContain {
-    my ($self, $paymentType) = @_;
-        return $self->{paymentTypeVector}->contains($paymentType);
-}
-
-
-sub difference {
-    my ($self, $a_PaymentTypeVector) = @_;
-        my $diff = 'org::allbinary::util::BasicArrayListD'->new();
-        my $size = $self->{paymentTypeVector}->size();
-        for (my $i = 0; $i < $size; $i++) {
-            my $paymentType = $self->{paymentTypeVector}->get($i);
-            if (!$a_PaymentTypeVector->contains($paymentType)) {
-                $diff->add($paymentType);
+    method difference {a_PaymentTypeVector} {
+        my variable paymentTypeVector
+        set diff [::BasicArrayListD new]
+        set size [$paymentTypeVector size]
+        for {set i 0} {[expr {$i < $size}]} {jpostincr i 1} {
+            set paymentType [$paymentTypeVector get $i]
+            if {[expr {![$a_PaymentTypeVector contains $paymentType]}]} {
+                $diff add $paymentType
             }
         }
-        return $diff;
+        return $diff
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.money.payment.types.PaymentTypeUtil} ::PaymentTypeUtil
+
+namespace eval ::PaymentTypeUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        jclinit
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::PaymentTypeUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        jclinit
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    variable jclinitDone 0
+    proc jclinit {} {
+        variable jclinitDone
+        if {$jclinitDone} {return}
+        set jclinitDone 1
+        # Java static initializer
+        return
+    }
+    proc getInstance {} {
+        return [::PaymentTypeUtil::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::entry::EntryData ();
-use org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewaysData ();
-use org::allbinary::data::tree::dom::DomNodeHelper ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
-use org::allbinary::globals::FREEBLISKET_PATH_GLOBALS ();
-use org::allbinary::globals::URLGLOBALS ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::control::crypt::file::CryptFileReader ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::logic::io::path::AbPathData ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData ();
-use org::allbinary::string::CommonStrings ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
-
-1;
 

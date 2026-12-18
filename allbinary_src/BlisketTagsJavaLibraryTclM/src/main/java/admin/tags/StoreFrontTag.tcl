@@ -11,103 +11,99 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.tags
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::CustomTagSupport}
 
-package admin::tags::StoreFrontTag;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'tags::CustomTagSupport';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{command} = undef;
-    $self->{storeName} = undef;
-    $self->{propertiesHashMap} = undef;
+if {[info object isa class ::StoreFrontTag]} {
+    oo::define ::StoreFrontTag superclass ::CustomTagSupport
+} else {
+oo::class create ::StoreFrontTag {
+    superclass ::CustomTagSupport
+}
 }
 
+oo::define ::StoreFrontTag {
+    method initDefaults_StoreFrontTag {} {
+        my variable logUtil command storeName propertiesHashMap
+        set logUtil {}
+        set command {}
+        set storeName {}
+        set propertiesHashMap {}
+    }
+    method initFields_StoreFrontTag {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_StoreFrontTag
+        next
+        my initFields_StoreFrontTag
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
-}
+    method setCommand {command} {
+        my jset command $command
+    }
+    
 
+    method setStoreName {value} {
+        my jset storeName $value
+    }
+    
 
-sub setCommand {
-    my ($self, $command) = @_;
-        $self->{command} = $command;
-}
-
-
-sub setStoreName {
-    my ($self, $value) = @_;
-        $self->{storeName} = $value;
-}
-
-
-# throws LicensingException
-sub getCurrentLocation {
-    my ($self) = @_;
+    method getCurrentLocation {} {
         try {
-            my $anyType = 'admin::taghelpers::StoreFrontHelperFactory'->new()->getInstance($self->{propertiesHashMap}, $self->{pageContext});
-            my $method = ref($anyType)->getMethod("getCurrentLocation", undef);
-            my $result = $method->invoke($anyType, undef);
-            return $result;
-        } catch ($e) {
-            die $e;
+            set anyType [[::StoreFrontHelperFactory new] getInstance [my jget propertiesHashMap] [my jget pageContext]]
+            set method [[jclassname $anyType] getMethod "getCurrentLocation" {}]
+            set result [$method invoke $anyType {}]
+            return $result
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error $e
         }
-}
+    }
+    
 
-
-# throws LicensingException
-sub getCurrentHomeLocation {
-    my ($self) = @_;
+    method getCurrentHomeLocation {} {
         try {
-            my $anyType = 'admin::taghelpers::StoreFrontHelperFactory'->new()->getInstance($self->{propertiesHashMap}, $self->{pageContext});
-            my $method = ref($anyType)->getMethod("getCurrentHomeLocation", undef);
-            my $result = $method->invoke($anyType, undef);
-            return $result;
-        } catch ($e) {
-            die $e;
+            set anyType [[::StoreFrontHelperFactory new] getInstance [my jget propertiesHashMap] [my jget pageContext]]
+            set method [[jclassname $anyType] getMethod "getCurrentHomeLocation" {}]
+            set result [$method invoke $anyType {}]
+            return $result
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error $e
         }
-}
+    }
+    
 
-
-# throws JspTagException
-sub doStartTag {
-    my ($self) = @_;
+    method doStartTag {} {
+        my variable command propertiesHashMap
         try {
-            if (defined($self->{command})) {
-                $self->{propertiesHashMap} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-                $self->{propertiesHashMap}->put('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}, $self->{storeName});
-                if (($self->{command} cmp $admin::tags::org::allbinary->{globals}->{GLOBALS2}->{GETCURRENTLOCATION}) == 0) {
-                    $self->{pageContext}->getOut()->print($self->getCurrentLocation());
-                } elsif (($self->{command} cmp $admin::tags::org::allbinary->{globals}->{GLOBALS2}->{GETCURRENTHOMELOCATION}) == 0) {
-                    $self->{pageContext}->getOut()->print($self->getCurrentHomeLocation());
+            if {[expr {$command ne {}}]} {
+                my jset propertiesHashMap [[::StdUtil::getInstance] createHashMap]
+                $propertiesHashMap put [[::StoreFrontData::getInstance] jget NAME] [my jget storeName]
+                if {[expr {[jcompareto $command [::GLOBALS2::staticGet_GETCURRENTLOCATION]] == 0}]} {
+                    [[my jget pageContext] getOut] print [my getCurrentLocation]
+                } elseif {[expr {[jcompareto $command [::GLOBALS2::staticGet_GETCURRENTHOMELOCATION]] == 0}]} {
+                    [[my jget pageContext] getOut] print [my getCurrentHomeLocation]
                 }
             }
-            return $self->{SKIP_BODY};
-        } catch ($e) {
-            'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagLicensingRedirect($self->{pageContext}, $e);
-            return $self->{SKIP_BODY};
+            return [::CustomTagSupport::staticGet_SKIP_BODY]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::AbResponseHandler::sendJspTagLicensingRedirect [my jget pageContext] $e
+            return [::CustomTagSupport::staticGet_SKIP_BODY]
         }
+    }
+}
+jregisterclass {admin.tags.StoreFrontTag} ::StoreFrontTag
+
+namespace eval ::StoreFrontTag {
 }
 
-use java::lang::Object ();
-# use java::lang::reflect::Method ();
-use java::util::HashMap ();
-# use javax::servlet::jsp::JspTagException ();
-use admin::taghelpers::StoreFrontHelperFactory ();
-use org::allbinary::business::context::modules::storefront::StoreFrontData ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::http::request::AbResponseHandler ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-use tags::CustomTagSupport ();
-
-1;
 

@@ -11,30 +11,40 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.admin.inventory.listings
 
-# Java interface
-package views::admin::inventory::listings::ProductListingInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-# throws Exception
-sub generateAll {
-    my ($self) = @_;
-    die "abstract method generateAll";
+if {[info object isa class ::ProductListingInterface]} {
+    oo::define ::ProductListingInterface superclass ::JObject
+} else {
+oo::class create ::ProductListingInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::ProductListingInterface {
+    method initDefaults_ProductListingInterface {} {
+    }
+    method initFields_ProductListingInterface {} {
+        return
+    }
+    
+    method generateAll {args} {
+        if {[llength $args] == 0} {
+        ::error [jexception AbstractMethodError generateAll]
+            return
+        }
+        if {[llength $args] == 1} {
+            lassign $args storeName
+        ::error [jexception AbstractMethodError generateAll]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+}
+jregisterclass {views.admin.inventory.listings.ProductListingInterface} ::ProductListingInterface
 
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub generateAll {
-    my ($self, $storeName) = @_;
-    die "abstract method generateAll";
+namespace eval ::ProductListingInterface {
 }
 
-
-1;
 

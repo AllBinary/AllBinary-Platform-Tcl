@@ -11,67 +11,64 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.graphics.j2me.workarea.tools
 
-package org::allbinary::graphics::j2me::workarea::tools::Points;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::graphics::j2me::workarea::tools::PointsInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{pointVector} = undef;
+if {[info object isa class ::Points]} {
+    oo::define ::Points superclass ::JObject
+} else {
+oo::class create ::Points {
+    superclass ::JObject
+}
 }
 
+oo::define ::Points {
+    method initDefaults_Points {} {
+        my variable pointVector
+        set pointVector {}
+    }
+    method initFields_Points {} {
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_Points
+        next
+        my jset pointVector [::BasicArrayListD new]
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{pointVector} = 'org::allbinary::util::BasicArrayListD'->new();
-    return $self;
-}
+    method init {} {
+        [my jget pointVector] clear
+    }
+    
 
+    method getPoints {} {
+        return [my jget pointVector]
+    }
+    
 
-sub init {
-    my ($self) = @_;
-        $self->{pointVector}->clear();
-}
+    method addPoints {vector} {
+        [my jget pointVector] addAll2 $vector
+    }
+    
 
-
-sub getPoints {
-    my ($self) = @_;
-        return $self->{pointVector};
-}
-
-
-sub addPoints {
-    my ($self, $vector) = @_;
-        $self->{pointVector}->addAll2($vector);
-}
-
-
-sub isValid {
-    my ($self) = @_;
-        if ($self->{pointVector}->size() > 1) {
-            return 1;
+    method isValid {} {
+        if {[expr {[[my jget pointVector] size] > 1}]} {
+            return true
         } else {
-            return 0;
+            return false
         }
+    }
+    
+
+    method getSize {} {
+        return [[my jget pointVector] size]
+    }
+}
+jregisterclass {org.allbinary.graphics.j2me.workarea.tools.Points} ::Points {::PointsInterface}
+
+namespace eval ::Points {
 }
 
-
-sub getSize {
-    my ($self) = @_;
-        return $self->{pointVector}->size();
-}
-
-use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::graphics::j2me::workarea::tools::PointsInterface ();
-
-1;
 

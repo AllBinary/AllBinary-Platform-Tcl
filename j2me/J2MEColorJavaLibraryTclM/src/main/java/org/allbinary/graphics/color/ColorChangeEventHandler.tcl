@@ -30,9 +30,7 @@ oo::define ::ColorChangeEventHandler {
     }
     
     constructor {} {
-        my initDefaults_ColorChangeEventHandler
         next
-        my initFields_ColorChangeEventHandler
     }
     
 }

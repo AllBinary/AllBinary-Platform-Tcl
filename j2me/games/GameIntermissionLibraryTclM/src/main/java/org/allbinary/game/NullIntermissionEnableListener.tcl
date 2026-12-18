@@ -30,9 +30,7 @@ oo::define ::NullIntermissionEnableListener {
     
     
     constructor {} {
-        my initDefaults_NullIntermissionEnableListener
         next
-        my initFields_NullIntermissionEnableListener
     }
     
 

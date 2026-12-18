@@ -11,138 +11,133 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.money.payment.types
 
-package org::allbinary::business::user::commerce::money::payment::types::BasicPaymentType;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{name} = undef;
-    $self->{value} = undef;
-    $self->{paymentGatewayInterfaceFactoryInterface} = undef;
-    $self->{paymentGatewayDomNodeFactoryInterface} = undef;
+if {[info object isa class ::BasicPaymentType]} {
+    oo::define ::BasicPaymentType superclass ::JObject
+} else {
+oo::class create ::BasicPaymentType {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new3(@arguments) if scalar(@arguments) == 3;
-    die "No constructor of BasicPaymentType takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new1 {
-    my ($class, $paymentMethod) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->init($paymentMethod);
-    return $self;
-}
-
-
-sub _new3 {
-    my ($class, $paymentMethod, $paymentGatewayInterfaceFactoryInterface, $paymentGatewayDomNodeFactoryInterface) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->init($paymentMethod);
-        $self->{paymentGatewayInterfaceFactoryInterface} = $paymentGatewayInterfaceFactoryInterface;
-        $self->{paymentGatewayDomNodeFactoryInterface} = $paymentGatewayDomNodeFactoryInterface;
-    return $self;
-}
-
-
-sub init {
-    my ($self, $paymentMethod) = @_;
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        my $UNDERSCORE = "_";
-        $hashMap->put('org::allbinary::string::CommonSeps'->getInstance()->{SPACE}, $UNDERSCORE);
-        $hashMap->put('org::allbinary::logic::io::path::AbPathData'->getInstance()->{EXTENSION_SEP}, $UNDERSCORE);
-        $hashMap->put("-", $UNDERSCORE);
-        my $replace = 'org::allbinary::logic::string::regex::replace::Replace'->new($hashMap);
-        $self->{name} = $replace->all($paymentMethod);
-        $self->{value} = $paymentMethod;
-        'org::allbinary::business::user::commerce::money::payment::types::BasicPaymentTypeUtil'->getInstance()->add($self);
-}
-
-
-sub getName {
-    my ($self) = @_;
-        return $self->{name};
-}
-
-
-sub getValue {
-    my ($self) = @_;
-        return $self->{value};
-}
-
-
-# throws Exception
-sub getPaymentGatewayInterfaceFactoryInterface {
-    my ($self) = @_;
-        if (!defined($self->{paymentGatewayInterfaceFactoryInterface})) {
-            die ("PaymentGatewayInterfaceFactoryInterface is Null");
+oo::define ::BasicPaymentType {
+    method initDefaults_BasicPaymentType {} {
+        my variable name value paymentGatewayInterfaceFactoryInterface paymentGatewayDomNodeFactoryInterface
+        set name {}
+        set value {}
+        set paymentGatewayInterfaceFactoryInterface {}
+        set paymentGatewayDomNodeFactoryInterface {}
+    }
+    method initFields_BasicPaymentType {} {
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_BasicPaymentType
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs paymentMethod
+                lappend jctorCalls [list jctor_BasicPaymentType_1 {*}$jctorArgs]
+                next 
+                break
+            }
+            if {[llength $jctorArgs] == 3} {
+                lassign $jctorArgs paymentMethod paymentGatewayInterfaceFactoryInterface paymentGatewayDomNodeFactoryInterface
+                lappend jctorCalls [list jctor_BasicPaymentType_2 {*}$jctorArgs]
+                next 
+                break
+            }
+            ::error "No matching BasicPaymentType constructor for [llength $jctorArgs] arguments"
         }
-        return $self->{paymentGatewayInterfaceFactoryInterface};
-}
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_BasicPaymentType_1 {paymentMethod} {
+        my init $paymentMethod
+    }
+    
+    method jctor_BasicPaymentType_2 {paymentMethod paymentGatewayInterfaceFactoryInterface paymentGatewayDomNodeFactoryInterface} {
+        my init $paymentMethod
+        my jset paymentGatewayInterfaceFactoryInterface $paymentGatewayInterfaceFactoryInterface
+        my jset paymentGatewayDomNodeFactoryInterface $paymentGatewayDomNodeFactoryInterface
+    }
+    
 
+    method init {paymentMethod} {
+        set hashMap [[::StdUtil::getInstance] createHashMap]
+        set UNDERSCORE "_"
+        $hashMap put [[::CommonSeps::getInstance] jget SPACE] $UNDERSCORE
+        $hashMap put [[::AbPathData::getInstance] jget EXTENSION_SEP] $UNDERSCORE
+        $hashMap put "-" $UNDERSCORE
+        set replace [::Replace new $hashMap]
+        my jset name [$replace all $paymentMethod]
+        my jset value $paymentMethod
+        [::BasicPaymentTypeUtil::getInstance] add [self]
+    }
+    
 
-# throws Exception
-sub getPaymentGatewayDomNodeFactoryInterface {
-    my ($self) = @_;
-        if (!defined($self->{paymentGatewayDomNodeFactoryInterface})) {
-            die ("PaymentGatewayDomNodeFactoryInterface is Null");
+    method getName {} {
+        return [my jget name]
+    }
+    
+
+    method getValue {} {
+        return [my jget value]
+    }
+    
+
+    method getPaymentGatewayInterfaceFactoryInterface {} {
+        my variable paymentGatewayInterfaceFactoryInterface
+        if {[expr {$paymentGatewayInterfaceFactoryInterface eq {}}]} {
+            ::error [jexception Exception "PaymentGatewayInterfaceFactoryInterface is Null"]
         }
-        return $self->{paymentGatewayDomNodeFactoryInterface};
+        return $paymentGatewayInterfaceFactoryInterface
+    }
+    
+
+    method getPaymentGatewayDomNodeFactoryInterface {} {
+        my variable paymentGatewayDomNodeFactoryInterface
+        if {[expr {$paymentGatewayDomNodeFactoryInterface eq {}}]} {
+            ::error [jexception Exception "PaymentGatewayDomNodeFactoryInterface is Null"]
+        }
+        return $paymentGatewayDomNodeFactoryInterface
+    }
+    
+
+    method getKey {} {
+        return [my getName]
+    }
+    
+
+    method toVector {} {
+        set vector [::BasicArrayListD new]
+        $vector add [my jget name]
+        $vector add [my jget value]
+        return $vector
+    }
+    
+
+    method toHashMap {} {
+        set hashMap [[::StdUtil::getInstance] createHashMap]
+        $hashMap put [jstr [::PaymentGatewayData::staticGet_NAME]] [my jget name]
+        $hashMap put [jstr [::PaymentGatewayData::staticGet_VALUE]] [my jget value]
+        return $hashMap
+    }
+    
+
+    method toString {} {
+        return [my jget name]
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.money.payment.types.BasicPaymentType} ::BasicPaymentType
+
+namespace eval ::BasicPaymentType {
 }
 
-
-sub getKey {
-    my ($self) = @_;
-        return $self->getName();
-}
-
-
-sub toVector {
-    my ($self) = @_;
-        my $vector = 'org::allbinary::util::BasicArrayListD'->new();
-        $vector->add($self->{name});
-        $vector->add($self->{value});
-        return $vector;
-}
-
-
-sub toHashMap {
-    my ($self) = @_;
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $hashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::NAME->toString(), $self->{name});
-        $hashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::VALUE->toString(), $self->{value});
-        return $hashMap;
-}
-
-
-sub toString {
-    my ($self) = @_;
-        return $self->{name};
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData ();
-use org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayInterfaceFactoryInterface ();
-use org::allbinary::business::user::commerce::money::payment::gateway::modules::gateway::PaymentGatewayDomNodeFactoryInterface ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::io::path::AbPathData ();
-use org::allbinary::logic::string::regex::replace::Replace ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::business::user::commerce::money::payment::types::BasicPaymentTypeUtil ();
-
-1;
 

@@ -24,7 +24,8 @@ oo::class create ::SingleKeyPressGameKeyFromMotionGestureEventListener {
 
 oo::define ::SingleKeyPressGameKeyFromMotionGestureEventListener {
     method initDefaults_SingleKeyPressGameKeyFromMotionGestureEventListener {} {
-        my jset logUtil {}
+        my variable logUtil
+        set logUtil {}
     }
     method initFields_SingleKeyPressGameKeyFromMotionGestureEventListener {} {
         my jset logUtil [::LogUtil::getInstance]

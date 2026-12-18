@@ -30,9 +30,7 @@ oo::define ::NullDropCellPositionGenerator {
     }
 
     constructor {} {
-        my initDefaults_NullDropCellPositionGenerator
         next
-        my initFields_NullDropCellPositionGenerator
     }
     
 }

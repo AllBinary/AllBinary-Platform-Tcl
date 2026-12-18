@@ -30,9 +30,7 @@ oo::define ::SelectRTSLayerVisitorFactory {
     
     
     constructor {} {
-        my initDefaults_SelectRTSLayerVisitorFactory
         next
-        my initFields_SelectRTSLayerVisitorFactory
     }
     
 

@@ -31,9 +31,7 @@ oo::define ::TouchButtonUpResource {
     
     
     constructor {} {
-        my initDefaults_TouchButtonUpResource
         next "/touch_button_up_arrow_64_by_64.png" "/touch_button_up_arrow_hint_64_by_64.png"
-        my initFields_TouchButtonUpResource
     }
 }
 jregisterclass {org.allbinary.input.motion.button.TouchButtonUpResource} ::TouchButtonUpResource

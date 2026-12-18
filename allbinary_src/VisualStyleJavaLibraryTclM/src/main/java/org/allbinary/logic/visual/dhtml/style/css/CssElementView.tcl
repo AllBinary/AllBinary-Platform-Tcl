@@ -11,146 +11,146 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.dhtml.style.css
 
-package org::allbinary::logic::visual::dhtml::style::css::CssElementView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::data::tree::dom::DomNodeInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{TITLE} = "title";
-    $self->{DESCRIPTION} = "description";
-    $self->{value} = undef;
-    $self->{title} = undef;
-    $self->{description} = undef;
-    $self->{cssElementVector} = undef;
-    $self->{cssPropertyVector} = undef;
+if {[info object isa class ::CssElementView]} {
+    oo::define ::CssElementView superclass ::JObject
+} else {
+oo::class create ::CssElementView {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new0(@arguments) if scalar(@arguments) == 0;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of CssElementView takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new0 {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{cssPropertyVector} = 'org::allbinary::util::BasicArrayListD'->new();
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
-        $self->{title} = $stringUtil->{EMPTY_STRING};
-        $self->{description} = $stringUtil->{EMPTY_STRING};
-        $self->{value} = $stringUtil->{EMPTY_STRING};
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $node) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
+oo::define ::CssElementView {
+    method initDefaults_CssElementView {} {
+        my variable logUtil commonStrings TITLE DESCRIPTION value title description cssElementVector cssPropertyVector
+        set logUtil {}
+        set commonStrings {}
+        set TITLE {}
+        set DESCRIPTION {}
+        set value {}
+        set title {}
+        set description {}
+        set cssElementVector {}
+        set cssPropertyVector {}
+    }
+    method initFields_CssElementView {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset TITLE "title"
+        my jset DESCRIPTION "description"
+        
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_CssElementView
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 0} {
+                lappend jctorCalls [list jctor_CssElementView_1 {*}$jctorArgs]
+                next 
+                my initFields_CssElementView
+                break
+            }
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs node
+                lappend jctorCalls [list jctor_CssElementView_2 {*}$jctorArgs]
+                next 
+                my initFields_CssElementView
+                break
+            }
+            ::error "No matching CssElementView constructor for [llength $jctorArgs] arguments"
+        }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_CssElementView_1 {} {
+        my jset cssPropertyVector [::BasicArrayListD new]
+        set stringUtil [::StringUtil::getInstance]
+        my jset title [$stringUtil jget EMPTY_STRING]
+        my jset description [$stringUtil jget EMPTY_STRING]
+        my jset value [$stringUtil jget EMPTY_STRING]
+    }
+    
+    method jctor_CssElementView_2 {node} {
         try {
-            my $valueNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($org::allbinary::data::tree::dom::DomData::VALUE, $node->getChildNodes());
-            $self->{value} = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($valueNode);
-            my $titleValueNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNodeNoThrow($self->{TITLE}, $node->getChildNodes());
-            if (defined($titleValueNode)) {
-                $self->{title} = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($titleValueNode);
+            set valueNode [::DomSearchHelper::getNode [::DomData::staticGet_VALUE] [$node getChildNodes]]
+            my jset value [::DomNodeHelper::getTextNodeValue $valueNode]
+            set titleValueNode [::DomSearchHelper::getNodeNoThrow [my jget TITLE] [$node getChildNodes]]
+            if {[expr {$titleValueNode ne {}}]} {
+                my jset title [::DomNodeHelper::getTextNodeValue $titleValueNode]
             } else {
-                my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
-                $self->{title} = $stringUtil->{EMPTY_STRING};
+                set stringUtil [::StringUtil::getInstance]
+                my jset title [$stringUtil jget EMPTY_STRING]
             }
-            my $descriptionValueNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNodeNoThrow($self->{DESCRIPTION}, $node->getChildNodes());
-            if (defined($descriptionValueNode)) {
-                $self->{description} = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($descriptionValueNode);
+            set descriptionValueNode [::DomSearchHelper::getNodeNoThrow [my jget DESCRIPTION] [$node getChildNodes]]
+            if {[expr {$descriptionValueNode ne {}}]} {
+                my jset description [::DomNodeHelper::getTextNodeValue $descriptionValueNode]
             } else {
-                $self->{description} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+                my jset description [[::StringUtil::getInstance] jget EMPTY_STRING]
             }
-            if ($org::allbinary::logic::visual::dhtml::style::css::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::dhtml::style::css::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("Value: ")->append($self->{value})->append("\nTitle: ")->append($self->{title})->append("\nDescription: ")->append($self->{description})->toString(), $self, $self->{commonStrings}->{CONSTRUCTOR});
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                [my jget logUtil] putF [jstr [[[[[[[::StringMaker new] append "Value: "] append [my jget value]] append "\nTitle: "] append [my jget title]] append "\nDescription: "] append [my jget description]]] [self] [[my jget commonStrings] jget CONSTRUCTOR]
             }
-            my $cssElementStyleNodeVector = 'org::allbinary::data::tree::dom::DomSearchHelper'->getAllNodes('org::allbinary::logic::visual::dhtml::style::css::CssElementData'->getInstance()->{NAME}, $node->getChildNodes());
-            if ($org::allbinary::logic::visual::dhtml::style::css::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::dhtml::style::css::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                $self->{logUtil}->putF("Child Css Elements: " . $cssElementStyleNodeVector->size(), $self, "CssElementView()");
+            set cssElementStyleNodeVector [::DomSearchHelper::getAllNodes [[::CssElementData::getInstance] jget NAME] [$node getChildNodes]]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                [my jget logUtil] putF [string cat "Child Css Elements: " [jstr [$cssElementStyleNodeVector size]]] [self] "CssElementView()"
             }
-            $self->{cssElementVector} = 'org::allbinary::logic::visual::dhtml::style::css::CssElementsValidationFactory'->getInstance($cssElementStyleNodeVector);
-            my $nodeList = $node->getChildNodes();
-            $self->{cssPropertyVector} = 'org::allbinary::logic::visual::dhtml::style::css::property::CssPropertiesValidationFactory'->getInstance($nodeList);
-        } catch ($e) {
-            if ($org::allbinary::logic::visual::dhtml::style::css::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::dhtml::style::css::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                $self->{logUtil}->put('org::allbinary::logic::string::StringMaker'->new()->append("Value: ")->append($self->{value})->append("\nTitle: ")->append($self->{title})->append("\nDescription: ")->append($self->{description})->toString(), $self, $self->{commonStrings}->{CONSTRUCTOR}, $e);
+            my jset cssElementVector [::CssElementsValidationFactory::getInstance $cssElementStyleNodeVector]
+            set nodeList [$node getChildNodes]
+            my jset cssPropertyVector [::CssPropertiesValidationFactory::getInstance $nodeList]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                [my jget logUtil] put [jstr [[[[[[[::StringMaker new] append "Value: "] append [my jget value]] append "\nTitle: "] append [my jget title]] append "\nDescription: "] append [my jget description]]] [self] [[my jget commonStrings] jget CONSTRUCTOR] $e
             }
-            die ("CssElementView");
+            ::error [jexception Exception "CssElementView"]
         }
-    return $self;
+    }
+    
+
+    method getValue {} {
+        return [my jget value]
+    }
+    
+
+    method toHashMap {} {
+        set hashMap [[::StdUtil::getInstance] createHashMap]
+        $hashMap put [::DomData::staticGet_VALUE] [my jget value]
+        $hashMap put [my jget TITLE] [my jget title]
+        $hashMap put [my jget DESCRIPTION] [my jget description]
+        return $hashMap
+    }
+    
+
+    method toXmlNode {document} {
+        my variable cssElementVector cssPropertyVector
+        set hashMap [my toHashMap]
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            [my jget logUtil] putF [string cat "CssView HashMap: " [jstr $hashMap]] [self] "toXmlNode"
+        }
+        set node [::ModDomHelper::createNodeWithValueNodes $document [[::CssElementData::getInstance] jget NAME] $hashMap]
+        set size [$cssPropertyVector size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set cssPropertyDomNodeInterface [$cssPropertyVector get $index]
+            $node appendChild [$cssPropertyDomNodeInterface toXmlNode $document]
+        }
+        set size2 [$cssElementVector size]
+        for {set index 0} {[expr {$index < $size2}]} {jpostincr index 1} {
+            set cssElementDomNodeInterface [$cssElementVector get $index]
+            $node appendChild [$cssElementDomNodeInterface toXmlNode $document]
+        }
+        return $node
+    }
+}
+jregisterclass {org.allbinary.logic.visual.dhtml.style.css.CssElementView} ::CssElementView {::DomNodeInterface}
+
+namespace eval ::CssElementView {
 }
 
-
-sub getValue {
-    my ($self) = @_;
-        return $self->{value};
-}
-
-
-sub toHashMap {
-    my ($self) = @_;
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $hashMap->put($org::allbinary::data::tree::dom::DomData::VALUE, $self->{value});
-        $hashMap->put($self->{TITLE}, $self->{title});
-        $hashMap->put($self->{DESCRIPTION}, $self->{description});
-        return $hashMap;
-}
-
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-        my $hashMap = $self->toHashMap();
-        if ($org::allbinary::logic::visual::dhtml::style::css::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::dhtml::style::css::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("CssView HashMap: " . $hashMap->toString(), $self, "toXmlNode");
-        }
-        my $node = 'org::allbinary::data::tree::dom::ModDomHelper'->createNodeWithValueNodes($document, 'org::allbinary::logic::visual::dhtml::style::css::CssElementData'->getInstance()->{NAME}, $hashMap);
-        my $size = $self->{cssPropertyVector}->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $cssPropertyDomNodeInterface = $self->{cssPropertyVector}->get($index);
-            $node->appendChild($cssPropertyDomNodeInterface->toXmlNode($document));
-        }
-        my $size2 = $self->{cssElementVector}->size();
-        for (my $index = 0; $index < $size2; $index++) {
-            my $cssElementDomNodeInterface = $self->{cssElementVector}->get($index);
-            $node->appendChild($cssElementDomNodeInterface->toXmlNode($document));
-        }
-        return $node;
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::data::tree::dom::DomData ();
-use org::allbinary::data::tree::dom::DomNodeHelper ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::visual::dhtml::style::css::property::CssPropertiesValidationFactory ();
-use org::allbinary::string::CommonStrings ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
-use org::allbinary::logic::visual::dhtml::style::css::CssElementData ();
-use org::allbinary::logic::visual::dhtml::style::css::CssElementsValidationFactory ();
-
-1;
 

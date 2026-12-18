@@ -11,61 +11,63 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.osgi
 
-package org::allbinary::input::automation::module::osgi::InputAutomationModuleOSGIServiceVisitor;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::osgi::OSGIServiceVisitorInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+if {[info object isa class ::InputAutomationModuleOSGIServiceVisitor]} {
+    oo::define ::InputAutomationModuleOSGIServiceVisitor superclass ::JObject
+} else {
+oo::class create ::InputAutomationModuleOSGIServiceVisitor {
+    superclass ::JObject
+}
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-sub visit {
-    my ($self, $anyType) = @_;
-        return $self->visit($anyType);
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub visit {
-    my ($self, $osgiServiceInterface) = @_;
-        try {
-            my $inputAutomationModuleService = $osgiServiceInterface;
-            my $inputAutomationModuleInterfaceArray = $inputAutomationModuleService->getInputAutomationModuleInterfaceArray();
-            for (my $index = 0; $index < scalar(@{$inputAutomationModuleInterfaceArray}); $index++) {
-                'org::allbinary::input::automation::InputAutomationJFrame'->getInstance()->onAdd('org::allbinary::input::automation::configuration::InputAutomationConfigurationUtil'->getChangeEvent($inputAutomationModuleInterfaceArray->[$index]));
-            }
-            return 1;
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "visit", $e);
-            return 0;
+oo::define ::InputAutomationModuleOSGIServiceVisitor {
+    method initDefaults_InputAutomationModuleOSGIServiceVisitor {} {
+        my variable logUtil commonStrings
+        set logUtil {}
+        set commonStrings {}
+    }
+    method initFields_InputAutomationModuleOSGIServiceVisitor {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_InputAutomationModuleOSGIServiceVisitor
+        next
+        my initFields_InputAutomationModuleOSGIServiceVisitor
+    }
+    
+    method visit {args} {
+        if {[llength $args] == 1 && [joverload $args {Any}]} {
+            lassign $args anyType
+        return [my visit $anyType]
+            return
         }
+        if {[llength $args] == 1 && [joverload $args {OSGIServiceInterface}]} {
+            lassign $args osgiServiceInterface
+        try {
+            set inputAutomationModuleService $osgiServiceInterface
+            set inputAutomationModuleInterfaceArray [$inputAutomationModuleService getInputAutomationModuleInterfaceArray]
+            for {set index 0} {[expr {$index < [$inputAutomationModuleInterfaceArray length]}]} {jpostincr index 1} {
+                [::InputAutomationJFrame::getInstance] onAdd [::InputAutomationConfigurationUtil::getChangeEvent [$inputAutomationModuleInterfaceArray get $index]]
+            }
+            return true
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "visit" $e
+            return false
+        }
+            return
+        }
+        return [next {*}$args]
+    }
+    
+}
+jregisterclass {org.allbinary.input.automation.module.osgi.InputAutomationModuleOSGIServiceVisitor} ::InputAutomationModuleOSGIServiceVisitor {::OSGIServiceVisitorInterface}
+
+namespace eval ::InputAutomationModuleOSGIServiceVisitor {
 }
 
-use java::lang::Object ();
-use bundle::input::automation::module::InputAutomationModuleService ();
-use org::allbinary::input::automation::InputAutomationJFrame ();
-use org::allbinary::input::automation::configuration::InputAutomationConfigurationUtil ();
-use org::allbinary::input::automation::module::InputAutomationModuleFactoryInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::osgi::OSGIServiceInterface ();
-use org::allbinary::osgi::OSGIServiceVisitorInterface ();
-use org::allbinary::string::CommonStrings ();
-
-1;
 

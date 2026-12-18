@@ -11,42 +11,42 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.actions.script.condition.processors.input
 
-package org::allbinary::input::automation::actions::script::condition::processors::input::KeyCharDefaultComboBoxModelFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::KeyCharDefaultComboBoxModelFactory]} {
+    oo::define ::KeyCharDefaultComboBoxModelFactory superclass ::JObject
+} else {
+oo::class create ::KeyCharDefaultComboBoxModelFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::KeyCharDefaultComboBoxModelFactory {
+    method initDefaults_KeyCharDefaultComboBoxModelFactory {} {
+    }
+    method initFields_KeyCharDefaultComboBoxModelFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.input.automation.actions.script.condition.processors.input.KeyCharDefaultComboBoxModelFactory} ::KeyCharDefaultComboBoxModelFactory
 
-sub getInstance {
-    my ($class) = @_;
-        my $defaultComboBoxModel = 'org::allbinary::input::automation::actions::script::condition::processors::input::DefaultComboBoxModel'->new();
-        my $keyArray = 'org::allbinary::input::KeySingletonFactory'->getArray();
-        for (my $index = 0; $index < scalar(@{$keyArray}); $index++) {
-            my $nextKey = $keyArray->[$index];
-            my $keyStroke = 'org::allbinary::input::automation::actions::script::condition::processors::input::KeyStroke'->getKeyStroke(int($nextKey), 0);
-            my $keyChar = 'abbot::tester::KeyStrokeMap'->getChar($keyStroke);
-            $defaultComboBoxModel->addElement(("" . ($keyChar)));
+namespace eval ::KeyCharDefaultComboBoxModelFactory {
+    proc getInstance {} {
+        set defaultComboBoxModel [::DefaultComboBoxModel new]
+        set keyArray [::KeySingletonFactory::getArray]
+        for {set index 0} {[expr {$index < [$keyArray length]}]} {jpostincr index 1} {
+            set nextKey [$keyArray get $index]
+            set keyStroke [::KeyStroke::getKeyStroke [junbox $nextKey intValue] 0]
+            set keyChar [::KeyStrokeMap::getChar $keyStroke]
+            $defaultComboBoxModel addElement [jchar $keyChar]
         }
-        return $defaultComboBoxModel;
+        return $defaultComboBoxModel
+    }
 }
 
-use java::lang::Object ();
-# use javax::swing ();
-use abbot::tester::KeyStrokeMap ();
-use org::allbinary::input::KeySingletonFactory ();
-use org::allbinary::input::automation::actions::script::condition::processors::input::DefaultComboBoxModel ();
-use org::allbinary::input::automation::actions::script::condition::processors::input::KeyStroke ();
-
-1;
 

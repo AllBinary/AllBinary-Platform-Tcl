@@ -29,9 +29,7 @@ oo::define ::GameInfoCopyFactory {
     }
 
     constructor {} {
-        my initDefaults_GameInfoCopyFactory
         next
-        my initFields_GameInfoCopyFactory
     }
     
     

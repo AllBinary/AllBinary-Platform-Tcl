@@ -11,168 +11,163 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.game
 
-package org::allbinary::input::automation::module::game::MeteredGameObject;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::input::automation::module::game::MeteredGameObjectInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{ratios} = undef;
-    $self->{good} = 0;
-    $self->{dropping} = 0;
-    $self->{minX} = undef;
-    $self->{maxX} = undef;
-    $self->{y} = undef;
-    $self->{size} = undef;
-    $self->{RATIOS_LABEL} = "Ratios: ";
-    $self->{IS_GOOD_LABEL} = "isGood: ";
-    $self->{IS_DROPPPING_LABEL} = "isDropping: ";
+if {[info object isa class ::MeteredGameObject]} {
+    oo::define ::MeteredGameObject superclass ::JObject
+} else {
+oo::class create ::MeteredGameObject {
+    superclass ::JObject
+}
 }
 
-
-sub new {
-    my ($class, $bufferedImage, $minX, $maxX, $y) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->setRatios([(undef) x (scalar(@{$bufferedImage}))]);
-        $self->setMinX($minX);
-        $self->setMaxX($maxX);
-        $self->setY($y);
-        $self->setSize($maxX - $minX);
-        for (my $index = 0; $index < scalar(@{$bufferedImage}); $index++) {
-            my $nominator = 'org::allbinary::input::automation::module::game::GraphicsAnalysisUtil'->getNominator($bufferedImage->[$index], $self->getMinX(), $self->getMaxX(), $self->getY());
-            $self->getRatios()->[$index] = $nominator / $self->getSize();
+oo::define ::MeteredGameObject {
+    method initDefaults_MeteredGameObject {} {
+        my variable ratios good dropping minX maxX y size RATIOS_LABEL IS_GOOD_LABEL IS_DROPPPING_LABEL
+        set ratios {}
+        set good false
+        set dropping false
+        set minX {}
+        set maxX {}
+        set y {}
+        set size {}
+        set RATIOS_LABEL {}
+        set IS_GOOD_LABEL {}
+        set IS_DROPPPING_LABEL {}
+    }
+    method initFields_MeteredGameObject {} {
+        
+        my jset good false
+        my jset dropping false
+        
+        
+        
+        
+        my jset RATIOS_LABEL "Ratios: "
+        my jset IS_GOOD_LABEL "isGood: "
+        my jset IS_DROPPPING_LABEL "isDropping: "
+        return
+    }
+    
+    constructor {bufferedImage minX maxX y} {
+        my initDefaults_MeteredGameObject
+        next
+        my initFields_MeteredGameObject
+        my setRatios [jarray [$bufferedImage length] {} {ClassOrInterfaceType}]
+        my setMinX $minX
+        my setMaxX $maxX
+        my setY $y
+        my setSize [expr {$maxX - $minX}]
+        for {set index 0} {[expr {$index < [$bufferedImage length]}]} {jpostincr index 1} {
+            set nominator [::GraphicsAnalysisUtil::getNominator [$bufferedImage get $index] [my getMinX] [my getMaxX] [my getY]]
+            [my getRatios] set $index [expr {$nominator / [my getSize]}]
         }
-        if ($self->getRatios()->[scalar(@{$bufferedImage}) - 1] > 0.93) {
-            $self->setGood(1);
+        if {[expr {[junbox [[my getRatios] get [jint [expr {[$bufferedImage length] - 1}]]] doubleValue] > [expr {double(0.93)}]}]} {
+            my setGood true
         } else {
-            $self->setGood(0);
+            my setGood false
         }
-        if ($self->getRatios()->[scalar(@{$bufferedImage}) - 1] < $self->getRatios()->[0]) {
-            $self->setDropping(1);
+        if {[expr {[junbox [[my getRatios] get [jint [expr {[$bufferedImage length] - 1}]]] doubleValue] < [junbox [[my getRatios] get 0] doubleValue]}]} {
+            my setDropping true
         } else {
-            $self->setDropping(0);
+            my setDropping false
         }
-    return $self;
-}
+    }
+    
 
+    method isGood {} {
+        return [my jget good]
+    }
+    
 
-sub isGood {
-    my ($self) = @_;
-        return $self->{good};
-}
+    method setGood {good} {
+        my jset good $good
+    }
+    
 
+    method isDropping {} {
+        return [my jget dropping]
+    }
+    
 
-sub setGood {
-    my ($self, $good) = @_;
-        $self->{good} = $good;
-}
+    method setDropping {dropping} {
+        my jset dropping $dropping
+    }
+    
 
+    method getRatios {} {
+        return [my jget ratios]
+    }
+    
 
-sub isDropping {
-    my ($self) = @_;
-        return $self->{dropping};
-}
-
-
-sub setDropping {
-    my ($self, $dropping) = @_;
-        $self->{dropping} = $dropping;
-}
-
-
-sub getRatios {
-    my ($self) = @_;
-        return $self->{ratios};
-}
-
-
-sub toString {
-    my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        my $commonSeps = 'org::allbinary::string::CommonSeps'->getInstance();
-        $stringBuffer->append($commonSeps->{NEW_LINE});
-        $stringBuffer->append($self->{RATIOS_LABEL});
-        for (my $index = 0; $index < scalar(@{$self->getRatios()}); $index++) {
-            $stringBuffer->append($self->getRatios()->[$index]->toString());
-            if ($index < scalar(@{$self->getRatios()}) - 1) {
-                $stringBuffer->append($commonSeps->{COMMA_SEP});
+    method toString {} {
+        set stringBuffer [::StringMaker new]
+        set commonSeps [::CommonSeps::getInstance]
+        $stringBuffer append [$commonSeps jget NEW_LINE]
+        $stringBuffer append [my jget RATIOS_LABEL]
+        for {set index 0} {[expr {$index < [[my getRatios] length]}]} {jpostincr index 1} {
+            $stringBuffer append [jstr [[my getRatios] get $index]]
+            if {[expr {$index < [jint [expr {[[my getRatios] length] - 1}]]}]} {
+                $stringBuffer append [$commonSeps jget COMMA_SEP]
             }
         }
-        $stringBuffer->append($commonSeps->{NEW_LINE});
-        $stringBuffer->append($self->{IS_GOOD_LABEL});
-        $stringBuffer->appendboolean($self->isGood());
-        $stringBuffer->append($commonSeps->{NEW_LINE});
-        $stringBuffer->append($self->{IS_DROPPPING_LABEL});
-        $stringBuffer->appendboolean($self->isDropping());
-        return $stringBuffer->toString();
+        $stringBuffer append [$commonSeps jget NEW_LINE]
+        $stringBuffer append [my jget IS_GOOD_LABEL]
+        $stringBuffer appendboolean [my isGood]
+        $stringBuffer append [$commonSeps jget NEW_LINE]
+        $stringBuffer append [my jget IS_DROPPPING_LABEL]
+        $stringBuffer appendboolean [my isDropping]
+        return [jstr $stringBuffer]
+    }
+    
+
+    method setRatios {ratios} {
+        my jset ratios $ratios
+    }
+    
+
+    method getMinX {} {
+        return [my jget minX]
+    }
+    
+
+    method setMinX {minX} {
+        my jset minX $minX
+    }
+    
+
+    method getMaxX {} {
+        return [my jget maxX]
+    }
+    
+
+    method setMaxX {maxX} {
+        my jset maxX $maxX
+    }
+    
+
+    method getY {} {
+        return [my jget y]
+    }
+    
+
+    method setY {y} {
+        my jset y $y
+    }
+    
+
+    method getSize {} {
+        return [my jget size]
+    }
+    
+
+    method setSize {size} {
+        my jset size $size
+    }
+}
+jregisterclass {org.allbinary.input.automation.module.game.MeteredGameObject} ::MeteredGameObject {::MeteredGameObjectInterface}
+
+namespace eval ::MeteredGameObject {
 }
 
-
-sub setRatios {
-    my ($self, $ratios) = @_;
-        $self->{ratios} = $ratios;
-}
-
-
-sub getMinX {
-    my ($self) = @_;
-        return $self->{minX};
-}
-
-
-sub setMinX {
-    my ($self, $minX) = @_;
-        $self->{minX} = $minX;
-}
-
-
-sub getMaxX {
-    my ($self) = @_;
-        return $self->{maxX};
-}
-
-
-sub setMaxX {
-    my ($self, $maxX) = @_;
-        $self->{maxX} = $maxX;
-}
-
-
-sub getY {
-    my ($self) = @_;
-        return $self->{y};
-}
-
-
-sub setY {
-    my ($self, $y) = @_;
-        $self->{y} = $y;
-}
-
-
-sub getSize {
-    my ($self) = @_;
-        return $self->{size};
-}
-
-
-sub setSize {
-    my ($self, $size) = @_;
-        $self->{size} = $size;
-}
-
-use java::lang::Object ();
-# use java::awt::image::BufferedImage ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::input::automation::module::game::MeteredGameObjectInterface ();
-use org::allbinary::input::automation::module::game::GraphicsAnalysisUtil ();
-
-1;
 

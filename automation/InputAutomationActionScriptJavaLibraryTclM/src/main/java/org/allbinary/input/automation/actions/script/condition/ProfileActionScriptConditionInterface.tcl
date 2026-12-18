@@ -11,39 +11,41 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.actions.script.condition
 
-# Java interface
-package org::allbinary::input::automation::actions::script::condition::ProfileActionScriptConditionInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::input::automation::actions::script::ProfileActionScriptNodeInterface','org::allbinary::input::automation::actions::script::condition::CustomTreeNodeInterface','org::allbinary::input::automation::actions::script::ProfileActionScriptItemInterface';
-
-
-
-sub addProcessor {
-    my ($self, $profileActionProcessorInterface) = @_;
-    die "abstract method addProcessor";
+if {[info object isa class ::ProfileActionScriptConditionInterface]} {
+    oo::define ::ProfileActionScriptConditionInterface superclass ::JObject
+} else {
+oo::class create ::ProfileActionScriptConditionInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::ProfileActionScriptConditionInterface {
+    method initDefaults_ProfileActionScriptConditionInterface {} {
+    }
+    method initFields_ProfileActionScriptConditionInterface {} {
+        return
+    }
+    
 
-sub removeProcessor {
-    my ($self, $profileActionProcessorInterface) = @_;
-    die "abstract method removeProcessor";
+    method addProcessor {profileActionProcessorInterface} {
+        ::error [jexception AbstractMethodError addProcessor]
+    }
+    
+
+    method removeProcessor {profileActionProcessorInterface} {
+        ::error [jexception AbstractMethodError removeProcessor]
+    }
+    
+
+    method shouldProcess {frame} {
+        ::error [jexception AbstractMethodError shouldProcess]
+    }
+}
+jregisterclass {org.allbinary.input.automation.actions.script.condition.ProfileActionScriptConditionInterface} ::ProfileActionScriptConditionInterface {::ProfileActionScriptNodeInterface ::CustomTreeNodeInterface ::ProfileActionScriptItemInterface}
+
+namespace eval ::ProfileActionScriptConditionInterface {
 }
 
-
-# throws Exception
-sub shouldProcess {
-    my ($self, $frame) = @_;
-    die "abstract method shouldProcess";
-}
-
-use org::allbinary::input::automation::actions::script::ProfileActionScriptItemInterface ();
-use org::allbinary::input::automation::actions::script::ProfileActionScriptNodeInterface ();
-use org::allbinary::input::automation::actions::script::condition::processors::ProfileActionScriptProcessorInterface ();
-use org::allbinary::input::automation::actions::script::condition::CustomTreeNodeInterface ();
-
-1;
 

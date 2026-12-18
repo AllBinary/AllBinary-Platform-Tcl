@@ -11,39 +11,60 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.http
 
-package org::allbinary::logic::communication::http::AcceptableResponseFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::communication::http::AcceptableResponseFactory'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{HTML} = 'org::allbinary::logic::communication::http::AcceptableResponse'->new("text/html", "html", 0);
-    $self->{WML} = 'org::allbinary::logic::communication::http::AcceptableResponse'->new("text/wml", "wml", 1);
-    $self->{VXML} = 'org::allbinary::logic::communication::http::AcceptableResponse'->new("text/vxml", "vxml", 2);
+if {[info object isa class ::AcceptableResponseFactory]} {
+    oo::define ::AcceptableResponseFactory superclass ::JObject
+} else {
+oo::class create ::AcceptableResponseFactory {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+oo::define ::AcceptableResponseFactory {
+    method initDefaults_AcceptableResponseFactory {} {
+        my variable HTML WML VXML
+        set HTML {}
+        set WML {}
+        set VXML {}
+    }
+    method initFields_AcceptableResponseFactory {} {
+        my jset HTML [::AcceptableResponse new "text/html" "html" 0]
+        my jset WML [::AcceptableResponse new "text/wml" "wml" 1]
+        my jset VXML [::AcceptableResponse new "text/vxml" "vxml" 2]
+        return
+    }
+
+    constructor {} {
+        my initDefaults_AcceptableResponseFactory
+        next
+        my initFields_AcceptableResponseFactory
+    }
+    
+}
+jregisterclass {org.allbinary.logic.communication.http.AcceptableResponseFactory} ::AcceptableResponseFactory
+
+namespace eval ::AcceptableResponseFactory {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::AcceptableResponseFactory new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::AcceptableResponseFactory::staticGet_instance]
+    }
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::communication::http::AcceptableResponseFactory::instance;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::logic::communication::http::AcceptableResponse ();
-
-1;
 

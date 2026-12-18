@@ -29,9 +29,7 @@ oo::define ::CollidableBaseBehaviorFactory {
     }
 
     constructor {} {
-        my initDefaults_CollidableBaseBehaviorFactory
         next
-        my initFields_CollidableBaseBehaviorFactory
     }
     
 

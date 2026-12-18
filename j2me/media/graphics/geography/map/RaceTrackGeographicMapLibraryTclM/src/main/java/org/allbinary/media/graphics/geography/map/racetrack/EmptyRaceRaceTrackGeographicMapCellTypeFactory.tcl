@@ -31,9 +31,7 @@ oo::define ::EmptyRaceRaceTrackGeographicMapCellTypeFactory {
     
     
     constructor {} {
-        my initDefaults_EmptyRaceRaceTrackGeographicMapCellTypeFactory
         next
-        my initFields_EmptyRaceRaceTrackGeographicMapCellTypeFactory
         set commonStrings [::CommonStrings::getInstance]
         my jset EMPTY_CELL_TYPE [::RaceTrackGeographicMapCellType new [$commonStrings jget EMPTY] 0 [[::PathFindingNodeCostInfoData::getInstance] jget MAX_NODE_COST] 1]
         my jset EASY_CELL_TYPE [::RaceTrackGeographicMapCellType new "Easy" 19 1 0]

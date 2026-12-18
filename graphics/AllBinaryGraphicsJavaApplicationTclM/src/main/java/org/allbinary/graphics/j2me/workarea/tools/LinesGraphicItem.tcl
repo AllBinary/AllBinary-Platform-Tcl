@@ -11,435 +11,512 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.graphics.j2me.workarea.tools
 
-package org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use POSIX ();
-use List::Util ();
-use parent -norequire,'java::lang::Object','org::allbinary::graphics::j2me::workarea::tools::GraphicItemInterface';
-
-our $RECT = "rect";
-our $ARC = "arc";
-our $STRING = "string";
-our $CHAR = "char";
-our $IMAGE = "image";
-our $item = 0;
-our $NAME = "Line Tool";
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{gameInputStrings} = 'org::allbinary::game::input::GameInputStrings'->getInstance();
-    $self->{treeNode} = undef;
-    $self->{pointTreeNodeVector} = undef;
-    $self->{currentMousePoint} = undef;
-    $self->{fulcrumPoint} = undef;
-    $self->{active} = 0;
-    $self->{theta} = 0.0;
-    $self->{color} = 'org::allbinary::graphics::j2me::workarea::tools::Color'->new(int('org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{WHITE}));
-    $self->{points} = undef;
+if {[info object isa class ::LinesGraphicItem]} {
+    oo::define ::LinesGraphicItem superclass ::JObject
+} else {
+oo::class create ::LinesGraphicItem {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new0(@arguments) if scalar(@arguments) == 0;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of LinesGraphicItem takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new0 {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{points} = 'org::allbinary::graphics::j2me::workarea::tools::Points'->new();
+oo::define ::LinesGraphicItem {
+    method initDefaults_LinesGraphicItem {} {
+        my variable logUtil commonStrings gameInputStrings treeNode pointTreeNodeVector currentMousePoint fulcrumPoint active theta color points
+        set logUtil {}
+        set commonStrings {}
+        set gameInputStrings {}
+        set treeNode {}
+        set pointTreeNodeVector {}
+        set currentMousePoint {}
+        set fulcrumPoint {}
+        set active false
+        set theta 0.0
+        set color {}
+        set points {}
+    }
+    method initFields_LinesGraphicItem {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset gameInputStrings [::GameInputStrings::getInstance]
+        
+        
+        
+        
+        my jset active false
+        my jset theta 0.0
+        my jset color [::Color new [junbox [[::BasicColorFactory::getInstance] jget WHITE] intValue]]
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_LinesGraphicItem
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 0} {
+                lappend jctorCalls [list jctor_LinesGraphicItem_1 {*}$jctorArgs]
+                next 
+                my initFields_LinesGraphicItem
+                break
+            }
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs linesNode
+                lappend jctorCalls [list jctor_LinesGraphicItem_2 {*}$jctorArgs]
+                next 
+                my initFields_LinesGraphicItem
+                break
+            }
+            ::error "No matching LinesGraphicItem constructor for [llength $jctorArgs] arguments"
+        }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_LinesGraphicItem_1 {} {
+        my jset points [::Points new]
         try {
-            $self->init();
-            $self->{active} = 1;
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{CONSTRUCTOR}, $e);
+            my init
+            my jset active true
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget CONSTRUCTOR] $e
         }
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $linesNode) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{points} = 'org::allbinary::graphics::j2me::workarea::tools::Points'->new();
-        $self->init();
-        $self->{active} = 0;
-        my $lineNodes = 'org::allbinary::dom::DomHelper'->getInstance()->getWithoutTextNodes($linesNode->getChildNodes());
-        my $numberOfLines = $lineNodes->size();
-        for (my $index = 0; $index < $numberOfLines; $index++) {
-            my $lineNode = $lineNodes->get($index);
-            my $pointNodes = 'org::allbinary::dom::DomHelper'->getInstance()->getWithoutTextNodes($lineNode->getChildNodes());
-            my $pointOneNode = 'org::allbinary::dom::DomHelper'->getInstance()->searchNodeList('org::allbinary::graphics::j2me::workarea::tools::PointsDomUtil'->getInstance()->{POINTONE}, $pointNodes);
-            $self->addPoint($pointOneNode->getChildNodes());
-            if ($index == $numberOfLines - 1) {
-                my $pointTwoNode = 'org::allbinary::dom::DomHelper'->getInstance()->searchNodeList('org::allbinary::graphics::j2me::workarea::tools::PointsDomUtil'->getInstance()->{POINTTWO}, $pointNodes);
-                $self->addPoint($pointTwoNode->getChildNodes());
+    }
+    
+    method jctor_LinesGraphicItem_2 {linesNode} {
+        my jset points [::Points new]
+        my init
+        my jset active false
+        set lineNodes [[::DomHelper::getInstance] getWithoutTextNodes [$linesNode getChildNodes]]
+        set numberOfLines [$lineNodes size]
+        for {set index 0} {[expr {$index < $numberOfLines}]} {jpostincr index 1} {
+            set lineNode [$lineNodes get $index]
+            set pointNodes [[::DomHelper::getInstance] getWithoutTextNodes [$lineNode getChildNodes]]
+            set pointOneNode [[::DomHelper::getInstance] searchNodeList [[::PointsDomUtil::getInstance] jget POINTONE] $pointNodes]
+            my addPoint [$pointOneNode getChildNodes]
+            if {[expr {$index == [jint [expr {$numberOfLines - 1}]]}]} {
+                set pointTwoNode [[::DomHelper::getInstance] searchNodeList [[::PointsDomUtil::getInstance] jget POINTTWO] $pointNodes]
+                my addPoint [$pointTwoNode getChildNodes]
             }
         }
-        if ($numberOfLines == 0) {
-            die ("Lines node does not contain a line");
+        if {[expr {$numberOfLines == 0}]} {
+            ::error [jexception Exception "Lines node does not contain a line"]
         }
-    return $self;
-}
+    }
+    
 
+    method init {} {
+        my jset treeNode [::DefaultMutableTreeNode new [string cat [[::PointsDomUtil::getInstance] jget LINES] [jstr [::LinesGraphicItem::staticGet_item]]]]
+        jstaticinc ::LinesGraphicItem item 1 true
+        [my jget points] init
+        my jset pointTreeNodeVector [::BasicArrayListD new]
+        my jset fulcrumPoint [[::PointFactory::getInstance] createXY 0 0]
+    }
+    
 
-# throws Exception
-sub init {
-    my ($self) = @_;
-        $self->{treeNode} = 'javax::swing::tree::DefaultMutableTreeNode'->new('org::allbinary::graphics::j2me::workarea::tools::PointsDomUtil'->getInstance()->{LINES} + $org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem::item);
-        $org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem::item++;
-        $self->{points}->init();
-        $self->{pointTreeNodeVector} = 'org::allbinary::util::BasicArrayListD'->new();
-        $self->{fulcrumPoint} = 'org::allbinary::graphics::PointFactory'->getInstance()->createXY(0, 0);
-}
+    method translate {x y} {
+        my variable points
+        [::StatusFactory::getInstance] setStatus [string cat "Translating: " [jstr [$points getPoints]]]
+        set basicGraphicsPipeline [::BasicGraphicsPipeline new [$points getPoints]]
+        $basicGraphicsPipeline translate $x $y
+        my jset points [::Points new]
+        $points addPoints [$basicGraphicsPipeline getMatrix]
+    }
+    
 
-
-# throws Exception
-sub translate {
-    my ($self, $x, $y) = @_;
-        'org::allbinary::graphics::j2me::StatusFactory'->getInstance()->setStatus("Translating: " . $self->{points}->getPoints());
-        my $basicGraphicsPipeline = 'org::allbinary::graphics::pipeline::BasicGraphicsPipeline'->new($self->{points}->getPoints());
-        $basicGraphicsPipeline->translate($x, $y);
-        $self->{points} = 'org::allbinary::graphics::j2me::workarea::tools::Points'->new();
-        $self->{points}->addPoints($basicGraphicsPipeline->getMatrix());
-}
-
-
-sub setRotate {
-    my ($self, $theta) = @_;
-        while ($theta > 2 * $Math::PI) {
-            $theta -= 2 * $Math::PI;
+    method setRotate {theta} {
+        while {[expr {$theta > [expr {2.0 * [::Math::staticGet_PI]}]}]} {
+            set theta [expr {$theta - [expr {2.0 * [::Math::staticGet_PI]}]}]
         }
-        while ($theta < 0.0) {
-            $theta += 2 * $Math::PI;
+        while {[expr {$theta < 0.0}]} {
+            set theta [expr {$theta + [expr {2.0 * [::Math::staticGet_PI]}]}]
         }
-        $self->{theta} = $theta;
-}
+        my jset theta $theta
+    }
+    
 
+    method addRotate {theta} {
+        my setRotate [expr {[my jget theta] + $theta}]
+    }
+    
 
-sub addRotate {
-    my ($self, $theta) = @_;
-        $self->setRotate($self->{theta} + $theta);
-}
+    method setAngle {angle} {
+        my setRotate [expr {toRadians($angle)}]
+    }
+    
 
+    method addAngle {angle} {
+        my setRotate [expr {[my jget theta] + [expr {toRadians($angle)}]}]
+    }
+    
 
-sub setAngle {
-    my ($self, $angle) = @_;
-        $self->setRotate((($angle) * 3.14159265358979 / 180));
-}
+    method getTreeNode {} {
+        return [my jget treeNode]
+    }
+    
 
+    method getName {} {
+        return [::LinesGraphicItem::staticGet_NAME]
+    }
+    
+    
+    method addPoint {args} {
+        if {[llength $args] == 1 && [joverload $args {NodeList}]} {
+            lassign $args pointNodes
+        set list [[::DomHelper::getInstance] getWithoutTextNodes $pointNodes]
+        set xNode [[::DomHelper::getInstance] searchNodeList [[::PositionStrings::getInstance] jget X] $list]
+        set xTextNode [$xNode getFirstChild]
+        set xInteger [$xTextNode getNodeValue]
+        set yNode [[::DomHelper::getInstance] searchNodeList [[::PositionStrings::getInstance] jget Y] $list]
+        set yTextNode [$yNode getFirstChild]
+        set yInteger [$yTextNode getNodeValue]
+        set point [[::PointFactory::getInstance] createXY [junbox $xInteger intValue] [junbox $yInteger intValue]]
+        my addPoint $point
+            return
+        }
+        if {[llength $args] == 1 && [joverload $args {GPoint}]} {
+            lassign $args point
+        my variable pointTreeNodeVector
+        [[my jget points] getPoints] add $point
+        [my jget logUtil] putF [jstr $point] [self] "addPoint"
+        $pointTreeNodeVector add [::DefaultMutableTreeNode new [jstr $point]]
+        [my jget treeNode] add [$pointTreeNodeVector get [jint [expr {[$pointTreeNodeVector size] - 1}]]]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
 
-sub addAngle {
-    my ($self, $angle) = @_;
-        $self->setRotate($self->{theta} + (($angle) * 3.14159265358979 / 180));
-}
-
-
-sub getTreeNode {
-    my ($self) = @_;
-        return $self->{treeNode};
-}
-
-
-sub getName {
-    my ($self) = @_;
-        return $org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem::NAME;
-}
-
-
-sub getStaticName {
-    my ($class) = @_;
-        return $org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem::NAME;
-}
-
-
-# throws Exception
-sub addPoint {
-    my ($self, $pointNodes) = @_;
-        my $list = 'org::allbinary::dom::DomHelper'->getInstance()->getWithoutTextNodes($pointNodes);
-        my $xNode = 'org::allbinary::dom::DomHelper'->getInstance()->searchNodeList('org::allbinary::math::PositionStrings'->getInstance()->{X}, $list);
-        my $xTextNode = $xNode->getFirstChild();
-        my $xInteger = $xTextNode->getNodeValue();
-        my $yNode = 'org::allbinary::dom::DomHelper'->getInstance()->searchNodeList('org::allbinary::math::PositionStrings'->getInstance()->{Y}, $list);
-        my $yTextNode = $yNode->getFirstChild();
-        my $yInteger = $yTextNode->getNodeValue();
-        my $point = 'org::allbinary::graphics::PointFactory'->getInstance()->createXY(int($xInteger), int($yInteger));
-        $self->addPoint($point);
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub addPoint {
-    my ($self, $point) = @_;
-        $self->{points}->getPoints()->add($point);
-        $self->{logUtil}->putF($point->toString(), $self, "addPoint");
-        $self->{pointTreeNodeVector}->add('javax::swing::tree::DefaultMutableTreeNode'->new($point->toString()));
-        $self->{treeNode}->add($self->{pointTreeNodeVector}->get($self->{pointTreeNodeVector}->size() - 1));
-}
-
-
-sub removePoint {
-    my ($self) = @_;
-        my $point = undef;
-        if ($self->{points}->getSize() > 0) {
-            my $lastPoint = $self->{points}->getSize() - 1;
-            $point = $self->{points}->getPoints()->removeAt($lastPoint);
-            my $index = $self->{pointTreeNodeVector}->size() - 1;
-            if ($index > 0) {
-                $self->{treeNode}->remove($self->{pointTreeNodeVector}->get($index));
-                $self->{pointTreeNodeVector}->remove($index);
+    method removePoint {} {
+        my variable pointTreeNodeVector points
+        set point {}
+        if {[expr {[$points getSize] > 0}]} {
+            set lastPoint [jint [expr {[$points getSize] - 1}]]
+            set point [[$points getPoints] removeAt $lastPoint]
+            set index [jint [expr {[$pointTreeNodeVector size] - 1}]]
+            if {[expr {$index > 0}]} {
+                [my jget treeNode] remove [$pointTreeNodeVector get $index]
+                $pointTreeNodeVector remove $index
             }
         }
-        return $point;
-}
+        return $point
+    }
+    
 
+    method isActive {} {
+        return [my jget active]
+    }
+    
 
-sub isActive {
-    my ($self) = @_;
-        return $self->{active};
-}
+    method deactivate {} {
+        my jset active false
+    }
+    
 
+    method activate {} {
+        my jset active true
+    }
+    
 
-sub deactivate {
-    my ($self) = @_;
-        $self->{active} = 0;
-}
-
-
-sub activate {
-    my ($self) = @_;
-        $self->{active} = 1;
-}
-
-
-# throws Exception
-sub duplicatePoints {
-    my ($self, $list) = @_;
-        my $size = $list->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $point = $list->get($index);
-            if (defined($point)) {
-                $self->{points}->getPoints()->add('org::allbinary::graphics::PointFactory'->getInstance()->createXY($point->getX(), $point->getY()));
-                $self->{pointTreeNodeVector}->add('javax::swing::tree::DefaultMutableTreeNode'->new($point->toString()));
-                $self->{treeNode}->add($self->{pointTreeNodeVector}->get($self->{pointTreeNodeVector}->size() - 1));
+    method duplicatePoints {list} {
+        my variable pointTreeNodeVector
+        set size [$list size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set point [$list get $index]
+            if {[expr {$point ne {}}]} {
+                [[my jget points] getPoints] add [[::PointFactory::getInstance] createXY [$point getX] [$point getY]]
+                $pointTreeNodeVector add [::DefaultMutableTreeNode new [jstr $point]]
+                [my jget treeNode] add [$pointTreeNodeVector get [jint [expr {[$pointTreeNodeVector size] - 1}]]]
             }
         }
-}
+    }
+    
 
+    method duplicate {} {
+        set linesGraphicItem [::LinesGraphicItem new]
+        $linesGraphicItem duplicatePoints [[my jget points] getPoints]
+        $linesGraphicItem deactivate
+        return $linesGraphicItem
+    }
+    
 
-# throws Exception
-sub duplicate {
-    my ($self) = @_;
-        my $linesGraphicItem = 'org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem'->new();
-        $linesGraphicItem->duplicatePoints($self->{points}->getPoints());
-        $linesGraphicItem->deactivate();
-        return $linesGraphicItem;
-}
+    method getAngle {} {
+        return [expr {toDegrees([my jget theta])}]
+    }
+    
 
+    method setFulcrumPoint {point} {
+        my jset fulcrumPoint $point
+    }
+    
 
-sub getAngle {
-    my ($self) = @_;
-        return (($self->{theta}) * 180 / 3.14159265358979);
-}
-
-
-sub setFulcrumPoint {
-    my ($self, $point) = @_;
-        $self->{fulcrumPoint} = $point;
-}
-
-
-sub paint {
-    my ($self, $g, $canvasAngle, $dimension, $x, $y) = @_;
+    method paint {g canvasAngle dimension x y} {
+        my variable currentMousePoint points
         try {
-            my $graphics = $g;
-            $graphics->setColor($self->getColor());
-            $graphics->setStroke('org::allbinary::graphics::j2me::workarea::tools::BasicStroke'->new($x));
-            if ($self->isActive() && defined($self->{currentMousePoint})) {
-                $self->{points}->getPoints()->add($self->{currentMousePoint});
+            set graphics $g
+            $graphics setColor [my getColor]
+            $graphics setStroke [::BasicStroke new $x]
+            if {[expr {[my isActive] && [expr {$currentMousePoint ne {}}]}]} {
+                [$points getPoints] add $currentMousePoint
             }
-            my $tempPointVector = 'org::allbinary::graphics::j2me::workarea::tools::PointsUtil'->getInstance()->doTransforms($self->{points}->getPoints(), $canvasAngle, 'org::allbinary::graphics::PointFactory'->getInstance()->createXY($dimension->getWidth(), $dimension->getHeight()));
-            if ($self->isActive() && defined($self->{currentMousePoint})) {
-                $self->{currentMousePoint} = $self->{points}->getPoints()->removeAt($self->{points}->getSize() - 1);
+            set tempPointVector [[::PointsUtil::getInstance] doTransforms [$points getPoints] $canvasAngle [[::PointFactory::getInstance] createXY [$dimension getWidth] [$dimension getHeight]]]
+            if {[expr {[my isActive] && [expr {$currentMousePoint ne {}}]}]} {
+                my jset currentMousePoint [[$points getPoints] removeAt [jint [expr {[$points getSize] - 1}]]]
             }
-            my $size = $tempPointVector->size();
-            my $firstPoint = undef;
-            if ($size > 0) {
-                $firstPoint = $tempPointVector->get(0);
+            set size [$tempPointVector size]
+            set firstPoint {}
+            if {[expr {$size > 0}]} {
+                set firstPoint [$tempPointVector get 0]
             }
-            for (my $index = 1; $index < $size; $index++) {
-                my $secondPoint = $tempPointVector->get($index);
-                $graphics->drawLine(($firstPoint->getX() * $x) - (int($x / 4)), ($firstPoint->getY() * $y) - (int($y / 4)), ($secondPoint->getX() * $x) - (int($x / 4)), ($secondPoint->getY() * $y) - (int($y / 4)));
-                $firstPoint = $secondPoint;
+            for {set index 1} {[expr {$index < $size}]} {jpostincr index 1} {
+                set secondPoint [$tempPointVector get $index]
+                $graphics drawLine [jint [expr {[jint [expr {[$firstPoint getX] * $x}]] - [jdiv $x 4]}]] [jint [expr {[jint [expr {[$firstPoint getY] * $y}]] - [jdiv $y 4]}]] [jint [expr {[jint [expr {[$secondPoint getX] * $x}]] - [jdiv $x 4]}]] [jint [expr {[jint [expr {[$secondPoint getY] * $y}]] - [jdiv $y 4]}]]
+                set firstPoint $secondPoint
             }
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "mouseMoved", $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "mouseMoved" $e
         }
-}
+    }
+    
 
+    method toDom {canvasDom} {
+        return [[::PointsDomUtil::getInstance] toDom $canvasDom [[my jget points] getPoints]]
+    }
+    
 
-# throws Exception
-sub toDom {
-    my ($self, $canvasDom) = @_;
-        return 'org::allbinary::graphics::j2me::workarea::tools::PointsDomUtil'->getInstance()->toDom($canvasDom, $self->{points}->getPoints());
-}
+    method isValid {} {
+        return [[my jget points] isValid]
+    }
+    
 
+    method getPointsInterface {} {
+        return [my jget points]
+    }
+    
 
-sub isValid {
-    my ($self) = @_;
-        return $self->{points}->isValid();
-}
+    method setPointsInterface {points} {
+        my jset points $points
+    }
+    
 
+    method getColor {} {
+        return [my jget color]
+    }
+    
 
-sub getPointsInterface {
-    my ($self) = @_;
-        return $self->{points};
-}
+    method setColor {color} {
+        my jset color $color
+    }
+    
 
-
-sub setPointsInterface {
-    my ($self, $points) = @_;
-        $self->{points} = $points;
-}
-
-
-sub getColor {
-    my ($self) = @_;
-        return $self->{color};
-}
-
-
-sub setColor {
-    my ($self, $color) = @_;
-        $self->{color} = $color;
-}
-
-
-sub mouseClicked {
-    my ($self, $mouseEvent, $x, $y) = @_;
+    method mouseClicked {mouseEvent x y} {
         try {
-            my $mousePoint = 'org::allbinary::graphics::PointFactory'->getInstance()->createXY($mouseEvent->getPoint()->{x}, $mouseEvent->getPoint()->{y});
-            if (($mouseEvent->getModifiers() & $mouseEvent->{BUTTON1_MASK}) == $mouseEvent->{BUTTON1_MASK}) {
-                my $point = 'org::allbinary::graphics::PointFactory'->getInstance()->createXY($mousePoint->getX() / $x, $mousePoint->getY() / $y);
-                'org::allbinary::graphics::j2me::StatusFactory'->getInstance()->setStatus("Line Point Added: " . $point->toString());
-                $self->addPoint($point);
-            } elsif (($mouseEvent->getModifiers() & $mouseEvent->{BUTTON3_MASK}) == $mouseEvent->{BUTTON3_MASK}) {
-                'org::allbinary::graphics::j2me::StatusFactory'->getInstance()->setStatus("Line Point Removed");
-                $self->removePoint();
+            set mousePoint [[::PointFactory::getInstance] createXY [[$mouseEvent getPoint] jget x] [[$mouseEvent getPoint] jget y]]
+            if {[expr {[expr {[$mouseEvent getModifiers] & [$mouseEvent jget BUTTON1_MASK]}] == [$mouseEvent jget BUTTON1_MASK]}]} {
+                set point [[::PointFactory::getInstance] createXY [jdiv [$mousePoint getX] $x] [jdiv [$mousePoint getY] $y]]
+                [::StatusFactory::getInstance] setStatus [string cat "Line Point Added: " [jstr $point]]
+                my addPoint $point
+            } elseif {[expr {[expr {[$mouseEvent getModifiers] & [$mouseEvent jget BUTTON3_MASK]}] == [$mouseEvent jget BUTTON3_MASK]}]} {
+                [::StatusFactory::getInstance] setStatus "Line Point Removed"
+                my removePoint
             }
-            $self->{currentMousePoint} = $mousePoint;
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "mouseMoved", $e);
+            my jset currentMousePoint $mousePoint
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "mouseMoved" $e
         }
-}
+    }
+    
 
+    method mouseEntered {mouseEvent} {
+    }
+    
 
-sub mouseEntered {
-    my ($self, $mouseEvent) = @_;
-}
+    method mouseExited {mouseEvent} {
+    }
+    
 
+    method mousePressed {mouseEvent xPixelsPerCell yPixelsPerCell} {
+    }
+    
 
-sub mouseExited {
-    my ($self, $mouseEvent) = @_;
-}
+    method mouseReleased {mouseEvent xPixelsPerCell yPixelsPerCell} {
+    }
+    
 
+    method mouseDragged {mouseEvent xPixelsPerCell yPixelsPerCell} {
+    }
+    
 
-sub mousePressed {
-    my ($self, $mouseEvent, $xPixelsPerCell, $yPixelsPerCell) = @_;
-}
-
-
-sub mouseReleased {
-    my ($self, $mouseEvent, $xPixelsPerCell, $yPixelsPerCell) = @_;
-}
-
-
-sub mouseDragged {
-    my ($self, $mouseEvent, $xPixelsPerCell, $yPixelsPerCell) = @_;
-}
-
-
-sub mouseMoved {
-    my ($self, $mouseEvent, $x, $y) = @_;
+    method mouseMoved {mouseEvent x y} {
         try {
-            my $mousePoint = 'org::allbinary::graphics::PointFactory'->getInstance()->createXY($mouseEvent->getPoint()->{x}, $mouseEvent->getPoint()->{y});
-            my $point = 'org::allbinary::graphics::PointFactory'->getInstance()->createXY($mousePoint->getX() / $x, $mousePoint->getY() / $y);
-            $self->{currentMousePoint} = $point;
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "mouseMoved", $e);
+            set mousePoint [[::PointFactory::getInstance] createXY [[$mouseEvent getPoint] jget x] [[$mouseEvent getPoint] jget y]]
+            set point [[::PointFactory::getInstance] createXY [jdiv [$mousePoint getX] $x] [jdiv [$mousePoint getY] $y]]
+            my jset currentMousePoint $point
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "mouseMoved" $e
         }
-}
+    }
+    
 
-
-sub keyPressed {
-    my ($self, $keyEvent) = @_;
+    method keyPressed {keyEvent} {
         try {
-            my $keyCode = $keyEvent->getKeyCode();
-            if ($keyCode == $keyEvent->{VK_ESCAPE}) {
-                'org::allbinary::graphics::j2me::StatusFactory'->getInstance()->setStatus("Deactivated");
-                $self->deactivate();
-            } elsif ($keyCode == $keyEvent->{VK_UP}) {
-                $self->translate(0, -1);
-            } elsif ($keyCode == $keyEvent->{VK_DOWN}) {
-                $self->translate(0, 1);
-            } elsif ($keyCode == $keyEvent->{VK_LEFT}) {
-                $self->translate(-1, 0);
-            } elsif ($keyCode == $keyEvent->{VK_RIGHT}) {
-                $self->translate(1, 0);
+            set keyCode [$keyEvent getKeyCode]
+            if {[expr {$keyCode == [$keyEvent jget VK_ESCAPE]}]} {
+                [::StatusFactory::getInstance] setStatus "Deactivated"
+                my deactivate
+            } elseif {[expr {$keyCode == [$keyEvent jget VK_UP]}]} {
+                my translate 0 [expr {-1}]
+            } elseif {[expr {$keyCode == [$keyEvent jget VK_DOWN]}]} {
+                my translate 0 1
+            } elseif {[expr {$keyCode == [$keyEvent jget VK_LEFT]}]} {
+                my translate [expr {-1}] 0
+            } elseif {[expr {$keyCode == [$keyEvent jget VK_RIGHT]}]} {
+                my translate 1 0
             }
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{gameInputStrings}->{KEY_PRESSED}, $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget gameInputStrings] jget KEY_PRESSED] $e
         }
+    }
+    
+
+    method keyReleased {keyEvent} {
+    }
+    
+
+    method keyTyped {keyEvent} {
+    }
+}
+jregisterclass {org.allbinary.graphics.j2me.workarea.tools.LinesGraphicItem} ::LinesGraphicItem {::GraphicItemInterface}
+
+namespace eval ::LinesGraphicItem {
+    variable RECTValue {}
+    variable RECTSet 0
+    proc staticGet_RECT {} {
+        variable RECTValue
+        variable RECTSet
+        if {!$RECTSet} {
+            set RECTSet 1
+            set RECTValue "rect"
+        }
+        return $RECTValue
+    }
+    proc staticSet_RECT {value} {
+        variable RECTValue
+        variable RECTSet
+        set RECTSet 1
+        set RECTValue $value
+    }
+    variable ARCValue {}
+    variable ARCSet 0
+    proc staticGet_ARC {} {
+        variable ARCValue
+        variable ARCSet
+        if {!$ARCSet} {
+            set ARCSet 1
+            set ARCValue "arc"
+        }
+        return $ARCValue
+    }
+    proc staticSet_ARC {value} {
+        variable ARCValue
+        variable ARCSet
+        set ARCSet 1
+        set ARCValue $value
+    }
+    variable STRINGValue {}
+    variable STRINGSet 0
+    proc staticGet_STRING {} {
+        variable STRINGValue
+        variable STRINGSet
+        if {!$STRINGSet} {
+            set STRINGSet 1
+            set STRINGValue "string"
+        }
+        return $STRINGValue
+    }
+    proc staticSet_STRING {value} {
+        variable STRINGValue
+        variable STRINGSet
+        set STRINGSet 1
+        set STRINGValue $value
+    }
+    variable CHARValue {}
+    variable CHARSet 0
+    proc staticGet_CHAR {} {
+        variable CHARValue
+        variable CHARSet
+        if {!$CHARSet} {
+            set CHARSet 1
+            set CHARValue "char"
+        }
+        return $CHARValue
+    }
+    proc staticSet_CHAR {value} {
+        variable CHARValue
+        variable CHARSet
+        set CHARSet 1
+        set CHARValue $value
+    }
+    variable IMAGEValue {}
+    variable IMAGESet 0
+    proc staticGet_IMAGE {} {
+        variable IMAGEValue
+        variable IMAGESet
+        if {!$IMAGESet} {
+            set IMAGESet 1
+            set IMAGEValue "image"
+        }
+        return $IMAGEValue
+    }
+    proc staticSet_IMAGE {value} {
+        variable IMAGEValue
+        variable IMAGESet
+        set IMAGESet 1
+        set IMAGEValue $value
+    }
+    variable itemValue {}
+    variable itemSet 0
+    proc staticGet_item {} {
+        variable itemValue
+        variable itemSet
+        if {!$itemSet} {
+            set itemSet 1
+            set itemValue 0
+        }
+        return $itemValue
+    }
+    proc staticSet_item {value} {
+        variable itemValue
+        variable itemSet
+        set itemSet 1
+        set itemValue $value
+    }
+    variable NAMEValue {}
+    variable NAMESet 0
+    proc staticGet_NAME {} {
+        variable NAMEValue
+        variable NAMESet
+        if {!$NAMESet} {
+            set NAMESet 1
+            set NAMEValue "Line Tool"
+        }
+        return $NAMEValue
+    }
+    proc staticSet_NAME {value} {
+        variable NAMEValue
+        variable NAMESet
+        set NAMESet 1
+        set NAMEValue $value
+    }
+    proc getStaticName {} {
+        return [::LinesGraphicItem::staticGet_NAME]
+    }
 }
 
-
-sub keyReleased {
-    my ($self, $keyEvent) = @_;
-}
-
-
-sub keyTyped {
-    my ($self, $keyEvent) = @_;
-}
-
-use java::lang::Object ();
-# use java::awt ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-# use javax::swing::tree::DefaultMutableTreeNode ();
-# use javax::swing::tree::MutableTreeNode ();
-use org::allbinary::dom::DomHelper ();
-use org::allbinary::game::input::GameInputStrings ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::graphics::PointFactory ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::graphics::j2me::StatusFactory ();
-use org::allbinary::graphics::j2me::workarea::canvas::CanvasDom ();
-use org::allbinary::graphics::j2me::workarea::canvas::IntegerDimension ();
-use org::allbinary::graphics::pipeline::BasicGraphicsPipeline ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::math::PositionStrings ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::BasicArrayList ();
-use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
-use org::allbinary::graphics::j2me::workarea::tools::GraphicItemInterface ();
-use org::allbinary::graphics::j2me::workarea::tools::Color ();
-use org::allbinary::graphics::j2me::workarea::tools::Points ();
-use org::allbinary::graphics::j2me::workarea::tools::PointsDomUtil ();
-use org::allbinary::graphics::j2me::workarea::tools::BasicStroke ();
-use org::allbinary::graphics::j2me::workarea::tools::PointsUtil ();
-
-1;
 

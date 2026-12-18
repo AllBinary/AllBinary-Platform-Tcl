@@ -11,170 +11,188 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.taghelpers
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ModifyTable}
 
-package admin::taghelpers::PermissionItemsRequestHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'admin::taghelpers::ModifyTable';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{basicItemData} = 'org::allbinary::business::user::commerce::inventory::item::BasicItemData'->getInstance();
-    $self->{request} = undef;
-    $self->{id} = undef;
-    $self->{enabled} = undef;
-    $self->{number} = undef;
-    $self->{who} = undef;
-    $self->{what} = undef;
-    $self->{type} = undef;
-    $self->{remoteAddr} = undef;
-    $self->{startTime} = undef;
-    $self->{endTime} = undef;
-    $self->{price} = undef;
-    $self->{timeEntered} = undef;
-    $self->{lastModified} = undef;
+if {[info object isa class ::PermissionItemsRequestHelper]} {
+    oo::define ::PermissionItemsRequestHelper superclass ::ModifyTable
+} else {
+oo::class create ::PermissionItemsRequestHelper {
+    superclass ::ModifyTable
+}
 }
 
+oo::define ::PermissionItemsRequestHelper {
+    method initDefaults_PermissionItemsRequestHelper {} {
+        my variable logUtil basicItemData request id enabled number who what type remoteAddr startTime endTime price timeEntered lastModified
+        set logUtil {}
+        set basicItemData {}
+        set request {}
+        set id {}
+        set enabled {}
+        set number {}
+        set who {}
+        set what {}
+        set type {}
+        set remoteAddr {}
+        set startTime {}
+        set endTime {}
+        set price {}
+        set timeEntered {}
+        set lastModified {}
+    }
+    method initFields_PermissionItemsRequestHelper {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset basicItemData [::BasicItemData::getInstance]
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {hashMap pageContext} {
+        my initDefaults_PermissionItemsRequestHelper
+        next
+        my initFields_PermissionItemsRequestHelper
+        my jset request [$pageContext getRequest]
+        my getFormData
+    }
+    
 
-sub new {
-    my ($class, $hashMap, $pageContext) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{request} = $pageContext->getRequest();
-        $self->getFormData();
-    return $self;
-}
+    method getFormData {} {
+        my variable basicItemData request
+        my jset id [$request getParameter [$basicItemData jget ID]]
+        my jset number [$request getParameter [$basicItemData jget NUMBER]]
+        my jset enabled [$request getParameter [[::EntryData::getInstance] jget ENABLE]]
+        my jset who [$request getParameter [::PermissionItemData::staticGet_WHO]]
+        my jset what [$request getParameter [::PermissionItemData::staticGet_WHAT]]
+        my jset type [$request getParameter [::PermissionItemData::staticGet_TYPE]]
+        my jset remoteAddr [$request getParameter [::PermissionItemData::staticGet_REMOTE_ADDR]]
+        my jset startTime [$request getParameter [::PermissionItemData::staticGet_START_TIME]]
+        my jset endTime [$request getParameter [::PermissionItemData::staticGet_END_TIME]]
+        my jset price [$request getParameter [$basicItemData jget PRICE]]
+        my jset timeEntered [$request getParameter [[::EntryData::getInstance] jget TIMECREATED]]
+        my jset lastModified [$request getParameter [[::EntryData::getInstance] jget LASTMODIFIED]]
+    }
+    
 
-
-sub getFormData {
-    my ($self) = @_;
-        $self->{id} = $self->{request}->getParameter($self->{basicItemData}->{ID});
-        $self->{number} = $self->{request}->getParameter($self->{basicItemData}->{NUMBER});
-        $self->{enabled} = $self->{request}->getParameter('org::allbinary::business::entry::EntryData'->getInstance()->{ENABLE});
-        $self->{who} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::permission::PermissionItemData::WHO);
-        $self->{what} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::permission::PermissionItemData::WHAT);
-        $self->{type} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::permission::PermissionItemData::TYPE);
-        $self->{remoteAddr} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::permission::PermissionItemData::REMOTE_ADDR);
-        $self->{startTime} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::permission::PermissionItemData::START_TIME);
-        $self->{endTime} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::permission::PermissionItemData::END_TIME);
-        $self->{price} = $self->{request}->getParameter($self->{basicItemData}->{PRICE});
-        $self->{timeEntered} = $self->{request}->getParameter('org::allbinary::business::entry::EntryData'->getInstance()->{TIMECREATED});
-        $self->{lastModified} = $self->{request}->getParameter('org::allbinary::business::entry::EntryData'->getInstance()->{LASTMODIFIED});
-}
-
-
-sub getHashMap {
-    my ($self) = @_;
-        my $values = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $values->put($self->{basicItemData}->{ID}, $self->{id});
-        $values->put($self->{basicItemData}->{NUMBER}, $self->{number});
-        $values->put('org::allbinary::business::entry::EntryData'->getInstance()->{ENABLE}, $self->{enabled});
-        $values->put($org::allbinary::business::user::commerce::inventory::item::permission::PermissionItemData::WHO, $self->{who});
-        $values->put($org::allbinary::business::user::commerce::inventory::item::permission::PermissionItemData::WHAT, $self->{what});
-        $values->put($org::allbinary::business::user::commerce::inventory::item::permission::PermissionItemData::TYPE, $self->{type});
-        $values->put($org::allbinary::business::user::commerce::inventory::item::permission::PermissionItemData::REMOTE_ADDR, $self->{remoteAddr});
-        $values->put($org::allbinary::business::user::commerce::inventory::item::permission::PermissionItemData::START_TIME, $self->{startTime});
-        $values->put($org::allbinary::business::user::commerce::inventory::item::permission::PermissionItemData::END_TIME, $self->{endTime});
-        $values->put($self->{basicItemData}->{PRICE}, $self->{price});
-        my $calendar = 'java::util::Calendar'->getInstance();
-        my $time = ("" . $calendar->getTimeInMillis()->toString());
-        $values->put('org::allbinary::business::entry::EntryData'->getInstance()->{LASTMODIFIED}, $time);
-        return $values;
-}
-
-
-sub insert {
-    my ($self) = @_;
+    method getHashMap {} {
+        my variable basicItemData
+        set values [[::StdUtil::getInstance] createHashMap]
+        $values put [$basicItemData jget ID] [my jget id]
+        $values put [$basicItemData jget NUMBER] [my jget number]
+        $values put [[::EntryData::getInstance] jget ENABLE] [my jget enabled]
+        $values put [::PermissionItemData::staticGet_WHO] [my jget who]
+        $values put [::PermissionItemData::staticGet_WHAT] [my jget what]
+        $values put [::PermissionItemData::staticGet_TYPE] [my jget type]
+        $values put [::PermissionItemData::staticGet_REMOTE_ADDR] [my jget remoteAddr]
+        $values put [::PermissionItemData::staticGet_START_TIME] [my jget startTime]
+        $values put [::PermissionItemData::staticGet_END_TIME] [my jget endTime]
+        $values put [$basicItemData jget PRICE] [my jget price]
+        set calendar [::Calendar::getInstance]
+        set time [jstringfrom [jstr [$calendar getTimeInMillis]]]
+        $values put [[::EntryData::getInstance] jget LASTMODIFIED] $time
+        return $values
+    }
+    
+    method insert {args} {
+        if {[llength $args] == 0} {
+        my variable logUtil id
         try {
-            my $calendar = 'java::util::Calendar'->getInstance();
-            my $time = ("" . $calendar->getTimeInMillis()->toString());
-            my $values = 'org::allbinary::util::BasicArrayListD'->new();
-            $values->add($self->{id});
-            $values->add($self->{number});
-            $values->add($self->{enabled});
-            $values->add($self->{who});
-            $values->add($self->{what});
-            $values->add($self->{type});
-            $values->add($self->{remoteAddr});
-            $values->add($self->{startTime});
-            $values->add($self->{endTime});
-            $values->add($self->{price});
-            $values->add($time);
-            $values->add($time);
-            'org::allbinary::data::tables::user::commerce::inventory::item::permissions::PermissionItemsEntityFactory'->getInstance()->getPermissionItemsEntityInstance()->insert($values);
-            my $success = "Successfully inserted " . $self->{id} . " into items table";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "insert()");
+            set calendar [::Calendar::getInstance]
+            set time [jstringfrom [jstr [$calendar getTimeInMillis]]]
+            set values [::BasicArrayListD new]
+            $values add $id
+            $values add [my jget number]
+            $values add [my jget enabled]
+            $values add [my jget who]
+            $values add [my jget what]
+            $values add [my jget type]
+            $values add [my jget remoteAddr]
+            $values add [my jget startTime]
+            $values add [my jget endTime]
+            $values add [my jget price]
+            $values add $time
+            $values add $time
+            [[::PermissionItemsEntityFactory::getInstance] getPermissionItemsEntityInstance] insert $values
+            set success [string cat [string cat "Successfully inserted " $id] " into items table"]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "insert()"
             }
-            return $success;
-        } catch ($e) {
-            my $error = "Failed to insert " . $self->{id} . " into items table";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "inserts()", $e);
+            return $success
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error [string cat [string cat "Failed to insert " $id] " into items table"]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "inserts()" $e
             }
-            return $error;
+            return $error
         }
-}
-
-
-sub delete {
-    my ($self) = @_;
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    method delete {args} {
+        if {[llength $args] == 0} {
+        my variable logUtil
         try {
-            'org::allbinary::data::tables::user::commerce::inventory::item::permissions::PermissionItemsEntityFactory'->getInstance()->getPermissionItemsEntityInstance()->delete($self->{id});
-            my $success = "Successfully deleted";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "delete()");
+            [[::PermissionItemsEntityFactory::getInstance] getPermissionItemsEntityInstance] delete [my jget id]
+            set success "Successfully deleted"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "delete()"
             }
-            return $success;
-        } catch ($e) {
-            my $error = "Failed to delete";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "delete()", $e);
+            return $success
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to delete"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "delete()" $e
             }
-            return $error;
+            return $error
         }
-}
-
-
-sub update {
-    my ($self) = @_;
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    method update {args} {
+        if {[llength $args] == 0} {
+        my variable logUtil id
         try {
-            my $success = "Update Pricing Successful";
-            my $values = $self->getHashMap();
-            'org::allbinary::data::tables::user::commerce::inventory::item::permissions::PermissionItemsEntityFactory'->getInstance()->getPermissionItemsEntityInstance()->update($values);
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($self->{id})->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE})->append($success)->toString(), $self, "update()");
+            set success "Update Pricing Successful"
+            set values [my getHashMap]
+            [[::PermissionItemsEntityFactory::getInstance] getPermissionItemsEntityInstance] update $values
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF [jstr [[[[::StringMaker new] append $id] append [[::CommonSeps::getInstance] jget SPACE]] append $success]] [self] "update()"
             }
-            return $success;
-        } catch ($e) {
-            my $error = "Failed to update: " . $self->{id};
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "update()", $e);
+            return $success
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error [string cat "Failed to update: " $id]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "update()" $e
             }
-            return $error;
+            return $error
         }
+            return
+        }
+        return [next {*}$args]
+    }
+}
+jregisterclass {admin.taghelpers.PermissionItemsRequestHelper} ::PermissionItemsRequestHelper
+
+namespace eval ::PermissionItemsRequestHelper {
 }
 
-use java::lang::Object ();
-use java::util::Calendar ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-# use javax::servlet::http::HttpServletRequest ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::business::entry::EntryData ();
-use org::allbinary::business::user::commerce::inventory::item::BasicItemData ();
-use org::allbinary::business::user::commerce::inventory::item::permission::PermissionItemData ();
-use org::allbinary::data::tables::user::commerce::inventory::item::permissions::PermissionItemsEntityFactory ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonSeps ();
-use admin::taghelpers::ModifyTable ();
-
-1;
 

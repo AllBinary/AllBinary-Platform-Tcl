@@ -11,55 +11,68 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.log
 
 #ActualPlatform
-package org::allbinary::logic::communication::log::PreLogUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $LOG_SUCCESS = "org.allbinary: ";
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::PreLogUtil]} {
+    oo::define ::PreLogUtil superclass ::JObject
+} else {
+oo::class create ::PreLogUtil {
+    superclass ::JObject
+}
 }
 
-
-sub put {
-    my ($class, $specialMessage, $anyType, $functionName) = @_;
-        'org::allbinary::logic::communication::log::PreLogUtil'->putOE($specialMessage, $anyType, $functionName, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT});
+oo::define ::PreLogUtil {
+    method initDefaults_PreLogUtil {} {
+    }
+    method initFields_PreLogUtil {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+    
+    
 }
+jregisterclass {org.allbinary.logic.communication.log.PreLogUtil} ::PreLogUtil
 
-
-sub putOE {
-    my ($class, $specialMessage, $anyType, $functionName, $exception) = @_;
-        my $className = 'org::allbinary::string::CommonStrings'->getInstance()->{EMPTY};
-        if (defined(ref($anyType))) {
-            $className = ("" . ref($anyType));
+namespace eval ::PreLogUtil {
+    variable LOG_SUCCESSValue {}
+    variable LOG_SUCCESSSet 0
+    proc staticGet_LOG_SUCCESS {} {
+        variable LOG_SUCCESSValue
+        variable LOG_SUCCESSSet
+        if {!$LOG_SUCCESSSet} {
+            set LOG_SUCCESSSet 1
+            set LOG_SUCCESSValue "org.allbinary: "
         }
-        my $message = 'org::allbinary::logic::communication::log::LogFormatUtil'->getInstance()->get($className, $functionName, $specialMessage, $exception);
-        print($LOG_SUCCESS);
-        print($message, "\n");
+        return $LOG_SUCCESSValue
+    }
+    proc staticSet_LOG_SUCCESS {value} {
+        variable LOG_SUCCESSValue
+        variable LOG_SUCCESSSet
+        set LOG_SUCCESSSet 1
+        set LOG_SUCCESSValue $value
+    }
+    proc put {specialMessage anyType functionName} {
+        ::PreLogUtil::putOE $specialMessage $anyType $functionName [[::NullUtil::getInstance] jget NULL_OBJECT]
+    }
+    proc putOE {specialMessage anyType functionName exception} {
+        set className [[::CommonStrings::getInstance] jget EMPTY]
+        if {[expr {[jclassname $anyType] ne {}}]} {
+            set className [jstringfrom [jclassname $anyType]]
+        }
+        set message [[::LogFormatUtil::getInstance] get $className $functionName $specialMessage $exception]
+        puts [jstr [::PreLogUtil::staticGet_LOG_SUCCESS]]
+        puts [jstr $message]
+    }
+    proc putSE {specialMessage className functionName exception} {
+        set message [[::LogFormatUtil::getInstance] get $className $functionName $specialMessage $exception]
+        puts [jstr [::PreLogUtil::staticGet_LOG_SUCCESS]]
+        puts [jstr $message]
+    }
 }
 
-
-sub putSE {
-    my ($class, $specialMessage, $className, $functionName, $exception) = @_;
-        my $message = 'org::allbinary::logic::communication::log::LogFormatUtil'->getInstance()->get($className, $functionName, $specialMessage, $exception);
-        print($LOG_SUCCESS);
-        print($message, "\n");
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::log::LogFormatUtil ();
-use java::lang::System ();
-
-1;
 

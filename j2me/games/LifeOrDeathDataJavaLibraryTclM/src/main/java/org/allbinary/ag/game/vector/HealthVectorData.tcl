@@ -29,9 +29,7 @@ oo::define ::HealthVectorData {
     }
 
     constructor {} {
-        my initDefaults_HealthVectorData
         next
-        my initFields_HealthVectorData
     }
 }
 jregisterclass {org.allbinary.ag.game.vector.HealthVectorData} ::HealthVectorData

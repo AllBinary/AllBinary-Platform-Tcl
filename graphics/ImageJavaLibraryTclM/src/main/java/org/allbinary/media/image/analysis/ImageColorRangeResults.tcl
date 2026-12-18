@@ -11,87 +11,84 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image.analysis
 
-package org::allbinary::media::image::analysis::ImageColorRangeResults;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{colorRangeInterface} = undef;
-    $self->{matchingPixelsChecked} = 0;
-    $self->{totalPixelsChecked} = 0;
+if {[info object isa class ::ImageColorRangeResults]} {
+    oo::define ::ImageColorRangeResults superclass ::JObject
+} else {
+oo::class create ::ImageColorRangeResults {
+    superclass ::JObject
+}
 }
 
+oo::define ::ImageColorRangeResults {
+    method initDefaults_ImageColorRangeResults {} {
+        my variable colorRangeInterface matchingPixelsChecked totalPixelsChecked
+        set colorRangeInterface {}
+        set matchingPixelsChecked 0
+        set totalPixelsChecked 0
+    }
+    method initFields_ImageColorRangeResults {} {
+        
+        
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_ImageColorRangeResults
+        next
+        my setColorRangeInterface [::ColorRange new]
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->setColorRangeInterface('org::allbinary::media::image::analysis::ColorRange'->new());
-    return $self;
+    method getColorRangeInterface {} {
+        return [my jget colorRangeInterface]
+    }
+    
+
+    method setColorRangeInterface {colorRangeInterface} {
+        my jset colorRangeInterface $colorRangeInterface
+    }
+    
+
+    method getMatchingPixelsChecked {} {
+        return [my jget matchingPixelsChecked]
+    }
+    
+
+    method setMatchingPixelsChecked {matchingPixelsChecked} {
+        my jset matchingPixelsChecked $matchingPixelsChecked
+    }
+    
+
+    method addMatchingPixelsChecked {} {
+        my jpostinc matchingPixelsChecked 1
+    }
+    
+
+    method getTotalPixelsChecked {} {
+        return [my jget totalPixelsChecked]
+    }
+    
+
+    method addTotalPixelsChecked {} {
+        my jpostinc totalPixelsChecked 1
+    }
+    
+
+    method setTotalPixelsChecked {totalPixelsChecked} {
+        my jset totalPixelsChecked $totalPixelsChecked
+    }
+    
+
+    method getPercent {} {
+        return [expr {[expr {double([my getMatchingPixelsChecked])}] / [expr {double([my getTotalPixelsChecked])}]}]
+    }
+}
+jregisterclass {org.allbinary.media.image.analysis.ImageColorRangeResults} ::ImageColorRangeResults
+
+namespace eval ::ImageColorRangeResults {
 }
 
-
-sub getColorRangeInterface {
-    my ($self) = @_;
-        return $self->{colorRangeInterface};
-}
-
-
-sub setColorRangeInterface {
-    my ($self, $colorRangeInterface) = @_;
-        $self->{colorRangeInterface} = $colorRangeInterface;
-}
-
-
-sub getMatchingPixelsChecked {
-    my ($self) = @_;
-        return $self->{matchingPixelsChecked};
-}
-
-
-sub setMatchingPixelsChecked {
-    my ($self, $matchingPixelsChecked) = @_;
-        $self->{matchingPixelsChecked} = $matchingPixelsChecked;
-}
-
-
-sub addMatchingPixelsChecked {
-    my ($self) = @_;
-        $self->{matchingPixelsChecked}++;
-}
-
-
-sub getTotalPixelsChecked {
-    my ($self) = @_;
-        return $self->{totalPixelsChecked};
-}
-
-
-sub addTotalPixelsChecked {
-    my ($self) = @_;
-        $self->{totalPixelsChecked}++;
-}
-
-
-sub setTotalPixelsChecked {
-    my ($self, $totalPixelsChecked) = @_;
-        $self->{totalPixelsChecked} = $totalPixelsChecked;
-}
-
-
-sub getPercent {
-    my ($self) = @_;
-        return ($self->getMatchingPixelsChecked() / $self->getTotalPixelsChecked());
-}
-
-use java::lang::Object ();
-use org::allbinary::media::image::analysis::ColorRange ();
-
-1;
 

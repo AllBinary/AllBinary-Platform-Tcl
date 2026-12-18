@@ -23,7 +23,8 @@ oo::class create ::RTSLayerEvent {
 
 oo::define ::RTSLayerEvent {
     method initDefaults_RTSLayerEvent {} {
-        my jset rtsLayer {}
+        my variable rtsLayer
+        set rtsLayer {}
     }
     method initFields_RTSLayerEvent {} {
         my jset rtsLayer [::NullPathFindingLayer::staticGet_NULL_PATH_FINDING_LAYER]

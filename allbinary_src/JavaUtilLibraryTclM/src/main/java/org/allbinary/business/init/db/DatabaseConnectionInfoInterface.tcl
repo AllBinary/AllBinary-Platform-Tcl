@@ -11,123 +11,116 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.init.db
 
-# Java interface
-package org::allbinary::business::init::db::DatabaseConnectionInfoInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getUrl {
-    my ($self) = @_;
-    die "abstract method getUrl";
+if {[info object isa class ::DatabaseConnectionInfoInterface]} {
+    oo::define ::DatabaseConnectionInfoInterface superclass ::JObject
+} else {
+oo::class create ::DatabaseConnectionInfoInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::DatabaseConnectionInfoInterface {
+    method initDefaults_DatabaseConnectionInfoInterface {} {
+    }
+    method initFields_DatabaseConnectionInfoInterface {} {
+        return
+    }
+    
 
-sub getJdbcDriver {
-    my ($self) = @_;
-    die "abstract method getJdbcDriver";
+    method getUrl {} {
+        ::error [jexception AbstractMethodError getUrl]
+    }
+    
+
+    method getJdbcDriver {} {
+        ::error [jexception AbstractMethodError getJdbcDriver]
+    }
+    
+
+    method getName {} {
+        ::error [jexception AbstractMethodError getName]
+    }
+    
+
+    method getUserName {} {
+        ::error [jexception AbstractMethodError getUserName]
+    }
+    
+
+    method getPassword {} {
+        ::error [jexception AbstractMethodError getPassword]
+    }
+    
+
+    method getHost {} {
+        ::error [jexception AbstractMethodError getHost]
+    }
+    
+
+    method getSchema {} {
+        ::error [jexception AbstractMethodError getSchema]
+    }
+    
+
+    method getServer {} {
+        ::error [jexception AbstractMethodError getServer]
+    }
+    
+
+    method getPort {} {
+        ::error [jexception AbstractMethodError getPort]
+    }
+    
+
+    method setJdbcDriver {value} {
+        ::error [jexception AbstractMethodError setJdbcDriver]
+    }
+    
+
+    method setName {value} {
+        ::error [jexception AbstractMethodError setName]
+    }
+    
+
+    method setUserName {value} {
+        ::error [jexception AbstractMethodError setUserName]
+    }
+    
+
+    method setPassword {value} {
+        ::error [jexception AbstractMethodError setPassword]
+    }
+    
+
+    method setSchema {value} {
+        ::error [jexception AbstractMethodError setSchema]
+    }
+    
+
+    method setServer {value} {
+        ::error [jexception AbstractMethodError setServer]
+    }
+    
+
+    method setPort {value} {
+        ::error [jexception AbstractMethodError setPort]
+    }
+    
+
+    method getUserNameKey {} {
+        ::error [jexception AbstractMethodError getUserNameKey]
+    }
+    
+
+    method getPasswordKey {} {
+        ::error [jexception AbstractMethodError getPasswordKey]
+    }
+}
+jregisterclass {org.allbinary.business.init.db.DatabaseConnectionInfoInterface} ::DatabaseConnectionInfoInterface
+
+namespace eval ::DatabaseConnectionInfoInterface {
 }
 
-
-sub getName {
-    my ($self) = @_;
-    die "abstract method getName";
-}
-
-
-sub getUserName {
-    my ($self) = @_;
-    die "abstract method getUserName";
-}
-
-
-sub getPassword {
-    my ($self) = @_;
-    die "abstract method getPassword";
-}
-
-
-sub getHost {
-    my ($self) = @_;
-    die "abstract method getHost";
-}
-
-
-sub getSchema {
-    my ($self) = @_;
-    die "abstract method getSchema";
-}
-
-
-sub getServer {
-    my ($self) = @_;
-    die "abstract method getServer";
-}
-
-
-sub getPort {
-    my ($self) = @_;
-    die "abstract method getPort";
-}
-
-
-sub setJdbcDriver {
-    my ($self, $value) = @_;
-    die "abstract method setJdbcDriver";
-}
-
-
-sub setName {
-    my ($self, $value) = @_;
-    die "abstract method setName";
-}
-
-
-sub setUserName {
-    my ($self, $value) = @_;
-    die "abstract method setUserName";
-}
-
-
-sub setPassword {
-    my ($self, $value) = @_;
-    die "abstract method setPassword";
-}
-
-
-sub setSchema {
-    my ($self, $value) = @_;
-    die "abstract method setSchema";
-}
-
-
-sub setServer {
-    my ($self, $value) = @_;
-    die "abstract method setServer";
-}
-
-
-sub setPort {
-    my ($self, $value) = @_;
-    die "abstract method setPort";
-}
-
-
-sub getUserNameKey {
-    my ($self) = @_;
-    die "abstract method getUserNameKey";
-}
-
-
-sub getPasswordKey {
-    my ($self) = @_;
-    die "abstract method getPasswordKey";
-}
-
-
-1;
 

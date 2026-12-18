@@ -11,111 +11,109 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.actions.script.condition.processors.output
 
-package org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageTypes;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{vector} = 'org::allbinary::util::BasicArrayListD'->new();
+if {[info object isa class ::ImageTypes]} {
+    oo::define ::ImageTypes superclass ::JObject
+} else {
+oo::class create ::ImageTypes {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new0(@arguments) if scalar(@arguments) == 0;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of ImageTypes takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new0 {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $node) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        my $nodeList = $node->getChildNodes();
-        for (my $index = 0; $index < $nodeList->getLength(); $index++) {
-            my $childNode = $nodeList->item($index);
-            if ($childNode->getNodeName()->compareTo($org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData::TYPE) == 0) {
-                my $nextImageTypeString = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($childNode);
-                $self->getVector()->add('org::allbinary::input::media::image::InputImageType'->getInstance($nextImageTypeString));
+oo::define ::ImageTypes {
+    method initDefaults_ImageTypes {} {
+        my variable vector
+        set vector {}
+    }
+    method initFields_ImageTypes {} {
+        my jset vector [::BasicArrayListD new]
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_ImageTypes
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 0} {
+                lappend jctorCalls [list jctor_ImageTypes_1 {*}$jctorArgs]
+                next 
+                my initFields_ImageTypes
+                break
+            }
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs node
+                lappend jctorCalls [list jctor_ImageTypes_2 {*}$jctorArgs]
+                next 
+                my initFields_ImageTypes
+                break
+            }
+            ::error "No matching ImageTypes constructor for [llength $jctorArgs] arguments"
+        }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_ImageTypes_1 {} {
+    }
+    
+    method jctor_ImageTypes_2 {node} {
+        set nodeList [$node getChildNodes]
+        for {set index 0} {[expr {$index < [$nodeList getLength]}]} {jpostincr index 1} {
+            set childNode [$nodeList item $index]
+            if {[expr {[[$childNode getNodeName] compareTo [::ImageActionScriptOutputData::staticGet_TYPE]] == 0}]} {
+                set nextImageTypeString [::DomNodeHelper::getTextNodeValue $childNode]
+                [my getVector] add [::InputImageType::getInstance $nextImageTypeString]
             } else {
-                die ("ImageTypes Unknown Node");
+                ::error [jexception Exception "ImageTypes Unknown Node"]
             }
         }
-    return $self;
-}
+    }
+    
+    
 
+    method getVector {} {
+        return [my jget vector]
+    }
+    
 
-sub valueOf {
-    my ($class, $anyType) = @_;
-        my $imageTypes = 'org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageTypes'->new();
-        for (my $index = 0; $index < scalar(@{$anyType}); $index++) {
-            my $imageType = 'org::allbinary::input::media::image::InputImageType'->getInstance($anyType->[$index]);
-            $imageTypes->getVector()->add($imageType);
+    method toXmlNode {document} {
+        my variable vector
+        set newNode [$document createElement [::ImageActionScriptOutputData::staticGet_TYPES]]
+        set size [$vector size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set imageType [$vector get $index]
+            $newNode appendChild [::ModDomHelper::createTextNode $document [::ImageActionScriptOutputData::staticGet_TYPE] [$imageType getName]]
         }
-        return $imageTypes;
-}
+        return $newNode
+    }
+    
 
-
-sub getVector {
-    my ($self) = @_;
-        return $self->{vector};
-}
-
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-        my $newNode = $document->createElement($org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData::TYPES);
-        my $size = $self->{vector}->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $imageType = $self->{vector}->get($index);
-            $newNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createTextNode($document, $org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData::TYPE, $imageType->getName()));
-        }
-        return $newNode;
-}
-
-
-sub toString {
-    my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append("ImageTypes: ");
-        my $size = $self->{vector}->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $imageType = $self->{vector}->get($index);
-            $stringBuffer->append($imageType->getName());
-            if ($index < $size - 1) {
-                $stringBuffer->append(", ");
+    method toString {} {
+        my variable vector
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append "ImageTypes: "
+        set size [$vector size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set imageType [$vector get $index]
+            $stringBuffer append [$imageType getName]
+            if {[expr {$index < [jint [expr {$size - 1}]]}]} {
+                $stringBuffer append ", "
             }
         }
-        return $stringBuffer->toString();
+        return [jstr $stringBuffer]
+    }
+}
+jregisterclass {org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageTypes} ::ImageTypes
+
+namespace eval ::ImageTypes {
+    proc valueOf {anyType} {
+        set imageTypes [::ImageTypes new]
+        for {set index 0} {[expr {$index < [$anyType length]}]} {jpostincr index 1} {
+            set imageType [::InputImageType::getInstance [$anyType get $index]]
+            [$imageTypes getVector] add $imageType
+        }
+        return $imageTypes
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::data::tree::dom::DomNodeHelper ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::input::media::image::InputImageType ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
-use org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData ();
-
-1;
 

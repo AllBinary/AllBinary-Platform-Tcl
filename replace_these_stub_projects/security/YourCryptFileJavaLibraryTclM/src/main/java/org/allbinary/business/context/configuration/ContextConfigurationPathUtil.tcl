@@ -1,49 +1,44 @@
 # Generated Code Do Not Modify
+# package org.allbinary.business.context.configuration
 
-package org::allbinary::business::context::configuration::ContextConfigurationPathUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::ContextConfigurationPathUtil]} {
+    oo::define ::ContextConfigurationPathUtil superclass ::JObject
+} else {
+oo::class create ::ContextConfigurationPathUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::ContextConfigurationPathUtil {
+    method initDefaults_ContextConfigurationPathUtil {} {
+    }
+    method initFields_ContextConfigurationPathUtil {} {
+        return
+    }
 
-# throws Exception
-sub getAbFile {
-    my ($class, $contextName) = @_;
-        return undef;
+    constructor {} {
+        next
+    }
+    
+    
+    
+    
+}
+jregisterclass {org.allbinary.business.context.configuration.ContextConfigurationPathUtil} ::ContextConfigurationPathUtil
+
+namespace eval ::ContextConfigurationPathUtil {
+    proc getAbFile {contextName} {
+        return {}
+    }
+    proc getAbPath {contextName} {
+        return {}
+    }
+    proc getPath {} {
+        return {}
+    }
+    proc getFileName {contextName} {
+        return {}
+    }
 }
 
-
-# throws Exception
-sub getAbPath {
-    my ($class, $contextName) = @_;
-        return undef;
-}
-
-
-# throws Exception
-sub getPath {
-    my ($class) = @_;
-        return undef;
-}
-
-
-sub getFileName {
-    my ($class, $contextName) = @_;
-        return undef;
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::path::AbPath ();
-
-1;
 

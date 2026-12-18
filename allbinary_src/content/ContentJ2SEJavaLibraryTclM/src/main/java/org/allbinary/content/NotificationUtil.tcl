@@ -11,57 +11,67 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.content
 
-package org::allbinary::content::NotificationUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use Time::HiRes ();
-use parent -norequire,'java::lang::Object';
-
-tie our $SINGLETON, 'java::lang::LazyStatic', sub { 'org::allbinary::content::NotificationUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{notificationManager} = 'org::allbinary::data::resource::ResourceUtil'->getInstance()->getContext()->getSystemService($org::allbinary::content::Context::NOTIFICATION_SERVICE);
+if {[info object isa class ::NotificationUtil]} {
+    oo::define ::NotificationUtil superclass ::JObject
+} else {
+oo::class create ::NotificationUtil {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+oo::define ::NotificationUtil {
+    method initDefaults_NotificationUtil {} {
+        my variable notificationManager
+        set notificationManager {}
+    }
+    method initFields_NotificationUtil {} {
+        my jset notificationManager [[[::ResourceUtil::getInstance] getContext] getSystemService [::Context::staticGet_NOTIFICATION_SERVICE]]
+        return
+    }
+
+    constructor {} {
+        my initDefaults_NotificationUtil
+        next
+        my initFields_NotificationUtil
+    }
+    
+    
+
+    method notify {command resource message} {
+        set context [[::ResourceUtil::getInstance] getContext]
+        set intent [[::CommandUriAction::getInstance] getIntent $command]
+        set integer [[::ResourceUtil::getInstance] getResourceId $resource]
+        set notification [::Notification new [junbox $integer intValue] $message [clock milliseconds]]
+        set pendingIntent [::PendingIntent::getActivity $context 0 $intent 0]
+        $notification setLatestEventInfo $context [$command getLabel] $message $pendingIntent
+        [my jget notificationManager] notify [[::TsUtil::getInstance] hashCode1 $command] $notification
+    }
+}
+jregisterclass {org.allbinary.content.NotificationUtil} ::NotificationUtil
+
+namespace eval ::NotificationUtil {
+    variable SINGLETONValue {}
+    variable SINGLETONSet 0
+    proc staticGet_SINGLETON {} {
+        variable SINGLETONValue
+        variable SINGLETONSet
+        if {!$SINGLETONSet} {
+            set SINGLETONSet 1
+            set SINGLETONValue [::NotificationUtil new]
+        }
+        return $SINGLETONValue
+    }
+    proc staticSet_SINGLETON {value} {
+        variable SINGLETONValue
+        variable SINGLETONSet
+        set SINGLETONSet 1
+        set SINGLETONValue $value
+    }
+    proc getInstance {} {
+        return [::NotificationUtil::staticGet_SINGLETON]
+    }
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::content::NotificationUtil::SINGLETON;
-}
-
-
-sub notify {
-    my ($self, $command, $resource, $message) = @_;
-        my $context = 'org::allbinary::data::resource::ResourceUtil'->getInstance()->getContext();
-        my $intent = 'org::allbinary::content::CommandUriAction'->getInstance()->getIntent($command);
-        my $integer = 'org::allbinary::data::resource::ResourceUtil'->getInstance()->getResourceId($resource);
-        my $notification = 'org::allbinary::content::Notification'->new(int($integer), $message, int(Time::HiRes::time() * 1000));
-        my $pendingIntent = 'org::allbinary::content::PendingIntent'->getActivity($context, 0, $intent, 0);
-        $notification->setLatestEventInfo($context, $command->getLabel(), $message, $pendingIntent);
-        $self->{notificationManager}->notify('org::allbinary::TsUtil'->getInstance()->hashCode($command), $notification);
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Command ();
-use org::allbinary::data::resource::ResourceUtil ();
-use org::allbinary::TsUtil ();
-use org::allbinary::content::Context ();
-use org::allbinary::content::CommandUriAction ();
-use org::allbinary::content::Notification ();
-use java::lang::System ();
-use org::allbinary::content::PendingIntent ();
-
-1;
 

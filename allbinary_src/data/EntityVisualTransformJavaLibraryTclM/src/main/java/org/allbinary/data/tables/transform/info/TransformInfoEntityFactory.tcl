@@ -11,44 +11,44 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tables.transform.info
 
-package org::allbinary::data::tables::transform::info::TransformInfoEntityFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::TransformInfoEntityFactory]} {
+    oo::define ::TransformInfoEntityFactory superclass ::JObject
+} else {
+oo::class create ::TransformInfoEntityFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::TransformInfoEntityFactory {
+    method initDefaults_TransformInfoEntityFactory {} {
+    }
+    method initFields_TransformInfoEntityFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.data.tables.transform.info.TransformInfoEntityFactory} ::TransformInfoEntityFactory
 
-sub getInstance {
-    my ($class, $transformInfoObjectConfigGeneratorFactoryInterface, $transformInfoObjectConfigAndManipulatorFactoryInterface, $transformInfoFactoryInterface) = @_;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+namespace eval ::TransformInfoEntityFactory {
+    proc getInstance {transformInfoObjectConfigGeneratorFactoryInterface transformInfoObjectConfigAndManipulatorFactoryInterface transformInfoFactoryInterface} {
+        set logUtil [::LogUtil::getInstance]
         try {
-            return 'org::allbinary::data::tables::transform::info::TransformInfoEntity'->new($transformInfoObjectConfigGeneratorFactoryInterface, $transformInfoObjectConfigAndManipulatorFactoryInterface, $transformInfoFactoryInterface);
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            if ($org::allbinary::data::tables::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::data::tables::transform::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{ENTITYFACTORYERROR})) {
-                $logUtil->put($commonStrings->{EXCEPTION}, "TransformInfoEntityFactory", $commonStrings->{GET_INSTANCE}, $e);
+            return [::TransformInfoEntity new $transformInfoObjectConfigGeneratorFactoryInterface $transformInfoObjectConfigAndManipulatorFactoryInterface $transformInfoFactoryInterface]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set commonStrings [::CommonStrings::getInstance]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget ENTITYFACTORYERROR]]} {
+                $logUtil put [$commonStrings jget EXCEPTION] "TransformInfoEntityFactory" [$commonStrings jget GET_INSTANCE] $e
             }
-            return undef;
+            return {}
         }
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::visual::transform::info::TransformInfoFactoryInterface ();
-use org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigAndManipulatorFactoryBase ();
-use org::allbinary::logic::visual::transform::info::objectConfig::generator::TransformInfoObjectConfigGeneratorFactoryInterface ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::data::tables::transform::info::TransformInfoEntity ();
-
-1;
 

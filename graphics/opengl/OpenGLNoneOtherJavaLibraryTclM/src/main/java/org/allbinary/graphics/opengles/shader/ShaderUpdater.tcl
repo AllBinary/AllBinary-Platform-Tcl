@@ -23,8 +23,9 @@ oo::class create ::ShaderUpdater {
 
 oo::define ::ShaderUpdater {
     method initDefaults_ShaderUpdater {} {
-        my jset commonStrings {}
-        my jset rendererStrings {}
+        my variable commonStrings rendererStrings
+        set commonStrings {}
+        set rendererStrings {}
     }
     method initFields_ShaderUpdater {} {
         my jset commonStrings [::CommonStrings::getInstance]

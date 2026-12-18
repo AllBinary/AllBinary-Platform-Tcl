@@ -24,8 +24,9 @@ oo::class create ::AdvancedRTSLayerFormFactory {
 
 oo::define ::AdvancedRTSLayerFormFactory {
     method initDefaults_AdvancedRTSLayerFormFactory {} {
-        my jset logUtil {}
-        my jset scrollSelectionForm {}
+        my variable logUtil scrollSelectionForm
+        set logUtil {}
+        set scrollSelectionForm {}
     }
     method initFields_AdvancedRTSLayerFormFactory {} {
         my jset logUtil [::LogUtil::getInstance]

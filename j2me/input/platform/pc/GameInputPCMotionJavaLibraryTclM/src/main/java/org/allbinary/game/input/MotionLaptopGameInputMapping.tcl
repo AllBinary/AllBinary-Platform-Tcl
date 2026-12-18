@@ -30,9 +30,7 @@ oo::define ::MotionLaptopGameInputMapping {
     }
 
     constructor {} {
-        my initDefaults_MotionLaptopGameInputMapping
         next
-        my initFields_MotionLaptopGameInputMapping
     }
     
 

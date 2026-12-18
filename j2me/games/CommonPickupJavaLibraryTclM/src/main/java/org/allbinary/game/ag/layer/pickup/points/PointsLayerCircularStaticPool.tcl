@@ -30,9 +30,7 @@ oo::define ::PointsLayerCircularStaticPool {
     }
     
     constructor {allbinaryLayerFactoryInterface total} {
-        my initDefaults_PointsLayerCircularStaticPool
         next
-        my initFields_PointsLayerCircularStaticPool
         my [jsupermethod [self class] initAllBinaryLayerCircularPool] $allbinaryLayerFactoryInterface $total
     }
     

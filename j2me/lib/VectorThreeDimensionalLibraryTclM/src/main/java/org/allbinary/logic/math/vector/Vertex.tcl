@@ -23,9 +23,10 @@ oo::class create ::Vertex {
 
 oo::define ::Vertex {
     method initDefaults_Vertex {} {
-        my jset x {}
-        my jset y {}
-        my jset z {}
+        my variable x y z
+        set x {}
+        set y {}
+        set z {}
     }
     method initFields_Vertex {} {
         my jset x [::BasicDecimal new 0]

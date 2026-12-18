@@ -11,68 +11,71 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.taghelpers
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TagHelper}
 
-package admin::taghelpers::BasketHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'admin::taghelpers::TagHelper';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{weblisketSession} = undef;
-    $self->{storeFrontInterface} = undef;
-    $self->{propertiesHashMap} = undef;
-    $self->{pageContext} = undef;
-    $self->{MAX} = 200;
+if {[info object isa class ::BasketHelper]} {
+    oo::define ::BasketHelper superclass ::TagHelper
+} else {
+oo::class create ::BasketHelper {
+    superclass ::TagHelper
+}
 }
 
-
-sub new {
-    my ($class, $hashMap, $pageContext) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{propertiesHashMap} = $hashMap;
-        $self->{pageContext} = $pageContext;
-        my $storeName = $self->{propertiesHashMap}->get('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME});
-        if (defined($storeName)) {
-            $self->{storeFrontInterface} = 'org::allbinary::business::context::modules::storefront::StoreFrontFactory'->getInstance($storeName);
+oo::define ::BasketHelper {
+    method initDefaults_BasketHelper {} {
+        my variable logUtil weblisketSession storeFrontInterface propertiesHashMap pageContext MAX
+        set logUtil {}
+        set weblisketSession {}
+        set storeFrontInterface {}
+        set propertiesHashMap {}
+        set pageContext {}
+        set MAX 0
+    }
+    method initFields_BasketHelper {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        
+        
+        my jset MAX 200
+        return
+    }
+    
+    constructor {hashMap pageContext} {
+        my initDefaults_BasketHelper
+        next
+        my initFields_BasketHelper
+        my jset propertiesHashMap $hashMap
+        my jset pageContext $pageContext
+        set storeName [[my jget propertiesHashMap] get [[::StoreFrontData::getInstance] jget NAME]]
+        if {[expr {$storeName ne {}}]} {
+            my jset storeFrontInterface [::StoreFrontFactory::getInstance $storeName]
         }
-        $self->{weblisketSession} = 'org::allbinary::logic::communication::http::request::session::WeblisketSession'->new($hashMap, $pageContext);
-    return $self;
-}
+        my jset weblisketSession [::WeblisketSession new $hashMap $pageContext]
+    }
+    
 
-
-sub isBasketEmpty {
-    my ($self) = @_;
+    method isBasketEmpty {} {
         try {
-            my $basket = $self->{weblisketSession}->getOrder()->getBasket();
-            if (int($basket->getNumberOfItems()) <= 0) {
-                return 1;
+            set basket [[[my jget weblisketSession] getOrder] getBasket]
+            if {[expr {[junbox [$basket getNumberOfItems] intValue] <= 0}]} {
+                return true
             } else {
-                return 0;
+                return false
             }
-        } catch ($e) {
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "isBasketEmpty()", $e);
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "isBasketEmpty()" $e
             }
-            return 1;
+            return true
         }
+    }
+}
+jregisterclass {admin.taghelpers.BasketHelper} ::BasketHelper
+
+namespace eval ::BasketHelper {
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::business::context::modules::storefront::StoreFrontData ();
-use org::allbinary::business::context::modules::storefront::StoreFrontFactory ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::business::user::commerce::inventory::basket::BasketInterface ();
-use org::allbinary::logic::communication::http::request::session::WeblisketSession ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use admin::taghelpers::TagHelper ();
-
-1;
 

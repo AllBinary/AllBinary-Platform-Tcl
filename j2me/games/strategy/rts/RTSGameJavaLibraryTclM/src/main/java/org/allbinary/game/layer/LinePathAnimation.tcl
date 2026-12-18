@@ -29,9 +29,7 @@ oo::define ::LinePathAnimation {
     }
 
     constructor {} {
-        my initDefaults_LinePathAnimation
         next
-        my initFields_LinePathAnimation
     }
     
     

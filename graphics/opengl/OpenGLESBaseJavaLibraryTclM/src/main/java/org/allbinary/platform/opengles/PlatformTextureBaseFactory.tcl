@@ -23,7 +23,8 @@ oo::class create ::PlatformTextureBaseFactory {
 
 oo::define ::PlatformTextureBaseFactory {
     method initDefaults_PlatformTextureBaseFactory {} {
-        my jset commonStrings {}
+        my variable commonStrings
+        set commonStrings {}
     }
     method initFields_PlatformTextureBaseFactory {} {
         my jset commonStrings [::CommonStrings::getInstance]

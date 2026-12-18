@@ -29,9 +29,7 @@ oo::define ::AllBinaryCollisionManager {
     }
     
     constructor {} {
-        my initDefaults_AllBinaryCollisionManager
         next
-        my initFields_AllBinaryCollisionManager
     }
     
     

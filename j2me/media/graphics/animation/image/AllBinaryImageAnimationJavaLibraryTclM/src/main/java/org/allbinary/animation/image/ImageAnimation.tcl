@@ -24,8 +24,9 @@ oo::class create ::ImageAnimation {
 
 oo::define ::ImageAnimation {
     method initDefaults_ImageAnimation {} {
-        my jset image {}
-        my jset anchor 0
+        my variable image anchor
+        set image {}
+        set anchor 0
     }
     method initFields_ImageAnimation {} {
         

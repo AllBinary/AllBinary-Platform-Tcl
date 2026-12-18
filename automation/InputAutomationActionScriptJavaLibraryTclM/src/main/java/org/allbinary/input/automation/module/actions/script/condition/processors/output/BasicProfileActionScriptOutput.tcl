@@ -11,52 +11,61 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.actions.script.condition.processors.output
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicProfileActionScriptProcessor}
 
-package org::allbinary::input::automation::module::actions::script::condition::processors::output::BasicProfileActionScriptOutput;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::input::automation::actions::script::condition::processors::BasicProfileActionScriptProcessor','org::allbinary::input::automation::module::actions::script::condition::processors::output::ProfileActionScriptOutputInterface';
-
-
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new2(@arguments) if scalar(@arguments) == 2;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of BasicProfileActionScriptOutput takes " . scalar(@arguments) . " arguments";
+if {[info object isa class ::BasicProfileActionScriptOutput]} {
+    oo::define ::BasicProfileActionScriptOutput superclass ::BasicProfileActionScriptProcessor
+} else {
+oo::class create ::BasicProfileActionScriptOutput {
+    superclass ::BasicProfileActionScriptProcessor
+}
 }
 
+oo::define ::BasicProfileActionScriptOutput {
+    method initDefaults_BasicProfileActionScriptOutput {} {
+    }
+    method initFields_BasicProfileActionScriptOutput {} {
+        return
+    }
+    
+    constructor {args} {
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 2} {
+                lassign $jctorArgs label node
+                lappend jctorCalls [list jctor_BasicProfileActionScriptOutput_1 {*}$jctorArgs]
+                next $label $node
+                break
+            }
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs label
+                lappend jctorCalls [list jctor_BasicProfileActionScriptOutput_2 {*}$jctorArgs]
+                next $label
+                break
+            }
+            ::error "No matching BasicProfileActionScriptOutput constructor for [llength $jctorArgs] arguments"
+        }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_BasicProfileActionScriptOutput_1 {label node} {
+        
+    }
+    
+    method jctor_BasicProfileActionScriptOutput_2 {label} {
+        
+    }
+    
 
-sub _new2 {
-    my ($class, $label, $node) = @_;
-    my $self = $class->SUPER::new($label, $node);
-        # super(...) made $self above
-    return $self;
+    method toXmlNode {document} {
+        set node [$document createElement [::GenericProfileActionScriptOutputData::staticGet_NAME]]
+        return $node
+    }
+}
+jregisterclass {org.allbinary.input.automation.module.actions.script.condition.processors.output.BasicProfileActionScriptOutput} ::BasicProfileActionScriptOutput {::ProfileActionScriptOutputInterface}
+
+namespace eval ::BasicProfileActionScriptOutput {
 }
 
-
-sub _new1 {
-    my ($class, $label) = @_;
-    my $self = $class->SUPER::new($label);
-        # super(...) made $self above
-    return $self;
-}
-
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-        my $node = $document->createElement($org::allbinary::input::automation::module::actions::script::condition::processors::output::GenericProfileActionScriptOutputData::NAME);
-        return $node;
-}
-
-use java::lang::Object ();
-use org::allbinary::input::automation::actions::script::condition::processors::BasicProfileActionScriptProcessor ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::input::automation::module::actions::script::condition::processors::output::ProfileActionScriptOutputInterface ();
-use org::allbinary::input::automation::module::actions::script::condition::processors::output::GenericProfileActionScriptOutputData ();
-
-1;
 

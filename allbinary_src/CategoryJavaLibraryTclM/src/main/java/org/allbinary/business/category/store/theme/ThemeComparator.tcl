@@ -11,32 +11,37 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.category.store.theme
 
-package org::allbinary::business::category::store::theme::ThemeComparator;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::ThemeComparator]} {
+    oo::define ::ThemeComparator superclass ::JObject
+} else {
+oo::class create ::ThemeComparator {
+    superclass ::JObject
+}
 }
 
+oo::define ::ThemeComparator {
+    method initDefaults_ThemeComparator {} {
+    }
+    method initFields_ThemeComparator {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
 
-sub compare {
-    my ($self, $anyType, $object2) = @_;
-        my $string = $anyType;
-        my $string2 = $object2;
-        return ($string cmp $string2);
+    method compare {anyType object2} {
+        set string $anyType
+        set string2 $object2
+        return [jcompareto $string $string2]
+    }
+}
+jregisterclass {org.allbinary.business.category.store.theme.ThemeComparator} ::ThemeComparator {::Comparator}
+
+namespace eval ::ThemeComparator {
 }
 
-use java::lang::Object ();
-# use java::util::Comparator ();
-
-1;
 

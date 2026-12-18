@@ -23,9 +23,10 @@ oo::class create ::Intermission {
 
 oo::define ::Intermission {
     method initDefaults_Intermission {} {
-        my jset enabled false
-        my jset timeElapsedHelper {}
-        my jset intermissionEnableListener {}
+        my variable enabled timeElapsedHelper intermissionEnableListener
+        set enabled false
+        set timeElapsedHelper {}
+        set intermissionEnableListener {}
     }
     method initFields_Intermission {} {
         

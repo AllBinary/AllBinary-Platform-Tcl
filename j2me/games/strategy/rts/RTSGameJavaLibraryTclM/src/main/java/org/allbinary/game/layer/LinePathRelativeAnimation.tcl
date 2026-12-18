@@ -30,9 +30,7 @@ oo::define ::LinePathRelativeAnimation {
     }
 
     constructor {} {
-        my initDefaults_LinePathRelativeAnimation
         next
-        my initFields_LinePathRelativeAnimation
     }
     
     

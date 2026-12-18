@@ -30,9 +30,7 @@ oo::define ::ValidatorBase {
     
     
     constructor {} {
-        my initDefaults_ValidatorBase
         next
-        my initFields_ValidatorBase
     }
     
 

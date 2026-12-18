@@ -24,10 +24,11 @@ oo::class create ::TouchButtonsPaintable {
 
 oo::define ::TouchButtonsPaintable {
     method initDefaults_TouchButtonsPaintable {} {
-        my jset foregroundBasicColor {}
-        my jset foregroundColor 0
-        my jset basicSetColorUtil {}
-        my jset touchButtonFactory {}
+        my variable foregroundBasicColor foregroundColor basicSetColorUtil touchButtonFactory
+        set foregroundBasicColor {}
+        set foregroundColor 0
+        set basicSetColorUtil {}
+        set touchButtonFactory {}
     }
     method initFields_TouchButtonsPaintable {} {
         

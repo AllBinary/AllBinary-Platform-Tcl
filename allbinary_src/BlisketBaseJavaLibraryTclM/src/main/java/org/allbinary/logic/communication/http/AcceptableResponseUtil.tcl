@@ -11,65 +11,85 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.http
 
-package org::allbinary::logic::communication::http::AcceptableResponseUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::communication::http::AcceptableResponseUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{candidateVector} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{tagNameVector} = 'org::allbinary::util::BasicArrayListD'->new();
+if {[info object isa class ::AcceptableResponseUtil]} {
+    oo::define ::AcceptableResponseUtil superclass ::JObject
+} else {
+oo::class create ::AcceptableResponseUtil {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+oo::define ::AcceptableResponseUtil {
+    method initDefaults_AcceptableResponseUtil {} {
+        my variable candidateVector tagNameVector
+        set candidateVector {}
+        set tagNameVector {}
+    }
+    method initFields_AcceptableResponseUtil {} {
+        my jset candidateVector [::BasicArrayListD new]
+        my jset tagNameVector [::BasicArrayListD new]
+        return
+    }
+
+    constructor {} {
+        my initDefaults_AcceptableResponseUtil
+        next
+        my initFields_AcceptableResponseUtil
+    }
+    
+    
+    
+
+    method get {index} {
+        return [[my jget candidateVector] get $index]
+    }
+    
+
+    method getTagName {index} {
+        return [[my jget tagNameVector] get $index]
+    }
+    
+
+    method size {} {
+        return [[my jget candidateVector] size]
+    }
+}
+jregisterclass {org.allbinary.logic.communication.http.AcceptableResponseUtil} ::AcceptableResponseUtil
+
+namespace eval ::AcceptableResponseUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        jclinit
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::AcceptableResponseUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        jclinit
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    variable jclinitDone 0
+    proc jclinit {} {
+        variable jclinitDone
+        if {$jclinitDone} {return}
+        set jclinitDone 1
+        # Java static initializer
+        [::TsUtil::getInstance] hashCode1 [[::AcceptableResponseFactory::getInstance] jget HTML]
+        return
+    }
+    proc getInstance {} {
+        return [::AcceptableResponseUtil::staticGet_instance]
+    }
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::communication::http::AcceptableResponseUtil::instance;
-}
-
-
-{ # Java static initializer
-        'org::allbinary::TsUtil'->getInstance()->hashCode('org::allbinary::logic::communication::http::AcceptableResponseFactory'->getInstance()->{HTML});
-}
-
-
-sub get {
-    my ($self, $index) = @_;
-        return $self->{candidateVector}->get($index);
-}
-
-
-sub getTagName {
-    my ($self, $index) = @_;
-        return $self->{tagNameVector}->get($index);
-}
-
-
-sub size {
-    my ($self) = @_;
-        return $self->{candidateVector}->size();
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::TsUtil ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::http::AcceptableResponseFactory ();
-
-1;
 

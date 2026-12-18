@@ -24,11 +24,12 @@ oo::class create ::FlagGameResources {
 
 oo::define ::FlagGameResources {
     method initDefaults_FlagGameResources {} {
-        my jset NAME {}
-        my jset RESOURCE_ICON_ANIMATION {}
-        my jset RESOURCE_ICON_BUILD {}
-        my jset RESOURCE_ICON {}
-        my jset ICON_SIZE {}
+        my variable NAME RESOURCE_ICON_ANIMATION RESOURCE_ICON_BUILD RESOURCE_ICON ICON_SIZE
+        set NAME {}
+        set RESOURCE_ICON_ANIMATION {}
+        set RESOURCE_ICON_BUILD {}
+        set RESOURCE_ICON {}
+        set ICON_SIZE {}
     }
     method initFields_FlagGameResources {} {
         my jset NAME [[::StringUtil::getInstance] jget EMPTY_STRING]
@@ -48,6 +49,7 @@ oo::define ::FlagGameResources {
     method append {args} {
         if {[llength $args] == 2} {
             lassign $args ROOT sizeString
+        my variable ICON_SIZE
         my [jsupermethod [self class] append] $ROOT $sizeString
         set string [[::GameGraphicsResourceUtil::getInstance] getName]
         [::BasicGameResources::staticGet_stringBuffer] delete 0 [[::BasicGameResources::staticGet_stringBuffer] length]
@@ -64,13 +66,13 @@ oo::define ::FlagGameResources {
         [::BasicGameResources::staticGet_stringBuffer] append $ROOT
         [::BasicGameResources::staticGet_stringBuffer] append [::FlagGameResources::staticGet_ICON]
         [::BasicGameResources::staticGet_stringBuffer] append $string
-        [::BasicGameResources::staticGet_stringBuffer] append [my jget ICON_SIZE]
+        [::BasicGameResources::staticGet_stringBuffer] append $ICON_SIZE
         my jset RESOURCE_ICON [jstr [::BasicGameResources::staticGet_stringBuffer]]
         [::BasicGameResources::staticGet_stringBuffer] delete 0 [[::BasicGameResources::staticGet_stringBuffer] length]
         [::BasicGameResources::staticGet_stringBuffer] append $ROOT
         [::BasicGameResources::staticGet_stringBuffer] append [::FlagGameResources::staticGet_ICON_BUILD]
         [::BasicGameResources::staticGet_stringBuffer] append $string
-        [::BasicGameResources::staticGet_stringBuffer] append [my jget ICON_SIZE]
+        [::BasicGameResources::staticGet_stringBuffer] append $ICON_SIZE
         my jset RESOURCE_ICON_BUILD [jstr [::BasicGameResources::staticGet_stringBuffer]]
             return
         }

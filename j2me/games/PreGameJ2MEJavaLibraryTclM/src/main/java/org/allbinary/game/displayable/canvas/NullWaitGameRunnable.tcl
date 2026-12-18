@@ -30,9 +30,7 @@ oo::define ::NullWaitGameRunnable {
     }
 
     constructor {} {
-        my initDefaults_NullWaitGameRunnable
         next
-        my initFields_NullWaitGameRunnable
     }
     
 }

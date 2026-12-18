@@ -23,8 +23,9 @@ oo::class create ::LayerProcessor {
 
 oo::define ::LayerProcessor {
     method initDefaults_LayerProcessor {} {
-        my jset commonStrings {}
-        my jset layerManager {}
+        my variable commonStrings layerManager
+        set commonStrings {}
+        set layerManager {}
     }
     method initFields_LayerProcessor {} {
         my jset commonStrings [::CommonStrings::getInstance]

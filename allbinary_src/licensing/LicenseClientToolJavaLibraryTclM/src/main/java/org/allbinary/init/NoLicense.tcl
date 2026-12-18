@@ -11,31 +11,34 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.init
 
-package org::allbinary::init::NoLicense;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::NoLicense]} {
+    oo::define ::NoLicense superclass ::JObject
+} else {
+oo::class create ::NoLicense {
+    superclass ::JObject
+}
 }
 
+oo::define ::NoLicense {
+    method initDefaults_NoLicense {} {
+    }
+    method initFields_NoLicense {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.init.NoLicense} ::NoLicense
 
-# throws Exception
-sub init {
-    my ($class, $classLoader, $pathString) = @_;
-        'org::allbinary::globals::Globals'->init($classLoader, $pathString);
+namespace eval ::NoLicense {
+    proc init {classLoader pathString} {
+        ::Globals::init $classLoader $pathString
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::globals::Globals ();
-
-1;
 

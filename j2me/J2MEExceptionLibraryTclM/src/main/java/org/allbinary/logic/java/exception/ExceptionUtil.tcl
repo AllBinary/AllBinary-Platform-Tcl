@@ -24,8 +24,9 @@ oo::class create ::ExceptionUtil {
 
 oo::define ::ExceptionUtil {
     method initDefaults_ExceptionUtil {} {
-        my jset PRETEND_EXCEPTION {}
-        my jset NONE {}
+        my variable PRETEND_EXCEPTION NONE
+        set PRETEND_EXCEPTION {}
+        set NONE {}
     }
     method initFields_ExceptionUtil {} {
         my jset PRETEND_EXCEPTION [jexception Exception "Not Really An Exception"]
@@ -45,7 +46,7 @@ oo::define ::ExceptionUtil {
         set bs [::ByteArrayOutputStream new]
         $e printStackTrace
         set output [jstr $bs]
-        return $output
+        return [jstringfrom $output]
     }
 }
 jregisterclass {org.allbinary.logic.java.exception.ExceptionUtil} ::ExceptionUtil

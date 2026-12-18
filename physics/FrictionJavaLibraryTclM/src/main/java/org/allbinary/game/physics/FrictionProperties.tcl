@@ -29,9 +29,7 @@ oo::define ::FrictionProperties {
     }
     
     constructor {} {
-        my initDefaults_FrictionProperties
         next
-        my initFields_FrictionProperties
     }
     
 

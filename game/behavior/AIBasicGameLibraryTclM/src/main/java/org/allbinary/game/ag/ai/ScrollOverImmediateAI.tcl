@@ -30,9 +30,7 @@ oo::define ::ScrollOverImmediateAI {
     }
     
     constructor {ownerLayerInterface gameInput} {
-        my initDefaults_ScrollOverImmediateAI
         next $ownerLayerInterface $gameInput
-        my initFields_ScrollOverImmediateAI
     }
     
 

@@ -23,10 +23,11 @@ oo::class create ::GamePersistanceStrings {
 
 oo::define ::GamePersistanceStrings {
     method initDefaults_GamePersistanceStrings {} {
-        my jset SAVED_GAME_RECORD_ID {}
-        my jset SAVED_GAME_CONFIGURATION_RECORD_ID {}
-        my jset DEFAULT_INPUT_MAPPING_RECORD_ID {}
-        my jset SAVED_INPUT_CONFIGURATION_RECORD_ID {}
+        my variable SAVED_GAME_RECORD_ID SAVED_GAME_CONFIGURATION_RECORD_ID DEFAULT_INPUT_MAPPING_RECORD_ID SAVED_INPUT_CONFIGURATION_RECORD_ID
+        set SAVED_GAME_RECORD_ID {}
+        set SAVED_GAME_CONFIGURATION_RECORD_ID {}
+        set DEFAULT_INPUT_MAPPING_RECORD_ID {}
+        set SAVED_INPUT_CONFIGURATION_RECORD_ID {}
     }
     method initFields_GamePersistanceStrings {} {
         my jset SAVED_GAME_RECORD_ID "_SG"

@@ -11,42 +11,46 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.generic.configuration.profile
 
-# Java interface
-package org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerTypeInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getName {
-    my ($self) = @_;
-    die "abstract method getName";
+if {[info object isa class ::GenericProfileDataWorkerTypeInterface]} {
+    oo::define ::GenericProfileDataWorkerTypeInterface superclass ::JObject
+} else {
+oo::class create ::GenericProfileDataWorkerTypeInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::GenericProfileDataWorkerTypeInterface {
+    method initDefaults_GenericProfileDataWorkerTypeInterface {} {
+    }
+    method initFields_GenericProfileDataWorkerTypeInterface {} {
+        return
+    }
+    
 
-sub setName {
-    my ($self, $name) = @_;
-    die "abstract method setName";
+    method getName {} {
+        ::error [jexception AbstractMethodError getName]
+    }
+    
+
+    method setName {name} {
+        ::error [jexception AbstractMethodError setName]
+    }
+    
+
+    method toString {} {
+        ::error [jexception AbstractMethodError toString]
+    }
+    
+
+    method toXmlNode {document} {
+        ::error [jexception AbstractMethodError toXmlNode]
+    }
+}
+jregisterclass {org.allbinary.input.automation.module.generic.configuration.profile.GenericProfileDataWorkerTypeInterface} ::GenericProfileDataWorkerTypeInterface
+
+namespace eval ::GenericProfileDataWorkerTypeInterface {
 }
 
-
-sub toString {
-    my ($self) = @_;
-    die "abstract method toString";
-}
-
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-    die "abstract method toXmlNode";
-}
-
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-
-1;
 

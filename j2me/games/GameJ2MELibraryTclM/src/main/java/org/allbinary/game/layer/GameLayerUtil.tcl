@@ -29,9 +29,7 @@ oo::define ::GameLayerUtil {
     }
     
     constructor {} {
-        my initDefaults_GameLayerUtil
         next
-        my initFields_GameLayerUtil
     }
     
     

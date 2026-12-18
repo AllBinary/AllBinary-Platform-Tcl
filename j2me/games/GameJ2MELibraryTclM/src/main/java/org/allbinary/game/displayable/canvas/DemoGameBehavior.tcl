@@ -23,7 +23,8 @@ oo::class create ::DemoGameBehavior {
 
 oo::define ::DemoGameBehavior {
     method initDefaults_DemoGameBehavior {} {
-        my jset logUtil {}
+        my variable logUtil
+        set logUtil {}
     }
     method initFields_DemoGameBehavior {} {
         my jset logUtil [::LogUtil::getInstance]

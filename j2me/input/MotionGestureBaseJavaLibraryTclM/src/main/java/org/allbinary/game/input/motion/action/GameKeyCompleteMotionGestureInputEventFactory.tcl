@@ -23,8 +23,9 @@ oo::class create ::GameKeyCompleteMotionGestureInputEventFactory {
 
 oo::define ::GameKeyCompleteMotionGestureInputEventFactory {
     method initDefaults_GameKeyCompleteMotionGestureInputEventFactory {} {
-        my jset logUtil {}
-        my jset eventList {}
+        my variable logUtil eventList
+        set logUtil {}
+        set eventList {}
     }
     method initFields_GameKeyCompleteMotionGestureInputEventFactory {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -46,9 +47,10 @@ oo::define ::GameKeyCompleteMotionGestureInputEventFactory {
     
 
     method updateAll {} {
-        [my jget logUtil] putF [jstr [[[::StringMaker new] append [[::CommonLabels::getInstance] jget START_LABEL]] appendint [[my jget eventList] size]]] [self] "updateAll"
-        for {set index [jint [expr {[[my jget eventList] size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
-            set gameKeyCompleteMotionGestureInputEvent [[[my jget eventList] jget objectArray] get $index]
+        my variable eventList
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append [[::CommonLabels::getInstance] jget START_LABEL]] appendint [$eventList size]]] [self] "updateAll"
+        for {set index [jint [expr {[$eventList size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+            set gameKeyCompleteMotionGestureInputEvent [[$eventList jget objectArray] get $index]
             $gameKeyCompleteMotionGestureInputEvent update
         }
     }

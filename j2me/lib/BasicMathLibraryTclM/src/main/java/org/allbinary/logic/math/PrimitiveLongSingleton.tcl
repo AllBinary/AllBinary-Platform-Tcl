@@ -23,11 +23,12 @@ oo::class create ::PrimitiveLongSingleton {
 
 oo::define ::PrimitiveLongSingleton {
     method initDefaults_PrimitiveLongSingleton {} {
-        my jset UNK {}
-        my jset NUMBER_ARRAY {}
-        my jset NUMBER_CHAR_ARRAY {}
-        my jset NUMBER_CHAR_ARRAYS {}
-        my jset ZERO {}
+        my variable UNK NUMBER_ARRAY NUMBER_CHAR_ARRAY NUMBER_CHAR_ARRAYS ZERO
+        set UNK {}
+        set NUMBER_ARRAY {}
+        set NUMBER_CHAR_ARRAY {}
+        set NUMBER_CHAR_ARRAYS {}
+        set ZERO {}
     }
     method initFields_PrimitiveLongSingleton {} {
         my jset UNK [jarrayfrom [list [scan "U" %c] [scan "n" %c] [scan "k" %c]] {CHAR}]
@@ -47,9 +48,10 @@ oo::define ::PrimitiveLongSingleton {
     
 
     method getNumberFromChar {numberAsChar} {
-        set size [[my jget NUMBER_CHAR_ARRAY] length]
+        my variable NUMBER_CHAR_ARRAY
+        set size [$NUMBER_CHAR_ARRAY length]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-            if {[expr {[[my jget NUMBER_CHAR_ARRAY] get $index] == $numberAsChar}]} {
+            if {[expr {[$NUMBER_CHAR_ARRAY get $index] == $numberAsChar}]} {
                 return [[my jget NUMBER_ARRAY] get $index]
             }
         }

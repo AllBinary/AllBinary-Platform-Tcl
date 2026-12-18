@@ -12,8 +12,9 @@ oo::class create ::ObjectPermutationVisitor {
 
 oo::define ::ObjectPermutationVisitor {
     method initDefaults_ObjectPermutationVisitor {} {
-        my jset data {}
-        my jset stringBuilder {}
+        my variable data stringBuilder
+        set data {}
+        set stringBuilder {}
     }
     method initFields_ObjectPermutationVisitor {} {
         
@@ -30,8 +31,9 @@ oo::define ::ObjectPermutationVisitor {
     
 
     method visit {anyType} {
-        [my jget stringBuilder] delete 0 [[my jget stringBuilder] length]
-        my print [my jget data] [my jget stringBuilder]
+        my variable stringBuilder
+        $stringBuilder delete 0 [$stringBuilder length]
+        my print [my jget data] $stringBuilder
         return [[::NullUtil::getInstance] jget NULL_OBJECT]
     }
     

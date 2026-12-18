@@ -24,17 +24,18 @@ oo::class create ::BuildingLayer {
 
 oo::define ::BuildingLayer {
     method initDefaults_BuildingLayer {} {
-        my jset buildingLevelCost 0
-        my jset productivity 0
-        my jset efficiency 0
-        my jset efficiencyPerLevel 0
-        my jset trackingEvent {}
-        my jset damageFloaters {}
-        my jset damageFloatersPaintableInterface {}
-        my jset healthBar {}
-        my jset pathsHashtable {}
-        my jset local false
-        my jset timeDelayHelper {}
+        my variable buildingLevelCost productivity efficiency efficiencyPerLevel trackingEvent damageFloaters damageFloatersPaintableInterface healthBar pathsHashtable local timeDelayHelper
+        set buildingLevelCost 0
+        set productivity 0
+        set efficiency 0
+        set efficiencyPerLevel 0
+        set trackingEvent {}
+        set damageFloaters {}
+        set damageFloatersPaintableInterface {}
+        set healthBar {}
+        set pathsHashtable {}
+        set local false
+        set timeDelayHelper {}
     }
     method initFields_BuildingLayer {} {
         
@@ -73,6 +74,7 @@ oo::define ::BuildingLayer {
     
 
     method initVisibility {rtsPlayerLayerInterface} {
+        my variable local
         set advancedRTSPlayerLayerInterface $rtsPlayerLayerInterface
         if {[$advancedRTSPlayerLayerInterface isLocalPlayer]} {
             my jset local true
@@ -104,6 +106,7 @@ oo::define ::BuildingLayer {
     
 
     method processBuiltTick {allBinaryLayerManager} {
+        my variable timeDelayHelper
         if {[[my getHealthInterface] isDamaged]} {
             my setAnimationInterface [my jget destroyAnimationInterface]
         }
@@ -111,7 +114,7 @@ oo::define ::BuildingLayer {
             if {[my isReadyForExplosion]} {
                 set currentFrame [[my jget destroyAnimationInterface] getFrame]
                 set size [jint [expr {[[my jget destroyAnimationInterface] getSize] - 1}]]
-                if {[expr {[expr {$currentFrame == $size}] && [expr {![[my jget timeDelayHelper] isTimeTNT]}]}]} {
+                if {[expr {[expr {$currentFrame == $size}] && [expr {![$timeDelayHelper isTimeTNT]}]}]} {
                     if {[expr {![[my getHealthInterface] isAlive]}]} {
                         my setDestroyed true
                     }
@@ -123,7 +126,7 @@ oo::define ::BuildingLayer {
                 [::SecondaryPlayerQueueFactory::getInstance] add [::ExplosionBasicSound::getInstance]
                 [my jget shakeListener] onSmallShakeEvent
                 [my jget vibration] vibrate [my jget duration] 0 0
-                [my jget timeDelayHelper] setStartTimeTNT
+                $timeDelayHelper setStartTimeTNT
                 my setReadyForExplosion true
             }
         } else {

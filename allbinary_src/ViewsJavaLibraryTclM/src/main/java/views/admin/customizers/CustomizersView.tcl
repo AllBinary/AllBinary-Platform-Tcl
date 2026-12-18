@@ -11,104 +11,90 @@
 # Created By: Travis Berthelot
 #   
 # Generated Code Do Not Modify
+# package views.admin.customizers
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::HttpStoreComponentView}
 
-package views::admin::customizers::CustomizersView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'views::business::context::modules::storefront::HttpStoreComponentView','org::allbinary::data::tree::dom::DomNodeInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{customizersVector} = undef;
+if {[info object isa class ::CustomizersView]} {
+    oo::define ::CustomizersView superclass ::HttpStoreComponentView
+} else {
+oo::class create ::CustomizersView {
+    superclass ::HttpStoreComponentView
+}
 }
 
+oo::define ::CustomizersView {
+    method initDefaults_CustomizersView {} {
+        my variable logUtil commonStrings customizersVector
+        set logUtil {}
+        set commonStrings {}
+        set customizersVector {}
+    }
+    method initFields_CustomizersView {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        
+        return
+    }
+    
+    constructor {transformInfoInterface} {
+        my initDefaults_CustomizersView
+        next $transformInfoInterface
+        my initFields_CustomizersView
+        my jset customizersVector [[::TransformInfoEntityBuilder::getInstance] getNames [[my getWeblisketSession] getStoreName]]
+    }
+    
 
-sub new {
-    my ($class, $transformInfoInterface) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{customizersVector} = 'org::allbinary::data::tables::transform::info::TransformInfoEntityBuilder'->getInstance()->getNames($self->getWeblisketSession()->getStoreName());
-    return $self;
-}
-
-
-sub toXmlNode {
-    my ($self, $document) = @_;
+    method toXmlNode {document} {
+        my variable customizersVector
         try {
-            my $node = $document->createElement($org::allbinary::logic::visual::transform::template::customizer::TransformTemplateCustomizersData::NAME);
-            my $unsortedCustomizerViewVector = 'org::allbinary::util::BasicArrayListD'->new();
-            my $size = $self->{customizersVector}->size();
-            for (my $index = 0; $index < $size; $index++) {
-                my $viewName = $self->{customizersVector}->get($index);
-                if (index($viewName, $org::allbinary::logic::visual::transform::info::CustomizerTransformInfoData::NAME) > 0 && index($viewName, $org::allbinary::globals::GLOBALS2::EDIT) > 0 && index($viewName, 'org::allbinary::logic::visual::transform::template::customizer::bodies::BodyData'->getInstance()->{VIEWNAMEKEY}) > 0 && index($viewName, 'org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleData'->getInstance()->{VIEWNAMEKEY}) > 0) {
-                    $unsortedCustomizerViewVector->add($viewName);
+            set node [$document createElement [::TransformTemplateCustomizersData::staticGet_NAME]]
+            set unsortedCustomizerViewVector [::BasicArrayListD new]
+            set size [$customizersVector size]
+            for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                set viewName [$customizersVector get $index]
+                if {[expr {[expr {[expr {[expr {[jstringfind $viewName [::CustomizerTransformInfoData::staticGet_NAME] first] > 0}] && [expr {[jstringfind $viewName [::GLOBALS2::staticGet_EDIT] first] > 0}]}] && [expr {[jstringfind $viewName [[::BodyData::getInstance] jget VIEWNAMEKEY] first] > 0}]}] && [expr {[jstringfind $viewName [[::TitleData::getInstance] jget VIEWNAMEKEY] first] > 0}]}]} {
+                    $unsortedCustomizerViewVector add $viewName
                 }
             }
-            my $objectArray = $unsortedCustomizerViewVector->toArray();
-            'java::util::Arrays'->sort($objectArray, 'org::allbinary::logic::control::sort::StringComparator'->new());
-            for (my $index = 0; $index < scalar(@{$objectArray}); $index++) {
-                my $viewName = $objectArray->[$index];
-                my $viewNameNode = 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $org::allbinary::logic::visual::transform::template::customizer::TransformTemplateCustomizerData::NAME, $viewName, 'org::allbinary::logic::visual::transform::template::util::TransformTemplateCustomizerUtil'->getInstance()->getPageNameHack($viewName, $self->getWeblisketSession()->getStoreName()));
-                $node->appendChild($viewNameNode);
+            set objectArray [$unsortedCustomizerViewVector toArray]
+            ::Arrays::sort $objectArray [::StringComparator new]
+            for {set index 0} {[expr {$index < [$objectArray length]}]} {jpostincr index 1} {
+                set viewName [$objectArray get $index]
+                set viewNameNode [::ModDomHelper::createNameValueNodes $document [::TransformTemplateCustomizerData::staticGet_NAME] $viewName [[::TransformTemplateCustomizerUtil::getInstance] getPageNameHack $viewName [[my getWeblisketSession] getStoreName]]]
+                $node appendChild $viewNameNode
             }
-            return $node;
-        } catch ($e) {
-            if ($views::admin::customizers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::admin::customizers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{XSLLOGGINGERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, "toXmlNode", $e);
+            return $node
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget XSLLOGGINGERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget FAILURE] [self] "toXmlNode" $e
             }
-            return undef;
+            return {}
         }
-}
+    }
+    
 
+    method addDomNodeInterfaces {} {
+        my addDomNodeInterface [self]
+    }
+    
 
-sub addDomNodeInterfaces {
-    my ($self) = @_;
-        $self->addDomNodeInterface($self);
-}
-
-
-# throws Exception
-sub view {
-    my ($self) = @_;
+    method view {} {
         try {
-            $self->addDomNodeInterfaces();
-            return $self->SUPER::view();
-        } catch ($e) {
-            if ($views::admin::customizers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::admin::customizers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "view()", $e);
+            my addDomNodeInterfaces
+            return [my [jsupermethod [self class] view]]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "view()" $e
             }
-            die $e;
+            ::error $e
         }
+    }
+}
+jregisterclass {views.admin.customizers.CustomizersView} ::CustomizersView {::DomNodeInterface}
+
+namespace eval ::CustomizersView {
 }
 
-use java::lang::Object ();
-# use java::util::Arrays ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::data::tables::transform::info::TransformInfoEntityBuilder ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::globals::GLOBALS2 ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::control::sort::StringComparator ();
-use org::allbinary::logic::visual::transform::info::CustomizerTransformInfoData ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::allbinary::logic::visual::transform::template::customizer::TransformTemplateCustomizerData ();
-use org::allbinary::logic::visual::transform::template::customizer::TransformTemplateCustomizersData ();
-use org::allbinary::logic::visual::transform::template::customizer::bodies::BodyData ();
-use org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleData ();
-use org::allbinary::logic::visual::transform::template::util::TransformTemplateCustomizerUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use views::business::context::modules::storefront::HttpStoreComponentView ();
-
-1;
 

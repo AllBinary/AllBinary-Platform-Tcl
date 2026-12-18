@@ -30,9 +30,7 @@ oo::define ::OpenGLImageCacheFactory {
     }
 
     constructor {} {
-        my initDefaults_OpenGLImageCacheFactory
         next
-        my initFields_OpenGLImageCacheFactory
     }
     
     

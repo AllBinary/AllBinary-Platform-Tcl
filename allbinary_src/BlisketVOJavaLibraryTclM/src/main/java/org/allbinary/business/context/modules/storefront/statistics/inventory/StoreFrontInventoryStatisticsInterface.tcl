@@ -11,30 +11,36 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.context.modules.storefront.statistics.inventory
 
-# Java interface
-package org::allbinary::business::context::modules::storefront::statistics::inventory::StoreFrontInventoryStatisticsInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::data::tables::TableMappingInterface';
-
-
-
-sub getNumber {
-    my ($self) = @_;
-    die "abstract method getNumber";
+if {[info object isa class ::StoreFrontInventoryStatisticsInterface]} {
+    oo::define ::StoreFrontInventoryStatisticsInterface superclass ::JObject
+} else {
+oo::class create ::StoreFrontInventoryStatisticsInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::StoreFrontInventoryStatisticsInterface {
+    method initDefaults_StoreFrontInventoryStatisticsInterface {} {
+    }
+    method initFields_StoreFrontInventoryStatisticsInterface {} {
+        return
+    }
+    
 
-sub getTotal {
-    my ($self) = @_;
-    die "abstract method getTotal";
+    method getNumber {} {
+        ::error [jexception AbstractMethodError getNumber]
+    }
+    
+
+    method getTotal {} {
+        ::error [jexception AbstractMethodError getTotal]
+    }
+}
+jregisterclass {org.allbinary.business.context.modules.storefront.statistics.inventory.StoreFrontInventoryStatisticsInterface} ::StoreFrontInventoryStatisticsInterface {::TableMappingInterface}
+
+namespace eval ::StoreFrontInventoryStatisticsInterface {
 }
 
-use org::allbinary::business::user::commerce::money::Money ();
-use org::allbinary::data::tables::TableMappingInterface ();
-
-1;
 

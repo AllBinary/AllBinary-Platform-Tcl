@@ -24,8 +24,9 @@ oo::class create ::BasicPaintablesCanvas {
 
 oo::define ::BasicPaintablesCanvas {
     method initDefaults_BasicPaintablesCanvas {} {
-        my jset paintableArray {}
-        my jset colorFillPaintable {}
+        my variable paintableArray colorFillPaintable
+        set paintableArray {}
+        set colorFillPaintable {}
     }
     method initFields_BasicPaintablesCanvas {} {
         
@@ -36,7 +37,6 @@ oo::define ::BasicPaintablesCanvas {
     constructor {cmdListener name allBinaryGameLayerManager paintableArray} {
         my initDefaults_BasicPaintablesCanvas
         next $cmdListener $name [$allBinaryGameLayerManager getBackgroundBasicColor] [$allBinaryGameLayerManager getForegroundBasicColor]
-        my initFields_BasicPaintablesCanvas
         my jset paintableArray $paintableArray
         my jset colorFillPaintable [[::ColorFillPaintableFactory::getInstance] getInstance [$allBinaryGameLayerManager getBackgroundBasicColor] false]
     }
@@ -44,10 +44,11 @@ oo::define ::BasicPaintablesCanvas {
     method paint {args} {
         if {[llength $args] == 1} {
             lassign $args graphics
+        my variable paintableArray
         [my jget colorFillPaintable] paint $graphics
         $graphics setColor [my jget foregroundColor]
-        for {set index [jint [expr {[[my jget paintableArray] length] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
-            [[my jget paintableArray] get $index] paint $graphics
+        for {set index [jint [expr {[$paintableArray length] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+            [$paintableArray get $index] paint $graphics
         }
         my [jsupermethod [self class] paint] $graphics
             return

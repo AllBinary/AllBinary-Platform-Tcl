@@ -11,86 +11,76 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.context.modules.storefront.statistics.inventory
 
-package org::allbinary::business::context::modules::storefront::statistics::inventory::StoreFrontInventoryStatistics;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::business::context::modules::storefront::statistics::inventory::StoreFrontInventoryStatisticsInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{totalNumberOfItems} = 0;
-    $self->{totalInventorySaleValueMoney} = undef;
+if {[info object isa class ::StoreFrontInventoryStatistics]} {
+    oo::define ::StoreFrontInventoryStatistics superclass ::JObject
+} else {
+oo::class create ::StoreFrontInventoryStatistics {
+    superclass ::JObject
+}
 }
 
-
-sub new {
-    my ($class, $storeFrontInterface) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{totalInventorySaleValueMoney} = 'org::allbinary::business::user::commerce::money::Money'->new();
-        my $inventoryEntityInterface = 'org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory'->getInstance()->getInventoryEntityInstance();
-        my $itemVector = $inventoryEntityInterface->getItems($storeFrontInterface);
-        my $size = $itemVector->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $itemInterface = $itemVector->get($index);
-            my $numberInStock = int(("" . ($itemInterface->getNumber())));
-            $self->{totalNumberOfItems} = $self->{totalNumberOfItems} + $numberInStock;
-            my $itemPriceMoney = $itemInterface->getPrice();
-            $itemPriceMoney->multiply($numberInStock);
-            $self->{totalInventorySaleValueMoney}->add($itemPriceMoney->toString());
+oo::define ::StoreFrontInventoryStatistics {
+    method initDefaults_StoreFrontInventoryStatistics {} {
+        my variable totalNumberOfItems totalInventorySaleValueMoney
+        set totalNumberOfItems 0
+        set totalInventorySaleValueMoney {}
+    }
+    method initFields_StoreFrontInventoryStatistics {} {
+        
+        
+        return
+    }
+    
+    constructor {storeFrontInterface} {
+        my initDefaults_StoreFrontInventoryStatistics
+        next
+        my jset totalInventorySaleValueMoney [::Money new]
+        set inventoryEntityInterface [[::InventoryEntityFactory::getInstance] getInventoryEntityInstance]
+        set itemVector [$inventoryEntityInterface getItems $storeFrontInterface]
+        set size [$itemVector size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set itemInterface [$itemVector get $index]
+            set numberInStock [junbox [jstr [$itemInterface getNumber]] intValue]
+            my jset totalNumberOfItems [jlong [expr {[my jget totalNumberOfItems] + $numberInStock}]]
+            set itemPriceMoney [$itemInterface getPrice]
+            $itemPriceMoney multiply $numberInStock
+            [my jget totalInventorySaleValueMoney] add [jstr $itemPriceMoney]
         }
-    return $self;
+    }
+    
+
+    method getNumber {} {
+        return [my jget totalNumberOfItems]
+    }
+    
+
+    method getTotal {} {
+        return [my jget totalInventorySaleValueMoney]
+    }
+    
+
+    method toHashMap {} {
+        set hashMap [[::StdUtil::getInstance] createHashMap]
+        $hashMap put [[::StoreFrontInventoryStatisticsData::getInstance] jget NUMBEROFITEMS] [jstr [my getNumber]]
+        $hashMap put [[::StoreFrontInventoryStatisticsData::getInstance] jget TOTALVALUE] [jstr [my getTotal]]
+        return $hashMap
+    }
+    
+
+    method toVector {} {
+        return {}
+    }
+    
+
+    method getKey {} {
+        return {}
+    }
+}
+jregisterclass {org.allbinary.business.context.modules.storefront.statistics.inventory.StoreFrontInventoryStatistics} ::StoreFrontInventoryStatistics {::StoreFrontInventoryStatisticsInterface}
+
+namespace eval ::StoreFrontInventoryStatistics {
 }
 
-
-sub getNumber {
-    my ($self) = @_;
-        return $self->{totalNumberOfItems};
-}
-
-
-sub getTotal {
-    my ($self) = @_;
-        return $self->{totalInventorySaleValueMoney};
-}
-
-
-sub toHashMap {
-    my ($self) = @_;
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $hashMap->put('org::allbinary::business::context::modules::storefront::statistics::inventory::StoreFrontInventoryStatisticsData'->getInstance()->{NUMBEROFITEMS}, $self->getNumber()->toString());
-        $hashMap->put('org::allbinary::business::context::modules::storefront::statistics::inventory::StoreFrontInventoryStatisticsData'->getInstance()->{TOTALVALUE}, $self->getTotal()->toString());
-        return $hashMap;
-}
-
-
-sub toVector {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub getKey {
-    my ($self) = @_;
-        return undef;
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::business::user::commerce::inventory::item::ItemInterface ();
-use org::allbinary::business::user::commerce::money::Money ();
-use org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory ();
-use org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityInterface ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::business::context::modules::storefront::statistics::inventory::StoreFrontInventoryStatisticsInterface ();
-use org::allbinary::business::context::modules::storefront::statistics::inventory::StoreFrontInventoryStatisticsData ();
-
-1;
 

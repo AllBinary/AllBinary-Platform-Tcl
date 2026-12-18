@@ -29,9 +29,7 @@ oo::define ::ForcedLogUtil {
     }
 
     constructor {} {
-        my initDefaults_ForcedLogUtil
         next
-        my initFields_ForcedLogUtil
     }
     
 }

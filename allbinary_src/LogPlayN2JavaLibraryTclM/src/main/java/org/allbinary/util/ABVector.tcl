@@ -11,194 +11,193 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.util
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Vector}
 
-package org::allbinary::util::ABVector;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::util::Vector';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    return $self;
+if {[info object isa class ::ABVector]} {
+    oo::define ::ABVector superclass ::Vector
+} else {
+oo::class create ::ABVector {
+    superclass ::Vector
+}
 }
 
+oo::define ::ABVector {
+    method initDefaults_ABVector {} {
+    }
+    method initFields_ABVector {} {
+        return
+    }
 
-sub ensureCapacity {
-    my ($self, $minCapacity) = @_;
-        $self->SUPER::ensureCapacity($minCapacity);
+    constructor {} {
+        next
+    }
+    
+
+    method ensureCapacity {minCapacity} {
+        my [jsupermethod [self class] ensureCapacity] $minCapacity
+    }
+    
+
+    method capacity {} {
+        return [my [jsupermethod [self class] capacity]]
+    }
+    
+
+    method size {} {
+        return [my [jsupermethod [self class] size]]
+    }
+    
+
+    method isEmpty {} {
+        return [my [jsupermethod [self class] isEmpty]]
+    }
+    
+
+    method contains {obj} {
+        return [my [jsupermethod [self class] contains] $obj]
+    }
+    
+    method indexOf {args} {
+        if {[llength $args] == 1} {
+            lassign $args obj
+        return [my [jsupermethod [self class] indexOf] $obj]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    method lastIndexOf {args} {
+        if {[llength $args] == 1} {
+            lassign $args obj
+        return [my [jsupermethod [self class] lastIndexOf] $obj]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+
+    method elementAt {index} {
+        return [my [jsupermethod [self class] elementAt] $index]
+    }
+    
+
+    method firstElement {} {
+        return [my [jsupermethod [self class] firstElement]]
+    }
+    
+
+    method lastElement {} {
+        return [my [jsupermethod [self class] lastElement]]
+    }
+    
+
+    method setElementAt {obj index} {
+        my [jsupermethod [self class] setElementAt] $obj $index
+    }
+    
+
+    method removeElementAt {index} {
+        my [jsupermethod [self class] removeElementAt] $index
+    }
+    
+
+    method addElement {obj} {
+        my [jsupermethod [self class] addElement] $obj
+    }
+    
+
+    method insertElementAt {obj index} {
+        my [jsupermethod [self class] insertElementAt] $obj $index
+    }
+    
+
+    method removeElement {obj} {
+        return [my [jsupermethod [self class] removeElement] $obj]
+    }
+    
+
+    method removeAllElements {} {
+        my [jsupermethod [self class] removeAllElements]
+    }
+    
+
+    method clone {} {
+        return [my [jsupermethod [self class] clone]]
+    }
+    
+
+    method toArray {} {
+        return [my [jsupermethod [self class] toArray]]
+    }
+    
+    method set {args} {
+        if {[llength $args] == 2} {
+            lassign $args index element
+        return [my [jsupermethod [self class] set] $index $element]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    method add {args} {
+        if {[llength $args] == 1} {
+            lassign $args element
+        return [my [jsupermethod [self class] add] $element]
+            return
+        }
+        if {[llength $args] == 2} {
+            lassign $args index element
+        my [jsupermethod [self class] add] $index $element
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    method remove {args} {
+        if {[llength $args] == 1 && [joverload $args {Any}]} {
+            lassign $args obj
+        return [my [jsupermethod [self class] remove] $obj]
+            return
+        }
+        if {[llength $args] == 1 && [joverload $args {INT}]} {
+            lassign $args index
+        return [my [jsupermethod [self class] remove] $index]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
+    
+
+    method clear {} {
+        my [jsupermethod [self class] clear]
+    }
+    
+
+    method equals {obj} {
+        return [my [jsupermethod [self class] equals] $obj]
+    }
+    
+
+    method hashCode {} {
+        return [my [jsupermethod [self class] hashCode]]
+    }
+    
+
+    method toString {} {
+        return [my [jsupermethod [self class] toString]]
+    }
+    
+
+    method removeRange {fromIndex toIndex} {
+        my [jsupermethod [self class] removeRange] $fromIndex $toIndex
+    }
+}
+jregisterclass {org.allbinary.util.ABVector} ::ABVector
+
+namespace eval ::ABVector {
 }
 
-
-sub capacity {
-    my ($self) = @_;
-        return $self->SUPER::capacity();
-}
-
-
-sub size {
-    my ($self) = @_;
-        return $self->SUPER::size();
-}
-
-
-sub isEmpty {
-    my ($self) = @_;
-        return $self->SUPER::isEmpty();
-}
-
-
-sub contains {
-    my ($self, $obj) = @_;
-        return $self->SUPER::contains($obj);
-}
-
-
-sub indexOf {
-    my ($self, $obj) = @_;
-        return $self->SUPER::indexOf($obj);
-}
-
-
-sub lastIndexOf {
-    my ($self, $obj) = @_;
-        return $self->SUPER::lastIndexOf($obj);
-}
-
-
-sub elementAt {
-    my ($self, $index) = @_;
-        return $self->SUPER::elementAt($index);
-}
-
-
-sub firstElement {
-    my ($self) = @_;
-        return $self->SUPER::firstElement();
-}
-
-
-sub lastElement {
-    my ($self) = @_;
-        return $self->SUPER::lastElement();
-}
-
-
-sub setElementAt {
-    my ($self, $obj, $index) = @_;
-        $self->SUPER::setElementAt($obj, $index);
-}
-
-
-sub removeElementAt {
-    my ($self, $index) = @_;
-        $self->SUPER::removeElementAt($index);
-}
-
-
-sub addElement {
-    my ($self, $obj) = @_;
-        $self->SUPER::addElement($obj);
-}
-
-
-sub insertElementAt {
-    my ($self, $obj, $index) = @_;
-        $self->SUPER::insertElementAt($obj, $index);
-}
-
-
-sub removeElement {
-    my ($self, $obj) = @_;
-        return $self->SUPER::removeElement($obj);
-}
-
-
-sub removeAllElements {
-    my ($self) = @_;
-        $self->SUPER::removeAllElements();
-}
-
-
-sub clone {
-    my ($self) = @_;
-        return $self->SUPER::clone();
-}
-
-
-sub toArray {
-    my ($self) = @_;
-        return $self->SUPER::toArray();
-}
-
-
-sub set {
-    my ($self, $index, $element) = @_;
-        return $self->SUPER::set($index, $element);
-}
-
-
-sub add {
-    my ($self, $element) = @_;
-        return $self->SUPER::add($element);
-}
-
-
-sub remove {
-    my ($self, $obj) = @_;
-        return $self->SUPER::remove($obj);
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub add {
-    my ($self, $index, $element) = @_;
-        $self->SUPER::add($index, $element);
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub remove {
-    my ($self, $index) = @_;
-        return $self->SUPER::remove($index);
-}
-
-
-sub clear {
-    my ($self) = @_;
-        $self->SUPER::clear();
-}
-
-
-sub equals {
-    my ($self, $obj) = @_;
-        return $self->SUPER::equals($obj);
-}
-
-
-sub hashCode {
-    my ($self) = @_;
-        return $self->SUPER::hashCode();
-}
-
-
-sub toString {
-    my ($self) = @_;
-        return $self->SUPER::toString();
-}
-
-
-sub removeRange {
-    my ($self, $fromIndex, $toIndex) = @_;
-        $self->SUPER::removeRange($fromIndex, $toIndex);
-}
-
-use java::lang::Object ();
-use java::util::Vector ();
-# use jsinterop::annotations::JsType ();
-
-1;
 

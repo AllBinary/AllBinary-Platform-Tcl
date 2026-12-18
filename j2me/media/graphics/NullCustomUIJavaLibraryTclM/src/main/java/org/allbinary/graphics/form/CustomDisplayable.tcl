@@ -17,9 +17,7 @@ oo::define ::CustomDisplayable {
     }
 
     constructor {} {
-        my initDefaults_CustomDisplayable
         next
-        my initFields_CustomDisplayable
     }
     
 

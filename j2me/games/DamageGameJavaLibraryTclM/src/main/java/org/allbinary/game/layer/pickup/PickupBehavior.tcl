@@ -23,9 +23,10 @@ oo::class create ::PickupBehavior {
 
 oo::define ::PickupBehavior {
     method initDefaults_PickupBehavior {} {
-        my jset logUtil {}
-        my jset countedIndex 0
-        my jset ownerLayerInterface {}
+        my variable logUtil countedIndex ownerLayerInterface
+        set logUtil {}
+        set countedIndex 0
+        set ownerLayerInterface {}
     }
     method initFields_PickupBehavior {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -45,10 +46,11 @@ oo::define ::PickupBehavior {
     
 
     method doPickup {pickupProcessorInterface} {
+        my variable ownerLayerInterface
         try {
-            set healthInterfaceCompositeInterface [my jget ownerLayerInterface]
+            set healthInterfaceCompositeInterface $ownerLayerInterface
             if {[[$healthInterfaceCompositeInterface getHealthInterface] isAlive]} {
-                $pickupProcessorInterface process [my jget ownerLayerInterface]
+                $pickupProcessorInterface process $ownerLayerInterface
             }
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]

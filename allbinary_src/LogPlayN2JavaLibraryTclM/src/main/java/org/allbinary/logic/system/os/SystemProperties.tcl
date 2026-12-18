@@ -11,64 +11,80 @@
 # Created By: Travis Berthelot
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.logic.system.os
 
-package org::allbinary::logic::system::os::SystemProperties;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::system::os::SystemProperties'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{OS_NAME} = "os.name";
-    $self->{OS_ARCH} = "os.arch";
-    $self->{OS_VERSION} = "os.version";
+if {[info object isa class ::SystemProperties]} {
+    oo::define ::SystemProperties superclass ::JObject
+} else {
+oo::class create ::SystemProperties {
+    superclass ::JObject
+}
 }
 
+oo::define ::SystemProperties {
+    method initDefaults_SystemProperties {} {
+        my variable OS_NAME OS_ARCH OS_VERSION
+        set OS_NAME {}
+        set OS_ARCH {}
+        set OS_VERSION {}
+    }
+    method initFields_SystemProperties {} {
+        my jset OS_NAME "os.name"
+        my jset OS_ARCH "os.arch"
+        my jset OS_VERSION "os.version"
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_SystemProperties
+        next
+        my initFields_SystemProperties
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::system::os::SystemProperties::instance;
+    method getName {} {
+        return [my jget OS_NAME]
+    }
+    
+
+    method getArch {} {
+        return [my jget OS_ARCH]
+    }
+    
+
+    method getVersion {} {
+        return [my jget OS_VERSION]
+    }
+    
+
+    method getUserHomePath {} {
+        ::error [jexception RuntimeException {}]
+    }
+}
+jregisterclass {org.allbinary.logic.system.os.SystemProperties} ::SystemProperties
+
+namespace eval ::SystemProperties {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::SystemProperties new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::SystemProperties::staticGet_instance]
+    }
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-sub getName {
-    my ($self) = @_;
-        return $self->{OS_NAME};
-}
-
-
-sub getArch {
-    my ($self) = @_;
-        return $self->{OS_ARCH};
-}
-
-
-sub getVersion {
-    my ($self) = @_;
-        return $self->{OS_VERSION};
-}
-
-
-sub getUserHomePath {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use jsinterop::annotations::JsType ();
-
-1;
 

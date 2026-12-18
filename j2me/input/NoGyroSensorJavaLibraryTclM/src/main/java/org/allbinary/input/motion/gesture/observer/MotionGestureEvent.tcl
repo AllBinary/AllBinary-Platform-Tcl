@@ -24,11 +24,12 @@ oo::class create ::MotionGestureEvent {
 
 oo::define ::MotionGestureEvent {
     method initDefaults_MotionGestureEvent {} {
-        my jset motionGesture {}
-        my jset id 0
-        my jset previousPoint {}
-        my jset currentPoint {}
-        my jset commonLabels {}
+        my variable motionGesture id previousPoint currentPoint commonLabels
+        set motionGesture {}
+        set id 0
+        set previousPoint {}
+        set currentPoint {}
+        set commonLabels {}
     }
     method initFields_MotionGestureEvent {} {
         my jset motionGesture [[::TouchMotionGestureFactory::getInstance] jget NO_MOTION]

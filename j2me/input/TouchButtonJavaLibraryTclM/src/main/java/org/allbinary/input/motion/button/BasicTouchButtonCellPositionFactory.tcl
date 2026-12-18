@@ -23,29 +23,30 @@ oo::class create ::BasicTouchButtonCellPositionFactory {
 
 oo::define ::BasicTouchButtonCellPositionFactory {
     method initDefaults_BasicTouchButtonCellPositionFactory {} {
-        my jset logUtil {}
-        my jset commonStrings {}
-        my jset TOP_RIGHT {}
-        my jset TOP_LEFT {}
-        my jset SECOND_FROM_TOP_LEFT {}
-        my jset SECOND_FROM_TOP_RIGHT {}
-        my jset TOP_SECOND_FROM_LEFT {}
-        my jset TOP_SECOND_FROM_RIGHT {}
-        my jset BOTTOM_RIGHT {}
-        my jset BOTTOM_SECOND_FROM_RIGHT {}
-        my jset SECOND_FROM_BOTTOM_RIGHT {}
-        my jset THIRD_FROM_BOTTOM_RIGHT {}
-        my jset FOURTH_FROM_BOTTOM_RIGHT {}
-        my jset SECOND_FROM_BOTTOM_SECOND_FROM_RIGHT {}
-        my jset SECOND_FROM_BOTTOM_THIRD_FROM_RIGHT {}
-        my jset SECOND_FROM_BOTTOM_FOURTH_FROM_RIGHT {}
-        my jset BOTTOM_THIRD_FROM_RIGHT {}
-        my jset BOTTOM_FOURTH_FROM_RIGHT {}
-        my jset BOTTOM_SECOND_FROM_LEFT {}
-        my jset SECOND_FROM_BOTTOM_LEFT {}
-        my jset THIRD_FROM_BOTTOM_LEFT {}
-        my jset BOTTOM_LEFT {}
-        my jset SECOND_FROM_BOTTOM_SECOND_FROM_LEFT {}
+        my variable logUtil commonStrings TOP_RIGHT TOP_LEFT SECOND_FROM_TOP_LEFT SECOND_FROM_TOP_RIGHT TOP_SECOND_FROM_LEFT TOP_SECOND_FROM_RIGHT BOTTOM_RIGHT BOTTOM_SECOND_FROM_RIGHT SECOND_FROM_BOTTOM_RIGHT THIRD_FROM_BOTTOM_RIGHT FOURTH_FROM_BOTTOM_RIGHT SECOND_FROM_BOTTOM_SECOND_FROM_RIGHT SECOND_FROM_BOTTOM_THIRD_FROM_RIGHT SECOND_FROM_BOTTOM_FOURTH_FROM_RIGHT BOTTOM_THIRD_FROM_RIGHT BOTTOM_FOURTH_FROM_RIGHT BOTTOM_SECOND_FROM_LEFT SECOND_FROM_BOTTOM_LEFT THIRD_FROM_BOTTOM_LEFT BOTTOM_LEFT SECOND_FROM_BOTTOM_SECOND_FROM_LEFT
+        set logUtil {}
+        set commonStrings {}
+        set TOP_RIGHT {}
+        set TOP_LEFT {}
+        set SECOND_FROM_TOP_LEFT {}
+        set SECOND_FROM_TOP_RIGHT {}
+        set TOP_SECOND_FROM_LEFT {}
+        set TOP_SECOND_FROM_RIGHT {}
+        set BOTTOM_RIGHT {}
+        set BOTTOM_SECOND_FROM_RIGHT {}
+        set SECOND_FROM_BOTTOM_RIGHT {}
+        set THIRD_FROM_BOTTOM_RIGHT {}
+        set FOURTH_FROM_BOTTOM_RIGHT {}
+        set SECOND_FROM_BOTTOM_SECOND_FROM_RIGHT {}
+        set SECOND_FROM_BOTTOM_THIRD_FROM_RIGHT {}
+        set SECOND_FROM_BOTTOM_FOURTH_FROM_RIGHT {}
+        set BOTTOM_THIRD_FROM_RIGHT {}
+        set BOTTOM_FOURTH_FROM_RIGHT {}
+        set BOTTOM_SECOND_FROM_LEFT {}
+        set SECOND_FROM_BOTTOM_LEFT {}
+        set THIRD_FROM_BOTTOM_LEFT {}
+        set BOTTOM_LEFT {}
+        set SECOND_FROM_BOTTOM_SECOND_FROM_LEFT {}
     }
     method initFields_BasicTouchButtonCellPositionFactory {} {
         my jset logUtil [::LogUtil::getInstance]

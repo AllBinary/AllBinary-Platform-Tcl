@@ -11,21 +11,31 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.graphics.j2me.workarea.tools
 
-# Java interface
-package org::allbinary::graphics::j2me::workarea::tools::PointsCompositeInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getPointsInterface {
-    my ($self) = @_;
-    die "abstract method getPointsInterface";
+if {[info object isa class ::PointsCompositeInterface]} {
+    oo::define ::PointsCompositeInterface superclass ::JObject
+} else {
+oo::class create ::PointsCompositeInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::PointsCompositeInterface {
+    method initDefaults_PointsCompositeInterface {} {
+    }
+    method initFields_PointsCompositeInterface {} {
+        return
+    }
+    
 
-1;
+    method getPointsInterface {} {
+        ::error [jexception AbstractMethodError getPointsInterface]
+    }
+}
+jregisterclass {org.allbinary.graphics.j2me.workarea.tools.PointsCompositeInterface} ::PointsCompositeInterface
+
+namespace eval ::PointsCompositeInterface {
+}
+
 

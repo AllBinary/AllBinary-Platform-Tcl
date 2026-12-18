@@ -23,10 +23,11 @@ oo::class create ::PathFindingNodeCostInfo {
 
 oo::define ::PathFindingNodeCostInfo {
     method initDefaults_PathFindingNodeCostInfo {} {
-        my jset pathFindingNodeCostInfoData {}
-        my jset costFromStartP 0
-        my jset costToEndP 0
-        my jset totalCostP 0
+        my variable pathFindingNodeCostInfoData costFromStartP costToEndP totalCostP
+        set pathFindingNodeCostInfoData {}
+        set costFromStartP 0
+        set costToEndP 0
+        set totalCostP 0
     }
     method initFields_PathFindingNodeCostInfo {} {
         my jset pathFindingNodeCostInfoData [::PathFindingNodeCostInfoData::getInstance]
@@ -57,8 +58,9 @@ oo::define ::PathFindingNodeCostInfo {
     
 
     method setCalculatedTotalCost {} {
+        my variable totalCostP
         my jset totalCostP [jlong [expr {[my jget costFromStartP] + [my jget costToEndP]}]]
-        if {[expr {[my jget totalCostP] > [[my jget pathFindingNodeCostInfoData] jget MAX_NODE_COST]}]} {
+        if {[expr {$totalCostP > [[my jget pathFindingNodeCostInfoData] jget MAX_NODE_COST]}]} {
             ::error [jexception Exception "Max Cost Exceeded"]
         }
     }
@@ -75,9 +77,10 @@ oo::define ::PathFindingNodeCostInfo {
     
 
     method compareTo {pathFindingNodeCostInfo} {
-        if {[expr {[my jget totalCostP] < [$pathFindingNodeCostInfo jget totalCostP]}]} {
+        my variable totalCostP
+        if {[expr {$totalCostP < [$pathFindingNodeCostInfo jget totalCostP]}]} {
             return [expr {-1}]
-        } elseif {[expr {[my jget totalCostP] > [$pathFindingNodeCostInfo jget totalCostP]}]} {
+        } elseif {[expr {$totalCostP > [$pathFindingNodeCostInfo jget totalCostP]}]} {
             return 1
         }
         return 0

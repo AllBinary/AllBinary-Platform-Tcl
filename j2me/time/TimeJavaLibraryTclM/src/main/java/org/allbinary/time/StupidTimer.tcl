@@ -11,10 +11,11 @@ oo::class create ::StupidTimer {
 
 oo::define ::StupidTimer {
     method initDefaults_StupidTimer {} {
-        my jset logUtil {}
-        my jset commonStrings {}
-        my jset nullUtil {}
-        my jset threadObjectUtil {}
+        my variable logUtil commonStrings nullUtil threadObjectUtil
+        set logUtil {}
+        set commonStrings {}
+        set nullUtil {}
+        set threadObjectUtil {}
     }
     method initFields_StupidTimer {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -39,13 +40,14 @@ oo::define ::StupidTimer {
     
 
     method visit {visitorInterface timeDelayHelper} {
+        my variable commonStrings
         set tookTooLong false
         set WAITING_FOR "Waiting for: "
-        ::PreLogUtil::put [jstr [[[::StringMaker new] append $WAITING_FOR] append [[::StringUtil::getInstance] toString1 $visitorInterface]]] [self] [[my jget commonStrings] jget VISIT]
+        ::PreLogUtil::put [jstr [[[::StringMaker new] append $WAITING_FOR] append [[::StringUtil::getInstance] toString1 $visitorInterface]]] [self] [$commonStrings jget VISIT]
         set index 0
         while {[my visitBool $visitorInterface]} {
             if {[expr {[jrem $index 10] == 0}]} {
-                ::PreLogUtil::put [jstr [[[::StringMaker new] append $WAITING_FOR] appendint $index]] [self] [[my jget commonStrings] jget VISIT]
+                ::PreLogUtil::put [jstr [[[::StringMaker new] append $WAITING_FOR] appendint $index]] [self] [$commonStrings jget VISIT]
             }
             jpostincr index 1
             set jmonitorN68720 [self]
@@ -59,9 +61,9 @@ oo::define ::StupidTimer {
             }
         }
         if {$tookTooLong} {
-            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget VISIT] [jexception Exception [jstr [[[::StringMaker new] append "Took Too Long: "] append [[::StringUtil::getInstance] toString1 $visitorInterface]]]]
+            [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget VISIT] [jexception Exception [jstr [[[::StringMaker new] append "Took Too Long: "] append [[::StringUtil::getInstance] toString1 $visitorInterface]]]]
         } else {
-            ::PreLogUtil::put [jstr $timeDelayHelper] [self] [[my jget commonStrings] jget VISIT]
+            ::PreLogUtil::put [jstr $timeDelayHelper] [self] [$commonStrings jget VISIT]
         }
     }
     

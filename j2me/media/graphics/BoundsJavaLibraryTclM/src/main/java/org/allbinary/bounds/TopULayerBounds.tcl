@@ -30,9 +30,7 @@ oo::define ::TopULayerBounds {
     }
     
     constructor {rectangle} {
-        my initDefaults_TopULayerBounds
         next $rectangle
-        my initFields_TopULayerBounds
     }
     
 

@@ -24,9 +24,10 @@ oo::class create ::CompleteMotionGestureInputEvent {
 
 oo::define ::CompleteMotionGestureInputEvent {
     method initDefaults_CompleteMotionGestureInputEvent {} {
-        my jset logUtil {}
-        my jset name {}
-        my jset motionGestureInput {}
+        my variable logUtil name motionGestureInput
+        set logUtil {}
+        set name {}
+        set motionGestureInput {}
     }
     method initFields_CompleteMotionGestureInputEvent {} {
         my jset logUtil [::LogUtil::getInstance]

@@ -17,9 +17,7 @@ oo::define ::NullOpenGLProcessorFactory {
     }
 
     constructor {} {
-        my initDefaults_NullOpenGLProcessorFactory
         next
-        my initFields_NullOpenGLProcessorFactory
     }
     
 }

@@ -11,45 +11,46 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.data.tables.generator
 
-# Java interface
-package org::allbinary::data::tables::generator::IdGeneratorEntityInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::data::tables::BasicDataTableInterface';
-
-
-
-# throws Exception
-sub get {
-    my ($self, $name) = @_;
-    die "abstract method get";
+if {[info object isa class ::IdGeneratorEntityInterface]} {
+    oo::define ::IdGeneratorEntityInterface superclass ::JObject
+} else {
+oo::class create ::IdGeneratorEntityInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::IdGeneratorEntityInterface {
+    method initDefaults_IdGeneratorEntityInterface {} {
+    }
+    method initFields_IdGeneratorEntityInterface {} {
+        return
+    }
+    
 
-sub deleteWhere {
-    my ($self, $key, $value) = @_;
-    die "abstract method deleteWhere";
+    method get {name} {
+        ::error [jexception AbstractMethodError get]
+    }
+    
+
+    method deleteWhere {key value} {
+        ::error [jexception AbstractMethodError deleteWhere]
+    }
+    
+
+    method insert {values} {
+        ::error [jexception AbstractMethodError insert]
+    }
+    
+
+    method update {updatedValues} {
+        ::error [jexception AbstractMethodError update]
+    }
+}
+jregisterclass {org.allbinary.data.tables.generator.IdGeneratorEntityInterface} ::IdGeneratorEntityInterface {::BasicDataTableInterface}
+
+namespace eval ::IdGeneratorEntityInterface {
 }
 
-
-sub insert {
-    my ($self, $values) = @_;
-    die "abstract method insert";
-}
-
-
-sub update {
-    my ($self, $updatedValues) = @_;
-    die "abstract method update";
-}
-
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::data::tables::BasicDataTableInterface ();
-
-1;
 

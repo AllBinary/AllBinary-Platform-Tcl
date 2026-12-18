@@ -11,71 +11,71 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.globals
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::UrlGlobalsInterface}
 
-package org::allbinary::globals::WebAppUrlGlobals;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::globals::UrlGlobalsInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{path} = undef;
-    $self->{isWebappPathSet} = 0;
+if {[info object isa class ::WebAppUrlGlobals]} {
+    oo::define ::WebAppUrlGlobals superclass ::UrlGlobalsInterface
+} else {
+oo::class create ::WebAppUrlGlobals {
+    superclass ::UrlGlobalsInterface
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
-}
+oo::define ::WebAppUrlGlobals {
+    method initDefaults_WebAppUrlGlobals {} {
+        my variable path isWebappPathSet
+        set path {}
+        set isWebappPathSet false
+    }
+    method initFields_WebAppUrlGlobals {} {
+        
+        my jset isWebappPathSet false
+        return
+    }
 
+    constructor {} {
+        my initDefaults_WebAppUrlGlobals
+        next
+        my initFields_WebAppUrlGlobals
+    }
+    
 
-sub isTestingMode {
-    my ($self) = @_;
-        return 'org::allbinary::business::init::InitInfo'->getInstance()->isTesting();
-}
+    method isTestingMode {} {
+        return [[::InitInfo::getInstance] isTesting]
+    }
+    
 
+    method getWebappPath {} {
+        return [my jget path]
+    }
+    
 
-sub getWebappPath {
-    my ($self) = @_;
-        return $self->{path};
-}
+    method setWebappPath {path} {
+        set path $path
+        my jset isWebappPathSet true
+    }
+    
 
+    method getTestHtmlPath {} {
+        return [[::InitInfo::getInstance] getTestHtmlPath]
+    }
+    
 
-sub setWebappPath {
-    my ($self, $path) = @_;
-        $path = $path;
-        $self->{isWebappPathSet} = 1;
-}
-
-
-sub getTestHtmlPath {
-    my ($self) = @_;
-        return 'org::allbinary::business::init::InitInfo'->getInstance()->getTestHtmlPath();
-}
-
-
-# throws Exception
-sub getMainPath {
-    my ($self) = @_;
-        my $mainPath = 'org::allbinary::business::init::InitInfo'->getInstance()->getMainPath();
-        if (!'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($mainPath)) {
-            return $mainPath;
-        } elsif ($self->{isWebappPathSet}) {
-            return $self->getWebappPath();
+    method getMainPath {} {
+        set mainPath [[::InitInfo::getInstance] getMainPath]
+        if {[expr {![[::StringValidationUtil::getInstance] isEmpty $mainPath]}]} {
+            return $mainPath
+        } elseif {[my jget isWebappPathSet]} {
+            return [my getWebappPath]
         } else {
-            die ("Webapp Path is not set");
+            ::error [jexception Exception "Webapp Path is not set"]
         }
+    }
+}
+jregisterclass {org.allbinary.globals.WebAppUrlGlobals} ::WebAppUrlGlobals
+
+namespace eval ::WebAppUrlGlobals {
 }
 
-use java::lang::Object ();
-use org::allbinary::business::init::InitInfo ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::globals::UrlGlobalsInterface ();
-
-1;
 

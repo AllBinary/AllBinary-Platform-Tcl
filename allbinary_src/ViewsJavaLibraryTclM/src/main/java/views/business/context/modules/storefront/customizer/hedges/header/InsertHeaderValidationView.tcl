@@ -11,113 +11,99 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.business.context.modules.storefront.customizer.hedges.header
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TopBarView}
 
-package views::business::context::modules::storefront::customizer::hedges::header::InsertHeaderValidationView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'views::business::context::modules::storefront::customizer::hedges::header::TopBarView','org::allbinary::logic::control::validate::ValidationComponentInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{LOGOPATH} = "logo/";
+if {[info object isa class ::InsertHeaderValidationView]} {
+    oo::define ::InsertHeaderValidationView superclass ::TopBarView
+} else {
+oo::class create ::InsertHeaderValidationView {
+    superclass ::TopBarView
+}
 }
 
+oo::define ::InsertHeaderValidationView {
+    method initDefaults_InsertHeaderValidationView {} {
+        my variable logUtil LOGOPATH
+        set logUtil {}
+        set LOGOPATH {}
+    }
+    method initFields_InsertHeaderValidationView {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset LOGOPATH "logo/"
+        return
+    }
+    
+    constructor {transformInfoInterface} {
+        my initDefaults_InsertHeaderValidationView
+        next $transformInfoInterface
+        my initFields_InsertHeaderValidationView
+        set multipartRequestHashMap [[::MultipartRequestParams new [my getPageContext]] toHashMap]
+        set storeFrontInterface [::StoreFrontFactory::getInstance [[my getWeblisketSession] getStoreName]]
+        set fullPath [string cat [string cat [::URLGLOBALS::getWebappPath] [$storeFrontInterface getCurrentHostNamePath]] [my jget LOGOPATH]]
+        $multipartRequestHashMap put [[::LogoData::getInstance] jget IMAGEPATH] $fullPath
+        my jset heading [::HeadingValidation new $multipartRequestHashMap]
+    }
+    
 
-sub new {
-    my ($class, $transformInfoInterface) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface);
-    _init_fields($self);
-        # super(...) made $self above
-        my $multipartRequestHashMap = 'org::allbinary::logic::communication::http::request::MultipartRequestParams'->new($self->getPageContext())->toHashMap();
-        my $storeFrontInterface = 'org::allbinary::business::context::modules::storefront::StoreFrontFactory'->getInstance($self->getWeblisketSession()->getStoreName());
-        my $fullPath = 'org::allbinary::globals::URLGLOBALS'->getWebappPath() + $storeFrontInterface->getCurrentHostNamePath() . $self->{LOGOPATH};
-        $multipartRequestHashMap->put('org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData'->getInstance()->{IMAGEPATH}, $fullPath);
-        $self->{heading} = 'org::allbinary::logic::visual::transform::template::customizer::hedges::heading::HeadingValidation'->new($multipartRequestHashMap);
-    return $self;
-}
+    method toXmlDoc {} {
+        return {}
+    }
+    
 
-
-# throws Exception
-sub toXmlDoc {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub isValid {
-    my ($self) = @_;
+    method isValid {} {
+        my variable logUtil
         try {
-            if ($views::business::context::modules::storefront::customizer::hedges::header::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::modules::storefront::customizer::hedges::header::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                $self->{logUtil}->putF("topbarValidation", $self, $self->{commonStrings}->{IS_VALID});
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                $logUtil putF "topbarValidation" [self] [[my jget commonStrings] jget IS_VALID]
             }
-            my $isValid = $self->{heading}->isValid();
-            if ($isValid == 1) {
-                'views::business::context::modules::storefront::customizer::CustomizerUtil'->getInstance()->insert($self->getTransformInfoInterface(), $self);
+            set isValid [[my jget heading] isValid]
+            if {[expr {$isValid eq true}]} {
+                [::CustomizerUtil::getInstance] insert [my getTransformInfoInterface] [self]
             }
-            return $isValid;
-        } catch ($e) {
-            if ($views::business::context::modules::storefront::customizer::hedges::header::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::modules::storefront::customizer::hedges::header::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                $self->{logUtil}->put("Failed to validate", $self, $self->{commonStrings}->{IS_VALID}, $e);
+            return $isValid
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                $logUtil put "Failed to validate" [self] [[my jget commonStrings] jget IS_VALID] $e
             }
-            return 0;
+            return false
         }
-}
+    }
+    
 
-
-sub validationInfo {
-    my ($self) = @_;
+    method validationInfo {} {
         try {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $stringBuffer->append($self->{heading}->validationInfo());
-            return $stringBuffer->toString();
-        } catch ($e) {
-            if ($views::business::context::modules::storefront::customizer::hedges::header::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::business::context::modules::storefront::customizer::hedges::header::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                $self->{logUtil}->put("Failed to generate validation error info", $self, "validationInfo()", $e);
+            set stringBuffer [::StringMaker new]
+            $stringBuffer append [[my jget heading] validationInfo]
+            return [jstr $stringBuffer]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                [my jget logUtil] put "Failed to generate validation error info" [self] "validationInfo()" $e
             }
-            return "Error Getting Validation Info";
+            return "Error Getting Validation Info"
         }
+    }
+    
+
+    method toValidationInfoDoc {} {
+        return {}
+    }
+    
+
+    method toValidationInfoNode {document} {
+        return {}
+    }
+    
+
+    method getTransformInfoInterface {} {
+        return [my [jsupermethod [self class] getTransformInfoInterface]]
+    }
+}
+jregisterclass {views.business.context.modules.storefront.customizer.hedges.header.InsertHeaderValidationView} ::InsertHeaderValidationView {::ValidationComponentInterface}
+
+namespace eval ::InsertHeaderValidationView {
 }
 
-
-sub toValidationInfoDoc {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub toValidationInfoNode {
-    my ($self, $document) = @_;
-        return undef;
-}
-
-
-# throws Exception
-sub getTransformInfoInterface {
-    my ($self) = @_;
-        return $self->SUPER::getTransformInfoInterface();
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::business::context::modules::storefront::StoreFrontFactory ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::globals::URLGLOBALS ();
-use org::allbinary::logic::communication::http::request::MultipartRequestParams ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::control::validate::ValidationComponentInterface ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::allbinary::logic::visual::transform::template::customizer::hedges::heading::HeadingValidation ();
-use org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use views::business::context::modules::storefront::customizer::CustomizerUtil ();
-use views::business::context::modules::storefront::customizer::hedges::header::TopBarView ();
-
-1;
 

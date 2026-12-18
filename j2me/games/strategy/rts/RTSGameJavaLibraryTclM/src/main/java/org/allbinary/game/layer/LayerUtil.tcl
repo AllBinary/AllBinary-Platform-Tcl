@@ -29,9 +29,7 @@ oo::define ::LayerUtil {
     }
 
     constructor {} {
-        my initDefaults_LayerUtil
         next
-        my initFields_LayerUtil
     }
     
 }

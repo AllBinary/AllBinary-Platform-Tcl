@@ -24,13 +24,14 @@ oo::class create ::PathFinder {
 
 oo::define ::PathFinder {
     method initDefaults_PathFinder {} {
-        my jset logUtil {}
-        my jset basicArrayListUtil {}
-        my jset mathUtil {}
-        my jset openPriorityQueue {}
-        my jset closedSet {}
-        my jset geographicMapInterface {}
-        my jset costArray {}
+        my variable logUtil basicArrayListUtil mathUtil openPriorityQueue closedSet geographicMapInterface costArray
+        set logUtil {}
+        set basicArrayListUtil {}
+        set mathUtil {}
+        set openPriorityQueue {}
+        set closedSet {}
+        set geographicMapInterface {}
+        set costArray {}
     }
     method initFields_PathFinder {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -52,19 +53,20 @@ oo::define ::PathFinder {
     method init {args} {
         if {[llength $args] == 1} {
             lassign $args geographicMapInterface
+        my variable costArray
         my jset geographicMapInterface $geographicMapInterface
         set tiledLayer [$geographicMapInterface getAllBinaryTiledLayer]
         my jset costArray [jarrayof [$tiledLayer getColumns] {jarray [$tiledLayer getRows] {}}]
         set basicGeographicMapCellPositionFactory [$geographicMapInterface getGeographicMapCellPositionFactory]
         set node {}
-        set sizeX [[my jget costArray] length]
-        set sizeY [[[my jget costArray] get 0] length]
+        set sizeX [$costArray length]
+        set sizeY [[$costArray get 0] length]
         for {set column 0} {[expr {$column < $sizeX}]} {jpostincr column 1} {
             for {set row 0} {[expr {$row < $sizeY}]} {jpostincr row 1} {
                 set geographicMapCellType [$geographicMapInterface getCellTypeAt [$basicGeographicMapCellPositionFactory getAt $column $row]]
                 set raceTrackGeographicMapCellType $geographicMapCellType
                 set node [::PathFindingNodeCost new [[::NullUtil::getInstance] jget NULL_OBJECT] [$basicGeographicMapCellPositionFactory getAt $column $row] [::PathFindingNodeCostInfo new [$raceTrackGeographicMapCellType getTravelCost] [expr {-1}]]]
-                [[my jget costArray] get $column] set $row $node
+                {*}[$costArray rowCommand $column] set $row $node
             }
         }
             return
@@ -124,32 +126,33 @@ oo::define ::PathFinder {
     
 
     method findPath {start target} {
-        [my jget openPriorityQueue] clear
-        [my jget closedSet] clear
+        my variable mathUtil openPriorityQueue closedSet costArray
+        $openPriorityQueue clear
+        $closedSet clear
         set discoveryCalculation 0
         set node {}
         set targetColumn [$target getColumn]
         set targetRow [$target getRow]
-        set sizeX [[my jget costArray] length]
-        set sizeY [[[my jget costArray] get 0] length]
+        set sizeX [$costArray length]
+        set sizeY [[$costArray get 0] length]
         for {set column 0} {[expr {$column < $sizeX}]} {jpostincr column 1} {
             for {set row 0} {[expr {$row < $sizeY}]} {jpostincr row 1} {
-                set discoveryCalculation [jlong [expr {[[my jget mathUtil] abs [jint [expr {$column - $targetColumn}]]] + [[my jget mathUtil] abs [jint [expr {$row - $targetRow}]]]}]]
-                set node [[[my jget costArray] get $column] get $row]
+                set discoveryCalculation [jlong [expr {[$mathUtil abs [jint [expr {$column - $targetColumn}]]] + [$mathUtil abs [jint [expr {$row - $targetRow}]]]}]]
+                set node [{*}[$costArray rowCommand $column] get $row]
                 [$node jget pathFindingNodeCostInfoP] jset totalCostP 0
                 [$node jget pathFindingNodeCostInfoP] jset costToEndP $discoveryCalculation
             }
         }
-        set startNode [[[my jget costArray] get [$start getColumn]] get [$start getRow]]
-        [my jget openPriorityQueue] add $startNode
+        set startNode [{*}[$costArray rowCommand [$start getColumn]] get [$start getRow]]
+        $openPriorityQueue add $startNode
         set geographicMapInterface [my jget geographicMapInterface]
         set basicGeographicMapCellPositionFactory [$geographicMapInterface getGeographicMapCellPositionFactory]
         set allBinaryTiledLayer [$geographicMapInterface getAllBinaryTiledLayer]
-        set targetNode [[[my jget costArray] get [$target getColumn]] get [$target getRow]]
+        set targetNode [{*}[$costArray rowCommand [$target getColumn]] get [$target getRow]]
         set current {}
         while 1 {
-            set current [[my jget openPriorityQueue] poll]
-            [my jget closedSet] add $current
+            set current [$openPriorityQueue poll]
+            $closedSet add $current
             if {[jequals $current $targetNode]} {
                 return [my extractPath $start $current]
             }
@@ -159,63 +162,65 @@ oo::define ::PathFinder {
             for {set column [jint [expr {[[$current jget geographicMapCellPosition] getColumn] - 1}]]} {[expr {$column < [jint [expr {[[$current jget geographicMapCellPosition] getColumn] + 2}]]}]} {jpostincr column 1} {
                 for {set row [jint [expr {[[$current jget geographicMapCellPosition] getRow] - 1}]]} {[expr {$row < [jint [expr {[[$current jget geographicMapCellPosition] getRow] + 2}]]}]} {jpostincr row 1} {
                     if {[expr {[expr {[expr {[expr {[expr {$column > 0}] && [expr {$row > 0}]}] && [expr {$column < [$allBinaryTiledLayer getColumns]}]}] && [expr {$row < [$allBinaryTiledLayer getRows]}]}] && [$geographicMapInterface isOnMap [$basicGeographicMapCellPositionFactory getAt $column $row]]}]} {
-                        set neighbor [[[my jget costArray] get $column] get $row]
-                        if {[[my jget closedSet] contains $neighbor]} {
+                        set neighbor [{*}[$costArray rowCommand $column] get $row]
+                        if {[$closedSet contains $neighbor]} {
                             continue
                         }
                         set neighborInfo [$neighbor jget pathFindingNodeCostInfoP]
                         set calculatedCost [jlong [expr {[jlong [expr {[$neighborInfo jget costToEndP] + [$neighborInfo jget costFromStartP]}]] + [[$current jget pathFindingNodeCostInfoP] jget totalCostP]}]]
-                        if {[expr {[expr {$calculatedCost < [$neighborInfo jget totalCostP]}] || [expr {![[my jget openPriorityQueue] contains $neighbor]}]}]} {
+                        if {[expr {[expr {$calculatedCost < [$neighborInfo jget totalCostP]}] || [expr {![$openPriorityQueue contains $neighbor]}]}]} {
                             $neighborInfo jset totalCostP $calculatedCost
                             $neighbor jset parent $current
-                            if {[expr {![[my jget openPriorityQueue] contains $neighbor]}]} {
+                            if {[expr {![$openPriorityQueue contains $neighbor]}]} {
                                 if {[$geographicMapInterface isOfFourDirections [$current jget geographicMapCellPosition] [$neighbor jget geographicMapCellPosition]]} {
-                                    [my jget openPriorityQueue] add $neighbor
+                                    $openPriorityQueue add $neighbor
                                 }
                             }
                         }
                     }
                 }
             }
-            if {!([expr {![[my jget openPriorityQueue] isEmpty]}])} break
+            if {!([expr {![$openPriorityQueue isEmpty]}])} break
         }
         ::error [jexception RuntimeException {}]
     }
     
 
     method findPathStart {start target multipassState} {
-        [my jget openPriorityQueue] clear
+        my variable mathUtil openPriorityQueue costArray
+        $openPriorityQueue clear
         [my jget closedSet] clear
         set discoveryCalculation 0
         set node {}
         set targetColumn [$target getColumn]
         set targetRow [$target getRow]
-        set sizeX [[my jget costArray] length]
-        set sizeY [[[my jget costArray] get 0] length]
+        set sizeX [$costArray length]
+        set sizeY [[$costArray get 0] length]
         for {set column 0} {[expr {$column < $sizeX}]} {jpostincr column 1} {
             for {set row 0} {[expr {$row < $sizeY}]} {jpostincr row 1} {
-                set discoveryCalculation [jlong [expr {[[my jget mathUtil] abs [jint [expr {$column - $targetColumn}]]] + [[my jget mathUtil] abs [jint [expr {$row - $targetRow}]]]}]]
-                set node [[[my jget costArray] get $column] get $row]
+                set discoveryCalculation [jlong [expr {[$mathUtil abs [jint [expr {$column - $targetColumn}]]] + [$mathUtil abs [jint [expr {$row - $targetRow}]]]}]]
+                set node [{*}[$costArray rowCommand $column] get $row]
                 [$node jget pathFindingNodeCostInfoP] jset totalCostP 0
                 [$node jget pathFindingNodeCostInfoP] jset costToEndP $discoveryCalculation
             }
         }
-        set startNode [[[my jget costArray] get [$start getColumn]] get [$start getRow]]
-        [my jget openPriorityQueue] add $startNode
+        set startNode [{*}[$costArray rowCommand [$start getColumn]] get [$start getRow]]
+        $openPriorityQueue add $startNode
         $multipassState jpostinc step 1
     }
     
 
     method findPathEnd {start target multipassState} {
+        my variable openPriorityQueue closedSet costArray
         set geographicMapInterface [my jget geographicMapInterface]
         set basicGeographicMapCellPositionFactory [$geographicMapInterface getGeographicMapCellPositionFactory]
         set allBinaryTiledLayer [$geographicMapInterface getAllBinaryTiledLayer]
-        set targetNode [[[my jget costArray] get [$target getColumn]] get [$target getRow]]
+        set targetNode [{*}[$costArray rowCommand [$target getColumn]] get [$target getRow]]
         set current {}
         set total 0
         while 1 {
-            set current [[my jget openPriorityQueue] poll]
-            [my jget closedSet] add $current
+            set current [$openPriorityQueue poll]
+            $closedSet add $current
             if {[jequals $current $targetNode]} {
                 return [my extractPath $start $current]
             }
@@ -225,18 +230,18 @@ oo::define ::PathFinder {
             for {set column [jint [expr {[[$current jget geographicMapCellPosition] getColumn] - 1}]]} {[expr {$column < [jint [expr {[[$current jget geographicMapCellPosition] getColumn] + 2}]]}]} {jpostincr column 1} {
                 for {set row [jint [expr {[[$current jget geographicMapCellPosition] getRow] - 1}]]} {[expr {$row < [jint [expr {[[$current jget geographicMapCellPosition] getRow] + 2}]]}]} {jpostincr row 1} {
                     if {[expr {[expr {[expr {[expr {[expr {$column > 0}] && [expr {$row > 0}]}] && [expr {$column < [$allBinaryTiledLayer getColumns]}]}] && [expr {$row < [$allBinaryTiledLayer getRows]}]}] && [$geographicMapInterface isOnMap [$basicGeographicMapCellPositionFactory getAt $column $row]]}]} {
-                        set neighbor [[[my jget costArray] get $column] get $row]
-                        if {[[my jget closedSet] contains $neighbor]} {
+                        set neighbor [{*}[$costArray rowCommand $column] get $row]
+                        if {[$closedSet contains $neighbor]} {
                             continue
                         }
                         set neighborInfo [$neighbor jget pathFindingNodeCostInfoP]
                         set calculatedCost [jlong [expr {[jlong [expr {[$neighborInfo jget costToEndP] + [$neighborInfo jget costFromStartP]}]] + [[$current jget pathFindingNodeCostInfoP] jget totalCostP]}]]
-                        if {[expr {[expr {$calculatedCost < [$neighborInfo jget totalCostP]}] || [expr {![[my jget openPriorityQueue] contains $neighbor]}]}]} {
+                        if {[expr {[expr {$calculatedCost < [$neighborInfo jget totalCostP]}] || [expr {![$openPriorityQueue contains $neighbor]}]}]} {
                             $neighborInfo jset totalCostP $calculatedCost
                             $neighbor jset parent $current
-                            if {[expr {![[my jget openPriorityQueue] contains $neighbor]}]} {
+                            if {[expr {![$openPriorityQueue contains $neighbor]}]} {
                                 if {[$geographicMapInterface isOfFourDirections [$current jget geographicMapCellPosition] [$neighbor jget geographicMapCellPosition]]} {
-                                    [my jget openPriorityQueue] add $neighbor
+                                    $openPriorityQueue add $neighbor
                                 }
                             }
                         }
@@ -247,7 +252,7 @@ oo::define ::PathFinder {
             if {[expr {$total > 10}]} {
                 return [[my jget basicArrayListUtil] getImmutableInstance]
             }
-            if {!([expr {![[my jget openPriorityQueue] isEmpty]}])} break
+            if {!([expr {![$openPriorityQueue isEmpty]}])} break
         }
         ::error [jexception RuntimeException {}]
     }

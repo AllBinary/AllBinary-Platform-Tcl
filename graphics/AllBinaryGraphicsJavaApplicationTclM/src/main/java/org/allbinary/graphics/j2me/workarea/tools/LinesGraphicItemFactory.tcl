@@ -11,31 +11,35 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.graphics.j2me.workarea.tools
 
-package org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItemFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::graphics::j2me::workarea::tools::GraphicsItemInterfaceFactoryInterface';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::LinesGraphicItemFactory]} {
+    oo::define ::LinesGraphicItemFactory superclass ::JObject
+} else {
+oo::class create ::LinesGraphicItemFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::LinesGraphicItemFactory {
+    method initDefaults_LinesGraphicItemFactory {} {
+    }
+    method initFields_LinesGraphicItemFactory {} {
+        return
+    }
 
-sub getInstance {
-    my ($self, $canvasJPanel) = @_;
-        return 'org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem'->new();
+    constructor {} {
+        next
+    }
+    
+
+    method getInstance {canvasJPanel} {
+        return [::LinesGraphicItem new]
+    }
+}
+jregisterclass {org.allbinary.graphics.j2me.workarea.tools.LinesGraphicItemFactory} ::LinesGraphicItemFactory {::GraphicsItemInterfaceFactoryInterface}
+
+namespace eval ::LinesGraphicItemFactory {
 }
 
-use java::lang::Object ();
-use org::allbinary::graphics::j2me::workarea::canvas::CanvasJPanel ();
-use org::allbinary::graphics::j2me::workarea::tools::GraphicsItemInterfaceFactoryInterface ();
-use org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem ();
-
-1;
 

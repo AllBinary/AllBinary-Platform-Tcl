@@ -24,23 +24,24 @@ oo::class create ::HumanRTSPlayerGameInput {
 
 oo::define ::HumanRTSPlayerGameInput {
     method initDefaults_HumanRTSPlayerGameInput {} {
-        my jset isDragging false
-        my jset gameStateFactory {}
-        my jset rectangleCollisionUtil {}
-        my jset touchMotionGestureFactory {}
-        my jset PRESSED {}
-        my jset RELEASED {}
-        my jset touchButtonsBuilderFactory {}
-        my jset notYoursGameNotificationEvent {}
-        my jset selectedRtsLayer {}
-        my jset startPoint {}
-        my jset endPoint {}
-        my jset POSSIBLE {}
-        my jset AT {}
-        my jset METHOD {}
-        my jset ADDING {}
-        my jset SPACE {}
-        my jset multiSelectPaintable {}
+        my variable isDragging gameStateFactory rectangleCollisionUtil touchMotionGestureFactory PRESSED RELEASED touchButtonsBuilderFactory notYoursGameNotificationEvent selectedRtsLayer startPoint endPoint POSSIBLE AT METHOD ADDING SPACE multiSelectPaintable
+        set isDragging false
+        set gameStateFactory {}
+        set rectangleCollisionUtil {}
+        set touchMotionGestureFactory {}
+        set PRESSED {}
+        set RELEASED {}
+        set touchButtonsBuilderFactory {}
+        set notYoursGameNotificationEvent {}
+        set selectedRtsLayer {}
+        set startPoint {}
+        set endPoint {}
+        set POSSIBLE {}
+        set AT {}
+        set METHOD {}
+        set ADDING {}
+        set SPACE {}
+        set multiSelectPaintable {}
     }
     method initFields_HumanRTSPlayerGameInput {} {
         my jset isDragging false
@@ -113,29 +114,30 @@ oo::define ::HumanRTSPlayerGameInput {
     
 
     method makeSelection {} {
+        my variable startPoint endPoint AT METHOD SPACE
         set rtsLayerList [[[my getRtsPlayerLayerInterface] getPlayerOwnedRTSLayers] jget rtsLayerList]
-        set rectX1 [[my jget startPoint] getX]
-        set rectY1 [[my jget startPoint] getY]
-        set rectX2 [[my jget endPoint] getX]
-        set rectY2 [[my jget endPoint] getY]
+        set rectX1 [$startPoint getX]
+        set rectY1 [$startPoint getY]
+        set rectX2 [$endPoint getX]
+        set rectY2 [$endPoint getY]
         if {[expr {$rectX1 > $rectX2}]} {
             set rectX2 $rectX1
-            set rectX1 [[my jget endPoint] getX]
+            set rectX1 [$endPoint getX]
         }
         if {[expr {$rectY1 > $rectY2}]} {
             set rectY2 $rectY1
-            set rectY1 [[my jget endPoint] getY]
+            set rectY1 [$endPoint getY]
         }
         set stringBuffer [::StringMaker new]
-        $stringBuffer append [my jget AT]
+        $stringBuffer append $AT
         $stringBuffer appendint $rectX1
-        $stringBuffer append [my jget SPACE]
+        $stringBuffer append $SPACE
         $stringBuffer appendint $rectY1
-        $stringBuffer append [my jget SPACE]
+        $stringBuffer append $SPACE
         $stringBuffer appendint $rectX2
-        $stringBuffer append [my jget SPACE]
+        $stringBuffer append $SPACE
         $stringBuffer appendint $rectY2
-        [my jget logUtil] putF [jstr $stringBuffer] [self] [my jget METHOD]
+        [my jget logUtil] putF [jstr $stringBuffer] [self] $METHOD
         set rtsLayer {}
         for {set index [jint [expr {[$rtsLayerList size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
             set rtsLayer [$rtsLayerList get $index]
@@ -143,14 +145,14 @@ oo::define ::HumanRTSPlayerGameInput {
             set viewPosition [$rtsLayer getViewPosition]
             $stringBuffer append [my jget POSSIBLE]
             $stringBuffer append [$rtsLayer getName]
-            $stringBuffer append [my jget SPACE]
-            $stringBuffer append [my jget AT]
+            $stringBuffer append $SPACE
+            $stringBuffer append $AT
             $stringBuffer appendint [jint [expr {[$viewPosition getX] + [$rtsLayer getHalfWidth]}]]
-            $stringBuffer append [my jget SPACE]
+            $stringBuffer append $SPACE
             $stringBuffer appendint [jint [expr {[$viewPosition getY] + [$rtsLayer getHalfHeight]}]]
-            [my jget logUtil] putF [jstr $stringBuffer] [self] [my jget METHOD]
+            [my jget logUtil] putF [jstr $stringBuffer] [self] $METHOD
             if {[[my jget rectangleCollisionUtil] isInside $rectX1 $rectY1 $rectX2 $rectY2 [jint [expr {[$viewPosition getX] + [$rtsLayer getHalfWidth]}]] [jint [expr {[$viewPosition getY] + [$rtsLayer getHalfHeight]}]]]} {
-                [my jget logUtil] putF [jstr [[[::StringMaker new] append [my jget ADDING]] append [$rtsLayer getName]]] [self] [my jget METHOD]
+                [my jget logUtil] putF [jstr [[[::StringMaker new] append [my jget ADDING]] append [$rtsLayer getName]]] [self] $METHOD
                 $rtsLayer select
                 [my getSelectedBuildingPlayerGameInput] addSelectedRTSLayer $rtsLayer
             }
@@ -168,14 +170,15 @@ oo::define ::HumanRTSPlayerGameInput {
     
 
     method processSelectionBoxMotionInput {layerManager} {
+        my variable touchMotionGestureFactory startPoint endPoint
         for {set index [jint [expr {[[my getMotionGestureInputList] size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
             set motionGestureEvent [[my getMotionGestureInputList] get $index]
             set motionGestureInput [$motionGestureEvent getMotionGesture]
             set point [$motionGestureEvent getCurrentPoint]
-            if {[expr {$motionGestureInput eq [[my jget touchMotionGestureFactory] jget PRESSED]}]} {
+            if {[expr {$motionGestureInput eq [$touchMotionGestureFactory jget PRESSED]}]} {
                 my jset startPoint $point
                 my jset endPoint $point
-            } elseif {[expr {$motionGestureInput eq [[my jget touchMotionGestureFactory] jget RELEASED]}]} {
+            } elseif {[expr {$motionGestureInput eq [$touchMotionGestureFactory jget RELEASED]}]} {
                 my jset endPoint $point
                 my makeSelection
                 my jset startPoint [[::PointFactory::getInstance] jget ZERO_ZERO]
@@ -188,9 +191,10 @@ oo::define ::HumanRTSPlayerGameInput {
     
 
     method processMotionInput {layerManager} {
+        my variable isDragging
         if {[expr {[[my getMotionGestureInputList] size] > 0}]} {
             set endDrag [my processDraggingMotionInput $layerManager]
-            if {[expr {![my jget isDragging]}]} {
+            if {[expr {!$isDragging}]} {
                 my processSelectionBoxMotionInput $layerManager
             }
             if {$endDrag} {
@@ -231,6 +235,7 @@ oo::define ::HumanRTSPlayerGameInput {
     method setSelectedRTSLayer {args} {
         if {[llength $args] == 2} {
             lassign $args rtSLayer geographicMapCellPosition
+        my variable gameStateFactory touchButtonsBuilderFactory
         if {[expr {[expr {$rtSLayer ne [::CollidableDestroyableDamageableLayer::getNullInstance]}] && [expr {[[[my getRtsPlayerLayerInterface] getGroupInterface] get 0] != [[$rtSLayer getGroupInterface] get 0]}]}]} {
             [my getRtsPlayerLayerInterface] add [::ErrorSound::getInstance]
             [::GameNotificationEventHandler::getInstance] fireEvent [my jget notYoursGameNotificationEvent]
@@ -242,7 +247,7 @@ oo::define ::HumanRTSPlayerGameInput {
             set rtsLayer $rtSLayer
             $rtsLayer select
             my updateFormForLayer $rtsLayer
-            if {[expr {[$gameCanvas getGameState] == [[my jget gameStateFactory] jget PLAYING_GAME_STATE]}]} {
+            if {[expr {[$gameCanvas getGameState] == [$gameStateFactory jget PLAYING_GAME_STATE]}]} {
                 if {[$rtsLayer isSelfUpgradeable]} {
                     $gameCanvas updateCurrentTouchInputFactory [::RTSTouchButtonsBuilder new]
                 } else {
@@ -250,8 +255,8 @@ oo::define ::HumanRTSPlayerGameInput {
                 }
             } else {
                 set endLevelTouchButtonsBuilder [::EndLevelTouchButtonsBuilder new]
-                if {[expr {[my jget touchButtonsBuilderFactory] ne {}}]} {
-                    $endLevelTouchButtonsBuilder add [[my jget touchButtonsBuilderFactory] getInstance]
+                if {[expr {$touchButtonsBuilderFactory ne {}}]} {
+                    $endLevelTouchButtonsBuilder add [$touchButtonsBuilderFactory getInstance]
                 }
                 $gameCanvas updateCurrentTouchInputFactory $endLevelTouchButtonsBuilder
             }
@@ -260,12 +265,12 @@ oo::define ::HumanRTSPlayerGameInput {
             [my getRtsPlayerLayerInterface] setCurrentScrollSelectionForm [[my getRtsPlayerLayerInterface] getBuildingScrollSelectionForm]
             my setSelectedRtsFormInput [[my getRtsPlayerLayerInterface] getRTSFormInput]
             [my getSelectedBuildingPlayerGameInput] setSelectedRTSLayer [::CollidableDestroyableDamageableLayer::getNullInstance]
-            if {[expr {[$gameCanvas getGameState] == [[my jget gameStateFactory] jget PLAYING_GAME_STATE]}]} {
+            if {[expr {[$gameCanvas getGameState] == [$gameStateFactory jget PLAYING_GAME_STATE]}]} {
                 $gameCanvas updateCurrentTouchInputFactory [::NoBuildingSelectedTouchButtonsBuilder new]
             } else {
                 set endLevelNoBuildingSelectedTouchButtonsBuilder [::EndLevelNoBuildingSelectedTouchButtonsBuilder new]
-                if {[expr {[my jget touchButtonsBuilderFactory] ne {}}]} {
-                    $endLevelNoBuildingSelectedTouchButtonsBuilder add [[my jget touchButtonsBuilderFactory] getInstance]
+                if {[expr {$touchButtonsBuilderFactory ne {}}]} {
+                    $endLevelNoBuildingSelectedTouchButtonsBuilder add [$touchButtonsBuilderFactory getInstance]
                 }
                 $gameCanvas updateCurrentTouchInputFactory $endLevelNoBuildingSelectedTouchButtonsBuilder
             }
@@ -280,13 +285,14 @@ oo::define ::HumanRTSPlayerGameInput {
     
 
     method updatePaintable {} {
+        my variable multiSelectPaintable
         set list [[my getSelectedBuildingPlayerGameInput] getSelectedBasicArrayList]
         if {[expr {[$list size] > 1}]} {
             set geographicMapCompositeInterface [my getGameCanvas]
             set geographicMapInterface [[$geographicMapCompositeInterface getGeographicMapInterface] get 0]
-            [my jget multiSelectPaintable] setBasicColorP [$geographicMapInterface getForegroundBasicColor]
-            [my jget multiSelectPaintable] update $list
-            [my getRTSLayerInfoPaintable] updateRTSLayerInfoSelection [my jget multiSelectPaintable]
+            $multiSelectPaintable setBasicColorP [$geographicMapInterface getForegroundBasicColor]
+            $multiSelectPaintable update $list
+            [my getRTSLayerInfoPaintable] updateRTSLayerInfoSelection $multiSelectPaintable
         } elseif {[expr {[$list size] == 1}]} {
             set rtsLayer [$list get 0]
             [my getRTSLayerInfoPaintable] updateRTSLayerInfoSelection [$rtsLayer createHudPaintable]
@@ -298,20 +304,21 @@ oo::define ::HumanRTSPlayerGameInput {
     method paint {args} {
         if {[llength $args] == 1} {
             lassign $args graphics
+        my variable startPoint endPoint
         my [jsupermethod [self class] paint] $graphics
-        if {[expr {[expr {[my jget startPoint] ne [[::PointFactory::getInstance] jget ZERO_ZERO]}] && [expr {[my jget endPoint] ne [[::PointFactory::getInstance] jget ZERO_ZERO]}]}]} {
+        if {[expr {[expr {$startPoint ne [[::PointFactory::getInstance] jget ZERO_ZERO]}] && [expr {$endPoint ne [[::PointFactory::getInstance] jget ZERO_ZERO]}]}]} {
             $graphics setColor [junbox [[::BasicColorFactory::getInstance] jget RED] intValue]
-            set rectX1 [[my jget startPoint] getX]
-            set rectY1 [[my jget startPoint] getY]
-            set rectX2 [[my jget endPoint] getX]
-            set rectY2 [[my jget endPoint] getY]
+            set rectX1 [$startPoint getX]
+            set rectY1 [$startPoint getY]
+            set rectX2 [$endPoint getX]
+            set rectY2 [$endPoint getY]
             if {[expr {$rectX1 > $rectX2}]} {
                 set rectX2 $rectX1
-                set rectX1 [[my jget endPoint] getX]
+                set rectX1 [$endPoint getX]
             }
             if {[expr {$rectY1 > $rectY2}]} {
                 set rectY2 $rectY1
-                set rectY1 [[my jget endPoint] getY]
+                set rectY1 [$endPoint getY]
             }
             $graphics drawRect $rectX1 $rectY1 [jint [expr {$rectX2 - $rectX1}]] [jint [expr {$rectY2 - $rectY1}]]
         }

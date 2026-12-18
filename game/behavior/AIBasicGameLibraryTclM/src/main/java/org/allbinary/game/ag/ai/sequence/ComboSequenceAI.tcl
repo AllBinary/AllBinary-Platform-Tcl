@@ -30,9 +30,7 @@ oo::define ::ComboSequenceAI {
     }
     
     constructor {artificialIntelligenceInterface ownerLayerInterface gameInput} {
-        my initDefaults_ComboSequenceAI
         next $artificialIntelligenceInterface $ownerLayerInterface $gameInput
-        my initFields_ComboSequenceAI
     }
     
 

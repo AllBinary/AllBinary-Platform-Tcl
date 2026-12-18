@@ -23,7 +23,8 @@ oo::class create ::SensorGameUpdateProcessor {
 
 oo::define ::SensorGameUpdateProcessor {
     method initDefaults_SensorGameUpdateProcessor {} {
-        my jset inputSensor {}
+        my variable inputSensor
+        set inputSensor {}
     }
     method initFields_SensorGameUpdateProcessor {} {
         
@@ -33,7 +34,6 @@ oo::define ::SensorGameUpdateProcessor {
     constructor {} {
         my initDefaults_SensorGameUpdateProcessor
         next
-        my initFields_SensorGameUpdateProcessor
     }
     
 

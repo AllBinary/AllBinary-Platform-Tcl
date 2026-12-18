@@ -11,23 +11,31 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tree.dom.document.mapping
 
-# Java interface
-package org::allbinary::data::tree::dom::document::mapping::DomDocumentMappingInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-# throws Exception
-sub toXmlDoc {
-    my ($self) = @_;
-    die "abstract method toXmlDoc";
+if {[info object isa class ::DomDocumentMappingInterface]} {
+    oo::define ::DomDocumentMappingInterface superclass ::JObject
+} else {
+oo::class create ::DomDocumentMappingInterface {
+    superclass ::JObject
+}
 }
 
-use org::w3c::dom::Document ();
+oo::define ::DomDocumentMappingInterface {
+    method initDefaults_DomDocumentMappingInterface {} {
+    }
+    method initFields_DomDocumentMappingInterface {} {
+        return
+    }
+    
 
-1;
+    method toXmlDoc {} {
+        ::error [jexception AbstractMethodError toXmlDoc]
+    }
+}
+jregisterclass {org.allbinary.data.tree.dom.document.mapping.DomDocumentMappingInterface} ::DomDocumentMappingInterface
+
+namespace eval ::DomDocumentMappingInterface {
+}
+
 

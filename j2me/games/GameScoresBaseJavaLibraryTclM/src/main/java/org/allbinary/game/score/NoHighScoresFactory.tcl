@@ -24,8 +24,9 @@ oo::class create ::NoHighScoresFactory {
 
 oo::define ::NoHighScoresFactory {
     method initDefaults_NoHighScoresFactory {} {
-        my jset logUtil {}
-        my jset NO_HIGH_SCORES {}
+        my variable logUtil NO_HIGH_SCORES
+        set logUtil {}
+        set NO_HIGH_SCORES {}
     }
     method initFields_NoHighScoresFactory {} {
         my jset logUtil [::LogUtil::getInstance]

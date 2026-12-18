@@ -11,51 +11,53 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.log
 
-package org::allbinary::logic::communication::log::LogBuffer;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{logEntryVector} = undef;
+if {[info object isa class ::LogBuffer]} {
+    oo::define ::LogBuffer superclass ::JObject
+} else {
+oo::class create ::LogBuffer {
+    superclass ::JObject
+}
 }
 
+oo::define ::LogBuffer {
+    method initDefaults_LogBuffer {} {
+        my variable logUtil logEntryVector
+        set logUtil {}
+        set logEntryVector {}
+    }
+    method initFields_LogBuffer {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_LogBuffer
+        next
+        my initFields_LogBuffer
+        my jset logEntryVector [::BasicArrayListD new]
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{logEntryVector} = 'org::allbinary::util::BasicArrayListD'->new();
-    return $self;
-}
+    method add {log} {
+        [my jget logEntryVector] add $log
+    }
+    
 
-
-sub add {
-    my ($self, $log) = @_;
-        $self->{logEntryVector}->add($log);
-}
-
-
-sub logAll {
-    my ($self) = @_;
-        my $size = $self->{logEntryVector}->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $log = $self->{logEntryVector}->get($index);
-            $self->{logUtil}->putL($log);
+    method logAll {} {
+        my variable logEntryVector
+        set size [$logEntryVector size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set log [$logEntryVector get $index]
+            [my jget logUtil] putL $log
         }
+    }
+}
+jregisterclass {org.allbinary.logic.communication.log.LogBuffer} ::LogBuffer
+
+namespace eval ::LogBuffer {
 }
 
-use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-
-1;
 

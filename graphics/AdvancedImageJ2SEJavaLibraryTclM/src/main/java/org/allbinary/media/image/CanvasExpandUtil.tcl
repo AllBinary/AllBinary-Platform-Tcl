@@ -11,57 +11,72 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.media.image
 
-package org::allbinary::media::image::CanvasExpandUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::image::CanvasExpandUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{stringUtil} = 'org::allbinary::logic::string::StringUtil'->getInstance();
+if {[info object isa class ::CanvasExpandUtil]} {
+    oo::define ::CanvasExpandUtil superclass ::JObject
+} else {
+oo::class create ::CanvasExpandUtil {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
+oo::define ::CanvasExpandUtil {
+    method initDefaults_CanvasExpandUtil {} {
+        my variable logUtil stringUtil
+        set logUtil {}
+        set stringUtil {}
+    }
+    method initFields_CanvasExpandUtil {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset stringUtil [::StringUtil::getInstance]
+        return
+    }
 
+    constructor {} {
+        my initDefaults_CanvasExpandUtil
+        next
+        my initFields_CanvasExpandUtil
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::media::image::CanvasExpandUtil::instance;
-}
-
-
-# throws Exception
-sub process {
-    my ($self, $imageProcessorInput, $increaseX, $increaseY, $visitor) = @_;
-        my $imageUtil = 'org::allbinary::media::image::ImageUtil'->getInstance();
-        my $bufferedImageArray = $imageProcessorInput->getBufferedImageArray();
-        my $subBufferedImageArray = [(undef) x (scalar(@{$bufferedImageArray}))];
-        my $size = scalar(@{$bufferedImageArray});
-        my $bufferedImage = undef;
-        for (my $index = 0; $index < $size; $index++) {
-            $bufferedImage = $bufferedImageArray->[$index];
-            $subBufferedImageArray->[$index] = $imageUtil->createBufferedImage($bufferedImage, $bufferedImage->getWidth() + $increaseX, $bufferedImage->getHeight() + $increaseY, 0);
-            $visitor->visit($subBufferedImageArray->[$index], $self->{stringUtil}->{EMPTY_STRING}, $index);
+    method process {imageProcessorInput increaseX increaseY visitor} {
+        set imageUtil [::ImageUtil::getInstance]
+        set bufferedImageArray [$imageProcessorInput getBufferedImageArray]
+        set subBufferedImageArray [jarray [$bufferedImageArray length] {} {ClassOrInterfaceType}]
+        set size [$bufferedImageArray length]
+        set bufferedImage {}
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set bufferedImage [$bufferedImageArray get $index]
+            $subBufferedImageArray set $index [$imageUtil createBufferedImage $bufferedImage [jint [expr {[$bufferedImage getWidth] + $increaseX}]] [jint [expr {[$bufferedImage getHeight] + $increaseY}]] false]
+            $visitor visit [$subBufferedImageArray get $index] [[my jget stringUtil] jget EMPTY_STRING] $index
         }
+    }
+}
+jregisterclass {org.allbinary.media.image.CanvasExpandUtil} ::CanvasExpandUtil
+
+namespace eval ::CanvasExpandUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::CanvasExpandUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::CanvasExpandUtil::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use java::awt::image::BufferedImage ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::media::image::ImageUtil ();
-
-1;
 

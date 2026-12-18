@@ -11,37 +11,56 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.page
 
-package org::allbinary::business::page::PageData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::business::page::PageData'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{NAME} = "PAGE_NAME";
+if {[info object isa class ::PageData]} {
+    oo::define ::PageData superclass ::JObject
+} else {
+oo::class create ::PageData {
+    superclass ::JObject
+}
 }
 
+oo::define ::PageData {
+    method initDefaults_PageData {} {
+        my variable NAME
+        set NAME {}
+    }
+    method initFields_PageData {} {
+        my jset NAME "PAGE_NAME"
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_PageData
+        next
+        my initFields_PageData
+    }
+}
+jregisterclass {org.allbinary.business.page.PageData} ::PageData
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::business::page::PageData::instance;
+namespace eval ::PageData {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::PageData new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::PageData::staticGet_instance]
+    }
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-
-1;
 

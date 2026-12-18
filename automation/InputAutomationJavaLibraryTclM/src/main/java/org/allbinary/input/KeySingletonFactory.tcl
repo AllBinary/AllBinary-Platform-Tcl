@@ -11,70 +11,106 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input
 
-package org::allbinary::input::KeySingletonFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $keyStringHashtable, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::StdUtil'->getInstance()->createHashtable() };
-tie our $keyArray, 'java::lang::LazyStatic', sub { [$java::awt::event::KeyEvent::VK_0, $java::awt::event::KeyEvent::VK_1, $java::awt::event::KeyEvent::VK_2, $java::awt::event::KeyEvent::VK_3, $java::awt::event::KeyEvent::VK_4, $java::awt::event::KeyEvent::VK_5, $java::awt::event::KeyEvent::VK_6, $java::awt::event::KeyEvent::VK_7, $java::awt::event::KeyEvent::VK_8, $java::awt::event::KeyEvent::VK_9, $java::awt::event::KeyEvent::VK_A, $java::awt::event::KeyEvent::VK_B, $java::awt::event::KeyEvent::VK_C, $java::awt::event::KeyEvent::VK_D, $java::awt::event::KeyEvent::VK_E, $java::awt::event::KeyEvent::VK_F, $java::awt::event::KeyEvent::VK_G, $java::awt::event::KeyEvent::VK_H, $java::awt::event::KeyEvent::VK_I, $java::awt::event::KeyEvent::VK_J, $java::awt::event::KeyEvent::VK_K, $java::awt::event::KeyEvent::VK_L, $java::awt::event::KeyEvent::VK_M, $java::awt::event::KeyEvent::VK_N, $java::awt::event::KeyEvent::VK_O, $java::awt::event::KeyEvent::VK_Q, $java::awt::event::KeyEvent::VK_R, $java::awt::event::KeyEvent::VK_S, $java::awt::event::KeyEvent::VK_T, $java::awt::event::KeyEvent::VK_U, $java::awt::event::KeyEvent::VK_V, $java::awt::event::KeyEvent::VK_W, $java::awt::event::KeyEvent::VK_X, $java::awt::event::KeyEvent::VK_Y, $java::awt::event::KeyEvent::VK_Z, $java::awt::event::KeyEvent::VK_NUMPAD0, $java::awt::event::KeyEvent::VK_NUMPAD1, $java::awt::event::KeyEvent::VK_NUMPAD2, $java::awt::event::KeyEvent::VK_NUMPAD3, $java::awt::event::KeyEvent::VK_NUMPAD4, $java::awt::event::KeyEvent::VK_NUMPAD5, $java::awt::event::KeyEvent::VK_NUMPAD6, $java::awt::event::KeyEvent::VK_NUMPAD7, $java::awt::event::KeyEvent::VK_NUMPAD8, $java::awt::event::KeyEvent::VK_NUMPAD9, $java::awt::event::KeyEvent::VK_NUM_LOCK, $java::awt::event::KeyEvent::VK_F1, $java::awt::event::KeyEvent::VK_F2, $java::awt::event::KeyEvent::VK_F3, $java::awt::event::KeyEvent::VK_F4, $java::awt::event::KeyEvent::VK_F5, $java::awt::event::KeyEvent::VK_F6, $java::awt::event::KeyEvent::VK_F7, $java::awt::event::KeyEvent::VK_F8, $java::awt::event::KeyEvent::VK_F9, $java::awt::event::KeyEvent::VK_F10, $java::awt::event::KeyEvent::VK_F11, $java::awt::event::KeyEvent::VK_F12, $java::awt::event::KeyEvent::VK_F13, $java::awt::event::KeyEvent::VK_F14, $java::awt::event::KeyEvent::VK_F15, $java::awt::event::KeyEvent::VK_F16, $java::awt::event::KeyEvent::VK_F17, $java::awt::event::KeyEvent::VK_F18, $java::awt::event::KeyEvent::VK_F19, $java::awt::event::KeyEvent::VK_F20, $java::awt::event::KeyEvent::VK_F21, $java::awt::event::KeyEvent::VK_F22, $java::awt::event::KeyEvent::VK_F23, $java::awt::event::KeyEvent::VK_F24, $java::awt::event::KeyEvent::VK_ACCEPT, $java::awt::event::KeyEvent::VK_ADD, $java::awt::event::KeyEvent::VK_AGAIN, $java::awt::event::KeyEvent::VK_ALL_CANDIDATES, $java::awt::event::KeyEvent::VK_ALPHANUMERIC, $java::awt::event::KeyEvent::VK_ALT, $java::awt::event::KeyEvent::VK_ALT_GRAPH, $java::awt::event::KeyEvent::VK_AMPERSAND, $java::awt::event::KeyEvent::VK_ASTERISK, $java::awt::event::KeyEvent::VK_AT, $java::awt::event::KeyEvent::VK_BACK_QUOTE, $java::awt::event::KeyEvent::VK_BACK_SLASH, $java::awt::event::KeyEvent::VK_BACK_SPACE, $java::awt::event::KeyEvent::VK_BEGIN, $java::awt::event::KeyEvent::VK_BRACELEFT, $java::awt::event::KeyEvent::VK_BRACERIGHT, $java::awt::event::KeyEvent::VK_CANCEL, $java::awt::event::KeyEvent::VK_CAPS_LOCK, $java::awt::event::KeyEvent::VK_CIRCUMFLEX, $java::awt::event::KeyEvent::VK_CLEAR, $java::awt::event::KeyEvent::VK_CLOSE_BRACKET, $java::awt::event::KeyEvent::VK_CODE_INPUT, $java::awt::event::KeyEvent::VK_COLON, $java::awt::event::KeyEvent::VK_COMMA, $java::awt::event::KeyEvent::VK_COMPOSE, $java::awt::event::KeyEvent::VK_CONTEXT_MENU, $java::awt::event::KeyEvent::VK_CONTROL, $java::awt::event::KeyEvent::VK_CONVERT, $java::awt::event::KeyEvent::VK_COPY, $java::awt::event::KeyEvent::VK_CUT, $java::awt::event::KeyEvent::VK_DEAD_ABOVEDOT, $java::awt::event::KeyEvent::VK_DEAD_ABOVERING, $java::awt::event::KeyEvent::VK_DEAD_ACUTE, $java::awt::event::KeyEvent::VK_DEAD_BREVE, $java::awt::event::KeyEvent::VK_DEAD_CARON, $java::awt::event::KeyEvent::VK_DEAD_CEDILLA, $java::awt::event::KeyEvent::VK_DEAD_CIRCUMFLEX, $java::awt::event::KeyEvent::VK_DEAD_DIAERESIS, $java::awt::event::KeyEvent::VK_DEAD_DOUBLEACUTE, $java::awt::event::KeyEvent::VK_DEAD_GRAVE, $java::awt::event::KeyEvent::VK_DEAD_IOTA, $java::awt::event::KeyEvent::VK_DEAD_MACRON, $java::awt::event::KeyEvent::VK_DEAD_OGONEK, $java::awt::event::KeyEvent::VK_DEAD_SEMIVOICED_SOUND, $java::awt::event::KeyEvent::VK_DEAD_TILDE, $java::awt::event::KeyEvent::VK_DEAD_VOICED_SOUND, $java::awt::event::KeyEvent::VK_DECIMAL, $java::awt::event::KeyEvent::VK_DELETE, $java::awt::event::KeyEvent::VK_DIVIDE, $java::awt::event::KeyEvent::VK_DOLLAR, $java::awt::event::KeyEvent::VK_DOWN, $java::awt::event::KeyEvent::VK_END, $java::awt::event::KeyEvent::VK_ENTER, $java::awt::event::KeyEvent::VK_EQUALS, $java::awt::event::KeyEvent::VK_ESCAPE, $java::awt::event::KeyEvent::VK_EURO_SIGN, $java::awt::event::KeyEvent::VK_EXCLAMATION_MARK, $java::awt::event::KeyEvent::VK_FINAL, $java::awt::event::KeyEvent::VK_FIND, $java::awt::event::KeyEvent::VK_FULL_WIDTH, $java::awt::event::KeyEvent::VK_GREATER, $java::awt::event::KeyEvent::VK_HALF_WIDTH, $java::awt::event::KeyEvent::VK_HELP, $java::awt::event::KeyEvent::VK_HIRAGANA, $java::awt::event::KeyEvent::VK_HOME, $java::awt::event::KeyEvent::VK_INPUT_METHOD_ON_OFF, $java::awt::event::KeyEvent::VK_INSERT, $java::awt::event::KeyEvent::VK_INVERTED_EXCLAMATION_MARK, $java::awt::event::KeyEvent::VK_JAPANESE_HIRAGANA, $java::awt::event::KeyEvent::VK_JAPANESE_KATAKANA, $java::awt::event::KeyEvent::VK_JAPANESE_ROMAN, $java::awt::event::KeyEvent::VK_KANA, $java::awt::event::KeyEvent::VK_KANA_LOCK, $java::awt::event::KeyEvent::VK_KANJI, $java::awt::event::KeyEvent::VK_KATAKANA, $java::awt::event::KeyEvent::VK_KP_DOWN, $java::awt::event::KeyEvent::VK_KP_LEFT, $java::awt::event::KeyEvent::VK_KP_RIGHT, $java::awt::event::KeyEvent::VK_KP_UP, $java::awt::event::KeyEvent::VK_LEFT, $java::awt::event::KeyEvent::VK_LEFT_PARENTHESIS, $java::awt::event::KeyEvent::VK_LESS, $java::awt::event::KeyEvent::VK_META, $java::awt::event::KeyEvent::VK_MINUS, $java::awt::event::KeyEvent::VK_MODECHANGE, $java::awt::event::KeyEvent::VK_MULTIPLY, $java::awt::event::KeyEvent::VK_NONCONVERT, $java::awt::event::KeyEvent::VK_NUMBER_SIGN, $java::awt::event::KeyEvent::VK_OPEN_BRACKET, $java::awt::event::KeyEvent::VK_PAGE_DOWN, $java::awt::event::KeyEvent::VK_PAGE_UP, $java::awt::event::KeyEvent::VK_PASTE, $java::awt::event::KeyEvent::VK_PAUSE, $java::awt::event::KeyEvent::VK_PERIOD, $java::awt::event::KeyEvent::VK_PLUS, $java::awt::event::KeyEvent::VK_PREVIOUS_CANDIDATE, $java::awt::event::KeyEvent::VK_PRINTSCREEN, $java::awt::event::KeyEvent::VK_PROPS, $java::awt::event::KeyEvent::VK_QUOTE, $java::awt::event::KeyEvent::VK_QUOTEDBL, $java::awt::event::KeyEvent::VK_RIGHT, $java::awt::event::KeyEvent::VK_RIGHT_PARENTHESIS, $java::awt::event::KeyEvent::VK_SCROLL_LOCK, $java::awt::event::KeyEvent::VK_SEMICOLON, $java::awt::event::KeyEvent::VK_SEPARATER, $java::awt::event::KeyEvent::VK_SEPARATOR, $java::awt::event::KeyEvent::VK_SHIFT, $java::awt::event::KeyEvent::VK_SLASH, $java::awt::event::KeyEvent::VK_SPACE, $java::awt::event::KeyEvent::VK_STOP, $java::awt::event::KeyEvent::VK_SUBTRACT, $java::awt::event::KeyEvent::VK_TAB, $java::awt::event::KeyEvent::VK_UNDEFINED, $java::awt::event::KeyEvent::VK_UNDERSCORE, $java::awt::event::KeyEvent::VK_UNDO, $java::awt::event::KeyEvent::VK_UP, $java::awt::event::KeyEvent::VK_WINDOWS] };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::KeySingletonFactory]} {
+    oo::define ::KeySingletonFactory superclass ::JObject
+} else {
+oo::class create ::KeySingletonFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::KeySingletonFactory {
+    method initDefaults_KeySingletonFactory {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_KeySingletonFactory {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_KeySingletonFactory
+        next
+        my initFields_KeySingletonFactory
+    }
+    
+    
+    
+}
+jregisterclass {org.allbinary.input.KeySingletonFactory} ::KeySingletonFactory
 
-{ # Java static initializer
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        my $STATIC_BLOCK = "Static Block";
-        try {
-            for (my $index = 0; $index < scalar(@{$keyArray}); $index++) {
-                my $keyAsString = 'java::awt::event::KeyEvent'->getKeyText($keyArray->[$index]);
-                $org::allbinary::input::KeySingletonFactory::keyStringHashtable->put($keyAsString, $keyArray->[$index]);
-            }
-        } catch ($e) {
-            $logUtil->put($commonStrings->{EXCEPTION}, "KeySingleFactory", $STATIC_BLOCK, $e);
+namespace eval ::KeySingletonFactory {
+    variable keyStringHashtableValue {}
+    variable keyStringHashtableSet 0
+    proc staticGet_keyStringHashtable {} {
+        jclinit
+        variable keyStringHashtableValue
+        variable keyStringHashtableSet
+        if {!$keyStringHashtableSet} {
+            set keyStringHashtableSet 1
+            set keyStringHashtableValue [[::StdUtil::getInstance] createHashtable]
         }
+        return $keyStringHashtableValue
+    }
+    proc staticSet_keyStringHashtable {value} {
+        jclinit
+        variable keyStringHashtableValue
+        variable keyStringHashtableSet
+        set keyStringHashtableSet 1
+        set keyStringHashtableValue $value
+    }
+    variable keyArrayValue {}
+    variable keyArraySet 0
+    proc staticGet_keyArray {} {
+        jclinit
+        variable keyArrayValue
+        variable keyArraySet
+        if {!$keyArraySet} {
+            set keyArraySet 1
+            set keyArrayValue [jarrayfrom [list [::KeyEvent::staticGet_VK_0] [::KeyEvent::staticGet_VK_1] [::KeyEvent::staticGet_VK_2] [::KeyEvent::staticGet_VK_3] [::KeyEvent::staticGet_VK_4] [::KeyEvent::staticGet_VK_5] [::KeyEvent::staticGet_VK_6] [::KeyEvent::staticGet_VK_7] [::KeyEvent::staticGet_VK_8] [::KeyEvent::staticGet_VK_9] [::KeyEvent::staticGet_VK_A] [::KeyEvent::staticGet_VK_B] [::KeyEvent::staticGet_VK_C] [::KeyEvent::staticGet_VK_D] [::KeyEvent::staticGet_VK_E] [::KeyEvent::staticGet_VK_F] [::KeyEvent::staticGet_VK_G] [::KeyEvent::staticGet_VK_H] [::KeyEvent::staticGet_VK_I] [::KeyEvent::staticGet_VK_J] [::KeyEvent::staticGet_VK_K] [::KeyEvent::staticGet_VK_L] [::KeyEvent::staticGet_VK_M] [::KeyEvent::staticGet_VK_N] [::KeyEvent::staticGet_VK_O] [::KeyEvent::staticGet_VK_Q] [::KeyEvent::staticGet_VK_R] [::KeyEvent::staticGet_VK_S] [::KeyEvent::staticGet_VK_T] [::KeyEvent::staticGet_VK_U] [::KeyEvent::staticGet_VK_V] [::KeyEvent::staticGet_VK_W] [::KeyEvent::staticGet_VK_X] [::KeyEvent::staticGet_VK_Y] [::KeyEvent::staticGet_VK_Z] [::KeyEvent::staticGet_VK_NUMPAD0] [::KeyEvent::staticGet_VK_NUMPAD1] [::KeyEvent::staticGet_VK_NUMPAD2] [::KeyEvent::staticGet_VK_NUMPAD3] [::KeyEvent::staticGet_VK_NUMPAD4] [::KeyEvent::staticGet_VK_NUMPAD5] [::KeyEvent::staticGet_VK_NUMPAD6] [::KeyEvent::staticGet_VK_NUMPAD7] [::KeyEvent::staticGet_VK_NUMPAD8] [::KeyEvent::staticGet_VK_NUMPAD9] [::KeyEvent::staticGet_VK_NUM_LOCK] [::KeyEvent::staticGet_VK_F1] [::KeyEvent::staticGet_VK_F2] [::KeyEvent::staticGet_VK_F3] [::KeyEvent::staticGet_VK_F4] [::KeyEvent::staticGet_VK_F5] [::KeyEvent::staticGet_VK_F6] [::KeyEvent::staticGet_VK_F7] [::KeyEvent::staticGet_VK_F8] [::KeyEvent::staticGet_VK_F9] [::KeyEvent::staticGet_VK_F10] [::KeyEvent::staticGet_VK_F11] [::KeyEvent::staticGet_VK_F12] [::KeyEvent::staticGet_VK_F13] [::KeyEvent::staticGet_VK_F14] [::KeyEvent::staticGet_VK_F15] [::KeyEvent::staticGet_VK_F16] [::KeyEvent::staticGet_VK_F17] [::KeyEvent::staticGet_VK_F18] [::KeyEvent::staticGet_VK_F19] [::KeyEvent::staticGet_VK_F20] [::KeyEvent::staticGet_VK_F21] [::KeyEvent::staticGet_VK_F22] [::KeyEvent::staticGet_VK_F23] [::KeyEvent::staticGet_VK_F24] [::KeyEvent::staticGet_VK_ACCEPT] [::KeyEvent::staticGet_VK_ADD] [::KeyEvent::staticGet_VK_AGAIN] [::KeyEvent::staticGet_VK_ALL_CANDIDATES] [::KeyEvent::staticGet_VK_ALPHANUMERIC] [::KeyEvent::staticGet_VK_ALT] [::KeyEvent::staticGet_VK_ALT_GRAPH] [::KeyEvent::staticGet_VK_AMPERSAND] [::KeyEvent::staticGet_VK_ASTERISK] [::KeyEvent::staticGet_VK_AT] [::KeyEvent::staticGet_VK_BACK_QUOTE] [::KeyEvent::staticGet_VK_BACK_SLASH] [::KeyEvent::staticGet_VK_BACK_SPACE] [::KeyEvent::staticGet_VK_BEGIN] [::KeyEvent::staticGet_VK_BRACELEFT] [::KeyEvent::staticGet_VK_BRACERIGHT] [::KeyEvent::staticGet_VK_CANCEL] [::KeyEvent::staticGet_VK_CAPS_LOCK] [::KeyEvent::staticGet_VK_CIRCUMFLEX] [::KeyEvent::staticGet_VK_CLEAR] [::KeyEvent::staticGet_VK_CLOSE_BRACKET] [::KeyEvent::staticGet_VK_CODE_INPUT] [::KeyEvent::staticGet_VK_COLON] [::KeyEvent::staticGet_VK_COMMA] [::KeyEvent::staticGet_VK_COMPOSE] [::KeyEvent::staticGet_VK_CONTEXT_MENU] [::KeyEvent::staticGet_VK_CONTROL] [::KeyEvent::staticGet_VK_CONVERT] [::KeyEvent::staticGet_VK_COPY] [::KeyEvent::staticGet_VK_CUT] [::KeyEvent::staticGet_VK_DEAD_ABOVEDOT] [::KeyEvent::staticGet_VK_DEAD_ABOVERING] [::KeyEvent::staticGet_VK_DEAD_ACUTE] [::KeyEvent::staticGet_VK_DEAD_BREVE] [::KeyEvent::staticGet_VK_DEAD_CARON] [::KeyEvent::staticGet_VK_DEAD_CEDILLA] [::KeyEvent::staticGet_VK_DEAD_CIRCUMFLEX] [::KeyEvent::staticGet_VK_DEAD_DIAERESIS] [::KeyEvent::staticGet_VK_DEAD_DOUBLEACUTE] [::KeyEvent::staticGet_VK_DEAD_GRAVE] [::KeyEvent::staticGet_VK_DEAD_IOTA] [::KeyEvent::staticGet_VK_DEAD_MACRON] [::KeyEvent::staticGet_VK_DEAD_OGONEK] [::KeyEvent::staticGet_VK_DEAD_SEMIVOICED_SOUND] [::KeyEvent::staticGet_VK_DEAD_TILDE] [::KeyEvent::staticGet_VK_DEAD_VOICED_SOUND] [::KeyEvent::staticGet_VK_DECIMAL] [::KeyEvent::staticGet_VK_DELETE] [::KeyEvent::staticGet_VK_DIVIDE] [::KeyEvent::staticGet_VK_DOLLAR] [::KeyEvent::staticGet_VK_DOWN] [::KeyEvent::staticGet_VK_END] [::KeyEvent::staticGet_VK_ENTER] [::KeyEvent::staticGet_VK_EQUALS] [::KeyEvent::staticGet_VK_ESCAPE] [::KeyEvent::staticGet_VK_EURO_SIGN] [::KeyEvent::staticGet_VK_EXCLAMATION_MARK] [::KeyEvent::staticGet_VK_FINAL] [::KeyEvent::staticGet_VK_FIND] [::KeyEvent::staticGet_VK_FULL_WIDTH] [::KeyEvent::staticGet_VK_GREATER] [::KeyEvent::staticGet_VK_HALF_WIDTH] [::KeyEvent::staticGet_VK_HELP] [::KeyEvent::staticGet_VK_HIRAGANA] [::KeyEvent::staticGet_VK_HOME] [::KeyEvent::staticGet_VK_INPUT_METHOD_ON_OFF] [::KeyEvent::staticGet_VK_INSERT] [::KeyEvent::staticGet_VK_INVERTED_EXCLAMATION_MARK] [::KeyEvent::staticGet_VK_JAPANESE_HIRAGANA] [::KeyEvent::staticGet_VK_JAPANESE_KATAKANA] [::KeyEvent::staticGet_VK_JAPANESE_ROMAN] [::KeyEvent::staticGet_VK_KANA] [::KeyEvent::staticGet_VK_KANA_LOCK] [::KeyEvent::staticGet_VK_KANJI] [::KeyEvent::staticGet_VK_KATAKANA] [::KeyEvent::staticGet_VK_KP_DOWN] [::KeyEvent::staticGet_VK_KP_LEFT] [::KeyEvent::staticGet_VK_KP_RIGHT] [::KeyEvent::staticGet_VK_KP_UP] [::KeyEvent::staticGet_VK_LEFT] [::KeyEvent::staticGet_VK_LEFT_PARENTHESIS] [::KeyEvent::staticGet_VK_LESS] [::KeyEvent::staticGet_VK_META] [::KeyEvent::staticGet_VK_MINUS] [::KeyEvent::staticGet_VK_MODECHANGE] [::KeyEvent::staticGet_VK_MULTIPLY] [::KeyEvent::staticGet_VK_NONCONVERT] [::KeyEvent::staticGet_VK_NUMBER_SIGN] [::KeyEvent::staticGet_VK_OPEN_BRACKET] [::KeyEvent::staticGet_VK_PAGE_DOWN] [::KeyEvent::staticGet_VK_PAGE_UP] [::KeyEvent::staticGet_VK_PASTE] [::KeyEvent::staticGet_VK_PAUSE] [::KeyEvent::staticGet_VK_PERIOD] [::KeyEvent::staticGet_VK_PLUS] [::KeyEvent::staticGet_VK_PREVIOUS_CANDIDATE] [::KeyEvent::staticGet_VK_PRINTSCREEN] [::KeyEvent::staticGet_VK_PROPS] [::KeyEvent::staticGet_VK_QUOTE] [::KeyEvent::staticGet_VK_QUOTEDBL] [::KeyEvent::staticGet_VK_RIGHT] [::KeyEvent::staticGet_VK_RIGHT_PARENTHESIS] [::KeyEvent::staticGet_VK_SCROLL_LOCK] [::KeyEvent::staticGet_VK_SEMICOLON] [::KeyEvent::staticGet_VK_SEPARATER] [::KeyEvent::staticGet_VK_SEPARATOR] [::KeyEvent::staticGet_VK_SHIFT] [::KeyEvent::staticGet_VK_SLASH] [::KeyEvent::staticGet_VK_SPACE] [::KeyEvent::staticGet_VK_STOP] [::KeyEvent::staticGet_VK_SUBTRACT] [::KeyEvent::staticGet_VK_TAB] [::KeyEvent::staticGet_VK_UNDEFINED] [::KeyEvent::staticGet_VK_UNDERSCORE] [::KeyEvent::staticGet_VK_UNDO] [::KeyEvent::staticGet_VK_UP] [::KeyEvent::staticGet_VK_WINDOWS]] {ClassOrInterfaceType}]
+        }
+        return $keyArrayValue
+    }
+    proc staticSet_keyArray {value} {
+        jclinit
+        variable keyArrayValue
+        variable keyArraySet
+        set keyArraySet 1
+        set keyArrayValue $value
+    }
+    variable jclinitDone 0
+    proc jclinit {} {
+        variable jclinitDone
+        if {$jclinitDone} {return}
+        set jclinitDone 1
+        # Java static initializer
+        set logUtil [::LogUtil::getInstance]
+        set commonStrings [::CommonStrings::getInstance]
+        set STATIC_BLOCK "Static Block"
+        try {
+            for {set index 0} {[expr {$index < [[::KeySingletonFactory::staticGet_keyArray] length]}]} {jpostincr index 1} {
+                set keyAsString [::KeyEvent::getKeyText [[::KeySingletonFactory::staticGet_keyArray] get $index]]
+                [::KeySingletonFactory::staticGet_keyStringHashtable] put $keyAsString [[::KeySingletonFactory::staticGet_keyArray] get $index]
+            }
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put [$commonStrings jget EXCEPTION] "KeySingleFactory" $STATIC_BLOCK $e
+        }
+        return
+    }
+    proc getHashtable {} {
+        return [::KeySingletonFactory::staticGet_keyStringHashtable]
+    }
+    proc getInstance {index} {
+        return [jstr $index]
+    }
+    proc getArray {} {
+        return [::KeySingletonFactory::staticGet_keyArray]
+    }
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-sub getHashtable {
-    my ($class) = @_;
-        return $org::allbinary::input::KeySingletonFactory::keyStringHashtable;
-}
-
-
-sub getInstance {
-    my ($class, $index) = @_;
-        return ("" . ($index));
-}
-
-
-sub getArray {
-    my ($class) = @_;
-        return $org::allbinary::input::KeySingletonFactory::keyArray;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use java::awt::event::KeyEvent ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::ABHashtable ();
-
-1;
 

@@ -11,25 +11,64 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module
 
-package org::allbinary::input::automation::module::InputAutomationModuleData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $NAME = "INPUT_AUTOMATION_MODULE";
-our $MODULE_NAME_END = " Module";
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::InputAutomationModuleData]} {
+    oo::define ::InputAutomationModuleData superclass ::JObject
+} else {
+oo::class create ::InputAutomationModuleData {
+    superclass ::JObject
+}
 }
 
-use java::lang::Object ();
+oo::define ::InputAutomationModuleData {
+    method initDefaults_InputAutomationModuleData {} {
+    }
+    method initFields_InputAutomationModuleData {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+}
+jregisterclass {org.allbinary.input.automation.module.InputAutomationModuleData} ::InputAutomationModuleData
 
-1;
+namespace eval ::InputAutomationModuleData {
+    variable NAMEValue {}
+    variable NAMESet 0
+    proc staticGet_NAME {} {
+        variable NAMEValue
+        variable NAMESet
+        if {!$NAMESet} {
+            set NAMESet 1
+            set NAMEValue "INPUT_AUTOMATION_MODULE"
+        }
+        return $NAMEValue
+    }
+    proc staticSet_NAME {value} {
+        variable NAMEValue
+        variable NAMESet
+        set NAMESet 1
+        set NAMEValue $value
+    }
+    variable MODULE_NAME_ENDValue {}
+    variable MODULE_NAME_ENDSet 0
+    proc staticGet_MODULE_NAME_END {} {
+        variable MODULE_NAME_ENDValue
+        variable MODULE_NAME_ENDSet
+        if {!$MODULE_NAME_ENDSet} {
+            set MODULE_NAME_ENDSet 1
+            set MODULE_NAME_ENDValue " Module"
+        }
+        return $MODULE_NAME_ENDValue
+    }
+    proc staticSet_MODULE_NAME_END {value} {
+        variable MODULE_NAME_ENDValue
+        variable MODULE_NAME_ENDSet
+        set MODULE_NAME_ENDSet 1
+        set MODULE_NAME_ENDValue $value
+    }
+}
+
 

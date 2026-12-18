@@ -11,76 +11,87 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.graphics.j2me.workarea.canvas.event
 
-package org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventSource;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{command} = undef;
-    $self->{treeNode} = undef;
-    $self->{angle} = 0.0;
+if {[info object isa class ::MyCanvasEventSource]} {
+    oo::define ::MyCanvasEventSource superclass ::JObject
+} else {
+oo::class create ::MyCanvasEventSource {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new2(@arguments) if scalar(@arguments) == 2;
-    return $class->_new3(@arguments) if scalar(@arguments) == 3;
-    die "No constructor of MyCanvasEventSource takes " . scalar(@arguments) . " arguments";
+oo::define ::MyCanvasEventSource {
+    method initDefaults_MyCanvasEventSource {} {
+        my variable command treeNode angle
+        set command {}
+        set treeNode {}
+        set angle 0.0
+    }
+    method initFields_MyCanvasEventSource {} {
+        
+        
+        my jset angle 0.0
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_MyCanvasEventSource
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 2} {
+                lassign $jctorArgs command treeNode
+                lappend jctorCalls [list jctor_MyCanvasEventSource_1 {*}$jctorArgs]
+                next 
+                my initFields_MyCanvasEventSource
+                break
+            }
+            if {[llength $jctorArgs] == 3} {
+                lassign $jctorArgs command angle treeNode
+                lappend jctorCalls [list jctor_MyCanvasEventSource_2 {*}$jctorArgs]
+                next 
+                my initFields_MyCanvasEventSource
+                break
+            }
+            ::error "No matching MyCanvasEventSource constructor for [llength $jctorArgs] arguments"
+        }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_MyCanvasEventSource_1 {command treeNode} {
+        my jset command $command
+        my jset treeNode $treeNode
+    }
+    
+    method jctor_MyCanvasEventSource_2 {command angle treeNode} {
+        my jset command $command
+        my jset treeNode $treeNode
+        my setAngle $angle
+    }
+    
+
+    method getCommand {} {
+        return [my jget command]
+    }
+    
+
+    method getTreeNode {} {
+        return [my jget treeNode]
+    }
+    
+
+    method getAngle {} {
+        return [my jget angle]
+    }
+    
+
+    method setAngle {angle} {
+        my jset angle $angle
+    }
+}
+jregisterclass {org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEventSource} ::MyCanvasEventSource
+
+namespace eval ::MyCanvasEventSource {
 }
 
-
-sub _new2 {
-    my ($class, $command, $treeNode) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{command} = $command;
-        $self->{treeNode} = $treeNode;
-    return $self;
-}
-
-
-sub _new3 {
-    my ($class, $command, $angle, $treeNode) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{command} = $command;
-        $self->{treeNode} = $treeNode;
-        $self->setAngle($angle);
-    return $self;
-}
-
-
-sub getCommand {
-    my ($self) = @_;
-        return $self->{command};
-}
-
-
-sub getTreeNode {
-    my ($self) = @_;
-        return $self->{treeNode};
-}
-
-
-sub getAngle {
-    my ($self) = @_;
-        return $self->{angle};
-}
-
-
-sub setAngle {
-    my ($self, $angle) = @_;
-        $self->{angle} = $angle;
-}
-
-use java::lang::Object ();
-# use javax::swing::tree::MutableTreeNode ();
-
-1;
 

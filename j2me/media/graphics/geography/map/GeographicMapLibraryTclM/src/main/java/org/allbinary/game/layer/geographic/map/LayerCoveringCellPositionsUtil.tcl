@@ -23,7 +23,8 @@ oo::class create ::LayerCoveringCellPositionsUtil {
 
 oo::define ::LayerCoveringCellPositionsUtil {
     method initDefaults_LayerCoveringCellPositionsUtil {} {
-        my jset cellPositionsUtil {}
+        my variable cellPositionsUtil
+        set cellPositionsUtil {}
     }
     method initFields_LayerCoveringCellPositionsUtil {} {
         my jset cellPositionsUtil [::CellPositionsUtil::getInstance]

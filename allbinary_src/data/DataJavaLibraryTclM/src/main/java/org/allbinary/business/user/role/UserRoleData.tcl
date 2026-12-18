@@ -11,24 +11,47 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.role
 
-package org::allbinary::business::user::role::UserRoleData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $NAME = "ROLE";
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::UserRoleData]} {
+    oo::define ::UserRoleData superclass ::JObject
+} else {
+oo::class create ::UserRoleData {
+    superclass ::JObject
+}
 }
 
-use java::lang::Object ();
+oo::define ::UserRoleData {
+    method initDefaults_UserRoleData {} {
+    }
+    method initFields_UserRoleData {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+}
+jregisterclass {org.allbinary.business.user.role.UserRoleData} ::UserRoleData
 
-1;
+namespace eval ::UserRoleData {
+    variable NAMEValue {}
+    variable NAMESet 0
+    proc staticGet_NAME {} {
+        variable NAMEValue
+        variable NAMESet
+        if {!$NAMESet} {
+            set NAMESet 1
+            set NAMEValue "ROLE"
+        }
+        return $NAMEValue
+    }
+    proc staticSet_NAME {value} {
+        variable NAMEValue
+        variable NAMESet
+        set NAMESet 1
+        set NAMEValue $value
+    }
+}
+
 

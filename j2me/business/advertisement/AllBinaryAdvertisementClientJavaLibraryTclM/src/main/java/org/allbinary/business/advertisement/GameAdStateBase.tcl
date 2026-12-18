@@ -23,9 +23,10 @@ oo::class create ::GameAdStateBase {
 
 oo::define ::GameAdStateBase {
     method initDefaults_GameAdStateBase {} {
-        my jset adConfigurationP {}
-        my jset advertisementsP {}
-        my jset okayToShowAdsP false
+        my variable adConfigurationP advertisementsP okayToShowAdsP
+        set adConfigurationP {}
+        set advertisementsP {}
+        set okayToShowAdsP false
     }
     method initFields_GameAdStateBase {} {
         

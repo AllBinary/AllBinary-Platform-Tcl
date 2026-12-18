@@ -11,87 +11,85 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.ftp.configuration
 
-package org::allbinary::logic::communication::ftp::configuration::FtpConfigurationView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::data::tree::dom::DomNodeInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{ftpConfigurationInterface} = undef;
+if {[info object isa class ::FtpConfigurationView]} {
+    oo::define ::FtpConfigurationView superclass ::JObject
+} else {
+oo::class create ::FtpConfigurationView {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of FtpConfigurationView takes " . scalar(@arguments) . " arguments";
+oo::define ::FtpConfigurationView {
+    method initDefaults_FtpConfigurationView {} {
+        my variable ftpConfigurationInterface
+        set ftpConfigurationInterface {}
+    }
+    method initFields_FtpConfigurationView {} {
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_FtpConfigurationView
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {Node}]} {
+                lassign $jctorArgs node
+                lappend jctorCalls [list jctor_FtpConfigurationView_1 {*}$jctorArgs]
+                next 
+                break
+            }
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {FtpConfigurationInterface}]} {
+                lassign $jctorArgs ftpConfigurationInterface
+                lappend jctorCalls [list jctor_FtpConfigurationView_2 {*}$jctorArgs]
+                next 
+                break
+            }
+            ::error "No matching FtpConfigurationView constructor for [llength $jctorArgs] arguments"
+        }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_FtpConfigurationView_1 {node} {
+        my setFtpConfigurationInterface [::FtpConfiguration new]
+        set chileNodeList [$node getChildNodes]
+        set server [::DomNodeHelper::getTextNodeValue [::FtpConfigurationData::staticGet_SERVER] $chileNodeList]
+        [my getFtpConfigurationInterface] setServer $server
+        set userName [::DomNodeHelper::getTextNodeValue [::FtpConfigurationData::staticGet_USERNAME] $chileNodeList]
+        [my getFtpConfigurationInterface] setUserName $userName
+        set password [::DomNodeHelper::getTextNodeValue [::FtpConfigurationData::staticGet_PASSWORD] $chileNodeList]
+        [my getFtpConfigurationInterface] setPassword $password
+        set path [::DomNodeHelper::getTextNodeValue [::FtpConfigurationData::staticGet_PATH] $chileNodeList]
+        [my getFtpConfigurationInterface] setPath $path
+    }
+    
+    method jctor_FtpConfigurationView_2 {ftpConfigurationInterface} {
+        my setFtpConfigurationInterface $ftpConfigurationInterface
+    }
+    
+
+    method toXmlNode {document} {
+        set ftpConfigurationMapping [::FtpConfigurationMapping new [my getFtpConfigurationInterface]]
+        set hashMap [$ftpConfigurationMapping toHashMap]
+        set node [::ModDomHelper::createNameValueNodes $document [::FtpConfigurationData::staticGet_NAME] $hashMap]
+        return $node
+    }
+    
+
+    method getFtpConfigurationInterface {} {
+        return [my jget ftpConfigurationInterface]
+    }
+    
+
+    method setFtpConfigurationInterface {ftpConfigurationInterface} {
+        my jset ftpConfigurationInterface $ftpConfigurationInterface
+    }
+}
+jregisterclass {org.allbinary.logic.communication.ftp.configuration.FtpConfigurationView} ::FtpConfigurationView {::DomNodeInterface}
+
+namespace eval ::FtpConfigurationView {
 }
 
-
-sub _new1 {
-    my ($class, $node) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->setFtpConfigurationInterface('org::allbinary::logic::communication::ftp::configuration::FtpConfiguration'->new());
-        my $chileNodeList = $node->getChildNodes();
-        my $server = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::SERVER, $chileNodeList);
-        $self->getFtpConfigurationInterface()->setServer($server);
-        my $userName = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::USERNAME, $chileNodeList);
-        $self->getFtpConfigurationInterface()->setUserName($userName);
-        my $password = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::PASSWORD, $chileNodeList);
-        $self->getFtpConfigurationInterface()->setPassword($password);
-        my $path = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::PATH, $chileNodeList);
-        $self->getFtpConfigurationInterface()->setPath($path);
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $ftpConfigurationInterface) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->setFtpConfigurationInterface($ftpConfigurationInterface);
-    return $self;
-}
-
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-        my $ftpConfigurationMapping = 'org::allbinary::logic::communication::ftp::configuration::FtpConfigurationMapping'->new($self->getFtpConfigurationInterface());
-        my $hashMap = $ftpConfigurationMapping->toHashMap();
-        my $node = 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::NAME, $hashMap);
-        return $node;
-}
-
-
-sub getFtpConfigurationInterface {
-    my ($self) = @_;
-        return $self->{ftpConfigurationInterface};
-}
-
-
-sub setFtpConfigurationInterface {
-    my ($self, $ftpConfigurationInterface) = @_;
-        $self->{ftpConfigurationInterface} = $ftpConfigurationInterface;
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::data::tree::dom::DomNodeHelper ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
-use org::allbinary::logic::communication::ftp::configuration::FtpConfiguration ();
-use org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData ();
-use org::allbinary::logic::communication::ftp::configuration::FtpConfigurationMapping ();
-
-1;
 

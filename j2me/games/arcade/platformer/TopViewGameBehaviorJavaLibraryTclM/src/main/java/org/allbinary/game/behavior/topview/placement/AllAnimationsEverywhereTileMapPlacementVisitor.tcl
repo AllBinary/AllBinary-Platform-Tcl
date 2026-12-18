@@ -30,9 +30,7 @@ oo::define ::AllAnimationsEverywhereTileMapPlacementVisitor {
     }
 
     constructor {} {
-        my initDefaults_AllAnimationsEverywhereTileMapPlacementVisitor
         next
-        my initFields_AllAnimationsEverywhereTileMapPlacementVisitor
     }
     
 
@@ -41,13 +39,13 @@ oo::define ::AllAnimationsEverywhereTileMapPlacementVisitor {
         set size2 [jint [expr {[[$mapData get 0] length] - 7}]]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
             for {set index2 0} {[expr {$index2 < $size2}]} {set index2 [jint [expr {$index2 + 7}]]} {
-                [$mapData get $index] set $index2 1
-                [$mapData get $index] set [jint [expr {$index2 + 1}]] 17
-                [$mapData get $index] set [jint [expr {$index2 + 2}]] 33
-                [$mapData get $index] set [jint [expr {$index2 + 3}]] 49
-                [$mapData get $index] set [jint [expr {$index2 + 4}]] 65
-                [$mapData get $index] set [jint [expr {$index2 + 5}]] 81
-                [$mapData get $index] set [jint [expr {$index2 + 6}]] 97
+                {*}[$mapData rowCommand $index] set $index2 1
+                {*}[$mapData rowCommand $index] set [jint [expr {$index2 + 1}]] 17
+                {*}[$mapData rowCommand $index] set [jint [expr {$index2 + 2}]] 33
+                {*}[$mapData rowCommand $index] set [jint [expr {$index2 + 3}]] 49
+                {*}[$mapData rowCommand $index] set [jint [expr {$index2 + 4}]] 65
+                {*}[$mapData rowCommand $index] set [jint [expr {$index2 + 5}]] 81
+                {*}[$mapData rowCommand $index] set [jint [expr {$index2 + 6}]] 97
             }
         }
     }

@@ -23,8 +23,9 @@ oo::class create ::MakeCountedPartsSingletonArrayFactory {
 
 oo::define ::MakeCountedPartsSingletonArrayFactory {
     method initDefaults_MakeCountedPartsSingletonArrayFactory {} {
-        my jset logUtil {}
-        my jset list {}
+        my variable logUtil list
+        set logUtil {}
+        set list {}
     }
     method initFields_MakeCountedPartsSingletonArrayFactory {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -41,28 +42,29 @@ oo::define ::MakeCountedPartsSingletonArrayFactory {
     
 
     method getUpdated {partInterfaceArray} {
+        my variable list
         my jset list [::BasicArrayListD new]
         for {set index 0} {[expr {$index < [$partInterfaceArray length]}]} {jpostincr index 1} {
-            [my jget list] add [$partInterfaceArray get $index]
+            $list add [$partInterfaceArray get $index]
         }
         set countedBasicArrayList [[::CountedPickedUpLayerInterfaceFactoryPool::getInstance] getList]
         set layerInterfaceFactoryInterface {}
         set size [$countedBasicArrayList size]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
             set layerInterfaceFactoryInterface [[$countedBasicArrayList jget objectArray] get $index]
-            [my jget list] add [::CountedLayerInterfaceFactoryPart new 0 $layerInterfaceFactoryInterface]
+            $list add [::CountedLayerInterfaceFactoryPart new 0 $layerInterfaceFactoryInterface]
         }
         set stringBuffer [::StringMaker new]
         $stringBuffer append "Total Parts: "
-        $stringBuffer appendint [[my jget list] size]
+        $stringBuffer appendint [$list size]
         $stringBuffer append " Counted: "
         $stringBuffer appendint [$countedBasicArrayList size]
         set commonStrings [::CommonStrings::getInstance]
         [my jget logUtil] putF [jstr $stringBuffer] [self] [$commonStrings jget GET_INSTANCE]
-        set newPartInterfaceArray [jarray [[my jget list] size] {} {ClassOrInterfaceType}]
+        set newPartInterfaceArray [jarray [$list size] {} {ClassOrInterfaceType}]
         set newSize [$newPartInterfaceArray length]
         for {set index 0} {[expr {$index < $newSize}]} {jpostincr index 1} {
-            $newPartInterfaceArray set $index [[my jget list] get $index]
+            $newPartInterfaceArray set $index [$list get $index]
         }
         return $newPartInterfaceArray
     }

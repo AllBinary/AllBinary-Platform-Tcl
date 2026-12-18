@@ -24,7 +24,8 @@ oo::class create ::DownGameKeyEventHandler {
 
 oo::define ::DownGameKeyEventHandler {
     method initDefaults_DownGameKeyEventHandler {} {
-        my jset playerInputIdFactory {}
+        my variable playerInputIdFactory
+        set playerInputIdFactory {}
     }
     method initFields_DownGameKeyEventHandler {} {
         my jset playerInputIdFactory [::LocalPlayerInputIdFactory::getInstance]

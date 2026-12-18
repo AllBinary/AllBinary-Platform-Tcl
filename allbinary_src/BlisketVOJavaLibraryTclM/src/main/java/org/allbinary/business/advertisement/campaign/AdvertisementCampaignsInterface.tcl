@@ -11,40 +11,46 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.advertisement.campaign
 
-# Java interface
-package org::allbinary::business::advertisement::campaign::AdvertisementCampaignsInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub add {
-    my ($self, $advertisementInterface) = @_;
-    die "abstract method add";
+if {[info object isa class ::AdvertisementCampaignsInterface]} {
+    oo::define ::AdvertisementCampaignsInterface superclass ::JObject
+} else {
+oo::class create ::AdvertisementCampaignsInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::AdvertisementCampaignsInterface {
+    method initDefaults_AdvertisementCampaignsInterface {} {
+    }
+    method initFields_AdvertisementCampaignsInterface {} {
+        return
+    }
+    
 
-sub get {
-    my ($self, $index) = @_;
-    die "abstract method get";
+    method add {advertisementInterface} {
+        ::error [jexception AbstractMethodError add]
+    }
+    
+
+    method get {index} {
+        ::error [jexception AbstractMethodError get]
+    }
+    
+
+    method size {} {
+        ::error [jexception AbstractMethodError size]
+    }
+    
+
+    method isEnabled {} {
+        ::error [jexception AbstractMethodError isEnabled]
+    }
+}
+jregisterclass {org.allbinary.business.advertisement.campaign.AdvertisementCampaignsInterface} ::AdvertisementCampaignsInterface
+
+namespace eval ::AdvertisementCampaignsInterface {
 }
 
-
-sub size {
-    my ($self) = @_;
-    die "abstract method size";
-}
-
-
-sub isEnabled {
-    my ($self) = @_;
-    die "abstract method isEnabled";
-}
-
-use org::allbinary::business::advertisement::AdvertisementInterface ();
-
-1;
 

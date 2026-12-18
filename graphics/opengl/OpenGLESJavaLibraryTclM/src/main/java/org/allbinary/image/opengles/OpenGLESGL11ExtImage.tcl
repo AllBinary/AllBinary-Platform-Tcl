@@ -25,9 +25,10 @@ oo::class create ::OpenGLESGL11ExtImage {
 
 oo::define ::OpenGLESGL11ExtImage {
     method initDefaults_OpenGLESGL11ExtImage {} {
-        my jset logUtil {}
-        my jset a 0
-        my jset rectangle {}
+        my variable logUtil a rectangle
+        set logUtil {}
+        set a 0
+        set rectangle {}
     }
     method initFields_OpenGLESGL11ExtImage {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -46,12 +47,13 @@ oo::define ::OpenGLESGL11ExtImage {
     
 
     method onDisplayChangeEvent {displayChangeEvent} {
+        my variable logUtil
         try {
-            [my jget logUtil] putF [[my jget commonStrings] jget START] [self] "onResize"
+            $logUtil putF [[my jget commonStrings] jget START] [self] "onResize"
             my jset a [jint [expr {[[::DisplayInfoSingleton::getInstance] getLastHeight] - [my getHeight]}]]
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
-            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "onResize" $e
+            $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "onResize" $e
         }
     }
     

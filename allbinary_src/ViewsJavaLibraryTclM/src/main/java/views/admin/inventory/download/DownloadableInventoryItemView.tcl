@@ -11,189 +11,199 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.admin.inventory.download
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::HttpStoreComponentView}
 
-package views::admin::inventory::download::DownloadableInventoryItemView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'views::business::context::modules::storefront::HttpStoreComponentView','org::allbinary::logic::communication::http::request::RequestMapInterface';
-
-our $TYPE_ID = 11;
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{basicItemData} = 'org::allbinary::business::user::commerce::inventory::item::BasicItemData'->getInstance();
-    $self->{request} = undef;
-    $self->{id} = undef;
-    $self->{itemInterface} = undef;
-    $self->{downloadableItem} = undef;
-    $self->{requestHashMap} = undef;
+if {[info object isa class ::DownloadableInventoryItemView]} {
+    oo::define ::DownloadableInventoryItemView superclass ::HttpStoreComponentView
+} else {
+oo::class create ::DownloadableInventoryItemView {
+    superclass ::HttpStoreComponentView
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new2(@arguments) if scalar(@arguments) == 2;
-    die "No constructor of DownloadableInventoryItemView takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new1 {
-    my ($class, $transformInfoInterface) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{request} = $self->getPageContext()->getRequest();
-        $self->getFormData();
-    return $self;
-}
-
-
-sub _new2 {
-    my ($class, $transformInfoInterface, $empty) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{request} = $self->getPageContext()->getRequest();
-    return $self;
-}
-
-
-sub getTypeId {
-    my ($self) = @_;
-        return $views::admin::inventory::download::DownloadableInventoryItemView::TYPE_ID;
-}
-
-
-# throws Exception
-sub getFormData {
-    my ($self) = @_;
-        $self->setRequestHashMap('org::allbinary::logic::communication::http::request::MultipartRequestParams'->new($self->{request})->toHashMap());
-        $self->{id} = $self->getRequestHashMap()->get($self->{basicItemData}->{ID});
-}
-
-
-sub addDomNodeInterfaces {
-    my ($self) = @_;
-        my $vector = 'org::allbinary::util::BasicArrayListD'->new();
-        if (defined($self->{downloadableItem})) {
-            $vector->add('org::allbinary::business::user::commerce::inventory::item::download::DownloadableItemView'->new($self->{downloadableItem}));
-        }
-        $self->addDomNodeInterface('org::allbinary::business::user::commerce::inventory::item::BasicItemView'->new($self->{itemInterface}, $vector));
-}
-
-
-# throws Exception
-sub view {
-    my ($self) = @_;
-        try {
-            $self->addDomNodeInterfaces();
-            return $self->SUPER::view();
-        } catch ($e) {
-            if ($views::admin::inventory::download::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::admin::inventory::download::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "view()", $e);
+oo::define ::DownloadableInventoryItemView {
+    method initDefaults_DownloadableInventoryItemView {} {
+        my variable logUtil basicItemData request id itemInterface downloadableItem requestHashMap
+        set logUtil {}
+        set basicItemData {}
+        set request {}
+        set id {}
+        set itemInterface {}
+        set downloadableItem {}
+        set requestHashMap {}
+    }
+    method initFields_DownloadableInventoryItemView {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset basicItemData [::BasicItemData::getInstance]
+        
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_DownloadableInventoryItemView
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs transformInfoInterface
+                lappend jctorCalls [list jctor_DownloadableInventoryItemView_1 {*}$jctorArgs]
+                next $transformInfoInterface
+                my initFields_DownloadableInventoryItemView
+                break
             }
-            die $e;
+            if {[llength $jctorArgs] == 2} {
+                lassign $jctorArgs transformInfoInterface empty
+                lappend jctorCalls [list jctor_DownloadableInventoryItemView_2 {*}$jctorArgs]
+                next $transformInfoInterface
+                my initFields_DownloadableInventoryItemView
+                break
+            }
+            ::error "No matching DownloadableInventoryItemView constructor for [llength $jctorArgs] arguments"
         }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_DownloadableInventoryItemView_1 {transformInfoInterface} {
+        
+        my jset request [[my getPageContext] getRequest]
+        my getFormData
+    }
+    
+    method jctor_DownloadableInventoryItemView_2 {transformInfoInterface empty} {
+        
+        my jset request [[my getPageContext] getRequest]
+    }
+    
+
+    method getTypeId {} {
+        return [::DownloadableInventoryItemView::staticGet_TYPE_ID]
+    }
+    
+    method getFormData {args} {
+        if {[llength $args] == 0} {
+        my setRequestHashMap [[::MultipartRequestParams new [my jget request]] toHashMap]
+        my jset id [[my getRequestHashMap] get [[my jget basicItemData] jget ID]]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+
+    method addDomNodeInterfaces {} {
+        my variable downloadableItem
+        set vector [::BasicArrayListD new]
+        if {[expr {$downloadableItem ne {}}]} {
+            $vector add [::DownloadableItemView new $downloadableItem]
+        }
+        my addDomNodeInterface [::BasicItemView new [my jget itemInterface] $vector]
+    }
+    
+
+    method view {} {
+        try {
+            my addDomNodeInterfaces
+            return [my [jsupermethod [self class] view]]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "view()" $e
+            }
+            ::error $e
+        }
+    }
+    
+
+    method processFile {fileItem} {
+        my variable logUtil
+        set fileName [$fileItem getName]
+        set fullPath [my getItemFilePath]
+        set itemResourceFile [::AbFile::createAbFile $fullPath]
+        $itemResourceFile mkdir
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append $fullPath
+        $stringBuffer append $fileName
+        $logUtil putF [string cat "FileName: " $fileName] [self] "processFile()"
+        set file [::AbFile::createAbFile [jstr $stringBuffer]]
+        $logUtil putF [$file getPath] [self] "processFiles()"
+        $file createNewFile
+        set byteArray [$fileItem get]
+        [::FileUtil::getInstance] write [::ByteArrayInputStream new $byteArray] $file
+    }
+    
+    method unzip {args} {
+        if {[llength $args] == 1} {
+            lassign $args fileItem
+        my variable logUtil
+        set fileName [$fileItem getName]
+        set fullPath [my getItemFilePath]
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append $fullPath
+        $stringBuffer append $fileName
+        $logUtil putF [string cat "FileName: " $fileName] [self] "unzip()"
+        set file [::AbFile::createAbFile [jstr $stringBuffer]]
+        $logUtil putF [$file getPath] [self] "unzip()"
+        [::ZipFileUtil::getInstance] unzip $fullPath $file $fileName
+            return
+        }
+        return [next {*}$args]
+    }
+    
+
+    method getItemFilePath {} {
+        my variable itemInterface
+        set storeFrontInterface [::StoreFrontFactory::getInstance [[my getWeblisketSession] getStoreName]]
+        set filePathData [::FilePathData::getInstance]
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [::URLGLOBALS::getWebappPath]
+        $stringBuffer append [$storeFrontInterface getCurrentHostNamePath]
+        $stringBuffer append [$itemInterface getCategory]
+        $stringBuffer appendchar [$filePathData jget SEPARATORCHAR]
+        $stringBuffer append [$itemInterface getId]
+        $stringBuffer appendchar [$filePathData jget SEPARATORCHAR]
+        $stringBuffer append [[my jget downloadableItem] getId]
+        $stringBuffer appendchar [$filePathData jget SEPARATORCHAR]
+        return [jstr $stringBuffer]
+    }
+    
+
+    method setRequestHashMap {requestHashMap} {
+        my jset requestHashMap $requestHashMap
+    }
+    
+
+    method getRequestHashMap {} {
+        return [my jget requestHashMap]
+    }
+    
+
+    method getDownloadableItem {} {
+        return [my jget downloadableItem]
+    }
+}
+jregisterclass {views.admin.inventory.download.DownloadableInventoryItemView} ::DownloadableInventoryItemView {::RequestMapInterface}
+
+namespace eval ::DownloadableInventoryItemView {
+    variable TYPE_IDValue {}
+    variable TYPE_IDSet 0
+    proc staticGet_TYPE_ID {} {
+        variable TYPE_IDValue
+        variable TYPE_IDSet
+        if {!$TYPE_IDSet} {
+            set TYPE_IDSet 1
+            set TYPE_IDValue 11
+        }
+        return $TYPE_IDValue
+    }
+    proc staticSet_TYPE_ID {value} {
+        variable TYPE_IDValue
+        variable TYPE_IDSet
+        set TYPE_IDSet 1
+        set TYPE_IDValue $value
+    }
 }
 
-
-# throws Exception
-sub processFile {
-    my ($self, $fileItem) = @_;
-        my $fileName = $fileItem->getName();
-        my $fullPath = $self->getItemFilePath();
-        my $itemResourceFile = 'org::allbinary::logic::io::file::AbFile'->createAbFile($fullPath);
-        $itemResourceFile->mkdir();
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($fullPath);
-        $stringBuffer->append($fileName);
-        $self->{logUtil}->putF("FileName: " . $fileName, $self, "processFile()");
-        my $file = 'org::allbinary::logic::io::file::AbFile'->createAbFile($stringBuffer->toString());
-        $self->{logUtil}->putF($file->getPath(), $self, "processFiles()");
-        $file->createNewFile();
-        my $byteArray = $fileItem->get();
-        'org::allbinary::logic::io::file::FileUtil'->getInstance()->write('java::io::ByteArrayInputStream'->new($byteArray), $file);
-}
-
-
-# throws Exception
-sub unzip {
-    my ($self, $fileItem) = @_;
-        my $fileName = $fileItem->getName();
-        my $fullPath = $self->getItemFilePath();
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($fullPath);
-        $stringBuffer->append($fileName);
-        $self->{logUtil}->putF("FileName: " . $fileName, $self, "unzip()");
-        my $file = 'org::allbinary::logic::io::file::AbFile'->createAbFile($stringBuffer->toString());
-        $self->{logUtil}->putF($file->getPath(), $self, "unzip()");
-        'org::allbinary::logic::io::file::zip::ZipFileUtil'->getInstance()->unzip($fullPath, $file, $fileName);
-}
-
-
-sub getItemFilePath {
-    my ($self) = @_;
-        my $storeFrontInterface = 'org::allbinary::business::context::modules::storefront::StoreFrontFactory'->getInstance($self->getWeblisketSession()->getStoreName());
-        my $filePathData = 'org::allbinary::logic::io::file::FilePathData'->getInstance();
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append('org::allbinary::globals::URLGLOBALS'->getWebappPath());
-        $stringBuffer->append($storeFrontInterface->getCurrentHostNamePath());
-        $stringBuffer->append($self->{itemInterface}->getCategory());
-        $stringBuffer->appendchar($filePathData->{SEPARATORCHAR});
-        $stringBuffer->append($self->{itemInterface}->getId());
-        $stringBuffer->appendchar($filePathData->{SEPARATORCHAR});
-        $stringBuffer->append($self->{downloadableItem}->getId());
-        $stringBuffer->appendchar($filePathData->{SEPARATORCHAR});
-        return $stringBuffer->toString();
-}
-
-
-sub setRequestHashMap {
-    my ($self, $requestHashMap) = @_;
-        $self->{requestHashMap} = $requestHashMap;
-}
-
-
-sub getRequestHashMap {
-    my ($self) = @_;
-        return $self->{requestHashMap};
-}
-
-
-sub getDownloadableItem {
-    my ($self) = @_;
-        return $self->{downloadableItem};
-}
-
-use java::lang::Object ();
-# use java::io::ByteArrayInputStream ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-# use javax::servlet::http::HttpServletRequest ();
-use org::allbinary::business::context::modules::storefront::StoreFrontFactory ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::business::user::commerce::inventory::item::BasicItemData ();
-use org::allbinary::business::user::commerce::inventory::item::BasicItemView ();
-use org::allbinary::business::user::commerce::inventory::item::ItemInterface ();
-use org::allbinary::business::user::commerce::inventory::item::download::DownloadableItem ();
-use org::allbinary::business::user::commerce::inventory::item::download::DownloadableItemView ();
-use org::allbinary::globals::URLGLOBALS ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::http::request::MultipartRequestParams ();
-use org::allbinary::logic::communication::http::request::RequestMapInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::file::FilePathData ();
-use org::allbinary::logic::io::file::FileUtil ();
-use org::allbinary::logic::io::file::zip::ZipFileUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::apache::commons::fileupload::FileItem ();
-use views::business::context::modules::storefront::HttpStoreComponentView ();
-
-1;
 

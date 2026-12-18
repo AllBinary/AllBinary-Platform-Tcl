@@ -23,8 +23,9 @@ oo::class create ::CacheType {
 
 oo::define ::CacheType {
     method initDefaults_CacheType {} {
-        my jset vendor {}
-        my jset type {}
+        my variable vendor type
+        set vendor {}
+        set type {}
     }
     method initFields_CacheType {} {
         
@@ -35,7 +36,6 @@ oo::define ::CacheType {
     constructor {vendor type} {
         my initDefaults_CacheType
         next
-        my initFields_CacheType
         my jset vendor $vendor
         my jset type $type
     }

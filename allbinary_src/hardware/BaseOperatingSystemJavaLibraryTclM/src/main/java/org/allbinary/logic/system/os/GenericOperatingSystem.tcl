@@ -23,11 +23,12 @@ oo::class create ::GenericOperatingSystem {
 
 oo::define ::GenericOperatingSystem {
     method initDefaults_GenericOperatingSystem {} {
-        my jset osName {}
-        my jset osArch {}
-        my jset osVersion {}
-        my jset characterSet {}
-        my jset scalable false
+        my variable osName osArch osVersion characterSet scalable
+        set osName {}
+        set osArch {}
+        set osVersion {}
+        set characterSet {}
+        set scalable false
     }
     method initFields_GenericOperatingSystem {} {
         

@@ -11,24 +11,47 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.smtp.configuration.user.event
 
-package org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventsConfigurationData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $NAME = "EMAIL_EVENTS_CONFIGURATION_NAME";
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::UserEmailEventsConfigurationData]} {
+    oo::define ::UserEmailEventsConfigurationData superclass ::JObject
+} else {
+oo::class create ::UserEmailEventsConfigurationData {
+    superclass ::JObject
+}
 }
 
-use java::lang::Object ();
+oo::define ::UserEmailEventsConfigurationData {
+    method initDefaults_UserEmailEventsConfigurationData {} {
+    }
+    method initFields_UserEmailEventsConfigurationData {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+}
+jregisterclass {org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventsConfigurationData} ::UserEmailEventsConfigurationData
 
-1;
+namespace eval ::UserEmailEventsConfigurationData {
+    variable NAMEValue {}
+    variable NAMESet 0
+    proc staticGet_NAME {} {
+        variable NAMEValue
+        variable NAMESet
+        if {!$NAMESet} {
+            set NAMESet 1
+            set NAMEValue "EMAIL_EVENTS_CONFIGURATION_NAME"
+        }
+        return $NAMEValue
+    }
+    proc staticSet_NAME {value} {
+        variable NAMEValue
+        variable NAMESet
+        set NAMESet 1
+        set NAMEValue $value
+    }
+}
+
 

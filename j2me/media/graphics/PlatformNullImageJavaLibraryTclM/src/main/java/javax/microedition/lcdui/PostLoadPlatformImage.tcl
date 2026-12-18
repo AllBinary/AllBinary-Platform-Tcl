@@ -31,9 +31,7 @@ oo::define ::PostLoadPlatformImage {
     }
 
     constructor {} {
-        my initDefaults_PostLoadPlatformImage
         next
-        my initFields_PostLoadPlatformImage
     }
     
 }

@@ -29,9 +29,7 @@ oo::define ::GyroSensorFactory {
     }
 
     constructor {} {
-        my initDefaults_GyroSensorFactory
         next
-        my initFields_GyroSensorFactory
     }
     
     

@@ -11,44 +11,42 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.actions.script.condition.processors.input
 
-package org::allbinary::input::automation::actions::script::condition::processors::input::ProfileActionScriptInputFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::ProfileActionScriptInputFactory]} {
+    oo::define ::ProfileActionScriptInputFactory superclass ::JObject
+} else {
+oo::class create ::ProfileActionScriptInputFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::ProfileActionScriptInputFactory {
+    method initDefaults_ProfileActionScriptInputFactory {} {
+    }
+    method initFields_ProfileActionScriptInputFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.input.automation.actions.script.condition.processors.input.ProfileActionScriptInputFactory} ::ProfileActionScriptInputFactory
 
-# throws Exception
-sub getInstance {
-    my ($class, $node) = @_;
-        my $profileActionScriptInputInterface = undef;
-        if (defined('org::allbinary::data::tree::dom::DomSearchHelper'->getNodeNoThrow($org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputData::NAME, $node->getChildNodes()))) {
-            $profileActionScriptInputInterface = 'org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInput'->new($node);
-        } elsif (defined('org::allbinary::data::tree::dom::DomSearchHelper'->getNodeNoThrow($org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData::NAME, $node->getChildNodes()))) {
-            $profileActionScriptInputInterface = 'org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInput'->new($node);
+namespace eval ::ProfileActionScriptInputFactory {
+    proc getInstance {node} {
+        set profileActionScriptInputInterface {}
+        if {[expr {[::DomSearchHelper::getNodeNoThrow [::KeyboardActionScriptInputData::staticGet_NAME] [$node getChildNodes]] ne {}}]} {
+            set profileActionScriptInputInterface [::KeyboardActionScriptInput new $node]
+        } elseif {[expr {[::DomSearchHelper::getNodeNoThrow [::MouseActionScriptInputData::staticGet_NAME] [$node getChildNodes]] ne {}}]} {
+            set profileActionScriptInputInterface [::MouseActionScriptInput new $node]
         } else {
-            die ("No Such ActionScript Input");
+            ::error [jexception Exception "No Such ActionScript Input"]
         }
-        return $profileActionScriptInputInterface;
+        return $profileActionScriptInputInterface
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::w3c::dom::Node ();
-use org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputData ();
-use org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData ();
-use org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInput ();
-use org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInput ();
-
-1;
 

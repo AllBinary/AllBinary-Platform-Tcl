@@ -11,47 +11,45 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.category.store.theme
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::CategoryView}
 
-package org::allbinary::business::category::store::theme::StoreThemeCategoryView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::business::category::CategoryView','org::allbinary::data::tree::dom::DomNodeInterface';
-
-
-
-sub new {
-    my ($class, $categoryInterface) = @_;
-    my $self = $class->SUPER::new($categoryInterface);
-        # super(...) made $self above
-    return $self;
+if {[info object isa class ::StoreThemeCategoryView]} {
+    oo::define ::StoreThemeCategoryView superclass ::CategoryView
+} else {
+oo::class create ::StoreThemeCategoryView {
+    superclass ::CategoryView
+}
 }
 
+oo::define ::StoreThemeCategoryView {
+    method initDefaults_StoreThemeCategoryView {} {
+    }
+    method initFields_StoreThemeCategoryView {} {
+        return
+    }
+    
+    constructor {categoryInterface} {
+        next $categoryInterface
+    }
+    
 
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-        my $node = $self->SUPER::toXmlNode($document);
-        my $storeThemeCategoryInterface = $self->getCategoryInterface();
-        my $themeValidationArray = $storeThemeCategoryInterface->getThemes()->toArray();
-        'java::util::Arrays'->sort($themeValidationArray, 'org::allbinary::business::category::store::theme::ThemeComparator'->new());
-        my $size = scalar(@{$themeValidationArray});
-        for (my $index = 0; $index < $size; $index++) {
-            my $themeValidation = $themeValidationArray->[$index];
-            $node->appendChild($themeValidation->toXmlNode($document));
+    method toXmlNode {document} {
+        set node [my [jsupermethod [self class] toXmlNode] $document]
+        set storeThemeCategoryInterface [my getCategoryInterface]
+        set themeValidationArray [[$storeThemeCategoryInterface getThemes] toArray]
+        ::Arrays::sort $themeValidationArray [::ThemeComparator new]
+        set size [$themeValidationArray length]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set themeValidation [$themeValidationArray get $index]
+            $node appendChild [$themeValidation toXmlNode $document]
         }
-        return $node;
+        return $node
+    }
+}
+jregisterclass {org.allbinary.business.category.store.theme.StoreThemeCategoryView} ::StoreThemeCategoryView {::DomNodeInterface}
+
+namespace eval ::StoreThemeCategoryView {
 }
 
-use java::lang::Object ();
-# use java::util::Arrays ();
-use org::allbinary::business::category::CategoryView ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::logic::visual::theme::ThemeValidation ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::business::category::store::theme::ThemeComparator ();
-
-1;
 

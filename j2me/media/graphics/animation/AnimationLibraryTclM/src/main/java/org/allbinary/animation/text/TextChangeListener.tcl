@@ -29,9 +29,7 @@ oo::define ::TextChangeListener {
     }
 
     constructor {} {
-        my initDefaults_TextChangeListener
         next
-        my initFields_TextChangeListener
     }
     
     

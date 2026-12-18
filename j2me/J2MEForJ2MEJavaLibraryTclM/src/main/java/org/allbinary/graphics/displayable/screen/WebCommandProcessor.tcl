@@ -23,9 +23,10 @@ oo::class create ::WebCommandProcessor {
 
 oo::define ::WebCommandProcessor {
     method initDefaults_WebCommandProcessor {} {
-        my jset logUtil {}
-        my jset aboutCommandProcessor {}
-        my jset list {}
+        my variable logUtil aboutCommandProcessor list
+        set logUtil {}
+        set aboutCommandProcessor {}
+        set list {}
     }
     method initFields_WebCommandProcessor {} {
         my jset logUtil [::LogUtil::getInstance]

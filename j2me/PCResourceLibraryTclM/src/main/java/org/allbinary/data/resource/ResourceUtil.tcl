@@ -24,9 +24,10 @@ oo::class create ::ResourceUtil {
 
 oo::define ::ResourceUtil {
     method initDefaults_ResourceUtil {} {
-        my jset logUtil {}
-        my jset path {}
-        my jset ext {}
+        my variable logUtil path ext
+        set logUtil {}
+        set path {}
+        set ext {}
     }
     method initFields_ResourceUtil {} {
         my jset logUtil [::LogUtil::getInstance]

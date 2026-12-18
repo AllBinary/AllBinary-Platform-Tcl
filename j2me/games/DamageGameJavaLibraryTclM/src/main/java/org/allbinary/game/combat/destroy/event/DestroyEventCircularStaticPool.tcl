@@ -23,7 +23,8 @@ oo::class create ::DestroyEventCircularStaticPool {
 
 oo::define ::DestroyEventCircularStaticPool {
     method initDefaults_DestroyEventCircularStaticPool {} {
-        my jset EVENT_POOL {}
+        my variable EVENT_POOL
+        set EVENT_POOL {}
     }
     method initFields_DestroyEventCircularStaticPool {} {
         my jset EVENT_POOL [::AllBinaryEventCircularPool new 20]

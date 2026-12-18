@@ -30,9 +30,7 @@ oo::define ::BottomToTopImageAnimationFactory {
     }
     
     constructor {image animationBehaviorFactory} {
-        my initDefaults_BottomToTopImageAnimationFactory
         next $image [::PrimitiveIntUtil::getArrayInstance] [$image getWidth] [$image getHeight] 0 0 $animationBehaviorFactory
-        my initFields_BottomToTopImageAnimationFactory
     }
     
 

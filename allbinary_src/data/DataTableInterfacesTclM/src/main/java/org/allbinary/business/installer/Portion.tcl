@@ -11,45 +11,48 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.installer
 
-package org::allbinary::business::installer::Portion;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{current} = undef;
-    $self->{total} = undef;
+if {[info object isa class ::Portion]} {
+    oo::define ::Portion superclass ::JObject
+} else {
+oo::class create ::Portion {
+    superclass ::JObject
+}
 }
 
+oo::define ::Portion {
+    method initDefaults_Portion {} {
+        my variable current total
+        set current {}
+        set total {}
+    }
+    method initFields_Portion {} {
+        
+        
+        return
+    }
+    
+    constructor {hashMap} {
+        my initDefaults_Portion
+        next
+        my jset current [$hashMap get "current"]
+        my jset total [$hashMap get "total"]
+    }
+    
 
-sub new {
-    my ($class, $hashMap) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{current} = $hashMap->get("current");
-        $self->{total} = $hashMap->get("total");
-    return $self;
+    method getCurrent {} {
+        return [my jget current]
+    }
+    
+
+    method getTotal {} {
+        return [my jget total]
+    }
+}
+jregisterclass {org.allbinary.business.installer.Portion} ::Portion
+
+namespace eval ::Portion {
 }
 
-
-sub getCurrent {
-    my ($self) = @_;
-        return $self->{current};
-}
-
-
-sub getTotal {
-    my ($self) = @_;
-        return $self->{total};
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-
-1;
 

@@ -23,7 +23,8 @@ oo::class create ::ThreadFactoryUtil {
 
 oo::define ::ThreadFactoryUtil {
     method initDefaults_ThreadFactoryUtil {} {
-        my jset logUtil {}
+        my variable logUtil
+        set logUtil {}
     }
     method initFields_ThreadFactoryUtil {} {
         my jset logUtil [::LogUtil::getInstance]

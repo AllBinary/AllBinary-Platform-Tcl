@@ -11,56 +11,94 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.media
 
-package org::allbinary::logic::visual::media::MediaDataFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::visual::media::MediaDataFactory'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{AVI} = 'org::allbinary::logic::visual::media::MediaData'->new("avi");
-    $self->{BMP} = 'org::allbinary::logic::visual::media::MediaData'->new("bmp");
-    $self->{CEL} = 'org::allbinary::logic::visual::media::MediaData'->new("cel");
-    $self->{FITS} = 'org::allbinary::logic::visual::media::MediaData'->new("fits");
-    $self->{FLI} = 'org::allbinary::logic::visual::media::MediaData'->new("fli");
-    $self->{GBR} = 'org::allbinary::logic::visual::media::MediaData'->new("gbr");
-    $self->{GIF} = 'org::allbinary::logic::visual::media::MediaData'->new("gif");
-    $self->{GIH} = 'org::allbinary::logic::visual::media::MediaData'->new("gih");
-    $self->{JPG} = 'org::allbinary::logic::visual::media::MediaData'->new("jpg");
-    $self->{PIX} = 'org::allbinary::logic::visual::media::MediaData'->new("pix");
-    $self->{PNG} = 'org::allbinary::logic::visual::media::MediaData'->new("png");
-    $self->{PNM} = 'org::allbinary::logic::visual::media::MediaData'->new("pnm");
-    $self->{PSD} = 'org::allbinary::logic::visual::media::MediaData'->new("psd");
-    $self->{PSP} = 'org::allbinary::logic::visual::media::MediaData'->new("psp");
-    $self->{PS} = 'org::allbinary::logic::visual::media::MediaData'->new("ps");
-    $self->{SGI} = 'org::allbinary::logic::visual::media::MediaData'->new("SGI");
-    $self->{SWF} = 'org::allbinary::logic::visual::media::MediaData'->new("swf");
-    $self->{TGA} = 'org::allbinary::logic::visual::media::MediaData'->new("tga");
-    $self->{TIFF} = 'org::allbinary::logic::visual::media::MediaData'->new("tiff");
-    $self->{WMF} = 'org::allbinary::logic::visual::media::MediaData'->new("wmf");
+if {[info object isa class ::MediaDataFactory]} {
+    oo::define ::MediaDataFactory superclass ::JObject
+} else {
+oo::class create ::MediaDataFactory {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+oo::define ::MediaDataFactory {
+    method initDefaults_MediaDataFactory {} {
+        my variable AVI BMP CEL FITS FLI GBR GIF GIH JPG PIX PNG PNM PSD PSP PS SGI SWF TGA TIFF WMF
+        set AVI {}
+        set BMP {}
+        set CEL {}
+        set FITS {}
+        set FLI {}
+        set GBR {}
+        set GIF {}
+        set GIH {}
+        set JPG {}
+        set PIX {}
+        set PNG {}
+        set PNM {}
+        set PSD {}
+        set PSP {}
+        set PS {}
+        set SGI {}
+        set SWF {}
+        set TGA {}
+        set TIFF {}
+        set WMF {}
+    }
+    method initFields_MediaDataFactory {} {
+        my jset AVI [::MediaData new "avi"]
+        my jset BMP [::MediaData new "bmp"]
+        my jset CEL [::MediaData new "cel"]
+        my jset FITS [::MediaData new "fits"]
+        my jset FLI [::MediaData new "fli"]
+        my jset GBR [::MediaData new "gbr"]
+        my jset GIF [::MediaData new "gif"]
+        my jset GIH [::MediaData new "gih"]
+        my jset JPG [::MediaData new "jpg"]
+        my jset PIX [::MediaData new "pix"]
+        my jset PNG [::MediaData new "png"]
+        my jset PNM [::MediaData new "pnm"]
+        my jset PSD [::MediaData new "psd"]
+        my jset PSP [::MediaData new "psp"]
+        my jset PS [::MediaData new "ps"]
+        my jset SGI [::MediaData new "SGI"]
+        my jset SWF [::MediaData new "swf"]
+        my jset TGA [::MediaData new "tga"]
+        my jset TIFF [::MediaData new "tiff"]
+        my jset WMF [::MediaData new "wmf"]
+        return
+    }
+
+    constructor {} {
+        my initDefaults_MediaDataFactory
+        next
+        my initFields_MediaDataFactory
+    }
+    
+}
+jregisterclass {org.allbinary.logic.visual.media.MediaDataFactory} ::MediaDataFactory
+
+namespace eval ::MediaDataFactory {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::MediaDataFactory new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::MediaDataFactory::staticGet_instance]
+    }
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::visual::media::MediaDataFactory::instance;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::logic::visual::media::MediaData ();
-
-1;
 

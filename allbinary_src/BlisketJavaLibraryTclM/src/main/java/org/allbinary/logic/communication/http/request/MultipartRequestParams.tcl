@@ -11,112 +11,118 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.http.request
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::RequestParams}
 
-package org::allbinary::logic::communication::http::request::MultipartRequestParams;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::communication::http::request::RequestParams';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{special} = 0;
+if {[info object isa class ::MultipartRequestParams]} {
+    oo::define ::MultipartRequestParams superclass ::RequestParams
+} else {
+oo::class create ::MultipartRequestParams {
+    superclass ::RequestParams
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of MultipartRequestParams takes " . scalar(@arguments) . " arguments";
-}
+oo::define ::MultipartRequestParams {
+    method initDefaults_MultipartRequestParams {} {
+        my variable logUtil special
+        set logUtil {}
+        set special false
+    }
+    method initFields_MultipartRequestParams {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset special false
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_MultipartRequestParams
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {HttpServletRequest}]} {
+                lassign $jctorArgs request
+                lappend jctorCalls [list jctor_MultipartRequestParams_1 {*}$jctorArgs]
+                next 
+                my initFields_MultipartRequestParams
+                break
+            }
+            if {[llength $jctorArgs] == 1 && [joverload $jctorArgs {PageContext}]} {
+                lassign $jctorArgs pageContext
+                lappend jctorCalls [list jctor_MultipartRequestParams_2 {*}$jctorArgs]
+                next 
+                my initFields_MultipartRequestParams
+                break
+            }
+            ::error "No matching MultipartRequestParams constructor for [llength $jctorArgs] arguments"
+        }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_MultipartRequestParams_1 {request} {
+        
+        my processMultipartRequest $request
+    }
+    
+    method jctor_MultipartRequestParams_2 {pageContext} {
+        
+        my processMultipartRequest [$pageContext getRequest]
+    }
+    
+    method setSpecial {args} {
+        if {[llength $args] == 0} {
+        my jset special true
+            return
+        }
+        return [next {*}$args]
+    }
+    
 
-
-sub _new1 {
-    my ($class, $request) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        # super(...) made $self above
-        $self->processMultipartRequest($request);
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $pageContext) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        # super(...) made $self above
-        $self->processMultipartRequest($pageContext->getRequest());
-    return $self;
-}
-
-
-sub setSpecial {
-    my ($self) = @_;
-        $self->{special} = 1;
-}
-
-
-sub processMultipartRequest {
-    my ($self, $request) = @_;
+    method processMultipartRequest {request} {
+        my variable logUtil
         try {
-            my $specialRequest = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-            my $multipartRequestList = 'org::allbinary::logic::communication::http::file::upload::AbFileUploadFactory'->getInstance()->getFileItemStreamList($request);
-            if (defined($multipartRequestList)) {
-                if ($org::allbinary::logic::communication::http::request::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::http::request::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{HTTPREQUEST})) {
-                    $self->{logUtil}->putF("FileItem List Size: " . $multipartRequestList->size(), $self, "processMultipartRequest()");
+            set specialRequest [[::StdUtil::getInstance] createHashMap]
+            set multipartRequestList [[::AbFileUploadFactory::getInstance] getFileItemStreamList $request]
+            if {[expr {$multipartRequestList ne {}}]} {
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget HTTPREQUEST]]} {
+                    $logUtil putF [string cat "FileItem List Size: " [jstr [$multipartRequestList size]]] [self] "processMultipartRequest()"
                 }
-                my $fileItemArray = $multipartRequestList->toArray();
-                my $size = scalar(@{$fileItemArray});
-                for (my $index = 0; $index < $size; $index++) {
-                    my $fileItem = $fileItemArray->[$index];
-                    my $name = $fileItem->getName();
-                    if ('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($name)) {
-                        $specialRequest->put($fileItem->getFieldName(), $fileItem->getString());
+                set fileItemArray [$multipartRequestList toArray]
+                set size [$fileItemArray length]
+                for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                    set fileItem [$fileItemArray get $index]
+                    set name [$fileItem getName]
+                    if {[[::StringValidationUtil::getInstance] isEmpty $name]} {
+                        $specialRequest put [$fileItem getFieldName] [$fileItem getString]
                     } else {
-                        $specialRequest->put($fileItem->getFieldName(), $fileItem);
+                        $specialRequest put [$fileItem getFieldName] $fileItem
                     }
                 }
-                if ($org::allbinary::logic::communication::http::request::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::http::request::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{HTTPREQUEST})) {
-                    $self->{logUtil}->putF("Special Request Data: " . $specialRequest->toString(), $self, "processMultipartRequest()");
+                if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget HTTPREQUEST]]} {
+                    $logUtil putF [string cat "Special Request Data: " [jstr $specialRequest]] [self] "processMultipartRequest()"
                 }
-                $self->setSpecial();
-                $self->setMap($specialRequest);
+                my setSpecial
+                my setMap $specialRequest
             }
-        } catch ($e) {
-            if ($org::allbinary::logic::communication::http::request::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::http::request::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{HTTPREQUEST})) {
-                $self->{logUtil}->putF("Using Normal RequestParams", $self, "processMultipartRequest()");
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget HTTPREQUEST]]} {
+                $logUtil putF "Using Normal RequestParams" [self] "processMultipartRequest()"
             }
-            $self->SUPER::setMap($request->getParameterMap());
+            my [jsupermethod [self class] setMap] [$request getParameterMap]
         }
-}
+    }
+    
 
-
-# throws Exception
-sub toHashMap {
-    my ($self) = @_;
-        if ($self->{special}) {
-            return $self->getMap();
+    method toHashMap {} {
+        if {[my jget special]} {
+            return [my getMap]
         } else {
-            return $self->SUPER::toHashMap();
+            return [my [jsupermethod [self class] toHashMap]]
         }
+    }
+}
+jregisterclass {org.allbinary.logic.communication.http.request.MultipartRequestParams} ::MultipartRequestParams
+
+namespace eval ::MultipartRequestParams {
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-# use java::util::List ();
-# use javax::servlet::http::HttpServletRequest ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::http::file::upload::AbFileUploadFactory ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::apache::commons::fileupload::FileItem ();
-use org::apache::commons::fileupload::FileUploadBase::InvalidContentTypeException ();
-use org::allbinary::logic::communication::http::request::RequestParams ();
-
-1;
 

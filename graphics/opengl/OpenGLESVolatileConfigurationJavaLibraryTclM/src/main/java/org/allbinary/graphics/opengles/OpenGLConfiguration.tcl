@@ -11,231 +11,230 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.graphics.opengles
 
-package org::allbinary::graphics::opengles::OpenGLConfiguration;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT} };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{opengl} = 0;
-    $self->{type} = 'org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance()->{OPENGL_AS_GAME_THREAD};
-    $self->{imageColor} = 'org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance()->{IMAGE_COLOR_DEPTH_4444};
-    $self->{color} = 'org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance()->{IMAGE_COLOR_DEPTH_4444};
-    $self->{versionSelector} = 'org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance()->{OPENGL_AUTO_SELECT};
+if {[info object isa class ::OpenGLConfiguration]} {
+    oo::define ::OpenGLConfiguration superclass ::JObject
+} else {
+oo::class create ::OpenGLConfiguration {
+    superclass ::JObject
+}
 }
 
+oo::define ::OpenGLConfiguration {
+    method initDefaults_OpenGLConfiguration {} {
+        my variable logUtil commonStrings opengl type imageColor color versionSelector
+        set logUtil {}
+        set commonStrings {}
+        set opengl false
+        set type {}
+        set imageColor {}
+        set color {}
+        set versionSelector {}
+    }
+    method initFields_OpenGLConfiguration {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset opengl false
+        my jset type [[::OpenGLFeatureFactory::getInstance] jget OPENGL_AS_GAME_THREAD]
+        my jset imageColor [[::OpenGLFeatureFactory::getInstance] jget IMAGE_COLOR_DEPTH_4444]
+        my jset color [[::OpenGLFeatureFactory::getInstance] jget IMAGE_COLOR_DEPTH_4444]
+        my jset versionSelector [[::OpenGLFeatureFactory::getInstance] jget OPENGL_AUTO_SELECT]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_OpenGLConfiguration
+        next
+        my initFields_OpenGLConfiguration
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        if ($org::allbinary::graphics::opengles::OpenGLConfiguration::instance == 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}) {
-            $org::allbinary::graphics::opengles::OpenGLConfiguration::instance = 'org::allbinary::graphics::opengles::OpenGLConfiguration'->new();
-        }
-        return $org::allbinary::graphics::opengles::OpenGLConfiguration::instance;
-}
+    method write {} {
+    }
+    
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-sub write {
-    my ($self) = @_;
-}
-
-
-# throws Exception
-sub init {
-    my ($self) = @_;
-        my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
-        if ('org::allbinary::game::configuration::event::ChangedGameFeatureListener'->getInstance()->isChangedFeature('org::allbinary::game::configuration::feature::MainFeatureFactory'->getInstance()->{STATIC})) {
-            if ($self->isOpenGL()) {
-                if (!$features->isDefault('org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance()->{OPENGL})) {
-                    $self->{logUtil}->putF("Turning on OpenGL", $self, $self->{commonStrings}->{INIT});
-                    $features->addDefault('org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance()->{OPENGL});
-                    $self->{logUtil}->putF("Using OpenGL Type Feature: " . $self->getType(), $self, $self->{commonStrings}->{INIT});
-                    $features->addDefault($self->getType());
-                    $self->{logUtil}->putF("Using OpenGL ImageColor Feature: " . $self->getImageColor(), $self, $self->{commonStrings}->{INIT});
-                    $features->addDefault($self->getImageColor());
-                    $self->{logUtil}->putF("Using OpenGL Color Feature: " . $self->getColor(), $self, $self->{commonStrings}->{INIT});
-                    $features->addDefault($self->getColor());
-                    $self->{logUtil}->putF("Using OpenGL Version Selector Feature: " . $self->getVersionSelector(), $self, $self->{commonStrings}->{INIT});
-                    $features->addDefault($self->getVersionSelector());
+    method init {} {
+        my variable logUtil commonStrings
+        set features [::Features::getInstance]
+        if {[[::ChangedGameFeatureListener::getInstance] isChangedFeature [[::MainFeatureFactory::getInstance] jget STATIC]]} {
+            if {[my isOpenGL]} {
+                if {[expr {![$features isDefault [[::OpenGLFeatureFactory::getInstance] jget OPENGL]]}]} {
+                    $logUtil putF "Turning on OpenGL" [self] [$commonStrings jget INIT]
+                    $features addDefault [[::OpenGLFeatureFactory::getInstance] jget OPENGL]
+                    $logUtil putF [string cat "Using OpenGL Type Feature: " [jstr [my getType]]] [self] [$commonStrings jget INIT]
+                    $features addDefault [my getType]
+                    $logUtil putF [string cat "Using OpenGL ImageColor Feature: " [jstr [my getImageColor]]] [self] [$commonStrings jget INIT]
+                    $features addDefault [my getImageColor]
+                    $logUtil putF [string cat "Using OpenGL Color Feature: " [jstr [my getColor]]] [self] [$commonStrings jget INIT]
+                    $features addDefault [my getColor]
+                    $logUtil putF [string cat "Using OpenGL Version Selector Feature: " [jstr [my getVersionSelector]]] [self] [$commonStrings jget INIT]
+                    $features addDefault [my getVersionSelector]
                 }
             } else {
-                $self->{logUtil}->putF("OpenGL is Off", $self, $self->{commonStrings}->{INIT});
+                $logUtil putF "OpenGL is Off" [self] [$commonStrings jget INIT]
             }
         } else {
-            if ($self->isOpenGL() && !$features->isDefault('org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance()->{OPENGL})) {
-                'org::allbinary::logic::communication::log::PreLogUtil'->put("OpenGL is set but not Enabled since Statics where not cleared (Reboot or Complete exit is Required)", $self, $self->{commonStrings}->{INIT});
+            if {[expr {[my isOpenGL] && [expr {![$features isDefault [[::OpenGLFeatureFactory::getInstance] jget OPENGL]]}]}]} {
+                ::PreLogUtil::put "OpenGL is set but not Enabled since Statics where not cleared (Reboot or Complete exit is Required)" [self] [$commonStrings jget INIT]
             }
         }
-        'org::allbinary::logic::communication::log::PreLogUtil'->put($self->toString(), $self, $self->{commonStrings}->{INIT});
-}
+        ::PreLogUtil::put [jstr [self]] [self] [$commonStrings jget INIT]
+    }
+    
 
-
-# throws Exception
-sub update {
-    my ($self, $gameFeature, $colorLocked) = @_;
-        my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
-        my $openGLFeatureFactory = 'org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance();
-        my $modified = 0;
-        if ($gameFeature == $openGLFeatureFactory->{OPENGL}) {
-            if ($features->isFeature($gameFeature)) {
-                if (!$self->isOpenGL()) {
-                    $self->setOpenGL(1);
-                    $modified = 1;
+    method update {gameFeature colorLocked} {
+        set features [::Features::getInstance]
+        set openGLFeatureFactory [::OpenGLFeatureFactory::getInstance]
+        set modified false
+        if {[expr {$gameFeature eq [$openGLFeatureFactory jget OPENGL]}]} {
+            if {[$features isFeature $gameFeature]} {
+                if {[expr {![my isOpenGL]}]} {
+                    my setOpenGL true
+                    set modified true
                 }
             } else {
-                if ($self->isOpenGL()) {
-                    $self->setOpenGL(0);
-                    $modified = 1;
+                if {[my isOpenGL]} {
+                    my setOpenGL false
+                    set modified true
                 }
             }
         }
-        if ($gameFeature == $openGLFeatureFactory->{OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS} || $gameFeature == $openGLFeatureFactory->{OPENGL_AS_GAME_THREAD}) {
-            if ($features->isFeature($gameFeature)) {
-                if ($gameFeature != $self->getType()) {
-                    $self->setType($gameFeature);
-                    $modified = 1;
+        if {[expr {[expr {$gameFeature eq [$openGLFeatureFactory jget OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS]}] || [expr {$gameFeature eq [$openGLFeatureFactory jget OPENGL_AS_GAME_THREAD]}]}]} {
+            if {[$features isFeature $gameFeature]} {
+                if {[expr {$gameFeature ne [my getType]}]} {
+                    my setType $gameFeature
+                    set modified true
                 }
             }
         }
-        if ($gameFeature == $openGLFeatureFactory->{IMAGE_COLOR_DEPTH_4444} || $gameFeature == $openGLFeatureFactory->{IMAGE_COLOR_DEPTH_565} || $gameFeature == $openGLFeatureFactory->{IMAGE_COLOR_DEPTH_8888}) {
-            if ($features->isFeature($gameFeature)) {
-                if ($self->getImageColor() != $gameFeature) {
-                    $self->setImageColor($gameFeature);
-                    if ($colorLocked) {
-                        if ($gameFeature == $openGLFeatureFactory->{IMAGE_COLOR_DEPTH_4444}) {
-                            $self->setColor($openGLFeatureFactory->{OPENGL_COLOR_DEPTH_4444});
-                        } elsif ($gameFeature == $openGLFeatureFactory->{IMAGE_COLOR_DEPTH_565}) {
-                            $self->setColor($openGLFeatureFactory->{OPENGL_COLOR_DEPTH_565});
-                        } elsif ($gameFeature == $openGLFeatureFactory->{IMAGE_COLOR_DEPTH_8888}) {
-                            $self->setColor($openGLFeatureFactory->{OPENGL_COLOR_DEPTH_8888});
+        if {[expr {[expr {[expr {$gameFeature eq [$openGLFeatureFactory jget IMAGE_COLOR_DEPTH_4444]}] || [expr {$gameFeature eq [$openGLFeatureFactory jget IMAGE_COLOR_DEPTH_565]}]}] || [expr {$gameFeature eq [$openGLFeatureFactory jget IMAGE_COLOR_DEPTH_8888]}]}]} {
+            if {[$features isFeature $gameFeature]} {
+                if {[expr {[my getImageColor] ne $gameFeature}]} {
+                    my setImageColor $gameFeature
+                    if {$colorLocked} {
+                        if {[expr {$gameFeature eq [$openGLFeatureFactory jget IMAGE_COLOR_DEPTH_4444]}]} {
+                            my setColor [$openGLFeatureFactory jget OPENGL_COLOR_DEPTH_4444]
+                        } elseif {[expr {$gameFeature eq [$openGLFeatureFactory jget IMAGE_COLOR_DEPTH_565]}]} {
+                            my setColor [$openGLFeatureFactory jget OPENGL_COLOR_DEPTH_565]
+                        } elseif {[expr {$gameFeature eq [$openGLFeatureFactory jget IMAGE_COLOR_DEPTH_8888]}]} {
+                            my setColor [$openGLFeatureFactory jget OPENGL_COLOR_DEPTH_8888]
                         }
                     }
-                    $modified = 1;
+                    set modified true
                 }
             }
         }
-        if ($gameFeature == $openGLFeatureFactory->{OPENGL_COLOR_DEPTH_4444} || $gameFeature == $openGLFeatureFactory->{OPENGL_COLOR_DEPTH_565} || $gameFeature == $openGLFeatureFactory->{OPENGL_COLOR_DEPTH_8888}) {
-            if ($features->isFeature($gameFeature)) {
-                if ($self->getColor() != $gameFeature) {
-                    $self->setColor($gameFeature);
-                    $modified = 1;
+        if {[expr {[expr {[expr {$gameFeature eq [$openGLFeatureFactory jget OPENGL_COLOR_DEPTH_4444]}] || [expr {$gameFeature eq [$openGLFeatureFactory jget OPENGL_COLOR_DEPTH_565]}]}] || [expr {$gameFeature eq [$openGLFeatureFactory jget OPENGL_COLOR_DEPTH_8888]}]}]} {
+            if {[$features isFeature $gameFeature]} {
+                if {[expr {[my getColor] ne $gameFeature}]} {
+                    my setColor $gameFeature
+                    set modified true
                 }
             }
         }
-        if ($gameFeature == $openGLFeatureFactory->{OPENGL_AUTO_SELECT} || $gameFeature == $openGLFeatureFactory->{OPENGL_MINIMUM}) {
-            if ($features->isFeature($gameFeature)) {
-                $self->setVersionSelector($gameFeature);
+        if {[expr {[expr {$gameFeature eq [$openGLFeatureFactory jget OPENGL_AUTO_SELECT]}] || [expr {$gameFeature eq [$openGLFeatureFactory jget OPENGL_MINIMUM]}]}]} {
+            if {[$features isFeature $gameFeature]} {
+                my setVersionSelector $gameFeature
             }
-            $modified = 1;
+            set modified true
         }
+    }
+    
+
+    method setOpenGL {opengl} {
+        my jset opengl $opengl
+    }
+    
+
+    method isOpenGL {} {
+        return [my jget opengl]
+    }
+    
+
+    method setImageColor {imageColor} {
+        my jset imageColor $imageColor
+    }
+    
+
+    method getImageColor {} {
+        return [my jget imageColor]
+    }
+    
+
+    method setColor {color} {
+        my jset color $color
+    }
+    
+
+    method getColor {} {
+        return [my jget color]
+    }
+    
+
+    method setVersionSelector {versionSelector} {
+        my jset versionSelector $versionSelector
+    }
+    
+
+    method getVersionSelector {} {
+        return [my jget versionSelector]
+    }
+    
+
+    method setType {type} {
+        my jset type $type
+    }
+    
+
+    method getType {} {
+        return [my jget type]
+    }
+    
+
+    method toString {} {
+        set stringBuffer [::StringMaker new]
+        set stringUtil [::StringUtil::getInstance]
+        $stringBuffer append " isOpenGL: "
+        $stringBuffer appendboolean [my isOpenGL]
+        $stringBuffer append " VersionSelector: "
+        $stringBuffer append [$stringUtil toString1 [my getVersionSelector]]
+        $stringBuffer append " Type: "
+        $stringBuffer append [$stringUtil toString1 [my getType]]
+        $stringBuffer append " Image Color: "
+        $stringBuffer append [$stringUtil toString1 [my getImageColor]]
+        $stringBuffer append " Color: "
+        $stringBuffer append [$stringUtil toString1 [my getColor]]
+        return [jstr $stringBuffer]
+    }
+}
+jregisterclass {org.allbinary.graphics.opengles.OpenGLConfiguration} ::OpenGLConfiguration
+
+namespace eval ::OpenGLConfiguration {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [[::NullUtil::getInstance] jget NULL_OBJECT]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        if {[expr {[::OpenGLConfiguration::staticGet_instance] eq [[::NullUtil::getInstance] jget NULL_OBJECT]}]} {
+            ::OpenGLConfiguration::staticSet_instance [::OpenGLConfiguration new]
+        }
+        return [::OpenGLConfiguration::staticGet_instance]
+    }
 }
 
-
-sub setOpenGL {
-    my ($self, $opengl) = @_;
-        $self->{opengl} = $opengl;
-}
-
-
-sub isOpenGL {
-    my ($self) = @_;
-        return $self->{opengl};
-}
-
-
-sub setImageColor {
-    my ($self, $imageColor) = @_;
-        $self->{imageColor} = $imageColor;
-}
-
-
-sub getImageColor {
-    my ($self) = @_;
-        return $self->{imageColor};
-}
-
-
-sub setColor {
-    my ($self, $color) = @_;
-        $self->{color} = $color;
-}
-
-
-sub getColor {
-    my ($self) = @_;
-        return $self->{color};
-}
-
-
-sub setVersionSelector {
-    my ($self, $versionSelector) = @_;
-        $self->{versionSelector} = $versionSelector;
-}
-
-
-sub getVersionSelector {
-    my ($self) = @_;
-        return $self->{versionSelector};
-}
-
-
-sub setType {
-    my ($self, $type) = @_;
-        $self->{type} = $type;
-}
-
-
-sub getType {
-    my ($self) = @_;
-        return $self->{type};
-}
-
-
-sub toString {
-    my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
-        $stringBuffer->append(" isOpenGL: ");
-        $stringBuffer->appendboolean($self->isOpenGL());
-        $stringBuffer->append(" VersionSelector: ");
-        $stringBuffer->append($stringUtil->toString($self->getVersionSelector()));
-        $stringBuffer->append(" Type: ");
-        $stringBuffer->append($stringUtil->toString($self->getType()));
-        $stringBuffer->append(" Image Color: ");
-        $stringBuffer->append($stringUtil->toString($self->getImageColor()));
-        $stringBuffer->append(" Color: ");
-        $stringBuffer->append($stringUtil->toString($self->getColor()));
-        return $stringBuffer->toString();
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::game::configuration::event::ChangedGameFeatureListener ();
-use org::allbinary::game::configuration::feature::Feature ();
-use org::allbinary::game::configuration::feature::Features ();
-use org::allbinary::game::configuration::feature::MainFeatureFactory ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::graphics::opengles::OpenGLFeatureFactory ();
-
-1;
 

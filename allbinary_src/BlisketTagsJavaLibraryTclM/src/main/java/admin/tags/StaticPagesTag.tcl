@@ -11,108 +11,102 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.tags
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TableTag}
 
-package admin::tags::StaticPagesTag;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'admin::tags::TableTag';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{xslFile} = undef;
+if {[info object isa class ::StaticPagesTag]} {
+    oo::define ::StaticPagesTag superclass ::TableTag
+} else {
+oo::class create ::StaticPagesTag {
+    superclass ::TableTag
+}
 }
 
+oo::define ::StaticPagesTag {
+    method initDefaults_StaticPagesTag {} {
+        my variable logUtil xslFile
+        set logUtil {}
+        set xslFile {}
+    }
+    method initFields_StaticPagesTag {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_StaticPagesTag
+        next
+        my initFields_StaticPagesTag
+        my setTagHelperFactory [::StaticPagesHelperFactory new]
+        my setTagRequestHelperFactory [::StaticPagesRequestHelperFactory new]
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->setTagHelperFactory('admin::taghelpers::StaticPagesHelperFactory'->new());
-        $self->setTagRequestHelperFactory('admin::taghelpers::StaticPagesRequestHelperFactory'->new());
-    return $self;
-}
+    method setXsl {value} {
+        my jset xslFile $value
+    }
+    
 
-
-sub setXsl {
-    my ($self, $value) = @_;
-        $self->{xslFile} = $value;
-}
-
-
-# throws LicensingException
-sub generateStaticPages {
-    my ($self) = @_;
+    method generateStaticPages {} {
         try {
-            my $anyType = 'admin::taghelpers::StaticPagesRequestHelperFactory'->new()->getInstance($self->getPropertiesHashMap(), $self->{pageContext});
-            my $helperClass = ref($anyType);
-            my $method = $helperClass->getMethod("generateStaticPages", undef);
-            my $result = $method->invoke($anyType, undef);
-            return $result;
-        } catch ($e) {
-            die $e;
+            set anyType [[::StaticPagesRequestHelperFactory new] getInstance [my getPropertiesHashMap] [my jget pageContext]]
+            set helperClass [jclassname $anyType]
+            set method [$helperClass getMethod "generateStaticPages" {}]
+            set result [$method invoke $anyType {}]
+            return $result
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error $e
         }
-}
+    }
+    
 
-
-# throws LicensingException
-sub makePublic {
-    my ($self) = @_;
+    method makePublic {} {
         try {
-            my $anyType = 'admin::taghelpers::StaticPagesRequestHelperFactory'->new()->getInstance($self->getPropertiesHashMap(), $self->{pageContext});
-            my $helperClass = ref($anyType);
-            my $method = $helperClass->getMethod("makePublic", undef);
-            my $result = $method->invoke($anyType, undef);
-            return $result;
-        } catch ($e) {
-            die $e;
+            set anyType [[::StaticPagesRequestHelperFactory new] getInstance [my getPropertiesHashMap] [my jget pageContext]]
+            set helperClass [jclassname $anyType]
+            set method [$helperClass getMethod "makePublic" {}]
+            set result [$method invoke $anyType {}]
+            return $result
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error $e
         }
-}
+    }
+    
 
-
-# throws JspTagException
-sub doStartTag {
-    my ($self) = @_;
+    method doStartTag {} {
         try {
-            if ($self->isEnabled()) {
-                if (defined($self->getCommand())) {
-                    if ($self->getCommand()->compareTo($org::allbinary::logic::control::search::SearchData::GENERATESTATICPAGES) == 0) {
-                        $self->getPropertiesHashMap()->put('org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance()->{TEMPLATEFILENAME}, $self->{xslFile});
-                        my $output = $self->generateStaticPages();
-                        if ($admin::tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{JSPTAGEXTRAOUTPUT})) {
-                            $self->{pageContext}->getOut()->print($output);
+            if {[my isEnabled]} {
+                if {[expr {[my getCommand] ne {}}]} {
+                    if {[expr {[[my getCommand] compareTo [::SearchData::staticGet_GENERATESTATICPAGES]] == 0}]} {
+                        [my getPropertiesHashMap] put [[::TransformInfoData::getInstance] jget TEMPLATEFILENAME] [my jget xslFile]
+                        set output [my generateStaticPages]
+                        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget JSPTAGEXTRAOUTPUT]]} {
+                            [[my jget pageContext] getOut] print $output
                         }
-                    } elsif ($self->getCommand()->compareTo($org::allbinary::logic::control::search::SearchData::MAKEPUBLIC) == 0) {
-                        my $output = $self->makePublic();
-                        if ($admin::tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::tags::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{JSPTAGEXTRAOUTPUT})) {
-                            $self->{pageContext}->getOut()->print($output);
+                    } elseif {[expr {[[my getCommand] compareTo [::SearchData::staticGet_MAKEPUBLIC]] == 0}]} {
+                        set output [my makePublic]
+                        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget JSPTAGEXTRAOUTPUT]]} {
+                            [[my jget pageContext] getOut] print $output
                         }
                     } else {
-                        return $self->SUPER::doStartTag();
+                        return [my [jsupermethod [self class] doStartTag]]
                     }
                 }
             }
-            return $self->{SKIP_BODY};
-        } catch ($e) {
-            'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagLicensingRedirect($self->{pageContext}, $e);
-            return $self->{SKIP_BODY};
+            return [::TableTag::staticGet_SKIP_BODY]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::AbResponseHandler::sendJspTagLicensingRedirect [my jget pageContext] $e
+            return [::TableTag::staticGet_SKIP_BODY]
         }
+    }
+}
+jregisterclass {admin.tags.StaticPagesTag} ::StaticPagesTag
+
+namespace eval ::StaticPagesTag {
 }
 
-use java::lang::Object ();
-# use java::lang::reflect::Method ();
-# use javax::servlet::jsp::JspTagException ();
-use admin::taghelpers::StaticPagesHelperFactory ();
-use admin::taghelpers::StaticPagesRequestHelperFactory ();
-use org::allbinary::logic::communication::http::request::AbResponseHandler ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::control::search::SearchData ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-use org::allbinary::logic::visual::transform::info::TransformInfoData ();
-use admin::tags::TableTag ();
-
-1;
 

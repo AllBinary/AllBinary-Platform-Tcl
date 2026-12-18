@@ -24,9 +24,10 @@ oo::class create ::WaypointSelectedLogHelper {
 
 oo::define ::WaypointSelectedLogHelper {
     method initDefaults_WaypointSelectedLogHelper {} {
-        my jset logUtil {}
-        my jset commonSeps {}
-        my jset stringUtil {}
+        my variable logUtil commonSeps stringUtil
+        set logUtil {}
+        set commonSeps {}
+        set stringUtil {}
     }
     method initFields_WaypointSelectedLogHelper {} {
         my jset logUtil [::LogUtil::getInstance]

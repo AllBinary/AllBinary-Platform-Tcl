@@ -11,62 +11,61 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.android.input.api3
 
-package org::allbinary::android::input::api3::HideVirtualKeyboardRunnable;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{activity} = undef;
+if {[info object isa class ::HideVirtualKeyboardRunnable]} {
+    oo::define ::HideVirtualKeyboardRunnable superclass ::JObject
+} else {
+oo::class create ::HideVirtualKeyboardRunnable {
+    superclass ::JObject
+}
 }
 
+oo::define ::HideVirtualKeyboardRunnable {
+    method initDefaults_HideVirtualKeyboardRunnable {} {
+        my variable logUtil activity
+        set logUtil {}
+        set activity {}
+    }
+    method initFields_HideVirtualKeyboardRunnable {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        return
+    }
+    
+    constructor {activity} {
+        my initDefaults_HideVirtualKeyboardRunnable
+        next
+        my initFields_HideVirtualKeyboardRunnable
+        my jset activity $activity
+    }
+    
 
-sub new {
-    my ($class, $activity) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{activity} = $activity;
-    return $self;
-}
-
-
-sub run {
-    my ($self) = @_;
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+    method run {} {
+        my variable logUtil activity
+        set commonStrings [::CommonStrings::getInstance]
         try {
-            my $inputMethodManager = $self->{activity}->getSystemService($android::content::Context::INPUT_METHOD_SERVICE);
-            my $viewCompositeInterface = $self->{activity};
-            if (!defined($viewCompositeInterface)) {
-                'org::allbinary::logic::communication::log::ForcedLogUtil'->log("Activity Null", $self);
+            set inputMethodManager [$activity getSystemService [::Context::staticGet_INPUT_METHOD_SERVICE]]
+            set viewCompositeInterface $activity
+            if {[expr {$viewCompositeInterface eq {}}]} {
+                ::ForcedLogUtil::log "Activity Null" [self]
             }
-            my $view = $viewCompositeInterface->getView();
-            if (!defined($view->getWindowToken())) {
-                $self->{logUtil}->putF("Unable to hide virtual keyboard as window token is null - This usually happens during loading when the view is not attached to a window", $self, $commonStrings->{RUN});
-                return;
+            set view [$viewCompositeInterface getView]
+            if {[expr {[$view getWindowToken] eq {}}]} {
+                $logUtil putF "Unable to hide virtual keyboard as window token is null - This usually happens during loading when the view is not attached to a window" [self] [$commonStrings jget RUN]
+                return
             }
-            my $token = $view->getWindowToken();
-            $inputMethodManager->hideSoftInputFromWindow($token, 0);
-        } catch ($e) {
-            $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{RUN}, $e);
+            set token [$view getWindowToken]
+            $inputMethodManager hideSoftInputFromWindow $token 0
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget RUN] $e
         }
+    }
+}
+jregisterclass {org.allbinary.android.input.api3.HideVirtualKeyboardRunnable} ::HideVirtualKeyboardRunnable {::Runnable}
+
+namespace eval ::HideVirtualKeyboardRunnable {
 }
 
-use java::lang::Object ();
-# use android::app::Activity ();
-# use android::content::Context ();
-# use android::os::IBinder ();
-# use android::view::View ();
-# use android::view::inputmethod::InputMethodManager ();
-use org::allbinary::android::activity::ViewCompositeInterface ();
-use org::allbinary::logic::communication::log::ForcedLogUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-
-1;
 

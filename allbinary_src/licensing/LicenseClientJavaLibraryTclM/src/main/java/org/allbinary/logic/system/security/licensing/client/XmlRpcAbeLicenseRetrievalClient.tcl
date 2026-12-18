@@ -11,88 +11,82 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.system.security.licensing.client
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::XmlRpcAbeClient}
 
-package org::allbinary::logic::system::security::licensing::client::XmlRpcAbeLicenseRetrievalClient;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::communication::xmlrpc::XmlRpcAbeClient';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::XmlRpcAbeLicenseRetrievalClient]} {
+    oo::define ::XmlRpcAbeLicenseRetrievalClient superclass ::XmlRpcAbeClient
+} else {
+oo::class create ::XmlRpcAbeLicenseRetrievalClient {
+    superclass ::XmlRpcAbeClient
+}
 }
 
-
-sub new {
-    my ($class, $clientInfo) = @_;
-    my $self = $class->SUPER::new($clientInfo, "LicServ.getLicense");
-    _init_fields($self);
-        # super(...) made $self above
-    return $self;
-}
-
-
-# throws Exception
-sub get {
-    my ($self, $anyType, $cryptInterface) = @_;
+oo::define ::XmlRpcAbeLicenseRetrievalClient {
+    method initDefaults_XmlRpcAbeLicenseRetrievalClient {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_XmlRpcAbeLicenseRetrievalClient {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    constructor {clientInfo} {
+        my initDefaults_XmlRpcAbeLicenseRetrievalClient
+        next $clientInfo "LicServ.getLicense"
+        my initFields_XmlRpcAbeLicenseRetrievalClient
+    }
+    
+    method get {args} {
+        if {[llength $args] == 2} {
+            lassign $args anyType cryptInterface
+        my variable logUtil
         try {
-            my $server = $self->getClientInfo()->getLicenseServer($self->getServer());
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $stringBuffer->append($self->{TRYING});
-            $stringBuffer->appendint(int($self->getServer()));
-            $stringBuffer->append('org::allbinary::logic::system::security::licensing::client::SEP');
-            $stringBuffer->append($server);
-            $self->{logUtil}->putF('org::allbinary::string::CommonLabels'->getInstance()->{START_LABEL} . $stringBuffer->toString(), $self, $self->{commonStrings}->{GET});
-            my $param = 'org::allbinary::util::BasicArrayListD'->new();
-            my $xmlRpcClient = 'org::apache::xmlrpc::XmlRpcClient'->new($server);
-            $self->setClient($xmlRpcClient);
-            $xmlRpcClient->setBasicAuthentication('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-            my $hashtable = $self->getClientInfo()->toHashtable();
-            $self->{logUtil}->putF($self->{CLIENT_INFO} . $hashtable->toString(), $self, $self->{commonStrings}->{GET});
-            $param->add($hashtable);
-            my $result = $xmlRpcClient->executeWithCrypt($self->getRemoteMethod(), $param, $cryptInterface);
-            $self->{logUtil}->putF($self->{RESULT} . $result->toString(), $self, $self->{commonStrings}->{GET});
-            my $resultHashtable = $result;
-            if (!'org::allbinary::logic::system::security::licensing::AbeClientLicense'->hasRequiredKeys($resultHashtable)) {
-                $self->{logUtil}->putF($self->{INVALID}, $self, $self->{commonStrings}->{GET});
-                return $self->tryAnother($anyType);
+            set server [[my getClientInfo] getLicenseServer [my getServer]]
+            set stringBuffer [::StringMaker new]
+            $stringBuffer append [my jget TRYING]
+            $stringBuffer appendint [my getServer]
+            $stringBuffer append [my jget SEP]
+            $stringBuffer append $server
+            $logUtil putF [string cat [[::CommonLabels::getInstance] jget START_LABEL] [jstr $stringBuffer]] [self] [[my jget commonStrings] jget GET]
+            set param [::BasicArrayListD new]
+            set xmlRpcClient [::XmlRpcClient new $server]
+            my setClient $xmlRpcClient
+            $xmlRpcClient setBasicAuthentication [[::StringUtil::getInstance] jget EMPTY_STRING] [[::StringUtil::getInstance] jget EMPTY_STRING]
+            set hashtable [[my getClientInfo] toHashtable]
+            $logUtil putF [string cat [jstr [my jget CLIENT_INFO]] [jstr $hashtable]] [self] [[my jget commonStrings] jget GET]
+            $param add $hashtable
+            set result [$xmlRpcClient executeWithCrypt [my getRemoteMethod] $param $cryptInterface]
+            $logUtil putF [string cat [jstr [my jget RESULT]] [jstr $result]] [self] [[my jget commonStrings] jget GET]
+            set resultHashtable $result
+            if {[expr {![::AbeClientLicense::hasRequiredKeys $resultHashtable]}]} {
+                $logUtil putF [my jget INVALID] [self] [[my jget commonStrings] jget GET]
+                return [my tryAnother $anyType]
             }
-            my $abeLicenseInterface = 'org::allbinary::logic::system::security::licensing::AbeClientLicense'->new($resultHashtable);
-            $self->{logUtil}->putF($self->{commonStrings}->{END} . $stringBuffer->toString(), $self, $self->{commonStrings}->{GET});
-            $self->{isOnline} = 1;
-            return $abeLicenseInterface;
-        } catch ($e) {
-            $self->{logUtil}->put($self->{EXCEPTION_IN_CLIENT}, $self, $self->{commonStrings}->{GET}, $e);
-            $self->{logUtil}->putF($self->{TRYING_OTHER_SERVERS} + 'org::allbinary::logic::java::exception::ExceptionUtil'->getInstance()->getStackTrace($e), $self, $self->{commonStrings}->{GET});
-            if (!("" . $e)->startsWith($self->{HOST_NOT_RESOLVED})) {
-                return $self->tryAnother($anyType);
+            set abeLicenseInterface [::AbeClientLicense new $resultHashtable]
+            $logUtil putF [string cat [[my jget commonStrings] jget END] [jstr $stringBuffer]] [self] [[my jget commonStrings] jget GET]
+            ::XmlRpcAbeClient::staticSet_isOnline true
+            return $abeLicenseInterface
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            $logUtil put [my jget EXCEPTION_IN_CLIENT] [self] [[my jget commonStrings] jget GET] $e
+            $logUtil putF [string cat [jstr [my jget TRYING_OTHER_SERVERS]] [[::ExceptionUtil::getInstance] getStackTrace $e]] [self] [[my jget commonStrings] jget GET]
+            if {[expr {![[$e getMessage] startsWith [my jget HOST_NOT_RESOLVED]]}]} {
+                return [my tryAnother $anyType]
             } else {
-                $self->{isOnline} = 0;
-                die ($self->{HOST_NOT_RESOLVED_MSG});
+                ::XmlRpcAbeClient::staticSet_isOnline false
+                ::error [jexception Exception [my jget HOST_NOT_RESOLVED_MSG]]
             }
         }
+            return
+        }
+        return [next {*}$args]
+    }
+}
+jregisterclass {org.allbinary.logic.system.security.licensing.client.XmlRpcAbeLicenseRetrievalClient} ::XmlRpcAbeLicenseRetrievalClient
+
+namespace eval ::XmlRpcAbeLicenseRetrievalClient {
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::string::StringUtil ();
-# use java::io::IOException ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::init::crypt::jcehelper::CryptInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::xmlrpc::XmlRpcAbeClient ();
-use org::allbinary::logic::java::exception::ExceptionUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::system::security::licensing::AbeClientLicense ();
-use org::allbinary::logic::system::security::licensing::AbeLicenseInterface ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::util::ABHashtable ();
-use org::apache::xmlrpc::XmlRpcClient ();
-use org::apache::xmlrpc::XmlRpcException ();
-
-1;
 

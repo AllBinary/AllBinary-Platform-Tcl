@@ -11,54 +11,56 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package tags.generic.payment
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::StoreValidationTransformTag}
 
-package tags::generic::payment::PaymentTag;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'tags::StoreValidationTransformTag';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    return $self;
+if {[info object isa class ::PaymentTag]} {
+    oo::define ::PaymentTag superclass ::StoreValidationTransformTag
+} else {
+oo::class create ::PaymentTag {
+    superclass ::StoreValidationTransformTag
+}
 }
 
+oo::define ::PaymentTag {
+    method initDefaults_PaymentTag {} {
+    }
+    method initFields_PaymentTag {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
 
-# throws JspTagException
-sub doStartTag {
-    my ($self) = @_;
+    method doStartTag {} {
         try {
-            $self->setName("Basic Payment View");
-            $self->setObjectFile("views.generic.payment.ValidationView");
-            if (defined($self->getCommand())) {
-                if ($self->getCommand()->compareTo($org::allbinary::business::user::commerce::money::payment::PaymentData::VIEW) == 0 || $self->getCommand()->compareTo($org::allbinary::business::user::commerce::money::payment::PaymentData::CHANGE) == 0 || $self->getCommand()->compareTo($org::allbinary::business::user::commerce::money::payment::PaymentData::ADDNEW) == 0) {
-                } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{INSERT}) == 0) {
-                } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{DELETE}) == 0) {
-                    return $self->{EVAL_BODY_INCLUDE};
-                } elsif ($self->getCommand()->compareTo($org::allbinary::business::user::commerce::money::payment::PaymentData::SELECT) == 0) {
-                    return $self->{EVAL_BODY_INCLUDE};
+            my setName "Basic Payment View"
+            my setObjectFile "views.generic.payment.ValidationView"
+            if {[expr {[my getCommand] ne {}}]} {
+                if {[expr {[expr {[expr {[[my getCommand] compareTo [::PaymentData::staticGet_VIEW]] == 0}] || [expr {[[my getCommand] compareTo [::PaymentData::staticGet_CHANGE]] == 0}]}] || [expr {[[my getCommand] compareTo [::PaymentData::staticGet_ADDNEW]] == 0}]}]} {
+                } elseif {[expr {[[my getCommand] compareTo [[my jget commonStrings] jget INSERT]] == 0}]} {
+                } elseif {[expr {[[my getCommand] compareTo [[my jget commonStrings] jget DELETE]] == 0}]} {
+                    return [my jget EVAL_BODY_INCLUDE]
+                } elseif {[expr {[[my getCommand] compareTo [::PaymentData::staticGet_SELECT]] == 0}]} {
+                    return [my jget EVAL_BODY_INCLUDE]
                 } else {
-                    die ("No Such View Command: " . $self->getCommand());
+                    ::error [jexception Exception [string cat "No Such View Command: " [jstr [my getCommand]]]]
                 }
-                return $self->SUPER::doStartTag();
+                return [my [jsupermethod [self class] doStartTag]]
             }
-            die ("Command Null");
-        } catch ($e) {
-            'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagLicensingRedirect($self->{pageContext}, $e);
-            return $self->{SKIP_BODY};
+            ::error [jexception Exception "Command Null"]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::AbResponseHandler::sendJspTagLicensingRedirect [my jget pageContext] $e
+            return [::StoreValidationTransformTag::staticGet_SKIP_BODY]
         }
+    }
+}
+jregisterclass {tags.generic.payment.PaymentTag} ::PaymentTag
+
+namespace eval ::PaymentTag {
 }
 
-use java::lang::Object ();
-# use javax::servlet::jsp::JspTagException ();
-use org::allbinary::business::user::commerce::money::payment::PaymentData ();
-use org::allbinary::logic::communication::http::request::AbResponseHandler ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-use tags::StoreValidationTransformTag ();
-
-1;
 

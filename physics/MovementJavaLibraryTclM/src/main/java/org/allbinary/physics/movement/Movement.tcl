@@ -29,9 +29,7 @@ oo::define ::Movement {
     }
     
     constructor {} {
-        my initDefaults_Movement
         next
-        my initFields_Movement
     }
     
 

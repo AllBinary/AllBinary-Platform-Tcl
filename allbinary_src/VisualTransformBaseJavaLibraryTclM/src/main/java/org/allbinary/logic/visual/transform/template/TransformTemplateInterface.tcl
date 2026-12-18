@@ -11,22 +11,31 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.template
 
-# Java interface
-package org::allbinary::logic::visual::transform::template::TransformTemplateInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-# throws Exception
-sub getName {
-    my ($self) = @_;
-    die "abstract method getName";
+if {[info object isa class ::TransformTemplateInterface]} {
+    oo::define ::TransformTemplateInterface superclass ::JObject
+} else {
+oo::class create ::TransformTemplateInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::TransformTemplateInterface {
+    method initDefaults_TransformTemplateInterface {} {
+    }
+    method initFields_TransformTemplateInterface {} {
+        return
+    }
+    
 
-1;
+    method getName {} {
+        ::error [jexception AbstractMethodError getName]
+    }
+}
+jregisterclass {org.allbinary.logic.visual.transform.template.TransformTemplateInterface} ::TransformTemplateInterface
+
+namespace eval ::TransformTemplateInterface {
+}
+
 

@@ -23,11 +23,12 @@ oo::class create ::GameMotionGestureListener {
 
 oo::define ::GameMotionGestureListener {
     method initDefaults_GameMotionGestureListener {} {
-        my jset logUtil {}
-        my jset commonStrings {}
-        my jset motionGestureCollection {}
-        my jset touchGestureCollection {}
-        my jset signed {}
+        my variable logUtil commonStrings motionGestureCollection touchGestureCollection signed
+        set logUtil {}
+        set commonStrings {}
+        set motionGestureCollection {}
+        set touchGestureCollection {}
+        set signed {}
     }
     method initFields_GameMotionGestureListener {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -98,10 +99,11 @@ oo::define ::GameMotionGestureListener {
     
 
     method released {ev} {
+        my variable touchGestureCollection
         try {
-            [my jget touchGestureCollection] add [$ev getMotionGesture]
-            [my jget signed] onMotionGestureCompleted [my jget touchGestureCollection]
-            [my jget touchGestureCollection] clear
+            $touchGestureCollection add [$ev getMotionGesture]
+            [my jget signed] onMotionGestureCompleted $touchGestureCollection
+            $touchGestureCollection clear
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
             set stringBuffer [::StringMaker new]
@@ -117,6 +119,7 @@ oo::define ::GameMotionGestureListener {
     
 
     method onMotionGestureEvent {ev} {
+        my variable motionGestureCollection
         try {
             set motionGestureInput [$ev getMotionGesture]
             if {[expr {$motionGestureInput eq [[::TouchMotionGestureFactory::getInstance] jget PRESSED]}]} {
@@ -124,9 +127,9 @@ oo::define ::GameMotionGestureListener {
             } elseif {[expr {$motionGestureInput eq [[::TouchMotionGestureFactory::getInstance] jget RELEASED]}]} {
                 my released $ev
             } else {
-                [my jget motionGestureCollection] add $motionGestureInput
-                [my jget signed] onMotionGestureCompleted [my jget motionGestureCollection]
-                [my jget motionGestureCollection] clear
+                $motionGestureCollection add $motionGestureInput
+                [my jget signed] onMotionGestureCompleted $motionGestureCollection
+                $motionGestureCollection clear
                 [my jget touchGestureCollection] clear
             }
         } on error {e jcatchOptions} {

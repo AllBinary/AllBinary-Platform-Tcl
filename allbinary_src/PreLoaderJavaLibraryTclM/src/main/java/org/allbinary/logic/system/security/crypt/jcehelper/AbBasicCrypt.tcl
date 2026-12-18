@@ -11,110 +11,112 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.system.security.crypt.jcehelper
 
-package org::allbinary::logic::system::security::crypt::jcehelper::AbBasicCrypt;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::init::crypt::jcehelper::CryptInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{cipher} = undef;
-    $self->{secretKey} = undef;
-    $self->{algorithm} = undef;
-    $self->{key} = undef;
+if {[info object isa class ::AbBasicCrypt]} {
+    oo::define ::AbBasicCrypt superclass ::JObject
+} else {
+oo::class create ::AbBasicCrypt {
+    superclass ::JObject
+}
 }
 
-
-sub new {
-    my ($class, $algorithm, $key) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
+oo::define ::AbBasicCrypt {
+    method initDefaults_AbBasicCrypt {} {
+        my variable cipher secretKey algorithm key
+        set cipher {}
+        set secretKey {}
+        set algorithm {}
+        set key {}
+    }
+    method initFields_AbBasicCrypt {} {
+        
+        
+        
+        
+        return
+    }
+    
+    constructor {algorithm key} {
+        my initDefaults_AbBasicCrypt
+        next
         try {
-            $self->{algorithm} = $algorithm;
-            $self->{key} = $key->getBytes();
-            $self->init();
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            'org::allbinary::logic::communication::log::PreLogUtil'->putOE($commonStrings->{EXCEPTION}, $self, "AbCrypt(alg,key)", $e);
+            my jset algorithm $algorithm
+            my jset key [jgetbytes $key]
+            my init
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set commonStrings [::CommonStrings::getInstance]
+            ::PreLogUtil::putOE [$commonStrings jget EXCEPTION] [self] "AbCrypt(alg,key)" $e
         }
-    return $self;
-}
+    }
+    
 
-
-sub init {
-    my ($self) = @_;
+    method init {} {
+        my variable algorithm
         try {
-            my $sunJce = 'com::sun::crypto::provider::SunJCE'->new();
-            'java::security::Security'->addProvider($sunJce);
-            my $keySpec = 'org::allbinary::logic::system::security::crypt::jcehelper::KeySpecFactory'->getInstance()->getInstance($self->{algorithm}, $self->{key});
-            my $keyFactory = 'javax::crypto::SecretKeyFactory'->getInstance($self->{algorithm});
-            $self->{secretKey} = $keyFactory->generateSecret($keySpec);
-            $self->{cipher} = 'javax::crypto::Cipher'->getInstance($self->{algorithm});
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            'org::allbinary::logic::communication::log::PreLogUtil'->putOE("init Failed", $self, $commonStrings->{INIT}, $e);
+            set sunJce [::SunJCE new]
+            ::Security::addProvider $sunJce
+            set keySpec [[::KeySpecFactory::getInstance] getInstance $algorithm [my jget key]]
+            set keyFactory [::SecretKeyFactory::getInstance $algorithm]
+            my jset secretKey [$keyFactory generateSecret $keySpec]
+            my jset cipher [::Cipher::getInstance $algorithm]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set commonStrings [::CommonStrings::getInstance]
+            ::PreLogUtil::putOE "init Failed" [self] [$commonStrings jget INIT] $e
         }
-}
+    }
+    
 
-
-sub encrypt {
-    my ($self, $array) = @_;
+    method encrypt {array} {
+        my variable cipher secretKey
         try {
-            $self->{cipher}->init($javax::crypto::Cipher::ENCRYPT_MODE, $self->{secretKey});
-            my $ivArray = $self->{secretKey}->getEncoded();
-            my $encrypted = $self->{cipher}->doFinal($array);
-            my $result = [(0) x (scalar(@{$ivArray}) + scalar(@{$encrypted}))];
-            'org::allbinary::logic::communication::log::PreLogUtil'->put("ivArray Length: " . scalar(@{$ivArray}), $self, "encrypt");
-            for (my $index = 0; $index < scalar(@{$ivArray}); $index++) {
-                $result->[$index] = $ivArray->[$index];
+            $cipher init [::Cipher::staticGet_ENCRYPT_MODE] $secretKey
+            set ivArray [$secretKey getEncoded]
+            set encrypted [$cipher doFinal $array]
+            set result [jarray [jint [expr {[$ivArray length] + [$encrypted length]}]] 0 {BYTE}]
+            ::PreLogUtil::put [string cat "ivArray Length: " [jstr [$ivArray length]]] [self] "encrypt"
+            for {set index 0} {[expr {$index < [$ivArray length]}]} {jpostincr index 1} {
+                $result set $index [$ivArray get $index]
             }
-            for (my $index = 0; $index < scalar(@{$encrypted}); $index++) {
-                $result->[$index + scalar(@{$ivArray})] = $encrypted->[$index];
+            for {set index 0} {[expr {$index < [$encrypted length]}]} {jpostincr index 1} {
+                $result set [jint [expr {$index + [$ivArray length]}]] [$encrypted get $index]
             }
-            return $result;
-        } catch ($e) {
-            'org::allbinary::logic::communication::log::PreLogUtil'->putOE("Encrypt Failed", $self, "encrypt", $e);
-            return undef;
+            return $result
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::PreLogUtil::putOE "Encrypt Failed" [self] "encrypt" $e
+            return {}
         }
-}
+    }
+    
 
-
-sub decrypt {
-    my ($self, $array) = @_;
+    method decrypt {array} {
+        my variable cipher
         try {
-            $self->{cipher}->init($javax::crypto::Cipher::DECRYPT_MODE, $self->{secretKey});
-            my $ivArray = [(0) x (8)];
-            for (my $index = 0; $index < 8; $index++) {
-                $ivArray->[$index] = $array->[$index];
+            $cipher init [::Cipher::staticGet_DECRYPT_MODE] [my jget secretKey]
+            set ivArray [jarray 8 0 {BYTE}]
+            for {set index 0} {[expr {$index < 8}]} {jpostincr index 1} {
+                $ivArray set $index [$array get $index]
             }
-            'org::allbinary::logic::communication::log::PreLogUtil'->put("ivArray Length: " . scalar(@{$ivArray}), $self, "encrypt");
-            my $result = [(0) x (scalar(@{$array}) - scalar(@{$ivArray}))];
-            for (my $index = scalar(@{$ivArray}); $index < scalar(@{$array}); $index++) {
-                $result->[$index - scalar(@{$ivArray})] = $array->[$index];
+            ::PreLogUtil::put [string cat "ivArray Length: " [jstr [$ivArray length]]] [self] "encrypt"
+            set result [jarray [jint [expr {[$array length] - [$ivArray length]}]] 0 {BYTE}]
+            for {set index [$ivArray length]} {[expr {$index < [$array length]}]} {jpostincr index 1} {
+                $result set [jint [expr {$index - [$ivArray length]}]] [$array get $index]
             }
-            my $decrypted = $self->{cipher}->doFinal($result);
-            return $result;
-        } catch ($e) {
-            'org::allbinary::logic::communication::log::PreLogUtil'->putOE("decrypt Failed", $self, "decrypt", $e);
-            return undef;
+            set decrypted [$cipher doFinal $result]
+            return $result
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::PreLogUtil::putOE "decrypt Failed" [self] "decrypt" $e
+            return {}
         }
+    }
+}
+jregisterclass {org.allbinary.logic.system.security.crypt.jcehelper.AbBasicCrypt} ::AbBasicCrypt {::CryptInterface}
+
+namespace eval ::AbBasicCrypt {
 }
 
-use java::lang::Object ();
-# use java::security::Provider ();
-# use java::security::Security ();
-# use java::security::spec::KeySpec ();
-# use javax::crypto::Cipher ();
-# use javax::crypto::SecretKey ();
-# use javax::crypto::SecretKeyFactory ();
-use org::allbinary::init::crypt::jcehelper::CryptInterface ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::system::security::crypt::jcehelper::KeySpecFactory ();
-
-1;
 

@@ -29,9 +29,7 @@ oo::define ::SWTUtil {
     }
 
     constructor {} {
-        my initDefaults_SWTUtil
         next
-        my initFields_SWTUtil
     }
 }
 jregisterclass {org.allbinary.game.layer.SWTUtil} ::SWTUtil

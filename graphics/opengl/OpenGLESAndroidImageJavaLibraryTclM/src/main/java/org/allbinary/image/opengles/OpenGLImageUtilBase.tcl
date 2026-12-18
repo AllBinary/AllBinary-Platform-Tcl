@@ -11,53 +11,55 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.image.opengles
 
-package org::allbinary::image::opengles::OpenGLImageUtilBase;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::OpenGLImageUtilBase]} {
+    oo::define ::OpenGLImageUtilBase superclass ::JObject
+} else {
+oo::class create ::OpenGLImageUtilBase {
+    superclass ::JObject
+}
 }
 
+oo::define ::OpenGLImageUtilBase {
+    method initDefaults_OpenGLImageUtilBase {} {
+    }
+    method initFields_OpenGLImageUtilBase {} {
+        return
+    }
 
-sub paint {
-    my ($self, $alphaBitmap, $originalBitmap, $index) = @_;
-        die ("RuntimeException");
+    constructor {} {
+        next
+    }
+    
+    method paint {args} {
+        if {[llength $args] == 3} {
+            lassign $args alphaBitmap originalBitmap index
+        ::error [jexception RuntimeException {}]
+            return
+        }
+        if {[llength $args] == 4} {
+            lassign $args colorBitmap originalBitmap alpha basicColor
+        ::error [jexception RuntimeException {}]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
+
+    method createImage {name} {
+        ::error [jexception RuntimeException {}]
+    }
+    
+
+    method createImageFromInputStream {inputStream} {
+        ::error [jexception RuntimeException {}]
+    }
+}
+jregisterclass {org.allbinary.image.opengles.OpenGLImageUtilBase} ::OpenGLImageUtilBase
+
+namespace eval ::OpenGLImageUtilBase {
 }
 
-
-# Java overloaded method: Perl keeps the last definition
-sub paint {
-    my ($self, $colorBitmap, $originalBitmap, $alpha, $basicColor) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws IOException
-sub createImage {
-    my ($self, $name) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws IOException
-sub createImageFromInputStream {
-    my ($self, $inputStream) = @_;
-        die ("RuntimeException");
-}
-
-use java::lang::Object ();
-# use java::io::IOException ();
-# use java::io::InputStream ();
-use org::allbinary::graphics::OpenGLBitmap ();
-use org::allbinary::graphics::color::BasicColor ();
-
-1;
 

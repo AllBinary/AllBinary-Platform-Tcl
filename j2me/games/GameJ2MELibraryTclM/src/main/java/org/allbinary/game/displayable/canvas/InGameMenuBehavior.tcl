@@ -30,9 +30,7 @@ oo::define ::InGameMenuBehavior {
     }
 
     constructor {} {
-        my initDefaults_InGameMenuBehavior
         next
-        my initFields_InGameMenuBehavior
     }
     
     

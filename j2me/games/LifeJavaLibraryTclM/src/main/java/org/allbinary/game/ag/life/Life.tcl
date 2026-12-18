@@ -23,9 +23,10 @@ oo::class create ::Life {
 
 oo::define ::Life {
     method initDefaults_Life {} {
-        my jset lives 0
-        my jset startLives 0
-        my jset maxlives 0
+        my variable lives startLives maxlives
+        set lives 0
+        set startLives 0
+        set maxlives 0
     }
     method initFields_Life {} {
         
@@ -38,7 +39,6 @@ oo::define ::Life {
     constructor {lives maxlives} {
         my initDefaults_Life
         next
-        my initFields_Life
         my jset maxlives $maxlives
         if {[expr {$lives > [my jget maxlives]}]} {
             ::error [jexception Exception "To Many Lives"]
@@ -89,7 +89,8 @@ oo::define ::Life {
     
 
     method reachedLimit {} {
-        if {[expr {[expr {[my jget lives] > [my jget maxlives]}] || [expr {[jint [my jget lives]] < 0}]}]} {
+        my variable lives
+        if {[expr {[expr {$lives > [my jget maxlives]}] || [expr {[jint $lives] < 0}]}]} {
             return true
         } else {
             return false

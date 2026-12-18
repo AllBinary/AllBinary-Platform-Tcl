@@ -11,80 +11,92 @@
 # Created By: Travis Berthelot
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.generator
 
-package org::allbinary::logic::visual::transform::generator::TransformGeneratorUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::visual::transform::generator::TransformGeneratorUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::TransformGeneratorUtil]} {
+    oo::define ::TransformGeneratorUtil superclass ::JObject
+} else {
+oo::class create ::TransformGeneratorUtil {
+    superclass ::JObject
+}
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::visual::transform::generator::TransformGeneratorUtil::instance;
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-# throws Exception
-sub generate {
-    my ($self, $abeClientInformation, $transformInfoInterface, $ownerTransformInfoInterface) = @_;
+oo::define ::TransformGeneratorUtil {
+    method initDefaults_TransformGeneratorUtil {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_TransformGeneratorUtil {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_TransformGeneratorUtil
+        next
+        my initFields_TransformGeneratorUtil
+    }
+    
+    method generate {args} {
+        if {[llength $args] == 3 && [joverload $args {AbeClientInformationInterface TransformInfoInterface TransformInfoInterface}]} {
+            lassign $args abeClientInformation transformInfoInterface ownerTransformInfoInterface
+        my variable logUtil
         try {
-            if ($org::allbinary::logic::visual::transform::generator::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::generator::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                $self->{logUtil}->putF("Generating View: " . $transformInfoInterface->getName(), $self, "generate()");
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                $logUtil putF [string cat "Generating View: " [$transformInfoInterface getName]] [self] "generate()"
             }
-            my $componentInterface = 'org::allbinary::logic::visual::transform::TransformFactory'->getInstance()->getInstance($abeClientInformation, $transformInfoInterface->getName(), $ownerTransformInfoInterface);
-            my $result = $componentInterface->view();
-            my $httpTransformInfoInterface = $componentInterface->getTransformInfoInterface();
-            my $inputOutputTypeData = 'org::allbinary::logic::io::InputOutputTypeData'->getInstance();
-            if (index($result, "<HTML>") >= 0) {
-                $httpTransformInfoInterface->getPropertiesHashMap()->put($inputOutputTypeData->{NAME}, $inputOutputTypeData->{DEFAULT});
+            set componentInterface [[::TransformFactory::getInstance] getInstance $abeClientInformation [$transformInfoInterface getName] $ownerTransformInfoInterface]
+            set result [$componentInterface view]
+            set httpTransformInfoInterface [$componentInterface getTransformInfoInterface]
+            set inputOutputTypeData [::InputOutputTypeData::getInstance]
+            if {[expr {[jstringfind $result "<HTML>" first] >= 0}]} {
+                [$httpTransformInfoInterface getPropertiesHashMap] put [$inputOutputTypeData jget NAME] [$inputOutputTypeData jget DEFAULT]
             } else {
-                $httpTransformInfoInterface->getPropertiesHashMap()->put($inputOutputTypeData->{NAME}, $inputOutputTypeData->{DEFAULT_FRAGMENT});
+                [$httpTransformInfoInterface getPropertiesHashMap] put [$inputOutputTypeData jget NAME] [$inputOutputTypeData jget DEFAULT_FRAGMENT]
             }
-            'org::allbinary::logic::visual::transform::info::objectConfig::generator::StoreFileGenerator'->new($componentInterface->getTransformInfoInterface())->process($result);
-        } catch ($e) {
-            if ($org::allbinary::logic::visual::transform::generator::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::generator::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put("Failed to generate a view", $self, "generate()", $e);
+            [::StoreFileGenerator new [$componentInterface getTransformInfoInterface]] process $result
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put "Failed to generate a view" [self] "generate()" $e
             }
-            die $e;
+            ::error $e
         }
+            return
+        }
+        if {[llength $args] == 3 && [joverload $args {AbeClientInformationInterface TransformInfoDomNode TransformInfoInterface}]} {
+            lassign $args abeClientInformation transformInfoDomNode ownerTransformInfoInterface
+        my generate $abeClientInformation [$transformInfoDomNode getTransformInfoInterface] $ownerTransformInfoInterface
+            return
+        }
+        return [next {*}$args]
+    }
+    
+}
+jregisterclass {org.allbinary.logic.visual.transform.generator.TransformGeneratorUtil} ::TransformGeneratorUtil
+
+namespace eval ::TransformGeneratorUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::TransformGeneratorUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::TransformGeneratorUtil::staticGet_instance]
+    }
 }
 
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub generate {
-    my ($self, $abeClientInformation, $transformInfoDomNode, $ownerTransformInfoInterface) = @_;
-        $self->generate($abeClientInformation, $transformInfoDomNode->getTransformInfoInterface(), $ownerTransformInfoInterface);
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::InputOutputTypeData ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::visual::transform::TransformFactory ();
-use org::allbinary::logic::visual::transform::TransformInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfoDomNode ();
-use org::allbinary::logic::visual::transform::info::TransformInfoHttpInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::allbinary::logic::visual::transform::info::objectConfig::generator::StoreFileGenerator ();
-
-1;
 

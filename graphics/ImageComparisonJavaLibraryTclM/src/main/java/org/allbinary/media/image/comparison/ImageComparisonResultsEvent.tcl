@@ -11,44 +11,46 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.image.comparison
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AllBinaryEventObject}
 
-package org::allbinary::media::image::comparison::ImageComparisonResultsEvent;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::util::event::AllBinaryEventObject';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{imageComparisonResult} = undef;
+if {[info object isa class ::ImageComparisonResultsEvent]} {
+    oo::define ::ImageComparisonResultsEvent superclass ::AllBinaryEventObject
+} else {
+oo::class create ::ImageComparisonResultsEvent {
+    superclass ::AllBinaryEventObject
+}
 }
 
+oo::define ::ImageComparisonResultsEvent {
+    method initDefaults_ImageComparisonResultsEvent {} {
+        my variable imageComparisonResult
+        set imageComparisonResult {}
+    }
+    method initFields_ImageComparisonResultsEvent {} {
+        
+        return
+    }
+    
+    constructor {anyType imageComparisonInfo} {
+        my initDefaults_ImageComparisonResultsEvent
+        next $anyType
+        my setImageComparisonResult $imageComparisonInfo
+    }
+    
 
-sub new {
-    my ($class, $anyType, $imageComparisonInfo) = @_;
-    my $self = $class->SUPER::new($anyType);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->setImageComparisonResult($imageComparisonInfo);
-    return $self;
+    method getImageComparisonResult {} {
+        return [my jget imageComparisonResult]
+    }
+    
+
+    method setImageComparisonResult {imageComparisonResult} {
+        my jset imageComparisonResult $imageComparisonResult
+    }
+}
+jregisterclass {org.allbinary.media.image.comparison.ImageComparisonResultsEvent} ::ImageComparisonResultsEvent
+
+namespace eval ::ImageComparisonResultsEvent {
 }
 
-
-sub getImageComparisonResult {
-    my ($self) = @_;
-        return $self->{imageComparisonResult};
-}
-
-
-sub setImageComparisonResult {
-    my ($self, $imageComparisonResult) = @_;
-        $self->{imageComparisonResult} = $imageComparisonResult;
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
-
-1;
 

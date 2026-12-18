@@ -24,23 +24,24 @@ oo::class create ::StartIntermissionPaintable {
 
 oo::define ::StartIntermissionPaintable {
     method initDefaults_StartIntermissionPaintable {} {
-        my jset fontDebugFactory {}
-        my jset basicSetColorUtil {}
-        my jset gameCanvas {}
-        my jset stringArray {}
-        my jset fontSize 0
-        my jset font {}
-        my jset lastWidth {}
-        my jset updateMyFontProcessor {}
-        my jset myFontProcessor {}
-        my jset basicColor {}
-        my jset color 0
-        my jset lineYOffsetArray {}
-        my jset hasChanged false
-        my jset anchor 0
-        my jset fontHeightP 0
-        my jset BEGIN_LEVEL {}
-        my jset EMPTY_STRING {}
+        my variable fontDebugFactory basicSetColorUtil gameCanvas stringArray fontSize font lastWidth updateMyFontProcessor myFontProcessor basicColor color lineYOffsetArray hasChanged anchor fontHeightP BEGIN_LEVEL EMPTY_STRING
+        set fontDebugFactory {}
+        set basicSetColorUtil {}
+        set gameCanvas {}
+        set stringArray {}
+        set fontSize 0
+        set font {}
+        set lastWidth {}
+        set updateMyFontProcessor {}
+        set myFontProcessor {}
+        set basicColor {}
+        set color 0
+        set lineYOffsetArray {}
+        set hasChanged false
+        set anchor 0
+        set fontHeightP 0
+        set BEGIN_LEVEL {}
+        set EMPTY_STRING {}
     }
     method initFields_StartIntermissionPaintable {} {
         my jset fontDebugFactory [::FontDebugFactory::getInstance]
@@ -86,21 +87,22 @@ oo::define ::StartIntermissionPaintable {
     method paint {args} {
         if {[llength $args] == 1} {
             lassign $args graphics
+        my variable fontDebugFactory stringArray lastWidth lineYOffsetArray hasChanged
         [my jget myFontProcessor] process $graphics
         set existingFont [$graphics getFont]
-        [my jget fontDebugFactory] setFont [my jget font] $graphics
+        $fontDebugFactory setFont [my jget font] $graphics
         set displayInfo [::DisplayInfoSingleton::getInstance]
         [my jget basicSetColorUtil] setBasicColorP3 $graphics [my jget basicColor] [my jget color]
         set beginWidth 0
-        for {set index [jint [expr {[[my jget lineYOffsetArray] length] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
-            if {[my jget hasChanged]} {
-                [my jget lastWidth] set $index [expr {[[$graphics getFont] stringWidth [[my jget stringArray] get $index]] >> 1}]
+        for {set index [jint [expr {[$lineYOffsetArray length] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+            if {$hasChanged} {
+                $lastWidth set $index [expr {[[$graphics getFont] stringWidth [$stringArray get $index]] >> 1}]
             }
-            set beginWidth [[my jget lastWidth] get $index]
-            $graphics drawString [[my jget stringArray] get $index] [jint [expr {[$displayInfo getLastHalfWidth] - $beginWidth}]] [jint [expr {[$displayInfo getLastHalfHeight] - [[my jget lineYOffsetArray] get $index]}]] [my jget anchor]
+            set beginWidth [$lastWidth get $index]
+            $graphics drawString [$stringArray get $index] [jint [expr {[$displayInfo getLastHalfWidth] - $beginWidth}]] [jint [expr {[$displayInfo getLastHalfHeight] - [$lineYOffsetArray get $index]}]] [my jget anchor]
         }
         my jset hasChanged false
-        [my jget fontDebugFactory] setFont $existingFont $graphics
+        $fontDebugFactory setFont $existingFont $graphics
             return
         }
         return [next {*}$args]
@@ -108,10 +110,11 @@ oo::define ::StartIntermissionPaintable {
     
     method update {args} {
         if {[llength $args] == 0} {
+        my variable stringArray
         set level [[[[my jget gameCanvas] getLayerManager] getGameInfo] getCurrentLevel]
-        [my jget stringArray] set 0 [jstr [[[::StringMaker new] append [my jget BEGIN_LEVEL]] appendint $level]]
-        for {set index [jint [expr {[[my jget stringArray] length] - 1}]]} {[expr {$index >= 1}]} {jpostincr index -1} {
-            [my jget stringArray] set $index [my jget EMPTY_STRING]
+        $stringArray set 0 [jstr [[[::StringMaker new] append [my jget BEGIN_LEVEL]] appendint $level]]
+        for {set index [jint [expr {[$stringArray length] - 1}]]} {[expr {$index >= 1}]} {jpostincr index -1} {
+            $stringArray set $index [my jget EMPTY_STRING]
         }
             return
         }

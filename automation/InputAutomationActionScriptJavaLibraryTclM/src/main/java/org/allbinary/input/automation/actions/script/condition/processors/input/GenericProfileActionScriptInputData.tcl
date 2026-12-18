@@ -11,26 +11,81 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.actions.script.condition.processors.input
 
-package org::allbinary::input::automation::actions::script::condition::processors::input::GenericProfileActionScriptInputData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $NAME = "GENERIC_CONFIGURATION_PROFILE_ACTION_INPUT_NAME";
-our $TYPE = "GENERIC_CONFIGURATION_PROFILE_ACTION_INPUT_TYPE";
-our $DELAY = "GENERIC_CONFIGURATION_PROFILE_ACTION_INPUT_DELAY";
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::GenericProfileActionScriptInputData]} {
+    oo::define ::GenericProfileActionScriptInputData superclass ::JObject
+} else {
+oo::class create ::GenericProfileActionScriptInputData {
+    superclass ::JObject
+}
 }
 
-use java::lang::Object ();
+oo::define ::GenericProfileActionScriptInputData {
+    method initDefaults_GenericProfileActionScriptInputData {} {
+    }
+    method initFields_GenericProfileActionScriptInputData {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+}
+jregisterclass {org.allbinary.input.automation.actions.script.condition.processors.input.GenericProfileActionScriptInputData} ::GenericProfileActionScriptInputData
 
-1;
+namespace eval ::GenericProfileActionScriptInputData {
+    variable NAMEValue {}
+    variable NAMESet 0
+    proc staticGet_NAME {} {
+        variable NAMEValue
+        variable NAMESet
+        if {!$NAMESet} {
+            set NAMESet 1
+            set NAMEValue "GENERIC_CONFIGURATION_PROFILE_ACTION_INPUT_NAME"
+        }
+        return $NAMEValue
+    }
+    proc staticSet_NAME {value} {
+        variable NAMEValue
+        variable NAMESet
+        set NAMESet 1
+        set NAMEValue $value
+    }
+    variable TYPEValue {}
+    variable TYPESet 0
+    proc staticGet_TYPE {} {
+        variable TYPEValue
+        variable TYPESet
+        if {!$TYPESet} {
+            set TYPESet 1
+            set TYPEValue "GENERIC_CONFIGURATION_PROFILE_ACTION_INPUT_TYPE"
+        }
+        return $TYPEValue
+    }
+    proc staticSet_TYPE {value} {
+        variable TYPEValue
+        variable TYPESet
+        set TYPESet 1
+        set TYPEValue $value
+    }
+    variable DELAYValue {}
+    variable DELAYSet 0
+    proc staticGet_DELAY {} {
+        variable DELAYValue
+        variable DELAYSet
+        if {!$DELAYSet} {
+            set DELAYSet 1
+            set DELAYValue "GENERIC_CONFIGURATION_PROFILE_ACTION_INPUT_DELAY"
+        }
+        return $DELAYValue
+    }
+    proc staticSet_DELAY {value} {
+        variable DELAYValue
+        variable DELAYSet
+        set DELAYSet 1
+        set DELAYValue $value
+    }
+}
+
 

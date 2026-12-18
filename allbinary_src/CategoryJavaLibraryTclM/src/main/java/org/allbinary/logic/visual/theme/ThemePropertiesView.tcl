@@ -11,43 +11,41 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.theme
 
-package org::allbinary::logic::visual::theme::ThemePropertiesView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::data::tree::dom::DomNodeInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{themeInterface} = undef;
+if {[info object isa class ::ThemePropertiesView]} {
+    oo::define ::ThemePropertiesView superclass ::JObject
+} else {
+oo::class create ::ThemePropertiesView {
+    superclass ::JObject
+}
 }
 
+oo::define ::ThemePropertiesView {
+    method initDefaults_ThemePropertiesView {} {
+        my variable themeInterface
+        set themeInterface {}
+    }
+    method initFields_ThemePropertiesView {} {
+        
+        return
+    }
+    
+    constructor {themeInterface} {
+        my initDefaults_ThemePropertiesView
+        next
+        my jset themeInterface $themeInterface
+    }
+    
 
-sub new {
-    my ($class, $themeInterface) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{themeInterface} = $themeInterface;
-    return $self;
+    method toXmlNode {document} {
+        set node [::ModDomHelper::createNameValueNodes $document [[::ThemeData::getInstance] jget NAME] [[my jget themeInterface] toHashMap]]
+        return $node
+    }
+}
+jregisterclass {org.allbinary.logic.visual.theme.ThemePropertiesView} ::ThemePropertiesView {::DomNodeInterface}
+
+namespace eval ::ThemePropertiesView {
 }
 
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-        my $node = 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, 'org::allbinary::logic::visual::theme::ThemeData'->getInstance()->{NAME}, $self->{themeInterface}->toHashMap());
-        return $node;
-}
-
-use java::lang::Object ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::logic::visual::theme::ThemeData ();
-
-1;
 

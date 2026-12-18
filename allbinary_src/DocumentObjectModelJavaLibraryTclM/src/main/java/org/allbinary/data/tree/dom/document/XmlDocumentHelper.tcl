@@ -11,127 +11,131 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.data.tree.dom.document
 
-package org::allbinary::data::tree::dom::document::XmlDocumentHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::data::tree::dom::document::XmlDocumentHelper'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{INDENT_NUMBER} = "indent-number";
-    $self->{indent} = 0;
-    $self->{ignoreDeclaration} = 0;
+if {[info object isa class ::XmlDocumentHelper]} {
+    oo::define ::XmlDocumentHelper superclass ::JObject
+} else {
+oo::class create ::XmlDocumentHelper {
+    superclass ::JObject
+}
 }
 
+oo::define ::XmlDocumentHelper {
+    method initDefaults_XmlDocumentHelper {} {
+        my variable logUtil INDENT_NUMBER indent ignoreDeclaration
+        set logUtil {}
+        set INDENT_NUMBER {}
+        set indent 0
+        set ignoreDeclaration false
+    }
+    method initFields_XmlDocumentHelper {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset INDENT_NUMBER "indent-number"
+        
+        
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_XmlDocumentHelper
+        next
+        my initFields_XmlDocumentHelper
+        my init 4 true
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::data::tree::dom::document::XmlDocumentHelper::instance;
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->init(4, 1);
-    return $self;
-}
-
-
-sub init {
-    my ($self, $indent, $ignoreDeclaration) = @_;
-        $self->{indent} = $indent;
-        $self->{ignoreDeclaration} = $ignoreDeclaration;
-}
-
-
-# throws TransformerConfigurationException
-sub createTransformer {
-    my ($self, $indent, $ignoreDeclaration) = @_;
-        my $booleanFactory = 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance();
-        my $transformerFactory = 'javax::xml::transform::TransformerFactory'->newInstance();
-        $transformerFactory->setAttribute($self->{INDENT_NUMBER}, $indent);
-        my $transformer = $transformerFactory->newTransformer();
-        $transformer->setOutputProperty($javax::xml::transform::OutputKeys::ENCODING, 'org::allbinary::logic::java::characters::CharacterSetData'->getInstance()->{UTF_8});
-        $transformer->setOutputProperty($javax::xml::transform::OutputKeys::OMIT_XML_DECLARATION, ($ignoreDeclaration ? $booleanFactory->{YES} : $booleanFactory->{NO}));
-        $transformer->setOutputProperty($javax::xml::transform::OutputKeys::INDENT, $booleanFactory->{YES});
-        return $transformer;
-}
-
-
-# throws TransformerConfigurationException
-# Java overloaded method: Perl keeps the last definition
-sub createTransformer {
-    my ($self) = @_;
-        my $currentIndent = 0;
-        my $currentIgnoreDeclaration = 0;
-        {; # synchronized ($self)
-            $currentIndent = $self->{indent};
-            $currentIgnoreDeclaration = $self->{ignoreDeclaration};
-        }
-        return $self->createTransformer($currentIndent, $currentIgnoreDeclaration);
-}
-
-
-# throws Exception
-sub format {
-    my ($self, $xmlString) = @_;
-        return $self->formatWithTransformer($xmlString, $self->createTransformer());
-}
-
-
-# throws Exception
-sub formatWithTransformer {
-    my ($self, $xmlString, $transformer) = @_;
-        my $src = 'org::xml::sax::InputSource'->new('java::io::StringReader'->new($xmlString));
-        my $document = 'javax::xml::parsers::DocumentBuilderFactory'->newInstance()->newDocumentBuilder()->parse($src);
-        my $out = 'java::io::StringWriter'->new();
-        $transformer->transform('javax::xml::transform::dom::DOMSource'->new($document), 'javax::xml::transform::stream::StreamResult'->new($out));
-        return $out->toString();
-}
-
-
-# throws Exception
-sub toString {
-    my ($class, $document) = @_;
+    method init {indent ignoreDeclaration} {
+        my jset indent $indent
+        my jset ignoreDeclaration $ignoreDeclaration
+    }
+    
+    method createTransformer {args} {
+        if {[llength $args] == 2} {
+            lassign $args indent ignoreDeclaration
+        set booleanFactory [::BooleanFactory::getInstance]
+        set transformerFactory [[::XslHelper::getInstance] newTransformerFactory]
         try {
-            my $domSource = 'javax::xml::transform::dom::DOMSource'->new($document);
-            my $byteArrayOutputStream = 'java::io::ByteArrayOutputStream'->new();
-            my $streamResult = 'javax::xml::transform::stream::StreamResult'->new($byteArrayOutputStream);
-            my $copyTransformerFactory = 'javax::xml::transform::TransformerFactory'->newInstance();
-            my $copyTransformer = $copyTransformerFactory->newTransformer();
-            $copyTransformer->transform($domSource, $streamResult);
-            return $byteArrayOutputStream->toString();
-        } catch ($e) {
-            die $e;
+            $transformerFactory setAttribute [my jget INDENT_NUMBER] $indent
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
         }
+        set transformer [$transformerFactory newTransformer]
+        $transformer setOutputProperty [::OutputKeys::staticGet_ENCODING] [[::CharacterSetData::getInstance] jget UTF_8]
+        $transformer setOutputProperty [::OutputKeys::staticGet_OMIT_XML_DECLARATION] [expr {$ignoreDeclaration ? [$booleanFactory jget YES] : [$booleanFactory jget NO]}]
+        $transformer setOutputProperty [::OutputKeys::staticGet_INDENT] [$booleanFactory jget YES]
+        return $transformer
+            return
+        }
+        if {[llength $args] == 0} {
+        set currentIndent 0
+        set currentIgnoreDeclaration false
+        set jmonitorN71096 [self]
+        ::JThreads::enter $jmonitorN71096
+        try {
+            set currentIndent [my jget indent]
+            set currentIgnoreDeclaration [my jget ignoreDeclaration]
+        } finally {::JThreads::leave $jmonitorN71096}
+        return [my createTransformer $currentIndent $currentIgnoreDeclaration]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    
+
+    method format {xmlString} {
+        return [my formatWithTransformer $xmlString [my createTransformer]]
+    }
+    
+
+    method formatWithTransformer {xmlString transformer} {
+        set src [::InputSource new [::StringReader new $xmlString]]
+        set document [[[::DocumentBuilderFactory::newInstance] newDocumentBuilder] parse $src]
+        set out [::StringWriter new]
+        $transformer transform [::DOMSource new $document] [::StreamResult new $out]
+        return [jstr $out]
+    }
+    
+}
+jregisterclass {org.allbinary.data.tree.dom.document.XmlDocumentHelper} ::XmlDocumentHelper
+
+namespace eval ::XmlDocumentHelper {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::XmlDocumentHelper new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::XmlDocumentHelper::staticGet_instance]
+    }
+    proc toString1 {document} {
+        try {
+            set domSource [::DOMSource new $document]
+            set byteArrayOutputStream [::ByteArrayOutputStream new]
+            set streamResult [::StreamResult new $byteArrayOutputStream]
+            set copyTransformerFactory [[::XslHelper::getInstance] newTransformerFactory]
+            set copyTransformer [$copyTransformerFactory newTransformer]
+            $copyTransformer transform $domSource $streamResult
+            return [jstr $byteArrayOutputStream]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error $e
+        }
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use java::io::ByteArrayOutputStream ();
-# use java::io::StringReader ();
-# use java::io::StringWriter ();
-# use java::io::Writer ();
-# use javax::xml::parsers::DocumentBuilderFactory ();
-# use javax::xml::transform::OutputKeys ();
-# use javax::xml::transform::Transformer ();
-# use javax::xml::transform::TransformerConfigurationException ();
-# use javax::xml::transform::TransformerFactory ();
-# use javax::xml::transform::dom::DOMSource ();
-# use javax::xml::transform::stream::StreamResult ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::java::bool::BooleanFactory ();
-use org::allbinary::logic::java::characters::CharacterSetData ();
-use org::w3c::dom::Document ();
-use org::xml::sax::InputSource ();
-
-1;
 

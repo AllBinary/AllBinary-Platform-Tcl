@@ -29,9 +29,7 @@ oo::define ::BasicBuildGameInitializerFactory {
     }
 
     constructor {} {
-        my initDefaults_BasicBuildGameInitializerFactory
         next
-        my initFields_BasicBuildGameInitializerFactory
     }
     
 

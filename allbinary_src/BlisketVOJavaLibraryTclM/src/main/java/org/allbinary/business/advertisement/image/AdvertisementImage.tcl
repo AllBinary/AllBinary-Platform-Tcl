@@ -11,51 +11,53 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.advertisement.image
 
-package org::allbinary::business::advertisement::image::AdvertisementImage;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::business::advertisement::image::AdvertisementImageInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{imageFileName} = undef;
-    $self->{imageUrl} = undef;
-    $self->{constraint} = undef;
+if {[info object isa class ::AdvertisementImage]} {
+    oo::define ::AdvertisementImage superclass ::JObject
+} else {
+oo::class create ::AdvertisementImage {
+    superclass ::JObject
+}
 }
 
+oo::define ::AdvertisementImage {
+    method initDefaults_AdvertisementImage {} {
+        my variable imageFileName imageUrl constraint
+        set imageFileName {}
+        set imageUrl {}
+        set constraint {}
+    }
+    method initFields_AdvertisementImage {} {
+        
+        
+        
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_AdvertisementImage
+        next
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+    method getFileName {} {
+        return [my jget imageFileName]
+    }
+    
+
+    method getUrl {} {
+        return [my jget imageUrl]
+    }
+    
+
+    method getTwoDimensionalConstraint {} {
+        return [my jget constraint]
+    }
+}
+jregisterclass {org.allbinary.business.advertisement.image.AdvertisementImage} ::AdvertisementImage {::AdvertisementImageInterface}
+
+namespace eval ::AdvertisementImage {
 }
 
-
-sub getFileName {
-    my ($self) = @_;
-        return $self->{imageFileName};
-}
-
-
-sub getUrl {
-    my ($self) = @_;
-        return $self->{imageUrl};
-}
-
-
-sub getTwoDimensionalConstraint {
-    my ($self) = @_;
-        return $self->{constraint};
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::control::contraints::size::TwoDimensionalConstraintInterface ();
-use org::allbinary::business::advertisement::image::AdvertisementImageInterface ();
-
-1;
 

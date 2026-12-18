@@ -29,9 +29,7 @@ oo::define ::SimpleGeographicMapCellPositionFactory {
     }
 
     constructor {} {
-        my initDefaults_SimpleGeographicMapCellPositionFactory
         next
-        my initFields_SimpleGeographicMapCellPositionFactory
     }
     
 

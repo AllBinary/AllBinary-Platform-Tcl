@@ -23,7 +23,8 @@ oo::class create ::Component {
 
 oo::define ::Component {
     method initDefaults_Component {} {
-        my jset name {}
+        my variable name
+        set name {}
     }
     method initFields_Component {} {
         
@@ -33,7 +34,6 @@ oo::define ::Component {
     constructor {componentName} {
         my initDefaults_Component
         next
-        my initFields_Component
         my jset name $componentName
     }
     

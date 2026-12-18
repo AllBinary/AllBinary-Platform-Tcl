@@ -30,9 +30,7 @@ oo::define ::DemoCanvasBasicStartInputProcessor {
     }
     
     constructor {gameKeyEventList gameCanvas} {
-        my initDefaults_DemoCanvasBasicStartInputProcessor
         next $gameKeyEventList [expr {-1}] $gameCanvas
-        my initFields_DemoCanvasBasicStartInputProcessor
     }
     
 

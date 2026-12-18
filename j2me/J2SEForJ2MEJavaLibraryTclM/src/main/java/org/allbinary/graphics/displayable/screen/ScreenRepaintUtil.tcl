@@ -29,9 +29,7 @@ oo::define ::ScreenRepaintUtil {
     }
 
     constructor {} {
-        my initDefaults_ScreenRepaintUtil
         next
-        my initFields_ScreenRepaintUtil
     }
     
 }

@@ -11,28 +11,36 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.smtp.configuration.user
 
-# Java interface
-package org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfigurationInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getUserEmailEventsConfigurationInterface {
-    my ($self) = @_;
-    die "abstract method getUserEmailEventsConfigurationInterface";
+if {[info object isa class ::UserEmailConfigurationInterface]} {
+    oo::define ::UserEmailConfigurationInterface superclass ::JObject
+} else {
+oo::class create ::UserEmailConfigurationInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::UserEmailConfigurationInterface {
+    method initDefaults_UserEmailConfigurationInterface {} {
+    }
+    method initFields_UserEmailConfigurationInterface {} {
+        return
+    }
+    
 
-sub setUserEmailEventsConfigurationInterface {
-    my ($self, $emailEventsConfigurationInterface) = @_;
-    die "abstract method setUserEmailEventsConfigurationInterface";
+    method getUserEmailEventsConfigurationInterface {} {
+        ::error [jexception AbstractMethodError getUserEmailEventsConfigurationInterface]
+    }
+    
+
+    method setUserEmailEventsConfigurationInterface {emailEventsConfigurationInterface} {
+        ::error [jexception AbstractMethodError setUserEmailEventsConfigurationInterface]
+    }
+}
+jregisterclass {org.allbinary.logic.communication.smtp.configuration.user.UserEmailConfigurationInterface} ::UserEmailConfigurationInterface
+
+namespace eval ::UserEmailConfigurationInterface {
 }
 
-use org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventsConfigurationInterface ();
-
-1;
 

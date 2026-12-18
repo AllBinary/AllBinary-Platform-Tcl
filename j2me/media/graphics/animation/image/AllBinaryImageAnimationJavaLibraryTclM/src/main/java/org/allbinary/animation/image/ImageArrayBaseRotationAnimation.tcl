@@ -24,12 +24,13 @@ oo::class create ::ImageArrayBaseRotationAnimation {
 
 oo::define ::ImageArrayBaseRotationAnimation {
     method initDefaults_ImageArrayBaseRotationAnimation {} {
-        my jset imageModifierUtil {}
-        my jset originalImageArray {}
-        my jset imageArray {}
-        my jset currentImage {}
-        my jset totalFrames 0
-        my jset anchor 0
+        my variable imageModifierUtil originalImageArray imageArray currentImage totalFrames anchor
+        set imageModifierUtil {}
+        set originalImageArray {}
+        set imageArray {}
+        set currentImage {}
+        set totalFrames 0
+        set anchor 0
     }
     method initFields_ImageArrayBaseRotationAnimation {} {
         my jset imageModifierUtil [::ImageModifierUtil::getInstanceOrCreate]
@@ -58,11 +59,12 @@ oo::define ::ImageArrayBaseRotationAnimation {
     method setAlpha {args} {
         if {[llength $args] == 1} {
             lassign $args alpha
+        my variable imageModifierUtil
         if {[expr {[my jget alphaP] != $alpha}]} {
             my [jsupermethod [self class] setAlpha] $alpha
-            [my jget imageModifierUtil] reset
+            $imageModifierUtil reset
             set index [[my jget circularIndexUtil] getIndex]
-            [my jget imageModifierUtil] setAlpha [[my jget originalImageArray] get $index] [[my jget imageArray] get $index] $index [my jget alphaP]
+            $imageModifierUtil setAlpha [[my jget originalImageArray] get $index] [[my jget imageArray] get $index] $index [my jget alphaP]
         }
             return
         }
@@ -71,26 +73,29 @@ oo::define ::ImageArrayBaseRotationAnimation {
     
 
     method nextRotation {} {
+        my variable imageArray
         my [jsupermethod [self class] nextRotation]
         set index [[my jget circularIndexUtil] getIndex]
-        [my jget imageModifierUtil] setAlpha [[my jget originalImageArray] get $index] [[my jget imageArray] get $index] $index [my jget alphaP]
-        my jset currentImage [[my jget imageArray] get $index]
+        [my jget imageModifierUtil] setAlpha [[my jget originalImageArray] get $index] [$imageArray get $index] $index [my jget alphaP]
+        my jset currentImage [$imageArray get $index]
     }
     
 
     method previousRotation {} {
+        my variable imageArray
         my [jsupermethod [self class] previousRotation]
         set index [[my jget circularIndexUtil] getIndex]
-        [my jget imageModifierUtil] setAlpha [[my jget originalImageArray] get $index] [[my jget imageArray] get $index] $index [my jget alphaP]
-        my jset currentImage [[my jget imageArray] get $index]
+        [my jget imageModifierUtil] setAlpha [[my jget originalImageArray] get $index] [$imageArray get $index] $index [my jget alphaP]
+        my jset currentImage [$imageArray get $index]
     }
     
 
     method setFrame {index2} {
+        my variable imageArray
         my [jsupermethod [self class] setFrame] $index2
         set index [[my jget circularIndexUtil] getIndex]
-        [my jget imageModifierUtil] setAlpha [[my jget originalImageArray] get $index] [[my jget imageArray] get $index] $index [my jget alphaP]
-        my jset currentImage [[my jget imageArray] get $index]
+        [my jget imageModifierUtil] setAlpha [[my jget originalImageArray] get $index] [$imageArray get $index] $index [my jget alphaP]
+        my jset currentImage [$imageArray get $index]
     }
     
 
@@ -104,9 +109,10 @@ oo::define ::ImageArrayBaseRotationAnimation {
     
 
     method setImageArray {imageArray} {
+        my variable totalFrames
         my jset imageArray $imageArray
         my jset totalFrames [$imageArray length]
-        my jset circularIndexUtil [::CircularIndexUtil::createInstance [my jget totalFrames]]
+        my jset circularIndexUtil [::CircularIndexUtil::createInstance $totalFrames]
     }
     
 
@@ -116,28 +122,30 @@ oo::define ::ImageArrayBaseRotationAnimation {
     
 
     method close {} {
+        my variable originalImageArray imageArray
         set disposalUtil [::DisposalUtil::getInstance]
-        set size2 [[my jget imageArray] length]
+        set size2 [$imageArray length]
         for {set index 0} {[expr {$index < $size2}]} {jpostincr index 1} {
-            $disposalUtil disposeImage [[my jget imageArray] get $index]
+            $disposalUtil disposeImage [$imageArray get $index]
         }
-        set size [[my jget originalImageArray] length]
+        set size [$originalImageArray length]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-            $disposalUtil disposeImage [[my jget originalImageArray] get $index]
+            $disposalUtil disposeImage [$originalImageArray get $index]
         }
         $disposalUtil disposeImage [my jget currentImage]
     }
     
 
     method finalize {} {
+        my variable originalImageArray imageArray
         set disposalUtil [::DisposalUtil::getInstance]
-        set size2 [[my jget imageArray] length]
+        set size2 [$imageArray length]
         for {set index 0} {[expr {$index < $size2}]} {jpostincr index 1} {
-            $disposalUtil disposeImage [[my jget imageArray] get $index]
+            $disposalUtil disposeImage [$imageArray get $index]
         }
-        set size [[my jget originalImageArray] length]
+        set size [$originalImageArray length]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-            $disposalUtil disposeImage [[my jget originalImageArray] get $index]
+            $disposalUtil disposeImage [$originalImageArray get $index]
         }
         $disposalUtil disposeImage [my jget currentImage]
     }

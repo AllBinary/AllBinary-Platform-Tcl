@@ -11,49 +11,49 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.taghelpers
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TagHelperFactory}
 
-package admin::taghelpers::PermissionItemsRequestHelperFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'admin::taghelpers::TagHelperFactory';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::PermissionItemsRequestHelperFactory]} {
+    oo::define ::PermissionItemsRequestHelperFactory superclass ::TagHelperFactory
+} else {
+oo::class create ::PermissionItemsRequestHelperFactory {
+    superclass ::TagHelperFactory
+}
 }
 
+oo::define ::PermissionItemsRequestHelperFactory {
+    method initDefaults_PermissionItemsRequestHelperFactory {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_PermissionItemsRequestHelperFactory {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_PermissionItemsRequestHelperFactory
+        next
+        my initFields_PermissionItemsRequestHelperFactory
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
-}
-
-
-# throws LicensingException
-sub getInstance {
-    my ($self, $hashMap, $pageContext) = @_;
+    method getInstance {hashMap pageContext} {
         try {
-            return 'admin::taghelpers::PermissionItemsRequestHelper'->new($hashMap, $pageContext);
-        } catch ($e) {
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{TAGHELPERFACTORYERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{GET_INSTANCE}, $e);
+            return [::PermissionItemsRequestHelper new $hashMap $pageContext]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget TAGHELPERFACTORYERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget GET_INSTANCE] $e
             }
-            return undef;
+            return {}
         }
+    }
+}
+jregisterclass {admin.taghelpers.PermissionItemsRequestHelperFactory} ::PermissionItemsRequestHelperFactory
+
+namespace eval ::PermissionItemsRequestHelperFactory {
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-use admin::taghelpers::TagHelperFactory ();
-use admin::taghelpers::PermissionItemsRequestHelper ();
-
-1;
 

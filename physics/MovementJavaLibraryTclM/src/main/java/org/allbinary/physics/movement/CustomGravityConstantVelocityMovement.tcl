@@ -24,8 +24,9 @@ oo::class create ::CustomGravityConstantVelocityMovement {
 
 oo::define ::CustomGravityConstantVelocityMovement {
     method initDefaults_CustomGravityConstantVelocityMovement {} {
-        my jset customGravity 0
-        my jset gravityUtil {}
+        my variable customGravity gravityUtil
+        set customGravity 0
+        set gravityUtil {}
     }
     method initFields_CustomGravityConstantVelocityMovement {} {
         

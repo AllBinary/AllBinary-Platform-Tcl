@@ -29,9 +29,7 @@ oo::define ::URLGLOBALS {
     }
 
     constructor {} {
-        my initDefaults_URLGLOBALS
         next
-        my initFields_URLGLOBALS
     }
     
     

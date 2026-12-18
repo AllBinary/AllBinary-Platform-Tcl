@@ -11,52 +11,51 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.init.db
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::DbConnectionInfo}
 
 #import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
-package org::allbinary::business::init::db::DbInitInfo;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::business::init::db::DbConnectionInfo';
-
-
-
-sub new {
-    my ($class, $initFileName, $read) = @_;
-    my $self = $class->SUPER::new();
-        # super(...) made $self above
-    return $self;
+if {[info object isa class ::DbInitInfo]} {
+    oo::define ::DbInitInfo superclass ::DbConnectionInfo
+} else {
+oo::class create ::DbInitInfo {
+    superclass ::DbConnectionInfo
+}
 }
 
+oo::define ::DbInitInfo {
+    method initDefaults_DbInitInfo {} {
+    }
+    method initFields_DbInitInfo {} {
+        return
+    }
+    
+    constructor {initFileName read} {
+        next
+    }
+    
 
-sub getUrl {
-    my ($self) = @_;
-        my $url = $self->SUPER::getUrl();
-        'org::allbinary::logic::communication::log::PreLogUtil'->put("Url: " . $url, $self, "getUrl");
-        return $url;
+    method getUrl {} {
+        set url [my [jsupermethod [self class] getUrl]]
+        ::PreLogUtil::put [string cat "Url: " $url] [self] "getUrl"
+        return $url
+    }
+    
+
+    method write {} {
+    }
+    
+
+    method load {} {
+    }
+    
+
+    method setHasRead {value} {
+    }
+}
+jregisterclass {org.allbinary.business.init.db.DbInitInfo} ::DbInitInfo
+
+namespace eval ::DbInitInfo {
 }
 
-
-# throws Exception
-sub write {
-    my ($self) = @_;
-}
-
-
-# throws Exception
-sub load {
-    my ($self) = @_;
-}
-
-
-sub setHasRead {
-    my ($self, $value) = @_;
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::business::init::db::DbConnectionInfo ();
-
-1;
 

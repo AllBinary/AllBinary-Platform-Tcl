@@ -24,8 +24,9 @@ oo::class create ::VirtualKeyboardEventHandler {
 
 oo::define ::VirtualKeyboardEventHandler {
     method initDefaults_VirtualKeyboardEventHandler {} {
-        my jset SHOW_EVENT {}
-        my jset HIDE_EVENT {}
+        my variable SHOW_EVENT HIDE_EVENT
+        set SHOW_EVENT {}
+        set HIDE_EVENT {}
     }
     method initFields_VirtualKeyboardEventHandler {} {
         my jset SHOW_EVENT [::VirtualKeyboardEvent new [[::BooleanFactory::getInstance] jget TRUE]]

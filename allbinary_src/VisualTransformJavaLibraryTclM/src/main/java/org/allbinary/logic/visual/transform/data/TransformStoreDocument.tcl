@@ -11,76 +11,85 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.data
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TransformHttpRequestDocument}
 
-package org::allbinary::logic::visual::transform::data::TransformStoreDocument;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::visual::transform::data::TransformHttpRequestDocument';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::TransformStoreDocument]} {
+    oo::define ::TransformStoreDocument superclass ::TransformHttpRequestDocument
+} else {
+oo::class create ::TransformStoreDocument {
+    superclass ::TransformHttpRequestDocument
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new2(@arguments) if scalar(@arguments) == 2;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of TransformStoreDocument takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new2 {
-    my ($class, $pageContext, $weblisketSession) = @_;
-    my $self = $class->SUPER::new($pageContext, $weblisketSession);
-    _init_fields($self);
-        # super(...) made $self above
-        try {
-            my $storeName = $weblisketSession->getStoreName();
-            if ($org::allbinary::logic::visual::transform::data::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::data::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-                $self->{logUtil}->putF("Using Session StoreName: " . $storeName, $self, $self->{commonStrings}->{CONSTRUCTOR});
+oo::define ::TransformStoreDocument {
+    method initDefaults_TransformStoreDocument {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_TransformStoreDocument {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_TransformStoreDocument
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 2} {
+                lassign $jctorArgs pageContext weblisketSession
+                lappend jctorCalls [list jctor_TransformStoreDocument_1 {*}$jctorArgs]
+                next $pageContext $weblisketSession
+                my initFields_TransformStoreDocument
+                break
             }
-            $self->getBaseNode()->appendChild('org::allbinary::business::context::modules::storefront::StoreFrontViewFactory'->getInstance($storeName)->toXmlNode($self->getDoc()));
-            $self->getBaseNode()->appendChild('org::allbinary::logic::communication::http::request::RequestParams'->new($pageContext->getRequest())->toXmlNode($self->getDoc()));
-        } catch ($e) {
-            if ($org::allbinary::logic::visual::transform::data::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::data::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{CONSTRUCTOR}, $e);
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs searchRequest
+                lappend jctorCalls [list jctor_TransformStoreDocument_2 {*}$jctorArgs]
+                next $searchRequest
+                my initFields_TransformStoreDocument
+                break
             }
-            die $e;
+            ::error "No matching TransformStoreDocument constructor for [llength $jctorArgs] arguments"
         }
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $searchRequest) = @_;
-    my $self = $class->SUPER::new($searchRequest);
-    _init_fields($self);
-        # super(...) made $self above
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_TransformStoreDocument_1 {pageContext weblisketSession} {
+        
         try {
-            $self->getBaseNode()->appendChild('org::allbinary::business::context::modules::storefront::StoreFrontViewFactory'->getInstance($searchRequest->getStoreFront()->getName())->toXmlNode($self->getDoc()));
-            $self->getBaseNode()->appendChild($searchRequest->getParams()->getParamsNode($self->getDoc()));
-        } catch ($e) {
-            if ($org::allbinary::logic::visual::transform::data::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::data::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{CONSTRUCTOR}, $e);
+            set storeName [$weblisketSession getStoreName]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+                [my jget logUtil] putF [string cat "Using Session StoreName: " $storeName] [self] [[my jget commonStrings] jget CONSTRUCTOR]
             }
-            die $e;
+            [my getBaseNode] appendChild [[::StoreFrontViewFactory::getInstance $storeName] toXmlNode [my getDoc]]
+            [my getBaseNode] appendChild [[::RequestParams new [$pageContext getRequest]] toXmlNode [my getDoc]]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget CONSTRUCTOR] $e
+            }
+            ::error $e
         }
-    return $self;
+    }
+    
+    method jctor_TransformStoreDocument_2 {searchRequest} {
+        
+        try {
+            [my getBaseNode] appendChild [[::StoreFrontViewFactory::getInstance [[$searchRequest getStoreFront] getName]] toXmlNode [my getDoc]]
+            [my getBaseNode] appendChild [[$searchRequest getParams] getParamsNode [my getDoc]]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget CONSTRUCTOR] $e
+            }
+            ::error $e
+        }
+    }
+}
+jregisterclass {org.allbinary.logic.visual.transform.data.TransformStoreDocument} ::TransformStoreDocument
+
+namespace eval ::TransformStoreDocument {
 }
 
-use java::lang::Object ();
-# use javax::servlet::http::HttpServletRequest ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::business::context::modules::storefront::StoreFrontViewFactory ();
-use org::allbinary::logic::communication::http::request::RequestParams ();
-use org::allbinary::logic::communication::http::request::session::WeblisketSession ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::control::search::SearchRequest ();
-use org::allbinary::logic::visual::transform::data::TransformHttpRequestDocument ();
-
-1;
 

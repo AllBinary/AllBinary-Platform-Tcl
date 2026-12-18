@@ -31,9 +31,7 @@ oo::define ::GameConfigurationPersistanceSingleton {
     
     
     constructor {} {
-        my initDefaults_GameConfigurationPersistanceSingleton
         next [[::GamePersistanceStrings::getInstance] jget SAVED_GAME_CONFIGURATION_RECORD_ID]
-        my initFields_GameConfigurationPersistanceSingleton
     }
 }
 jregisterclass {org.allbinary.game.configuration.persistance.GameConfigurationPersistanceSingleton} ::GameConfigurationPersistanceSingleton

@@ -23,7 +23,8 @@ oo::class create ::CompleteMotionGestureInputToGameMotionGestureInput {
 
 oo::define ::CompleteMotionGestureInputToGameMotionGestureInput {
     method initDefaults_CompleteMotionGestureInputToGameMotionGestureInput {} {
-        my jset commonStrings {}
+        my variable commonStrings
+        set commonStrings {}
     }
     method initFields_CompleteMotionGestureInputToGameMotionGestureInput {} {
         my jset commonStrings [::CommonStrings::getInstance]

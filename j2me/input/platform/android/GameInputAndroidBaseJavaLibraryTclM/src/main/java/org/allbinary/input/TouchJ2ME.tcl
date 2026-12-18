@@ -11,39 +11,43 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input
 
 #TouchAndroid
-package org::allbinary::input::TouchJ2ME;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::TouchJ2ME]} {
+    oo::define ::TouchJ2ME superclass ::JObject
+} else {
+oo::class create ::TouchJ2ME {
+    superclass ::JObject
+}
 }
 
+oo::define ::TouchJ2ME {
+    method initDefaults_TouchJ2ME {} {
+    }
+    method initFields_TouchJ2ME {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
 
-sub pointerDragged {
-    my ($self, $x, $y) = @_;
+    method pointerDragged {x y} {
+    }
+    
+
+    method pointerPressed {x y} {
+    }
+    
+
+    method pointerReleased {x y} {
+    }
+}
+jregisterclass {org.allbinary.input.TouchJ2ME} ::TouchJ2ME
+
+namespace eval ::TouchJ2ME {
 }
 
-
-sub pointerPressed {
-    my ($self, $x, $y) = @_;
-}
-
-
-sub pointerReleased {
-    my ($self, $x, $y) = @_;
-}
-
-use java::lang::Object ();
-
-1;
 

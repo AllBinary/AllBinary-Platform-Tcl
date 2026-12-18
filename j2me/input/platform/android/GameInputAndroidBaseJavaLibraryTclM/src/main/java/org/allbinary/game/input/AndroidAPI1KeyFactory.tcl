@@ -1,34 +1,53 @@
 # Generated Code Do Not Modify
+# package org.allbinary.game.input
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AndroidKeyFactory}
 
-package org::allbinary::game::input::AndroidAPI1KeyFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::input::AndroidKeyFactory';
+if {[info object isa class ::AndroidAPI1KeyFactory]} {
+    oo::define ::AndroidAPI1KeyFactory superclass ::AndroidKeyFactory
+} else {
+oo::class create ::AndroidAPI1KeyFactory {
+    superclass ::AndroidKeyFactory
+}
+}
 
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT} };
+oo::define ::AndroidAPI1KeyFactory {
+    method initDefaults_AndroidAPI1KeyFactory {} {
+    }
+    method initFields_AndroidAPI1KeyFactory {} {
+        return
+    }
+    
+    
+    constructor {} {
+        next
+    }
+}
+jregisterclass {org.allbinary.game.input.AndroidAPI1KeyFactory} ::AndroidAPI1KeyFactory
 
-
-sub getInstance {
-    my ($class) = @_;
-        if ($org::allbinary::game::input::AndroidAPI1KeyFactory::instance == 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}) {
-            $org::allbinary::game::input::AndroidAPI1KeyFactory::instance = 'org::allbinary::game::input::AndroidAPI1KeyFactory'->new();
+namespace eval ::AndroidAPI1KeyFactory {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [[::NullUtil::getInstance] jget NULL_OBJECT]
         }
-        return $org::allbinary::game::input::AndroidAPI1KeyFactory::instance;
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        if {[expr {[::AndroidAPI1KeyFactory::staticGet_instance] eq [[::NullUtil::getInstance] jget NULL_OBJECT]}]} {
+            ::AndroidAPI1KeyFactory::staticSet_instance [::AndroidAPI1KeyFactory new]
+        }
+        return [::AndroidAPI1KeyFactory::staticGet_instance]
+    }
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    return $self;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::game::input::AndroidKeyFactory ();
-
-1;
 

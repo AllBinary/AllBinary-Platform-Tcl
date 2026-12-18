@@ -24,12 +24,13 @@ oo::class create ::GamePerformanceInitUpdatePaintable {
 
 oo::define ::GamePerformanceInitUpdatePaintable {
     method initDefaults_GamePerformanceInitUpdatePaintable {} {
-        my jset halfHeight 0
-        my jset yArray {}
-        my jset myFontProcessor {}
-        my jset baseRefreshHelperCharArray {}
-        my jset defaultStringWidth 0
-        my jset RED 0
+        my variable halfHeight yArray myFontProcessor baseRefreshHelperCharArray defaultStringWidth RED
+        set halfHeight 0
+        set yArray {}
+        set myFontProcessor {}
+        set baseRefreshHelperCharArray {}
+        set defaultStringWidth 0
+        set RED 0
     }
     method initFields_GamePerformanceInitUpdatePaintable {} {
         my jset halfHeight [[::DisplayInfoSingleton::getInstance] getLastHalfHeight]
@@ -54,8 +55,11 @@ oo::define ::GamePerformanceInitUpdatePaintable {
         my jset myFontProcessor [::MyFontProcessor::getInstance]
     }
     
-
-    method init {} {
+    method init {args} {
+        if {[llength $args] == 0} {
+            return
+        }
+        return [next {*}$args]
     }
     
     method update {args} {
@@ -68,20 +72,21 @@ oo::define ::GamePerformanceInitUpdatePaintable {
     
 
     method paint {graphics} {
+        my variable yArray baseRefreshHelperCharArray
         [my jget myFontProcessor] process $graphics
         $graphics setColor [my jget RED]
         set charArray {}
         set charArray2 {}
         set size2 0
         set size3 0
-        set size [jint [expr {[[my jget baseRefreshHelperCharArray] length] - 2}]]
+        set size [jint [expr {[$baseRefreshHelperCharArray length] - 2}]]
         for {set index $size} {[expr {$index >= 0}]} {set index [jint [expr {$index - 2}]]} {
-            set charArray [[my jget baseRefreshHelperCharArray] get $index]
-            set charArray2 [[my jget baseRefreshHelperCharArray] get [jint [expr {$index + 1}]]]
+            set charArray [$baseRefreshHelperCharArray get $index]
+            set charArray2 [$baseRefreshHelperCharArray get [jint [expr {$index + 1}]]]
             set size2 [$charArray length]
             set size3 [$charArray2 length]
-            $graphics drawChars $charArray 0 $size2 0 [[my jget yArray] get $index] 0
-            $graphics drawChars $charArray2 0 $size3 [jint [expr {$size2 * [my jget defaultStringWidth]}]] [[my jget yArray] get [jint [expr {$index + 1}]]] 0
+            $graphics drawChars $charArray 0 $size2 0 [$yArray get $index] 0
+            $graphics drawChars $charArray2 0 $size3 [jint [expr {$size2 * [my jget defaultStringWidth]}]] [$yArray get [jint [expr {$index + 1}]]] 0
         }
     }
 }

@@ -29,9 +29,7 @@ oo::define ::LurchRotationAIFactory {
     }
 
     constructor {} {
-        my initDefaults_LurchRotationAIFactory
         next
-        my initFields_LurchRotationAIFactory
     }
     
 

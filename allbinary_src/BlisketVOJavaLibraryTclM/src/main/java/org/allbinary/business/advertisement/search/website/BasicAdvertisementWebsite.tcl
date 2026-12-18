@@ -11,37 +11,40 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.advertisement.search.website
 
-package org::allbinary::business::advertisement::search::website::BasicAdvertisementWebsite;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::business::advertisement::search::website::AdvertisementWebsiteInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{websiteId} = undef;
+if {[info object isa class ::BasicAdvertisementWebsite]} {
+    oo::define ::BasicAdvertisementWebsite superclass ::JObject
+} else {
+oo::class create ::BasicAdvertisementWebsite {
+    superclass ::JObject
+}
 }
 
+oo::define ::BasicAdvertisementWebsite {
+    method initDefaults_BasicAdvertisementWebsite {} {
+        my variable websiteId
+        set websiteId {}
+    }
+    method initFields_BasicAdvertisementWebsite {} {
+        
+        return
+    }
+    
+    constructor {websiteId} {
+        my initDefaults_BasicAdvertisementWebsite
+        next
+        my jset websiteId $websiteId
+    }
+    
 
-sub new {
-    my ($class, $websiteId) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{websiteId} = $websiteId;
-    return $self;
+    method toString {} {
+        return [my jget websiteId]
+    }
+}
+jregisterclass {org.allbinary.business.advertisement.search.website.BasicAdvertisementWebsite} ::BasicAdvertisementWebsite {::AdvertisementWebsiteInterface}
+
+namespace eval ::BasicAdvertisementWebsite {
 }
 
-
-sub toString {
-    my ($self) = @_;
-        return $self->{websiteId};
-}
-
-use java::lang::Object ();
-use org::allbinary::business::advertisement::search::website::AdvertisementWebsiteInterface ();
-
-1;
 

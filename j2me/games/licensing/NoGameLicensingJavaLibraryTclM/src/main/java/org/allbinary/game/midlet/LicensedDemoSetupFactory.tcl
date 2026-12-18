@@ -29,9 +29,7 @@ oo::define ::LicensedDemoSetupFactory {
     }
 
     constructor {} {
-        my initDefaults_LicensedDemoSetupFactory
         next
-        my initFields_LicensedDemoSetupFactory
     }
     
 

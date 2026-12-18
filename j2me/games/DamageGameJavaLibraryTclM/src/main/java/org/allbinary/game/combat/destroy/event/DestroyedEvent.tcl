@@ -24,8 +24,9 @@ oo::class create ::DestroyedEvent {
 
 oo::define ::DestroyedEvent {
     method initDefaults_DestroyedEvent {} {
-        my jset allBinaryGameCanvas {}
-        my jset allBinaryLayerInterface {}
+        my variable allBinaryGameCanvas allBinaryLayerInterface
+        set allBinaryGameCanvas {}
+        set allBinaryLayerInterface {}
     }
     method initFields_DestroyedEvent {} {
         my jset allBinaryGameCanvas [::NullGameCanvas::getInstance]

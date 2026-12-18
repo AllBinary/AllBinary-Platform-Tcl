@@ -11,101 +11,86 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.info.objectConfig
 
-# Java interface
-package org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::data::tree::dom::document::mapping::DomDocumentMappingInterface';
-
-
-
-sub containsView {
-    my ($self, $transformInfoInterface) = @_;
-    die "abstract method containsView";
+if {[info object isa class ::TransformInfoObjectConfigInterface]} {
+    oo::define ::TransformInfoObjectConfigInterface superclass ::JObject
+} else {
+oo::class create ::TransformInfoObjectConfigInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::TransformInfoObjectConfigInterface {
+    method initDefaults_TransformInfoObjectConfigInterface {} {
+    }
+    method initFields_TransformInfoObjectConfigInterface {} {
+        return
+    }
+    
 
-# throws Exception
-sub getName {
-    my ($self) = @_;
-    die "abstract method getName";
+    method containsView {transformInfoInterface} {
+        ::error [jexception AbstractMethodError containsView]
+    }
+    
+
+    method getName {} {
+        ::error [jexception AbstractMethodError getName]
+    }
+    
+
+    method getTransformsGroup {group} {
+        ::error [jexception AbstractMethodError getTransformsGroup]
+    }
+    
+
+    method getTransforms {} {
+        ::error [jexception AbstractMethodError getTransforms]
+    }
+    
+
+    method getParentTransforms {} {
+        ::error [jexception AbstractMethodError getParentTransforms]
+    }
+    
+
+    method getGroupTransforms {} {
+        ::error [jexception AbstractMethodError getGroupTransforms]
+    }
+    
+
+    method getOutputTypeName {} {
+        ::error [jexception AbstractMethodError getOutputTypeName]
+    }
+    
+
+    method setOutputTypeName {value} {
+        ::error [jexception AbstractMethodError setOutputTypeName]
+    }
+    
+
+    method getInputOutputTypeName {} {
+        ::error [jexception AbstractMethodError getInputOutputTypeName]
+    }
+    
+
+    method getInputOutputTypeFile {} {
+        ::error [jexception AbstractMethodError getInputOutputTypeFile]
+    }
+    
+
+    method getImportUriPath {} {
+        ::error [jexception AbstractMethodError getImportUriPath]
+    }
+    
+
+    method toString {} {
+        ::error [jexception AbstractMethodError toString]
+    }
+}
+jregisterclass {org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigInterface} ::TransformInfoObjectConfigInterface {::DomDocumentMappingInterface}
+
+namespace eval ::TransformInfoObjectConfigInterface {
 }
 
-
-# throws Exception
-sub getTransformsGroup {
-    my ($self, $group) = @_;
-    die "abstract method getTransformsGroup";
-}
-
-
-# throws Exception
-sub getTransforms {
-    my ($self) = @_;
-    die "abstract method getTransforms";
-}
-
-
-# throws Exception
-sub getParentTransforms {
-    my ($self) = @_;
-    die "abstract method getParentTransforms";
-}
-
-
-# throws Exception
-sub getGroupTransforms {
-    my ($self) = @_;
-    die "abstract method getGroupTransforms";
-}
-
-
-# throws Exception
-sub getOutputTypeName {
-    my ($self) = @_;
-    die "abstract method getOutputTypeName";
-}
-
-
-sub setOutputTypeName {
-    my ($self, $value) = @_;
-    die "abstract method setOutputTypeName";
-}
-
-
-# throws Exception
-sub getInputOutputTypeName {
-    my ($self) = @_;
-    die "abstract method getInputOutputTypeName";
-}
-
-
-# throws Exception
-sub getInputOutputTypeFile {
-    my ($self) = @_;
-    die "abstract method getInputOutputTypeFile";
-}
-
-
-# throws Exception
-sub getImportUriPath {
-    my ($self) = @_;
-    die "abstract method getImportUriPath";
-}
-
-
-sub toString {
-    my ($self) = @_;
-    die "abstract method toString";
-}
-
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::data::tree::dom::document::mapping::DomDocumentMappingInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-
-1;
 

@@ -24,9 +24,10 @@ oo::class create ::AllBinaryJ2METiledLayer {
 
 oo::define ::AllBinaryJ2METiledLayer {
     method initDefaults_AllBinaryJ2METiledLayer {} {
-        my jset tiledLayerP {}
-        my jset debugColor 0
-        my jset font2 {}
+        my variable tiledLayerP debugColor font2
+        set tiledLayerP {}
+        set debugColor 0
+        set font2 {}
     }
     method initFields_AllBinaryJ2METiledLayer {} {
         
@@ -51,27 +52,28 @@ oo::define ::AllBinaryJ2METiledLayer {
     
 
     method paintDebug {graphics} {
+        my variable tiledLayerP
         set font [$graphics getFont]
         $graphics setFont [my jget font2]
         $graphics setColor [my jget debugColor]
-        set x [[my jget tiledLayerP] getX]
-        set y [[my jget tiledLayerP] getY]
+        set x [$tiledLayerP getX]
+        set y [$tiledLayerP getY]
         set firstColumn 0
         set firstRow 0
-        set totalColumns [[my jget tiledLayerP] getColumns]
-        set totalRows [[my jget tiledLayerP] getRows]
+        set totalColumns [$tiledLayerP getColumns]
+        set totalRows [$tiledLayerP getRows]
         set x0 $x
         set tile 0
-        set tileHeight [[my jget tiledLayerP] getCellHeight]
-        set tileWidth [[my jget tiledLayerP] getCellWidth]
+        set tileHeight [$tiledLayerP getCellHeight]
+        set tileWidth [$tiledLayerP getCellWidth]
         set commonSeps [::CommonSeps::getInstance]
         set stringMaker [::StringMaker new]
         for {set rowIndex $firstRow} {[expr {$rowIndex < $totalRows}]} {jpostincr rowIndex 1; set y [jint [expr {$y + $tileHeight}]]} {
             set x $x0
             for {set columnIndex $firstColumn} {[expr {$columnIndex < $totalColumns}]} {jpostincr columnIndex 1; set x [jint [expr {$x + $tileWidth}]]} {
-                set tile [[my jget tiledLayerP] getCell $columnIndex $rowIndex]
+                set tile [$tiledLayerP getCell $columnIndex $rowIndex]
                 if {[expr {$tile < 0}]} {
-                    set tile [[my jget tiledLayerP] getAnimatedTile $tile]
+                    set tile [$tiledLayerP getAnimatedTile $tile]
                 }
                 if {[expr {$tile == 0}]} {
                     continue

@@ -11,26 +11,31 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.sql
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AbSqlBasic}
 
-package org::allbinary::logic::communication::sql::AbSqlTablePresentation;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::communication::sql::AbSqlBasic';
-
-
-
-sub new {
-    my ($class, $databaseConnectionInfoInterface) = @_;
-    my $self = $class->SUPER::new($databaseConnectionInfoInterface);
-        # super(...) made $self above
-    return $self;
+if {[info object isa class ::AbSqlTablePresentation]} {
+    oo::define ::AbSqlTablePresentation superclass ::AbSqlBasic
+} else {
+oo::class create ::AbSqlTablePresentation {
+    superclass ::AbSqlBasic
+}
 }
 
-use java::lang::Object ();
-use org::allbinary::business::init::db::DbConnectionInfo ();
-use org::allbinary::logic::communication::sql::AbSqlBasic ();
+oo::define ::AbSqlTablePresentation {
+    method initDefaults_AbSqlTablePresentation {} {
+    }
+    method initFields_AbSqlTablePresentation {} {
+        return
+    }
+    
+    constructor {databaseConnectionInfoInterface} {
+        next $databaseConnectionInfoInterface
+    }
+}
+jregisterclass {org.allbinary.logic.communication.sql.AbSqlTablePresentation} ::AbSqlTablePresentation
 
-1;
+namespace eval ::AbSqlTablePresentation {
+}
+
 

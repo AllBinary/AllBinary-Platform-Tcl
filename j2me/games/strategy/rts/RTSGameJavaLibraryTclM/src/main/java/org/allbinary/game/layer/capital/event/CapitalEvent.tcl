@@ -23,7 +23,8 @@ oo::class create ::CapitalEvent {
 
 oo::define ::CapitalEvent {
     method initDefaults_CapitalEvent {} {
-        my jset value 0
+        my variable value
+        set value 0
     }
     method initFields_CapitalEvent {} {
         
@@ -33,7 +34,6 @@ oo::define ::CapitalEvent {
     constructor {anyType} {
         my initDefaults_CapitalEvent
         next $anyType
-        my initFields_CapitalEvent
     }
     
 

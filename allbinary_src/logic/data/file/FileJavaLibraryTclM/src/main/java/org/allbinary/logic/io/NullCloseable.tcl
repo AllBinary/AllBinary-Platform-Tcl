@@ -29,9 +29,7 @@ oo::define ::NullCloseable {
     }
 
     constructor {} {
-        my initDefaults_NullCloseable
         next
-        my initFields_NullCloseable
     }
     
 

@@ -17,9 +17,7 @@ oo::define ::OpenGLResources {
     }
 
     constructor {} {
-        my initDefaults_OpenGLResources
         next
-        my initFields_OpenGLResources
     }
     
     

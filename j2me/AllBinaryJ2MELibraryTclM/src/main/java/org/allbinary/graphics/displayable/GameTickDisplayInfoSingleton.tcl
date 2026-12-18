@@ -23,11 +23,12 @@ oo::class create ::GameTickDisplayInfoSingleton {
 
 oo::define ::GameTickDisplayInfoSingleton {
     method initDefaults_GameTickDisplayInfoSingleton {} {
-        my jset displayInfoSingleton {}
-        my jset lastWidth 0
-        my jset lastHeight 0
-        my jset lastHalfWidth 0
-        my jset lastHalfHeight 0
+        my variable displayInfoSingleton lastWidth lastHeight lastHalfWidth lastHalfHeight
+        set displayInfoSingleton {}
+        set lastWidth 0
+        set lastHeight 0
+        set lastHalfWidth 0
+        set lastHalfHeight 0
     }
     method initFields_GameTickDisplayInfoSingleton {} {
         my jset displayInfoSingleton [::DisplayInfoSingleton::getInstance]
@@ -47,10 +48,11 @@ oo::define ::GameTickDisplayInfoSingleton {
     
 
     method update {} {
-        my jset lastWidth [[my jget displayInfoSingleton] getLastWidth]
-        my jset lastHeight [[my jget displayInfoSingleton] getLastHeight]
-        my jset lastHalfWidth [[my jget displayInfoSingleton] getLastHalfWidth]
-        my jset lastHalfHeight [[my jget displayInfoSingleton] getLastHalfHeight]
+        my variable displayInfoSingleton
+        my jset lastWidth [$displayInfoSingleton getLastWidth]
+        my jset lastHeight [$displayInfoSingleton getLastHeight]
+        my jset lastHalfWidth [$displayInfoSingleton getLastHalfWidth]
+        my jset lastHalfHeight [$displayInfoSingleton getLastHalfHeight]
     }
     
 

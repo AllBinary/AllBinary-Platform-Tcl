@@ -24,7 +24,8 @@ oo::class create ::GameOptionsForm {
 
 oo::define ::GameOptionsForm {
     method initDefaults_GameOptionsForm {} {
-        my jset meUtil {}
+        my variable meUtil
+        set meUtil {}
     }
     method initFields_GameOptionsForm {} {
         my jset meUtil [::MIDPUtil::getInstance]

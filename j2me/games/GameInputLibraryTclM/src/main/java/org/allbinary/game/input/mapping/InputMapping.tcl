@@ -23,10 +23,11 @@ oo::class create ::InputMapping {
 
 oo::define ::InputMapping {
     method initDefaults_InputMapping {} {
-        my jset logUtil {}
-        my jset commonStrings {}
-        my jset hashtable {}
-        my jset mappedList {}
+        my variable logUtil commonStrings hashtable mappedList
+        set logUtil {}
+        set commonStrings {}
+        set hashtable {}
+        set mappedList {}
     }
     method initFields_InputMapping {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -65,13 +66,14 @@ oo::define ::InputMapping {
     
 
     method remove {input mappedToInput} {
+        my variable logUtil
         set stringBuffer [::StringMaker new]
         set stringUtil [::StringUtil::getInstance]
         $stringBuffer append [[::CommonLabels::getInstance] jget START_LABEL]
         $stringBuffer append [$stringUtil toString1 $input]
         $stringBuffer append " == "
         $stringBuffer append [$stringUtil toString1 $mappedToInput]
-        [my jget logUtil] putF [jstr $stringBuffer] [self] "InputMapping::remove"
+        $logUtil putF [jstr $stringBuffer] [self] "InputMapping::remove"
         set list [my getMappedInput $input]
         if {[$list contains $mappedToInput]} {
             $list remove $mappedToInput
@@ -81,14 +83,14 @@ oo::define ::InputMapping {
             $stringBuffer append [$stringUtil toString1 $input]
             $stringBuffer append " == "
             $stringBuffer append [$stringUtil toString1 $mappedToInput]
-            [my jget logUtil] putF [jstr $stringBuffer] [self] "InputMapping::remove"
+            $logUtil putF [jstr $stringBuffer] [self] "InputMapping::remove"
         } else {
             $stringBuffer delete 0 [$stringBuffer length]
             $stringBuffer append "Not Deleted: "
             $stringBuffer append [$stringUtil toString1 $input]
             $stringBuffer append " == "
             $stringBuffer append [$stringUtil toString1 $mappedToInput]
-            [my jget logUtil] putF [jstr $stringBuffer] [self] "InputMapping::remove"
+            $logUtil putF [jstr $stringBuffer] [self] "InputMapping::remove"
         }
     }
     
@@ -113,10 +115,11 @@ oo::define ::InputMapping {
     
 
     method getMappedInput {id} {
-        set mappingInputCanBeNullList [[my jget hashtable] get $id]
+        my variable hashtable
+        set mappingInputCanBeNullList [$hashtable get $id]
         if {[expr {$mappingInputCanBeNullList eq {}}]} {
             set list [::BasicArrayListD new]
-            [my jget hashtable] put $id $list
+            $hashtable put $id $list
             return $list
         }
         return $mappingInputCanBeNullList

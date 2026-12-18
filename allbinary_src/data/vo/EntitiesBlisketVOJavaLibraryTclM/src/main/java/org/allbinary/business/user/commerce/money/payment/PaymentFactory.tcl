@@ -11,41 +11,44 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.money.payment
 
-package org::allbinary::business::user::commerce::money::payment::PaymentFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::PaymentFactory]} {
+    oo::define ::PaymentFactory superclass ::JObject
+} else {
+oo::class create ::PaymentFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::PaymentFactory {
+    method initDefaults_PaymentFactory {} {
+    }
+    method initFields_PaymentFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.business.user.commerce.money.payment.PaymentFactory} ::PaymentFactory
 
-sub getInstance {
-    my ($class, $request) = @_;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+namespace eval ::PaymentFactory {
+    proc getInstance {request} {
+        set logUtil [::LogUtil::getInstance]
         try {
-            return 'org::allbinary::business::user::commerce::money::payment::Payment'->new($request);
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            if ($org::allbinary::business::user::commerce::money::payment::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::business::user::commerce::money::payment::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{FACTORYERROR})) {
-                $logUtil->put($commonStrings->{EXCEPTION}, "PaymentFactory", $commonStrings->{GET_INSTANCE}, $e);
+            return [::Payment new $request]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set commonStrings [::CommonStrings::getInstance]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget FACTORYERROR]]} {
+                $logUtil put [$commonStrings jget EXCEPTION] "PaymentFactory" [$commonStrings jget GET_INSTANCE] $e
             }
-            return undef;
+            return {}
         }
+    }
 }
 
-use java::lang::Object ();
-# use javax::servlet::ServletRequest ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-
-1;
 

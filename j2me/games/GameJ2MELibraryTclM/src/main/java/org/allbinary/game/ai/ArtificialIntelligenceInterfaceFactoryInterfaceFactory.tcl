@@ -23,7 +23,8 @@ oo::class create ::ArtificialIntelligenceInterfaceFactoryInterfaceFactory {
 
 oo::define ::ArtificialIntelligenceInterfaceFactoryInterfaceFactory {
     method initDefaults_ArtificialIntelligenceInterfaceFactoryInterfaceFactory {} {
-        my jset list {}
+        my variable list
+        set list {}
     }
     method initFields_ArtificialIntelligenceInterfaceFactoryInterfaceFactory {} {
         my jset list [[::BasicArrayListUtil::getInstance] getImmutableInstance]

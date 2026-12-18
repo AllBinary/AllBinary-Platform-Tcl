@@ -11,39 +11,60 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.forward
 
-package org::allbinary::business::forward::ForwardData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::business::forward::ForwardData'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{PAGE} = "FORWARD_PAGE";
-    $self->{NAME} = "FORWARD_NAME";
-    $self->{VALUE} = "FORWARD_VALUE";
+if {[info object isa class ::ForwardData]} {
+    oo::define ::ForwardData superclass ::JObject
+} else {
+oo::class create ::ForwardData {
+    superclass ::JObject
+}
 }
 
+oo::define ::ForwardData {
+    method initDefaults_ForwardData {} {
+        my variable PAGE NAME VALUE
+        set PAGE {}
+        set NAME {}
+        set VALUE {}
+    }
+    method initFields_ForwardData {} {
+        my jset PAGE "FORWARD_PAGE"
+        my jset NAME "FORWARD_NAME"
+        my jset VALUE "FORWARD_VALUE"
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_ForwardData
+        next
+        my initFields_ForwardData
+    }
+    
+}
+jregisterclass {org.allbinary.business.forward.ForwardData} ::ForwardData
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+namespace eval ::ForwardData {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::ForwardData new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::ForwardData::staticGet_instance]
+    }
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::business::forward::ForwardData::instance;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-
-1;
 

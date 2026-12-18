@@ -11,91 +11,101 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.smtp.info
 
-package org::allbinary::logic::communication::smtp::info::EmailInfo;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{basicEmailInfo} = undef;
-    $self->{htmlAttachment} = undef;
-    $self->{contentBase} = undef;
+if {[info object isa class ::EmailInfo]} {
+    oo::define ::EmailInfo superclass ::JObject
+} else {
+oo::class create ::EmailInfo {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    return $class->_new3(@arguments) if scalar(@arguments) == 3;
-    die "No constructor of EmailInfo takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new1 {
-    my ($class, $basicEmailInfo) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        if ($org::allbinary::logic::communication::smtp::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::smtp::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{EMAILLOGGING})) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            $self->{logUtil}->putF($commonStrings->{START}, $self, $commonStrings->{CONSTRUCTOR});
+oo::define ::EmailInfo {
+    method initDefaults_EmailInfo {} {
+        my variable logUtil basicEmailInfo htmlAttachment contentBase
+        set logUtil {}
+        set basicEmailInfo {}
+        set htmlAttachment {}
+        set contentBase {}
+    }
+    method initFields_EmailInfo {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_EmailInfo
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs basicEmailInfo
+                lappend jctorCalls [list jctor_EmailInfo_1 {*}$jctorArgs]
+                next 
+                my initFields_EmailInfo
+                break
+            }
+            if {[llength $jctorArgs] == 3} {
+                lassign $jctorArgs basicEmailInfo htmlAttachment contentBase
+                lappend jctorCalls [list jctor_EmailInfo_2 {*}$jctorArgs]
+                next 
+                my initFields_EmailInfo
+                break
+            }
+            ::error "No matching EmailInfo constructor for [llength $jctorArgs] arguments"
         }
-        $self->init($basicEmailInfo, undef, undef);
-    return $self;
-}
-
-
-sub _new3 {
-    my ($class, $basicEmailInfo, $htmlAttachment, $contentBase) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        if ($org::allbinary::logic::communication::smtp::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::communication::smtp::info::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{EMAILLOGGING})) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            $self->{logUtil}->putF($commonStrings->{START}, $self, $commonStrings->{CONSTRUCTOR});
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_EmailInfo_1 {basicEmailInfo} {
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget EMAILLOGGING]]} {
+            set commonStrings [::CommonStrings::getInstance]
+            [my jget logUtil] putF [$commonStrings jget START] [self] [$commonStrings jget CONSTRUCTOR]
         }
-        $self->init($basicEmailInfo, undef, undef);
-    return $self;
+        my init $basicEmailInfo {} {}
+    }
+    
+    method jctor_EmailInfo_2 {basicEmailInfo htmlAttachment contentBase} {
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget EMAILLOGGING]]} {
+            set commonStrings [::CommonStrings::getInstance]
+            [my jget logUtil] putF [$commonStrings jget START] [self] [$commonStrings jget CONSTRUCTOR]
+        }
+        my init $basicEmailInfo {} {}
+    }
+    
+
+    method init {basicEmailInfo htmlAttachment contentBase} {
+        my jset basicEmailInfo $basicEmailInfo
+        my jset htmlAttachment $htmlAttachment
+        my jset contentBase $contentBase
+    }
+    
+
+    method getBasicEmailInfo {} {
+        return [my jget basicEmailInfo]
+    }
+    
+
+    method getHtmlAttachment {} {
+        return [my jget htmlAttachment]
+    }
+    
+
+    method getContentBase {} {
+        return [my jget contentBase]
+    }
+    
+
+    method toString {} {
+        return [string cat "Email Info: \n " [jstr [my getBasicEmailInfo]]]
+    }
+}
+jregisterclass {org.allbinary.logic.communication.smtp.info.EmailInfo} ::EmailInfo
+
+namespace eval ::EmailInfo {
 }
 
-
-sub init {
-    my ($self, $basicEmailInfo, $htmlAttachment, $contentBase) = @_;
-        $self->{basicEmailInfo} = $basicEmailInfo;
-        $self->{htmlAttachment} = $htmlAttachment;
-        $self->{contentBase} = $contentBase;
-}
-
-
-sub getBasicEmailInfo {
-    my ($self) = @_;
-        return $self->{basicEmailInfo};
-}
-
-
-sub getHtmlAttachment {
-    my ($self) = @_;
-        return $self->{htmlAttachment};
-}
-
-
-sub getContentBase {
-    my ($self) = @_;
-        return $self->{contentBase};
-}
-
-
-sub toString {
-    my ($self) = @_;
-        return "Email Info: \n " . $self->getBasicEmailInfo()->toString();
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-
-1;
 

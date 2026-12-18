@@ -23,10 +23,11 @@ oo::class create ::AdvancedRTSProperties {
 
 oo::define ::AdvancedRTSProperties {
     method initDefaults_AdvancedRTSProperties {} {
-        my jset shakeListener {}
-        my jset vibration {}
-        my jset duration 0
-        my jset waypointBehaviorBase {}
+        my variable shakeListener vibration duration waypointBehaviorBase
+        set shakeListener {}
+        set vibration {}
+        set duration 0
+        set waypointBehaviorBase {}
     }
     method initFields_AdvancedRTSProperties {} {
         
@@ -41,7 +42,6 @@ oo::define ::AdvancedRTSProperties {
     constructor {shakeListener vibration duration waypointBehaviorBase} {
         my initDefaults_AdvancedRTSProperties
         next
-        my initFields_AdvancedRTSProperties
         my jset shakeListener $shakeListener
         my jset vibration $vibration
         my jset duration $duration

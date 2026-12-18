@@ -30,9 +30,7 @@ oo::define ::OptimizedGameInputLayerManager {
     }
     
     constructor {} {
-        my initDefaults_OptimizedGameInputLayerManager
         next [::LayerManagerNoDebug::getInstance]
-        my initFields_OptimizedGameInputLayerManager
     }
 }
 jregisterclass {org.allbinary.game.input.OptimizedGameInputLayerManager} ::OptimizedGameInputLayerManager

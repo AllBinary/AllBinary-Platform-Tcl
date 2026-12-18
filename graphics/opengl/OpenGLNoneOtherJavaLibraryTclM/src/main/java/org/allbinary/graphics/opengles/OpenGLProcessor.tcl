@@ -11,8 +11,9 @@ oo::class create ::OpenGLProcessor {
 
 oo::define ::OpenGLProcessor {
     method initDefaults_OpenGLProcessor {} {
-        my jset logUtil {}
-        my jset commonStrings {}
+        my variable logUtil commonStrings
+        set logUtil {}
+        set commonStrings {}
     }
     method initFields_OpenGLProcessor {} {
         my jset logUtil [::LogUtil::getInstance]

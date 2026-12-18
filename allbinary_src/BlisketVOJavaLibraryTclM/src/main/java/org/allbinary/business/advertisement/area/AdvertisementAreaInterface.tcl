@@ -11,75 +11,76 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.advertisement.area
 
-# Java interface
-package org::allbinary::business::advertisement::area::AdvertisementAreaInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getName {
-    my ($self) = @_;
-    die "abstract method getName";
+if {[info object isa class ::AdvertisementAreaInterface]} {
+    oo::define ::AdvertisementAreaInterface superclass ::JObject
+} else {
+oo::class create ::AdvertisementAreaInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::AdvertisementAreaInterface {
+    method initDefaults_AdvertisementAreaInterface {} {
+    }
+    method initFields_AdvertisementAreaInterface {} {
+        return
+    }
+    
 
-sub getStoreName {
-    my ($self) = @_;
-    die "abstract method getStoreName";
+    method getName {} {
+        ::error [jexception AbstractMethodError getName]
+    }
+    
+
+    method getStoreName {} {
+        ::error [jexception AbstractMethodError getStoreName]
+    }
+    
+
+    method getDescription {} {
+        ::error [jexception AbstractMethodError getDescription]
+    }
+    
+
+    method getConstraints {} {
+        ::error [jexception AbstractMethodError getConstraints]
+    }
+    
+
+    method getCampaign {} {
+        ::error [jexception AbstractMethodError getCampaign]
+    }
+    
+
+    method setName {name} {
+        ::error [jexception AbstractMethodError setName]
+    }
+    
+
+    method setStoreName {storeName} {
+        ::error [jexception AbstractMethodError setStoreName]
+    }
+    
+
+    method setDescription {description} {
+        ::error [jexception AbstractMethodError setDescription]
+    }
+    
+
+    method setConstraints {advertisementConstraintsInterface} {
+        ::error [jexception AbstractMethodError setConstraints]
+    }
+    
+
+    method setCampaign {campaign} {
+        ::error [jexception AbstractMethodError setCampaign]
+    }
+}
+jregisterclass {org.allbinary.business.advertisement.area.AdvertisementAreaInterface} ::AdvertisementAreaInterface
+
+namespace eval ::AdvertisementAreaInterface {
 }
 
-
-sub getDescription {
-    my ($self) = @_;
-    die "abstract method getDescription";
-}
-
-
-sub getConstraints {
-    my ($self) = @_;
-    die "abstract method getConstraints";
-}
-
-
-sub getCampaign {
-    my ($self) = @_;
-    die "abstract method getCampaign";
-}
-
-
-sub setName {
-    my ($self, $name) = @_;
-    die "abstract method setName";
-}
-
-
-sub setStoreName {
-    my ($self, $storeName) = @_;
-    die "abstract method setStoreName";
-}
-
-
-sub setDescription {
-    my ($self, $description) = @_;
-    die "abstract method setDescription";
-}
-
-
-sub setConstraints {
-    my ($self, $advertisementConstraintsInterface) = @_;
-    die "abstract method setConstraints";
-}
-
-
-sub setCampaign {
-    my ($self, $campaign) = @_;
-    die "abstract method setCampaign";
-}
-
-
-1;
 

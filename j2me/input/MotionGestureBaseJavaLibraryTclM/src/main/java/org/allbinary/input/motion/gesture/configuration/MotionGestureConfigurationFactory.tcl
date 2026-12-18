@@ -29,9 +29,7 @@ oo::define ::MotionGestureConfigurationFactory {
     }
     
     constructor {} {
-        my initDefaults_MotionGestureConfigurationFactory
         next
-        my initFields_MotionGestureConfigurationFactory
     }
     
 }

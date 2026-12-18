@@ -23,9 +23,10 @@ oo::class create ::AdConfiguration {
 
 oo::define ::AdConfiguration {
     method initDefaults_AdConfiguration {} {
-        my jset INNERACTIVE {}
-        my jset LEADBOLT {}
-        my jset ADMOB {}
+        my variable INNERACTIVE LEADBOLT ADMOB
+        set INNERACTIVE {}
+        set LEADBOLT {}
+        set ADMOB {}
     }
     method initFields_AdConfiguration {} {
         
@@ -37,7 +38,6 @@ oo::define ::AdConfiguration {
     constructor {advertIdArray} {
         my initDefaults_AdConfiguration
         next
-        my initFields_AdConfiguration
         my jset INNERACTIVE [$advertIdArray get 0]
         my jset ADMOB [$advertIdArray get 1]
         my jset LEADBOLT [$advertIdArray get 2]

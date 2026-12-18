@@ -29,9 +29,7 @@ oo::define ::OpenGLESImageDraw {
     }
 
     constructor {} {
-        my initDefaults_OpenGLESImageDraw
         next
-        my initFields_OpenGLESImageDraw
     }
     
     

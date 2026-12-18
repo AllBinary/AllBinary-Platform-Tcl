@@ -23,10 +23,11 @@ oo::class create ::Direction {
 
 oo::define ::Direction {
     method initDefaults_Direction {} {
-        my jset name {}
-        my jset otherName {}
-        my jset value 0
-        my jset frameFactor 0
+        my variable name otherName value frameFactor
+        set name {}
+        set otherName {}
+        set value 0
+        set frameFactor 0
     }
     method initFields_Direction {} {
         
@@ -39,7 +40,6 @@ oo::define ::Direction {
     constructor {name otherName value frameFactor} {
         my initDefaults_Direction
         next
-        my initFields_Direction
         my jset name $name
         my jset otherName $otherName
         my jset value $value

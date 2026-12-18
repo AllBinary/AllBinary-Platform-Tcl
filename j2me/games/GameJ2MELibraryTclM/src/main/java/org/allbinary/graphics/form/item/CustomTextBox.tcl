@@ -24,8 +24,9 @@ oo::class create ::CustomTextBox {
 
 oo::define ::CustomTextBox {
     method initDefaults_CustomTextBox {} {
-        my jset textFieldItem {}
-        my jset inputFactory {}
+        my variable textFieldItem inputFactory
+        set textFieldItem {}
+        set inputFactory {}
     }
     method initFields_CustomTextBox {} {
         

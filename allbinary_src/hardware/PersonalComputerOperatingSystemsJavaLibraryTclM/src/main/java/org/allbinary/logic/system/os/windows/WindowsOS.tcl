@@ -30,9 +30,7 @@ oo::define ::WindowsOS {
     }
     
     constructor {} {
-        my initDefaults_WindowsOS
         next
-        my initFields_WindowsOS
         my jset scalable true
     }
     

@@ -11,28 +11,115 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.actions.script.condition.processors.output
 
-package org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $NAME = "IMAGE_ACTION_OUTPUT_NAME";
-our $SAVE = "SAVE_IMAGE_ACTION_OUTPUT_NAME";
-our $DISPLAY = "DISPLAY_IMAGE_ACTION_OUTPUT_NAME";
-our $TYPE = "TYPE_IMAGE_ACTION_OUTPUT_NAME";
-our $TYPES = "TYPES_IMAGE_ACTION_OUTPUT_NAME";
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::ImageActionScriptOutputData]} {
+    oo::define ::ImageActionScriptOutputData superclass ::JObject
+} else {
+oo::class create ::ImageActionScriptOutputData {
+    superclass ::JObject
+}
 }
 
-use java::lang::Object ();
+oo::define ::ImageActionScriptOutputData {
+    method initDefaults_ImageActionScriptOutputData {} {
+    }
+    method initFields_ImageActionScriptOutputData {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+}
+jregisterclass {org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageActionScriptOutputData} ::ImageActionScriptOutputData
 
-1;
+namespace eval ::ImageActionScriptOutputData {
+    variable NAMEValue {}
+    variable NAMESet 0
+    proc staticGet_NAME {} {
+        variable NAMEValue
+        variable NAMESet
+        if {!$NAMESet} {
+            set NAMESet 1
+            set NAMEValue "IMAGE_ACTION_OUTPUT_NAME"
+        }
+        return $NAMEValue
+    }
+    proc staticSet_NAME {value} {
+        variable NAMEValue
+        variable NAMESet
+        set NAMESet 1
+        set NAMEValue $value
+    }
+    variable SAVEValue {}
+    variable SAVESet 0
+    proc staticGet_SAVE {} {
+        variable SAVEValue
+        variable SAVESet
+        if {!$SAVESet} {
+            set SAVESet 1
+            set SAVEValue "SAVE_IMAGE_ACTION_OUTPUT_NAME"
+        }
+        return $SAVEValue
+    }
+    proc staticSet_SAVE {value} {
+        variable SAVEValue
+        variable SAVESet
+        set SAVESet 1
+        set SAVEValue $value
+    }
+    variable DISPLAYValue {}
+    variable DISPLAYSet 0
+    proc staticGet_DISPLAY {} {
+        variable DISPLAYValue
+        variable DISPLAYSet
+        if {!$DISPLAYSet} {
+            set DISPLAYSet 1
+            set DISPLAYValue "DISPLAY_IMAGE_ACTION_OUTPUT_NAME"
+        }
+        return $DISPLAYValue
+    }
+    proc staticSet_DISPLAY {value} {
+        variable DISPLAYValue
+        variable DISPLAYSet
+        set DISPLAYSet 1
+        set DISPLAYValue $value
+    }
+    variable TYPEValue {}
+    variable TYPESet 0
+    proc staticGet_TYPE {} {
+        variable TYPEValue
+        variable TYPESet
+        if {!$TYPESet} {
+            set TYPESet 1
+            set TYPEValue "TYPE_IMAGE_ACTION_OUTPUT_NAME"
+        }
+        return $TYPEValue
+    }
+    proc staticSet_TYPE {value} {
+        variable TYPEValue
+        variable TYPESet
+        set TYPESet 1
+        set TYPEValue $value
+    }
+    variable TYPESValue {}
+    variable TYPESSet 0
+    proc staticGet_TYPES {} {
+        variable TYPESValue
+        variable TYPESSet
+        if {!$TYPESSet} {
+            set TYPESSet 1
+            set TYPESValue "TYPES_IMAGE_ACTION_OUTPUT_NAME"
+        }
+        return $TYPESValue
+    }
+    proc staticSet_TYPES {value} {
+        variable TYPESValue
+        variable TYPESSet
+        set TYPESSet 1
+        set TYPESValue $value
+    }
+}
+
 

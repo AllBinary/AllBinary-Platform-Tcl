@@ -30,9 +30,7 @@ oo::define ::NoOperatingSystem {
     }
     
     constructor {} {
-        my initDefaults_NoOperatingSystem
         next
-        my initFields_NoOperatingSystem
     }
 }
 jregisterclass {org.allbinary.logic.system.os.NoOperatingSystem} ::NoOperatingSystem

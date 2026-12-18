@@ -24,8 +24,9 @@ oo::class create ::LastKeyAIVisitor {
 
 oo::define ::LastKeyAIVisitor {
     method initDefaults_LastKeyAIVisitor {} {
-        my jset logUtil {}
-        my jset TRUE {}
+        my variable logUtil TRUE
+        set logUtil {}
+        set TRUE {}
     }
     method initFields_LastKeyAIVisitor {} {
         my jset logUtil [::LogUtil::getInstance]

@@ -23,9 +23,10 @@ oo::class create ::StoreRoleFactory {
 
 oo::define ::StoreRoleFactory {
     method initDefaults_StoreRoleFactory {} {
-        my jset roles {}
-        my jset subscriberRoles {}
-        my jset wholesaleRoles {}
+        my variable roles subscriberRoles wholesaleRoles
+        set roles {}
+        set subscriberRoles {}
+        set wholesaleRoles {}
     }
     method initFields_StoreRoleFactory {} {
         my jset roles [::BasicArrayListD new]

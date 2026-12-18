@@ -23,10 +23,11 @@ oo::class create ::VectorInfo {
 
 oo::define ::VectorInfo {
     method initDefaults_VectorInfo {} {
-        my jset width 0
-        my jset height 0
-        my jset points {}
-        my jset totalFrames 0
+        my variable width height points totalFrames
+        set width 0
+        set height 0
+        set points {}
+        set totalFrames 0
     }
     method initFields_VectorInfo {} {
         
@@ -39,7 +40,6 @@ oo::define ::VectorInfo {
     constructor {width height points totalFrames} {
         my initDefaults_VectorInfo
         next
-        my initFields_VectorInfo
         my jset width $width
         my jset height $height
         my jset points $points

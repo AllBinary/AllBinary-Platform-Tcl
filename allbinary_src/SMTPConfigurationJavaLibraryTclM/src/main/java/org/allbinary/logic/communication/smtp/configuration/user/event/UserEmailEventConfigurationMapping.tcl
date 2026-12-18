@@ -11,62 +11,58 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.smtp.configuration.user.event
 
-package org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationMapping;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::data::tables::TableMappingInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{userEmailEventConfigurationInterface} = undef;
+if {[info object isa class ::UserEmailEventConfigurationMapping]} {
+    oo::define ::UserEmailEventConfigurationMapping superclass ::JObject
+} else {
+oo::class create ::UserEmailEventConfigurationMapping {
+    superclass ::JObject
+}
 }
 
+oo::define ::UserEmailEventConfigurationMapping {
+    method initDefaults_UserEmailEventConfigurationMapping {} {
+        my variable userEmailEventConfigurationInterface
+        set userEmailEventConfigurationInterface {}
+    }
+    method initFields_UserEmailEventConfigurationMapping {} {
+        
+        return
+    }
+    
+    constructor {userEmailEventConfigurationInterface} {
+        my initDefaults_UserEmailEventConfigurationMapping
+        next
+        my jset userEmailEventConfigurationInterface $userEmailEventConfigurationInterface
+    }
+    
 
-sub new {
-    my ($class, $userEmailEventConfigurationInterface) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{userEmailEventConfigurationInterface} = $userEmailEventConfigurationInterface;
-    return $self;
+    method toHashMap {} {
+        my variable userEmailEventConfigurationInterface
+        set hashMap [[::StdUtil::getInstance] createHashMap]
+        $hashMap put [::UserEmailEventConfigurationData::staticGet_NAME] [$userEmailEventConfigurationInterface getName]
+        $hashMap put [::UserEmailEventConfigurationData::staticGet_LISTENER_CLASSPATH] [$userEmailEventConfigurationInterface getEventListenerClassPath]
+        return $hashMap
+    }
+    
+
+    method getKey {} {
+        return [::UserEmailEventConfigurationData::staticGet_NAME]
+    }
+    
+
+    method toVector {} {
+        my variable userEmailEventConfigurationInterface
+        set vector [::BasicArrayListD new]
+        $vector add [$userEmailEventConfigurationInterface getName]
+        $vector add [$userEmailEventConfigurationInterface getEventListenerClassPath]
+        return $vector
+    }
+}
+jregisterclass {org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventConfigurationMapping} ::UserEmailEventConfigurationMapping {::TableMappingInterface}
+
+namespace eval ::UserEmailEventConfigurationMapping {
 }
 
-
-sub toHashMap {
-    my ($self) = @_;
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $hashMap->put($org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationData::NAME, $self->{userEmailEventConfigurationInterface}->getName());
-        $hashMap->put($org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationData::LISTENER_CLASSPATH, $self->{userEmailEventConfigurationInterface}->getEventListenerClassPath());
-        return $hashMap;
-}
-
-
-# throws Exception
-sub getKey {
-    my ($self) = @_;
-        return $org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationData::NAME;
-}
-
-
-# throws Exception
-sub toVector {
-    my ($self) = @_;
-        my $vector = 'org::allbinary::util::BasicArrayListD'->new();
-        $vector->add($self->{userEmailEventConfigurationInterface}->getName());
-        $vector->add($self->{userEmailEventConfigurationInterface}->getEventListenerClassPath());
-        return $vector;
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::data::tables::TableMappingInterface ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationData ();
-
-1;
 

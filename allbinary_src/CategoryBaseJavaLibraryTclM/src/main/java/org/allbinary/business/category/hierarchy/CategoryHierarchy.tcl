@@ -11,112 +11,114 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.category.hierarchy
 
-package org::allbinary::business::category::hierarchy::CategoryHierarchy;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::business::category::hierarchy::CategoryHierarchyInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{rootCategoryInterface} = undef;
-    $self->{parentCategoryInterface} = undef;
-    $self->{level} = undef;
+if {[info object isa class ::CategoryHierarchy]} {
+    oo::define ::CategoryHierarchy superclass ::JObject
+} else {
+oo::class create ::CategoryHierarchy {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new2(@arguments) if scalar(@arguments) == 2;
-    return $class->_new3(@arguments) if scalar(@arguments) == 3;
-    return $class->_new3(@arguments) if scalar(@arguments) == 3;
-    die "No constructor of CategoryHierarchy takes " . scalar(@arguments) . " arguments";
+oo::define ::CategoryHierarchy {
+    method initDefaults_CategoryHierarchy {} {
+        my variable rootCategoryInterface parentCategoryInterface level
+        set rootCategoryInterface {}
+        set parentCategoryInterface {}
+        set level 0
+    }
+    method initFields_CategoryHierarchy {} {
+        
+        
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_CategoryHierarchy
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 2} {
+                lassign $jctorArgs rootCategoryInterface parentCategoryInterface
+                lappend jctorCalls [list jctor_CategoryHierarchy_1 {*}$jctorArgs]
+                next 
+                break
+            }
+            if {[llength $jctorArgs] == 3 && [joverload $jctorArgs {CategoryInterface CategoryInterface INT}]} {
+                lassign $jctorArgs rootCategoryInterface parentCategoryInterface level
+                lappend jctorCalls [list jctor_CategoryHierarchy_2 {*}$jctorArgs]
+                next 
+                break
+            }
+            if {[llength $jctorArgs] == 3 && [joverload $jctorArgs {CategoryInterface CategoryInterface HashMap}]} {
+                lassign $jctorArgs rootCategoryInterface parentCategoryInterface categoryPropertiesHashMap
+                lappend jctorCalls [list jctor_CategoryHierarchy_3 {*}$jctorArgs]
+                next 
+                break
+            }
+            ::error "No matching CategoryHierarchy constructor for [llength $jctorArgs] arguments"
+        }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_CategoryHierarchy_1 {rootCategoryInterface parentCategoryInterface} {
+        my jset level 0
+        my setRoot $rootCategoryInterface
+        my setParent $parentCategoryInterface
+    }
+    
+    method jctor_CategoryHierarchy_2 {rootCategoryInterface parentCategoryInterface level} {
+        my jset level $level
+        my setRoot $rootCategoryInterface
+        my setParent $parentCategoryInterface
+    }
+    
+    method jctor_CategoryHierarchy_3 {rootCategoryInterface parentCategoryInterface categoryPropertiesHashMap} {
+        set levelString [[::StringUtil::getInstance] getNonNull [$categoryPropertiesHashMap get [[::CategoryData::getInstance] jget LEVEL]]]
+        my jset level [junbox [jstr $levelString] intValue]
+        my setRoot $rootCategoryInterface
+        my setParent $parentCategoryInterface
+    }
+    
+
+    method getLevel {} {
+        return [my jget level]
+    }
+    
+
+    method getLevelString {} {
+        return [jstr [my jget level]]
+    }
+    
+
+    method setLevel {level} {
+        my jset level $level
+    }
+    
+
+    method setParent {categoryInterface} {
+        my jset parentCategoryInterface $categoryInterface
+    }
+    
+
+    method setRoot {categoryInterface} {
+        my jset rootCategoryInterface $categoryInterface
+    }
+    
+
+    method getRoot {} {
+        return [my jget rootCategoryInterface]
+    }
+    
+
+    method getParent {} {
+        return [my jget parentCategoryInterface]
+    }
+}
+jregisterclass {org.allbinary.business.category.hierarchy.CategoryHierarchy} ::CategoryHierarchy {::CategoryHierarchyInterface}
+
+namespace eval ::CategoryHierarchy {
 }
 
-
-sub _new2 {
-    my ($class, $rootCategoryInterface, $parentCategoryInterface) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{level} = 0;
-        $self->setRoot($rootCategoryInterface);
-        $self->setParent($parentCategoryInterface);
-    return $self;
-}
-
-
-sub _new3 {
-    my ($class, $rootCategoryInterface, $parentCategoryInterface, $level) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{level} = $level;
-        $self->setRoot($rootCategoryInterface);
-        $self->setParent($parentCategoryInterface);
-    return $self;
-}
-
-
-sub _new3 {
-    my ($class, $rootCategoryInterface, $parentCategoryInterface, $categoryPropertiesHashMap) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        my $levelString = 'org::allbinary::logic::string::StringUtil'->getInstance()->getNonNull($categoryPropertiesHashMap->get('org::allbinary::business::category::CategoryData'->getInstance()->{LEVEL}));
-        $self->{level} = int(("" . ($levelString)));
-        $self->setRoot($rootCategoryInterface);
-        $self->setParent($parentCategoryInterface);
-    return $self;
-}
-
-
-sub getLevel {
-    my ($self) = @_;
-        return $self->{level};
-}
-
-
-sub getLevelString {
-    my ($self) = @_;
-        return ("" . ($self->{level}));
-}
-
-
-sub setLevel {
-    my ($self, $level) = @_;
-        $self->{level} = $level;
-}
-
-
-sub setParent {
-    my ($self, $categoryInterface) = @_;
-        $self->{parentCategoryInterface} = $categoryInterface;
-}
-
-
-sub setRoot {
-    my ($self, $categoryInterface) = @_;
-        $self->{rootCategoryInterface} = $categoryInterface;
-}
-
-
-sub getRoot {
-    my ($self) = @_;
-        return $self->{rootCategoryInterface};
-}
-
-
-sub getParent {
-    my ($self) = @_;
-        return $self->{parentCategoryInterface};
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::business::category::CategoryData ();
-use org::allbinary::business::category::CategoryInterface ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::business::category::hierarchy::CategoryHierarchyInterface ();
-
-1;
 

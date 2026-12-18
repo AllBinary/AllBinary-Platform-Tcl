@@ -11,97 +11,91 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.admin.storefront
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::StoreFrontComponent}
 
-package views::admin::storefront::UpdateValidationStoreFrontView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'views::admin::storefront::StoreFrontComponent','org::allbinary::logic::control::validate::ValidationComponentInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::UpdateValidationStoreFrontView]} {
+    oo::define ::UpdateValidationStoreFrontView superclass ::StoreFrontComponent
+} else {
+oo::class create ::UpdateValidationStoreFrontView {
+    superclass ::StoreFrontComponent
+}
 }
 
+oo::define ::UpdateValidationStoreFrontView {
+    method initDefaults_UpdateValidationStoreFrontView {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_UpdateValidationStoreFrontView {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    constructor {transformInfoInterface} {
+        my initDefaults_UpdateValidationStoreFrontView
+        next $transformInfoInterface
+        my initFields_UpdateValidationStoreFrontView
+    }
+    
 
-sub new {
-    my ($class, $transformInfoInterface) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface);
-    _init_fields($self);
-        # super(...) made $self above
-    return $self;
-}
-
-
-sub isValid {
-    my ($self) = @_;
+    method isValid {} {
         try {
-            my $valid = 1;
-            if ($self->{newStoreFrontInterface}->isValid() == 0) {
-                $valid = 0;
+            set valid true
+            if {[expr {[[my jget newStoreFrontInterface] isValid] == false}]} {
+                set valid false
             }
-            if (!defined('org::allbinary::business::context::modules::storefront::StoreFrontFactory'->getInstance($self->{newStoreFrontInterface}->getName()))) {
-                $valid = 0;
+            if {[expr {[::StoreFrontFactory::getInstance [[my jget newStoreFrontInterface] getName]] eq {}}]} {
+                set valid false
             }
-            return $valid;
-        } catch ($e) {
-            if ($views::admin::storefront::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::admin::storefront::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                $self->{logUtil}->put("Failed to validate form", $self, $self->{commonStrings}->{IS_VALID}, $e);
+            return $valid
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                [my jget logUtil] put "Failed to validate form" [self] [[my jget commonStrings] jget IS_VALID] $e
             }
-            return 0;
+            return false
         }
-}
+    }
+    
 
-
-sub validationInfo {
-    my ($self) = @_;
+    method validationInfo {} {
         try {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            if ($self->{newStoreFrontInterface}->isValid() == 0) {
-                $stringBuffer->append($self->{newStoreFrontInterface}->validationInfo());
+            set stringBuffer [::StringMaker new]
+            if {[expr {[[my jget newStoreFrontInterface] isValid] == false}]} {
+                $stringBuffer append [[my jget newStoreFrontInterface] validationInfo]
             }
-            if (!defined('org::allbinary::business::context::modules::storefront::StoreFrontFactory'->getInstance($self->{newStoreFrontInterface}->getName()))) {
-                $stringBuffer->append("Store does not exist<br>");
+            if {[expr {[::StoreFrontFactory::getInstance [[my jget newStoreFrontInterface] getName]] eq {}}]} {
+                $stringBuffer append "Store does not exist<br>"
             }
-            return $stringBuffer->toString();
-        } catch ($e) {
-            if ($views::admin::storefront::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::admin::storefront::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEWERROR})) {
-                $self->{logUtil}->put("Failed to generate validation error info", $self, "validationInfo()", $e);
+            return [jstr $stringBuffer]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEWERROR]]} {
+                [my jget logUtil] put "Failed to generate validation error info" [self] "validationInfo()" $e
             }
-            return "Error Validating Form";
+            return "Error Validating Form"
         }
+    }
+    
+
+    method toValidationInfoDoc {} {
+        return {}
+    }
+    
+
+    method toValidationInfoNode {document} {
+        return {}
+    }
+    
+
+    method getTransformInfoInterface {} {
+        return [my [jsupermethod [self class] getTransformInfoInterface]]
+    }
+}
+jregisterclass {views.admin.storefront.UpdateValidationStoreFrontView} ::UpdateValidationStoreFrontView {::ValidationComponentInterface}
+
+namespace eval ::UpdateValidationStoreFrontView {
 }
 
-
-sub toValidationInfoDoc {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub toValidationInfoNode {
-    my ($self, $document) = @_;
-        return undef;
-}
-
-
-# throws Exception
-sub getTransformInfoInterface {
-    my ($self) = @_;
-        return $self->SUPER::getTransformInfoInterface();
-}
-
-use java::lang::Object ();
-use org::allbinary::business::context::modules::storefront::StoreFrontFactory ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::control::validate::ValidationComponentInterface ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use views::admin::storefront::StoreFrontComponent ();
-
-1;
 

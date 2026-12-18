@@ -24,7 +24,8 @@ oo::class create ::DemoGameMidletEvent {
 
 oo::define ::DemoGameMidletEvent {
     method initDefaults_DemoGameMidletEvent {} {
-        my jset demoGameMidletState {}
+        my variable demoGameMidletState
+        set demoGameMidletState {}
     }
     method initFields_DemoGameMidletEvent {} {
         
@@ -34,7 +35,6 @@ oo::define ::DemoGameMidletEvent {
     constructor {anyType demoGameMidletState} {
         my initDefaults_DemoGameMidletEvent
         next $anyType
-        my initFields_DemoGameMidletEvent
         my jset demoGameMidletState $demoGameMidletState
     }
     

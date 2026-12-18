@@ -11,23 +11,31 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.gui.dialog
 
-# Java interface
-package org::allbinary::gui::dialog::HashMapJDialogListenerInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-# throws Exception
-sub onHashMap {
-    my ($self, $hashMap) = @_;
-    die "abstract method onHashMap";
+if {[info object isa class ::HashMapJDialogListenerInterface]} {
+    oo::define ::HashMapJDialogListenerInterface superclass ::JObject
+} else {
+oo::class create ::HashMapJDialogListenerInterface {
+    superclass ::JObject
+}
 }
 
-use java::util::HashMap ();
+oo::define ::HashMapJDialogListenerInterface {
+    method initDefaults_HashMapJDialogListenerInterface {} {
+    }
+    method initFields_HashMapJDialogListenerInterface {} {
+        return
+    }
+    
 
-1;
+    method onHashMap {hashMap} {
+        ::error [jexception AbstractMethodError onHashMap]
+    }
+}
+jregisterclass {org.allbinary.gui.dialog.HashMapJDialogListenerInterface} ::HashMapJDialogListenerInterface
+
+namespace eval ::HashMapJDialogListenerInterface {
+}
+
 

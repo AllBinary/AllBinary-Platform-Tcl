@@ -24,17 +24,18 @@ oo::class create ::RaceTrackGeographicMapCellTypeFactory {
 
 oo::define ::RaceTrackGeographicMapCellTypeFactory {
     method initDefaults_RaceTrackGeographicMapCellTypeFactory {} {
-        my jset EMPTY_CELL_TYPE {}
-        my jset EASY_CELL_TYPE {}
-        my jset BOTTOM_LEFT_TURN_ROAD_CELL_TYPE {}
-        my jset BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE {}
-        my jset TOP_LEFT_TURN_ROAD_CELL_TYPE {}
-        my jset TOP_RIGHT_TURN_ROAD_CELL_TYPE {}
-        my jset HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE {}
-        my jset VERTICAL_STRAIGHT_ROAD_CELL_TYPE {}
-        my jset START_LINE_ROAD_CELL_TYPE {}
-        my jset DEFAULT_FINISH_LINE_ROAD_CELL_TYPE {}
-        my jset FINISH_LINE_ROAD_CELL_TYPE {}
+        my variable EMPTY_CELL_TYPE EASY_CELL_TYPE BOTTOM_LEFT_TURN_ROAD_CELL_TYPE BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE TOP_LEFT_TURN_ROAD_CELL_TYPE TOP_RIGHT_TURN_ROAD_CELL_TYPE HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE VERTICAL_STRAIGHT_ROAD_CELL_TYPE START_LINE_ROAD_CELL_TYPE DEFAULT_FINISH_LINE_ROAD_CELL_TYPE FINISH_LINE_ROAD_CELL_TYPE
+        set EMPTY_CELL_TYPE {}
+        set EASY_CELL_TYPE {}
+        set BOTTOM_LEFT_TURN_ROAD_CELL_TYPE {}
+        set BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE {}
+        set TOP_LEFT_TURN_ROAD_CELL_TYPE {}
+        set TOP_RIGHT_TURN_ROAD_CELL_TYPE {}
+        set HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE {}
+        set VERTICAL_STRAIGHT_ROAD_CELL_TYPE {}
+        set START_LINE_ROAD_CELL_TYPE {}
+        set DEFAULT_FINISH_LINE_ROAD_CELL_TYPE {}
+        set FINISH_LINE_ROAD_CELL_TYPE {}
     }
     method initFields_RaceTrackGeographicMapCellTypeFactory {} {
         my jset EMPTY_CELL_TYPE [::GeographicMapCellType new 0 [expr {-1}]]

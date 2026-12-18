@@ -11,48 +11,46 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.context.modules.storefront.statistics.advertisements
 
-package org::allbinary::business::context::modules::storefront::statistics::advertisements::StoreFrontAdvertisementsStatistics;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::business::context::modules::storefront::statistics::advertisements::StoreFrontAdvertisementsStatisticsInterface';
-
-
-
-sub new {
-    my ($class, $storeFrontInterface) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::StoreFrontAdvertisementsStatistics]} {
+    oo::define ::StoreFrontAdvertisementsStatistics superclass ::JObject
+} else {
+oo::class create ::StoreFrontAdvertisementsStatistics {
+    superclass ::JObject
+}
 }
 
+oo::define ::StoreFrontAdvertisementsStatistics {
+    method initDefaults_StoreFrontAdvertisementsStatistics {} {
+    }
+    method initFields_StoreFrontAdvertisementsStatistics {} {
+        return
+    }
+    
+    constructor {storeFrontInterface} {
+        next
+    }
+    
 
-sub toHashMap {
-    my ($self) = @_;
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        return $hashMap;
+    method toHashMap {} {
+        set hashMap [[::StdUtil::getInstance] createHashMap]
+        return $hashMap
+    }
+    
+
+    method toVector {} {
+        return {}
+    }
+    
+
+    method getKey {} {
+        return {}
+    }
+}
+jregisterclass {org.allbinary.business.context.modules.storefront.statistics.advertisements.StoreFrontAdvertisementsStatistics} ::StoreFrontAdvertisementsStatistics {::StoreFrontAdvertisementsStatisticsInterface}
+
+namespace eval ::StoreFrontAdvertisementsStatistics {
 }
 
-
-sub toVector {
-    my ($self) = @_;
-        return undef;
-}
-
-
-sub getKey {
-    my ($self) = @_;
-        return undef;
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::business::context::modules::storefront::statistics::advertisements::StoreFrontAdvertisementsStatisticsInterface ();
-
-1;
 

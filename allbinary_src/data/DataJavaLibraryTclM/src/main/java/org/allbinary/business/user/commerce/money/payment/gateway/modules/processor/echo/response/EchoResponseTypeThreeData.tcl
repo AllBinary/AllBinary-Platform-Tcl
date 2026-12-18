@@ -11,24 +11,47 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.money.payment.gateway.modules.processor.echo.response
 
-package org::allbinary::business::user::commerce::money::payment::gateway::modules::processor::echo::response::EchoResponseTypeThreeData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $NAME = "ECHOTYPE3";
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::EchoResponseTypeThreeData]} {
+    oo::define ::EchoResponseTypeThreeData superclass ::JObject
+} else {
+oo::class create ::EchoResponseTypeThreeData {
+    superclass ::JObject
+}
 }
 
-use java::lang::Object ();
+oo::define ::EchoResponseTypeThreeData {
+    method initDefaults_EchoResponseTypeThreeData {} {
+    }
+    method initFields_EchoResponseTypeThreeData {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.money.payment.gateway.modules.processor.echo.response.EchoResponseTypeThreeData} ::EchoResponseTypeThreeData
 
-1;
+namespace eval ::EchoResponseTypeThreeData {
+    variable NAMEValue {}
+    variable NAMESet 0
+    proc staticGet_NAME {} {
+        variable NAMEValue
+        variable NAMESet
+        if {!$NAMESet} {
+            set NAMESet 1
+            set NAMEValue "ECHOTYPE3"
+        }
+        return $NAMEValue
+    }
+    proc staticSet_NAME {value} {
+        variable NAMEValue
+        variable NAMESet
+        set NAMESet 1
+        set NAMEValue $value
+    }
+}
+
 

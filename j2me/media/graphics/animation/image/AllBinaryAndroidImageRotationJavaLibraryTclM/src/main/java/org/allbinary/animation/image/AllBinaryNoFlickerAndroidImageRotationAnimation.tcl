@@ -11,144 +11,148 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.animation.image
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ImageBaseRotationAnimation}
 
-package org::allbinary::animation::image::AllBinaryNoFlickerAndroidImageRotationAnimation;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use POSIX ();
-use parent -norequire,'org::allbinary::animation::image::ImageBaseRotationAnimation';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{imageModifierUtil} = 'org::allbinary::media::image::ImageModifierUtil'->getInstanceOrCreate();
-    $self->{androidImageUtil} = 'org::allbinary::media::image::AndroidImageUtil'->getInstance();
-    $self->{matrix} = 'android::graphics::Matrix'->new();
-    $self->{halfWidth} = undef;
-    $self->{halfHeight} = undef;
-    $self->{increment} = undef;
-    $self->{originalImage} = undef;
-    $self->{twoImages} = [(undef) x (2)];
-    $self->{imageToShow} = undef;
-    $self->{bufferedImageIndex} = 0;
+if {[info object isa class ::AllBinaryNoFlickerAndroidImageRotationAnimation]} {
+    oo::define ::AllBinaryNoFlickerAndroidImageRotationAnimation superclass ::ImageBaseRotationAnimation
+} else {
+oo::class create ::AllBinaryNoFlickerAndroidImageRotationAnimation {
+    superclass ::ImageBaseRotationAnimation
+}
 }
 
-
-sub new {
-    my ($class, $originalImage, $image, $angleInfo, $totalAngle, $animationBehavior) = @_;
-    my $self = $class->SUPER::new($image, $angleInfo, $totalAngle, $animationBehavior);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{originalImage} = $originalImage;
-        $self->{halfWidth} = (POSIX::floor(($image->getWidth()) / (2 ** (1))));
-        $self->{halfHeight} = (POSIX::floor(($image->getHeight()) / (2 ** (1))));
-        $self->{increment} = ((int(($self->{angleInfo}->getAngleIncrementInfo()->getAngleIncrement())) + 32768) % 65536 - 32768);
-        $self->{imageToShow} = $image;
-        $self->{twoImages}->[0] = $image;
-        $self->{twoImages}->[1] = 'org::allbinary::media::image::ImageCopyUtil'->getInstance()->createImage($image);
-    return $self;
-}
-
-
-sub setBasicColorP {
-    my ($self, $basicColor) = @_;
-        my $changed = 0;
-        if (!defined($self->getBasicColorP()) || int($self->getBasicColorP()) != int($basicColor)) {
-            $self->{imageModifierUtil}->setColor($self->{originalImage}, $self->{imageToShow}, 0, $basicColor);
-            $changed = 1;
+oo::define ::AllBinaryNoFlickerAndroidImageRotationAnimation {
+    method initDefaults_AllBinaryNoFlickerAndroidImageRotationAnimation {} {
+        my variable imageModifierUtil androidImageUtil matrix halfWidth halfHeight increment originalImage twoImages imageToShow bufferedImageIndex
+        set imageModifierUtil {}
+        set androidImageUtil {}
+        set matrix {}
+        set halfWidth 0
+        set halfHeight 0
+        set increment 0
+        set originalImage {}
+        set twoImages {}
+        set imageToShow {}
+        set bufferedImageIndex 0
+    }
+    method initFields_AllBinaryNoFlickerAndroidImageRotationAnimation {} {
+        my jset imageModifierUtil [::ImageModifierUtil::getInstanceOrCreate]
+        my jset androidImageUtil [::AndroidImageUtil::getInstance]
+        my jset matrix [::Matrix new]
+        
+        
+        
+        
+        my jset twoImages [jarray 2 {} {ClassOrInterfaceType}]
+        
+        
+        return
+    }
+    
+    constructor {originalImage image angleInfo totalAngle animationBehavior} {
+        my initDefaults_AllBinaryNoFlickerAndroidImageRotationAnimation
+        next $image $angleInfo $totalAngle $animationBehavior
+        my initFields_AllBinaryNoFlickerAndroidImageRotationAnimation
+        my jset originalImage $originalImage
+        my jset halfWidth [expr {[$image getWidth] >> 1}]
+        my jset halfHeight [expr {[$image getHeight] >> 1}]
+        my jset increment [[[my jget angleInfo] getAngleIncrementInfo] getAngleIncrement]
+        my jset imageToShow $image
+        [my jget twoImages] set 0 $image
+        [my jget twoImages] set 1 [[::ImageCopyUtil::getInstance] createImage $image]
+    }
+    
+    method setBasicColorP {args} {
+        if {[llength $args] == 1} {
+            lassign $args basicColor
+        set changed false
+        if {[expr {[expr {[my getBasicColorP] eq {}}] || [expr {[junbox [my getBasicColorP] intValue] != [junbox $basicColor intValue]}]}]} {
+            [my jget imageModifierUtil] setColor [my jget originalImage] [my jget imageToShow] 0 $basicColor
+            set changed true
         }
-        $self->SUPER::setBasicColorP($basicColor);
-        if ($changed) {
-            $self->{matrix}->setRotate(0.0, $self->{halfWidth}, $self->{halfHeight});
-            $self->updateImage();
+        my [jsupermethod [self class] setBasicColorP] $basicColor
+        if {$changed} {
+            [my jget matrix] setRotate 0.0 [expr {double([my jget halfWidth])}] [expr {double([my jget halfHeight])}]
+            my updateImage
         }
-}
-
-
-sub changeBasicColor {
-    my ($self, $basicColor) = @_;
-        $self->setBasicColorP($basicColor);
-}
-
-
-sub setAlpha {
-    my ($self, $alpha) = @_;
-        my $changed = 0;
-        if ($self->{alphaP} != $alpha) {
-            $changed = 1;
+            return
         }
-        $self->SUPER::setAlpha($alpha);
-        $self->{imageModifierUtil}->setAlpha($self->{originalImage}, $self->{imageToShow}, 0, $self->{alphaP});
-        if ($changed) {
-            $self->{matrix}->setRotate(0.0, $self->{halfWidth}, $self->{halfHeight});
-            $self->updateImage();
+        return [next {*}$args]
+    }
+    
+
+    method changeBasicColor {basicColor} {
+        my setBasicColorP $basicColor
+    }
+    
+    method setAlpha {args} {
+        if {[llength $args] == 1} {
+            lassign $args alpha
+        set changed false
+        if {[expr {[my jget alphaP] != $alpha}]} {
+            set changed true
         }
-}
+        my [jsupermethod [self class] setAlpha] $alpha
+        [my jget imageModifierUtil] setAlpha [my jget originalImage] [my jget imageToShow] 0 [my jget alphaP]
+        if {$changed} {
+            [my jget matrix] setRotate 0.0 [expr {double([my jget halfWidth])}] [expr {double([my jget halfHeight])}]
+            my updateImage
+        }
+            return
+        }
+        return [next {*}$args]
+    }
+    
 
+    method nextRotation {} {
+        my [jsupermethod [self class] nextRotation]
+        [my jget matrix] setRotate [expr {double([my jget increment])}] [expr {double([my jget halfWidth])}] [expr {double([my jget halfHeight])}]
+        my updateImage
+    }
+    
 
-sub nextRotation {
-    my ($self) = @_;
-        $self->SUPER::nextRotation();
-        $self->{matrix}->setRotate($self->{increment}, $self->{halfWidth}, $self->{halfHeight});
-        $self->updateImage();
-}
+    method previousRotation {} {
+        my [jsupermethod [self class] previousRotation]
+        [my jget matrix] setRotate [expr {double([expr {-[my jget increment]}])}] [expr {double([my jget halfWidth])}] [expr {double([my jget halfHeight])}]
+        my updateImage
+    }
+    
 
+    method updateImage {} {
+        [my jget androidImageUtil] rotate [[my jget twoImages] get [my jget bufferedImageIndex]] [my jget originalImage] [my jget matrix] [[my jget imageModifierUtil] jget paint]
+        my swap
+    }
+    
 
-sub previousRotation {
-    my ($self) = @_;
-        $self->SUPER::previousRotation();
-        $self->{matrix}->setRotate(-$self->{increment}, $self->{halfWidth}, $self->{halfHeight});
-        $self->updateImage();
-}
+    method setFrame {index} {
+        set currentFrame [[my jget circularIndexUtil] getIndex]
+        [my jget circularIndexUtil] setIndex $index
+        set newFrame [[my jget circularIndexUtil] getIndex]
+        [my jget angleInfo] adjustAngle $newFrame
+        [my jget matrix] setRotate [expr {[expr {double([jint [expr {$newFrame - $currentFrame}]])}] * [expr {double([my jget increment])}]}] [expr {double([my jget halfWidth])}] [expr {double([my jget halfHeight])}]
+        my updateImage
+    }
+    
 
-
-sub updateImage {
-    my ($self) = @_;
-        $self->{androidImageUtil}->rotate($self->{twoImages}->[$self->{bufferedImageIndex}], $self->{originalImage}, $self->{matrix}, $self->{imageModifierUtil}->{paint});
-        $self->swap();
-}
-
-
-sub setFrame {
-    my ($self, $index) = @_;
-        my $currentFrame = $self->{circularIndexUtil}->getIndex();
-        $self->{circularIndexUtil}->setIndex($index);
-        my $newFrame = $self->{circularIndexUtil}->getIndex();
-        $self->{angleInfo}->adjustAngle($newFrame);
-        $self->{matrix}->setRotate(($newFrame - $currentFrame) * $self->{increment}, $self->{halfWidth}, $self->{halfHeight});
-        $self->updateImage();
-}
-
-
-sub swap {
-    my ($self) = @_;
-        $self->{imageToShow} = $self->{twoImages}->[$self->{bufferedImageIndex}];
-        if ($self->{bufferedImageIndex} == 0) {
-            $self->{bufferedImageIndex} = 1;
+    method swap {} {
+        my variable bufferedImageIndex
+        my jset imageToShow [[my jget twoImages] get $bufferedImageIndex]
+        if {[expr {$bufferedImageIndex == 0}]} {
+            my jset bufferedImageIndex 1
         } else {
-            $self->{bufferedImageIndex} = 0;
+            my jset bufferedImageIndex 0
         }
+    }
+    
+
+    method paintXY {graphics x y} {
+        $graphics drawImage [my jget imageToShow] $x $y [my jget anchor]
+    }
+}
+jregisterclass {org.allbinary.animation.image.AllBinaryNoFlickerAndroidImageRotationAnimation} ::AllBinaryNoFlickerAndroidImageRotationAnimation
+
+namespace eval ::AllBinaryNoFlickerAndroidImageRotationAnimation {
 }
 
-
-sub paintXY {
-    my ($self, $graphics, $x, $y) = @_;
-        $graphics->drawImage($self->{imageToShow}, $x, $y, $self->{anchor});
-}
-
-use java::lang::Object ();
-# use android::graphics::Matrix ();
-use javax::microedition::lcdui::Image ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::math::AngleInfo ();
-use org::allbinary::animation::AnimationBehavior ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::media::image::AndroidImageUtil ();
-use org::allbinary::media::image::ImageCopyUtil ();
-use org::allbinary::media::image::ImageModifierUtil ();
-use org::allbinary::animation::image::ImageBaseRotationAnimation ();
-
-1;
 

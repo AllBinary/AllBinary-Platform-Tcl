@@ -24,10 +24,11 @@ oo::class create ::BasicGeographicMap {
 
 oo::define ::BasicGeographicMap {
     method initDefaults_BasicGeographicMap {} {
-        my jset mathUtil {}
-        my jset geographicMapCellPositionFactory {}
-        my jset geographicMapCellPositionFactoryInterface {}
-        my jset geographicMapCellTypeFactory {}
+        my variable mathUtil geographicMapCellPositionFactory geographicMapCellPositionFactoryInterface geographicMapCellTypeFactory
+        set mathUtil {}
+        set geographicMapCellPositionFactory {}
+        set geographicMapCellPositionFactoryInterface {}
+        set geographicMapCellTypeFactory {}
     }
     method initFields_BasicGeographicMap {} {
         my jset mathUtil [::MathUtil::getInstance]
@@ -48,15 +49,16 @@ oo::define ::BasicGeographicMap {
     
 
     method getCellPosition {direction oldGeographicMapCellPosition} {
+        my variable geographicMapCellPositionFactory
         set switchSelector $direction
         if {$switchSelector == 0} {
-                return [[my jget geographicMapCellPositionFactory] getAt [jint [expr {[$oldGeographicMapCellPosition getColumn] - 1}]] [$oldGeographicMapCellPosition getRow]]
+                return [$geographicMapCellPositionFactory getAt [jint [expr {[$oldGeographicMapCellPosition getColumn] - 1}]] [$oldGeographicMapCellPosition getRow]]
         } elseif {$switchSelector == 1} {
-                return [[my jget geographicMapCellPositionFactory] getAt [jint [expr {[$oldGeographicMapCellPosition getColumn] + 1}]] [$oldGeographicMapCellPosition getRow]]
+                return [$geographicMapCellPositionFactory getAt [jint [expr {[$oldGeographicMapCellPosition getColumn] + 1}]] [$oldGeographicMapCellPosition getRow]]
         } elseif {$switchSelector == 2} {
-                return [[my jget geographicMapCellPositionFactory] getAt [$oldGeographicMapCellPosition getColumn] [jint [expr {[$oldGeographicMapCellPosition getRow] - 1}]]]
+                return [$geographicMapCellPositionFactory getAt [$oldGeographicMapCellPosition getColumn] [jint [expr {[$oldGeographicMapCellPosition getRow] - 1}]]]
         } elseif {$switchSelector == 3} {
-                return [[my jget geographicMapCellPositionFactory] getAt [$oldGeographicMapCellPosition getColumn] [jint [expr {[$oldGeographicMapCellPosition getRow] + 1}]]]
+                return [$geographicMapCellPositionFactory getAt [$oldGeographicMapCellPosition getColumn] [jint [expr {[$oldGeographicMapCellPosition getRow] + 1}]]]
         } else {
                 ::error [jexception Exception "Only Four Directions"]
         }
@@ -64,28 +66,29 @@ oo::define ::BasicGeographicMap {
     
 
     method getCellPositionNoThrow {direction oldGeographicMapCellPosition} {
+        my variable geographicMapCellPositionFactory
         set switchSelector $direction
         if {$switchSelector == 0} {
                 if {[expr {[jint [expr {[$oldGeographicMapCellPosition getColumn] - 1}]] >= 0}]} {
-                    return [[my jget geographicMapCellPositionFactory] getAt [jint [expr {[$oldGeographicMapCellPosition getColumn] - 1}]] [$oldGeographicMapCellPosition getRow]]
+                    return [$geographicMapCellPositionFactory getAt [jint [expr {[$oldGeographicMapCellPosition getColumn] - 1}]] [$oldGeographicMapCellPosition getRow]]
                 } else {
                     return [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]
                 }
         } elseif {$switchSelector == 1} {
                 if {[expr {[jint [expr {[$oldGeographicMapCellPosition getColumn] + 1}]] < [[my getAllBinaryTiledLayer] getColumns]}]} {
-                    return [[my jget geographicMapCellPositionFactory] getAt [jint [expr {[$oldGeographicMapCellPosition getColumn] + 1}]] [$oldGeographicMapCellPosition getRow]]
+                    return [$geographicMapCellPositionFactory getAt [jint [expr {[$oldGeographicMapCellPosition getColumn] + 1}]] [$oldGeographicMapCellPosition getRow]]
                 } else {
                     return [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]
                 }
         } elseif {$switchSelector == 2} {
                 if {[expr {[jint [expr {[$oldGeographicMapCellPosition getRow] - 1}]] >= 0}]} {
-                    return [[my jget geographicMapCellPositionFactory] getAt [$oldGeographicMapCellPosition getColumn] [jint [expr {[$oldGeographicMapCellPosition getRow] - 1}]]]
+                    return [$geographicMapCellPositionFactory getAt [$oldGeographicMapCellPosition getColumn] [jint [expr {[$oldGeographicMapCellPosition getRow] - 1}]]]
                 } else {
                     return [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]
                 }
         } elseif {$switchSelector == 3} {
                 if {[expr {[jint [expr {[$oldGeographicMapCellPosition getRow] + 1}]] < [[my getAllBinaryTiledLayer] getRows]}]} {
-                    return [[my jget geographicMapCellPositionFactory] getAt [$oldGeographicMapCellPosition getColumn] [jint [expr {[$oldGeographicMapCellPosition getRow] + 1}]]]
+                    return [$geographicMapCellPositionFactory getAt [$oldGeographicMapCellPosition getColumn] [jint [expr {[$oldGeographicMapCellPosition getRow] + 1}]]]
                 } else {
                     return [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]
                 }
@@ -106,17 +109,19 @@ oo::define ::BasicGeographicMap {
     
 
     method getCellPositionAtXY {x y} {
+        my variable mathUtil
         set allBinaryTiledLayer [my getAllBinaryTiledLayer]
-        set i_column [[my jget mathUtil] abs [jdiv $x [$allBinaryTiledLayer getCellHeight]]]
-        set i_row [[my jget mathUtil] abs [jdiv $y [$allBinaryTiledLayer getCellWidth]]]
+        set i_column [$mathUtil abs [jdiv $x [$allBinaryTiledLayer getCellHeight]]]
+        set i_row [$mathUtil abs [jdiv $y [$allBinaryTiledLayer getCellWidth]]]
         return [[my jget geographicMapCellPositionFactory] getAt $i_column $i_row]
     }
     
 
     method getCellPositionAtXYNoThrow {x y} {
+        my variable mathUtil
         set allBinaryTiledLayer [my getAllBinaryTiledLayer]
-        set i_column [[my jget mathUtil] abs [jdiv $x [$allBinaryTiledLayer getCellHeight]]]
-        set i_row [[my jget mathUtil] abs [jdiv $y [$allBinaryTiledLayer getCellWidth]]]
+        set i_column [$mathUtil abs [jdiv $x [$allBinaryTiledLayer getCellHeight]]]
+        set i_row [$mathUtil abs [jdiv $y [$allBinaryTiledLayer getCellWidth]]]
         if {[expr {[expr {[$allBinaryTiledLayer getColumns] > $i_column}] && [expr {[$allBinaryTiledLayer getRows] > $i_row}]}]} {
             try {
                 return [[my jget geographicMapCellPositionFactory] getAt $i_column $i_row]
@@ -143,12 +148,13 @@ oo::define ::BasicGeographicMap {
     
 
     method getCellPositionAtNoThrow {x y x2 y2 geographicMapCellPositionList} {
+        my variable mathUtil
         $geographicMapCellPositionList clear
         set allBinaryTiledLayer [my getAllBinaryTiledLayer]
-        set i_columnMin [[my jget mathUtil] abs [jdiv $x [$allBinaryTiledLayer getCellHeight]]]
-        set i_rowMin [[my jget mathUtil] abs [jdiv $y [$allBinaryTiledLayer getCellWidth]]]
-        set i_columnMax [jint [expr {[[my jget mathUtil] abs [jdiv $x2 [$allBinaryTiledLayer getCellHeight]]] + 1}]]
-        set i_rowMax [jint [expr {[[my jget mathUtil] abs [jdiv $y2 [$allBinaryTiledLayer getCellWidth]]] + 1}]]
+        set i_columnMin [$mathUtil abs [jdiv $x [$allBinaryTiledLayer getCellHeight]]]
+        set i_rowMin [$mathUtil abs [jdiv $y [$allBinaryTiledLayer getCellWidth]]]
+        set i_columnMax [jint [expr {[$mathUtil abs [jdiv $x2 [$allBinaryTiledLayer getCellHeight]]] + 1}]]
+        set i_rowMax [jint [expr {[$mathUtil abs [jdiv $y2 [$allBinaryTiledLayer getCellWidth]]] + 1}]]
         for {set columnIndex $i_columnMin} {[expr {$columnIndex < $i_columnMax}]} {jpostincr columnIndex 1} {
             for {set rowIndex $i_rowMin} {[expr {$rowIndex < $i_rowMax}]} {jpostincr rowIndex 1} {
                 if {[expr {[expr {[$allBinaryTiledLayer getColumns] > $columnIndex}] && [expr {[$allBinaryTiledLayer getRows] > $rowIndex}]}]} {
@@ -170,8 +176,8 @@ oo::define ::BasicGeographicMap {
             for {set index2 0} {[expr {$index2 < $size2}]} {jpostincr index2 1} {
                 set x [jint [expr {$xPortion * $index}]]
                 set y [jint [expr {$yPortion * $index}]]
-                [$cellPositionArray get $index] set $index2 [my getCellPositionAtXY $x $y]
-                if {[expr {[[$currentCellPositionArray get $index] get $index2] != [[$cellPositionArray get $index] get $index2]}]} {
+                {*}[$cellPositionArray rowCommand $index] set $index2 [my getCellPositionAtXY $x $y]
+                if {[expr {[{*}[$currentCellPositionArray rowCommand $index] get $index2] != [{*}[$cellPositionArray rowCommand $index] get $index2]}]} {
                     set hasChanged true
                 }
             }

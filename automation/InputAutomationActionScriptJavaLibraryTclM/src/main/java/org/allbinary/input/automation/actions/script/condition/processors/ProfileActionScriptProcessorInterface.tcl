@@ -11,20 +11,26 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.actions.script.condition.processors
 
-# Java interface
-package org::allbinary::input::automation::actions::script::condition::processors::ProfileActionScriptProcessorInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::input::automation::actions::script::condition::CustomTreeNodeInterface','org::allbinary::data::tree::dom::DomNodeInterface','org::allbinary::input::automation::actions::script::ProfileActionScriptItemInterface';
+if {[info object isa class ::ProfileActionScriptProcessorInterface]} {
+    oo::define ::ProfileActionScriptProcessorInterface superclass ::JObject
+} else {
+oo::class create ::ProfileActionScriptProcessorInterface {
+    superclass ::JObject
+}
+}
 
+oo::define ::ProfileActionScriptProcessorInterface {
+    method initDefaults_ProfileActionScriptProcessorInterface {} {
+    }
+    method initFields_ProfileActionScriptProcessorInterface {} {
+        return
+    }
+}
+jregisterclass {org.allbinary.input.automation.actions.script.condition.processors.ProfileActionScriptProcessorInterface} ::ProfileActionScriptProcessorInterface {::CustomTreeNodeInterface ::DomNodeInterface ::MutableTreeNode ::ProfileActionScriptItemInterface}
 
-# use javax::swing::tree::MutableTreeNode ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::input::automation::actions::script::ProfileActionScriptItemInterface ();
-use org::allbinary::input::automation::actions::script::condition::CustomTreeNodeInterface ();
+namespace eval ::ProfileActionScriptProcessorInterface {
+}
 
-1;
 

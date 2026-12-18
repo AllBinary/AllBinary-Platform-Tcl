@@ -11,34 +11,35 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.modules
 
-package org::allbinary::business::user::modules::UserFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::business::user::UserFactoryInterface';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::UserFactory]} {
+    oo::define ::UserFactory superclass ::JObject
+} else {
+oo::class create ::UserFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::UserFactory {
+    method initDefaults_UserFactory {} {
+    }
+    method initFields_UserFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
 
-# throws Exception
-sub getInstance {
-    my ($self, $hashMap) = @_;
-        return 'org::allbinary::business::user::modules::User'->new($hashMap);
+    method getInstance {hashMap} {
+        return [::User new $hashMap]
+    }
+}
+jregisterclass {org.allbinary.business.user.modules.UserFactory} ::UserFactory {::UserFactoryInterface}
+
+namespace eval ::UserFactory {
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::business::user::UserFactoryInterface ();
-use org::allbinary::business::user::UserInterface ();
-use org::allbinary::business::user::modules::User ();
-
-1;
 

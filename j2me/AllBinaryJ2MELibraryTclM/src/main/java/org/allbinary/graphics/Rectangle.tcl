@@ -23,9 +23,10 @@ oo::class create ::Rectangle {
 
 oo::define ::Rectangle {
     method initDefaults_Rectangle {} {
-        my jset point {}
-        my jset width 0
-        my jset height 0
+        my variable point width height
+        set point {}
+        set width 0
+        set height 0
     }
     method initFields_Rectangle {} {
         
@@ -37,7 +38,6 @@ oo::define ::Rectangle {
     constructor {point width height} {
         my initDefaults_Rectangle
         next
-        my initFields_Rectangle
         my jset point $point
         my jset width $width
         my jset height $height

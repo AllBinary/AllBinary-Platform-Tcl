@@ -11,35 +11,41 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation
 
-# Java interface
-package org::allbinary::input::automation::RemoteFramework;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub connect {
-    my ($self, $host) = @_;
-    die "abstract method connect";
+if {[info object isa class ::RemoteFramework]} {
+    oo::define ::RemoteFramework superclass ::JObject
+} else {
+oo::class create ::RemoteFramework {
+    superclass ::JObject
+}
 }
 
+oo::define ::RemoteFramework {
+    method initDefaults_RemoteFramework {} {
+    }
+    method initFields_RemoteFramework {} {
+        return
+    }
+    
 
-sub disconnect {
-    my ($self, $bc) = @_;
-    die "abstract method disconnect";
+    method connect {host} {
+        ::error [jexception AbstractMethodError connect]
+    }
+    
+
+    method disconnect {bc} {
+        ::error [jexception AbstractMethodError disconnect]
+    }
+    
+
+    method getSystemProperties {bc} {
+        ::error [jexception AbstractMethodError getSystemProperties]
+    }
+}
+jregisterclass {org.allbinary.input.automation.RemoteFramework} ::RemoteFramework
+
+namespace eval ::RemoteFramework {
 }
 
-
-sub getSystemProperties {
-    my ($self, $bc) = @_;
-    die "abstract method getSystemProperties";
-}
-
-# use java::util::Map ();
-use org::osgi::framework::BundleContext ();
-
-1;
 

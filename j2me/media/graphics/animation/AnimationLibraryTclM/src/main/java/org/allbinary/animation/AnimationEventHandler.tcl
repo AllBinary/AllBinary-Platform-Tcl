@@ -30,9 +30,7 @@ oo::define ::AnimationEventHandler {
     }
     
     constructor {} {
-        my initDefaults_AnimationEventHandler
         next
-        my initFields_AnimationEventHandler
     }
     
 }

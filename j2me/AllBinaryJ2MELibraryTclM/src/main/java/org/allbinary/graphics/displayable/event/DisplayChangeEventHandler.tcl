@@ -31,9 +31,7 @@ oo::define ::DisplayChangeEventHandler {
     
     
     constructor {} {
-        my initDefaults_DisplayChangeEventHandler
         next
-        my initFields_DisplayChangeEventHandler
     }
     
 

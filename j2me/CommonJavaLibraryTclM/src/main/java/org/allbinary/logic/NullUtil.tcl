@@ -24,16 +24,17 @@ oo::class create ::NullUtil {
 
 oo::define ::NullUtil {
     method initDefaults_NullUtil {} {
-        my jset NULL_OBJECT {}
-        my jset NULL_CLASS {}
-        my jset NULL_OBJECT_ARRAY {}
-        my jset NULL_CHAR_ARRAY {}
-        my jset NULL_BYTE_ARRAY {}
-        my jset NULL_SHORT_ARRAY_ARRAY {}
-        my jset NULL_INT_ARRAY {}
-        my jset NULL_INT_ARRAY_ARRAY {}
-        my jset NULL_INT_ARRAY_ARRAY_ARRAY {}
-        my jset NULL_FLOAT_ARRAY {}
+        my variable NULL_OBJECT NULL_CLASS NULL_OBJECT_ARRAY NULL_CHAR_ARRAY NULL_BYTE_ARRAY NULL_SHORT_ARRAY_ARRAY NULL_INT_ARRAY NULL_INT_ARRAY_ARRAY NULL_INT_ARRAY_ARRAY_ARRAY NULL_FLOAT_ARRAY
+        set NULL_OBJECT {}
+        set NULL_CLASS {}
+        set NULL_OBJECT_ARRAY {}
+        set NULL_CHAR_ARRAY {}
+        set NULL_BYTE_ARRAY {}
+        set NULL_SHORT_ARRAY_ARRAY {}
+        set NULL_INT_ARRAY {}
+        set NULL_INT_ARRAY_ARRAY {}
+        set NULL_INT_ARRAY_ARRAY_ARRAY {}
+        set NULL_FLOAT_ARRAY {}
     }
     method initFields_NullUtil {} {
         my jset NULL_OBJECT [::JObject new]

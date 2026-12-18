@@ -24,36 +24,37 @@ oo::class create ::UnitLayer {
 
 oo::define ::UnitLayer {
     method initDefaults_UnitLayer {} {
-        my jset basicColorFactory {}
-        my jset groupCommonFactory {}
-        my jset layerPartialCellPositionsUtil {}
-        my jset layerDistanceUtil {}
-        my jset angleFactory {}
-        my jset cellPositionFactory {}
-        my jset maxResourceLoad 0
-        my jset vehicleProperties {}
-        my jset accelerationBasicDecimal {}
-        my jset decelerationBasicDecimal {}
-        my jset trackingEvent {}
-        my jset damageFloaters {}
-        my jset damageFloatersPaintableInterface {}
-        my jset healthBar {}
-        my jset moveSoundInterface {}
-        my jset initResourceAnimation {}
-        my jset resourceAnimation {}
-        my jset initPathAnimation {}
-        my jset pathAnimation {}
-        my jset captionAnimationHelper {}
-        my jset decalAnimation {}
-        my jset waypointLayerInterfaceFactoryInterface {}
-        my jset resourceLoad 0
-        my jset weaponRange 0
-        my jset rtsLogHelper {}
-        my jset rotationAnimationInterfaceP {}
-        my jset movementAngle {}
-        my jset steeringInsideGeographicMapCellPosition {}
-        my jset sensorGeographicMapCellPositionList {}
-        my jset CAPITAL_EVENT {}
+        my variable basicColorFactory groupCommonFactory layerPartialCellPositionsUtil layerDistanceUtil angleFactory cellPositionFactory maxResourceLoad vehicleProperties accelerationBasicDecimal decelerationBasicDecimal trackingEvent damageFloaters damageFloatersPaintableInterface healthBar moveSoundInterface initResourceAnimation resourceAnimation initPathAnimation pathAnimation captionAnimationHelper decalAnimation waypointLayerInterfaceFactoryInterface resourceLoad weaponRange rtsLogHelper rotationAnimationInterfaceP movementAngle steeringInsideGeographicMapCellPosition sensorGeographicMapCellPositionList CAPITAL_EVENT
+        set basicColorFactory {}
+        set groupCommonFactory {}
+        set layerPartialCellPositionsUtil {}
+        set layerDistanceUtil {}
+        set angleFactory {}
+        set cellPositionFactory {}
+        set maxResourceLoad 0
+        set vehicleProperties {}
+        set accelerationBasicDecimal {}
+        set decelerationBasicDecimal {}
+        set trackingEvent {}
+        set damageFloaters {}
+        set damageFloatersPaintableInterface {}
+        set healthBar {}
+        set moveSoundInterface {}
+        set initResourceAnimation {}
+        set resourceAnimation {}
+        set initPathAnimation {}
+        set pathAnimation {}
+        set captionAnimationHelper {}
+        set decalAnimation {}
+        set waypointLayerInterfaceFactoryInterface {}
+        set resourceLoad 0
+        set weaponRange 0
+        set rtsLogHelper {}
+        set rotationAnimationInterfaceP {}
+        set movementAngle {}
+        set steeringInsideGeographicMapCellPosition {}
+        set sensorGeographicMapCellPositionList {}
+        set CAPITAL_EVENT {}
     }
     method initFields_UnitLayer {} {
         my jset basicColorFactory [::BasicColorFactory::getInstance]
@@ -154,10 +155,11 @@ oo::define ::UnitLayer {
     
 
     method updateSensorGeographicMapCellPositionList {} {
+        my variable sensorGeographicMapCellPositionList
         if {[[::VisibleCellPositionsSingleton::getInstance] shouldProcess]} {
             set currentGeographicMapCellPosition [my getCurrentGeographicMapCellPosition]
-            [my jget sensorGeographicMapCellPositionList] clear
-            [my jget sensorGeographicMapCellPositionList] add $currentGeographicMapCellPosition
+            $sensorGeographicMapCellPositionList clear
+            $sensorGeographicMapCellPositionList add $currentGeographicMapCellPosition
             set sensorRange [jint [expr {[my jget weaponRange] * [::UnitLayer::staticGet_SENSOR_RANGE_MULTIPLIER]}]]
             set geographicMapCompositeInterface [my jget allBinaryGameLayerManagerP]
             set geographicMapInterface [[$geographicMapCompositeInterface getGeographicMapInterface] get 0]
@@ -185,8 +187,8 @@ oo::define ::UnitLayer {
             for {set index [jint [expr {$lastColumn - 1}]]} {[expr {$index >= $firstColumn}]} {jpostincr index -1} {
                 for {set index2 [jint [expr {$lastRow - 1}]]} {[expr {$index2 >= $firstRow}]} {jpostincr index2 -1} {
                     set geographicMapCellPosition [$geographicMapCellPositionFactory getAt $index $index2]
-                    if {[expr {![[my jget sensorGeographicMapCellPositionList] contains $geographicMapCellPosition]}]} {
-                        [my jget sensorGeographicMapCellPositionList] add $geographicMapCellPosition
+                    if {[expr {![$sensorGeographicMapCellPositionList contains $geographicMapCellPosition]}]} {
+                        $sensorGeographicMapCellPositionList add $geographicMapCellPosition
                     }
                 }
             }
@@ -198,20 +200,27 @@ oo::define ::UnitLayer {
         return [my jget sensorGeographicMapCellPositionList]
     }
     
-
-    method select {} {
+    method select {args} {
+        if {[llength $args] == 0} {
         my jset pathAnimation [my jget initPathAnimation]
         my [jsupermethod [self class] select]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method deselect {} {
+    method deselect {args} {
+        if {[llength $args] == 0} {
         my jset pathAnimation [[::NullAnimationFactory::getFactoryInstance] getInstance 0]
         my [jsupermethod [self class] deselect]
+            return
+        }
+        return [next {*}$args]
     }
     
 
     method setSelected {selected} {
+        my variable rtsLogHelper
         my [jsupermethod [self class] setSelected] $selected
         if {$selected} {
             if {[my jget debug]} {
@@ -285,13 +294,14 @@ oo::define ::UnitLayer {
     
 
     method initRangeHack {} {
+        my variable basicColorFactory weaponRange
         set basicWeaponPart [[my getPartInterfaceArray] get 0]
         set weaponProperties [$basicWeaponPart getWeaponProperties]
         my jset weaponRange [$weaponProperties getRange]
-        my jset initRangeAnimation [::AdjustedCircleAnimation::createW [my jget weaponRange] [my jget weaponRange] [my getWidth] [[my jget basicColorFactory] jget GREEN]]
-        set sensorRange [jint [expr {[my jget weaponRange] * [::UnitLayer::staticGet_SENSOR_RANGE_MULTIPLIER]}]]
-        my jset initSensorRangeAnimation [::AdjustedCircleAnimation::createW $sensorRange $sensorRange [my getWidth] [[my jget basicColorFactory] jget RED]]
-        [my getUnitWaypointBehavior] initRange [my jget weaponRange]
+        my jset initRangeAnimation [::AdjustedCircleAnimation::createW $weaponRange $weaponRange [my getWidth] [$basicColorFactory jget GREEN]]
+        set sensorRange [jint [expr {$weaponRange * [::UnitLayer::staticGet_SENSOR_RANGE_MULTIPLIER]}]]
+        my jset initSensorRangeAnimation [::AdjustedCircleAnimation::createW $sensorRange $sensorRange [my getWidth] [$basicColorFactory jget RED]]
+        [my getUnitWaypointBehavior] initRange $weaponRange
         [my jget fireTimeHelper] jset delay [jint [$weaponProperties getReloadTime]]
     }
     
@@ -467,42 +477,43 @@ oo::define ::UnitLayer {
     method turnTo {args} {
         if {[llength $args] == 3} {
             lassign $args dx dy targetAngle
+        my variable angleFactory rtsLogHelper movementAngle
         set waypointBehaviorBase [my jget waypointBehaviorBase]
         set nextUnvisitedPathGeographicMapCellPosition [$waypointBehaviorBase getNextUnvisitedPathGeographicMapCellPosition]
         set evading false
         if {[expr {[[my getUnitWaypointBehavior] getSensorAction] == [[::SensorActionFactory::getInstance] jget EVADE]}]} {
-            [my jget rtsLogHelper] evade [self]
+            $rtsLogHelper evade [self]
             set evading true
             set targetAngle [jint [expr {$targetAngle + 180}]]
         }
         set angleInfo [[my jget rotationAnimationInterfaceP] getAngleInfoP]
         set angle [[::FrameUtil::getInstance] adjustAngleToFrameAngle [jint [expr {[jint [$angleInfo getAngle]] - 270}]]]
-        [my jget rtsLogHelper] turnTo [self] $dx $dy $angleInfo $angle [my jget movementAngle] $evading $targetAngle
+        $rtsLogHelper turnTo [self] $dx $dy $angleInfo $angle $movementAngle $evading $targetAngle
         set gameKeyEventFactory [::GameKeyEventFactory::getInstance]
         if {[expr {[expr {$dx == 0}] && [expr {$dy == 0}]}]} {
-            [my jget rtsLogHelper] doneMoving [self]
+            $rtsLogHelper doneMoving [self]
             return true
-        } elseif {[expr {[jint [[my jget movementAngle] getValue]] == $angle}]} {
-            if {[expr {[expr {$dx > 0}] && [expr {[my jget movementAngle] eq [[my jget angleFactory] jget LEFT]}]}]} {
-                [my jget rtsLogHelper] movingLeft [self]
+        } elseif {[expr {[jint [$movementAngle getValue]] == $angle}]} {
+            if {[expr {[expr {$dx > 0}] && [expr {$movementAngle eq [$angleFactory jget LEFT]}]}]} {
+                $rtsLogHelper movingLeft [self]
                 return false
             }
-            if {[expr {[expr {$dx < 0}] && [expr {[my jget movementAngle] eq [[my jget angleFactory] jget RIGHT]}]}]} {
-                [my jget rtsLogHelper] movingRight [self]
+            if {[expr {[expr {$dx < 0}] && [expr {$movementAngle eq [$angleFactory jget RIGHT]}]}]} {
+                $rtsLogHelper movingRight [self]
                 return false
             }
-            if {[expr {[expr {$dy > 0}] && [expr {[my jget movementAngle] eq [[my jget angleFactory] jget UP]}]}]} {
-                [my jget rtsLogHelper] movingUp [self]
+            if {[expr {[expr {$dy > 0}] && [expr {$movementAngle eq [$angleFactory jget UP]}]}]} {
+                $rtsLogHelper movingUp [self]
                 return false
             }
-            if {[expr {[expr {$dy < 0}] && [expr {[my jget movementAngle] eq [[my jget angleFactory] jget DOWN]}]}]} {
-                [my jget rtsLogHelper] movingDown [self]
+            if {[expr {[expr {$dy < 0}] && [expr {$movementAngle eq [$angleFactory jget DOWN]}]}]} {
+                $rtsLogHelper movingDown [self]
                 return false
             }
-            [my jget rtsLogHelper] currentMoveEnded [self]
-            if {[expr {[expr {[my jget movementAngle] eq [[my jget angleFactory] jget LEFT]}] || [expr {[my jget movementAngle] eq [[my jget angleFactory] jget RIGHT]}]}]} {
+            $rtsLogHelper currentMoveEnded [self]
+            if {[expr {[expr {$movementAngle eq [$angleFactory jget LEFT]}] || [expr {$movementAngle eq [$angleFactory jget RIGHT]}]}]} {
                 my handleDeltalY $dx $dy
-            } elseif {[expr {[expr {[my jget movementAngle] eq [[my jget angleFactory] jget UP]}] || [expr {[my jget movementAngle] eq [[my jget angleFactory] jget DOWN]}]}]} {
+            } elseif {[expr {[expr {$movementAngle eq [$angleFactory jget UP]}] || [expr {$movementAngle eq [$angleFactory jget DOWN]}]}]} {
                 my handleDeltalX $dx $dy
             }
             return true
@@ -517,17 +528,17 @@ oo::define ::UnitLayer {
                         my handleDeltalY $dx $dy
                     }
                 }
-                set deltaAngle2 [expr {[[my jget movementAngle] getValue] - $angle}]
+                set deltaAngle2 [expr {[$movementAngle getValue] - $angle}]
                 if {[expr {$deltaAngle2 > 0}]} {
-                    [my jget rtsLogHelper] rotateRight [self]
+                    $rtsLogHelper rotateRight [self]
                     [my getGameKeyEventList] add [$gameKeyEventFactory getInstanceForKey [self] [::Canvas::staticGet_RIGHT]]
                 } else {
-                    [my jget rtsLogHelper] rotateLeft [self]
+                    $rtsLogHelper rotateLeft [self]
                     [my getGameKeyEventList] add [$gameKeyEventFactory getInstanceForKey [self] [::Canvas::staticGet_LEFT]]
                 }
                 return true
             } else {
-                [my jget rtsLogHelper] noRotation [self]
+                $rtsLogHelper noRotation [self]
             }
             return false
         }
@@ -538,30 +549,32 @@ oo::define ::UnitLayer {
     
 
     method handleDeltalX {dx dy} {
+        my variable angleFactory movementAngle steeringInsideGeographicMapCellPosition
         set waypointBehaviorBase [my jget waypointBehaviorBase]
         set nextUnvisitedPathGeographicMapCellPosition [$waypointBehaviorBase getNextUnvisitedPathGeographicMapCellPosition]
         if {[expr {$dx > 0}]} {
-            my jset movementAngle [[my jget angleFactory] jget LEFT]
+            my jset movementAngle [$angleFactory jget LEFT]
             my jset steeringInsideGeographicMapCellPosition $nextUnvisitedPathGeographicMapCellPosition
         } else {
-            my jset movementAngle [[my jget angleFactory] jget RIGHT]
+            my jset movementAngle [$angleFactory jget RIGHT]
             my jset steeringInsideGeographicMapCellPosition $nextUnvisitedPathGeographicMapCellPosition
         }
-        [my jget rtsLogHelper] handle [self] [my jget movementAngle]
+        [my jget rtsLogHelper] handle [self] $movementAngle
     }
     
 
     method handleDeltalY {dx dy} {
+        my variable angleFactory movementAngle steeringInsideGeographicMapCellPosition
         set waypointBehaviorBase [my jget waypointBehaviorBase]
         set nextUnvisitedPathGeographicMapCellPosition [$waypointBehaviorBase getNextUnvisitedPathGeographicMapCellPosition]
         if {[expr {$dy > 0}]} {
-            my jset movementAngle [[my jget angleFactory] jget UP]
+            my jset movementAngle [$angleFactory jget UP]
             my jset steeringInsideGeographicMapCellPosition $nextUnvisitedPathGeographicMapCellPosition
         } else {
-            my jset movementAngle [[my jget angleFactory] jget DOWN]
+            my jset movementAngle [$angleFactory jget DOWN]
             my jset steeringInsideGeographicMapCellPosition $nextUnvisitedPathGeographicMapCellPosition
         }
-        [my jget rtsLogHelper] handle [self] [my jget movementAngle]
+        [my jget rtsLogHelper] handle [self] $movementAngle
     }
     
 
@@ -583,15 +596,16 @@ oo::define ::UnitLayer {
     
 
     method fireOrMove {} {
+        my variable basicColorFactory captionAnimationHelper
         set gameKeyEventFactory [::GameKeyEventFactory::getInstance]
         if {[[my getUnitWaypointBehavior] needToMove]} {
             [my jget rtsLayer2LogHelper] steeringUp [self]
-            if {[expr {[my jget showMoreCaptionStates] && [expr {![[my jget captionAnimationHelper] isShowing]}]}]} {
-                [my jget captionAnimationHelper] update [::UnitLayer::staticGet_MOVE] [[my jget basicColorFactory] jget GREEN]
+            if {[expr {[my jget showMoreCaptionStates] && [expr {![$captionAnimationHelper isShowing]}]}]} {
+                $captionAnimationHelper update [::UnitLayer::staticGet_MOVE] [$basicColorFactory jget GREEN]
             }
             [my getGameKeyEventList] add [$gameKeyEventFactory getInstanceForKey [self] [::Canvas::staticGet_UP]]
         } else {
-            [my jget captionAnimationHelper] update [[::CommonPhoneStrings::getInstance] jget FIRE] [[my jget basicColorFactory] jget RED]
+            $captionAnimationHelper update [[::CommonPhoneStrings::getInstance] jget FIRE] [$basicColorFactory jget RED]
             [my jget rtsLayer2LogHelper] steeringFireOrStop [self]
             my allStop
             [my getGameKeyEventList] add [$gameKeyEventFactory getInstanceForKey [self] [::Canvas::staticGet_KEY_NUM0]]
@@ -759,9 +773,10 @@ oo::define ::UnitLayer {
     
 
     method handleCost {ownerLayer} {
+        my variable CAPITAL_EVENT
         if {[expr {[my getLoad] > 0}]} {
-            [my jget CAPITAL_EVENT] setValue [my getLoad]
-            [::CapitalEventHandlerFactory::getInstance [[$ownerLayer getGroupInterface] get 0]] fireEvent [my jget CAPITAL_EVENT]
+            $CAPITAL_EVENT setValue [my getLoad]
+            [::CapitalEventHandlerFactory::getInstance [[$ownerLayer getGroupInterface] get 0]] fireEvent $CAPITAL_EVENT
             my setLoad 0
         }
     }

@@ -11,142 +11,133 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.actions.script.condition.processors.input
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicProfileActionScriptProcessor}
 
-package org::allbinary::input::automation::actions::script::condition::processors::input::BasicProfileActionScriptInput;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::input::automation::actions::script::condition::processors::BasicProfileActionScriptProcessor','org::allbinary::input::automation::actions::script::condition::processors::input::ProfileActionScriptInputInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{inputRobotInterface} = undef;
-    $self->{time} = 0;
+if {[info object isa class ::BasicProfileActionScriptInput]} {
+    oo::define ::BasicProfileActionScriptInput superclass ::BasicProfileActionScriptProcessor
+} else {
+oo::class create ::BasicProfileActionScriptInput {
+    superclass ::BasicProfileActionScriptProcessor
+}
 }
 
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new2(@arguments) if scalar(@arguments) == 2;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of BasicProfileActionScriptInput takes " . scalar(@arguments) . " arguments";
-}
-
-
-sub _new2 {
-    my ($class, $label, $node) = @_;
-    my $self = $class->SUPER::new($label, $node);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{logUtil}->putF($self->{commonStrings}->{START} . $label, $self, $self->{commonStrings}->{CONSTRUCTOR});
-        my $actionNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($org::allbinary::input::automation::actions::script::condition::processors::input::GenericProfileActionScriptInputData::TYPE, $node->getChildNodes());
-        my $inputTypeString = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($actionNode);
-        my $timeNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNodeNoThrow($org::allbinary::input::automation::actions::script::condition::processors::input::GenericProfileActionScriptInputData::DELAY, $node->getChildNodes());
-        if (defined($timeNode)) {
-            my $delayString = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($timeNode);
-            $self->setTime(int(("" . ($delayString))));
-        } else {
-            $self->setTime(0);
+oo::define ::BasicProfileActionScriptInput {
+    method initDefaults_BasicProfileActionScriptInput {} {
+        my variable logUtil inputRobotInterface time
+        set logUtil {}
+        set inputRobotInterface {}
+        set time 0
+    }
+    method initFields_BasicProfileActionScriptInput {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        return
+    }
+    
+    constructor {args} {
+        my initDefaults_BasicProfileActionScriptInput
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 2} {
+                lassign $jctorArgs label node
+                lappend jctorCalls [list jctor_BasicProfileActionScriptInput_1 {*}$jctorArgs]
+                next $label $node
+                my initFields_BasicProfileActionScriptInput
+                break
+            }
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs label
+                lappend jctorCalls [list jctor_BasicProfileActionScriptInput_2 {*}$jctorArgs]
+                next $label
+                my initFields_BasicProfileActionScriptInput
+                break
+            }
+            ::error "No matching BasicProfileActionScriptInput constructor for [llength $jctorArgs] arguments"
         }
-        $self->setInputRobotInterface('org::allbinary::input::automation::robot::InputRobotFactory'->getInstance()->get($inputTypeString));
-    return $self;
-}
-
-
-sub _new1 {
-    my ($class, $label) = @_;
-    my $self = $class->SUPER::new($label);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{logUtil}->putF($self->{commonStrings}->{START} . $label, $self, $self->{commonStrings}->{CONSTRUCTOR});
-        my $inputRobotFactory = 'org::allbinary::input::automation::robot::InputRobotFactory'->getInstance();
-        my $hashtable = $inputRobotFactory->get();
-        my $set = $hashtable->keySet();
-        my $iterator = $set->iterator();
-        $self->setInputRobotInterface($inputRobotFactory->get($iterator->next()));
-        $self->setTime(0);
-    return $self;
-}
-
-
-sub getTime {
-    my ($self) = @_;
-        return $self->{time};
-}
-
-
-sub setTime {
-    my ($self, $time) = @_;
-        $self->{time} = $time;
-}
-
-
-sub BasicProfileActionScriptInput_toHashMap {
-    my ($self) = @_;
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $hashMap->put($org::allbinary::input::automation::actions::script::condition::processors::input::GenericProfileActionScriptInputData::TYPE, $self->getInputRobotInterface()->getName());
-        $hashMap->put($org::allbinary::input::automation::actions::script::condition::processors::input::GenericProfileActionScriptInputData::DELAY, ("" . ($self->getTime())));
-        $self->{logUtil}->putF("HashMap: " . $hashMap->toString(), $self, "toHashMap()");
-        return $hashMap;
-}
-
-
-# throws Exception
-sub toXmlNode {
-    my ($self, $document) = @_;
-        my $node = 'org::allbinary::data::tree::dom::ModDomHelper'->createNodeWithValueNodes($document, $org::allbinary::input::automation::actions::script::condition::processors::input::GenericProfileActionScriptInputData::NAME, $self->BasicProfileActionScriptInput_toHashMap());
-        return $node;
-}
-
-
-sub setInputRobotInterface {
-    my ($self, $inputRobotInterface) = @_;
-        $self->{inputRobotInterface} = $inputRobotInterface;
-}
-
-
-sub getInputRobotInterface {
-    my ($self) = @_;
-        return $self->{inputRobotInterface};
-}
-
-
-sub toString {
-    my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($self->SUPER::toString());
-        $stringBuffer->append(" Input Type: ");
-        if (defined($self->getInputRobotInterface())) {
-            $stringBuffer->append($self->getInputRobotInterface()->getName());
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_BasicProfileActionScriptInput_1 {label node} {
+        
+        [my jget logUtil] putF [string cat [[my jget commonStrings] jget START] $label] [self] [[my jget commonStrings] jget CONSTRUCTOR]
+        set actionNode [::DomSearchHelper::getNode [::GenericProfileActionScriptInputData::staticGet_TYPE] [$node getChildNodes]]
+        set inputTypeString [::DomNodeHelper::getTextNodeValue $actionNode]
+        set timeNode [::DomSearchHelper::getNodeNoThrow [::GenericProfileActionScriptInputData::staticGet_DELAY] [$node getChildNodes]]
+        if {[expr {$timeNode ne {}}]} {
+            set delayString [::DomNodeHelper::getTextNodeValue $timeNode]
+            my setTime [junbox [jstr $delayString] intValue]
         } else {
-            $stringBuffer->append('org::allbinary::logic::string::StringUtil'->getInstance()->{NULL_STRING});
+            my setTime 0
         }
-        $stringBuffer->append(" Time: ");
-        $stringBuffer->appendlong($self->getTime());
-        return $stringBuffer->toString();
+        my setInputRobotInterface [[::InputRobotFactory::getInstance] get $inputTypeString]
+    }
+    
+    method jctor_BasicProfileActionScriptInput_2 {label} {
+        
+        [my jget logUtil] putF [string cat [[my jget commonStrings] jget START] $label] [self] [[my jget commonStrings] jget CONSTRUCTOR]
+        set inputRobotFactory [::InputRobotFactory::getInstance]
+        set hashtable [$inputRobotFactory get]
+        set set [$hashtable keySet]
+        set iterator [$set iterator]
+        my setInputRobotInterface [$inputRobotFactory get [$iterator next]]
+        my setTime 0
+    }
+    
+
+    method getTime {} {
+        return [my jget time]
+    }
+    
+
+    method setTime {time} {
+        my jset time $time
+    }
+    
+
+    method BasicProfileActionScriptInput_toHashMap {} {
+        set hashMap [[::StdUtil::getInstance] createHashMap]
+        $hashMap put [::GenericProfileActionScriptInputData::staticGet_TYPE] [[my getInputRobotInterface] getName]
+        $hashMap put [::GenericProfileActionScriptInputData::staticGet_DELAY] [jstr [my getTime]]
+        [my jget logUtil] putF [string cat "HashMap: " [jstr $hashMap]] [self] "toHashMap()"
+        return $hashMap
+    }
+    
+
+    method toXmlNode {document} {
+        set node [::ModDomHelper::createNodeWithValueNodes $document [::GenericProfileActionScriptInputData::staticGet_NAME] [my BasicProfileActionScriptInput_toHashMap]]
+        return $node
+    }
+    
+
+    method setInputRobotInterface {inputRobotInterface} {
+        my jset inputRobotInterface $inputRobotInterface
+    }
+    
+
+    method getInputRobotInterface {} {
+        return [my jget inputRobotInterface]
+    }
+    
+
+    method toString {} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [my [jsupermethod [self class] toString]]
+        $stringBuffer append " Input Type: "
+        if {[expr {[my getInputRobotInterface] ne {}}]} {
+            $stringBuffer append [[my getInputRobotInterface] getName]
+        } else {
+            $stringBuffer append [[::StringUtil::getInstance] jget NULL_STRING]
+        }
+        $stringBuffer append " Time: "
+        $stringBuffer appendlong [my getTime]
+        return [jstr $stringBuffer]
+    }
+}
+jregisterclass {org.allbinary.input.automation.actions.script.condition.processors.input.BasicProfileActionScriptInput} ::BasicProfileActionScriptInput {::ProfileActionScriptInputInterface}
+
+namespace eval ::BasicProfileActionScriptInput {
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-use java::util::Iterator ();
-# use java::util::Set ();
-use org::allbinary::data::tree::dom::DomNodeHelper ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::input::automation::actions::script::condition::processors::BasicProfileActionScriptProcessor ();
-use org::allbinary::input::automation::robot::InputRobotFactory ();
-use org::allbinary::input::automation::robot::InputRobotInterface ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::util::ABHashtable ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::input::automation::actions::script::condition::processors::input::ProfileActionScriptInputInterface ();
-use org::allbinary::input::automation::actions::script::condition::processors::input::GenericProfileActionScriptInputData ();
-
-1;
 

@@ -11,31 +11,34 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.data
 
-package org::allbinary::logic::visual::transform::data::TransformDocumentFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::TransformDocumentFactory]} {
+    oo::define ::TransformDocumentFactory superclass ::JObject
+} else {
+oo::class create ::TransformDocumentFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::TransformDocumentFactory {
+    method initDefaults_TransformDocumentFactory {} {
+    }
+    method initFields_TransformDocumentFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.logic.visual.transform.data.TransformDocumentFactory} ::TransformDocumentFactory
 
-# throws Exception
-sub getInstance {
-    my ($class) = @_;
-        return 'org::allbinary::logic::visual::transform::data::TransformDocument'->new();
+namespace eval ::TransformDocumentFactory {
+    proc getInstance {} {
+        return [::TransformDocument new]
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::visual::transform::data::TransformDocument ();
-
-1;
 

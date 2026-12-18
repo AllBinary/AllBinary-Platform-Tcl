@@ -23,10 +23,11 @@ oo::class create ::WaypointBehaviorBase {
 
 oo::define ::WaypointBehaviorBase {
     method initDefaults_WaypointBehaviorBase {} {
-        my jset ownedWaypointList {}
-        my jset waypointOverridesAttacking false
-        my jset waypoint {}
-        my jset steeringVisitorList {}
+        my variable ownedWaypointList waypointOverridesAttacking waypoint steeringVisitorList
+        set ownedWaypointList {}
+        set waypointOverridesAttacking false
+        set waypoint {}
+        set steeringVisitorList {}
     }
     method initFields_WaypointBehaviorBase {} {
         

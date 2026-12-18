@@ -29,9 +29,7 @@ oo::define ::MotionGestureReceiveInterfaceFactory {
     }
 
     constructor {} {
-        my initDefaults_MotionGestureReceiveInterfaceFactory
         next
-        my initFields_MotionGestureReceiveInterfaceFactory
     }
     
 }

@@ -30,9 +30,7 @@ oo::define ::OpenGLVUtil {
     }
 
     constructor {} {
-        my initDefaults_OpenGLVUtil
         next
-        my initFields_OpenGLVUtil
     }
     
 }

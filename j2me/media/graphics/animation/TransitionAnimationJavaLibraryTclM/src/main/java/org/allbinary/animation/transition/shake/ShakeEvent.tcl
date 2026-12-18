@@ -29,9 +29,7 @@ oo::define ::ShakeEvent {
     }
     
     constructor {} {
-        my initDefaults_ShakeEvent
         next
-        my initFields_ShakeEvent
     }
 }
 jregisterclass {org.allbinary.animation.transition.shake.ShakeEvent} ::ShakeEvent

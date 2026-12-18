@@ -31,9 +31,7 @@ oo::define ::SystemProperties {
     
     
     constructor {} {
-        my initDefaults_SystemProperties
         next
-        my initFields_SystemProperties
     }
     
 

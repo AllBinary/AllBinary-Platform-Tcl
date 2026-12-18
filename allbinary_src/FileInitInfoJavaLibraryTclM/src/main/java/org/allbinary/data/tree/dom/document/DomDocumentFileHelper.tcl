@@ -11,69 +11,61 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tree.dom.document
 
-package org::allbinary::data::tree::dom::document::DomDocumentFileHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::DomDocumentFileHelper]} {
+    oo::define ::DomDocumentFileHelper superclass ::JObject
+} else {
+oo::class create ::DomDocumentFileHelper {
+    superclass ::JObject
+}
 }
 
+oo::define ::DomDocumentFileHelper {
+    method initDefaults_DomDocumentFileHelper {} {
+    }
+    method initFields_DomDocumentFileHelper {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+    
+}
+jregisterclass {org.allbinary.data.tree.dom.document.DomDocumentFileHelper} ::DomDocumentFileHelper
 
-# throws Exception
-sub createDocument {
-    my ($class, $xmlFile) = @_;
+namespace eval ::DomDocumentFileHelper {
+    proc createDocument {xmlFile} {
         try {
-            return 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create('org::allbinary::logic::io::AbFileInputStream'->createFromAbFile($xmlFile));
-        } catch ($e) {
-            die $e;
+            return [::DomDocumentHelper::create [::AbFileInputStream::createFromAbFile $xmlFile]]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error $e
         }
-}
-
-
-# throws Exception
-sub save {
-    my ($class, $file, $document) = @_;
-        my $dataOutputStream = undef;
+    }
+    proc save {file document} {
+        set dataOutputStream {}
         try {
-            my $copyTransformerFactory = 'javax::xml::transform::TransformerFactory'->newInstance();
-            my $copyTransformer = $copyTransformerFactory->newTransformer();
-            my $domSource = 'javax::xml::transform::dom::DOMSource'->new($document);
-            if ($file->isFile()) {
-                $file->delete();
+            set copyTransformerFactory [::TransformerFactory::newInstance]
+            set copyTransformer [$copyTransformerFactory newTransformer]
+            set domSource [::DOMSource new $document]
+            if {[$file isFile]} {
+                $file delete
             }
-            $file->createNewFile();
-            $dataOutputStream = 'org::allbinary::logic::io::DataOutputStreamFactory'->getInstance()->getInstanceForAbFile($file);
-            my $streamResult = 'javax::xml::transform::stream::StreamResult'->new($dataOutputStream);
-            $copyTransformer->transform($domSource, $streamResult);
-            $dataOutputStream->flush();
-        } catch ($e) {
-            die $e;
+            $file createNewFile
+            set dataOutputStream [[::DataOutputStreamFactory::getInstance] getInstanceForAbFile $file]
+            set streamResult [::StreamResult new $dataOutputStream]
+            $copyTransformer transform $domSource $streamResult
+            $dataOutputStream flush
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error $e
         } finally {
-            'org::allbinary::logic::io::StreamUtil'->getInstance()->close($dataOutputStream);
+            [::StreamUtil::getInstance] close $dataOutputStream
         }
+    }
 }
 
-use java::lang::Object ();
-# use javax::xml::transform::Transformer ();
-# use javax::xml::transform::TransformerFactory ();
-# use javax::xml::transform::dom::DOMSource ();
-# use javax::xml::transform::stream::StreamResult ();
-use org::allbinary::logic::io::AbDataOutputStream ();
-use org::allbinary::logic::io::AbFileInputStream ();
-use org::allbinary::logic::io::DataOutputStreamFactory ();
-use org::allbinary::logic::io::StreamUtil ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::w3c::dom::Document ();
-use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
-
-1;
 

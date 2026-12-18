@@ -11,106 +11,113 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package admin.taghelpers
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ModifyTable}
 
-package admin::taghelpers::DownloadItemsRequestHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'admin::taghelpers::ModifyTable';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{downloadableItem} = undef;
+if {[info object isa class ::DownloadItemsRequestHelper]} {
+    oo::define ::DownloadItemsRequestHelper superclass ::ModifyTable
+} else {
+oo::class create ::DownloadItemsRequestHelper {
+    superclass ::ModifyTable
+}
 }
 
-
-sub new {
-    my ($class, $hashMap, $pageContext) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        my $inventoryTag = $hashMap->get($admin::tags::AbTagData::PARENT);
-        my $inventoryItemViewParentTagHelper = 'admin::taghelpers::InventoryItemViewParentTagHelper'->getInstance();
-        my $downloadableInventoryItemView = $inventoryItemViewParentTagHelper->getDownloadableInventoryItemView($inventoryTag);
-        $self->{downloadableItem} = $downloadableInventoryItemView->getDownloadableItem();
-    return $self;
-}
-
-
-sub insert {
-    my ($self) = @_;
+oo::define ::DownloadItemsRequestHelper {
+    method initDefaults_DownloadItemsRequestHelper {} {
+        my variable logUtil downloadableItem
+        set logUtil {}
+        set downloadableItem {}
+    }
+    method initFields_DownloadItemsRequestHelper {} {
+        my jset logUtil [::LogUtil::getInstance]
+        
+        return
+    }
+    
+    constructor {hashMap pageContext} {
+        my initDefaults_DownloadItemsRequestHelper
+        next
+        my initFields_DownloadItemsRequestHelper
+        set inventoryTag [$hashMap get [::AbTagData::staticGet_PARENT]]
+        set inventoryItemViewParentTagHelper [::InventoryItemViewParentTagHelper::getInstance]
+        set downloadableInventoryItemView [$inventoryItemViewParentTagHelper getDownloadableInventoryItemView $inventoryTag]
+        my jset downloadableItem [$downloadableInventoryItemView getDownloadableItem]
+    }
+    
+    method insert {args} {
+        if {[llength $args] == 0} {
+        my variable logUtil downloadableItem
         try {
-            my $vector = $self->{downloadableItem}->toVector();
-            'org::allbinary::data::tables::user::commerce::inventory::item::downloads::DownloadItemsEntityFactory'->getInstance()->getDownloadItemsEntityInstance()->insert($vector);
-            my $success = "Successfully inserted " . $self->{downloadableItem}->getId() . " into downloaditems table";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "insert()");
+            set vector [$downloadableItem toVector]
+            [[::DownloadItemsEntityFactory::getInstance] getDownloadItemsEntityInstance] insert $vector
+            set success [string cat [string cat "Successfully inserted " [$downloadableItem getId]] " into downloaditems table"]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "insert()"
             }
-            return $success;
-        } catch ($e) {
-            my $error = "Failed to insert " . $self->{downloadableItem}->getId() . " into downloaditems table";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "inserts()", $e);
+            return $success
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error [string cat [string cat "Failed to insert " [$downloadableItem getId]] " into downloaditems table"]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "inserts()" $e
             }
-            return $error;
+            return $error
         }
-}
-
-
-sub delete {
-    my ($self) = @_;
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    method delete {args} {
+        if {[llength $args] == 0} {
+        my variable logUtil
         try {
-            'org::allbinary::data::tables::user::commerce::inventory::item::downloads::DownloadItemsEntityFactory'->getInstance()->getDownloadItemsEntityInstance()->delete($self->{downloadableItem}->getId());
-            my $success = "Successfully deleted";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($success, $self, "delete()");
+            [[::DownloadItemsEntityFactory::getInstance] getDownloadItemsEntityInstance] delete [[my jget downloadableItem] getId]
+            set success "Successfully deleted"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF $success [self] "delete()"
             }
-            return $success;
-        } catch ($e) {
-            my $error = "Failed to delete";
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "delete()", $e);
+            return $success
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error "Failed to delete"
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "delete()" $e
             }
-            return $error;
+            return $error
         }
-}
-
-
-sub update {
-    my ($self) = @_;
+            return
+        }
+        return [next {*}$args]
+    }
+    
+    method update {args} {
+        if {[llength $args] == 0} {
+        my variable logUtil downloadableItem
         try {
-            my $success = "Update Successful";
-            my $values = $self->{downloadableItem}->toHashMap();
-            'org::allbinary::data::tables::user::commerce::inventory::item::downloads::DownloadItemsEntityFactory'->getInstance()->getDownloadItemsEntityInstance()->update($values);
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF($self->{downloadableItem}->getId() + 'org::allbinary::string::CommonSeps'->getInstance()->{SPACE} . $success, $self, "update()");
+            set success "Update Successful"
+            set values [$downloadableItem toHashMap]
+            [[::DownloadItemsEntityFactory::getInstance] getDownloadItemsEntityInstance] update $values
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGS]]} {
+                $logUtil putF [string cat [string cat [$downloadableItem getId] [[::CommonSeps::getInstance] jget SPACE]] $success] [self] "update()"
             }
-            return $success;
-        } catch ($e) {
-            my $error = "Failed to update: " . $self->{downloadableItem}->getId();
-            if ($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($admin::taghelpers::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLTAGSERROR})) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "update()", $e);
+            return $success
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            set error [string cat "Failed to update: " [$downloadableItem getId]]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLTAGSERROR]]} {
+                $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] "update()" $e
             }
-            return $error;
+            return $error
         }
+            return
+        }
+        return [next {*}$args]
+    }
+}
+jregisterclass {admin.taghelpers.DownloadItemsRequestHelper} ::DownloadItemsRequestHelper
+
+namespace eval ::DownloadItemsRequestHelper {
 }
 
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-# use javax::servlet::jsp::PageContext ();
-use admin::tags::AbTagData ();
-use org::allbinary::business::user::commerce::inventory::item::download::DownloadableItem ();
-use org::allbinary::data::tables::user::commerce::inventory::item::downloads::DownloadItemsEntityFactory ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonSeps ();
-use tags::HelperTag ();
-use views::admin::inventory::download::DownloadableInventoryItemView ();
-use admin::taghelpers::ModifyTable ();
-use admin::taghelpers::InventoryItemViewParentTagHelper ();
-
-1;
 

@@ -32,9 +32,7 @@ oo::define ::PathFindingThreadPool {
     
     
     constructor {poolName numThreads priority} {
-        my initDefaults_PathFindingThreadPool
         next $poolName $numThreads [::ThreadPool::staticGet_NORMAL_PRIORITY]
-        my initFields_PathFindingThreadPool
     }
     
 

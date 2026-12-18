@@ -30,9 +30,7 @@ oo::define ::GameAdState {
     }
     
     constructor {adConfiguration} {
-        my initDefaults_GameAdState
         next $adConfiguration
-        my initFields_GameAdState
         [::VirtualKeyboardEventHandler::getInstance] addListenerInterface [self]
     }
     

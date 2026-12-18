@@ -24,7 +24,8 @@ oo::class create ::KeyFactoryInitializer {
 
 oo::define ::KeyFactoryInitializer {
     method initDefaults_KeyFactoryInitializer {} {
-        my jset logUtil {}
+        my variable logUtil
+        set logUtil {}
     }
     method initFields_KeyFactoryInitializer {} {
         my jset logUtil [::LogUtil::getInstance]

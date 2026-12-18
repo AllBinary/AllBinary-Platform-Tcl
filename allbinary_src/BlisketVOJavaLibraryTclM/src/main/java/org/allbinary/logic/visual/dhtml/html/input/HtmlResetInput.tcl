@@ -11,23 +11,30 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.dhtml.html.input
 
-package org::allbinary::logic::visual::dhtml::html::input::HtmlResetInput;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::HtmlResetInput]} {
+    oo::define ::HtmlResetInput superclass ::JObject
+} else {
+oo::class create ::HtmlResetInput {
+    superclass ::JObject
+}
 }
 
-use java::lang::Object ();
+oo::define ::HtmlResetInput {
+    method initDefaults_HtmlResetInput {} {
+    }
+    method initFields_HtmlResetInput {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+}
+jregisterclass {org.allbinary.logic.visual.dhtml.html.input.HtmlResetInput} ::HtmlResetInput
 
-1;
+namespace eval ::HtmlResetInput {
+}
+
 

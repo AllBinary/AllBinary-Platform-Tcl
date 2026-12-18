@@ -11,63 +11,72 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.info.objectConfig.generator
 
-package org::allbinary::logic::visual::transform::info::objectConfig::generator::TransformInfoObjectConfigGeneratorFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::logic::visual::transform::info::objectConfig::generator::TransformInfoObjectConfigGeneratorFactoryInterface';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::visual::transform::info::objectConfig::generator::TransformInfoObjectConfigGeneratorFactory'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::TransformInfoObjectConfigGeneratorFactory]} {
+    oo::define ::TransformInfoObjectConfigGeneratorFactory superclass ::JObject
+} else {
+oo::class create ::TransformInfoObjectConfigGeneratorFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::TransformInfoObjectConfigGeneratorFactory {
+    method initDefaults_TransformInfoObjectConfigGeneratorFactory {} {
+        my variable logUtil
+        set logUtil {}
+    }
+    method initFields_TransformInfoObjectConfigGeneratorFactory {} {
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    
+    constructor {} {
+        my initDefaults_TransformInfoObjectConfigGeneratorFactory
+        next
+        my initFields_TransformInfoObjectConfigGeneratorFactory
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::visual::transform::info::objectConfig::generator::TransformInfoObjectConfigGeneratorFactory::instance;
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($self, $transformInfoInterface) = @_;
-        my $type = $transformInfoInterface->getObjectConfigInterface()->getOutputTypeName();
-        if ($org::allbinary::logic::visual::transform::info::objectConfig::generator::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($org::allbinary::logic::visual::transform::info::objectConfig::generator::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{VIEW})) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            $self->{logUtil}->putF("Generating Instance for type: " . $type, $self, $commonStrings->{GET_INSTANCE});
+    method getInstance {transformInfoInterface} {
+        set type [[$transformInfoInterface getObjectConfigInterface] getOutputTypeName]
+        if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget VIEW]]} {
+            set commonStrings [::CommonStrings::getInstance]
+            [my jget logUtil] putF [string cat "Generating Instance for type: " $type] [self] [$commonStrings jget GET_INSTANCE]
         }
-        if (!defined($type) || ($type cmp 'org::allbinary::logic::io::InputOutputTypeData'->getInstance()->{RESPONSE}) == 0 || $transformInfoInterface->isChild()) {
-            return 'org::allbinary::logic::visual::transform::info::objectConfig::generator::BasicGenerator'->new();
-        } elsif (($type cmp 'org::allbinary::logic::io::InputOutputTypeData'->getInstance()->{FILE}) == 0) {
-            return 'org::allbinary::logic::visual::transform::info::objectConfig::generator::StoreFileGenerator'->new($transformInfoInterface);
+        if {[expr {[expr {[expr {$type eq {}}] || [expr {[jcompareto $type [[::InputOutputTypeData::getInstance] jget RESPONSE]] == 0}]}] || [$transformInfoInterface isChild]}]} {
+            return [::BasicGenerator new]
+        } elseif {[expr {[jcompareto $type [[::InputOutputTypeData::getInstance] jget FILE]] == 0}]} {
+            return [::StoreFileGenerator new $transformInfoInterface]
         } else {
-            die ("No Such TransformInfoObjectConfigGenerator Type");
+            ::error [jexception Exception "No Such TransformInfoObjectConfigGenerator Type"]
         }
+    }
+}
+jregisterclass {org.allbinary.logic.visual.transform.info.objectConfig.generator.TransformInfoObjectConfigGeneratorFactory} ::TransformInfoObjectConfigGeneratorFactory {::TransformInfoObjectConfigGeneratorFactoryInterface}
+
+namespace eval ::TransformInfoObjectConfigGeneratorFactory {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::TransformInfoObjectConfigGeneratorFactory new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::TransformInfoObjectConfigGeneratorFactory::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::InputOutputTypeData ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::visual::transform::info::objectConfig::generator::TransformInfoObjectConfigGeneratorFactoryInterface ();
-use org::allbinary::logic::visual::transform::info::objectConfig::generator::StoreFileGenerator ();
-use org::allbinary::logic::visual::transform::info::objectConfig::generator::BasicGenerator ();
-
-1;
 

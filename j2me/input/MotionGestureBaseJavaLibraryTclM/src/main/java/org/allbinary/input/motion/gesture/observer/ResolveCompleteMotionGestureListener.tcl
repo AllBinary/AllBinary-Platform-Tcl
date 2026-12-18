@@ -23,7 +23,8 @@ oo::class create ::ResolveCompleteMotionGestureListener {
 
 oo::define ::ResolveCompleteMotionGestureListener {
     method initDefaults_ResolveCompleteMotionGestureListener {} {
-        my jset logUtil {}
+        my variable logUtil
+        set logUtil {}
     }
     method initFields_ResolveCompleteMotionGestureListener {} {
         my jset logUtil [::LogUtil::getInstance]

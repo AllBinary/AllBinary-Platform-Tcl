@@ -24,8 +24,9 @@ oo::class create ::DestroyableSimpleBehavior {
 
 oo::define ::DestroyableSimpleBehavior {
     method initDefaults_DestroyableSimpleBehavior {} {
-        my jset ownerLayer {}
-        my jset destroyed false
+        my variable ownerLayer destroyed
+        set ownerLayer {}
+        set destroyed false
     }
     method initFields_DestroyableSimpleBehavior {} {
         

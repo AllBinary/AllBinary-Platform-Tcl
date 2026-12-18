@@ -11,51 +11,52 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.shipping.modules
 
-package org::allbinary::business::user::commerce::shipping::modules::UpsShippingModule;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::business::user::commerce::shipping::modules::ShippingInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{name} = "UPS";
-    $self->{description} = "Brown Mail";
+if {[info object isa class ::UpsShippingModule]} {
+    oo::define ::UpsShippingModule superclass ::JObject
+} else {
+oo::class create ::UpsShippingModule {
+    superclass ::JObject
+}
 }
 
+oo::define ::UpsShippingModule {
+    method initDefaults_UpsShippingModule {} {
+        my variable name description
+        set name {}
+        set description {}
+    }
+    method initFields_UpsShippingModule {} {
+        my jset name "UPS"
+        my jset description "Brown Mail"
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_UpsShippingModule
+        next
+        my initFields_UpsShippingModule
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+    method getCost {order} {
+        return [::Money new]
+    }
+    
+
+    method getDescription {} {
+        return [my jget description]
+    }
+    
+
+    method getName {} {
+        return [my jget name]
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.shipping.modules.UpsShippingModule} ::UpsShippingModule {::ShippingInterface}
+
+namespace eval ::UpsShippingModule {
 }
 
-
-sub getCost {
-    my ($self, $order) = @_;
-        return 'org::allbinary::business::user::commerce::money::Money'->new();
-}
-
-
-sub getDescription {
-    my ($self) = @_;
-        return $self->{description};
-}
-
-
-sub getName {
-    my ($self) = @_;
-        return $self->{name};
-}
-
-use java::lang::Object ();
-use org::allbinary::business::user::commerce::inventory::order::OrderInterface ();
-use org::allbinary::business::user::commerce::money::Money ();
-use org::allbinary::business::user::commerce::shipping::modules::ShippingInterface ();
-
-1;
 

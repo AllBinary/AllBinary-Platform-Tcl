@@ -24,11 +24,12 @@ oo::class create ::Waypoint {
 
 oo::define ::Waypoint {
     method initDefaults_Waypoint {} {
-        my jset logUtil {}
-        my jset basicArrayListUtil {}
-        my jset ownerLayer {}
-        my jset endList {}
-        my jset paths {}
+        my variable logUtil basicArrayListUtil ownerLayer endList paths
+        set logUtil {}
+        set basicArrayListUtil {}
+        set ownerLayer {}
+        set endList {}
+        set paths {}
     }
     method initFields_Waypoint {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -48,11 +49,12 @@ oo::define ::Waypoint {
     
 
     method setAllBinaryGameLayerManager {allBinaryGameLayerManager} {
+        my variable paths
         my [jsupermethod [self class] setAllBinaryGameLayerManager] $allBinaryGameLayerManager
         set geographicMapCompositeInterface $allBinaryGameLayerManager
         set geographicMapInterface [[$geographicMapCompositeInterface getGeographicMapInterface] get 0]
         set tiledLayer [$geographicMapInterface getAllBinaryTiledLayer]
-        if {[expr {[my jget paths] ne [[my jget basicArrayListUtil] jget NULL_ARRAY_OF_ARRAY]}]} {
+        if {[expr {$paths ne [[my jget basicArrayListUtil] jget NULL_ARRAY_OF_ARRAY]}]} {
             ::error [jexception RuntimeException {}]
         }
         my jset endList [[my jget ownerLayer] getEndGeographicMapCellPositionList]
@@ -62,9 +64,10 @@ oo::define ::Waypoint {
     
 
     method releaseCachedPaths {} {
-        for {set columnIndex [[my jget paths] length]} {[expr {[jpreincr columnIndex -1] >= 0}]} {} {
-            for {set rowIndex [[my jget paths] length]} {[expr {[jpreincr rowIndex -1] >= 0}]} {} {
-                set pathsList [[[my jget paths] get $columnIndex] get $rowIndex]
+        my variable paths
+        for {set columnIndex [$paths length]} {[expr {[jpreincr columnIndex -1] >= 0}]} {} {
+            for {set rowIndex [$paths length]} {[expr {[jpreincr rowIndex -1] >= 0}]} {} {
+                set pathsList [{*}[$paths rowCommand $columnIndex] get $rowIndex]
                 if {[expr {$pathsList ne [[my jget basicArrayListUtil] getImmutableInstance]}]} {
                     [::BasicGeographicMapExtractedPathsCacheFactory::getInstance] release $pathsList
                 }
@@ -74,25 +77,27 @@ oo::define ::Waypoint {
     
 
     method getPathsListFromCacheOnly {geographicMapCellPosition} {
-        return [[[my jget paths] get [$geographicMapCellPosition getColumn]] get [$geographicMapCellPosition getRow]]
+        return [{*}[[my jget paths] rowCommand [$geographicMapCellPosition getColumn]] get [$geographicMapCellPosition getRow]]
     }
     
 
     method getPathsListRunnable {geographicMapCellPosition} {
-        set pathsList [[[my jget paths] get [$geographicMapCellPosition getColumn]] get [$geographicMapCellPosition getRow]]
+        my variable paths
+        set pathsList [{*}[$paths rowCommand [$geographicMapCellPosition getColumn]] get [$geographicMapCellPosition getRow]]
         if {[expr {$pathsList eq [[my jget basicArrayListUtil] getImmutableInstance]}]} {
             set pathsList [my createPaths $geographicMapCellPosition]
-            [[my jget paths] get [$geographicMapCellPosition getColumn]] set [$geographicMapCellPosition getRow] $pathsList
+            {*}[$paths rowCommand [$geographicMapCellPosition getColumn]] set [$geographicMapCellPosition getRow] $pathsList
         }
         return $pathsList
     }
     
 
     method getEndGeographicMapCellPosition {startGeographicMapCellPosition} {
-        set endGeographicMapCellPosition [[my jget basicArrayListUtil] getRandom [my jget endList]]
+        my variable endList
+        set endGeographicMapCellPosition [[my jget basicArrayListUtil] getRandom $endList]
         if {[expr {$startGeographicMapCellPosition eq $endGeographicMapCellPosition}]} {
-            for {set index [jint [expr {[[my jget endList] size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
-                set endGeographicMapCellPosition [[my jget endList] get $index]
+            for {set index [jint [expr {[$endList size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+                set endGeographicMapCellPosition [$endList get $index]
                 if {[expr {$startGeographicMapCellPosition ne $endGeographicMapCellPosition}]} {
                     break
                 }
@@ -103,18 +108,19 @@ oo::define ::Waypoint {
     
 
     method createPaths {startGeographicMapCellPosition} {
-        if {[expr {[[my jget endList] size] == 0}]} {
-            return [[my jget basicArrayListUtil] getImmutableInstance]
+        my variable basicArrayListUtil endList
+        if {[expr {[$endList size] == 0}]} {
+            return [$basicArrayListUtil getImmutableInstance]
         }
         set endGeographicMapCellPosition [my getEndGeographicMapCellPosition $startGeographicMapCellPosition]
         if {[expr {$endGeographicMapCellPosition eq {}}]} {
-            return [[my jget basicArrayListUtil] getImmutableInstance]
+            return [$basicArrayListUtil getImmutableInstance]
         }
         if {[expr {$startGeographicMapCellPosition eq $endGeographicMapCellPosition}]} {
             if {[[my jget ownerLayer] shouldHandleStartSameAsEnd]} {
-                return [[my jget basicArrayListUtil] getImmutableInstance]
+                return [$basicArrayListUtil getImmutableInstance]
             } else {
-                ::error [jexception Exception [string cat "Start should not be End: " [jstr [[my jget endList] size]]]]
+                ::error [jexception Exception [string cat "Start should not be End: " [jstr [$endList size]]]]
             }
         }
         set geographicMapCompositeInterface [my jget allBinaryGameLayerManagerP]
@@ -124,8 +130,8 @@ oo::define ::Waypoint {
         set customMapGenerator [$raceTrackGeographicMap getCustomMapGenerator]
         $customMapGenerator copyMapIntoCustomMap
         set customMapArray [$customMapGenerator getCustomMapArray]
-        [$customMapArray get [$startGeographicMapCellPosition getRow]] set [$startGeographicMapCellPosition getColumn] [$raceTrackGeographicMapCellTypeFactory getStartType]
-        [$customMapArray get [$endGeographicMapCellPosition getRow]] set [$endGeographicMapCellPosition getColumn] [$raceTrackGeographicMapCellTypeFactory getEndType]
+        {*}[$customMapArray rowCommand [$startGeographicMapCellPosition getRow]] set [$startGeographicMapCellPosition getColumn] [$raceTrackGeographicMapCellTypeFactory getStartType]
+        {*}[$customMapArray rowCommand [$endGeographicMapCellPosition getRow]] set [$endGeographicMapCellPosition getColumn] [$raceTrackGeographicMapCellTypeFactory getEndType]
         set pathFindingInfo [[::PathFindingInfoFactory::getInstance] getInstancePathFindingInfo $raceTrackGeographicMap $customMapArray]
         set list [[::PathGenerator::getInstance] getInstanceNoCache $geographicMapInterface $pathFindingInfo 2]
         if {[expr {[$list size] < 1}]} {
@@ -146,9 +152,10 @@ oo::define ::Waypoint {
     
 
     method clearPaths {} {
-        for {set columnIndex [[my jget paths] length]} {[expr {[jpreincr columnIndex -1] >= 0}]} {} {
-            for {set rowIndex [[my jget paths] length]} {[expr {[jpreincr rowIndex -1] >= 0}]} {} {
-                [[my jget paths] get $columnIndex] set $rowIndex [[my jget basicArrayListUtil] getImmutableInstance]
+        my variable paths
+        for {set columnIndex [$paths length]} {[expr {[jpreincr columnIndex -1] >= 0}]} {} {
+            for {set rowIndex [$paths length]} {[expr {[jpreincr rowIndex -1] >= 0}]} {} {
+                {*}[$paths rowCommand $columnIndex] set $rowIndex [[my jget basicArrayListUtil] getImmutableInstance]
             }
         }
     }
@@ -161,7 +168,8 @@ oo::define ::Waypoint {
     
 
     method visit {unitLayer} {
-        if {[expr {[[$unitLayer getGroupInterface] get 0] != [[[my jget ownerLayer] getGroupInterface] get 0]}]} {
+        my variable ownerLayer
+        if {[expr {[[$unitLayer getGroupInterface] get 0] != [[$ownerLayer getGroupInterface] get 0]}]} {
             return
         }
         set size [[my getConnectedWaypointList] size]
@@ -172,7 +180,7 @@ oo::define ::Waypoint {
                 if {[$rtsLayer isDestroyed]} {
                     [my getConnectedWaypointList] remove $rtsLayer
                 } else {
-                    $unitLayer handleCost [my jget ownerLayer]
+                    $unitLayer handleCost $ownerLayer
                     $unitWaypointBehavior insertWaypoint 0 $rtsLayer
                     break
                 }

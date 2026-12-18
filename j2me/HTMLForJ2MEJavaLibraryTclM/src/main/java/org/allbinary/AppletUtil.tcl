@@ -11,29 +11,34 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary
 
-package org::allbinary::AppletUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::AppletUtil]} {
+    oo::define ::AppletUtil superclass ::JObject
+} else {
+oo::class create ::AppletUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::AppletUtil {
+    method initDefaults_AppletUtil {} {
+    }
+    method initFields_AppletUtil {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.AppletUtil} ::AppletUtil
 
-sub isAppletLoader {
-    my ($class, $anyType) = @_;
-        return 0;
+namespace eval ::AppletUtil {
+    proc isAppletLoader {anyType} {
+        return false
+    }
 }
 
-use java::lang::Object ();
-
-1;
 

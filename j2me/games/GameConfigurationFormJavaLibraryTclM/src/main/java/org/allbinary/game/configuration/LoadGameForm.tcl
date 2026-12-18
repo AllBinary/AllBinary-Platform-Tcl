@@ -24,8 +24,9 @@ oo::class create ::LoadGameForm {
 
 oo::define ::LoadGameForm {
     method initDefaults_LoadGameForm {} {
-        my jset meUtil {}
-        my jset areChoices false
+        my variable meUtil areChoices
+        set meUtil {}
+        set areChoices false
     }
     method initFields_LoadGameForm {} {
         my jset meUtil [::MIDPUtil::getInstance]
@@ -54,6 +55,7 @@ oo::define ::LoadGameForm {
     
 
     method update {} {
+        my variable areChoices
         set list [[::GamePersistanceSingleton::getInstance] getIds]
         my deleteAll
         if {[expr {[$list size] > 0}]} {

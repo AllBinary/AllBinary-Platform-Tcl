@@ -24,7 +24,8 @@ oo::class create ::SteeringVisitor {
 
 oo::define ::SteeringVisitor {
     method initDefaults_SteeringVisitor {} {
-        my jset list {}
+        my variable list
+        set list {}
     }
     method initFields_SteeringVisitor {} {
         my jset list [::BasicArrayListD new]

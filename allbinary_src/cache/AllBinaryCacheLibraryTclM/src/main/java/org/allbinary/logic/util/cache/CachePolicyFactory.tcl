@@ -23,13 +23,14 @@ oo::class create ::CachePolicyFactory {
 
 oo::define ::CachePolicyFactory {
     method initDefaults_CachePolicyFactory {} {
-        my jset NAME {}
-        my jset MAX_TIME_THOUSAND_MAX {}
-        my jset THIRTY_MINUTES_TEN_THOUSAND_MAX {}
-        my jset THIRTY_MINUTES_FIFTY_THOUSAND_MAX {}
-        my jset ONE_MINUTE_FIVE_MAX {}
-        my jset ONE_MINUTE_TEN_MAX {}
-        my jset ONE_MINUTE_ONE_HUNDRED_MAX {}
+        my variable NAME MAX_TIME_THOUSAND_MAX THIRTY_MINUTES_TEN_THOUSAND_MAX THIRTY_MINUTES_FIFTY_THOUSAND_MAX ONE_MINUTE_FIVE_MAX ONE_MINUTE_TEN_MAX ONE_MINUTE_ONE_HUNDRED_MAX
+        set NAME {}
+        set MAX_TIME_THOUSAND_MAX {}
+        set THIRTY_MINUTES_TEN_THOUSAND_MAX {}
+        set THIRTY_MINUTES_FIFTY_THOUSAND_MAX {}
+        set ONE_MINUTE_FIVE_MAX {}
+        set ONE_MINUTE_TEN_MAX {}
+        set ONE_MINUTE_ONE_HUNDRED_MAX {}
     }
     method initFields_CachePolicyFactory {} {
         my jset NAME "lru"

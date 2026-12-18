@@ -23,8 +23,9 @@ oo::class create ::GLUtil {
 
 oo::define ::GLUtil {
     method initDefaults_GLUtil {} {
-        my jset BYTES_PER_FLOAT 0
-        my jset NULL_FLOAT_BUFFER {}
+        my variable BYTES_PER_FLOAT NULL_FLOAT_BUFFER
+        set BYTES_PER_FLOAT 0
+        set NULL_FLOAT_BUFFER {}
     }
     method initFields_GLUtil {} {
         my jset BYTES_PER_FLOAT 4

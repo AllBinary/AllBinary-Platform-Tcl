@@ -23,17 +23,18 @@ oo::class create ::GeographicMapCellHistory {
 
 oo::define ::GeographicMapCellHistory {
     method initDefaults_GeographicMapCellHistory {} {
-        my jset logUtil {}
-        my jset booleanFactory {}
-        my jset list {}
-        my jset visitedList {}
-        my jset MISSED_INFO {}
-        my jset animation {}
-        my jset myFontProcessor {}
-        my jset totalVisited 0
-        my jset halfWidth 0
-        my jset fontHeight 0
-        my jset RED 0
+        my variable logUtil booleanFactory list visitedList MISSED_INFO animation myFontProcessor totalVisited halfWidth fontHeight RED
+        set logUtil {}
+        set booleanFactory {}
+        set list {}
+        set visitedList {}
+        set MISSED_INFO {}
+        set animation {}
+        set myFontProcessor {}
+        set totalVisited 0
+        set halfWidth 0
+        set fontHeight 0
+        set RED 0
     }
     method initFields_GeographicMapCellHistory {} {
         my jset logUtil [::LogUtil::getInstance]
@@ -95,8 +96,9 @@ oo::define ::GeographicMapCellHistory {
     
 
     method track {geographicMapCellPosition} {
-        if {[expr {![[my jget list] contains $geographicMapCellPosition]}]} {
-            [my jget list] add $geographicMapCellPosition
+        my variable list
+        if {[expr {![$list contains $geographicMapCellPosition]}]} {
+            $list add $geographicMapCellPosition
             [my jget visitedList] add [[my jget booleanFactory] jget FALSE]
         }
     }
@@ -123,12 +125,13 @@ oo::define ::GeographicMapCellHistory {
     
 
     method getFirstUnvisited {} {
+        my variable visitedList
         set localList [my jget list]
-        set localVisitedList [my jget visitedList]
+        set localVisitedList $visitedList
         set size [$localVisitedList size]
         set value {}
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-            set value [[my jget visitedList] get $index]
+            set value [$visitedList get $index]
             if {[expr {$value eq [[my jget booleanFactory] jget FALSE]}]} {
                 return [$localList get $index]
             }
@@ -138,11 +141,12 @@ oo::define ::GeographicMapCellHistory {
     
 
     method getFirstUnvisitedIndex {} {
-        set localVisitedList [my jget visitedList]
+        my variable visitedList
+        set localVisitedList $visitedList
         set size [$localVisitedList size]
         set value {}
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-            set value [[my jget visitedList] get $index]
+            set value [$visitedList get $index]
             if {[expr {$value eq [[my jget booleanFactory] jget FALSE]}]} {
                 return $index
             }
@@ -180,13 +184,14 @@ oo::define ::GeographicMapCellHistory {
     
 
     method visit {geographicMapCellPosition} {
+        my variable visitedList
         set index [[my jget list] indexOf $geographicMapCellPosition]
         set value {}
         if {[expr {$index != [expr {-1}]}]} {
-            set value [[my jget visitedList] get $index]
+            set value [$visitedList get $index]
             set TRUE [[my jget booleanFactory] jget TRUE]
             if {[expr {$value ne $TRUE}]} {
-                [my jget visitedList] set $index $TRUE
+                $visitedList set $index $TRUE
                 my jpostinc totalVisited 1
                 return true
             }
@@ -238,13 +243,14 @@ oo::define ::GeographicMapCellHistory {
     
 
     method paintNotVisitedRelativeToPoint {graphics tiledLayer point} {
+        my variable halfWidth
         set x [jint [expr {[$point getX] - [$tiledLayer getXP]}]]
         set y [jint [expr {[$point getY] - [$tiledLayer getYP]}]]
-        if {[expr {[my jget halfWidth] == 0}]} {
+        if {[expr {$halfWidth == 0}]} {
             my jset halfWidth [expr {[[$graphics getFont] stringWidth [my jget MISSED_INFO]] >> 1}]
         }
         set height [jint [expr {2 * [my jget fontHeight]}]]
-        [my jget animation] paintXY $graphics [jint [expr {$x + [my jget halfWidth]}]] [jint [expr {$y + $height}]]
+        [my jget animation] paintXY $graphics [jint [expr {$x + $halfWidth}]] [jint [expr {$y + $height}]]
     }
     
 

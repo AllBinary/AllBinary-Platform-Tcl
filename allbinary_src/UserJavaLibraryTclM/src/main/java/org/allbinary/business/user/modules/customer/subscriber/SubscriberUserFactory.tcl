@@ -11,42 +11,44 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.modules.customer.subscriber
 
-package org::allbinary::business::user::modules::customer::subscriber::SubscriberUserFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::business::user::UserFactoryInterface';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::SubscriberUserFactory]} {
+    oo::define ::SubscriberUserFactory superclass ::JObject
+} else {
+oo::class create ::SubscriberUserFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::SubscriberUserFactory {
+    method initDefaults_SubscriberUserFactory {} {
+    }
+    method initFields_SubscriberUserFactory {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+    method getInstance {args} {
+        if {[llength $args] == 0} {
+        return [::SubscriberUser new]
+            return
+        }
+        if {[llength $args] == 1} {
+            lassign $args hashMap
+        return [::SubscriberUser new $hashMap]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+}
+jregisterclass {org.allbinary.business.user.modules.customer.subscriber.SubscriberUserFactory} ::SubscriberUserFactory {::UserFactoryInterface}
 
-# throws Exception
-sub getInstance {
-    my ($self) = @_;
-        return 'org::allbinary::business::user::modules::customer::subscriber::SubscriberUser'->new();
+namespace eval ::SubscriberUserFactory {
 }
 
-
-# throws Exception
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($self, $hashMap) = @_;
-        return 'org::allbinary::business::user::modules::customer::subscriber::SubscriberUser'->new($hashMap);
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-use org::allbinary::business::user::UserFactoryInterface ();
-use org::allbinary::business::user::UserInterface ();
-use org::allbinary::business::user::modules::customer::subscriber::SubscriberUser ();
-
-1;
 

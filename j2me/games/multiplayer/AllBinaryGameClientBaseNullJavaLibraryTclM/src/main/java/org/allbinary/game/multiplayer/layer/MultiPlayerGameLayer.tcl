@@ -30,9 +30,7 @@ oo::define ::MultiPlayerGameLayer {
     }
     
     constructor {remoteInfo groupInterface name layerInfo viewPosition} {
-        my initDefaults_MultiPlayerGameLayer
         next $groupInterface $name $layerInfo $viewPosition
-        my initFields_MultiPlayerGameLayer
     }
     
 

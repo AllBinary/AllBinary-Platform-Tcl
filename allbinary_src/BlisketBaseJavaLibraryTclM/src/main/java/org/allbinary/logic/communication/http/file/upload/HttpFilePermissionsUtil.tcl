@@ -11,42 +11,59 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.http.file.upload
 
-package org::allbinary::logic::communication::http::file::upload::HttpFilePermissionsUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::communication::http::file::upload::HttpFilePermissionsUtil'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::HttpFilePermissionsUtil]} {
+    oo::define ::HttpFilePermissionsUtil superclass ::JObject
+} else {
+oo::class create ::HttpFilePermissionsUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::HttpFilePermissionsUtil {
+    method initDefaults_HttpFilePermissionsUtil {} {
+    }
+    method initFields_HttpFilePermissionsUtil {} {
+        return
+    }
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::communication::http::file::upload::HttpFilePermissionsUtil::instance;
-}
+    constructor {} {
+        next
+    }
+    
+    
 
-
-# throws Exception
-sub create {
-    my ($self, $path) = @_;
-        my $file = 'org::allbinary::logic::io::file::AbFile'->createAbFileFromAbPath($path);
-        if (!$file->isFile()) {
-            $file->createNewFile();
+    method create {path} {
+        set file [::AbFile::createAbFileFromAbPath $path]
+        if {[expr {![$file isFile]}]} {
+            $file createNewFile
         }
+    }
+}
+jregisterclass {org.allbinary.logic.communication.http.file.upload.HttpFilePermissionsUtil} ::HttpFilePermissionsUtil
+
+namespace eval ::HttpFilePermissionsUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::HttpFilePermissionsUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::HttpFilePermissionsUtil::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::path::AbPath ();
-
-1;
 

@@ -23,9 +23,10 @@ oo::class create ::BasicArrayListUtil {
 
 oo::define ::BasicArrayListUtil {
     method initDefaults_BasicArrayListUtil {} {
-        my jset NULL_ARRAY_OF_ARRAY {}
-        my jset myRandomFactory {}
-        my jset immutableInstance {}
+        my variable NULL_ARRAY_OF_ARRAY myRandomFactory immutableInstance
+        set NULL_ARRAY_OF_ARRAY {}
+        set myRandomFactory {}
+        set immutableInstance {}
     }
     method initFields_BasicArrayListUtil {} {
         my jset NULL_ARRAY_OF_ARRAY [jarrayof 0 {jarray 0 {}}]

@@ -29,9 +29,7 @@ oo::define ::LicenseServerInitFileUtil {
     }
 
     constructor {} {
-        my initDefaults_LicenseServerInitFileUtil
         next
-        my initFields_LicenseServerInitFileUtil
     }
     
 

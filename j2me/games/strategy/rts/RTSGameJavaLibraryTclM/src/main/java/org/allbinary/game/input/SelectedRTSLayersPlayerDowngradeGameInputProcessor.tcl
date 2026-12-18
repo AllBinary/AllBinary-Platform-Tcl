@@ -30,9 +30,7 @@ oo::define ::SelectedRTSLayersPlayerDowngradeGameInputProcessor {
     }
     
     constructor {selectedRTSLayersPlayerGameInput} {
-        my initDefaults_SelectedRTSLayersPlayerDowngradeGameInputProcessor
         next $selectedRTSLayersPlayerGameInput
-        my initFields_SelectedRTSLayersPlayerDowngradeGameInputProcessor
     }
     
 

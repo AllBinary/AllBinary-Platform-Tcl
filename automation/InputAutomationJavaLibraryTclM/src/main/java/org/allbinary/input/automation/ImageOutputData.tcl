@@ -11,28 +11,47 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation
 
-package org::allbinary::input::automation::ImageOutputData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $SAVE_PATH, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::string::StringMaker'->new()->append('java::lang::System'->getProperty("user.dir"))->appendchar('org::allbinary::logic::io::file::FilePathData'->getInstance()->{SEPARATORCHAR})->append("saves")->appendchar('org::allbinary::logic::io::file::FilePathData'->getInstance()->{SEPARATORCHAR})->toString() };
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::ImageOutputData]} {
+    oo::define ::ImageOutputData superclass ::JObject
+} else {
+oo::class create ::ImageOutputData {
+    superclass ::JObject
+}
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::logic::io::file::FilePathData ();
-use org::allbinary::logic::string::StringMaker ();
-use java::lang::System ();
+oo::define ::ImageOutputData {
+    method initDefaults_ImageOutputData {} {
+    }
+    method initFields_ImageOutputData {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+}
+jregisterclass {org.allbinary.input.automation.ImageOutputData} ::ImageOutputData
 
-1;
+namespace eval ::ImageOutputData {
+    variable SAVE_PATHValue {}
+    variable SAVE_PATHSet 0
+    proc staticGet_SAVE_PATH {} {
+        variable SAVE_PATHValue
+        variable SAVE_PATHSet
+        if {!$SAVE_PATHSet} {
+            set SAVE_PATHSet 1
+            set SAVE_PATHValue [jstr [[[[[::StringMaker new] append [::System::getProperty "user.dir"]] appendchar [[::FilePathData::getInstance] jget SEPARATORCHAR]] append "saves"] appendchar [[::FilePathData::getInstance] jget SEPARATORCHAR]]]
+        }
+        return $SAVE_PATHValue
+    }
+    proc staticSet_SAVE_PATH {value} {
+        variable SAVE_PATHValue
+        variable SAVE_PATHSet
+        set SAVE_PATHSet 1
+        set SAVE_PATHValue $value
+    }
+}
+
 

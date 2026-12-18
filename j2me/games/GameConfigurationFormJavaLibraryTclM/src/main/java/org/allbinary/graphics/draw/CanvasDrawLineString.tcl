@@ -23,11 +23,12 @@ oo::class create ::CanvasDrawLineString {
 
 oo::define ::CanvasDrawLineString {
     method initDefaults_CanvasDrawLineString {} {
-        my jset drawStringUtil {}
-        my jset myFontProcessor {}
-        my jset x 0
-        my jset y 0
-        my jset fontHeight 0
+        my variable drawStringUtil myFontProcessor x y fontHeight
+        set drawStringUtil {}
+        set myFontProcessor {}
+        set x 0
+        set y 0
+        set fontHeight 0
     }
     method initFields_CanvasDrawLineString {} {
         my jset drawStringUtil [::DrawStringUtil::getInstance]

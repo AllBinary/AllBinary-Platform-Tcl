@@ -23,10 +23,11 @@ oo::class create ::TouchFeatureFactory {
 
 oo::define ::TouchFeatureFactory {
     method initDefaults_TouchFeatureFactory {} {
-        my jset TOUCH_ENABLED {}
-        my jset SHOW_SCREEN_BUTTONS {}
-        my jset AUTO_HIDE_SHOW_SCREEN_BUTTONS {}
-        my jset HIDE_SCREEN_BUTTONS {}
+        my variable TOUCH_ENABLED SHOW_SCREEN_BUTTONS AUTO_HIDE_SHOW_SCREEN_BUTTONS HIDE_SCREEN_BUTTONS
+        set TOUCH_ENABLED {}
+        set SHOW_SCREEN_BUTTONS {}
+        set AUTO_HIDE_SHOW_SCREEN_BUTTONS {}
+        set HIDE_SCREEN_BUTTONS {}
     }
     method initFields_TouchFeatureFactory {} {
         my jset TOUCH_ENABLED [::TouchFeature new "Touch Enabled"]

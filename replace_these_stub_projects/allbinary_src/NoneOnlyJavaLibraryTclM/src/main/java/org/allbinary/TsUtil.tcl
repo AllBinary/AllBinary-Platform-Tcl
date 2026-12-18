@@ -30,9 +30,7 @@ oo::define ::TsUtil {
     }
 
     constructor {} {
-        my initDefaults_TsUtil
         next
-        my initFields_TsUtil
     }
     
     

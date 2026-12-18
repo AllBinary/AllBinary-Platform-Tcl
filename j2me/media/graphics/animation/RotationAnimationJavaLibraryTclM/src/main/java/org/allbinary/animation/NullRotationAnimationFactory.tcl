@@ -23,8 +23,9 @@ oo::class create ::NullRotationAnimationFactory {
 
 oo::define ::NullRotationAnimationFactory {
     method initDefaults_NullRotationAnimationFactory {} {
-        my jset NULL_ROTATION_ANIMATION_ARRAY {}
-        my jset NULL_ANIMATION {}
+        my variable NULL_ROTATION_ANIMATION_ARRAY NULL_ANIMATION
+        set NULL_ROTATION_ANIMATION_ARRAY {}
+        set NULL_ANIMATION {}
     }
     method initFields_NullRotationAnimationFactory {} {
         my jset NULL_ROTATION_ANIMATION_ARRAY [jarray 0 {} {ClassOrInterfaceType}]

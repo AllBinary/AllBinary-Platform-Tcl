@@ -24,7 +24,8 @@ oo::class create ::StringLocationPaintable {
 
 oo::define ::StringLocationPaintable {
     method initDefaults_StringLocationPaintable {} {
-        my jset value {}
+        my variable value
+        set value {}
     }
     method initFields_StringLocationPaintable {} {
         
@@ -34,7 +35,6 @@ oo::define ::StringLocationPaintable {
     constructor {value} {
         my initDefaults_StringLocationPaintable
         next
-        my initFields_StringLocationPaintable
         my jset value $value
     }
     

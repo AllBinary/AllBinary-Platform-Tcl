@@ -11,33 +11,37 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.data.tree.dom
 
-package org::allbinary::data::tree::dom::ToDomHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::ToDomHelper]} {
+    oo::define ::ToDomHelper superclass ::JObject
+} else {
+oo::class create ::ToDomHelper {
+    superclass ::JObject
+}
 }
 
+oo::define ::ToDomHelper {
+    method initDefaults_ToDomHelper {} {
+    }
+    method initFields_ToDomHelper {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.data.tree.dom.ToDomHelper} ::ToDomHelper
 
-sub convertNull {
-    my ($class, $value) = @_;
-        if (!defined($value)) {
-            $value = 'org::allbinary::logic::string::StringUtil'->getInstance()->{NULL_STRING};
+namespace eval ::ToDomHelper {
+    proc convertNull {value} {
+        if {[expr {$value eq {}}]} {
+            set value [[::StringUtil::getInstance] jget NULL_STRING]
         }
-        return $value;
+        return $value
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::string::StringUtil ();
-
-1;
 

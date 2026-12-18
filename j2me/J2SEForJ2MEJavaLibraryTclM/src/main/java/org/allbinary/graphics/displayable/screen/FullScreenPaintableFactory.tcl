@@ -23,7 +23,8 @@ oo::class create ::FullScreenPaintableFactory {
 
 oo::define ::FullScreenPaintableFactory {
     method initDefaults_FullScreenPaintableFactory {} {
-        my jset paintable {}
+        my variable paintable
+        set paintable {}
     }
     method initFields_FullScreenPaintableFactory {} {
         my jset paintable [::NullPaintable::getInstance]

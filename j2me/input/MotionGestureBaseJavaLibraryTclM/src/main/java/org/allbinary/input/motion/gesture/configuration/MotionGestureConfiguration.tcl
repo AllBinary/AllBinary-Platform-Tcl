@@ -23,14 +23,15 @@ oo::class create ::MotionGestureConfiguration {
 
 oo::define ::MotionGestureConfiguration {
     method initDefaults_MotionGestureConfiguration {} {
-        my jset diagonalMotionGestureAllowed false
-        my jset diagonalTolerance 0
-        my jset minimumMotionGesture 0
-        my jset button {}
-        my jset color {}
-        my jset executingActions false
-        my jset mouseButtonMask 0
-        my jset activeCommands {}
+        my variable diagonalMotionGestureAllowed diagonalTolerance minimumMotionGesture button color executingActions mouseButtonMask activeCommands
+        set diagonalMotionGestureAllowed false
+        set diagonalTolerance 0
+        set minimumMotionGesture 0
+        set button {}
+        set color {}
+        set executingActions false
+        set mouseButtonMask 0
+        set activeCommands {}
     }
     method initFields_MotionGestureConfiguration {} {
         my jset diagonalMotionGestureAllowed true

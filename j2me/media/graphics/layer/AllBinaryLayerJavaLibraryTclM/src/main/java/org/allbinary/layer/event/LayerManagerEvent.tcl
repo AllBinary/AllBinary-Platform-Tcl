@@ -24,8 +24,9 @@ oo::class create ::LayerManagerEvent {
 
 oo::define ::LayerManagerEvent {
     method initDefaults_LayerManagerEvent {} {
-        my jset layerInterface {}
-        my jset crud {}
+        my variable layerInterface crud
+        set layerInterface {}
+        set crud {}
     }
     method initFields_LayerManagerEvent {} {
         my jset layerInterface [::AllBinaryLayer::staticGet_NULL_ALLBINARY_LAYER]

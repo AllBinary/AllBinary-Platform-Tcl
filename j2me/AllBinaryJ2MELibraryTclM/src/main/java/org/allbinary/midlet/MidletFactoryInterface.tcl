@@ -29,9 +29,7 @@ oo::define ::MidletFactoryInterface {
     }
 
     constructor {} {
-        my initDefaults_MidletFactoryInterface
         next
-        my initFields_MidletFactoryInterface
     }
     
 

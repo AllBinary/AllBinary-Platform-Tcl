@@ -11,66 +11,67 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.game.displayable.canvas
 
-package org::allbinary::game::displayable::canvas::EndGameInfo;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{NORMAL_GAME_OVER} = "Game Over";
-    $self->{NORMAL_GAME_OVER_WIN} = "You Won";
-    $self->{gameOverStr} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-    $self->{winStr} = $self->{gameOverStr};
+if {[info object isa class ::EndGameInfo]} {
+    oo::define ::EndGameInfo superclass ::JObject
+} else {
+oo::class create ::EndGameInfo {
+    superclass ::JObject
+}
 }
 
+oo::define ::EndGameInfo {
+    method initDefaults_EndGameInfo {} {
+        my variable NORMAL_GAME_OVER NORMAL_GAME_OVER_WIN gameOverStr winStr
+        set NORMAL_GAME_OVER {}
+        set NORMAL_GAME_OVER_WIN {}
+        set gameOverStr {}
+        set winStr {}
+    }
+    method initFields_EndGameInfo {} {
+        my jset NORMAL_GAME_OVER "Game Over"
+        my jset NORMAL_GAME_OVER_WIN "You Won"
+        my jset gameOverStr [[::StringUtil::getInstance] jget EMPTY_STRING]
+        my jset winStr [my jget gameOverStr]
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_EndGameInfo
+        next
+        my initFields_EndGameInfo
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+    method update {gameInfo myCanvas} {
+        my setGameOverStr [my jget NORMAL_GAME_OVER]
+        my setWinStr [my jget NORMAL_GAME_OVER_WIN]
+    }
+    
+
+    method getGameOverStr {} {
+        return [my jget gameOverStr]
+    }
+    
+
+    method setGameOverStr {gameOverStr} {
+        my jset gameOverStr $gameOverStr
+    }
+    
+
+    method getWinStr {} {
+        return [my jget winStr]
+    }
+    
+
+    method setWinStr {winStr} {
+        my jset winStr $winStr
+    }
+}
+jregisterclass {org.allbinary.game.displayable.canvas.EndGameInfo} ::EndGameInfo
+
+namespace eval ::EndGameInfo {
 }
 
-
-sub update {
-    my ($self, $gameInfo, $myCanvas) = @_;
-        $self->setGameOverStr($self->{NORMAL_GAME_OVER});
-        $self->setWinStr($self->{NORMAL_GAME_OVER_WIN});
-}
-
-
-sub getGameOverStr {
-    my ($self) = @_;
-        return $self->{gameOverStr};
-}
-
-
-sub setGameOverStr {
-    my ($self, $gameOverStr) = @_;
-        $self->{gameOverStr} = $gameOverStr;
-}
-
-
-sub getWinStr {
-    my ($self) = @_;
-        return $self->{winStr};
-}
-
-
-sub setWinStr {
-    my ($self, $winStr) = @_;
-        $self->{winStr} = $winStr;
-}
-
-use java::lang::Object ();
-use org::allbinary::game::GameInfo ();
-use org::allbinary::graphics::displayable::MyCanvas ();
-use org::allbinary::logic::string::StringUtil ();
-
-1;
 

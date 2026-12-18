@@ -23,14 +23,15 @@ oo::class create ::CountedLayerInterfaceFactoryPart {
 
 oo::define ::CountedLayerInterfaceFactoryPart {
     method initDefaults_CountedLayerInterfaceFactoryPart {} {
-        my jset updateMyFontProcessor {}
-        my jset myFontProcessor {}
-        my jset animationInterface {}
-        my jset total 0
-        my jset totalString {}
-        my jset xOffset 0
-        my jset countedPickedUpLayerInterfaceFactory {}
-        my jset primitiveLongUtil {}
+        my variable updateMyFontProcessor myFontProcessor animationInterface total totalString xOffset countedPickedUpLayerInterfaceFactory primitiveLongUtil
+        set updateMyFontProcessor {}
+        set myFontProcessor {}
+        set animationInterface {}
+        set total 0
+        set totalString {}
+        set xOffset 0
+        set countedPickedUpLayerInterfaceFactory {}
+        set primitiveLongUtil {}
     }
     method initFields_CountedLayerInterfaceFactoryPart {} {
         my jset updateMyFontProcessor [::UpdateMyFontProcessor new [self]]
@@ -67,8 +68,9 @@ oo::define ::CountedLayerInterfaceFactoryPart {
     
 
     method getInstance {hashtable x y z} {
-        if {[expr {[my jget total] > 0}]} {
-            my setTotal [jint [expr {[my jget total] - 1}]]
+        my variable total
+        if {[expr {$total > 0}]} {
+            my setTotal [jint [expr {$total - 1}]]
             return [[my getCountedPickedUpLayerInterfaceFactory] getNextInstance $hashtable $x $y $z]
         } else {
             ::error [jexception Exception "No more left. Could use a listener to automatically remove"]

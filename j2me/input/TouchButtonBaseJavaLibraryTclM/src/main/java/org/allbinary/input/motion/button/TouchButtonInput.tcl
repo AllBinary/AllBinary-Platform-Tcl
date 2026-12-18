@@ -24,10 +24,11 @@ oo::class create ::TouchButtonInput {
 
 oo::define ::TouchButtonInput {
     method initDefaults_TouchButtonInput {} {
-        my jset logUtil {}
-        my jset gameKeyEventFactory {}
-        my jset TOUCH_BUTTON_SOURCE_ID 0
-        my jset gameKeyEvent {}
+        my variable logUtil gameKeyEventFactory TOUCH_BUTTON_SOURCE_ID gameKeyEvent
+        set logUtil {}
+        set gameKeyEventFactory {}
+        set TOUCH_BUTTON_SOURCE_ID 0
+        set gameKeyEvent {}
     }
     method initFields_TouchButtonInput {} {
         my jset logUtil [::LogUtil::getInstance]

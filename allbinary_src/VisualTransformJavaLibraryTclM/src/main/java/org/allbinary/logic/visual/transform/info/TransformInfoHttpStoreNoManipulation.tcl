@@ -11,43 +11,42 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.info
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TransformInfoHttpStore}
 
-package org::allbinary::logic::visual::transform::info::TransformInfoHttpStoreNoManipulation;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::visual::transform::info::TransformInfoHttpStore';
-
-
-
-sub new {
-    my ($class, $propertiesHashMap, $pageContext) = @_;
-    my $self = $class->SUPER::new($propertiesHashMap, $pageContext);
-        # super(...) made $self above
-    return $self;
+if {[info object isa class ::TransformInfoHttpStoreNoManipulation]} {
+    oo::define ::TransformInfoHttpStoreNoManipulation superclass ::TransformInfoHttpStore
+} else {
+oo::class create ::TransformInfoHttpStoreNoManipulation {
+    superclass ::TransformInfoHttpStore
+}
 }
 
+oo::define ::TransformInfoHttpStoreNoManipulation {
+    method initDefaults_TransformInfoHttpStoreNoManipulation {} {
+    }
+    method initFields_TransformInfoHttpStoreNoManipulation {} {
+        return
+    }
+    
+    constructor {propertiesHashMap pageContext} {
+        next $propertiesHashMap $pageContext
+    }
+    
 
-# throws Exception
-sub setObjectConfigFile {
-    my ($self, $value) = @_;
-        $self->setObjectConfigFileName($value);
-        $self->setObjectConfigInterface('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigNoManipulationFactory'->getInstance()->getInstance($self, $self->getObjectConfigFilePath()));
+    method setObjectConfigFile {value} {
+        my setObjectConfigFileName $value
+        my setObjectConfigInterface [[::TransformInfoObjectConfigNoManipulationFactory::getInstance] getInstance [self] [my getObjectConfigFilePath]]
+    }
+    
+
+    method setObjectConfig {value} {
+        ::error [jexception Exception "Should not set from config"]
+    }
+}
+jregisterclass {org.allbinary.logic.visual.transform.info.TransformInfoHttpStoreNoManipulation} ::TransformInfoHttpStoreNoManipulation
+
+namespace eval ::TransformInfoHttpStoreNoManipulation {
 }
 
-
-# throws Exception
-sub setObjectConfig {
-    my ($self, $value) = @_;
-        die ("Should not set from config");
-}
-
-use java::lang::Object ();
-use java::util::HashMap ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigNoManipulationFactory ();
-use org::allbinary::logic::visual::transform::info::TransformInfoHttpStore ();
-
-1;
 

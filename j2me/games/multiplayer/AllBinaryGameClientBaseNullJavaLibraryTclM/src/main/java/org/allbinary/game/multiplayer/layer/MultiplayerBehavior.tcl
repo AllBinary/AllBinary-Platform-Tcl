@@ -29,9 +29,7 @@ oo::define ::MultiplayerBehavior {
     }
     
     constructor {username} {
-        my initDefaults_MultiplayerBehavior
         next
-        my initFields_MultiplayerBehavior
     }
     
 

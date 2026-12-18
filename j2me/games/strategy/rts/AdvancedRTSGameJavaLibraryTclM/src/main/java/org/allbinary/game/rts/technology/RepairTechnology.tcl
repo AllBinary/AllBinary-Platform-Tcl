@@ -23,8 +23,9 @@ oo::class create ::RepairTechnology {
 
 oo::define ::RepairTechnology {
     method initDefaults_RepairTechnology {} {
-        my jset level 0
-        my jset maxLevel 0
+        my variable level maxLevel
+        set level 0
+        set maxLevel 0
     }
     method initFields_RepairTechnology {} {
         
@@ -35,7 +36,6 @@ oo::define ::RepairTechnology {
     constructor {maxLevel} {
         my initDefaults_RepairTechnology
         next
-        my initFields_RepairTechnology
         my jset maxLevel $maxLevel
     }
     

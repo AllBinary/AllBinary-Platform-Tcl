@@ -30,9 +30,7 @@ oo::define ::AppletUtil {
     }
     
     constructor {} {
-        my initDefaults_AppletUtil
         next
-        my initFields_AppletUtil
     }
     
     

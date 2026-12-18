@@ -17,9 +17,7 @@ oo::define ::OpenGLGLUUtils {
     }
 
     constructor {} {
-        my initDefaults_OpenGLGLUUtils
         next
-        my initFields_OpenGLGLUUtils
     }
     
     

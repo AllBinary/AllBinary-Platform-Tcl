@@ -29,9 +29,7 @@ oo::define ::AllBinaryRenderer {
     }
 
     constructor {} {
-        my initDefaults_AllBinaryRenderer
         next
-        my initFields_AllBinaryRenderer
     }
     
     

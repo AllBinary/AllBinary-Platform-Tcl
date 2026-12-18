@@ -11,139 +11,127 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.inventory.basket
 
-package org::allbinary::business::user::commerce::inventory::basket::Basket;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::business::user::commerce::inventory::basket::BasketInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{items} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
+if {[info object isa class ::Basket]} {
+    oo::define ::Basket superclass ::JObject
+} else {
+oo::class create ::Basket {
+    superclass ::JObject
+}
 }
 
+oo::define ::Basket {
+    method initDefaults_Basket {} {
+        my variable items
+        set items {}
+    }
+    method initFields_Basket {} {
+        my jset items [[::StdUtil::getInstance] createHashMap]
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_Basket
+        next
+        my initFields_Basket
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-sub addItem {
-    my ($self, $id, $num) = @_;
-        if ($self->{items}->containsKey($id)) {
-            my $oldNumStr = ("" . $self->{items}->get($id));
-            my $oldNumInt = ("" . ($oldNumStr));
-            my $numInt = ("" . ($num));
-            my $newNumInt = int($oldNumInt) + int($numInt);
-            $self->{items}->put($id, ("" . ($newNumInt)));
+    method addItem {id num} {
+        my variable items
+        if {[$items containsKey $id]} {
+            set oldNumStr [jstringfrom [$items get $id]]
+            set oldNumInt [jstr $oldNumStr]
+            set numInt [jstr $num]
+            set newNumInt [jint [expr {[junbox $oldNumInt intValue] + [junbox $numInt intValue]}]]
+            $items put $id [jstr $newNumInt]
         } else {
-            $self->{items}->put($id, $num);
+            $items put $id $num
         }
-}
+    }
+    
 
+    method removeItem {id} {
+        [my jget items] remove $id
+    }
+    
 
-sub removeItem {
-    my ($self, $id) = @_;
-        $self->{items}->remove($id);
-}
-
-
-sub adjustItem {
-    my ($self, $id, $num) = @_;
-        if (int(("" . ($num))) > 0) {
-            $self->{items}->put($id, $num);
+    method adjustItem {id num} {
+        my variable items
+        if {[expr {[junbox [jstr $num] intValue] > 0}]} {
+            $items put $id $num
         } else {
-            $self->{items}->remove($id);
+            $items remove $id
         }
-}
+    }
+    
 
-
-sub getTotalWeight {
-    my ($self) = @_;
-        my $itemsAndNumberInBasket = $self->getItems();
-        my $totalWeight = 'org::allbinary::business::user::commerce::money::Money'->new();
-        if ($itemsAndNumberInBasket->size() > 0) {
-            my $items = $itemsAndNumberInBasket->keySet();
-            my $product = undef;
-            my $weightFloat = undef;
-            my $itemArray = $items->toArray();
-            my $size = scalar(@{$itemArray});
-            for (my $index = 0; $index < $size; $index++) {
-                $product = ("" . $itemArray->[$index]);
-                $weightFloat = 'org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntity'->new()->getWeight($product);
-                $weightFloat = $self->getNumberOf($product) * $weightFloat;
-                $totalWeight->add(("" . ($weightFloat)));
+    method getTotalWeight {} {
+        set itemsAndNumberInBasket [my getItems]
+        set totalWeight [::Money new]
+        if {[expr {[$itemsAndNumberInBasket size] > 0}]} {
+            set items [$itemsAndNumberInBasket keySet]
+            set product {}
+            set weightFloat {}
+            set itemArray [$items toArray]
+            set size [$itemArray length]
+            for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                set product [jstringfrom [$itemArray get $index]]
+                set weightFloat [[::InventoryEntity new] getWeight $product]
+                set weightFloat [expr {[junbox [my getNumberOf $product] floatValue] * [junbox $weightFloat floatValue]}]
+                $totalWeight add [jstr $weightFloat]
             }
         }
-        return $totalWeight->toString();
-}
+        return [jstr $totalWeight]
+    }
+    
 
+    method getNumberOfItems {} {
+        return [[my jget items] size]
+    }
+    
 
-sub getNumberOfItems {
-    my ($self) = @_;
-        return $self->{items}->size();
-}
+    method getIds {} {
+        set set [[my jget items] keySet]
+        return $set
+    }
+    
 
+    method getItems {} {
+        return [my jget items]
+    }
+    
 
-sub getIds {
-    my ($self) = @_;
-        my $set = $self->{items}->keySet();
-        return $set;
-}
+    method getNumberOf {product} {
+        set numStr [[my jget items] get $product]
+        return [jstr $numStr]
+    }
+    
 
-
-sub getItems {
-    my ($self) = @_;
-        return $self->{items};
-}
-
-
-sub getNumberOf {
-    my ($self, $product) = @_;
-        my $numStr = $self->{items}->get($product);
-        return ("" . ($numStr));
-}
-
-
-# throws MoneyException
-sub getSubTotal {
-    my ($self) = @_;
-        my $itemsAndNumberInBasket = $self->getItems();
-        my $subTotal = 'org::allbinary::business::user::commerce::money::Money'->new();
-        if ($itemsAndNumberInBasket->size() > 0) {
-            my $items = $itemsAndNumberInBasket->keySet();
-            my $inventoryEntityFactory = 'org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory'->getInstance();
-            my $inventoryEntity = $inventoryEntityFactory->getInventoryEntityInstance();
-            my $itemArray = $items->toArray();
-            my $size = scalar(@{$itemArray});
-            for (my $index = 0; $index < $size; $index++) {
-                my $product = ("" . $itemArray->[$index]);
-                my $itemInterface = $inventoryEntity->getItem($product);
-                my $productTotal = $itemInterface->getPrice();
-                $productTotal->multiply(int($self->getNumberOf($product)));
-                $subTotal->add($productTotal->toString());
+    method getSubTotal {} {
+        set itemsAndNumberInBasket [my getItems]
+        set subTotal [::Money new]
+        if {[expr {[$itemsAndNumberInBasket size] > 0}]} {
+            set items [$itemsAndNumberInBasket keySet]
+            set inventoryEntityFactory [::InventoryEntityFactory::getInstance]
+            set inventoryEntity [$inventoryEntityFactory getInventoryEntityInstance]
+            set itemArray [$items toArray]
+            set size [$itemArray length]
+            for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                set product [jstringfrom [$itemArray get $index]]
+                set itemInterface [$inventoryEntity getItem $product]
+                set productTotal [$itemInterface getPrice]
+                $productTotal multiply [junbox [my getNumberOf $product] intValue]
+                $subTotal add [jstr $productTotal]
             }
         }
-        return $subTotal;
+        return $subTotal
+    }
+}
+jregisterclass {org.allbinary.business.user.commerce.inventory.basket.Basket} ::Basket {::BasketInterface ::Serializable}
+
+namespace eval ::Basket {
 }
 
-use java::lang::Object ();
-# use java::io::Serializable ();
-use java::util::HashMap ();
-# use java::util::Set ();
-use org::allbinary::business::user::commerce::inventory::item::ItemInterface ();
-use org::allbinary::business::user::commerce::money::Money ();
-use org::allbinary::business::user::commerce::money::MoneyException ();
-use org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntity ();
-use org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::business::user::commerce::inventory::basket::BasketInterface ();
-
-1;
 

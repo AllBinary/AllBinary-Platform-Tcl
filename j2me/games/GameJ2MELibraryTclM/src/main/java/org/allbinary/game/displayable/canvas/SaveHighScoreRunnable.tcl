@@ -23,9 +23,10 @@ oo::class create ::SaveHighScoreRunnable {
 
 oo::define ::SaveHighScoreRunnable {
     method initDefaults_SaveHighScoreRunnable {} {
-        my jset progressCanvas {}
-        my jset isLast false
-        my jset textBox {}
+        my variable progressCanvas isLast textBox
+        set progressCanvas {}
+        set isLast false
+        set textBox {}
     }
     method initFields_SaveHighScoreRunnable {} {
         my jset progressCanvas [::ProgressCanvasFactory::getInstance]
@@ -44,12 +45,13 @@ oo::define ::SaveHighScoreRunnable {
     
 
     method run {} {
+        my variable textBox
         set logUtil [::LogUtil::getInstance]
         try {
             if {[my jget isLast]} {
-                [my jget textBox] submit
+                $textBox submit
             } else {
-                [my jget textBox] saveHighScore
+                $textBox saveHighScore
             }
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]

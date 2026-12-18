@@ -23,9 +23,10 @@ oo::class create ::BasicLayerPlacement {
 
 oo::define ::BasicLayerPlacement {
     method initDefaults_BasicLayerPlacement {} {
-        my jset layerType {}
-        my jset width 0
-        my jset height 0
+        my variable layerType width height
+        set layerType {}
+        set width 0
+        set height 0
     }
     method initFields_BasicLayerPlacement {} {
         
@@ -37,7 +38,6 @@ oo::define ::BasicLayerPlacement {
     constructor {layerType width height} {
         my initDefaults_BasicLayerPlacement
         next
-        my initFields_BasicLayerPlacement
         my jset layerType $layerType
         my jset width $width
         my jset height $height

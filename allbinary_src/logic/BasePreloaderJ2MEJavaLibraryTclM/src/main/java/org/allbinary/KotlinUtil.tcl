@@ -17,9 +17,7 @@ oo::define ::KotlinUtil {
     }
 
     constructor {} {
-        my initDefaults_KotlinUtil
         next
-        my initFields_KotlinUtil
     }
     
     

@@ -29,9 +29,7 @@ oo::define ::FileWrapperUtil {
     }
 
     constructor {} {
-        my initDefaults_FileWrapperUtil
         next
-        my initFields_FileWrapperUtil
     }
     
     

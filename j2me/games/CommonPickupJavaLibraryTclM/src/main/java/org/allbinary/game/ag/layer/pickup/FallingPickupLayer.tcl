@@ -30,9 +30,7 @@ oo::define ::FallingPickupLayer {
     }
     
     constructor {remoteInfo} {
-        my initDefaults_FallingPickupLayer
         next [::FallingPickupLayer::staticGet_NAME] $remoteInfo 0 [::CountedPickedUpLayerInterfaceFactory::staticGet_NULL_COUNTED_PICKUP_LAYER_FACTORY] [[::NullAnimationFactory::getFactoryInstance] getInstance 0] [::Rectangle new [[::PointFactory::getInstance] jget ZERO_ZERO] 0 0] [::ViewPosition::getInstanceD]
-        my initFields_FallingPickupLayer
     }
     
 

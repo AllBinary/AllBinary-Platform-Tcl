@@ -11,137 +11,139 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.system.os.android
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::GenericOperatingSystem}
 
-package org::allbinary::logic::system::os::android::AndroidOS;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::system::os::GenericOperatingSystem';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{stringBuffer} = 'org::allbinary::logic::string::StringMaker'->new();
-    $self->{DEVICE_ID} = "DeviceId";
-    $self->{DEVICE_SOFTWARE_VERSION} = "DeviceSoftwareVersion";
-    $self->{LINE_1_NUMBER} = "Line1Number";
-    $self->{OUYA} = "ouya";
+if {[info object isa class ::AndroidOS]} {
+    oo::define ::AndroidOS superclass ::GenericOperatingSystem
+} else {
+oo::class create ::AndroidOS {
+    superclass ::GenericOperatingSystem
+}
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        my $SDK_VERSION = 'org::allbinary::android::AndroidInfoFactory'->getInstance()->getVersion();
-        if ($SDK_VERSION > 10) {
-            $self->{scalable} = 1;
+oo::define ::AndroidOS {
+    method initDefaults_AndroidOS {} {
+        my variable stringBuffer DEVICE_ID DEVICE_SOFTWARE_VERSION LINE_1_NUMBER OUYA
+        set stringBuffer {}
+        set DEVICE_ID {}
+        set DEVICE_SOFTWARE_VERSION {}
+        set LINE_1_NUMBER {}
+        set OUYA {}
+    }
+    method initFields_AndroidOS {} {
+        my jset stringBuffer [::StringMaker new]
+        my jset DEVICE_ID "DeviceId"
+        my jset DEVICE_SOFTWARE_VERSION "DeviceSoftwareVersion"
+        my jset LINE_1_NUMBER "Line1Number"
+        my jset OUYA "ouya"
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_AndroidOS
+        next
+        my initFields_AndroidOS
+        set SDK_VERSION [[::AndroidInfoFactory::getInstance] getVersion]
+        if {[expr {$SDK_VERSION > 10}]} {
+            my jset scalable true
         }
-        my $properties = 'org::allbinary::logic::system::os::android::AndroidSystemProperties'->getInstance();
-        my $commonStrings = 'org::allbinary::string::CommonSeps'->getInstance();
-        $self->{stringBuffer}->append($self->{DEVICE_ID});
-        $self->{stringBuffer}->append($commonStrings->{EQUALS});
-        $self->{stringBuffer}->append($properties->getDeviceId());
-        $self->{stringBuffer}->append($commonStrings->{SPACE});
-        $self->{stringBuffer}->append($self->{DEVICE_SOFTWARE_VERSION});
-        $self->{stringBuffer}->append($commonStrings->{EQUALS});
-        $self->{stringBuffer}->append($properties->getDeviceSoftwareVersion());
-        $self->{stringBuffer}->append($commonStrings->{SPACE});
-        $self->{stringBuffer}->append($self->{LINE_1_NUMBER});
-        $self->{stringBuffer}->append($commonStrings->{EQUALS});
-        $self->{stringBuffer}->append($properties->getLine1Number());
-        $self->{stringBuffer}->append($commonStrings->{SPACE});
-        $self->{stringBuffer}->append("NetworkCountryIso");
-        $self->{stringBuffer}->append($commonStrings->{EQUALS});
-        $self->{stringBuffer}->append($properties->getNetworkCountryIso());
-        $self->{stringBuffer}->append($commonStrings->{SPACE});
-        $self->{stringBuffer}->append("NetworkOperator");
-        $self->{stringBuffer}->append($commonStrings->{EQUALS});
-        $self->{stringBuffer}->append($properties->getNetworkOperator());
-        $self->{stringBuffer}->append($commonStrings->{SPACE});
-        $self->{stringBuffer}->append("NetworkOperatorName");
-        $self->{stringBuffer}->append($commonStrings->{EQUALS});
-        $self->{stringBuffer}->append($properties->getNetworkOperatorName());
-        $self->{stringBuffer}->append($commonStrings->{SPACE});
-        $self->{stringBuffer}->append("NetworkType");
-        $self->{stringBuffer}->append($commonStrings->{EQUALS});
-        $self->{stringBuffer}->appendint(int($properties->getNetworkType()));
-        $self->{stringBuffer}->append($commonStrings->{SPACE});
-        $self->{stringBuffer}->append("PhoneType");
-        $self->{stringBuffer}->append($commonStrings->{EQUALS});
-        $self->{stringBuffer}->appendint(int($properties->getPhoneType()));
-        $self->{stringBuffer}->append($commonStrings->{SPACE});
-        $self->{stringBuffer}->append("SimCountryIso");
-        $self->{stringBuffer}->append($commonStrings->{EQUALS});
-        $self->{stringBuffer}->append($properties->getSimCountryIso());
-        $self->{stringBuffer}->append($commonStrings->{SPACE});
-        $self->{stringBuffer}->append("SimOperator");
-        $self->{stringBuffer}->append($commonStrings->{EQUALS});
-        $self->{stringBuffer}->append($properties->getSimOperator());
-        $self->{stringBuffer}->append($commonStrings->{SPACE});
-        $self->{stringBuffer}->append("SimOperatorName");
-        $self->{stringBuffer}->append($commonStrings->{EQUALS});
-        $self->{stringBuffer}->append($properties->getSimOperatorName());
-        $self->{stringBuffer}->append($commonStrings->{SPACE});
-        $self->{stringBuffer}->append("SimSerialNumber");
-        $self->{stringBuffer}->append($commonStrings->{EQUALS});
-        $self->{stringBuffer}->append($properties->getSimSerialNumber());
-        $self->{stringBuffer}->append($commonStrings->{SPACE});
-        $self->{stringBuffer}->append("SubscriberId");
-        $self->{stringBuffer}->append($commonStrings->{EQUALS});
-        $self->{stringBuffer}->append($properties->getSubscriberId());
-        $self->{stringBuffer}->append($commonStrings->{SPACE});
-        $self->{stringBuffer}->append("VoiceMailAlphaTag");
-        $self->{stringBuffer}->append($commonStrings->{EQUALS});
-        $self->{stringBuffer}->append($properties->getVoiceMailAlphaTag());
-        $self->{stringBuffer}->append($commonStrings->{SPACE});
-        $self->{stringBuffer}->append("VoiceMailNumber");
-        $self->{stringBuffer}->append($commonStrings->{EQUALS});
-        $self->{stringBuffer}->append($properties->getVoiceMailNumber());
-        $self->{stringBuffer}->append($commonStrings->{SPACE});
-    return $self;
-}
+        set properties [::AndroidSystemProperties::getInstance]
+        set commonStrings [::CommonSeps::getInstance]
+        [my jget stringBuffer] append [my jget DEVICE_ID]
+        [my jget stringBuffer] append [$commonStrings jget EQUALS]
+        [my jget stringBuffer] append [$properties getDeviceId]
+        [my jget stringBuffer] append [$commonStrings jget SPACE]
+        [my jget stringBuffer] append [my jget DEVICE_SOFTWARE_VERSION]
+        [my jget stringBuffer] append [$commonStrings jget EQUALS]
+        [my jget stringBuffer] append [$properties getDeviceSoftwareVersion]
+        [my jget stringBuffer] append [$commonStrings jget SPACE]
+        [my jget stringBuffer] append [my jget LINE_1_NUMBER]
+        [my jget stringBuffer] append [$commonStrings jget EQUALS]
+        [my jget stringBuffer] append [$properties getLine1Number]
+        [my jget stringBuffer] append [$commonStrings jget SPACE]
+        [my jget stringBuffer] append "NetworkCountryIso"
+        [my jget stringBuffer] append [$commonStrings jget EQUALS]
+        [my jget stringBuffer] append [$properties getNetworkCountryIso]
+        [my jget stringBuffer] append [$commonStrings jget SPACE]
+        [my jget stringBuffer] append "NetworkOperator"
+        [my jget stringBuffer] append [$commonStrings jget EQUALS]
+        [my jget stringBuffer] append [$properties getNetworkOperator]
+        [my jget stringBuffer] append [$commonStrings jget SPACE]
+        [my jget stringBuffer] append "NetworkOperatorName"
+        [my jget stringBuffer] append [$commonStrings jget EQUALS]
+        [my jget stringBuffer] append [$properties getNetworkOperatorName]
+        [my jget stringBuffer] append [$commonStrings jget SPACE]
+        [my jget stringBuffer] append "NetworkType"
+        [my jget stringBuffer] append [$commonStrings jget EQUALS]
+        [my jget stringBuffer] appendint [$properties getNetworkType]
+        [my jget stringBuffer] append [$commonStrings jget SPACE]
+        [my jget stringBuffer] append "PhoneType"
+        [my jget stringBuffer] append [$commonStrings jget EQUALS]
+        [my jget stringBuffer] appendint [$properties getPhoneType]
+        [my jget stringBuffer] append [$commonStrings jget SPACE]
+        [my jget stringBuffer] append "SimCountryIso"
+        [my jget stringBuffer] append [$commonStrings jget EQUALS]
+        [my jget stringBuffer] append [$properties getSimCountryIso]
+        [my jget stringBuffer] append [$commonStrings jget SPACE]
+        [my jget stringBuffer] append "SimOperator"
+        [my jget stringBuffer] append [$commonStrings jget EQUALS]
+        [my jget stringBuffer] append [$properties getSimOperator]
+        [my jget stringBuffer] append [$commonStrings jget SPACE]
+        [my jget stringBuffer] append "SimOperatorName"
+        [my jget stringBuffer] append [$commonStrings jget EQUALS]
+        [my jget stringBuffer] append [$properties getSimOperatorName]
+        [my jget stringBuffer] append [$commonStrings jget SPACE]
+        [my jget stringBuffer] append "SimSerialNumber"
+        [my jget stringBuffer] append [$commonStrings jget EQUALS]
+        [my jget stringBuffer] append [$properties getSimSerialNumber]
+        [my jget stringBuffer] append [$commonStrings jget SPACE]
+        [my jget stringBuffer] append "SubscriberId"
+        [my jget stringBuffer] append [$commonStrings jget EQUALS]
+        [my jget stringBuffer] append [$properties getSubscriberId]
+        [my jget stringBuffer] append [$commonStrings jget SPACE]
+        [my jget stringBuffer] append "VoiceMailAlphaTag"
+        [my jget stringBuffer] append [$commonStrings jget EQUALS]
+        [my jget stringBuffer] append [$properties getVoiceMailAlphaTag]
+        [my jget stringBuffer] append [$commonStrings jget SPACE]
+        [my jget stringBuffer] append "VoiceMailNumber"
+        [my jget stringBuffer] append [$commonStrings jget EQUALS]
+        [my jget stringBuffer] append [$properties getVoiceMailNumber]
+        [my jget stringBuffer] append [$commonStrings jget SPACE]
+    }
+    
 
-
-sub isOverScan {
-    my ($self) = @_;
-        my $properties = 'org::allbinary::logic::system::os::android::AndroidSystemProperties'->getInstance();
-        if (index($properties->getDevice()->toLowerCase(), $self->{OUYA}) >= 0) {
-            return 1;
+    method isOverScan {} {
+        set properties [::AndroidSystemProperties::getInstance]
+        if {[expr {[jstringfind [[$properties getDevice] toLowerCase] [my jget OUYA] first] >= 0}]} {
+            return true
         }
-        return 0;
+        return false
+    }
+    
+
+    method getOverScanXPercent {} {
+        return 90
+    }
+    
+
+    method getOverScanYPercent {} {
+        return 90
+    }
+    
+
+    method toString {} {
+        set osBuffer [::StringMaker new]
+        $osBuffer append [my [jsupermethod [self class] toString]]
+        $osBuffer append [[::CommonSeps::getInstance] jget SPACE]
+        $osBuffer append "Other System Info: \n"
+        $osBuffer append [jstr [my jget stringBuffer]]
+        return [jstr $osBuffer]
+    }
+}
+jregisterclass {org.allbinary.logic.system.os.android.AndroidOS} ::AndroidOS
+
+namespace eval ::AndroidOS {
 }
 
-
-sub getOverScanXPercent {
-    my ($self) = @_;
-        return 90;
-}
-
-
-sub getOverScanYPercent {
-    my ($self) = @_;
-        return 90;
-}
-
-
-sub toString {
-    my ($self) = @_;
-        my $osBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $osBuffer->append($self->SUPER::toString());
-        $osBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE});
-        $osBuffer->append("Other System Info: \n");
-        $osBuffer->append($self->{stringBuffer}->toString());
-        return $osBuffer->toString();
-}
-
-use java::lang::Object ();
-use org::allbinary::android::AndroidInfoFactory ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::system::os::GenericOperatingSystem ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::logic::system::os::android::AndroidSystemProperties ();
-
-1;
 

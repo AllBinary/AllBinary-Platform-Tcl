@@ -11,35 +11,36 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.input.automation.robot.osgi
 
-package org::allbinary::input::automation::robot::osgi::InputAutomationRobotUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::InputAutomationRobotUtil]} {
+    oo::define ::InputAutomationRobotUtil superclass ::JObject
+} else {
+oo::class create ::InputAutomationRobotUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::InputAutomationRobotUtil {
+    method initDefaults_InputAutomationRobotUtil {} {
+    }
+    method initFields_InputAutomationRobotUtil {} {
+        return
+    }
+    
+    constructor {} {
+        next
+    }
+    
+}
+jregisterclass {org.allbinary.input.automation.robot.osgi.InputAutomationRobotUtil} ::InputAutomationRobotUtil
 
-# throws Exception
-sub getChangeEvent {
-    my ($class, $inputRobotInterface) = @_;
-        my $inputAutomationRobotInterfaceWrapper = 'org::allbinary::input::automation::robot::osgi::InputAutomationRobotInterfaceWrapper'->new($inputRobotInterface);
-        my $inputAutomationRobotChangeEvent = 'org::allbinary::input::automation::robot::osgi::InputAutomationRobotChangeEvent'->new($inputAutomationRobotInterfaceWrapper);
-        return $inputAutomationRobotChangeEvent;
+namespace eval ::InputAutomationRobotUtil {
+    proc getChangeEvent {inputRobotInterface} {
+        set inputAutomationRobotInterfaceWrapper [::InputAutomationRobotInterfaceWrapper new $inputRobotInterface]
+        set inputAutomationRobotChangeEvent [::InputAutomationRobotChangeEvent new $inputAutomationRobotInterfaceWrapper]
+        return $inputAutomationRobotChangeEvent
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::input::automation::robot::InputRobotInterface ();
-use org::allbinary::input::automation::robot::osgi::InputAutomationRobotInterfaceWrapper ();
-use org::allbinary::input::automation::robot::osgi::InputAutomationRobotChangeEvent ();
-
-1;
 

@@ -24,7 +24,8 @@ oo::class create ::RandomPatrolAI {
 
 oo::define ::RandomPatrolAI {
     method initDefaults_RandomPatrolAI {} {
-        my jset changedDirection false
+        my variable changedDirection
+        set changedDirection false
     }
     method initFields_RandomPatrolAI {} {
         my jset changedDirection true
@@ -45,9 +46,10 @@ oo::define ::RandomPatrolAI {
     
 
     method processAI {allBinaryLayerManager} {
+        my variable changedDirection
         my [jsupermethod [self class] update]
         my [jsupermethod [self class] processKeyAI] [my jget keyDirection]
-        if {[my jget changedDirection]} {
+        if {$changedDirection} {
             my [jsupermethod [self class] processKeyAI] [::Canvas::staticGet_KEY_NUM1]
             my updateRandomDistance
             my jset changedDirection false

@@ -11,26 +11,32 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.visual.dhtml.html
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::HtmlForm}
 
-package org::allbinary::logic::visual::dhtml::html::HtmlPostForm;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::visual::dhtml::html::HtmlForm';
-
-
-
-sub new {
-    my ($class, $action) = @_;
-    my $self = $class->SUPER::new($action);
-        # super(...) made $self above
-        $self->setPost();
-    return $self;
+if {[info object isa class ::HtmlPostForm]} {
+    oo::define ::HtmlPostForm superclass ::HtmlForm
+} else {
+oo::class create ::HtmlPostForm {
+    superclass ::HtmlForm
+}
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::visual::dhtml::html::HtmlForm ();
+oo::define ::HtmlPostForm {
+    method initDefaults_HtmlPostForm {} {
+    }
+    method initFields_HtmlPostForm {} {
+        return
+    }
+    
+    constructor {action} {
+        next $action
+        my setPost
+    }
+}
+jregisterclass {org.allbinary.logic.visual.dhtml.html.HtmlPostForm} ::HtmlPostForm
 
-1;
+namespace eval ::HtmlPostForm {
+}
+
 

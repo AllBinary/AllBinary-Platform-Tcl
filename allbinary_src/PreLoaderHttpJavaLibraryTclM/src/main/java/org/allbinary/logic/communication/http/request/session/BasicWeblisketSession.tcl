@@ -11,174 +11,153 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.http.request.session
 
-package org::allbinary::logic::communication::http::request::session::BasicWeblisketSession;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{session} = undef;
-    $self->{pageContext} = undef;
+if {[info object isa class ::BasicWeblisketSession]} {
+    oo::define ::BasicWeblisketSession superclass ::JObject
+} else {
+oo::class create ::BasicWeblisketSession {
+    superclass ::JObject
+}
 }
 
+oo::define ::BasicWeblisketSession {
+    method initDefaults_BasicWeblisketSession {} {
+        my variable session pageContext
+        set session {}
+        set pageContext {}
+    }
+    method initFields_BasicWeblisketSession {} {
+        
+        
+        return
+    }
+    
+    constructor {pageContext} {
+        my initDefaults_BasicWeblisketSession
+        next
+        my jset pageContext $pageContext
+        set request [$pageContext getRequest]
+        my jset session [$request getSession true]
+    }
+    
 
-sub new {
-    my ($class, $pageContext) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{pageContext} = $pageContext;
-        my $request = $pageContext->getRequest();
-        $self->{session} = $request->getSession(1);
-    return $self;
+    method setRole {aRole} {
+        [my jget session] setAttribute [jstr [::BasicUserRoleData::staticGet_NAME]] $aRole
+    }
+    
+
+    method getRole {} {
+        return [[my jget session] getAttribute [jstr [::BasicUserRoleData::staticGet_NAME]]]
+    }
+    
+
+    method setPassword {password} {
+        [my jget session] setAttribute [::UserData::staticGet_PASSWORD] $password
+    }
+    
+
+    method setUserName {userName} {
+        [my jget session] setAttribute [::UserData::staticGet_USERNAME] $userName
+    }
+    
+
+    method setPaymentMethod {value} {
+        [my jget session] setAttribute [jstr [::PaymentGatewayData::staticGet_NAME]] $value
+    }
+    
+    method setAuthenticated {args} {
+        if {[llength $args] == 0} {
+        [my jget session] setAttribute [::WeblisketSessionData::staticGet_AUTHENTICATED] [[::BooleanFactory::getInstance] jget TRUE_STRING]
+            return
+        }
+        if {[llength $args] == 1} {
+            lassign $args value
+        [my jget session] setAttribute [::WeblisketSessionData::staticGet_AUTHENTICATED] [[::BooleanFactory::getInstance] jget FALSE_STRING]
+            return
+        }
+        return [next {*}$args]
+    }
+    
+
+    method setAttempts {value} {
+        [my jget session] setAttribute [::WeblisketSessionData::staticGet_ATTEMPTS] $value
+    }
+    
+
+    method setTimeout {value} {
+        [my jget session] setAttribute [::WeblisketSessionData::staticGet_TIMEOUT] $value
+    }
+    
+
+    method setStoreName {value} {
+        [my jget session] setAttribute [[::StoreFrontData::getInstance] jget NAME] $value
+    }
+    
+
+    method getWebAppPath {} {
+        return [[my jget session] getAttribute [::GLOBALS2::staticGet_WEBAPPPATH]]
+    }
+    
+
+    method getUserName {} {
+        return [[my jget session] getAttribute [::UserData::staticGet_USERNAME]]
+    }
+    
+
+    method getPassword {} {
+        return [[my jget session] getAttribute [::UserData::staticGet_PASSWORD]]
+    }
+    
+
+    method getPaymentMethod {} {
+        return [[my jget session] getAttribute [jstr [::PaymentGatewayData::staticGet_NAME]]]
+    }
+    
+
+    method getAuthentication {} {
+        return [[my jget session] getAttribute [::WeblisketSessionData::staticGet_AUTHENTICATED]]
+    }
+    
+
+    method getAttempts {} {
+        return [[my jget session] getAttribute [::WeblisketSessionData::staticGet_ATTEMPTS]]
+    }
+    
+
+    method getTimeout {} {
+        return [[my jget session] getAttribute [::WeblisketSessionData::staticGet_TIMEOUT]]
+    }
+    
+
+    method getStoreName {} {
+        return [[my jget session] getAttribute [[::StoreFrontData::getInstance] jget NAME]]
+    }
+    
+    
+
+    method clear {} {
+        my variable session
+        $session removeAttribute [::WeblisketSessionData::staticGet_AUTHENTICATED]
+        $session removeAttribute [::WeblisketSessionData::staticGet_TIMEOUT]
+        $session removeAttribute [jstr [::BasicUserRoleData::staticGet_NAME]]
+        $session removeAttribute [::UserData::staticGet_USERNAME]
+    }
+    
+
+    method getCreationTime {} {
+        return [[my jget session] getCreationTime]
+    }
+    
+
+    method getLastAccessedTime {} {
+        set lastAccessedTime [[my jget session] getLastAccessedTime]
+        return $lastAccessedTime
+    }
+}
+jregisterclass {org.allbinary.logic.communication.http.request.session.BasicWeblisketSession} ::BasicWeblisketSession
+
+namespace eval ::BasicWeblisketSession {
 }
 
-
-sub setRole {
-    my ($self, $aRole) = @_;
-        $self->{session}->setAttribute($org::allbinary::business::user::role::BasicUserRoleData::NAME->toString(), $aRole);
-}
-
-
-sub getRole {
-    my ($self) = @_;
-        return $self->{session}->getAttribute($org::allbinary::business::user::role::BasicUserRoleData::NAME->toString());
-}
-
-
-sub setPassword {
-    my ($self, $password) = @_;
-        $self->{session}->setAttribute($org::allbinary::business::user::UserData::PASSWORD, $password);
-}
-
-
-sub setUserName {
-    my ($self, $userName) = @_;
-        $self->{session}->setAttribute($org::allbinary::business::user::UserData::USERNAME, $userName);
-}
-
-
-sub setPaymentMethod {
-    my ($self, $value) = @_;
-        $self->{session}->setAttribute($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::NAME->toString(), $value);
-}
-
-
-sub setAuthenticated {
-    my ($self) = @_;
-        $self->{session}->setAttribute($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::AUTHENTICATED, 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{TRUE_STRING});
-}
-
-
-sub setAttempts {
-    my ($self, $value) = @_;
-        $self->{session}->setAttribute($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::ATTEMPTS, $value);
-}
-
-
-sub setTimeout {
-    my ($self, $value) = @_;
-        $self->{session}->setAttribute($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::TIMEOUT, $value);
-}
-
-
-sub setStoreName {
-    my ($self, $value) = @_;
-        $self->{session}->setAttribute('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}, $value);
-}
-
-
-sub getWebAppPath {
-    my ($self) = @_;
-        return $self->{session}->getAttribute($org::allbinary::logic::communication::http::request::session::org::allbinary->{globals}->{GLOBALS2}->{WEBAPPPATH});
-}
-
-
-sub getUserName {
-    my ($self) = @_;
-        return $self->{session}->getAttribute($org::allbinary::business::user::UserData::USERNAME);
-}
-
-
-sub getPassword {
-    my ($self) = @_;
-        return $self->{session}->getAttribute($org::allbinary::business::user::UserData::PASSWORD);
-}
-
-
-sub getPaymentMethod {
-    my ($self) = @_;
-        return $self->{session}->getAttribute($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::NAME->toString());
-}
-
-
-sub getAuthentication {
-    my ($self) = @_;
-        return $self->{session}->getAttribute($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::AUTHENTICATED);
-}
-
-
-sub getAttempts {
-    my ($self) = @_;
-        return $self->{session}->getAttribute($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::ATTEMPTS);
-}
-
-
-sub getTimeout {
-    my ($self) = @_;
-        return $self->{session}->getAttribute($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::TIMEOUT);
-}
-
-
-sub getStoreName {
-    my ($self) = @_;
-        return $self->{session}->getAttribute('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME});
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub setAuthenticated {
-    my ($self, $value) = @_;
-        $self->{session}->setAttribute($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::AUTHENTICATED, 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{FALSE_STRING});
-}
-
-
-sub clear {
-    my ($self) = @_;
-        $self->{session}->removeAttribute($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::AUTHENTICATED);
-        $self->{session}->removeAttribute($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::TIMEOUT);
-        $self->{session}->removeAttribute($org::allbinary::business::user::role::BasicUserRoleData::NAME->toString());
-        $self->{session}->removeAttribute($org::allbinary::business::user::UserData::USERNAME);
-}
-
-
-sub getCreationTime {
-    my ($self) = @_;
-        return $self->{session}->getCreationTime();
-}
-
-
-sub getLastAccessedTime {
-    my ($self) = @_;
-        my $lastAccessedTime = $self->{session}->getLastAccessedTime();
-        return $lastAccessedTime;
-}
-
-use java::lang::Object ();
-# use javax::servlet::http::HttpServletRequest ();
-# use javax::servlet::http::HttpSession ();
-# use javax::servlet::jsp::PageContext ();
-use org::allbinary::business::context::modules::storefront::StoreFrontData ();
-use org::allbinary::business::user::UserData ();
-use org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData ();
-use org::allbinary::business::user::role::BasicUserRole ();
-use org::allbinary::business::user::role::BasicUserRoleData ();
-use org::allbinary::logic::java::bool::BooleanFactory ();
-use org::allbinary::logic::communication::http::request::session::WeblisketSessionData ();
-
-1;
 

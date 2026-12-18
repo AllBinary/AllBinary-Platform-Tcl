@@ -11,54 +11,70 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.logic.communication.http.request
 
-package org::allbinary::logic::communication::http::request::HttpRequestUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::communication::http::request::HttpRequestUtil'->new() };
-
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::logic::communication::http::request::HttpRequestUtil::instance;
+if {[info object isa class ::HttpRequestUtil]} {
+    oo::define ::HttpRequestUtil superclass ::JObject
+} else {
+oo::class create ::HttpRequestUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::HttpRequestUtil {
+    method initDefaults_HttpRequestUtil {} {
+    }
+    method initFields_HttpRequestUtil {} {
+        return
+    }
+    
+    
+    constructor {} {
+        next
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
-}
-
-
-sub getLastSeparatorIndex {
-    my ($self, $requestPath) = @_;
-        my $beginIndex = rindex($requestPath, 'org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
-        if ($beginIndex < 0) {
-            $beginIndex = rindex($requestPath, "\\");
+    method getLastSeparatorIndex {requestPath} {
+        set beginIndex [jstringfind $requestPath [[::AbPathData::getInstance] jget SEPARATOR] last]
+        if {[expr {$beginIndex < 0}]} {
+            set beginIndex [jstringfind $requestPath "\\" last]
         }
-        return $beginIndex;
-}
+        return $beginIndex
+    }
+    
 
-
-# throws Exception
-sub generateFileName {
-    my ($self, $requestPath) = @_;
-        my $beginIndex = $self->getLastSeparatorIndex($requestPath);
-        if ($beginIndex < 0) {
-            return $requestPath;
+    method generateFileName {requestPath} {
+        set beginIndex [my getLastSeparatorIndex $requestPath]
+        if {[expr {$beginIndex < 0}]} {
+            return $requestPath
         } else {
-            return substr($requestPath, $beginIndex + 1);
+            return [jsubstring $requestPath [jint [expr {$beginIndex + 1}]]]
         }
+    }
+}
+jregisterclass {org.allbinary.logic.communication.http.request.HttpRequestUtil} ::HttpRequestUtil
+
+namespace eval ::HttpRequestUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::HttpRequestUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::HttpRequestUtil::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::logic::io::path::AbPathData ();
-
-1;
 

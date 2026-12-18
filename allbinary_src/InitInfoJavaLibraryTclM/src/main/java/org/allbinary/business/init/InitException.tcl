@@ -11,38 +11,53 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.business.init
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Exception}
 
-package org::allbinary::business::init::InitException;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class, @arguments) = @_;
-    return $class->_new0(@arguments) if scalar(@arguments) == 0;
-    return $class->_new1(@arguments) if scalar(@arguments) == 1;
-    die "No constructor of InitException takes " . scalar(@arguments) . " arguments";
+if {[info object isa class ::InitException]} {
+    oo::define ::InitException superclass ::Exception
+} else {
+oo::class create ::InitException {
+    superclass ::Exception
+}
 }
 
+oo::define ::InitException {
+    method initDefaults_InitException {} {
+    }
+    method initFields_InitException {} {
+        return
+    }
+    
+    constructor {args} {
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 0} {
+                lappend jctorCalls [list jctor_InitException_1 {*}$jctorArgs]
+                next 
+                break
+            }
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs msg
+                lappend jctorCalls [list jctor_InitException_2 {*}$jctorArgs]
+                next $msg
+                break
+            }
+            ::error "No matching InitException constructor for [llength $jctorArgs] arguments"
+        }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_InitException_1 {} {
+    }
+    
+    method jctor_InitException_2 {msg} {
+        
+    }
+}
+jregisterclass {org.allbinary.business.init.InitException} ::InitException
 
-sub _new0 {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    return $self;
+namespace eval ::InitException {
 }
 
-
-sub _new1 {
-    my ($class, $msg) = @_;
-    my $self = $class->SUPER::new($msg);
-        # super(...) made $self above
-    return $self;
-}
-
-use java::lang::Object ();
-
-1;
 

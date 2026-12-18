@@ -24,12 +24,13 @@ oo::class create ::TimeHudWidget {
 
 oo::define ::TimeHudWidget {
     method initDefaults_TimeHudWidget {} {
-        my jset TIME_STRING {}
-        my jset TIME_CHAR_ARRAY {}
-        my jset offset 0
-        my jset string {}
-        my jset totalDigits 0
-        my jset timer {}
+        my variable TIME_STRING TIME_CHAR_ARRAY offset string totalDigits timer
+        set TIME_STRING {}
+        set TIME_CHAR_ARRAY {}
+        set offset 0
+        set string {}
+        set totalDigits 0
+        set timer {}
     }
     method initFields_TimeHudWidget {} {
         my jset TIME_STRING "Time "
@@ -70,8 +71,9 @@ oo::define ::TimeHudWidget {
     
 
     method set {} {
-        my jset string [[my jget timer] getTimeChars]
-        my jset totalDigits [[my jget timer] getCurrentTotalDigits]
+        my variable timer
+        my jset string [$timer getTimeChars]
+        my jset totalDigits [$timer getCurrentTotalDigits]
     }
     
 
@@ -81,7 +83,8 @@ oo::define ::TimeHudWidget {
     
 
     method paint {graphics} {
-        my [jsupermethod [self class] paintDX] $graphics [my jget TIME_CHAR_ARRAY] 0 [[my jget TIME_CHAR_ARRAY] length] [my jget string] 0 [my jget totalDigits] [my jget offset]
+        my variable TIME_CHAR_ARRAY
+        my [jsupermethod [self class] paintDX] $graphics $TIME_CHAR_ARRAY 0 [$TIME_CHAR_ARRAY length] [my jget string] 0 [my jget totalDigits] [my jget offset]
     }
 }
 jregisterclass {org.allbinary.game.ag.layer.hud.basic.time.TimeHudWidget} ::TimeHudWidget

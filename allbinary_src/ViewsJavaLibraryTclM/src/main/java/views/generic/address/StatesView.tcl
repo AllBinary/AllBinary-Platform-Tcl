@@ -11,60 +11,57 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package views.generic.address
 
-package views::generic::address::StatesView;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::data::tree::dom::DomNodeInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+if {[info object isa class ::StatesView]} {
+    oo::define ::StatesView superclass ::JObject
+} else {
+oo::class create ::StatesView {
+    superclass ::JObject
+}
 }
 
+oo::define ::StatesView {
+    method initDefaults_StatesView {} {
+        my variable logUtil commonStrings
+        set logUtil {}
+        set commonStrings {}
+    }
+    method initFields_StatesView {} {
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        return
+    }
+    
+    constructor {} {
+        my initDefaults_StatesView
+        next
+        my initFields_StatesView
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-sub toXmlNode {
-    my ($self, $document) = @_;
+    method toXmlNode {document} {
         try {
-            my $node = $document->createElement($org::allbinary::business::user::address::StreetAddressData::STATES);
-            my $statesFile = 'org::allbinary::globals::URLGLOBALS'->getMainPath() + 'org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{LINEDATAPATH} . "states.txt";
-            my $lineReader = 'org::allbinary::logic::io::LineReader'->new($statesFile);
-            while ($lineReader->hasNext()) {
-                my $option = $lineReader->next();
-                $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $org::allbinary::business::user::address::StreetAddressData::STATE, $option));
+            set node [$document createElement [::StreetAddressData::staticGet_STATES]]
+            set statesFile [string cat [string cat [::URLGLOBALS::getMainPath] [[::FREEBLISKET_PATH_GLOBALS::getInstance] jget LINEDATAPATH]] "states.txt"]
+            set lineReader [::LineReader new $statesFile]
+            while {[$lineReader hasNext]} {
+                set option [$lineReader next]
+                $node appendChild [::ModDomHelper::createNameValueNodes $document [::StreetAddressData::staticGet_STATE] $option]
             }
-            return $node;
-        } catch ($e) {
-            if ($views::generic::address::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypes}->{LOGGING}->contains($views::generic::address::org::allbinary->{logic}->{communication}->{log}->{config}->{type}->{LogConfigTypeFactory}->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, "toXmlNode", $e);
+            return $node
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget SQLLOGGING]]} {
+                [my jget logUtil] put [[my jget commonStrings] jget FAILURE] [self] "toXmlNode" $e
             }
-            return undef;
+            return {}
         }
+    }
+}
+jregisterclass {views.generic.address.StatesView} ::StatesView {::DomNodeInterface}
+
+namespace eval ::StatesView {
 }
 
-use java::lang::Object ();
-use org::allbinary::business::user::address::StreetAddressData ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::globals::FREEBLISKET_PATH_GLOBALS ();
-use org::allbinary::globals::URLGLOBALS ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::LineReader ();
-use org::allbinary::string::CommonStrings ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-
-1;
 
